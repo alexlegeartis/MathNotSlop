@@ -8,4 +8,4 @@
 
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
-
+- [Lean verification and named external inputs](lean/README.md)
