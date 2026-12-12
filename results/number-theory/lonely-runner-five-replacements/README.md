@@ -11,6 +11,6 @@
 - [LaTeX source](note.tex) and [references](references.bib)
 - [Exact verification package](verify/)
 
-Rebuild the PDF with `latexmk -pdf note.tex`. To verify the incidence and replay the search, follow [the verification instructions](verify/README.md). No Lean formalization is claimed.
+Rebuild the PDF with `latexmk -pdf note.tex`. To verify the incidence and replay the search, follow [the verification instructions](verify/README.md).
 
-[Lean verification](lean/README.md): finite cover search and the implication from the explicit rational-time certificate to the simultaneous integer tests.
+[Lean verification](lean/README.md): exact real-distance result for the five-replacement family, with a native calculation for the 4,944 deletion masks.
