@@ -52,6 +52,10 @@ A countable family of total width strictly larger than \(RC_*\) has a sufficient
 \]
 Flipping \(\sigma_i\) shows that \(x=\sum_i\sigma_i v_i\) satisfies \(\sigma_i(u_i\cdot x-b_i)\ge\|v_i\|>w_i/2\) for every \(i\). Thus \(x\) remains uncovered. Since the sum \(2\sum_i\|v_i\|\) is half the polygon perimeter and tends to \(\pi\), we have \(\pi\le C_2\le C_*\). In particular the \(C_2=\pi\) question remains open here.
 
+## Lean formalization
+
+[`ConversePlank.translates_cover_disk`](lean/PlanarConversePlank.lean) checks the finite covering theorem for every radius, with the exact threshold and its equality case. It keeps all prescribed widths and orientations modulo a half turn. The proof uses Mathlib only. See the [replay instructions](lean/README.md).
+
 ## References
 
 1. H. Groemer, [On coverings of convex sets by translates of slabs](https://doi.org/10.1090/S0002-9939-1981-0609663-7), *Proc. Amer. Math. Soc.* **82** (1981), 261–266.
