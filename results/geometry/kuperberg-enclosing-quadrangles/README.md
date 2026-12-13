@@ -9,4 +9,7 @@
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 - [Exact rational checks](check.py), run with `python3 -B check.py`. The checker verifies the numerical inequalities in the proof, not the geometric lemmas.
-- [Lean verification](lean/README.md): the complete strict upper bound, with no external theorem arguments.
+
+## Lean replay
+
+[The Lean proof](lean/ClosureBatch.lean) checks the strict $320/227$ bound for every compact convex planar set with nonempty interior. The enclosure is the convex hull of four points, which may repeat. The final declaration takes no external theorems as hypotheses and uses only the standard Lean axioms. See the [replay instructions](lean/README.md).
