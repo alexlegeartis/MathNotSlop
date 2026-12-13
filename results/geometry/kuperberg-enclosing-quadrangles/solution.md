@@ -118,6 +118,10 @@ $
 $
 There is consequently a normalized quadrilateral of area less than $8/(xy)$, i.e. one of physical area strictly less than $8$, a contradiction. Hence $|K|>227/40$ in the normalization. This proves the pointwise strict upper bound.
 
+## Lean formalization
+
+[`kuperberg_quadrilateral_complete`](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/kuperberg-enclosing-quadrangles/lean/ClosureBatch.lean) checks the strict $320/227$ bound for every compact convex planar set with nonempty interior. The enclosure is the convex hull of four points, which may repeat. The proof takes no external theorems as hypotheses and uses only the standard Lean axioms. The [Lean directory](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/kuperberg-enclosing-quadrangles/lean) includes replay instructions and attribution for the reused planar geometry code.
+
 ## References
 - W. Kuperberg, *On minimum area quadrilaterals and triangles circumscribed about convex plane regions*, Elemente der Mathematik **38** (1983), 57–61. [Primary article](https://www.e-periodica.ch/cntmng?pid=edm-001%3A1983%3A38%3A%3A217). This is the strict qualitative result and sharp affine-regular-pentagon conjecture.
 - F. Fodor and F. Grundbacher, *On the minimal area of quadrangles circumscribed about planar convex bodies*, Discrete Mathematics **349** (2026), 115087, [DOI](https://doi.org/10.1016/j.disc.2026.115087), [full article](https://publicatio.bibl.u-szeged.hu/39648/1/1-s2.0-S0012365X26001111.pdf). Theorem 1.1 has constant $(1-2.6\cdot10^{-7})\sqrt2$. Section 2 records existence and midpoint property, Varignon, and Ismailescu's bounding-box reduction.
