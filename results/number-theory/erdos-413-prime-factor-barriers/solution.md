@@ -73,6 +73,12 @@ $$
 $$
 For each choice, the gap between the two truncations for the remaining primes is at most $\Lambda^r/r!$. Thus the aggregate error is bounded by $e^\Lambda\Lambda^r/r!$, which is less than $\exp[-2(1+\varepsilon)L^2]$ since $\Lambda=(\varepsilon+o(1))L^2$ and $r\ge100(1+\varepsilon)L^2$. Omitting $n\le m$ costs at most $m/x$. This proves the matching lower bound for the relaxation.
 
+## Lean replay
+
+The Lean development proves the exact logarithmic rate for the small-prime relaxation on integers $m<n\le x$ and the stated upper bound for both $\omega$ and $\Omega$. Its only external theorem input is Mertens' prime harmonic asymptotic [3]. It does not settle the infinitude question.
+
+See the [formal statements and replay instructions](lean/README.md).
+
 ## AI Usage
 
 OpenAI Dot developed the proof and checked the arithmetic transfer against exact residue counts.

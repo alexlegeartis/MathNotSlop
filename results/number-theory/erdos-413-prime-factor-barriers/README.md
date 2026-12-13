@@ -9,3 +9,4 @@
 - [Proof](solution.md)
 - [Article](note.pdf) ([LaTeX source](note.tex))
 - [Exact finite CRT and Bonferroni check](check.cjs)
+- [Lean proof and replay instructions](lean/README.md) (Mathlib + Mertens)
