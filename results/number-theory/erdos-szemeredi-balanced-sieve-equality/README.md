@@ -10,3 +10,9 @@ The separate upper-bound question in (21) is not resolved here.
 - [Article PDF](note.pdf) and [LaTeX source](note.tex)
 - [1975 Stanford report, p. 9](https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-75-485-ocr.pdf#page=12)
 - [1976 journal paper, p. 423](https://www.renyi.hu/~p_erdos/1976-24.pdf#page=6)
+
+## Lean replay
+
+Lean checks both constructions: partitions that vary with the cutoff and a single fixed partition along an increasing sequence. The explicit external inputs are the prime number theorem and Mertens's estimates. The two count limits, the reciprocal-mass proportions, and the passage to a fixed partition are verified.
+
+[Scope and replay instructions](lean/README.md) · [Main theorems](lean/ErdosSzemerediBalancedSieve.lean) · [Verifier](lean/verify.py)
