@@ -9,4 +9,4 @@
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 - [Exact rational checks](check.py), run with `python3 -B check.py`. The checker verifies the numerical inequalities in the proof, not the geometric lemmas.
-
+- [Lean verification](lean/README.md): the complete strict upper bound, with no external theorem arguments.
