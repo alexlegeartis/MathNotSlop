@@ -9,6 +9,7 @@
 - [Proof](solution.md)
 - [Article](note.pdf) ([LaTeX source](note.tex))
 - [Exact finite CRT and Bonferroni check](check.cjs)
+
 ## Lean replay
 
 [The Lean replay](lean/README.md) checks the upper-rate bound for both $\omega$ and $\Omega$ and the exact rate for the small-prime relaxation. The only external input is the classical prime-harmonic estimate in Mertens's theorem. The replay does not settle infinitude for unit weight.
