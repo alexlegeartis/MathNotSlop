@@ -10,6 +10,6 @@ An upper bound of \(49/20=2.45\) for the worst-case total-area ratio for coverin
 
 Run `python3 -B check.py`. Expected first line: `PASS 57723 28862 37 0`. The checker verifies the finite geometric inequalities using only Python's standard library; the proof identifies its external rectangle covering theorems.
 
-## Lean formalization
+## Lean replay
 
 [`finite_cover_at_49_20` and `countable_cover_unit_disk`](lean/CountableCover.lean) check the closed threshold for finite families and for countable families with a covering finite prefix. The inputs are the published rectangle and two-cap results. See the [replay and dependency audit](lean/README.md).
