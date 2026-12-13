@@ -7,6 +7,6 @@
 
 Alexey Kravatskiy · 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Exact constant checker](verify.cjs)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Exact constant checker](verify.cjs) · [Lean verification](lean/README.md)
 
 Run `node verify.cjs` to reproduce the rational interval checks. Build the PDF with `latexmk -pdf note.tex`.
