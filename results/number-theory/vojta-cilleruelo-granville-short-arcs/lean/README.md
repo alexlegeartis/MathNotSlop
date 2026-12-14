@@ -6,6 +6,10 @@
 
 [GaussianFourier.lean](GaussianFourier.lean) gives the square-frequency integral inequality. This corollary adds the named input `CillerueloGranvilleTransfer`, the [Cilleruelo–Granville equivalence of Conjectures 13 and 14 (main text, p. 11)](https://arxiv.org/pdf/math/0608109v1#page=11) followed by [Theorem 16 (p. 14)](https://arxiv.org/pdf/math/0608109v1#page=14). This published transfer theorem is used as an explicit premise rather than reproved here.
 
+## Published input versus checked code
+
+[OpenAI, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf) supplies this named input in the mathematical proof. Take $K=\mathbb Q(i)$ and relative degree one, with $(\mathbb P^1_K)^m$ marked by the union of the coordinate divisors at $0,1,\infty$. The truncated finite-prime count on the affine chart is bounded by the log absolute value of the Gaussian radical in the Lean statement. To pass from the theorem’s rational error parameter to any positive real parameter in Lean, take a smaller positive rational and use nonnegative point heights. This specialization is explained mathematically, not checked by the Lean replay: `GaussianProductVojta` is still an explicit argument.
+
 ## Replay
 
 Use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Prepare the Mathlib cache, including the Gaussian integers, radical, Schwartz–Zippel, complex exponential and Lebesgue measure modules.
