@@ -9,3 +9,4 @@
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 - [Exact local and finite counting check](check.py), run with `python3 check.py`.
+- [Lean verification](lean/README.md): both main asymptotics, from single-polynomial Bateman–Horn.

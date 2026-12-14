@@ -46,6 +46,10 @@ Their \(n\)-indices are separated by \(\gg_{f,t}N^{1/(d-1)}\). Hence there are \
 
 Finally \(B_D>0\), since each valuation defining the fixed divisor is attained at some residue and the resulting prime-value polynomial is admissible. Equation (1) gives a prime above \(tN^d\) for every fixed \(t<A/D\) and all sufficiently large \(N\). The unconditional cofactor restriction gives \(\limsup F_f(N)/N^d\le A/D\), completing the proof.
 
+## Lean formalization
+
+[The Lean proof](lean/README.md) verifies both asymptotics for the actual polynomial product, with the single-polynomial Bateman–Horn conjecture as a named hypothesis. It checks the ordered local factors, the threshold and residue conditions, and the subtraction of cross-cofactor overlaps. It does not prove Bateman–Horn.
+
 ## AI Usage
 
 OpenAI Dot developed the cofactor count and deduplication argument, checked the local factors, and drafted the note as part of OpenSmallProblems.
