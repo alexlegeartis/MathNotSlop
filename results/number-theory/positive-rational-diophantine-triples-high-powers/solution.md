@@ -4,7 +4,7 @@ Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) �
 
 ## Abstract
 
-Bugeaud and Dujella asked whether three distinct positive integers can have all three pairwise products plus one perfect $k$-th powers. We give a negative answer for all sufficiently large $k$, even for positive rational entries and different large exponents. The proof applies OpenAI's Theorem B to a double cover of a torus. We use the signs of the three coordinates to exclude the geometric exceptional locus. With a positive integer shift $N$ in place of one, the smallest exponent is $O(\log(2N))$.
+Bugeaud and Dujella asked whether three distinct positive integers can have all three pairwise products plus one perfect $k$-th powers. We give a negative answer for all sufficiently large $k$, even for positive rational entries and different large exponents. The proof applies OpenAI's Theorem B to a double cover of a torus. We use the signs of the three coordinates to exclude the geometric exceptional locus. With a positive integer shift $N$ in place of one, the smallest exponent is $O(\log(2N))$. For a common exponent and any rational shift other than zero or $\pm1$, the same height bound holds without a sign restriction on the entries.
 
 **Theorem 1.** Assume Theorem B of OpenAI [OAI]. There exists an integer $k_0$ such that, for all $p,q,r\ge k_0$, no three pairwise distinct positive rational numbers $a,b,c$ satisfy
 
@@ -94,7 +94,29 @@ $$
 
 The shifted products are positive and distinct, so at most one equals $1$. Consequently $R\ge\log 2$, which proves the bound. $\square$
 
-## 4. Dependence on the number field
+## 4. Signed triples with a general rational shift
+
+**Corollary 4.** Assume [OAI, Theorem B]. Let $N\in\mathbb Q\setminus\{0,1,-1\}$. If $a,b,c$ are distinct nonzero rationals and $ab+N,ac+N,bc+N$ are all $k$-th powers in $\mathbb Q$, then $k\ll 1+h(N)$, with one absolute implied constant. The common exponent $k$ need not be even. This does not assert the same bound for distinct exponents.
+
+*Proof.* Let $r\in\{2,3\}$ be the number of nonzero shifted products; they are distinct. Divide each by $N$, obtaining $b_1,\ldots,b_r\in\mathbb Q^\times\setminus\{1\}$. With $s=abc/N^{3/2}$, the point belongs to the fixed cover
+$$
+s^2=(-1)^{3-r}\prod_{i=1}^r(b_i-1)
+$$
+of the $r$-dimensional torus. The point is defined over $\mathbb Q(\sqrt N)$, allowing an imaginary quadratic field. In each of the two cases compactify by normalization over $(\mathbb P^1)^r$ with boundary above the torus boundary, as in Section 1. The algebraic argument of Lemma 2, including the closed cone of squares, applies to either cover: a point in the geometric exceptional locus off the boundary must satisfy
+$$
+\prod_{i=1}^r (b_i t^{2v_i}-1)\in\mathbb C[t,t^{-1}]^2
+$$
+for some nonzero $v\in\mathbb Z^r$. Here the constant sign can be absorbed into a square over $\mathbb C$. Both pairs are of log general type: choose distinct $b_i>1$ and apply the positive-root argument of Lemma 2 to the pair itself.
+
+Outside the exceptional locus, the proof of Corollary 3 goes through with absolute numerator in the discriminant estimate and sums over the $r$ nonzero labels. At least one of the roots of these nonzero distinct shifted products has height at least $\log 2$: for odd $k$ the only possible exception would be $r=2$ and the two nonzero shifted products $1,-1$. In that exception $\sum_i h(b_i)=2h(N)$ gives no bound on $k$, so we treat it directly. In all other cases the height bound yields $k\ll 1+h(N)$.
+
+For a point in the exceptional locus, omit the nonzero constant factors and put $d_i=b_i^{\operatorname{sgn}(v_i)}$ for the remaining factors. Their root sets are cosets of $\mu_{2|v_i|}$ with equations $t^{2|v_i|}=1/d_i$. Each root is simple in each factor and must occur exactly twice. If there are two factors, their root sets coincide, so the two labels are equal or reciprocal. Equality is excluded. For three factors, the largest coset is partitioned by its two intersections with the others. Each intersection is nonempty: otherwise the largest coset is contained in one other coset of no larger size, and the remaining coset has no possible partner. Each is a coset of a proper subgroup of the largest group, hence each has half its size. Their sizes are the greatest common divisors of the corresponding group orders, so the two smaller groups each have half the order of the largest and their cosets partition it. Squaring the equations of the two smaller cosets shows that $d_3=d_1^2$ after labeling the largest coset by 3.
+
+Take a prime $p$ with $v_p(N)\ne0$. The relation $b_i b_j=1$ in the two-factor case forces $k\mid 2v_p(N)$. The relation $b_3^{\pm1}=b_1^{\pm2}$ in the three-factor case forces $k$ to divide a nonzero multiple of $v_p(N)$ of absolute value at most $3|v_p(N)|$. Thus in either case $k\le 3h(N)/\log 2$.
+
+Finally, the omitted possibility of shifted products $0,1,-1$ cannot arise for rational $N$ with $|N|\ne1$. Indeed it would give $(abc)^2=(-N)(1-N)(-1-N)=N(1-N^2)$. The rational curve test here is the elliptic curve $y^2=x^3-x$ with $x=-N$. A nonzero $y$ gives a rational right triangle of area $1$, with legs $|(x^2-1)/y|$ and $|2x/y|$ and hypotenuse $|(x^2+1)/y|$. [Fermat's right-triangle theorem](https://kconrad.math.uconn.edu/ross2007/congnumber.pdf#page=3) excludes this. $\square$
+
+## 5. Dependence on the number field
 
 For the original shift $N=1$, Theorem 1 remains true over any *fixed* real number field $K$. Apply Theorem B over $K$ with degree bound one, absorbing the fixed discriminant into the constant and normalizing the truncated count by $[K:\mathbb Q]$. Northcott’s theorem gives a positive lower bound for the height of an element of $K$ of absolute value greater than one at the chosen embedding. Degree alone cannot replace the field in this assertion. For instance, given any $k$, take $x_1=2^k,x_2=3^k,x_3=5^k$ and $s=\sqrt{\prod_i(x_i-1)}$. Then $a=s/(x_3-1), b=s/(x_2-1), c=s/(x_1-1)$ are pairwise distinct positive numbers in a real field of degree at most two. Their shifted pair products are exactly the three $x_i$. Here the point includes $s$, while the small roots $2,3,5$ alone do not generate its field in general.
 
