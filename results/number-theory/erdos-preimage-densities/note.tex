@@ -1,6 +1,7 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
   11pt,
@@ -8,6 +9,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{iftex}
 \ifPDFTeX
+  \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
@@ -15,6 +17,7 @@
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
+\usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
 \fi
@@ -35,7 +38,7 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{xcolor}
-\usepackage[margin=26mm]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -48,27 +51,45 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Positive Densities for Erdős's Preimage Sets},
-  hidelinks,
+  pdfauthor={Alexey Kravatskiy},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
   pdfcreator={LaTeX via pandoc}}
 
 \title{Positive Densities for Erdős's Preimage Sets}
-\author{}
-\date{13 December 2026}
+\author{Alexey Kravatskiy}
+\date{\href{https://opensmallproblems.github.io/}{\textsc{OpenSmallProblems}}\\[3pt]13 December 2026}
 
 \begin{document}
 \maketitle
 
-For \(n=\prod_p p^{e_p}\), set \(d_0(n)=\prod_{e_p>0} e_p\), with
-\(d_0(1)=1\). Erdős asked about the densities of the sets of integers
-having exactly \(k\) preimages under \(n\mapsto n+d_0(n)\), and about
-their positivity {[}1, p.~80{]}.
+\begin{abstract}
+Let \(d_0(n)\) be the product of the positive exponents in the prime factorization of \(n\), with \(d_0(1)=1\). Erdős asked how often an integer has exactly \(k\) preimages under \(n\mapsto n+d_0(n)\). We show that these sets have positive natural density \(\beta_k\) for every \(k\ge0\), with \(\beta_0\ge1/16\). We first approximate the preimage count by periodic functions, then use congruences to prescribe the number of hits in the limit.
+\end{abstract}
 
-\textbf{Theorem.} For every \(k\ge0\), the set has a natural density
-\(\beta_k>0\). Moreover, \(\sum_k\beta_k=\sum_k k\beta_k=1\) and
-\(\beta_0\ge1/16\).
+\subsection{1. Statement}\label{statement}
+For \(n=\prod_p p^{e_p}\), put \(d_0(n)=\prod_{e_p>0}e_p\), with \(d_0(1)=1\). For each positive integer \(m\), let
+\[
+  r(m)=\#\{n\ge1:n+d_0(n)=m\}.
+\]
+Erdős asked whether the sets of integers with a given preimage count have densities, and whether those densities are positive [1, p.~80].
 
-\subsection{From periodic models to natural
-density}\label{from-periodic-models-to-natural-density}
+\textbf{Theorem.} For every integer \(k\ge0\) the limit
+\[
+  \beta_k=\lim_{X\to\infty}\frac{1}{X}\#\{1\le m\le X:r(m)=k\}
+\]
+exists and is strictly positive. Moreover,
+\[
+  \sum_{k\ge0}\beta_k=1,\qquad
+  \sum_{k\ge0}k\beta_k=1,\qquad \beta_0\ge\frac1{16}.
+\]
+
+\subsection{2. Proof}\label{proof}
+
+\subsubsection*{2.1. From periodic models to natural density}
 
 An integer is powerful if every prime dividing it occurs to at least the
 second power; we include \(1\). For each prime exponent \(e>0\), there
@@ -102,8 +123,7 @@ multiplicity is periodic once \(y>D\) and its distribution is that of
 densities exist and \(\beta_k=\Pr(R=k)\). The assertions about total
 mass and mean now follow from \(\mathbb E R=1\).
 
-\subsection{Positive mass at every positive
-integer}\label{positive-mass-at-every-positive-integer}
+\subsubsection*{2.2. Positive density for \(k\ge1\)}
 
 Fix \(k\ge1\). Choose \(k-1\) distinct prime offsets \(h_\ell>1\), none
 if \(k=1\). Take an integer \(H>\max(\{1\}\cup\{h_\ell\})\), an integer
@@ -154,16 +174,20 @@ congruence exponents. Thus \[
 choose \(P>8H\). Both types of unwanted hit have combined conditional
 probability less than one. Hence \(\Pr(R=k)>0\).
 
-\subsection{Missing values}\label{missing-values}
+\subsubsection*{2.3. Positive density of missing values}
 
 If \(m\equiv4\pmod8\) and no odd prime square divides \(m(m+1)\), then
 \(d_0(m)=2\) and \(d_0(m+1)=1\), giving two preimages of \(m+2\). This
 event has density \(\frac18\prod_{p>2}(1-2p^{-2})\): finite sets of
 conditions have the finite CRT product, and the tail error vanishes by a
 union bound over odd squares up to \(X+1\). Since
-\(\sum_{p>2} p^{-2}\le\sum_{j\ge1}(2j+1)^{-2}\le1/4\), the product is at
+\(\sum_{p>2} p^{-2}\le\sum_{j\ge1}(2j+1)^{-2}\le\sum_{j\ge1}\frac{1}{4j(j+1)}=\frac14\), the product is at
 least \(1/2\). Therefore \(\Pr(R\ge2)\ge1/16\). The identity
 \(\mathbb E R=1\) gives \(\Pr(R=0)\ge\Pr(R\ge2)\).
+
+\subsection{AI Usage}\label{ai-usage}
+
+OpenAI Dot developed the argument and drafted the note as part of OpenSmallProblems.
 
 \subsection{References}\label{references}
 

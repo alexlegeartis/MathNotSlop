@@ -7,7 +7,7 @@
 **Proof date:** 13 December 2026.
 
 - [Proof](solution.md)
-- [Article](note.pdf)
+- [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 
 ## Lean replay
 

@@ -1,10 +1,30 @@
 # Positive Densities for Erdős’s Preimage Sets
 
-For \(n=\prod_p p^{e_p}\), set \(d_0(n)=\prod_{e_p>0} e_p\), with \(d_0(1)=1\). Erdős asked about the densities of the sets of integers having exactly \(k\) preimages under \(n\mapsto n+d_0(n)\), and about their positivity [1, p. 80].
+## Abstract
 
-**Theorem.** For every \(k\ge0\), the set has a natural density \(\beta_k>0\). Moreover, \(\sum_k\beta_k=\sum_k k\beta_k=1\) and \(\beta_0\ge1/16\).
+Let \(d_0(n)\) be the product of the positive exponents in the prime factorization of \(n\), with \(d_0(1)=1\). Erdős asked how often an integer has exactly \(k\) preimages under \(n\mapsto n+d_0(n)\). We show that these sets have positive natural density \(\beta_k\) for every \(k\ge0\), with \(\beta_0\ge1/16\). We first approximate the preimage count by periodic functions, then use congruences to prescribe the number of hits in the limit.
 
-## From periodic models to natural density
+## 1. Statement
+
+For \(n=\prod_p p^{e_p}\), put \(d_0(n)=\prod_{e_p>0}e_p\), with \(d_0(1)=1\). For each positive integer \(m\), let
+\[
+  r(m)=\#\{n\ge1:n+d_0(n)=m\}.
+\]
+Erdős asked whether the sets of integers with a given preimage count have densities, and whether those densities are positive [1, p. 80].
+
+**Theorem.** For every integer \(k\ge0\) the limit
+\[
+  \beta_k=\lim_{X\to\infty}\frac{1}{X}\#\{1\le m\le X:r(m)=k\}
+\]
+exists and is strictly positive. Moreover,
+\[
+  \sum_{k\ge0}\beta_k=1,\qquad
+  \sum_{k\ge0}k\beta_k=1,\qquad \beta_0\ge\frac1{16}.
+\]
+
+## 2. Proof
+
+### 2.1. From periodic models to natural density
 
 An integer is powerful if every prime dividing it occurs to at least the second power; we include \(1\). For each prime exponent \(e>0\), there are \(e\) allowable powerful-divisor exponents, namely \(0,2,\ldots,e\). Thus \(d_0(n)\) counts the powerful divisors of \(n\). Let \(F_D(n)\) count only those at most \(D\). It is periodic, lies in \([1,D]\), and
 \[
@@ -27,7 +47,7 @@ Shift invariance and Tonelli give \(\mathbb E R=1\). They also give
 \]
 For positive integer targets \(y\le X\), replacing \(d_0\) by \(F_D\) changes the multiplicity at no more than \(2XT_D\) targets, since each changed source \(n\le X\) affects at most two targets. With \(F_D\), the multiplicity is periodic once \(y>D\) and its distribution is that of \(R_D(Y)\). It follows by letting \(D\to\infty\) that the natural densities exist and \(\beta_k=\Pr(R=k)\). The assertions about total mass and mean now follow from \(\mathbb E R=1\).
 
-## Positive mass at every positive integer
+### 2.2. Positive density for \(k\ge1\)
 
 Fix \(k\ge1\). Choose \(k-1\) distinct prime offsets \(h_\ell>1\), none if \(k=1\). Take an integer \(H>\max(\{1\}\cup\{h_\ell\})\), an integer \(P>8H\), and distinct auxiliary primes \(r_\ell>P\). Impose the following finite collection \(C\) of congruences:
 \[
@@ -56,9 +76,13 @@ For the last inequality each factor is \(j^{o(1)}\): for large \(p\) and all \(e
 \]
 Choose \(H\) so large that this bound is less than \(1/2\), and then choose \(P>8H\). Both types of unwanted hit have combined conditional probability less than one. Hence \(\Pr(R=k)>0\).
 
-## Missing values
+### 2.3. Positive density of missing values
 
-If \(m\equiv4\pmod8\) and no odd prime square divides \(m(m+1)\), then \(d_0(m)=2\) and \(d_0(m+1)=1\), giving two preimages of \(m+2\). This event has density \(\frac18\prod_{p>2}(1-2p^{-2})\): finite sets of conditions have the finite CRT product, and the tail error vanishes by a union bound over odd squares up to \(X+1\). Since \(\sum_{p>2} p^{-2}\le\sum_{j\ge1}(2j+1)^{-2}\le1/4\), the product is at least \(1/2\). Therefore \(\Pr(R\ge2)\ge1/16\). The identity \(\mathbb E R=1\) gives \(\Pr(R=0)\ge\Pr(R\ge2)\).
+If \(m\equiv4\pmod8\) and no odd prime square divides \(m(m+1)\), then \(d_0(m)=2\) and \(d_0(m+1)=1\), giving two preimages of \(m+2\). This event has density \(\frac18\prod_{p>2}(1-2p^{-2})\): finite sets of conditions have the finite CRT product, and the tail error vanishes by a union bound over odd squares up to \(X+1\). Since \(\sum_{p>2} p^{-2}\le\sum_{j\ge1}(2j+1)^{-2}\le\sum_{j\ge1}\frac{1}{4j(j+1)}=\frac14\), the product is at least \(1/2\). Therefore \(\Pr(R\ge2)\ge1/16\). The identity \(\mathbb E R=1\) gives \(\Pr(R=0)\ge\Pr(R\ge2)\).
+
+## AI Usage
+
+OpenAI Dot developed the argument and drafted the note as part of OpenSmallProblems.
 
 ## References
 
