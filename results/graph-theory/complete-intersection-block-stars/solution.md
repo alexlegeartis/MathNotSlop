@@ -1,6 +1,6 @@
 ## Abstract
 
-The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. A pointwise version also gives the Hilton–Milner-type comparison and covers every intersecting trace pattern on at most four vertices. The unrestricted hereditary conjecture remains open.
+The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. A pointwise version also gives the Hilton–Milner-type comparison and together with a projected certificate covers every intersecting trace pattern on at most five vertices. The unrestricted hereditary conjecture remains open.
 
 ## Result and status
 
@@ -74,6 +74,31 @@ $$
 Thus $C_j/C_k\ge C_{k+1-j}/C_1$, strictly for $j<k$ when $\mu>2r$. Reindexing the first sum shows the average $V$-star has excess at least $K(a_k-b_0)$. Weighting the star at $x$ by $K/(K+1)$ and the average $V$-star by $1/(K+1)$ proves the result, including strictness.
 
 For the four-vertex conclusion extend any intersecting trace pattern to a maximal upward-closed intersecting pattern on four vertices. Such a pattern contains exactly one of every pair of complementary traces. A singleton forces a star. With no singleton, the two-element traces select one edge from each of the three complementary pairs. Those three edges form either a triangle or a star, since they are pairwise intersecting. The triangle gives the three-vertex majority pattern, and the star generates precisely $\mathcal M(x,V)$ with $|V|=3$ once the remaining complementary decisions are included. For $r<|V|$, the exceptional trace has no occurrences, so the central star already suffices.
+
+## All intersecting patterns on five vertices
+
+Suppose \(\mu\ge 2r\), and the intersection of every pair of members of a family in \(\mathcal H^{(r)}\) contains an element of the same fixed core \(U\), \(|U|\le 5\). Then the family is no larger than a largest star of \(\mathcal H^{(r)}\). This is a restriction on where the intersection occurs, not a claim about all intersecting families.
+
+For the new case label the five core vertices \(1,\dots,5\). Extend the trace rule to a maximal intersecting up-set. It chooses exactly one of each complementary pair: if a nonempty \(S\) cannot be added, some chosen set is disjoint from \(S\), so the up-set contains \(U\setminus S\). If a singleton is chosen, this is a star. Otherwise the two-element traces form a pairwise-intersecting edge set. They form a triangle or a star with at most four edges. The edge set determines the rule since every triple is complementary to an edge. The triangle, the three- and four-edge stars, and the case of no edges are the earlier majority or Hilton–Milner patterns. The only two cases to check have one and two edges.
+
+**One edge, \(12\).** The rule comprises all sets containing \(12\), plus those meeting \(12\) in exactly one element and containing at least two of \(3,4,5\). The average of stars 1 and 2 already counts the first part with weight one. On a slice with one of 1 and 2 present and the other absent, remove the included vertex. This is a hereditary family with minimum facet size at least \(\mu-2\): extend a chosen member (with the included vertex restored), then delete the two fixed vertices. Put \(r'=r-1\), \(\mu'=\mu-2\). Pair ranks \(j\ge2\) and \(3-j\). Their binomial reference counts are equal at \(\mu'=2r'\), and their ratio in favour of the smaller rank increases with \(\mu'\). By (2), the normalized count is nonincreasing in rank, so each lower rank contains at least as many sets as the paired higher rank. Thus at most half the members of either slice meet the requirement. For \(r'\le 1\) the requirement is impossible, and for \(r'=2\) only the comparison between ranks 1 and 2 is needed. The average of stars 1 and 2 suffices.
+
+**Two edges, \(12,13\).** The minimal traces are \(12,13,234,235,145\). For \(r\le2\) the rule is contained in star 1. For \(r\ge3\) let \(w_K(S)\) be the exact trace count on subcore \(K\subseteq U\). If \(S\) is extended by one element to \(T\), and both levels exist at \(\mu=2r\), put
+$
+ L_{K,S,T}=(r-|K|+|S|+1)w_K(T)-(r-|S|)w_K(S).
+$
+This is nonpositive by pointwise trace comparison: the true ratio at \(\mu\ge2r\) can only decrease from its value at \(2r\). The following certificate equals three times the rule's size minus the sum of stars 1, 2 and 3:
+$
+\begin{aligned}
+ &\frac{r-3}{2(r-1)(2r-3)}(L_{123,1,12}+L_{124,2,24})\\
+ &+\frac3{2(2r-3)}(L_{123,2,12}+L_{1235,1,15})
+   +\frac1{r-1}L_{123,3,13}\\
+ &+\frac{r}{2(r-2)(2r-3)}L_{1234,23,234}
+   +\frac{r-3}{(r-2)(2r-3)}L_{1234,24,234}\\
+ &+\frac3{2(r-2)}(L_{12345,23,235}+L_{12345,15,145}).
+\end{aligned}
+$
+To check the identity, replace \(w_K(S)\) by \(\sum_{V\subseteq U:V\cap K=S}w_U(V)\). The coefficient of \(w_U(V)\) is \(3\) times the indicator that \(V\) contains one of the five minimal traces, minus \(|V\cap\{1,2,3\}|\). All multipliers are nonnegative for \(r\ge3\). Thus the average of these three stars dominates the rule. This completes the five-vertex case.
 
 ## AI Usage
 
