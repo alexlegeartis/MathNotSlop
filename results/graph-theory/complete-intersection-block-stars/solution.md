@@ -1,6 +1,6 @@
 ## Abstract
 
-The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. A pointwise version also gives the Hilton–Milner-type comparison and together with a projected certificate covers every intersecting trace pattern on at most five vertices. The unrestricted hereditary conjecture remains open.
+The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. A pointwise version also gives the Hilton–Milner-type comparison and together with exact projected certificates covers every intersecting trace pattern on at most six vertices. The unrestricted hereditary conjecture remains open.
 
 ## Result and status
 
@@ -104,6 +104,57 @@ $$
 
 To check the identity, replace \(w_K(S)\) by \(\sum_{V\subseteq U:V\cap K=S}w_U(V)\). The coefficient of \(w_U(V)\) is \(3\) times the indicator that \(V\) contains one of the five minimal traces, minus \(|V\cap\{1,2,3\}|\). All multipliers are nonnegative for \(r\ge3\). Thus the average of these three stars dominates the rule. This completes the five-vertex case.
 
+## Six core vertices at the same threshold
+
+The conclusion extends to a fixed core of at most six vertices at \(\mu\ge2r\).
+The extension is computer-assisted, using exact certificates uniform in the rank,
+not a test of finitely many ranks.
+
+Label a six-vertex core by \(U=\{1,\ldots,6\}\). For every subcore \(K\)
+and \(S\subset T\subseteq K\) with \(|T|=|S|+1\), write \(w_K(S)\) for
+the number of sets with exact trace \(S\) on \(K\). When both levels have
+positive simplex reference counts at \(\mu=2r\), the same replacement
+double count as in the five-core proof gives
+
+$$
+  (r-|K|+|S|+1)w_K(T)-(r-|S|)w_K(S)\le0 .
+\tag{3}
+$$
+
+For \(\mu\) larger, the available number of replacements only increases.
+The inequality holds even if some exact counts are zero.
+
+A maximal intersecting up-set \(\mathcal A\) contains exactly one set from
+each complementary pair. One way to enumerate it is to branch on an
+undecided pair, force the up-closure of the chosen set in, and force all
+sets disjoint from it out. Reject branches where these requirements clash.
+This gives 2,646 patterns and 30 orbits under the permutation group on \(U\).
+A second enumeration gives the same orbits by choosing the pairwise-intersecting
+set of two-element traces and then choosing the complementary triples that
+those edges do not force.
+
+For each orbit, the [certificate file](certificates-six-core.json) expresses
+the indicator of \(\mathcal A\) as a convex combination of the six star
+indicators, plus nonnegative multiples of (3) and minus nonnegative exact
+trace weights. To check the identity, expand all projected counts via
+\(w_K(S)=\sum_{V\cap K=S}w_U(V)\), and compare all feasible coefficients:
+one column per \(V\subseteq U\) with \(|V|\le r\). For \(r=3,4,5\) the
+coefficients are nonnegative rational numbers. For \(r\ge6\) they are
+rational functions: the replay certifies denominator positivity and
+numerator nonnegativity on the entire real interval \([6,\infty)\), by
+nonnegative shifted coefficients or exact Sturm root counts. The same
+certificates therefore work for every integer \(r\ge6\).
+The weighted-star comparison follows by (3). For \(r\le2\), a nontrivial
+intersecting family is either contained in a star or is the three-edge
+triangle, which was covered by the earlier three-core argument.
+
+The [replay](verify-six-core.py) uses no floating-point optimization.
+It independently enumerates the orbits and checks the coefficient identities
+and signs for three fixed ranks and the whole remaining rank range.
+The two-point-cover theorem and hereditary triple result in Peng and Wu [4]
+relate to some of these cases; neither is an input to the certificates.
+The unrestricted conjecture is not proved.
+
 ## AI Usage
 
 OpenAI Dot developed the trace comparison and the heredity transfer and checked the finite examples as part of OpenSmallProblems.
@@ -113,3 +164,4 @@ OpenAI Dot developed the trace comparison and the heredity transfer and checked 
 1. R. Ahlswede and L. H. Khachatrian, *The complete intersection theorem for systems of finite sets*, European Journal of Combinatorics **18** (1997), 125–136. [DOI](https://doi.org/10.1006/eujc.1995.0109).
 2. P. Borg, *Extremal t-intersecting sub-families of hereditary families*, Journal of the London Mathematical Society **79** (2009), 167–185. [DOI](https://doi.org/10.1112/jlms/jdn062).
 3. F. Holroyd and J. Talbot, *Graphs with the Erdős–Ko–Rado property*, Discrete Mathematics **293** (2005), 165–176. [arXiv](https://arxiv.org/abs/math/0307073).
+4. Q. Peng and P. Wu, *Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd–Talbot conjecture*, 2026 preprint. [Author manuscript and abstract](https://aixiv.online/abs/2612.03338).
