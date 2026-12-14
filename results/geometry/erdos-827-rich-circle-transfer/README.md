@@ -9,3 +9,4 @@
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 - [Exact finite checks](check.py), run with python3 check.py.
+- [Lean verification and published theorem input](lean/README.md).
