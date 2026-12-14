@@ -1,4 +1,4 @@
-# The Skolem Problem from Effective Vojta
+# Decidability of the Skolem Problem from Vojta’s Conjecture
 
 **Area:** Number theory and computation  
 **Problem:** Decide whether an arbitrary rational linear recurrence sequence ever takes the value zero.  
