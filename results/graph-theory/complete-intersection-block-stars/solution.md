@@ -1,6 +1,6 @@
 ## Abstract
 
-The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. This rules out these competitors as counterexamples to the hereditary intersection conjecture; it does not show that all extremal families have this form.
+The classical complete intersection theorem identifies a list of canonical competitors to a star in the uniform intersection problem. We show that, at the same sharp threshold, none of these competitors can beat the average star centered inside its defining block in an arbitrary hereditary family. The proof compares each block-trace level with its counterpart in a full simplex. A pointwise version also gives the Hilton–Milner-type comparison and covers every intersecting trace pattern on at most four vertices. The unrestricted hereditary conjecture remains open.
 
 ## Result and status
 
@@ -47,6 +47,33 @@ $$
 t\binom{n-t-2}{r-t-1}-\binom{n-t-2}{r-t}>0.
 $$
 The ratio of the second binomial to the first (without $t$) is $(n-r-1)/(r-t)<t$.
+
+## Hilton–Milner-type families
+
+The same method also covers a family that is not determined by trace size. Let $x\notin V$, with $2\le k=|V|\le r$, and consider
+$$
+\mathcal M(x,V)=\{F\in\mathcal H^{(r)}:x\in F,\ F\cap V\ne\varnothing\}
+\;\cup\;\{F\in\mathcal H^{(r)}:V\subseteq F\}.
+$$
+At $\mu\ge2r$, a fixed convex combination of the star at $x$ and the average star over $V$ dominates $\mathcal M(x,V)$. The coefficients depend only on $\mu,r,k$. In particular this covers **every intersecting family generated on at most four vertices**, as well as the usual Hilton–Milner pattern on $r+1$ vertices. Above $\mu=2r$ the domination is strict when some member contains $V$ without $x$.
+
+To see this, put $U=V\cup\{x\}$ and $C_j=\binom{\mu-|U|}{r-j}$. For an exact trace $S\subseteq U$, let $w(S)$ count its occurrences. If $T\subseteq S$ and $C_{|T|}>0$, the same replace-with-outside argument gives
+$$
+\frac{w(T)}{C_{|T|}}\ge\frac{w(S)}{C_{|S|}}.
+$$
+Indeed, because the core deletion is fixed, only the two outside binomial factors remain in the double count. Write $a_j$ for the average $w(S)$ over $j$-subsets of $V$, and $b_j$ for the average $w(S\cup\{x\})$ over the same subsets. Then $a_j\ge a_k C_j/C_k$ for $1\le j<k$, and $b_j\le b_0 C_{j+1}/C_1$.
+
+The star at $x$ minus $|\mathcal M(x,V)|$ is $b_0-a_k$. The average $V$-star minus the same size is
+$$
+\sum_{j=1}^{k-1}\binom{k-1}{j-1}a_j-\sum_{j=1}^{k-1}\binom{k-1}{j}b_j.
+$$
+Set $K=\sum_{j=1}^{k-1}\binom{k-1}{j}C_{j+1}/C_1$. For $1\le j\le k$, the ratio $C_j/C_{k+1-j}$ is nonincreasing in $j$: its successive quotient is
+$$
+\frac{(r-j)(r-k+j)}{(r-j+\mu-2r)(r-k+j+\mu-2r)}.
+$$
+Thus $C_j/C_k\ge C_{k+1-j}/C_1$, strictly for $j<k$ when $\mu>2r$. Reindexing the first sum shows the average $V$-star has excess at least $K(a_k-b_0)$. Weighting the star at $x$ by $K/(K+1)$ and the average $V$-star by $1/(K+1)$ proves the result, including strictness.
+
+For the four-vertex conclusion extend any intersecting trace pattern to a maximal upward-closed intersecting pattern on four vertices. Such a pattern contains exactly one of every pair of complementary traces. A singleton forces a star. With no singleton, the two-element traces select one edge from each of the three complementary pairs. Those three edges form either a triangle or a star, since they are pairwise intersecting. The triangle gives the three-vertex majority pattern, and the star generates precisely $\mathcal M(x,V)$ with $|V|=3$ once the remaining complementary decisions are included. For $r<|V|$, the exceptional trace has no occurrences, so the central star already suffices.
 
 ## AI Usage
 
