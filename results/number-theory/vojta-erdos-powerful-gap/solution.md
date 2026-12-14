@@ -1,18 +1,18 @@
-# Vojta’s Conjecture Implies Erdős’s Gap Conjecture for Powerful Numbers
+# Erdős’s Gap Conjecture for Powerful Numbers
 
-Alexey Kravatskiy · 8 December 2026
+$&
 
-**Theorem.** Assume the rational-point case of Vojta’s truncated counting conjecture. There exist constants $C,\eta>0$ such that $c-a\ge Cc^\eta$ for every triple of positive powerful integers $a<b<c$. In particular, if $u_1<u_2<\cdots$ lists the positive powerful integers, then, for some $\eta'>0$, one has $u_{k+2}-u_k>u_k^{\eta'}$ for every $k$. Here an integer is powerful if each of its prime divisors divides it to at least the second power.
+**Theorem.** There exist constants $C,\eta>0$ such that $c-a\ge Cc^\eta$ for every triple of positive powerful integers $a<b<c$. In particular, if $u_1<u_2<\cdots$ lists the positive powerful integers, then, for some $\eta'>0$, one has $u_{k+2}-u_k>u_k^{\eta'}$ for every $k$. Here an integer is powerful if each of its prime divisors divides it to at least the second power.
 
-Erdős asked for the latter inequality in 1976 [1, p. 31]. It has no equal-spacing hypothesis. Chan proved a stronger exponent for equally spaced triples under ordinary abc [3, Theorem 7]; for three consecutive integers, ordinary abc gives finiteness [4]. The result here is conditional on Vojta [2, Conjecture 2.3], not ordinary abc, and allows finite small-gap exceptions rather than ruling out three consecutive powerful integers entirely.
+Erdős asked for the latter inequality in 1976 [1, p. 31]. It has no equal-spacing hypothesis. Chan proved a stronger exponent for equally spaced triples under ordinary abc [3, Theorem 7]; for three consecutive integers, ordinary abc gives finiteness [4]. Our proof uses OpenAI’s truncated Vojta theorem [5, Theorem A], not ordinary abc. It does not rule out all triples of consecutive powerful integers.
 
 ## Proof
 
-For a smooth projective variety $X/\mathbb Q$ and a reduced normal crossings divisor $D$, the rational-point case of Conjecture 2.3 says for any ample $A$ and $\epsilon>0$,
+For a smooth projective variety $X/\mathbb Q$ and a reduced normal crossings divisor $D$, OpenAI’s Theorem A [5] with relative degree bound one gives, for any ample $A$ and rational $\epsilon>0$,
 $$
 h_{K_X+D}(P)\le N_{\{\infty\}}^{(1)}(D,P)+\epsilon h_A(P)+O(1)
 $$
-outside a proper Zariski-closed set. Here the discriminant of a rational point is zero. $N_{\{\infty\}}^{(1)}$ counts each finite prime of incidence with the divisor once, up to a bounded change for integral models. Since $N^{(1)}\le N=h_D-m_\infty+O(1)$, the same conjecture implies the proximity bound $m_\infty(D,P)+h_{K_X}(P)\le\epsilon h_A(P)+O(1)$.
+outside a proper Zariski-closed set. Here the discriminant of a rational point is zero. $N_{\{\infty\}}^{(1)}$ counts each finite prime of incidence with the divisor once, up to a bounded change for integral models. Since $N^{(1)}\le N=h_D-m_\infty+O(1)$, the same theorem gives the proximity bound $m_\infty(D,P)+h_{K_X}(P)\le\epsilon h_A(P)+O(1)$.
 
 **Ambient confinement.** Put $H=c-a$, $g=\gcd(a,b,c)$, $P=[a:b:c]$, $P_0=[1:1:1]$, and let $D$ be the three coordinate lines of $\mathbf P^2$ plus $X+Y-2Z=0$ and $X+2Y-3Z=0$. The two new lines meet at $P_0$, on no coordinate line, and neither passes through a coordinate point, so no three of the five lines meet. Thus $D$ is simple normal crossings and $K_{\mathbf P^2}+D=\mathcal O(2)$. The values $L_1=a+b-2c$, $L_2=a+2b-3c$ are nonzero, with $|L_1|\le2H$, $|L_2|\le3H$. In primitive coordinates $a/g,b/g,c/g$, the count is $\log\operatorname{rad}((a/g)(b/g)(c/g)(L_1/g)(L_2/g))+O(1)$. Since each integer $a,b,c$ is powerful, this is at most $(3/2)\log c+2\log H-2\log g+O(1)$. Apply Vojta with $A=\mathcal O(1)$ and $h_A(P)=\log(c/g)$. Off $Z_\epsilon$, this gives $H\gg_\epsilon c^{1/4-\epsilon/2}$; the remaining term $+\epsilon\log g$ on the lower-bound side is nonnegative. Fix, for example, $\epsilon=1/8$; the remaining locus consists of finitely many algebraic curves and finitely many points. No epsilon-independence of the exceptional locus is assumed.
 
@@ -26,13 +26,13 @@ $$
 $$
 Thus $H\gg_C c^{1/e}$. Liouville's elementary integer inequality, not Roth, suffices.
 
-**Lines through $P_0$.** On a fixed rational line supporting ordered triples, the gap ratio is rational and fixed: $(a,b,c)=(a,a+ru,a+su)$ with fixed coprime $0<r<s$ and integer $u>0$, so $g=\gcd(a,u)$. Use $[a:u]\in\mathbf P^1$ and the four distinct marked points defined by $A(A+rU)(A+sU)U=0$. Conjecture 2.3 applied there gives, apart from finitely many projective points,
+**Lines through $P_0$.** On a fixed rational line supporting ordered triples, the gap ratio is rational and fixed: $(a,b,c)=(a,a+ru,a+su)$ with fixed coprime $0<r<s$ and integer $u>0$, so $g=\gcd(a,u)$. Use $[a:u]\in\mathbf P^1$ and the four distinct marked points defined by $A(A+rU)(A+sU)U=0$. Theorem A applied there gives, apart from finitely many projective points,
 $$
 (2-\epsilon)\log(c/g)\le \log\operatorname{rad}\big((a/g)(b/g)(c/g)(u/g)\big)+O(1).
 $$
 The heights of $[a:u]$ and $[a:b:c]$ differ by a bounded constant for fixed $r,s$. Here $\operatorname{rad}((a/g)(b/g)(c/g))\le(abc)^{1/2}/g$: for $p\nmid g$ dividing the radical this follows from powerfulness; for $p\mid g$, put $j=v_p(g)\ge2$, so the exponent on the right is at least $3j/2-j\ge1$. Multiply by $\operatorname{rad}(u/g)\le u/g$. It follows that $u\gg c^{1/2-\epsilon}$, after the terms in $\log g$ cancel or improve the bound. Then $H=su$ gives the required positive power.
 
-Taking the minimum of the finitely many exponents and a common constant proves a positive power for every triple. To obtain Erdős's strict literal inequality, shrink the exponent to absorb the constant at large $c$, and then shrink further to cover the finitely many small triples, where $H\ge2$. Neither the conjectural exceptional locus nor its maximal component degree is made effective by the input, so no numerical global exponent or cutoff is claimed.
+Taking the minimum of the finitely many exponents and a common constant proves a positive power for every triple. To obtain Erdős's strict literal inequality, shrink the exponent to absorb the constant at large $c$, and then shrink further to cover the finitely many small triples, where $H\ge2$. Theorem A computes an exceptional locus, but we have not run that calculation or extracted a numerical global exponent or cutoff.
 
 ## AI Usage
 
@@ -44,4 +44,4 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 2. P. Vojta, A more general ABC conjecture, *International Mathematics Research Notices* 1998 (1998), no. 21, 1103–1116, [doi:10.1155/S1073792898000658](https://doi.org/10.1155/S1073792898000658); [Conjecture 2.3 and Theorem 3.1](https://arxiv.org/pdf/math/9806171#page=6).
 3. T. H. Chan, [Arithmetic progressions among powerful numbers](https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf#page=3), *Journal of Integer Sequences* 26 (2023), Article 23.1.1.
 4. T. H. Chan, [A note on three consecutive powerful numbers](https://math.colgate.edu/~integers/z7/z7.pdf), *Integers* 25 (2025), Paper A7.
-
+5. OpenAI, *Vojta’s conjecture and strong Bombieri–Lang*, preprint, 11 December 2026, Theorem A. [Paper](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf).
