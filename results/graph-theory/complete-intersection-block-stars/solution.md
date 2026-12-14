@@ -84,11 +84,14 @@ For the new case label the five core vertices \(1,\dots,5\). Extend the trace ru
 **One edge, \(12\).** The rule comprises all sets containing \(12\), plus those meeting \(12\) in exactly one element and containing at least two of \(3,4,5\). The average of stars 1 and 2 already counts the first part with weight one. On a slice with one of 1 and 2 present and the other absent, remove the included vertex. This is a hereditary family with minimum facet size at least \(\mu-2\): extend a chosen member (with the included vertex restored), then delete the two fixed vertices. Put \(r'=r-1\), \(\mu'=\mu-2\). Pair ranks \(j\ge2\) and \(3-j\). Their binomial reference counts are equal at \(\mu'=2r'\), and their ratio in favour of the smaller rank increases with \(\mu'\). By (2), the normalized count is nonincreasing in rank, so each lower rank contains at least as many sets as the paired higher rank. Thus at most half the members of either slice meet the requirement. For \(r'\le 1\) the requirement is impossible, and for \(r'=2\) only the comparison between ranks 1 and 2 is needed. The average of stars 1 and 2 suffices.
 
 **Two edges, \(12,13\).** The minimal traces are \(12,13,234,235,145\). For \(r\le2\) the rule is contained in star 1. For \(r\ge3\) let \(w_K(S)\) be the exact trace count on subcore \(K\subseteq U\). If \(S\) is extended by one element to \(T\), and both levels exist at \(\mu=2r\), put
-$
- L_{K,S,T}=(r-|K|+|S|+1)w_K(T)-(r-|S|)w_K(S).
-$
+
+$$
+L_{K,S,T}=(r-|K|+|S|+1)w_K(T)-(r-|S|)w_K(S).
+$$
+
 This is nonpositive by pointwise trace comparison: the true ratio at \(\mu\ge2r\) can only decrease from its value at \(2r\). The following certificate equals three times the rule's size minus the sum of stars 1, 2 and 3:
-$
+
+$$
 \begin{aligned}
  &\frac{r-3}{2(r-1)(2r-3)}(L_{123,1,12}+L_{124,2,24})\\
  &+\frac3{2(2r-3)}(L_{123,2,12}+L_{1235,1,15})
@@ -97,7 +100,8 @@ $
    +\frac{r-3}{(r-2)(2r-3)}L_{1234,24,234}\\
  &+\frac3{2(r-2)}(L_{12345,23,235}+L_{12345,15,145}).
 \end{aligned}
-$
+$$
+
 To check the identity, replace \(w_K(S)\) by \(\sum_{V\subseteq U:V\cap K=S}w_U(V)\). The coefficient of \(w_U(V)\) is \(3\) times the indicator that \(V\) contains one of the five minimal traces, minus \(|V\cap\{1,2,3\}|\). All multipliers are nonnegative for \(r\ge3\). Thus the average of these three stars dominates the rule. This completes the five-vertex case.
 
 ## AI Usage
