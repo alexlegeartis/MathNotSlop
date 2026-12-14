@@ -16,7 +16,7 @@ $$
 M(a)=\max_i |a_i|,\qquad R(a)=\prod_{p\mid a_1\cdots a_5}p.
 $$
 
-Primitivity means $\gcd(a_1,\ldots,a_5)=1$, not pairwise coprimality. The five-term case of the conjecture of Browkin and Brzeziński [[BB]](https://doi.org/10.2307/2153551) asks for $M(a)\ll_\varepsilon R(a)^{5+\varepsilon}$ on the entire admissible set.
+Primitivity means $\gcd(a_1,\ldots,a_5)=1$, not pairwise coprimality. The five-term case of the conjecture of Browkin and Brzeziński [[BB]](https://doi.org/10.1090/S0025-5718-1994-1218341-2) asks for $M(a)\ll_\varepsilon R(a)^{5+\varepsilon}$ on the entire admissible set.
 
 **Theorem 1 (Arithmetic consequence).** Assume the truncated Vojta inequality for rational points on curves [[OAI]](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). Let $C\subset H$ be a fixed geometrically integral projective curve over $\mathbb Q$ of degree at most $15$. For every $\varepsilon>0$, all admissible points of $C(\mathbb Q)$ satisfy
 
@@ -24,7 +24,7 @@ $$
 M(a)\ll_{C,\varepsilon} R(a)^{5+\varepsilon}.
 $$
 
-The distinction between one curve and the whole hyperplane matters. The abstract of Zhang and Yang [[ZY]](https://hexagonmath.org/2612.02020v1) reports, under truncated Vojta, exponent $6+\varepsilon$ for all five-term tuples and attainment of the global limsup on a single curve. Theorem 1 rules out every fixed curve of degree at most $15$ as a source of a limsup greater than $5$. It does not exclude curves of higher degree or prove the full conjecture.
+The distinction between one curve and the whole hyperplane matters. Under truncated Vojta, Zhang and Yang [[ZY]](https://hexagonmath.org/pdf/2612.02020v1#page=7) obtain exponent $6+\varepsilon$ for all five-term tuples. Their Theorem 5.2 shows that the global limsup of $\log M/\log R$ as $M\to\infty$ is attained on a single curve. Theorem 1 rules out every fixed curve of degree at most $15$ as a source of a limsup greater than $5$. It does not exclude curves of higher degree or prove the full conjecture.
 
 **Theorem 2 (Geometric bound).** Let $F_1,\ldots,F_5$ be nonzero complex binary forms of the same degree $d>0$ with no common zero in $\mathbb P^1$. Suppose $\sum_i F_i=0$ and $\sum_{i\in I}F_i\ne 0$ for every nonempty proper subset $I$. Let $S$ be the union of their zero sets and write $s=|S|$. If $s\le4$, then
 
@@ -34,7 +34,7 @@ $$
 
 Equality occurs for both $s=3$ and $s=4$.
 
-The hypothesis on subsums concerns the given coefficients; it does not assume linear independence of every four forms. Theorem 2 uses no height conjecture. Bruin [[B]](https://www.cecm.sfu.ca/~nbruin/scriptie.pdf#page=50) excluded degree six for the three-point problem over $\mathbb Q$. We include a small verification of this case and treat arbitrary fourth points by eliminating the cross ratio.
+The subsum condition does not require every four forms to be independent. Theorem 2 uses no height conjecture. Bruin [[B]](https://www.cecm.sfu.ca/~nbruin/scriptie.pdf#page=50) excluded degree six for the three-point problem over $\mathbb Q$. We include a small verification of this case and treat arbitrary fourth points by eliminating the cross ratio.
 
 ## Wronskians and smaller ranks
 
@@ -148,7 +148,7 @@ For $s=3,d=6$ normalize to $0,1,\infty$. Take the $28$ coefficient vectors of $t
 
 ### Sharpness
 
-Use the classical identity from the family of Browkin and Brzeziński [[BB]](https://doi.org/10.2307/2153551):
+Use the classical identity from the family of Browkin and Brzeziński [[BB]](https://doi.org/10.1090/S0025-5718-1994-1218341-2):
 
 $$
 X^5+Y^5-(X+Y)^5+5XY(X+Y)^3-5X^2Y^2(X+Y)=0.
@@ -164,7 +164,7 @@ We have $s\ge3$. Otherwise over $\mathbb C$ the divisors of the coordinate ratio
 
 Write $\chi=2g-2+s$. When $g\ge1$ or $s\ge5$, we have $\chi\ge3$, so $d\le15\le5\chi$. In the remaining cases $X_{\mathbb C}\simeq\mathbb P^1$ and Theorem 2 applied to the coordinates gives $d\le5\chi$ as well.
 
-Theorem A of [[OAI]](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf) applies to the smooth projective curve $X$ with reduced boundary $S$, ample bundle $A$ and rational points. The discriminant term is zero. Outside a finite set, for any small rational $\delta>0$,
+For completeness we give the height comparison used in the upper-bound direction of Zhang and Yang's Lemma 5.1 [[ZY]](https://hexagonmath.org/pdf/2612.02020v1#page=7). Theorem A of [[OAI]](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf) applies to the smooth projective curve $X$ with reduced boundary $S$, ample bundle $A$ and rational points. The discriminant term is zero. Outside a finite set, for any small rational $\delta>0$,
 
 $$
 h_{K_X+S}(P)\le N^{(1)}(S,P)+\delta h_A(P)+O_{C,\delta}(1).
@@ -184,13 +184,13 @@ The exponent cannot be uniformly lowered even on a single curve of degree at mos
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot developed the argument, wrote and ran the certificate program, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
+OpenAI's Dot developed the argument, wrote and ran the verification program and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates the results.
 
 ## References
 
-- [BB] J. Browkin and J. Brzeziński, [Some remarks on the abc-conjecture](https://doi.org/10.2307/2153551), Math. Comp. 62 (1994), 931–939, §2.
+- [BB] J. Browkin and J. Brzeziński, [Some remarks on the abc-conjecture](https://doi.org/10.1090/S0025-5718-1994-1218341-2), Math. Comp. 62 (1994), 931–939, §2.
 - [BM] W. D. Brownawell and D. W. Masser, [Vanishing sums in function fields](https://doi.org/10.1017/S0305004100066184), Math. Proc. Cambridge Philos. Soc. 100 (1986), 427–434.
 - [B] N. Bruin, [Generalization of the ABC-conjecture](https://www.cecm.sfu.ca/~nbruin/scriptie.pdf#page=50), Master's thesis, Leiden, 1995, Theorem 7.6.4, p. 49.
 - [OAI] OpenAI, [Vojta's conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf), 11 December 2026, Theorem A.
-- [ZY] Y. Zhang and Y. Yang, [A Conditional Higher abc Bound Without Exceptional Nondegenerate Tuples](https://hexagonmath.org/2612.02020v1), Hexagon 2612.02020v1, 14 December 2026, abstract.
+- [ZY] Y. Zhang and Y. Yang, [A Conditional Higher abc Bound Without Exceptional Nondegenerate Tuples](https://hexagonmath.org/pdf/2612.02020v1#page=7), Hexagon 2612.02020v1, 14 December 2026, Lemma 5.1 and Theorem 5.2.
 
