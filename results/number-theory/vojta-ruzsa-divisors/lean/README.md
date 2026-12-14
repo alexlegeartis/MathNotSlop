@@ -12,4 +12,4 @@ Use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, w
 bash verify.sh /path/to/mathlib
 ```
 
-The theorem audit reports only the usual Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`. Vojta's statement is an explicit hypothesis, not a Lean axiom or a claim that the conjecture has been proved.
+The theorem audit reports only the usual Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`. [OpenAI, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf) proves this mathematical input. The specialization has not yet been connected to the Lean code, so it remains an explicit theorem argument, not an axiom.
