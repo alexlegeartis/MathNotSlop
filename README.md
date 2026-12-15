@@ -172,6 +172,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 | Problem | Result | Status | Proof package |
 | --- | --- | --- | --- |
+| **[Danilenko’s mixing multiplicity problem (2009, Pr2)](https://arxiv.org/pdf/0908.1640#page=1)** | Every nonempty set of positive integer multiplicities, with or without infinity, occurs for a mixing probability-preserving automorphism. | Mixing automorphisms in finite measure, including the optional value ∞. The auxiliary model uses mixing of all orders; the conclusion is ordinary mixing. | [Proof and PDF](results/analysis/mixing-spectral-multiplicities/) · 15 December 2026 |
 | **[Danilenko’s spectral multiplicity problem (2011, Pr1)](https://arxiv.org/pdf/1104.1961#page=2)** | Every nonempty set of positive integer multiplicities, with or without infinite multiplicity, is realized by a weakly mixing probability-preserving automorphism. | Full Pr1, including sets without 1 or 2 such as {3,4}. This result does not require or assert strong mixing. | [Proof and PDF](results/analysis/spectral-multiplicity-realization/) · 15 December 2026 |
 
 ### Group theory and algebraic geometry
