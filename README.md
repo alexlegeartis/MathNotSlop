@@ -4,7 +4,7 @@ Short, self-contained results in mathematics: proofs, counterexamples, exact sta
 
 ## Results by area
 
-Jump to [number theory](#number-theory), [combinatorics and graph theory](#combinatorics-and-graph-theory), [discrete geometry](#discrete-geometry-and-point-configurations), [convex geometry](#convex-geometry-and-geometric-probability), or [group theory and algebraic geometry](#group-theory-and-algebraic-geometry).
+Jump to [number theory](#number-theory), [combinatorics and graph theory](#combinatorics-and-graph-theory), [discrete geometry](#discrete-geometry-and-point-configurations), [convex geometry](#convex-geometry-and-geometric-probability), [group theory and algebraic geometry](#group-theory-and-algebraic-geometry), or [analysis and dynamical systems](#analysis-and-dynamical-systems).
 
 ### Number theory
 
@@ -91,6 +91,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 | Problem | Result | Status | Proof package |
 | --- | --- | --- | --- |
+| **[Grünbaum–Shephard’s embedded hexagonal-torus spectrum (§5)](https://faculty.washington.edu/moishe/branko/BG277%20Toroidal%20complexes.pdf#page=32)** | Every face count N≥7 occurs for an embedded torus with planar simple hexagonal faces and no overarching faces, with rational coordinates of O(log N) bits. | Exact face counts in the stated model, not realization of every combinatorial map or all L-shaped faces. Includes the original authors’ known cases. | [Proof and PDF](results/discrete-geometry/embedded-hexagonal-tori/) · 15 December 2026 |
 | **[Kelly–Sadun’s well-balanced cohomology conjecture (2018/2021), Conjecture 1.4](https://arxiv.org/pdf/1809.09789#page=4)** | A repetitive aperiodic tiling has a well-balanced class that is not asymptotically negligible. Smooth positive densities admit bounded transport but no bounded weakly pattern-equivariant transport. | Counterexample in every dimension at least two; the one-dimensional theorem is unaffected. | [Proof and PDF](results/discrete-geometry/kelly-sadun-well-balanced-cohomology/) · 15 December 2026 |
 | **[Grünbaum and Szilassi’s Kepler–Poinsot hexagonal tori (2009, Conjecture 6.1)](https://faculty.washington.edu/moishe/branko/BG277%20Toroidal%20complexes.pdf#page=13)** | For every $F\ge7$, there is a rational toroidal realization by $F$ simple planar hexagons with noncrossing edges. | Different face interiors may intersect, as permitted in this question; not an embedded acoptic realization. | [Proof and PDF](results/discrete-geometry/kepler-poinsot-hexagonal-tori/) · 15 December 2026 |
 | **[Julien’s question on tiling complexity and cohomology (2016, Problem 2.5.1)](https://doi.org/10.1007/s40598-016-0046-6)** | Patch complexity of order $n^d$ does not force finite-rank rational Čech cohomology. | Aperiodic repetitive tilings with finite local complexity in every dimension $d\ge2$; all positive degrees have infinite rank. | [Proof and PDF](results/discrete-geometry/julien-tiling-complexity-cohomology/) · 15 December 2026 |
@@ -166,6 +167,12 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 | **[Integrality of the first adjoint in dimension four (Di Rocco–Haase–Nill–Paffenholz, 2011/2013, Remark 4.6)](https://msp.org/ant/2013/7-10/ant-v7-n10-p02-p.pdf#page=25).** Must the first adjoint of a smooth lattice four-polytope with interior lattice points be integral? | No. Every nonempty first adjoint in dimension four has vertices in $\tfrac12 M$, and denominator two occurs at $(2,1,1,5/2)$. | Sharp unconditional denominator bound, including lower-dimensional adjoints. The example itself has the integer decomposition property. | [Proof and PDF](results/geometry/smooth-fourfold-nonintegral-adjoint/) · Proof completed: 7 Dec 2026 |
 | [Distance-variance isoperimetry (Steinerberger, §28; posed in 2024)](https://faculty.washington.edu/steinerb/openproblems.pdf#page=30). Which fixed-volume sets minimize the variance of the distance between two uniform points? | Balls uniquely minimize in dimensions 1–4. In dimensions ≥5 every minimizer is a spherical shell with a positive inner radius. | Complete shape classification; sharp constant and all minimizing radii are given by a finite scalar prescription. | [Proof, PDF](results/geometry/distance-variance-spherical-shells/) · Proof completed: 6 Dec 2026 |
 | **[Nayar–Tkocz conjecture on sections of ℓₚ balls (2018/2020)](https://arxiv.org/html/1810.02038v2#S1).** Is central-section volume log-concave in the logarithms of the coordinate dilation factors for every p > 1? | The central-section volume is log-concave in the logarithms of the coordinate dilation factors in every ambient dimension and for every linear subspace. This follows by transfer from [symmetric log–Brunn–Minkowski (OpenAI, 2026, Theorem 1.1)](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf). | Complete proof and classification of equality for finite p; uses an established theorem. The entire finite-$p$ transfer and equality classification are checked in Lean from explicit literature inputs. | [Read the proof and PDF](results/geometry/nayar-tkocz-lp-sections/) · Posted: 5 Dec 2026 |
+
+### Analysis and dynamical systems
+
+| Problem | Result | Status | Proof package |
+| --- | --- | --- | --- |
+| **[Danilenko’s spectral multiplicity problem (2011, Pr1)](https://arxiv.org/pdf/1104.1961#page=2)** | Every nonempty set of positive integer multiplicities, with or without infinite multiplicity, is realized by a weakly mixing probability-preserving automorphism. | Full Pr1, including sets without 1 or 2 such as {3,4}. The stronger mixing problem Pr2 is not addressed. | [Proof and PDF](results/analysis/spectral-multiplicity-realization/) · 15 December 2026 |
 
 ### Group theory and algebraic geometry
 
