@@ -1,0 +1,261 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.16in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\hypersetup{pdftitle={Poonen's question on smooth hypersurfaces (2007)},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\noindent\footnotesize\textsc{OpenSmallProblems}\par
+\vspace{7pt}
+\title[Poonen's question on smooth hypersurfaces (2007)]{Poonen's Question on Smooth Hypersurfaces (2007)}
+\author[A.~Kravatskiy]{Alexey Kravatskiy}
+\date{December 15, 2026}
+\begin{abstract}
+Poonen asked whether a decision procedure for rational points on smooth projective
+geometrically integral hypersurfaces over a number field would decide rational-point
+existence on arbitrary varieties. We prove the equivalence from the fixed-field
+truncated Vojta inequality, using the effective form in the December 2026
+OpenAI manuscript as an input. The construction gives a computable sequence of
+smooth hypersurfaces containing a given smooth projective variety whose sets of
+rational points eventually agree with its own.
+\end{abstract}
+\maketitle
+
+\section{The oracle reduction}
+Let \(k\) be a fixed number field. Poonen \cite[\S12(iii)]{Poonen} asked whether
+the existence of a \(k\)-point on arbitrary \(k\)-varieties reduces to the same
+question for smooth projective geometrically integral hypersurfaces. We work
+with ordinary projective space and allow the ambient dimension and degree to
+vary. Our only nonstandard arithmetic input is the qualitative, fixed-field
+case of the truncated Vojta inequality from \cite[Theorem A]{OpenAI}.
+\begin{theorem}\label{thm:oracle}
+Fix a number field \(k\). Under the fixed-field truncated Vojta inequality,
+rational-point existence on arbitrary \(k\)-varieties is Turing-equivalent to
+rational-point existence on smooth projective geometrically integral
+hypersurfaces over \(k\).
+\end{theorem}
+
+The key device is a diagonal equation whose \(k\)-points, for sufficiently high
+exponent, lie on the simultaneous coordinate equalities. Substituting
+suitable pairs of homogeneous forms then imposes all the defining equations
+on \(k\)-points, while allowing the hypersurface to be smooth.
+
+\section{Arithmetic rigidity of paired powers}
+All heights are absolute and logarithmic. Write \(\mu(k)\) for the roots
+of unity in \(k\). For a smooth projective \(W\), a
+reduced geometric simple-normal-crossings divisor \(D\), and ample \(A\), the
+input is that, away from a proper closed set, for \(P\in W(k)\setminus D\),
+\begin{equation}\label{eq:vojta}
+ h_{K_W+D}(P)\le N_D^{(1)}(P)+\epsilon h_A(P)+O(1).
+\end{equation}
+Here \(\epsilon>0\); \(N_D^{(1)}\) counts each finite place of contact once,
+with weight \(\log\#\kappa(v)/[k:\QQ]\). The field-discriminant term is
+absorbed into the constant.
+
+\begin{lemma}\label{lem:minimal}
+Fix nonzero coefficients \(c_i\in k\). For every sufficiently large positive
+integer \(e\), the coordinates in each inclusion-minimal nonempty vanishing
+subsum of \(\sum_i c_i t_i^e\) involving only nonzero \(t_i\in k\) are
+proportional over \(\mu(k)\): the ratio of any two such \(t_i\) is a root of
+unity in \(k\).
+\end{lemma}
+\begin{proof}
+Fix the support \(I\) of the subsum. Let \(T\) be the coordinate torus of
+\(\PP^{|I|-1}\) and \(U\) the part of \(\sum_{i\in I}c_i u_i=0\) in \(T\)
+with every proper nonempty subsum deleted. If \(V\subset U\) is geometrically
+integral and closed, its closure \(V_T\) in \(T\) has finite stabilizer.
+Indeed, a positive-dimensional stabilizing subtorus would translate any
+point of \(V\) within the hyperplane. With \(i_0\in I\) fixed, the characters
+\(u_i/u_{i_0}\) restricted to that subtorus separate it, so there are at least
+two distinct character classes. Linear independence of the characters on
+the translating subtorus forces each corresponding proper subsum at the
+point to vanish, a contradiction.
+
+Take a projective resolution \(\rho:W\to\overline V_T\) with the reduced
+preimage \(D\) of \(\overline V_T\setminus V_T\) a geometric SNC divisor.
+Abramovich's formula \cite[Theorem 3]{Abramovich} gives that \(K_W+D\) is
+big. The definition in \cite[\S2.1.4]{Abramovich} imposes regularity at
+divisorial valuations with center in \(V_T\), so the boundary here does not
+include resolution divisors lying over the torus interior.
+Choose \(m(K_W+D)\sim A+E\) with \(m>0\), \(A\) ample and \(E\) effective.
+Off \(E\), \(h_{K_W+D}\ge h_A/m-O(1)\); and
+\(h(\rho(\widetilde P))\ll h_A(\widetilde P)+1\), since
+\(bA-\rho^*\mathcal O(1)\) is ample for large \(b\). Apply
+\eqref{eq:vojta} with \(\epsilon=1/(2m)\). Excluding the images of the
+exceptional loci and the locus where \(\rho\) is not an isomorphism gives
+\(h(P)\ll N_D^{(1)}(\widetilde P)+1\) at rational points
+\(P=\rho(\widetilde P)\) in the remaining open.
+
+For \(P=[t_i^e]_{i\in I}\), a contact at a good finite place forces \(P\)
+to reduce to the coordinate boundary: spread out \(\rho\) and the boundary
+containment outside finitely many primes. Thus at least one ratio
+\(t_i/t_{i_0}\) is not a unit at that place, since taking \(e\)-th powers
+scales valuation differences by \(e\). The fixed bad places contribute
+\(O(1)\). Summing the finite support of each ratio and using the coordinate
+projection height bound yields
+\[
+ N_D^{(1)}(\widetilde P)
+ \le 2\sum_{i\ne i_0}h(t_i/t_{i_0})+O(1)
+ \le 2(|I|-1)h([t_i])+O(1).
+\]
+The first factor \(2\) comes from bounding the finite support by the sum
+of absolute valuations, bounded by \(h(t_i/t_{i_0})+h(t_{i_0}/t_i)\).
+Hence \(h(P)=e h([t_i])\) gives \((e-C)h([t_i])\le C'\)
+for fixed constants \(C,C'\).
+
+The excluded subsets have smaller dimension. Repeat on their intersections
+with \(U\); the finite stabilizer argument applies to every new
+geometrically integral stratum. A \(k\)-irreducible stratum that is not
+geometrically integral has all its \(k\)-points in the union of the pairwise
+intersections of its distinct conjugate geometric components, also of
+smaller dimension. At dimension zero the values \(h(P)\) are bounded
+because only finitely many \(P\) occur. This is a finite descent independent
+of \(e\), so the inequality holds on every support after increasing
+\(C,C'\). By Northcott, positive heights on fixed-field projective space
+are bounded away from zero. For large \(e\) the height of \([t_i]\) must
+vanish, and Kronecker's theorem gives the claimed ratios.
+\end{proof}
+
+\begin{corollary}\label{cor:paired}
+Let \(d=[k:\QQ]\), \(M=2^{d+2}\) and \(w_i=M^i\) for \(1\le i\le r\).
+For all sufficiently large exponents \(e\) coprime to \(|\mu(k)|\), the
+equation
+\[
+ \sum_{i=1}^{r}w_i(a_i^e-b_i^e)=0,\qquad a_i,b_i\in k,
+\]
+implies \(a_i=b_i\) for every \(i\).
+\end{corollary}
+\begin{proof}
+Partition the nonzero terms into minimal vanishing subsums. Within one
+subsum divide the coordinates by a nonzero coordinate and represent omitted
+coordinates by zero. By Lemma~\ref{lem:minimal} the normalized coordinates
+are zero or roots of unity. The difference between two of their \(e\)-th
+powers is either zero or has complex absolute value at least \(2^{1-d}\):
+its integral norm is nonzero and the other conjugates have magnitude at
+most \(2\). Each difference has magnitude at most \(2\). The largest index
+\(i\) with a nonzero paired difference cannot be canceled by lower indices,
+since \(2^{1-d}M^i>2\sum_{j<i}M^j\). Thus all paired differences vanish.
+Coprimality forces the paired coordinates themselves to be equal.
+This applies in every subsum, and both coordinates of an omitted pair
+are zero.
+\end{proof}
+
+\section{Making the hypersurface smooth}
+\begin{lemma}\label{lem:smooth}
+Let \(X\subset\PP^N_k\) be smooth and projective with
+\(c=\codim X>\dim X\) and \(N\ge2\). Choose homogeneous forms \(g_i\) of a
+common degree \(D\ge1\) generating the ideal sheaf after local trivialization,
+and repeat each generator \(R=N+1\) times in the list. For each \(e\ge3\),
+one can compute forms \(B_i\) of degree \(D\) for which
+\begin{equation}\label{eq:smoothing}
+ F(x)=\sum_i w_i\big((B_i(x)+g_i(x))^e-B_i(x)^e\big)=0
+\end{equation}
+is a smooth geometrically integral hypersurface in \(\PP^N_k\), containing
+\(X\).
+\end{lemma}
+\begin{proof}
+Multiplying each homogeneous generator by all monomials of complementary
+degree gives generators of one common degree. Let \(\mathcal B\) be the
+affine space of the tuples \(B_i\). Over \(\bar k\), evaluation of the
+first jets of these forms at any fixed point is surjective and independent
+across indices, since \(D\ge1\).
+
+At \(x\in X\), in an affine chart the spatial differential of \(F\) is
+\(e\sum_i w_i B_i(x)^{e-1}\,dg_i(x)\). The \(dg_i(x)\) span a space of
+dimension \(c\). Coordinatewise weighted powering of the values is finite
+surjective, so the vanishing of the differential imposes codimension \(c\)
+on \(\mathcal B\) at fixed \(x\). The bad incidence over \(X\) has dimension
+at most \(\dim\mathcal B+\dim X-c<\dim\mathcal B\).
+
+At \(x\notin X\), write \(b_i=B_i(x)\) and
+\(\alpha_i=(b_i+g_i(x))^{e-1}-b_i^{e-1}\). If all \(\alpha_i=0\), the
+\(R\) copies of a generator with \(g_i(x)\ne0\) give \(R\) independent
+finite-choice conditions in the \(b_i\). Otherwise \(F(x)=0\) imposes
+one condition on the values (its partial derivative in a corresponding
+\(b_i\) is \(e w_i\alpha_i\ne0\)); at fixed such values, the \(N\) spatial
+derivatives can be varied independently by varying the first derivatives
+of that \(B_i\). Requiring them all to vanish has further codimension
+\(N\). In either case the bad parameter fiber over \(x\) has codimension
+at least \(N+1\); its incidence as \(x\) varies also has dimension at most
+\(\dim\mathcal B-1\).
+
+\pagebreak[4]
+The closures of both projected bad loci are proper. Since \(k\) is infinite,
+enumerate tuples of coefficients over \(k\), testing that \(F\ne0\)
+and that its projective singular locus is empty by homogeneous saturation.
+This terminates. A smooth hypersurface in \(\PP^N\), \(N\ge2\), is
+geometrically integral: repeated factors or intersections of two
+positive-degree factors would produce singular points. The equation
+vanishes identically on \(X\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oracle}]
+By Poonen \cite[Theorem 1.1(i)]{Poonen}, it suffices to handle smooth
+projective geometrically integral \(X\); the reverse reduction is
+immediate. Embed \(X\) into sufficiently large \(\PP^N_k\) to apply
+Lemma~\ref{lem:smooth}. For \(j\ge2\), let \(e_j=j!+1\), and compute
+one smooth \(Y_j\) from \eqref{eq:smoothing}. It always contains \(X\).
+Eventually \(e_j\) is coprime to \(|\mu(k)|\) and large enough for
+Corollary~\ref{cor:paired}. At a rational point \(x\in Y_j(k)\),
+trivialize the line bundle at \(x\). The corollary forces
+\(B_i(x)+g_i(x)=B_i(x)\) for every \(i\), so \(x\in X(k)\).
+Thus \(Y_j(k)=X(k)\) for all sufficiently large \(j\).
+
+Interleave enumeration of \(X(k)\) with oracle calls on \(Y_j\). If the
+enumeration finds a point, return yes; if any hypersurface query returns
+no, return no. A negative answer is never returned on a positive input,
+and eventual equality guarantees it on every negative input.
+No cutoff for \(e_j\) needs to be computed. This proves the stated
+Turing reduction, not mere geometric realizability.
+\end{proof}
+
+\section*{Related work and acknowledgment}
+For precedents on polynomial injections see Cornelissen \cite[Remark 10]{Cornelissen} and Poonen \cite[Remarks 1.4 and 1.7]{PoonenInj}. The present construction combines an arbitrary fixed number of paired coordinates with a smooth containing hypersurface.
+
+Poonen's related smoothing argument \cite[Lemma 4.1]{PoonenAuto} concerns
+\emph{integer} points on smooth affine hypersurfaces. Ganz's construction
+\cite[\S26]{Ganz} concerns rational \emph{lines} on smooth hypersurfaces
+that can already have a prescribed rational point. Neither is this
+oracle reduction. OpenAI Dot assisted in developing and checking the
+arguments and preparing this manuscript. The reduction itself has not
+been formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Abramovich}
+D.~Abramovich, \emph{Subvarieties of semiabelian varieties},
+Compositio Math.\ \textbf{90} (1994), 37--52.
+\href{https://www.numdam.org/item/CM_1994__90_1_37_0/}{Numdam}.
+\bibitem{Cornelissen}
+G.~Cornelissen, \emph{Diophantine storing and the generalized abc-hypothesis}, C. R. Acad. Sci. Paris S'er. I Math. \textbf{328} (1999), 3--8, Remark~10. \href{https://doi.org/10.1016/S0764-4442(99)80002-0}{DOI}.
+\bibitem{Ganz}
+D.~Ganz, \emph{Every projective scheme over an infinite field is the scheme
+of lines on a smooth hypersurface}, preprint (2026).
+\href{https://hexagonmath.org/pdf/2612.00619v1}{Hexagon 2612.00619v1}.
+\bibitem{OpenAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+OpenAI Math Release, December 11, 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Pinned manuscript}.
+\bibitem{Poonen}
+B.~Poonen, \emph{Existence of rational points on smooth projective
+varieties}, J. Eur. Math. Soc.\ \textbf{11} (2009), 529--543.
+\href{https://arxiv.org/abs/0712.1782}{2007 preprint};
+\href{https://doi.org/10.4171/JEMS/159}{journal version}.
+\bibitem{PoonenAuto}
+B.~Poonen, \emph{Automorphisms mapping a point into a subvariety},
+J. Algebraic Geom.\ \textbf{20} (2011), 785--794.
+\href{https://arxiv.org/abs/0902.3571}{arXiv:0902.3571}.
+\bibitem{PoonenInj}
+B.~Poonen, \emph{Multivariable polynomial injections on rational numbers}, Acta Arith. \textbf{145} (2010), 123--127.
+\href{https://arxiv.org/abs/0902.3961}{arXiv:0902.3961}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,11 @@
+# Poonen’s Question on Smooth Hypersurfaces (2007)
+
+**Status:** Proof via reduction using the fixed-field truncated Vojta inequality, supplied by [Theorem A of the pinned OpenAI manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf).
+
+For any fixed number field, deciding existence of a rational point on arbitrary varieties is Turing-equivalent to deciding it on smooth projective geometrically integral hypersurfaces in ordinary projective space. This is Poonen's [§12(iii), JEMS 2009, p. 542](https://ems.press/content/serial-article-files/31670?nt=1#page=14), originally [§11(iii) in 2007](https://arxiv.org/pdf/0712.1782v1#page=10). It is distinct from the dimension question in §12(i).
+
+- [Proof](solution.md)
+- [PDF](note.pdf) · [TeX source](note.tex)
+
+The reduction does not compute the eventual exponent, does not decide Hilbert's tenth problem, and has not been formally checked in Lean.
+
