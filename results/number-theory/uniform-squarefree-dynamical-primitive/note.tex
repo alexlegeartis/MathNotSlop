@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\hc}{h_{\mathrm{coeff}}}
+\hypersetup{pdftitle={Uniform Squarefree Primitive Divisors in Rational Dynamics (2012)},
+pdfauthor={Alexey Kravatskiy}}
+\title{Uniform Squarefree Primitive Divisors\\in Rational Dynamics (2012)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{Solving Small and Large Open Problems}\\[3pt]
+\small Posted by Alexey Kravatskiy\\[3pt]\small Assisted by OpenAI Dot\\[3pt]15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A squarefree primitive prime is a place at which an orbit meets a
+target for the first time, with intersection multiplicity one.
+Using effective truncated Vojta, we give a uniform cutoff for such
+primes for rational maps over number fields. The cutoff depends
+logarithmically on the coefficient height, target height, and field
+discriminant relative to the orbit's canonical height. Its proof uses
+a uniform height inequality for a divisor of moving points and a
+five-level test for the simple backward orbit. A quadratic ramified
+base change shows that the field-discriminant term cannot be omitted.
+\end{abstract}
+
+\section{Statement}
+
+Let \(K\) be a number field and let \(v\) denote a finite place.
+Write \(w_v=\log\Nm v/[K:\QQ]\) and normalize its discrete valuation
+to have value group \(\ZZ\). For distinct \(y,t\in\PP^1(K)\), let
+\(I_v(y,t)\) be the valuation of the determinant of locally primitive
+homogeneous coordinates. Thus \(I_v(y,t)>0\) precisely when their
+reductions coincide. A squarefree primitive prime for the \(n\)-th
+hit of \(\beta\) is a prime of good reduction for \(f\) with
+\(I_v(f^n(x),\beta)=1\) and no earlier reduced hit. When an earlier
+iterate is exactly \(\beta\), we skip that index, as in
+Gratton, Nguyen and Tucker \cite[Remark~1.5]{gnt}.
+
+\begin{theorem}\label{thm:main}
+Fix \(d\ge2\) and \(D\ge1\). There is a computable constant \(C(d,D)\)
+with the following property. Let \([K:\QQ]\le D\), let
+\(f\in K(z)\) have degree \(d\), let \(x\in\PP^1(K)\) be wandering,
+and let \(\beta\in\PP^1(K)\). Suppose infinitely many distinct geometric
+points have a simple backward branch to \(\beta\) under an iterate of
+\(f\). Set
+\[
+ u=\widehat h_f(x),\qquad H=1+\hc(f)+h(\beta),\qquad
+ \Delta_K=\frac{\log|\Disc(K)|}{[K:\QQ]} .
+\]
+For any finite set \(S\) of finite places write \(s(S)=\sum_{v\in S}w_v\).
+If \(f^n(x)\ne\beta\) and
+\begin{equation}\label{eq:cutoff}
+ n\ge C(d,D)+\max\!\left\{
+   2\Big\lceil\log_d(1+H/u)\Big\rceil,\,
+   \Big\lceil\log_d(1+(\Delta_K+s(S))/u)\Big\rceil
+                 \right\},
+\end{equation}
+then \(f^n(x)\) has a squarefree primitive prime relative to \(\beta\)
+outside \(S\). This is a proof via reduction to the effective
+truncated Vojta theorem \cite[Theorem A]{vojta}.
+\end{theorem}
+
+Here \(h\) is the absolute logarithmic projective height and \(\hc(f)\)
+is the height of a pair of coprime homogeneous forms defining \(f\).
+A simple backward branch means \(f^j(\gamma)=\beta\) and local degree
+\(e_{f^j}(\gamma)=1\) for some \(j\ge1\). Theorem~\ref{thm:main} is a
+uniform version of the fixed-input valuation-one conclusion of
+Gratton, Nguyen and Tucker \cite[Theorem~1.2]{gnt}, first posted in 2012.
+The exact five-level test for the geometric hypothesis is proved in
+Lemma~\ref{lem:levels}. The field-discriminant dependence in
+\eqref{eq:cutoff} is necessary for arbitrary ambient fields.
+
+The elementary height estimates used below are
+\begin{equation}\label{eq:basic}
+ \sum_{v}I_v(y,t) w_v\le h(y)+h(t)+\log 2,\qquad
+ |h(y)-\widehat h_f(y)|\le c_d(1+\hc(f)),
+\end{equation}
+where the first sum is over finite places, and \(c_d\) is computable.
+The first bound is the product formula for the coordinate determinant.
+For the second, one evaluation gives the upper one-step inequality.
+The homogeneous resultant identities, expressing the resultant times
+powers of the coordinates in the ideal of the two forms, give the
+lower one. Their coefficient degrees are bounded in terms of \(d\).
+Telescoping the two one-step inequalities gives the stated bound
+uniformly for \(\deg f=d\).
+
+\section{A truncated estimate for moving divisors}
+
+For a field \(L\) and distinct \(\gamma_1,\ldots,\gamma_r\in\PP^1(L)\)
+let \(T_L(z;\boldsymbol\gamma)\) be the total normalized weight of
+finite places where \(\bar z\) equals at least one of the \(\bar\gamma_j\).
+Each place counts once even when several marks reduce to the same point.
+
+\begin{lemma}\label{lem:marks}
+For fixed \(r\) and \(D'\) there is a computable \(A_{r,D'}\) such that
+for all \([L:\QQ]\le D'\), distinct \(\gamma_j\in\PP^1(L)\), and
+\(z\in\PP^1(L)\setminus\{\gamma_j\}\),
+\begin{equation}\label{eq:truncated}
+ T_L(z;\boldsymbol\gamma)\ge
+ (r-3)h(z)-A_{r,D'}\Bigl(1+\sum_jh(\gamma_j)\Bigr)-\Delta_L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Embed the space \((\PP^1)^r\) by the Segre embedding. The height of
+a parameter \(b=(\gamma_1,\ldots,\gamma_r)\) is
+\(h(b)=\sum_jh(\gamma_j)\). We prove the estimate on the distinct-mark
+locus of every closed integral subvariety \(Y\) defined over \(\QQ\),
+by effective induction on its dimension. If the locus is empty there
+is nothing to prove.
+
+Resolve \(Y\) projectively by \(B\to Y\), an isomorphism on a dense
+smooth open of distinct tuples. Choose a homogeneous form \(F\) on
+\(Y\) vanishing on the complement of this open and not identically
+on \(Y\). Set \(U=\{F\ne0\}\) in \(Y\), and let \(B_0\) be the pullback
+of the divisor of \(F\) to \(B\). The complement of \(B_0\) maps
+isomorphically to \(U\). The coordinate marks extend to morphisms
+\(\gamma_j:B\to\PP^1\). On \(X_0=B\times\PP^1_z\), their graphs
+\(\Gamma_j\) are disjoint smooth sections over \(U\).
+Take a projective log resolution
+\(\pi:X'\to X_0\) of their union with the vertical divisor over \(B_0\),
+an isomorphism over \(U\times\PP^1\), and let \(D'\) be the reduced
+total transform \cite{resolution}. Take the big bundle \(A'\) obtained
+by pulling back the tensor product of a very ample bundle on \(B\)
+and \(\cO(1)\) on \(\PP^1\).
+
+At a lift \(P'\) of a pair \((b,z)\) with \(b\in U\), the relative
+degree of \(K_{X_0}+\sum\Gamma_j\) is \(r-2\). More precisely each graph
+has class \(\operatorname{pr}_z^*\cO(1)\otimes
+\operatorname{pr}_B^*\gamma_j^*\cO(1)\).
+Write
+\[
+ K_{X'}+D'=\pi^*(K_{X_0}+\textstyle\sum_j\Gamma_j)+V .
+\]
+Every component of the signed divisor \(V\) lies above the base
+boundary. In particular it has positive multiplicity in
+\(J=\pi^*\operatorname{pr}_B^*B_0\), including when a blow-up center
+depends on \(z\). Hence \(M J+V\) is effective for some computable
+integer \(M\). Off its support its height is bounded below, yielding
+\(h_V(P')\ge -M\deg(F)h(b)-O(1)\).
+All base heights at the lift of \(b\) are \(O(1+h(b))\) on \(U\):
+the inverse map on this open is given by finitely many homogeneous
+coordinate formulas in the projective embeddings. The resulting
+height inequality is
+\[
+ h_{K_{X'}+D'}(P')-h_{A'}(P')\ge (r-3)h(z)-O(1+h(b)).
+\]
+
+Spread the schemes, graphs and the isomorphism over \(U\) out over
+\(\ZZ\) with finitely many primes inverted. At primes outside this
+fixed set and outside the support of \(F(b)\) in locally primitive
+coordinates, contact with \(D'\) is exactly contact with a mark.
+The extra weight where \(F(b)\) vanishes modulo the place is
+at most \(\deg(F)h(b)+h([F])+\log(\#\text{terms of }F)\) by the
+product formula. We can therefore apply Theorem A of \cite{vojta}
+with \(\epsilon=1\).
+
+Theorem A initially counts places over the field of definition
+\(L_0=\QQ(P')\subseteq L\). In a compatible model the difference
+between the truncated counts over \(L_0\) and \(L\) is at most
+\(\Delta_L-\Delta_{L_0}\). In fact at a contributing place \(v\) of
+\(L_0\) the loss is
+\[
+ \frac{\log\Nm v}{[L:\QQ]}
+       \sum_{w\mid v}(e_{w/v}-1)f_{w/v},
+\]
+where \(e_{w/v}\) and \(f_{w/v}\) are the ramification index and the
+residue degree. The relative different exponent is at least
+\(e_{w/v}-1\). Thus this change is absorbed by the discriminant
+term before comparing the model contact with the marks over \(L\).
+
+It remains to eliminate the proper exceptional set. Its image in
+\(Y\times\PP^1\) is closed by projectivity and proper by dimension.
+Take finitely many bihomogeneous equations for this image. The locus
+of full \(z\)-fibers is computed by setting all their coefficients
+in \(z\) equal to zero, and is proper in \(Y\). Outside that locus,
+an exceptional \(z\) satisfies a nonzero specialized homogeneous
+polynomial whose coefficient height is \(O(1+h(b))\).
+The one-variable root bound gives \(h(z)=O(1+h(b))\), so increasing
+the constant proves \eqref{eq:truncated} there as well.
+On the full-fiber locus and on \(Y\setminus U\), decompose into
+integral components and repeat. The dimension strictly decreases.
+Theorem A applies to integral varieties over \(\QQ\) without a
+geometric integrality assumption, so no extra base-field extension
+is required for this descent.
+
+All height errors here are computable. One can present bundles by
+differences of large generated twists, with sections obtained by
+linear algebra. Tensor-product presentations are additive using the
+products of the sections. For two generating families of one bundle,
+twist them by the same very ample bundle and embed using the full
+sections of that twist. Powers of each embedding coordinate lie in
+the ideals of the two generating families modulo the homogeneous
+ideal of the variety; these identities are computable by increasing
+the degree. At each place they bound the ratio of the two local norms,
+with nontrivial constants at only finitely many places. For the
+height lower bound of an effective divisor, multiply generators of
+the negative twist by its defining section and use the linear matrix
+expressing them in the positive twist. This computes the lower
+bound away from the divisor. These comparisons provide the required
+height presentations and errors for each of the finitely many strata.
+\end{proof}
+
+\section{The first-hit test and valuation one}
+
+Put \(L_0=\{\beta\}\), and let \(L_j\) for \(j\ge1\) consist of the
+points whose first hit of \(\beta\) is at time \(j\) and is simple.
+Taking the first hit of a simple branch preserves simplicity.
+The levels are pairwise disjoint, and the ancestors of a point
+at one level meet all smaller levels.
+
+\begin{lemma}\label{lem:levels}
+The simple backward orbit is infinite if and only if \(L_5\) is
+nonempty. If it is infinite, some \(i\le8d\) has
+\(|L_i|\ge d^4\). Each \(L_i\) contains at most one periodic point.
+\end{lemma}
+
+\begin{proof}
+Write \(r_j=|L_j|\) and \(E_j=d r_j-r_{j+1}\). The losses \(E_j\)
+count critical preimages with their local degree, and the possible
+deletion of the simple child \(\beta\) to avoid an earlier hit.
+A critical point can be counted on only one transition since its
+image belongs to at most one level. The same holds for the return
+of \(\beta\). In particular there are at most \(2d-1\) nonzero
+transitions by Riemann--Hurwitz, and
+\(\sum_j E_j\le 4d-3\) since \(e\le2(e-1)\) for \(e\ge2\).
+
+The recurrence gives a limit \(\rho=\lim r_j/d^j\) and
+\(r_j=d^j\rho+\sum_{a\ge j}d^{j-a-1}E_a\).
+If \(r_5>0\), then \(r_1,\ldots,r_5\ge1\), and summing gives
+\[
+ 5\le (d+d^2+d^3+d^4+d^5)\rho
+       +(4d-3)\frac{1-d^{-5}}{d-1}.
+\]
+The last term is strictly less than five, so \(\rho>0\) and all
+large levels are nonempty. The converse is immediate. Divide
+the first \(8d\) transitions into \(2d\) blocks of four. At least
+one block has no loss, and starting from any surviving parent
+gives at least \(d^4\) points at its end. Finally a periodic point
+mapping to \(\beta\) is on its cycle, where \(f^i\) is bijective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose \(i\) by Lemma~\ref{lem:levels}, put \(r=|L_i|\), \(k=n-i\)
+and \(z=f^k(x)\). Work in a field \(L/K\) that splits the full fiber
+\(f^{-i}(\beta)\). Its degree is bounded in terms of \(d,D\).
+Iteration of a homogeneous lift gives a binary form for this fiber
+of degree \(d^i\) and coefficient height \(O_d(H)\).
+The root bound and height evaluation give \(O_d(H)\) for the heights
+of its points and their first \(i\) images.
+
+We record the discriminant comparison explicitly.
+Let \(E\) be the field generated over \(\QQ\) by the finite
+coordinates of all the roots. It has bounded degree and
+\(\log|\Disc(E)|=O_{d,D}(H)\): choose a primitive element as a linear
+combination of the coordinate generators with small integer
+coefficients avoiding collisions between the finitely many embeddings,
+then make it integral by multiplying by the leading coefficient
+of its minimal polynomial. The resulting height is \(O_{d,D}(H)\)
+and bounding the differences of its conjugates bounds its
+polynomial discriminant. Now \(L=KE\) is a factor of the finite
+product of fields \(E\otimes_{\QQ}K\).
+The order \(\cO_E\otimes_{\ZZ}\cO_K\) lies in the product of the
+maximal orders of those fields, with full rank. Locally the
+discriminant of a full-rank suborder is the discriminant of the
+larger order times the square of the lattice index.
+The discriminant of the suborder is
+\(\Disc(E)\cO_K\) by the trace pairing, and that of the product is
+the product of the relative discriminants. In particular
+\(\mathfrak d(L/K)\) divides \(\Disc(E)\cO_K\). Normalizing gives
+\[
+ [L:K](\Delta_L-\Delta_K)=O_{d,D}(H).
+\]
+The normalized weight of base primes ramified in \(L/K\) has the
+same upper bound, since each occurs in the different's norm.
+
+Omit places above \(S\), ramification in \(L/K\), and bad reduction
+for \(f\). The cost is at most \(s(S)+O_{d,D}(H)\), using the
+resultant of a locally primitive homogeneous lift for bad reduction.
+Omit also places where distinct roots of the full fiber collide or
+where \(f^a(\gamma)\) reduces to \(\beta\) for
+\(\gamma\in L_i,\ 0\le a<i\). All relevant determinants are nonzero
+and \eqref{eq:basic} bounds this extra cost by \(O_{d,D}(H)\).
+
+At a remaining place contact of \(z\) with a selected mark
+\(\gamma\in L_i\) transfers at the same multiplicity to contact
+of \(f^n(x)\) with \(\beta\). The locally primitive binary form of
+the full fiber is a unit times the product of its locally primitive
+linear factors with their geometric multiplicities.
+It has nonzero reduction because \(f^i\) has good reduction.
+Only the factor at \(\gamma\) is a nonunit at the point, and that
+factor is simple. Also \(L/K\) is unramified at this place, so
+the valuation of the final contact is unchanged over \(K\).
+
+Lemma~\ref{lem:marks}, with the omitted weights subtracted, gives
+truncated mass at least \((r-3)h(z)-O(H+\Delta_K+s(S))\).
+The full multiplicity-weighted mass is at most \(r h(z)+O(H)\)
+by \eqref{eq:basic}. At each place with positive multiplicity \(a\)
+one has \(\mathbf 1_{a=1}\ge2-a\). Hence twice the truncated mass minus
+the full mass bounds the multiplicity-one mass from below.
+Removing the possible single periodic mark costs at most
+\(h(z)+O(H)\). What remains has weight at least
+\begin{equation}\label{eq:remaining}
+ (r-7)h(z)-O_{d,D}(H+\Delta_K+s(S)).
+\end{equation}
+
+The first-hit exclusions have already ruled out \(k\le m<n\).
+For an earlier \(m<k\) with \(f^m(x)\ne\beta\), split at \(k/2\).
+If \(m\le\lfloor k/2\rfloor\), a violating prime divides the
+nonzero determinant of \(f^m(x)\) and \(\beta\).
+Otherwise \(a=k-m\le\lceil k/2\rceil\), and good reduction implies
+\(f^a(\beta)\) reduces to the chosen \(\gamma\).
+Their determinant is nonzero since equality would make \(\gamma\)
+periodic. Sum these two short segments using \eqref{eq:basic} and
+\(\widehat h_f(f^j(x))=d^j u\).
+The total is bounded by a computable constant times
+\(d^{\lceil k/2\rceil}(u+H)\); here
+\(\widehat h_f(\beta)=O_d(H)\) and \(k+1=O_d(d^{k/2})\).
+
+Substitute \(h(z)\ge d^k u-c_dH\) in \eqref{eq:remaining}.
+After subtracting the earlier primes, choose a computable integer
+\(B\ge1\) so that the resulting weight is bounded below by
+\[
+ (r-7)d^k u-B(\Delta_K+s(S))-B d^{k/2}(u+H).
+\]
+One obtains \(B\) by taking the maximum of the finitely many
+computable constants for \(i\le8d,\ r\le d^{8d}\), and absorbing
+\(H\) and the ceiling factor into the last term.
+Take \(t\) with \(d^t\ge 2B\). Choosing \(C(d,D)=8d+2t\) in
+\eqref{eq:cutoff} makes the second and third terms each at most
+\(\tfrac12 d^k u\), while \(r-7\ge9\). The surviving weight is
+strictly positive. A contributing place of \(L\) therefore gives
+the desired place of \(K\). For an executable input-specific
+cutoff one may replace the real height ratios by certified rational
+upper bounds within a fixed factor, and compare with integer
+powers of \(d\); the fixed factor only changes the additive constant.
+\end{proof}
+
+\section{Why the field discriminant is necessary}
+
+\begin{proposition}\label{prop:necessity}
+There is no bound as in Theorem~\ref{thm:main} that omits the ambient
+field discriminant, even at \([K:\QQ]=2\) and with fixed rational data.
+The coefficient one multiplying its logarithm in
+\eqref{eq:cutoff} cannot be decreased in general.
+\end{proposition}
+
+\begin{proof}
+Fix \(f(z)=z^2+1,\ x=1,\ \beta=0\). The orbit is wandering and avoids
+\(0\). The critical points are \(0,\infty\); neither maps to \(0\)
+by a positive iterate, so every inverse fiber above \(0\) is simple.
+For any prescribed \(n\), let \(M\) be the product of \(2\) and all
+primes of rational valuation one in \(f^n(1)\), counting \(2\) only
+once. In \(K=\QQ(\sqrt M)\) each of those primes ramifies, so its
+valuation is doubled. Primes of higher rational valuation cannot
+have valuation one after base change either. At that index no
+place of \(K\) has valuation one, even without primitivity.
+
+Moreover \(M\le 2 f^n(1)\) and
+\(\Delta_K=\frac12\log(4M)=O(2^n u)\) with fixed \(u>0\).
+Any cutoff with an additive constant and coefficient
+\(c<1\) on \(\log_2(1+\Delta_K/u)\) would be at most
+\(c n+O(1)<n\) for large \(n\), contrary to these examples.
+\end{proof}
+
+If \(K\) is the field generated by the coordinates of \(f,x,\beta\),
+the same primitive-element argument gives \(\Delta_K=O_{d,D}(u+H)\).
+Indeed the normalized map coefficients have height bounded by
+\(\hc(f)\), and \(h(x)\le u+O_d(H)\). Thus hypotheses bounding
+\(H/u\) and permitting \(s(S)=O(u)\) give a computable cutoff uniform
+over that field of definition.
+
+\section{Relation to earlier results}
+
+Looper \cite[Theorem~1.1]{looper} already obtains multiplicity-one
+primitive divisors uniformly for translated unicritical polynomials
+with integral central parameter over a fixed field, assuming \(abc\).
+The cutoff depends
+logarithmically on a coefficient/moduli ratio; in degree two her
+theorem adds a height-uniformity hypothesis and restricts to
+\(\QQ\) or an imaginary quadratic field. Hindes
+\cite[Lemma~1.1]{hindes} gives odd primitive valuations for certain
+one-parameter quadratic critical families. Doyle and Hindes
+\cite[Proposition~6.7]{dh} give valuation-one primes for suitable
+long compositions from finite high-degree unicritical sets.
+
+Goel \cite[Theorem~1.2(2) and \S8.2]{goel} gives ordinary primitive
+good primes for normalized rational maps and nonexceptional targets
+of bounded relative height (including such preperiodic targets).
+His assumptions are \(h_{\mathrm{coeff}}(f)\le C_0 M(f,K)\) and
+\(h(\beta)\le A_0\widehat h_f(x)\) at bounded field degree.
+That assertion places
+no restriction on the positive multiplicity. Ordinary first hits
+survive base extension, unlike exact valuation one, as
+Proposition~\ref{prop:necessity} shows. The two-index theorem of
+Ghioca, Nguyen and Tucker \cite{portraits} and its effective
+MathNotSlop version concern two points on the same wandering orbit,
+with exact preperiod and period; here the target is specified
+independently of the orbit.
+
+\section*{AI Usage}
+OpenAI Dot developed the moving-divisor and first-hit arguments,
+checked the ramified base-change example, and drafted the exposition.
+
+\section*{AI Reviewers}
+A separate GPT-6.3 Astra reviewer (Max reasoning) checked the moving-divisor inequality, the local multiplicity transfer, the discriminant comparison, the five-level test, and the cutoff.
+
+\begin{thebibliography}{9}
+\bibitem{resolution} E. Bierstone and P. D. Milman,
+\emph{Resolution except for minimal singularities I},
+Adv. Math. \textbf{231} (2012), 3022--3053.
+\href{https://arxiv.org/abs/1107.5595}{arXiv:1107.5595}.
+\bibitem{dh} J. R. Doyle and W. Hindes,
+\emph{Unicritical polynomials over \(abc\)-fields: from uniform
+boundedness to dynamical Galois groups}, Ergodic Theory Dynam. Systems,
+published online 2026.
+\href{https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/unicritical-polynomials-over-abcfields-from-uniform-boundedness-to-dynamical-galois-groups/531214760548C2A58CB273CDF114EE71}{Published version}.
+\bibitem{portraits} D. Ghioca, K. D. Nguyen and T. J. Tucker,
+\emph{Squarefree doubly primitive divisors in dynamical sequences},
+Math. Proc. Cambridge Philos. Soc. \textbf{164} (2018), 551--572.
+\href{https://doi.org/10.1017/S0305004117000500}{Published version};
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/main/results/number-theory/squarefree-dynamical-portraits/solution.md}{effective portrait result}.
+\bibitem{gnt} C. Gratton, K. Nguyen and T. J. Tucker,
+\emph{ABC implies primitive prime divisors in arithmetic dynamics},
+Bull. London Math. Soc. \textbf{45} (2013), 1194--1208.
+\href{https://arxiv.org/abs/1208.2989}{arXiv:1208.2989}, first posted 2012.
+\bibitem{goel} D. Goel,
+\emph{The uniform dynamical S-unit conjecture holds with linear bounds;
+dynamical Lang captures minimal resultants}, preprint, 13 December 2026.
+\href{https://hexagonmath.org/pdf/2612.01670v1}{Version 1}.
+\bibitem{hindes} W. Hindes,
+\emph{The Vojta conjecture implies Galois rigidity in dynamical families},
+\href{https://arxiv.org/abs/1412.8206}{arXiv:1412.8206}.
+\bibitem{looper} N. R. Looper,
+\emph{The \(abc\)-conjecture implies uniform bounds on dynamical Zsigmondy sets},
+\href{https://arxiv.org/abs/1711.01507}{arXiv:1711.01507}.
+\bibitem{vojta} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L221-L279}{Pinned Theorem A and height conventions}.
+\end{thebibliography}
+
+\end{document}
