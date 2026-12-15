@@ -28,7 +28,8 @@ powerful-number sequence is greater than a fixed positive power of the
 first term. The moving binary-form inequality proves this without requiring
 the three terms to be equally spaced. A separate argument using the
 effective truncated Vojta inequality shows that the exponent can be
-computed.
+computed. A third argument gives every exponent below \(1/11\) for
+sufficiently large first terms.
 \end{abstract}
 
 \section{Erd\H{o}s's conjecture}
@@ -170,6 +171,137 @@ Choose an integer $L>4[M_{1/4}(1+1/\log2)+1]$ and take
 $c=1/(2L)$. The inequality is strict, and the same $c$ works if
 $b>x$.
 
+\section{An explicit asymptotic exponent}
+
+\begin{theorem}\label{thm:exponent}
+For every \(0<\theta<1/11\), there is an effective \(X_\theta\) such
+that every triple of powerful integers \(x<y<z\) with \(x\ge X_\theta\)
+satisfies \(z-x>x^\theta\).
+\end{theorem}
+
+\begin{proof}
+Set \(u=y-x\), \(v=z-y\), \(H=u+v\), \(D=uvH\), and \(g=\gcd(u,v)\).
+We may assume \(H<x\). For \(s\in\{x,y,z\}\) write \(s=a_s^2b_s^3\)
+with \(b_s\) squarefree. Then \(\rad(s)\le\sqrt{s/b_s}\).
+For \(s<t\) in the triple, put \(m=\gcd(s,t)\). The radical of the
+primitive \(abc\) triple \(s/m,(t-s)/m,t/m\) is at most
+\[
+ \frac{t(t-s)}{m\sqrt{b_sb_t}}.
+\]
+Indeed it is at most \(\rad(s)\rad(t)(t-s)/m\).
+The effective rational \(abc\) inequality \cite{ABC}, with exponent
+\(1+\varepsilon\), therefore gives
+\[
+ \sqrt{b_sb_t}\le C_\varepsilon (t-s)(2x)^\beta,
+ \qquad \beta=\frac{\varepsilon}{1+\varepsilon}.
+\]
+Here and below the constants for fixed positive error parameters are
+effective. Multiplying over the three pairs gives
+\(b_x b_y b_z\le C_\varepsilon^3D(2x)^{3\beta}\).
+
+Let \(A=\sqrt{x}\), \(B=\sqrt{y}\), \(C=\sqrt{z}\), with the positive
+square roots, and let \(E=\QQ(A,B,C)\). Its degree is at most eight.
+The normalized log discriminant \(d(E)\) is at most the sum of the
+normalized log discriminants of \(\QQ(\sqrt{b_s})\), by the
+discriminant bound for a compositum. Each quadratic discriminant
+divides \(4b_s\). Consequently
+\[
+ d(E)\le \tfrac12\log D+\tfrac32\beta\log x+O_\varepsilon(1).
+ \label{eq:explicit-discriminant}
+\]
+Put \(U=A+B\), \(V=B+C\), and \(r=U/V\). The corollary for three
+marked points in \cite[\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L308-L346}{Corollary after Theorem A}]{Vojta},
+applied over \(\QQ\) with the containing field \(E\), gives
+\[
+ (1-\delta)h(r)\le d(E)+N(r;E)+O_\delta(1)
+ \label{eq:explicit-vojta}
+\]
+for any \(0<\delta<1\). Here \(N(r;E)\) is the normalized truncated
+count for the points \(0,1,\infty\), at all finite primes. The
+corollary includes the exceptional values in its constant.
+
+We use the group of relative signs at the real embeddings of \(E\):
+the signs of \(A/B\) and \(C/B\). Its cardinality \(k\) is \(1,2\),
+or \(4\), and the patterns occur with equal multiplicity.
+At the \(1/k\) of embeddings with both signs positive we have
+\[
+ |1-r|^{-1}
+   =\frac{(A+C)(B+C)}{H}\ge\frac{4x}{H},
+\]
+where the displayed square roots can be taken positive in the
+absolute value. The height inequality \(h(1-r)\le h(r)+\log 2\)
+thus gives \(h(r)\ge k^{-1}(\log x-\log H)-O(1)\).
+
+For the finite count, \(1-r=(C-A)/V\). Outside the primes dividing \(D\),
+each of \(U,V,C-A\) is a unit: multiplying a sum or difference of two
+of the square roots by its opposite factor gives, up to sign, the
+corresponding rational gap. For an odd prime \(p\) dividing just one
+pair gap, with valuation one, the two numbers in that pair are
+\(p\)-units. Otherwise they would both be divisible by \(p^2\) by
+powerfulness. The other two factors among \(U,V,C-A\) are units at
+every place above \(p\). When the relative sign of the pair is a
+nontrivial character, exactly half of the embeddings into
+\(\overline{\QQ}_p\) send the relevant factor to a nonunit: a sign
+flip exchanges the two opposite factors, precisely one of which
+vanishes in the residue field. The normalized truncated weight
+at \(p\) is therefore at most \(\tfrac12\log p\). Indeed the
+embedding weight at \(\mathfrak p\) is \(e_{\mathfrak p}
+f_{\mathfrak p}/[E:\QQ]\), which dominates its weight
+\(f_{\mathfrak p}/[E:\QQ]\) in the truncated count.
+
+If \(k=1\), the crude bound \(N(r;E)\le\log D\) suffices. If
+\(k=2\), exactly two pair characters are nontrivial. Charge each
+of their gap valuations with weight \(1/2\) and the fixed pair
+valuation with weight \(1\). These charges sum to at least one
+unless a single nontrivial pair gap has valuation one, when the
+half-weight bound applies. Thus \(N(r;E)\le2\log H+\log 2\).
+Combining with \eqref{eq:explicit-discriminant} and
+\eqref{eq:explicit-vojta} shows that for \(k=1\) and \(k=2\) the
+limiting ratios of the coefficients of \(\log x\) and \(\log H\),
+as both errors tend to zero, are \(2/11\) and \(1/8\), respectively.
+
+Now let \(k=4\). The finite count satisfies
+\[
+ N(r;E)\le\tfrac12(\log D-\log g)+\log 2 .
+ \label{eq:explicit-count}
+\]
+For \(p\nmid g\), the half-weight bound applies when \(v_p(D)=1\),
+and otherwise the trivial bound \(\log p\) is enough. For
+\(p\mid g\), we have \(v_p(D)\ge3v_p(g)\), so
+\(\tfrac12(v_p(D)-v_p(g))\log p\ge\log p\). We allow a separate
+\(\log 2\) for \(p=2\).
+
+Compute \(h(r)=h([U:V])\) from its local contributions. At three
+of the four relative-sign patterns, \(\max(|U|,|V|)\ge 2\sqrt{x}\).
+At the remaining pattern both factors are differences and the
+maximum is at least \(\max(u,v)/(2\sqrt z)\ge H/(4\sqrt z)\).
+The archimedean average is at least
+\(\tfrac14(\log x+\log H)-O(1)\).
+At a rational prime \(p\), average the valuation \(v_p\), normalized by
+\(v_p(p)=1\), over all embeddings into \(\overline{\QQ}_p\).
+A relative-sign flip interchanges each \(U\) or \(V\) with its
+opposite factor up to sign. Thus their separate mean valuations are
+\(v_p(u)/2\) and \(v_p(v)/2\), respectively. The mean of their
+minimum is at most \(v_p(g)/2\). Summing the finite contributions
+gives
+\[
+ h(r)\ge\tfrac14(\log x+\log H)-\tfrac12\log g-O(1).
+ \label{eq:explicit-height}
+\]
+Using \eqref{eq:explicit-discriminant}--\eqref{eq:explicit-height}
+and \(D\le H^3\) now yields
+\[
+ \left(\frac{1-\delta}{4}-\frac{3\beta}{2}\right)\log x
+ \le \left(3-\frac{1-\delta}{4}\right)\log H+O_{\varepsilon,\delta}(1).
+\]
+In this inequality we have discarded the nonpositive term
+\(-\delta\log g/2\). The ratio of the two coefficients tends to \(1/11\)
+as \(\varepsilon,\delta\) tend to zero. The limiting ratios in the
+other two cases are larger. Choosing fixed errors so that all three
+ratios exceed \(\theta\) proves the assertion for sufficiently large
+\(x\), with a computable threshold.
+\end{proof}
+
 \section{Relation to earlier gap results}
 
 An earlier note~\cite{EarlierNote} already derived the power bound for
@@ -178,9 +310,10 @@ note gives a shorter reduction to the moving binary-form inequality and
 an explicit procedure for computing a positive exponent.
 
 
-Granville \cite[p.~996]{Granville} deduced finiteness for three
-consecutive integers under classical $abc$. For each fixed span,
-finiteness under $abc$ is recorded by Feng et al.\ \cite[Remark~4.2]{Feng}.
+Granville \cite[Theorem~7]{Granville} showed under classical $abc$
+that the span of three consecutive terms tends to infinity. His argument
+handles two fixed positive offsets, which need not be equally spaced.
+Feng et al.\ \cite[Remark~4.2]{Feng} also record finiteness for each fixed span.
 Murty and Pasten \cite[Theorem~1.2]{MurtyPasten}, applied to
 $X(X+a)(X+b)$, give $b\gg(\log x)^{1/(2\beta)}$ under classical
 $abc$, with their degree-three constant $\beta>0$. Their coefficient
@@ -200,11 +333,12 @@ optimal exponent.
 \section*{AI Usage}
 
 OpenAI Dot (Astra 6.3, Max reasoning) searched the literature, developed
-both arguments, and drafted the note. No Lean formalization is claimed.
+the arguments, and drafted the note. No Lean formalization is claimed.
 
 \paragraph{AI Reviewers.}
-A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked both
-reductions and compared them with earlier results.
+A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked the first two reductions. A separate Astra 6.3 agent (Max
+reasoning) reviewed the third argument, sharpened the exponent, and
+compared it with earlier results.
 
 \enlargethispage{\baselineskip}
 \begin{thebibliography}{99}

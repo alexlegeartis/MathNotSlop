@@ -5,7 +5,7 @@ Part of [Solving Small and Large Open Problems](https://mathnotslop.github.io/) 
 
 ## Abstract
 
-Let $u_1<u_2<\cdots$ be the powerful positive integers. In 1976 Erdős predicted that $u_{n+2}-u_n>u_n^c$ for some fixed $c>0$. We deduce this for arbitrary, not necessarily equally spaced, triples from the moving binary-form theorem in OpenAI's $\mathit{The\ abc\ conjecture}$. A second proof from the effective truncated Vojta inequality shows that a positive rational $c$ is computable. Neither proof estimates the optimal exponent, or produces a numerical exponent here.
+Let $u_1<u_2<\cdots$ be the powerful positive integers. In 1976 Erdős predicted that $u_{n+2}-u_n>u_n^c$ for some fixed $c>0$. We deduce this for arbitrary, not necessarily equally spaced, triples from the moving binary-form theorem in OpenAI's $\mathit{The\ abc\ conjecture}$. A second proof from the effective truncated Vojta inequality shows that a positive rational $c$ is computable. A third argument proves the bound for every exponent below $1/11$ once the first term is sufficiently large.
 
 ## Theorem 1
 
@@ -62,12 +62,27 @@ outside $Z'$. If $(x:s)\in Z'$, compute its finitely many possible rational valu
 
 For $\eta=1/4$ and a powerful triple, (1) yields $\log x\le4[M_\eta(1+\log b)+\log2]$. Since $\log b\ge\log2$, we may compute an integer $L$ strictly exceeding $4[M_\eta(1+1/\log2)+1]$ and take $c=1/(2L)$. This handles $b\le x$ strictly; $b>x$ is again immediate. This proves computability, not a practical running time or a number $c$ displayed in this note.
 
+## Theorem 3: an explicit asymptotic exponent
+
+For every $0<\theta<1/11$ there is a computable threshold beyond which $z-x>x^\theta$ for every powerful triple $x<y<z$. This does not assert that $1/11$ itself is attained or optimal. The complete proof is in §3 of the [PDF](note.pdf).
+
+Write $u=y-x$, $v=z-y$, $H=u+v$, $D=uvH$, and $g=\gcd(u,v)$. The primitive rational abc inequality bounds the product of the three squarefree kernels and gives
+$d(E)\le\frac12\log D+\frac32\beta\log x+O_\beta(1)$
+for $E=\mathbb Q(\sqrt x,\sqrt y,\sqrt z)$ and any fixed small $\beta>0$.
+
+Apply OpenAI’s [three-mark corollary](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L308-L346) with containing field $E$ to
+$r=(\sqrt x+\sqrt y)/(\sqrt y+\sqrt z)$. When all four relative sign patterns occur, the archimedean and finite contributions give
+$h(r)\ge(\log x+\log H)/4-(\log g)/2-O(1)$.
+A simple odd prime of a pair gap where the relative sign can change contributes in only half of the embeddings; the remaining primes can be charged to their gap valuations. This gives
+$N(r;E)\le(\log D-\log g)/2+\log 2$.
+Combining the bounds cancels the $\log g$ terms apart from a favorable error, and the ratio of the coefficients of $\log x$ and $\log H$ tends to $1/11$. The two smaller sign groups give larger limiting ratios.
+
 ## Prior scope
 
 [Our earlier note](https://github.com/alexlegeartis/MathNotSlop/tree/a5ab6d70f1851919e74f6e8f7dfeb56d87a199e5/results/number-theory/vojta-erdos-powerful-gap) already derives the power bound for arbitrary triples via effective Vojta on the projective plane. The present note gives a shorter reduction to moving binary forms and an explicit procedure to compute a positive exponent.
 
 * P. Erdős, “Problems and results on number theoretic properties of consecutive integers and related questions,” Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (Winnipeg, 1975), Congressus Numerantium **16**, Utilitas Math., Winnipeg, 1976, pp. 25–44, specifically [printed p. 31](https://old.renyi.hu/~p_erdos/1976-39.pdf#page=7). The formula for $u_{n+2}^{(2)}-u_n^{(2)}$ has no equal-spacing requirement. The article is published in 1976 despite the 1975 conference date.
-* A. Granville, [“ABC allows us to count squarefrees”](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf#page=6), Int. Math. Res. Not. 1998, no. 19, 991–1009, p. 996, DOI 10.1155/S1073792898000592. Its observation about powerful triples is finiteness for the fixed unit common difference under classical abc, not the predicted power lower bound on arbitrary spans.
+* A. Granville, [“ABC allows us to count squarefrees”](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf#page=6), Int. Math. Res. Not. 1998, no. 19, 991–1009, p. 996, DOI 10.1155/S1073792898000592. Its Theorem 7 shows that the span tends to infinity under classical abc by treating two fixed offsets, which need not be equally spaced. It does not give the predicted power lower bound.
 * T. Feng et al., [“Semi-autonomous mathematics discovery with Gemini: A case study on the Erdős problems”](https://arxiv.org/pdf/2601.22401v3#page=22), arXiv:2601.22401v3 (2026), Remark 4.2, records finiteness for every fixed span under classical abc.
 * M. R. Murty and H. Pasten, [“Counting squarefree values of polynomials with error term”](https://people.math.harvard.edu/~hpasten/preprints/SqfErrIJNT.pdf#page=2), Int. J. Number Theory **10** (2014), 1743–1760, Theorem 1.2. Applied to $X(X+a)(X+b)$, their classical-abc estimate gives $b\gg(\log x)^{1/(2\beta)}$ for powerful triples, for their degree-three constant $\beta>0$. The height cost is $\exp(O(b^{2\beta}))$ rather than a power of $b$.
 * R. van Rijn, [“Erdős Problem 943 and the Asymptotics of Square-Full Triples”](https://hexagonmath.org/2612.02061v1), 14 Dec. 2026, uses products of marked lines to count pairs with a prescribed sum or difference, not to exclude three powerful integers of small span.
@@ -80,8 +95,8 @@ The separate question of whether infinitely many triples of consecutive terms of
 
 ## AI Usage
 
-OpenAI Dot (Astra 6.3, Max reasoning) searched the literature, developed both arguments, and drafted the note. No Lean formalization is claimed.
+OpenAI Dot (Astra 6.3, Max reasoning) searched the literature, developed the arguments, and drafted the note. No Lean formalization is claimed.
 
 ## AI Reviewers
 
-A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked both reductions and compared them with earlier results.
+A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked the first two reductions. Another Astra 6.3 agent (Max reasoning) reviewed the third argument, sharpened the exponent, and compared it with earlier results.
