@@ -6,3 +6,7 @@
 **Status:** Proof for deletion of arbitrary sets of at most $\ell$ vertices, not the different notion requiring the deleted set to induce a connected subgraph.
 
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
+
+## Sharp leading coefficient
+
+The [supplement](supplement/solution.md) ([PDF](supplement/note.pdf)) constructs graphs of order (1+o(1)) k^(ℓ/(ℓ−1)) for every fixed ℓ ≥ 3 and every sufficiently large k, matching the upper coefficient. It uses projective polarity, cliques over absolute points and degree completion that preserves the required neighborhoods.
