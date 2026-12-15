@@ -13,7 +13,7 @@
 \thanks{\href{https://opensmallproblems.github.io/}{OpenSmallProblems}. The question is due to Kitaev [1].}
 \begin{document}
 \begin{abstract}
-We construct an infinite family of minimal non-word-representable graphs by joining ordered triangles of a complete graph on four vertices with two strips of triangular prisms. Their four-cycle balance equations alone are consistent. To detect the obstruction we give a general criterion: add signed boundaries of triangles, holes and diamonds, and halve even boundaries with a parity correction to their costs. A finite graph fails to be word-representable precisely when one can obtain twice an odd circulation at cost zero. This generates a forbidden induced family, not a structural catalogue of all minimal graphs.
+Two strips of triangular prisms attached to a complete graph on four vertices give an infinite family of minimal non-word-representable graphs. Their four-cycle balance equations alone are consistent. For arbitrary assemblies of such complete graphs and strips we characterize both word-representability and minimal obstructions by signs on triangular faces. Within this class, recognition is polynomial-time at maximum degree five and NP-complete at maximum degree six. For general finite graphs we give a criterion using addition and parity-corrected halving of cycle boundaries. It generates a forbidden induced family, not a structural list of all minimal graphs.
 \end{abstract}
 \maketitle
 \section{The question}
@@ -113,6 +113,7 @@ If a graph is not word-representable, realization shows the integer system is in
 
 Let $D_0=0$. If projected proofs have height at most $D$, a lift, treating the current upper bound as a leaf, has height at most $2D$. Its coefficient satisfies $|h|\le 2^{2D}$, since at each level addition at most doubles the maximum absolute coefficient. The copies needed to cancel $h$ or raise it to a power of two can be summed in a balanced tree of height at most $2D$. Adding this sum and doing at most $2D$ halvings increases the height over the current bound by at most $4D+1$. There are at most $n$ successive upper bounds to eliminate before a last addition of the lower bound. Thus $D_r=n(4D_{r-1}+1)+1$ suffices and $D_r\le(6n)^r$. Expanding the original box bounds adds at most $n$ levels. For a cutoff depending only on $n$, one may replace $r$ by $\binom n2$. This bound is for exhaustive generation, not for efficiency.
 
+\clearpage
 \section{A two-parameter family of minimal obstructions}
 
 Write $uvw$ for the oriented triangle $u\to v\to w\to u$ as an integral chain. In the complete graph on $a,b,c,d$ put
@@ -163,6 +164,52 @@ If a core vertex is deleted, color the remaining core triangle with any three di
 Deleting a vertex creates no new cycles and does not change edges on surviving vertices. Hence all surviving nonclique four-cycles have the required ascents. The coloring criterion applies, and heredity under deleting letters from a representing word proves minimality.\end{proof}
  The family is infinite: its graphs have $3(s+t)-2$ vertices.
 
+\clearpage
+\section{Arbitrary assemblies of complete graphs and strips}
+
+Start with disjoint copies of $K_4$, called blocks. Give the four triangular faces of each block coherent traversals: their sum as integral chains is zero. For example on $a,b,c,d$ take $abc,acd,adb,bdc$. Join any pairs of faces by strips of lengths at least five. At each end map the three positions bijectively to the chosen face, in any order. The two ends may lie in the same block, even on the same face. Repeated connections are allowed. Internal vertices are always fresh, and there are no additional edges.
+
+Assign a sign $x_P\in\{-1,1\}$ to each face $P$. At an end on $P$, put $\delta=1$ if the position order agrees cyclically with its coherent traversal, and $-1$ otherwise. Consider the following constraints:
+
+\begin{itemize}
+\item On each block, exactly two of its four signs are positive.
+\item For each strip from $P$ to $Q$ with end signs $\delta,\delta'$, require $\delta x_P=\delta' x_Q$.
+\end{itemize}
+
+\begin{theorem}
+An assembly is word-representable if and only if its sign system is feasible. It is a minimal forbidden induced subgraph if and only if the system is infeasible, dropping any one strip equation makes it feasible, and each block has at least two distinct faces used by strips.
+\end{theorem}
+
+\begin{proof} Contract each block and each internal layer to a point and replace each matching between consecutive layers by a single edge. The resulting graph is a subdivision of a multigraph, with each original edge replaced by a path of length at least five. Even an original loop becomes a cycle of length at least five, and parallel edges have disjoint path interiors. Thus the projected graph is simple and has no cycle of length at most four. A closed walk with one or three nonstationary steps is impossible. Four such steps would require an immediate reversal, forcing a repeated vertex of the original cycle because an interface is a matching. With two such steps, a simple four-cycle has one horizontal step on each side of that same matching, giving a strip square. The corresponding triangle case is impossible, as a reversal is then immediate. Thus all triangles lie inside blocks or layers and the only four-cycles not spanning cliques are the strip squares. This argument uses no restriction on the bijections or the number of strips meeting a face.
+
+In a semi-transitive orientation, the signed edge sum around a coherently traversed face is $1$ or $-1$. These values sum to zero on each block. Summing the square equations along any strip shows that its two end sums in position order are equal. This proves necessity.
+
+Conversely, each balanced sign pattern on one block is realized by a coloring of its vertices with four distinct colors, with edges directed toward the larger color. Indeed any such coloring gives two positive signs. Permuting the four vertices permutes the four faces and either preserves every coherent traversal or reverses all of them. The even permutations act transitively on pairs of faces: if necessary, swap the two target faces to make a given permutation even. Hence all six patterns occur. The sign of the colored triple in position order is its signed edge sum, so the constraints allow interpolation along every strip as in Theorem 2. The resulting coloring satisfies the coloring criterion.
+
+For minimality, deleting any internal vertex breaks a single strip. A semi-transitive orientation after this deletion yields a solution of all constraints except possibly that strip equation. Also, a block with at most one used face prevents minimality. Delete the vertex outside that face, or any vertex in an unused block. All strips remain intact. Any solution read from a semi-transitive orientation after deletion would extend to a solution before deletion, since a single prescribed sign always extends to two positive and two negative signs.
+
+For sufficiency suppose the three minimality conditions hold. If an internal vertex is removed, use a solution omitting its strip equation, fill all intact strips and fill the damaged strip by the interpolation at an incomplete internal layer in Theorem 2. If a block vertex is removed, at least one strip has a damaged end: only one face of the block avoids this vertex. Choose any such strip and a solution omitting only its equation. Color all blocks according to this solution and restrict to surviving vertices. Every strip with two full ends still satisfies its equation, even if it is attached to the damaged block. For every other strip, impose the sign of the full end if present, and otherwise choose either sign. At each incomplete end the surviving pair admits a compatible full neighbor of this prescribed sign. At least three transitions remain, so interpolate. This construction changes no surviving block color. In particular it works simultaneously at all strips incident to the deletion, including strips damaged at both ends. The coloring criterion now proves minimality.
+
+\end{proof}
+
+\section{Recognition on these assemblies}
+
+\begin{theorem}
+On assemblies of maximum degree at most five, word-representability can be decided in polynomial time. With maximum degree at most six the problem is NP-complete, even if every strip has length five and every equation is an equality of coherent face signs.
+\end{theorem}
+
+\begin{proof} The decomposition can be recovered in polynomial time. The components of the edges lying in triangles are precisely the blocks and the internal triangular layers. After contraction and removal of the block vertices, the internal layers of each strip form a separate path. Restore the two block ends of each path and read off the position matchings along it. These tests can also check that a proposed construction has no extra edges.
+
+Any three faces of a block, with repetitions allowed, have a common vertex. Three incident strip ends would raise its degree to at least six, since each end supplies a distinct neighbor outside the block. With maximum degree five, at most two faces per block are constrained. Every assignment to these faces extends to a balanced block. It remains to test equality and negation constraints, which takes one signed propagation from an arbitrary starting sign in each connected component of the graph of face equations.
+
+For hardness use Schaefer's not-all-equal satisfiability problem [8, NP2]: two-color a set system with sets of size at most three so that every set contains both colors. Repeat an element to pad a smaller set to a triple; an empty set can be replaced by three copies of a fresh element, an impossible constraint. Make one block per triple and use three distinct faces for the three positions. A fourth sign can complete the balance precisely when the three position signs are not all equal.
+
+For each element make a separate block for each occurrence, designating just one face in that block. Join these designated faces in a path, and join each to its own position face in its triple block. Use strips of length five with matching coherent orders throughout. The path propagates one common sign. The other three faces of each occurrence block can be filled freely subject to balance. Thus a solution is equivalent to a two-coloring of the set system. Each block has at most three incident strip ends, so the maximum degree is at most six. The construction is linear in the number of occurrences, and a feasible sign assignment is an NP certificate by Theorem 3.\end{proof}
+
+All these assemblies are four-colorable even without feasibility. Color the blocks arbitrarily with four distinct colors each. Fill strips independently, coloring successive layers with distinct colors avoiding the preceding layer in corresponding positions. When just one layer remains, each position has at least two allowed colors, and together the three lists contain at least three colors: otherwise every forbidden pair would be the same, impossible since the preceding triple has three distinct colors. Distinct representatives therefore exist. This last coloring need not have balanced squares.
+
+The degree distinction in Theorem 4 is for this class of assemblies. General recognition was already known to be NP-complete, including on triangle-free graphs [2]. The finite color checks used in these proofs are also reproduced by the accompanying Python script.
+
 \section*{AI Usage}
 
 OpenAI Dot developed the boundary rules and the prism-strip construction, checked the proofs and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
@@ -175,5 +222,6 @@ OpenAI Dot developed the boundary rules and the prism-strip construction, checke
 \bibitem{r5} J. Propp, \href{https://doi.org/10.37236/9474}{\emph{Lattice structure for orientations of graphs}}. Electronic Journal of Combinatorics 32 (2025), P4.26.
 \bibitem{r6} S. Kitaev and J. Zhong, \href{https://arxiv.org/pdf/2611.08553}{\emph{Algorithms for short human-verifiable proofs of non-word-representability}}. arXiv:2611.08553 (2026).
 \bibitem{r7} V. Chvátal, \href{https://doi.org/10.1016/0012-365X(73)90167-2}{\emph{Edmonds polytopes and a hierarchy of combinatorial problems}}. Discrete Mathematics 4 (1973), 305--337.
+\bibitem{r8} T. J. Schaefer, \href{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf}{\emph{The complexity of satisfiability problems}}. STOC 1978, 216--226, problem NP2.
 \end{thebibliography}
 \end{document}
