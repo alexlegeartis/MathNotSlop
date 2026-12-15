@@ -11,3 +11,5 @@
 **Alexey Kravatskiy** · 15 December 2026
 
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
+
+[Corollary on arbitrary products and powers](PRODUCT-POWERS.md)
