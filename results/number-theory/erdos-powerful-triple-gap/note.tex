@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.86in,bottom=.84in,left=.98in,right=.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[final]{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\openabc}{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L172-L197}{Theorem B}}
+\newcommand{\openvojta}{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L252-L283}{Theorem A}}
+\hypersetup{pdftitle={Erdos's Conjecture on the Span of Three Powerful Numbers (1976)},pdfauthor={Alexey Kravatskiy}}
+\title{Erd\H{o}s's Conjecture on the Span of\\ Three Powerful Numbers (1976)}
+\author{Alexey Kravatskiy}
+\date{\href{https://mathnotslop.github.io/}{Part of Solving Small and Large Open Problems}\\[3pt]
+\small Assisted by OpenAI Dot\\[3pt]15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s conjectured that the span of three consecutive terms of the
+powerful-number sequence is greater than a fixed positive power of the
+first term. The moving binary-form inequality proves this without requiring
+the three terms to be equally spaced. A separate argument using the
+effective truncated Vojta inequality shows that the exponent can be
+computed.
+\end{abstract}
+
+\section{Erd\H{o}s's conjecture}
+
+A positive integer is powerful if every prime dividing it occurs to
+exponent at least two. Let $u_1<u_2<\cdots$ be the increasing sequence of
+powerful integers. Erd\H{o}s \cite[p.~31]{Erdos} conjectured that
+$u_{n+2}-u_n>u_n^c$ for some constant $c>0$. The conjecture gives a power
+lower bound for the span even when the two gaps are unequal.
+
+\begin{theorem}\label{thm:main}
+There is a computable rational $c\in(0,1)$ such that every triple of
+powerful integers $x<y<z$ satisfies $z-x>x^c$. In particular,
+$u_{n+2}-u_n>u_n^c$ for every $n\ge1$.
+\end{theorem}
+
+We give a short proof of existence first and then prove computability.
+The exponent in the latter proof is not evaluated numerically.
+
+\subsection{Existence from the moving binary-form theorem}
+
+Write $y=x+a$ and $z=x+b$. If $b>x$ the claimed inequality holds for
+any $c\in(0,1)$, so assume $2\le b\le x$. The quartic
+\[
+ F(X,Y)=XY(X+aY)(X+bY)
+\]
+is primitive integral and squarefree. For $P=(x:1)$ we have
+$h(P)=\log x$ and $h(F)=\log\max(1,a+b,ab)\le 2\log b+\log 2$.
+Both tuples are primitive, so the count in \cite[\openabc]{ABC}
+is exactly $\log\rad(xyz)$. Since $x,y,z$ are powerful and $y,z\le2x$,
+\begin{equation}\label{eq:powerful}
+ \log\rad(xyz)
+ \le \tfrac12(\log x+\log y+\log z)
+ \le \tfrac32\log x+\log 2 .
+\end{equation}
+The theorem over $\QQ$ with form degree $4$ and tolerance $1/4$ gives
+a constant $C\ge1$ such that
+\[
+ \tfrac14\log x\le 2C\log b+J,\qquad J=\log 2+C(1+\log 2).
+\]
+As $\log b\ge\log2$, any positive $c$ less than both $1$ and
+$(8C+4J/\log2)^{-1}$ proves the strict inequality. This argument does
+not compute $C$; the cited theorem does not claim an effective error constant.
+
+\section{Computing a positive exponent}
+
+The following bound, which does not require powerfulness, gives a
+different proof of Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:effective}
+For every rational $\eta\in(0,1/2)$ one can compute a positive integer
+$M_\eta$ such that
+\begin{equation}\label{eq:effective}
+ (2-\eta)\log x
+ \le \log\rad\bigl(x(x+a)(x+b)\bigr)+M_\eta(1+\log b)
+\end{equation}
+for all positive integers $x,a,b$ with $0<a<b\le x$.
+\end{lemma}
+
+\begin{proof}
+Write $R=\log\rad(x(x+a)(x+b))$.
+Use $X_0=\PP^1_{\QQ}\times\PP^1_{\QQ}$ with the six fibers over
+$0,1,\infty$ in either factor as the reduced divisor $D_0$.
+The fibers have simple normal crossings, and
+$K_{X_0}+D_0=\mathcal O(1,1)$. Apply \cite[\openvojta]{Vojta}
+with $S=\{\infty\}$, the product model over $\mathbb Z$ and its six
+marked fibers, and degree bound one. For the big line bundle take
+$\mathcal O(1,1)$ as well. For both heights use the four Segre
+monomials as generating sections; the resulting maximum-norm height
+is the sum of the two projective heights. The theorem with
+$\epsilon=\eta/2$ computes a proper closed $Z\supset D_0$ and a
+constant $C$.
+
+Evaluate at $Q=((x+a:x),(x+b:x))$ and set $g_1=\gcd(x,a)$,
+$g_2=\gcd(x,b)$. The height of $Q$ is
+$\log(x+a)+\log(x+b)-\log(g_1g_2)$. Each counted prime divides
+$x(x+a)(x+b)ab$. Each additional prime outside $x(x+a)(x+b)$
+divides $ab/(g_1g_2)$. Hence the count is at most
+$R+\log(ab)-\log(g_1g_2)$. If $Q\notin Z$, the theorem gives
+\begin{align*}
+ (2-\eta)\log x
+ &\le R+\log(ab)-\epsilon\log(g_1g_2)+C\\
+ &\le R+2\log b+C.
+\end{align*}
+
+For $Q\in Z$, pull back the equations of $Z$ by
+\[
+ [X:A:B]\longmapsto ((X+A:X),(X+B:X)).
+\]
+On $X\ne0$ this map is an isomorphism onto the product of the two
+finite affine charts. Substitution of the Segre coordinates thus gives
+a nonzero homogeneous integral polynomial $G(X,A,B)$ of some degree
+$m$ that vanishes at $(x,a,b)$. Write it as
+$G=\sum_j G_j(A,B)X^j$ and let $\|G\|_1$ be the sum of absolute values
+of its coefficients. If $G(X,a,b)$ is not identically zero, its
+integer coefficients have magnitude at most $\|G\|_1 b^m$. The
+Cauchy root bound gives $x\le1+\|G\|_1 b^m$, which suffices for
+\eqref{eq:effective} since $R\ge0$. A nonzero constant
+specialization cannot have a root.
+
+It remains to consider parameters for which all the coefficients
+$G_j(a,b)$ vanish. Choose any nonzero homogeneous coefficient
+$G_j(A,B)$. Then $a/b$ lies in the finite computable list of rational
+roots of $G_j(T,1)$ in $(0,1)$. Write each such ratio as
+$A_0/B_0$ in lowest terms, so $a=A_0s$ and $b=B_0s$ with integral
+$s\ge1$.
+
+For this fixed ratio use $\PP^1_\QQ$ with the four marks
+$0,-A_0,-B_0,\infty$. The log canonical bundle is $\mathcal O(2)$;
+take $\mathcal O(1)$ as the big line bundle. Use the generating
+monomials of degrees two and one, respectively, and $S=\{\infty\}$.
+Use the usual projective-line model with the four sections after
+inverting the primes dividing $A_0B_0(B_0-A_0)$, which may only remove
+primes from the contact count. Theorem A with degree bound one and
+tolerance $\eta$ computes a finite exceptional set $Z'$ and a
+constant $C'$.
+
+At $(x:s)$ set $g=\gcd(x,s)$. Its height is $\log x-\log g$ since
+$s\le x$, and the count is at most $R+\log s-\log g$: the additional
+primes outside the three integers in $R$ must divide $s/g$.
+If $(x:s)\notin Z'$ we obtain
+\[
+ (2-\eta)\log x\le R+\log s+(1-\eta)\log g+C'
+ \le R+2\log b+C'.
+\]
+The rational points of $Z'$ can be found by factoring its polynomial
+equations. For each admissible finite ratio $q=x/s$ they give
+$x=qs\le\max(1,q)b$. This again suffices for \eqref{eq:effective}.
+Taking an integer upper bound for the finitely many constants proves
+the lemma.
+\end{proof}
+
+To finish, take $\eta=1/4$ in Lemma~\ref{lem:effective} and apply
+\eqref{eq:powerful}. When $2\le b\le x$,
+\[
+ \log x\le 4[M_{1/4}(1+\log b)+\log 2].
+\]
+Choose an integer $L>4[M_{1/4}(1+1/\log2)+1]$ and take
+$c=1/(2L)$. The inequality is strict, and the same $c$ works if
+$b>x$.
+
+\section{Relation to earlier gap results}
+
+Granville \cite[p.~996]{Granville} deduced finiteness for three
+consecutive integers under classical $abc$. For each fixed span,
+finiteness under $abc$ is recorded by Feng et al.\ \cite[Remark~4.2]{Feng}.
+Murty and Pasten \cite[Theorem~1.2]{MurtyPasten}, applied to
+$X(X+a)(X+b)$, give $b\gg(\log x)^{1/(2\beta)}$ under classical
+$abc$, with their degree-three constant $\beta>0$. Their coefficient
+factor is $\exp(O(b^{2\beta}))$. Van Rijn \cite{VanRijn} also uses
+products of marked lines, to count pairs with a prescribed sum or
+difference. Chan
+\cite[\S5]{ChanShort} used $abc$ to exclude small-step three-term
+arithmetic progressions of powerful numbers, and later obtained the
+optimal common-difference exponent assuming $abc$
+\cite[Theorem~2]{ChanAP}. OpenAI \cite[Theorems~1.1--1.2]{EMW} excludes
+step one and two and obtains bounds for three-term arithmetic
+progressions. Its discussion explicitly distinguishes Erd\H{o}s's
+span conjecture from its own equal-gap result. Theorem~\ref{thm:main}
+makes no assumption on the two gaps and does not determine the
+optimal exponent.
+
+\section*{AI Usage}
+
+OpenAI Dot with Astra assisted with literature searches and produced
+the two proof arguments and this draft. Independent AI reviewers
+checked the reductions and the distinction from equal-gap results.
+The arithmetic inputs are the cited OpenAI preprints; this note
+contains no Lean formalization.
+
+\enlargethispage{\baselineskip}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{2pt}
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+\href{https://old.renyi.hu/~p_erdos/1976-39.pdf\#page=7}{Problems and results on number theoretic properties of consecutive integers and related questions},
+\emph{Proceedings of the Fifth Manitoba Conference on Numerical Mathematics}
+(Winnipeg, 1975), Congressus Numerantium \textbf{16}, Utilitas Math.,
+Winnipeg, 1976, pp.~25--44.
+\bibitem{ChanShort}
+T.~H.~Chan, \href{https://doi.org/10.1017/S0004972722000995}{A note on powerful numbers in short intervals},
+\emph{Bull.\ Aust.\ Math.\ Soc.}\ \textbf{108} (2023), 99--106.
+\bibitem{ChanAP}
+T.~H.~Chan, \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{Arithmetic progressions among powerful numbers},
+\emph{J.\ Integer Seq.}\ \textbf{26} (2023), Article~23.1.1.
+\bibitem{Feng}
+T.~Feng, T.~Trinh, G.~Bingham, et al.,
+\href{https://arxiv.org/pdf/2601.22401v3\#page=22}{Semi-autonomous mathematics discovery with Gemini: A case study on the Erd\H{o}s problems},
+arXiv:2601.22401v3, 2026.
+\bibitem{MurtyPasten}
+M.~R.~Murty and H.~Pasten,
+\href{https://people.math.harvard.edu/~hpasten/preprints/SqfErrIJNT.pdf\#page=2}{Counting squarefree values of polynomials with error term},
+\emph{Int.\ J.\ Number Theory}\ \textbf{10} (2014), 1743--1760.
+\bibitem{VanRijn}
+R.~van Rijn, \href{https://hexagonmath.org/2612.02061v1}{Erd\H{o}s Problem 943 and the Asymptotics of Square-Full Triples},
+preprint, 14 December 2026.
+\bibitem{Granville}
+A.~Granville, \href{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf\#page=6}{ABC allows us to count squarefrees},
+\emph{Int.\ Math.\ Res.\ Not.}\ 1998, no.~19, 991--1009.
+\bibitem{ABC}
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The $abc$ conjecture},
+preprint, 11 December 2026.
+\bibitem{EMW}
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L238-L274}{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+preprint, 14 December 2026.
+\bibitem{Vojta}
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026.
+\end{thebibliography}
+\end{document}
