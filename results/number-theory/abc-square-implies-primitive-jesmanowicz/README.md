@@ -1,12 +1,23 @@
-# The Square-Exponent $abc$ Bound Implies the Primitive Jeśmanowicz Conjecture
+# The Primitive Jeśmanowicz Conjecture (1956)
 
-| Area | Problem | Result | Status |
-|---|---|---|---|
-| Number theory | [Jeśmanowicz’s primitive Pythagorean conjecture (1956)](https://doi.org/10.14708/wm.v1i2.2796) | The explicit [square-exponent $abc$ bound](https://www.ams.org/notices/200210/fea-granville.pdf#page=4) implies the primitive conjecture. It suffices even to assume $C\le(2\operatorname{rad}(ABC))^{63/25}$. | Conditional implication |
+**Problem.** The primitive form of [Jeśmanowicz's 1956 conjecture](https://geodesic.mathdoc.fr/articles/10.14708/wm.v1i2.2796/) asks whether $a^x+b^y=c^z$ has any positive integer solution other than $(2,2,2)$ when $a^2+b^2=c^2$ and $\gcd(a,b)=1$.
 
-For a primitive positive Pythagorean triple $(a,b,c)$, the only positive integer solution to $a^x+b^y=c^z$ is $(2,2,2)$ under the stated hypothesis. The theorem does not cover arbitrarily scaled triples.
+**Answer.** No. [Beal's theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L115-L121) and the [absolute spectral height inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L844-L866) reduce any counterexample to $c<128$. An exact calculation checks all 20 primitive triples in the resulting range. The conjecture with an arbitrary common multiplier is outside the scope of the proof.
 
-- [Article](note.pdf) · [LaTeX](note.tex) · [Proof](solution.md)
-- \`python3 verify.py\` checks Browkin’s 12 tabulated triples and replays all finite residual cases, including 580 ordered exponent pairs at $z=6,7$ with exact integer arithmetic.
+**Status:** Proof via reduction. Not formalized in Lean.
 
-Proof date: 8 December 2026.
+The [8 December argument](https://github.com/alexlegeartis/MathNotSlop/blob/3f93c342526ec2e370d3e783ae35ce8bcbf1a6af/results/number-theory/abc-square-implies-primitive-jesmanowicz/solution.md) supplied the unconditional small-exponent exclusions but required a further explicit $abc$ conjecture for the full primitive statement. The present proof does not use that conjecture.
+
+**Alexey Kravatskiy** · 15 December 2026
+
+[Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [Exact verifier](verify.js)
+
+Run `node verify.js` to reproduce the rational inequalities and the 324,300 integer comparisons.
+
+## AI Usage
+
+OpenAI Dot (Astra 6.3, Max reasoning) developed the spectral-height reduction, implemented the exact verifier, and drafted the proof.
+
+## AI Reviewers
+
+A separate OpenAI Dot reviewer (Astra 6.3, Max reasoning) independently checked the spectral-height argument and reran the exact checks.

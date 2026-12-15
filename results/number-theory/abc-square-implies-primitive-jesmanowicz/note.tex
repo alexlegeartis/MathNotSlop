@@ -1,229 +1,156 @@
 \documentclass[11pt]{article}
+\usepackage[letterpaper,top=.82in,bottom=.81in,left=.95in,right=.95in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=0.81in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Square-Exponent abc Bound Implies the Primitive Jesmanowicz Conjecture},pdfauthor={Alexey Kravatskiy}}
-
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[final]{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}
-\title{The Square-Exponent \texorpdfstring{$abc$}{abc} Bound Implies\\ the Primitive Je\'smanowicz Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\hypersetup{pdftitle={The Primitive Jeśmanowicz Conjecture (1956)},pdfauthor={Alexey Kravatskiy}}
+\title{The Primitive Jeśmanowicz Conjecture (1956)}
 \author{Alexey Kravatskiy}
-\date{8 December 2026}
-
+\date{Part of \href{https://mathnotslop.github.io/}{Solving Small and Large Open Problems}\\[3pt]
+\small Assisted by OpenAI Dot\\[3pt]15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The primitive Je\'smanowicz conjecture follows from the explicit bound \(C\le(2\operatorname{rad}(ABC))^{63/25}\) for coprime positive triples \(A+B=C\). In particular it follows from the stronger square-exponent \(abc\) bound. The proof restricts the possible exponents by a radical inequality and excludes the remaining cases by elementary congruences.
+We prove that \(a^x+b^y=c^z\) has only the solution \((x,y,z)=(2,2,2)\) for a primitive positive Pythagorean triple \((a,b,c)\). Beal's theorem leaves the cases in which one of the two leg exponents is at most two. A new choice of test intervals in the absolute spectral height inequality bounds any remaining counterexample by \(z\log c<33\). An exact finite check completes the proof.
 \end{abstract}
+\section{The primitive conjecture}
+The primitive form \cite{jes,miyazaki} of Jeśmanowicz's 1956 conjecture asks whether the quadratic identity gives the only positive integer solution for every primitive Pythagorean triple. The historical formulation also allows an arbitrary common multiplier \cite{fujita}. We address the primitive form only.
 
-\begin{theorem}
-Suppose every coprime positive triple \(A+B=C\) satisfies \(C\le(2\operatorname{rad}(ABC))^{63/25}\). Then for every primitive positive Pythagorean triple \(a^2+b^2=c^2\), the only positive integer solution of \(a^x+b^y=c^z\) is \((2,2,2)\).
+Feng, Cao and Wang \cite[Theorems 2 and 3]{feng} stated both conclusions in a 2024 preprint. Their argument proceeds via Gaussian integers. It does not explain how a solution with an odd leg exponent enters that representation, or why the resulting polynomial expressions cannot take values equal to powers at fixed integer inputs. Our proof instead uses absolute spectral heights \cite{spectral} and the dihedral cover used in the proof of Beal's theorem \cite{beal}.
+
+An earlier note \cite{dec8} obtained a conditional proof using the uniform inequality \(C\le(2\operatorname{rad}(ABC))^{63/25}\). We retain its unconditional small-exponent exclusions and do not use that inequality.
+\begin{theorem}\label{thm:main}
+Let \(a,b,c\) be positive integers with \(a^2+b^2=c^2\) and \(\gcd(a,b)=1\). If \(a^x+b^y=c^z\) for positive integers \(x,y,z\), then \((x,y,z)=(2,2,2)\).
 \end{theorem}
+\section{Reduction to small leg exponents}
+Write a nonstandard solution as \(u^h+v^t=c^z\), where \(\{u,v\}=\{a,b\}\) and \(h=\min(x,y)\), \(t=\max(x,y)\). The unconditional exclusions in \cite[\S~\S~1--6]{dec8} give \(z\ge 7\) and \(t\ge 9\): for \(z>2\), \(u^z+v^z<c^z\) gives \(t>z\), and \cite[\S~6]{dec8} excludes \((z,t)=(7,8)\). The primitive Euclidean parametrization \[
+a=m^2-n^2,\qquad b=2mn,\qquad c=m^2+n^2
+\] has \(m>n\ge 1\), \(\gcd(m,n)=1\) and opposite parities. It gives \(a=m^2-n^2\ge m+n>\sqrt c\) and \(b^2\ge 4(c-1)>c\), so \(x,y<2z\). It also gives \(c\ge5\) and shows that the even leg is divisible by four. Exactly one leg is divisible by three, and \(3\nmid c\), by the identity modulo three and coprimality.
 
-Granville and Tucker \cite[p.~1227]{GT} discuss the stronger square-exponent bound with coefficient \(1\). In Browkin's formulation \cite[\S2]{Browkin}, \(abc(2)\) and \(abc(21/10)\) are the two stated bounds, since no triple in his Table~1 has quality above \(2\). Baker's explicit \(abc\) conjecture \cite[Conjecture~4]{Baker} also suffices by Laishram and Shorey \cite[Theorem~1]{LS}. The conclusion is the primitive statement of Je\'smanowicz's conjecture \cite{Jes,Miyazaki}. Arbitrary simultaneous scalings are outside its scope. Kitayama, Tagawa and Urahashi \cite{KTU} give a related conditional result for a family of scaled triples with primitive core \((4k^2-1,4k,4k^2+1)\), where \(k\) is a power of a prime congruent to \(3\) modulo \(4\).
+The bases \(u,v,c\) are pairwise coprime, so Beal's theorem \cite[Theorem 1.1]{beal} gives \(h\le 2\). Set \[
+ A=-u^h,\qquad B=v^t,\qquad C=-c^z,\qquad H=z\log c,\qquad
+ \alpha=u^h/c^z.
+\] Then \(A=B+C\) is a primitive sum, \(0<\alpha<c^{2-z}\le 1/3125\), \(|B|=(1-\alpha)c^z\), and \(|A|\) is smaller than either \(|B|\) or \(|C|\).
+\section{The dihedral height comparison}
+Use the dihedral cover \(D\) and the determinant-one real metric of \cite{beal}, with \[
+ r^2=-B/C,\qquad U^3=\frac{1+r}{1-r},\qquad
+ P_U=[1-U:\zeta-\zeta^2U],
+\] where \(\zeta\) is a primitive cube root of unity. The six rational flags have short and long heights, respectively, \[
+ S_0=\tfrac12\log 2-\tfrac14\log 3,\qquad
+ S_1=\tfrac12\log 2+\tfrac14\log 3.
+\] We use the order profile \[
+ a_*(s)=2\,\mathbf1_{[1,L)}(s)+\mathbf1_{[L,T)}(s),\qquad
+ L=\tfrac{11}{4},\quad T=\tfrac{15}{4},\quad
+ R=\int a_*(s)\frac{ds}{s^2}=\tfrac{226}{165}.
+\] Thus frequencies below \(L\) use two local tests and the remaining frequencies below \(T\) use one.
 
-\section{Restricting the exponents}
+At each place \(\nu\) above a rational prime \(p\), write \(n_{\nu}=[E_{\nu}:\mathbb Q_p]/[E:\mathbb Q]\) in a Galois field \(E\) containing the marks. Use valuations normalized by \(v_p(p)=1\). Let \(g_{\nu}\) be a lower bound for the local gain in \cite[\S~4]{beal}, after subtracting the flag charge and dividing by \(R\). Write \(\delta_{\nu}\) for the finite-height correction in \cite[\S~3]{beal} and let a bar denote the mean over the fibre. For a target \(\gamma_{\nu}\) fixed across the fibre put \(\lambda_{\nu}=\gamma_{\nu}-\overline{g_{\nu}+\delta_{\nu}}\).
+\begin{lemma}\label{lem:height}
+For the profile above, \[
+ \sum_p\sum_{\nu\mid p}n_{\nu}\gamma_{\nu}\log p
+ \le \frac H6+R_D(\alpha)+\frac14\log 3+\Phi+
+       \sum_p\sum_{\nu\mid p}n_{\nu}\lambda_{\nu}\log p, \tag{1}
+\] where \(R_D(\alpha)=\tfrac12\log Z\), with \(Z\) the positive root of \(Z^3-3\alpha^{2/3}Z=4-2\alpha\). In the range \(0<\alpha<1/3125\) we have \(R_D(\alpha)<.2351\), and \(\Phi<-.3742\).
+\end{lemma}
+\begin{proof}
+Use \cite[Theorems 2.1 and 3.3]{spectral} once per mark. Its input profile may be any compactly supported nonnegative integer-valued step function, and the mark is constant in frequency. The marks are nonrational by the nonrationality lemma of \cite[\S~3]{beal}, since \(|A|\) is smallest. Therefore Theorem 3.3 permits the finitely supported weights used here, with the unchanged flag charge \(S_j\) whenever the weight is positive. Averaging over the fibre and using the mean height formula of \cite[\S~3]{beal} gives (1), as in the derivation of the master inequality in \cite[\S~4]{beal}. That height formula depends on the cover and metric, not on the order profile. The scalar and archimedean terms must be evaluated for the new profile.
 
-Use the primitive parametrization \(a=m^2-n^2,\ b=2mn,\ c=m^2+n^2\), with \(m>n\ge1\), \(\gcd(m,n)=1\), and opposite parities. Both legs exceed \(\sqrt c\): \(a\ge m+n>\sqrt c\), and \(b^2\ge4(c-1)>c\). Consequently \(x,y<2z\). At \(z=1\), even \(x=y=1\) gives \(a+b>c\). At \(z=2\), any solution other than \(x=y=2\) has one exponent 3 and the other 1 by termwise comparison with \(a^2+b^2\). For these exponents the equation reads \(u+v^3=c^2=u^2+v^2\), so \(v^2\mid u-1\), impossible since \(v^2>c>u>1\). These elementary bounds also appear in Le \cite[Lemmas 2--3]{Le}.
+For the archimedean term \(R_D\), we have \(\alpha^{2/3}<1/200\). At \(Z=8/5\) the left side of its defining cubic exceeds \(4\). It follows that \(R_D<\frac12\log(8/5)<.2351\).
 
-For \(z>2\) at least one exponent exceeds \(z\), because \(a^z+b^z<c^z\). Let \(t=\max(x,y)>z\), \(v\) a leg with exponent \(t\), and \(u\) the other leg with exponent \(h\). Then \(v<c^{z/t}\), and the coprime additive triple \((a^x,b^y,c^z)\) has radical \(R=\operatorname{rad}(abc)<c^{2+z/t}\). Its quality is strictly greater than \(z/(2+z/t)\ge z(z+1)/(3z+2)\). If \(z\ge6\) this is at least \(21/10\), as
-\[
-10z(z+1)-21(3z+2)=(z-6)(10z+7)\ge0.
+To evaluate \(\Phi\), use reciprocal frequency. The two intervals are \([4/15,4/11]\) of order one and \([4/11,1]\) of order two. Let \(F(x)=x\log x\), \(F(0)=0\), and \(\Gamma=\gamma+\log(2\pi)\), where \(\gamma\) is Euler's constant. The same-mark archimedean form \(C_P\) of \cite[(2.3)]{spectral} gets a contribution \[
+ \frac{b^2}{2}\bigl(F(h)-F(l)-F(h-l)-(h-l)\Gamma\bigr)
+\] from an interval \([l,h]\) of order \(b\). Its cross term with the interval \([l',h']\) of order \(b'\) to the right is \[
+ -\frac{bb'}2\bigl(F(h'-l)-F(l'-l)-F(h'-h)+F(l'-h)\bigr).
+\] Bounding all reflection signs by \(+1\) in \cite[(2.4)]{spectral} gives \(D_+\), with the term \[
+ \frac{bb'}4\bigl(F(h+h')-F(h+l')-F(l+h')+F(l+l')\bigr)
+\] for each ordered pair of intervals, including repetitions. These are the integrals evaluated in \cite[\S~4]{beal} with our endpoints.
+
+For the scalar contacts only the pairs \((s,ps)\) with \(p=2,3\) occur, because \(T<4\). At two the two slots have orders \((2,2)\) on \([1,11/8)\) and \((2,1)\) on \([11/8,15/8)\). At three the slot orders are \((2,1)\) on \([1,5/4)\). Thus integrating \(p^{-1}a_*(s)a_*(ps)\,ds/s^2\) over the base frequency gives \(122/165\) at two and \(2/15\) at three. Substituting in (1) gives the fee \[
+ \Phi=\frac{C_P+D_++(122/165)\log 2+(2/15)\log 3}{2R}<-.3742.
+\] The final comparison uses the rational interval method described in the appendix.
+\end{proof}
+\section{The local losses}
+Take \(\gamma_{\nu}=.153\,v_p(B)+.0602\,v_p(C)\), and let \[
+ K=(1-1/L)/R=105/226,\qquad \eta=2K/3=35/113.
+\] The isolated and paired tests of \cite[\S~4]{beal} will be used with the new intervals. For an integral flag chart with contact lower bound \(c_0\ge0\) and first-order coefficient lower bound \(d_0\le c_0\), the isolated gains at weight \(x\) are \[
+ I_1(x)=\min(x/2,c_0-x/2),\qquad I_2(x)=\min(x,d_0,2c_0-x).
+\] For disjoint slots of orders two and one at \(s\) and \(qs\) (\(q=p\) here), the Two Frequencies lemma of \cite{beal} replaces \(I_2(ws)+I_1(qws)/q\) by \[
+ J_q(x)=\min\!\left\{\frac{x}{2}+\frac{c_0}{q},\
+ \frac{x}{2}+d_0+\frac1q,\
+ \frac{3x}{2}+\frac2q,\
+ d_0-\frac{x}{2}+\frac{c_0+1}{q}\right\},
+ \qquad x=ws\le c_0.
+\] Here \(w\) denotes the weight in units of \(\log p\). The tests are integrated against \(ds/s^2\), and the flag charge \(S_jw\) is subtracted before division by \(R\). The factor \(1/q\) for the higher slot is already in \(J_q\).
+\begin{lemma}\label{lem:loss}
+The total local loss satisfies \[
+ \sum_p\sum_{\nu\mid p}n_{\nu}\lambda_{\nu}\log p
+ \le \eta\log u-.38\log 2+.184\log 3. \tag{2}
 \]
-Thus \(z\in\{3,4,5\}\) under the stronger coefficient-one hypothesis with exponent \(21/10\). The rest of this argument excludes \(z\le5\) without any radical hypothesis. Section~\ref{sec:extension} treats the additional cases needed for the weaker hypothesis.
+\end{lemma}
+\begin{proof}
+\textbf{Primes \(p>3\).} If \(p\) divides \(B\) or \(C\) to order \(m\), the respective short and long flags on the dihedral cover have \(c_0=m/2,\ d_0=m/2-1\) \cite[\S~5]{beal}. For \(B\), take weight \(w=(59/225)m\). At \(m=9\) the isolated gain exceeds \(1.3779>9(.153)\). For \(C\), take weight \(w=(121/700)m\). At \(m=7\) the gain exceeds \(.4215>7(.0602)\). After division by \(m\), the isolated gain can only increase with \(m\), since \(d_0/m\) increases while \(c_0/m\) and \(w/m\) stay fixed. These gains meet their targets, and \(\delta_{\nu}=0\).
 
-The two triples with \(c<17\) are \((3,4,5)\) and \((5,12,13)\); the accompanying verifier checks all 330 exponent triples in \(1\le z\le5,\ 1\le x,y<2z\). Henceforth \(c\ge17\). As \((c/\sqrt2)^{z+1}>c^z\) for \(z\le5\), the two exponents cannot both exceed \(z\); the larger exponent is on the smaller leg.
+If \(p\mid u\), put \(k=v_p(u)\) and \(m=hk\). The factors \(1-r,1+r\) have orders \(m,0\) in some order. Hence \(U\) or \(1/U\) has order \(m/3\) and lies in a tame field. The first-order coefficient lemma of \cite[\S~4]{beal} gives \(d_0=-\ell\) in an integral chart with \(c_0=0\), where \(\ell=(1-m/3)_+\). At zero weight the gain is at least \(-K\ell\), and \(K\ell\le\eta k\). The height correction vanishes. If all three terms are units, simple-root lifting makes the branches unramified and zero gain is valid. Consequently \(\lambda_{\nu}\le\eta v_p(u)\) for \(p>3\).
 
-Neither leg can have exponent \(z\). If \(x=z\) and \(z\) is odd, put \(s=v_2(m)+v_2(n)\ge1\). The quotient \((c^z-a^z)/(c-a)\) is odd, giving \(y(s+1)=1+2v_2(n)\), either 1 or \(2(s+1)-1\), impossible. If \(x=z=4\), the three factors \(c-a,c+a,c^2+a^2\) give \(y(s+1)=2s+3\), also impossible. If \(y=z\) and \(z\) is odd, reduce modulo \(m+n\): \(c\equiv-b\), \(a\equiv0\), so \(m+n\mid2b^z\), contrary to \(\gcd(m+n,2b)=1\) and \(m+n\ge3\). If \(y=z=4\), then \(a^x=a^2(c^2+b^2)\), with \(c^2+b^2>1\) coprime to \(a\), a contradiction. Thus \(1\le h<z<t<2z\).
+\textbf{Prime two.} If \(2\mid B\), its order \(m=t v_2(v)\) is at least \(18\). The contact calculation in \cite[\S~6]{beal} gives a short flag with \(c_0=m/2+1,\ d_0=m/2-1\), and \(\delta_{\nu}=0\). Take \(w=m/4+47/50\). Pair \([11/8,11/6]\) with its double and isolate all other slots. These paired slots have orders two and one, and \(w(11/6)\le c_0\) for \(m\ge18\). The gain at \(m=18\) exceeds \(3.1377\). It is a concave function of real \(m\ge18\): write it as the sum over disjoint paired and unpaired bands, on each of which the integrand is a minimum of affine functions of \(m\), and then subtract the affine flag charge. Its limiting slope exceeds \(.1619\), so after subtracting \(.153m\) it is nondecreasing. The saving exceeds \(3.1377-18(.153)>.38\).
 
-\section{The first size and congruence test}
+If \(2\mid A\), put \(k=v_2(u)\ge2\), \(m=hk\). For \(m\ge3\), the local calculation at two in \cite[\S~6]{beal} gives a tame chart of ramification index at most three with first-order coefficient of valuation at least \(-2/3\), and \(\delta_{\nu}=1/3\). Isolated zero-weight gains give \(\lambda_{\nu}\le\eta-1/3\le\eta k-.38\). When \(m=2\), write \(r^2=1+4w_0\) with \(w_0\) an odd \(2\)-adic unit. Substitution \(r=1+2s\) gives \(s^2+s=w_0\), with simple roots over the unramified quadratic extension. Both \(s\) and \(1+s\) are units, so \(v_2(1\pm r)=1\). The ratio \((1+r)/(1-r)\) and its cube roots are unramified units, and an integral chart has integral first-order coefficient. Thus \(\delta_{\nu}=1/3\) and \(\lambda_{\nu}\le-1/3\le\eta k-.38\). In both cases at two, \(\lambda_{\nu}\le\eta v_2(u)-.38\).
 
-Write \(j=z-h\ge1\) and \(\alpha=2z/t-1>0\). If \(v=b\), then \(2^t m^t n^t<c^z<2^zm^{2z}\) implies \(n<m^\alpha\), and reducing \(b^t=c^z-a^h\) modulo \(m^2\) gives
-\[
-m^2\mid n^{2j}-(-1)^h.
-\]
-If \(j\alpha\le1\), then \(n^j<m\); even \(n^{2j}+1<m^2\) by the integer square gap. The zero case requires \(n=1\) and even \(h\in\{2,4\}\). For \(h=2\), subtraction of the original Pythagorean identity gives \(b^2\mid c^{z-2}-1\). But \(b^2=4m^2\), \(c=m^2+1\), and \(m\) is even. For \(z=3,4,5\) the respective quotients \((c^{z-2}-1)/m^2\) are \(1,m^2+2,m^4+3m^2+3\), none divisible by 4. For \(h=4\), the only possible \(z\) is 5; \(t\ge6\) would give \(m^4\mid c^5-a^4\), while \((1+m^2)^5-(m^2-1)^4\equiv9m^2\bmod m^4\), impossible for positive even \(m\).
+\textbf{Prime three.} Suppose \(3\mid B\). Here \(m=t v_3(v)\ge9\), and the cube-root lemma of \cite[\S~6]{beal} gives a short flag with \(c_0=m/2-3/2,\ d_0=m/2-5/2\) and \(\delta_{\nu}=1/2\). Take \(w=m/4-73/100\). Pair \([1,5/4]\) with its triple, keeping the other slots isolated. The paired bound applies since \(w(5/4)\le c_0\) for \(m\ge9\). At \(m=9\) the gain including \(\delta_{\nu}\) exceeds \(1.3427\), and by the same concavity argument the limiting slope exceeds \(.1619\). Hence \(\lambda_{\nu}\le9(.153)-1.3427<.04\).
 
-If \(v=a\), let \(S=m+n\), \(D=m-n\) be coprime positive odd integers. Then \(a=SD,\ b=(S^2-D^2)/2,\ c=(S^2+D^2)/2<S^2\), giving \(D<S^\alpha\). After multiplying \(a^t=c^z-b^h\) by \(2^z\), its reduction modulo \(S^2\) gives
-\[
-S^2\mid D^{2j}-(-1)^h2^j.
-\]
-If \(j\alpha\le1\), then \(D^j\le S-2\) by parity. Here \(S\ge5\), \(j\le4\), hence \(S^2-D^{2j}\ge4S-4>2^j\) except possibly \(S=5,j=4\); in that exception \(D^4<5\) forces \(D=1\) and \(S^2-D^{2j}=24>16\) anyway. The expression has magnitude less than \(S^2\) and is odd, so cannot be zero. This eliminates \(j\alpha\le1\) in both orientations.
+Suppose instead \(3\mid A\). Put \(k=v_3(u)\), \(m=hk\). The first-order bound in the zero-weight test of \cite[\S~6]{beal} gives \(d_0=-\ell\) with \(\ell=\max(1/2,3/2-m/3)\). At zero weight and \(c_0=0\), the pair \([1,5/4]\) and its triple improves the isolated estimate by \(1/3\) on a band of mass \(1/5\). Since \(\delta_{\nu}\ge0\), we obtain \[
+ \lambda_{\nu}\le K\ell-\frac1{15R}
+ \le \eta k+\frac K2-\frac1{15R}<\eta k+.184.
+\] The middle inequality follows by maximizing the difference from \(\eta k\) at \(h=k=1\). Since \(3\nmid c\), these cases yield \(\lambda_{\nu}\le\eta v_3(u)+.184\) at three.
 
-For \(z=3\), this exhausts the range since \(j\le2,\alpha\le1/2\). For \(z=4\), only \((h,t)=(1,5),(2,5),(1,6)\) remain. For \(t=5\), reduction modulo \(u\) using \(c^2\equiv v^2\) gives \(v^5\equiv v^4\) and \(u\mid v-1\), impossible since \(v<c^{4/5}<c/\sqrt2<u\). If \(h=1,t=6\) the difference of squares \(c^4-v^6=(c^2-v^3)(c^2+v^3)>c\) cannot be \(u\). For \(z=5\) the surviving pairs are \(t=6\) with \(h=1,2,3\), \(t=7\) with \(h=1,2\), and \(t=8\) with \(h=1\).
+The bounds apply at every place of every mark. Averaging over the fibre and using \(\sum_{\nu\mid p}n_{\nu}=1\) proves (2).
+\end{proof}
+\section{The final bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The product formula makes the left side of (1) equal to \[
+ (.153+.0602)H+.153\log(1-\alpha).
+\] Combining (1) and (2) with \(\log u\le H/z\), \(z\ge7\) and \(-\log(1-\alpha)\le1/3124\) gives \[
+ \left(.153+.0602-\frac16-\frac{35}{791}\right)H
+ < .2351-.3742+.434\log 3-.38\log 2+\frac{.153}{3124}
+ < .0744 .
+\] The positive coefficient is greater than \(.0022855\); the inequality gives \(H<33\). Thus \(c^z<2^{48}\), and \(z\ge7\) implies \(c<128\). Also \(c\ge5\) implies \(z\le23\), a convenient bound for the finite check.
 
-\section{The cases \texorpdfstring{\(t=6\) and \(t=8\) at \(z=5\)}{t=6 and t=8 at z=5}}
+Use the primitive parameters \(2\le m\le11\), \(1\le n<m\), \(\gcd(m,n)=1\), \(m\not\equiv n\pmod2\), and \(m^2+n^2<128\). There are 20 parameter pairs. For each pair test \(1\le z\le23\) and \(1\le x,y<2z\). The exact integer replay checks 324,300 equalities and returns the standard solution for each pair and no others. This proves Theorem 1.
+\end{proof}
+\appendix\section{Exact verification}
+Every numerical inequality used above is checked by the companion script. The minima of affine functions are integrated by splitting at their rational intersections. On a subinterval \([l,r]\) with active affine function \(As+B\), the integral against \(ds/s^2\) is \(A\log(r/l)+B(1/l-1/r)\). All quantities except logarithms and \(\Gamma\) are represented by rational numbers.
 
-For \(t=6\) and \(v=b\), reduction modulo \(m-n\) and \(m+n\) makes both coprime moduli divide \(2n^2-1\), as \(c\equiv b\equiv2n^2\) in the first modulus, \(c\equiv-b\equiv 2n^2\) in the second, and 6 is even. Thus \(m^2-n^2\mid2n^2-1\). But \(b/c<c^{-1/6}<\sqrt3/2\), so \(m^2>3n^2\): for \(1\le m/n\le\sqrt3\), \(2(m/n)/(1+(m/n)^2)\ge\sqrt3/2\). This contradicts the divisibility. For \(t=6,v=a\), reduce modulo \(m\) and \(n\) to get \(mn\mid D^2-1\) with \(D=m-n\). If \(D^2\ge mn\), then \(c\ge3mn\) and \(a/c\ge\sqrt5/3>c^{-1/6}\), a contradiction. Thus \(D^2-1<mn\), and \(D=1\). Now \(b=c-1,a^2=2c-1\); since \(h\le3\), \(c^5-b^h\ge c^5-(c-1)^5\ge c^4>8c^3>a^6\).
-
-For \(t=8\) and \(v=b\), reduction modulo \(m\pm n\) gives \(m^2-n^2\mid 8n^6-1\) since 8 is even. The earlier size estimate gives \(n<m^{1/4}\). If \(m\ge81\), then \(m^2-n^2>m^2-\sqrt m>8m^{3/2}-1> 8n^6-1\), impossible. The verifier checks the exactly 72 coprime opposite-parity pairs with \(m<81\) and \(n^4<m\). For \(t=8,v=a\), the reductions modulo \(m,n\) imply \(mn\mid D^6-1\), and \(D<S^{1/4}\). If \(S\ge25\), then \(mn=(S^2-D^2)/4>(S^2-\sqrt S)/4>S^{3/2}>D^6\), forcing \(D=1\). If \(S<25\), odd \(D<S^{1/4}<3\) also gives \(D=1\). Then \(b=c-1\), \(a^8=(2c-1)^4<16c^4\), and \(c^5-b>c^4(c-1)\ge16c^4\).
-
-\section{The paired congruences for \texorpdfstring{\(t=7\)}{t=7}}
-
-At \(z=5,t=7\), only \(h=1,2\) remain. Congruences modulo 1 are vacuous and the corresponding quotient integrality is automatic.
-
-\medskip\noindent\textbf{Odd leg (\(v=a\)).} Put \(L=m+n\), \(w=m-n\). Modulo \(m,n\), respectively, obtain \(m\mid w^4+1\) and \(n\mid w^4-1\). Let \(A=(w^4+1)/m,\ B=(w^4-1)/n\). Since \(n=m-w\) and \(m=n+w\), modulo \(m^2,n^2\) the quotients \((n^4+1)/m\) and \((m^4-1)/n\) reduce to \(A-4w^3\) and \(B+4w^3\) modulo \(m,n\), respectively. Here:
-\medskip\noindent If \(h=2\), reducing \(a^7+b^2=c^5\) modulo \(m^2,n^2\) gives \(m^2\mid n^4+1,\ n^2\mid m^4-1\) directly, because the other factors \(n^{10},m^{10}\) are coprime to the respective moduli. Hence
-\[
-Q=\frac{A-4w^3}{m}+\frac{B+4w^3}{n}
-=\frac{w^4+1}{m^2}+\frac{w^4-1}{n^2}+\frac{4w^4}{mn}
-\]
-is a positive integer.
-\medskip\noindent If \(h=1\), dividing the congruences for \(a^7+b=c^5\) by \(m\) and \(n\) yields \(n^9(A-4w^3)\equiv2\bmod m\) and \(m^9(B+4w^3)\equiv-2\bmod n\). In both moduli \(w^9\equiv w\), as \(w^4\equiv-1,1\), respectively, and \(n\equiv-w\bmod m,\ m\equiv w\bmod n\). Hence
-\[
-I=wQ+2/m+2/n
-\]
-is an integer.
-
-\medskip\noindent\textbf{Even leg (\(v=b\)).} Put \(L=m\), \(w=n\), \(D=m-n\), \(S=m+n\). These odd moduli are coprime to \(2n\), and \(c-b=D^2,\ c+b=S^2\). Reducing modulo \(D,S\) gives \(D\mid4w^4-1,\ S\mid4w^4+1\). Put \(A=(4w^4-1)/D,\ B=(4w^4+1)/S\). Modulo \(D,S\), the quotients \((b^2-1)/D\) and \((b^2+1)/S\) are \(A+8w^3\) and \(B-8w^3\), respectively, by \(b=2w(D+w)=2w(S-w)\).
-\medskip\noindent If \(h=2\), reducing \(b^7+a^2=c^5\) modulo \(D^2,S^2\) shows that these quotients vanish modulo \(D,S\), respectively. Thus
-\[
-Q=\frac{A+8w^3}{D}+\frac{B-8w^3}{S}
-=\frac{4w^4-1}{D^2}+\frac{4w^4+1}{S^2}+\frac{16w^4}{DS}
-\]
-is a positive integer.
-\medskip\noindent If \(h=1\), from \(a=DS\) and \(c\equiv b,-b\bmod D^2,S^2\), division by \(D\) or \(S\) gives the quotient residues \(-Sb^{-5}\bmod D\) and \(-Db^{-5}\bmod S\), respectively. As \(b^4\equiv1\) in both, \(S\equiv2w,b\equiv2w^2\bmod D\), and \(D\equiv-2w,b\equiv-2w^2\bmod S\), both residues are \(-1/w\). Therefore
-\[
-I=wQ+1/D+1/S
-\]
-is an integer.
-
-\section{The integer gap and finite replay}
-
-Set \(e=w/L\), \(\eta=e^2\), and \(\kappa=4\) for the odd high-power leg, \(\kappa=1\) for the even high-power leg. In both orientations \(0<w<L^{3/7}\) by §2. Directly substituting the two symmetric denominators into the displayed formulas for \(Q\) gives
-\[
-J=\frac{1-\eta/3}{(1-\eta)^2},\qquad
-Q=\frac{24w^4}{L^2}J-\frac{4\kappa e}{L^2(1-\eta)^2}.
-\]
-For \(L\ge2^{17}\), \(\eta<L^{-8/7}<1/16\) and \(J\le1+2\eta\le9/8\), by expanding the fraction. For \(h=2\), this gives \(0<Q<27 L^{-2/7}<1\) since \(27^7<2^{34}\), contradicting integrality.
-
-For \(h=1\), it is enough to assume \(L\ge2^{16}\). Write \(\delta=L^{-8/7}\); then \(\eta<\delta<1/1000\). Define \(\mu=32,\lambda=32\) in the odd case and \(\mu=128,\lambda=1\) in the even case. The original equation gives exactly
-\[
-w^7=\frac{L^3}{\mu}F,\qquad
-F=(1+\eta)^5-\frac{\lambda u}{L^{10}}.
-\]
-Since \(1\le w\), \(u<L^2\), and \(\lambda\le32\), one has \(F-1\ge 5/L^2-32/L^8>0\); also \(F-1<7\delta\), by the binomial expansion or \(5(17/16)^4<7\). In particular \(w>L^{3/7}/2\) since \(\mu\le128\). The expressions for \(I\) simplify to
-\[
-I=\frac{24w^5}{L^2}J+\frac{2\kappa}{L(1-\eta)}
-   \left(1-\frac{2\eta}{1-\eta}\right)
- =\frac{24w^5}{L^2}(1+E).
-\]
-The correction in parentheses is positive. Also \(0\le J-1\le 2\eta\), \(L/w^5<32\delta\), and \(\kappa\le4\), so
-\[
-0<E<2\delta+\frac{32\delta}{3(1-\eta)}<14\delta .
-\]
-Cubing \(I\) and substituting \(w^7=L^3F/\mu\) gives
-\[
-\begin{cases}
-2I^3=27w F^2(1+E)^3 & (\text{odd high-power leg}),\\
-32I^3=27w F^2(1+E)^3 & (\text{even high-power leg}).
-\end{cases}
-\]
-Indeed \(24^3/32^2=27/2\) and \(24^3/128^2=27/32\). Because \(1<F<1+8\delta\) and \(0<E<14\delta\), with \(\delta<1/1000\) we have \(1<F^2(1+E)^3<1+100\delta\): the factors are at most \(1+17\delta\) and \(1+43\delta\). Thus \(2I^3-27w\) or \(32I^3-27w\) is a strictly positive integer smaller than \(2700w\delta<2700L^{-5/7}\le2700\cdot 2^{-80/7}<1\), since \(2700^7<2^{80}\). This is impossible.
-
-For either orientation and either \(h\), it therefore suffices to check \(L<2^{17}\), where \(w^7<L^3<2^{51}\) gives \(w<160\). The accompanying verifier enumerates the divisors satisfying the two first-level congruences above, as well as the primitive conditions and \(w^7<L^3\). In the even orientation, trial division of \(4w^4-1\) lists each possible \(m-w\), and \(m+w\mid4w^4+1\) is checked. In the odd orientation, trial division of \(w^4+1\) lists each possible \(m\), and \(n=m-w\mid w^4-1\) is checked. The even orientation has exactly nine pairs \((m,n)\), the odd orientation exactly one. Direct substitution with \(h=1,2\) gives no solution. All comparisons and divisibility tests in the replay use exact integer arithmetic.
-
-Thus every remaining case is excluded. \hfill\(\square\)
-
-
-\section{A weaker explicit hypothesis}\label{sec:extension}
-
-The exclusions above for \(z\le5\) do not themselves use \(abc\).
-We now exclude \(z=6\) and \((z,t)=(7,8)\). For \(c<17\),
-the same two triples as before suffice: the exact verifier checks the
-\(242\) pairs at \(z=6\) and \(338\) pairs at \(z=7\), using \(x,y<2z\).
-We henceforth take \(c\ge17\).
-
-\paragraph{The case \(z=6\).}
-As \((c/\sqrt2)^7>c^6\), the larger exponent satisfies
-\(7\le t\le11\), the other \(h\le6\), and
-\(v<c^{6/7}<c/\sqrt2<u\).
-If \(h=6\) is on the odd leg \(a\), the quotient
-\((c^6-a^6)/(c^2-a^2)\) is odd, so the valuation of \(b^t\)
-forces \(t=2\). If \(h=6\) is on \(b\), then
-\[
-a^{t-2}=c^4+c^2b^2+b^4\equiv3b^4\pmod a,
-\]
-so \(a\mid3\), forcing \(a=3\) and \(c=5\). Thus \(h\le5\).
-When \(t=7\), reduction modulo \(u\) gives \(u\mid v-1\),
-impossible. For \(t=8,10\), the larger factor of the difference of
-squares \(c^6-v^t\) exceeds \(c^3\), so \(h\ge4\).
-For \(t=9\), the larger factor of the difference of cubes
-\((c^2)^3-(v^3)^3\) exceeds \(c^4\), so \(h\ge5\).
-
-Use the size and congruence test of \S2 with \(j=6-h\) and
-\(\alpha=12/t-1\). In the odd high-leg case its residue is
-\(D^{2j}-(-1)^h2^j\bmod S^2\). For \(t=8,9,10\) we have
-\(j\le2\), \(j\alpha\le1\), and \(D^j\le S-2\) by parity.
-The residue is odd and has magnitude at most \((S-2)^2+4<S^2\).
-For \(t=11\), \(D^{11}<S\) and \(2j\le10\), so the magnitude
-is less than \(S+32<S^2\) if \(S\ge7\). The only smaller possible
-\(S=m+n\) at \(c\ge17\) is \(5\), where \(D^{11}<5\) forces
-\(D=1\) and \(c=13\).
-In the even high-leg case \(j\alpha\le1\) throughout, so
-\(n^j\le m-1\) and \(m^2\mid n^{2j}-(-1)^h\) forces the residue
-to vanish. Hence \(n=1\), \(m\) is even, and \(h=2\) or \(4\).
-Modulo \(m^4\), the equation
-\((2m)^t=(m^2+1)^6-(m^2-1)^h\) yields \(m^2\mid 6+h\).
-No positive even square divides \(10\), and \(m^2\mid8\) then
-forces \(m=2\) and \(c=5\). This excludes all of \(z=6\).
-
-\paragraph{The case \(z=7,\ t=8\).}
-Here \((c/\sqrt2)^8>c^7\) excludes both exponents exceeding
-\(7\), and the same odd-\(z\) argument from \S1 excludes \(h=7\).
-We have \(v/c<c^{-1/8}<\min\{\sqrt3/2,\sqrt5/3\}\), since
-\(17\cdot81>256\) and \(17\cdot625>6561\).
-If \(v=b\), reducing \(b^8=c^7-a^h\) modulo \(m\pm n\),
-where \(c\equiv2n^2\) and \(b\equiv\pm2n^2\), shows that
-each modulus divides \(2n^2-1\). The moduli are coprime, so
-\(a\mid2n^2-1\). But \(b/c<\sqrt3/2\) yields
-\((3m^2-n^2)(m^2-3n^2)>0\), hence \(a>2n^2\).
-If \(v=a\), reducing \(a^8=c^7-b^h\) modulo \(m,n\) gives
-\(m\mid n^2-1,\ n\mid m^2-1\), hence \(mn\mid D^2-1\).
-If \(D^2\ge mn\), then \(c\ge3mn\) gives \(b/c\le2/3\) and
-\(a/c\ge\sqrt5/3\), a contradiction. Thus \(D=1\).
-Now \(a^2=2c-1\) and \(h\le6\), so
-\(c^7-b^h\ge c^6>16c^4>a^8\), also impossible.
-
-\paragraph{The explicit bound.}
-Any remaining solution has either \(z=7,\ t\ge9\) or \(z\ge8\).
-In the first case \(z/(2+z/t)\ge63/25\); in the second it is at
-least \(z(z+1)/(3z+2)\ge36/13>63/25\).
-Since \(4\mid b\), we have
-\[
- 2\operatorname{rad}(abc)\le abc<c^{\,2+z/t}.
-\]
-The coprime additive triple \((a^x,b^y,c^z)\) therefore violates
-\(C\le(2\operatorname{rad}(ABC))^{63/25}\) strictly, proving the
-stated implication, including its endpoint.
-
+Extract powers of two to reduce logarithm arguments to \(1\le t\le2\). For \(y=(t-1)/(t+1)\) a lower bound is \(2\sum_{j=0}^{11}y^{2j+1}/(2j+1)\) and the remaining error lies in \([0,2y^{25}/(25(1-y^2))]\). For \(\Gamma\) use the certified interval \((2.41509272,2.41509275)\) from the numerical fee calculation in \cite[\S~4]{beal}. The following are strict enclosures for the local values. The slopes at infinity are computed by dividing the affine inputs by \(m\) and taking the limit in the same fixed integrals.
+\begin{center}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Test & Order \(m\) & Gain & Limiting gain divided by \(m\)\\
+\midrule
+\(B,\ p>3\) & 9 & \((1.3779,1.3780)\) & \\
+\(C,\ p>3\) & 7 & \((.4215,.4217)\) & \\
+\(B,\ p=2\) & 18 & \((3.1377,3.1378)\) & \((.1619,.1620)\)\\
+\(B,\ p=3\), with correction & 9 & \((1.3427,1.3428)\) & \((.1619,.1620)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{node\ verify.js} to reproduce the rational enclosures and the integer check. The separately pinned verifier in \cite{dec8} reproduces the finite checks used in its small-exponent exclusions.
 \section*{AI Usage}
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
-
-\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
-\bibitem{GT}
-A. Granville and T. J. Tucker, \href{https://www.ams.org/notices/200210/fea-granville.pdf\#page=4}{It's as easy as \(abc\)}, \emph{Notices Amer. Math. Soc.} \textbf{49} (2002), 1224--1231.
-
-\bibitem{Browkin}
-J. Browkin, \href{https://doi.org/10.7169/facm/1229696557}{A weak effective \(abc\)-conjecture}, \emph{Funct. Approx. Comment. Math.} \textbf{39} (2008), 103--111.
-
-\bibitem{Baker}
-A. Baker, \href{https://doi.org/10.5486/PMD.2004.3348}{Experiments on the \(abc\)-conjecture}, \emph{Publ. Math. Debrecen} \textbf{65} (2004), 253--260.
-
-\bibitem{LS}
-S. Laishram and T. N. Shorey, \href{https://doi.org/10.4064/aa155-4-6}{Baker's explicit \(abc\)-conjecture and applications}, \emph{Acta Arith.} \textbf{155} (2012), 419--429.
-
-\bibitem{Le}
-M. Le, \href{https://doi.org/10.4064/aa138-2-3}{A note on Je\'smanowicz' conjecture concerning primitive Pythagorean triplets}, \emph{Acta Arith.} \textbf{138} (2009), 137--144.
-
-\bibitem{Jes}
-L. Je\'smanowicz, \href{https://doi.org/10.14708/wm.v1i2.2796}{Kilka uwag o liczbach pitagorejskich}, \emph{Wiad. Mat.} \textbf{1} (1956), 196--202.
-
-\bibitem{Miyazaki}
-T. Miyazaki, \href{https://doi.org/10.1017/S0004972709000471}{On the conjecture of Je\'smanowicz concerning Pythagorean triples}, \emph{Bull. Austral. Math. Soc.} \textbf{80} (2009), 413--422, Conjecture 1.1.
-
-\bibitem{KTU}
-H. Kitayama, H. Tagawa, and K. Urahashi, \href{https://doi.org/10.1007/s10998-022-00482-6}{Je\'smanowicz' conjecture for non-primitive Pythagorean triples}, \emph{Period. Math. Hungar.} \textbf{86} (2023), 442--453; online 2022.
+OpenAI Dot (Astra 6.3, Max reasoning) developed the spectral-height reduction, implemented the exact verifier, and drafted the proof.
+\par\noindent\textbf{AI Reviewers.} A separate OpenAI Dot reviewer (Astra 6.3, Max reasoning) independently checked the spectral-height argument and reran the exact checks.
+\begin{thebibliography}{9}
+\bibitem{jes} L. Jeśmanowicz, \href{https://geodesic.mathdoc.fr/articles/10.14708/wm.v1i2.2796/}{\textit{Kilka uwag o liczbach pitagorejskich}}, \textit{Wiadomości Matematyczne} \textbf{1} (1956), no.~2, 196--202.
+\bibitem{miyazaki} T. Miyazaki, \href{https://doi.org/10.1017/S0004972709000471}{\textit{On the conjecture of Jeśmanowicz concerning Pythagorean triples}}, \textit{Bull. Austral. Math. Soc.} \textbf{80} (2009), 413--422.
+\bibitem{fujita} Y. Fujita and M. Le, \href{https://doi.org/10.1017/S0004972720001148}{\textit{A note on Jeśmanowicz' conjecture concerning nonprimitive Pythagorean triples}}, \textit{Bull. Austral. Math. Soc.} \textbf{104} (2021), 29--39.
+\bibitem{feng} N. Feng, J. Cao and Y. Wang, \href{https://doi.org/10.20944/preprints202404.1559.v1}{\textit{Jesmanowicz Conjecture and Gaussian Integer Ring}}, preprint, 24 April 2024.
+\bibitem{spectral} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}{\textit{Absolute spectral height inequalities on the projective line}}, preprint, 14 December 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L844-L866}{Theorem 2.1} and \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L1580-L1587}{Theorem 3.3}.
+\bibitem{beal} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex}{\textit{Beal's conjecture and primes of order three}}, preprint, 14 December 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L115-L121}{Theorem 1.1} and \S\S~3--6.
+\bibitem{dec8} A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/blob/3f93c342526ec2e370d3e783ae35ce8bcbf1a6af/results/number-theory/abc-square-implies-primitive-jesmanowicz/solution.md}{\textit{The Square-Exponent \(abc\) Bound Implies the Primitive Jeśmanowicz Conjecture}}, 8 December 2026, \S\S~1--6.
 \end{thebibliography}
 \end{document}
