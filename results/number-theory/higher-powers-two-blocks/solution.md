@@ -65,6 +65,8 @@ The last step follows from $km\le\frac32(k-1)m\le\frac32 M$ and likewise for $ln
 
 The pole supports and their orders must match. If there are two distinct rational poles in the union, send them to 0 and infinity by a rational change of parameter. Both maps are Laurent polynomials, with at least one having a pole at infinity and at least one at zero. For a map with pole at infinity, clearing denominators in its equation with an integral value gives an integer polynomial in t with fixed nonzero leading coefficient. The rational root theorem bounds the denominator of t. A map with pole at zero similarly bounds that of $1/t$, giving only finitely many rational t. Otherwise there is one pole or a conjugate pair. Since each map is defined over Q and is nonconstant, both have all s poles, each of order $m/s$. A subsequence of real t giving unbounded heights of the integral values approaches a real pole by compactness, ruling out a nonreal conjugate pair. At an approached pole both X and Y tend to positive infinity.
 
+In his work on equal prime supports, [S. Venkat, Proposition D.1](https://hexagonmath.org/pdf/2611.00599v1#page=33) proves that under these pole conditions the joint image of the unramified covers has degree at most two. The degree bound alone does not assert equality of the coordinates; here a direct differential argument uses the positive real branch to obtain that equality.
+
 Write $F(T)=T(T-1)(T-2)$. The differentials
 \[
      \omega_X=\frac{dX}{F(X)},\qquad
