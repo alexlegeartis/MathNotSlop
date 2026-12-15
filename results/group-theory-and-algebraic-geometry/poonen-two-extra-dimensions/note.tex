@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength\emergencystretch{1.2em}
+\hypersetup{pdftitle={Poonen's Rational-Point Decision Question (2007): Two Extra Dimensions},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\vspace{-1.3em}Poonen's Rational-Point Decision Question (2007): Two Extra Dimensions}
+\author{Alexey Kravatskiy}
+\date{\href{https://opensmallproblems.github.io/}{\textsc{OpenSmallProblems}}\\[3pt]15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a number field \(k\) and \(n\geq 0\). An algorithm that decides the existence of \(k\)-points on smooth projective geometrically integral \((n+2)\)-folds suffices to decide existence on arbitrary \(k\)-varieties of dimension at most \(n\), and to list all their \(k\)-points when the set is finite. This answers the dimension question posed by Poonen in 2007 and published in 2009. A norm form allows a single Ch\^atelet surface family to handle all the points at infinity.
+\end{abstract}
+
+\section{The dimension question}
+
+Poonen \cite[Theorem~1.1]{poonen} reduces rational-point existence and finite point enumeration on arbitrary varieties to a decision algorithm on smooth projective geometrically integral varieties. His construction in higher dimension uses a product of Ch\^atelet surface families, one for each affine coordinate of the chosen embedding. He asks in \cite[{\S}12(i), p.~542]{poonen} whether two extra dimensions always suffice. In the 2007 arXiv version this is \S11(i).
+
+\begin{theorem}\label{main}
+Let \(k\) be a number field and fix \(n\ge0\). Suppose an algorithm decides \(Y(k)\ne\varnothing\) for smooth projective geometrically integral \(k\)-varieties \(Y\) of dimension exactly \(n+2\). Then one can:
+\begin{enumerate}
+\item decide whether \(V(k)\ne\varnothing\) for every \(k\)-variety \(V\) of dimension at most \(n\);
+\item compute the entire set \(V(k)\) for such \(V\) under the promise that it is finite.
+\end{enumerate}
+\end{theorem}
+
+Here, as in \cite{poonen}, a variety is a separated scheme of finite type over \(k\). The decision reduction uses a finite disjunction of queries; no algorithm for the oracle problem is assumed known.
+
+\section{One parameter for all boundary points}
+
+\begin{lemma}\label{norm}
+Let \(U\subset\mathbf A^N_k\) be a closed reduced subscheme, and let \(X\subset\mathbf P^N_k\) be its projective closure. There is a computable projective \(k\)-variety \(G\) with morphisms \(\nu:G\to X\) and \(f:G\to\mathbf P^1_k\) such that \(\nu\) is an isomorphism over \(U\) and over a neighbourhood of every point of \(X(k)\). For \(q\in G(k)\),
+\[
+f(q)\ne\infty\quad\Longleftrightarrow\quad \nu(q)\in U(k).
+\]
+\end{lemma}
+
+\begin{proof}
+Take an extension \(L/k\) of degree \(N+1\), with basis \(b_0,\ldots,b_N\), and set
+\[
+F(X_0,\ldots,X_N)=N_{L/k}\left(\sum_{i=0}^N b_i X_i\right).
+\]
+One can obtain \(L\) by an Eisenstein polynomial at a finite prime and compute the norm as a multiplication determinant. Since \(L\) is a field, \(F\) is nonzero on every nonzero \(k\)-vector. Take the reduced closure of the graph of \(x\mapsto [F(x):X_0(x)^{N+1}]\) on the open subset of \(X\) where the two forms do not vanish together. The graph is already closed in the product over that open subset, so projection to \(X\) is an isomorphism there. The subset contains both \(U\) and \(X(k)\). At a \(k\)-point the parameter is \(\infty=(1:0)\) exactly when \(X_0=0\). Graph closure and coordinate projections are computable by elimination.
+\end{proof}
+
+\section{The projective tests}
+
+By \cite[Proposition~7.2]{poonen}, for a fixed \(k\) there exists a projective Ch\^atelet surface bundle \(\mu:W\to\mathbf P^1_k\). It is smooth of relative dimension two over every \(k\)-rational parameter, and its image on \(k\)-points is exactly \(\mathbf P^1(k)\setminus\{\infty\}\). One may fix such a bundle once for the fixed field \(k\). For a construction effective also in \(k\), use the finite list \((W_c,\mu_c)\) in \cite[{\S}9]{poonen}. The square-class condition there excludes the nonsmooth rational parameters for every member of the list. None has a \(k\)-point over \(\infty\); at least one has a \(k\)-point over every other \(k\)-rational parameter. No identification of the good member is needed.
+
+\begin{lemma}\label{models}
+For a smooth affine \(U/k\) of dimension \(m\), one can compute finitely many smooth projective \(k\)-varieties of dimension at most \(m+2\) with morphisms to the projective closure \(X\) of \(U\). The union of their images on \(k\)-points is \(U(k)\).
+\end{lemma}
+
+\begin{proof}
+Use \(G\) and \(f\) from Lemma~\ref{norm}. For each candidate \(c\) (or the one fixed bundle), take the projective fiber product
+\[
+Z_c=G\times_{\mathbf P^1_k}W_c.
+\]
+Every rational point of \(Z_c\) lies over \(U(k)\): it has a \(k\)-rational parameter with a point on the corresponding fiber of \(W_c\), so that parameter is not \(\infty\). Conversely, for a good \(c\), each point of \(U(k)\) lifts to \(Z_c(k)\).
+
+Inside \(Z_c|_U\), let \(Q_c\) be the locus where the projection to \(U\) is smooth of relative dimension two. This open subset contains all \(k\)-points of \(Z_c\), by smoothness of \(\mu_c\) above every rational parameter and the identification \(G|_U\simeq U\). It is smooth over \(k\) and has dimension at most \(m+2\). Retain only its reduced closure in \(Z_c\), which is still projective and has the same dimension bound. Apply effective characteristic-zero resolution \cite{eh} to that closure, leaving \(Q_c\) unchanged. Every original \(k\)-point survives, and every \(k\)-point of the resolution maps to one of the fiber product. Thus neither a point at infinity nor a point on a forbidden fiber can give a false positive. The operations of taking the smooth locus, a closure, and a projective resolution are effective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Pass to the reduction of \(V\). On affine charts, successively take the smooth locus and its smaller-dimensional reduced complement; finite affine open covers of the smooth loci give a finite cover by smooth affine locally closed pieces. All have dimension at most \(n\). Apply Lemma~\ref{models} to the pieces.
+
+Split the smooth projective outputs into connected components. Geometric integrality can be tested effectively as in \cite[{\S}10]{poonen}. A connected smooth \(k\)-variety with a \(k\)-point is geometrically integral \cite[Lemma~10.1]{poonen}, so the other components can safely be discarded. Multiply a retained component of dimension \(d<n+2\) by \(\mathbf P^{n+2-d}_k\). This reaches the promised dimension and does not affect existence of a \(k\)-point. The disjunction of the resulting oracle answers decides existence on \(V\).
+
+For enumeration, run this decision procedure. After each positive answer, enumerate \(k\)-coordinate tuples on the affine charts until a point is found. Record it, delete it, and apply the decision procedure to the remainder, whose dimension is still at most \(n\). If \(V(k)\) is finite, a negative answer eventually certifies that the list is complete.
+\end{proof}
+
+\paragraph{Acknowledgment.}
+OpenAI Dot assisted with finding the norm-form construction, checking the argument, and preparing this note.
+
+\begin{thebibliography}{9}
+\bibitem{eh}
+S.~Encinas and H.~Hauser, Strong resolution of singularities in characteristic zero,
+\emph{Comment. Math. Helv.} \textbf{77} (2002), 821--845.
+\href{https://doi.org/10.1007/PL00012443}{doi:10.1007/PL00012443}.
+\bibitem{poonen}
+B.~Poonen, Existence of rational points on smooth projective varieties,
+\emph{J. Eur. Math. Soc.} \textbf{11} (2009), 529--543.
+\href{https://doi.org/10.4171/JEMS/159}{doi:10.4171/JEMS/159};
+\href{https://arxiv.org/abs/0712.1782}{arXiv:0712.1782} (2007).
+\end{thebibliography}
+\end{document}
+
