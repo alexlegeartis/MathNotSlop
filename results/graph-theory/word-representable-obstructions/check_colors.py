@@ -38,6 +38,60 @@ def compatible(left, right):
     return True
 
 
+def check_clause():
+    """Independently check all displayed finite witnesses for the clause graph."""
+    names = "abcdABCRDXY"
+    ports = ("XBC", "YRD", "adb")
+    adj = {v: set() for v in names}
+    cliques = ("abcd", "ABC", "ARD", *ports, "aA", "bB", "cC", "cR", "dD")
+    for block in cliques:
+        for a, b in combinations(block, 2):
+            adj[a].add(b)
+            adj[b].add(a)
+    for v in names:
+        ensure(len(adj[v]) + sum(v in p for p in ports) <= 5, v)
+
+    def canonical(cycle):
+        return min(u[i:] + u[:i] for u in (cycle, cycle[::-1]) for i in range(4))
+
+    squares = {canonical(a + b + c + d) for a, b, c, d in permutations(names, 4)
+               if b in adj[a] and c in adj[b] and d in adj[c] and a in adj[d]
+               and (c not in adj[a] or d not in adj[b])}
+    listed = "ABba ACca BCcb ARca ADda DRcd ABXC ADYR ACcR".split()
+    ensure(squares == {canonical(s) for s in listed}, squares)
+
+    def inspect(colors):
+        for v in colors:
+            ensure(all(colors[v] != colors.get(w) for w in adj[v]), (v, colors))
+        for square in squares:
+            if all(v in colors for v in square):
+                ensure(ascents(tuple(colors[v] for v in square)) == 2, square)
+        return tuple(sign(tuple(colors[v] for v in t)) for t in ports
+                     if all(v in colors for v in t))
+
+    realized = set()
+    colorings = []
+    for a, b, c, d in permutations(range(4)):
+        row = [a, b, c, d] + [(x + 1) % 4 for x in (a, b, c, c, d, a, a)]
+        colors = dict(zip(names, row))
+        colorings.append(colors)
+        realized.add(inspect(colors))
+    ensure(realized == {t for t in product((-1, 1), repeat=3) if len(set(t)) > 1},
+           realized)
+    exceptions = {"c": "3212313022", "A": "3210133102"}
+    for deleted in names:
+        patterns = {inspect({u: color for u, color in row.items() if u != deleted})
+                    for row in colorings}
+        if deleted in exceptions:
+            cols = dict(zip(names.replace(deleted, ""), map(int, exceptions[deleted])))
+            ensure(inspect(cols) == (1, 1, 1), deleted)
+            patterns.add(inspect(cols))
+            patterns.add(inspect({v: 3 - color for v, color in cols.items()}))
+        size = sum(deleted not in p for p in ports)
+        ensure(patterns == set(product((-1, 1), repeat=size)), (deleted, patterns))
+    print("Verified all nine nonclique squares and all eleven clause-graph deletions.")
+
+
 def main():
     states = list(permutations(range(4), 3))
     neighbors = {a: {b for b in states if compatible(a, b)} for a in states}
@@ -78,3 +132,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    check_clause()
