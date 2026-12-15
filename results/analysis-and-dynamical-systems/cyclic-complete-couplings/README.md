@@ -9,3 +9,5 @@
 Run `python3 verify.py` to reproduce the enumeration without dependencies.
 
 Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+
+[Minimality among cyclic groups](minimality.md) · [Exact verifier for orders 2–8](small.py)
