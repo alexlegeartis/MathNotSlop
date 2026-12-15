@@ -1,5 +1,5 @@
-\documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=0.90in,vmargin=0.72in]{geometry}
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=0.92in,vmargin=0.86in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -16,28 +16,28 @@
 \setlength{\belowdisplayskip}{6pt}
 \maketitle
 \begin{abstract}
-Let $f(k)$ be the least minimum degree forcing a $(k+1)$-edge-connected subgraph in a simple graph. We prove that $f(k)-k$ has order $\sqrt{k\log k}$. More precisely, relative to $\sqrt{k\log_2 k/2}$ the lower and upper constants are $1$ and $\sqrt2$. We use a linear degree deficit together with a second weight that decreases exponentially beyond a transition range. The lower bound varies the degree requirements in Krone's recursive construction.
+Let $f(k)$ be the least minimum degree forcing a $(k+1)$-edge-connected subgraph in a simple graph. We prove that $f(k)-k\sim\sqrt{k\log_2 k}$. For bipartite graphs the additive term has the same order of growth. We use a linear degree deficit together with a second weight that decreases exponentially beyond a transition range. For the matching construction we vary the degree requirements in Krone's recursion and keep only a moving window of recent vertices active.
 \end{abstract}
 
 \section{The threshold}
 
 All graphs are finite, simple and undirected. A $(k+1)$-edge-connected graph has at least two vertices and at least $k+1$ edges across every nontrivial bipartition of its vertices. Write $f(k)$ for the least integer $d$ such that every graph of minimum degree at least $d$ contains such a subgraph. Write $f_{\mathrm{bip}}(k)$ for the threshold restricted to bipartite graphs. Logarithms without a base are natural.
 
-Krone~\cite{K} proved that $f(k)\le\lceil k+k^{1/2+\alpha}\rceil$ for every fixed $\alpha>0$ and all sufficiently large $k$, and constructed bipartite examples ruling out a uniform upper bound $k+C\sqrt{k}$. His construction already gives the lower order of magnitude below when its parameter grows with $k$. We include the rounding for all large $k$ and a larger constant for unrestricted graphs. The upper bound uses a different weighting argument.
+Krone~\cite{K} proved that $f(k)\le\lceil k+k^{1/2+\alpha}\rceil$ for every fixed $\alpha>0$ and all sufficiently large $k$, and constructed bipartite examples ruling out a uniform upper bound $k+C\sqrt{k}$. His construction already gives the lower order of magnitude below when its parameter grows with $k$. We give a larger lower bound for both classes, matching the upper bound asymptotically for unrestricted graphs. The upper bound uses a different weighting argument.
 
 \begin{theorem}
-Put $L=\sqrt{k\log_2 k/2}$. As $k\to\infty$,
+Put $L=\sqrt{k\log_2 k}$. As $k\to\infty$,
 \[
- (1-o(1))L\le f(k)-k\le(\sqrt2+o(1))L,\qquad
+ f(k)-k\sim L,\qquad
  (1/\sqrt2-o(1))L\le f_{\mathrm{bip}}(k)-k\le f(k)-k .
 \]
 \end{theorem}
 
-The theorem determines the order of the additive term, not its leading constant. The argument concerns edge connectivity, not vertex connectivity.
+The leading constant for bipartite graphs is not determined here. The argument concerns edge connectivity, not vertex connectivity.
 
 \section{Two degree weights}
 
-Fix $\epsilon>0$. Put $S=(1+\epsilon)L/\sqrt2$, and choose a constant $1<\lambda<2\log 2$ so close to $2\log 2$ that
+Fix $\epsilon>0$. Put $S=(1+\epsilon)L/2$, and choose a constant $1<\lambda<2\log 2$ so close to $2\log 2$ that
 \[
  \lambda S^2/k>(1/2+c)\log k
 \]
@@ -112,60 +112,72 @@ Here $\lambda<2\log 2$ is essential. This completes the induction.
 
 Minimum degree at least $k+2S$ gives $X=Y=0$, contradicting (2). Letting $\epsilon$ tend to zero proves the upper estimate.
 
-\section{A recursive lower bound}
+\section{A construction with a moving window}
 
-Fix $0<\epsilon<1$ and put $m=\lfloor(1-\epsilon)L\rfloor$. We construct a graph of minimum degree at least $k+m$ with no $(k+1)$-edge-connected subgraph. As in Krone's construction~\cite{K}, we begin with five independent sets
+Use $q=1$ for unrestricted graphs and $q=2$ for bipartite graphs. Fix $0<\epsilon<1$ and choose
+\[
+ m=\left\lfloor(1-\epsilon)L/\sqrt q\right\rfloor,\qquad
+ J=\left\lfloor (1-\epsilon)\frac{\log_2 k}{2}\right\rfloor .
+\]
+We will construct a graph of minimum degree at least $k+m$ that contains no $(k+1)$-edge-connected subgraph. We need two inequalities:
+\[
+ m\,2^J=o(k),\qquad \frac{m^2}{4J}+m<\frac{k}{2q}.       \tag{5}
+\]
+Both hold for large $k$ since $m^2/(4J)\le(1-\epsilon+o(1))k/(2q)$.
+
+At each step we will add $q$ independent sets of the same size. Each new vertex receives a first increment to its degree across a small edge cut. Further increments come from new vertices at the next $J$ steps. By dropping older generations from consideration we can continue doubling the graph even when its order is much larger than $k$.
+
+\begin{lemma}
+There exist a positive integer $N$ and positive integers $t_1,\ldots,t_N\le m$ such that, writing $t_i=0$ for $i>N$,
+\[
+ \sum_{i=1}^J t_i\ge m,\qquad
+ r_j:=m-\sum_{i=j+1}^{j+J}t_i>0,\qquad
+ 2qt_jr_j\le k\qquad (1\le j\le N).                     \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Choose the terms backwards, starting with a window of $J$ zeros. If its sum $z$ is less than $m$, prepend
+\[
+ t=\min\!\left\{m,\left\lfloor\frac{k}{2q(m-z)}\right\rfloor\right\},
+\]
+and discard the rightmost term from the window, not from the sequence. Stop when the sum in the window reaches or exceeds $m$. The new terms are positive for large $k$. Each is at least as large as the previous one: initially the window sum increases, and a term at least as large as its predecessor is also at least as large as the term discarded, so the sum stays nondecreasing.
+
+An infinite run would therefore stabilize at an integer $t<m$ with $Jt<m$. The floor rule would then give
+\[
+ \frac{k}{2q}<(t+1)(m-Jt)\le\frac{m^2}{4J}+m,
+\]
+contrary to (5). Number the resulting terms from left to right, omitting the initial zeros. The final window gives the first inequality of (6); the window used to choose each term gives the other two.
+\end{proof}
+
+Start, as in Krone's construction~\cite{K}, with five independent sets
 \[
  X,\ B,\ A,\ B',\ X'
  \quad\text{of respective sizes}\quad
  m,\ k,\ k,\ k,\ m.
 \]
-Join consecutive sets completely, with no other edges. Denote this graph by $G_0$ and mark $U_0=X\cup X'$. Marked vertices have degree $k$, and all others have degree at least $k+m$. No $(k+1)$-edge-connected subgraph can use a vertex of degree at most $k$. Removing the marked vertices, then $B\cup B'$ for the same reason, leaves an independent set.
+Join consecutive sets completely, with no other edges. Call the result $G_0$. The vertices in $X\cup X'$ have degree $k$, and all others have degree at least $k+m$. No $(k+1)$-edge-connected subgraph can contain a vertex of degree at most $k$. Removing $X\cup X'$ and then $B\cup B'$ by this rule leaves an independent set. Thus $G_0$ has no such subgraph. Use one class of all vertices when $q=1$, and the two bipartition classes $X\cup A\cup X'$ and $B\cup B'$ when $q=2$. Each class has at least $k$ vertices.
 
-We will choose positive integers $t_1,\ldots,t_J$ satisfying
-\[
- r_j=\sum_{i=1}^j t_i,\qquad r_J=m,\qquad 2t_jr_j\le k,\qquad
- 3m\,2^J\le k.                                      \tag{5}
-\]
-At step $j$ add an independent set $Y_j$ of size $t_j$ to $G_{j-1}$. Join each new vertex to a set of $k$ old vertices containing all the marked vertices. Take two disjoint copies of this enlarged graph. From each new vertex in either copy add edges to $r_j$ distinct old vertices of the other copy. This yields $G_j$. Mark all previously marked and all new vertices in both copies. The number $u_j$ of marks satisfies
-\[
- u_j=2u_{j-1}+2t_j,\qquad
- 2^{-j}u_j=2m+\sum_{i=1}^j 2^{1-i}t_i\le3m.
-\]
-Thus at every step there are at most $k$ marks and at least $k$ old vertices, as required.
+At step $j$, call the following old vertices active:
+\begin{itemize}
+\item the copies of $X\cup X'$ if $j\le J$;
+\item the copies of all vertices introduced at steps $i$ with $\max(1,j-J)\le i<j$.
+\end{itemize}
+Add $t_j$ new vertices to each class of $G_{j-1}$, with no edges among the new vertices. Each new vertex chooses $k$ distinct old neighbors in its target class, including every active vertex of that class. The target is the unique class for $q=1$ and the opposite class for $q=2$.
 
-The graph remains simple and has no $(k+1)$-edge-connected subgraph. Indeed such a subgraph cannot cross the cut of size $2t_jr_j$; within one copy it cannot use a new vertex, by the degree condition. On the other hand, in $G_j$ every mark has degree at least $k+r_j$: the new vertices have exactly that degree and the previous marks have each gained at least $t_j$ neighbors. Unmarked vertices retain their original lower bound. Hence $G_J$ has minimum degree at least $k+m$.
-
-\begin{lemma}
-For all sufficiently large $k$ the parameters in (5) exist.
-\end{lemma}
-\begin{proof}
-Construct the sequence backwards, starting with $r=m$. While $r>0$, record
+Take two copies of this enlarged graph, keeping their class labels. From each new vertex in either copy add edges to $r_j$ distinct old vertices of its target class in the other copy. The result is $G_j$. It is simple, and bipartite if $q=2$. The choices are possible: at the start of step $j$ the original active vertices, if still active, number $2^{j-1}\cdot 2m\le 2^Jm$. In each class the active vertices from later generations number at most
 \[
- (t,r),\qquad t=\min\{r,\lfloor k/(2r)\rfloor\},
+ \sum_{i=\max(1,j-J)}^{j-1}2^{j-i}t_i
+ \le m(2^{J+1}-2).
 \]
-then replace $r$ by $r-t$. The steps are positive for large $k$. Reading the pairs in reverse gives $(t_j,r_j)$ with the required prefix sums and cut sizes.
+Indeed, the batch of size $t_i$ in any one class doubles at step $i$ and at every subsequent step through $j-1$. By (5) each class has fewer than $k$ active vertices and still has at least $k$ vertices in total.
 
-For $r\ge R=\sqrt{k}(\log k)^{1/4}$ one step decreases the square of the residual by at least
-\[
- 2rt-t^2\ \ge\ k-2m-\frac{k^2}{4R^2}=k(1-o(1)).
-\]
-Below $R$ every step except possibly the last subtracts at least $\lfloor k/(2R)\rfloor$, so this range costs $O(\sqrt{\log k})$ steps. Consequently
-\[
- J\le (1+o(1))m^2/k+O(\sqrt{\log k})
- \le \left(\frac{(1-\epsilon)^2}{2}+o(1)\right)\log_2 k.
-\]
-In particular $3m\,2^J=o(k)$, proving the last inequality of (5).
-\end{proof}
+The two copies are joined by just $2qt_jr_j\le k$ edges, so a $(k+1)$-edge-connected subgraph would lie entirely in one copy. There the new vertices have degree $k$, so it would already lie in $G_{j-1}$. This excludes such a subgraph at every step.
 
-\section{Bipartite graphs}
-
-For the bipartite version, take $m=\lfloor(1-\epsilon)L/\sqrt2\rfloor$ and use Krone's fixed target for every new vertex. Set $u=\lfloor k/(2m)\rfloor$, $J=\lceil m/u\rceil$, and let $t_1,\ldots,t_J$ be blocks of size $u$ summing to $m$, with the last shortened as necessary. Now
+By step $\min(J,N)$ each copy of a vertex from $X\cup X'$ has gained at least $\sum_{i=1}^{\min(J,N)}t_i\ge m$ neighbors by (6). A vertex introduced at step $j$ starts with degree $k+r_j$ in $G_j$. At each step $j<i\le\min(j+J,N)$ its copies gain at least $t_i$ neighbors, since exactly one class targets their class. At the end of step $\min(j+J,N)$, before any such copy can become inactive, its degree is already at least
 \[
- J=(1+o(1))\,2m^2/k
- =\left(\frac{(1-\epsilon)^2}{2}+o(1)\right)\log_2 k.
+ k+r_j+\sum_{i=j+1}^{\min(j+J,N)}t_i=k+m .
 \]
-Start again with $G_0$, and keep marked only the copies of $X\cup X'$. They remain in one bipartition class, the one containing $A$, and number at most $2m\,2^J=o(k)$. Put all new vertices in the other class, and choose their $k$ old neighbors in the marked class, including every mark. Across the cut join each new vertex to $m$ distinct old vertices of that same marked class in the other copy. The cut has at most $2um\le k$ edges. The previous argument excludes a $(k+1)$-edge-connected subgraph. Each new vertex immediately has degree $k+m$, and every mark gains at least $\sum_j t_j=m$ neighbors by the end. This proves the bipartite lower estimate and completes the proof of Theorem~1.
+Here the zero padding in (6) accounts for the last generations; no further steps are needed. All other vertices began with degree at least $k+m$. Letting $\epsilon$ tend to zero proves both lower estimates and completes the proof of Theorem~1.
 
 \section*{AI Usage}
 OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
