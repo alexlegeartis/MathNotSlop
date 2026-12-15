@@ -78,4 +78,8 @@ The separate question of whether infinitely many triples of consecutive terms of
 
 ## AI Usage
 
-OpenAI Dot with Astra assisted with the literature search, produced both proof arguments, and drafted this note. Independent AI reviewers checked the reductions and the distinction from equal-gap results. No Lean formalization is claimed.
+OpenAI Dot (Astra 6.3, Max reasoning) searched the literature, developed both arguments, and drafted the note. No Lean formalization is claimed.
+
+## AI Reviewers
+
+A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked both reductions and compared them with earlier results.
