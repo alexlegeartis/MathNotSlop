@@ -64,6 +64,8 @@ For $\eta=1/4$ and a powerful triple, (1) yields $\log x\le4[M_\eta(1+\log b)+\l
 
 ## Prior scope
 
+[Our earlier note](https://github.com/alexlegeartis/MathNotSlop/tree/a5ab6d70f1851919e74f6e8f7dfeb56d87a199e5/results/number-theory/vojta-erdos-powerful-gap) already derives the power bound for arbitrary triples via effective Vojta on the projective plane. The present note gives a shorter reduction to moving binary forms and an explicit procedure to compute a positive exponent.
+
 * P. Erdős, “Problems and results on number theoretic properties of consecutive integers and related questions,” Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (Winnipeg, 1975), Congressus Numerantium **16**, Utilitas Math., Winnipeg, 1976, pp. 25–44, specifically [printed p. 31](https://old.renyi.hu/~p_erdos/1976-39.pdf#page=7). The formula for $u_{n+2}^{(2)}-u_n^{(2)}$ has no equal-spacing requirement. The article is published in 1976 despite the 1975 conference date.
 * A. Granville, [“ABC allows us to count squarefrees”](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf#page=6), Int. Math. Res. Not. 1998, no. 19, 991–1009, p. 996, DOI 10.1155/S1073792898000592. Its observation about powerful triples is finiteness for the fixed unit common difference under classical abc, not the predicted power lower bound on arbitrary spans.
 * T. Feng et al., [“Semi-autonomous mathematics discovery with Gemini: A case study on the Erdős problems”](https://arxiv.org/pdf/2601.22401v3#page=22), arXiv:2601.22401v3 (2026), Remark 4.2, records finiteness for every fixed span under classical abc.

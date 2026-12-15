@@ -7,3 +7,5 @@
 **History:** Reduction recorded 8 December 2026; hypothesis discharged 14 December 2026.
 
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
+
+[Alternative proof and computable exponent](../erdos-powerful-triple-gap/).
