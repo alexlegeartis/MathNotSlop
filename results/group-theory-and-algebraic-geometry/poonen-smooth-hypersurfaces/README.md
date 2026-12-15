@@ -11,3 +11,4 @@ An [earlier preprint by David Ganz (14 December 2026), Theorem 14.1](https://hex
 
 The effective form of Theorem A strengthens this to a uniform many-one reduction: the algorithm computes an exponent and outputs one smooth hypersurface with the same yes-or-no answer. Neither argument decides the problem without a hypersurface oracle. The reductions are not formalized in Lean.
 
+For projective input, one can also compute a single smooth hypersurface preserving the point set over every extension up to a specified degree (Section 5 of the proof).

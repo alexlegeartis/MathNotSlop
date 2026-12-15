@@ -29,7 +29,7 @@ truncated Vojta inequality. Its qualitative form gives a computable sequence
 of candidate hypersurfaces whose rational points eventually agree with those
 of the input variety. The effective theorem in the December 2026 OpenAI
 manuscript lets us compute the required exponent and construct one smooth
-hypersurface, without using a rational-point oracle in the construction.
+hypersurface, without using a rational-point oracle in the construction. For projective input, one output can preserve points over all extensions up to a specified degree.
 \end{abstract}
 \maketitle
 
@@ -410,6 +410,78 @@ without an oracle, or separate Lean formalization is claimed.
   \href{https://arxiv.org/abs/0712.1782v1}{arXiv:0712.1782v1}, 11
   December 2007, §11(iii).
 \end{itemize}
+
+\section{One hypersurface over all bounded-degree
+extensions}\label{one-hypersurface-over-all-bounded-degree-extensions}
+
+\textbf{Corollary.} Given a number field \(k\), a projective
+\(k\)-scheme \(X\) given by homogeneous equations, and a positive
+integer \(r\), one can compute a smooth geometrically integral
+hypersurface \(H\) in a projective embedding containing \(X\) such that
+\(H(L)=X(L)\) as subsets of that projective space for every extension
+\(L/k\) with \([L:k]\le r\).
+
+\textbf{Proof.} Set \(b=r[k:\mathbb Q]\). In the proof of Lemma 1 use
+the rational weights \(w_i=2^{(b+2)i}\) and work over \(\mathbb Q\) with
+degree bound \(b\). In the dimension descent resolve every
+\(\mathbb Q\)-integral stratum, even when geometrically reducible;
+Theorem A allows these smooth integral inputs. Every geometric component
+that appears has finite torus stabilizer by the same character argument.
+The reduced pullback of the coordinate boundary suffices for log bigness
+on each geometric component, as in Ganz, Lemma 13.4; consequently
+bigness holds on the \(\mathbb Q\)-resolution by base change for
+sections. The effective divisor, exceptional sets and
+isomorphism-complement construction of §4 applies verbatim. Do not
+replace geometrically reducible strata by intersections of their
+components: a nonrational point need not lie on two components.
+
+On the isomorphism locus write \(P=[t_i^e]\), \(F=\mathbb Q(P)\), and
+\(E=\mathbb Q(t_i/t_{i_0})\), where \(t_{i_0}\ne0\). The lift has
+residue field \(F\), and \(F\subseteq E\subseteq L\). Every boundary
+contact at an allowed finite prime \(v\) of \(F\) gives a nonzero
+valuation of a powered coordinate ratio, and hence a nonzero valuation
+of an unpowered ratio at each \(w\mid v\) of \(E\). The sum of their
+normalized weights is at least \(1/[E:F]\) times the normalized weight
+of \(v\). The valuation estimate in Lemma 1, applied over \(E\),
+therefore bounds \(N_D^{(1)}\) by \(2b(s-1)h([t_i])+O(1)\). Excluded
+rational primes contribute a uniform bounded weight, since the sum of
+residue degrees over a rational prime is at most the field degree. Also
+\(d(F)\le d(E)\) by the tower discriminant identity. Ganz, Lemma 13.2,
+gives effectively \(d(E)\le C_{b,s}(1+h([t_i]))\); alternatively select
+a primitive element by bounded polynomial-coefficient combinations of
+the ratios and bound the discriminant of the resulting integral
+generator. It follows that \((e-C)h([t_i])\le C'\) with effectively
+computed constants independent of \(L\). Zero-dimensional strata and the
+finite descent are treated as in §4.
+
+There is a computable positive lower bound for nonzero heights of ratios
+of degree at most \(b\): those of height \(\le 1\) belong to a finite
+minimal-polynomial coefficient box \(6^b\). A positive projective height
+is at least the positive height of any ratio witnessing it. Choose a
+prime \(p>b+1\) and a power \(e=p^j\) beyond the computed threshold. No
+field of degree \(\le\) \(b\) contains a primitive \(p\)-th root of unity. The
+weight comparison of Corollary 2 uses the degree bound \(b\) in place of
+\([k:\mathbb Q]\), and works simultaneously over every \(L\) in the
+corollary. The smoothness proof of Lemma 3 applies after embedding the
+original projective space in a larger one as a linear subspace of
+codimension \(c>\dim X\). Include its linear equations among the
+generators. At every point of \(X\), multiply those equations by a
+nonvanishing coordinate monomial to obtain at least \(c\) independent
+differentials among the generators of equal degree. This is enough for
+the incidence estimate, including at singular and nonreduced points.
+When \(X\) is empty, use the homogeneous coordinate generators and only
+the incidence argument off \(X\). Run this search once, over \(k\), for
+the chosen exponent. Its smooth hypersurface contains \(X\), and
+evaluation in an \(L\)-linear trivialization plus the preceding pairwise
+equality shows its \(L\)-points all lie on \(X\). \(\square\)
+
+Ganz's \href{https://hexagonmath.org/pdf/2612.01836v1\#page=82}{Theorem
+14.1} already establishes bounded-degree preservation in a richer family
+under a truncated Vojta inequality. The corollary computes one equation
+by the paired-powers construction. It applies to projective input; the
+single-field compactification used in §4 need not preserve nonemptiness
+separately over all bounded-degree extensions.
+
 
 \section*{Related work and acknowledgment}
 For precedents on polynomial injections see Cornelissen \cite[Remark 10]{Cornelissen} and Poonen \cite[Remarks 1.4 and 1.7]{PoonenInj}. The present construction combines an arbitrary fixed number of paired coordinates with a smooth containing hypersurface.
