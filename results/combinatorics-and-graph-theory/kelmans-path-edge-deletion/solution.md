@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Kelmans asked whether deleting a three-vertex path and a further edge from a cubic graph of order divisible by six can destroy every three-vertex path factor, even when the graph is cyclically $5$-edge-connected. We give an $18$-vertex counterexample. In the graph after deletion, successive leaves force one of four short sequences of paths, each of which leaves an isolated vertex.
+Kelmans asked whether deleting a three-vertex path and a further edge from a cubic graph of order divisible by six can destroy every three-vertex path factor, even when the graph is cyclically $5$-edge-connected. We give an $18$-vertex counterexample of smallest possible order. In the graph after deletion, successive leaves force one of four short sequences of paths, each of which leaves an isolated vertex.
 
 ## 1. The question
 
@@ -39,9 +39,9 @@ $$
 \end{array}
 $$
 
-They are obtained by enumerating all subsets of these sizes from the explicit adjacency list. The accompanying verifier performs this computation by counting induced edges for each subset. For sizes one and two the minima are three and four, respectively. Since $\delta(S)=\delta(V(G)\setminus S)$, every cut with both sides of size at least three has size at least five. The cut about the cycle $(4,6,10,11,9,4)$ has size five and leaves the cycle $(3,5,17,15,13,3)$ on the other side. The graph therefore has girth $5$ and cyclic edge-connectivity $5$.
+The entries follow by enumerating all subsets of these sizes from the explicit adjacency list. The accompanying verifier performs this computation by counting induced edges for each subset. For sizes one and two the minima are three and four, respectively. Since $\delta(S)=\delta(V(G)\setminus S)$, every cut with both sides of size at least three has size at least five. The cut about the cycle $(4,6,10,11,9,4)$ has size five and leaves the cycle $(3,5,17,15,13,3)$ on the other side. The graph therefore has girth $5$ and cyclic edge-connectivity $5$.
 
-The same table rules out any vertex cut of size two or less. For a cut of size at most one, the edges to all remaining components are fewer than six in total, although each component has a boundary of size at least three. For a two-vertex cut the total is at most six, so there must be exactly two components with three edges to the cut each. Both would have to be singletons by the table, which cannot account for the $16$ remaining vertices. Thus $G$ is $3$-connected. The verifier also checks connectivity directly after each deletion of up to two vertices.
+If deleting up to two vertices disconnects $G$, all remaining components together have at most six edges to the deleted vertices. Each component has a boundary of at least three, so there would be two components with boundary three. Each must be a singleton, which cannot account for all remaining vertices. Thus $G$ is $3$-connected. The verifier also checks all deletions directly.
 
 ## 3. The path-factor obstruction
 
@@ -58,6 +58,14 @@ $$
 $$
 
 In each row the first vertex of the third path is a leaf in the remaining graph, and its neighbor has just one other neighbor. The listed third path is thus forced. It leaves an isolated vertex, which cannot be covered by a three-vertex path. This exhausts all possibilities and proves the theorem.
+
+## 4. Minimality
+
+A nonempty cubic graph without triangles or squares has at least ten vertices: the root, its three neighbors, and their six other neighbors are all distinct. Consequently, among positive orders divisible by six below $18$, only order $12$ needs to be checked.
+
+To exhaust the graphs of order $12$, label the root $0$, its neighbors $1,2,3$, their other neighbors $(4,5),(6,7),(8,9)$ respectively, and the remaining two vertices $10,11$. This fixes nine edges. Every cubic graph without triangles or squares admits such a labeling, without any connectivity assumption. Vertices $0,1,2,3$ already have degree three. At each vertex $x=4,\ldots,11$, in order, add just enough edges to later vertices to reach degree three. Never add an edge to a saturated vertex, or join endpoints already joined by a path of length at most three. Every valid completion follows one branch.
+
+There are $136$ labeled completions. Each has $12\binom{3}{2}=36$ three-vertex paths and $18-2=16$ choices of $e$ not one of the path edges; edges incident with the path are included. The minimality verifier checks all $78\,336$ cases. It recursively covers the smallest uncovered vertex with each available path triple. Every case has a factor. Thus $18$ is the smallest counterexample order even without the cyclic connectivity requirement.
 
 ## AI Usage
 
