@@ -172,6 +172,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 | Problem | Result | Status | Proof package |
 | --- | --- | --- | --- |
+| **[Spectral multiplicities of flows and time maps (2010)](https://arxiv.org/pdf/1008.4845#page=2)** | One weakly mixing probability-preserving flow and all its nonzero time maps realize the same prescribed nonempty multiplicity set. | Simultaneous weakly mixing realization at every nonzero real time, with no restriction that the set contain 1 or 2. | [Proof and PDF](results/analysis/simultaneous-flow-multiplicities/) · 15 December 2026 |
 | **[Danilenko’s spectral multiplicity problem (2011, Pr1)](https://arxiv.org/pdf/1104.1961#page=2)** | Every nonempty set of positive integer multiplicities, with or without infinite multiplicity, is realized by a weakly mixing probability-preserving automorphism. | Full Pr1, including sets without 1 or 2 such as {3,4}. This result does not require or assert strong mixing. | [Proof and PDF](results/analysis/spectral-multiplicity-realization/) · 15 December 2026 |
 
 ### Group theory and algebraic geometry
