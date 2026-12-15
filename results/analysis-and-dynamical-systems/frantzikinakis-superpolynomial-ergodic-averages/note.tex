@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title{Superpolynomial Times for Multiple Recurrence\\and Convergence (2011)}
+\author{Alexey Kravatskiy}
+\date{\href{https://opensmallproblems.github.io/}{OpenSmallProblems}\\15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the unrestricted question of Frantzikinakis by giving an explicit
+superpolynomial sequence along which multiple ergodic averages have the same
+norm limits as along the positive integers. The construction works for
+polynomial iterates in nilpotent actions. Its consecutive ratios tend to
+one, but its gaps can be made at least a constant times \(a_n^\eta\) for
+any prescribed \(0<\eta<1\). The proof compares two families of F{\o}lner
+boxes for the same polynomial. On one the values are distinct and widely
+spaced; on the other their distribution is nearly invariant under adding one.
+\end{abstract}
+
+\section{The question}
+In Section 4.6 of \cite{Frantz}, Frantzikinakis called a sequence of positive
+integers fast growing if the quotient \(\log a_n/\log n\) tends to
+infinity. Problem 7 in the
+2011 version asks for an explicit fast-growing sequence good for multiple
+recurrence and mean convergence of powers of a single transformation.
+Problem 8 in the 2016 version asks for both powers and commuting
+transformations. We use no smoothness assumption on \(a_n\); the
+Hardy-field question is separate.
+
+\begin{theorem}
+\label{thm:main}
+For each \(0<\eta<1\) there is an explicit strictly increasing sequence
+of positive integers \(a_n\) such that
+\[
+ \frac{\log a_n}{\log n}\to\infty,\qquad
+ \frac{\log a_n}{n}\to0,\qquad
+ \frac{a_{n+1}}{a_n}\to1,\qquad
+ a_{n+1}-a_n\ge c_\eta a_n^\eta .
+\]
+Let \(T_1,\ldots,T_\ell\) be invertible measure-preserving transformations
+of a probability space \((X,\mu)\) that generate a nilpotent group.
+Let \(p_i\) be polynomials taking integer values on \(\Z\), and let
+\(f_i\in L^\infty(\mu)\). Then
+\begin{equation}
+\label{eq:limit}
+ \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N
+       \prod_{i=1}^{\ell} f_i\circ T_i^{p_i(a_n)}
+ =
+ \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N
+       \prod_{i=1}^{\ell} f_i\circ T_i^{p_i(n)}
+ \quad\text{in } L^2(\mu).
+\end{equation}
+For commuting \(T_i\) and \(\mu(A)>0\), the averages of
+\(\mu(A\cap T_1^{-a_n}A\cap\cdots\cap T_\ell^{-a_n}A)\) therefore converge
+to a positive number. One may instead require any nondecreasing lower
+bound \(a_n\ge H(n)\), while preserving \eqref{eq:limit} and the gap bound
+but not asserting subexponential growth or consecutive ratios tending
+to one.
+\end{theorem}
+
+\section{Identifying the limit}
+Write \([m]=\{1,\dots,m\}\). Fix \(d\ge2\) and set
+\[
+  P(s,u,t)=t^{d+2}+(t^d+1)s+t^{d-1}u .
+\]
+The crucial relation is
+\begin{equation}
+\label{eq:shear}
+  P(s+1,u-t,t)=P(s,u,t)+1.
+\end{equation}
+
+\begin{lemma}
+\label{lem:limit}
+Under the hypotheses of Theorem \ref{thm:main}, put
+\(g(k)=\prod_i f_i\circ T_i^{p_i(k)}\).
+For every F{\o}lner sequence \((F_j)\) in \(\Z^3\),
+the averages of \(g(P(s,u,t))\) over \(F_j\) converge in \(L^2(\mu)\) to
+the usual Ces\`aro limit \(G\) of \(g(k)\) over the positive integers.
+\end{lemma}
+
+\begin{proof}
+Zorin--Kranich's Theorem 1.1(1) \cite{ZK} gives a common limit over all
+F{\o}lner sequences in \(\Z^3\). In fact \(p_i\circ P\) is an ordinary
+integer-valued polynomial, and the iterated differences of
+\(z\mapsto T_i^{p_i(P(z))}\) reduce to additive differences of its
+exponent. They vanish at finite order, so the scalar-degree criterion
+in \cite[Section 4]{ZK} applies in the nilpotent group of Koopman
+operators. The theorem in \(\Z\) gives \(G\) and implies
+\[
+ \epsilon_L=\sup_{b\in\Z}
+ \left\|\frac{1}{L}\sum_{h=1}^L g(b+h)-G\right\|_2\longrightarrow 0:
+\]
+any sequence of translated intervals with lengths tending to infinity
+is F{\o}lner.
+
+To identify the limit in \(\Z^3\), use the F{\o}lner boxes
+\(E_R=[R^2]^2\times[R]\). Let \(\nu_R\) be the pushforward of the
+uniform probability on \(E_R\) by \(P\), retaining multiplicities. The
+bijection \(\sigma(s,u,t)=(s+1,u-t,t)\) takes a point of \(E_R\) out
+of \(E_R\) only if \(s=R^2\) or \(u\le t\). Its normalized symmetric
+difference with \(E_R\) is at most \(2(1+R)/R^2\). By
+\eqref{eq:shear} and \(\ell^1\) contraction under pushforward,
+\[
+  \|\tau_1\nu_R-\nu_R\|_1 \le 2(1+R)/R^2 ,
+\]
+where \(\tau_h\) denotes translation by \(h\) and
+\(\|\rho\|_1=\sum_k|\rho(k)|\). Telescoping bounds the difference for
+\(\tau_h\) by \(h\|\tau_1\nu_R-\nu_R\|_1\) for \(h\ge1\).
+With \(M=\prod_i\|f_i\|_\infty\), replacing \(\nu_R\) by the average
+of its shifts by \(1,\ldots,L\) gives
+\[
+  \left\|\sum_k g(k)\nu_R(k)-G\right\|_2
+  \le M\frac{L+1}{2}\|\tau_1\nu_R-\nu_R\|_1+\epsilon_L .
+\]
+Let \(R\to\infty\) first, then \(L\to\infty\). This identifies the
+common limit and proves the lemma.
+\end{proof}
+
+\section{Construction of the sequence}
+For \(j\ge1\) set
+\[
+ v_j=\lfloor\sqrt j\rfloor,\qquad
+ c_j=\left\lfloor 2^{v_j}\left(1+\frac{j-v_j^2}{2v_j+1}\right)
+             \right\rfloor,\qquad B_j=j^4c_j.
+\]
+Before flooring, the expression for \(c_j\) gives the piecewise-linear
+interpolation through the value \(2^v\) at \(j=v^2\). In particular
+\(c_j\) is nondecreasing. On \([v^2,(v+1)^2]\) the relative increment
+in one step is at most \(1/(2v+1)\) before flooring, and flooring
+adds \(O(2^{-v})\). Thus \(B_{j+1}/B_j\to1\) and
+\(\log B_j\sim(\log2)\sqrt j\). Also \(B_j\ge j^4\), and
+\(B_{j+1}-B_j\ge (j+1)^4-j^4>j\).
+
+Use the F{\o}lner boxes \(F_j=[j]^2\times[B_j+1,B_j+j]\), which
+are translates of \([j]^3\). Enumerate their polynomial images by
+\begin{equation}
+\label{eq:explicit}
+ a_{(j(j-1)/2)^2+(r-1)j^2+(s-1)j+u}
+       =P(s,u,B_j+r),\qquad r,s,u\in[j].
+\end{equation}
+The index splits the sequence into consecutive blocks of \(j^3\)
+entries. To check increasing order, write \(t=B_j+r\). For the same
+\(t,s\), an increase in \(u\) increases \(P\) by at least
+\(t^{d-1}\). At the same \(t\) and an increase in \(s\), the increase is
+at least \(t^d+1-(j-1)t^{d-1}\ge t^{d-1}\). If \(t'>t\), even across
+block joins, the later value is at least \(t'^{d+2}\), while
+the earlier value is at most \(t^{d+2}+3jt^d\). The increase is at least
+\[
+   (d+2)t^{d+1}-3jt^d\ge(d-1)t^{d+1}\ge t^{d-1},
+\]
+since \(t\ge j\). Consequently \eqref{eq:explicit} lists each point
+exactly once in increasing order. From \(a_n\le 4t^{d+2}\) we obtain
+\[
+  a_{n+1}-a_n\ge 4^{-\theta}a_n^\theta,\qquad
+  \theta=\frac{d-1}{d+2}.
+\]
+Choose \(d\) so that \(\theta\ge\eta\).
+Up to the end of block \(j\) there are \((j(j+1)/2)^2\) terms, so
+\(n\sim j^4/4\) and \(\log a_n\sim(d+2)(\log 2)\sqrt j\) in block \(j\).
+These give superpolynomial growth and \(\log a_n/n\to0\). Also
+\(P(s,u,t)/t^{d+2}=1+O(j/t^2)\) there. The ratios of consecutive
+\(t\)'s tend to one, including across block joins, by the corresponding
+property of \(B_j\); hence so do the ratios for \(a_n\).
+
+By Lemma \ref{lem:limit}, the averages on completed blocks converge to
+\(G\). Their weighted means with weights \(j^3\) converge to \(G\)
+as well, since each fixed initial collection has negligible weight.
+Including an incomplete last block \(j\) changes the mean in norm by
+at most \(2Mj^3/\sum_{i<j}i^3=O(M/j)\). This proves \eqref{eq:limit}
+for every prefix. For recurrence take \(p_i(k)=k\) and \(f_i=1_A\)
+and pair the equality in \(L^2\) with \(1_A\). Positivity of the
+full-integer limit follows from Furstenberg--Katznelson
+\cite[Theorem A]{FK}.
+
+For prescribed nondecreasing \(H\), increase each \(B_j\) to at least
+\(H((j(j+1)/2)^2)\) and \(B_{j-1}+j\) recursively, starting with no
+previous constraint at \(j=1\). This preserves the boxes, separation
+inequality, and convergence proof. The formula remains computable
+when \(H\) is computable.
+
+\section{Scope}
+For the literal question, even the increasing union of very distant
+intervals of lengths \(1,2,\ldots\) suffices: every prefix has at most
+its final block index many components, divided by a quadratic prefix
+size, so its relative symmetric difference with any fixed translate
+vanishes. Austin's F{\o}lner theorem \cite{Austin} then gives the
+same limit as for the integers. That argument uses consecutive times.
+Our sequence has diverging gaps and is not F{\o}lner as a sequence
+of time prefixes; Lemma \ref{lem:limit} uses F{\o}lner averages
+in the parameter space instead.
+
+The theorem makes no pointwise claim and does not decide
+the corresponding question for a smooth Hardy-field function. For
+recent context on the smooth examples see Kuca \cite[Section 3.7]{Kuca}
+and Ferr\'e Moragues and Koutsogiannis \cite[Theorem 1.5]{FMK}.
+Frantzikinakis \cite[Section 1.2.4, Theorem 1.4]{Nils} had already
+obtained superpolynomial random sequences with the same pointwise
+limits as the integers for continuous functions on nilsystems.
+Frantzikinakis and Kuca \cite[Theorem 1.1]{Corners} compare limiting
+scalar correlations of three functions for Hardy-field iterates of
+polynomial growth under a logarithmic separation condition. Our
+construction is deterministic and gives norm limits for arbitrary
+probability-preserving nilpotent actions, but not for prescribed
+smooth times.
+The global random-selector hypotheses in
+Frantzikinakis--Lesigne--Wierdl \cite[Theorem A and Remark 2.4]{FLW}
+instead require many random times up to the ambient \(N\); the
+counting function of \eqref{eq:explicit} is subpower.
+No priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot assisted with locating the question and its references,
+developing the reduction, and drafting the note.
+
+\begin{thebibliography}{9}
+\bibitem{Austin}
+T.~Austin, On the norm convergence of non-conventional ergodic
+averages. \emph{Ergodic Theory Dynam. Systems} 30 (2010), 321--338.
+\href{https://arxiv.org/abs/0805.0320}{arXiv:0805.0320}.
+
+\bibitem{FMK}
+A.~Ferr\'e Moragues and A.~Koutsogiannis, Furstenberg systems of
+certain sequences of superpolynomial growth.
+\href{https://arxiv.org/abs/2510.11957}{arXiv:2510.11957}, 2025.
+
+\bibitem{Frantz}
+N.~Frantzikinakis, Some open problems on multiple ergodic averages.
+\emph{Bull. Hellenic Math. Soc.} 60 (2016), 41--90.
+\href{https://arxiv.org/pdf/1103.3808v1#page=19}{2011 preprint, Problem 7};
+\href{https://arxiv.org/pdf/1103.3808v2#page=22}{2016 revision, Problem 8}.
+
+\bibitem{Nils}
+N.~Frantzikinakis, Equidistribution of sparse sequences on nilmanifolds.
+\emph{J. Anal. Math.} 109 (2009), 353--395.
+\href{https://arxiv.org/pdf/0810.4661v4#page=5}{arXiv:0810.4661v4}.
+
+\bibitem{Corners}
+N.~Frantzikinakis and B.~Kuca, Ergodic averages for sparse corners.
+\href{https://arxiv.org/html/2510.27627v4}{arXiv:2510.27627v4}.
+
+\bibitem{FLW}
+N.~Frantzikinakis, E.~Lesigne and M.~Wierdl, Random differences in
+Szemer\'edi's theorem and related results.
+\emph{J. Anal. Math.} 130 (2016), 91--133.
+\href{https://arxiv.org/abs/1307.1922}{arXiv:1307.1922}.
+
+\bibitem{FK}
+H.~Furstenberg and Y.~Katznelson, An ergodic Szemer\'edi theorem for
+commuting transformations.
+\emph{J. Anal. Math.} 34 (1978), 275--291.
+\href{https://www.cs.umd.edu/~gasarch/TOPICS/vdw/ergodicsz.pdf}{PDF}.
+
+\bibitem{Kuca}
+B.~Kuca, Joint ergodicity: 40 years on.
+\href{https://arxiv.org/abs/2603.18974}{arXiv:2603.18974}, 2026.
+
+\bibitem{ZK}
+P.~Zorin--Kranich, Norm convergence of multiple ergodic averages on
+amenable groups. \emph{J. Anal. Math.} 130 (2016), 219--241.
+\href{https://arxiv.org/abs/1111.7292v8}{arXiv:1111.7292v8}.
+\end{thebibliography}
+\end{document}
+
