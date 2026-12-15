@@ -1,5 +1,7 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+**16 December 2026.** The [extension to both odd exponents three](cubic-cubic.md) proves the same projection theorem for every odd cardinality in \(C_{2^b}\times C_{q^3}\times C_{r^3}\). See the [extension PDF](cubic-cubic.pdf). The proof below covers the preceding cases and supplies the smaller-exponent input.
+
 For odd-size spectral pairs, the projections of both sets past the entire \(2\)-power factor remain injective and preserve the given spectral pairing when the odd group is a prime power, has order \(q^a r\), \(q^2r^2\), or \(q^3r^2\), or has two odd prime-power factors and one of its primes does not divide the size. Here \(q,r\) are distinct odd primes. In these cases, tiling follows from the corresponding result in the odd-order quotient.
 
 # Two binary masks and all primitive root choices
