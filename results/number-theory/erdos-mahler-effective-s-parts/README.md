@@ -1,4 +1,4 @@
-# An Effective Answer to Erdős’s Question on Mahler’s Bound (1976)
+# Erdős’s Question on Mahler’s Bound (1976)
 
 **Status:** Proof via reduction to the verified effective Subspace Theorem and, for a second bound, effective rational abc.
 
