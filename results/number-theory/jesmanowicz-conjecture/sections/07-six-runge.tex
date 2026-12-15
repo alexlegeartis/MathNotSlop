@@ -1,0 +1,72 @@
+
+\section{The odd smaller exponents at hypotenuse exponent six}\label{sec:small-six}
+The two remaining signatures are \(r=7,\ s=1,3\). We use \(X=AN,J=BN,M=CN\), together with the two Euclidean orientations as in Lemma~\ref{lem:diagonals}.
+
+\subsection{\texorpdfstring{\(s=1\)}{s=1}}
+Put \(D_0=M-J,\ Z=64D_0,\ T=64X\), and \(K=128/\sigma\); then \(Z=KNV^2\ge128\), \(T/Z=U/V\). The relation \(X^2=D_0(M+J)\) gives
+\[
+ M=(T^2+Z^2)/(128Z),\qquad J=(T^2-Z^2)/(128Z).
+\]
+Substitution into \(X^7+J=M^6\) gives exactly
+\[
+ (T^2+Z^2)^6-T^7Z^6=2^{35}Z^5(T^2-Z^2).
+\]
+For \(y=Z^{-1/5}, f=T y^6\), this becomes
+\begin{equation}\label{eq:six1-f}
+ (f^2+y^2)^6-f^7=2^{35}y^{35}(f^2-y^2).
+\end{equation}
+Set \(E_0=2^{35}/Z^5\le1\) and \(\psi(r)=((r^2+1)^6-E_0(r^2-1))/r^7\). The actual \(r_0=U/V=f/y\) has \(\psi(r_0)=Z\), with \(r_0>1\). Since \(\psi(r)>r^5\) for \(r>1\), we have \(f<1\). Also \(\psi(r)\le64\) on \(1\le r\le\sqrt{7/5}\) by the unperturbed term, and
+\[
+ \psi'(r)=(5r^2-7)\bigl((r^2+1)^5+E_0\bigr)/r^8
+\]
+is positive for \(r>\sqrt{7/5}\). Thus for \(0<y\le h=1/64\), \(f>7/8\), since \(y^5\psi((7/8)/y)\le(7/8)^5(1+(y/(7/8))^2)^6<1\).
+
+On \(|y|\le R=1/16\) the equation \eqref{eq:six1-f} has a unique analytic root in \(|f-1|<1/8\), with \(f(0)=1\). On the boundary of this \(f\)-disk,
+\begin{align*}
+ |f^{12}-f^7| &\ge (5/8)(7/8)^{11},\\
+ \left|(f^2+y^2)^6-f^{12}-2^{35}y^{35}(f^2-y^2)\right|
+ &\le 6R^2((9/8)^2+R^2)^5+(2R)^{35}((9/8)^2+R^2).
+\end{align*}
+The second bound is strictly smaller than the first, giving the result by Rouch\'e's theorem. The lower bound uses the four other fifth-root distances from 1 (each \(>1\), product \(5\)). The real bounds just proved identify the actual branch.
+
+The 60-term coefficient list in \nolinkurl{verify/six-one.js} specifies \(P=\sum c_{a,b}X^aD_0^b\). When \(b<0\), \(a+2b\ge0\) and \(X^{a+2b}(X^2/D_0)^{-b}\) is integral, so \(P\) is integer-valued at every candidate. Substituting \(64^{-a-b}f(y)^a y^{-6a-5b}\) for each monomial gives initial pole order at most 42. The exact series calculation in the verifier cancels all exponents through 2 and gives coefficient \(77/262144\) at exponent 3. Write \(P(y)=\sum p_e y^e\). For \(P(y)/y^3\), compare on \(0\le t_0=y/h\le1\) to the polynomial \(\sum_{j=0}^{35}p_{j+3}h^j t_0^j\). Its degree-35 Bernstein coefficients are all at least \(18059/73400320\), and the signed tail in this scaled series is bounded in magnitude by \(10^{-7}\). Explicitly, \(y^{42}P(y)\) is bounded on \(|y|=R\) by
+\[
+ S=\sum|c_{a,b}|64^{-a-b}(9/8)^aR^{42-6a-5b}.
+\]
+With \(E=140\), the Cauchy tail in \(y^{-3}P\) is at most \(Sh^{E-3}/(R^{42+E}(1-h/R))<10^{-12}\); the remaining coefficients below \(E\) are included in the absolute sums. The checker also proves \(|P|<1/2\). Its recurrence computes \(f(5z)^a\): for \(F=f(5z)\), \(A_j=[z^j]F\), \(G_n=[z^n]F^k\), \(nG_n=\sum_{j=1}^n((k+1)j-n)A_jG_{n-j}\). Equation \eqref{eq:six1-f} determines the new coefficient by derivative 5. Every division is checked. Thus \(0<P<1/2\) for \(y\le1/64\), excluding that range.
+
+It follows that \(Z<64^5\), \(D_0<64^4\), and \(U/V<64\). Equation \eqref{eq:split} gives \(N^5\mid B\), so
+\(N^6\le J=D_0((U/V)^2-1)/2<2^{35}\). For all permitted \(N\) and \(V\) with \(KNV^2<64^5\), use binary search on \(V<U<64V\) for
+\[
+ N^5 (U^2+V^2)^6-\sigma^5(U^2-V^2)-KN^6 U^7V^7=0 .
+\]
+Its sign equals that of \(\psi(U/V)-Z\), which is negative below \(\sqrt{7/5}\) and strictly increasing as a sign test afterwards. The exact search of 14,187 pairs for even \(A\) and 21,301 for odd \(A\) gives no roots (213,271 and 332,705 comparisons).
+
+\subsection{\texorpdfstring{\(s=3\)}{s=3}}
+Here \(B_1=N\). Set \(w=J^{-1/7}\), \(X=w^{-6}f(w)\), \(M=w^{-7}g(w)\). The equations are
+\[
+ f^7+w^{21}=(1+w^2f^2)^3,\qquad g^2=1+w^2f^2,\qquad f(0)=g(0)=1 .
+\]
+On \(|w|\le1/6\), Rouch\'e on \(|f-1|=1/4\) bounds \(|f^7-1|\) below by \((7/4)(11/16)^6\) and the competing perturbation above by \((601/576)^3-1+6^{-21}\). This is strict. The principal square root \(g\) has positive real part, with \(|g|<5/4\). For \(w\le1/24\) an actual positive solution has \(3/4<f<5/4\) by comparing the two sides at the lower endpoint and using \((1+w^2f^2)^3/f^7=f^{-1}(f^{-2}+w^2)^3<1\) at and above the upper endpoint.
+
+Put \(Q=M-J=w^{-5}f^2/(g+1)\) and \(P_1=M+J=w^{-7}(g+1)\). The two integer polynomials in \nolinkurl{verify/six-three.js}, in variables \(X,Q,P_1\), have respective constant terms \(651217241713728,34581419824839659\), of gcd 1. The Laurent pole order before cancellation is at most 40 under weights \(6,5,7\). The verifier expands \(f(14z),g(14z)\) from the two displayed equations, using coefficient derivatives 7 and 2, checks every division, and checks cancellations through order zero. Bounds \(|f|\le5/4,\ |f^2/(g+1)|<2,\ |g+1|<9/4\) give the Cauchy tail in each Laurent expansion. With \(R=1/6,\ h=1/24,\ E=125\), the sum below \(E\) and the tail give absolute values \(<1\) on \(0<w\le1/24\). Both polynomials must then be zero integers. Since \(N\) divides every nonconstant monomial, it would divide both constants. Hence \(J<24^7\).
+
+Let \(r_0=U/V\), \(K=128/\sigma\), and \(\eta=\sigma^3/(N^3V^6)\le1\). The normalized equation gives
+\[
+ KNV^2=\frac{(r_0^2+1)^6-\eta(r_0^2-1)^3}{r_0^7}.
+\]
+The unperturbed term is below 128 on \(1<r_0\le2\), while \(KNV^2\ge128\). Consequently \(r_0>2\). With \(x=r_0^{-2}\le1/4\),
+\[
+ J=\frac{r_0^7}{128}\bigl[(1-x)(1+x)^6-\eta x^3(1-x)^4\bigr]>\frac{r_0^7}{128};
+\]
+the bracket is at least \(1+5x-6x^2-x^3>1\). It follows that \(2V<U<48V\) and \(KNV^2<(48^2+1)^6/48^7\), by monotonicity of the unperturbed term. For fixed \(U,V\) the only trial multiplier is
+\[
+ N=\left\lfloor \frac{(U^2+V^2)^6}{K U^7V^7}\right\rfloor ,
+\]
+since the positive subtracted correction is smaller than one. Alternatively, for fixed \(N,V\), binary search is justified by strict increase of
+\(
+ U^{-7}((U^2+V^2)^6-(\sigma/N)^3(U^2-V^2)^3)
+\)
+on \(U>2V\). After the factor \(U^{-8}\), the derivative's positive contribution is \((U^2+V^2)^5(5U^2-7V^2)\), greater than the magnitude of a possible negative contribution \((U^2-V^2)^2(7V^2-U^2)\). Using the smaller range in each \(V\)-slice, the tests take 706,010 and 1,163,968 exact comparisons for the respective orientations, with no roots even before primitivity filters.
+
+All \(t=6\) signatures have now been excluded, as have every other candidate in Section~\ref{sec:red}. This proves Theorem~\ref{thm:full} from the stated inputs.

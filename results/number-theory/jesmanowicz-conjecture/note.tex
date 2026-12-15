@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\coverD}{\mathcal D}
+\newcommand{\coverX}{\mathcal X}
+\title{The Je\'smanowicz Conjecture (1956)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{Solving Small and Large Open Problems}\\[3pt]
+\small Assisted by OpenAI Dot\\[3pt]15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(a,b,c,N\) be positive integers with \(a^2+b^2=c^2\). We prove that \((aN)^x+(bN)^y=(cN)^z\) has only the positive integer solution \((x,y,z)=(2,2,2)\). After the exponent and factorization reduction of Le and Yang--Fu, the proof uses the absolute spectral height inequality and the order-three witness of OpenAI. Two elementary exclusions and explicit integral-polynomial arguments reduce the remaining cases to bounded exact computations. We specify the imported results and supply reproducible arithmetic certificates.
+\end{abstract}
+
+\section{Introduction}
+Je\'smanowicz's conjecture \cite{jes} concerns all positive Pythagorean triples. Equivalently, one may fix a primitive positive triple and allow every common multiplier. The scaled formulation and the exceptional-solution reduction used here are stated in \cite{fujita,yangfu}. Miyazaki \cite{miyazaki} and the references in \cite{fujita,yangfu} give background on proven special families. Our earlier result \cite{primitive} treats multiplier one; it replaces an earlier conditional argument \cite{dec8}, and the uniform square-type \(abc\) inequality in that conditional argument is not an input here.
+
+Feng, Cao and Wang \cite[Theorems 2 and 3]{feng} stated the same conclusions in their 2024 preprint. In their Gaussian-integer argument, the final inferences in \S\S6--7 from polynomial expressions in the legs to exclusion of numerical coincidences with powers at fixed positive integer inputs are not justified by the form of those expressions alone. We use a different argument. In particular we do not infer a priority claim from the preceding observation.
+
+We use the December 14, 2026 editions of \cite{beal,spectral}, identified by immutable revisions in the bibliography. The imported results are Beal's theorem, the order-three witness corollary, the absolute spectral height inequality, and the height and local comparison formulas for the associated covers. The new work is the application of these results to the scaled equation, including the finite checks. We do not claim a Lean formalization of this proof.
+
+\begin{theorem}\label{thm:full}
+Let \(a,b,c\) be positive integers with \(a^2+b^2=c^2\), and let \(N\) be a positive integer. If
+\[
+ (aN)^x+(bN)^y=(cN)^z,\qquad x,y,z\in\Z_{>0},
+\]
+then \(x=y=z=2\).
+\end{theorem}
+It is enough to prove the theorem for primitive \((a,b,c)\), since dividing a nonprimitive triple by its common greatest divisor merely multiplies \(N\). The solution \((2,2,2)\) is immediate. For a primitive triple and \(N=1\), \cite[Theorem 1]{primitive} proves the assertion. That theorem uses \cite[Theorem 1.1]{beal} and \cite[Theorems 2.1 and 3.3]{spectral}; the remaining exact check there has \(c<128\) and \(z\log c<33\). The source and verifier of that input are pinned in the bibliography. It remains to exclude an exceptional solution with \(N>1\). We prove the required exclusions for \(z\ge7\) in Section~\ref{sec:high}, for \(z=6\) in Sections~\ref{sec:small-spectral} and \ref{sec:small-six}, and for \(z=4,5\) in Sections~\ref{sec:small-four} and \ref{sec:small-five}. The reduction below excludes \(z\le3\).
+
+\section{Reduction and exponent range}\label{sec:red}
+Rename the legs \(A,B\) in decreasing order of exponent, let \(C=c\), and write \(r,t,s\) for the greater leg exponent, hypotenuse exponent, and smaller leg exponent. By the exceptional-solution result of Le and Yang--Fu, in the form \cite[Lemma 2.6]{fujita} (see also \cite{le,yangfu}), necessarily
+\begin{equation}\label{eq:split}
+ r>t>s,\quad B=B_1B_2,\quad B_1>1,\quad (B_1,B_2)=1,\quad
+ B_1^s=N^{t-s},\qquad D+B_2^s=C^t,\quad D=A^rN^{r-t}.
+\end{equation}
+Put
+\[
+ g=\gcd(s,t),\qquad k=s/g,\qquad \ell=(t-s)/g .
+\]
+Valuations in \(B_1^s=N^{t-s}\) give \(N=W^k,\ B_1=W^\ell\) with \(W>1\). Thus \(A,W,B_2,C\) are pairwise coprime, with \(B_2=1\) allowed. In particular the three terms in the last equality in \eqref{eq:split} are pairwise coprime. If \(p\mid D\), its order is either \(r\vord_p(A)\) or \(k(r-t)\vord_p(W)\), not a sum of both. The even primitive leg has order at least two at \(2\); exactly one primitive leg is divisible by \(3\). Neither \(2\) nor \(3\) divides \(C\). These facts follow from the Euclidean parametrization and reduction of \(A^2+B^2=C^2\) modulo three.
+
+Both primitive legs exceed \(\sqrt C\): for the usual parameters \(u>v\ge1\),
+\[
+ u^2-v^2\ge u+v>\sqrt{u^2+v^2},\qquad 2uv\ge 2u>\sqrt{u^2+v^2}.
+\]
+Together with \(A^rN^{r-t}<C^t\) this gives \(r<2t\). The following strengthening is useful.
+
+\begin{lemma}\label{lem:diagonals}
+For an exceptional solution with \(N>1\), neither \(r=2t-1\) nor \(r=2t-2\) is possible.
+\end{lemma}
+\begin{proof}
+Use parameters \(U>V\ge1\) with \((U,V)=1\) and
+\[
+ A=\rho UV,\qquad B=(U^2-V^2)/\sigma,\qquad C=(U^2+V^2)/\sigma.
+\]
+Take \((\rho,\sigma)=(2,1)\) and the ordinary parameters when \(A\) is even, and \((\rho,\sigma)=(1,2)\) and \((U,V)=(u+v,u-v)\) when \(A\) is odd. In the latter case \(U,V\) are both odd. Set \(j=2t-r\), \(q=t-s\), \(K=\sigma^t\rho^r\ge2^t\), and \(x=V^2/U^2\). Equation \eqref{eq:split} gives
+\begin{equation}\label{eq:diag}
+ K V^rN^{r-t}=U^j(1+x)^t-S,\qquad
+ S=(\sigma/N)^qU^{j-2q}(1-x)^s.
+\end{equation}
+In particular \(U^j>2^{r-t}V^r\). When \(j=1,2\) we have \(0<S<1\).
+
+If \(j=1\), the remainder after \(U\) in \(U(1+x)^t\) is \(R\le t V^2 U^{-1}(1+x)^{t-1}\). For \(t\ge3\), \(U>2^{t-1}V^{2t-1}\) gives
+\[
+ R<\frac{t}{2^{t-1}}\left(1+2^{-2(t-1)}\right)^{t-1}
+ \le \tfrac34 e^{1/8}<1.
+\]
+For \(t=2\), \(U>2V^3\); the exact \(R=2V^2/U+V^4/U^3<1\) follows using \(U\ge3\) when \(V=1\), and \(V\ge2\) otherwise. So the integer \(R-S\) is zero and \(U=KV^rN^{r-t}\), contrary to \(\gcd(U,N)=1\).
+
+If \(j=2\) then \(t\ge3\). The bound \(U^2>2^{t-2}V^{2t-2}\) gives \(x\le1/4\): it is immediate for \(t\ge4\), and for \(t=3\) use \(U\ge2\) for \(V=1\) and \(U^2>2V^4\) otherwise. Using \(x\le1/4\) in \eqref{eq:diag} gives \(U^2>(16/5)^t V^{2t-2}/4\). The remainder \(R=U^2((1+x)^t-1-tx)\) satisfies
+\[
+ 0<R\le\binom t2 V^4U^{-2}(1+x)^{t-2}
+ <4\binom t2(5/4)^{t-2}(5/16)^t<1.
+\]
+The last expression is \(<1\) at \(t=3\) and decreases. Thus \(R=S\) and \(U^2+tV^2=KV^rN^{t-2}\), forcing \(V=1\). If \(t=3\) this contradicts reduction modulo \(4\) for opposite parities, or modulo \(8\) for \(U,V\) odd. If \(t\ge4,\ q\ge2\), we have \(RU^2\ge\binom t2>1\ge SU^2\). If \(t\ge4,\ q=1\), then \(N=B_1^{t-1}\ge2^{t-1}\) and \(U^2>N^{t-2}\ge N^2\). The inequalities
+\[
+ \frac{N}{\binom t2}\ge\frac43,\qquad
+ \frac{(1+U^{-2})^{t-2}}{(1-U^{-2})^{t-1}}
+ \le \exp\!\left(\frac{2t-3}{U^2-1}\right)<\frac43
+\]
+give \(SU^2>RU^2\). Indeed \(SU^2=(\sigma/N)U^2(1-U^{-2})^{t-1}\) and
+\(RU^2\le\binom t2(1+U^{-2})^{t-2}\). This covers all cases.
+\end{proof}
+
+It follows already that \(t\ge4\). The common-power gap gives another restriction. If \(e=\gcd(r,t)>1\), both \(D\) and \(C^t\) are \(e\)-th powers, hence the positive gap is at least
+\[
+ C^t-(C^{t/e}-1)^e\ \ge\ C^{t-t/e}.
+\]
+On the other hand \(B_2^s<C^s\). So
+\begin{equation}\label{eq:gap}
+ e>1\ \Longrightarrow\ s>t-t/e.
+\end{equation}
+We also use the order-three witness \cite[order-three witness corollary in \S7.5]{beal}. If \(s\ge3\) and \(k(r-t)\ge3\), the three terms in \eqref{eq:split} are \(3\)-full. The witness requires a prime at exact order three in each of two terms. Neither \(C^t\) nor the part of \(D\) supported on \(A\) can furnish one. Therefore \(s=3,\ k(r-t)=3\). In that case \(3\mid r\) is impossible by Beal's theorem applied to the cube \(D\), \(B_2^3\), and \(C^t\). These statements also cover \(B_2=1\); when the witness demands a prime in that term the case is immediately impossible.
+
+Applying these tests to \(t+1\le r\le2t-3,\ 1\le s<t\) gives the following list of cases not excluded by them. Later estimates are occasionally applied to an overinclusive set.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\(t\) & \(r:\) allowed \(s\)\\\midrule
+4 & \(5:1,2,3\)\\
+5 & \(6:1,2;\quad7:1,2\)\\
+6 & \(7:1,2,3,4\)\\
+7 & \(8:1,2,3;\quad9,10,11:1,2\)\\
+8 & \(9:1,2,4;\quad11,13:1,2\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\input{sections/02-spectral-comparison.tex}
+\input{sections/03-large-exponents.tex}
+\input{sections/04-six-spectral.tex}
+\input{sections/05-four.tex}
+\input{sections/06-five.tex}
+\input{sections/07-six-runge.tex}
+\input{sections/08-appendix-and-bibliography.tex}

@@ -1,0 +1,65 @@
+
+\appendix
+\section{Certificates and reproducibility}\label{app:cert}
+The supplement contains the small exact programs listed below. The coefficient lists for the larger Runge polynomials are part of these programs. Thus the verifier checks the polynomial that is actually used; it need not rerun the search used to discover that polynomial. No equality test in a finite range uses a floating-point approximation to the powered terms.
+
+\paragraph{Numerical spectral inequalities.}
+The general recipe for a local check is to split each frequency band where its rational affine functions cross. On each resulting interval \([l,h]\) integrate the active minimum \(Au+B\) by
+\(A\log(h/l)+B(1/l-1/h)\). Each logarithm is bounded by extracting powers of \(2\) to reach \(1\le x\le2\); with \(v=(x-1)/(x+1)\), use the lower sum \(2\sum_{j=0}^{11}v^{2j+1}/(2j+1)\) and add at most \(2v^{25}/(25(1-v^2))\) for the upper sum. Negative coefficients exchange the ends of an interval. This gives rational inclusions for the local gains, limiting slopes, and logarithmic cutoffs.
+
+For the fees, pass to reciprocal frequency intervals. Put \(F(x)=x\log x\) for \(x>0\), \(F(0)=0\), and use the certified \(\Gamma=\gamma_{\mathrm{Euler}}+\log(2\pi)\in(2.41509272,2.41509275)\) of \cite[\S4]{beal}. For an interval \([l,h]\) of order \(b\) the same-side term is
+\[
+ \tfrac12 b^2\{F(h)-F(l)-F(h-l)-(h-l)\Gamma\}.
+\]
+Its cross term with an interval \([l',h']\) of order \(b'\) to its right is
+\[
+ -\tfrac12bb'\{F(h'-l)-F(l'-l)-F(h'-h)+F(l'-h)\}.
+\]
+Let \(C_P\) be the sum of these contributions. For the reflected term \(D_+\) use the sum over all ordered pairs of intervals, including repetitions, of
+\[
+ \tfrac14bb'\{F(h+h')-F(h+l')-F(l+h')+F(l+l')\}.
+\]
+These are the kernels in \cite[equations (2.3)--(2.4)]{spectral}, evaluated on the profiles of Section~\ref{sec:comparison}. The scalar-contact term at \(p\) is
+\[
+ C_p^0=\log p\,\int_1^p\sum_{j>i} p^{-j}a(p^iu)a(p^ju)\,\frac{du}{u^2}.
+\]
+In profile I the coefficients of \(\log2,\log3\) are \(122/165,2/15\); in profile II they are \(4153/9120,71/570\). All other primes have zero overlap of positive measure. The fee is bounded above by \((C_P+D_++\sum_p C_p^0)/(2\mathcal N)\). This calculation pays for every scalar contact; a pair gain is used only for the explicitly paired disjoint slots. The loss calculations do not multiply or divide by the size of the fibre again.
+
+\paragraph{Manifest.}
+Run \nolinkurl{node verify/run-all.js} from the supplement root. It runs the programs below and asserts both the finite-search coverage counters and the absence of exceptional solutions. Every program can also run on its own under Node.js with no third-party libraries. The standalone exact triangular series recurrences can be inspected in the corresponding case script; they perform no transcendental numerical root-finding.
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{8cm}}
+\toprule
+Program in \nolinkurl{verify/} & Scope\\\midrule
+\nolinkurl{primitive.js}, \nolinkurl{classify.js} & Pinned multiplier-one arithmetic; enumerate the exponent restrictions of Section~\ref{sec:red}.\\
+\nolinkurl{height-nine.js}, \nolinkurl{replay-nine.js} & Low-order gain table and \(t\ge9\) cutoffs; exact powers.\\
+\nolinkurl{height-seven-eight.js}, \nolinkurl{replay-seven-eight.js} & Profile II fee, profile and cutoff checks; \(t=7,8\) powers.\\
+\nolinkurl{height-six-two.js}, \nolinkurl{replay-six-two.js} & \(t=6,s=2\) comparison and Euclidean replay.\\
+\nolinkurl{height-six-four.js}, \nolinkurl{replay-six-four.js} & \(t=6,s=4\) comparison and Euclidean replay.\\
+\nolinkurl{four.js} & \(t=4\) coefficients and two integer searches.\\
+\nolinkurl{five-six-one.js}, \nolinkurl{five-seven.js} & \(t=5,r=6,s=1\), and both \(r=7\) signatures: explicit Runge polynomials and replay.\\
+\nolinkurl{five-six-two-inversion.js}, \nolinkurl{five-six-two-odd.js} & Exact polynomial for the inversion inequalities; independent odd-\(A\) Runge bound and replay.\\
+\nolinkurl{six-one.js}, \nolinkurl{six-three.js} & Two residual \(t=6\) signatures: explicit Runge polynomials and replay.\\
+\bottomrule
+\end{longtable}
+The primitive low-exponent exclusions appear in the cited pinned input \cite{dec8}. The supplement checks arithmetic and accompanies the proof above; it is not a formal verification of the imported spectral theorems or of all local geometry.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the scaled reductions, spectral profiles and explicit Runge certificates, implemented the exact checks, and drafted the text.
+\par\noindent\textbf{AI Reviewers.} Separate OpenAI Dot reviewers (Astra 6.3, Max reasoning) audited the source interpretations and signature proofs and independently replayed the arithmetic certificates.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{jes} L. Je\'smanowicz, \href{https://doi.org/10.14708/wm.v1i2.2796}{\emph{Kilka uwag o liczbach pitagorejskich}}, Wiadomo\'sci Matematyczne \textbf{1} (1956), no.~2, 196--202.
+\bibitem{le} M.-H. Le, \emph{A note on Je\'smanowicz' conjecture concerning Pythagorean triples}, Bull. Austral. Math. Soc. \textbf{59} (1999), 477--480.
+\bibitem{yangfu} H. Yang and R.-Q. Fu, \href{https://doi.org/10.1016/j.jnt.2015.04.009}{\emph{A note on Je\'smanowicz' conjecture concerning primitive Pythagorean triples}}, J. Number Theory \textbf{156} (2015), 183--194.
+\bibitem{fujita} Y. Fujita and M.-H. Le, \href{https://doi.org/10.1017/S0004972720001148}{\emph{A note on Je\'smanowicz' conjecture concerning nonprimitive Pythagorean triples}}, Bull. Aust. Math. Soc. \textbf{104} (2021), 29--39.
+\bibitem{miyazaki} T. Miyazaki, \href{https://doi.org/10.1017/S0004972709000471}{\emph{On the conjecture of Je\'smanowicz concerning Pythagorean triples}}, Bull. Austral. Math. Soc. \textbf{80} (2009), 413--422.
+\bibitem{feng} N. Feng, J. Cao, and Y. Wang, \href{https://doi.org/10.20944/preprints202404.1559.v1}{\emph{Jesmanowicz Conjecture and Gaussian Integer Ring}}, preprint v1, 24 April 2024.
+\bibitem{beal} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex}{\emph{Beal's conjecture and primes of order three}}, preprint, 14 December 2026. Use Theorem 1.1, \S\S3--6, and the order-three witness corollary in \S7.
+\bibitem{spectral} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}{\emph{Absolute spectral height inequalities on the projective line}}, preprint, 14 December 2026, Theorems 2.1 and 3.3.
+\bibitem{primitive} A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/blob/c18789e0823c2aecd9818e4a75ceeb79e375c78b/results/number-theory/abc-square-implies-primitive-jesmanowicz/note.tex}{\emph{The Primitive Je\'smanowicz Conjecture (1956)}}, 15 December 2026, Theorem 1 and \href{https://github.com/alexlegeartis/MathNotSlop/blob/c18789e0823c2aecd9818e4a75ceeb79e375c78b/results/number-theory/abc-square-implies-primitive-jesmanowicz/verify.js}{exact companion code}.
+\bibitem{dec8} A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/blob/3f93c342526ec2e370d3e783ae35ce8bcbf1a6af/results/number-theory/abc-square-implies-primitive-jesmanowicz/solution.md}{\emph{The Square-Exponent \(abc\) Bound Implies the Primitive Je\'smanowicz Conjecture}}, 8 December 2026, \S\S1--6 for the unconditional small-exponent exclusions.
+\end{thebibliography}
+\endgroup
+\end{document}
