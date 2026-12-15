@@ -71,6 +71,8 @@ Given the smooth hypersurface oracle and $X$, interleave enumeration of $X(k)$ w
 
 ## Relation to neighboring results
 
+- [David Ganz, *Stable maps of every degree and entire curves on a smooth hypersurface*, 14 December 2026, Theorem 14.1](https://hexagonmath.org/pdf/2612.01836v1#page=82) gives a stronger point-preserving construction for families under a truncated Vojta hypothesis. For fixed input, his estimates (14.4)–(14.5) also give a computable sequence with eventual equality: choose his auxiliary parameter to be an unramified rational prime of sufficiently rapidly increasing height, avoiding the computable discriminant locus. This yields the same oracle equivalence. The proof here instead uses paired high powers and a direct incidence argument for smoothness.
+
 - The result is Poonen's §12(iii), not the bounded-dimension §12(i). The latter is a different statement and does not supply the required diagonal rigidity.
 - For earlier arithmetic encodings, see [Cornelissen (1999), Remark 10](https://doi.org/10.1016/S0764-4442(99)80002-0) and [Poonen (2010), Remarks 1.4 and 1.7](https://arxiv.org/abs/0902.3961) on polynomial injections. The construction here uses paired powers of arbitrary fixed arity and also makes the containing hypersurface smooth.
 - Taking a norm of the defining equations does compress the rational vanishing conditions into one polynomial, but this compression is singular at all desired points when the norm degree is greater than one. The difference of powers in Lemma 3 is what supplies independent first derivatives along $X$.
