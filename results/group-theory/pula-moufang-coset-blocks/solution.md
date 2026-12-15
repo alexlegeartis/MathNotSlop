@@ -29,7 +29,7 @@ Thus $x\mapsto\gamma(e)^{-1}\gamma(x)$ is an isomorphism. ∎
 
 ## The counterexample
 
-We use Zassenhaus's commutative Moufang loop, published by Bol [2], in the coordinates of Elhamdadi [3, p. 7] with the central coordinate moved to the end. Its description as an extension of an elementary abelian group by a cyclic group is also known [4, §1]. The point here is that the group law visible in a block changes when its row and column cosets differ.
+We use Zassenhaus's commutative Moufang loop, published by Bol [2], in the coordinates of Elhamdadi [3, p. 7] with the central coordinate moved to the end. Its description as an extension of an elementary abelian group by a cyclic group is also known [4, §1]. Bruck’s embedding construction already yields such an off-diagonal block [5, Chapter VII, proof of Theorem 5.5, (5.34)–(5.36)]. We describe all nine blocks directly in the Zassenhaus example.
 
 **Theorem 2.** There is a commutative Moufang loop $Q$ of order $81$ with a normal subgroup $H\cong C_3^3$ for which every off-diagonal coset block is isotopic to a nonabelian group. In particular, for every $a\notin H$, the block $aH\times H$ is not isotopic to $H\times H$, or even to the table of any subloop of $Q$.
 
@@ -61,7 +61,7 @@ $$
 It is a group law: the identity is zero, the inverse is negation, and associativity follows from $\omega(x,y)+\omega(x+y,u)=\omega(y,u)+\omega(x,y+u)$. For $r=s$ we obtain addition, in particular $H\cong C_3^3$. For $r\ne s$, multiplying $(e_1,0)$ and $(e_2,0)$ in the two orders gives last coordinates $c$ and $-c$, which differ. Here $e_1,e_2$ are the standard basis vectors of $F^2$. The two nonzero choices of $c$ give isomorphic groups by negating the last coordinate. No subloop of $Q$ can be isomorphic to either group, since every subloop is commutative. Lemma 1 now excludes every isotopy in question. ∎
 
 ## AI Usage
-OpenAI Dot identified the counterexample in the classical loop, developed the proof, checked the finite tables and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot worked out the coset blocks of the classical loop, developed the proof, checked the finite tables and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
 
 ## References
 
@@ -69,3 +69,4 @@ OpenAI Dot identified the counterexample in the classical loop, developed the pr
 2. G. Bol, Gewebe und Gruppen, Math. Ann. **114** (1937), 414–431.
 3. M. Elhamdadi, [Distributivity in Quandles and Quasigroups](https://arxiv.org/abs/1209.6518), arXiv:1209.6518 (2012).
 4. A. Drápal and P. Vojtěchovský, [On abelian-by-cyclic Moufang loops](https://arxiv.org/abs/2301.03683), arXiv:2301.03683 (2023).
+5. R. H. Bruck, [Moufang Loops](https://doi.org/10.1007/978-3-662-43119-1_7), in *A Survey of Binary Systems*, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol. 20, Springer, 1971, pp. 110–130.
