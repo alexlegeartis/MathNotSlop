@@ -6,6 +6,8 @@
 
 [Browkin (2008, §6)](https://doi.org/10.7169/facm/1229696557) obtained the same classification conditional on the explicit exponent 1.8. The proof here applies the exponent-2 bound to the two consecutive factors of one quarter of the factorial and reduces the problem to $0\le n<1024$.
 
+**Later work (15 December 2026).** In [*Brocard’s (1876) Problem Solved: Only Three Solutions Exist*](https://hexagonmath.org/2612.02373v1), Dave Goel proves the full classification using OpenAI’s quadratic spectral-height inequality to obtain a cutoff below 93 million, followed by a finite modular check. The argument below is separate and remains conditional on the explicit coefficient-one square-exponent $abc$ bound.
+
 - [Proof](solution.md)
 - [LaTeX source](note.tex)
 - [Exact verifier](verify.py): run `python3 verify.py`. It checks the finite range independently by integer square roots and by a modular sieve.
