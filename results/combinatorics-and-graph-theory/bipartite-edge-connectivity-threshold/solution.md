@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Let $f_{\mathrm{bip}}(k)$ be the least minimum degree forcing a $(k+1)$-edge-connected subgraph in a finite simple bipartite graph. We prove that $f_{\mathrm{bip}}(k)-k\sim c\sqrt{k\log_2 k}$, where $c$ is specified by an optimization over pairs of finite nonnegative sequences. We show that $\sqrt{7/12}\le c\le\sqrt{3}/2$. In particular the coefficient is strictly smaller than that for unrestricted graphs. To extract the sequences from an arbitrary graph we follow one branch of its decomposition along small edge cuts. A random choice of branch controls both cumulative costs and edges to vertices removed many steps earlier.
+Let $f_{\mathrm{bip}}(k)$ be the least minimum degree forcing a $(k+1)$-edge-connected subgraph in a finite simple bipartite graph. We prove that $f_{\mathrm{bip}}(k)-k\sim c\sqrt{k\log_2 k}$, where $c$ is specified by an optimization over pairs of finite nonnegative sequences. We prove that $c$ is computable and $\sqrt{7/12}\le c\le\sqrt e/2$. In particular the coefficient is strictly smaller than that for unrestricted graphs. To extract the sequences from an arbitrary graph we follow one branch of its decomposition along small edge cuts. A random choice of branch controls both cumulative costs and edges to vertices removed many steps earlier.
 
 ## 1. A finite-sequence formulation
 
@@ -25,7 +25,7 @@ $$
 
 where the infimum ranges over all $B,n$ and successful sequences. There is no graph parameter in (1).
 
-**Theorem 1.** We have $1/3\le p_*\le3/7$, and the bipartite minimum-degree threshold satisfies
+**Theorem 1.** The constant $p_*$ is computable, $1/e\le p_*\le3/7$, and the bipartite minimum-degree threshold satisfies
 
 $$
  \lim_{k\to\infty}\frac{f_{\mathrm{bip}}(k)-k}{\sqrt{k\log_2 k}}
@@ -36,23 +36,27 @@ The two coordinates count vertices in the respective classes, in units of the de
 
 ## 2. Bounds for the variational constant
 
-**Lemma 2.** Every successful sequence has $(B+1)\max_i\Phi_i\ge1/3$.
+**Lemma 2.** Every successful sequence has $(B+1)\max_i\Phi_i>1/e$.
 
-*Proof.* Suppose $p=(B+1)\max_i\Phi_i<1/3$. Stop as soon as the last $B$ pairs have total mass at least $2/3$. Call those indices $I$, allowing zero padding. At each step through this stopping time $X_i+Y_i<2/3$, so $u_i=x_i+y_i\le3p/(B+1)$ and
-
-$$
- \Phi_i\ge u_i/3+x_iX_i+y_iY_i.
-$$
-
-Write $U=\sum_{i\in I}u_i$. Every pair of indices in $I$ is seen by the later index. Summing and using the sum of squares of the two color totals gives
+*Proof.* Suppose instead that $a_j=e x_j(1-Y_j)_+$ and $b_j=e y_j(1-X_j)_+$ satisfy $a_j+b_j\le1/(B+1)$ for all $j$. Let $A_i,D_i$ be the sums of the preceding $B$ values of $a_j,b_j$, respectively, with zero padding. We prove by induction on $i$ that
 
 $$
- \frac{Bp}{B+1}\ge\sum_{i\in I}\Phi_i
- \ge \frac{U}{3}+\frac{U^2}{4}-\frac12\sum_{i\in I}u_i^2
- \ge \frac{U}{3}+\frac{U^2}{4}-\frac{3pU}{2(B+1)} .
+ X_i\le 1-e^{-A_i},\qquad Y_i\le 1-e^{-D_i}.
 $$
 
-The last expression is increasing for $U\ge2/3$, so it is at least $1/3-p/(B+1)$. This contradicts $p<1/3$. ∎
+This holds at $i=1$. For $i-B\le j<i$ with $j\ge1$, we have
+
+$$
+ D_j+\sum_{r=i-B}^j a_r\le D_j+A_j+a_j\le1,
+$$
+
+since $j-B\le i-B$. Hence the induction hypothesis gives
+
+$$
+ x_j\le a_j e^{D_j-1}\le a_j\exp\left(-\sum_{r=i-B}^j a_r\right).
+$$
+
+Summing these upper bounds gives a right Riemann sum for $e^{-t}$ on $[0,A_i]$, at most $1-e^{-A_i}$. The other bound follows by symmetry. Thus neither coordinate sum can reach one. ∎
 
 **Lemma 3.** We have $p_*\le3/7$.
 
@@ -282,7 +286,33 @@ $$
  \frac{(1+8\delta)(1+\delta)}{4(1-2\eta)^2a^2}.
 $$
 
-We can take $B$ arbitrarily large at fixed $\eta,\delta,C$, and then let $\eta,\delta$ tend to zero. This proves $p_*\le1/(4a^2)$. Together with the graph construction this proves Theorem 1. The formula specifies the asymptotic coefficient by a variational problem; its exact numerical value is not evaluated here.
+We can take $B$ arbitrarily large at fixed $\eta,\delta,C$, and then let $\eta,\delta$ tend to zero. This proves $p_*\le1/(4a^2)$. Together with the graph construction this proves the limit in Theorem 1.
+
+## 6. Computing the constant to arbitrary precision
+
+**Lemma 5.** For an integer $d\ge2$, put $B=d^2$. Let $q_B$ be the minimum cost $(B+1)\max_i\Phi_i$ of a successful sequence with this window and both coordinates in $\{0,1/B^2,\ldots,1\}$. Then $q_B$ is computable by a finite search and
+
+$$
+ p_*\le q_B\le\frac{1+1/B}{(1-1/d)^2}\,p_*+\frac{2(B+1)}{B^2}.
+$$
+
+*Proof.* A state records the last $B$ pairs, initially all zero. Appending a pair and dropping the oldest gives a directed edge weighted by $(B+1)\Phi_i$, computed before the drop. Success is a property of the final state. Thus $q_B$ is the smallest rational edge weight for which a successful state is reachable using edges of at most that weight. In particular $q_B\ge p_*$.
+
+Take any successful sequence of window $A$ and cost $p<1/2$; by Lemma 3 such costs approach $p_*$. Split each pair into $r$ identical pairs, each divided by $r$, and take window $A'=(A+1)r-1$. At every substep the preceding window includes all $Ar$ substeps of the preceding $A$ pairs (zero padded), since at most $r-1$ substeps of the current pair precede it. The final window likewise contains the last $A$ pairs in full. Thus success is preserved and each refined cost $\Phi_i$ is at most $p/(A'+1)$.
+
+Stop just after the first step at which a window sum reaches or exceeds $s=1-1/d$. Up to and including that step the two sums before each step are below $s$, so the sum of each refined pair is at most $dp/(A'+1)$. From the end, group the retained steps into blocks of length $b=\lceil A'/B\rceil$. Only the first block may be shorter. Replace each block by its two totals divided by $s$. This sequence succeeds: the last $B$ blocks cover the last $A'$ steps, or the whole sequence if there are at most $B$ blocks.
+
+For each refined step, the preceding $A'$ steps lie in the preceding $B$ blocks and its own block's earlier part, allowing zero padding. Indeed either all $B$ preceding blocks have full length or they already include the entire earlier history. The mass of the earlier part of the current block is at most $bdp/(A'+1)<1/d$ for sufficiently large $r$, since $bdp/(A'+1)\to p/d$. If $Y$ is the sum of the preceding $B$ rescaled right coordinates, the refined right sum $V$ thus satisfies $V\le sY+1/d$, so $s(1-Y)_+\le1-V$. Similarly for the other coordinate. Since the block totals are divided by $s$, multiplication and summation give $s^2\Phi_{\mathrm{block}}\le\sum_{i\in{\mathrm{block}}}\Phi_i\le bp/(A'+1)$.
+
+Finally cap every coordinate at one and round up to the grid. Capping does not change any sum truncated at one, and rounding cannot decrease such sums, so success is preserved and the factors multiplying the coordinates in $\Phi$ cannot increase. The coordinates themselves increase by at most $1/B^2$ each and both factors are in $[0,1]$. Thus
+
+$$
+ q_B\le \frac{(B+1)bp}{s^2(A'+1)}+\frac{2(B+1)}{B^2}.
+$$
+
+Let $r$ tend to infinity and then $p$ to $p_*$ to obtain the claim. ∎
+
+The lemma gives rational bounds converging to $p_*$, proving the remaining assertion of Theorem 1. The search is finite but need not be practical.
 
 ## AI Usage
 
