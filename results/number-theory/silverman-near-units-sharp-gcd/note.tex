@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\title{Silverman's gcd inequality beyond \(S\)-units (2004)\\
+and its sharp radical exponent}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\hypersetup{pdftitle={Silverman's gcd inequality beyond S-units (2004) and its sharp radical exponent},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Silverman asked in 2004 for an unconditional greatest-common-divisor
+bound on pairs of integers not assumed to be \(S\)-units. We deduce
+his bound, with a computable exceptional polynomial, from the
+effective truncated Vojta theorem of OpenAI. In any dimension
+\(n\geq2\), replacing the prime-to-\(S\) part by its radical gives the
+sharp range \(\epsilon+(n-1)\rho>1\) for the height exponent
+\(\epsilon\) and the radical exponent \(\rho\), when
+\(0<\epsilon<1\). The endpoint fails even if one allows a
+multiplicative constant and an arbitrary proper algebraic exceptional
+set.
+\end{abstract}
+
+\section{Silverman's question}
+Write \(|m|_S'\) for the prime-to-\(S\) part of a nonzero integer
+\(m\), and \(\rad'_S(m)=\prod_{p\mid m,\ p\notin S}p\).
+Here \(S\) is a fixed finite set of rational primes.
+In Example~1 of the August 2004 preprint of his 2005 paper
+\cite[pp.~3--4, (3)]{Silverman}, Silverman asked for an unconditional
+proof, over \(\Q\), of the following inequality outside a proper
+algebraic set:
+\begin{equation}\label{eq:silverman}
+ \gcd(a-1,b-1)
+ \ \leq\ \max\{|a|,|b|\}^{\epsilon}
+                  |ab|_S'^{\,1/(1+\delta\epsilon)}
+ \qquad (a,b\in\Z,\ ab\ne0).
+\end{equation}
+Here \(\epsilon>0\) and the sharpened range he suggests is \(0<\delta<1\).
+As in the original fixed-\(S\) setup, the exceptional set may depend
+on \(S\). This is the near-\(S\)-unit question, not the conjecture
+about exact coprimality infinitely often along a pair of exponential
+sequences.
+
+\begin{theorem}\label{thm:upper}
+Let \(n\geq2\) and \(S\) be a finite set of rational primes.
+For positive rational \(\epsilon,\rho\) satisfying
+\begin{equation}\label{eq:condition}
+ \epsilon+(n-1)\rho>1,
+\end{equation}
+one can compute a nonzero homogeneous
+\(G\in\Z[X_0,\ldots,X_n]\) such that every primitive integer vector
+\(\mathbf x=(x_0,\ldots,x_n)\) with \(G(\mathbf x)\ne0\) satisfies
+\begin{equation}\label{eq:main}
+ \gcd(x_1-x_0,\ldots,x_n-x_0)
+ \ \leq\ H^\epsilon \rad'_S(x_0x_1\cdots x_n)^\rho,
+ \qquad H=\max_i|x_i|.
+\end{equation}
+The exceptional polynomial may be chosen to vanish when a coordinate
+is zero or all the differences are zero. For real \(\epsilon,\rho>0\)
+in the same open range, existence follows by choosing smaller rational
+exponents in that range.
+\end{theorem}
+
+\begin{proof}
+Let \(X=\operatorname{Bl}_{[1:\cdots:1]}\PP^n\), with exceptional
+divisor \(E\). The blowup is the graph closure of
+\[
+ [x_0:\cdots:x_n]\dashrightarrow[x_1-x_0:\cdots:x_n-x_0]
+ \quad\text{in }\PP^n\times\PP^{n-1}.
+\]
+Let \(H_0,L\) denote the pullbacks of the two hyperplane line bundles.
+Thus \(E\sim H_0-L\). The coordinate boundary on \(\PP^n\), together
+with its natural integral model, is disjoint from the center; denote
+its pullback by \(B\). The divisor \(B\) is reduced with normal
+crossings, and
+\[
+ K_X+B\sim(n-1)E.
+\]
+In fact \(K_X=\pi^*K_{\PP^n}+(n-1)E\) up to linear equivalence and
+\(B=\pi^*(\sum_{i=0}^n[X_i=0])\).
+For \(\widetilde P\) the lift of \(P=[\mathbf x]\) off the center, use
+the presentations given by the two projective heights \(h_0,h_1\).
+Writing \(g=\gcd_i(x_i-x_0)>0\) gives
+\[
+ h_0=\log H,\qquad
+ h_1=\log\frac{\max_i|x_i-x_0|}{g},\qquad
+ h_E:=h_0-h_1\geq\log g-\log 2.
+\]
+The height of \(K_X+B\) is presented as exactly \((n-1)h_E\) by
+taking the corresponding powers of both globally generated line
+bundles. At every prime of the blowup model the support of \(B\)
+is the inverse image of the coordinate boundary. Thus outside \(S\)
+the truncated count is \(\log R\), where
+\(R=\rad'_S(x_0\cdots x_n)\) (any additional model exclusions only
+decrease the count). Primitivity is exactly what makes reduction to
+this boundary equivalent to \(p\mid x_0\cdots x_n\).
+
+Choose integers \(q>p>0\), put \(\sigma=p/q\), and use the ample
+line bundle \(A=qH_0-pE=(q-p)H_0+pL\). It is ample by the graph
+embedding, and using products of sections gives exactly
+\(h_A=qh_0-ph_E\). Apply OpenAI's effective truncated Vojta theorem
+\cite[Theorem~A]{Vojta} over \(\Q\) with degree bound \(1\) and
+tolerance \(\kappa/q\) for a positive rational \(\kappa\).
+The rational-point discriminant is zero. The theorem also allows a
+prescribed integer additive constant, with a resulting computable
+exceptional set. Prescribe any integer \(C\leq-(n-1+\kappa\sigma)\).
+Outside the returned proper closed set,
+\[
+ (n-1+\kappa\sigma)h_E
+ \ \leq\ \kappa h_0+\log R+C,
+\]
+and consequently
+\begin{equation}\label{eq:parametric}
+ (n-1+\kappa\sigma)\log g\leq \kappa\log H+\log R.
+\end{equation}
+Here the chosen \(C\) compensates for the entire \(\log 2\)
+comparison, since \(\log 2<1\).
+
+If \(0<\rho<1/(n-1)\), take
+\[
+ \kappa=\epsilon/\rho,\qquad
+ \sigma=\bigl(1-(n-1)\rho\bigr)/\epsilon.
+\]
+Condition~\eqref{eq:condition} makes \(0<\sigma<1\), and
+\eqref{eq:parametric} has exactly the exponents in \eqref{eq:main}.
+If \(\rho\geq1/(n-1)\), take \(\sigma=1/2\) and a sufficiently
+small positive rational \(\kappa\); both exponents from
+\eqref{eq:parametric} are then no larger than the desired ones.
+The projection of the exceptional set from the blowup is proper
+and computably closed by projectivity and elimination. Adjoin
+the center and the coordinate hyperplanes and compute a nonzero
+homogeneous polynomial vanishing on that union, clearing denominators.
+This yields \(G\).
+\end{proof}
+
+\begin{corollary}\label{cor:old}
+For fixed \(S\), \eqref{eq:silverman} holds for every \(\epsilon>0\)
+and \(0\leq\delta\leq1\), off a proper algebraic set. The same
+inequality holds with \(\rad'_S(ab)\) in place of \(|ab|_S'\).
+For rational \(\epsilon,\delta\) the exceptional set is contained
+in the zero set of a computable nonzero polynomial.
+\end{corollary}
+\begin{proof}
+Take \(n=2\) and \(\mathbf x=(1,a,b)\), and set
+\(\rho=(1+\delta\epsilon)^{-1}\). The margin in
+\eqref{eq:condition} is
+\[
+ \epsilon+\rho-1
+   =\frac{\epsilon(1-\delta)+\delta\epsilon^2}{1+\delta\epsilon}>0.
+\]
+In particular \(\delta=1\) is obtained with strict margin for every
+fixed \(\epsilon>0\), not as a limit of constants or exceptional sets.
+Dehomogenizing \(G\) at \(x_0=1\) preserves nonzeroness.
+Finally \(\rad'_S(ab)\leq |ab|_S'\).
+\end{proof}
+
+\begin{theorem}[Sharpness]\label{thm:lower}
+Fix \(n\geq2\), a finite \(S\), \(0<\epsilon<1\), and
+\(\rho\leq(1-\epsilon)/(n-1)\). For every proper algebraic subset
+\(Z\subsetneq\PP^n\) and every constant \(C_0>0\), there are
+primitive vectors \((1,x_1,\ldots,x_n)\) of positive integers
+outside \(Z\) violating \eqref{eq:main} even if its right side is
+multiplied by \(C_0\).
+\end{theorem}
+\begin{proof}
+The lines with affine parameters
+\[
+ x_1=1+t,\qquad x_i=1+v_i t\quad (2\leq i\leq n),
+ \qquad v_i\in\Z_{\geq1},\quad v_2\equiv2\pmod 3,
+\]
+have Zariski-dense union. Indeed the admissible tuples \((v_i)\)
+are Zariski dense, and away from \(t=0\) this parametrization has
+a rational inverse. Fix such a line not contained in \(Z\). For
+every \(L\geq1\) one can choose arbitrarily large positive \(j\)
+with
+\[
+ 2^j\equiv(v_2-1)v_2^{-1}\pmod {3^L},
+\]
+since the right-hand side is a unit and \(2\) generates
+\((\Z/3^L\Z)^\times\). The latter follows, for example, from
+\(v_3(2^{2m}-1)=1+v_3(m)\). Set \(t=2^j-1\), so that \(x_1=2^j\)
+and \(3^L\mid x_2\). For sufficiently large \(j\) these points
+avoid \(Z\) on the chosen line. The gcd is \(t\), with
+\(t/H\geq1/(1+\max_i v_i)\), whereas
+\[
+ R=\rad'_S(x_1\cdots x_n)\leq \frac{2H^{n-1}}{3^{L-1}}.
+\]
+At the positive endpoint \(\rho_0=(1-\epsilon)/(n-1)\) this
+implies \(H^\epsilon R^{\rho_0}\leq
+2^{\rho_0}H/3^{(L-1)\rho_0}\). Let \(L\) grow; no fixed
+multiplicative constant works. Since \(R\geq1\), smaller exponents
+fail as well.
+\end{proof}
+
+\section{Related Work}
+Bugeaud--Corvaja--Zannier \cite{BCZ} obtain their subexponential
+bound for powers of two fixed multiplicatively independent
+integers; Corvaja--Zannier \cite{CZ} use a fixed finitely generated
+multiplicative group, and Levin \cite{Levin} treats the higher
+dimensional \(S\)-unit setting. The companion \href{https://mathnotslop.github.io/notes/effective-bcz-gcd/}{effective BCZ note} treats effectivity for a fixed number field and fixed set of allowed primes. The present inequality includes
+arbitrary prime support with an explicit prime-support term.
+Yasufuku's Theorem~3 \cite{Yasufuku1} gives weaker bounds of this
+type (in particular a positive fixed height exponent in two
+variables), and his codimension-two Theorem~1.2 \cite{Yasufuku2}
+also uses a positive height exponent determined by the input
+degrees. The elliptic effective result of Goel \cite{Goel}
+concerns sequences of elliptic denominators, not the arbitrary
+integer pairs in \eqref{eq:silverman}. The mechanism of blowing up
+the center is due to Silverman; the full inequality here uses
+the effective truncated theorem \cite{Vojta}. The sharpness
+construction is elementary and does not use that input.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3 Max) developed the argument and drafted
+this note. The external effective Vojta theorem is an explicitly
+cited input; no Lean verification of the present deduction is
+claimed.
+
+\section*{AI Reviewers}
+OpenAI Dot independently checked the projective height comparison, parameter range, and endpoint counterexamples against the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Silverman}
+J.~H. Silverman, Generalized greatest common divisors, divisibility
+sequences, and Vojta's conjecture for blowups,
+\emph{Monatsh. Math.} \textbf{145} (2005), 333--350.
+\href{https://arxiv.org/pdf/math/0407415v3#page=4}{Preprint, 2004}.
+\bibitem{Vojta}
+OpenAI, Vojta's conjecture and strong Bombieri--Lang, December 2026,
+Theorem A. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L223-L287}{Pinned source}.
+\bibitem{BCZ}
+Y. Bugeaud, P. Corvaja, and U. Zannier, An upper bound for the
+G.C.D. of \(a^n-1\) and \(b^n-1\), \emph{Math. Z.}
+\textbf{243} (2003), 79--84.
+\bibitem{CZ}
+P. Corvaja and U. Zannier, A lower bound for the height of a
+rational function at \(S\)-unit points, \emph{Monatsh. Math.}
+\textbf{144} (2005), 203--224.
+\href{https://arxiv.org/abs/math/0311030}{Preprint, 2003}.
+\bibitem{Levin}
+A. Levin, Greatest common divisors and Vojta's conjecture for
+blowups of algebraic tori, \emph{Invent. Math.}
+\textbf{215} (2019), 493--533.
+\bibitem{Yasufuku1}
+Y. Yasufuku, GCD inequalities inspired by Vojta's conjecture,
+\emph{Monatsh. Math.} \textbf{206} (2025), 259--279;
+\href{https://doi.org/10.1007/s00605-024-02018-1}{first published online in 2024}.
+\bibitem{Yasufuku2}
+Y. Yasufuku, GCD inequalities arising from codimension-2 blowups,
+\emph{Bull. Lond. Math. Soc.} (2026),
+\href{https://doi.org/10.1112/blms.70349}{doi:10.1112/blms.70349}.
+\bibitem{Goel}
+D. Goel, The elliptic Bugeaud--Corvaja--Zannier bound holds
+effectively, December 2026, \href{https://hexagonmath.org/2612.01095v1}{Hexagon 2612.01095v1}.
+\end{thebibliography}
+\end{document}
