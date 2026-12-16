@@ -6,6 +6,13 @@ Exactly three perfect powers are sums of three distinct factorials with all indi
 - [Reproduction commands and prior work](solution.md)
 - [Finite-sieve receipt](finite.log) · [Fixed-shift receipt](replay.log)
 
+## Squares when one summand is \(1!\)
+
+For \(2\le m\le10^8\) and arbitrary \(n>m\), the only squares \(1+m!+n!\) are \(9\) and \(841\). The replay covers the unbounded larger index through a modular exclusion, except for three fixed smaller indices handled by the published powerful-gap theorem.
+
+- [Proof and certificate description (PDF)](square-census.pdf) · [Proof text](square-census.md)
+- [Replay files and exact outputs](square-replay/)
+
 ## Fixed positive shifts of two factorials
 
 For each fixed positive integer \(A\), essentially all the logarithmic prime-factor mass of \(A+n!+m!\) comes from primes of exponent one, uniformly in \(1\le m<n\) for sufficiently large \(n\). The threshold is computable. In particular, the three-factorial sums with smallest index \(1\) give only finitely many powerful integers. This does not give their exact list.
