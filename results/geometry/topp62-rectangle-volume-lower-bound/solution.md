@@ -1,5 +1,7 @@
 # A Rectangle That Folds to Greater Volume Than the Square (2002)
 
+**16 December 2026.** The [certified optimization proof](certified-optimization.md) gives finite rigorous enclosures to any requested accuracy, and proves the maximum is algebraic for sheets with any fixed bound on their number of corners. It does not identify the unrestricted maximizing shape. [PDF](certified-optimization.pdf).
+
 The strongest explicit witness in this package is [a beveled hexagon](hexagon-witness.md), with a certified volume above 0.07004898979. The argument below records the original rectangle comparison.
 
 **Theorem.** The perimeter-halving fold below of a \(1\times 5/12\) rectangle, rescaled to area one, has volume in \((0.06674101,0.06674102)\), whereas every fold of a unit square has volume \(<0.05584679310\). This is not a determination of the maximum for arbitrary convex sheets in TOPP Problem 62.

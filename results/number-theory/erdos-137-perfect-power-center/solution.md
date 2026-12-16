@@ -1,5 +1,7 @@
 # A Perfect Power in Erdős Problem 137 (1980)
 
+**16 December 2026.** The [complete length-three proof](length-three.pdf) shows that every product of three consecutive positive integers has a prime divisor of exponent one. It has [readable proof text](length-three.md) and [exact replay files](replay/). It does not settle longer products. The earlier proof below applies when one of the factors is a perfect power.
+
 **Theorem.** If at least one of three consecutive positive integers is a perfect power, their product has a prime divisor of exponent one.
 
 # Reduction to a finite range

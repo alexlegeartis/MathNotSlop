@@ -1,405 +1,115 @@
-\section{Reduction to a finite range}\label{reduction-to-a-finite-range}
+\section{A prime of exponent one in every product of three consecutive integers (1980)}\label{a-prime-of-exponent-one-in-every-product-of-three-consecutive-integers-1980}
 
-Write \(P(m)=\prod_{p\parallel m}p\). In a putative counterexample,
-\(P(N)=P(N^2-1)=1\) by \(\gcd(N,N^2-1)=1\). If \(N\) is even all three
-terms are pairwise coprime, so all three are powerful. This is excluded
-by the step-one case of OpenAI's
-\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L238-L242}{Erdős--Mollin--Walsh
-theorem, Dec 14, 2026 pinned raw source lines 238--242}. Thus \(N\) is
-odd. The same paper's
-\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L13015-L13033}{Progressions
-theorem, raw lines 13015--13033} with \(D=1\) and \(b=\sqrt3\) gives \[
- (2-19/(6\sqrt3))\log W_*(N)<15.625.
-\] By the
-\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L12985-L13007}{definition
-of \(W_*\) and \(A_0\)}, \(W_*(N)\ge N b_N^3\) for \(N=b_N^3r^2\),
-\(b_N\) squarefree: every prime of \(b_N\) occurs at least three times
-in \(N\) and has bonus exponent at least \(3.09\). The exact rational
-comparisons \(\sqrt3>433/250\), \(\log2>2(1/3+1/81+1/1215)>693/1000\),
-and \[
- 132(2-19/(6(433/250)))\,693/1000>125/8
-\] prove \(N b_N^3<2^{132}\). The log lower bound is the first three
-terms of \(2\operatorname{arctanh}(1/3)\).
+Alexey Kravatskiy · 16 December 2026\\
+Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\
+Posted by Alexey Kravatskiy · Assisted by OpenAI Dot
 
-\section{A perfect power at the
-center}\label{a-perfect-power-at-the-center}
+\textbf{Theorem.} For every integer \(N\ge2\), the product \((N-1)N(N+1)\) has a prime divisor of exponent one. This proves the \(k=3\) case of \href{https://www.erdosproblems.com/137}{Erdős Problem 137}. It does not address the cases \(k>3\).
 
-For a square center use the second interval of the Progressions theorem:
-with \(v=1+\sqrt{5/8}\) and \(A=2-11/(6v)-4v/9\), the bound is
-\(A\log N\le16.35881\), so \(N<2^{131}\). The exact comparison is in the
-center verifier. For any prime exponent \(e\) of an odd center
-\(N=x^e\), we have \(x\ge3\), so \(e\le83\) from \(3^{84}>2^{132}\).
+The proof uses the weighted height inequality of OpenAI to reduce the problem to finite ranges. A lattice search handles smaller squarefree kernels of the middle integer; a direct integer search handles the rest. The two finite ranges overlap and can be replayed.
 
-\subsection{Square centers: Gaussian lattice
-enumeration}\label{square-centers-gaussian-lattice-enumeration}
+\subsection{1. Exact analytic inputs and their scope}\label{exact-analytic-inputs-and-their-scope}
 
-Let \(N=h^2\) with \(h>1\) odd, and let \(\alpha=1+hi\in\mathbb Z[i]\).
-Then \(N+1=N_{\mathbb Q(i)/\mathbb Q}(\alpha)\) with \(v_2(N+1)=1\). For
-each odd prime \(p\mid N+1\), all factors of \((\alpha)\) above \(p\)
-are in exactly one of the two conjugate prime ideals: no such prime can
-divide both \(\alpha\) and \(\bar\alpha\) since their sum is \(2\), and
-an inert prime would be fixed by conjugation. Their exponents are at
-least two. At the ramified prime \(1+i\), \(\alpha\) has valuation one,
-so \(2\alpha\) has valuation three. Unique factorization in
-\(\mathbb Z[i]\) gives \[
-                 t^2s^3=2\alpha,\qquad q(t)^2q(s)^3=4(N+1),
-   \qquad q(x+iy)=x^2+y^2.
-\] The unit can be absorbed into \(s^3\) because cubing permutes the
-Gaussian units. Assign the odd-prime valuations \(a\ge2\) as \(2u+3v\),
-\(v\in\{0,1\}\). Neither \(t\) nor \(s\) is divisible by any rational
-integer \(>1\); for odd primes the support never contains both conjugate
-factors, and \(s\) contains \(1+i\) only once. Also \(q(t)\) is odd and
-\(q(s)\equiv2\pmod4\).
+Pin OpenAI, \emph{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}, December 14, 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex}{source at d8a83e95}. The relevant internal locator names are I:main (introductory theorem), def:weight, A:constants, A:progression and its displayed A:primitive inequality, and for the direct-search refinement A:range, A:activevalues, A:inactive, A:weighted and A:round. The paper's special both-neighbors-powerful theorem A:cut is \textbf{not} the odd-center input.
 
-To enumerate, let \(L=4(2^{131}+1)\). At least one of \(q(t),q(s)\) is
-at most \(\lfloor L^{1/5}\rfloor\). Enumerate each possible primitive
-short vector in the corresponding copy of \(\mathbb Z[i]\). With short
-norm \(m\), the other vector has exponent \(a=2\) or \(3\), bound
-\(q(w)\le \lfloor(L/m^{5-a})^{1/a}\rfloor\), and trace condition \[
-                F(w)=\operatorname{Tr}_{\mathbb Q(i)/\mathbb Q}(c w^a)=\pm4
-\] where \(c\) is the fixed power of the short vector. The signs allow
-each vector up to sign, and both signs of \(h\) have the same center.
-This uses the cone method of OpenAI's §16, with a different norm and a
-different integral trace test. In the shipped routine the ideal
-parameters for \(b=1\) necessarily have
-\(a_{\rm ideal}=1,x_{\rm ideal}=0,c_{\rm ideal}=1\), so both lattice
-bases are the ordinary Gaussian basis.
+Let \(P(m)=\prod_{p\parallel m}p\). A positive integer (including 1) is powerful if and only if \(P(m)=1\). Write a candidate product as \((N-1)N(N+1)\), \(N\ge2\). The gcd of \(N\) and \(N^2-1\) is 1. Thus a powerful product implies \(P(N)=P(N^2-1)=1\). If \(N\) is even, its two odd neighbors have gcd 1 because their gcd divides 2. The three factors are pairwise coprime, and therefore each is powerful, contrary to I:main at step one. This invocation does not assume the desired product theorem. If \(N\) is odd, exactly one even neighbor has \(v_2=1\) and the other has \(v_2\ge2\), so the same use of the individually powerful theorem would be invalid. Every odd prime, however, divides at most one of all three factors, so its exponent in either neighbor is 0 or at least 2.
 
-In each of the three initial unimodular cones of a half-plane,
-neighboring rays \(u,v\) have nonnegative inner product. All primitive
-rays are enumerated by splitting at \(u+v\) unless the norm cutoff fails
-or an exact trace lower bound rules the whole cone out. The latter bound
-uses integral coefficients \(f_j\) defined by the mixed products of
-\(u,v\): \(F(au+bv)=\sum_j\binom{\deg F}{j}a^{\deg F-j}b^j f_j\). When
-the coefficients have the same sign, the absolute value on the integer
-open cone is at least \(|\sum_j\binom{\deg F}{j}f_j|\), and pruning is
-justified only if this exceeds \(4\). The norm at \(u+v\) is minimal in
-the integer open cone. Every primitive \((a,b)\) in the cone reaches a
-tested endpoint by the Euclidean subtraction of the smaller coordinate
-from the larger one; subdivision strictly increases the inserted ray
-norm. The signs and these two safe exclusions do not discard a target.
-The input cap is exact (GMP). At \(b=1\), short norm is below
-\(2^{27}\), partner norm limit below \(2^{67}\); norm additions are
-below \(2^{69}\), and even the pre-norm-test sum of trace coefficients
-is below \(2^{72}\), by the complex modulus bound on the trace and
-\(\|u+v\|\le2\max(\|u\|,\|v\|)\). All such intermediates are safely
-within signed 128 bits. The larger products for recovering \(N\) are
-taken in GMP.
+OpenAI's Progressions theorem applies to every pair of coprime integers \(N>D>0\), with no separate powerfulness hypothesis. Its left side is \(A\log N+A_0\log(W_*(N)/N)\). Its right side is \[
+ C_2(N,D)+Y\log P(N)+\tfrac R2\log P(N^2-D^2)+\tfrac{5R}6\log D .
+\] All logs are natural. In the allowed interval \(b=\sqrt3\) we have \(Y=2-2/\sqrt3\), \(R=8b/3-1/b=7/\sqrt3\), and \(A=A_0=Y-R/6=2-19/(6\sqrt3)>0\). At \(D=1\) for \(N\) odd, the \((D\text{ odd},v_2(N)=0)\) table entry is exactly \(15.625=125/8\). The three logarithmic terms on the right vanish. Consequently \(A_0\log W_*(N)<125/8\).
 
-The disjoint parallel partitions take the first positive short-cone
-coordinate \(j\equiv i\bmod64\), \(1\le i\le64\), with residue \(64\)
-representing zero. They yield 116 hit records, 29 distinct odd square
-centers. Every record is checked algebraically and, for each center, a
-certified odd prime \(p\parallel N-1\) rules it out. The verifier
-independently reconstructs the set of hits with \(N+1=2a^2\) by the
-negative Pell recurrence \((h,a)\mapsto(3h+4a,2h+3a)\). It starts at
-\((1,1)\); inverse multiplication gives a smaller positive solution for
-every positive solution beyond this one (use \(4/3<h/a<3/2\) for
-\(a\ge3\)). The lists agree. The original run completed all 64
-partitions in 96.5 s with seven workers, plus certificate verification.
+The weight in def:weight is \(N T(N)^{309/100} E_+(N)^{1801/1000}\), with \(T(N)\) the product of primes of valuation at least 3 and \(E_+(N)=\prod_{m=v_p(N)\ge4}p^{m-3}\). By powerfulness there is a unique representation \(N=B^3 r_0^2\) with squarefree \(B\), whose primes are exactly the primes of odd valuation in \(N\), and odd positive \(B,r_0\). Hence \(B\mid T(N)\) and \[
+ N B^3 \ \le\ B^{609/100}r_0^2\ \le\ W_*(N).
+\] The elementary exact comparisons \((433/250)^2<3\), \(\log 2>2(1/3+1/81+1/1215)>693/1000\), and \[
+ 132\left(2-\frac{19}{6(433/250)}\right)\frac{693}{1000}
+   >\frac{125}{8}
+\] show \(NB^3<2^{132}\), so the computational cap \(H=2^{132}\) is safe inclusive. The \href{https://github.com/alexlegeartis/MathNotSlop/blob/d1857216336205d70be18491c9d7ea07c02a7aa1/results/number-theory/erdos-137-perfect-power-center/solution.md}{published perfect-power-member result} implies in particular that the candidate cannot have a perfect-power center. Only this case of that result is needed: \(B=1\) gives a square center, and \(r_0=1\) gives a cube center. Thus \(B,r_0\ge3\). The integer comparison \(9\cdot2908167^6<2^{132}\le9\cdot2908168^6\) gives the original conservative upper kernel 2,908,167. Allowing B=2 and allowing \(r_0=1\) in the code adds candidates, not a gap. No endpoints need to be removed to justify the cap.
 
-\subsection{Cube centers: a direct congruence and factor
-check}\label{cube-centers-a-direct-congruence-and-factor-check}
+\subsection{2. Normalized right neighbor and all local factors}\label{normalized-right-neighbor-and-all-local-factors}
 
-For \(N=x^3\), write \(x=bq^2\) with squarefree odd \(b\), positive odd
-\(q\). Then \(Nb^3=(bq)^6\), so \(bq\le2^{22}\). The factorization \[
- x^6-1=(x-1)(x+1)(x^2+x+1)(x^2-x+1)
-\] has pairwise coprime factors away from \(2,3\). For odd \(x\), \(2\)
-occurs at least three times; if \(3\) occurs, then \(x^2\equiv1\pmod3\)
-and \(x^6-1=(x^2-1)(x^4+x^2+1)\) has valuation at least two at \(3\).
-Thus it is exact to test the four factors for powerfulness after
-removing \(2,3\). A preliminary CRT screen rejects whenever
-\(x^6-1\not\equiv0\pmod{p^2}\) but \(x^6-1\equiv0\pmod p\) for
-\(p\in\{5,7,13,19\}\).
+Set \(y=Br_0\), so \(N=By^2\), and \(K=\mathbb Q(\sqrt{-B})\); denote \(\zeta=\sqrt{-B}\). For \(B\equiv1\pmod4\), the full ring is \(\mathbb Z[\zeta]\), \(N\equiv1\pmod4\), and the code uses mode 0: \[
+ \alpha=2(1+y\zeta),\qquad \operatorname{Tr}\alpha=4,\qquad M=\operatorname{Nm}\alpha=4(N+1).
+\] For \(B\equiv3\pmod4\), the ring is \(\mathbb Z[(1+\zeta)/2]\). If \(v_2(N+1)\ne3\), use mode 1: \[
+ \alpha=(1+y\zeta)/2,\qquad \operatorname{Tr}\alpha=1,\qquad M=(N+1)/4.
+\] If \(v_2(N+1)=3\), use mode 2, the same \(\alpha,M,\operatorname{Tr}\) as mode 0. Because \(N\equiv B\pmod8\), the third case requires \(B\equiv7\pmod8\). Each mode treats the right neighbor only; every candidate necessarily has the stated property at that neighbor no matter which even neighbor carries the single 2.
 
-The cofactor test (as in
-\href{https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-366/paper/main.tex}{Jain})
-strips fully tested prime powers and rejects immediately at any simple
-prime. If all remaining primes are at least \(P\) and the remaining
-cofactor \(M<P^5\), then it is powerful exactly when it is a square or a
-cube, including \(1\). Indeed, a powerful \(M\) neither square nor cube
-has either an exponent at least five or distinct primes with exponents
-at least three and two. The cutoff \(P=2^{18}\) suffices: \(x<2^{44}\)
-and \(x^2+x+1<2^{89}<P^5\). Rounded root guesses are adjusted by exact
-power comparisons.
+At any odd prime ideal dividing both \(\alpha\) and its conjugate, the trace 1 or 4 would be divisible by its odd residue characteristic, impossible. Thus no inert/ramified odd prime occurs; at any split odd prime, at most one factor ideal occurs. (In particular every odd \(p\mid B\) is excluded, also transparent from \(N+1\equiv1\pmod p\).) The nonzero exponent on that ideal equals the rational valuation of \(N+1\), hence is at least 2.
 
-The scan covers 14,846,662 odd \(x>1\), encoded uniquely by \((b,q)\).
-Only seven survive the CRT and both linear-factor tests. For each of the
-seven an explicit certified prime divides \(x^2+x+1\) exactly once. Thus
-a negative result is not inferred from a heuristic probable-prime test.
+The 2-adic cases are exhaustive. - Mode 0: 2 is ramified with unique prime of norm 2, \(v_2(N+1)=1\), and \(v_{\mathfrak p}(\alpha)=3\). Only square-exponent index 0 and cube-exponent index 1 can represent 3 as \(2u+3v\). - Mode 1: if \(B\equiv3\pmod8\), 2 is inert and \(v_2(N+1)=2\), so \(M\) is odd. If \(B\equiv7\pmod8\), 2 splits and \(\alpha+\overline\alpha=1\) puts the entire \(v_2(M)=v_2(N+1)-2\) on a single prime. This exponent is at least 2, since the excluded valuation 3 is precisely mode 2. - Mode 2: write \(\beta=1+y\zeta\). At either 2-adic split prime, \(\beta,\overline\beta\) are nonunits by reduction modulo 2, and have valuations 1 and 2 in some order because the rational norm has valuation 3; equivalently the two primes in \((\beta)\) have exponents 1,2. Multiplication by 2 gives exponents 2,3 in \((\alpha)\). Assign them to the square and cube ideals respectively, one each.
 
-\subsection{Other prime exponents: the same CRT idea with two linear
-tests}\label{other-prime-exponents-the-same-crt-idea-with-two-linear-tests}
+Represent each ideal exponent \(k\ge2\) as \(k=2a+3b\) by taking \(b\) equal to its parity. This gives integral ideals \((\alpha)=\mathfrak a^2\mathfrak b^3\), with \(\gcd(\operatorname{Nm}\mathfrak a\,\operatorname{Nm}\mathfrak b,B)=1\). Neither ideal contains a full rational prime factor \((p)\) as an ideal divisor. At odd p this is the split one-sided property. In mode 0, \((2)=\mathfrak p^2\) and the assigned exponents are 0 and 1. In mode 1, 2 is absent or one-sided. In mode 2 each ideal is supported at a different prime over 2, hence neither contains both.
 
-For prime \(e\ge5\) and \(x=bq^2\), enumerate the squarefree odd \(b\)
-and odd \(q\) satisfying \[
-           b^{e+3}q^{2e}=N b^3\le2^{132}.
-\] Here \(x^{2e}-1=(x-1)(x+1)\Phi_e(x)\Phi_{2e}(x)\). Any prime shared
-by two factors is \(2\) or \(e\), as seen by reduction at \(x=\pm1\) and
-\(\gcd(x^e-1,x^e+1)\mid2\). The prime \(2\) cannot be simple for odd
-\(x\). The prime \(e\) occurs only if \(x\equiv\pm1\pmod e\), by
-Fermat's theorem; then it divides both the corresponding linear and
-cyclotomic factors. Thus the only possibility that survives is one for
-which the odd parts of \(x-1,x+1\) after removing \(e\) are both
-powerful. Their exact cofactor check only needs primes below \(64\),
-since \(x<2^{132/5}<2^{27}<64^5\).
+\subsection{3. Class group, form representatives, sign, primitive coordinates}\label{class-group-form-representatives-sign-primitive-coordinates}
 
-There are 102,122 \((e,x)\) cases over the listed exponents (inclusive
-finite bounds), of which 69 satisfy both linear tests. Each has an
-explicit certified prime \(p\) satisfying \(x^{2e}\equiv1\bmod p\) but
-\(x^{2e}\not\equiv1\bmod p^2\). This completes the finite verification
-and proves the theorem.
+In the class group put \(c=[\mathfrak a]+[\mathfrak b]\). Since \(2[\mathfrak a]+3[\mathfrak b]=0\), one has \([\mathfrak a]=3c\) and \([\mathfrak b]=-2c\). Choose an integral ideal \(I\) of class \(-c\); write \(a=\operatorname{Nm} I\). Then \(\mathfrak a I^3=(u)\) and \(\mathfrak b\overline I^2=(v)\), with \(u\in I^3\) and \(v\in\overline I^2\) because both original ideals are integral. Also \(I\overline I=(a)\), so \((u^2v^3)=(a^6\alpha)\). Any unit quotient can be absorbed even in the exceptional unit group at \(B=3\): \((u,v)\mapsto(\epsilon^{-1}u,\epsilon v)\) multiplies \(u^2v^3\) by \(\epsilon\), and preserves normalized norms. We obtain \[
+ t=\operatorname{Nm}(u)/a^3=\operatorname{Nm}\mathfrak a,\quad
+ s=\operatorname{Nm}(v)/a^2=\operatorname{Nm}\mathfrak b,\qquad
+ M=t^2s^3,\quad \operatorname{Tr}(u^2v^3/a^6)=1\ \text{or}\ 4 .
+\] If the coordinates of u in an integer basis of \(I^3\) had common prime p, then \((u)\subseteq(p)I^3\) and invertibility would give \(\mathfrak a\subseteq(p)\), contradicting the previous paragraph; likewise v. Hence both coordinate vectors are primitive. The mode-0 norms satisfy \(t\equiv1\pmod2,\ s\equiv2\pmod4\); the mode-2 norms satisfy \(t\equiv s\equiv2\pmod4\). Parity of the fixed short norm has to be inferred from its \textbf{exponent \(5-r\)}, not the varying exponent r.
 
-\section{A square as the smaller
-endpoint}\label{a-square-as-the-smaller-endpoint}
+The standard correspondence between primitive positive definite binary quadratic forms of the fundamental discriminant and ideal classes supplies a reduced form \((a,b,c_F)\) with \(|b|\le a\le c_F\). Conjugating \(\alpha,\mathfrak a,\mathfrak b,I\) leaves all trace/norm targets, so we may require \(0\le b\le a\) and take \(b=2x+T\), where \(T=0\) if \(B\equiv1\pmod4\) and \(T=1\) otherwise. Write \(\Delta=|\operatorname{disc}K|\), either \(4B\) or \(B\). Then \(4ac_F-b^2=\Delta\) and \(3a^2\le\Delta\), precisely the code ranges including reduced boundaries. The ideal representative is \(\langle a,x+\omega\rangle_\mathbb{Z}\), \(\omega=(T+i\sqrt{\Delta})/2\), up to inverse according to the convention on the form. Its index is a, and it is an ideal: if \(g=x+\omega\), then \(g^2=(2x+T)g-ac_F\), so multiplication by \(\omega\) preserves the two-generator lattice. The size bounds and gcd filter do not exclude any primitive reduced form; the squarefree flag covers every odd \(B\) because any square divisor has an odd prime square divisor. Conjugation removes the need to enumerate both middle-coefficient signs.
 
-Write \(N=h^2+1\), with positive even \(h\). In norm-Euclidean
-\(\mathbb Z[i]\), set \(\alpha=1+hi\). A common prime of
-\(\alpha,\overline\alpha\) would divide 2, whereas
-\(\mathrm N(\alpha)=N\) is odd. Each rational prime dividing \(N\) is
-therefore split, with all its exponent lying over exactly one of its two
-prime ideals in \((\alpha)\). These exponents are at least two. For each
-such exponent \(m\) write \(m=2u+3v\), \(u\ge0,\ v\in\{0,1\}\), and
-factor \(\alpha=t^2s^3\). An initial unit is absorbed, since multiplying
-\(t,s\) by \(w^{-1},w\) multiplies the product by \(w\). Both
-coefficient vectors are primitive, as a rational divisor would require
-conjugate, inert or ramified prime divisors already excluded. Their
-Gaussian norms \(q(t),q(s)\) are odd, with \(q(t)^2q(s)^3=N<2^{132}\).
+The code's power ideal lattice starts with \(a^e\) and iteratively adds the coordinate vector of \(a^{e-j}g^j\) for \(j=1,\ldots,e\). These products span the power ideal over \(\mathbb{Z}\). Taking first coordinates modulo the current horizontal generator, subtracting integer multiples and swapping the two columns in the Euclidean loop preserve the lattice. On reaching a horizontal vector, its first coordinate replaces the horizontal pivot by their gcd. This is precisely two-dimensional column Hermite reduction; the resulting determinant is checked against \(a^e\). Gauss reduction is by swaps, sign and integral unimodular shears, so it preserves the lattice and yields \(|\cos\angle(u_0,v_0)|\le1/2\), with nonpositive dot product.
 
-At least one norm is at most \(M=\lfloor 2^{132/5}\rfloor\). Enumerate
-both choices of this short factor, up to sign. If the long exponent is
-\(a\in\{2,3\}\) and the short norm is \(m\), require long norm
-\(\le\lfloor(2^{132}/m^{5-a})^{1/a}\rfloor\) and
-\(|\mathrm{Tr}(c w^a)|=2\), with \(c\) the fixed power of the short
-vector. The signs permit both signs of a factor (the absolute output is
-unaffected) and the center is recovered from the norm. The exact
-Gaussian cones are the three adjacent pairs of \(u,u+v,v,-u\), with
-\(u=(1,0),v=(0,1)\) or its reflected orientation. Every short primitive
-vector appears as \(ju+kv\), \(j>0,k\ge0,\gcd(j,k)=1\), in some sector
-or on its boundary, modulo sign. The program starts each sector at its
-first ray and checks the last omitted ray through its negative first
-ray. The intended lattice denominators are one because both build calls
-have a=1 and full Gaussian bases; the q-values are precisely the sum of
-two squares. The short-coordinate partition is \(j\bmod64\), with 64
-representing the residue zero. The inner enumeration stops only after
-its monotone norm limit.
+\subsection{4. Caps, orientation and completeness of the base cone}\label{caps-orientation-and-completeness-of-the-base-cone}
 
-The four retained centers are \(465125\), \(1610006506595061125\),
-\(2130548494946799848717665989137\), and
-\(5572961543154964861345352253125\). Each has \(3\parallel N+1\) (modulo
-nine residues \(6,6,3,6\)). The same \(3\) divides neither of the other
-factors.
+For each B, let \(Q_B=\lfloor H/B^3\rfloor+1\). It bounds \(N+1\). The code uses \(L=\lfloor Q_B/4\rfloor\) for mode 1 and \(L=4Q_B\) for the other modes; hence \(M=t^2s^3\le L\). At least one of \(t,s\) is at most \(\lfloor L^{1/5}\rfloor\), since otherwise both fifth powers exceed L. In each orientation fix the corresponding short vector of norm \(m\); if r is the varying exponent (2 for u, 3 for v), the other normalized norm is at most \(\lfloor (L/m^{5-r})^{1/r}\rfloor\). The sequence of integer GMP divisions followed by integer roots produces these exact bounds.
 
-\section{A square as the larger
-endpoint}\label{a-square-as-the-larger-endpoint}
+Using a Gauss-reduced basis \(u_0,v_0\) of a given ideal, the rays \(u_0,u_0+v_0,v_0,-u_0\) divide a half-plane into three unimodular cones. Adjacent dot products are nonnegative, and every primitive vector modulo sign has a representative in exactly one of the half-open cones \(j>0,k\ge0,\gcd(j,k)=1\). In a cone the norm \(A j^2+Djk+Ck^2\) has positive diagonal coefficients and \(D\ge0\). These are the exact short loops. The absolute trace makes the omitted opposite half-plane and rightmost ray safe.
 
-Write \(N=h^2-1\), with even \(h\), and handle \(h=2\) directly by
-\(3\parallel N\). Thus \(h\ge4\). Since \((h-1)^2<N<h^2\), \(N\) is
-nonsquare, its squarefree \(b_N\) is odd and at least three, and
-\(N\le H=\lfloor(2^{132}-1)/27\rfloor\). Put \(L=4(H-1)\).
+For the base long search, test the left ray of each cone. The primitive positive interior pairs have a unique Stern--Brocot path: the mediant inserts \(u_0+v_0\), and each subcone is a unimodular basis; subtract the smaller coefficient from the larger to trace the path backwards. The code's triangular update supplies the polarized trace coefficients for the two medians (Pascal/de Casteljau expansion). If either endpoint norm exceeds the bound, no positive interior combination survives by nonnegative adjacent dot. If the mediant norm exceeds the bound, neither subcone can have a valid interior. If the polarized coefficients all have one weak sign, then for positive integral weights the absolute trace is at least the mediant's absolute trace because all monomials have positive weights at least one. This proves the sign pruning. Ray \(q_0\) checks, emitted mediants, and tail recursion thereby exhaust all primitive partners.
 
-Use \(\mathbb Z[\sqrt2]\), the full ring of integers, with
-\(\alpha=2(h+\sqrt2)\). It is norm-Euclidean by nearest-integer rounding
-in the two basis coefficients, leaving absolute norm at most \(1/2\).
-Any common prime above an odd rational prime would divide
-\(\alpha-\alpha'=4\sqrt2\), impossible, so the odd prime support is
-again split and one-sided. An odd \(p\mid N-1\) cannot divide either
-other term and hence has exponent \(\ge2\); that is also its one-sided
-exponent in \(\alpha\). At \(\sqrt2\) the valuation of \(h+\sqrt2\) is
-one (as \(h\) is even), and multiplication by 2 gives valuation three.
-Assigning prime exponents and the unit as in the Gaussian case gives \[
- \alpha=t^2s^3,\qquad |\mathrm{N}(t)|^2\mathrm{N}(s)^3=4(h^2-2)\le L.
-\] Both pairs are primitive; \(t_x\) is odd, \(s_x\) even and \(s_y\)
-odd, the last two following from valuation of \(s\) exactly one at
-\(\sqrt2\). Both embeddings of \(\alpha\) are positive, hence both
-embeddings of \(s\) are positive and \(\mathrm N(s)>0\).
+The low-only continued-fraction and prime-square filters are proved in \href{replay/low-prefilters.md}{the low-range prefilter proof}. They are exact prefilters, not assumptions about average performance. In particular the CF uses both slope orientations, physical denominator, both finite expansions, certified real-root brackets, and an exact final trace/norm verification. The prime-square tables test existence of some long residue, so they may keep candidates later rejected at that same prime; this is not a false negative.
 
-Write \(\epsilon=1+\sqrt2,\ R(z)=|z/z'|,\ Q(x+y\sqrt2)=x^2+2y^2\). Then
-\(Q(z)/|\mathrm N(z)|=(R(z)+R(z)^{-1})/2\). The shift
-\((t,s)\mapsto(\epsilon^{3k}t,\epsilon^{-2k}s)\) scales the two ratios
-by \(\epsilon^{6k},\epsilon^{-4k}\) and preserves the product, absolute
-norms, ramified-prime valuations and primitivity. We have
-\(R(t)^2R(s)^3=\rho=(h+\sqrt2)/(h-\sqrt2)\), with \(1\le\rho<19/9\) by
-\(\sqrt2<10/7\) and \(h\ge4\). If the short factor is \(t\), choose
-\(R(t)\in[\epsilon^{-3},\epsilon^3]\), giving
-\(Q(t)\le 5\sqrt2|\mathrm N(t)|<8|\mathrm N(t)|\). The partner's ratio
-and inverse are \(\le\rho^{1/3}\epsilon^2<(13/10)(41/7)=533/70<23/3\),
-giving \(Q(s)<4\mathrm N(s)\). If the short factor is \(s\), choose
-\(R(s)\in[\epsilon^{-2},\epsilon^2]\), giving \(Q(s)\le 3\mathrm N(s)\).
-The partner's ratio and inverse are
-\(\le\sqrt\rho\,\epsilon^3<(3/2)(99/7)=297/14<43/2\), giving
-\(Q(t)<11|\mathrm N(t)|\). The half sums of \(23/3\) and \(43/2\) with
-their respective reciprocals are less than four and eleven. All cone
-pruning uses the positive form \(Q\), not the indefinite norm.
+The original parity test, mode 0 and long r=3, erroneously required m even: it cannot emit a genuinely matching center because \(v_2(M)=3\) in that mode, while \(v_2(m^2)\ge2\) is even and \(v_2(n^3)\) is a multiple of 3. It \textbf{does not} cover odd short t. That entire branch is covered separately in the corrected computations; the complementary old mode 0 r=2, mode 1 and mode 2 remain valid. The corrected replay is included in the package.
 
-At least one absolute norm is \(\le M=\lfloor L^{1/5}\rfloor\). After
-normalizing that factor, sign choices and simultaneous conjugation allow
-it in the nonnegative quadrant and the long vector with \(x\ge0\),
-either sign of \(y\); these change at most signs in the reconstructed
-two coefficients and preserve both parities and norms. The program
-enumerates short primitive pairs with \(Q\le KM\) for \(K=8\) (\(t\)) or
-3 (\(s\)), retains the sharper \(Q\le K|\mathrm N|\) and the exact
-parity/norm tests, and partitions short \(x\) by residue modulo 64
-(including zero in shard 64). With short norm \(m\) and long exponent
-\(a\), the long absolute norm is at most
-\(\lfloor(L/m^{5-a})^{1/a}\rfloor\); multiply that cap by 11 or 4 to
-bound long \(Q\). The two initial cones use \((1,0),(0,1)\) and
-\((1,0),(0,-1)\), with determinant \(\pm1\) and dot product zero. The
-long equation requires the \(\sqrt2\)-coefficient of \(c w^a\) to have
-magnitude two. On a hit the program checks actual norm and parity again
-and recovers \(h\) from the absolute real coefficient divided by two. In
-those parities the real coefficient is divisible by four: \(t^2\) has
-even second coordinate, and \(s^3\) has first coordinate divisible by
-four and even second coordinate. All 31 resulting \(h\) have a simple
-prime of center \(N\) among \(3,5,11,19,43\).
+\subsection{5. The direct-search bounds}\label{the-direct-search-bounds}
 
-\section{Exact cone enumeration and independent
-replays}\label{exact-cone-enumeration-and-independent-replays}
+Retaining the exact exponent 609/100 gives \(B\le2147730\) using only \(r_0\ge3\). A substantial further saving comes from the local constraint at 3 plus the source proof's 3-adic shortfall.
 
-An acute unimodular cone \(u,v\) has \(B_Q(u,v)=Q(u+v)-Q(u)-Q(v)\ge0\).
-Every internal primitive vector is uniquely \(ju+kv\) with positive
-coprime \(j,k\); its positive norm is at least \(Q(u+v)\). Expand \[
- F(ju+kv)=\sum_{i=0}^a\binom ai j^{a-i}k^i f_i
-\] using ring mixed products followed by the required linear functional.
-If the \(f_i\) are all nonnegative or all nonpositive, the magnitude
-throughout the internal integral cone is at least \(|F(u+v)|\). These
-are the only cone-pruning rules. Otherwise test \(u+v\) and split into
-the acute unimodular cones \((u,u+v),(u+v,v)\). Mixed coefficients
-transform by the two binomial substitutions; the code accumulates the
-relevant Pascal triangles and asserts the shared mediant value. Repeated
-descent corresponds to subtracting the smaller of \(j,k\) from the
-larger, preserving coprimality; \(j=k=1\) is the unique equal state.
-Therefore no vector obeying the norm and polynomial constraints can be
-skipped. Initial boundary rays are checked; repetitions from different
-sectors or modes only duplicate hits. The mediant norm always increases,
-and the fixed positive norm cap makes the recursion finite, and
-tail-recursion on the child with smaller retained endpoint controls
-stack use.
+If \(3\nmid N\), then \(3\mid N^2-1\) and \(P(N^2-1)=1\) forces \(N\equiv\pm1\pmod9\) (the roots of x²=1 mod 9 are precisely these two). Since \(B^3\equiv\pm1\pmod9\), \(r_0^2\equiv\pm1\pmod9\); the minus case is not a square, so \(r_0\equiv\pm1\pmod9\). With \(r_0>1\) odd, the minimum is 17. Therefore \(A_0\log(B^{609/100}17^2)<125/8\), which excludes \(B\ge1215015\).
 
-The widest right long positive norm cutoff is \(11\sqrt L<2^{69}\). For
-mixed products, each embedding of a factor is at most \(\sqrt{2Q}\) in
-absolute value, and the relevant weighted product of positive norms is
-at most \(11^5L\). Thus its degree-five coefficient magnitudes are below
-\(2^{78}\), plus bounded binomial factors; all signed 128-bit
-intermediates are below \(2^{84}\). For Gaussian mixed products the
-analogous absolute product is at most \(2^{66}\), with trace and
-syntactic additions below \(2^{72}\). Large cap calculations and
-reconstruction use GMP. No floating arithmetic enters a cone bound.
+If \(3\mid N\), the source proof of Weighted bound treats p=3 as active since m≥2. Directly after A:activevalues it bounds that local shortfall (in units of \(\log3\)) by \(\max\{Y,3Y+3.09A_0-2J_4\}\). At \(b=\sqrt3\), \(J_4=(\sqrt{15}-2)/\sqrt3>1.08\), \(Y<0.846\), \(A_0<0.173\). This maximum is below 1, so use \(\log3\), not the paper's common allowance \((R/2)\log3\). This changes only the lower bound on the score, not the already chosen flags, heights, range/stability proof or any coefficients. For \(B\ge735018\), \(N\ge B^3\) implies \(\log N>27.4\); \(D=1\) and \(P(N)=1\) give the other A:range hypotheses. All other contributions are unchanged. Applying the source's unchanged rounded bound A:round yields \[
+ A_0\log W_*(N)<\frac{125}{8}-\left(\frac{7}{2\sqrt3}-1\right)\log3 .
+\] Combining with \(W_*(N)\ge9B^{609/100}\) rules out \(B\ge735018\). So the unconditional reduction for this search may use \(B\le1215014\) globally, and \(B\le735017\) when \(3\mid N\). Keeping the larger original domain is fine. The source's explicit A:range must be verified before reusing the unrounded local proof; the main 132-bit bound directly uses A:progression and does not need this step.
 
-For the smaller square endpoint, all 64 ordinary and
-undefined-behavior-checked logs agree. Totals: 112,746,340 short
-primitive vectors, 38,278,123,674 cone calls, 24 raw hits, 20 recorded,
-four distinct. Independently enumerated 3,357,625 odd integer \(a^2b^3\)
-with squarefree \(b\) in the 44-bit box; precisely \(N=465125\) has
-\(N-1\) a positive square, agreeing with fresh cone scan.
+The integer comparisons are in the companion verification script.
 
-For the larger square endpoint, all 64 ordinary and
-undefined-behavior-checked logs agree. Long exponent 2 counts 3,816,590
-short vectors, 1,236,356,180 cone visits, 55 recorded hits; exponent 3
-counts 23,978,140 / 3,646,013,220 / 22. Total 77 hits, 31 distinct;
-every prime witness verified by exact trial primality and exponent.
-Independently checked the 44-bit box by enumerating 455,679 odd integer
-\(a^2b^3=(h^2-2)/2\) with squarefree \(b\), yielding precisely
-\(h=10,58,156,338,1970,11482,66922,104164,390050\), agreeing with fresh
-cone scan. The 48-bit direct box adds only \(2273378\). The negative
-Pell recurrence independently reproduces 24 full hits with square
-\((h^2-2)/2\): for \(h=2k\), start \((a,k)=(1,1)\) in \(a^2-2k^2=-1\),
-iterate \((3a+4k,2a+3k)\). For \(k>1\) one has \(k\ge3,\ 4/3<a/k<3/2\);
-the inverse preserves positivity and lowers \(k\). The archive lists the
-seven cases not obtained from this Pell recurrence.
+\subsection{Completed verification}\label{completed-verification}
 
-\section{An odd prime power as either
-endpoint}\label{an-odd-prime-power-as-either-endpoint}
+For low kernels \(2\le B\le4097\), both lattice branches were exhaustively replayed on 268 disjoint intervals apiece. They retained 25 distinct centers in total, all excluded by a certified odd prime occurring exactly once in \(N-1\). The two lattice branches were also replayed for \(4098\le B\le401409\), with no centers retained. Both short-factor possibilities in mode 0 are included: the original code alone excluded only the case with the cubed norm short; a corrected replay covers the case with the squared norm short.
 
-After the prior square-center theorem, a putative counterexample has
-nonsquare odd \(N\), so \(N\le H=\lfloor(2^{132}-1)/27\rfloor\). Every
-perfect power other than one has a representation \(h^e\) with \(e\)
-prime; \(e=2\) was addressed above. Since endpoint parity is even, \(h\)
-is even, \(h\ge2\). For \(e\) odd write \(N=h^e+s\), \(s\in\{-1,1\}\);
-the opposite endpoint is \(h^e+2s\). Since \(h^e\le H+1<2^{128}\), only
-\(3\le e\le127\) are needed. Set \(\ell=h+s\), \(x=-s h\). Then
-\(N=\ell\,\Phi_e(x)\). Since \(x\equiv1\pmod\ell\), we have
-\(\Phi_e(x)\equiv e\pmod\ell\), so \(\gcd(\ell,\Phi_e(x))\mid e\).
-Therefore every prime other than \(e\) dividing \(\ell\) has exponent at
-least two. Write uniquely \[
- \ell=e^j b^3r^2,\qquad j\ge0,\ b,r\text{ odd},\ b\text{ squarefree},\ (br,e)=1.
-\] Then \(2\le h\le\lfloor(H-s)^{1/e}\rfloor\), and this determines
-exact bounds on \(j,b,r\). The C++ program covers each \(\ell\), with
-the first odd \(r\) in shard \(i\) equal to \(2i-1\) and step 128.
+For \(B\ge400{,}000\), the arithmetic bounds of Section 5 give exact intervals for \(B\), at each fixed \(r=r_0\). Two independent exact implementations both checked the following counts:
 
-For each enumerated row, a simple odd prime \(p\le113\) in \(N\) or the
-opposite endpoint suffices to reject: every odd prime divides at most
-one member of a length-three block. Next set
-\(q=\Phi_e(x)/e^{v_e(\Phi_e(x))}\). A prime dividing \(q\) has \(x\) of
-order exactly \(e\) mod \(p\), so \(p\equiv1\bmod e\). Trial division
-through \(2^{18}\) can therefore use only those primes; each tested
-simple prime of \(q\) is simple in \(N\). For the remaining cofactor
-\(q_0\), if \(q_0<(2^{18}+1)^5\), it is powerful exactly when a square
-or cube (including 1). Indeed, for a powerful number not a square, some
-prime has odd exponent at least three. If that exponent is at least
-five, the bound fails. If it is three, some other exponent must not be
-divisible by three to make the number not a cube; that gives total
-degree at least \(3+2\). This proves the exact combined test. Test
-larger residuals only to certify square/cube, and retain all other cases
-without assuming anything about their factors. In the scan counters the
-rows marked 3 are exactly those unresolved residual cases.
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Integer pairs before squarefree filter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Squarefree pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Both odd neighbors powerful
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(3\nmid N\) & 3,268,138 & 2,980,171 & 0 \\
+\(3\mid N\) & 345,159 & 260,208 & 0 \\
+\end{longtable}
 
-All 64 partitions were run with and without undefined-behavior checks.
-The logs agree byte for byte. They have 3,840 records, one for each sign
-and each of the 30 prime exponents in each shard. Exact independent
-coverage count: for every fixed \(j,b\), let
-\(R=\lfloor((\lfloor(H-s)^{1/e}\rfloor+s)/(e^jb^3))^{1/2}\rfloor\);
-count terms \(r=2i-1+128k\le R\) by an integer floor, then subtract
-exactly the \(k\) in the unique residue class modulo \(e\) giving
-\(e\mid r\). Subtract the single \(h=0\) for sign \(+1\) in shard 1.
-This separately implemented squarefree sieve and CRT count matches every
-recorded shard/sign/exponent. Totals: 5,141,635 rows, with 1,627,442
-rejected in \(N\) at small prime, 2,647,383 in opposite endpoint at
-small prime, 521,124 at a cyclotomic simple prime, 345,088 by the exact
-residual cofactor criterion, and 598 retained. The largest branch
-\(e=3\) has 5,126,261 rows and zero retained. The survivor counts are
-\(e=5:532\), \(e=7:58\), \(e=11:4\), \(e=13:3\), \(e=37:1\). No other
-class survives. Independent direct smaller range enumerating \emph{h}
-sequentially, checking the odd linear cofactor by primality trial,
-reproduces the 44-bit totals 226/66/127/18/15/0 and 52-bit totals
-541/161/294/46/40/0.
+In this tail \(N+1<2^{75}\). Remove powers of \(2\) and trial-divide both odd parts by all primes below \(32768=2^{15}\). A prime occurring once is a certificate of failure. Each residual cofactor has at most four prime factors counted with multiplicity, and a positive integer with at most four such factors is powerful if and only if it is a square or a cube. The two implementations use different small-prime tests and exact integer square and cube checks. The integer bounds and receipts are independently replayable.
 
-Trial division gave a simple odd prime for each of 410 rows with
-\(p\le2\cdot10^6\) and for 181 additional rows from the far endpoint. On
-the seven remaining rows the witnesses are prime divisors of the center,
-certified by Lucas' test. The archive gives these seven primes with
-their certificates. The certificate is a fully factored \(p-1\), a base
-of multiplicative order \(p-1\) modulo \(p\), and recursive certificates
-for each factor prime (trial division for small leaves), plus exact
-divisibility of \(N\) by \(p\) but not \(p^2\). This is a proof, not a
-probable-prime test. The independent verifier checks each of the 598
-rows, exact valuation one, and all 1,095 prime certificates.
+The intervals overlap, so there is no omitted kernel. The even centers were excluded by the existing step-one theorem. This proves the theorem above.
 
-\section{Reproducing the searches}\label{reproducing-the-searches}
+\subsection{Scope and credit}\label{scope-and-credit}
 
-The companion archives contain the exact source, per-shard logs and
-supporting certificates. The center archive contains its own
-\texttt{replay.py}. For the endpoints, extract the archive and use
-\texttt{python3\ verify.py} to check the logs and prime certificates;
-use \texttt{sh\ replay.sh} for fresh enumeration. The enumeration uses
-C++17 with 128-bit integers and the GMP development library. The
-mathematical reduction to the stated caps and the fresh enumeration are
-needed for completeness; verifying only the finite list of prime
-witnesses would not show that no candidate was missed.
+The argument is not the theorem that three consecutive integers cannot be \emph{individually} powerful. For an odd center, one neighbor necessarily has \(2\)-adic valuation one, yet the total \(2\)-adic exponent of the product is at least three.
 
-\section{Related work}\label{related-work}
-
-The unrestricted question appears on p.~73 of
-\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=69}{Erdős
-and Graham (1980)} and is credited there to Erdős and Selfridge. It is
-\href{https://www.erdosproblems.com/137}{Problem 137}. The
-\href{https://www.renyi.hu/~p_erdos/1975-46.pdf}{Erdős--Selfridge
-theorem (1975)} rules out the entire product being a perfect power,
-rather than ruling out a powerful product when one factor is a perfect
-power. \href{https://math.colgate.edu/~integers/z7/z7.pdf}{Chan (2025)}
-treats cube centers under further assumptions on the individual
-neighbors. \href{https://aixiv.online/abs/2612.04352}{Jain's search}
-rules out triples with a cube-full term through \(10^{31}\). We use the
-height bound and the method of enumerating primitive lattice directions
-from OpenAI's Erdős--Mollin--Walsh paper, but all searches for odd
-centers here use the separate equations stated above.
+\textbf{AI usage.} OpenAI Dot and GPT-6.3 Astra (Max) developed the reduction and the exact searches. \textbf{AI review.} A separate GPT-6.3 Astra (Max) agent independently checked the analytic inequality, the computational coverage and candidate certificates, and the arithmetic of the direct tail.
