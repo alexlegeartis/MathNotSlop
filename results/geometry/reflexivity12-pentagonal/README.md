@@ -1,5 +1,7 @@
 # Reflexivity of twelve points with at least five hull vertices (2009; TOPP 66)
 
+**Later result (16 December 2026).** A separate [four-vertex-hull example](../reflexivity12-counterexample/) shows that the unrestricted worst-case value is four. The at-least-five-hull-vertices result below is unaffected.
+
 **16 December 2026.** Every 12-point set in general position in the plane with at least five hull vertices has a simple polygonalization with at most three reflex vertices. An explicit integer example with a pentagonal hull requires three. The unrestricted twelve-point question also includes triangular and quadrangular hulls, which are not resolved here.
 
 - [Proof (PDF)](note.pdf) · [LaTeX](note.tex)

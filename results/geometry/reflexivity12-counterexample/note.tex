@@ -1,0 +1,98 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Twelve points can require four reflex vertices},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Twelve points can require four reflex vertices\\{\large A counterexample to the reflexivity conjecture (2007)}}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give twelve points in general position with integer coordinates in \([-15,15]^2\) for which every simple polygonalization has at least four reflex vertices. An exact enumeration of all cyclic orders proves the lower bound. The published upper bound gives \(\rho(12)=4\). Consequently the upper inequality in Ackerman, Aichholzer, and Keszegh's 2007 conjecture fails.
+\end{abstract}
+
+\section{Statement}
+For a finite set \(S\subset\mathbb R^2\) in general position, let \(\rho(S)\) be the minimum number of reflex vertices among the simple polygons having \(S\) as their vertex set. Let \(\rho(n)\) be the maximum of \(\rho(S)\) over such \(n\)-point sets. Arkin et al.\ \cite{arkin} introduced the question, now listed as Problem 66 in the Open Problems Project \cite{topp}. Ackerman, Aichholzer, and Keszegh \cite[Conjecture 1]{aak07} conjectured
+\[
+ \lfloor n/4\rfloor\le \rho(n)\le\lceil n/4\rceil.
+\]
+For \(n=12\) both conjectural bounds are three. Their published upper bound is four \cite[Table 2]{aak}.
+
+\begin{theorem}
+One has \(\rho(12)=4\). In particular, \(\rho(n)\le\lceil n/4\rceil\) does not hold for every \(n\).
+\end{theorem}
+
+\section{An exact certificate}
+Let \(S=\{p_0,\ldots,p_{11}\}\) have the following coordinates. The cyclic hull order is \(0,9,1,8\).
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+ x_i&-15&15&-3&-5&-5&-12&-13&-14&-15&15&-7&9\\
+ y_i&-15&15&-2&6&14&-5&6&1&15&-15&-8&8
+\end{array}
+\]
+The smallest absolute determinant on the \(\binom{12}{3}\) triples is \(11\), so the set is in general position. To verify the minimum, fix \(p_0\) as the first vertex and enumerate all \(11!=39{,}916{,}800\) orders of the remaining vertices. For three indices \(i,j,k\), put
+\[
+ \chi(i,j,k)=\operatorname{sign}\bigl((p_j-p_i)\times(p_k-p_i)\bigr).
+\]
+Two disjoint edges \(ij\) and \(kl\) intersect if and only if
+\(\chi(i,j,k)\chi(i,j,l)=\chi(k,l,i)\chi(k,l,j)=-1\). The absence of collinear triples rules out every other nonadjacent-edge contact. On a surviving cycle, the sign of the shoelace sum identifies the orientation. Keep only counterclockwise cycles; reversal pairs them bijectively with the clockwise cycles. In a counterclockwise simple cycle, a vertex is reflex exactly when the consecutive triple centred at that vertex has negative determinant.
+
+The integer check gives the following counts, covering every simple polygonalization once:
+\[
+\begin{array}{c|rrrrrrr}
+\text{number of reflex vertices}&0&1&2&3&4&5&6\\\hline
+\text{simple counterclockwise cycles}&0&0&0&0&4650&6694&843
+\end{array}
+\]
+There are \(12{,}187\) such cycles in total, and no larger reflex count in this example. A second implementation independently reproduced the enumeration and all the counts. A cycle attaining four is
+\[
+ 0,2,3,5,4,11,10,9,1,8,6,7,
+\]
+whose reflex vertices are \(5,4,11,6\). This proves \(\rho(S)=4\), and the published upper bound now gives \(\rho(12)=4\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.143cm,y=.143cm]
+\foreach \i/\x/\y in {0/-15/-15,1/15/15,2/-3/-2,3/-5/6,4/-5/14,5/-12/-5,6/-13/6,7/-14/1,8/-15/15,9/15/-15,10/-7/-8,11/9/8}
+  \coordinate (p\i) at (\x,\y);
+\draw[densely dashed,black!40] (p0)--(p9)--(p1)--(p8)--cycle;
+\draw[very thick,blue!65!black] (p0)--(p2)--(p3)--(p5)--(p4)--(p11)--(p10)--(p9)--(p1)--(p8)--(p6)--(p7)--cycle;
+\foreach \i in {0,1,2,3,4,5,6,7,8,9,10,11}\fill (p\i) circle (1.25pt);
+\foreach \i in {4,5,6,11}\draw[red!75!black,thick] (p\i) circle (2.25pt);
+\foreach \i/\pos in {0/below left,1/above right,2/right,3/right,4/above,5/left,6/above left,7/left,8/above left,9/below right,10/below,11/right}
+  \node[\pos,font=\scriptsize] at (p\i) {\(\i\)};
+\end{tikzpicture}
+\caption{A polygonalization with the minimum of four reflex vertices (circled). The dashed lines show the convex hull where it is not on the polygon.}
+\end{figure}
+
+\paragraph{Reproduction.}
+The supplied \texttt{verify.cpp} uses exact integer determinants, direct segment-crossing tests, and the signed area. It requires no order-type catalogue, optimizer, or geometric library. Running the C++17 program reproduces the full count above.
+
+\paragraph{AI usage.}
+OpenAI Dot with GPT-6.3 Astra (Max) found the order type and verified a realization. OpenAI Dot reduced the coordinates and wrote a separate exhaustive checker. Both implementations verified the displayed coordinates and counts.
+
+\begin{thebibliography}{9}
+\bibitem{arkin}
+E. M. Arkin, S. P. Fekete, F. Hurtado, J. S. B. Mitchell, M. Noy, V. Sacrist\'an, and S. Sethia,
+\emph{On the reflexivity of point sets}, in Discrete and Computational Geometry: The Goodman--Pollack Festschrift, Springer, 2003, 139--156.
+\bibitem{aak07}
+E. Ackerman, O. Aichholzer, and B. Keszegh,
+\emph{Improved upper bounds on the reflexivity of point sets},
+Proc. 19th Canadian Conference on Computational Geometry (2007), 29--32.
+\href{https://cccg.ca/proceedings/2007/01b1.pdf#page=3}{PDF}.
+\bibitem{aak}
+E. Ackerman, O. Aichholzer, and B. Keszegh,
+\emph{Improved upper bounds on the reflexivity of point sets},
+Comput. Geom. \textbf{42} (2009), 241--249.
+\href{https://doi.org/10.1016/j.comgeo.2008.05.004}{DOI}.
+\bibitem{topp}
+E. D. Demaine, J. S. B. Mitchell, and J. O'Rourke, eds.,
+\emph{The Open Problems Project}, \href{https://topp.openproblem.net/p66}{Problem 66}.
+\end{thebibliography}
+\end{document}
