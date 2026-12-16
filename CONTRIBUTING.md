@@ -25,7 +25,7 @@ Include a dedicated Related Work section in both the PDF and the Markdown proof.
 
 ## Attribution
 
-Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Do not list the tool as a mathematical author. Use [the exact series imprint in AGENTS.md](AGENTS.md): link the whole name “SLOP: Solving Small and Large Open Problems” but leave “Part of” unlinked.
+Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Add the actual model and reasoning level in parentheses when recorded. Do not list the tool as a mathematical author. Use [the exact series imprint in AGENTS.md](AGENTS.md): link the whole name “SLOP: Solving Small and Large Open Problems” but leave “Part of” unlinked.
 
 - **AI Usage:** If AI was used, name the tool, the model, and the reasoning level when known. Describe what it did, such as proposing a reduction, drafting a proof, or formalizing a lemma.
 - **AI Reviewers:** If a separate AI review took place, identify the tool, model, and reasoning level when known, and state what it checked. Do not describe AI review as human peer review or as Lean verification.
@@ -34,4 +34,4 @@ For example: “OpenAI Dot (Astra 6.3, Max reasoning) developed the initial argu
 
 ## Collection citation
 
-The site builds BibTeX from `overview/edition.json`: one collection title, author list, citation key, and canonical URL. A note adds only its own section title and credit to `note`; for several results, use one bibliography entry and give the individual sections in the text. Do not copy the overview's authors into a note's byline. In the note README, record `Written by ….` and `Posted by ….` separately when applicable. To supply a precise theorem locator, add a `citation.json` to the note directory, for example `{"locator":"Theorem 1"}`. `Posted by` is not bibliographic authorship.
+The site builds BibTeX from `overview/edition.json`: one collection title, author list, citation key, and canonical URL. A note adds its title and author to `note`, introduced by `Contribution:`. A note-level citation identifies the whole note; give a theorem number in the text only when citing that theorem. For several contributions, use one bibliography entry and identify the individual notes in the text. Do not copy the overview's authors into a note's byline. In the note README, record `Written by ….` and `Posted by ….` separately when applicable. `Posted by` is not bibliographic authorship.

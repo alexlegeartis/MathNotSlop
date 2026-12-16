@@ -4,7 +4,7 @@
 
 Posted by Alexey Kravatskiy.
 
-Assisted by OpenAI Dot.
+Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning).
 
 Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).
 

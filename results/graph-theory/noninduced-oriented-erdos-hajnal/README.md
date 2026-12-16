@@ -7,6 +7,8 @@
 
 Alexey Kravatskiy · 6 December 2026
 
+Assisted by OpenAI Dot.
+
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
 
 ## Lean replay
