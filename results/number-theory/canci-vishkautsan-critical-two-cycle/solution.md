@@ -1,5 +1,7 @@
 # Infinitely many realizations of six rational portraits with a critical two-cycle (2015)
 
+**Full classification.** The [2-adic proof of Conjecture 1 (PDF)](full-classification.pdf) rules out periods greater than two, so the classification into thirteen portraits and the sharp bound of nine vertices are unconditional. [LaTeX source](full-classification.tex).
+
 ## Theorem
 
 Each of R2P1, R2P2, R2P3, R2P5, R2P6 and R2P7 in Table 5.2 of [Canci and Vishkautsan](https://arxiv.org/pdf/1510.04726v2#page=2) is the **entire** rational preperiodic graph of infinitely many rational conjugacy classes of quadratic rational maps. This answers Question 2. Their Proposition 3.7 already handles the omitted portrait R2P4, which occurs in just one conjugacy class.
