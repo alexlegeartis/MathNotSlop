@@ -12,7 +12,13 @@ This is a proof via reduction to the December 2026 OpenAI theorem. It is not a L
 
 ## Original question and exact result
 
-Rafe Jones, *The density of prime divisors in the arithmetic dynamics of quadratic polynomials*, [first version, 14 December 2006, Conjecture 5.7, p. 20](https://arxiv.org/pdf/math/0612415v1#page=20), published *J. Lond. Math. Soc.* (2) 78 (2008), 523–544 ([DOI](https://doi.org/10.1112/jlms/jdn034)), Conjecture 4.7. His archival 2007 survey, uploaded unchanged in 2026, restates the full integral-coefficient version as [Conjecture 8, p. 9, arXiv:2605.21666v1](https://arxiv.org/pdf/2605.21666v1#page=9). The old display concludes “Then $D(P(f,a_0))=0$ for all $a_0\in\mathbb Z$.” Its hypotheses are a quadratic $f\in\mathbb Z[X]$ irreducible under all positive iterates and a wandering critical point of $f$. It is not restricted to monic polynomials, unlike a later monic survey formulation.
+Write $P(f,a_0)$ for the primes dividing at least one nonzero term of the orbit of $a_0$, and $D$ for natural density among primes. A quadratic is *stable* if all of its positive iterates are irreducible over $\mathbb Q$, and *critically infinite* if its finite critical point has an infinite orbit.
+
+> Let $f\in\mathbb Z[x]$ be quadratic, and suppose that $f$ is stable and critically infinite. Then $D(P(f,a_0))=0$ for all $a_0\in\mathbb Z$.
+>
+> Rafe Jones, [Conjecture 5.7, first version, p. 20 (2006)](https://arxiv.org/pdf/math/0612415v1#page=20).
+
+This includes nonmonic integral quadratics. The same question appears as Conjecture 4.7 in the [journal version](https://doi.org/10.1112/jlms/jdn034) and as [Conjecture 8](https://arxiv.org/pdf/2605.21666v1#page=9) in Jones's archival 2007 survey.
 
 **Theorem.** Under those hypotheses, for every $a_0\in\mathbb Z$ the rational primes dividing a nonzero term of $a_0,f(a_0),f^2(a_0),\ldots$ have natural density zero among the primes. More precisely, the arboreal image has finite index in the full binary-tree automorphism group; one can compute a finite depth $N$ after which all the spherically maximal kernels occur. Its fixed-point proportions at level $N+t$ are at most $2/(t+2)$ and asymptotic to $2/t$. There is also the unconditional prime-count bound
 \[

@@ -4,6 +4,10 @@ Fork this repository and open a pull request from a branch in your fork. A note 
 
 Give the original question and its source, state the result and its hypotheses, and include a proof. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
 
+## Original question
+
+Explain the source's setup in a sentence or two before quoting it. Put the exact excerpt and its linked page-level citation in a separate centered block in the PDF and a Markdown block quote in the text version. Then state our theorem and its scope separately. If the source cannot be quoted as written, label a faithful paraphrase rather than putting it in quotation marks.
+
 ## Catalogue labels
 
 For each new catalogue row, add its folder slug to `result-types.json`. Use the type of result actually obtained, not the method of verification:
