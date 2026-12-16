@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\smooth}{\mathcal S}
+\newcommand{\Band}{\mathcal B}
+
+\title{The Sharp Universal Spread of Five-Smooth Sums (1992)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s suggested that every positive integer is a sum of distinct
+five-smooth integers whose largest term is less than twice their smallest.
+We prove that the optimal universal ratio is \(16/9\). Every positive integer
+other than \(137\) admits a representation with ratio strictly less than
+\(16/9\), and \(137\) attains equality. The proof propagates consecutive
+subset sums from one dyadic scale to the next, starting from a finite
+verification.
+\end{abstract}
+
+\section{The question and the result}
+
+An integer is five-smooth if it is of the form \(2^a3^b5^c\) with
+\(a,b,c\) nonnegative integers. The \emph{spread} of a nonempty
+finite set of positive integers is the ratio of its largest term to its
+smallest. In item 21 of \cite[p.~239]{erdos}, Erd\H{o}s suggested that
+every positive integer has a distinct five-smooth representation of
+spread less than two. Van Doorn and Everts \cite[\S\,1]{vde} repeat
+the suggestion as a conjectural extension of the two-base question.
+
+\begin{theorem}\label{thm:main}
+Every positive integer \(n\ne137\) is a sum of distinct five-smooth
+integers with spread strictly less than \(16/9\). The integer \(137\)
+admits no representation of spread strictly less than \(16/9\), and
+\[
+137=27+30+32+48
+\]
+attains spread \(48/27=16/9\).
+\end{theorem}
+
+In particular, \(16/9\) is the minimum universal bound when equality
+is allowed. A strict upper bound works for every positive integer
+exactly when it is greater than \(16/9\).
+Erd\H{o}s separately suggested that every prescribed spread greater than
+one would work for all sufficiently large targets. A prior Lean proof
+already establishes that statement for general pairwise coprime
+triples \cite{principia}. It allows a threshold that depends on the spread.
+Here we determine the optimum with no threshold.
+
+\section{Propagation through dyadic scales}
+
+Put \(\rho=16/9\), \(X_k=2^k\), and
+\(\Band_k=\smooth\cap[X_k,\rho X_k)\), where \(\smooth\) is the set of
+five-smooth integers.
+
+\begin{lemma}\label{lem:propagate}
+Suppose the subset sums of \(\Band_k\) contain all integers in \([L,U]\),
+where \(0\le L\le U\) are integers and \(D=U-2L\ge2\rho X_k\).
+If \(\Band_{k+1}\) contains at least three odd numbers, its subset sums
+contain all integers in an interval \([L',U']\) such that
+\[
+U'-2L'\ge2\rho X_{k+1},\qquad L'\le U+1,\qquad U'\ge2U+1.
+\]
+\end{lemma}
+
+\begin{proof}
+The even weights of \(\Band_{k+1}\) are exactly \(2\Band_k\).
+Write the odd weights as \(o_1<\dots<o_r\). The even subset sums
+from \(2L\) through \(2U\), together with their odd translates by \(o_1\),
+cover every integer from \(2L+o_1-1\) through \(2U+1\).
+This interval has \(2(U-L)-o_1+3>D\) integers, since \(U-L\ge D\)
+and \(o_1<\rho X_{k+1}\le D\).
+Every remaining odd weight is also less than \(D\). If an interval
+has at least \(o_i\) integers, adjoining its translate by \(o_i\)
+extends it without a gap. Each such step uses a previously unused
+weight. We obtain
+\[
+L'=2L+o_1-1,\qquad
+U'=2U+1+\sum_{i=2}^r o_i .
+\]
+The difference \(U'-2L'\) is
+\(2D+3+\sum_{i=2}^r o_i-2o_1\), which is at least \(2D\)
+because \(r\ge3\). These formulas give the two other claimed
+inequalities as well.
+\end{proof}
+
+\begin{lemma}\label{lem:odd}
+For every \(k\ge11\), the band \(\Band_k\) contains at least three odd
+weights.
+\end{lemma}
+
+\begin{proof}
+For \(11\le k\le17\), direct enumeration gives the counts
+\(3,3,3,4,4,4,4\), in order.
+For \(j=0,1,2\), form an increasing sequence by listing, for
+\(a=2,3,\ldots\), the triples
+\[
+5^{3j}\bigl(3^a,\;5\cdot3^{a-1},\;25\cdot3^{a-2}\bigr).
+\]
+The consecutive ratios within each triple are \(5/3\), and the ratio
+to the next triple is \(27/25\). The three sequences are disjoint
+by their exponents of 5, and all their terms are odd. Their first
+terms are at most \(9\cdot5^6\le2^{18}\).
+For \(k\ge18\), the first term at least \(X_k\) in each sequence
+therefore lies in \(\Band_k\), since \(5/3<16/9\).
+\end{proof}
+
+\section{Finite verification and conclusion}
+
+For a finite list \(w_1,\ldots,w_m\) of permitted distinct values,
+start with the integer bitset \(b=1\) and update it by
+\(b\leftarrow b\mathbin{\mathtt{|}}(b\ll w_i)\) for each \(i\).
+The old bits omit \(w_i\); the shifted bits include it once.
+By induction, bit \(n\) is set if and only if \(n\) is a subset sum.
+
+For each possible least term \(s\) among the 153 five-smooth integers
+at most 6238, apply the recurrence to the eligible terms \(w\le6238\)
+with \(s<w\) and \(9w<16s\), then shift by \(s\). Taking the union
+over \(s\) leaves precisely one positive integer at most 6238
+unrepresented: \(137\). This tests all permitted representations in
+the range since no term may exceed the sum. The representation in
+Theorem~\ref{thm:main} establishes equality for this target.
+
+For the induction, the same recurrence with the 18 terms of
+\(\Band_{10}\) gives every integer in \([6239,18415]\). The terms are
+\[
+\begin{split}
+1024,\;1080,\;1125,\;1152,\;1200,\;1215,\;1250,\;1280,\;1296,\\
+1350,\;1440,\;1458,\;1500,\;1536,\;1600,\;1620,\;1728,\;1800 .
+\end{split}
+\]
+The initial value of \(U-2L\) is \(5937\), larger than
+\(2\rho\,2^{10}\).
+Lemmas~\ref{lem:propagate} and~\ref{lem:odd} now give intervals that
+overlap or touch at each successive scale, with upper endpoints
+tending to infinity. Starting at 6239 they leave no integer gaps.
+Any nonempty subset of \(\Band_k\) has strict spread less than
+\(\rho\). This proves Theorem~\ref{thm:main}. The accompanying
+\texttt{verify.py} performs the finite checks using integer arithmetic
+and no external packages.
+
+\section*{AI Usage}
+
+OpenAI Dot (Astra 6.3, Max reasoning) developed and drafted this proof
+and prepared the finite verifier.
+
+\section*{AI Reviewers}
+
+A separate OpenAI Dot agent (Astra 6.3, Max reasoning) checked the
+propagation and odd-weight arguments and independently replayed the
+finite prefix by recursion and the seed subset sums by Gray-code
+enumeration.
+
+\begin{thebibliography}{9}
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/587/555/\#page=9}
+{\emph{Some of my favourite problems in various branches of combinatorics}},
+Le Matematiche \textbf{47} (1992), no.~2, 231--240.
+
+\bibitem{vde}
+W.~van Doorn and A.~R.~F.~Everts,
+\emph{Smooth sums with small spacings},
+\href{https://arxiv.org/abs/2511.04585v1}{arXiv:2511.04585v1}, 2025.
+
+\bibitem{principia}
+Principia Math, \emph{Erd\H{o}s Problem 123}, Lean development,
+July 2026.\newline
+\href{https://github.com/antoshashakov/Principia-Math-Solutions/blob/ea33fd0a7482f2d19d0cf2ae1745f1e4d22cb076/erdos123/Solution.lean\#L28-L35}
+{\texttt{erdos123\_dcomplete\_real}}.
+\end{thebibliography}
+
+\end{document}
