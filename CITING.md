@@ -1,30 +1,30 @@
-# Citing OpenSmallProblems
+# Citing SLOP
 
 ## Reference for the online collection
 
-Alexey Kravatskiy. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
+Alexey Kravatskiy and Ivan Oseledets. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. 2026. [Math Not Slop research overview](https://mathnotslop.github.io/overview/).
 
 ```bibtex
-@misc{kravatskiy2026opensmallproblems,
-  author = {Kravatskiy, Alexey},
-  title  = {{OpenSmallProblems}: Automated Mathematical Discovery with {OpenAI Dot}},
+@misc{kravatskiyoseledets2026slop,
+  author = {Kravatskiy, Alexey and Oseledets, Ivan},
+  title  = {{SLOP}: AI-Led Research on Small and Large Open Problems in Mathematics at Scale},
   year   = {2026},
-  url    = {https://opensmallproblems.github.io/overview/}
+  url    = {https://mathnotslop.github.io/overview/}
 }
 ```
 
-Use one bibliography entry for the collection. In the text, identify the result by the full title of the note and, where useful, a theorem or section number. Link the title directly to the note.
+Use one bibliography entry for the collection. For a particular note, identify it by title and author, and link its title to the note when possible. Give a theorem number in the text only when citing a particular theorem.
 
-> See Kravatskiy (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://opensmallproblems.github.io/notes/noninduced-oriented-erdos-hajnal/), Theorem 1.
+> See Kravatskiy and Oseledets (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://mathnotslop.github.io/notes/noninduced-oriented-erdos-hajnal/) by Alexey Kravatskiy.
 
-If you need to show the note title in the bibliography itself, keep the same collection author list, title, year and URL, and append a section locator. BibTeX styles that print `note` can display it.
+The note page's citation button inserts the title and author into the same BibTeX entry:
 
 ```bibtex
-note = {Section: The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy},
+note = {``The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy'' by Alexey Kravatskiy}
 ```
 
-The URL identifies the living overview and its current PDF. The overview records its first publication and revision dates; use a commit-pinned version from its history if you need to specify exactly which edition you cited. The bibliography year is the first publication year.
+When citing several notes, use one bibliography entry without the `note` field and give the individual notes in the text. The canonical URL identifies the current overview. To specify an exact revision, use its commit-pinned source link.
 
-## Citing a standalone note or checking an exact version
+## Standalone and version-specific citations
 
-The note pages give their own bylines and commit-pinned sources; the collection byline does not transfer to individual notes. [CITATIONS.bib](CITATIONS.bib) contains only the recommended collection entry. [NOTE-CITATIONS.bib](NOTE-CITATIONS.bib) preserves optional standalone-note records for exact attribution. To pin an exact proof version, use its commit-pinned link from the result table or note page. Cite the relevant original work separately when relying on it; preserve any stated hypotheses or limits.
+The collection byline does not transfer to the notes. [CITATIONS.bib](CITATIONS.bib) holds the collection entry, and [NOTE-CITATIONS.bib](NOTE-CITATIONS.bib) preserves optional standalone-note records. Cite relevant prior work separately and preserve any stated hypotheses or limits.
