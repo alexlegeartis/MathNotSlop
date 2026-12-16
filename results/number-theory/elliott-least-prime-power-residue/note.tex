@@ -1,0 +1,375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\hypersetup{pdftitle={The mean of the least prime k-th power residue (1968)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Gal}{Gal}
+\title{The mean of the least prime k-th power residue (1968)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot (GPT-6.3 Astra, Max reasoning)}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed \(k\ge 2\), Elliott conjectured a finite limiting mean for the
+least prime \(k\)-th power residue on primes \(p\equiv 1\pmod{k}\).
+We derive the mean and every fixed positive moment, with a power-saving
+error, from the December 2026 Dedekind ERH theorem and effective
+Chebotarev. We also give the exact limiting law, including the quadratic
+relations that occur when \(k\) is even.
+\end{abstract}
+
+\section{Original question}
+
+Fix \(k\ge 2\). For a prime \(p\equiv 1\pmod k\), let \(r_k(p)\) be
+the least prime \(q\ne p\) whose image in \(\mathbb F_p^\times\) is
+a \(k\)-th power. Put \(r_k(p)=0\) at all other primes.
+Elliott \cite[p.~155]{elliott68} asked for an asymptotic over all primes
+with this zero convention.
+\begin{slopquestion}
+\textquotedblleft{}It is natural to conjecture that the asymptotic equality
+\[
+  \sum_{p\le x}r_k(p)\sim e_k x(\log x)^{-1},\qquad\text{as }x\to\infty,
+\]
+holds.\textquotedblright
+\slopquestionsource{P. D. T. A. Elliott (1968), p.~155 \cite{elliott68}}
+\end{slopquestion}
+Elliott later proved the mean for \(k=2,3,4\) and smaller moments
+for arbitrary \(k\) \cite[Theorem~1]{elliott71}.
+
+\section{The moment theorem}
+
+Let \(q_j\) be the \(j\)-th prime and set \(q_0=0\).
+Write \(\rho_k=1-1/k\) and \(\gamma_k=-\log\rho_k\).
+For a squarefree positive integer \(d>1\), write \(\Delta(d)\) for the
+discriminant of \(\Q(\sqrt d)\), and put \(\Delta(1)=1\).
+Let \(\mathcal D_{k,j}\) be \(\{1\}\) if \(k\) is odd. If \(k\) is even,
+let \(\mathcal D_{k,j}\) contain those squarefree \(d\) with
+prime factors among \(q_1,\ldots,q_j\) for which \(\Delta(d)\mid k\).
+Define
+\begin{equation}\label{eq:tail}
+ t_{k,j}=\frac{\rho_k^j}{\varphi(k)}
+          \sum_{d\in\mathcal D_{k,j}}
+           \left(-\frac{1}{k-1}\right)^{\omega(d)},
+\end{equation}
+where \(\omega(d)\) counts distinct prime factors, with \(\omega(1)=0\).
+
+\begin{theorem}\label{thm:moments}
+For every fixed integer \(k\ge2\) and real \(\alpha>0\),
+\begin{equation}\label{eq:moment}
+ \sum_{\substack{p\le x\\p\ {\rm prime}}}r_k(p)^\alpha
+ = C_{k,\alpha}\Li(x)+O_{k,\alpha,\delta}(x^{1-\delta}),
+ \quad
+ 0<\delta<\frac{\gamma_k}{2(\log 2+\gamma_k)} .
+\end{equation}
+Here \(\Li(x)=\int_2^x dt/\log t\) and
+\[
+ C_{k,\alpha}=\sum_{j\ge1}q_j^\alpha(t_{k,j-1}-t_{k,j})>0 .
+\]
+The series converges with a geometric tail up to a polynomial factor.
+In particular, Elliott's constant is \(e_k=C_{k,1}\).
+The density of \(r_k(p)>q_j\) among all primes is \(t_{k,j}\);
+this last statement does not require ERH.
+\end{theorem}
+
+To take the mean over eligible primes only, one multiplies \(C_{k,\alpha}\)
+by \(\varphi(k)\). A convention allowing \(q=p\) as a zero residue only
+changes finitely many terms: the pointwise bound below gives \(r_k(p)<p\)
+for all sufficiently large eligible \(p\).
+
+\section{The exact splitting law}
+
+Put \(K=\Q(\zeta_k)\) and let \(S\) be a finite set of positive rational
+primes. Define
+\[
+ F_S=K(q^{1/k}:q\in S),
+\]
+using the positive real roots.
+This is Galois over \(\Q\), and it is unramified outside the primes
+dividing \(k\prod_{q\in S}q\): outside these primes the cyclotomic
+polynomial and all \(X^k-q\) have separable reductions, so their
+roots lift over unramified local extensions.
+For a prime outside the same set, splitting completely in \(F_S\)
+is equivalent to \(p\equiv1\pmod{k}\) and to every \(q\in S\) being
+a \(k\)-th power in \(\mathbb F_p^\times\). Indeed, the first
+condition puts the \(k\)-th roots of unity in \(\mathbb F_p\),
+and one root of \(X^k-q\) then implies all of them.
+
+\begin{lemma}\label{lem:degree}
+Let \(\mathcal D_k(S)\) have the same definition as \(\mathcal D_{k,j}\),
+with the primes of \(S\) in place of the first \(j\) primes. Then
+\[
+ [F_S:\Q]=\frac{\varphi(k)k^{|S|}}{|\mathcal D_k(S)|}.
+\]
+\end{lemma}
+\begin{proof}
+The action on the \(q^{1/k}\) identifies \(\Gal(F_S/K)\) with a subgroup
+of \((\mathbb Z/k\mathbb Z)^S\).
+Under the usual perfect character pairing with this product, an
+exponent vector \((a_q)_{q\in S}\), with \(0\le a_q<k\), annihilates
+the subgroup exactly when the positive radical
+\[
+ z=\prod_{q\in S}q^{a_q/k}
+\]
+lies in \(K\). When it does, \(\Q(z)\) is a real normal field, since it
+is a subfield of the abelian extension \(K/\Q\).
+All conjugates of \(z\) are therefore real and satisfy \(X^k-z^k=0\).
+If \(k\) is odd, this polynomial has just one real root, and
+\(z\in\Q\) forces every \(a_q=0\).
+If \(k\) is even, either \(z\in\Q\), or its only other conjugate is
+\(-z\), in which case \(z^2\in\Q\). Unique factorization then gives
+each \(a_q=0\) or \(k/2\). Thus the relations come exactly from the
+positive squarefree products \(d\) supported on \(S\) with
+\(\sqrt d\in K\). By the quadratic conductor formula, this holds
+exactly for \(\Delta(d)\mid k\): the associated primitive quadratic
+character has conductor \(\Delta(d)\), and it factors modulo \(k\)
+if and only if that conductor divides \(k\).
+The annihilator consequently has cardinality \(|\mathcal D_k(S)|\).
+Multiplying it by the order of the subgroup gives \(k^{|S|}\),
+which proves the formula.
+\end{proof}
+
+For the first \(j\) primes \(Q_j=\{q_1,\ldots,q_j\}\), inclusion--exclusion
+and ordinary Chebotarev give the density of \(r_k(p)>q_j\) as
+\[
+ \sum_{S\subseteq Q_j}\frac{(-1)^{|S|}}{[F_S:\Q]}.
+\]
+After using Lemma~\ref{lem:degree}, fix \(d\in\mathcal D_{k,j}\); its
+contribution runs over the subsets \(S\) containing its support.
+The sum over these subsets is
+\[
+ \frac{1}{\varphi(k)}(-1/k)^{\omega(d)}
+ \rho_k^{j-\omega(d)}.
+\]
+Summing over \(d\) proves \eqref{eq:tail}. Every \(d\) involved is
+supported on the primes dividing \(k\).
+In particular \(0\le t_{k,j}\ll_k\rho_k^j\); the \(t_{k,j}\) decrease
+since they are densities of nested sets.
+
+For odd \(k\), the mass at \(q_j\) is
+\(\rho_k^{j-1}/(k\varphi(k))\).
+For even \(k\) the primes dividing \(k\) cannot in general be treated
+independently. In Pappalardi's example \cite[p.~862]{pappalardi},
+\(k=42\) and \(S=\{3,7\}\), neither \(3\) nor \(7\) is a square in
+\(\Q(\zeta_{42})\), but \(\sqrt{21}\) is in this field since
+\(\Delta(21)=21\). The joint conditional splitting density among
+eligible primes is \(2/42^2\), not \(1/42^2\).
+
+\section{Uniform estimates for a growing list of primes}
+
+For any finite Galois extension \(F/\Q\), put \(n_F=[F:\Q]\) and
+\(\rd(F)=|\disc F|^{1/n_F}\).
+Let \(\pi_F(x)\) count unramified rational primes at most \(x\)
+which split completely in \(F\).
+Greni\'e and Molteni \cite[Corollary~1.2]{gm} give
+\begin{equation}\label{eq:cheb}
+ \pi_F(x)=\frac{\Li(x)}{n_F}
+       +O\big(\sqrt x\,(\log\rd(F)+\log(2x))\big).
+\end{equation}
+For the identity conjugacy class, their explicit inequality divides
+by \(n_F\), giving the root discriminant here.
+Its hypothesis on Dedekind zeta functions is supplied by the pinned
+December 2026 theorem of OpenAI \cite{erh}. No assertion about
+holomorphy of general Artin \(L\)-functions is needed.
+
+We use a local discriminant bound that is uniform in \(S\).
+At a prime \(\ell\) ramified in \(F\), let \(e_\ell\) be its ramification
+index. The different exponent in a completion of \(F\) is at most
+\(e_\ell-1+e_\ell v_\ell(e_\ell)\).
+To see this, pass to the maximal unramified subextension of the completion.
+The totally ramified extension has an integral power basis from a
+uniformizer \(\varpi\), with Eisenstein polynomial \(P\) of degree
+\(e_\ell\). The different is generated by \(P'(\varpi)\).
+Its nonzero summands have distinct valuations modulo \(e_\ell\),
+since the coefficient valuations are multiples of \(e_\ell\).
+Hence the valuation of the derivative is no greater than that
+of its leading summand, \(e_\ell\varpi^{e_\ell-1}\).
+After taking norms, the discriminant exponent divided by \(n_F\)
+is at most \(1+v_\ell(e_\ell)\).
+As \(e_\ell\mid n_F\), summation over \(\ell\) gives
+\[
+ \log\rd(F)\le
+ \sum_{\ell\ {\rm ramified}}\log\ell+\log n_F.
+\]
+Consequently, since \(q_J\ll J\log(2J)\) \cite[(3.13)]{rs},
+\begin{equation}\label{eq:rd}
+ \log\rd(F_S)\ll_k 1+J\log(2J)
+ \qquad(S\subseteq Q_J,\ J\ge1).
+\end{equation}
+
+We also need a pointwise bound for \(r_k(p)\).
+For eligible \(p\), the subgroup of \(k\)-th powers in
+\((\mathbb Z/p\mathbb Z)^\times\) fixes a cyclic degree \(k\) subfield
+\(E_p\) of \(\Q(\zeta_p)\). The primes which split completely in \(E_p\)
+are exactly the primes qualifying for \(r_k(p)\).
+The sole ramified prime \(p\) is totally and tamely ramified with index
+\(k\) (since \(k\mid p-1\)), giving \(|\disc E_p|=p^{k-1}\).
+Using \eqref{eq:cheb} at \(x=(1+\log p)^4\), the main term for
+\(E_p\) dominates the error for large \(p\), so that
+\begin{equation}\label{eq:point}
+ r_k(p)\ll_k(1+\log p)^4 .
+\end{equation}
+The finitely many small primes are absorbed in the constant.
+A sharper pointwise estimate from least-splitting-prime theorems is
+not needed for the moment argument.
+
+\section{Proof of Theorem~\ref{thm:moments}}
+
+Set \(D_j(x)=\#\{p\le x:r_k(p)>q_j\}\).
+For \(0\le j\le J\), run inclusion--exclusion after temporarily
+omitting all primes dividing \(k\prod_{i\le j}q_i\).
+The discarded primes cost at most \(j+\omega(k)\) in the original
+count and in each splitting count.
+Thus \eqref{eq:cheb} and \eqref{eq:rd} give, uniformly in this range,
+\begin{equation}\label{eq:uniform}
+ D_j(x)=t_{k,j}\Li(x)
+   +O_k\big(2^j\sqrt x\,(\log(2x)+J\log(2J))\big).
+\end{equation}
+The case \(j=0\) uses the empty subset and counts the eligible primes.
+
+The contributions from \(r_k(p)=q_j\) for \(j\le J\) use
+\(D_{j-1}(x)-D_j(x)\).
+The omitted actual terms \(r_k(p)>q_J\) are bounded by
+\(O_{k,\alpha}((1+\log x)^{4\alpha}D_J(x))\) by \eqref{eq:point}.
+The omitted tail of the proposed constant has size
+\[
+ \sum_{j>J}q_j^\alpha(t_{k,j-1}-t_{k,j})
+ \ll_{k,\alpha} (1+J)^{2\alpha}\rho_k^J ,
+\]
+using \(q_j\ll j^2\) and geometric decay.
+The mass sums to \(t_{k,0}=1/\varphi(k)>0\), so \(C_{k,\alpha}>0\).
+The same estimates give an effective tail bound for evaluating
+\(C_{k,\alpha}\) when \(\alpha\) is given effectively.
+
+Take
+\[
+ J=\left\lfloor\frac{\log x}{2(\log 2+\gamma_k)}\right\rfloor .
+\]
+The errors from \eqref{eq:uniform}, and the error in completing
+the main term using the geometric tail, are bounded by fixed
+powers of \(\log(2x)\) times \(2^J\sqrt x+x\rho_k^J\).
+The two terms at this choice of \(J\) are both
+\(O_k(x^{1-\gamma_k/(2(\log 2+\gamma_k))})\).
+Absorbing the logarithms using the strict inequality on \(\delta\)
+proves \eqref{eq:moment}. \qed
+
+\section{Related Work}
+
+Elliott already used finite Kummer splitting conditions in
+\cite[Lemmas~5 and 8]{elliott67}, and inclusion--exclusion for
+the residue statistic in \cite[pp.~155--157]{elliott68}.
+His corrigendum \cite{elliottcorr} addressed \(q=2\) in the even
+case. For squarefree Kummer exponents, Pappalardi
+\cite[Theorem~4.1 and the following remark]{pappalardi} gives
+the degree correction, including the example at \(k=42\).
+The exact degree for general exponents also fits the broader
+framework of Perucca, Sgobba and Tronto \cite[Sects.~3--7]{pst}.
+The finite-set proof above makes these corrections explicit in
+the least-residue distribution.
+
+Elliott's later unconditional moment theorem
+\cite[Theorem~1]{elliott71} applies for \(0<\alpha<4/(k-1)\).
+In particular the first moment was known for \(k=2,3,4\).
+Benli and Pollack \cite[Theorems~1--3]{bp} study the abundance of
+small prime power residues for these values of \(k\), rather than
+the mean of the least one for arbitrary \(k\).
+Pollack \cite[Theorems~1.2--1.3]{pollack} averages the least
+completely split prime over all cyclic fields of a fixed odd prime
+degree, without restricting to prime conductors.
+The October 2026 Hexagon preprint \cite[Sect.~26, Theorem~26.1]{bh}
+transfers that result using a fixed zero-free strip. Its averaging
+family includes composite conductors, so its local factors and
+constant differ from the ones here.
+Our argument uses normalized effective Chebotarev for a growing
+list of test primes in the prime-conductor family. This yields the
+unrestricted moments in \eqref{eq:moment}; the fixed-test-prime
+distribution alone would not control them.
+
+\section*{AI Usage}
+
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the argument,
+checked the cited scope, and drafted this note.
+The moment theorem is not formalized in Lean here; the separate
+formalized Dedekind ERH input is \cite{erh}.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review (GPT-6.3 Astra, Max reasoning) checked the original scope and the distribution, discriminant and error estimates.
+
+\begin{thebibliography}{99}
+\bibitem{elliott67}
+P. D. T. A. Elliott, \emph{A problem of Erd\H{o}s concerning power
+residue sums}, Acta Arith. \textbf{13} (1967), 131--149.
+\href{https://doi.org/10.4064/aa-13-2-131-149}{DOI}.
+
+\bibitem{elliott68}
+P. D. T. A. Elliott, \emph{Some notes on \(k\)-th power residues},
+Acta Arith. \textbf{14} (1968), 153--162.
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa14/aa14112.pdf#page=4}{p.~155}.
+
+\bibitem{elliottcorr}
+P. D. T. A. Elliott, \emph{Corrigendum to \textquotedblleft{}A problem
+of Erd\H{o}s concerning power residue sums\textquotedblright},
+Acta Arith. \textbf{14} (1968), 437.
+\href{https://doi.org/10.4064/aa-14-4-437}{DOI}.
+
+\bibitem{elliott71}
+P. D. T. A. Elliott, \emph{The least prime \(k\)-th-power residue},
+J. London Math. Soc. (2) \textbf{3} (1971), 205--210.
+\href{https://doi.org/10.1112/jlms/s2-3.2.205}{DOI}.
+
+\bibitem{pappalardi}
+F. Pappalardi, \emph{On the \(r\)-rank Artin conjecture},
+Math. Comp. \textbf{66} (1997), 853--868.
+\href{https://doi.org/10.1090/S0025-5718-97-00805-3}{DOI}.
+
+\bibitem{pst}
+A. Perucca, P. Sgobba and S. Tronto,
+\emph{Explicit Kummer theory for the rational numbers},
+Int. J. Number Theory \textbf{16} (2020), 2213--2231.
+\href{https://doi.org/10.1142/S1793042120501146}{DOI}.
+
+\bibitem{pollack}
+P. Pollack, \emph{The smallest inert prime in a cyclic number field
+of prime degree}, Math. Res. Lett. \textbf{20} (2013), 163--179.
+\href{https://www.pollack-math.net/cyclic.pdf}{Author's copy}.
+
+\bibitem{bp}
+K. Benli and P. Pollack, \emph{Small prime \(k\)th power residues for
+\(k=2,3,4\): a reciprocity laws approach}, Proc. Amer. Math. Soc.
+\textbf{147} (2019), 987--994.
+\href{https://www.pollack-math.net/residuenotes5.pdf}{Author's copy}.
+
+\bibitem{gm}
+L. Greni\'e and G. Molteni,
+\emph{An explicit Chebotarev density theorem under GRH},
+J. Number Theory \textbf{200} (2019), 441--485.
+\href{https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf#page=3}{Corollary~1.2}.
+
+\bibitem{rs}
+J. B. Rosser and L. Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. \textbf{6} (1962), 64--94.
+\href{https://doi.org/10.1215/ijm/1255631807}{DOI}.
+
+\bibitem{bh}
+\emph{Unconditional implications of the Quasi-Riemann Hypothesis},
+Hexagon preprint 2610.00178v1 (2026).
+The PDF credits GPT 6 Astra, and the public record lists
+S. Bhattacharya.
+\href{https://hexagonmath.org/pdf/2610.00178v1#page=83}{Sect.~26}.
+
+\bibitem{erh}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026, mathematical and formal proof.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L223-L246}{Pinned Lean statement}.
+\href{https://math.mit.edu/~drew/erh/index.html}{Independent kernel report by A. Sutherland}.
+\end{thebibliography}
+\end{document}
+
