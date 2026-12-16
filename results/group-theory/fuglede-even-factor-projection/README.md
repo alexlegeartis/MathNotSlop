@@ -1,5 +1,12 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+## Quintic-by-square and quintic-by-cubic extensions (16 December 2026)
+
+For distinct odd primes \(p,r\), arbitrary \(b\ge 0\), and \(c=2,3\), projection away from \(C_{2^b}\) preserves both given members of every odd-cardinality spectral pair on \(C_{2^b}\times C_{p^5}\times C_{r^c}\). If the cubed prime \(r\) is the smaller prime, the exponent \(5\) on \(p\) can be replaced by any positive integer. In all these cases an odd-cardinality set is spectral if and only if it tiles.
+
+- [Full proof (PDF)](quintic-cubic.pdf)
+- [Source text](quintic-cubic.md) · [LaTeX](quintic-cubic.tex) · [LaTeX body](quintic-cubic-body.tex)
+
 ## Two fourth powers (16 December 2026)
 
 Let \(p,r\) be distinct odd primes and \(b\ge0\). Every odd-cardinality spectral pair in \(C_{2^b}\times C_{p^4}\times C_{r^4}\) projects injectively on both sides and preserves the two given masks as an ordinary spectral pair. Consequently, an odd-cardinality subset of this group is spectral if and only if it tiles by translations.
