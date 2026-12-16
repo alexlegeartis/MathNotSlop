@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Primes of exponent one in long products of consecutive integers},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Primes of exponent one in long products\\of consecutive integers (1982)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(M(L)\) be the minimum number of prime divisors of exponent one in a product of \(L\) consecutive positive integers. Erd\H{o}s asked whether \(M(L)\to\infty\). We use the formally verified integer \(abc\) theorem and Venkat's finite-height estimate to prove that \(M(L)=\pi_R(L)\) for all sufficiently large \(L\), where \(\pi_R\) counts Ramanujan primes. The new argument for blocks with large starting points uses a single polynomial identity on three consecutive integers.
+\end{abstract}
+
+\section{The minimum over all starting points}
+For integers \(L\geq 1\) and \(s\geq 0\), let
+\[
+ S_L(s)=\#\{p\text{ prime}:v_p((s+1)\cdots(s+L))=1\},
+ \qquad M(L)=\min_{s\geq 0}S_L(s).
+\]
+Erd\H{o}s \cite[p.\ 27]{erdos} asked whether \(M(L)\to\infty\). The \(j\)-th Ramanujan prime is the least positive integer \(R_j\) such that \(\pi(x)-\pi(x/2)\geq j\) for all real \(x\geq R_j\). Let \(\pi_R(L)=\#\{j:R_j\leq L\}\). Venkat \cite[Theorem 1.1]{venkat} proved the eventual identity \(M(L)=\pi_R(L)\) assuming \(abc\), using a consequence of \(abc\) for binomial coefficients. His unconditional theorem applies when the last term of the block is bounded in terms of its length. The proof below uses a direct consequence of the verified \(abc\) theorem to handle the remaining starting points.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large integers \(L\), one has \(M(L)=\pi_R(L)\). In particular,
+\[
+ M(L)\sim\frac{L}{2\log L}.
+\]
+For each sufficiently large \(j\), \(R_j\) is the least length threshold from which every block has at least \(j\) distinct prime divisors of exponent one.
+\end{theorem}
+
+\begin{lemma}\label{lem:three}
+There is an absolute \(c>0\) such that, for \(m\geq1\) and \(P=m(m+1)(m+2)\),
+\[
+ \prod_{p:\,v_p(P)=1}p\ \geq\ c\,(m+1)^{5/6}.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply the integer \(abc\) theorem \cite[Theorem A]{openai} with exponent \(24/23\) to the coprime sum
+\[
+ 1+m(m+2)=(m+1)^2.
+\]
+The radical of the three terms is \(\rad(P)\), so \(\rad(P)\gg(m+1)^{23/12}\). Since \(P\leq(m+1)^3\), the product of the primes dividing \(P\) to exponent one is at least \(\rad(P)^2/P\gg(m+1)^{5/6}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Write \(N=s+L\). Venkat \cite[Theorem 3.1]{venkat} proves that the minimum over \(N\leq \exp(c_0(\log L)^{3/2}/\sqrt{\log\log L})\) is \(\pi_R(L)\), for some \(c_0>0\) and all sufficiently large \(L\). This range contains \(N\leq L^8\).
+
+Suppose \(N\geq L^8\). Partition the block into \(\lfloor L/3\rfloor\) disjoint triples, ignoring up to five entries. The first term of each triple is at least \(N/2\) for \(L\geq 2\). By Lemma \ref{lem:three}, the sum of the logarithms of the primes that occur to exponent one in these triple products, counted once per triple, is at least
+\[
+ \lfloor L/3\rfloor\bigl((5/6)\log N-O(1)\bigr).
+\]
+A prime \(p\leq L\) can appear in at most \(L/p+1\) triples. The contribution of these primes is at most
+\[
+ L\sum_{p\leq L}\frac{\log p}{p}+\sum_{p\leq L}\log p
+ =L\log L+O(L)
+\]
+by Mertens' estimate and Chebyshev's bound. A prime \(p>L\) divides at most one entry of the whole block and therefore occurs to exponent one in the whole product if it did so in a triple. Each such prime contributes at most \(\log N\). Dividing the remaining logarithmic weight by \(\log N\) gives, uniformly for \(N\geq L^8\),
+\[
+ S_L(s)\ \geq\ \lfloor L/3\rfloor(5/6)-\frac{L\log L+O(L)}{\log N}
+ \ \geq\ (11/72-o(1))L.
+\]
+This exceeds \(\pi_R(L)\sim L/(2\log L)\) for all sufficiently large \(L\), so the minimum is attained in Venkat's range. For all sufficiently large \(j\), the identity applies from width \(R_j-1\) onward. At width \(R_j-1\) the minimum is \(j-1\); at every width \(L\geq R_j\) it is at least \(j\).
+\end{proof}
+
+\paragraph{The two questions.}
+Theorem \ref{thm:main} settles the large-width question on page 27 of \cite{erdos}. It does not rule out powerful products at every width \(L\geq3\), the separate question on page 28. Prizmic \cite{prizmic} formalized finiteness of the exceptional starting points for each fixed width using OpenAI's \(abc\) theorem. Combining the two results gives finiteness over both width and starting point, without asserting that the exceptional set is empty.
+
+\paragraph{Verification and AI usage.}
+The local \(abc\) application uses the integer statement, independently checked in Lean by Sutherland \cite{sutherland}. The proof from that statement to Theorem \ref{thm:main} is written here in ordinary mathematical language. Assisted by OpenAI Dot; an independent GPT-6.3 Astra (Max) run reviewed the proof.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, \emph{Miscellaneous problems in number theory}, Congr. Numer. \textbf{34} (1982), 25--45. \href{https://combinatorica.hu/~p_erdos/1982-08.pdf}{PDF}.
+\bibitem{venkat} S. Venkat, \emph{Ramanujan primes and primes of exponent one in products of consecutive integers}, preprint, 18 November 2026. \href{https://hexagonmath.org/2611.00598v1}{Hexagon Math 2611.00598v1}.
+\bibitem{openai} OpenAI, \emph{The \(abc\) conjecture}, preprint, 11 December 2026, Theorem A. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{PDF}.
+\bibitem{sutherland} A. V. Sutherland, \emph{The \(abc\) conjecture: verification status}, updated 15 December 2026. \href{https://math.mit.edu/~drew/abc/}{Verification report}.
+\bibitem{prizmic} M. V. Prizmic, \emph{OEIS conjecture proofs and unconditional Lean proofs of \(abc\) consequences}, snapshot of 13 December 2026. \href{https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/snapshot-2026-12-13/lean/openai_unconditional/MarkPort/Unconditional935.lean}{Lean proof of fixed-width finiteness}.
+\end{thebibliography}
+\end{document}

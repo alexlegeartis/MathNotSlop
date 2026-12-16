@@ -8,6 +8,8 @@
 
 Thus lengths \(3,4,5\) are settled here; lengths \(k\ge 6\) are not covered by this argument.
 
+The [separate large-width result](../erdos-137-long-blocks/) determines the minimum number of exponent-one primes for all sufficiently large lengths.
+
 ## Four consecutive factors
 
 For every positive integer (n), the product (n(n+1)(n+2)(n+3)) has a prime divisor of exponent one. The [length-four proof](length-four.pdf) applies OpenAI’s weighted progression inequality, then exhausts the resulting ranges by exact searches. Every one of 305 final lattice receipts passed independent verification. Across the square and lattice branches, all 26 distinct candidates were excluded by certified primes occurring exactly once.
