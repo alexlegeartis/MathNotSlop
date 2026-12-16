@@ -5,7 +5,7 @@
 Alexey Kravatskiy and Ivan Oseledets. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. 2026. [Math Not Slop research overview](https://mathnotslop.github.io/overview/).
 
 ```bibtex
-@misc{kravatskiyoseledets2026slop,
+@misc{kravatskiy2026slop,
   author = {Kravatskiy, Alexey and Oseledets, Ivan},
   title  = {{SLOP}: AI-Led Research on Small and Large Open Problems in Mathematics at Scale},
   year   = {2026},
