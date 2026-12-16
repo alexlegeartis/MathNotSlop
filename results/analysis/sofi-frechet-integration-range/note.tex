@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\mc}{\mathcal}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\co}{co}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+
+\title{The actual integration range of a Fr\'echet-valued vector measure (2007)}
+\author{Posted by Alexey Kravatskiy\\[2pt]{\normalsize Assisted by OpenAI Dot}}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Sofi's Problem 11 affirmatively. If two countably additive measures with values in a Fr\'echet space have the same closed convex hull of their ranges, their integration maps have the same range, without taking closures. In fact there is a linear transfer of integrable densities in either direction, contractive for the variation of every scalar projection. The proof recovers weighted laws of scalar density ratios and transfers signed densities on the resulting common measurable space.
+\end{abstract}
+
+\section{Original Question}
+The integration range of a vector measure \(m\) consists of the vectors \(\int f\,\dd m\) for integrable scalar functions \(f\). A result of Ricker, quoted as Theorem~6.6 in \cite{sofi}, identifies its \emph{closure} in the Banach-space setting. Sofi's Problem~11 asks for the actual integration range in a Fr\'echet space: if \(\overline{\co}(\rg\mu)=\overline{\co}(\rg\nu)\),
+\begin{quote}
+\(\ldots\) it follows that \(I_\mu(L^1(\mu))=I_\nu(L^1(\nu))\), where \(I_\mu,I_\nu\) are the associated integration maps?
+\end{quote}
+See \cite[p.~292]{sofi}. Here \(L^1(m)\) consists of the measurable \(f\) integrable against every scalar variation \(|\ell m|\), for which each scalar integral over a measurable set \(B\) is represented by a vector \(\int_B f\,\dd m\in X\). The functionals \(\ell\) are the continuous linear functionals, and \(I_m f=\int_{\Omega_m} f\,\dd m\).
+
+\begin{theorem}\label{main}
+Let \(X\) be a real or complex Fr\'echet space, and let \(\mu,\nu\) be countably additive \(X\)-valued measures, possibly on different measurable spaces. Write \(D=(X_{\R})'\) for the dual of the underlying real space. Suppose that
+\begin{equation}\label{width}
+ |a\mu|(\Omega_\mu)=|a\nu|(\Omega_\nu)\qquad(a\in D).
+\end{equation}
+There is a linear map \(T:L^1(\mu)\to L^1(\nu)\) such that \(I_\nu Tf=I_\mu f\) and
+\begin{equation}\label{contraction}
+ \int |Tf|\,\dd|\ell\nu|\leq\int |f|\,\dd|\ell\mu|
+ \qquad(\ell\in X',\ f\in L^1(\mu)).
+\end{equation}
+There is such a transfer in the reverse direction as well. In particular, actual integration ranges agree whenever the closed convex hulls of the vector-measure ranges are translates.
+\end{theorem}
+
+For real integrands \(T\) is real-linear; in a complex space it is complex-linear on complex integrands too. The last assertion of the theorem follows from the fact that the width of \(\overline{\co}(\rg m)\) in direction \(a\in D\) equals \(|am|(\Omega_m)\): it is the supremum of \(am(B)\) minus its infimum over measurable \(B\). This is the total mass of the positive and negative variations of the signed scalar measure \(am\).
+
+\section{Proof of Theorem~\ref{main}}
+
+\subsection{Control measures and seminorm tails}
+For a defining seminorm \(p\) of \(X\), put
+\[
+ q_{m,p}(h)=\sup_{\ell\in X',\ |\ell|\leq p}\int |h|\,\dd|\ell m|,
+\]
+where \(|\ell|\leq p\) means \(|\ell(x)|\leq p(x)\) for all \(x\in X\). For a vector integral over a measurable set \(B\), Hahn--Banach gives \(p(\int_B h\,\dd m)\leq q_{m,p}(h)\). The seminorms are finite for bounded \(h\): the image of the measure in the Banach completion of \(X/\ker p\) has bounded range by uniform boundedness applied to its scalar evaluations. Also
+\begin{equation}\label{semi}
+ q_{m,p}(\ind_A)\leq 4\sup_{B\subseteq A}p(m(B)),
+\end{equation}
+with measurable \(B\). For a real scalar measure this follows by taking the positive and negative variations, with factor two; the complex case follows by bounding the variations of the real and imaginary parts separately. Uniform simple-function approximation and completeness now give the vector integrals of bounded functions over every measurable set.
+
+For \(f\in L^1(m)\), the indefinite integral \(n(B)=\int_B f\,\dd m\) is a countably additive vector measure. For disjoint measurable sets, each subseries of the corresponding \(n(B)\)'s converges weakly to its integral over their union: this holds in every Banach completion of \(X/\ker p\), by scalar integrability and the defining local integral identity. The Orlicz--Pettis theorem gives norm convergence there, hence countable additivity in \(X\). The scalar variations satisfy \(|\ell n|=|f|\,|\ell m|\). If \(A_i\) decreases to the empty set, then \(\sup_{B\subseteq A_i}p(n(B))\to0\). Otherwise, recursively choose \(i_j\) and \(B_j\subseteq A_{i_j}\) with \(p(n(B_j))>\varepsilon\), choosing \(i_{j+1}\) so large that \(p(n(B_j\cap A_{i_{j+1}}))<\varepsilon/2\). The resulting disjoint differences have measures of seminorm \(>\varepsilon/2\), contradicting countable additivity. By \eqref{semi},
+\begin{equation}\label{tails}
+ q_{m,p}(f\ind_{\{|f|>N\}})\longrightarrow 0
+ \quad(N\to\infty).
+\end{equation}
+
+Apply Rybakov's Banach-space theorem \cite{rybakov} to the projections of both realified measures into the Banach completions associated with a defining sequence of seminorms. Interleave the resulting real functionals, pulled back to \(X\), into \(a_1,a_2,\ldots\in D\). For \(m=\mu,\nu\) put
+\[
+ \lambda_m=\sum_{j\ge 1}\frac{2^{-j}|a_jm|}{1+|a_jm|(\Omega_m)} .
+\]
+This finite measure has the same null sets as \(m\): each projected Rybakov control is included in the sum, and the seminorms separate points. Here an \(m\)-null set has vector measure zero on all of its measurable subsets. For each \(b\in D\) choose a finite measurable version \(d_m(b)=\dd(bm)/\dd\lambda_m\). No pointwise linearity of the family of versions is imposed; any identity for a fixed finite list of functionals holds almost everywhere.
+
+\subsection{A common law of ratios}
+Fix \(j\). The weighted finite law of the tuple \((d_m(b_i)/d_m(a_j))_{i=1}^k\) under \(|d_m(a_j)|\,\dd\lambda_m\) is equal for the two measures, for every finite list \(b_1,\ldots,b_k\in D\). To see this, take any linear combination \(b\) of the \(b_i\). By \eqref{width} the function
+\[
+ s\longmapsto \int |d_m(b)+s\,d_m(a_j)|\,\dd\lambda_m
+\]
+is independent of \(m\). Its distributional second derivative is twice the weighted law of \(-d_m(b)/d_m(a_j)\). Indeed, for \(c,d\in\R\) and \(\varphi\in C_c^\infty(\R)\),
+\(\int |c+sd|\varphi''(s)\,\dd s=2|d|\varphi(-c/d)\) for \(d\ne0\), and the left side is zero for \(d=0\). Fubini is justified by compact support of \(\varphi\) and by integrability of \(d_m(b)\) and \(d_m(a_j)\). Equality of all one-dimensional projections gives equality of the finite laws by Cram\'er--Wold.
+
+Put
+\[
+ S_j^m=\{d_m(a_i)=0\ (i<j),\ d_m(a_j)\ne0\},\qquad
+ \dd\kappa_j^m=\ind_{S_j^m}|d_m(a_j)|\,\dd\lambda_m .
+\]
+These are disjoint strata covering \(\lambda_m\)-almost all of the domain, since \(\lambda_m\) is a sum of the controlling variations. On \(S_j^m\) let \(R_j^m\) be the map of all ratios \(d_m(b)/d_m(a_j)\), with values in \(Z=\R^D\) equipped with the cylinder sigma-algebra. This map is measurable. To compare its finite-coordinate laws under \(\kappa_j^m\), append the coordinates \(a_1,\ldots,a_{j-1}\) to the tested list and restrict those extra coordinates to zero. Thus the pushforwards agree on cylinders and therefore on the cylinder sigma-algebra. Write \(P_j=(R_j^m)_*\kappa_j^m\) for the common finite measure.
+
+\subsection{Transfer of signed densities and local integrals}
+On \(S_j^m\) let \(s_j^m=\sgn d_m(a_j)\). For \(f\in L^1(\mu)\) define on the common ratio space \(Z\) the scalar Radon--Nikodym derivative
+\[
+ H_{j,f}=\frac{\dd[(R_j^\mu)_*(f\,s_j^\mu\,\kappa_j^\mu)]}{\dd P_j},
+ \qquad
+ Tf=s_j^\nu\,H_{j,f}\circ R_j^\nu\quad\text{on }S_j^\nu .
+\]
+Set \(Tf=0\) on the null complement. The pushed measure is finite; in the complex case \(a_j\) is the real part of a continuous complex linear functional, so \(\int |f|\,\dd|a_j\mu|\) is finite. Equality of the pushed control measures makes \(Tf\) independent almost everywhere of the choice of \(H_{j,f}\). The transfer is linear on equivalence classes. It preserves bounds on bounded \(f\), since then the variation of its pushed measure is bounded by \(\|f\|_\infty P_j\).
+
+For \(\ell\in X'\) let \(r_\ell\) be its coordinate on \(Z\) in the real case, and the coordinate for \(\operatorname{Re}\ell\) plus \(i\) times that for \(\operatorname{Im}\ell\) in the complex case. On \(S_j^m\), \(s_j^m r_\ell\circ R_j^m\) is the scalar density of \(\ell m\) relative to \(\kappa_j^m\). Its variation has density \(|r_\ell|\circ R_j^m\). Total variation decreases under a pushforward, so
+\[
+ \int_Z |H_{j,f}|w\,\dd P_j
+ \leq \int_{S_j^\mu}|f|\,(w\circ R_j^\mu)\,\dd\kappa_j^\mu
+\]
+for every nonnegative measurable \(w\). Taking \(w=|r_\ell|\) and summing over \(j\) gives \eqref{contraction}. Testing against \(r_\ell\) itself, by bounded truncations and the same weighted estimate, gives the scalar identity
+\[
+ \int_{S_j^\nu}Tf\,\dd(\ell\nu)
+   =\int_Z H_{j,f}r_\ell\,\dd P_j
+   =\int_{S_j^\mu}f\,\dd(\ell\mu).
+\]
+In particular the full scalar integrals are equal.
+
+To show \(Tf\) is vector-integrable, let \(f_N=f\ind_{\{|f|\leq N\}}\). The functions \(Tf_N\) are bounded, and by linearity, \eqref{contraction} and \eqref{tails},
+\[
+ q_{\nu,p}(Tf-Tf_N)\leq q_{\mu,p}(f-f_N)\longrightarrow 0
+\]
+for every defining seminorm \(p\). For \emph{each} measurable set \(B\), the vectors \(\int_B Tf_N\,\dd\nu\) are Cauchy in each seminorm, so have a limit in \(X\). Testing this limit against any continuous linear functional represents the scalar integral of \(Tf\) over \(B\), by scalar \(L^1\) convergence. This proves \(Tf\in L^1(\nu)\). The full scalar identity and separation by the dual give \(I_\nu Tf=I_\mu f\). Interchanging \(\mu,\nu\) completes the proof.
+
+\section{Related Work}
+Okada, Ricker and Rodr\'iguez-Piazza \cite[p.~336]{orr} identify Ricker's Proposition~2 \cite{ricker} as the Banach-space closure result. Their Theorem~4.5 concerns closures of unit-ball images, with equality before closure for the portions coming from bounded densities in (4.7). For the actual range, an alternative route is to use the finite-dimensional case of Rodr\'iguez-Piazza's Corollary~2.2 \cite{rp} on the dyadic magnitude partition of an integrand. Compactness of the product of the positive \(L^\infty\) unit balls matches the scalar variations of the pieces simultaneously, and their transferred bounded densities can then be summed using \eqref{tails}. The finite-dimensional relation between equal zonoids and weighted laws is also part of the theory developed by Molchanov, Schmutz and Stucki \cite[Theorem~2]{mss}. The proof above uses a common law of ratios to transfer all integrable functions by a single linear map. No priority claim is made.
+
+\paragraph{AI Usage.} OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the proof and drafted this note. No Lean formalization is claimed.
+\paragraph{AI Reviewers.} A separate OpenAI Dot review checked the signed pushforward, control measures, and convergence of the local vector integrals.
+
+\begin{thebibliography}{9}
+\bibitem{sofi} M.~A. Sofi, \emph{Structural properties of Banach and Fr\'echet spaces determined by the range of vector measures}, Extracta Math. \textbf{22} (2007), 257--296. \href{https://dehesa.unex.es/server/api/core/bitstreams/67faa8db-b671-41ab-b797-0a0cea04047f/content\#page=36}{Problem 11, p.~292}.
+\bibitem{rybakov} V.~I. Rybakov, \emph{Theorem of Bartle, Dunford, and Schwartz concerning vector measures}, Math. Notes \textbf{7} (1970), 147--151. \href{https://www.mathnet.ru/eng/mzm9502}{Math-Net}.
+\bibitem{ricker} W.~J. Ricker, \emph{The range of a vector measure determines its semivariation and its integration map}, T\"ubinger Ber. Funktionalanalysis \textbf{8} (1998/99), 201--207.
+\bibitem{orr} S.~Okada, W.~J. Ricker and L.~Rodr\'iguez-Piazza, \emph{Operator ideal properties of the integration map of a vector measure}, Indag. Math. \textbf{25} (2014), 315--340. \href{https://doi.org/10.1016/j.indag.2012.11.008}{DOI}.
+\bibitem{rp} L.~Rodr\'iguez-Piazza, \emph{Derivability, variation and range of a vector measure}, Studia Math. \textbf{112} (1995), 165--187. \href{https://doi.org/10.4064/sm-112-2-165-187}{DOI}.
+\bibitem{mss} I.~Molchanov, M.~Schmutz and K.~Stucki, \emph{Invariance properties of random vectors and stochastic processes based on the zonoid concept}, Bernoulli \textbf{20} (2014), 1210--1233. \href{https://arxiv.org/abs/1203.6085}{arXiv:1203.6085}.
+\end{thebibliography}
+
+\end{document}
