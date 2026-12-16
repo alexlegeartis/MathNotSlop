@@ -1,5 +1,13 @@
+#!/usr/bin/env python3
+"""Exact certificates for the convex-heptagon or pseudo-triangle theorem.
+Integer witness: python3 verify.py witness
+Local atlas:     python3 verify.py atlas
+First SAT check: python3 verify.py solve 3,4,4,4 all
+Other SAT check: python3 verify.py solve 4,3,4,4 all
+Use cnf instead of solve for a proof-producing SAT solver.
+"""
 import sys
-from itertools import combinations,product,permutations
+from itertools import combinations,combinations_with_replacement,product,permutations
 from ctypes import CDLL,c_char_p,c_int,c_uint,c_void_p
 from ctypes.util import find_library
 from hashlib import sha256
@@ -7,6 +15,160 @@ from time import monotonic
 from sys import stdout
 LOCAL=((21,23,29,30),(21,-29,-30),(30,-31),(-21,-23,30),(-20,-31),(-20,21))
 LOCAL_TRIPLES=tuple(combinations(range(7),3))
+
+def ordered_label(triples, a, b, c):
+    sign = -1 if ((a > b) + (a > c) + (b > c)) % 2 else 1
+    return sign * triples[tuple(sorted((a, b, c)))]
+
+
+def consistency(n, triples):
+    V = tuple(range(n))
+    def o(a,b,c): return ordered_label(triples,a,b,c)
+    for a,b,c,d in combinations(V,4):
+        s=(o(b,c,d),-o(a,c,d),o(a,b,d),-o(a,b,c))
+        yield s
+        yield tuple(-t for t in s)
+    for a in V:
+        for b,c,d,e in combinations((j for j in V if j != a),4):
+            pairs=((o(a,b,c),o(a,d,e)),(-o(a,b,d),o(a,c,e)),
+                   (o(a,b,e),o(a,c,d)))
+            for gamma in (-1,1):
+                for eps in product((-1,1),repeat=3):
+                    yield tuple(z for k,(l,r) in enumerate(pairs)
+                                for z in (-eps[k]*l,-gamma*eps[k]*r))
+
+
+def local_pseudotriangle(word):
+    dec={t:j+1 for j,t in enumerate(LOCAL_TRIPLES)}
+    def o(a,b,c):
+        z=ordered_label(dec,a,b,c)
+        return wordsign(word,z)
+    for q in permutations(range(3,7)):
+        for a,b in combinations_with_replacement(range(5),2):
+            cyc=(0,)+q[:a]+(1,)+q[a:b]+(2,)+q[b:]
+            if any(o(cyc[i-1],cyc[i],cyc[(i+1)%7]) != (cyc[i]<3)
+                   for i in range(7)):
+                continue
+            cross=False
+            for i in range(6):
+                a,b=cyc[i],cyc[i+1]
+                for j in range(i+2,7):
+                    if not i and j==6: continue
+                    c,d=cyc[j],cyc[(j+1)%7]
+                    if o(a,b,c)!=o(a,b,d) and o(c,d,a)!=o(c,d,b):
+                        cross=True
+                        break
+                if cross: break
+            if not cross: return True
+    return False
+
+
+def wordsign(word,literal):
+    return bool(word & (1 << (abs(literal)-1))) == (literal > 0)
+
+
+def atlas():
+    triples={t:i+1 for i,t in enumerate(LOCAL_TRIPLES)}
+    fixed={triples[(0,1,2)]:True}
+    for p in range(3,7):
+        fixed[triples[(0,1,p)]]=True
+        fixed[triples[(0,2,p)]]=False
+        fixed[triples[(1,2,p)]]=True
+    for a,b in combinations(range(3,7),2):
+        fixed[triples[(0,a,b)]]=True
+    free=[x for x in range(1,36) if x not in fixed]
+    assert len(free)==16
+    base=sum(1<<(x-1) for x,v in fixed.items() if v)
+    clauses=[]
+    for row in consistency(7,triples):
+        if any(x in fixed and fixed[x] or x<0 and -x in fixed and not fixed[-x]
+               for x in row): continue
+        row=[x for x in row if abs(x) not in fixed]
+        mask=sum(1<<(abs(x)-1) for x in row)
+        value=sum(1<<(abs(x)-1) for x in row if x<0)
+        clauses.append((mask,value))
+    total=good=bad=0
+    table_digest=sha256()
+    for z in range(1<<16):
+        word=base|sum(1<<(x-1) for i,x in enumerate(free) if z>>i&1)
+        if any(word&mask==value for mask,value in clauses): continue
+        total+=1
+        pseudo=local_pseudotriangle(word)
+        table_digest.update(f"{word:035b}:{int(pseudo)}\n".encode())
+        all_six=all(any(wordsign(word,l) for l in row) for row in LOCAL)
+        assert pseudo != all_six, (word,pseudo,all_six)
+        good+=pseudo
+        bad+=not pseudo
+    assert (total,good,bad)==(268,174,94)
+    print("Local atlas: 268 necessary patterns; 174 have a seven-vertex")
+    print("pseudo-triangle, 94 do not. All six necessary clauses verified.")
+    print("Local atlas SHA256:", table_digest.hexdigest())
+
+
+# Exact homogeneous-coordinate 20-point witness.
+POINTS = (
+    (0, 0, 1), (0, 1, 401), (-19, 1, 403), (-49, 1, 532),
+    (-65, 1, 501), (-105, 1, 194), (-107, 1, 137), (-134, 1, 252),
+    (-140, 1, 204), (-367, 1, 15), (-373, 1, 1), (-474, 1, 63),
+    (-476, 1, 2401), (-562, 1, 86), (-700, 1, 74), (-702, 1, 102),
+    (-777, 1, 301), (-827, 1, 333), (-935, 1, 364), (-1000, 1, 401),
+)
+
+def witness():
+    from collections import Counter
+    P=POINTS
+    assert all(z>0 for x,y,z in P)
+    V=range(len(P))
+    def det(i,j,k):
+        a,b,c=P[i];d,e,f=P[j];g,h,l=P[k]
+        return a*(e*l-f*h)-b*(d*l-f*g)+c*(d*h-e*g)
+    triples=tuple(combinations(V,3))
+    A={T:det(*T) for T in triples}
+    assert min(abs(t) for t in A.values())>0
+    def o(a,b,c):
+        return (-1 if ((a>b)+(a>c)+(b>c))%2 else 1)*A[tuple(sorted((a,b,c)))]
+    inside={}
+    for a,b,c in triples:
+        q=o(a,b,c)
+        X=[d for d in V if d not in (a,b,c) and q*o(a,b,d)>0
+            and q*o(b,c,d)>0 and q*o(c,a,d)>0]
+        assert len(X)<=4
+        inside[a,b,c]=tuple(X)
+    masks={T:sum(1<<d for d in X) for T,X in inside.items()}
+    hull=set(V)-set().union(*(set(X) for X in inside.values()))
+    sevens=0
+    for Q in combinations(V,7):
+        sevens+=1
+        mask=sum(1<<i for i in Q)
+        assert any(masks[T]&mask for T in combinations(Q,3)), ('convex heptagon',Q)
+    candidates=0
+    no_turns=0
+    turns=0
+    for T,X in inside.items():
+        if len(X)!=4:continue
+        a,b,c=T
+        if o(a,b,c)<0:b,c=c,b
+        for D in permutations(X):
+            for j,k in combinations_with_replacement(range(5),2):
+                Q=(a,)+D[:j]+(b,)+D[j:k]+(c,)+D[k:]
+                candidates+=1
+                if any((o(Q[i-1],Q[i],Q[(i+1)%7])>0)!=(Q[i] in T)
+                       for i in range(7)):
+                    no_turns+=1;continue
+                turns+=1
+                cross=any(o(Q[i],Q[i+1],Q[j])*o(Q[i],Q[i+1],Q[(j+1)%7])<0
+                          and o(Q[j],Q[(j+1)%7],Q[i])*o(Q[j],Q[(j+1)%7],Q[i+1])<0
+                          for i in range(6) for j in range(i+2,7) if i or j<6)
+                assert cross,('seven-vertex pseudo-triangle',Q)
+    occ=Counter(map(len,inside.values()))
+    print('hull labels:',sorted(hull))
+    print('triples:',len(A),'minimum absolute homogeneous determinant:',min(map(abs,A.values())))
+    print('triangle occupancy histogram:',sorted(occ.items()))
+    print('seven-subsets:',sevens,'convex heptagons: 0')
+    print('potential pseudo-triangle cycles:',candidates,'correct turns:',turns,
+          'all such cycles crossing')
+    assert candidates==360*occ[4] and turns+no_turns==candidates
+    print('Witness verified.')
 
 def dimacs(F,nv):
     yield f'p cnf {nv} {len(F)}\n'
@@ -180,6 +342,12 @@ def solve(F, nv):
 
 def main():
     mode=sys.argv[1]
+    if mode=='witness':
+        witness()
+        return
+    if mode=='atlas':
+        atlas()
+        return
     gaps=tuple(map(int,sys.argv[2].split(',')))
     how=sys.argv[3] if len(sys.argv)>3 else 'anchor'
     nv,F,H,A,S=build(gaps,how)
@@ -193,4 +361,3 @@ def main():
     r=solve(F,nv)
     print({-1:'UNSAT',0:'UNKNOWN',1:'SAT'}[r],f'{monotonic()-t:.3f} seconds',flush=True)
 if __name__=='__main__':main()
-

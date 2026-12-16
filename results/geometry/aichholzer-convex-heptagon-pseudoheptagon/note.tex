@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.86in]{geometry}
+\usepackage[margin=0.77in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -14,11 +14,11 @@
 
 \begin{document}
 \begin{abstract}
-We prove that every set of twenty-one planar points in general
-position contains a convex heptagon or a seven-vertex pseudo-triangle.
-The proof uses a projective reduction to increasing cups and caps
-and two unsatisfiable orientation formulas. Together with Aichholzer's
-reported lower bound, this determines the threshold.
+Every set of twenty-one planar points in general position contains
+a convex heptagon or a seven-vertex pseudo-triangle. The upper
+bound uses a projective reduction to increasing cups and caps and
+two unsatisfiable orientation formulas. An explicit twenty-point
+configuration avoids both polygons and yields the exact threshold.
 \end{abstract}
 \maketitle
 
@@ -30,18 +30,51 @@ a pseudo-triangle with at least \(k\) vertices. Bhattacharya and Das
 have exactly \(\ell\) vertices. Neither parameter requires empty
 polygons. Aichholzer reports \(21\le p(7)\le23\), citing the
 manuscript \cite{unpublished}. His lower bound also implies
-\(F(7,7)\ge21\). We prove the matching upper bound for the exact
-seven-vertex condition.
+\(F(7,7)\ge21\). We give a checked twenty-point configuration and prove the matching
+upper bound for the exact seven-vertex condition.
 
 \begin{theorem}\label{thm:main}
-Every planar set of twenty-one points in general position contains
-a convex heptagon or a seven-vertex pseudo-triangle. In particular,
-\(F(7,7)\le21\) and \(p(7)\le21\).
+The exact thresholds are \(F(7,7)=p(7)=21\).
 \end{theorem}
 
-The equality \(F(7,7)=p(7)=21\) thus uses the previously reported
-lower bound. Our proof of the upper bound is independent of that
-claim.
+\section{Twenty points}
+
+In homogeneous coordinates, take the twenty integer rows
+\[
+\begin{array}{rrrr}
+ (0,0,1)&(0,1,401)&(-19,1,403)&(-49,1,532)\\
+ (-65,1,501)&(-105,1,194)&(-107,1,137)&(-134,1,252)\\
+ (-140,1,204)&(-367,1,15)&(-373,1,1)&(-474,1,63)\\
+ (-476,1,2401)&(-562,1,86)&(-700,1,74)&(-702,1,102)\\
+ (-777,1,301)&(-827,1,333)&(-935,1,364)&(-1000,1,401)
+\end{array}
+\]
+All last coordinates are positive, so signs of the integer
+homogeneous determinants are the affine orientation signs. The
+minimum absolute determinant of the \(1140\) triples is \(2\).
+Exactly \(434,293,195,174,44\) of the triples determine triangles
+with respectively \(0,1,2,3,4\) points inside. All \(77520\)
+seven-element subsets fail to be in convex position: each has
+a triangle on three of its labels containing another label of
+the same subset. This test is exact by Carath\'eodory's theorem
+and general position.
+
+The hull of a seven-vertex pseudo-triangle consists of its three
+convex corners. The other four vertices lie strictly inside this
+triangle and must be its only four interior points. For each of
+the \(44\) applicable triangles, traverse its corners in
+counterclockwise order, and distribute the four other points in
+all \(4!\) orders among the three side chains. The two weak
+split positions give \(\binom{6}{2}=15\) distributions for each
+order. This covers every counterclockwise simple polygon with
+those three hull vertices. Of the \(15840\) tested cycles,
+\(558\) have the required turns; each has a pair of crossing
+edges. A pseudo-triangle with at least eight vertices would
+require a triangle containing at least five other points.
+Consequently this configuration proves both lower bounds
+independently of the previously reported example.
+The command \texttt{python3 verify.py witness} reproduces these
+checks using integer determinants.
 
 \section{Hull and angular order}
 
@@ -63,7 +96,7 @@ four entries, so it suffices to use \((3,4,4,4)\) and
 \((4,3,4,4)\). In either case the occupancies specify the positions
 of the other five hull vertices in the full angular order.
 
-\section{Projective reduction for convex heptagons}
+\section{Projective reduction for convex heptagons}\label{sec:cups}
 
 Take orientation-preserving coordinates in which vertex \(0\)
 is the origin and the remaining points have \(y>0\). The transformation
@@ -144,8 +177,9 @@ turns are positive, the other four negative, and no pair of
 nonadjacent edges crosses. Indeed a positive turn at a hull vertex
 ensures positive orientation of a simple cycle. Of the retained
 patterns, 174 admit such an order; these are exactly the ones
-violating at least one of the six clauses. The atlas is a check
-on signs and does not assume that all patterns are realizable.
+violating at least one of the six clauses. The command
+\texttt{python3 verify.py atlas} reproduces the check. No assumption
+that all retained patterns are realizable is needed.
 
 \section{The two finite problems}
 
@@ -184,7 +218,7 @@ chain of a specified length exists with a specified first label
 and last edge. A compatible turn extends such a chain by one.
 Feasibility flags with the same first and last labels identify
 all the attained lengths for those extremes. The exclusions in
-Section~2 are clauses on these flags. All flags can be assigned
+Section~\ref{sec:cups} are clauses on these flags. All flags can be assigned
 according to actual chain existence.
 
 Finally apply the six local clauses in each of the twenty hull
@@ -214,11 +248,11 @@ proofs for the two instances; forward RUP-only verification with
 \texttt{drat-trim} checked \(1511\) and \(10106\) learned clauses,
 respectively, without RAT steps. Since every geometric counterexample
 would give a satisfying assignment,
-this proves Theorem~\ref{thm:main}.
+this proves the upper bound of Theorem~\ref{thm:main}.
 
 \section*{AI Usage}
 OpenAI Dot with GPT-6.3 Astra (Max) assisted with the reduction and manuscript.
-Dot separately checked the mathematical reduction and both RUP certificates.
+Dot separately checked the reduction, the twenty-point construction, and both RUP certificates.
 
 \begin{thebibliography}{9}
 \bibitem{Aichholzer}
