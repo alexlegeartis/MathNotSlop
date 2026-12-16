@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Erd\H{o}s Problem 137 for fourteen consecutive factors (1980)}
+\author{Alexey Kravatskiy\\[.3em]\small Assisted by OpenAI Dot}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every product of fourteen consecutive positive integers has a prime divisor
+of exponent one. We combine exact local restrictions, the theorem on
+powerful progressions, and finite computations on the two sides of a cutoff.
+\end{abstract}
+
+A positive integer is powerful if every prime dividing it has exponent at
+least two. Erd\H{o}s and Graham asked whether a product of three or more
+consecutive positive integers can be powerful \cite{erdos}. We settle the
+case of fourteen factors, extending the exclusions for lengths three
+through thirteen \cite{short}. The unrestricted question remains open.
+
+The exclusion of perfect powers by Erd\H{o}s and Selfridge \cite{es}
+does not rule out powerful products. Jain \cite{jain} reports a restricted
+computation for Problem~137 in a study of cube-full integers with a powerful
+neighbour. The result below covers every start at the specific width fourteen,
+with no restriction on the exponents of the individual factors.
+
+\begin{theorem}
+For every integer \(n\geq1\), some prime divides
+\(n(n+1)\cdots(n+13)\) to exponent exactly one.
+\end{theorem}
+
+A counterexample would give a product with no simple prime, whereas every
+proper contiguous subproduct of length at least three would have a simple
+prime by the shorter cases. We first translate these requirements into
+local restrictions. A height estimate and generalized Pell equations
+then cover starts \(n\geq 2^{62}\); an enumeration of possible powerful
+interior factors covers the remaining starts.
+
+\section{Local restrictions}\label{sec:l14-local}
+
+Suppose that \(n(n+1)\cdots(n+13)\) is powerful. We use the
+exclusions for lengths three through thirteen \cite{short}.
+A prime \(p\geq17\) can divide only one term and therefore cannot
+be simple in any subinterval of the block.
+
+For \(13\) there are two possibilities. If \(13\mid n\), both
+endpoints are divisible by \(13\) and the interior is prime to
+\(13\). The endpoint valuations are either both one, or one
+is at least two. Modulo \(169\) the left and right high-valuation
+classes are \(0\) and \(156\), respectively, and the other
+eleven multiples of \(13\) have both valuations one. If
+\(13\nmid n\), the only multiple of \(13\) is at an interior
+offset \(i\in\{1,\ldots,12\}\), and its valuation is at least two.
+These twelve classes are \(n\equiv-i\pmod{169}\). They have no
+simple \(13\) in any subinterval. In this second case, deleting
+an endpoint can create a simple prime only at \(7\) or \(11\),
+since \(2,3,5\) still occur in several terms. The endpoints
+cannot share either prime, so one is divisible by \(7\) and the
+other by \(11\). This gives \(n\equiv42\) or \(22\pmod{77}\).
+
+Set \(m=n\) for even \(n\) and \(m=-n-13\) for odd \(n\).
+Then \(m\) is even, and the original terms are
+\(\lvert m+i\rvert\), \(0\leq i\leq13\). For each
+\(p\in\{2,3,5,7,11,13\}\) use the truncated valuations
+\(\min(v_p(m+i),2)\), taking valuations on absolute values.
+No sum over the full block can equal one, and each of the
+77 proper contiguous intervals of lengths three through thirteen
+must have a sum equal to one for some \(p\).
+The first five prime-square moduli have product
+\(M=5{,}336{,}100\). For each even residue modulo \(M\),
+joining the four possible \(13\)-profiles described above is
+equivalent to checking all lifts modulo \(169M\), with the
+respective profile multiplicities. There are \(112{,}734\)
+feasible even residues modulo \(M\) and \(1{,}620{,}786\)
+even-oriented lifts. Reflection gives \(3{,}241{,}572\)
+start classes in total.
+
+\section{A weighted cutoff from quadratic progressions}\label{sec:l14-profile}
+
+For \(c\in\{1,2,3,4,5\}\), put \(x=m+c\). The positive products
+\[
+ x(x+7),\qquad U=(x+1)(x+6),\qquad (x+3)(x+4)
+\]
+form an arithmetic progression of step six. With
+\(g=\gcd(U,6)\), \(N=U/g\), and \(D=6/g\), we obtain
+the primitive progression \(N-D,N,N+D\), where \(N>D>0\).
+We have \(g=2\) exactly when \(x\equiv1\pmod3\).
+All offsets used are interior. In the two-endpoint \(13\)-case
+these products are prime to \(13\); in the singleton case,
+\(13\) if present has valuation at least two.
+Thus only \(2,3,5,7,11\) can be simple in the normalized products.
+
+Write \(P_1(a)=\prod_{v_p(a)=1}p\), and put
+\[
+ \beta(e)=
+ \begin{cases}
+ 0,&e\leq2,\\
+ 3.09+1.801(e-3),&e\geq3,
+ \end{cases}
+ \qquad
+ W_*(N)=N\prod_p p^{\beta(v_p(N))}.
+\]
+At \(b=\sqrt3\), OpenAI's Progressions theorem
+\cite[Theorem \emph{Progressions}]{progressions} gives
+\[
+ A_0\log W_*(N)
+ < C_2(N,D)+Y\log P_1(N)
+       +\frac{R}{2}\log P_1(N^2-D^2)+\frac{5R}{6}\log D,
+\]
+where \(A_0=2-19/(6\sqrt3)\), \(Y=2-2/\sqrt3\), and
+\(R=7/\sqrt3\). The entries of \(C_2\) for odd \(D\),
+at \(v_2(N)=0,1,2,\geq3\), are
+\(15.625,14.22431,13.1952,13.3491\).
+
+Let \(k\) be the product of primes \(p\geq13\) of odd valuation
+in either center factor. These primes cannot occur in both
+factors, whose absolute values differ by five, and each such
+valuation is at least three. Consequently
+\[
+ W_*(N)\geq N k^{3.09}
+              \prod_{p=2,3,5}p^{\beta(v_p(N))}.
+\]
+Since \(n^2<U=gN\), the displayed inequalities bound
+\(\log_2(n^2k^{3.09})\). We round the spectral right side
+divided by \(A_0\log2\), plus \(\log_2g\), upwards to a
+multiple of \(1/1000\). The weights subtracted for \(2,3,5\)
+are rounded downwards. These are rational computations using
+enclosures of \(\sqrt3\) and a convergent series with a geometric
+tail for each logarithm.
+
+The required information is obtained by lifting each even
+projected base modulo \(M\) to the \(72\) residues modulo
+\(32\cdot81\cdot25\cdot49\cdot121\).
+Before dividing by \(g\), truncate each linear factor valuation
+at \(5,4,2,2,2\) for \(2,3,5,7,11\).
+This determines the simple primes and the dyadic entry after
+division, with lower bounds for the subtracted weights.
+For each lift choose the shift \(c\) with the least certified
+bound, breaking ties by the smaller shift. There are
+\(8{,}116{,}848\) such lifts. Direct valuation of the exact
+quadratic products, rather than of their separate factors,
+reproduces the same ledger. The largest bound obtained is
+\(190.677\), so every hypothetical start has \(n<2^{96}\).
+
+\section{The generalized Pell search}\label{sec:l14-high}
+
+Let \(h\) be the gcd of the two original center factors,
+either \(1\) or \(5\), and divide each factor by \(h\).
+The normalized factors are coprime and differ by \(5/h\).
+Write them as \(K_s a^2,K_l b^2\), where \(K_s\leq K_l\)
+are squarefree and coprime, and put \(\Delta=K_sK_l\).
+Thus \(\Delta=tk\), with \(t\) a squarefree divisor of \(2310\).
+When \(g=2\), \(\Delta\equiv2\pmod3\), since the two
+original factors have distinct nonzero residues modulo \(3\)
+and division by \(h\) changes their product by a square modulo \(3\).
+
+We combine the height bounds at fixed \(h\), residue of
+\(\Delta\bmod3\), and ordered quadratic character signatures
+of \(K_s,K_l\) at \(5,7,11,13\).
+The allowable characters, for each local residue and chosen
+shift, are obtained as follows. If a normalized factor is a
+unit at \(p\), its squareclass character equals the character
+of the factor. At \(5\) even in the case \(h=5\), the normalized
+factor residue modulo \(5\) is known from the original residue
+modulo \(25\). If this residue is zero, all three characters
+are allowed. At \(7\) and \(11\), a simple prime forces
+character zero; for valuation at least two we allow all three
+characters. At \(13\) both normalized factors are known units
+in the two-endpoint case, and we allow all characters in the
+singleton case. The sign change under reflection is included,
+as are both orders of the two squarefree parts.
+These rules are necessary conditions; admitting extra signatures
+does not delete any possible start.
+
+For each allowed table cell keep the largest rounded bound
+\(B/1000\) from the compatible profiles. This gives
+\(4{,}394\) cells. At \(n\geq2^{62}\) the exact cutoff in a
+cell is computed by \(k^{3090}<2^{B-124000}\);
+the largest cutoff is \(3{,}131{,}271\).
+The search enumerates every allowed squarefree \(k\) coprime
+to \(2310\), every \(t\), and all divisor splits \(K_s,K_l\),
+testing their signatures and the cell's bound. When \(\Delta=1\),
+both normalized factors are squares. Positive squares differing
+by five are necessarily \(4,9\), and none differ by one.
+This case cannot give a large start.
+
+Set \(X=K_s a\) and \(Y=b\) in the nonsquare case. Then
+\[
+ X^2-\Delta Y^2=T=\pm(5/h)K_s,qquad
+ 1\leq Y\leq
+ \left\lfloor\sqrt{(2^{96}+13)/(hK_l)}\right\rfloor .
+\]
+Choose successive continued-fraction convergents
+\(p_j/q_j,p_{j+1}/q_{j+1}\) of \(\sqrt\Delta\) with
+\(q_j\leq Y<q_{j+1}\).
+Write \((X,Y)=f(p_j,q_j)+v(p_{j+1},q_{j+1})\) in their
+unimodular basis. Since
+\(\lvert X-Y\sqrt\Delta\rvert\leq (5/h)/Y\), the determinant
+formula for \(v\) gives \(\lvert v\rvert<5/h+1\).
+For each allowable integer \(v\), solve
+\[
+ f=\frac{-B'v\pm\sqrt{\Delta v^2+AT}}{A},
+ \quad
+ A=p_j^2-\Delta q_j^2,\quad
+ B'=p_jp_{j+1}-\Delta q_jq_{j+1}.
+\]
+This follows by completing the square in the norm equation and
+using the unimodular determinant. The code obtains these norm
+coefficients without cross products of large convergents:
+if \((r_{j+1}+\sqrt\Delta)/d_{j+1}\) is the next complete
+quotient, then
+\[
+ A=(-1)^{j+1}d_{j+1},\qquad B'=(-1)^{j+1}r_{j+2}.
+\]
+Indeed, substituting the complete quotient into the continued
+fraction identity gives
+\[
+ p_j=r_{j+1}q_j+d_{j+1}q_{j-1},\qquad
+ \Delta q_j=r_{j+1}p_j+d_{j+1}p_{j-1}.
+\]
+The determinant gives the first formula directly and the second
+by the same relations at index \(j+1\).
+The program tests divisibility, the denominator interval, and
+the original norm using integers. A nonsquare discriminant
+modulo \(4032\) is discarded before taking its integer square root.
+
+The smaller of the original center factors is \(n+c+1\) in
+the direct orientation and \(n+7-c\) in the reflected orientation.
+Try each shift and orientation, checking the parity and exact
+local restrictions. This may retain extra starts whose profile
+would have selected a different shift, which is harmless.
+The two branches \(h=1,5\) enumerate \(2{,}556{,}037\) and
+\(1{,}867{,}819\) squareclass splits, using \(60{,}756{,}946\)
+and \(43{,}179{,}248\) convergents. All \(2{,}299\) distinct
+starts passing the filters have explicit simple primes at least
+17, recorded in the separately checked witness ledger.
+This excludes all starts \(n\geq2^{62}\).
+
+In fact, every term of a hypothetical counterexample is below
+\(2^{62}\). In the singleton-\(13\) case one has \(n\equiv42\)
+or \(22\pmod{77}\), neither of which appears among the last
+thirteen starts below \(2^{62}\), since \(2^{62}\equiv4\pmod{77}\).
+In the two-endpoint case, \(13\mid n\) and \(2^{62}\equiv4\pmod{13}\),
+so only \(n=2^{62}-4\) remains among those starts.
+Its term \(n+8=2^{62}+4\) is \(153\pmod{289}\), a simple
+multiple of \(17\).
+
+\section{The small starts}\label{sec:l14-low}
+
+For \(p=2,3,5,7,11\), the clipped valuations and their witnesses
+for proper subintervals are determined modulo \(M=5{,}336{,}100\).
+Write \(r=n\bmod M\) and \(b=n\bmod169\). If \(13\nmid n\),
+there is just one occurrence of \(13\). To avoid a simple \(13\)
+in the whole block one needs \(b=169-j\) for its interior offset
+\(1\leq j\leq12\). Then \(13\) witnesses no subinterval, so the
+first five primes must already cover all proper windows. If
+\(13\mid n\), the two occurrences are the endpoints. For
+\(b=0\) only the right endpoint can supply a simple \(13\), and
+for \(b=156\) only the left one can. Each of the remaining eleven
+endpoint residues \(13,26,\ldots,143\) can use both. This suffices
+to check projection modulo \(M\): the both-simple pattern covers
+every window that any other \(13\)-pattern can cover. The
+four projected types (needing both endpoints, one endpoint,
+the other endpoint, or no \(13\) witness) have counts
+\[
+       8{,}952,\quad87{,}300,\quad87{,}300,\quad41{,}916 .
+\]
+The numbers of lifts per type are respectively \(11,12,12,25\),
+giving \(225{,}468\) projected and \(3{,}241{,}572\) full local classes.
+The table of lifts is checked against all 77 proper-window tests.
+
+Each projected residue admits an interior odd source \(A=n+i\)
+coprime to \(2310\), with \(1\leq i\leq12\). This can be checked
+directly on the small projected table. To see the reason, orient
+the signed block so that its start is even. The seven odd terms
+can be hit at most \(3,2,1,1\) times by \(3,5,7,11\).
+For equality with no overlaps, \(3\) would have to hit offsets
+\(1,7,13\), overlapping either possible pair of odd multiples
+of \(5\). Thus an odd term coprime to \(2310\) exists.
+If \(13\) occurs once, it witnesses no proper interval, and
+the two endpoint deletions must use different primes \(7,11\).
+Neither endpoint can be the chosen unit. If \(13\) occurs at
+both endpoints and all six odd interior terms are hit by
+\(3,5,7,11\), the pairs hit by \(5\) and \(3\) must be
+\(1,11\) and \(3,9\), respectively, leaving \(5,7\) for \(7,11\).
+When \(7\) hits offset \(5\), the window of offsets \(1,\ldots,12\)
+repeats \(7\) and its unique \(11\) is not simple in the full block.
+When \(7\) hits offset \(7\), the window \(1,\ldots,6\) repeats
+\(3,5\), has no \(7\), and its unique \(11\) is again not simple.
+Neither window can use \(2\), \(13\), or any larger simple prime.
+This contradiction supplies the interior source in both cases.
+
+Every prime \(p\geq17\) dividing the source is unique in the
+whole block. If \(13\mid A\), it too is isolated (the source is
+interior), and its valuation is at least two. Thus the source
+has the unique representation
+\[
+  A=k^3u^2,\qquad k\text{ squarefree},\quad k,u\geq1,\quad (ku,2310)=1 .
+\]
+There is no restriction that \(k,u\) be coprime to \(13\).
+For each base choose one eligible offset, maximizing the minimum
+admissible squarefree coefficient in its local square signature,
+breaking ties by smaller offset. This choice depends only on \(r\).
+Different bases can have the same target \(A\bmod M\); all offsets
+and associated \(13\)-types are stored. There are \(109{,}359\)
+distinct targets and at most five records for any one of them.
+
+For \(1\leq n<2^{62}\) the safe source envelope is \(A\leq2^{62}+12\).
+Enumerate every \(k\leq1{,}664{,}510\) and
+\(u\leq\lfloor\sqrt{(2^{62}+12)/k^3}\rfloor\) with the stated
+factorization conditions. The mod-4 square signature imposes
+\(A\equiv k\pmod4\) because \(u\) is odd. Thus the root period
+for \(u\) is \(M/2=2\cdot9\cdot25\cdot49\cdot121\), with
+sixteen roots for each target relative to a fixed signature
+representative \(s\). Multiplying those roots by any root of
+\(s/k^3\) in that period yields all the allowable \(u\)-classes
+for the coefficient \(k\). For short intervals the program
+instead lists all \(u\) coprime to \(2310\) and checks the same
+target multimap. Every returned record reconstructs its own
+\(n=A-i\), tests \(1\leq n<2^{62}\), and applies its
+\(b=n\bmod169\) condition. In particular \(13\) is not treated
+as a unique witness when both endpoints contain it.
+
+The terminal stage strips the six small primes from the
+non-source terms and tests primes \(p\geq17\) in increasing
+order. Such a prime can occur only at position \((-n)\bmod p\),
+and its simplicity is checked modulo \(p^2\). After processing
+the smaller primes, a cofactor \(z<q^5\) whose prime factors
+are all at least \(q\) is powerful if and only if it is a square
+or cube. Indeed, the possible nonempty lists of exponents are
+\((2),(3),(4),(2,2)\). The last cutoff \(q=16384\) suffices.
+All comparisons are exact.
+
+The replay visits \(8{,}521{,}892\) wheel values and
+\(11{,}816{,}900\) raw unit values. There are \(11{,}706{,}290\)
+base proposals (counting different offsets at the same target).
+One fails the start range and \(10{,}320{,}911\) fail the
+\(13\)-lift test, leaving \(1{,}385{,}378\) full local proposals.
+Of these, \(936{,}060\) are excluded at \(17\), \(448{,}637\)
+at the other front primes, \(623\) by later prime division,
+and \(58\) by the cofactor test. There are no survivors.
+With the independent high range this proves the width-fourteen
+case, not the unrestricted conjecture.
+
+
+\section*{AI usage}
+OpenAI Dot with GPT-6.3 Astra (Max reasoning effort) assisted with the
+proof and exact enumerations. Separate checks reviewed the local
+restrictions and the two finite verifications. The accompanying archive
+contains source and transcripts. The proof is not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{erdos}
+P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in
+Combinatorial Number Theory}, Geneva, 1980; see
+\href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{es}
+P. Erd\H{o}s and J. L. Selfridge, \emph{The product of consecutive integers is never a power},
+Illinois J. Math. \textbf{19} (1975), 292--301.
+\bibitem{jain}
+B. Jain, \emph{Cube-full numbers with a powerful neighbour up to \(10^{31}\):
+an exhaustive search for Erd\H{o}s problems \#366, \#364 and \#137},
+preprint (2026), \href{https://aixiv.online/abs/2612.04352}{aiXiv:2612.04352}.
+\bibitem{short}
+A. Kravatskiy,
+\href{https://github.com/alexlegeartis/MathNotSlop/tree/098d49da6ae838a83b99e78f67c16bc6917006cc/results/number-theory/erdos-137-perfect-power-center}{\emph{Erd\H{o}s Problem 137 for three through thirteen consecutive factors}}, SLOP, 2026.
+\bibitem{progressions}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13015-L13038}{Progressions theorem}.
+\end{thebibliography}
+\end{document}

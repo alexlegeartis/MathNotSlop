@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The large pseudo-triangle range of the empty-hexagon threshold (2010)}
+\author{Alexey Kravatskiy\\[.3em]\small Assisted by OpenAI Dot}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(\ell\ge13\), the Bhattacharya--Das threshold
+\(E(6,\ell)\) is \(30\). The upper bound is the empty-hexagon
+theorem, and a census of convex side pockets certifies that
+Overmars's \(29\)-point configuration has no empty
+pseudo-triangle with more than twelve vertices.
+\end{abstract}
+
+A pseudo-triangle is a simple polygon with exactly three convex
+vertices. An empty polygon contains no input point in its
+interior. Bhattacharya and Das \cite[\S5.4 and \S7]{BD} introduced
+\(E(6,\ell)\), the least size forcing an empty convex hexagon or
+an empty \(\ell\)-vertex pseudo-triangle in any planar point set in
+general position.
+
+\begin{theorem}
+For every integer \(\ell\ge13\), \(E(6,\ell)=30\).
+\end{theorem}
+
+Heule and Scheucher \cite[Theorem~1.1]{HS} showed that \(30\)
+points force an empty convex hexagon. For the lower bound,
+we use the following integer coordinates of Overmars
+\cite{Overmars}, as archived by the PoSeZo point-set catalogue.
+The two columns are read downwards for the numbering used by
+the verifier.
+\[
+\begin{array}{rr@{\qquad}rr}
+436&535&306&592\\
+434&552&450&498\\
+453&542&371&487\\
+410&539&552&502\\
+392&575&496&579\\
+416&550&310&531\\
+426&526&754&697\\
+366&552&516&467\\
+446&565&22&531\\
+458&526&16&743\\
+489&537&777&194\\
+374&525&1&1260\\
+449&518&1259&320\\
+492&502&37&0\\
+396&613&&
+\end{array}
+\]
+Overmars proved the absence of an empty hexagon. The companion
+verifier also checks it directly: among the \(475\,020\)
+six-subsets, \(5335\) are convex and none is empty. For each
+six-subset, its triangular subregions cover the interior of
+its convex hull, so these checks use just strict
+triangle-membership tests. The least absolute determinant of a
+triple is \(2\).
+
+\section{Enumerating empty pseudo-triangles}
+In a simple pseudo-triangle the three convex vertices are the
+vertices of its hull triangle. Fix a hull triangle \(abc\) with
+counterclockwise orientation, and let \(I\) consist of the input
+points strictly inside it. The boundary chains between successive
+corners have strict clockwise turns at all their internal
+vertices. Closing a chain from \(a\) to \(b\) by the side \(ba\)
+gives a convex pocket, or an empty pocket for the direct segment.
+Indeed, the chain is in the hull triangle, it is simple, and
+at \(a,b\) the turns upon closing have the same clockwise sign
+as at the internal vertices. A simple polygon with all strict
+turns of the same sign is convex. The three pockets cover exactly
+the part of the hull triangle outside the pseudo-triangle;
+this is the pocket description of van Kreveld and Speckmann
+\cite[\S2]{KS}. For an empty pseudo-triangle the pockets,
+including their chains, cover all of \(I\), and their point
+sets in \(I\) are disjoint.
+
+For each side \(ab\) enumerate the pockets by taking subsequences
+of \(I\) in decreasing polar angle about \(a\), appending \(b\) at
+the end. All points are in the open angle from \(ab\) to \(ac\),
+of width less than \(\pi\), so orientation tests alone sort them.
+Every clockwise convex chain occurs among these subsequences.
+The recursion appends an internal vertex only if it gives a
+strict clockwise turn when there are already two vertices in
+the chain, counting \(a\); it outputs the chain if appending
+\(b\) also meets this test. Such a chain is simple: successive
+segments lie in disjoint angular wedges, meeting only at their
+endpoints. Thus the rule is exact, including the length-one
+chain of edges \(ab\) with no internal vertex.
+
+Record each pocket by its mask on \(I\): its chain vertices and
+the points in its interior, computed by the fan triangulation
+of the convex pocket from \(a\). This mask determines the
+whole chain because the pocket is the convex hull of its
+covered points together with \(a,b\). The same rule is applied
+to \(bc\) and \(ca\). For each disjoint pair of masks from two
+sides, the third mask is forced to be their complement in \(I\).
+When such a mask is present, concatenate the chains and test
+turns at all vertices and proper crossings of nonadjacent
+edges. If the turns and simplicity tests pass, the chain
+polygon is a pseudo-triangle and the mask cover proves emptiness.
+Conversely, every empty pseudo-triangle with these corners
+passes these tests. Thus the procedure neither misses larger
+polygons nor depends on a search limit on the chain length.
+
+\section{Exact check}
+Only hull triangles with at least five interior points need
+be examined to check empty pseudo-triangles of length \(8\)
+or more. The script examines \(875\) such triangles and
+\(843\,789\) pairs of pocket masks. The complement is present
+for \(58\,331\) of the disjoint pairs.
+After checking turns and crossings, the counts are
+\[
+\begin{array}{c|rrrrrr}
+\text{number of vertices} &8&9&10&11&12&\text{at least }13\\
+\hline
+\text{empty pseudo-triangles}&13\,907&6722&1820&246&15&0 .
+\end{array}
+\]
+The exact counts are for this coordinate representative;
+no classification of all \(29\)-point hexagon-free
+configurations is used. Together with the empty-hexagon count,
+these checks give the required lower bound for every
+\(\ell\ge13\) and complete the proof.
+
+\medskip
+\section*{AI usage}
+Posted by Alexey Kravatskiy. OpenAI Dot, with GPT-6.3 Astra (Max reasoning effort)
+assistance, was used for the finite enumeration, verification and
+manuscript. The result is not formalized in Lean.
+Project: \url{https://github.com/alexlegeartis/MathNotSlop}.
+
+\begin{thebibliography}{4}
+\bibitem{BD}
+B.~B. Bhattacharya and S. Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+Moscow J. Comb. Number Theory \textbf{2} (2012), 16--46;
+\href{https://arxiv.org/abs/1011.0517v1}{preprint (2010)}.
+\bibitem{HS}
+M.~J.~H. Heule and M. Scheucher,
+\emph{Happy ending: An empty hexagon in every set of 30 points},
+in TACAS 2024, Lecture Notes in Comput. Sci. \textbf{14570},
+Springer, 2024, 61--80;
+\href{https://arxiv.org/abs/2403.00737}{arXiv:2403.00737}.
+\bibitem{Overmars}
+M.~H. Overmars, \emph{Finding sets of points without empty
+convex \(6\)-gons}, Discrete Comput. Geom. \textbf{29} (2003),
+153--158;
+\href{https://doi.org/10.1007/s00454-002-2829-x}{article};
+\href{https://eurogiga.sai.tugraz.at/posezo/n29_c1_no_convex_6_hole/n29_c1_no_convex_6_hole.php}{PoSeZo coordinate archive}.
+\bibitem{KS}
+M.~J. van Kreveld and B. Speckmann,
+\emph{On the number of empty pseudo-triangles in point sets},
+Proc. 19th Canad. Conf. Comput. Geom., 2007, 37--40;
+\href{https://cccg.ca/proceedings/2007/01b3.pdf}{paper}.
+\end{thebibliography}
+\end{document}
+

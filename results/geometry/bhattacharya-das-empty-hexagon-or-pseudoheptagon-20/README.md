@@ -1,8 +1,10 @@
-# The empty hexagon or seven-vertex pseudo-triangle threshold (2010)
+# Empty hexagons and empty pseudo-triangles (2010)
 
 **Result:** \(E(6,7)=20\). See [solution.md](solution.md) and [note.pdf](note.pdf). The 2010 question is in [Bhattacharya–Das, §5.4](https://arxiv.org/pdf/1011.0517v1#page=13). The result concerns empty polygons, not \(F(6,7)\).
 
-## Replay
+**Large pseudo-triangles:** \(E(6,\ell)=30\) for every \(\ell\ge13\). The upper bound is the Heule–Scheucher empty-hexagon theorem. An exact census of Overmars's published 29-point set shows that it has no empty hexagon and no empty pseudo-triangle with more than 12 vertices. See the [proof](large-pseudotriangles.pdf), [LaTeX](large-pseudotriangles.tex), [Markdown](large-pseudotriangles.md), and [integer verifier](verify-large-pseudotriangles.py). These two articles do not settle the exact values for \(\ell=8,\ldots,12\).
+
+## Replay for \(E(6,7)=20\)
 
 ~~~sh
 ./replay.sh /path/to/picosat-965 /path/to/drat-trim
