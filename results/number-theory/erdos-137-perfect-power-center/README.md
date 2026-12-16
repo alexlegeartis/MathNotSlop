@@ -1,6 +1,15 @@
 # A Perfect Power in Erdős Problem 137 (1980)
 
-**16 December 2026.** The [complete length-three proof](length-three.pdf) shows that every product of three consecutive positive integers has a prime divisor of exponent one. It has [readable proof text](length-three.md) and [exact replay files](replay/). It does not settle longer products. The earlier proof below applies when one of the factors is a perfect power.
+## Four consecutive factors
+
+For every positive integer (n), the product (n(n+1)(n+2)(n+3)) has a prime divisor of exponent one. The [length-four proof](length-four.pdf) applies OpenAI’s weighted progression inequality, then exhausts the resulting ranges by exact searches. Every one of 305 final lattice receipts passed independent verification. Across the square and lattice branches, all 26 distinct candidates were excluded by certified primes occurring exactly once. This treats length four, not lengths five and higher.
+
+- [Proof (PDF)](length-four.pdf) · [LaTeX](length-four.tex)
+- [Code, logs, and certificates](length-four-replay.tar.xz) · [Replay guide](length-four.md)
+
+## Three consecutive factors
+
+**16 December 2026.** The [complete length-three proof](length-three.pdf) shows that every product of three consecutive positive integers has a prime divisor of exponent one. It has [readable proof text](length-three.md) and [exact replay files](replay/). The length-four extension is separate. The earlier proof below applies when one of the factors is a perfect power.
 
 If at least one of three consecutive positive integers is a perfect power, their product has a prime divisor of exponent one. This extends the earlier center-only result to both endpoints, including both squares and odd prime powers.
 

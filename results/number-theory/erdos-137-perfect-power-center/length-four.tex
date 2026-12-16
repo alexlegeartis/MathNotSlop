@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Erd\H{o}s Problem 137 for four consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every product of four consecutive positive integers has a prime divisor of exponent one. The weighted height inequality of OpenAI bounds the two interior factors. We then exhaust the resulting ranges by exact integer and quadratic-lattice searches, giving replayable certificates. This treats length four, not all lengths in Erd\H{o}s Problem 137.
+\end{abstract}
+\begin{theorem}
+For every integer \(n\ge1\), there is a prime \(p\) such that
+\(v_p(n(n+1)(n+2)(n+3))=1\).
+\end{theorem}
+
+
+\section{Reduction and exhaustion}
+An integer is powerful if no prime divisor has exponent one. We prove that
+\[
+                 n(n+1)(n+2)(n+3)
+\]
+is not powerful for any positive integer \(n\).
+
+\subsection{Residues}
+Suppose this product is powerful, and put \(L=n+1\), \(R=n+2\).
+A prime exceeding \(3\) divides at most one of the four factors,
+so if it occurs its valuation in that factor is at least two.
+If \(3\nmid n\), the only factor divisible by \(3\) also has valuation at least two;
+the triple containing both even factors would then itself have a powerful product,
+contrary to the three-factor theorem~\cite{KravatskiyThreePowerful2026}.
+Thus \(3\mid n\). The same triple forces the even endpoint to have
+\(3\)-valuation one. Write \(\lambda\) for the \(2\)-valuation of the even interior.
+If \(\lambda\ge2\), the other triple forces the odd endpoint to have \(3\)-valuation one as well.
+In particular the interiors are units at \(3\). For \(\rho=L\bmod9\),
+\[
+\begin{array}{c|cc}
+ &L\text{ odd}&L\text{ even}\\ \hline
+\lambda=1 &4,7&1,4\\
+\lambda\ge2&4&4 .
+\end{array}
+\]
+
+\subsection{Height bounds}
+
+In the notation of the progression inequality, write \(P(m)=\prod_{p\parallel m}p\) and
+\[
+ W_*(m)=m\left(\prod_{v_p(m)\ge3}p\right)^{309/100}
+            \left(\prod_{v_p(m)\ge4}p^{v_p(m)-3}\right)^{1801/1000}.
+\]
+At step \(1\) the left side of the inequality is \(A_0\log W_*(m)\), and the right side is the constant from the dyadic table plus \(Y\log P(m)+(R_0/2)\log P(m^2-1)\).
+
+Use the Progressions theorem in~\cite{OpenAIEMW2026}, with step \(1\) and
+quadratic parameter \(\sqrt3\). This is the theorem for primitive progressions,
+not its special case in which all three individual entries are powerful.
+In its notation put \(A_0=2-19/(6\sqrt3)\), \(Y=2-2/\sqrt3\) and
+\(R_0=7/\sqrt3\). At the odd interior the simple-prime products of the center
+and of its two neighbors together are \(1\) and \(3\), respectively.
+At the even interior they are \(2\) if \(\lambda=1\) and \(1\) otherwise for the center,
+and \(3\) if \(\rho=4\) and \(1\) otherwise for its two neighbors together.
+Consequently the odd interior has \(W_*<2^{150}\), and the even interior has
+\(W_*<2^J\), where
+\[
+J=\begin{cases}
+144&\lambda=1,\ \rho=4,\\
+125&\lambda=1,\ \rho\ne4,\\
+130&\lambda=2,\\
+131&\lambda\ge3 .
+\end{cases}
+\]
+For example, the first comparison is
+\(150A_0\log2>125/8+(R_0/2)\log3\);
+the four even comparisons use the respective table constants
+\(14.22431,14.22431,13.1952,13.3491\), with the above \(Y\log2\)
+and \((R_0/2)\log3\) terms. The inequalities are checked with rational square-root
+brackets and the convergent series
+\(\log x=2\sum_{\nu\ge0}((x-1)/(x+1))^{2\nu+1}/(2\nu+1)\).
+In that theorem the extra \(2\)-weight is
+\(\beta_\lambda=0\) for \(\lambda\le2\) and
+\(3.09+1.801(\lambda-3)\) otherwise.
+Since \(\log_2 W_*\ge\lambda+\beta_\lambda\) at the even interior,
+\(\lambda\ge48\) is impossible.
+
+\subsection{Canonical kernel and square exceptions}
+Write \(L=2^\ell k^3u^2\), where \(k\) is odd and squarefree, \(u\) is odd,
+and \(\ell=0\) for odd \(L\), \(\ell=\lambda\) for even \(L\).
+Its weight is at least \(Lk^{3.09}2^{\beta_\ell}\), with \(\beta_0=0\).
+Treat \(k=1\) first. For odd \(L=x^2\), its neighbor is
+\(R=2b^3t^2\), and \(\lambda=1\). The even-interior cap gives
+\(x<2^{72}\) and \(b\le11\,709\,016\).
+With \(y=bt\) this is \(x^2-2by^2=-1\), \(b\mid y\).
+Every prime dividing \(b\) is \(1\bmod4\), and every positive
+negative-Pell solution is a convergent to \(\sqrt{2b}\), since
+\[
+ 0<\sqrt{2b}-x/y
+   =\frac{1}{y^2(\sqrt{2b}+x/y)}<\frac1{2y^2}.
+\]
+The exact replay covers all \(890\,473\) admissible \(b\). The unit \(x=1\)
+would give \(n=0\). The other \(21\) retained values have witnessed simple primes
+at \(L-1\) or \(L+2\).
+For even \(L\) with \(k=1\), the congruence \(L\equiv1\bmod3\) forces
+\(\lambda\) even, so \(L=x^2\) and \(\lambda\ge2\). The odd powerful neighbor
+\(R=x^2+1\) is less than \(2^{132}\) by the even-interior cap.
+The separate Gaussian replay enumerates odd powerful norms \(x^2+1\) in this
+range without an endpoint condition on \(3\): \(1+ix\) is coprime to its
+conjugate away from \(2\), and its norm is odd, so primitivity and unique
+factorization put it in primitive square--cube form. The replay emits four
+distinct \(R\); each has a simple-prime certificate at \(R-2=L-1\).
+
+\subsection{Ordered partition for \(k>1\)}
+Assign the remaining cases in this order: the direct tail \(k\ge3\,000\,000\);
+the direct strip \(1\,000\,000\le k<3\,000\,000\);
+then \(k<1\,000\,000\) with \(31\le\lambda\le47\);
+and finally \(k<1\,000\,000\) with \(1\le\lambda\le30\).
+Here \(k\) always means the \emph{left} kernel, irrespective of the kernel
+of the right interior. Search envelopes may contain extra cases or overlap
+other stages; the assignment just given is disjoint.
+
+For the direct tail, the exact odd-weight comparison with \(u\ge5\) gives
+\(k\le15\,171\,582\) when \(L\) is odd. When \(L\) is even, \(k\ge3\,000\,000\)
+excludes \(\lambda\ge2\), since \(3\,000\,000^{609}>2^{12800}\).
+The \(\lambda=1\) cap gives \(k\le11\,709\,016\).
+For the strip one may restrict even \(L\) to \(\lambda\le4\):
+\(1\,000\,000^{609}>2^{11931}\), whereas
+\(100(131-5-\beta_5)=11930.8\), decreasing thereafter.
+The factors inspected in these two searches are bounded respectively by
+\(2^{85}\) and \(2^{89}\).
+For high valuation use the even interior \(M\) as source;
+\(M\equiv4,5\bmod9\) chooses left or right. Since
+\(131-\beta_{31}=77.482\), the three inspected factors are below \(2^{78}\).
+Each direct search rejects an exact valuation-one prime found by trial
+division or tests the remaining cofactor after all smaller primes are stripped.
+The cutoffs are at least \(2^{17},2^{18},2^{16}\), respectively.
+The bounds on each individual factor imply that a remaining cofactor has
+at most four prime factors counted with multiplicity, so it is powerful if
+and only if it is \(1\), a square, or a cube. This last test is exact.
+
+For the last stage use the dyadic square--cube ideal construction.
+The right odd part is \(t^2b^3\), with \(b\) squarefree, and its exact necessary
+weighted cap is \(t^{2000}b^{6090}\le2^E\), with \(E=150000\) for odd right
+and \(E=1000(J-\lambda-\beta_\lambda)\) for even right.
+The frozen traversal covers both parities and each eligible \((\lambda,\rho)\)
+with \(k\in[2,999999]\). Its separately implemented reduced-form and
+active-plan enumerator agrees shard by shard with all \(305\) receipts.
+The receipts have two raw hits for one value:
+\[
+\begin{aligned}
+ L &= 2\,554\,676\,357\,655\,727\,907\,786\,187\,326\,407
+      =7^3(86\,302\,004\,774\,807)^2,\\
+ L+1 &=8(565\,096\,933\,903\,349)^2.
+\end{aligned}
+\]
+For \(p=76\,963\), trial division through \(277\) certifies primality, and
+\(L-1\equiv3\,720\,545\,346=48\,342p\pmod{p^2}\).
+Thus \(p\) divides \(n=L-1\) exactly once and divides no other factor.
+
+\subsection{Outcome of the exact replays}
+The types of counts in the table are different and should not be added.
+The last column gives distinct retained arithmetic heads before the separate
+endpoint certificates.
+\[
+\begin{array}{lll r}
+\text{Assigned branch}&\text{Replay}&\text{Coverage}&\text{Heads}\\ \hline
+k=1,\ L\text{ odd}&\text{negative Pell}&890\,473\ \text{kernels}&21\\
+k=1,\ L\text{ even}&\text{Gaussian}&64\ \text{residue shards}&4\\
+k\ge3\,000\,000&\text{direct tail}&36\,739\,880\ \text{squarefree entries}&0\\
+10^6\le k<3\cdot10^6&\text{direct strip}&238\,140\,351\ \text{squarefree entries}&0\\
+k<10^6,\ 31\le\lambda\le47&\text{even-source direct}&1\,794\,062\ \text{squarefree entries}&0\\
+2\le k<10^6,\ 1\le\lambda\le30&\text{quadratic lattice}&305\ \text{receipt shards}&1
+\end{array}
+\]
+All \(26\) distinct heads are excluded by the exact endpoint certificates.
+Every certificate uses \(p>3\), so no other factor can add another factor \(p\).
+This proves the assertion for four factors.
+
+
+\section{Quadratic-lattice enumeration}
+A candidate has \(L=K y^2\) for an integral \(y\) and a squarefree \(K=2^{\ell\bmod 2}k\). Work in the ring of integers of \(\mathbb Q(\sqrt{-K})\). If \(R=L+1\) is odd take \(\alpha=1+y\sqrt{-K}\). If \(R\) is even, take respectively
+\[
+ 2(1+y\sqrt{-K}),\quad
+ (1+y\sqrt{-K})/2,\quad
+ 2(1+y\sqrt{-K}),\quad
+ (1+y\sqrt{-K})/2
+\]
+for \(\lambda=1,2,3,\ge4\). The traces are \(4,1,4,1\) and the norms are \(4R,R/4,4R,R/4\). No odd prime ideal can divide both conjugates, as the trace is a power of two. At \(2\), for \(\lambda=1\) the unique ramified prime has exponent \(3\); for \(\lambda=2\) the norm is odd; for \(\lambda=3\) the split prime exponents are \(2,3\); for higher \(\lambda\) the half-element has trace one and a one-sided \(2\)-part of exponent \(\lambda-2\). These statements follow from the residues of \(L\) modulo \(8\) and, in the split case, the gcd of the two conjugates of the trace-one element. Thus \((\alpha)=\mathfrak a^2\mathfrak b^3\), assigning the cube exponent by the parity of each ideal exponent. Neither factor ideal is divisible by a rational prime ideal \((p)\).
+
+Put \(c=[\mathfrak a]+[\mathfrak b]\) in the class group. From \(2[\mathfrak a]+3[\mathfrak b]=0\) one gets \([\mathfrak a]=3c\), \([\mathfrak b]=-2c\). For a reduced ideal \(I\) of class \(-c\) and norm \(a_I\), there are primitive generators \(U,V\) of \(\mathfrak a I^3\) and \(\mathfrak b\overline I^2\) in the corresponding lattices. Absorb the unit using the coprime exponents \(2,3\); then \(U^2V^3=a_I^6\alpha\). One reduced form from each conjugate orbit suffices because conjugation leaves the trace and norm unchanged. The search visits both choices of the shorter normalized odd norm. It checks the trace equation, the weighted norm bounds, and the local necessary conditions. The short-norm caps come from bounding \(t^2 b^3\) and \(t^{2000}b^{6090}\) by the respective cap. On the long lattice, small short norms use acute Stern--Brocot cones with exact sign pruning; larger short norms use a convergent bound to a real zero of the homogeneous trace polynomial. Isolating intervals and all final tests use exact integer comparisons. The archived mathematical audit states the chart constants and the local lifting identity used by the sieve.
+
+\section{Replaying the certificates}
+The companion archive contains the pinned sources, the independent coverage table, and stdout, stderr and a digest-tagged receipt for every lattice shard. Its verification script also checks the earlier direct and square replays. The lattice pass covers all assigned intervals \(2\le k<10^6\) without gaps. The two raw lattice hits are repetitions of the same pair, not two candidates. The byte concatenation of the \(305\) receipt JSON files in shard order has SHA-256
+\[
+\texttt{\small 069ed3477dc607983262f35a9e103daba5e5d12365de247b196ea2a04827cfe5}.
+\]
+A separate independent review matched the receipt counts, reconstructed every retained head across the branches, and checked each prime witness by primality and a nonzero residue modulo its square.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) assisted with the reductions, search implementations, and manuscript.
+\section*{AI Reviewers}
+Separate OpenAI Dot agents (Astra 6.3, Max reasoning) audited the reductions and independently reconciled all receipts and endpoint certificates.
+
+\begin{thebibliography}{9}
+\bibitem{OpenAIEMW2026} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex}{pinned source: Progressions theorem and definition of the weight}.
+\bibitem{KravatskiyThreePowerful2026} A. Kravatskiy, \emph{The length-three case of Erd\H{o}s Problem 137}, 16 December 2026, \href{https://github.com/alexlegeartis/MathNotSlop/blob/96a58003696aa0c53f0f2f2d66a6320bf8b47351/results/number-theory/erdos-137-perfect-power-center/length-three.pdf}{proof and exact replay}.
+\end{thebibliography}
+\end{document}
