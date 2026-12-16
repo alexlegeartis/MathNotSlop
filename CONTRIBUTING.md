@@ -15,9 +15,13 @@ For each new catalogue row, add its folder slug to `result-types.json`. Use the 
 
 Use the README catalogue's Status cell for the precise scope and what remains open. Add `result-scopes.json` metadata if the note needs a shorter scope line next to its type badge. Keep the mathematical claim and Lean verification status separate.
 
+## Related Work
+
+Compare the exact statement and the main proof step against both earlier and recent work, including AI-assisted preprints. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
+
 ## Attribution
 
-Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Do not list the tool as a mathematical author. The series imprint is “Part of Solving Small and Large Open Problems”; link the series name, not the words “Part of.”
+Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Do not list the tool as a mathematical author. Use [the exact series imprint in AGENTS.md](AGENTS.md): link the whole name “SLOP: Solving Small and Large Open Problems” but leave “Part of” unlinked.
 
 - **AI Usage:** If AI was used, name the tool, the model, and the reasoning level when known. Describe what it did, such as proposing a reduction, drafting a proof, or formalizing a lemma.
 - **AI Reviewers:** If a separate AI review took place, identify the tool, model, and reasoning level when known, and state what it checked. Do not describe AI review as human peer review or as Lean verification.
