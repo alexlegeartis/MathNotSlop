@@ -8,6 +8,12 @@ The twelve integer points are listed in the note. Two exact implementations each
 
 Replay: compile with `c++ -std=c++17 -O3 verify.cpp -o verify` and run `./verify`; the second checker runs with `node verify-independent.js`.
 
+## Thirteen points
+
+Adding the point \((-18,-14)\) to the 12-point set also gives reflexivity four. A complete enumeration of \(12!\) orders and an independent exact prefix search found no counterclockwise simple polygon with at most three reflex vertices. The published upper bound of four gives \(\rho(13)=4\).
+
+[Proof (PDF)](thirteen-points.pdf) · [LaTeX](thirteen-points.tex) · [Full JavaScript enumeration](verify13-full.js) · [Independent C++ prefix verifier](verify13.cpp) · [Full replay](replay13.json)
+
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems. Posted by Alexey Kravatskiy. Assisted by OpenAI Dot.
 
 **AI usage:** OpenAI Dot with GPT-6.3 Astra (Max) found and screened the order type. OpenAI Dot reduced the coordinates and independently exhaustively verified them. **AI reviewers:** both implementations agree on the displayed coordinates.
