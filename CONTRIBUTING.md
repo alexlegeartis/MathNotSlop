@@ -2,7 +2,7 @@
 
 Fork this repository and open a pull request from a branch in your fork. A note may be written with or without AI. Lean formalization is optional. Start with the [shared note style and template](STYLE.md).
 
-Give the original question and its source, state the result and its hypotheses, and include a proof. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
+Give the original question and its source, state the result and its hypotheses, and include a proof. For a proposed reduction, identify the unproved implication or lemma and separate it from what is proved. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
 
 ## Original question
 
@@ -13,7 +13,9 @@ Explain the source's setup in a sentence or two before quoting it. Put the exact
 For each new catalogue row, add its folder slug to `result-types.json`. Use the type of result actually obtained, not the method of verification:
 
 - **Proof:** settles the stated question. **Proof via reduction:** settles it using an already established theorem.
-- **Restricted proof:** proves the result only for a subclass or range. **Reduction:** an implication to an open assumption, not an unconditional solution.
+- **Restricted proof:** proves the result only for a subclass or range.
+- **Conditional proof via reduction:** proves that a named open assumption implies the stated result. Give the assumption and direction of implication in the abstract and the catalogue. **Reduction** is the older catalogue label; inspect the argument before changing it.
+- **Proposed reduction (unproved):** the implication itself has not been established. State exactly what is missing at the start of the PDF and Markdown versions and on the catalogue card. Present it as a research direction, not as a solved question or a conditional proof. Include only substantial proposals whose formulation and missing step have been independently checked.
 - **Refutation / Counterexample:** state the exact claim that fails. **Bounds / Certified approximation:** do not claim an exact optimum or classification.
 - **Finite verification:** checks a bounded range. **Case reduction / Reformulation:** simplifies the question without settling it. **Example:** exhibits a construction without claiming a classification.
 
