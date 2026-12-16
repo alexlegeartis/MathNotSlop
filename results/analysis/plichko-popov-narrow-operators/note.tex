@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Narrowness of Hilbert-Strictly Singular Operators on \(L_p\)\\
+\large Plichko--Popov's Question (1990)}
+\author{Alexey Kravatskiy\\[4pt]
+\small Assisted by OpenAI Dot\\
+\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(1\le p<\infty\), let \(X\) be any Banach space, and let \(T:L_p[0,1]\to X\) be a bounded operator that is not bounded below on any copy of \(\ell_2\). We prove that \(T\) is narrow: on every measurable set it sends some balanced sign to a vector of arbitrarily small norm. We use successive Rademacher blocks, selecting each new block after its stopping mask has been determined. This removes any structural hypothesis on the target space.
+\end{abstract}
+
+\section*{Original Question}
+
+A bounded linear map is \(\ell_2\)-strictly singular if it is not bounded below on any closed subspace isomorphic to \(\ell_2\). It is narrow if, for every measurable \(A\subseteq[0,1]\) and every \(\varepsilon>0\), there is a real sign \(f\) with \(f^2=1_A\) almost everywhere, \(\int f=0\), and \(\|Tf\|<\varepsilon\). Plichko and Popov posed the following question in 1990 \cite[\S9, Question 3]{PP}; we quote
+\href{https://www.impan.pl/shop/publication/transaction/download/product/86683?download.pdf=#page=8}{Popov's own later restatement} \cite[p.~306, Problem 4.9]{Pop}:
+\begin{quote}
+Is every \(\ell_2\)-singular operator \(T\in\mathcal L(L_p,X)\) narrow for every Banach space \(X\)?
+\end{quote}
+The restatement specifies \(1\le p<\infty\), \(p\ne2\). We prove the assertion for the full range \(1\le p<\infty\), including \(p=2\), as in \cite[Problem 1.6(b)]{BR}.
+
+\section*{Proof}
+
+\begin{theorem}
+For every \(1\le p<\infty\) and every Banach space \(X\), each bounded \(\ell_2\)-strictly singular operator \(T:L_p[0,1]\to X\) is narrow. This holds over both the real and complex scalar fields, with real-valued test signs in both cases.
+\end{theorem}
+
+\begin{proof}[Proof over the real field]
+Fix a measurable \(A\) of positive measure and use the normalized Lebesgue probability \(\mathbb P_A\) on \(A\). Let \(T_A\) be extension by zero followed by \(T\). The extension multiplies every \(L_p\)-norm by \(|A|^{1/p}\), so \(T_A\) is bounded and \(\ell_2\)-strictly singular. A null \(A\) is trivial.
+
+Take independent Rademacher variables \(R_i\) on \(A\), obtained by repeatedly halving the probability of each cell. For every finitely supported real unit vector \(a\in\ell_2\), the variable \(U=\sum_i a_iR_i\) is symmetric, has variance one, and satisfies
+\[
+  \mathbb E_A e^{tU}=\prod_i\cosh(ta_i)\le e^{t^2/2},
+  \qquad
+  \mathbb P_A(|U|>x)\le 2e^{-x^2/2}\quad(x\ge0).
+  \tag{1}
+\]
+Integration of the tail bounds \(\|U\|_p\) by a constant depending only on \(p\). By homogeneity and completion, \(D(a)=\sum_i a_iR_i\) is a bounded linear map \(\ell_2\to L_p(A,\mathbb P_A)\).
+
+Fix \(N\ge1\) and set \(h=N^{-1/4}\). We choose finite Rademacher blocks \(U_j=D(a^{(j)})\), \(1\le j\le N\), with unit coefficient vectors in successive disjoint coordinate blocks. After the first \(j-1\) choices, define
+\[
+   W_i=h\sum_{k\le i}U_k,\quad W_0=0,
+   \qquad B_j=\{\max_{0\le i<j}|W_i|\le1\}.
+\]
+On the unused infinite-dimensional Hilbert tail consider
+\(J_j(a)=1_{B_j}D(a)\). This is a bounded linear map. If \(T_AJ_j\) were bounded below on an infinite-dimensional closed subspace \(M\), then \(J_j|_M\) would also be bounded below, and \(T_A\) would be bounded below on the closed copy \(J_j(M)\) of \(\ell_2\). Thus \(T_AJ_j\) has unit vectors with arbitrarily small image. Finite support can be arranged by approximation in the tail and renormalization. Choose \(a^{(j)}\) such that
+\[
+  \|T_A(1_{B_j}U_j)\|\le N^{-2}.
+\]
+The coefficient vectors are deterministic. Hence the selected \(U_j\) are independent and symmetric. The stopped sum
+\[
+  S_N=h\sum_{j=1}^N1_{B_j}U_j
+  \quad\text{satisfies}\quad
+  \|T_A S_N\|\le h/N.
+\]
+
+Let \(\tau\) be the first \(j\le N\) with \(|W_j|>1\), or \(\infty\) if there is no exit. On exit \(S_N=W_\tau\); otherwise \(S_N=W_N\). Set \(f_N=\operatorname{sgn}(W_\tau)\) on exit. Joint sign reversal of the \(U_j\)'s preserves the law and exchanges the two exit signs. Split the no-exit event into two equal-measure sets and set \(f_N=\pm1\) there. Thus \(f_N\) has integral zero and takes only the values \(\pm1\) on \(A\). Since \(|W_{\tau-1}|\le1\) on exit,
+\[
+   |S_N-f_N|
+   \le h M_N+2\,1_{\{\tau=\infty\}},
+   \qquad M_N=\max_{j\le N}|U_j|.
+   \tag{2}
+\]
+By (1) and the union bound,
+\(\mathbb P_A(M_N>\sqrt{2\log(2N)}+x)\le e^{-x^2/2}\) for \(x\ge0\). Therefore \(\|h M_N\|_p\to0\).
+
+For the second term in (2), put \(L=\lceil16/h^2\rceil\) and divide the \(N\) indices into consecutive full blocks of length \(L\), ignoring the last incomplete block. A full-block displacement \(V=h\sum U_j\) is a sum of independent Rademacher variables with deterministic coefficients, so
+\[
+     \mathbb E_A V^2=h^2 L\ge16,\qquad
+     \mathbb E_A V^4\le 3(\mathbb E_A V^2)^2.
+\]
+The fourth-moment inequality follows by expanding the sum; the exact fourth moment for coefficients \(b_i\) is \(3(\sum_i b_i^2)^2-2\sum_i b_i^4\). By Cauchy--Schwarz,
+\[
+  \mathbb P_A(|V|>2)
+     \ge \frac{(\mathbb E_A V^2-4)^2}{\mathbb E_A V^4}
+     \ge \frac{3}{16}.
+\]
+On the no-exit event all full-block endpoint pairs lie in \([-1,1]\), so each displacement has absolute value at most \(2\). The displacements of the full blocks are independent. Hence
+\[
+  \mathbb P_A(\tau=\infty)\le (13/16)^{\lfloor N/L\rfloor}\longrightarrow0.
+\]
+Together with (2) this gives \(\|S_N-f_N\|_p\to0\), so \(\|T_A f_N\|\to0\). Extension by zero yields the required signs.
+\end{proof}
+
+\paragraph{Complex scalars.}
+We use the following elementary fact to retain real coefficients in the selection.
+
+\begin{lemma}
+If a bounded complex-linear \(B:H_{\mathbb C}\to X\) on the complexification of a real Hilbert space \(H\) is strictly singular, then \(B|_H\), regarded as a real-linear operator, is strictly singular.
+\end{lemma}
+
+\begin{proof}
+A strictly singular map on an infinite-dimensional Hilbert space has norm less than any \(\delta>0\) on some closed infinite-dimensional subspace: choose orthonormal \(v_j\) with \(\|Bv_j\|<\delta 2^{-j}\), which is possible on successive orthogonal complements, and use Cauchy--Schwarz. This fact applies to finitely many strictly singular maps at once by successive restrictions.
+
+If \(B\) had lower bound \(c>0\) on a closed infinite-dimensional real subspace \(M\), the maps \(B\) and \(\bar B(z)=\overline{B(\bar z)}\) (the second with values in the conjugate Banach space) would both be complex strictly singular on \(M_{\mathbb C}\). For \(z=u+iv\) with \(u,v\in M\), each of \(\|Bu\|\) and \(\|Bv\|\) is at most \(\max(\|Bz\|,\|\bar Bz\|)\). Thus that maximum is at least \(c\|z\|/\sqrt2\), contradicting the common small-norm subspace.
+\end{proof}
+
+For complex \(T\), extend each \(J_j\) to complex coefficients by linearity; boundedness follows by bounding real and imaginary parts separately. Its composition with \(T_A\) is complex strictly singular on the complex Hilbert tail, by the same factorization argument used in the real proof. The lemma permits the same real coefficient choices, and the rest of the proof is unchanged.
+
+\section*{Related Work}
+
+Flores and Ruiz proved narrowness for regular \(L_p\)-operators into order-continuous Banach lattices \cite[Theorem 1.1]{FR}. Mykhaylyuk, Popov, Randrianantoanina, and Schechtman proved the case of targets with an unconditional basis \cite[Theorem B]{MPRS}. Their proof also uses stopped sums, arranging nearly disjoint images with respect to the target basis before stopping. Here the next Rademacher block is chosen after its mask is known; this bounds its masked image directly and uses no unconditional structure in the target. Huang, Pliev, and Sukochev established related results for targets with an unconditional finite-dimensional decomposition and for Schatten classes, and discuss the \(p=1\) endpoint of the earlier unconditional-basis theorem \cite[Corollary 1.2 and Theorem 3.1]{HPS}. Gutnova, Deunezev, and Pliev \cite[Theorem 1.1]{GDP} prove narrowness for all bounded maps from a K\"othe--Bochner space \(E(Z)\) to an \(F\)-space \(Y\) if the scalar space \(E\) has absolutely continuous norm and \(\operatorname{dens} E(B)>\operatorname{dens}Y\) on every positive-measure set \(B\) of the finite atomless base. This density gap does not hold for a Lebesgue \(L_p\) domain and a nonzero Banach target. Krasikova, Popov, and Randrianantoanina \cite[Theorem 4.2 and Corollary 4.3(c)]{KPR} prove narrowness for regular maps between two K\"othe--Banach lattices under a condition comparing the norms of indicators; their mixed-norm example has \(\max(p_1,p_2)<\min(r_1,r_2)\) for maps \(L_{p_1}(L_{p_2})\to L_{r_1}(L_{r_2})\). Neither result gives the implication for an arbitrary Banach target on Lebesgue \(L_p\). Our assertion does not address the separate local non-embedding question \cite[Problem 1.6]{MPRS}.
+
+\section*{AI Usage}
+The proof was developed and written with OpenAI Dot (GPT-6.3 Astra, Max reasoning).
+
+\section*{AI Reviewers}
+An independent OpenAI Dot proof check covered the real stopped-block construction, including selection, the norm estimates, and the sign completion.
+
+\begin{thebibliography}{9}
+
+\bibitem{PP}
+A.~M. Plichko and M.~M. Popov,
+\emph{Symmetric function spaces on atomless probability spaces},
+Dissertationes Math. \textbf{306} (1990), 1--85.
+
+\bibitem{Pop}
+M.~Popov, \emph{Narrow operators (a survey)},
+Banach Center Publ. \textbf{92} (2011), 299--326.
+\href{https://www.impan.pl/shop/publication/transaction/download/product/86683?download.pdf=#page=8}{Problem 4.9}.
+
+\bibitem{BR}
+B.~Randrianantoanina, \emph{On sign embeddings and narrow operators on \(L_2\)},
+\href{https://arxiv.org/abs/1604.02710}{arXiv:1604.02710} (2016).
+
+\bibitem{FR}
+J.~Flores and C.~Ruiz, \emph{Domination by positive narrow operators},
+Positivity \textbf{7} (2003), 303--321.
+\href{https://doi.org/10.1023/A:1026211909760}{DOI}.
+
+\bibitem{MPRS}
+V.~Mykhaylyuk, M.~Popov, B.~Randrianantoanina, and G.~Schechtman,
+\emph{Narrow and \(\ell_2\)-strictly singular operators from \(L_p\)},
+Israel J. Math. \textbf{203} (2014), 81--108.
+\href{https://doi.org/10.1007/s11856-014-0012-8}{DOI}.
+
+\bibitem{HPS}
+J.~Huang, M.~Pliev, and F.~Sukochev,
+\emph{On narrow operators from \(L_p\) into operator ideals},
+Mediterr. J. Math. \textbf{19} (2022), article 208.
+\href{https://doi.org/10.1007/s00009-022-02118-y}{DOI}.
+
+\bibitem{GDP}
+A.~K. Gutnova, R.~R. Deunezev, and M.~A. Pliev,
+\emph{On narrow operators on K\"othe--Bochner spaces},
+Vladikavkaz. Mat. Zh. \textbf{28} (2026), no.~2, 40--49.
+\href{https://doi.org/10.46698/g3050-4110-3527-j}{DOI}.
+
+\bibitem{KPR}
+I.~Krasikova, M.~Popov, and B.~Randrianantoanina,
+\emph{Disjointness preserving operators on K\"othe--Banach spaces},
+\href{https://arxiv.org/abs/2611.08960v1}{arXiv:2611.08960v1} (2026).
+
+\end{thebibliography}
+\end{document}
