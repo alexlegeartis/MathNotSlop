@@ -4,7 +4,9 @@
 
 **Large pseudo-triangles:** \(E(6,\ell)=30\) for every \(\ell\ge13\). The upper bound is the Heule–Scheucher empty-hexagon theorem. An exact census of Overmars's published 29-point set shows that it has no empty hexagon and no empty pseudo-triangle with more than 12 vertices. See the [proof](large-pseudotriangles.pdf), [LaTeX](large-pseudotriangles.tex), [Markdown](large-pseudotriangles.md), and [integer verifier](verify-large-pseudotriangles.py). These two articles do not settle the exact values for \(\ell=8,\ldots,12\).
 
-## Replay for \(E(6,7)=20\)
+## Replay
+
+The replay below checks \(E(6,7)=20\). For large pseudo-triangles, use the separate integer verifier linked above.
 
 ~~~sh
 ./replay.sh /path/to/picosat-965 /path/to/drat-trim
