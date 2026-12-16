@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ccont}{\mathfrak c}
+\newcommand{\ind}{\mathbf 1}
+
+\title{MC-filling relabelings of Fabian's broom families (2015)}
+\author{Posted by Alexey Kravatskiy\\[2pt]{\normalsize Assisted by OpenAI Dot}}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Fabian's Question 2 affirmatively for all three broom families in his Examples 13--15. A single bijection onto a common dense \(G_\delta\) set makes all three families MC-filling, at every threshold below one. The proof uses a graph that escapes Borel relations with small sections, and does not require the continuum hypothesis.
+\end{abstract}
+
+\section{Original Question}
+A family of subsets of \([0,1]\) is MC-filling if, for every countable partition, some set in the family meets parts whose union has outer measure above a fixed positive threshold. Fabian starts with three families of sets drawn from nested intervals. He calls the sets brooms and shows that none of the three families is MC-filling with its original interval labels.
+
+In Question~2, p.~99 of \cite{fabian}, Fabian asks:
+\begin{quote}
+Does there exist a Lebesgue injection \(\phi:[0,1]\to[0,1]\) such that the family \(\{\phi^{-1}(B):B\in\cB\}\), where \(\cB\) is from Example 13, 14, or 15, would be MC-filling?
+\end{quote}
+One-to-one maps are Lebesgue injections in Fabian's sense: each fiber is null, but the map need not be measurable. Write \(\lambda^*\) for Lebesgue outer measure. A family \(\cF\) on \([0,1]\) is \emph{MC-filling} if for some \(\varepsilon\in(0,1)\) and every countable partition \([0,1]=\bigsqcup_{i\ge1}A_i\), not necessarily measurable, some \(F\in\cF\) satisfies
+\[
+       \lambda^*\!\left(\bigcup_{i:\,A_i\cap F\ne\varnothing} A_i\right)
+       >\varepsilon .
+\]
+
+\begin{theorem}\label{thm:main}
+There is a single one-to-one \(\phi:[0,1]\to[0,1]\) such that, for each of Fabian's Examples 13--15 and every \(0<\varepsilon<1\), the inverse images of the finite brooms are MC-filling with threshold \(\varepsilon\).
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}\label{lem:graph}
+Let \(T\) be a nonempty Polish space without isolated points. Write \(\ccont=2^{\aleph_0}\). There is a bijection \(\phi:[0,1]\to T\) with the following property: if \(M\subseteq[0,1]\times T\) is Borel and
+\begin{equation}\label{eq:sections}
+       \lambda(M_t)<1\quad\text{for \(\ccont\) many }t\in T,
+       \qquad M_t=\{x:(x,t)\in M\},
+\end{equation}
+then the graph of \(\phi\) is not contained in \(M\).
+\end{lemma}
+
+\begin{proof}
+There are at most \(\ccont\) Borel subsets of \([0,1]\times T\). List the relations satisfying \eqref{eq:sections} in at most \(\ccont\) stages and enumerate both point sets in \(\ccont\) stages. At stage \(\alpha<\ccont\) fewer than \(\ccont\) points on either side have been used, since only finitely many pairs were added at each earlier stage. If a relation \(M\) is listed at this stage, choose an unused \(t\) satisfying \eqref{eq:sections} and then an unused \(x\notin M_t\). The complement of \(M_t\) is Borel of positive Lebesgue measure, hence has cardinality \(\ccont\). Add the pair \((x,t)\). Include the current points of both point enumerations if still unmatched, pairing each with an unused point on the other side. At limit stages take unions. The final map is bijective and its graph escapes each listed relation.
+\end{proof}
+
+Remove \(0,1\) and the endpoints of all interval cells of all three trees in Examples 13--15. The remaining \(T\) is a dense \(G_\delta\) subset of \([0,1]\), Polish and without isolated points. In each tree the cells restrict to nonempty clopen subsets of \(T\). At depth \(d\) their lengths are \(1/d!\) in Example 13, \(2^{-d}\) in Example 14, and at most \(2^{-d}\) in Example 15.
+
+\begin{lemma}\label{lem:broom}
+Fix one of the three families. If \(U_1,\ldots,U_m\subseteq T\) are all dense in a common nonempty open set \(V\subseteq T\), some finite broom \(B\subseteq V\) meets every \(U_j\).
+\end{lemma}
+
+\begin{proof}
+Choose a handle \(h\) of depth \(d\ge m\) with \(T_h\cap T\subseteq V\), using the shrinking cells at a point of \(V\). In Example 13 this handle has \(d+1\) immediate children, and in Example 15 it has countably many. Assign distinct children to the \(m\) sets and pick one point of each \(U_j\) in its child; the child cells are nonempty open subsets of \(V\). The resulting set has at most one point in each child, as required. In Example 14 the broom need only be contained in the handle cell and have at most \(d\) points, so choose one point in each \(U_j\cap T_h\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the bijection \(\phi:[0,1]\to T\) of Lemma~\ref{lem:graph}. Fix one family, a partition \((A_i)\), and \(0<\varepsilon<1\). Suppose the union of parts hit by the inverse image of every finite broom has outer measure at most \(\varepsilon\).
+
+Choose Borel hulls \(H_i\supseteq A_i\) with \(\lambda(H_i)=\lambda^*(A_i)\). For every finite set \(J\) of indices,
+\begin{equation}\label{eq:hulls}
+       \lambda\!\left(\bigcup_{i\in J}H_i\right)
+       =\lambda^*\!\left(\bigcup_{i\in J}A_i\right).
+\end{equation}
+In fact, if \(H\) is a Borel hull of the union on the right, then \(A_i\subseteq H_i\cap H\). Minimality of \(\lambda(H_i)\) gives \(\lambda(H_i\setminus H)=0\); the other inequality in \eqref{eq:hulls} follows by inclusion.
+
+Set \(C_i=\overline{\phi(A_i)}^{\,T}\) and \(M=\bigcup_i H_i\times C_i\). This Borel relation contains the graph of \(\phi\). Fix \(t\in T\setminus\bigcup_i\partial_T C_i\) and a nonempty finite \(J\subseteq\{i:t\in C_i\}\). The sets \(\phi(A_i)\), \(i\in J\), are dense in the common open neighborhood \(\bigcap_{i\in J}\operatorname{int}_T(C_i)\) of \(t\). Lemma~\ref{lem:broom} gives a finite broom meeting every \(\phi(A_i)\), \(i\in J\). Its inverse image meets all the corresponding \(A_i\). The assumed bound and \eqref{eq:hulls} imply \(\lambda(\bigcup_{i\in J}H_i)\le\varepsilon\).
+
+By continuity from below, \(\lambda(M_t)\le\varepsilon\), also when \(t\) belongs to no \(C_i\). The excluded boundaries are closed nowhere dense, and a comeager subset of \(T\) has cardinality \(\ccont\). Thus \(M\) satisfies \eqref{eq:sections}, contradicting the choice of \(\phi\). That choice was independent of the partition, the family, and the threshold.
+\end{proof}
+
+\paragraph{Consequence for integration.}
+For \(K_{\cB}=\{\ind_B:B\in\cB\}\) with the product topology, put \(f(x)(\ind_B)=\ind_B(\phi(x))\). For any finite signed Radon measure \(\rho\) on \(K_{\cB}\), only countably many coordinates \(t\) have \(|\rho|(\{\ind_B:t\in B\})>0\). Indeed, cover \(K_{\cB}\) by the countably many closed classes of brooms admissible at a fixed handle. In Examples 13 and 15 the coordinate events restricted to a handle and a single child are pairwise disjoint. In Example 14, for a handle of depth \(d\), the sum of the measures of any finite set of coordinate events restricted to that handle is at most \(d|\rho|(K_{\cB})\). These bounds prove the countability assertion. Since \(\phi\) has singleton or empty fibers, \(f\) is scalarly null and has Pettis integral zero. Its failure of McShane integrability follows from the MC-filling property and Fabian's Proposition~6(ii).
+
+\section{Related Work}
+Fabian's Examples~13--15 (pp.~96--99) give the three families and show that their original interval labels are not MC-filling. His Example~16 treats a different ordinal-grid family and uses CH for a filling relabeling. Theorem~\ref{thm:main} settles Question~2, not the adjacent general Eberlein question (Question~1).
+
+Avil\'es, Plebanek, and Rodr\'iguez \cite[Lemma~3.1, Theorem~3.5 and the paragraph following its proof]{apr} use measurable covers and construct MC-filling families by introducing disjoint labeling classes of full outer measure and selecting at most one representative per class. Their labeling map does not have null fibers. Here a Borel relation generated by a non-filling partition is escaped by an injective map instead.
+
+Kharazishvili and Kirtadze \cite[Theorem~3]{kk} give a related large-graph construction using Bernstein fibers, not a relabeling of brooms. Bartoszewicz, Filipczak, G{\l}ab, and Komisarski \cite[Theorems~9--10]{bfgk} use Bernstein decompositions in questions about scalar composition, rather than partitions of vector integration tags. A search of indexed work from 2025 through 16 December 2026, including arXiv, Hexagon and relevant public repositories, did not locate an earlier result for these relabelings. No priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the argument and drafted the note. No Lean formalization is claimed.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the Borel graph construction, the cardinal recursion, and the tree and section arguments.
+
+\begin{thebibliography}{9}
+\bibitem{fabian}
+M. Fabian, On coincidence of Pettis and McShane integrability,
+\emph{Czechoslovak Math. J.} \textbf{65} (2015), 83--106.
+\href{https://doi.org/10.1007/s10587-015-0161-x}{doi:10.1007/s10587-015-0161-x}.
+\bibitem{apr}
+A. Avil\'es, G. Plebanek, and J. Rodr\'iguez,
+The McShane integral in weakly compactly generated spaces,
+\emph{J. Funct. Anal.} \textbf{259} (2010), 2776--2792.
+\href{https://arxiv.org/abs/1001.4896v2}{arXiv:1001.4896v2}.
+\bibitem{kk}
+A. Kharazishvili and A. Kirtadze, On the measurability of functions with respect to certain classes of measures,
+\emph{Georgian Math. J.} \textbf{11} (2004), 489--494.
+\href{https://www.heldermann-verlag.de/gmj/gmj11/gmj11042.pdf}{Journal PDF}.
+\bibitem{bfgk}
+A. Bartoszewicz, M. Filipczak, S. G{\l}ab, and A. Komisarski,
+Measurability, integrability and large algebras,
+\emph{RACSAM} \textbf{120} (2026), article 99.
+\href{https://doi.org/10.1007/s13398-026-01892-8}{doi:10.1007/s13398-026-01892-8}.
+\end{thebibliography}
+\end{document}
