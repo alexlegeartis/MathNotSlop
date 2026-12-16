@@ -1,5 +1,11 @@
 # Erdős Problem 137 for three through twelve consecutive factors (1980)
 
+## Explicit bounds on the full search
+
+A separate proof reduces the full question to a finite, explicitly bounded search. If a powerful product of length \(L\ge5\) starts at \(n\), then \(L<n\) and \(n^8\le27K\), where \(K\) is a specified cutoff from the verified integer \(abc\) estimate. This bound is too large for a direct exhaustive search. It does not show that the finite set is empty.
+
+- [Joint cutoff proof (PDF)](joint-cutoff.pdf) · [LaTeX](joint-cutoff.tex)
+
 ## Twelve consecutive factors
 
 **Theorem.** Every product of twelve consecutive positive integers has a prime divisor of exponent one.

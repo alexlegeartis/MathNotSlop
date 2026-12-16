@@ -1,0 +1,141 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\tone}{P_1}
+\newcommand{\tow}{\operatorname{tow}}
+\title{An explicit joint cutoff for Erd\H{o}s Problem 137 (1980)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a numerical bound on both the length and the starting point of any powerful product of at least three consecutive positive integers. The proof uses effective integer \(abc\), an identity on five consecutive integers, and the classical theorems of Bertrand and Sylvester. The resulting search bound is large, and we do not decide whether any such product exists.
+\end{abstract}
+
+Write \(P_L(n)=\prod_{i=0}^{L-1}(n+i)\) for \(n,L\geq1\). An integer is powerful if every prime dividing it has exponent at least two. Erd\H{o}s and Graham \cite{erdosgraham} asked whether \(P_L(n)\) can be powerful for any \(L\geq3\). Venkat \cite[Remark~2.3]{venkat} deduced finiteness over both parameters from the \(abc\) conjecture. The long-width theorem in \cite{long} makes the qualitative conclusion unconditional, together with fixed-width finiteness \cite{prizmic}. We give a direct explicit cutoff for the joint range. The proof makes no use of the asymptotic count of simple primes in a long block.
+
+For \(j\geq1\), define \(\rad(j)=\prod_{p\mid j}p\) and \(\tone(j)=\prod_{v_p(j)=1}p\). All logarithms are natural. Set \(\tow_0(t)=t\), \(\tow_{i+1}(t)=2^{\tow_i(t)}\), and
+\[
+ K_0=\tow_6(64\cdot10^{15}).
+\]
+We will use that if \(a+b=c\) is a primitive positive integer sum and \(c>K_0\), then \(\rad(abc)\geq c^{63/64}\). This is the numerical effective integer \(abc\) theorem \cite[Theorem A]{openai}, with increment \(1/63\).
+
+\begin{theorem}\label{thm:main}
+If \(P_L(n)\) is powerful and \(L\geq3\), then \(L<n\). In addition,
+\[
+ \begin{cases}
+ (n+1)^2\leq K_0,& L=3,4,\\
+ n^8\leq27K_0,& L\geq5.
+ \end{cases}
+\]
+The same conclusions hold with \(K_0\) replaced by
+\[
+ K_1=3^H,\qquad H=2^{D^3},\qquad D=2^{W^{50}},\qquad W=2^{4096000}.
+\]
+In particular, the question reduces to an explicitly specified finite search; that search is not carried out here.
+\end{theorem}
+
+The stronger choice \(K_1\) follows directly from the formally verified logarithmic statement \cite{sutherland}. The statement is named
+\texttt{log\_radical\_bound}. Its height threshold for the saving parameter \(\eta=1/64\) is \(H\), since \(\lceil 64000/\eta\rceil=4096000\). If \(c>K_1\), then \(\log c>H\log 3>H\), and the inequality gives \(\rad(abc)>c^{63/64}\). Below we denote either permissible choice by \(K\).
+
+\begin{lemma}\label{lem:rad}
+For each positive integer \(x\) with \(x^8>27K\),
+\[
+ \rad(P_5(x))\geq\frac{x^{31/8}}{6561}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(t=x+2\) and \(U=x^3(x+2)^2(x+4)^3=t^2(t^2-4)^3\). The identity
+\[
+ U+27=(x+1)^2(x+3)^2(t^4-10t^2+27)
+\]
+follows by expanding \((t^2-1)^2(t^4-10t^2+27)\). The last factor \(Q=t^4-10t^2+27=(t^2-5)^2+2\) is positive and satisfies \(Q\leq t^4\leq81x^4\) for \(x\geq1\).
+Divide the sum with summands \(U\) and \(27\) by \(g=\gcd(U,27)\) to get a primitive positive sum. Its right side is at least \(x^8/27>K\). Its radical is at most \(3Q\,\rad(P_5(x))\), since division by \(g\) cannot introduce prime divisors. Hence
+\[
+ (x^8/27)^{63/64}
+ \leq 3Q\,\rad(P_5(x))
+ \leq 243x^4\,\rad(P_5(x)).
+\]
+Use \(8\cdot63/64-4=31/8\) and \(243\cdot 27^{63/64}<6561\).
+\end{proof}
+
+\begin{lemma}\label{lem:mass}
+If \(P_L(n)\) is powerful, then
+\[
+ \sum_{i=0}^{L-1}\log \tone(n+i)\leq L(\log L+6).
+\]
+\end{lemma}
+\begin{proof}
+An individually simple prime \(p\ge L\) would occur in only one of the \(L\) terms and would be simple in the full product. Thus every prime on the left is smaller than \(L\). A prime \(p\) can divide at most \(L/p+1\) terms. Write \(\theta(L)=\sum_{p\leq L}\log p\). Taking \(2^{j-1}<L\leq 2^j\), the product of the primes in \((2^{i-1},2^i]\) divides \(\binom{2^i}{2^{i-1}}\), for each \(1\leq i\leq j\). Therefore
+\[
+ \theta(L)\leq\sum_{i=1}^j 2^i\log 2<4L\log2<3L .
+\]
+We use \(2/3<\log 2<3/4\), which follow from the strict midpoint and trapezoid inequalities for \(\int_1^2 dt/t\). Now
+\[
+ L\sum_{p\leq L}\frac{\log p}{p}
+ \leq \sum_{p\leq L}\left\lfloor\frac Lp\right\rfloor\log p+\theta(L)
+ \leq\log(L!)+\theta(L).
+\]
+The desired mass is bounded by \(L\sum_{p\leq L}(\log p)/p+\theta(L)\leq L\log L+2\theta(L)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(y=n+L-1\). If \(n\leq L\), put \(b=\lfloor y/2\rfloor\). For \(b\geq2\), Bertrand's postulate gives a prime \(b<p<2b\). Since \(p\) is integral, \(p>y/2\), and \(n\leq \lceil y/2\rceil\leq p\leq y\). The case \(b<2\) has \(n=1,L=3\), for which \(p=2\) works directly. In each case the block contains \(p\) and no other multiple of \(p\). In particular, a powerful block must have \(n>L\), so \(y<2n\).
+
+First suppose \(L\geq5\) and assume for contradiction that \(n^8>27K\). Let \(b=\lfloor L/5\rfloor\), and partition an initial part of the block into \(b\) disjoint five-term blocks. By Lemma~\ref{lem:mass}, at least one begins at an integer \(x\) with
+\[
+ \sum_{i=0}^4\log\tone(x+i)\leq \frac{L}{b}(\log L+6).
+\]
+The inequality \(\rad(a)^2\leq a\,\tone(a)\) holds prime by prime for each positive integer \(a\). Combining it with Lemma~\ref{lem:rad}, \(x\geq n\), and \(x+4\leq y<2n\), we obtain
+\[
+ \frac{11}{8}\log n
+ \leq \log 6561+\frac52\log2+\frac{L}{2b}(\log L+6).
+ \tag{*}\label{eq:average}
+\]
+If \(5\leq L<80\), then \(L\leq 9b\) and \(\log L<7\log2\). Since \(6561=3^8<2^{16}\) and \(27<(81/2)\log2\), the right side of \eqref{eq:average} is less than \((181/2)\log2\). Thus \(\log n<(724/11)\log2<66\log2\).
+
+If \(L\geq80\), then \(b\geq16\) and \(L\leq5b+4\leq21b/4\). The constant term on the right of \eqref{eq:average}, after separating \((21/8)\log L\), is less than
+\[
+ \left(16+\frac52+\frac{189}{8}\right)\log2
+ =\frac{337}{8}\log2.
+\]
+Here \( (21/8)\cdot 6 < (189/8)\log2\) because \(\log2>2/3\). We conclude that
+\[
+ n<2^{31}L^{21/11}.
+\]
+If \(L\geq2^{352}\), this gives \(y<n+L<2^{32}L^{21/11}\leq L^2\). By Sylvester's theorem \cite{sylvester}, since \(n>L\), the product has a prime divisor \(p>L\). It divides only one factor, and \(p^2>L^2\geq y\), so its exponent is one, a contradiction. If \(80\leq L<2^{352}\), then \(n<2^{31+(352)(21/11)}=2^{703}\). In both ranges not already excluded, \(n<2^{703}\); this contradicts \(n^8>27K\), since both choices of \(K\) exceed \(2^{8\cdot703}\).
+
+Finally, suppose \(L=3\) or \(4\). Put \(Q=n(n+1)(n+2)\). Every simple prime in \(Q\) is less than \(L\): a prime at least \(L\) cannot divide an additional term of the full block. Hence \(\tone(Q)\leq6\). If \((n+1)^2>K\), apply the same \(abc\) inequality to \(1+n(n+2)=(n+1)^2\). We have
+\[
+ (n+1)^{63/32}\leq\rad(Q)\leq \sqrt{6}\,(n+1)^{3/2},
+\]
+since \(Q\leq(n+1)^3\). This gives \((n+1)^{15}\leq6^{16}\), incompatible with \((n+1)^2>K\). All statements follow.
+\end{proof}
+
+For a fixed \(L\geq5\), the intermediate estimate \eqref{eq:average} also yields a direct integer cutoff: either \(n^8\leq27K\) or
+\[
+ n^{11b}<6561^{8b}\,2^{20b+36L}\,L^{4L},
+ \qquad b=\lfloor L/5\rfloor.
+\]
+This follows on multiplying \eqref{eq:average} by \(8b\) and using \(e^{24L}<2^{36L}\). The joint cutoff in Theorem~\ref{thm:main} is stronger for an unrestricted search: for \(L\geq5\) it is enough to take \(5\leq L<n\leq\lfloor(27K)^{1/8}\rfloor\), and for \(L=3,4\) the theorem gives a separate finite interval. One can test each pair by factoring the terms and summing the prime valuations. These are explicit bounds, not computationally practical ones. The new point here is an explicit bound on both parameters without an ineffective compactness or asymptotic threshold; we do not claim that the exceptional set is empty or that qualitative finiteness is new.
+
+\section*{AI usage}
+OpenAI Dot with GPT-6.3 Astra (Max) assisted with the proof and drafting. A separate OpenAI Dot check verified the identity, inequalities and explicit constants. The reduction above is in ordinary mathematical language; the Lean verification cited for the logarithmic \(abc\) bound is for that input, not for this note.
+
+\begin{thebibliography}{9}
+\bibitem{erdosgraham} P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Geneva, 1980; see also \href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{sylvester} J. J. Sylvester, \emph{On arithmetical series}, Messenger of Mathematics \textbf{21} (1892), 1--19 and 87--120; \href{https://rcin.org.pl/impan/Content/108934/PDF/WA35_87364_cz294-1892-t21_Art1.pdf}{original paper}. See also P. Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1934-01.pdf}{A theorem of Sylvester and Schur}, J. London Math. Soc. \textbf{9} (1934), 282--288.
+\bibitem{venkat} S. Venkat, \emph{Ramanujan primes and primes of exponent one in products of consecutive integers}, 18 November 2026, \href{https://hexagonmath.org/pdf/2611.00598v1}{Hexagon Math 2611.00598v1}.
+\bibitem{long} A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/tree/64f6122/results/number-theory/erdos-137-long-blocks}{Primes of exponent one in long products of consecutive integers}, SLOP, 16 December 2026.
+\bibitem{prizmic} M. V. Prizmic, \href{https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/snapshot-2026-12-13/lean/openai_unconditional/MarkPort/Unconditional935.lean}{Formalization of fixed-width finiteness}, 13 December 2026 snapshot.
+\bibitem{openai} OpenAI, \emph{The \(abc\) conjecture}, 11 December 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L125-L137}{Theorem A}.
+\bibitem{sutherland} A. V. Sutherland, \href{https://math.mit.edu/~drew/abc/#effectiveabc}{The \(abc\) conjecture: verification status}, EffectiveABC; \href{https://math.mit.edu/~drew/abc/logs/EffectiveABC.lean}{checked statements}.
+\end{thebibliography}
+\end{document}
+
