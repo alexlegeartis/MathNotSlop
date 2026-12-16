@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[final]{microtype}
+\usepackage[left=1in,right=1in,top=.81in,bottom=.81in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Part}{\mathcal P}
+
+\title{Short intervals in Chinese remainder sets (2006)}
+\author{Alexey Kravatskiy\\[.3em]\small Assisted by OpenAI Dot}
+\date{16 December 2026\\[.42em]\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix \(d\geq 1\) and \(\varepsilon>0\). For each maximal prime power dividing \(b\), choose at most \(d\) residue classes. We prove that every interval of length \(b^{1-\varepsilon}\) contains a bounded number of integers belonging to all the chosen local classes. The bound depends only on \(d\) and \(\varepsilon\). This answers Conjecture 10 of Cilleruelo and Granville, and implies their Conjectures 9 and 11 and the endpoint proposed by Konyagin and Steger for primitive polynomial congruences. The proof applies the truncated Vojta inequality on a wonderful model of the diagonal arrangement.
+\end{abstract}
+
+\section{Statements}
+
+\begin{theorem}\label{thm:CRT}
+Let \(d\ge 1\) and \(\varepsilon>0\). For every \(b\ge 1\) and each \(p^e\parallel b\), choose a set \(\Omega(p^e)\subseteq\Z/p^e\Z\) with at most \(d\) elements. Then each interval of length at most \(b^{1-\varepsilon}\) contains at most \(M(d,\varepsilon)\) integers whose residues belong to all the chosen sets. The constant is effective for rational \(\varepsilon>0\).
+\end{theorem}
+
+\begin{corollary}\label{cor:quadratic}
+There is an absolute constant bounding the number of solutions to \(x^2\equiv a\pmod b\) in any interval of length at most \(\sqrt b\), uniformly in \(a\) and \(b\geq 1\).
+\end{corollary}
+
+\begin{corollary}\label{cor:Squarefree}
+Let \(f\in\Z[X]\) be monic of degree \(d\), and assume \(p^2\mid b\) implies \(p\nmid\operatorname{disc}(f)\). For every \(\varepsilon>0\), the number of roots of \(f\) modulo \(b\) lying in any interval of length \(b^{1-\varepsilon}\) is bounded in terms of \(d,\varepsilon\) alone.
+\end{corollary}
+
+\begin{theorem}\label{thm:KS}
+Let \(m\geq 1\), and let \(f\in\Z[X]\) have degree at most \(m\) and coefficients collectively coprime to \(b\). In any interval \(I\) of length \(L\), the number of integers \(x\) with \(f(x)\equiv0\pmod b\) is
+\[
+ O_m\bigl(1+L b^{-1/m}\bigr).
+\]
+In particular, the bound is uniform in \(b\) and \(f\) on intervals of length \(b^{1/m}\).
+\end{theorem}
+
+\section{Local contact on the diagonal arrangement}
+
+Fix \(n\geq 3\). On \(Y=\PP^{n-1}_{\Q}\) use homogeneous coordinates \([t:h_2:\cdots:h_n]\) and set \(h_1=0\). Let \(U\) be the complement of the hyperplanes \(h_i=h_j\) for \(i<j\). An element \(\pi\) of the set \(\Part\) of non-discrete partitions of \(\{1,\dots,n\}\) defines the linear subspace \(L_\pi\) on which the coordinates within each block are equal. Write \(r_\pi=n-\#\pi\) for its codimension. We write \(\tau\preceq\pi\) when \(\tau\) is coarser than \(\pi\), so \(L_\tau\subseteq L_\pi\). The discrete partition is excluded because its subspace is all of \(Y\).
+
+Let \(\rho:X\to Y\) be the maximal wonderful model of this arrangement. It is the closure of the graph over \(U\) of all the maps
+\[
+ \lambda_\pi(P)=\bigl[(h_i-h_j)(P)\bigr]_{i<j,\ i\sim_\pi j},\qquad \pi\in\Part .
+\]
+Equivalently, one blows up the proper transforms of all the centers \(L_\pi\) of codimension at least two, in increasing order of dimension. We use here the wonderful-model construction \cite{DCP,Li}. It applies because the intersections of the diagonal subspaces are again among the listed subspaces; taking all proper intersections is the maximal building set. The variety \(X\) is smooth and projective, \(\rho\) is an isomorphism over \(U\), and the reduced boundary \(D=X\setminus\rho^{-1}(U)\) is a simple normal crossings divisor. Its components \(E_\pi\) correspond to \(\pi\in\Part\); for \(r_\pi=1\) they are the strict transforms of the hyperplanes. The hyperplane \(t=0\) is not included in the boundary.
+
+\begin{lemma}\label{lem:bundle}
+The following identities hold:
+\begin{align}
+ K_X+D &\sim \rho^*\cO_Y(-n)+\sum_{\pi\in\Part}r_\pi E_\pi,\label{eq:canonical}\\
+ \cO_X(F_\pi)&\simeq \rho^*\cO_Y(1)\otimes\lambda_\pi^*\cO(-1),
+ & F_\pi&=\sum_{\tau\preceq\pi}E_\tau.\label{eq:ideal}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+At the generic point of \(L_\pi\), the earlier blowups at smaller subspaces do not change the local model. The exceptional divisor arising there has relative canonical coefficient \(r_\pi-1\), and its generic point is unchanged by the later blowups. The coefficient for a strict transform is zero, in agreement with \(r_\pi=1\). Adding \(D\) gives \eqref{eq:canonical}.
+
+The graph description gives a map from \(X\) to the blowup of each \(L_\pi\). Thus \(I_{L_\pi}\cO_X\) is invertible. At the generic point of \(E_\tau\), this ideal vanishes to order one if \(L_\tau\subseteq L_\pi\), since its generators are linear, and otherwise has order zero. This computes its divisor \(F_\pi\). The forms \(h_i-h_j\), \(i\sim_\pi j\), generate \(I_{L_\pi}(1)\); their pullbacks after dividing by the canonical section of \(F_\pi\) give the morphism \(\lambda_\pi\) and \eqref{eq:ideal}.
+\end{proof}
+
+At a place \(v\) use the usual absolute values, in particular \(|p|_p=p^{-1}\). For \(P\in\rho^{-1}(U)(\Q)\), an explicit local Weil function for \(F_\pi\) is
+\[
+ \mu_{\pi,v}(P)
+ =\log\frac{\max(|t|_v,|h_2|_v,\dots,|h_n|_v)}
+                  {\max_{i<j,\ i\sim_\pi j}|h_i-h_j|_v}.
+\]
+Indeed this is the metric for \eqref{eq:ideal} induced by the projective max norms. Define the local Weil functions \(\nu_{\pi,v}\) of \(E_\pi\) by inversion of
+\(\mu_{\pi,v}=\sum_{\tau\preceq\pi}\nu_{\tau,v}\). Put
+\[
+ W_v(P)=\sum_{\pi\in\Part}r_\pi\nu_{\pi,v}(P),\qquad
+ M=\max(1,|h_2|,\dots,|h_n|)
+\]
+when \(t=1\). With these choices \eqref{eq:canonical} becomes
+\begin{equation}\label{eq:height}
+ h_{K_X+D}(P)=-n h(\rho(P))+\sum_v W_v(P).
+\end{equation}
+This is an allowed projective height presentation: after inversion it is an integer linear combination of the heights from \(\rho\) and the \(\lambda_\pi\). Tensor products of the pulled-back globally generated line bundles, with all products of their generators, realize the positive and negative parts of this combination.
+
+\begin{lemma}\label{lem:contact}
+Suppose \(t=1\) and \(h_1,\dots,h_n\) are distinct integers. Let \(\pi_{p,k}\) be the partition of the labels by equality of \(h_i\) modulo \(p^k\). Then
+\begin{equation}\label{eq:contact}
+ \nu_{\pi,p}(P)=(\log p)\,\#\{k\geq1:\pi_{p,k}=\pi\},
+ \qquad
+ W_p(P)=(\log p)\sum_{k\geq1}(n-\#\pi_{p,k}).
+\end{equation}
+Also, \(W_\infty(P)\) is bounded below by an effective constant depending only on \(n\).
+\end{lemma}
+
+\begin{proof}
+At a finite prime the numerator of the local max-norm formula is one. Its denominator yields the minimum \(p\)-adic valuation of the within-block differences. This is the number of depths \(k\) at which \(\pi_{p,k}\preceq\pi\). Inversion gives \eqref{eq:contact}; the depth partitions eventually become discrete, and the sums are finite. This calculation uses the rational local functions and holds at every prime.
+
+For the archimedean assertion, let \(u_{ij}\) be the minimum over chains joining \(i\) to \(j\) of the maximum of \(|h_a-h_b|\) over the steps in the chain. This is an ultrametric and
+\[
+ u_{ij}\le |h_i-h_j|\le (n-1)u_{ij}.
+\]
+The right inequality follows by summing along a minimizing simple chain. Replace \(\mu_{\pi,\infty}\) by
+\(\mu^0_\pi=\min_{i<j,\ i\sim_\pi j}\log(2M/u_{ij})\); the change is at most \(\log(2(n-1))\). At real depth \(z\ge 0\), the relation \(u_{ij}\le 2M e^{-z}\) defines a partition. Then \(\mu^0_\pi\) is the measure of the depths with a partition coarser than \(\pi\). Its inversion is nonnegative since it counts the time in each exact partition. Inverting the bounded error, over this fixed finite poset, gives the asserted effective lower bound.
+\end{proof}
+
+\section{The height inequality and the exceptional set}
+
+Use Theorem A of OpenAI \cite{Vojta}, over \(\Q\) in degree bound one, with \(A=\rho^*\cO_Y(1)\). This line bundle is big since \(\rho\) is birational, and we use \(h_A=h\circ\rho\). We may use as a proper integral model the schematic closure of the graph over \(\Z\). As the closed subset for the count, use the inverse image under the model projection of the vanishing of \(\prod_{i<j}(h_i-h_j)\); its generic support is exactly \(D\). A retained prime then enters the truncated count precisely when some coordinates coincide modulo \(p\), and enters only once. Any model-excluded prime contributes zero to the count but still has its full local height in \eqref{eq:height} and \eqref{eq:contact}. These observations do not require good reduction of the resolution at a prime dividing a large power of \(b\).
+
+With \(\eta>0\) fixed, Theorem A yields a proper closed \(Z\subset X\) containing \(D\) and an effective constant \(C\). Since the discriminant term is zero over \(\Q\), outside \(Z\) it gives
+\[
+ \sum_v W_v(P)-N^{(1)}_S(D,P)
+ \le (n+\eta)h(\rho(P))+C.
+\]
+Take a tuple of admissible integers in Theorem \ref{thm:CRT}, translate one to \(h_1=0\), and assume its lift is outside \(Z\). If \(p^e\parallel b\), then for \(1\le k\le e\) the partition has at most \(d\) blocks. By \eqref{eq:contact}, subtracting at most one \(\log p\) leaves a contribution at least \((n-d-1)e\log p\). At any other finite prime the net contribution is nonnegative, since a nonzero count requires at least one collision. The archimedean contribution is bounded below by Lemma \ref{lem:contact}. Hence
+\begin{equation}\label{eq:main}
+ (n-d-1)\log b\le (n+\eta)\log M+C',
+\end{equation}
+where \(C'\) is effective and independent of the tuple and the residue classes.
+
+To prove Theorem \ref{thm:CRT}, we may suppose \(0<\varepsilon<1\). Fix \(\eta=1\) and choose \(n\ge 3\) so that \((n+1)\varepsilon>d+2\). The image \(\rho(Z)\) is closed and proper, by properness and the dimension inequality. Choose a nonzero polynomial in the affine chart \(t=1\) that vanishes on this image, and multiply it by the Vandermonde product \(\prod_{i<j}(h_i-h_j)\). Let \(D_0\) be the degree of the resulting nonzero polynomial. Given a set \(S\) of admissible integers, fix \(x_1\in S\). If \(|S|>D_0\), the polynomial cannot vanish on the full Cartesian grid \((S-x_1)^{n-1}\), by elementary polynomial interpolation. A point of nonvanishing gives a tuple of distinct elements with a lift outside \(Z\). Since its span is at most \(b^{1-\varepsilon}\), we have \(M\le b^{1-\varepsilon}\). Inequality \eqref{eq:main} then gives
+\[
+ \bigl((n+1)\varepsilon-d-2\bigr)\log b\le C'.
+\]
+The coefficient is positive. Above the resulting bound on \(b\), there are at most \(D_0\) admissible integers; below it, the length of the interval gives a uniform bound. For rational \(\varepsilon\) the exceptional image and a nonzero vanishing polynomial are computable by elimination, so this also proves the asserted effectivity.
+
+\section{Polynomial congruences}
+
+\begin{proof}[Proof of Corollary \ref{cor:quadratic}]
+For \(p^e\parallel b\) put \(v=\min(v_p(a),e)\). If \(v=e\), every root is divisible by \(p^{\lceil e/2\rceil}\). If \(v<e\), the existence of a root forces \(v\) even, and every root has valuation \(v/2\). Let \(g\) be the product of these indicated common prime powers. Write \(x=gy\) and \(b'=b/\gcd(b,g^2)\). A prime of \(b'\) occurs only in the second case, and the resulting congruence for \(y\) has a unit right side. There are at most two possible residues for \(y\) at an odd prime power and at most four at a power of two. An interval of length at most \(\sqrt b\) becomes an interval of length at most \(\sqrt b/g\le\sqrt{b'}\). If \(b'=1\) it contains at most two integers; otherwise apply Theorem \ref{thm:CRT} with \(d=4\) and \(\varepsilon=1/2\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:Squarefree}]
+Monicity gives at most \(d\) roots modulo every prime. If \(p^2\mid b\), the discriminant condition makes these roots simple, so each has at most one lift to a root modulo \(p^e\). Thus the root sets of the maximal prime powers satisfy Theorem \ref{thm:CRT}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:KS}]
+Partitioning \(I\) reduces us to length at most \(b^{1/m}\). The cases \(b=1\), degree zero, and at most one solution are immediate. For \(m=1\), at any prime dividing \(b\) where a linear root exists, the linear coefficient is a unit by coefficient primitivity. The congruence therefore has just one possible residue modulo \(b\). Assume \(m\geq 2\) and let \(S\) be the set of at least two solutions in the interval.
+
+For each \(p^e\parallel b\) set \(\ell_p=\min_{x\ne x'\in S}v_p(x-x')\), and put \(g=\prod_{p\mid b}p^{\ell_p}\). Fix \(a\in S\) and write \(x=a+gy\). Let \(t_p\) be the content valuation (minimum coefficient valuation) of \(F(Y)=f(a+gY)\) at \(p\). Translation by \(a\) is an invertible integral change of coefficients, so \(f(a+Y)\) has a unit coefficient at \(p\). Substitution of \(gY\) yields \(t_p\le m\ell_p\).
+
+If \(E=e-t_p>0\), the primitive polynomial \(G=F/p^{t_p}\) must vanish modulo \(p^E\) on the transformed solutions. Those solutions occupy at least two different residue classes modulo \(p\), by the choice of \(\ell_p\). Factor \(G\) over a finite extension of \(\Q_p\). Normalize each nonintegral-root factor \(Y-\alpha\) by dividing it by \(-\alpha\), so it is a unit on all integral inputs. All the resulting factors have Gauss norm one; the remaining scalar is a unit by primitivity and multiplicativity of Gauss norm. Reduction modulo the maximal ideal now shows that at most \(m-1\) roots, counted with multiplicity, reduce to any one of the attained residues, because there is another attained root residue as well. For each transformed solution \(y\), only the roots reducing to \(y\) can contribute positive valuation. Thus at least one of those roots satisfies \(v_p(y-\alpha)\ge E/(m-1)\), also when \(G(y)=0\). Two integers close to the same root in this sense are congruent modulo \(p^{\lceil E/(m-1)\rceil}\). At most \(m\) residue classes modulo this prime power suffice.
+
+It follows that the transformed solutions belong to at most \(m\) classes at each maximal prime power of
+\[
+ b'=\prod_{\substack{p^e\parallel b\\ e>t_p}}
+ p^{\lceil(e-t_p)/(m-1)\rceil}
+ \ \ge\ (b/g^m)^{1/(m-1)}.
+\]
+Their interval length is at most \(b^{1/m}/g\le (b')^{1-1/m}\). Apply Theorem \ref{thm:CRT} with \(d=m\) and \(\varepsilon=1/m\), treating \(b'=1\) directly. This bounds the original set uniformly for the short interval; partitioning proves the claimed general bound.
+\end{proof}
+
+earpage
+\section{Related Work}
+
+Cilleruelo and Granville stated Conjectures 9--11 in \cite[\S 4]{CG}; their determinant argument gives uniform bounds on the scale \(b^{1/d-\delta}\) for the CRT question and a logarithmic bound at the square-root scale in the quadratic case. Ernie Croot's Question 6 in \cite{Croot} asks for a constant bound for roots of a monic degree-\(d\) polynomial in \([-N^\theta,N^\theta]\), with squarefree \(N\) and \(0\le\theta<1\). It follows by splitting that interval in two and applying Corollary \ref{cor:Squarefree}. Konyagin and Steger \cite[p.~74 of the Russian original]{KS} explicitly ask whether a constant bound holds on intervals of length \(O(q^{1/m})\) for polynomials of degree at most \(m\) whose coefficients are collectively coprime to \(q\); this is the short-interval part of Theorem \ref{thm:KS}.
+
+The short-arc problem for lattice points on circles in \cite{CGcircles} concerns points constrained to a circle, rather than arbitrary choices of local residue classes. The recent extremal-progression result \cite{Cheng} concerns the maximum number of squares in long arithmetic progressions; its residue-class estimate does not give the uniform boundedness for arbitrary local classes studied here. The geometric construction in our proof is standard \cite{DCP,Li}; the arithmetic step is to identify its local divisor contacts with the residue partitions at all prime-power depths.
+
+\section*{AI Usage and Review}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the reduction and manuscript. A separate OpenAI Dot (GPT-6.3 Astra, Max reasoning) review verified the local contact calculation and gave the endpoint argument. The reduction in this note is not a Lean formalization. Sutherland's report \cite{Suth} records checks of the upstream Lean challenge statements; those checks do not cover this reduction.
+
+\begin{thebibliography}{10}
+\bibitem{CG} J. Cilleruelo and A. Granville, Lattice points on circles, squares in arithmetic progressions and sumsets of squares, in \emph{Additive Combinatorics}, CRM Proc. Lecture Notes 43, AMS, 2007, pp.\ 241--262.
+First posted 3 August 2006, \href{https://arxiv.org/abs/math/0608109}{arXiv:math/0608109v1}; \href{https://dms.umontreal.ca/~andrew/PDF/Conjavi.pdf#page=9}{author version, \S4}.
+\bibitem{CGcircles} J. Cilleruelo and A. Granville, Close lattice points on circles, \emph{Canad. J. Math.} 61 (2009), 1214--1238. \href{https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/close-lattice-points-on-circles/E14DBCBF07B4B98FECF3282E2BA672B5}{Journal}.
+\bibitem{Cheng} L. Cheng, Proof of the Bombieri--Granville--Pintz conjecture, preprint, 14 December 2026. \href{https://www.alphaxiv.org/abs/2612.bcg}{Primary posted version}.
+\bibitem{Croot} E. Croot, Research problems in arithmetic combinatorics, 13 July 2006, Question 6. \href{https://ecroot.math.gatech.edu/questions.pdf#page=3}{Author PDF}.
+\bibitem{DCP} C. De Concini and C. Procesi, Wonderful models of subspace arrangements, \emph{Selecta Math. (N.S.)} 1 (1995), 459--494. \href{https://doi.org/10.1007/BF01589496}{DOI}.
+\bibitem{KS} S. V. Konyagin and T. Steger, On polynomial congruences, \emph{Mat. Zametki} 55 (1994), no.~6, 73--79; English translation, \emph{Math. Notes} 55 (1994), 596--600. \href{https://www.mathnet.ru/eng/mzm2210}{Original and bibliographic record}; \href{https://doi.org/10.1007/BF02110354}{DOI}.
+\bibitem{Li} L. Li, Wonderful compactification of an arrangement of subvarieties, \emph{Michigan Math. J.} 58 (2009), 535--571. \href{https://arxiv.org/abs/math/0611412v2}{Author version}, Definition 1.1 and Theorems 1.2--1.3.
+\bibitem{Vojta} OpenAI, Vojta's conjecture and strong Bombieri--Lang, preprint, 11 December 2026, Theorem A. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Pinned paper}.
+\bibitem{Suth} A. Sutherland, Vojta's conjecture and strong Bombieri--Lang: verification status, 15 December 2026. \href{https://math.mit.edu/~drew/vojta/}{Report}.
+\end{thebibliography}
+
+\end{document}
