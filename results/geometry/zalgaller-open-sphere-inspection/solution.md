@@ -82,7 +82,7 @@ For completeness, at \(a=1\) put \(D=b^2+\cos\psi\), \(\ell=bR^2/D\), \(h=(1+\co
 \]
 The companion calculation bounds twice this expression strictly below \(-1/5\) for \(b\in[2.18,2.20]\). Thus Zalgaller's curve can be strictly shortened, independently of any rounding in his reported length.
 
-![The inspection curve (left) and its planar development (right). The chord is orange and the equator portion is blue.](inspection.pdf)
+[Illustration: the inspection curve and its planar development (PDF).](inspection.pdf) The chord is orange and the equator portion is blue.
 
 ## References and verification
 
