@@ -2,7 +2,7 @@
 
 Among all Alexandrov perimeter gluings of the unit-area regular hexagon, the unique optimum up to source symmetries is the tetrahedron obtained by identifying three consecutive corners and reflecting each intervening arc about its midpoint. The maximum is \(1/(18\,3^{1/4})\), about 0.04221309, below the square's maximum.
 
-This settles the regular-hexagon case of the Akiyama–Nakamura comparison reported by [Kano, Ruiz, and Urrutia (2007), §3.3](https://doi.org/10.1007/s00373-007-0720-5). It does not settle the conjecture over all regular polygons.
+This settles the regular-hexagon case of the Akiyama–Nakamura comparison reported by [Kano, Ruiz, and Urrutia (2007), §3.3](https://doi.org/10.1007/s00373-007-0720-5). This case is used in [the full regular-polygon theorem](../akiyama-nakamura-volume-conjecture/).
 
 - [Proof (PDF)](note.pdf)
 - [Proof (Markdown)](solution.md)

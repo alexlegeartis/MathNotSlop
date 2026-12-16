@@ -1,6 +1,6 @@
 # The Maximum Volume Folded from an Equilateral Triangle (2007)
 
-**Status:** Exact solution for a fixed equilateral triangle and comparison with the square. The conjecture for all regular polygons remains open.
+**Status:** Exact solution for a fixed equilateral triangle and comparison with the square. This case is used in [the full regular-polygon theorem](../akiyama-nakamura-volume-conjecture/).
 
 The maximizing Alexandrov gluing of a unit-area equilateral triangle is unique up to symmetry and has volume \(0.05574488<V<0.05574490\). The folding parameter is specified by a sextic polynomial and a rational isolating interval. The square has a larger maximum.
 
