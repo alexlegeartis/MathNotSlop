@@ -1,5 +1,13 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+## Arbitrary odd prime power by a square or cube (16 December 2026)
+
+For distinct odd primes \(p,r\), all \(a\ge1\) and \(b\ge0\), and \(c=2,3\), deleting \(C_{2^b}\) from an odd-cardinality spectral pair in \(C_{2^b}\times C_{p^a}\times C_{r^c}\) is injective on both members and preserves the **given** projected spectral pair. There is no restriction on which prime is larger. Spectrality and translational tiling are consequently equivalent for odd-cardinality sets in these groups, using the known odd-order result of Malikiosis after projection. The paper includes the complete arbitrary-power-by-square proof in its appendix.
+
+- [Full proof (PDF)](arbitrary-cube.pdf) · [Proof map](arbitrary-cube.md) · [LaTeX](arbitrary-cube.tex)
+
+The result does not cover general even cardinalities or the real-line conjecture. The two-fourth-power theorem below is separate.
+
 ## Quintic-by-square and quintic-by-cubic extensions (16 December 2026)
 
 For distinct odd primes \(p,r\), arbitrary \(b\ge 0\), and \(c=2,3\), projection away from \(C_{2^b}\) preserves both given members of every odd-cardinality spectral pair on \(C_{2^b}\times C_{p^5}\times C_{r^c}\). If the cubed prime \(r\) is the smaller prime, the exponent \(5\) on \(p\) can be replaced by any positive integer. In all these cases an odd-cardinality set is spectral if and only if it tiles.
