@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Leb}{\lambda}
+\title{Failure of Scalar Subsequence Convergence in \texorpdfstring{$L_1[0,1]$}{L1[0,1]} (1996)}
+\author{Alexey Kravatskiy\\[3pt]\small Assisted by OpenAI Dot.}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt] December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question~3.9 of Dilworth and Girardi in the negative: $L_1[0,1]$ does not have property $(D_\infty)$. A sequence of finite-valued maps in the unit ball of $L_\infty([0,1];L_1[0,1])$ converges to zero scalarly in measure, yet each subsequence admits one indicator test for which the evaluations stay at least $5/12$ infinitely often almost everywhere.
+\end{abstract}
+
+\section{Original Question}
+
+A sequence $(f_n)$ of strongly measurable $X$-valued functions on the Lebesgue interval is \emph{scalarly null in measure} if $x^* f_n\to0$ in measure for each $x^*\in X^*$. It is \emph{scalarly null almost everywhere} if $x^*f_n\to0$ almost everywhere for each $x^*$, allowing the exceptional set to depend on $x^*$. Property $(D_\infty)$ asserts that a sequence bounded in $L_\infty([0,1];X)$ that converges scalarly in measure has a subsequence converging scalarly almost everywhere. Dilworth and Girardi showed that \(L_1\) fails the analogous property for every finite \(p\), when the bounds are in \(L_p([0,1];X)\). They left the bounded case open and asked in their 1996 preprint \cite[Question~3.9, p.~13]{DG}:
+\begin{quote}
+Does $L_1$ enjoy $(D_\infty)$?
+\end{quote}
+The question was also recorded by Rodr\'iguez \cite[Problem~5.8]{Rodriguez}. We use $X=L_1([0,1]_t)$ and let $s\in[0,1]$ be the variable of the $X$-valued maps.
+
+\begin{theorem}\label{thm:negative}
+There is a sequence $(f_n)$ of finite-valued, strongly measurable functions $[0,1]_s\to X$ in the unit ball of $L_\infty([0,1]_s;X)$ which is scalarly null in measure, but for every subsequence $(f_{n_k})$ there is a measurable $A\subset[0,1]_t$ such that
+\[
+ \int_A f_{n_k}(s)(t)\,dt\ge 5/12
+ \quad\text{for infinitely many }k,\quad\text{for almost every }s .
+\]
+In particular, $L_1[0,1]$ fails $(D_\infty)$.
+\end{theorem}
+
+\section{Proof}
+
+On the $t$-interval, choose mutually independent random variables $(U_n,r_n)_{n\ge1}$, where each $U_n$ is uniform on $[0,1]$ and each $r_n$ is a symmetric sign, independent also of $U_n$. On the $s$-interval choose independent integers $J_n$ with
+\[
+ \Leb(J_n=j)=p_j=2^{-j}\qquad(j\ge1).
+\]
+Such variables can be obtained using disjoint groups of independent binary digits of $s$ and of $t$, ignoring the null set of ambiguous expansions. Set $q_j=2^{-3j}$ and define
+\[
+ \phi_{n,j}(t)=q_j^{-1}r_n(t)\ind_{\{U_n(t)\le q_j\}},\qquad
+ f_n(s)=
+ \begin{cases}
+ \phi_{n,J_n(s)},&J_n(s)\le n,\\
+ 0,&J_n(s)>n .
+ \end{cases}
+\]
+Since $\|\phi_{n,j}\|_{L_1}=1$, $(f_n)$ is in the asserted unit ball and each $f_n$ is a finite-valued simple function.
+
+\subsection*{Scalar convergence in measure}
+
+For each fixed $j$, the functions $\sqrt{q_j}\phi_{n,j}$, as $n$ varies, form an orthonormal sequence in $L_2([0,1]_t)$: they have unit norm and are centered and independent for distinct $n$. For any $h\in L_\infty([0,1]_t)$, Bessel's inequality yields
+\[
+ \int_0^1 h(t)\phi_{n,j}(t)\,dt\longrightarrow0
+ \qquad \text{for each fixed }j.
+\]
+For any $\delta>0$ and integer $M$, all the pairings with $1\le j\le M$ are eventually smaller than $\delta$ in absolute value. Hence for all sufficiently large $n$,
+\[
+ \Leb\left\{s:\left|\int_0^1 h(t) f_n(s)(t)\,dt\right|>\delta\right\}
+ \le \Leb(J_n>M)=2^{-M}.
+\]
+Since $M$ is arbitrary and $L_\infty([0,1]_t)$ is the dual of $X$, this proves scalar convergence to zero in measure.
+
+\subsection*{An indicator test for each subsequence}
+
+Fix any increasing sequence $(n_k)$. Let $j_k$ be the unique integer satisfying $2^{j_k-1}\le k<2^{j_k}$. It satisfies $j_k\le k\le n_k$, and
+\[
+ \sum_k p_{j_k}=\sum_{j\ge1}2^{j-1}2^{-j}=\infty,
+ \qquad
+ \sum_k q_{j_k}=\sum_{j\ge1}2^{j-1}2^{-3j}=\frac16.
+\]
+In the $t$-interval put $E_k=\{U_{n_k}\le q_{j_k}\}$, $C_{k-1}=\bigcup_{i<k}E_i$, and define one measurable set
+\[
+ A=\bigcup_{k\ge1}\bigl((E_k\setminus C_{k-1})\cap\{r_{n_k}=1\}\bigr).
+\]
+On $E_k\setminus C_{k-1}$ the set $A$ selects exactly the positive sign. On $E_k\cap C_{k-1}$, its indicator is already determined by the variables of indices $n_i$, $i<k$, so the contribution to the integral of $r_{n_k}\ind_A$ there is zero by independence and centering of $r_{n_k}$. Consequently,
+\[
+ \int_A \phi_{n_k,j_k}(t)\,dt
+ =\frac1{2q_{j_k}}\Leb(E_k\setminus C_{k-1})
+ =\frac12\Leb(C_{k-1}^{\,c})
+ \ge \frac12(1-\tfrac16)=\frac5{12}.
+\]
+On the $s$-interval the events $\{J_{n_k}=j_k\}$ are independent, with probabilities $p_{j_k}$ of divergent sum. They occur infinitely often almost surely by the second Borel--Cantelli lemma. At each such occurrence $f_{n_k}(s)=\phi_{n_k,j_k}$, since $j_k\le n_k$. This proves the theorem.
+
+\section{Related Work}
+
+Dilworth and Girardi \cite[Theorem~3.8 and Corollary~4.11]{DG} proved failure of $(D_\infty)$ for $C[0,1]$ and failure of $(D_p)$ for $L_1[0,1]$ when $p<\infty$, leaving the $L_\infty$-bounded endpoint in Question~3.9. The distinction between the spaces $L_1[0,1]$ and $\ell_1$ is essential: their Theorem~3.6 gives a positive subsequence theorem for $\ell_1$, even without a uniform $L_\infty$ bound. The example here also meets the finite-range and indicator-testing formulation following their question. It uses centered signed densities and a single measurable test set for each subsequence, rather than point evaluations or unbounded $X$-norms.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the construction, located the sources, and drafted the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review independently checked the orthonormality argument, the single indicator test, and the almost-everywhere obstruction for arbitrary subsequences.
+
+\begin{thebibliography}{9}
+\bibitem{DG}
+S.~J. Dilworth and M. Girardi,
+\href{https://www.sciencedirect.com/science/article/pii/S0022247X00974596}{On various modes of scalar convergence in $L_0(X)$},
+\emph{J. Math. Anal. Appl.} \textbf{259} (2001), no.~2, 660--684.
+See \href{https://arxiv.org/pdf/math/9604212v1\#page=13}{Question~3.9 in arXiv:math/9604212v1} (1996).
+
+\bibitem{Rodriguez}
+J. Rodr\'iguez,
+\href{https://doi.org/10.2989/16073606.2017.1315749}{Open problems in Banach spaces and measure theory},
+\emph{Quaest. Math.} \textbf{40} (2017), 811--832.
+See \href{https://arxiv.org/pdf/1607.07787v1\#page=15}{Problem~5.8 in arXiv:1607.07787v1} (2016).
+\end{thebibliography}
+
+\end{document}

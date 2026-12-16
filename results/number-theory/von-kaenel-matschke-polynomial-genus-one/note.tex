@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\wh}{\widehat h}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\hypersetup{pdftitle={Polynomial bounds for integral points on genus-one curves (2016)},pdfauthor={Alexey Kravatskiy}}
+\title{Polynomial bounds for integral points on genus-one curves (2016)}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Von K\"anel and Matschke conjectured in 2016 that the number of
+\(S\)-integral points on a fixed hyperbolic genus-one curve is
+polynomial in the size of \(S\), with an exponent depending only
+on the rank of the Jacobian. We deduce this from the effective
+truncated Vojta inequality. In rank \(r\ge 3\) we obtain the
+exponent \(r/2\), with linear growth in rank one and an
+\(s\log(s+2)\) bound in rank two. The proof includes torsors
+without a chosen rational origin and all finite nonempty sets
+of primes \(S\). The implied constant for a fixed curve and
+integral model is effective.
+\end{abstract}
+
+\section{Original Question}
+
+Let \(X\) be a smooth projective geometrically connected curve of
+genus one over a number field \(K\), let \(D\subset X\) be a nonempty
+reduced divisor, and let \(Y\) be a fixed separated, finite-type
+integral model of \(X\setminus D\) over \(\OO_K\) or a localization
+of it. Sections are determined by their generic point because
+the base is integral and the model is separated. Write \(J=\Pic^0(X)\) and \(r=\rank J(K)\).
+In the original statement \(K=\Q\), \(Y=(X,D)\) is a
+hyperbolic genus-one curve over an open subscheme of \(\Spec\Z\),
+and \(T=\Spec\Z\setminus S\). Von K\"anel and Matschke
+ask for a bound \(\lvert Y(T)\rvert\le c_Y|S|^{c_r}\), allowing the prefactor to depend on the fixed model but not on the set of primes. They specify the dependence in \cite[\S11.11.3, p.~150]{vKM}:
+\begin{quote}
+constants \(c_Y\) and \(c_r\), depending only on \(Y\) and \(r\) respectively
+\end{quote}
+Their Conjecture~2 concerns Mordell curves; the conjecture at
+the end of the same 2016 preprint has the full genus-one scope.
+The latter statement is also recorded as \cite[Conjecture~1]{vK}.
+
+\begin{theorem}\label{thm:main}
+Let \(K,X,D,Y\) be as above. Uniformly over all finite sets \(S\)
+of finite places of \(K\), with \(s=|S|\), one has
+\[
+ \#Y(\OO_{K,S})\ll_{K,Y}
+ \begin{cases}
+  1,& r=0,\\
+  s+1,& r=1,\\
+  (s+1)\log(s+2),& r=2,\\
+  (s+1)^{r/2},& r\ge3 .
+ \end{cases}                                                    \tag{1}\label{eq:target}
+\]
+The implied constant is computable from the fixed field, curve,
+boundary and model. No exact rank or set of generators is
+required as input.
+\end{theorem}
+
+For the original conjecture, where \(s\ge1\), this gives for instance
+\(c_0=0\), \(c_1=1\), any fixed \(c_2>1\), and \(c_r=r/2\) for
+\(r\ge3\). It does not address the separate question in
+\cite[\S11.11.3, Question~2]{vKM} where \(|S|\) is replaced by
+\(\log\max S\).
+
+\section{A height bound from the actual primes of contact}
+
+Fix a finite extension \(L/K\) splitting the boundary. Choose
+one point \(b_0\) of \(D(L)\) as origin and identify \(X_L\) with
+the elliptic curve \(J_L\) by \(P\mapsto [P-b_0]\).
+We write \(E=J_L\), denote the image boundary again by \(D\),
+and put \(H(Q)=\wh_E(Q)\), the canonical height for the divisor
+\((O)\). In particular \(O\in D\). Use a short Weierstrass
+equation \(y^2=x^3+Ax+B\) for \(E\), with \(A,B\in\OO_L\).
+Multiplying \(x,y\) by the square and cube of a common denominator
+gives such a model.
+
+Choose a fixed set \(U\) of places of \(L\), including the
+archimedean ones, so that outside \(U\) the chosen projective
+Weierstrass model is smooth, the sections in \(D(L)\) are disjoint,
+and \(Y_L=E\setminus D\) extends to an isomorphism of the corresponding
+models. This is a finite calculation: spread the generic
+isomorphism and its inverse over a localization by clearing the
+denominators of their finite equations and overlap identities;
+also omit the primes of the discriminant and at collisions
+of the boundary sections. For a point \(P\in Y(\OO_{K,S})\)
+write \(Q=[P-b_0]\). Then any prime of \(L\) outside \(U\)
+where the reduction of \(Q\) meets \(D\) lies above \(S\).
+Denote this set of contact primes by \(T(Q)\). Each of them meets
+a unique boundary section over its residue field. Write
+\[
+ w_{\mathfrak q}=\frac{\log\#\kappa(\mathfrak q)}{[L:\Q]},
+ \qquad
+ N(Q)=\sum_{\mathfrak q\in T(Q)}w_{\mathfrak q}.
+\]
+
+\begin{lemma}\label{lem:height}
+There is a computable constant \(C\ge 1\) and a fixed finite
+closed subset of \(E\) such that, for all the indicated points
+outside this subset,
+\[
+ H(Q)\le 2N(Q)+C.                                    \tag{2}\label{eq:height}
+\]
+\end{lemma}
+
+\begin{proof}
+Use the absolute logarithmic height \(h\) on \(\PP^1\).
+For \(R\in E(L)\) we use
+\[
+ |h(x(R))-2H(R)|\le C_x,\qquad
+ |h(x(R)^3+Ax(R)+B)-3h(x(R))|\le C_f,                       \tag{3}\label{eq:compare}
+\]
+away from \(O\), with computable constants.
+For the second comparison use the homogeneous degree-three
+presentation of \(z\mapsto z^3+Az+B\) on \(\PP^1\). For the first
+use the degree-four map induced by duplication and telescope its
+height comparison. More explicitly, for any degree-\(m\) map
+of \(\PP^1\), two homogeneous polynomials without common root
+supply an upper norm bound from their coefficients; homogeneous
+B\'ezout identities representing powers of the individual
+coordinates supply the reverse bound. Sum these local bounds;
+only finitely many finite places contribute. For duplication
+the resulting bound on \(h(x(2R))-4h(x(R))\), with \(x(O)=\infty\),
+divided by \(3\) bounds the error in the telescoping comparison
+\cite[Chapter~VIII, \S9]{Silverman}.
+
+The maps \(x,y:E\to\PP^1\) have pole divisors \(2(O)\) and \(3(O)\),
+respectively. For each boundary point \(b\) present \(\OO(b)\)
+as \(\OO(3b)-\OO(2b)\), using the maps \(y(Q-b),x(Q-b)\).
+Their difference gives the height
+\[
+  h_{(b)}(Q)=h(y(Q-b))-h(x(Q-b)).
+\]
+By \(2h(y)=h(x^3+Ax+B)\) and \eqref{eq:compare}, this differs from
+\(H(Q-b)\) by at most \((C_f+C_x)/2\).
+Sum the height presentations by tensoring their generating
+tuples. Since \(K_E\) is trivial, the resulting height \(h_D\)
+presents \(K_E+D\). All the canonical heights \(H(Q-b)\)
+are nonnegative and the one for \(b=O\) is \(H(Q)\), so
+\(h_D(Q)\ge H(Q)-|D|(C_f+C_x)/2\).
+
+Apply OpenAI's effective truncated Vojta inequality
+\cite[Theorem A]{OAI} over \(L\), with degree bound one,
+\(A_0=2(O)\), \(h_{A_0}=h\circ x\), and tolerance \(1/4\).
+Here \(E\) is smooth, proper and integral, \(D\) is reduced with
+geometric normal crossings, and \(A_0\) is ample. Use the fixed
+model and \(U\) as exclusions, \emph{not} the varying primes above
+\(S\). Its truncated count is \(N(Q)\); the discriminant of \(L\)
+is fixed. The theorem gives a computable proper closed subset
+of \(E\), hence a finite set; off it we obtain
+\(H(Q)\le N(Q)+\tfrac12H(Q)+O_{E,L,D}(1)\) with effective
+error. Rearranging proves \eqref{eq:height}.
+\end{proof}
+
+\section{Counting in one translate of the ground-field lattice}
+
+If \(X(K)\) is empty, the result is immediate. Otherwise the images
+of \(X(K)\) lie in a single translate of \(J(K)\) inside \(J(L)\):
+the difference of the images of \(P,P'\in X(K)\) is the
+\(K\)-rational divisor class \([P-P']\). Thus after quotienting
+\(J(L)\) by torsion they lie in an affine subspace of dimension
+\(r\) in the Euclidean space defined by the canonical height
+pairing. Each class in this torsion quotient has at most
+\(\#J(K)_{\mathrm{tors}}\) representatives among the points
+being counted. This proves \eqref{eq:target} for \(r=0\).
+No \(K\)-rational origin or base point needs to be computed.
+
+We use two local inequalities. If \(R\ne O\) reduces to
+\(O\) at a finite good place \(\mathfrak q\notin U\), then
+\(\ord_{\mathfrak q}(x(R))\le-2\). Indeed integral \(x\) implies
+integral \(y\), in which case \([x:y:1]\) does not reduce to \(O\).
+For \(x\) of negative valuation the term \(x^3\) uniquely
+dominates \(Ax+B\), and \(2\ord_{\mathfrak q}(y)=3\ord_{\mathfrak q}(x)\).
+Therefore \(h(x(R))\ge 2w_{\mathfrak q}\) and
+\(H(R)\ge w_{\mathfrak q}-C_x/2\).
+
+First, if \(Q\notin D\) reduces to a mark \(b\) at \(\mathfrak q\),
+apply this inequality to \(Q-b\).
+Using \(H(Q-b)\le 2H(Q)+2H(b)\), we obtain
+\[
+ H(Q)\ge \tfrac12w_{\mathfrak q}-H(b)-C_x/4 .
+\]
+Choose a computable rational \(D_1\ge 1+\max_{b\in D}H(b)+C_x/4\).
+For \(H(Q)\ge 1\), this gives
+\(H(Q)\ge \beta w_{\mathfrak q}\) with \(\beta=1/(4D_1)\):
+use the displayed inequality when \(w_{\mathfrak q}\ge4D_1\)
+and \(H(Q)\ge1\) otherwise.
+
+Second, if \(Q,Q'\) meet the same mark at the same prime,
+their difference reduces to \(O\) by the good reduction group law.
+If they are distinct modulo torsion, let \(\mu>0\) be a fixed lower
+bound for the positive canonical heights on \(E(L)\).
+Combining \(H(Q-Q')\ge\mu\) with
+\(H(Q-Q')\ge w_{\mathfrak q}-C_x/2\) shows
+\[
+ \|Q-Q'\|^2=H(Q-Q')\ge \gamma w_{\mathfrak q},\qquad
+ \gamma=\min\{1/2,\mu/[2(1+C_x/2)]\}>0.                \tag{4}\label{eq:distance}
+\]
+The bound from \(\mu\) covers the finitely small weights.
+
+Discard the finite exception set of Lemma~\ref{lem:height} and
+all points with \(H(Q)<\max\{1,2C\}\). Their number is fixed
+and effectively bounded by Northcott's theorem and \eqref{eq:compare}.
+If \(s=0\) there are no remaining points, by \eqref{eq:height}.
+For \(s\ge1\), set \(e=[L:K]\). For any remaining point we have
+\(N(Q)\ge H(Q)/4\), and there are at most \(es\) contacts.
+Discard contacts with \(w_{\mathfrak q}<H(Q)/(8es)\).
+Together they cost at most \(H(Q)/8\), so we have
+\[
+ 1\le 8\sum_{\substack{\mathfrak q\in T(Q)\\
+                      H(Q)\le 8es w_{\mathfrak q}}}
+                  \frac{w_{\mathfrak q}}{H(Q)}.        \tag{5}\label{eq:charge}
+\]
+
+Fix now a pair \((\mathfrak q,b)\) in the retained contacts.
+With \(w=w_{\mathfrak q}\) all its points satisfy
+\(\beta w\le H(Q)\le 8esw\).
+Group them into shells
+\(2^j\beta w\le H(Q)<2^{j+1}\beta w\) with \(j\ge0\), so
+\(j\le\lceil\log_2(8es/\beta)\rceil\).
+Inside one shell they lie in a ball of radius
+\((2^{j+1}\beta w)^{1/2}\). That ball intersects their affine
+\(r\)-plane in a ball of at most the same radius, and distinct
+classes are separated by at least \((\gamma w)^{1/2}\)
+by \eqref{eq:distance}. Comparing the volumes of disjoint
+balls with half the separation radius around the classes gives
+at most \((1+2\sqrt{2^{j+1}\beta/\gamma})^r\ll_{K,Y}2^{jr/2}\)
+classes. The number of representatives per class is bounded,
+and each contributes \(w/H(Q)\le2^{-j}/\beta\) in \eqref{eq:charge}.
+The total contribution for a pair is consequently at most
+\[
+  \ll_{K,Y}\sum_{0\le j\le\lceil\log_2(8es/\beta)\rceil}
+                                         2^{j(r/2-1)}.
+\]
+There are at most \(es|D|\) pairs. The series is bounded
+independently of \(s\) for \(r=1\), is \(O_{K,Y}(\log(s+2))\)
+for \(r=2\), and is \(O_{K,Y}(s^{r/2-1})\) for \(r\ge3\).
+Summing \eqref{eq:charge} and restoring the fixed initial points
+proves Theorem~\ref{thm:main}.
+
+\section{Effective constants and scope}
+
+We spell out the height minimum used above. An effective bound
+on \(E(L)_{\mathrm{tors}}\) is obtained by reduction at two
+good primes of distinct residue characteristics, using
+injectivity on prime-to-characteristic torsion. The resulting
+group orders give a finite bound with which torsion of an
+explicit point can be tested. All points with \(0<H(R)\le1\)
+are among the points with \(h(x(R))\le2+C_x\). To enumerate
+a finite superset, enumerate polynomials of degree at most
+\([L:\Q]\) with coefficients bounded via their Mahler measure,
+factor them over \(L\), and lift their roots by the Weierstrass
+equation. Delete the torsion points. For each remaining lift
+computable error bounds in the duplication limit certify a
+strictly positive lower bound for \(H(R)\). Taking the minimum
+of these bounds and \(1\) gives \(\mu\). The same polynomial
+enumeration bounds the discarded points at any fixed height.
+
+For a computable prefactor in \eqref{eq:target}, no exact
+rank computation is needed. For example, pass temporarily
+to the finite field extension \(L(E[2])/L\), include its
+dyadic and bad primes and use the Kummer injection modulo two.
+Outside those primes the smooth proper elliptic model and its
+finite \'etale multiplication-by-two map imply that point Kummer
+classes are unramified. Over this field \(E[2]\) is constant,
+so the classes are pairs of squareclasses with even valuation
+outside a fixed finite set. The dimension of that squareclass
+group is computable from the units of the localized integers
+and the \(2\)-torsion of their ideal class group. Twice this
+dimension bounds \(\rank E(L)\) and hence \(r\).
+It can be used for all numerical factors in the packing bound;
+the exponents in \eqref{eq:target} use the actual rank
+over \(K\). In particular one obtains a fully computable
+polynomial if a larger exponent is acceptable.
+
+\section*{Related Work}
+
+The use of the Mordell--Weil height pairing and annular
+packing has precedents in elliptic integral-point counting;
+see Helfgott and Venkatesh \cite[\S3]{HV}. Here the separation
+is attached to a single good prime and mark, and the
+contributions are weighted by the truncated count.
+
+There is a second route to Lemma~\ref{lem:height}. Surroca's
+\cite[Theorem~1]{Surroca} gives an effective Siegel height
+bound assuming effective \(abc\) over \(L\); the three-marked-line
+corollary of \cite{OAI} supplies that form of \(abc\).
+Use a degree-one height \([L:\Q]H\) in the relative normalization
+and take the set of integrality exclusions for the individual
+point to be the fixed bad places together with \(T(Q)\).
+A very ample multiple of \(D\) gives the affine model required
+there, agreeing with our open model after omitting finitely
+many additional fixed primes. Taking the tolerance to be
+\(|D|/2\), with Euler characteristic \(-|D|\), gives
+\(H(Q)\le (2/|D|)N(Q)+O_{K,Y}(1)\).
+This route uses \(abc\) and a Bely\u{\i} map, rather than a
+direct application of Vojta on \(X\).
+
+Recent results of Amoyal \cite[Corollary~2]{Amoyal1} and
+\cite[Theorems~4.2,~4.7]{Amoyal2} give bounds in terms
+of rank and the place set, with exponential dependence on
+\(|S|\). The reported subexponential bound of Goel
+\cite[Theorem~1.1]{Goel} is uniform as elliptic curves and
+bounded-degree number fields vary, and concerns locally
+minimal models. His Open Question~7.1 asks about growth in
+that uniform setting. Our result instead fixes the model
+and the ground field. It does not give a polynomial bound
+uniform over the curve and does not assert optimality of its
+rank-dependent exponents.
+
+\section*{AI usage}
+Developed and drafted with OpenAI Dot (Astra 6.3 Max).
+The effective truncated Vojta theorem is an external input.
+This note does not claim a Lean formalization.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the model and its contact
+test, the canonical height comparisons, the torsor and
+rank argument, the packing estimates, and the effectivity
+of the constants.
+
+\begin{thebibliography}{99}
+\bibitem{vKM}
+R. von K\"anel and B. Matschke, \emph{Solving \(S\)-unit,
+Mordell, Thue, Thue--Mahler and generalized Ramanujan--Nagell equations
+via Shimura--Taniyama conjecture}, original preprint
+\href{https://arxiv.org/pdf/1605.06079v1#page=151}{arXiv:1605.06079v1},
+19 May 2016, \S11.11.3; Memoirs Amer. Math. Soc., 2023.
+\bibitem{vK}
+R. von K\"anel, \emph{Integral points on moduli schemes},
+J. Number Theory \textbf{270} (2025), 167--237, Conjecture~1.
+\href{https://doi.org/10.1016/j.jnt.2024.07.005}{DOI}.
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+11 December 2026, Theorem A.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L211-L269}{Pinned source}.
+\bibitem{HV}
+H. A. Helfgott and A. Venkatesh, \emph{Integral points on elliptic
+curves and \(3\)-torsion in class groups}, J. Amer. Math. Soc.
+\textbf{19} (2006), 527--550.
+\href{https://arxiv.org/abs/math/0405180}{Preprint}.
+\bibitem{Surroca}
+A. Surroca, \emph{Siegel's theorem and the \(abc\) conjecture},
+Riv. Mat. Univ. Parma (7) \textbf{3*} (2004), 323--332.
+\href{https://arxiv.org/pdf/math/0408168#page=3}{Theorem~1}.
+\bibitem{Amoyal1}
+C. Amoyal, \emph{On the arithmetic of integral points on elliptic
+curves}, \href{https://arxiv.org/abs/2612.06352}{arXiv:2612.06352},
+2026.
+\bibitem{Amoyal2}
+C. Amoyal, \emph{Lang conjecture on the number of integral
+points for some families of elliptic curves},
+\href{https://arxiv.org/abs/2612.06353}{arXiv:2612.06353}, 2026.
+\bibitem{Goel}
+D. Goel, \emph{\(S\)-unit counts are subexponential;
+minimal elliptic integral points are uniformly bounded},
+\href{https://hexagonmath.org/2612.01636v1}{Hexagon 2612.01636v1},
+13 December 2026.
+\bibitem{Silverman}
+J. H. Silverman, \emph{The arithmetic of elliptic curves},
+2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}
+\end{document}
