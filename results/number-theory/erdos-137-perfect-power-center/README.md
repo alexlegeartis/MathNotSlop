@@ -1,10 +1,19 @@
-# Erdős Problem 137 for three through eleven consecutive factors (1980)
+# Erdős Problem 137 for three through twelve consecutive factors (1980)
+
+## Twelve consecutive factors
+
+**Theorem.** Every product of twelve consecutive positive integers has a prime divisor of exponent one.
+
+Three shifted quadratic progressions and an exact generalized Pell search exclude all large starts: all 1,050 remaining starts have an explicit simple prime. The exact scan below \(2^{60}\) excludes all 3,177,268 congruence proposals. The unrestricted problem remains open.
+
+- [Proof (PDF)](length-twelve.pdf) · [LaTeX](length-twelve.tex)
+- [Reproduction archive](length-twelve-replay.tar.xz) · [Large-start witnesses](length-twelve-witnesses.txt) · [Small-start receipt](length-twelve-receipt.txt)
 
 ## Ten and eleven consecutive factors
 
 **Theorem.** Every product of ten or eleven consecutive positive integers has a prime divisor of exponent one.
 
-For ten factors, the shifted quadratic progression excludes all large starts using 337 exact witnesses. The finite scan below \(2^{65}\) excludes all 211,711,212 starts passing the local tests. For eleven factors, the results for three through ten imply a contradiction in every residue class modulo 44,100. Width twelve and the unrestricted problem remain open.
+For ten factors, the shifted quadratic progression excludes all large starts using 337 exact witnesses. The finite scan below \(2^{65}\) excludes all 211,711,212 starts passing the local tests. For eleven factors, the results for three through ten imply a contradiction in every residue class modulo 44,100. The unrestricted problem remains open.
 
 - [Proof (PDF)](length-ten-eleven.pdf) · [LaTeX](length-ten-eleven.tex)
 - [Reproduction archive](length-ten-eleven-replay.tar.xz) · [Large-start witnesses](length-ten-witnesses.txt) · [Small-start receipt](length-ten-receipt.txt)
