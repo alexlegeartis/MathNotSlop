@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A discrete amenable group with dense sphere orbits (2017)},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\G}{\Gamma}
+\title{A discrete amenable group with\\ dense sphere orbits (2017)}
+\author{Alexey Kravatskiy\\[.3em]\small Assisted by OpenAI Dot}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a separable real Banach space whose unit sphere has dense orbits under a countable locally finite group of surjective linear isometries. The group is discrete in the weak operator topology, and therefore in the strong operator topology. This answers Question~8.2 of Antunes, Ferenczi, Grivaux and Rosendal affirmatively.
+\end{abstract}
+
+A group of linear isometries with one dense orbit on the unit sphere has every orbit there dense. Antunes, Ferenczi, Grivaux and Rosendal observed that an abelian such group cannot be discrete in the strong operator topology in dimension greater than one \cite[Lemma 4.8]{afgr}. They asked whether an amenable group can have both properties \cite[Question 8.2]{afgr}.
+
+\begin{theorem}\label{thm:main}
+There exist a separable infinite-dimensional real Banach space \(X\) and a countable locally finite subgroup of its surjective linear isometries which is discrete in the weak operator topology and has a dense orbit on \(S_X\).
+\end{theorem}
+
+Weak operator discreteness means that finitely many scalar evaluations of vectors under an operator isolate the identity in the group. A locally finite group, that is, one in which every finitely generated subgroup is finite, is amenable. The main step is to move one vector near a prescribed target while preventing new group elements from nearly fixing a chosen pair.
+
+\begin{lemma}\label{lem:extend}
+Let a finite group \(K\) act by linear isometries \(\rho\) on a finite-dimensional real Banach space \(E\). Let \(x,y\in S_E\) and \(L\geq1\) be an integer. There are a finite group \(F\) containing \(K\), a linear \(K\)-equivariant isometric embedding \(J:E\to E'=\ell_\infty(F;E)\), and \(t\in F\) such that
+\[
+ \|\lambda(t)Jx-Jy\|\leq \frac1L.
+\]
+Here \((\lambda(h)u)(f)=u(h^{-1}f)\) is the left translation action on \(E'\). The evaluation map \(P:E'\to E\), \(P(u)=u(1)\), satisfies \(PJ=I_E\), and
+\[
+ \operatorname{rank}(P\lambda(h)J)\leq1\qquad(h\in F\setminus K).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(\G=K*\langle s\rangle\), with \(s\) of infinite order. Let \(\ell(w)\) be the number of \(s\) and \(s^{-1}\) letters in the reduced free-product normal form of \(w\), expanding powers of \(s\) into single letters. Deleting a leading \(K\) block does not change \(\ell\), and multiplying on the left by \(s\) or \(s^{-1}\) changes it by one.
+
+Choose norm-one functionals \(\varphi_x,\varphi_y\) with \(\varphi_x(x)=\varphi_y(y)=1\). Define contractions \(B_w:E\to E\) recursively by
+\[
+\begin{aligned}
+ B_k &= \rho(k^{-1}) && (k\in K),\\
+ B_{su}v &= \varphi_y(v)B_u x && (\ell(su)=\ell(u)+1),\\
+ B_{s^{-1}u}v &= \varphi_x(v)B_u y && (\ell(s^{-1}u)=\ell(u)+1).
+\end{aligned}
+\]
+For a word \(w=k u\) with a nontrivial leading \(K\) block and \(u\) beginning with an \(s\)-letter, set \(B_w=B_u\rho(k^{-1})\). These rules are unambiguous: first strip a \(K\) block if present, then strip one \(s\)-letter, until reaching \(K\). They give \(B_{kw}=B_w\rho(k^{-1})\) for all \(k\in K\), including when a leading block cancels. Each operator off \(K\) has rank at most one. Every \(s\)-edge satisfies
+\begin{equation}\label{eq:edge}
+ B_{s^{-1}w}x=B_w y :
+\end{equation}
+if \(w\) is the longer word use the \(s\) rule, and if \(s^{-1}w\) is longer use the \(s^{-1}\) rule.
+
+We use a finite quotient \(q:\G\to F\) injective on \(V=\{w:\ell(w)\leq L+1\}\). Here is an explicit construction. The group \(K\) acts on the finite set \(V\) by left multiplication. Extend the partial bijection \(w\mapsto sw\), defined where \(w,sw\in V\), to a permutation of \(V\). By the free-product property these actions define a homomorphism from \(\G\) to the permutation group of \(V\); let \(F\) be its image. If \(w\in V\), applying its normal form from right to left to \(1\) visits only suffixes in \(V\). Every step is the prescribed left multiplication there, including an \(s^{-1}\) step by the inverse partial bijection. Thus \(q(w)\) sends \(1\) to \(w\), proving injectivity on \(V\). Identify \(K\) with its image and put \(t=q(s)\).
+
+Set \(a_j=\max(1-j/L,0)\). On \(F\) define
+\[
+ C_f=
+ \begin{cases}
+   a_{\ell(w)}B_w, &f=q(w),\ \ell(w)<L,\\
+   0, &\text{otherwise}.
+ \end{cases}
+\]
+The support lies in an injectively represented set of words closed under left multiplication by \(K\), and \(C_{kf}=C_f\rho(k^{-1})\). If either \(f\) or \(t^{-1}f\) belongs to this set, the edge lifts to \(w,s^{-1}w\) of lengths at most \(L\). The quotient does not identify these lifts with other words in the support. Equation \eqref{eq:edge} and \(|a_{j+1}-a_j|\leq1/L\) give
+\[
+ \|C_{t^{-1}f}x-C_f y\|\leq1/L .
+\]
+If neither belongs to the set, both terms are zero.
+
+Finally, set \((Jv)(f)=C_f v\). It is an isometric embedding since each \(C_f\) is a contraction and \(C_1=I_E\). The formula for \(C_{kf}\) gives equivariance, and the edge estimate gives the asserted displacement. For \(h\notin K\), \(P\lambda(h)J=C_{h^{-1}}\), which has rank at most one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with \(E_0=\ell_\infty^2\) and the trivial group \(K_0\). Fix \(x_0=(1,0)\) in \(E_0\). Repeatedly apply Lemma~\ref{lem:extend}, with this same vector as \(x\). At every step identify the old space and group with their embedded copies. This gives spaces \(E_n\), groups \(K_n\), and contractive evaluation maps \(P_n:E_{n+1}\to E_n\) that restrict to the identity on \(E_n\).
+
+Choose a numbered dense subset \((y_{i,j})_{j\geq1}\) of \(S_{E_i}\) when \(E_i\) is constructed. At stage \(n\), serve a pending triple \((i,j,m)\) with \(i\leq n\), in increasing order of \(i+j+m\) and with any fixed tie rule. Use target \(y_{i,j}\) and \(L>m\). Each triple is eventually served, since it is eligible once \(E_i\) is constructed and it has finitely many predecessors. It follows that the orbit of \(x_0\) under \(G=\bigcup_n K_n\) is dense on the sphere of the completion \(X\) of \(\bigcup_n E_n\).
+
+The embeddings are isometric and the action consistent. Each group element acts on the full union, with inverse also acting there, and hence acts by surjective isometries on \(X\). The limit is separable and infinite-dimensional: at every step \(F\) has at least two elements, and \(\dim\ell_\infty(F;E)=|F|\dim E\).
+
+The compatible composites \(P_0\cdots P_{n-1}:E_n\to E_0\) define a contraction \(P:X\to E_0\) which is the identity on \(E_0\). For nonidentity \(h\in G\), use its first stage \(h\in K_{n+1}\setminus K_n\). Lemma~\ref{lem:extend} and compression to \(E_0\) show that \(Ph|_{E_0}\) has rank at most one. The operator \(Ph|_{E_0}-I_{E_0}\) thus has norm at least one: take a unit vector in the kernel of \(Ph|_{E_0}\). A \(2\times2\) matrix of operator norm at least one on \(\ell_\infty^2\) has some entry of absolute value at least \(1/2\). The four weak operator tests consisting of the two canonical vectors and the two coordinate functionals composed with \(P\) therefore isolate the identity. In particular the action is faithful. The group is countable and locally finite as an increasing union of finite groups. The two canonical vectors distinguish the identity in the strong operator topology. No single vector does, since every nonzero orbit is dense in its sphere.
+\end{proof}
+
+\paragraph{Related work.}
+Doucha \cite[Theorem 0.1 and Section 4]{doucha} constructs a universal metric action of a locally finite group and discusses universal linear isometric actions on Banach spaces. The assertion here concerns the orbit geometry of a single linear action, with a fixed finite family of operator tests.
+
+\section*{AI Usage}
+OpenAI Dot using GPT-6.3 Astra Max helped develop the proof, check references, and prepare the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{afgr}
+L. Antunes, V. Ferenczi, S. Grivaux and C. Rosendal,
+\href{https://msp.org/pjm/2019/301-1/pjm-v301-n1-p03-p.pdf\#page=23}{Light groups of isomorphisms of Banach spaces and invariant LUR renormings},
+Pacific J. Math. \textbf{301} (2019), 31--54.
+Question~8.2 appeared in \href{https://arxiv.org/pdf/1711.03482v1\#page=15}{arXiv:1711.03482v1} (2017).
+\bibitem{doucha}
+M. Doucha,
+\href{https://arxiv.org/abs/1612.09448}{Universal actions and representations of locally finite groups on metric spaces},
+Israel J. Math. \textbf{231} (2019), 343--377.
+\end{thebibliography}
+\endgroup
+\end{document}
