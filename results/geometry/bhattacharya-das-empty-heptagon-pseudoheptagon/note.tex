@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Empty heptagons and pseudo-triangles (2010)]{A lower bound for empty heptagons and seven-vertex pseudo-triangles (2010)}
+\author{Alexey Kravatskiy}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Empty convex polygons, pseudo-triangles, point sets}
+\date{16 December 2026\quad Part of \href{https://mathnotslop.github.io/}{SLOP}}
+
+\begin{document}
+\begin{abstract}
+We give thirty planar points in general position with no empty convex
+heptagon and no seven-vertex pseudo-triangle. The construction yields
+\(E(7,7)\ge31\) for the empty-polygon threshold of Bhattacharya and Das.
+The verification uses only integer determinants.
+\end{abstract}
+\maketitle
+
+A pseudo-triangle is a simple polygon with exactly three convex
+vertices. A polygon with vertices in a point set \(P\) is \emph{empty}
+if its interior contains no point of \(P\). We assume general position,
+so three distinct points of \(P\) do not lie on one line. Bhattacharya and
+Das \cite[\S5.4, Remark~2]{BD} give
+\(N(3,7)\le E(7,7)\le N(4,7)\), where \(E(7,7)\) is the least
+point-set size forcing an empty convex heptagon or an empty
+seven-vertex pseudo-triangle. Here \(N(j,7)\) is the corresponding
+threshold for a convex heptagon in a set with at most \(j\) points
+inside any triangle spanned by three of its points, and the
+heptagon counted by \(N(j,7)\) is required to be empty. The upper
+bound uses Valtr's finiteness theorem and the fact that a triangle with
+five interior points contains an empty seven-vertex pseudo-triangle
+\cite[Theorem~2]{BD}.
+
+\begin{theorem}
+There is a thirty-point set in general position containing neither an
+empty convex heptagon nor a seven-vertex pseudo-triangle. In particular,
+\(E(7,7)\ge31\).
+\end{theorem}
+
+\begin{proof}
+Take the rows \((X,Y,W)\) below, each representing the affine point
+\((X/W,Y/W)\). All denominators are positive.
+\[
+\begin{array}{rrr@{\quad}rrr@{\quad}rrr}
+0 & 0 & 1 & -331844 & 1 & 44972 & -899896 & 1 & 2351003 \\
+0 & 1 & 3000001 & -382374 & 1 & 302490 & -902183 & 1 & 2368081 \\
+-58240 & 1 & 3761942 & -387718 & 1 & 305875 & -917187 & 1 & 2462210 \\
+-228538 & 1 & 5989973 & -667961 & 1 & 877225 & -917282 & 1 & 2463692 \\
+-229303 & 1 & 6000001 & -669118 & 1 & 879173 & -945820 & 1 & 2671644 \\
+-231963 & 1 & 1 & -670371 & 1 & 1928959 & -975416 & 1 & 2839466 \\
+-249217 & 1 & 67403 & -801551 & 1 & 1719380 & -975431 & 1 & 2840046 \\
+-286491 & 1 & 232152 & -806954 & 1 & 1753421 & -981498 & 1 & 2879738 \\
+-295053 & 1 & 246623 & -808059 & 1 & 1768978 & -998066 & 1 & 2987647 \\
+-330329 & 1 & 53354 & -899515 & 1 & 2349455 & -1000000 & 1 & 3000001
+\end{array}
+\]
+The orientation of any ordered triple is the sign of the determinant
+of its three rows. For each triangle \(T\), compute \(I(T)\), the set of
+input points strictly inside \(T\). A point distinct from the three
+vertices belongs to \(I(T)\) exactly when its orientations with the
+three cyclically ordered edges all equal the triangle's orientation.
+All determinants of triples of distinct rows are nonzero; the least
+absolute value is \(15\). The numbers of triangles containing zero,
+one, two, three, or four input points are, respectively,
+\[
+1199,\qquad 1287,\qquad 710,\qquad 739,\qquad 125.
+\]
+
+\emph{Convex heptagons.}
+For a seven-subset \(Q\) of the input, let \(J(Q)\) be the union of
+\(I(T)\) over triangles with vertices in \(Q\). Every point of the input
+strictly inside \(\operatorname{conv}Q\) belongs to \(J(Q)\): the convex
+hull can be triangulated using its vertices, and a point distinct from
+those vertices lies on no triangulation edge by general position.
+Consequently \(Q\) is in convex position exactly when \(J(Q)\cap Q\)
+is empty; in that case its heptagon is empty exactly when \(J(Q)\) is
+empty. Enumeration gives \(232\,778\) convex seven-subsets. All have
+\(J(Q)\ne\varnothing\).
+
+\emph{Pseudo-triangles.}
+Every vertex on the convex hull of a simple polygon is convex. A
+seven-vertex pseudo-triangle therefore has a triangular convex hull,
+with its other four vertices strictly inside that triangle. The
+preceding occupancy calculation leaves exactly \(125\) candidate
+triangles, each with four interior points. To examine their seven
+points, fix one hull vertex as the start of a cycle, and permute the
+other six vertices. For a counterclockwise pseudo-triangle the turn
+signs must be positive at the three hull vertices and negative at the
+other four vertices. Exactly \(1696\) of the \(90\,000\) cycles satisfy
+these signs. In each of those cycles some pair of edges with distinct
+endpoints crosses. The crossing test puts each pair of endpoints on
+opposite sides of the other edge's supporting line, using the
+orientation determinants. No cycle is a simple pseudo-triangle.
+
+The accompanying \texttt{verify.py} reproduces all counts with
+integer arithmetic.
+\end{proof}
+
+\medskip
+\noindent\textbf{Scope.}
+The construction only gives a lower bound for the empty-polygon
+threshold. It contains convex heptagons, so it does not provide a lower
+bound of \(31\) for the version \(F(7,7)\) that drops emptiness.
+
+\medskip
+\noindent\textbf{AI usage.}
+Posted by Alexey Kravatskiy. OpenAI Dot, with GPT-6.3 Astra (Max) assistance,
+was used to find the configuration, write the exact verifier and draft
+the note. An independent OpenAI Dot check used convex hulls instead of
+triangle unions to verify the heptagon count. The calculation is not formalized in Lean.
+Project: \url{https://github.com/alexlegeartis/MathNotSlop}.
+
+\begin{thebibliography}{1}
+\bibitem{BD}
+B.~B. Bhattacharya and S. Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+\href{https://arxiv.org/abs/1011.0517v1}{arXiv:1011.0517v1},
+2010; revised 2012.
+\end{thebibliography}
+\end{document}
+
