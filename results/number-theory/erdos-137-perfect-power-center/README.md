@@ -1,10 +1,19 @@
-# Erdős Problem 137 for three through twelve consecutive factors (1980)
+# Erdős Problem 137 for three through thirteen consecutive factors (1980)
 
 ## Explicit bounds on the full search
 
 A separate proof reduces the full question to a finite, explicitly bounded search. If a powerful product of length \(L\ge5\) starts at \(n\), then \(L<n\) and \(n^8\le27K\), where \(K\) is a specified cutoff from the verified integer \(abc\) estimate. This bound is too large for a direct exhaustive search. It does not show that the finite set is empty.
 
 - [Joint cutoff proof (PDF)](joint-cutoff.pdf) · [LaTeX](joint-cutoff.tex)
+
+## Thirteen consecutive factors
+
+**Theorem.** Every product of thirteen consecutive positive integers has a prime divisor of exponent one.
+
+Six shifted quadratic progressions and generalized Pell equations reduce the large starts to 2,424 explicit witnesses. Below \(2^{62}\), the exact scan excludes all 1,173,105 candidates passing the source congruences. The complete replay rebuilds and reproduces both computations. The unrestricted problem remains open.
+
+- [Proof (PDF)](length-thirteen.pdf) · [LaTeX](length-thirteen.tex)
+- [Reproduction archive](length-thirteen-replay.tar.xz) · [Large-start witnesses](length-thirteen-witnesses.txt) · [Small-start receipt](length-thirteen-receipt.txt)
 
 ## Twelve consecutive factors
 

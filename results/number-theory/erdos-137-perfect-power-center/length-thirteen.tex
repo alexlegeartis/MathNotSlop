@@ -1,0 +1,329 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Erd\H{o}s Problem 137 for thirteen consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every product of thirteen consecutive positive integers has a prime
+divisor of exponent one. Six shifted quadratic progressions and
+generalized Pell equations reduce the large starts to a finite list.
+An independent squarefree-kernel search excludes the remaining starts.
+\end{abstract}
+
+A positive integer is powerful if each of its prime factors has
+exponent at least two. Erd\H{o}s and Graham \cite{erdos} asked whether
+a product of three or more consecutive positive integers can be
+powerful. We settle the case of thirteen factors.
+
+\begin{theorem}
+For every integer \(n\geq1\), some prime divides
+\(n(n+1)\cdots(n+12)\) to exponent exactly one.
+\end{theorem}
+
+\section{Local restrictions}\label{sec:l13-local}
+
+Suppose that the product of \(n,n+1,\ldots,n+12\), with \(n\geq1\), is
+powerful. By the exclusions for lengths three through twelve
+\cite{short}, each proper contiguous subinterval of length at least
+three has a prime of exponent one. A prime \(p\geq13\) divides at
+most one of the thirteen terms, so it cannot be simple in a subinterval.
+Deleting an endpoint can create a simple prime only at \(7\) or \(11\):
+the remaining interval has at least two multiples of each of
+\(2,3,5\). The two endpoints cannot share either prime, because
+they differ by twelve. Thus one endpoint is divisible by \(7\)
+and the other by \(11\).
+
+Orient the block by setting \(m=n\) when \(7\mid n\), and
+\(m=-n-12\) otherwise. Its terms are \(\lvert m+i\rvert\),
+\(0\leq i\leq12\). In this orientation
+\[
+ m\equiv21\pmod{77},\qquad v_7(m+7)=v_{11}(m+1)=1 .
+\]
+Indeed \(7\mid m\) and \(11\mid m+12\). Deleting the
+respective endpoints leaves the indicated simple occurrences;
+the deleted ones need not themselves be simple.
+We take valuations of signed integers on their absolute values.
+The remaining local conditions are tested modulo
+\(M=4\cdot9\cdot25\cdot49\cdot121=5{,}336{,}100\).
+For \(p=2,3,5,7,11\) use the truncated valuations
+\(\min(v_p(m+i),2)\). No sum over the full block can equal one,
+whereas in each proper subinterval of lengths three through twelve
+at least one corresponding sum must equal one. The five possible
+oriented classes of \(m\) modulo \(385\) give the following counts:
+\[
+\begin{array}{c|rrrrr}
+m\bmod385&21&98&175&252&329\\ \hline
+\text{residues of }m\bmod M&7692&1200&5910&3960&2556
+\end{array}
+\]
+Reflection adds disjoint classes, for \(42{,}636\) in total.
+
+\section{Shifted quadratic progressions}\label{sec:l13-profile}
+
+For each \(c\in\{0,1,2,3,4,5\}\) put \(x=m+c\). The positive products
+\[
+ x(x+7),\qquad U=(x+1)(x+6),\qquad (x+3)(x+4)
+\]
+form an arithmetic progression with step six. Let \(g=\gcd(U,6)\),
+\(N=U/g\), and \(D=6/g\). Then \(N-D,N,N+D\) is primitive, with
+\(N>D>0\), and \(g=2\) exactly when \(x\equiv1\pmod3\).
+Let \(P_1(a)=\prod_{v_p(a)=1}p\), and put
+\[
+ \beta(e)=
+ \begin{cases}
+ 0,&e\leq2,\\
+ 3.09+1.801(e-3),&e\geq3,
+ \end{cases}
+ \qquad W_*(N)=N\prod_p p^{\beta(v_p(N))}.
+\]
+At \(b=\sqrt3\), OpenAI's Progressions theorem
+\cite[Theorem \emph{Progressions}]{progressions} gives
+\[
+ A_0\log W_*(N)
+ < C_2(N,D)+Y\log P_1(N)
+       +\frac{R}{2}\log P_1(N^2-D^2)+\frac{5R}{6}\log D,
+\]
+where \(A_0=2-19/(6\sqrt3)\), \(Y=2-2/\sqrt3\), and \(R=7/\sqrt3\).
+For these odd values of \(D\), the entries of \(C_2\), at
+\(v_2(N)=0,1,2,\geq3\), are \(15.625,14.22431,13.1952,13.3491\).
+
+Let \(k\) be the product of primes \(p\geq13\) with odd valuation
+in one of the original center factors. Each such valuation is at
+least three, and these primes cannot be shared by the two factors,
+whose absolute values differ by five. Therefore
+\[
+ W_*(N)\geq Nk^{3.09}\prod_{p=2,3,5}p^{\beta(v_p(N))}.
+\]
+Together with \(n^2<U=gN\), this bounds \(\log_2(n^2k^{3.09})\).
+The precise finite profile selection is as follows. Lift each
+oriented residue modulo \(M\) to all \(72\) classes modulo
+\(32\cdot81\cdot25\cdot49\cdot121\).
+For each shift the valuations of the products, before division by
+\(g\), follow from truncating the linear factor valuations at
+\(5,4,2,2,2\) for \(2,3,5,7,11\), respectively. This gives the
+exact simple primes in the normalized progression and the dyadic
+table entry. It also gives lower bounds on the three subtracted
+weights. Round the spectral right side divided by \(A_0\log2\),
+plus \(\log_2g\), upwards to a multiple of \(1/1000\).
+Round the subtracted weights downwards. Choose the shift minimizing
+the resulting bound, breaking ties by the smaller shift.
+
+The scripts compute the rounding using rational enclosures of
+\(\sqrt3\) and the convergent series for \(\log x\) in powers
+of \((x-1)/(x+1)\), with its explicit geometric tail.
+A separate evaluation of the quadratic products directly
+reproduces the same ledger. Group the selected profiles by
+\((m\bmod385,c,g,h)\), where \(h\) is the gcd of the two
+original center factors, either \(1\) or \(5\).
+For each group retain the largest certified bound \(B/1000\).
+The table gives the number of groups and the largest bound and
+kernel cutoff in each oriented class; the full 36-row table is
+in the replay files.
+\[
+\begin{array}{c|r|r|r}
+m\bmod385&\text{groups}&\max B&\max k\text{ for }n\geq2^{62}\\ \hline
+21  &8&185540&989169\\
+98  &6&190012&2697341\\
+175 &9&183832&674335\\
+252 &6&163354&6821\\
+329 &7&169534&27286
+\end{array}
+\]
+In particular \(n<2^{96}\). For \(n\geq2^{62}\), the
+cutoff in each row follows by the exact comparison
+\(k^{3090}<2^{B-124000}\).
+
+\section{The large starts}\label{sec:l13-high}
+
+Divide each of the two original center factors by \(h\).
+The resulting positive integers are coprime and differ by \(5/h\).
+Write them as \(K_s a^2,K_l b^2\), with squarefree \(K_s\leq K_l\),
+and put \(\Delta=K_sK_l\). The part of \(\Delta\) supported on
+primes at least \(13\) is \(k\). Outside that set, \(2\) may
+occur, \(3\) may occur only when \(g=6\), and \(5\) may occur
+only when \(h=5\). The prime \(7\) occurs exactly when \(c=1\),
+and \(11\) exactly when \(c=0\): these shifts use the forced
+simple factors at offsets \(7\) or \(1\), respectively.
+The squarefree parts are coprime. When \(g=2\), their product is
+\(2\bmod3\) because the two original factors have distinct
+nonzero residues modulo \(3\), and division by \(h\) changes
+their product by a square.
+
+For each profile enumerate the permitted \(\Delta\) and
+all divisor splits \(K_s,K_l\). Quadratic character tests on
+both factors modulo \(7\) and \(11\), and modulo \(5\) when
+\(h=1\), are necessary. At offset \(i\), the character of
+the normalized factor at \(7\) or \(11\) is that of
+\(\sigma(m+i)h\), with \(\sigma=1\) or \(-1\) in the direct
+or reflected orientation: multiplication by \(h\) and division
+by \(h\) have the same character. The residues of \(m\)
+modulo \(7,11\) are \(0,10\). A zero character in the
+squarefree part occurs at these primes exactly for the forced
+simple occurrences. At \(5\) in the case \(h=1\), the character
+is that of \(\sigma(m+i)\). To apply the tests, one tries both
+orientations and both orders of the squarefree parts. If
+\(\Delta=1\), both normalized numbers are squares; the only
+positive squares differing by five are \(4,9\), and no two
+positive squares differ by one.
+
+For nonsquare \(\Delta\), set \(X=K_s a\), \(Y=b\).
+The generalized Pell equation and denominator bound are
+\[
+ X^2-\Delta Y^2=T=\pm(5/h)K_s,\qquad
+ 1\leq Y\leq\left\lfloor\sqrt{(2^{96}+12)/(hK_l)}\right\rfloor .
+\]
+Take successive convergents \(p_j/q_j,p_{j+1}/q_{j+1}\)
+of \(\alpha=\sqrt\Delta\) with \(q_j\leq Y<q_{j+1}\).
+Their numerator-denominator vectors form a unimodular basis.
+Write \((X,Y)=f(p_j,q_j)+v(p_{j+1},q_{j+1})\).
+Since \(K_s\leq\sqrt\Delta\) and
+\(\lvert X-Y\alpha\rvert\leq(5/h)/Y\), we have
+\[
+ |v|\leq q_j|X-Y\alpha|+Y|q_j\alpha-p_j|<5/h+1.
+\]
+Set \(A=p_j^2-\Delta q_j^2\) and
+\(B'=p_jp_{j+1}-\Delta q_jq_{j+1}\). The discriminant
+identity for the consecutive basis gives
+\[
+ f=\frac{-B'v\pm\sqrt{\Delta v^2+AT}}{A},
+ \qquad -5/h\leq v\leq5/h .
+\]
+Here \(A\ne0\). In the implementation these two coefficients
+are computed without large cross products. Write the complete quotient
+after \(p_j/q_j\) as \((r_{j+1}+\alpha)/d_{j+1}\).
+Substitution into the continued-fraction identity gives
+\[
+ p_j=r_{j+1}q_j+d_{j+1}q_{j-1},\qquad
+ \Delta q_j=r_{j+1}p_j+d_{j+1}p_{j-1}.
+\]
+Using the unimodular determinant in these equalities gives
+\[
+ A=(-1)^{j+1}d_{j+1},\qquad B'=(-1)^{j+1}r_{j+2}.
+\]
+For the second identity use the same two equalities at index
+\(j+1\). The norm and denominator checks are performed with
+exact integers. Before squaring a reconstructed \(X,Y\), the
+program imposes the denominator bound and the corresponding
+bound \(X^2\leq\Delta Y_{\max}^2+5K_s\).
+
+The smaller original center factor is \(n+c+1\) in the direct
+orientation, and \(n+6-c\) in the reflected orientation.
+Reconstruct the start and require the local conditions. The
+branches \(h=1,5\) check \(1{,}569{,}318\) and \(3{,}411{,}044\)
+squareclass splits, using \(37{,}120{,}737\) and \(78{,}677{,}842\)
+convergents. Each of the \(2{,}424\) distinct remaining starts
+has an explicit simple prime \(p\geq13\), recorded in the
+witness ledger and verified separately. This excludes
+\(n\geq2^{62}\).
+
+Every term of a hypothetical counterexample is in fact below
+\(2^{62}\). The admissible starts are \(21\) or \(44\bmod77\),
+whereas \(2^{62}\equiv4\pmod{77}\). Neither residue occurs
+among the last twelve starts below the cutoff.
+
+\section{The small starts}
+
+It remains to check starts \(n<2^{62}\). The necessary congruence
+condition \(n\equiv21\) or \(44\pmod{77}\) excludes the twelve
+starts just below \(2^{62}\), since \(2^{62}\equiv4\pmod{77}\).
+In fact all terms of a remaining block are below \(2^{62}\).
+
+Orient the block so that the factors are \(\lvert m+i\rvert\)
+for \(0\leq i\leq12\) with \(m\equiv21\pmod{77}\).
+The two terms divisible by \(7\) are at offsets \(0,7\); the
+two divisible by \(11\) are at offsets \(1,12\).
+There is an odd term coprime to \(3\cdot5\cdot7\cdot11\).
+If \(m\) is even, there are six odd offsets \(1,3,5,7,9,11\).
+The primes \(3,5,7,11\) cover at most \(2,2,1,1\) of these,
+respectively. Covering them all would require two multiples of
+\(5\), which must be at offsets \(1,11\). Offset \(1\) is
+already divisible by \(11\), so the coverage cannot be complete.
+If \(m\) is odd, there are seven odd offsets \(0,2,\ldots,12\).
+The possible cover sizes are \(3,2,1,1\) respectively. There
+can be three multiples of \(3\) only at \(0,6,12\); the
+terms at \(0,12\) are already divisible by \(7,11\). Again
+a term remains uncovered.
+
+Write \(A\) for such a term. A prime dividing \(A\) is at
+least \(13\), so it divides no other term. If the full product
+is powerful, then \(A\) is itself powerful and has a unique
+expression \(A=k^3u^2\), where \(k\) is squarefree, \(u\geq1\),
+and \(ku\) is coprime to \(2310\). Here \(k\) is specific to
+the selected term, not to the center pair of the high-range search.
+
+For each of the \(42{,}636\) admissible start residues modulo
+\(M=5{,}336{,}100\), choose an eligible offset \(i\) from the
+unreflected sequence \(n,n+1,\ldots,n+12\). The choice
+maximizes the minimum feasible squarefree kernel among the allowed
+offsets, breaking ties by smaller offset. It depends only on the
+classes of \(n+i\) modulo \(4,9,25,49,121\). This affects speed,
+not coverage. The selected source residue determines the offset:
+the two intervals of residues \(21+\{0,\ldots,12\}\) and
+\(44+\{0,\ldots,12\}\) are disjoint modulo \(77\).
+Thus it also determines the start residue modulo \(M\).
+
+Enumerate every squarefree \(k\leq1{,}664{,}510\) coprime to
+\(2310\), and every positive \(u\) with
+\[
+ u\leq\left\lfloor\sqrt{(2^{62}+11)/k^3}\right\rfloor
+\]
+matching an allowed source residue. The safe extra room \(11\)
+comes from \(n<2^{62}\) and \(i\leq12\).
+Each proposed start is explicitly checked to satisfy
+\(1\le n<2^{62}\).
+For small \(k\) the implementation solves the square-root
+congruences by the Chinese remainder theorem: for each of the
+32 possible square signatures of \(k\), twisting a fixed table
+of unit roots by a unit square root gives the roots for \(k^3\).
+For shorter ranges it enumerates the units \(u\) directly.
+The replay checks both forms of coverage and their exact visitation
+counts.
+
+For each candidate the algorithm looks for a simple prime
+\(p\geq13\), first testing \(13\) modulo \(169\), then the
+primes from 17 to 101, then using exact trial division and cofactor
+checks. After testing all smaller primes, a cofactor whose prime
+divisors are at least \(q\) is decidable whenever it is less
+than \(q^5\). A powerful number in that range has at most four
+prime factors counted with multiplicity, so it must be a square
+or a cube, including \(1\). Conversely any square or cube is
+powerful. The final cutoff \(q=8192\) has \(q^5>2^{62}+11\).
+Since a prime at least 13 divides at most one term, every detected
+simple prime is also simple in the whole block.
+
+The computation visits \(649{,}737\) wheel values and
+\(8{,}596{,}546\) direct unit values, producing
+\(1{,}173{,}105\) candidates. The prime \(13\) excludes
+\(966{,}877\), the primes from 17 to 101 exclude \(205{,}960\),
+further trial division excludes \(265\), and the cofactor check
+excludes the last three. No candidate survives.
+Together with the high-range verification this proves the theorem.
+The unrestricted question remains open.
+
+\section*{AI usage}
+OpenAI Dot with GPT-6.3 Astra (Max) assisted with the height reduction and
+the exact enumerations. Separate GPT-6.3 Astra (Max) and OpenAI Dot
+checks reviewed the local restrictions, continued fractions and
+numerical transcripts. The accompanying archive contains source and
+reproducible transcripts; this proof is not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{erdos}
+P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in
+Combinatorial Number Theory}, Geneva, 1980; see
+\href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{short}
+A. Kravatskiy,
+\href{https://github.com/alexlegeartis/MathNotSlop/tree/39182a8b8321f90e70001c2a4cca5f154d4a14b7/results/number-theory/erdos-137-perfect-power-center}{\emph{Erd\H{o}s Problem 137 for three through twelve consecutive factors}}, SLOP, 2026.
+\bibitem{progressions}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13015-L13038}{Progressions theorem}.
+\end{thebibliography}
+\end{document}
