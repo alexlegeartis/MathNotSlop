@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\title{Shorey's conjecture on perfect powers of sparse polynomial values (2000)}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[3pt]16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an effective proof of Shorey's 2000 conjecture on perfect powers
+in values of sparse rational polynomials. For a polynomial with nonzero
+constant term, two distinct roots, and \(L\) nonzero coefficients of
+height at most \(H\), an equality \(f(x)=y^m\) with \(x,y\) integers
+and \(|y|>1\) has \(m\) bounded in terms of \(L,H\) unless the
+specified signed sum has a proper vanishing subsum. The proof combines
+Shorey's conditional deduction, Ganz's many-term radical argument, and
+the effective truncated Vojta inequality in OpenAI's December 11
+manuscript. We further classify all solutions with sufficiently large
+exponent, including the exceptional ones, by computably many templates
+of bounded-degree polynomial blocks. After the blocks are chosen,
+one integer linear equation and a sign condition describe the power.
+\end{abstract}
+
+\section{Original Question}
+For a rational number \(a/b\) in lowest terms, \(b>0\), let
+\(H(a/b)=\max(|a|,b)\). Fix integers \(L\ge 2\) and \(H\ge 1\); a
+real height bound can be rounded up. Consider a polynomial
+\begin{equation}
+ f(T)=\sum_{i=1}^{L} b_i T^{n_i},\qquad
+ n_1>\cdots>n_L=0,\qquad b_i\ne 0,\qquad H(b_i)\leq H
+ \label{eq:f}
+\end{equation}
+having at least two distinct roots over \(\overline{\Q}\). Suppose that
+\(f(x)=y^m\) for \(x,y,m\in\Z\), \(m\ge 2\), and \(|y|>1\).
+In \href{https://publi.math.unideb.hu/paper/609/download/10_5486_PMD_2000_2217.pdf\#page=2}{Conjecture 1.1, p.~632}, Shorey \cite{Shorey} asked
+whether one could bound \(m\) in terms of \(L,H\) unless the signed sum
+\[
+ y^m-b_1x^{n_1}-\cdots-b_L
+\]
+\begin{quote}
+\textquotedblleft has a proper subsum which vanishes.\textquotedblright
+\end{quote}
+A proper subsum uses a nonempty strict subset of the indicated terms.
+We do not require a polynomial identity.
+
+\begin{theorem}[Shorey's conjecture]\label{thm:shorey}
+There is a computable integer \(M_{\rm nd}(L,H)\) such that every
+solution of \eqref{eq:f} outside Shorey's proper-subsum exception has
+\(m\le M_{\rm nd}(L,H)\).
+\end{theorem}
+
+\begin{theorem}[Finite templates]\label{thm:templates}
+There are computable integers \(M=M(L,H)\) and \(D_0=D_0(L,H)\)
+with the following property. Every solution of \eqref{eq:f} with
+\(m>M\) has \(2\le |x|\le 2H^2\). Write \(|x|=B^d\) with \(B\)
+an integer at least \(2\) that is not a proper power and \(d\ge 1\). Then
+\begin{equation}
+ f(T)=\sum_{j=0}^{J} T^{e_j}G_j(T),\qquad
+ G_j(x)=0\quad (j>0),\qquad G_0(x)=\sigma B^t .
+ \label{eq:blocks}
+\end{equation}
+Here \(J\ge 1\), the \(G_j\) have degrees at most \(D_0\), nonzero
+constant terms, and nonzero rational coefficients of height at most
+\(H\). The shifts \(e_j\) are nonnegative integers with \(e_0>0\);
+their shifted supports are disjoint, have \(L\) terms in total, and
+include exponent zero. The remaining parameters satisfy
+\begin{equation}
+ t\in\Z,\qquad y=\tau B^w,\qquad
+ w\in\Z_{\ge1},\qquad de_0+t=mw,\qquad
+ \tau^m=\sigma(\sgn x)^{e_0},\qquad \sigma,\tau\in\{-1,1\}.
+ \label{eq:linear}
+\end{equation}
+Conversely, every such choice for which \(f\) has two distinct roots
+gives a solution. In particular the possible lists
+\((x,G_0,\ldots,G_J,\sigma,t)\) can be computed and are finite.
+\end{theorem}
+
+We use the exact effective bounded-degree inequality of OpenAI
+\cite[Theorem A]{OpenAI} as an input. Neither formalization nor independent
+verification of that input is asserted here.
+
+\section{Effective many-term radical bounds}
+
+For a nonzero integer \(n\), let \(\rad(n)\) be the product of its
+distinct prime divisors. All heights below are logarithmic.
+
+\begin{lemma}\label{lem:abc}
+For each \(s\ge 2\) one can compute an integer \(C_s\ge1\)
+such that a primitive tuple \(z=(z_1,\ldots,z_s)\) of nonzero
+integers whose sum is zero with no proper vanishing subsum satisfies
+\begin{equation}
+ h([z])\le C_s\left(1+\log\rad\left(\prod_i z_i\right)\right).
+ \label{eq:abc}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Ganz \cite[Lemma 13.4 and Proposition 13.5]{Ganz} gives the
+geometry and the qualitative recursion, assuming a truncated Vojta
+inequality and allowing bounded-degree point fields. We explain the
+effectivity required here, over \(\Q\) alone. For \(s=2\) the two
+primitive coordinates are \(1,-1\) up to simultaneous sign.
+
+Let \(X_s\) be the hyperplane \(\sum Z_i=0\) in \(\PP^{s-1}\).
+Let \(D_s\) be its reduced coordinate boundary and \(U_s\) the open
+subset where all coordinates and all proper subsums are nonzero.
+We recurse on reduced closed subvarieties \(Y\subset X_s\) meeting \(U_s\),
+starting with \(X_s\). Decomposing a closed set into irreducible
+components is effective, and in dimension zero one solves finitely
+many equations for the rational points. An irreducible \(Y/\Q\)
+that is not geometrically irreducible has every rational point on
+the union of the pairwise intersections of its geometric components.
+Indeed, those components are permuted transitively by Galois. Their
+union of intersections is Galois-stable, computable by decomposition
+over a splitting field and ideal descent, and proper in \(Y\). We
+can recurse there, so assume that \(Y\) is geometrically integral
+and of positive dimension.
+
+Take a smooth projective resolution \(\pi:\widetilde Y\to Y\)
+on which \(\Delta=(\pi^{-1}D_s)_{\rm red}\) has geometric simple
+normal crossings. Ganz's Lemma 13.4 makes
+\(F=K_{\widetilde Y}+\Delta\) big. We recall why the boundary is
+precisely this one. Over \(\mathbb C\), write \(u_i=Z_i/Z_s\) and
+\(u_s=1\). In the torus, the logarithmic Gauss map records the
+translated tangent plane using the differentials \(du_i/u_i\).
+If a general fibre had positive dimension, choose a curve
+generically in that fibre. On its smooth completion some
+nonconstant \(u_i\) has a zero or pole. The resulting nonzero
+integer vector of orders lies in the common tangent plane by taking
+residues of the logarithmic differentials. For each fixed nonzero
+integer vector, containing it is a closed condition on the
+Grassmannian. A complex irreducible variety cannot be covered by
+countably many proper closed subsets, so a fixed nonzero vector
+\(v\) lies in the translated tangent plane on a dense open.
+The derivation \(u_i\mapsto v_i u_i\), with \(v_s=0\), therefore
+preserves the Laurent ideal of the torus locus of \(Y\). Applying
+successive powers to \(\sum u_i=0\) and using a Vandermonde matrix
+shows that the sum of the \(u_i\) of each given weight vanishes.
+There are at least two weights, contrary to \(Y\cap U_s\ne\emptyset\).
+Thus the logarithmic Gauss map is generically finite onto its
+image. Its Pl\"ucker coordinates are wedges of the \(du_i/u_i\).
+These are sections of \(F\): the divisors of the \(u_i\) on
+\(\widetilde Y\) are supported on \(\Delta\), so locally each
+\(u_i\) is a unit times a monomial in boundary parameters.
+Consequently \(F\) is big using only the pullback of the
+coordinate boundary, not exceptional divisors over interior
+singularities.
+
+Put \(A=\pi^*\mathcal O_Y(1)\), a big globally generated line bundle.
+Use the original coordinates as generators for its height
+\(h_A=h\circ\pi\). Write \(F=L_1-L_0\) with globally generated
+line bundles and computed generators, by twisting both sides by
+a sufficiently positive line bundle. By the Kodaira lemma one
+finds \(j\ge 1\) and a nonzero section
+\(s_0\in H^0(\widetilde Y,jF-A)\) by search. Then a computable
+constant \(C_*\) satisfies
+\begin{equation}
+ jh_F-h_A\ge -C_*\quad\text{off }(s_0=0).
+ \label{eq:comp}
+\end{equation}
+To see this for the chosen heights, start with the product
+generators of \(jL_1\) and augment them by \(s_0\) times the product
+generators of \(jL_0+A\). The image of the augmented projective map
+misses the common zero set of the original coordinates, because
+those generators have no common zero. Homogeneous Nullstellensatz
+certificates express a power of each added coordinate as a sum of
+multiples of the original coordinates, modulo the ideal of the
+image. At each place evaluation bounds the ratio of the augmented
+coordinate maximum to the original coordinate maximum by a
+computable constant, equal to \(1\) at all finite places outside
+a computable finite set. The product formula and the fact that
+the height of a nonzero subtuple is no larger than that of the
+full tuple give \eqref{eq:comp}; product tuples give exactly the
+heights \(jh_{L_i}\) and \(jh_{L_0}+h_A\).
+
+Use the proper model obtained by closing the graph of \(\pi\) in
+projective space over \(\Z\). Its contact subscheme is the
+schematic inverse image of the coordinate boundary downstairs.
+Theorem A requires its generic support to be \(\Delta\), not
+that all its multiplicities be one. Thus every finite contact of
+a rational lift is a prime dividing \(\prod_i z_i\), since \(z\)
+is primitive. Take \(S=\{\infty\}\), point degree bound \(1\),
+and \(\epsilon=1/(2j)\) in \cite[Theorem A]{OpenAI}. Use rational
+points on the isomorphism locus of \(\pi\), whose lifts have
+discriminant zero. Off the computed exceptional subset and
+\((s_0=0)\), Theorem A and \eqref{eq:comp} give
+\[
+ h([z])\le 2j\log\rad\Bigl(\prod_i z_i\Bigr)+2jC+2C_*,
+\]
+where \(C\) is the theorem's computed height constant. The images
+of the excluded sets, together with the complement of the
+isomorphism locus downstairs, lie in a computable proper closed
+subset of \(Y\), by properness and the dimension bound on images.
+Apply the recursion there to its irreducible components meeting
+\(U_s\). At each step take an integer maximum of the constants.
+Dimension strictly decreases and branching is finite.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:shorey}}
+
+Set \(C=\max_{2\le s\le L+1}C_s\) and \(X_0=2H^2\).
+This part is the effective form of Shorey's
+\href{https://publi.math.unideb.hu/paper/609/download/10_5486_PMD_2000_2217.pdf\#page=5}{Corollary 3.1}. Suppose the full signed sum is
+nondegenerate. Then \(x\ne0\). Clear denominators with their
+positive least common multiple \(D\), and let \(g\) be the
+positive gcd of the resulting \(L+1\) terms.
+Since \(g\mid Db_L\), the primitive ordinate \(Dy^m/g\) has
+absolute value at least \(|y|^m/H\). Coefficient primes are
+at most \(H\), so the radical is at most
+\(\bigl(\prod_{p\le H}p\bigr)|xy|\). Lemma \ref{lem:abc} gives
+\begin{equation}
+ m\log|y|\le C(\log|x|+\log|y|)+C_0,\qquad
+ C_0=H+C(1+H^2).
+ \label{eq:height}
+\end{equation}
+We used \(\log H\le H\) and \(\sum_{p\le H}\log p\le H^2\).
+
+For \(|x|\le X_0\), \eqref{eq:height} and \(\log 2>1/2\)
+yield \(m\le C+2(CX_0+C_0)\). If \(|x|\ge X_0+1\), the
+terms have distinct integer degrees and
+\begin{equation}
+ \sum_{i>1}|b_i|\,|x|^{n_i}
+ \le \frac{H}{|x|-1}|x|^{n_1}
+ \le \frac{|x|^{n_1}}{2H},\qquad
+ |f(x)|\ge \frac{|x|^{n_1}}{2H}.
+ \label{eq:lead}
+\end{equation}
+For \(n_1\ge 2C\) this gives
+\(2C\log|x|\le m\log|y|+\log(2H)\);
+substitution in \eqref{eq:height} gives
+\(m\le 2C+4(C_0+H)\). Only finitely many polynomials in
+\eqref{eq:f} have \(n_1<2C\). Enumerate them using the finite
+coefficient set, discarding those with
+\(\deg f-\deg\gcd(f,f')<2\). For each use the effective
+exponent bound of Schinzel--Tijdeman \cite{ST}, which applies
+to rational coefficients and at least two distinct roots.
+The maximum of these bounds and the preceding two gives
+\(M_{\rm nd}(L,H)\).
+
+\section{Proof of Theorem \ref{thm:templates}}
+
+For \(m>M_{\rm nd}\), a nonempty zero subsum consists entirely
+of polynomial terms: take the proper zero subsum or, if it
+contains the \(y^m\)-term, take its complement. Inequality
+\eqref{eq:lead} holds for any list of distinct monomial degrees
+with these coefficient bounds, so such a zero subsum is
+impossible at \(|x|\ge X_0+1\). If \(|x|\le1\), then
+\(|y|^m\le LH\), implying \(m\le 2LH\). We may therefore
+assume \(2\le |x|\le X_0\).
+
+Clear denominators as before and partition the signed sum into
+minimal vanishing blocks, repeatedly removing a smallest nonempty
+zero subsum. The terms are now all nonzero. In particular the
+block containing \(Dy^m\) has at least one polynomial term.
+Let \(\mathcal S=\{p:p\le X_0\}\) and \(K_0=C(1+X_0^2)\).
+In this block its positive gcd and \(D\) are supported on
+\(\mathcal S\), as is every polynomial term. Write
+\(q=\prod_{p\mid y,\ p\notin\mathcal S}p\). Its primitive
+\(y\)-coordinate is divisible by \(q^m\), while the primitive
+radical divides \(q\prod_{p\in\mathcal S}p\). Lemma \ref{lem:abc}
+gives \((m-C)\log q\le K_0\), which forces \(q=1\) if
+\(m>C+2K_0\). All primitive blocks have height at most \(K_0\).
+
+In each block let \(e\) be its least polynomial exponent and
+\(e+r\) its greatest. Its gcd is at most \(DH|x|^e\), from the
+least-degree term, and the greatest-degree term has absolute
+value at least \((D/H)|x|^{e+r}\). Thus the block height is
+at least \(r\log|x|-2\log H\). We may use
+\[
+ D_0=2K_0+4H
+\]
+as a bound on every \(r\). Extract \(T^e\) from the polynomial
+terms in each block, writing the resulting polynomials as \(G_j\),
+with \(j=0\) for the block containing \(Dy^m\). This gives the
+disjoint supports and the equations \(G_j(x)=0\) for \(j>0\)
+and \(y^m=x^{e_0}G_0(x)\). The original sum is not minimal,
+so there is at least one \(j>0\).
+
+For \(p\in\mathcal S\), put \(a_p=v_p(|x|)\),
+\(b_p=v_p(|G_0(x)|)\), and \(c_p=v_p(|y|)\).
+The nonzero rational \(G_0(x)=y^m/x^{e_0}\) is supported on
+\(\mathcal S\) as well. The vector equation \(mc=e_0a+b\) implies
+\begin{equation}
+ m\mid(a_pb_q-a_qb_p)\qquad(p,q\in\mathcal S).
+ \label{eq:minors}
+\end{equation}
+The reduced denominator of \(G_0(x)\) is at most \(H^L\),
+and its reduced numerator has absolute value at most
+\(LH^{L+1}X_0^{D_0}\). Hence safe integer bounds are
+\[
+ |b_p|\le V:=2\bigl(L+(L+1)H+D_0X_0\bigr),\quad
+ a_p\le 2X_0,\quad
+ |a_pb_q-a_qb_p|\le 4X_0V .
+\]
+If \(m>4X_0V\), all the minors in \eqref{eq:minors} vanish.
+Let \(d=\gcd_{p\in\mathcal S}a_p>0\) and \(a'=a/d\), a primitive
+integer vector. Since \(b\) is a rational multiple of \(a'\),
+B\'ezout's identity gives \(b=t a'\) with \(t\in\Z\).
+The vector equation likewise gives \(c=w a'\), \(w\ge1\).
+Taking \(B=\prod p^{a'_p}\) produces the magnitudes in
+\eqref{eq:blocks}--\eqref{eq:linear}; the signs give the last
+condition in \eqref{eq:linear}. Moreover \(|t|\le V\), so
+\(e_0=0\) would contradict \(m>4X_0V\).
+A valid threshold is
+\[
+ M=\max\{2,M_{\rm nd},2LH,C+2K_0,4X_0V\}.
+\]
+The converse follows by evaluating \eqref{eq:blocks} at \(x\)
+and using \eqref{eq:linear}. The degree bound and coefficient
+height bound give finite choices for each \(G_j\), and \(J\)
+is bounded by \(L\). Rational arithmetic on this finite list
+computes the claimed templates.
+
+\begin{remark}
+Shorey's example \(f(T)=T^m+T-3,\ x=y=3\) already shows
+the need for an exception. It has blocks \(1\) and \(T-3\)
+with shifts \(m\) and \(0\), respectively. The signed
+classification also allows \(t<0\) when \(G_0(x)\) has a
+denominator. We do not assert finiteness for small \(m\), and
+we do not remove the hypothesis \(f(0)\ne0\) or any root
+hypothesis from the stated problem.
+\end{remark}
+
+\section{Related Work}
+
+Shorey \cite[pp.~632, 635--636]{Shorey} formulated the problem
+and proved it on assuming the generalized \(abc\) conjecture
+recorded by Darmon and Granville \cite[\S5.2, p.~533]{DG}.
+He also observed that a proper subsum forces bounded \(|x|\).
+Ganz \cite[\S13]{Ganz} gives the logarithmic Gauss argument
+and the many-term radical inequality from truncated Vojta,
+qualitatively and over bounded-degree point fields. We use
+the effective input of \cite[Theorem A]{OpenAI} to compute the
+bounds needed for Shorey's implication, and add the finite
+classification of its unbounded-exponent exception. No optimal
+many-term radical exponent and no implication from ordinary
+three-term \(abc\) alone is asserted.
+
+Schinzel and Tijdeman \cite{ST} handle one fixed polynomial.
+Hajdu and Varga \cite{HV} obtain estimates with fixed prime
+support for the coefficients and degree-dependent bounds; a
+coefficient height and term count here do not bound the
+degree. Santicola \cite{Santicola} constructs a polynomial
+realizing a prescribed collection of perfect powers, a
+different question. Bugeaud \cite{Bugeaud} treats gaps between
+integral \(S\)-units and powers with bases prime to \(S\).
+Alderliefste \cite{Alderliefste} recorded different deductions
+for unit equations and generalized Fermat with fixed prime
+support in a preprint later withdrawn by its submitter.
+Recent sparsity bounds for polynomial \emph{powers} as
+identities \cite{Sparse} do not concern integer values of
+the polynomial family in \eqref{eq:f}.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the finite-template
+argument, checked the reduction, and drafted the text.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review independently checked the effective deduction,
+the finite-template argument, and the boundary and sign conditions.
+No human referee report or formal verification is claimed.
+
+\begin{thebibliography}{10}
+
+\bibitem{Alderliefste}
+F.~Alderliefste, \emph{Alp\"oge's theorems give an algorithm listing
+all nondegenerate solutions of \(a_1x_1+\cdots+a_nx_n=1\) in
+\(S\)-units and prove Ratcliffe and Grechuk's fixed-support
+conjecture for \(ax^p+by^q=cz^r\)}, Hexagon
+\href{https://hexagonmath.org/2612.00881v1}{2612.00881v1},
+2026, withdrawn.
+
+\bibitem{Bugeaud}
+Y.~Bugeaud, \emph{On the difference between perfect powers and
+integral \(S\)-units}, Orbita Math. \textbf{4} (2027),
+\href{https://doi.org/10.2140/om.2027.4.85}{DOI: 10.2140/om.2027.4.85}.
+
+\bibitem{DG}
+H.~Darmon and A.~Granville,
+\emph{On the equations \(z^m=F(x,y)\) and \(Ax^p+By^q=Cz^r\)},
+Bull. London Math. Soc. \textbf{27} (1995), 513--543,
+\href{https://doi.org/10.1112/blms/27.6.513}{DOI: 10.1112/blms/27.6.513}.
+
+\bibitem{Ganz}
+D.~Ganz, \emph{Stable maps of every degree and entire curves on
+a smooth hypersurface}, Hexagon
+\href{https://hexagonmath.org/2612.01836v1}{2612.01836v1},
+December 14, 2026.
+
+\bibitem{HV}
+L.~Hajdu and N.~Varga,
+\emph{Diophantine equations for polynomials with restricted
+coefficients, I (power values)}, Bull. Aust. Math. Soc.
+\textbf{106} (2022), 254--263,
+\href{https://doi.org/10.1017/S0004972722000132}{DOI: 10.1017/S0004972722000132}.
+
+\bibitem{OpenAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026, preprint,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L212-L271}{Theorem A, pinned source}.
+
+\bibitem{Santicola}
+K.~Santicola, \emph{Reverse engineered Diophantine equations over
+\(\Q\)}, J. Th\'eor. Nombres Bordeaux \textbf{35} (2023), 897--904,
+\href{https://doi.org/10.5802/jtnb.1268}{DOI: 10.5802/jtnb.1268}.
+
+\bibitem{ST}
+A.~Schinzel and R.~Tijdeman, \emph{On the equation \(y^m=P(x)\)},
+Acta Arith. \textbf{31} (1976), 199--204,
+\href{https://doi.org/10.4064/aa-31-2-199-204}{DOI: 10.4064/aa-31-2-199-204}.
+
+\bibitem{Shorey}
+T.~N.~Shorey, \emph{Some conjectures in the theory of exponential
+diophantine equations}, Publ. Math. Debrecen \textbf{56} (2000),
+631--641,
+\href{https://doi.org/10.5486/PMD.2000.2217}{DOI: 10.5486/PMD.2000.2217}.
+
+\bibitem{Sparse}
+S.~Korsky, \emph{Subpolynomial bounds for powers of dense polynomials},
+Hexagon \href{https://hexagonmath.org/2612.01645v1}{2612.01645v1},
+December 13, 2026.
+
+\end{thebibliography}
+\end{document}

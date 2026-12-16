@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\mesh}{\operatorname{mesh}}
+\title{Realizing All Bounded Closed Riemann-Sum Limit Sets in \texorpdfstring{$\ell_1([0,1])$}{l1([0,1])} (1997)}
+\author{Alexey Kravatskiy\\[3pt]\small Assisted by OpenAI Dot.}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt] December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the Kadets--Kadets realization question. Every bounded closed set in $\ell_1([0,1])$ is the set of norm limits of ordinary tagged Riemann sums of a bounded function into the same space. The prescribed set need not be separable, compact, or star-shaped, and is realized in its original coordinates.
+\end{abstract}
+
+\section{Original Question}
+
+For a bounded function $f\colon[0,1]\to X$, let $I(f)$ be the set of norm limits of sums
+\[
+ R(f,P)=\sum_{i=1}^{s}(x_i-x_{i-1})f(t_i),
+ \qquad 0=x_0<\cdots<x_s=1,\quad t_i\in[x_{i-1},x_i],
+\]
+along sequences of tagged partitions $P$ whose mesh $\mesh(P)=\max_i(x_i-x_{i-1})$ tends to zero. In their 1997 book, Kadets and Kadets ask \cite[Appendix, \S2, p.~126]{KK}:
+\begin{quote}
+Can any bounded closed subset of $\ell_1[0,1]$ serve as the set $I(f)$ for some function?
+\end{quote}
+Here $\ell_1[0,1]$ means $\ell_1$ on the index set $[0,1]$, not Lebesgue $L^1([0,1])$.
+
+\begin{theorem}\label{thm:all}
+Let $\Gamma$ have the cardinality of $[0,1]$. A subset of $\ell_1(\Gamma)$ is the norm limit set $I(f)$ of a bounded function $f\colon[0,1]\to\ell_1(\Gamma)$ if and only if it is bounded and norm closed.
+\end{theorem}
+
+The construction uses one group of tags for each prescribed point at each scale. A correction term forces a convergent sequence of sums to place nearly all its weight on one group. Coordinate injections separate the corrections from the marks at earlier scales without changing the prescribed set in the limit.
+
+\section{The construction}
+
+For any bounded $f$, the set $I(f)$ is bounded, and
+\[
+ I(f)=\bigcap_{m\ge1}\overline{\{R(f,P):\mesh(P)<1/m\}},
+\]
+so it is closed. If the prescribed set is empty, take $f(t)=e_{\beta(t)}$ for an injection $\beta\colon[0,1]\to\Gamma$. Each coordinate of a tagged sum is at most $2\mesh(P)$, but every sum has norm one. No norm limit is possible.
+
+Suppose $K\ne\varnothing$, and set $B=\sup_{v\in K}\|v\|_1$ and $L=16(B+1)$. Each vector of $\ell_1(\Gamma)$ is countably supported, and so $K$ has cardinality at most $|[0,1]|$.
+
+\subsection{Tag sets}
+
+Set $m_2=2$. After choosing $m_2,\ldots,m_j$, let $M_j=\sum_{n=2}^j m_n$, let $N_j$ be the least power of two at least $2^{j+10}M_j$, and put $m_{j+1}=2N_j$. Then $N_j$ divides $m_n$ for all $n>j$, and $j/m_j$ and $4M_j/N_j$ tend to zero.
+
+At level $n\ge2$, divide $[0,1]$ into $m_n$ equal cells. Designate every other grid point, including 0 and 1. Put a short closed interval around each designated point, relative to $[0,1]$, with the intervals pairwise disjoint within the level and of total length at most $\eta_n=2^{-(n+10)}$. Every cell has one designated endpoint. In the interior of the cell and of the neighborhood of that endpoint, take a scaled Cantor null set. These sets can be chosen at each level to avoid the finitely many compact null sets of all previous levels, since their union leaves an open subinterval in each prescribed open region. Let $F_n$ be the union of the cell Cantor sets at level $n$.
+
+For each $v\in K$, choose one tag from each of the $m_n$ Cantor sets at level $n$, injectively in $v$ in each cell. This is possible since each Cantor set has the cardinality of $[0,1]$. Denote the resulting collection of $m_n$ tags by $D_{n,v}$. All the $D_{n,v}$ are disjoint, and those in each level lie in the compact null set $F_n$.
+
+\subsection{Coordinate injections}
+
+Partition $\Gamma=\bigsqcup_{n\ge0}\Gamma_n$ into sets each of the cardinality of $[0,1]$. Choose an injection $\beta\colon[0,1]\to\Gamma_0$. For each $n\ge2$, assign distinct labels $\gamma(n,v,t)\in\Gamma_n$ to the pairs $(v,t)$ with $v\in K$ and $t\in D_{n,v}$.
+
+For every $n\ge2$ and $v\in K$, let $S_{n,v}\subset\Gamma_0$ consist of the at most $n$ nonzero coordinates of $v$ of greatest absolute value in $\Gamma_0$, breaking ties by a fixed ordering. Let $J_{n,v}$ be the linear isometry obtained by a coordinate injection that fixes $S_{n,v}$ and $\Gamma_1,\ldots,\Gamma_{n-2}$ and sends all remaining coordinates injectively into $\Gamma_{n-1}$. In particular, $J_{n,v}v$ uses no coordinate in levels $\ge n$ and uses only $S_{n,v}$ in $\Gamma_0$. For every fixed $v$, every fixed finite subset of its support is eventually fixed, so $J_{n,v}v\to v$.
+
+Define
+\[
+ u_{n,v}=\frac1{m_n}\sum_{t\in D_{n,v}}e_{\gamma(n,v,t)},\qquad
+ f(t)=
+ \begin{cases}
+ J_{n,v}v+L\bigl(u_{n,v}-e_{\gamma(n,v,t)}\bigr),&t\in D_{n,v},\\
+ Le_{\beta(t)},&t\notin\displaystyle\bigcup_{n,v}D_{n,v}.
+ \end{cases}
+\]
+The function is bounded by $B+2L$; no measurability is asserted. The equal partition at level $n$ with tags $D_{n,v}$ has sum $J_{n,v}v$ because the correction sums to zero. This proves $K\subset I(f)$.
+
+\section{A cut estimate for tagged sums}
+
+Fix a tagged partition. Write $\alpha_t$ for the total length of its intervals with tag $t$. Put
+\[
+ w_{n,v}=\sum_{t\in D_{n,v}}\alpha_t,\quad
+ w_n=\sum_v w_{n,v},\quad w=\sum_{n\ge2}w_n,\quad
+ A_j=\sum_{n=2}^j w_n,\quad A_1=0 .
+\]
+Only finitely many terms occur in these sums for a fixed partition. Decompose its sum as
+\begin{equation}\label{eq:sum}
+ R(f,P)=\sum_{n,v} w_{n,v}J_{n,v}v+L H_0+L\sum_{n\ge2}H_n,
+\end{equation}
+where
+\[
+ H_0=\sum_{t\notin\bigcup_{n,v}D_{n,v}}\alpha_t e_{\beta(t)},\qquad
+ H_n=\sum_v\left(w_{n,v}u_{n,v}-\sum_{t\in D_{n,v}}\alpha_t e_{\gamma(n,v,t)}\right).
+\]
+Each $H_n$ is supported in $\Gamma_n$, with $\|H_n\|_1\le2w_n$ for $n\ge2$ and $\|H_0\|_1=1-w$. For every fixed $r$, $A_r\to0$ as $\mesh(P)\to0$: all the relevant intervals lie inside the $\mesh(P)$-neighborhood of the finite union $F_2\cup\cdots\cup F_r$, which is compact null.
+
+An interval tagged at level $n$ is \emph{squeezed} if it is contained in the closed neighborhood of the designated grid point associated to its tag. Such intervals have total length at most $\eta_n$. Every other interval tagged at that level contains in its interior a boundary point of that neighborhood in $(0,1)$. There are $m_n$ such boundary points in level $n$: two at each interior neighborhood and one at each of the two end neighborhoods. Since partition interiors are disjoint, the number of nonsqueezed intervals tagged at level $n$ is at most $m_n$.
+
+\begin{lemma}\label{lem:cut}
+For $2\le k\le j$, there is a union $U$ of cells of the half-open grid of step $1/N_j$ such that
+\begin{equation}\label{eq:cut}
+ |U|\ge A_j-A_{k-1}-\sum_{n\ge k}\eta_n-\frac{4M_j}{N_j},
+ \qquad
+ \|H_n\|_1\ge |U|\,w_n\quad(n>j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the cells whose closures lie in the interiors of nonsqueezed intervals tagged at levels $k,\ldots,j$. There are at most $M_j$ such intervals and each loses at most $4/N_j$ of length when cells at the ends are discarded. The removal of squeezed intervals costs at most $\sum_{n\ge k}\eta_n$, giving the first estimate. The union contains no later tag of the partition. Since $N_j$ divides $m_n$ for $n>j$, there are exactly $m_n|U|$ tags of each $D_{n,v}$ in $U$. Each of their correction coordinates equals $w_{n,v}/m_n$ because that tag was not used. Adding these nonnegative coordinates gives the second estimate.
+\end{proof}
+
+\section{Every norm limit lies in the prescribed set}
+
+Consider a sequence of partitions with $\mesh(P)\to0$ and $R(f,P)\to x$ in norm. Write $z|_A$ for coordinate restriction to $A\subset\Gamma$, extended by zero. If $F\subset\Gamma_0$ is finite, $H_0$ has mass at most $2|F|\mesh(P)$ on $F$ because $\beta$ is injective and a tag can occur in at most two intervals. All the marker terms together have norm at most $Bw$. Thus \eqref{eq:sum} implies
+\begin{equation}\label{eq:w}
+ \|R(f,P)|_{\Gamma_0\setminus F}\|_1
+ \ge L(1-w-2|F|\mesh(P))-Bw.
+\end{equation}
+The left side converges to $\|x|_{\Gamma_0\setminus F}\|_1$, which is arbitrarily small for a sufficiently large finite $F$. Taking a limit superior on the right in \eqref{eq:w} gives $\liminf w\ge L/(L+B)>.9$.
+
+\subsection{Concentration at one level}
+
+Let $j$ be the first level with $A_j\ge1/2$. It exists eventually and tends to infinity. At the cut $j$, Lemma~\ref{lem:cut} with $k=2$ gives $|U|\ge1/3$ eventually. On $\Gamma_{>j}=\bigcup_{n>j}\Gamma_n$, only the markers from later levels can cancel the correction, and they have total norm at most $B(w-A_j)$. Since the $H_n$ have disjoint supports, it follows that
+\[
+ \|R(f,P)|_{\Gamma_{>j}}\|_1\ge (L/3-B)(w-A_j).
+\]
+The left side tends to zero by norm convergence and $j\to\infty$. The coefficient on the right is positive, so $w-A_j\to0$.
+
+The restriction to $\Gamma_j$ is $LH_j$ up to marker terms of norm at most $B(w-A_j)$; its norm also tends to zero. Thus $\|H_j\|_1\to0$. Since $A_{j-1}<1/2$, we have $\liminf w_j>.4$. Apply Lemma~\ref{lem:cut} now at the cut $j-1$ with any fixed $k\ge2$, using its correction estimate for $n=j$. This gives $w_j|U|\le\|H_j\|_1\to0$ and hence $|U|\to0$. The measure bound in \eqref{eq:cut} and the fact that $A_{k-1}\to0$ imply $\limsup A_{j-1}\le\sum_{n\ge k}\eta_n$. Letting $k\to\infty$ gives $A_{j-1}\to0$. Thus $w-w_j\to0$.
+
+\subsection{Concentration on one group of tags}
+
+At level $j$ choose a value $v=v(P)$ of largest weight $b=w_{j,v}$. Among the correction coordinates in $\Gamma_j$, at most $m_j$ correspond to tags used by nonsqueezed intervals of that level. On those coordinates the total positive term $\sum_{v'}w_{j,v'}u_{j,v'}$ is at most $b$, since each coordinate has weight at most $b/m_j$. On the remaining coordinates the positive term has mass at least $w_j-b$ and the negative term has mass at most $\eta_j$, coming from squeezed intervals only. Hence
+\[
+ \|H_j\|_1\ge w_j-b-\eta_j.
+\]
+As a result $w-b\to0$ and $b$ is bounded away from zero. If a tag of $D_{j,v}$ was never used by the partition, its coordinate in $H_j$ is exactly $b/m_j$, so the fraction of unused tags of $D_{j,v}$ is at most $\|H_j\|_1/b\to0$.
+
+\subsection{Eliminating the remaining weight}
+
+At most $2j$ intervals have a tag outside all $D_{n,v'}$ that maps under $\beta$ to $S_{j,v}$. An interior of one of these intervals cannot contain a used tag of $D_{j,v}$, since that tag belongs to a different partition interval. Any whole level-$j$ cell with closure inside such an interior therefore corresponds to an unused tag of $D_{j,v}$. Their total length is at most the fraction of unused tags. Discarding the cells at the ends loses at most $4/m_j$ per interval. Consequently the mass of $H_0$ on $S_{j,v}$ is bounded by
+\[
+ \frac{\#\{\text{unused tags of }D_{j,v}\}}{m_j}+\frac{8j}{m_j}=o(1).
+\]
+For any fixed finite $F\subset\Gamma_0$, restrict \eqref{eq:sum} to $\Gamma_0\setminus(S_{j,v}\cup F)$. The dominant marker has no coordinates there, all other markers have total norm $o(1)$, and $H_0$ has mass at most $2|F|\mesh(P)$ on $F$. It follows that
+\[
+ \limsup L(1-w)\le \|x|_{\Gamma_0\setminus F}\|_1 .
+\]
+Increasing $F$ through finite support approximations proves $w\to1$. Thus $b\to1$. We have $\|H_0\|_1\to0$, $\|H_j\|_1\to0$, and $\sum_{n\ne j,\,n\ge2}\|H_n\|_1\le2(w-w_j)\to0$. From \eqref{eq:sum} we obtain $J_{j,v}v\to x$.
+
+\subsection{Recovery in the original coordinates}
+
+For any coordinate $\gamma\in\Gamma_0$ on which $x$ is nonzero, convergence forces $\gamma$ to be in $S_{j,v}$ eventually, because outside that set $J_{j,v}v$ is zero on $\Gamma_0$. Every fixed finite subset of the support of $x$ is therefore eventually fixed by $J_{j,v}$: in $\Gamma_0$ by this observation and in the other slices because $j\to\infty$. Since $J_{j,v}$ is an isometry, finite support approximation gives $J_{j,v}x\to x$. In particular
+\[
+ \|v-x\|_1=\|J_{j,v}v-J_{j,v}x\|_1\longrightarrow0 .
+\]
+As every $v=v(P)$ is in $K$ and $K$ is closed, $x\in K$. This proves the reverse inclusion and Theorem~\ref{thm:all}.
+
+\section{Related Work}
+
+Nakamura and Amemiya \cite[\S2]{NA} construct a two-point limit set. Kadets and Kadets \cite[Appendix, \S2, Remark~1]{KK} give a related paired-tag construction and note that limit sets of any prescribed finite cardinality can be obtained before posing the question above. The present proof retains nearby paired tags, but the correction cut and the coordinate injections are needed to give all bounded closed sets, preserving the ambient coordinates rather than passing to an isometric copy.
+
+Artstein and Kadets \cite[Theorem~3.1]{ArtKad} characterize the spaces in which Minkowski averages approach their convex hulls in Hausdorff distance. That is not a realization theorem for ordinary Riemann-sum limits. Slobodianiuk \cite{Slobodianiuk} studies Hausdorff limit sets for multifunctions; here the function is single-valued and convergence is in the norm of $\ell_1(\Gamma)$.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the construction, located the sources, and drafted the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review independently checked the dyadic tag construction, concentration estimates, and recovery of the prescribed limit in the original coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{ArtKad}
+Z. Artstein and V. Kadets,
+\href{https://doi.org/10.68381/jca32005}{B-convexity, convexification of Minkowski averages in a Banach space, and SLLN for random sets},
+\emph{J. Convex Anal.} \textbf{32} (2025), 61--70.
+
+\bibitem{KK}
+M.~I. Kadets and V.~M. Kadets,
+\emph{Series in Banach Spaces: Conditional and Unconditional Convergence},
+Operator Theory: Advances and Applications, vol.~94, Birkh\"auser, Basel, 1997.
+\href{https://link.springer.com/content/pdf/bbm:978-3-0348-9196-7/1\#page=8}{Appendix, \S2, p.~126}.
+
+\bibitem{NA}
+M. Nakamura and I. Amemiya,
+\href{https://hdl.handle.net/2115/56074}{On the limits of Riemann sums of functions in Banach spaces},
+\emph{J. Fac. Sci. Hokkaido Univ. Ser.~I} \textbf{19} (1966), 135--145.
+
+\bibitem{Slobodianiuk}
+D. Slobodianiuk,
+\href{https://arxiv.org/abs/2308.03178v1}{The set of limits of Riemann integral sums of a multifunction and Banach space geometry},
+arXiv:2308.03178v1 (2023).
+\end{thebibliography}
+
+\end{document}
