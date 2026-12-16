@@ -35,3 +35,7 @@ For example: “OpenAI Dot (Astra 6.3, Max reasoning) developed the initial argu
 ## Collection citation
 
 The site builds BibTeX from `overview/edition.json`: one collection title, author list, citation key, and canonical URL. For a note-level citation, the `note` field gives just the note’s title and author, without a prefix. A note-level citation identifies the whole note; give a theorem number in the text only when citing that theorem. For several contributions, use one bibliography entry and identify the individual notes in the text. Do not copy the overview's authors into a note's byline. In the note README, record `Written by ….` and `Posted by ….` separately when applicable. `Posted by` is not bibliographic authorship.
+
+## PDF layout check
+
+Keep the standard body area and footer separation. Do not use `\enlargethispage` or negative vertical space to squeeze references onto the previous page. If they do not fit, let them continue on the next page. Before publishing, visually inspect the bottom of every rendered PDF page at reading size and leave at least one body line of clearance above the page number, including on bibliography pages.

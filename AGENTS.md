@@ -13,3 +13,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before writing, reviewing, or posting a 
   ```
 
 - Before publishing, check the catalogue card, rebuild the PDF, and inspect the rendered title block, the **Related Work** section, and any changed pages. Do not describe a bounded computation, a reduction to an open assumption, or closely related work as a full solution.
+- Keep the standard body area and footer separation. Do not use `\enlargethispage` or negative vertical space to squeeze references onto the previous page. If they do not fit, let them continue on the next page. Before publishing, visually inspect the bottom of every rendered PDF page at reading size and leave at least one body line of clearance above the page number, including on bibliography pages.
