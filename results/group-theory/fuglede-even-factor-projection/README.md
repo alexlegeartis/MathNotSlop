@@ -1,5 +1,11 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+## Fourth power on the smaller odd prime (16 December 2026)
+
+Let $p>r$ be odd primes and let $a\ge1$, $b\ge0$. Projection from $C_{2^b}\times C_{p^a}\times C_{r^4}$ to the odd factors is injective on each member of an odd-cardinality spectral pair and preserves the **given** pair. Consequently odd-cardinality spectral sets in this group are exactly the translational tiles. The proof uses exact masses at the first two base-$r$ digits; the odd-group tiling implication is known by Malikiosis. This does not treat arbitrary exponents when the fourth power belongs to the larger prime.
+
+- [Full proof (PDF)](arbitrary-fourth-smaller.pdf) · [LaTeX](arbitrary-fourth-smaller.tex)
+
 ## Arbitrary odd prime power by a square or cube (16 December 2026)
 
 For distinct odd primes \(p,r\), all \(a\ge1\) and \(b\ge0\), and \(c=2,3\), deleting \(C_{2^b}\) from an odd-cardinality spectral pair in \(C_{2^b}\times C_{p^a}\times C_{r^c}\) is injective on both members and preserves the **given** projected spectral pair. There is no restriction on which prime is larger. Spectrality and translational tiling are consequently equivalent for odd-cardinality sets in these groups, using the known odd-order result of Malikiosis after projection. The paper includes the complete arbitrary-power-by-square proof in its appendix.
