@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\title{The finite rational Beckman--Quarles problem of Zaks (2000)}
+\author{Alexey Kravatskiy\\[3pt]
+\normalsize Assisted by OpenAI Dot\\[3pt]
+\normalsize Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $d\geq5$ and every pair of points in $\Q^d$, we construct a finite set of rational points on which the unit distances force the distance of the pair under every map to $\Q^d$. This answers the finite part of Zaks's 2000 Oberwolfach problem. The proof first forces the diagonals of unit squares. We then make rationally rotated integer boxes agree on a common affine basis and use their vertices to determine the image of an arbitrary rational point.
+\end{abstract}
+
+\section{Original Question}
+
+A map on a subset of $\Q^d$ is \emph{unit-preserving} if it sends
+every pair at distance $1$ to a pair at distance $1$. The finite
+condition $A(d)$ asks for a finite set containing each prescribed pair
+on which just the unit distances force the distance of that pair under
+every map to $\Q^d$. The global condition $B(d)$ requires every
+unit-preserving map on all of $\Q^d$ to be an isometry. Tyszka proved
+the finite statement in dimension eight \cite{Tyszka}; other
+dimensions were known to Zaks \cite{ZaksDiscrete}. In 2000 Zaks asked
+\cite[Problem~6, item~2, p.~21]{ZaksProblem}:
+\begin{quote}
+Are $A(d)$ and $B(d)$ true for all $d\geq 5$?
+\end{quote}
+Hibi proved $B(d)$ in every dimension $d\geq 5$, as reported by Zaks
+in 2006. We prove the finite statement $A(d)$ in all those dimensions.
+
+\begin{theorem}\label{thm:main}
+For every $d\geq5$ and every $x,y\in\Q^d$, there is a finite set $S\subset\Q^d$ containing $x,y$ such that every unit-preserving $f:S\to\Q^d$ satisfies
+\[
+\norm{f(x)-f(y)}=\norm{x-y}.
+\]
+\end{theorem}
+
+\section{Forcing the diagonals of a square}
+
+Call a distance \emph{finitely forced} if each pair at that distance admits a finite set as in Theorem~\ref{thm:main}. A pair is \emph{finitely separated} if a finite set merely forces its images to be distinct. Whenever a finite construction calls for a forced distance or separation, we include its finite witness.
+
+Two rational-geometric facts will be used. Equal-length ordered rational segments are related by a rational affine isometry: for equal-norm vectors $a\ne b$, reflection in the hyperplane with normal $a-b$ takes $a$ to $b$. Also, every positive rational $r$ is represented by the squared norm on any rational subspace $W$ of dimension at least four. Indeed, Meyer's theorem gives a nonzero rational zero of the indefinite form $\norm{w}^2-rz^2$ on $W\times\Q$, and $z$ cannot vanish at a nonzero zero~\cite[Lemma~3]{Sokolov}.
+
+\begin{lemma}\label{lem:separate}
+In dimension $d\geq5$, any rational pair at distance $\sqrt2$ is finitely separated.
+\end{lemma}
+
+\begin{proof}
+Let $m$ be the maximum size of a rational unit clique, so $2\le m\le d+1$. Reflect one vertex $u$ of a clique of size $m$ across the affine span of the remaining $m-1$ vertices, obtaining $u'$. This reflection preserves rational coordinates. The two vertices $u,u'$ have distance $\delta=\sqrt{2+2/(m-1)}$, and each is a unit distance from all $m-1$ remaining vertices.
+
+Given $\norm{x-y}=\sqrt2$, choose $z\in\Q^d$ with $\norm{x-z}=\delta$ and $\norm{y-z}=1$. Put $v=y-x$ and write $z=x+\alpha v+w$ with
+\[
+\alpha=\frac{\norm v^2+\delta^2-1}{2\norm v^2},\qquad
+w\in v^\perp,\qquad \norm w^2=\delta^2-\alpha^2\norm v^2.
+\]
+The last number is positive because $1,\sqrt2,\delta$ satisfy the strict triangle inequalities. Since $v^\perp$ has dimension at least four, such a rational $w$ exists. Transfer the reflected clique by a rational affine isometry sending $(u,u')$ to $(x,z)$. If $f(x)=f(y)$, then $f(x)$ and $f(z)$ would be a unit distance apart, producing a rational unit clique of size $m+1$ together with their $m-1$ common unit neighbors from the construction.
+\end{proof}
+
+\begin{lemma}\label{lem:diagonal}
+The distance $\sqrt2$ is finitely forced in every dimension $d\geq5$.
+\end{lemma}
+
+\begin{proof}
+Use Hibi's configuration~\cite{Hibi}
+\[
+L_d=\left\{(\pm e_i\pm e_j)/2:1\le i<j\le d\right\}.
+\]
+The four points on a fixed pair of coordinates form a \emph{block}. Each block is a unit four-cycle, and blocks with disjoint supports have all cross distances~$1$. Adjoin the witnesses of Lemma~\ref{lem:separate} for all block diagonals. It remains to check that a map $g:L_d\to\R^d$ preserving the unit edges and not collapsing opposite corners maps each block to a square. We also prove that the image spans $d$ affine dimensions. We use the fact that when all cross distances between two sets are equal, their direction spaces are orthogonal: subtract four squared distance equations to see that the scalar product between an internal difference in each set is zero.
+
+Each block image consists of four distinct points and spans at least a plane: four distinct collinear points cannot form a unit four-cycle. A planar image block lies on a circle, by intersecting its plane with the unit sphere about any point in a disjoint-support block. Four such concyclic points form a square: in coordinates where two opposite vertices are $(\pm a,0)$, the other two are $(0,\pm b)$ with $a^2+b^2=1$. Their common circle is centered at the origin, so $a=b$.
+
+For $d=5$, take blocks $A,B,C,D,E$ with supports $12,34,15,23,45$. Successive supports around the cycle are disjoint. If $g(A)$ spans at least three dimensions, its common unit neighbors lie in an affine flat of dimension at most two, by subtracting squared distance equations. Both $g(B)$ and $g(E)$ have dimension at least two and lie on the same circle in that flat. Because $g(C)$ and $g(D)$ are unit-distant from all points of $g(B)$ and $g(E)$ respectively, they project to the circle center and hence lie in the same perpendicular affine $3$-flat. Their direction spaces are orthogonal by the unit cross edges between $C$ and $D$. These spaces cannot both have dimension at least two in a $3$-flat. Every block may play the role of $A$, so every block is a square. The orthogonal planes of $g(A)$ and $g(B)$ already give affine dimension at least four. If the full image lay in an affine $4$-flat, $g(B)$ and $g(E)$ would again lie on a common circle, since the common unit locus from $g(A)$ in that $4$-flat has affine dimension at most two. The same reasoning would put $g(C)$ and $g(D)$ in a common perpendicular affine $2$-flat, again impossible.
+
+For even $d$, partition the coordinates into pairs, including any designated block support. For each pair $i,j$, take the two antipodal pairs through $(e_i+e_j)/2$ and $(e_i-e_j)/2$. Among the resulting $d$ antipodal pairs, all cross distances between different pairs are~$1$. Let $u_i$ be the image difference vector of pair $i$ and $c_i$ its image midpoint. The nonzero vectors $u_i$ are orthogonal, hence a basis. For $i\ne j$, subtraction of squared cross distances gives $c_i-c_j\perp u_i,u_j$. For each $k\ne i,j$, write $c_i-c_j=(c_i-c_k)-(c_j-c_k)$ to obtain perpendicularity to $u_k$ as well. The midpoints therefore coincide, and $\norm{u_i}^2+\norm{u_j}^2=4$ for $i\ne j$. All opposite lengths are $\sqrt2$, and the image spans $d$ dimensions.
+
+For odd $d\ge7$, let $T$ be a block and $K$ the copy of $L_{d-2}$ on the complementary coordinates. Their image direction spaces are orthogonal. As $g(T)$ spans at least a plane, the affine span of $g(K)$ embeds isometrically in $\R^{d-2}$. Induction shows that its affine dimension is $d-2$. Hence $g(T)$ spans exactly a plane and is a square, and the two direction spaces already give full affine dimension.
+
+A rational affine isometry carries a block diagonal of $L_d$ to any desired rational pair at distance $\sqrt2$. The transported configuration with the separation witnesses forces its length.
+\end{proof}
+
+\section{Finite rigidity of integer boxes}
+
+\begin{lemma}\label{lem:box}
+Every integer box $[-N,N]^d\cap\Z^d$, with $N\ge2$ and $d\ge5$, can be enlarged by finitely many rational points so that every unit-preserving map on the enlarged set into $\Q^d$ is an affine isometry on the box. The same holds for its rational affine isometric copies.
+\end{lemma}
+
+\begin{proof}
+First, pairs at distance~$2$ are finitely separated. For $0,2e_1$, take
+\[
+z=\tfrac14(5,2,1,1,1,0,\ldots,0),\qquad
+\norm z^2=2,\quad \norm{z-2e_1}^2=1.
+\]
+The witness for the first distance, together with the unit edge, excludes equal endpoint images. Transfer this witness to other pairs at distance~$2$ by rational affine isometries.
+
+Force both diagonals of every elementary square by Lemma~\ref{lem:diagonal} and separate every pair two units apart along an axis. The complete square metric forces the parallelogram identity. Thus the increment along $e_i$ depends only on its $i$th coordinate level $t$; write it as $v_i(t)$. For $i\ne j$, all $v_i(t)$ are perpendicular to all $v_j(s)$, by the square metric. The $d$ direction subspaces are nonzero and pairwise orthogonal, so each is a line. The increments are unit vectors, and a change of sign between consecutive levels would collapse a separated pair. All increments are therefore constant in each direction and form an orthonormal basis.
+\end{proof}
+
+\begin{lemma}\label{lem:integer}
+For every positive integer $m$, the distance $\sqrt m$ is finitely forced.
+\end{lemma}
+
+\begin{proof}
+Lagrange's four-square theorem supplies an integer vector of norm $\sqrt m$. Place that vector and $0$ together in a box, apply Lemma~\ref{lem:box}, and transfer the witness by a rational affine isometry.
+\end{proof}
+
+\section{An arbitrary rational distance}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Translate so that $x=0$. The case $y=0$ is immediate. Put $s=\norm y^2$ and choose an integer
+\[
+R>\max\left\{1,s/4,\frac{(s+1)^2}{4s}\right\}.
+\]
+Choose $d$ affinely independent rational anchors $p_1,\dots,p_d$ on the slice $\norm p^2=R$, $p\cdot y=s/2$. Choose one more rational anchor $p_{d+1}$ on the slice $\norm p^2=R$, $p\cdot y=(s+1)/2$. To justify the choices, each slice is a translate of a sphere of positive rational squared radius in $y^\perp$, hence has a rational point $w_0$ after translation. Choose a rational basis $v_i$ of $y^\perp$ with $w_0\cdot v_i\ne0$, for example $w_0$ and its sums with the members of a basis of its orthogonal complement in $y^\perp$. Reflecting $w_0$ across the hyperplanes with normals $v_i$ gives sphere points whose differences from $w_0$ are nonzero multiples of the independent $v_i$. So the rational points affinely span each slice. Our anchors are affinely independent and satisfy
+\[
+\norm{p_j-y}^2 =
+\begin{cases}
+R & (1\le j\le d),\\
+R-1 & (j=d+1).
+\end{cases}
+\]
+
+For each $j$ choose a rational orthogonal map $O_j$ taking an integer vector of squared norm $R$ to $p_j$. If $M$ clears the denominators of every $O_j^\top$, all the lattices $O_j\Z^d$ contain $0,Me_1,\dots,Me_d$. In each lattice take a finite rotated box containing the common points and its anchor, and include the witnesses of Lemma~\ref{lem:box}. The affine isometries on these boxes agree on the common affine basis and hence equal a single $I$. Finally, include $y$ and the witnesses of Lemma~\ref{lem:integer} for each of its distances to the anchors. The points $f(y)$ and $I(y)$ have the same distances to $I(p_1),\dots,I(p_{d+1})$. These affinely independent anchors determine the point uniquely, by subtracting one squared distance equation from the other $d$. Thus $f(y)=I(y)$ and $f(0)=I(0)$.
+\end{proof}
+
+\section{Related Work}
+
+Zaks's Problem~6~\cite[p.~21]{ZaksProblem} explicitly distinguishes finite witnesses from the global assertion. Tyszka~\cite{Tyszka} proved the finite statement in dimension~$8$, even for maps into $\R^8$. Zaks~\cite{ZaksDiscrete} treated additional dimension families. His later theorem~\cite{ZaksTwo} uses preservation of $1$ and $\sqrt2$ on the whole rational space, and his 2006 account~\cite[pp.~87--88]{ZaksSurvey} credits Hibi with the global unit-preserving theorem for all $d\ge5$.
+
+Hibi's published proof~\cite[Theorems~1*, 2*, 3*]{Hibi} supplies the finite $\sqrt2$ constructions and the dimension argument on which Section~2 builds. His Theorem~3 concludes the global assertion by invoking Zaks's global theorem. The common affine basis for rotated integer boxes and the choice of $d+1$ anchors in Sections~3--4 give a finite witness for an arbitrary pair. Sokolov~\cite[\S4]{Sokolov} studies graph isomorphisms and automorphisms; those maps have stronger hypotheses than the maps in Theorem~\ref{thm:main}.
+
+The smaller dimensions were already known to fail. For context, when $d\le4$ every rational unit vector has coordinate denominators divisible by at most one power of~$2$: clearing denominators with $4\mid N$ forces all four numerators odd modulo~$4$, contradicting the norm equation modulo~$8$. Unit edges thus stay within cosets of $((1/2)\Z_{(2)})^d$, with $\Z_{(2)}$ the rationals with odd denominator. Translating only the coset of $e_1/4$ by $-e_1/4$ preserves unit edges but collapses $0,e_1/4$.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the finite extension argument and drafted the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the separation gadget, the dimension argument, and the finite alignment and anchor construction. This note is not Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{ZaksProblem} J. Zaks, Problem~6, \emph{Problem Session, Discrete Geometry}, 30 May 2000, Oberwolfach Report~00/23, p.~21.
+\href{https://doi.org/10.14760/TB-2000-23}{10.14760/TB-2000-23}.
+\bibitem{Tyszka} A. Tyszka, A discrete form of the Beckman--Quarles theorem for rational eight-space, \emph{Aequationes Math.} \textbf{62} (2001), 85--93. \href{https://arxiv.org/abs/math/9906001}{arXiv:math/9906001}.
+\bibitem{ZaksDiscrete} J. Zaks, A discrete form of the Beckman--Quarles theorem for rational spaces, \emph{J. Geom.} \textbf{72} (2001), 199--205.
+\href{https://doi.org/10.1007/s00022-001-8581-1}{10.1007/s00022-001-8581-1}.
+\bibitem{ZaksTwo} J. Zaks, On mappings of $\Q^d$ to $\Q^d$ that preserve distances $1$ and $\sqrt2$ and the Beckman--Quarles theorem, \emph{J. Geom.} \textbf{82} (2005), 195--203.
+\href{https://doi.org/10.1007/s00022-004-1660-3}{10.1007/s00022-004-1660-3}.
+\bibitem{ZaksSurvey} J. Zaks, The rational analogue of the Beckman--Quarles theorem and the rational realization of some sets in $E^d$, \emph{Rend. Mat. Appl.} (7) \textbf{26} (2006), 87--94.
+\bibitem{Hibi} W. Hibi, The Beckman--Quarles theorem for rational spaces: Mapping of $\Q^d$ to $\Q^d$ that preserve distance~$1$, \emph{Turkish J. Comput. Math. Educ.} \textbf{12} (2021), no.~7, 1938--1949.
+\href{https://turcomat.org/index.php/turkbilmat/article/view/3164}{Journal page}.
+\bibitem{Sokolov} A. A. Sokolov, On distance graphs in rational spaces, \emph{Moscow J. Combin. Number Theory} \textbf{12} (2023), 165--173.
+\href{https://arxiv.org/abs/2301.06954v1}{arXiv:2301.06954v1}.
+\end{thebibliography}
+\end{document}
