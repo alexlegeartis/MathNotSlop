@@ -57,4 +57,8 @@ They are checked by the exhaustive seven-point atlas (268 necessary patterns; 17
 
 Both formulas are unsatisfiable. Replay with the script's `solve 3,4,4,4 all` and `solve 4,3,4,4 all` arguments, or generate DIMACS by changing `solve` to `cnf`. This excludes the two possible cases. Since emptiness is not required, the upper bound extends to larger point sets by taking any twenty-one of their points.
 
+## Related Work
+
+[Aichholzer, Problem 3.6, p. 47](https://publications.ist.tugraz.at/files/publications/geometry/a-ecgrr-09.pdf#page=5) reports a 20-point obstruction. [Bhattacharya–Das, Lemma 3 and Theorem 8](https://arxiv.org/pdf/1011.0517v1) give the occupancy input and distinguish exact vertex count from an at-least requirement. [Schroeder 2026, v1, Theorems 1.1 and 5.2](https://michaelschroeder.ai/research/ErdosSzekeres/erdos_szekeres_upper_bounds_v1.pdf) uses the projective cups-and-caps framework for convex heptagons and cup/cap avoidance, not pseudo-triangles. [Scheucher, §4](https://www.cgt-journal.org/index.php/cgt/article/view/12) gives a precedent for the orientation encoding. The two refutations here also impose triangle occupancy and seven-vertex pseudo-triangle clauses. The coordinates verify the already reported lower bound.
+
 Posted by Alexey Kravatskiy. OpenAI Dot, using Astra 6.3 Max, assisted with the argument and exact checks.
