@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\one}{\mathbf 1}
+\title{Removing the even factor of a cyclic spectral pair:\\
+the smaller prime to the fourth power\\[-1pt]\large (Fuglede, 1974)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\[3pt]
+\small Posted by Alexey Kravatskiy\\[3pt]\small Assisted by OpenAI Dot\\[3pt]16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(q<r\) be distinct odd primes. We prove that an odd-cardinality spectral pair in \(C_{2^b}\times C_{q^4}\times C_{r^3}\) projects to a spectral pair in \(C_{q^4}\times C_{r^3}\), retaining the given projected spectrum. Reduction modulo two supplies cyclotomic zeros for the odd projections, but those zeros alone do not imply complex orthogonality. In the periodic cases, we combine binary period contraction with exact weighted Fourier comparisons in selected slices of the original spectral pair. In the remaining cases, prime cycles in the top-digit planes and the positive semidefiniteness of a small Gram matrix constrain the two projections. The two-prime tiling theorem then gives tiling in the original finite cyclic group.
+\end{abstract}
+
+\section{Statement and lower-modulus results}
+
+Write \(C_s=\Z/s\Z\). In the direct product of cyclic groups we identify each factor with its dual by the usual exponential pairing. A spectral pair \((\widetilde A,\widetilde B)\) consists of two sets of the same size \(d>0\) for which the character matrix \(H=(\chi_b(a))\) satisfies \(HH^*=dI\). The two sets play symmetric roles up to complex conjugation. Use \(A,B\) for their projections onto the odd factors.
+
+\begin{theorem}\label{thm:main}
+Let \(q<r\) be distinct odd primes, and let \(b\ge0\). For every spectral pair of odd cardinality in
+\[
+ C_{2^b}\times C_{q^4}\times C_{r^3},
+\]
+both projections onto \(C_{q^4}\times C_{r^3}\) are injective and the pair \((A,B)\) is spectral with its given two projected sets.
+\end{theorem}
+
+\begin{corollary}\label{cor:tile}
+Every spectral set of odd cardinality in these cyclic groups tiles by translations.
+\end{corollary}
+\begin{proof}
+The projected set tiles the odd group by the two-prime theorem of Song--Wang \cite[Theorem~1]{SW}, also a consequence of Fan--Kiss \cite[Theorem~1.2]{FK}. An injective lift of a tile in the odd group tiles the original group: take the inverse image of an odd-group tiling complement. Indeed, the odd coordinates determine the unique projected set point and complement point, and then the even coordinate of the complement is uniquely determined.
+\end{proof}
+
+The conclusion concerns the finite cyclic spectral-to-tiling direction of Fuglede's problem \cite{Fuglede}. It neither asserts an even-cardinality result nor resolves the conjecture on the real line. In particular, the three-prime positive-definite weak tiling example of Fan--Kiss \cite[Theorem~1.3]{FK} has even size and is not spectral; it is not an instance of the theorem.
+
+We cite the following lower results, distinguishing statements about a genuine complex spectral pair from statements about its characteristic-two shadows. For an odd-frequency set \(S\), let \(D(S)\) be the set of orders of its nonzero differences. For an odd order \(s\), a \emph{binary zero at \(s\)} means vanishing at every primitive \(s\)-th root over \(\overline{\F}_2\). A pair of odd equal-sized sets is \emph{binary-compatible} if each mask has a binary zero at every order in the other mask's difference set.
+
+\begin{enumerate}
+\item\label{lower:base} The basic projection and binary reductions of \cite{Base}: binary pairs are ordinary complex spectral for a prime-power odd core, for \(p^a s\) with distinct odd primes, and for \(p^2s^2\). The cubic--square binary theorem on \(p^3s^2\) needs only divisibility of the size by the square prime \(s\); see \cite[\S3]{QuarticSquare} for this precise hypothesis. The genuine even-factor projection when an odd prime does not divide the size holds at arbitrary two odd exponents \cite{Base}, using odd prime-power elimination \cite{Unused,Uyar}.
+\item\label{lower:cube} The genuine cubic--cubic theorem \cite{Cube}. We also use its \emph{binary} plane exclusions. At \(p^a s^3\), an occupied checkerboard plane forces one mask to have the top-\(p\) period \cite[\S2]{Cube}. On \(p^3s^3\), when both masks are primitive, neither has a top prime period, and \(ps\) divides the cardinality, proper unions of parallel lines force a period, and the remaining branch with a full plane is ordinary \cite[\S\S3--4]{Cube}.
+\item\label{lower:quart} The genuine quartic--square theorem and its stronger binary result for the larger prime on the higher exponent \cite{QuarticSquare}: if \(p>s\), every binary-compatible odd pair on \(p^a s^2\) is ordinary at all odd sizes. A primitive mixed pair on \(p^a s^2\) has exactly one proper line per occupied top plane, irrespective of the size divisibilities \cite[\S1]{QuarticSquare}.
+\end{enumerate}
+
+\section{Coefficient comparisons and two reductions}\label{sec:tools}
+
+\subsection{The even mark and the odd projections}
+
+Put \(\eta=\exp(2\pi i/2^b)\), with \(\eta=1\) when \(b=0\). A collision upon projection gives a vanishing sum of \(d\) roots with order dividing a power of two, evaluated at a primitive \(2^t\)-th root for some \(t\ge1\). The integer-coefficient polynomial of that sum is divisible by \(\Phi_{2^t}\), whose value at one is two. This contradicts odd \(d\). Thus the projections are injective. Write \(f:A\to C_{2^b}\) and \(g:B\to C_{2^b}\) for the even marks. A true Fourier equation from an \(A\)-pair of even difference \(u\) gives the odd-order coefficient comparison on \(B\) weighted by \(\eta^{u g(b)}\). The odd cyclotomic polynomial stays irreducible over \(K=\Q(\eta)\), since the conductors are coprime. Monic division and the residue map \(\Z[\eta]\to\F_2\), \(\eta\mapsto1\), give binary compatibility. All primitive roots in the separate odd factors are available, independently of the chosen even exponent. Over characteristic two this is equivalently both Gram identities for the square character matrix, using transpose with the character exponents negated and \(d=1\) in the field.
+
+A \emph{proper coset} means that one mask uses only one low digit at an odd prime \(p\). Translate that low digit to zero, divide by \(p\) in this mask, and reduce the opposite mask modulo the smaller power of \(p\). Character matrices differ only by a diagonal phase before translation. Distinct lower labels on the opposite mask follow from the Gram identity, since a collision would give proportional columns. This reduction works with true even marks as well as in characteristic two.
+
+A \emph{top-\(p\) period} in a projected mask means it is a union of complete highest-digit \(p\)-cycles. Remove each such cycle to one representative in the odd factor and split the opposite mask by its low \(p\)-digit, then divide that digit out in each slice. The binary row Gram within a slice is its reduced Gram times \(p=1\) in characteristic two, so its number of rows is at most \(d/p\). All \(p\) slices sum to \(d\), hence each has size \(d/p\), and the reduced square pairs are binary-compatible. If they are all ordinary, the ordinary Gram recovers the given original masks: same-slice rows use the smaller Gram, and distinct slices cancel on the complete cycles. This reconstruction does not require an even mark on the smaller pair. Independent top periods in two factors may be contracted successively in this way.
+
+\subsection{Top planes, phases, and exact populations}
+
+In the quartic--cubic group write the digits as \((i,h_1,h_2,x)_q\) and \((j,k,y)_r\), from least to most significant. A \emph{top plane} fixes all but \(x,y\), and a \emph{coarse cell} fixes only \(i,j\). For smaller exponents the same terminology applies. A top \(q\)-line varies every \(x\) at fixed \(y\); the \(r\)-line is defined symmetrically. A proper \(q\)-type plane consists of one or more such \(q\)-lines, with at least one parallel line empty; a full plane is not proper. We use \emph{primitive} to mean that both low digits are nonconstant, and \emph{mixed} for a pair with no top odd prime period on either side.
+
+At a primitive \(p^a\)-root, after higher digits are collapsed, compare the length-\(p\) top digit vector separately at every lower prefix. Its only coefficient relation is the all-ones relation. Tensor two such quotients for two independent factors. In particular, with both masks primitive, the top character order occurs in both difference sets, and the binary top-plane indicator takes the form \(\alpha_x+\beta_y\) in \(\F_2\). It is empty, a parallel type, full, or a checkerboard (the union of two opposite nonempty rectangles). A checkerboard, a full plane, or a proper parallel plane with at least two lines supplies all \(q,r,qr\) as difference orders. Thus the opposite mask has odd positive mass in every coarse cell, by Fourier inversion on the two low digits.
+
+The \emph{top graph} of a mask joins points whose two low digits both differ. If one axis uses at least three low digits and the other at least two, this graph is connected or the support is a cross with occupied center: one row and one column cover the support, and the center points are isolated from the arm component. To see this, choose an edge. Any vertex outside its component must be at one of the two opposite corners. If both such corners are populated outside the component, the original component lies in its two endpoint cells, and the support uses only two rows and two columns. Otherwise all outside vertices lie at one corner, and every other point lies in that corner's row or column. The two arms are joined. When all low rows and columns are present, the center row and center column meet every label of the opposite axis.
+
+On a top graph edge of one original mask, the weighted indicator in each top plane of the opposite mask satisfies the same rectangular comparison, now over \(K\). It is therefore an additive table \(a_x+b_y\). In a proper parallel plane there is a parallel zero line, so the even phase is constant along each proper line. In a checkerboard the two zero rectangles likewise force a constant phase on each nonzero rectangle. Along paths in the top graph these equalities persist. In particular, if one original graph is connected, proper lines of the opposite mask give it the corresponding \emph{ordinary} low-prime zeros and exact low-digit populations. With exact margins \(rn,qn\) at size \(qrn\), the coarse incidence graph on low rows and columns is connected: a component with \(a\) rows and \(c\) columns obeys \(ra=qc\), so it uses all rows and columns. If \(q<r\), each low row then meets more than one column, since \(rn>qn\).
+
+\begin{lemma}[Cross populations]\label{lem:crossgram}
+Suppose an original mask is a cross, and its opposite contains a proper line of each type. Let \(R,C\) be the common noncentral row and column populations, and let \(M\) be the center population. These populations satisfy
+\[
+  \frac{M}{L_q}\ge (r-1)C-R,\qquad
+  \frac{M}{L_r}\ge (q-1)R-C,\qquad
+  L_p=2^{\lceil\log_2p\rceil}-1.
+\]
+They also satisfy the same inequalities with \(q-1,r-1\) in place of \(L_q,L_r\). If \(q<r\) and \(R,C\ge q\), the latter two imply \(M>qr\). The inequalities are homogeneous and can be divided by a common cycle multiplicity.
+\end{lemma}
+\begin{proof}
+For two points of a fixed opposite proper \(q\)-line, divide the even weight by its value at an arm point of the cross. It is then one on the whole arm component. An actual pure-\(q\) comparison gives identical coefficients in the low \(q\)-digit, so the noncentral rows have equal mass \(R\) and the weighted center sum is \(S_q=R-(r-1)C\). Use an opposite proper \(r\)-line for \(C\) and \(S_r=C-(q-1)R\). On the center, the \(q\) vectors obtained from all points of the \(q\)-line have Gram diagonal \(M\) and common off-diagonal \(S_q\). Positivity on all ones gives \(M+(q-1)S_q\ge0\), and the \(r\)-line gives the other bound.
+
+For \(S_p<0\), the \(p\) even marks on the chosen opposite line are distinct, since an equal-mark pair would have center sum \(M\). The counting measure \(\mu\) of the dephased center marks minus \(S_p\delta_0\) is nonnegative. Its Fourier transform vanishes at the exact power-of-two orders of all differences of those \(p\) marks. A binary prefix tree with \(p\) leaves uses at least \(\lceil\log_2 p\rceil\) distinct branching levels; these levels give that many distinct orders \(2^t\). At each such order, the cyclotomic comparison makes the mass in the zero class modulo \(2^{t-1}\) twice that in the zero class modulo \(2^t\). Nesting these classes gives \(M-S_p\ge 2^{\lceil\log_2p\rceil}(-S_p)\), as asserted. For \(S_p\ge0\) the strengthened inequality is immediate.
+
+For the strict bound, sum the two weaker inequalities and use \(R,C\ge q\). This gives \(M\ge q(q+r-4)(q-1)(r-1)/(q+r-2)>qr\). For the last inequality the factor \((q-1)(q+r-4)/(q+r-2)\) increases with \(q\); at \(q=3\) the strict excess after clearing \(r+1\) is \(r^2-5r+2>0\) for \(r\ge5\).
+\end{proof}
+
+A cross also gives a useful divisibility: if its center is made of \(p\)-lines and the testing pair of the other mask lies in a connected component of that mask's top graph, the dephased center sum is in \(p\OO_K\), since the even phase is constant along each such line. The sum is rational integer by the proof above, hence is in \(p\Z\).
+
+\begin{lemma}[Full-plane phases]\label{lem:full}
+If an original mask contains a full top plane, the opposite mask is coarsely dense and its top graph is connected. At the effective even resolution of the opposite mask, the phase table on the full plane either depends on only one axis or has exactly two classes on each axis and, after ordering the classes, is
+\[
+ \begin{pmatrix}z&w\\-w&-z\end{pmatrix}.
+\]
+If any full plane is of the latter type, or a one-axis table repeats a phase along its active axis, each coarse population of the opposite mask is exactly \(d/(qr)\). If instead a full plane is injective along its \(p\)-axis and constant along the other axis, every opposite coarse population is congruent to \(d/(qr)\) modulo \(2^{\lceil\log_2p\rceil}\).
+\end{lemma}
+\begin{proof}
+Let \(\ell\) be the smallest 2-adic valuation of differences of the opposite marks, unless they are all equal. Some top-graph edge attains \(\ell\), since edge differences generate all differences through paths. Apply the weighted top comparison at this edge and remove its odd multiplier by a cyclotomic automorphism. Thus the table of the full plane with phase root effective modulo \(2^{b-\ell}\) is additive, with entries on the unit circle. If both axes vary, the intersection of two distinct unit circles bounds the number of distinct values on each axis by two. The resulting parallelogram inscribed in a circle is a rectangle, giving the displayed form. If all opposite marks are equal, the effective table is constant.
+
+If both axes have two classes, each odd prime axis has a repeated class. Take two values in each repeated class. Their equal-phase \(2\)-by-\(2\) rectangle supplies ordinary \(q,r,qr\) zeros on the opposite by true orthogonality. The same applies to a repeated phase on the active axis of a one-axis table. Ordinary low-digit inversion gives the conclusion.
+
+For an injective active \(p\)-axis, a pair of active-axis values yields, with equal and with distinct passive-axis positions, weighted pure \(p\) and weighted mixed \(ps\) tests with identical even phase, where \(s\) is the other prime. Fourier inversion in the passive low digit gives equality of the weighted row sums across low \(p\) separately for each passive low digit. The difference of two integer mark-population polynomials in such cells is divisible by \(\Phi_{2^t}\) for every exact order \(2^t\) realized by a pair of the \(p\) active labels, after passing to the effective mark resolution. The binary tree has at least \(\lceil\log_2p\rceil\) distinct branching levels. Evaluation at one gives congruence of the two masses modulo \(2^{\lceil\log_2p\rceil}\). The passive-axis pure \(s\) test is ordinary and gives exact mass \(d/s\) in each passive low digit, so the common congruence is \(d/(ps)\), since \(p\) is odd.
+\end{proof}
+
+We will use one further fact about the table in Lemma~\ref{lem:full}. If a power of its entries has constant sum over one axis, it is independent of the other axis. This is immediate for a one-axis table. In the two-axis case, odd powers have opposite opposite vertices and remain additive. For even powers the two vectors being summed are \((u,v)\) and \((v,u)\) in the two classes. The multiplicities are unequal because the summed axis has odd size. Equality of the sums therefore forces \(u=v\).
+
+\begin{lemma}[Safe periods and missing divisors]\label{lem:safe}
+A projected period can be contracted with the actual even marks if all its cycles have effectively constant phase against the opposite mask. In particular this holds for a projected periodic mask without full planes, when the original masks are primitive. More generally, any of its proper cycles is safe under those hypotheses, even if other planes are full.
+
+Suppose a projected mask \(B\) is high-\(p\) periodic, its original top graph is connected, and \(p\nmid d/p\). Then the opposite mask \(A\) is periodic in the other prime's highest digit, and all its cycles in that direction are safe.
+\end{lemma}
+\begin{proof}
+If phases are effectively constant along each \(p\)-cycle, select an actual representative of every cycle. Within each opposite low-\(p\) slice, the original Gram is \(p\) times the reduced one and the slice is square by the binary dimension calculation. This is a genuine contraction.
+
+For a proper cycle, connectedness of the opposite top graph gives its phase constancy as above. The binary period rank gives all \(p\) low-\(p\) labels in the opposite, and its other low digit is nonconstant by primitivity, so the graph dichotomy applies. If the opposite is a cross, the phase for a chosen same-cycle pair is fixed on all the arms. The binary period rank has already shown that each opposite low-\(p\) mass is \(d/p\). The actual pure-\(p\) comparison, dephased at an arm point, gives the same coefficient \(d/p\) at the center digit. Its \(d/p\) terms have unit modulus, so all are one.
+
+For the last assertion, no two \(A\)-points of pure odd order \(p\) can be effectively equal: this would give \(B\) ordinary pure-\(p\) vanishing and each low-\(p\) population \(d/p\), inconsistent with the \(p\)-cycles. A proper \(p\)-type plane in \(A\) would give such a pair by connectedness of \(B\). A checkerboard in \(A\) also gives one, since the phase is constant in each nonempty rectangle for every \(B\) edge and a class along the \(p\)-axis repeats. Thus \(A\) is periodic in the other direction. By Lemma~\ref{lem:full}, every \(A\) full phase table must be \(p\)-axis injective; every other shape repeats phases at fixed other coordinate. Such tables are constant along the other axis. Its proper cycles are already safe.
+\end{proof}
+
+\subsection{Transfer between top planes}\label{sec:transfer}
+
+We collect the coefficient comparisons used in several cases. Orders below always mean exact odd orders, and \(S[s]_2=0\) denotes a binary zero at \(s\). In \(q^a\times r^3\), with \(a=3,4\), put
+\[
+ X_a=q^a r^2,\qquad Y_a=q^{a-1}r^3.
+\]
+In \(q^4\times r^3\) we abbreviate them \(X,Y\), and write \(Z=q^2r^3\). Both masks are primitive when these comparisons are used.
+
+\begin{lemma}[Transfer rules]\label{lem:transfer}
+Assume every nonempty top plane of a receiving mask is one proper line.
+\begin{enumerate}
+\item A zero at \(X_a\) propagates every \(r\)-line across all middle \(k\) at the same full \(q\)-prefix and low \(r\)-digit, with the same high \(q\)-digit. We call the result an \(r^2\)-tube. Its column is exclusive to a single low \(q\)-row in a mixed pair, and has at most \(q^{a-2}\) such tubes.
+\item A zero at \(Y_a\) propagates every \(q\)-line across the last middle \(q\)-digit, together with high \(x\), at the same remaining lower \(q\)-prefix and fixed full \(r\)-coordinate. We call the result a \(q^2\)-tube. For \(a=3\) such a tube has an exclusive low-\(q\) row in a mixed pair, and there are at most \(r\) tubes in a row. For \(a=4\), if \(Y\) is also a difference order in this receiving mask, the tube's prefix \((i,h_1)\) is exclusive to a low-\(r\) column.
+\item Missing \(X_a\) from a difference set fixes \(k\) across its shared columns. Missing \(Y_a\) fixes the first middle \(q\)-digit in all rows meeting several columns. For \(a=4\), missing both \(Y\) and \(Z\) fixes both middle \(q\)-digits in such rows. A shared column of odd population with fixed \(k\) makes the \(r^2\) binary zero fail.
+\end{enumerate}
+If the receiving mask permits proper parallel planes and full planes, the \(X_a\) transfer still applies to a proper \(r\)-type plane, with the qualification that its nonempty proper high-\(q\) subset at each \(k\) is the source subset or its complement. We call this collection an \(r\)-packet. Its column is still exclusive in a mixed pair.
+\end{lemma}
+\begin{proof}
+At \(X_a\), sum over high \(r\), then compare the high-\(q\) vector classes modulo constants at the different \(k\). An \(r\)-line gives a singleton class; in a single-line plane it can be matched only by the same \(r\)-line. A proper \(r\)-type plane instead gives the class of its nonempty proper high-\(q\) subset, which fixes that subset up to complement. All these planes contain every high \(r\)-digit. If there is a point in another low-\(q\) row of this low-\(r\) column, compare to packet points at the same full \(r\)-coordinate, with the same \(k\) but different \(y\), and with a different \(k\). This gives all \(q^a r^s\), \(0\le s\le2\), as differences; the top order gives \(s=3\). Fourier inversion over the entire \(r\)-factor forces the partner high-\(q\) periodic, contrary to mixedness. Two distinct tubes at the same full lower \(q\)-prefix would give parallel lines in one plane, proving the cap.
+
+At \(Y_a\) sum over high \(q\) and compare high-\(r\) singleton classes across the last middle \(q\)-digit. Comparing a tube to another column at its same lower \(q\)-prefix gives \(r^3,qr^3,q^2r^3\) as differences. For \(a=3\), the top order completes the list; for \(a=4\) the extra order \(Y\) and the top complete it. The partner would be high-\(r\) periodic. When \(a=3\), two tubes in the same row at the same \(k\) would overlap one plane, so the stated cap holds. The alignment statements follow by comparing points in different low rows or columns, then comparing points inside one cell via a point in the other row or column. A sole \(k\) of odd total gives a nonconstant singleton at the \(r^2\) comparison.
+\end{proof}
+
+In the quartic--cubic group, joint binary zeros at \(r^3,qr^3,Z\) make the high-\(r\) parity vector constant at each fixed \((i,h_1,j,k)\), after summing over \(h_2,x\). Indeed these three orders include every character of the collapsed \(q^2\)-factor after taking the high-\(r\) contrast quotient. In a single-line mask, proper \(r\)-lines contribute constant vectors; at most \(q<r\) singleton \(q\)-line contributions remain. They cannot give the all-ones vector, so every such \(q\)-line has a same-\(y\) mate at another \(h_2\). This supplies a pure \(q^2\) difference. The same conclusion holds with just \(Z\) if every row has fixed \(h_1\): the comparison at \(Z\) makes the high-\(r\) vector classes the same across \(h_1\), all but one empty. A fixed \(h_1\) in any row of odd mass, on the other hand, makes the pure \(q^2\) binary zero fail. We refer to this as the high-\(r\) parity comparison.
+
+Joint zeros at \(q^4,q^4r\) likewise make the high-\(q\) parity vector constant at each \((i,h_1,h_2,j)\), after summing \(k,y\). These orders invert the low-\(r\) digit after the high-\(q\) contrast. A proper \(r\)-line at a full \(q\)-prefix in a shared column with fixed \(k\) is incompatible with that vector being constant. Joint zeros at \(r^2,qr^2\) make the parity of the total population over middle \(k\) constant within every coarse cell. Joint zeros at \(q^2,q^2r\) give the transposed assertion for middle \(q\); both follow by the same one-low-digit Fourier inversion.
+
+\begin{lemma}[A square odd exponent]\label{lem:squaregeometry}
+In a primitive mixed binary-compatible pair on \(q^a\times r^2\), every occupied top plane is one proper line. Any column containing an \(r\)-line is exclusive to its row. The difference order \(q^a r\) is absent from both masks, so every shared column fixes its high \(r\)-digit.
+\end{lemma}
+\begin{proof}
+The single-line statement is \cite[\S1]{QuarticSquare}. A point in a second row of an \(r\)-line column gives \(q^a\) and \(q^a r\) as differences. Together with top order, their zeros force the opposite mask high-\(q\) periodic. A zero at \(q^a r\) also forces every proper \(r\)-line to have the same singleton class across all low-\(r\) columns at its full lower \(q\)-prefix. Those lines' columns are exclusive, so no other low-\(q\) row could occur. This is a contradiction. The alignment assertion follows by comparing between two rows.
+\end{proof}
+
+For \(a=4\) and a mixed square-exponent pair of size \(m\) with \(r\mid m\), define
+\[
+ e(S)=\max\{s\in\{0,1,2,3\}:q^s r^2\notin D(S)\}.
+\]
+This exists, else the opposite is \(r\)-periodic. By \cite[\S3]{QuarticSquare}, \(e(S)=2\) or \(3\): at \(e(S)=0\) all \(q\)-digits in an opposite \(q\)-line block vary, yielding \(r\)-periodicity of the first mask; at \(e(S)=1\) every such block varies three upper \(q\)-digits in an exclusive low-\(q\) row at a fixed full \(r\)-coordinate. The number of \(q\)-lines is then \(q^2\) times a positive number of rows at most \(q<r\), impossible since the size divisible by \(r\) makes that line count divisible by \(r\). At \(e(S)=2\), all opposite \(q\)-lines are in \(q^2\)-tubes; at \(e(S)=3\), each multi-column row of \(S\) has fixed \(h_1\).
+
+Another square-exponent observation used below is the following. If \(q^4\) is a binary zero of \(S\) and \(r^2\notin D(S)\), then at a fixed full lower \(q\)-prefix, a \(q\)-line excludes all other columns (match the high \(q\)-digit to give \(r^2\)). Otherwise distinct \(r\)-lines across columns have distinct high \(q\)-digits, again by \(r^2\notin D(S)\). The pure \(q^4\) zero makes this indicator vector constant. Thus an occupied prefix of this second type has exactly \(q\) \(r\)-lines at distinct columns, one at each high \(q\)-digit. We call it a star of \(r\)-lines.
+
+\section{Reduction of the main theorem}
+
+Use the genuine unused-prime and proper-coset reductions from Section~1, so that both original masks are primitive and \(qr\mid d\). The proper-coset reductions use the genuine cubic--cubic or quartic--square theorems, not a claim about characteristic two beyond their stated scope. If a top period is already safe, use Lemma~\ref{lem:safe} and those same lower theorems. Otherwise we handle the mixed case in Section~\ref{sec:mixed}, all top-\(r\) periods in Section~\ref{sec:rperiod}, and finally all top-\(q\) periods in Section~\ref{sec:qperiod}. The order matters: the argument for a top-\(q\) period will use the top-\(r\) result, while the converse dependency is absent.
+
+\section{Neither mask has a top period}\label{sec:mixed}
+
+The checkerboard exclusion from \cite[\S2]{Cube} applies at \(q^4\times r^3\). Thus every top plane is empty, a parallel type, or full. As the pair is mixed, each mask has both proper line types. All low rows and columns are odd positive by the binary \(q,r\) tests. Recall \(X=q^4r^2,Y=q^3r^3,Z=q^2r^3\).
+
+\subsection{Single-line planes on both sides}\label{sec:singles}
+
+Suppose every nonempty plane is a single proper line. If a mask has connected top graph, its exact low margins are \(rn,qn\), with \(n=d/(qr)\) odd. In particular all of its low rows meet multiple columns.
+
+\paragraph{A connected mask cannot receive both \(X\) and \(Y\).}
+Suppose the differences of \(B\) include both and \(A\) has connected top graph. Then \(A\) has both \(r^2\)- and \(q^2\)-tubes. A shared column of \(A\) cannot have an \(r^2\)-tube, so its mass \(qn\) is a multiple of \(q^2\). An exclusive \(r^2\)-tube column has
+\[
+ qn=q^2T+r^2S,\qquad S>0,
+\]
+where \(S\) is its tube count. Thus \(q^2\mid S\). The cap \(S\le q^2\) forces saturation at every \((h_1,h_2,k)\) in that column, which contains only \(r\)-lines. The row containing it meets some shared column (exact coarse connectivity), with a \(q^2\)-tube. Comparing the saturated block with this other column gives \(Y\) by varying \(h_1\). In the equal-\(h_1\) prefix, the \(q^2\)-tube supplies \(r^3,qr^3,Z\) by matching or varying its two high \(q\)-digits. Together with the top order these differences would make \(B\) high-\(r\) periodic.
+
+\paragraph{Two connected graphs.}
+Suppose \(B\) supplies \(X\), and hence not \(Y\). If \(A\) did not supply \(Y\), its rows would fix \(h_1\). An \(A\) exclusive \(r^2\)-tube column would have at most \(q\) tubes; its exact mass modulo \(q\) makes their number divisible by \(q\), so it is a pure \(r\)-block filling every \(h_2,k\). The same row meets a shared column, which has a \(q\)-line. Compare that line with the block using equal \(h_2\) and matching or differing \(x\), or using different \(h_2\). This gives \(r^3,qr^3,Z\) in \(D(A)\). The high-\(r\) parity comparison gives \(q^2\in D(B)\), impossible since \(A\) fixes \(h_1\) in its odd rows. Thus \(A\) supplies \(Y\). But then \(B\) has \(q^2\)-tubes in its fixed-\(h_1\) rows. Such a tube and a point of another column in its row yield \(r^3,qr^3,Z\) in \(D(B)\). The high-\(r\) parity comparison now gives \(q^2\in D(A)\), impossible in \(B\). This rules out \(X\) on both sides.
+
+Each mask has a shared fixed-\(k\) column, so neither difference set has pure \(r^2\). If \(Y\) occurs in exactly one difference set, the opposite mask has a \(q^2\)-tube in a fixed-\(h_1\) row and the same comparison across its columns gives the preceding contradiction. If \(Y\) occurs in both, each \(q^2\)-tube's \((i,h_1)\) prefix is exclusive to its column. There cannot be another \(k\) there, since matching \((h_2,x)\) with the tube gives \(r^2\); the tube itself occupies the planes at its own \(k\). Thus at most \(q\) tubes occur per row. Its exact row mass makes its \(q\)-line count divisible by \(r\), so a positive tube count at most \(q<r\) is impossible. Hence \(Y\) is absent as well.
+
+Both masks now fix \(h_1\) in each row; pure \(q^2\) is absent in both difference sets. If \(Z\) occurred, the high-\(r\) parity comparison with the other mask's fixed \(h_1\) would give such a \(q^2\) difference. Both middle \(q\)-digits are therefore fixed in each row. Delete them in both masks; the primary orders \(1,q,q^4\) become \(1,q,q^2\). The high-order coefficient tests are equivalent because the lower prefix above each low digit is unique, and low-order tests are unchanged. The smaller binary pair is ordinary by \cite[\S2]{QuarticSquare}, and the original tests are restored by the same equivalence.
+
+\paragraph{Two cross graphs.}
+Use Lemma~\ref{lem:crossgram} and its notation on either cross. If both masks supply \(X\), both center columns consist only of \(q\)-lines, because the \(r^2\)-tube columns are exclusive. In either mask \(q\mid R\). Test with an opposite proper \(r\)-line in an arm (one exists because all its \(r\)-lines are in tube columns outside its center column). This gives \(q\mid S_r=C-(q-1)R\), hence \(q\mid C\). An arm containing an \(r^2\)-tube has \(C=qu+r^2S\) with \(q\mid S\) and \(S>0\); thus \(C\ge qr^2\). But the center has only \(q\)-lines, with at most \(q^2r\) planes, so \(M\le q^3r\). Using \(L_q\ge q,L_r\ge r\) in the summed cross bound gives
+\[
+ M\ge\frac{q^2r^3(r-2)}{q+r}>q^3r,
+\]
+a contradiction. If exactly one mask supplies \(X\), the receiving cross has \(q\)-only center with fixed \(k\), so \(M\le q^3\); one arm has \(C\ge r^2\). The same bound gives \(M\ge qr^3(r-2)/(q+r)>q^3\).
+
+If neither supplies \(X\), both center columns have fixed \(k\). If an \(r\)-line occurs in one of these columns, compare to a point in another row of that column to get \(q^4,q^4r\). The high-\(q\) parity comparison prohibits an \(r\)-line in the other shared center column. Thus one center is \(q\)-only with \(M\le q^3\). Its lower bound is
+\[
+ M\ge \frac{q(q+r-4)}{1/L_q+1/L_r}.
+\]
+If the dyadic levels \(\lceil\log_2q\rceil,\lceil\log_2r\rceil\) agree, the reciprocal is at least \(r/2\), giving \(M>q^3\) for \(r\ge q+2\). If they differ and \(r-q\ge4\), the reciprocal is at least \(qr/(q+r)\), again giving \(M>q^3\). The only twin-prime pair straddling such a boundary is \((3,5)\): the two numbers must be \(2^t-1,2^t+1\), and a mod-three comparison excludes one for \(t>2\). For \((q,r)=(3,5)\) the lower bound is \(126/5\), and the \(q\)-only center has mass a multiple of three at most 27, hence \(M=27\). The summed bounds give \(R+3C\le 27(1/3+1/7)<13\). Since \(R,C\) are odd and at least three, they are both three. Thus \(d=45=q^2r\), excluded for a mixed pair by Appendix~\ref{app:small}.
+
+\paragraph{One cross graph.}
+Let \(B\) be the cross, \(A\) connected. If \(A\) supplied \(X\), the same \(B\) \(q\)-only center and \(r^2\)-tube arm as above would apply: connected \(A\) lets us use its proper \(r\)-line for \(q\mid S_r\), so \(q\mid C\) and \(C\ge qr^2\). This contradicts the center cap \(q^3r\).
+
+Suppose next \(B\) supplies \(X\). Then \(A\) has \(r^2\)-tubes and \(B\) does not supply \(Y\) (by the first paragraph). If \(A\) did not supply \(Y\), its fixed-\(h_1\) \(r\)-block from the two-connected argument would yield \(q^2\in D(B)\), contradiction. Hence \(A\) supplies \(Y\); every \(B\) \(q\)-line is in a \(q^2\)-tube. The \(B\) center row has fixed \(h_1\). If it contained a \(q^2\)-tube, comparison with any other column would yield \(r^3,qr^3,Z\) in \(D(B)\), giving pure \(q^2\) back in \(D(A)\), impossible in that odd fixed-\(h_1\) row of \(B\). So the entire \(B\) center row has only \(r\)-lines. Write \(C=rc,M=rt\) with \(1\le c,t\le qr\), since \(h_1\) is fixed. Connected \(A\) gives \(r\mid S_q\) and therefore \(r\mid R\), say \(R=rR'\). A noncentral \(B\) row with \(q^2\)-tubes has a positive multiple of \(r\) such tubes, so \(R'\ge q^2\). The strengthened bounds give
+\[
+ (r-1)c-R'\le r,\qquad (q-1)R'-c\le q
+\]
+using \(t\le qr\). Consequently \(c\le [r(q-1)+q]/[(r-1)(q-1)-1]<2\), since \(r(q-1)>3q\). Thus \(c=1\) and \(R'\le(q+1)/(q-1)\le2\), a contradiction.
+
+Both \(X\) orders are absent. The \(B\) center column fixes \(k\); if \(B\) also lacked \(Y\), its center row would fix \(h_1\), giving \(M\le qr\) against Lemma~\ref{lem:crossgram}. Thus \(B\) supplies \(Y\) and \(A\) has \(q^2\)-tubes. If \(A\) supplied \(Y\) too, each \(A\) tube prefix \((i,h_1)\) would be exclusive to its column. It cannot coexist with another \(k\) there because \(r^2\notin D(A)\), by the odd fixed-\(k\) center column of \(B\). At most \(q\) such tubes per \(A\) row contradict the exact row divisibility, as above. Thus \(A\) lacks \(Y\) and has fixed \(h_1\) in all its multi-column rows. An \(A\) tube and any other column of its row give \(r^3,qr^3,Z\) in \(D(A)\), forcing \(q^2\in D(B)\), again impossible in \(A\). This exhausts the single-line case.
+
+\subsection{Nonsingle planes}\label{sec:nonsingle}
+
+If both masks have a nonsingle plane, then both are coarsely dense. An \(X\) difference would propagate a proper \(r\)-type plane on its partner to an \(r\)-packet in a shared column, prohibited by Lemma~\ref{lem:transfer}. Hence \(X\) is absent in both, and every column fixes \(k\). The one-sided deletion lemma in Appendix~\ref{app:deletion}, applied to the true marks and then the genuine quartic--square theorem, proves the claim.
+
+It remains to treat a nonsingle mask \(B\) opposite an all-single mask \(A\). Then \(A\) is coarsely dense. As \(A\) is mixed, it has a proper \(r\)-line, so \(B\) cannot supply \(X\): its transfer would make a shared \(A\) column have a tube. Consequently all shared columns of \(B\) fix \(k\). If \(A\) lacks \(X\) too, it fixes \(k\) in every column and is handled by deletion. Assume \(X\in D(A)\). A proper \(A\) \(r\)-line at \((i,j,k)\) cannot share its \(k\) with a point in another row of the same column: that comparison supplies \(q^4,q^4r\), which together with \(X\) and top order would make \(B\) high-\(q\) periodic. By density, any \(A\) pair on such a line can therefore be connected by two \(X\)-edges through one point in another row of that column. All proper \(B\) \(r\)-type planes now belong to \(r\)-packets, necessarily in exclusive columns.
+
+\paragraph{\(B\) is a cross.}
+Its center column has fixed \(k\) and only \(q\)-type or full planes. For each \(A\) \(X\)-edge through the neighbor just found, the true \(q^4r^2\) comparison on a \(B\) full center plane, after summing high \(y\), compares the high-\(x\) contrasts across \(k\). There is just one occupied \(k\) at that fixed lower \(q\)-prefix and low \(r\)-digit. Thus the vector summed over \(y\) is constant in \(x\). By Lemma~\ref{lem:full} and the power-of-table observation after it, the phase itself is independent of \(x\). On a proper \(q\)-type center plane this constancy follows already from the \(A\) top graph. Multiplying phase relations along the two \(X\)-edges gives the same conclusion for the \(A\) proper \(r\)-line pair. Thus the cross center sum \(S_r\) is in \(q\OO_K\), hence in \(q\Z\). The vertical arm mass \(R\) is a multiple of \(q\), so \(q\mid C\).
+
+An exclusive arm column containing a packet has at least \(r\) proper \(r\)-lines. Its mass \(C\), apart from those lines of length \(r\), is a multiple of \(q\). The number of proper \(r\)-lines is therefore a positive multiple of \(q\), at least \(q\lceil r/q\rceil\ge 2q\). Thus \(C\ge2qr\). But the center has at most \(q^2\) full planes of size \(qr\), giving \(M\le q^3r\). Eliminate \(R\) from the two ordinary cross inequalities to get
+\[
+ M\ge \frac{(r-1)(qr-q-r)}r C\ge 2q(r-1)(qr-q-r)>q^3r.
+\]
+For the last inequality, \(2(r-1)(qr-q-r)-q^2r\) is increasing for \(r\ge q+2\); at \(r=q+2\) it is \(q^3-4q-4>0\). This excludes the cross.
+
+\paragraph{\(B\) is connected.}
+Both masks now have exact low margins \(rn,qn\). We first check that each \(B\) packet is one projected \(r\)-line at the same \(x\) across all \(k\), hence an \(r^2\)-tube. If a plane of a packet had at least two \(x\)'s in its proper subset, comparison to any other \(k\) with an unequal \(x\) gives \(qr^2\). Among the \(r\ge3\) planes there are two equal support subsets (only the source and its complement are possible), giving \(r^2\) by matching \(x\). The two zeros on \(A\) make the parity over \(k\) in each coarse cell constant. Its total is odd, so all \(k\) occur in every cell, contrary to the exclusivity of the middle \(k\) of an \(A\) proper \(r\)-line within its column. Thus every packet member uses one \(x\); its complement has size \(q-1>1\) so no switches occur.
+
+If \(B\) did not supply \(Y\), each of its rows would fix \(h_1\). At an exclusive column with tubes,
+\[
+ qn=qU+qrW+r^2S,
+\]
+where \(U\) counts proper \(q\)-lines and \(W\) full planes. Since \(q\mid S\) and there are at most \(q\) distinct \(h_2\) at this \(h_1\), \(S=q\). This fills every \(h_2,k\) plane in the column at that \(h_1\). Its row meets a shared column, which contains \(q\)-type or full planes. As before, compare to a \(q\)-line there at the same \(h_1\), first matching \(h_2\) and matching or changing \(x\), then changing \(h_2\). This gives \(r^3,qr^3,Z\) in \(D(B)\), and the high-\(r\) parity comparison on single-line \(A\) gives pure \(q^2\in D(A)\). The \(B\) fixed-\(h_1\) rows preclude that zero. Thus \(Y\in D(B)\), giving \(A\) \(q^2\)-tubes.
+
+Some shared \(B\) column has fixed \(k\) and odd mass, so \(r^2\notin D(A)\). If \(A\) supplied \(Y\), each \(A\) \(q^2\)-tube would have a prefix \((i,h_1)\) exclusive to its column. Any other \(k\) above that prefix would give \(r^2\) by matching the high \(q\)-digits, and at the same \(k\) the tube already fills the planes. There are at most \(q\) such tubes per row, but the row population makes their number divisible by \(r\). Thus \(A\) lacks \(Y\), fixes \(h_1\) in every row, and \(q^2\notin D(B)\).
+
+Compare an \(A\) \(q^2\)-tube to another column in its fixed-\(h_1\) row to get \(r^3,qr^3,Z\) in \(D(A)\). The corresponding high-\(r\) parity vector on \(B\), summing \(h_2,x\) in a fixed \((i,h_1,j,k)\), is constant. Proper \(r\)-type contributions are constant; count a full plane as \(q\)-lines at every \(y\). For each \(y\), at most one \(h_2\) can have a \(q\)-line with that \(y\), because two would give the forbidden pure \(q^2\). Consequently each \((i,h_1,j,k)\) having any \(q\)-type or full plane supplies every \(y\) exactly once among such lines.
+
+In an exclusive \(B\) tube column, at most one \(r^2\)-tube occurs per \((i,h_1)\): distinct \(h_2\) give pure \(q^2\) at the same full \(r\)-coordinate, whereas a repeat at the same \(h_2\) was just excluded. If a tube occurs, no \(q\)-type/full plane may occur at a different \(h_2\) of that \((i,h_1,j)\) for the same reason; at its own \(h_2\) the tube occupies all planes. The column equation again gives \(q\mid S\), now with \(S\le q\) by counting the \(h_1\)'s. Thus \(S=q\) and it is the entire column, whose mass is \(qr^2\), giving \(n=r^2\).
+
+A shared \(B\) column has fixed \(k\), only \(q\)-type/full planes, and each active \((i,h_1,j,k)\) has all \(y\)'s just proved. Comparing two distinct rows there with equal or unequal \(y\) gives \(q^4,q^4r\) in \(D(B)\). The high-\(q\) parity comparison on \(A\) makes the high-\(x\) class constant at each full lower \(q\)-prefix and low \(j\). In the same prefix and \(j\), no two \(A\) \(r\)-lines can repeat their \(x\) at different \(k\), by the absence of \(r^2\), and a single plane has only one line. Therefore an occupied group of such \(r\)-lines contains exactly \(q\), one at each \(x\). If an \(A\) cell instead has a \(q^2\)-tube, its \(h_1\) is fixed globally in the row, and the tube's \(k\) supplies every \((h_2,x)\). There is no other \(k\) there (forbidden \(r^2\)), nor another line in those same planes. Such a cell has mass exactly \(q^2\); all other cells have mass divisible by \(qr\). A column with \(T_j\) tube cells must therefore satisfy
+\[
+ qr^2=q^2 T_j+qr\,V_j .
+\]
+It follows that \(r\mid T_j\), impossible for a positive \(T_j\le q<r\), although \(A\) has \(q\)-lines. This contradiction handles the connected nonsingle case and completes the mixed-pair proof.
+
+\section{A projected period at \(r\)}\label{sec:rperiod}
+
+Suppose \(B\) is high-\(r\) periodic. Set \(m=d/r\), contract \(B\) to \(Q\) on \(q^4\times r^2\), and split \(A\) by its old low \(r\)-digit into the corresponding binary masks \(P_j\). A period with all safe cycles was already covered, so \(B\) has a full plane. When a failing \((P_j,Q)\) is primitive mixed, Lemma~\ref{lem:squaregeometry} gives only single-line planes. In that event \(P_j\) supplies both original proper line types in \(A\). A \(Q\) proper \(q\)-line restores in \(B\) to a full original top plane at one \(k\), and a \(Q\) proper \(r\)-line restores to a complete \(r^2\)-tube at one full \(q\)-label. For each full lower \(q\)-prefix and low \(r\)-digit, \(B\) has at most one such block. Each restored \(r^2\)-tube column is exclusive: comparing to a point from another low-\(q\) row gives all \(q^4r^u\) (including the top difference), so \(A\) would be high-\(q\) periodic, contradicting its proper \(r\)-line. The original \(A\) is coarsely dense from a full \(B\) plane.
+
+We first state the weighted comparison for the restored tubes. It will be used in both period arguments.
+\begin{lemma}[A true comparison between middle digits]\label{lem:tubegram}
+Suppose one original mask contains an \(r^2\)-tube and, at its full lower \(q\)-prefix and low \(r\)-digit, no points outside that tube. Suppose the other original mask \(S\) has connected top graph. The tube supplies an ordinary pure-\(r\) zero on \(S\) and a binary pure-\(r^2\) zero, so \(S\) has exact low-\(r\) masses \(d/r\) and each middle-\(k\) mass is odd and positive within each low \(j\). Assume all its low \(q\)-rows occur within each low \(j\). In a fixed low \(j\), make a graph on its points joining those with different low \(q\)-digits and different \(k\). If connected, the masses at all \(k\) there are equal. If a cross, let \(H\) be the mass at each off-center \(k\), \(R_\Sigma\) the total vertical arm mass, and \(M\) the center mass. Then
+\[
+ R_\Sigma\le H+M,\qquad H\ge R_\Sigma-\frac{M}{r-1}.
+\]
+\end{lemma}
+\begin{proof}
+The actual phases along each proper top \(r\)-line of the isolated tube are constant against all of \(S\), by its connected top graph. This gives the ordinary pure-\(r\) zero; binary \(r^2\) comparisons give the odd middle masses. An edge of the graph at fixed \(j\) gives true order \(q^a r^2\), where \(a\) is the original \(q\) exponent. Compare at the isolated tube after summing high \(y\): its nonzero high-\(q\) coefficient is \(r\) times the common phase at each \(k\), and its high-\(q\) contrast must be constant across \(k\). Consequently the phase of any fixed pair of tube points with different \(k\) is constant along every such edge in \(S\).
+
+An actual pair of tube points with distinct \(k\) has odd difference order \(r^2\). The weighted test compares \(S\)'s middle populations at each low \(j\) separately. In the connected case all their weights are the same. In the cross case, dephase by an arm point, so all arms have weight one. The weighted center sum is \(H-R_\Sigma\), giving the triangle bound. Choose one tube point at each of the \(r\) middle digits: the center Gram of these \(r\) phase vectors has diagonal \(M\) and off-diagonal \(H-R_\Sigma\). Positivity on all ones gives the second inequality.
+\end{proof}
+
+\subsection{\(B\)'s original top graph is connected}\label{sec:rconnected}
+
+If \(r\nmid m\), use Lemma~\ref{lem:safe}: \(A\) has a safe \(q\)-period. Its genuine contraction goes to the cubic--cubic theorem. Thus assume \(r\mid m\). A smaller proper coset or \(q\)-period retains \(r\)-divisibility in cubic--square; an \(r\)-proper coset or period reaches a first-power factor. Hence a failed \((P_j,Q)\) is primitive mixed single-line, and the restored geometry above applies. Write \(P=P_j\). The actual \(A\) proper lines give \(B\) exact \(q,r\) margins. Thus \(Q\) has exact margins \(m/q,m/r\), with \(qr\mid m\), and has a shared column. This column fixes the high \(r\)-digit and has odd mass. It gives \(q^4\in D(Q)\) and \(r^2\notin D(P)\), so \(P\) has the star structure at every \(r\)-type full lower \(q\)-prefix described after Lemma~\ref{lem:squaregeometry}.
+
+Use \(e(P),e(Q)\in\{2,3\}\) from Section~\ref{sec:transfer}. In either case \(e(P)=3\). Indeed if \(e(P)=2\), all \(Q\) \(q\)-lines are in \(q^2\)-tubes. If \(e(Q)=2\), any other column at a tube's fixed \((i,h_1)\) would yield \(r^2,qr^2,q^2r^2\), and \(q^3r^2\) plus top are already supplied by \(Q\); this would make \(P\) \(r\)-periodic. Thus there are at most \(q\) tubes, one per \(h_1\), in a tube row, contrary to the exact population making their number divisible by \(r\). If \(e(Q)=3\), a tube row with a single column can likewise have at most \(q\) tubes. A multi-column tube row fixes \(h_1\), and has at most one tube per column. Divisibility then gives exactly \(r\) tubes, saturating the row in every column, impossible since \(Q\)'s \(r\)-line columns are exclusive.
+
+\paragraph{\(e(Q)=2\).}
+Every \(P\) \(q\)-line is in a \(q^2\)-tube. A tube row cannot meet two columns: \(e(P)=3\) would fix \(h_1\), and matching the \(q\)-label in the tube with a point at another column gives forbidden \(r^2\). Thus it is a leaf row and contains only tubes, since a star of \(r\)-lines would meet \(q\) columns. All other rows are made of stars. If the within-\(j\) graph of \(A\) in Lemma~\ref{lem:tubegram} were a cross, its central row would meet every \(k\) and contain only \(r\)-lines; its shared central column cannot contain any such line. This would leave its center empty, contradiction. The graph is connected, so each \(P\) column mass is \(m/r\), a multiple of \(q\). In a star row \(h_1\) is fixed because it is multi-column. There are at most \(q\) stars. Each occupied column there is exclusive and pure \(r\)-line type, so its positive \(r\)-line count divisible by \(q\) is exactly \(q\). Thus \(m/r=qr\). But a column with a \(q^2\)-tube cannot have an \(r\)-line and has mass divisible by \(q^2\), impossible.
+
+\paragraph{\(e(Q)=3\).}
+If \(P\) also had a shared column, its odd mass and fixed high \(r\)-digit would give \(q^4\in D(P)\), \(r^2\notin D(Q)\). Then \(Q\) also has the star structure. A \(Q\) exclusive \(r\)-line column has at least \(q\) \(r\)-lines by its exact column mass, hence its row has at least \(q\) stars. As the row is multi-column and \(h_1\) is fixed, it has at most \(q\) stars, so all its prefixes are of this type. The row consists entirely of \(r\)-lines in exclusive columns, contrary to the exact-margin coarse connectivity of \(Q\).
+
+Thus each column of \(P\) belongs to one low-\(q\) row. Its graph in Lemma~\ref{lem:tubegram} is connected (points in different rows necessarily have different column labels, and all rows are present). Again each \(P\) column has mass \(m/r\). In a \(P\) star row, \(h_1\) is fixed and every \(r\)-line column uses all \(q\) of its possible stars by divisibility. The row has only stars and all of them use the same \(q\) columns. Thus \(m/r=qr\) and \(m/q=r^2\). In this original \(A\) low-\(r\) column every coarse population is \(qr\,k_i\), where \(k_i\ge1\) counts the middle labels assigned to row \(i\) and \(\sum_i k_i=r\). In particular the original \(A\) coarse populations are not all equal. If every full \(B\) plane were safe along \(r\), so would all \(B\) cycles, a case already treated. By Lemma~\ref{lem:full}, a non-safe full plane in this nonuniform case is one-axis \(r\)-injective, and all \(A\) coarse masses are congruent to \(d/(qr)=r^2\) modulo \(2^{\lceil\log_2r\rceil}\). Since this modulus exceeds \(r\), the congruences \(qr\,k_i\equiv r^2\) force all \(k_i\) equal. This contradicts \(\sum_i k_i=r\). The connected case is complete.
+
+\subsection{\(B\)'s original top graph is a cross}\label{sec:rcross}
+
+The full plane of \(B\) makes \(A\) coarsely dense. Conversely \(A\) must be all-single, since any nonsingle plane would make \(B\) coarsely dense. If \(A\) has only one proper line type its own no-full-plane period is safe, so assume both types. Original cross Grams are available.
+
+We check the smaller-modulus assumptions, particularly at \(r\nmid m\). If \(Q\) is \(q\)-periodic, then \(B\) has both top periods. The simultaneous binary contraction gives pairs on \(q^3\times r^2\); a failed pair is primitive mixed all-single because every proper or periodic contraction there reaches the all-odd binary cases. The double quotient of \(B\) remains a cross. Its shared central column has fixed high \(r\)-digit and only \(q\)-lines by Lemma~\ref{lem:squaregeometry}, so its normalized center is at most \(q^2\) and its arm row and column masses at least \(q\). This contradicts the original cross bound \(>qr\), divided by the common \(qr\) multiplicity. Thus this double-period case is settled.
+
+If \(Q\) is not \(q\)-periodic and \(r\mid m\), any failed first contraction is primitive mixed by the same smaller-modulus reductions as in the connected case. If instead \(r\nmid m\), choose a slice of \(A\) containing a proper \(r\)-line. Its smaller \(P\) has all low \(q\)-rows (density of \(A\)), is not \(q\)-periodic (the proper \(r\)-line), and cannot be \(r\)-periodic by cardinality. It cannot pair ordinarily with \(Q\), since its pure \(r\) difference would give \(r\mid m\). A proper \(r\)-coset would make the pair ordinary by the first-power binary theorem, so this slice is primitive mixed. The quotient \(Q\) is primitive and not \(r\)-periodic (again cardinality). In either case we now have the single-line quotient geometry described at the start of Section~\ref{sec:rperiod}.
+
+Divide the original \(B\) cross populations by \(r\), denoting the noncentral row and column populations by \(R,C\), the center by \(Z_0\). Each original \(B\) cell contains only restored full planes or \(r^2\)-tubes, one block per full lower \(q\)-prefix and low \(r\)-digit. Tube columns are exclusive, so the central column is entirely full planes and \(Z_0\le q^3\) (at most \(q^2\) prefix blocks each of size \(q\) after division). Also \(R,C\ge q\). If \(Y\notin D(B)\), its center row fixes \(h_1\), hence \(Z_0\le q^2\), contrary to the cross bound.
+
+If an original \(A\) proper \(r\)-line at \((i,j,k)\) has a point at the same \(j\) in a different \(i,k\), every pair on this line can be joined through that point by two \(X\)-edges. The true \(X\) comparison on any full \(B\) center plane, its sole block at that full lower \(q\)-prefix and low \(r\)-digit, makes its high-\(y\) sum constant in \(x\). The phase itself is therefore independent of \(x\) by the full-plane observation. The relation persists along the two edges. The actual \(r\)-line cross center sum is consequently divisible by \(q\) in \(\OO_K\), hence in \(\Z\). The vertical arm masses are also divisible by \(q\) (all full planes), so \(q\mid C\), as \(q\ne r\). Some noncentral column contains an \(r^2\)-tube and has normalized mass \(qU+rV=C\), \(V>0\). Thus \(q\mid V\) and \(C\ge qr\). The two ordinary cross inequalities now give
+\[
+ Z_0\ge \frac{(q-1)(r-1)}{q+r-2}\bigl((q-2)R+(r-2)C\bigr)
+ \ge \frac{(q-1)(r-2)qr}{2}>q^3.
+\]
+This is impossible.
+
+Assume then \(Y\in D(B)\) and no such \(X\)-neighbor for any \(A\) proper \(r\)-line. Choose one of these lines at \((i_0,j,k_0)\). All other rows at that \(j\) have \(k_0\), while every other \(k\) occurs in row \(i_0\) by the binary \(r^2\) test from a \(B\) \(r^2\)-tube. All low \(q\)-rows occur by density. Thus this within-\(j\) graph is a cross. Lemma~\ref{lem:tubegram} gives off-center mass \(H\) and \(R_\Sigma\le H+M\); its total \(m\) is at least \(2 R_\Sigma+(r-2)H\). Every cell in another row at this \(j\), and every noncentral \(k\) in row \(i_0\), consists only of \(q\)-lines: an \(r\)-line there would have the prohibited neighbor. But \(Y\) has propagated each \(A\) \(q\)-line to a whole \(q^2\)-tube, so \(R_\Sigma\ge(q-1)q^2\), \(H\ge q^2\). Hence
+\[
+ m\ge(r+2q-4)q^2 .
+\]
+On the \(B\) side the normalized cross inequalities imply
+\[
+ m=(q-1)R+(r-1)C+Z_0
+ \le\frac{qr}{qr-q-r}Z_0
+ \le\frac{q^4r}{qr-q-r}.
+\]
+Indeed, with \(\alpha=q-1,\beta=r-1\), multiplying \(\alpha R-C\le Z_0/\beta\) by \(\beta\) and adding the other inequality gives \((\alpha\beta-1)R\le(1+1/\alpha)Z_0\), and similarly for \(C\). The two bounds on \(m\) are incompatible. After clearing denominators the required strict gap is
+\[
+ (r+2q-4)(qr-q-r)-q^2r>0.
+\]
+At \(r=q+2\) it is \(2q^3-4q^2-6q+4\ge4\), and its derivative in \(r\) is at least \(3q^2-5q>0\) for \(r\ge q+2\). This finishes the \(r\)-periodic case in both top-graph configurations.
+
+\section{A projected period at \(q\)}\label{sec:qperiod}
+
+Suppose \(B\) is high-\(q\) periodic. Set \(m=d/q\), let \(Q\) be its cycle quotient, and split the opposite \(A\) by the old low \(q\)-digit into contracted masks \(P_i\). Their binary pairs lie in \(q^3\times r^3\). We assume a full original \(B\) plane, since otherwise Lemma~\ref{lem:safe} applies; in particular original \(A\) is coarsely dense and its top graph connected. A smaller proper \(q\)-coset or \(q\)-period leads to \(q^2\times r^3\), the all-odd smaller-prime-square binary result. A proper \(r\)-coset leads to cubic--square at size still divisible by \(r\). If \(Q\) is \(r\)-periodic then original \(B\) is \(r\)-periodic, settled in Section~\ref{sec:rperiod}. An \(r\)-period in one \(P_i\) descends to cubic--square if \(r\mid m/r\); the exceptional case will be treated below.
+
+\begin{lemma}[The localized \(q\)-Gram]\label{lem:localq}
+If \(Q\) contains a proper \(q\)-type plane, then a connected top graph in \(P_i\) gives it exact low-\(q\) row populations \(m/q\). If instead \(P_i\) is a cross, let \(R_P\) be its common noncentral low-\(q\) row population, \(C_\Sigma\) its total horizontal arm mass, and \(M_P\) its center mass. Then
+\[
+ S_q=R_P-C_\Sigma\quad\text{is the dephased center sum,}\qquad
+ \frac{M_P}{q-1}\ge C_\Sigma-R_P.
+\]
+The sum is rational integer, and it is a sum of multiples of \(r\) in \(\OO_K\) whenever that center consists of \(r\)-lines and original \(B\) has connected top graph.
+\end{lemma}
+\begin{proof}
+In the \(Q\) proper \(q\)-type plane pick one \(q\)-line. It represents an original \(B\) \(q^2\)-tube over \(h_2,x\) at fixed original \((i,h_1,j,k,y)\). Every restored original plane there is proper \(q\)-type with a common missing high \(r\)-digit. Since original \(A\)'s top graph is connected, true phases are constant along \(x\) on each proper \(B\) line. A top graph edge in \(P_i\) is a genuine order \(q^3r^3\) comparison in the original pair: the old \(q\)-digit \(i\) is the same, while its next digit and low \(r\)-digit differ. On the \(B\) tube that comparison sums out \(x\), then compares the \(h_2,y\) coefficient array. Its missing parallel \(y\)-line makes the summed coefficient constant across \(h_2\) on the selected \(y\), and that coefficient is \(q\) times its even phase. Thus the phase for any two original \(B\) points of the selected tube with different \(h_2\) is constant along the \(P_i\) top graph edges.
+
+Those \(B\) points give an actual odd \(q^2\) test, which compares weighted \(A\) middle-\(h_1\) counts separately at each old low \(q\)-digit. If \(P_i\) is connected, its weights at that fixed old digit are all equal, giving the exact row populations. If cross, dephase at an arm point of that slice: the arm weights are one, the noncentral rows have one population \(R_P\), and the center sum is \(R_P-C_\Sigma\). The \(q\) chosen tube points (one per \(h_2\)) give center Gram positivity as in Lemma~\ref{lem:crossgram}. If original \(B\)'s top graph is connected, the actual phase from any \(B\) pair is constant on each original \(A\) proper \(r\)-line, in particular on the proper lines of the \(P_i\) center. This proves the asserted divisibility.
+\end{proof}
+
+Before treating the two original graph configurations, record two lower single-line arguments. Use \(X'=q^3r^2,\ Y'=q^2r^3\) for the adjacent orders in a primitive mixed cubic--cubic pair \((P,Q)\). All low populations are odd. A mask with both exact margins at size \(qrn\) has low row size \(rn\), low column size \(qn\), and connected coarse incidence support. From Lemma~\ref{lem:transfer}, a \(q^2\)-tube row of exact mass \(rn\) saturates its \(r\) tubes (the positive tube number is divisible by \(r\)), requires \(n=q^2\), and its column contains at least \(q^2r\) points. An \(r^2\)-tube column of exact mass \(qn\) saturates \(q\) tubes, requires \(n=r^2\), and contains \(qr^2\) points.
+
+\begin{lemma}[Two middle-digit conclusions]\label{lem:lowend}
+Let \(P,Q\) be primitive mixed all-single cubic--cubic binary masks, \(q<r\), of size \(qrn\).
+\begin{enumerate}
+\item If \(X'\in D(Q)\), \(Y'\) is absent from both masks, and \(P\) has exact low-\(q\) row populations \(rn\), then \(P\) fixes its middle \(q\)-digit in every row.
+\item If \(X',Y'\) are absent from both masks and \(Q\) has both exact low margins, then \(Q\) fixes its middle \(q\)-digit in every row.
+\end{enumerate}
+In either case the given pair is ordinary, by the binary deletion lemma of Appendix~\ref{app:deletion}.
+\end{lemma}
+\begin{proof}
+For the first statement, all \(P\) \(r\)-lines are \(r^2\)-tubes. Its multi-column rows fix \(h\). In a single-column row containing a tube, another middle \(h\) supplies all \(q^2r^s\), \(s=0,1,2\), by comparing to points of the tube at the same full \(r\), different high \(r\), or different middle \(r\). The zeros on \(Q\) give a constant middle-\(h\) parity vector at each fixed \((i,j,k)\) (invert the collapsed \(r^2\)-factor). Thus every occupied such prefix in \(Q\) uses all \(h\). This contradicts a \(Q\) multi-column row, which exists by \(r>q\) and fixes \(h\). So a leaf row with a tube fixes \(h\). A leaf row with only \(q\)-lines would force \(q\mid n\). For any row containing \(T>0\) \(r^2\)-tubes and \(u\) \(q\)-lines,
+\[
+ rn=q u+r^2T,
+\]
+so then \(q\mid T\) and \(n\ge qr\). The leaf would need \(rn/q\ge r^2\) \(q\)-lines in at most \(qr<r^2\) planes. This proves the claim.
+
+For the second, \(P\) has a multi-column row, since \(r>q\) and every column occurs. It fixes \(h\). A cell there either meets a shared column (then \(k\) is fixed and it is one odd line) or is an entire exclusive column (also odd). Its \(h\) parity vector is an odd singleton, forbidding both \(q^2,q^2r\) in \(D(Q)\). In \(Q\), a leaf row meets a shared column by exact coarse connectivity. There \(k\) is fixed so it has at most \(q\) planes; its exact row mass makes its \(q\)-line count divisible by \(r\), hence zero. So it consists of \(n\) \(r\)-lines with distinct \(h\). Here \(n>1\), since at \(n=1\) the exact \(Q\) row masses exclude all \(q\)-lines, contrary to mixedness. Two \(r\)-lines at distinct \(h\) and the same \(k\) give both \(q^2,q^2r\) by equal or unequal high \(r\)-digits. Therefore no such leaf row occurs, and all \(Q\) rows fix \(h\).
+\end{proof}
+
+\subsection{Connected original \(B\): primitive mixed contractions}\label{sec:qconn}
+
+If \(q\nmid m\), the last assertion of Lemma~\ref{lem:safe} makes \(A\)'s \(r\)-period safe, and its genuine contraction goes to quartic--square. Hence assume \(qr\mid m\). A failed primitive mixed reduced pair has no checkerboard, proper multiple plane, or full plane by \cite[\S\S2--4]{Cube}. In this subsection both reduced masks are therefore all-single and mixed. Since \(P_i\) supplies both original proper line types and original \(B\) is connected, \(Q\) has exact margins \(rn,qn\), with \(n=m/(qr)\).
+
+\paragraph{\(P=P_i\) has connected top graph.}
+Lemma~\ref{lem:localq} gives exact \(P\) row mass \(rn\). If \(P\) supplies \(X'\), a saturated \(Q\) \(r^2\)-tube column gives \(n=r^2\); its row has mass \(r^3>qr^2\) and therefore another column. Comparing to another \(h\) in the saturated block gives \(Y'\in D(Q)\). The resulting \(P\) \(q^2\)-tube row would instead force \(n=q^2\). Thus \(X'\notin D(P)\). If \(P\) supplies \(Y'\), a \(Q\) saturated \(q\)-block gives \(n=q^2\) but has \(q^2r>q^3\) points in its column of exact mass \(qn=q^3\). So \(P\) also lacks \(Y'\).
+
+If \(Q\) supplies \(Y'\), a saturated \(P\) \(q\)-block gives \(n=q^2\). Suppose \(Q\) also supplied \(X'\). An exact \(P\) row with \(T>0\) \(r^2\)-tubes would satisfy \(rn=qu+r^2T\), hence \(q\mid T\), impossible since \(qr^2>rq^2\). Thus \(Q\) would lack \(X'\). But the \(P\) \(q\)-block gives both \(r^2,qr^2\) by matching or varying high \(q\) across different \(k\). These zeros make \(Q\)'s middle-\(k\) parity constant in each coarse cell, incompatible with an odd shared column with fixed \(k\). Such a column exists by exact coarse connectivity. Hence \(Q\) lacks \(Y'\). The two cases \(X'\in D(Q)\) and \(X'\notin D(Q)\) now fall under Lemma~\ref{lem:lowend}.
+
+\paragraph{\(P\) is a cross.}
+Here we use only its localized Gram from Lemma~\ref{lem:localq}, not uniform \(P\) margins. The same exact \(Q\) \(q\)-block argument excludes \(Y'\in D(P)\). If \(P\) supplied \(X'\), exact \(Q\) would give \(n=r^2\) and \(Y'\in D(Q)\) as before. Thus all \(P\) \(q\)-lines are in exclusive \(q^2\)-tube rows. Its central row meets many columns, so consists only of \(r\)-lines and is at fixed \(h\). Its mass is at most \(r^3\). The horizontal arms have \(r\mid C_\Sigma\), and the center sum in Lemma~\ref{lem:localq} is also divisible by \(r\), since original \(B\) is connected. Thus \(r\mid R_P\). A vertical row with a \(q^2\)-tube now has a positive multiple of \(r\) tubes, and hence exactly \(r\), giving \(R_P=q^2r\). Then \(m=qr^3\le(q-1)q^2r+r^3\), impossible. This excludes \(X'\in D(P)\).
+
+Now the \(P\) center column fixes \(k\) and its central row fixes \(h\). Thus \(R_P\le qr\), \(M_P\le r\). If \(Q\) supplied \(X'\), one horizontal \(P\) arm would have an exclusive \(r^2\)-tube, making \(C_\Sigma\ge r^2+q(r-2)>qr+r/(q-1)\), contrary to the localized Gram. If \(Q\) supplied \(Y'\), one \(P\) vertical arm would be saturated by its \(q^2\)-tube at fixed \(k\), giving \(R_P=q^2\); its central row would contain only \(r\)-lines, so \(C_\Sigma\ge r(r-1)>q^2+r/(q-1)\), also impossible. Both adjacent orders are thus absent in \(Q\) too. Lemma~\ref{lem:lowend} applies, completing the originally connected, primitive mixed case.
+
+\subsection{Connected original \(B\): a period in one \(P_i\)}\label{sec:qtwoperiod}
+
+It remains in the connected branch to handle a projected \(r\)-period in a single \(P_i\) with \(r\nmid \nu=m/r\). Contract it along \(r\) to \(S\), and split \(Q\) by its low \(r\)-digits into reduced \(T_j\); they have size \(\nu\) on \(q^3\times r^2\). A failed smaller pair \(S,T=T_j\) is primitive mixed all-single, since lower proper-coset and period cases reach all-odd binary results, and Lemma~\ref{lem:squaregeometry} applies. A proper \(S\) \(q\)-line restores an original \(A\) full plane, making \(B\) coarsely dense. A proper \(S\) \(r\)-line restores an isolated original \(A\) \(r^2\)-tube: at its fixed old full lower \(q\)-prefix and low \(r\)-digit there are no additional points, by the \(S\) single-plane property.
+
+Apply Lemma~\ref{lem:tubegram} to this true tube with \(B\) the receiving mask. Its original low-\(r\) masses are \(d/r=q\nu\). No within-column graph can be connected, since exact equal middle populations would then imply \(r\mid q\nu\). Thus every such graph is an occupied-center cross. For the chosen \(j\), contraction gives the same cross in \(T\): its low \(q\)-digit is the old \(B\) low \(q\)-digit, and its low \(r\)-digit is the old \(B\) middle \(r\)-digit. The original masses in this slice are \(q\) times the masses of \(T\). Write \(H,R_\Sigma,M\) for its horizontal column mass, total vertical arm mass and center mass. Dividing the localized \(r\)-Gram by \(q\) gives
+\begin{equation}\label{eq:rgramT}
+ H\ge R_\Sigma-M/(r-1).
+\end{equation}
+This is a true original Gram; it does not assume the double quotient has a true lift.
+
+The central column in \(T\) has only \(q\)-lines by Lemma~\ref{lem:squaregeometry}. In a mixed pair on \(q^3\times r^2\), a zero at \(q^2r^2\) propagates every \(q\)-line across all \(h\) at the same full \(r\)-label (compare high-\(r\) singleton classes). This produces a \(q^2\)-box varying \(h,x\). Its row has no other column, for comparison to another column gives \(r^2,qr^2,q^2r^2\), and the top order completes the list forcing the partner \(r\)-periodic. The box fills every plane of its sole column and row. Since the center of \(T\) has a \(q\)-line in a multi-column row, \(q^2r^2\notin D(S)\).
+
+If \(q^2r^2\notin D(T)\) too, all multi-column rows of both masks fix \(h\). The center \(T\) \(q\)-line and another column of its row give \(r^2,qr^2\). Their joint zeros in \(S\) make the high-\(r\) parity profile constant in each coarse cell after summing over \(h,x\). The at most \(q<r\) singleton contributions from \(q\)-lines cannot give the all-ones vector, so the \(q\)-line count in each cell is even. A row with \(q\)-lines must have only one column, since otherwise each cell has only one plane. Its odd row mass forces an \(r\)-line there too. Comparing its different line types at different \(h\) gives \(q^2,q^2r\) (match or change high \(r\)). Their joint zeros contradict the odd singleton middle-\(h\) vector at the center of \(T\).
+
+Thus \(q^2r^2\in D(T)\), and every \(S\) \(q\)-line is in a pure \(q^2\)-box row. There are \(a\in[1,q-1]\) such rows. A box supplies pure \(q^2\); the resulting \(T\) binary zero makes all its middle-\(h\) parities in a low row equal and odd. Thus every vertical arm of \(T\) contains all \(q\) \(q\)-lines at its one column. Consequently \(R_\Sigma=(q-1)q^2\), \(M\le q^2\), and \(H\le qr\) (at most \(q\) planes in a horizontal cell, each of size at most \(r\)). From \eqref{eq:rgramT},
+\[
+ qr\ge q^2(q-1)-\frac{q^2}{r-1}.
+\]
+Since \(r-1>q\), integrality gives \(r\ge q(q-1)\). The same bound gives \(H>q^2\); hence every horizontal arm contains \(r\)-lines. It cannot mix \(q\)- and \(r\)-lines in its cell: such a mixture would give \(q^2,q^2r\), forcing every occupied \(S\) cell to use all middle \(h\). As \(q^2r^2\notin D(S)\), a multi-column \(S\) row fixes \(h\), so all rows would have one column, impossible for \(r>q\). Thus the horizontal arms consist entirely of \(r\)-lines. The \(T\) center has \(s=M/q\in[1,q]\) \(q\)-lines; altogether its number of \(q\)-line points is \(q[q(q-1)+s]\), while \(S\)'s is \(q^2 a\). Equality of sizes modulo \(r\) gives
+\[
+ r\mid q(q-1-a)+s .
+\]
+This is a positive integer at most \(q(q-1)\), incompatible with \(r\ge q(q-1)\) and prime \(r\). Therefore all the double contractions recover the given pair. This finishes the originally connected \(q\)-periodic case.
+
+\subsection{Original \(B\) is a cross}\label{sec:qcross}
+
+Original \(A\) is dense and all-single, because a nonsingle \(A\) plane would make \(B\) coarsely dense. If \(A\) had only one line type its no-full period would be safe; thus its two proper line types give the original cross bounds. Every reduced \(P_i\) is still all-single. A failed \(r\)-periodic \(P_i\) at \(r\nmid m/r\) would have a failed double contraction \(S,T_j\) as above. A proper \(S\) \(q\)-line would restore an original \(A\) full plane, impossible. Consequently every failed pair \((P_i,Q)\) is primitive mixed after the reductions at the start of Section~\ref{sec:qperiod}.
+
+If \(Q\) has a checkerboard, the cubic--cubic checkerboard lemma would force a period. If \(Q\) has any other nonsingle plane, every \(P_i\) is dense and hence connected. If \(Q\) has no proper \(q\)-type plane, it is high-\(r\) periodic, already treated. Otherwise Lemma~\ref{lem:localq} applies even to a proper multiple \(q\)-type plane, so \(q\mid m\). Now \(qr\mid m\) and the cited cubic--cubic binary proper-multiline/full-plane results settle this branch. It remains to exclude a failed primitive mixed single-line pair without assuming \(q\mid m\) in advance.
+
+Divide the original \(B\) cross masses by \(q\), denoting them \(R,C,Z_0\). They are populations of the \(Q\) cross. Since \(R,C\ge q\), Lemma~\ref{lem:crossgram} gives \(Z_0>qr\). If \(X'\notin D(Q)\) its central column fixes \(k\), so the center has at most \(q\) planes of length at most \(r\). Thus \(Q\) supplies \(X'\), giving \(P=P_i\) \(r^2\)-tubes in exclusive columns.
+
+If \(P\) were a cross, its shared center column would have only \(q\)-lines, so \(Y'\) could not be in \(D(Q)\): the center row of \(P\) is multi-column and cannot have an exclusive \(q^2\)-tube. Then the \(Q\) central row has fixed \(h\). If \(X'\in D(P)\), the \(Q\) center would have only \(q\)-lines (its \(r^2\)-tube columns exclusive), hence \(Z_0\le qr\). Therefore \(P\) lacks \(X'\); its shared center column fixes \(k\) and has only \(q\)-lines. The localized \(q\)-Gram gives \(C_\Sigma\le q^2+q^2/(q-1)\), since each vertical-arm row and the center have at most \(q\) \(q\)-lines. But it has an \(r^2\)-tube in some exclusive horizontal column, giving \(C_\Sigma\ge r^2>q^2+q^2/(q-1)\), contradiction. Thus \(P\) is connected and has exact low-\(q\) row mass \(m/q=rn\) by Lemma~\ref{lem:localq}.
+
+If \(Y'\in D(Q)\), \(P\) has a saturated \(q\)-block and \(n=q^2\), impossible in a \(P\) \(r^2\)-tube row: its tube number \(T>0\) must satisfy \(q\mid T\) by \(rn=qu+r^2T\), exceeding its row mass since \(r>q\). So the \(Q\) center row fixes \(h\). Again \(X'\in D(P)\) would make the \(Q\) center \(q\)-only and give \(Z_0\le qr\). Thus \(X'\notin D(P)\).
+
+If \(Y'\) is also absent in \(P\), Lemma~\ref{lem:lowend}(1) applies. Otherwise \(P\) supplies \(Y'\) and all \(Q\) \(q\)-lines belong to \(q^2\)-tubes in exclusive rows. The \(Q\) center row is therefore wholly \(r\)-lines, so \(r\mid C,Z_0\). As \(r\mid m\) and \(0<q-1<r\), the total count \(m=(q-1)R+(r-1)C+Z_0\) gives \(r\mid R\). Some vertical row contains a \(q^2\)-tube; its positive tube count is a multiple of \(r\) and at most \(r\), so it saturates all \(h,k\) in that row. A center \(r\)-line and this vertical block (in the same column) can agree in \(k,y\), agree in \(k\) but differ in \(y\), or differ in \(k\). Thus \(q^3,q^3r,q^3r^2\in D(Q)\), and top order supplies \(q^3r^3\). Their inversion forces \(P\) \(q\)-periodic, contrary to mixedness. This exhausts the cross and completes the proof of Theorem~\ref{thm:main}.
+
+\appendix
+\section{One-sided middle-digit deletion}\label{app:deletion}
+
+\begin{lemma}\label{lem:delete}
+In one odd factor \(C_{p^a}\), \(a\ge3\), suppose one mask \(P\) has every middle digit fixed as a function of its low digit. Delete all the middle digits of this factor, retaining the low and high digits. On the opposite mask \(Q\), first shift the high digit by an arbitrary translation depending on the old lower prefix, and then delete the middle digits. If the lower ordinary conclusion is known for all these shifted pairs, the original odd pair is ordinary. The shifted pairs are binary-compatible when the original data are binary-compatible, and are genuine (with the old even labels) when the original data are genuine.
+\end{lemma}
+\begin{proof}
+Write the primary labels as \(i+p h+p^{a-1}x\), where \(0\le h<p^{a-2}\) is the entire middle block. On \(P\), \(h=h_i\). On \(Q\) use \((i,h,x)\mapsto(i,x+\tau_{i,h})\) in \(C_{p^2}\). If two opposite points have the same low \(i\), different middle blocks, and the same full value of the other primary coordinates, their original odd difference has order \(p^t\) with \(2\le t\le a-1\). Such pure orders cannot occur in \(D(Q)\): the pure binary \(p^t\) comparison on \(P\) sees just one supported last digit in each occupied lower prefix, and at least one such low \(i\) has odd mass. Thus no collision occurs after deletion, whatever the shifts. The map on \(P\) is injective by construction.
+
+Keep the original other-prime characters, and, in the genuine case, the original even phase of a \(Q\) pair. Old \(p\)-orders \(1,p\) are unchanged; the two high shifts are the same when all lower labels agree. Old order \(p^a\) becomes primitive \(p^2\), and the highest-digit coefficient comparison is equivalent on \(P\) since its only middle prefix at each \(i\) is fixed. An old order \(p^t\), \(2\le t\le a-1\), compares lower coefficients across the \(t\)-th digit, and the only supported label above each \(i\) forces the weight summed at that \(i\) to be zero. Thus both possible lower orders \(1,p\) vanish. These comparisons apply independently of the other-prime character, in either arithmetic. The column Gram and squareness now give the shifted pairs in the stated class.
+
+For ordinary reconstruction consider an old exceptional \(p^t\) pair. Its two old middle blocks differ. Choose the shifts to make its new high digits first coincide and then differ. Ordinary orthogonality of both smaller pairs gives both lower orders \(1,p\) with the same other-prime character, for every primitive choice. Inverting the low-\(p\) Fourier transform makes the other-prime sum zero separately at each \(i\). Restoring the sole old middle prefix at that \(i\) multiplies its sum by just one phase, recovering the old \(p^t\) test. All other orders restore by the direct equivalences already stated.
+\end{proof}
+
+In the genuine quartic--cubic applications with fixed middle \(r\)-digit the lower theorem is the genuine quartic--square projection. For binary cubic--cubic at size divisible by \(r\), deleting the middle \(q\)-digit uses the larger-prime-on-cube theorem on \(q^2\times r^3\), while deleting the middle \(r\)-digit uses the binary \(q^3\times r^2\) result at size divisible by \(r\). Those are exactly the conclusions used in the main proof.
+
+\section{The exceptional small cardinality}\label{app:small}
+
+\begin{lemma}\label{lem:smallbinary}
+At size \(p\), \(qr\), or \(q^2\) with \(q<r\) (and \(p\in\{q,r\}\)), any binary-compatible pair in \(C_{q^a}\times C_{r^c}\), \(a,c\ge1\), is ordinary.
+\end{lemma}
+\begin{proof}
+Induct on the ambient odd order, using proper-coset contraction and the known binary results when a prime exponent is one. The remaining primitive pair with \(a,c\ge2\) has XOR top planes. Every occupied plane has at least \(\min(q,r)\) points: a parallel plane contains a complete line; a checkerboard with first class sizes \(u,v\) has \(u(r-v)+(q-u)v\ge q+r-2\), by minimizing the affine expression in each of \(u,v\) on its allowed interval. A nonsingle plane gives \(q,r,qr\) differences and forces its opposite to occupy all \(qr\) low cells. At size \(qr\) or \(q^2<qr\), this is impossible by the plane lower bound. At size \(p\) it is likewise impossible (a checkerboard already exceeds \(p\)). Thus every occupied plane is a single proper line. Write the size as \(q u+r v\). For prime size \(p\) the only nonnegative solution is a single \(p\)-line, not primitive. For size \(qr\), divisibility forces one line type to be absent, so use binary cycle contraction to prime size. At size \(q^2<qr\), \(q\mid v\) forces \(v=0\), and again contract the \(q\)-period. Ordinary reconstruction completes the induction.
+\end{proof}
+
+\begin{proposition}\label{prop:smallq2r}
+For \(q<r\) and \(a,c\ge1\), a genuine pair of size \(q^2r\) in \(C_{2^b}\times C_{q^a}\times C_{r^c}\) retains its pairing after projection. In particular it cannot be primitive and mixed with both masks all-single.
+\end{proposition}
+\begin{proof}
+Induct under genuine proper-coset contraction, with the first-power cases known. A projected \(q\)-period contracts to \(qr\), and an \(r\)-period to \(q^2\); Lemma~\ref{lem:smallbinary} gives the desired ordinary reconstruction. In the primitive mixed branch, a nonsingle plane on one side would force all \(qr\) opposite cells odd positive. Since its size is \(q^2r\), the lower bound of \(q\) per cell is saturated, and each cell would be one \(q\)-line, a period. Thus all planes are single-line and both types occur on both sides.
+
+A connected top graph has exact ordinary low-\(r\) column populations \(q^2\). In a column with \(v>0\) \(r\)-lines, the point count \(q u+r v=q^2\) gives \(q\mid v\), impossible \(qr>q^2\). Hence both masks would be crosses. The ordinary cross inequalities imply \(d\ge q(r-1)C\) and \(d\ge r(q-1)R\) upon adding the arm populations. Thus \(q\le C<q+1\), \(q\le R<q+2\). These populations are odd, so \(R=C=q\): every arm is a single \(q\)-line.
+
+A noncentral \(q\)-line row of the cross in one mask makes every binary zero at \(q^s r^t\), \(2\le s\le a-1\), fail. Indeed, collapsing its \(q\) high points leaves one nonzero coefficient in the independent low-\(q\) prefix of that row; the other coordinate is fixed. Thus the other mask uses no such differences and all its intermediate \(q\)-digits are fixed within a low row. Likewise an exclusive noncentral column with a single \(q\)-line prevents each pure \(r^t\) binary zero for \(t\ge2\), after summing its odd \(q\) points. Now any row in the opposite mask containing a \(q\)-line cannot have another plane: the middle \(q\)-digits are fixed, so match the full \(q\)-label using the \(q\)-line; the other point's lower \(r\)-prefix differs, giving a forbidden pure \(r^t\), \(t\ge2\). But the opposite center row contains its \(q\)-line arms in several columns. This contradiction proves the proposition.
+\end{proof}
+
+\section{A binary-compatible pair need not be ordinary}\label{app:obstruction}
+
+An example at \(q=3,r=11\) demonstrates why a binary cycle quotient cannot simply be assumed ordinary at arbitrary exponents. In \(C_{3^4}\times C_{11^3}\) let \(A=B\) be the following disjoint union. For \(i=0,1\) take
+\[
+ \{(i+3u,i+11k):0\le u<27,\ 0\le k<11\}.
+\]
+For each \(h_1,h_2\in\{0,1,2\}\), take
+\[
+ \{(2+3h_1+9h_2,\ 2+h_1+3h_2+11k+121y):0\le k,y<11\}.
+\]
+The size is \(1683=3^2\cdot11\cdot17\), odd. Every plane is a single proper line, each type occurs, and both masks are primitive. The difference orders are
+\[
+ 3,9,11,27,121,363,1089,3267,11979,35937,107811 .
+\]
+Indeed, the first two blocks admit every upper \(q\)-difference and \(r\)-orders \(1,r^2\); the latter nine blocks admit the pure orders \(r,r^2\), and comparison between them gives \(q^2r^3\) or \(q^3r^3\). Distinct low \(q\)-rows have disjoint low \(r\)-supports, so their cross order is \(q^4r^3\). The pure \(q,r\) binary zeros hold by oddness of every low marginal. The pure \(q^2,q^3\) zeros follow from the uniform populations over the first two middle digits at each applicable prefix. Orders \(r^2,q^s r^2\) vanish blockwise through the \(r\)-middle cycle. Orders \(q^s r^3\) in the list vanish on the first blocks through their \(q\)-upper cycles and on the latter through the full \(r\)-upper cycles. This verifies binary compatibility without numerical rounding.
+
+The ordinary pure \(q\) coefficient is nonzero: its three low masses are \(297,297,1089\), giving \(792\zeta_3^2\). In addition, this pair does not lift to a genuine spectral pair for any even marks: its top graph is connected (all distinct low \(q\)-rows are joined across disjoint low \(r\)-supports), and its proper \(q\)-line would require exactly that ordinary coefficient to vanish by the true phase comparison. Thus the example illustrates a strictly larger binary class but does not contradict Theorem~\ref{thm:main}.
+
+\section*{AI disclosure}
+\textbf{AI usage.} OpenAI Dot with GPT-6.3 Astra (Max) developed the proof. 
+\textbf{AI review.} Separate GPT-6.3 Astra (Max) reviewers checked the nonperiodic and periodic branches, including the characteristic-two counterexample and the repairs for the small-cardinality and periodic cases.
+
+\begin{thebibliography}{9}
+\bibitem{Fuglede}
+B.~Fuglede,
+\emph{Commuting self-adjoint partial differential operators and a group theoretic problem},
+J. Funct. Anal. \textbf{16} (1974), 101--121.
+\href{https://doi.org/10.1016/0022-1236(74)90072-X}{doi:10.1016/0022-1236(74)90072-X}.
+
+\bibitem{FK}
+S.~Fan and G.~Kiss,
+\emph{Positive-definite weak tilings in cyclic groups},
+preprint, 9 December 2026.
+\href{https://arxiv.org/html/2612.15147v1}{arXiv:2612.15147v1}.
+
+\bibitem{Unused}
+A.~Kravatskiy,
+\emph{Odd prime-power elimination for Fuglede's conjecture},
+8 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/9c971dbbeac319280cec3eb95c92b1b67d0b2081/results/group-theory/fuglede-odd-prime-power-elimination/solution.md}{Pinned proof}.
+
+\bibitem{Base}
+A.~Kravatskiy,
+\emph{Removing the even factor of a cyclic spectral pair},
+December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/dda51d86a73ea6437cbda605c5e086f55efbeb14/results/group-theory/fuglede-even-factor-projection/solution.md}{Pinned proof}.
+
+\bibitem{Cube}
+A.~Kravatskiy,
+\emph{Removing the even factor when both odd exponents are three},
+16 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/814f4c62c6d37ebee7ea96ac28ebfb8472b8f6d6/results/group-theory/fuglede-even-factor-projection/cubic-cubic.md}{Pinned proof}.
+
+\bibitem{QuarticSquare}
+A.~Kravatskiy,
+\emph{Removing the even factor of a cyclic spectral pair: the quartic-by-square case},
+16 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/8ab58970107ecd207f8a0ffa7b39b7b18f8c560e/results/group-theory/fuglede-even-factor-projection/quartic-square.md}{Pinned proof}.
+
+\bibitem{SW}
+Z.-J.~Song and W.-J.~Wang,
+\emph{Fuglede's conjecture holds on \(\Z_{p^a q^b}\)},
+preprint, 28 November 2026.
+\href{https://arxiv.org/html/2611.38476v1}{arXiv:2611.38476v1}.
+
+\bibitem{Uyar}
+A.~Uyar,
+\emph{Fuglede's conjecture on cyclic groups of orders \(p^n m\) and \(p^nq^a m\)},
+preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.25109611}{doi:10.5281/zenodo.25109611};
+\href{https://www.aliuyar.dev/math/fuglede-cyclic-groups-pnm-lean4/}{author's project and theorem statements}.
+\end{thebibliography}
+\end{document}

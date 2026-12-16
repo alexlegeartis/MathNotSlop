@@ -1,5 +1,16 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+## Quartic-by-cubic extension (16 December 2026)
+
+Let \(q,r\) be distinct odd primes and \(b\ge0\). For an odd-cardinality spectral pair in \(C_{2^b}\times C_{q^4}\times C_{r^3}\), both projections onto the odd factor are injective and **the two given projected sets form a spectral pair**. There is no requirement on which prime is larger. The odd quotient therefore tiles by the two-prime tiling theorem, and its complement lifts to a tiling of the original cyclic group.
+
+- [Proof for \(q<r\) (PDF)](quartic-cubic-small-prime.pdf) · [LaTeX](quartic-cubic-small-prime.tex)
+- [Proof for \(q>r\) (PDF)](quartic-cubic-large-prime.pdf) · [LaTeX](quartic-cubic-large-prime.tex)
+- [Expanded calculations (PDF)](appendices-standalone.pdf) · [LaTeX](appendices-standalone.tex)
+- [Exact Appendix C checker](verify_binary_example.py): binary compatibility alone does not imply ordinary spectrality.
+
+These statements cover the finite cyclic spectral-to-tiling implication at odd cardinality, not even-sized pairs or the problem on the real line.
+
 **16 December 2026.** The [quartic-by-square extension](quartic-square.md) treats odd part order $q^4r^2$ for all prime orderings, and $q^ar^2$ when $q>r$. See the [extension PDF](quartic-square.pdf).
 
 **16 December 2026.** The [extension to both odd exponents three](cubic-cubic.md) proves the same projection theorem for every odd cardinality in \(C_{2^b}\times C_{q^3}\times C_{r^3}\). See the [extension PDF](cubic-cubic.pdf). The proof below covers the preceding cases and supplies the smaller-exponent input.
