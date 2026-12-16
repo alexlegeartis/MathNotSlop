@@ -1,0 +1,121 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz,placeins}
+\hypersetup{pdftitle={Reflexivity of twelve points with at least five hull vertices},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Reflexivity of twelve points with at least five hull vertices (2009)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every set of twelve points in general position in the plane with at least five convex-hull vertices has a simple polygonalization with at most three reflex vertices. Three are sometimes necessary with five hull vertices. The pentagonal case is proved by replacing paths near the hull, followed by exact orientation tests on small marked configurations. The proof does not enumerate all twelve-point order types. Hulls with three or four vertices remain outside the result.
+\end{abstract}
+\section{Statement and reduction to ears}
+For a finite plane set \(S\) in general position, write \(\rho(S)\) for the minimum number of reflex vertices among simple polygons with vertex set \(S\). In a counterclockwise polygon a vertex is reflex exactly when its turn is negative. Arkin et al.\ \cite{arkin} introduced the problem of maximizing \(\rho(S)\) among \(n\)-point sets. For \(n=12\), Ackerman, Aichholzer, and Keszegh \cite[Table 2 and Conjecture 6.1]{aak} give the interval from three to four for this maximum and conjecture that the value is three. The problem is also listed in the Open Problems Project \cite{topp}.
+
+\begin{theorem}\label{thm:main}
+If \(S\) consists of twelve points in general position and at least five of them are hull vertices, then \(\rho(S)\leq3\). This bound is attained by a set with exactly five hull vertices.
+\end{theorem}
+
+For at least six hull vertices the bound \(\lceil n_I/2\rceil\), where \(n_I\) denotes the number of interior points, applies \cite[Theorem 3.1]{arkin}. Suppose the hull is a pentagon. An \emph{ear} is the open triangle \(AqB\) formed by three consecutive hull vertices. Its \emph{base} is \(AB\), and its size is the number of interior points in that open triangle. The base separates the ear and the remaining configuration. Polygonalizations on opposite sides containing the base can be joined by removing its two copies. The paths have disjoint interiors, and \(A,B\) remain convex since they are extreme in the full set. We use the marked bound \(\lceil n_I/2\rceil\) holding with a prescribed hull edge, as stated in the proof of \cite[Appendix A]{aak}.
+
+An empty ear leaves an eleven-point configuration with a quadrangular hull. Its marked cost is at most three, since all thirty-six marked eleven-point exceptions in \cite[\S4]{aak} have triangular hulls. An ear of size five has marked cost at most two by \cite[Lemma 4]{aak}; the other side has two interior points and marked cost at most one. For an ear of size seven, the two marked costs are at most three and zero. The size-two case is proved in Section \ref{sec:two}.
+
+It remains to consider ears of sizes in \(\{1,3,4,6\}\). Nonadjacent ears have disjoint interiors, so each of the seven interior points lies in at most two ears, and the sum of the five sizes is at most fourteen. In particular there is a size-one ear. If two such ears are nonadjacent, remove their two apices and their two interior points to obtain a triangular eight-point configuration with two bases marked. Otherwise there is either one singleton or two adjacent singletons. In the former case one of the two ears nonadjacent to the singleton has size three, since sizes at least four for both would force a total of at least fifteen. In the latter case, if the other three ears all have size at least four, all three have size four and every interior point belongs to two ears. Let \(d_i\) be the count in ears \(i,i+1\), starting with the two adjacent singletons. The cyclic equations \(d_{i-1}+d_i=(1,1,4,4,4)_i\) imply \(d_0=-1\), impossible. Thus a size-three ear exists and is nonadjacent to at least one singleton. These two ears can be removed to leave a triangular six-point configuration. The separate certificates for these two reductions are in Section \ref{sec:one}.
+
+\section{Exact orientation and path tests}\label{sec:tests}
+
+For a labeled point set, store the signs \(\chi(i,j,k)\) of the oriented triples. At an existing point \(i\), the possible location of a new point is partitioned into sectors by the old directed rays and their antipodes. In each sector, all new signs with pivot \(i\) are constant. The extension routine lists one sign row per sector, then combines the rows subject to antisymmetry, four-point acyclicity, and the rank-two Grassmann--Pl\"ucker sign conditions at the new point. These tests are necessary for a real configuration, so no real extension is lost. We need no assumption that all retained abstract orientations are realizable. For the initial atlases the search starts with the unique three-point type. A canonical type is found by sorting rays at each hull anchor and using the least resulting sign string, allowing reflection. The hull and the orientations of every remaining triple in that order determine the labeled configuration of signs. For a marked edge only its two endpoints serve as anchors, with reflection reversing the directed edge; this retains the marked incidence. Sizes through nine agree with Rote's independent enumeration \cite{rote}. This agreement is a check, not the reason the enumeration covers real inputs.
+
+On a complete sign array, enumerate cycles with the hull vertices in counterclockwise order. Reject proper crossings between disjoint edges and count the negative turns. General position also rules out overlaps and contacts at third vertices. Each retained cycle is therefore a witness for any actual configuration with that array. The last-point enumeration can sometimes use one witness for an entire subtree. It checks the unchanged crossings and turns exactly and overestimates the possible signs of every triple containing the last point using its remaining radial row domains. A crossing between a new edge \(tp\) and an old edge \(uv\) needs opposite signs at \(u,v\) relative to \(tp\), and opposite signs at \(t,p\) relative to \(uv\). It must be impossible in the row domains for each such edge pair. The three possibly changed turns are each counted as negative whenever a remaining sign permits that. If the resulting bound is at most three and the hull order is retained, the tour works throughout the subtree. Ignoring correlations enlarges the set of signs and cannot falsely validate a tour.
+
+A path from one hull vertex to the next and the reverse base bound a region exterior to the old polygon. We call this a pocket; it degenerates to the base if the polygon uses the hull edge. Its interior contains no old vertex outside the path, and distinct hull-edge pockets have disjoint interiors. After adding a cap outside the base, a new path can be substituted through the pocket and the cap, with the remainder of the tour unchanged. The tested edges of the new path must lie in their union and must not cross each other. Containment is checked by noncrossing against the boundary and by the local interior wedge at every boundary endpoint, using the intersection of the incident interior halfplanes at a convex corner and their union at a reflex corner. Adjacent boundary edges can be used directly. These checks suffice because a segment in general position cannot otherwise cross or touch the boundary.
+
+\section{An ear with two interior points}\label{sec:two}
+Remove the apex and its two interior points to leave nine points with a quadrangular hull and a marked base. The five-point ear has marked cost at most one by the interior-count bound. Thus a marked core tour with cost at most two suffices. Our nine-point atlas contains 291 types with a total of 297 marked edges failing this last test. The two-point certificate disposes of them as follows:
+\begin{center}
+\begin{tabular}{@{}rlp{.51\linewidth}@{}}
+\toprule
+Marks & Method & Exact verification\\
+\midrule
+273 & Local replacement & Every cap of the selected pocket type permits a replacement with at most two negative turns.\\
+16 & Filtered extension & All \(1{,}088{,}082\) completions compatible with the exceptional pocket projections pass.\\
+6 & Two-ear intersection & All \(4{,}880\) completions compatible with the two marked cores pass.\\
+2 & Full last-point sweep & \(324\) complete leaves and \(121{,}722\) certified subtrees pass.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first two rows, the old tour has two reflexes. It has a pocket at the marked edge with three internal vertices and exactly one right turn. Thus at most two right turns in the replacement suffice. Four oriented five-point pocket signatures are possible among the old witnesses used here. Each admits 588 abstract local cap extensions up to the swap of the two added interior labels. The two signatures with a middle reflex pass throughout; the other two each leave 34 exceptions. For every mark relying on an end-reflex pocket fix a particular old witness and test all full cap extensions with one of its exceptional local projections; using restrictions on each prefix does not constrain any remaining sign of the core.
+
+For the remaining eight marks, the core cannot be polygonalized at cost two even without the prescribed edge, and there are just two such unmarked core types. Six of the eight marks have a second nonadjacent two-point ear. If that ear's deletion does not leave one of the two unmarked types, the preceding cases already apply (or the marked core itself works). Otherwise the two nine-point configurations overlap in six points. The certificate matches the ordered lid and radial labels on the shared points, checking both reflections and both orders of the added interior points before symmetry reduction. This leaves exactly the extensions counted in the third row of the table. The two remaining marks use the complete radial extension search and the subtree certificates of Section \ref{sec:tests}. The independently regenerated atlas reproduced all 297 marks. A separate tour program verified the marked failures and their partition on \(1{,}955{,}520\) hull-compatible nine-point cycles.
+
+\section{A singleton and a second disjoint ear}\label{sec:one}
+A cap consisting of an apex \(q\) and one interior point \(p\) can replace a bare base \(AB\) by \(A,q,p,B\), adding one negative turn. For the pocket \(A,r,B\) with one internal point \(r\), there is a replacement with no increase: the quadrilateral \(A,q,B,r\) is convex. If \(p\) is in \(Aqr\), take \(A,r,p,q,B\); if it is in \(qBr\), take \(A,q,p,r,B\). Each chosen path has just one negative turn, at \(r\). The exact local table for longer paths uses the containment and turn checks of Section \ref{sec:tests}. For one through four internal vertices, respectively, it has \(1,2,15,253\) normalized pocket modes. Every local extension in this table adds at most one negative turn. The checker records the original cost if it suffices for every listed extension and the cost plus one otherwise.
+
+For a ten-point configuration with the remaining singleton base marked, the certificate tries three universal gluing tests. A tour of cost two using the base can be glued directly. A tour of cost three with a one-point pocket at the base uses the zero-extra replacement. More generally a tour works whenever its turns outside that pocket plus the verified local replacement budget are at most three. Every positive result in these tests applies to all placements of that last cap.
+
+\subsection*{Two singleton ears}
+There are 1,178 triangular eight-point types in the conservatively extended atlas and 3,534 choices of an unordered pair of marked edges. A core tour settles both caps if it costs at most one and both pockets have no more than four internal vertices, if it costs at most two and one pocket has exactly one internal vertex, or if it costs at most three and both pockets have exactly one. In the middle case the other pocket has at most four internal vertices because the core has only five interior points. These tests settle 3,313 marks. For the other 221, enumerate one entire cap and apply the three universal tests to the resulting ten-point cores. The 302,617 occurrences leave 174 marked leftovers, or 168 after exact marked canonicalization.
+
+\subsection*{A singleton and a three-point ear}
+There are six triangular six-point core types. The three-point cap itself has six vertices; if its marked cost is at most one, gluing to the opposite marked eight-point configuration suffices by \cite[Lemma 4]{aak}. Exhausting the marked cap types gives three exceptional directed sign patterns after marking and sorting its three interior labels. Attach each of these at each core base with its full sign restriction, then consider each of the other two core edges as the remaining singleton base. There is one ear disjoint from that singleton, at the large cap endpoint not on the singleton base. Its size depends only on the current ten-point configuration, by the partition across the diagonal joining the large apex to the opposite vertex of the original triangle. Size zero, two or five has already been covered; size one is in the two-singleton branch. Thus only sizes three, four and six need remain. The checker enumerates 980,682 ten-point orientations and, after this filter, 814,134 marked occurrences. The three universal tests leave 70 occurrences, or 28 distinct marked types.
+
+\subsection*{Last-point proof}
+Together these branches give 196 normalized marked cores. Enumerating the remaining cap apex and then its interior point gives 22,430 apex extensions, 1,002 complete leaves and \(1{,}487{,}215\) conservatively certified subtrees, with no failure. Subtrees and complete leaves are separate counts. These exact certificates, together with the reductions above, prove the upper bound in Theorem \ref{thm:main}.
+
+\section{Sharpness and replay}
+Here is an example attaining three, with labels \(0,\ldots,11\) in order:
+\[
+\begin{gathered}
+ (0,0),\ (100,0),\ (129,89),\ (49,145),\ (-31,89),\ (49,1),\\
+ (113,43),\ (88,115),\ (8,115),\ (-14,45),\ (13,57),\ (28,28).
+\end{gathered}
+\]
+It has exactly five hull vertices. The cycle
+\((4,0,1,2,6,7,3,5,11,9,10,8)\) has three reflexes, at labels 5, 6, and 9. The exact tour tester finds no solution with two after visiting 36,007 search nodes; it prunes only a crossing, a hull-order violation, or an exceeded turn budget.
+
+The accompanying Node.js sources replay the proof using only orientation signs and integer arithmetic. Run \texttt{node reflexivity12-two-point-ear-proof.js --rebuild-atlas} to regenerate the marked atlas through nine points and check the two-point branch. Run \texttt{node reflexivity12-singletons-proof.js --both} for the singleton branches and the sharpness example. The second command can be split using \texttt{--two-single} or \texttt{--one-three}. The optional \texttt{--no-prune} disables the conservative subtree certificate. None of these commands enumerates all twelve-point order types.
+
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.035cm,y=.035cm]
+\foreach \i/\x/\y in {0/0/0,1/100/0,2/129/89,3/49/145,4/-31/89,5/49/1,6/113/43,7/88/115,8/8/115,9/-14/45,10/13/57,11/28/28}
+  \coordinate (p\i) at (\x,\y);
+\draw[black!40,dashed] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[black,line width=.9pt] (p4)--(p0)--(p1)--(p2)--(p6)--(p7)--(p3)--(p5)--(p11)--(p9)--(p10)--(p8)--cycle;
+\foreach \i/\pos in {0/below left,1/below right,2/right,3/above,4/left,7/above right,8/above left,10/above right,11/below}
+  \fill (p\i) circle (1.5pt) node[\pos,font=\scriptsize] {\i};
+\foreach \i/\pos in {5/below right,6/right,9/left}
+  \fill[red!70!black] (p\i) circle (2pt) node[\pos,font=\scriptsize] {\i};
+\end{tikzpicture}
+\caption{A polygonalization attaining the minimum on the sharp example. Its reflex vertices are shown in red.}
+\end{figure}
+\FloatBarrier
+
+\section*{AI Usage}
+OpenAI Dot used GPT-6.3 Astra (Max) to develop the cap reductions and write the programs. Separate checks rederived the geometric coverage, regenerated the nine-point marked atlas, and replayed the certificates. The proof is computational and uses exact orientations; it is not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{arkin}
+E.~M. Arkin, S.~P. Fekete, F.~Hurtado, J.~S.~B. Mitchell, M.~Noy, V.~Sacrist\'an, and S.~Sethia,
+\href{https://arxiv.org/abs/cs/0210003}{On the reflexivity of point sets}, in \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, Springer, 2003, 139--156.
+\bibitem{aak}
+E.~Ackerman, O.~Aichholzer, and B.~Keszegh,
+\href{https://doi.org/10.1016/j.comgeo.2008.05.004}{Improved upper bounds on the reflexivity of point sets},
+Comput. Geom. 42 (2009), 241--249.
+\bibitem{topp}
+E.~D. Demaine, J.~S.~B. Mitchell, and J.~O'Rourke,
+\href{https://topp.openproblem.net/p66}{Reflexivity of point sets}, The Open Problems Project, Problem 66.
+\bibitem{rote}
+G.~Rote, \href{https://arxiv.org/abs/2503.02336v2}{NumPSLA: An experimental research tool for pseudoline arrangements and order types}, 2025, revised 2026.
+\end{thebibliography}
+\end{document}
