@@ -1,4 +1,13 @@
-# Erdős Problem 137 for three through nine consecutive factors (1980)
+# Erdős Problem 137 for three through eleven consecutive factors (1980)
+
+## Ten and eleven consecutive factors
+
+**Theorem.** Every product of ten or eleven consecutive positive integers has a prime divisor of exponent one.
+
+For ten factors, the shifted quadratic progression excludes all large starts using 337 exact witnesses. The finite scan below \(2^{65}\) excludes all 211,711,212 starts passing the local tests. For eleven factors, the results for three through ten imply a contradiction in every residue class modulo 44,100. Width twelve and the unrestricted problem remain open.
+
+- [Proof (PDF)](length-ten-eleven.pdf) · [LaTeX](length-ten-eleven.tex)
+- [Reproduction archive](length-ten-eleven-replay.tar.xz) · [Large-start witnesses](length-ten-witnesses.txt) · [Small-start receipt](length-ten-receipt.txt)
 
 ## Nine consecutive factors
 

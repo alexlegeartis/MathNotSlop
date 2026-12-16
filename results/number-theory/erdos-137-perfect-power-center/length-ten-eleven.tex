@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pone}{P_1}
+\title{Erd\H{o}s Problem 137 for ten and eleven consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every product of ten or eleven consecutive positive integers has
+a prime divisor of exponent one. For ten terms a quadratic
+progression reduces the large starts to generalized Pell equations,
+and the remaining starts are checked exactly. For eleven terms
+the shorter-length results already give a contradiction modulo
+\(44100\). No claim is made for arbitrary lengths.
+\end{abstract}
+\begin{theorem}
+For every integer \(n\ge1\) and each \(L\in\{10,11\}\), a prime divides
+\(\prod_{i=0}^{L-1}(n+i)\) exactly once.
+\end{theorem}
+
+\section{The congruence classes for ten terms}
+For a positive integer \(u\), write \(\Pone(u)=\prod_{v_p(u)=1}p\).
+A powerful integer is one with \(\Pone(u)=1\). Suppose the ten-term
+product is powerful. A prime \(p\ge11\) occurs in at most one factor,
+so cannot be simple in any subinterval of the block. By the
+proved bounds for lengths three through nine \cite{width9}, every
+proper subinterval of length at least three must have a simple prime
+in \(\{2,3,5,7\}\).
+
+Removing either endpoint leaves a nine-term product with a simple
+prime, which cannot be \(2\) or \(3\). Neither \(5\) nor \(7\) can
+divide both deleted endpoints, whose distance is nine. Thus one
+endpoint is divisible by \(5\) and the other by \(7\), giving
+\(n\equiv5,21\pmod{35}\). Orient the block by writing \(m=n\) in
+the first case and \(m=-n-9\) in the second. Then
+\[
+ m\equiv5\pmod{35},\qquad v_5(m+5)=v_7(m+2)=1,
+\]
+where valuations of negative integers mean valuations of their
+absolute values. The ten original terms are \(\lvert m+j\rvert\)
+for \(0\le j\le9\).
+
+For any interval and \(p\in\{2,3,5,7\}\), replace each valuation by
+its minimum with \(2\). The sum equals one precisely when the
+prime is simple in the interval. All these tests depend only on
+\(n\bmod (4\cdot9\cdot25\cdot49)=44100\).
+Requiring no simple prime in the full block and a simple prime
+in each proper subinterval leaves the following numbers of classes:
+\[
+\begin{array}{c|rrrrrr}
+ n\bmod105&5&21&40&56&75&91\\ \hline
+ \text{classes}&212&180&212&212&180&212 .
+\end{array}
+\]
+The total is \(1208\). The attached program \texttt{check\_crt.py}
+reproduces this table without any prime search.
+
+\section{The large starts}
+Put \(m'=m+2\). The products
+\[
+ m'(m'+7),\qquad U=(m'+1)(m'+6),\qquad (m'+3)(m'+4)
+\]
+form a positive arithmetic progression of common difference six.
+This is the progression used for width nine \cite{width9}, with
+the shift chosen so that its first term contains both \(7\)-factors
+and its last term contains the simple \(5\). The center factors are
+\(\lvert m+3\rvert,\lvert m+8\rvert\); they are coprime and prime to
+\(5\) and \(7\).
+
+Let \(g=\gcd(U,6)\), \(N=U/g\), \(D=6/g\). We have \(g=2\) if
+\(m'\equiv1\pmod3\), and \(g=6\) otherwise. The simple-prime profiles
+for this primitive progression are exactly bounded as in
+\cite{width9}: after removing a possible simple \(2\) from \(\Pone(N)\),
+\[
+ (\Pone(N),\Pone(N^2-D^2))\preceq
+ \begin{cases}
+ (1,5),&g=2,\\
+ (1,15)\ \text{or}\ (3,5),&g=6 .
+ \end{cases}
+\]
+Here the pre-order is divisibility in both coordinates. For \(g=6\)
+the three products contain three different multiples of \(3\) from
+three consecutive positions in the progression of multiples of \(3\);
+exactly one is divisible by \(9\). Dividing by \(3\) creates at most one
+simple \(3\). Because \(D\) is odd, no simple \(2\) occurs in the
+neighbor product. No prime \(p\ge11\) can occur to exponent one.
+Thus the same evaluations of the Progressions inequality from
+\cite{progressions} give \(W_*(N)<2^{190}\) and \(2^{178}\) in the two
+branches, and \(n<2^{96}\) since \(U>n^2\).
+
+As in \cite{width9}, if \(n\ge2^{65}\) the product of the two
+squarefree kernels supported on odd exponents at primes at least
+\(11\) is at most \(876321\) or \(84727\), according as \(g=2\) or
+\(6\). The factors are each nonsquares modulo \(5\), with residues
+\(1,6\) modulo \(7\) up to simultaneous negation. Splitting their
+squarefree parts \(K_s\le K_l\) therefore reduces to the same
+generalized Pell equations \(X^2-K_sK_lY^2=\pm5K_s\), with the
+same useful congruences and denominator bound. The consecutive
+convergent enumeration of \cite{width9} applies unchanged.
+Only the recovery of the start and its local tests differ:
+subtract three from the lesser factor in the direct orientation
+or one in the reflected orientation, then test the resulting start
+against the ten-term residue classes.
+
+The two branches returned \(200\) and \(137\) distinct locally
+admissible starts, respectively. Each of these \(337\) starts
+has an explicit simple prime at least \(11\). The attached
+\texttt{check\_upper.py} independently checks the field and
+convergent counts, the congruences, and the prime witnesses.
+
+\section{The small starts}
+Let \(S\) be the unique odd absolute value among the two center
+factors. As before it has a unique decomposition
+\[
+ S=3^a k^3 u^2,\qquad k\ \hbox{squarefree},\qquad
+ \gcd(ku,210)=1 .
+\]
+For \(n<2^{65}\) its upper bound is \(2^{65}+7\). For each
+coefficient \(3^a k^3\), each sign \(\sigma\in\{1,-1\}\), and each
+center offset \(j\in\{3,8\}\), enumerate the possible \(u\) in the
+allowed residue classes modulo \(7350\). These impose the \(5,7\)
+conditions of Section 1 and the oddness and \(3\)-coprimality
+of \(u\). We set \(m=\sigma S-j\), reconstruct the positive start
+by \(n=S-j\) or \(n=S+j-9\), and apply the full interval tests.
+Each start is tested only once because the orientation and odd
+member are unique.
+
+After the initial modular simple-prime test, the remaining terms
+are stripped of all primes at most \(8192\), with
+valuations checked exactly. Each cofactor has at most four prime
+factors with multiplicity, since \(8193^5>2^{65}+8\).
+It is powerful if and only if it is a square or a cube,
+which gives an exact terminal test without factoring the
+remaining large primes.
+
+Of \(339865103\) wheel representatives, \(211711212\) passed all
+local tests. The initial modular tests excluded \(211665861\);
+stripping primes excluded another \(17050\), and the exact
+cofactor test excluded the final \(28301\). None remained.
+The reproduction archive contains the complete receipt and an
+independent count of the wheel representatives.
+
+\section{Eleven terms}
+Suppose an eleven-term product is powerful. Each \(p\ge11\)
+still occurs in at most one factor, since the first and last
+offsets differ by ten. If the full product is powerful, such a prime
+cannot witness any subinterval. By the now-proved lengths
+\(3,\ldots,10\), every proper subinterval of length at least three
+must therefore have a simple prime in \(\{2,3,5,7\}\).
+Apply the same clipped valuation test to all \(44100\) residue
+classes. The code leaves zero classes, completing the proof.
+
+\section*{AI Usage}
+OpenAI Dot assisted with the reduction, the exact finite computation,
+and this manuscript. GPT-6.3 Astra (Max) developed and reviewed the
+width-nine computation used here. The shifted progression, new
+congruences, and replays for widths ten and eleven were checked separately.
+
+\begin{thebibliography}{9}
+\bibitem{E}
+P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in
+Combinatorial Number Theory}, Geneva, 1980; see
+\href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{width9}
+A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/blob/fe193b41f03c255a687a3e2e5ff5457da5125c5f/results/number-theory/erdos-137-perfect-power-center/length-nine.pdf}{\emph{Erd\H{o}s Problem 137 for nine consecutive factors}}, SLOP, 2026.
+\bibitem{progressions}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13015-L13038}{Progressions theorem}.
+\end{thebibliography}
+\end{document}
