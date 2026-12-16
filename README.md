@@ -241,8 +241,10 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 ### Analysis and dynamical systems
 
+
 | Problem | Result | Status | Proof package |
 | --- | --- | --- | --- |
+| **[Stable Fraïssé homogeneity of Lebesgue spaces (2020)](https://arxiv.org/pdf/2012.08344v1#page=38)** | For \(1\le p<\infty\), \(L_p[0,1]\) is stably Fraïssé exactly when \(p=2\). | Answers Cabello Sánchez–Ferenczi–Randrianantoanina Problem 4.13 over both real and complex scalars; ordinary dimension-dependent Fraïssé homogeneity is different. | [Proof and PDF](results/analysis/lp-not-stably-fraisse/) · 16 December 2026 |
 | **[Almost-transitive norms and finite-rank isometric perturbations (Cabello Sánchez, 1997)](https://matematicas.unex.es/~fcabello/files/printable/03.pdf#page=5)** | An almost-transitive real or complex normed space has an inner-product norm if one nonidentity surjective linear isometry differs from the identity by finite rank. | Answers Problem 1.6 in full. The unrestricted Mazur rotations problem is not addressed. | [Proof and PDF](results/analysis/cabello-finite-rank-isometry/) · 16 December 2026 |
 | **[Positivity and the joint spectral-radius threshold with a positive idempotent reset (after Blondel and Tsitsiklis, 2000)](https://web.mit.edu/jnt/www/Papers/J081-00-vb-products.pdf)** | The threshold for a positive doubly stochastic matrix and a positive rank-one idempotent is equivalent to recurrence Positivity. With a diagonalizable transition it is decidable. | Exact normal form and a decidable subclass; unrestricted Positivity remains open. In dimension three a shortest witness can be arbitrarily long even with a fixed symmetric transition. | [Proof, PDF, and exact checks](results/analysis/positive-idempotent-joint-spectral-radius/) · 16 December 2026 |
 | **[The Moree–Zudilin coefficient asymptotics (2009)](https://wain.mi-ras.ru/PS/OPSFA2009-problem.pdf#page=2)** | The real-root asymptotic series has zero ordinary radius of convergence for every positive parameter. The coefficient growth is an explicit oscillatory factorial asymptotic. | Unconditional solution of the 2009 analytic problem in the sense of a sharp asymptotic scale and explicit leading term; the integer Erdős–Moser conjecture is not addressed. | [Proof and PDF](results/analysis/moree-zudilin-coefficient-asymptotics/) · 16 December 2026 |
@@ -297,7 +299,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 ## Supporting examples (not named open problems)
 
-- [A linear gap for direction-monotone polygonizations](results/geometry/reflexivity-adaptive-monotone-gap/). For the reflexivity problem of Arkin et al. (2000; journal version 2003), even choosing the direction after seeing the points leaves a worst-case approximation factor of order \(n\). Companion result, not an unrestricted extremal bound.
+- [A linear gap for direction-monotone polygonizations](results/geometry/reflexivity-adaptive-monotone-gap/). For the reflexivity problem of Arkin et al. (2000; published 2003), even choosing the direction after seeing the points leaves a worst-case approximation factor of order \(n\). Companion result, not an unrestricted extremal bound.
 
 - **Probability and statistics:** [One prediction does not determine the value of another sample](results/probability-and-statistics/one-sample-forecast/). **Question:** Does the first forecast determine how useful a second sample will be? **Answer:** No. Two identical one-observation experiments give second-sample log-loss gains of 0 and about 0.216 nats. **Scope:** A finite counterexample to an identification shortcut in sequential forecasting. Proof recorded: 4 Dec 2026.
 
