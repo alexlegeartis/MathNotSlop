@@ -1,0 +1,154 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Empty hexagons in 3-convex sets (2010)]{Empty convex hexagons in 3-convex point sets (2010)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Empty convex polygons, 3-convex point sets, satisfiability}
+\begin{document}
+\begin{abstract}
+The least size forcing an empty convex hexagon in a 3-convex planar
+point set in general position is nineteen. An explicit set of
+eighteen points supplies the lower bound. The upper bound follows
+from an orientation formula with a checkable RUP refutation.
+\end{abstract}
+\maketitle
+\begin{center}\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\end{center}
+
+A planar point set in general position is \(j\)-convex if every
+triangle on three of its points has at most \(j\) other points in its
+interior. Valtr \cite{Valtr} proved that the least size \(N(j,k)\)
+forcing an empty convex \(k\)-gon in this class is finite.
+Bhattacharya and Das \cite[\S5.4]{BD} use \(N(3,6)\) as their lower
+bound for the threshold forcing an empty hexagon or an empty
+seven-vertex pseudo-triangle. Here we determine \(N(3,6)\) itself.
+
+\begin{theorem}
+\(N(3,6)=19\).
+\end{theorem}
+
+\section{Eighteen points}
+Take the homogeneous rows \((X,Y,W)\) below, representing
+\((X/W,Y/W)\), with \(W>0\).
+\[
+\begin{array}{rrr@{\qquad}rrr}
+0 & 0 & 1 & -63919 & 1 & 34213 \\
+0 & 1 & 100001 & -68509 & 1 & 49104 \\
+-7377 & 1 & 122945 & -71070 & 1 & 47203 \\
+-14604 & 1 & 145436 & -78707 & 1 & 63928 \\
+-32133 & 1 & 200001 & -83806 & 1 & 64061 \\
+-40975 & 1 & 1 & -85903 & 1 & 70464 \\
+-51356 & 1 & 15525 & -93540 & 1 & 93741 \\
+-57601 & 1 & 24856 & -96494 & 1 & 93606 \\
+-59933 & 1 & 28325 & -100000 & 1 & 100001
+\end{array}
+\]
+The least absolute determinant of three rows is \(2097\).
+The numbers of triangles with zero, one, two, and three strictly
+interior points are respectively \(305,277,87,147\), and no
+triangle contains four. Of the \(18\,564\) six-subsets, \(1460\)
+are convex, and all have a point inside. To reproduce these counts,
+for each triangle \(T\) compute its strictly interior point set
+\(I(T)\) using the three cyclic side-orientation tests. A six-subset
+\(Q\) is convex exactly when no point of \(Q\) belongs to the union
+of \(I(T)\) over its spanned triangles. For convex \(Q\) that union
+is exactly the set of input points in its interior, by triangulating
+the hull and using general position. The \texttt{witness} mode
+performs the calculation using integer determinants.
+
+\section{Nineteen points}
+Suppose a 3-convex set of nineteen points contains no empty
+convex hexagon. Put an exposed hull vertex at the origin, with
+all other points in \(y>0\), and use \((x,y)\mapsto(-x/y,1/y)\).
+This sends the pivot to positive vertical infinity and preserves
+orientation. Order the remaining points by abscissa and label
+the pivot \(0\). For \(0<a<b\), the orientation \((0,a,b)\) is
+positive. Triangle containment in the finite chart is tested by
+side orientations. For a triangle \((0,b,c)\), its interior points
+are precisely the points with image abscissae between \(b\) and
+\(c\) lying above their joining line. For an ordinary six-cap
+(a left-to-right chain with strictly decreasing slopes), the
+four inner chain points are all above the line of its extremes.
+The triangle spanned by the extremes and the pivot would
+then contain four points, so no ordinary six-cap is possible.
+
+We use the alternating-triangle argument of Heule and Scheucher
+\cite[\S4.1]{HS}. A convex hexagon with an empty triangle on
+alternating vertices yields an empty hexagon: for each of the
+three triangular ears, replace the tip with the point of the
+ear nearest its base line, apart from the base endpoints.
+Each smaller ear is empty. The retained vertices are extreme
+in the original convex hexagon, and each replacement is the only
+vertex strictly outside its side of the alternating triangle.
+Consequently the new hexagon is convex and is the union of the
+alternating triangle and the three smaller ears.
+
+The script's propositional formula is the cup--cap encoding in
+the companion note on \(E(6,7)\), specialized to capacity three
+and without any pseudo-triangle clauses. Briefly, it uses variables
+for ordered triple signs, triangle membership, emptiness, and
+one-way existence flags for the following chains:
+\begin{itemize}
+\item A four-chain flag records a cup or cap with specified
+first, penultimate, and last vertices. A five-chain flag is forced
+by an extension when its first, third, and fifth vertices span an
+empty triangle. This flag cannot extend to a six-chain or have an
+opposite-side vertex with abscissa between its endpoints. Either
+event would extend its empty alternating triangle to a hexagon.
+\item Two four-chains with opposite directions and common extremes
+cannot have the triangle on their common first vertex and their
+two penultimate vertices empty.
+\item A five-cup in the chart gives a convex hexagon with the pivot
+in the original plane: the rays from the pivot are ordered by the
+chart abscissae, so the successive chain segments occupy successive
+wedges and the turns are positive. Thus the triangle on the pivot
+and the second and fourth chain vertices must be nonempty. Flags
+for three- and four-cups encode this implication. Ordinary
+six-caps are excluded by the preceding occupancy argument.
+\end{itemize}
+The only remaining constraints are the capacity of three and the
+necessary sign rule that the four triple signs on a left-to-right
+quadruple, read in lexicographic order, change at most once. That
+rule follows from the monotonicity of the four second divided
+differences; they vary linearly with increasing coefficients of
+the same third divided difference. All flags can be assigned from
+actual orientations and chain existences, so a geometric
+counterexample would satisfy the formula.
+
+The resulting formula has \(27\,219\) variables and \(157\,802\)
+clauses. PicoSAT 965 generated a RUP refutation with \(54\,157\)
+lines, including its terminal empty clause; DRAT-trim verified
+it in forward RUP-only mode. Thus nineteen points suffice. For a
+larger set, choose a consecutive block of nineteen points under
+any generic linear projection, so no omitted point can be inside
+a polygon from the block.
+
+\section*{AI Usage}
+
+Posted by Alexey Kravatskiy. OpenAI Dot with GPT-6.3 Astra (Max)
+assistance was used for the reduction, coordinate search, exact
+checks and draft. Not formalized in Lean.
+Project: \url{https://github.com/alexlegeartis/MathNotSlop}.
+
+\begin{thebibliography}{3}
+\bibitem{BD}
+B.~B. Bhattacharya and S. Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+Moscow J. Comb. Number Theory \textbf{2} (2012), 16--46;
+\href{https://arxiv.org/pdf/1011.0517v1\#page=13}{original question (2010)}; \href{https://arxiv.org/pdf/1011.0517v3\#page=6}{corrected preprint}.
+\bibitem{HS}
+M.~J.~H. Heule and M. Scheucher,
+\emph{Happy ending: An empty hexagon in every set of 30 points},
+TACAS 2024, Lecture Notes in Comput. Sci. \textbf{14570}, 61--80;
+\href{https://arxiv.org/abs/2403.00737}{arXiv:2403.00737}.
+\bibitem{Valtr}
+P. Valtr, \emph{A sufficient condition for the existence of large
+empty convex polygons}, Discrete Comput. Geom. \textbf{28} (2002),
+671--682, \href{https://doi.org/10.1007/s00454-002-2898-x}{doi:10.1007/s00454-002-2898-x}.
+\end{thebibliography}
+\end{document}

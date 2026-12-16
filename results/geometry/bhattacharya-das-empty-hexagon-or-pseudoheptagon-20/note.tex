@@ -1,0 +1,297 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Empty hexagons and seven-vertex pseudo-triangles (2010)]{The empty hexagon or seven-vertex pseudo-triangle threshold (2010)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Empty convex polygons, pseudo-triangles, satisfiability}
+
+\begin{document}
+\begin{abstract}
+Every set of twenty planar points in general position contains an
+empty convex hexagon or an empty seven-vertex pseudo-triangle. An
+explicit nineteen-point configuration avoids both, establishing
+\(E(6,7)=20\). The upper bound uses a projective normalization,
+the alternating-triangle lemma for hexagons, and an orientation
+refutation in propositional logic.
+\end{abstract}
+\maketitle
+\begin{center}\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\end{center}
+
+A pseudo-triangle is a simple polygon with exactly three convex
+vertices. A polygon is empty if its interior contains no point of
+the given set. In general position no three points are collinear, so
+unused points do not occur on polygon edges. Bhattacharya and Das
+\cite[\S5.4]{BD} investigate the least threshold \(E(6,7)\) forcing an
+empty convex hexagon or an empty seven-vertex pseudo-triangle. They
+give an upper bound of \(33\), using Gerken's theorem and the fact that
+a triangle with at least five interior points contains an empty
+seven-vertex pseudo-triangle \cite[Theorem~2]{BD}. Heule and Scheucher
+\cite[Theorem~1.1]{HS} later proved that thirty points force an empty
+hexagon. Their reported outer-hull classification at twenty-nine
+\cite[\S6.4]{HS}, together with Bhattacharya and Das's Theorem~2,
+already implies \(E(6,7)\le29\).
+
+\begin{theorem}\label{thm:main}
+\(E(6,7)=20\).
+\end{theorem}
+
+\section{A nineteen-point configuration}
+The rows \((X,Y,W)\) below represent the points \((X/W,Y/W)\).
+All denominators are positive.
+\[
+\begin{array}{rrr@{\qquad}rrr}
+0 & 0 & 1 & -51167 & 1 & 26025 \\
+0 & 1 & 100001 & -58422 & 1 & 37004 \\
+-4191 & 1 & 93930 & -65547 & 1 & 14161 \\
+-8553 & 1 & 87472 & -71206 & 1 & 7326 \\
+-14666 & 1 & 78288 & -77185 & 1 & 1 \\
+-20065 & 1 & 70079 & -82442 & 1 & 200001 \\
+-27526 & 1 & 70329 & -86724 & 1 & 175539 \\
+-35132 & 1 & 56051 & -94713 & 1 & 130042 \\
+-39641 & 1 & 53183 & -100000 & 1 & 100001 \\
+-46509 & 1 & 37052 &  & &
+\end{array}
+\]
+Compute triple orientations by integer determinants of their
+homogeneous rows. For each triangle \(T\), let \(I(T)\) be its set of
+strictly interior input points, determined by three side tests. The
+least absolute determinant is \(4191\), and the occupancy
+histogram for zero through four points is
+\[
+350,\quad 298,\quad 145,\quad 76,\quad 100.
+\]
+For a six-subset \(Q\), form the union \(J(Q)\) of all \(I(T)\) over
+triangles \(T\) on vertices of \(Q\). Triangulating the convex hull
+of \(Q\) shows that \(J(Q)\) consists of the input points strictly
+inside that hull; general position excludes points on the
+triangulation edges other than their endpoints. In particular,
+\(Q\) is in convex position if and only if \(J(Q)\cap Q\) is empty,
+and in that case it is an empty hexagon if and only if \(J(Q)\) is
+empty. Of the \(27\,132\) six-subsets, \(1700\) are convex and none
+is empty.
+
+Every convex-hull vertex of a simple polygon is convex, so the hull
+of a seven-vertex pseudo-triangle is a triangle containing its other
+four vertices. For each of the one hundred triangles with exactly
+four interior points, fix a corner and test all \(6!\) cycles through
+the other six points. In a counterclockwise pseudo-triangle the
+turns at the corners must be positive and the other turns negative.
+Exactly \(2025\) cycles of the \(72\,000\) tested have these signs.
+In each such cycle two edges with distinct endpoints cross, as
+certified by the orientation tests for proper segment crossing.
+There is therefore no seven-vertex pseudo-triangle in the set.
+The witness computation is the \texttt{witness} mode of the
+accompanying script.
+
+\section{Geometric constraints for the upper bound}
+Suppose a set \(P\) of twenty points avoids both target polygons.
+By Bhattacharya and Das's Theorem~2 every spanned triangle has at
+most four interior points. Also \(P\) has no ordinary seven-vertex
+pseudo-triangle: if such a polygon were nonempty, its hull triangle
+would contain four reflex vertices and an additional point.
+
+\begin{lemma}[{Alternating triangle \cite[\S4.1]{HS}}]\label{lem:altern}
+If three alternating vertices of a convex hexagon in \(P\) span an
+empty triangle, then \(P\) has an empty convex hexagon.
+\end{lemma}
+
+\begin{proof}
+Retain the three alternating vertices. Each of the other vertices
+lies in an ear triangle with base a side of the alternating
+triangle. In each closed ear take the point of \(P\) nearest to the
+base line, excluding the base endpoints. The resulting smaller ear
+is empty, because any point inside it would be in the original ear
+and nearer to its base line. The retained vertices are extreme in
+the original hexagon. The replacement in each ear is also extreme:
+it is the only selected point strictly outside the corresponding
+side of the alternating triangle. Moving the original ear vertices
+to their replacements within their ear triangles preserves these
+facts and the order of the six vertices. Thus the new hexagon
+is the union of the alternating triangle and the three smaller ears.
+General position excludes any extra point on the ear bases.
+\end{proof}
+
+Choose a hull vertex \(p_0\). Translate and rotate so that
+\(p_0=(0,0)\) and all other points have \(y>0\). The projective change
+\[
+ (x,y)\longmapsto (u,v)=(-x/y,1/y)
+\]
+sends \(p_0\) to \([0:1:0]\); all other homogeneous last
+coordinates are positive. Its determinant is \(1\). Thus it
+preserves orientations, and ordering the other points
+\(1,\ldots,19\) by increasing \(u\) gives
+\(\sgn\det(p_0,p_a,p_b)=+1\) for \(1\le a<b\le19\).
+Distinctness of the abscissae follows from general position with
+\(p_0\). For any triangle \(p_0p_bp_c\), where \(b<c\), the image
+of a point of \(P\) is inside that triangle exactly when its
+abscissa is between the two endpoints and its ordinate is above
+the line through their images. This follows by the three orientation
+tests. For triangles omitting \(p_0\), strict containment in the
+chart is tested in the usual way. These tests also show that all
+potential interior point indices lie between the abscissa extremes
+of the finite vertices, ignoring \(p_0\).
+
+A cup and a cap in the chart have, respectively, strictly increasing
+and strictly decreasing slopes at consecutive edges, ordered by
+abscissa. In the original plane the cycle through \(p_0\) and a
+chart chain in order is simple: edges of the chain lie in disjoint
+successive angular wedges based at \(p_0\). The turns at \(p_0\)
+and the two chain endpoints are positive, and the internal turns
+have the sign of the consecutive chart triples. Thus an ordinary
+six-cap would yield a seven-vertex pseudo-triangle, and is forbidden.
+A five-cup gives a convex hexagon with \(p_0\). Its alternating
+triangle through \(p_0\) and the second and fourth chain vertices
+must be nonempty by Lemma~\ref{lem:altern}.
+
+\section{Orientation formulas}
+The accompanying \texttt{verify.py cnf} builds the formula described
+below. All auxiliary variables can be assigned from actual
+existences of chains, triangles, or contained points. It is only
+necessary that every avoiding set satisfies the formula; arbitrary
+satisfying assignments need not be realizable.
+
+\subsection{Signs and triangle occupancy}
+For each \(a<b<c\), write \(z_{abc}\) for the positive-orientation
+Boolean variable and \(o(a,b,c)\) for the orientation literal with
+its argument order, using parity. We set \(o(0,a,b)\) to true for
+\(0<a<b\). For \(0<a<b<c<d\), the signs
+\[
+ o(a,b,c),\quad o(a,b,d),\quad o(a,c,d),\quad o(b,c,d)
+\]
+change at most once. The orientation sign on three chart points is
+the sign of the second divided difference of ordinates against
+abscissae. The four second differences in this order equal the
+first one plus the third divided difference times respectively
+\(0,\ u_d-u_c,\ u_d-u_b,\ u_d-u_a\). This follows by subtracting
+differences with two common nodes. These coefficients increase, so
+the sequence is monotone and has at most one sign change.
+
+A membership variable for a triangle and a candidate interior
+point is equivalent to its three side orientations agreeing with
+the triangle's orientation. For a triangle through \(0\) this can
+be replaced by the direct test in the previous section. The
+empty-triangle flag \(e(a,b,c)\) asserts that all its membership
+variables are false. We bound the number of true membership
+variables for any triangle by four: one-way auxiliary flags assert
+the existence of one, two, three, or four true entries in a prefix,
+and the formula forbids a fifth true entry after a prefix with four.
+
+\subsection{Pseudo-triangles through a hull triangle}
+For every triangle \((0,b,c)\), the formula checks all possible
+four interior points. Their order around \(0\) equals their order
+by abscissa. The local constraint has seven labels
+\((0,1,2,3,4,5,6)\): the first three are the positively oriented
+hull triangle, and labels \(3,4,5,6\) are sorted by angle from
+label \(0\). Write \(s_1,\ldots,s_{35}\) for its sorted triple signs,
+in lexicographic order, with Booleans for positive signs. For any
+such seven points without a seven-vertex pseudo-triangle, the
+following disjunctions hold (a negative index means negation):
+\[
+\begin{gathered}
+(21,23,29,30),\quad (21,-29,-30),\quad (30,-31),\\
+(-21,-23,30),\quad (-20,-31),\quad (-20,21).
+\end{gathered}
+\]
+For each potential four-subset of interior points, impose these
+clauses conditionally on all four memberships.
+
+For completeness, the \texttt{atlas} mode of the script checks
+these clauses from integer signs alone. The hull orientation, the
+three side tests for each interior point, and their radial order
+fix nineteen of the thirty-five signs. Among the \(2^{16}\)
+assignments to the remaining signs, retain only those obeying the
+necessary affine four-point and rank-three Grassmann--Plücker
+sign identities. The former follows because the alternating sum
+of the four three-row determinants with last homogeneous
+coordinate \(1\) is zero; the latter is the standard three-term
+determinant identity for five points with a shared pivot. In
+either identity the nonzero terms cannot all have the same sign.
+Exactly \(268\) assignments remain. For each, test all cycles
+starting at label \(0\) as in the lower-bound verification.
+Exactly \(174\) assignments permit a seven-vertex
+pseudo-triangle; the other \(94\) satisfy the six disjunctions.
+Only this necessary test for triangles through \(0\) is used in
+the global formula.
+
+\subsection{Convex hexagons in the chart}
+For \(\delta=+1\) (cup) or \(\delta=-1\) (cap), a flag
+\(R_{\delta;a,b,c}\) records a four-vertex chain with first vertex
+\(a\), penultimate vertex \(b\), and last vertex \(c\).
+It is forced whenever the two appropriate consecutive turns have
+sign \(\delta\). The flag \(S_{\delta;a,b,c}\) records a
+five-vertex chain with the same specified positions and with the
+triangle on chain positions \(1,3,5\) empty. It is forced by
+extending a recorded four-chain and testing that triangle.
+The following three uses of Lemma~\ref{lem:altern} are constraints:
+\begin{enumerate}
+\item A recorded five-chain cannot extend in its direction to a
+six-chain, since its vertices in positions \(1,3,5\) are
+alternating in the resulting hexagon.
+\item Between the endpoints of a recorded five-chain there
+cannot be an opposite-side vertex, which would instead complete
+a hexagon with the same empty alternating triangle.
+\item Two four-chains of opposite signs with the same extreme
+vertices cannot have the triangle on their common first vertex
+and their two penultimate vertices empty. Those three vertices
+alternate on the combined hexagon.
+\end{enumerate}
+The two abscissa-ordered boundary chains of a convex hexagon
+have lengths \(6,2\), \(5,3\), or \(4,4\), up to exchange.
+Each implication above therefore concerns a genuine convex
+hexagon with an empty alternating triangle.
+
+\subsection{Chains recording the pivot}
+A flag \(B_{b,c}\) records a three-vertex cup with last two vertices
+\(b,c\). A flag \(G_{c,d}\) records a four-vertex cup
+\(a,b,c,d\) with \(e(0,b,d)\) true. The formula forces \(B_{b,c}\)
+from a positive turn at any \(a,b,c\), and \(G_{c,d}\) from
+\(B_{b,c}\), positive turn at \(b,c,d\), and \(e(0,b,d)\).
+It forbids a positive-turn extension of a recorded \(G\) chain to
+a five-cup. This is the alternating-triangle constraint for
+hexagons containing \(0\). Analogous flags for ordinary caps
+of lengths three, four, and five forbid an extension to an
+ordinary six-cap, which would yield a seven-vertex pseudo-triangle
+with the pivot as described above.
+
+\section{Refutation}
+The twenty-point formula has \(38\,397\) variables and \(369\,610\)
+clauses. Its deterministic generator and a RUP refutation provide
+a finite check of unsatisfiability. Thus an avoiding twenty-point
+set cannot exist. To obtain the threshold statement for a larger
+set, take a consecutive block of twenty points in the ordering
+by any generic projection. No omitted point can lie inside a
+polygon from the block, since the block occupies its own interval
+of projection coordinates. Together with the explicit nineteen
+points this proves Theorem~\ref{thm:main}.
+
+\section*{AI Usage}
+
+Posted by Alexey Kravatskiy. OpenAI Dot, with GPT-6.3 Astra (Max)
+assistance, was used in the reduction, witness search, exact
+checks and manuscript. The refutation is computational and is
+not formalized in Lean.
+Project: \url{https://github.com/alexlegeartis/MathNotSlop}.
+
+\begin{thebibliography}{2}
+\bibitem{BD}
+B.~B. Bhattacharya and S. Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+Moscow J. Comb. Number Theory \textbf{2} (2012), 16--46;
+\href{https://arxiv.org/pdf/1011.0517v1\#page=13}{original question (2010)}; \href{https://arxiv.org/pdf/1011.0517v3\#page=6}{corrected preprint}.
+\bibitem{HS}
+M.~J.~H. Heule and M. Scheucher,
+\emph{Happy ending: An empty hexagon in every set of 30 points},
+in TACAS~2024, Lecture Notes in Comput. Sci. \textbf{14570},
+Springer, 2024, 61--80;
+\href{https://arxiv.org/abs/2403.00737}{arXiv:2403.00737}.
+\end{thebibliography}
+\end{document}
+
