@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tup}[1]{\langle #1\rangle}
+\hypersetup{pdftitle={Bondy's Small Cycle Double Cover Conjecture (1990) for Graphs of Maximum Degree Four},pdfauthor={Alexey Kravatskiy}}
+\title{Bondy's Small Cycle Double Cover Conjecture (1990)\\ for Graphs of Maximum Degree Four}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\[3pt]
+\small Assisted by OpenAI Dot\\[3pt]16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every simple bridgeless graph on \(n\geq 1\) vertices of maximum degree at most four has a cycle double cover with at most \(n-1\) cycles. We use the ordinary cycle double cover theorem after excluding triangles in a minimum counterexample. A finite set of local replacements is verified by exhaustively checking how a cover can traverse their boundaries.
+\end{abstract}
+
+\section{Introduction}
+A cycle is a connected \(2\)-regular subgraph. A cycle double cover (CDC) is a list of cycles in which each edge belongs to exactly two members, counting occurrences. Bondy \cite{Bondy} conjectured that every simple bridgeless graph on \(n\) vertices admits a CDC with at most \(n-1\) members. The theorem of OpenAI \cite{OpenAI,Oum} guarantees a CDC, without this bound. For simple cubic graphs other than \(K_4\), Lai, Yu, and Zhang \cite{LYZ} showed that the existence of a CDC implies the existence of one with at most \(n/2\) cycles. Granville and Moisiadis \cite{GM} proved the stronger Haj\'os decomposition bound when all degrees are even and the maximum degree is at most four. We cover the entire class of graphs of maximum degree at most four, including graphs with vertices of both degrees three and four.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a finite simple bridgeless graph with \(n\geq 1\) vertices and maximum degree at most four. There is a cycle double cover of \(G\) with at most \(n-1\) cycles.
+\end{theorem}
+
+\section{Small cuts and replacements}
+Suppose \(G\) is a counterexample of minimum order. Covering the components independently shows that \(G\) is connected. The same argument at a cut vertex uses \(\sum_i(n_i-1)=n-1\), where the \(n_i\) are the orders of the pieces sharing that vertex; thus \(G\) is \(2\)-connected. Graphs on at most three vertices are immediate. If a vertex \(v\) of degree two has nonadjacent neighbours \(a,b\), suppress \(v\), and replace the artificial edge in a cover of the smaller graph by the path \(avb\). If \(ab\) is an edge, delete \(v\); the remaining graph is \(2\)-connected by shortcutting \(avb\) with \(ab\) in paths that avoid any one remaining vertex. In a cover of the smaller graph, replace one occurrence of \(ab\) by \(avb\), and add the triangle \(avba\). This increases the number of cycles by one. The smaller graphs in these operations are simple and of maximum degree at most four.
+
+If \(\{a,b\}\) separates \(G\), split the components of \(G-\{a,b\}\) into two nonempty groups and add \(ab\) on each side if absent. Each capped graph is \(2\)-connected: a path of \(G\) avoiding a specified vertex of that side can have its excursions through the other side shortened to the cap edge or to a single vertex. Each separator vertex has a neighbour in each bank outside the separator, so adding a cap edge leaves maximum degree at most four. From the two covers, splice one cycle containing \(ab\) on each side by removing \(ab\) and joining their remaining paths. If \(ab\notin E(G)\), do this for both pairs of occurrences; otherwise retain the second occurrence on each side. In both cases the resulting cover has at most \(n-1\) members. Thus \(G\) is \(3\)-vertex-connected and has minimum degree at least three. It is also \(3\)-edge-connected: a cut of size at most two cannot isolate a one- or two-vertex bank by the minimum degree and simplicity, while a larger bank would be separated by deleting its at most two boundary vertices.
+
+A cut of size three with both banks nontrivial has a connected bank on each side, since otherwise a component has fewer than three outgoing edges. Simplicity and minimum degree three rule out a two-vertex bank, and \(3\)-vertex-connectivity makes the three attachment vertices on either bank distinct. Contracting either bank gives a smaller simple bridgeless graph of maximum degree at most four. Exactly one cycle through its cap vertex uses each of the three pairs of boundary edges: each boundary edge is used twice and each cycle through the cap uses two distinct edges. Splice the three corresponding pairs of cycles. For bank sizes \(a,b\) this gives at most \(a+b-3\) cycles. We conclude that \(G\) has no nontrivial cut of size three.
+
+We will replace various induced subgraphs on a vertex set \(X\) by two new vertices \(u,v\) joined by an edge. Each edge of the cut of \(X\), called a \emph{port}, is assigned to \(u\) or to \(v\); only its end in \(X\) is changed. We use nonempty groups, each of size at most three. All uses have one of the following two conditions:
+\begin{itemize}
+\item there are at most five ports, and no two ports in a group have the same exterior endpoint;
+\item there are six ports, no exterior vertex is incident with more than two ports, and no two ports in a group have the same exterior endpoint.
+\end{itemize}
+The replacement is simple and has maximum degree at most four. In the first case \(G-X\) is connected, since each of its components has at least three outgoing edges. In the second case a component with exactly three outgoing edges would have to be a singleton (by the absence of nontrivial cuts of size three), contrary to the bound of two ports per exterior vertex. Thus \(G-X\) is connected in this case as well. The edge \(uv\) is on a cycle because both groups are nonempty. After deleting any other edge of the replacement, connectedness follows by mapping walks of \(G\) that avoid the old edge to walks of the replacement, linking entry and exit ports inside the connected graph \(uv\) when necessary. This proves bridgelessness. The replacement need not preserve the higher connectivity of \(G\); induction only requires that it be simple, bridgeless, and of maximum degree at most four. If every cover of the replacement can be lifted with at most \(|X|-2\) extra cycles, its existence on the smaller graph contradicts minimality.
+
+\section{Triangles incident with a cubic vertex}\label{sec:low}
+Consider a triangle \(abc\) of \(G\), with its outside edges as ports. If all three vertices have degree three, its three ports form a nontrivial cut, except when \(G=K_4\). The latter is covered by its three distinct Hamilton cycles.
+
+Suppose only \(a\) has degree four. In the replacement, put both \(a\)-ports at \(u\), and the \(b,c\) ports at \(v\). The latter have distinct exterior endpoints: if both go to \(w\), deleting \(a,w\) separates the edge \(bc\) from the rest. The two new vertices are cubic. The two cycles using \(uv\) lift by using the edges \(ab,ac\), one of each. The unique local path between the \(b\) and \(c\) ports lifts using \(bc\); the path between the two \(a\)-ports uses only \(a\). They remain disjoint if they occur on the same cycle. All three triangle edges have now been used once; add the triangle. The one extra cycle is within budget.
+
+Suppose \(a,b\) have degree four and \(c\) has degree three, with exterior neighbour \(x\). Put the two \(a\)-ports at \(u\) and the \(b,c\) ports at \(v\), interchanging \(a,b\) if needed to make the latter three exterior endpoints distinct. If neither choice works, \(a,b,c,x\) induce a \(K_4\) with either two or three ports according as \(x\) has degree three or four. The former violates \(3\)-edge-connectivity; in the latter the bank complementary to the \(K_4\) must be a singleton. That graph is \(K_5\) with one edge missing, treated in Appendix~\ref{app:bases}.
+
+In the remaining case the replacement is admissible. Let \(k\in\{0,1,2\}\) be the number of cycles through \(uv\) whose \(v\)-port is at \(c\). There are \(2-k\) local \(b\)-to-\(c\) paths avoiding \(uv\); every occurrence of the \(c\)-port is accounted for by one of these two types. Other local paths that avoid \(uv\) join two ports of the same original vertex.
+\begin{itemize}
+\item If \(k=1\), use the direct edge for each of \(ab,ac,bc\) and add one triangle.
+\item If \(k=2\), use \(ac\) for one \(a\)-to-\(c\) path and \(abc\) for the other. Add one triangle.
+\item If \(k=0\), the initial direct routings give two \(ab\)'s and two \(bc\)'s. Reroute one \(a\)-to-\(b\) path via \(c\), and one \(b\)-to-\(c\) path via \(a\). For the latter choose a cycle not visiting \(u\): the two \(b\)-to-\(c\) paths occur on different cycles, both using the \(c\)-port, and at most one of them can also contain the unique local path joining the \(a\)-ports. All three triangle edges now have load two.
+\end{itemize}
+Every cycle through \(uv\) has only one local path in the replacement. The other routings maintain vertex disjointness whenever one cycle has two local paths. This establishes the one-extra-cycle bound. Hence every triangle of \(G\) consists entirely of vertices of degree four.
+
+\section{The finite replacement checks}\label{sec:finite}
+The following checks concern only graphs on at most seven vertices. They quantify over every possible traversal of the replacement by a CDC. The internal graphs and ports are specified using these labels:
+\begin{itemize}
+\item The diamond \(D\) has edges \(01,02,03,12,13\); \(0,1\) have one port each and \(2,3\) have two each.
+\item The wheel \(W\) has hub \(0\) and rim \(12341\); each rim vertex has one port.
+\item The \(3\)-sun \(S\) has triangle \(0120\), with tip \(3\) adjacent to \(0,1\), tip \(4\) to \(0,2\), and tip \(5\) to \(1,2\). Each tip has two ports.
+\item The graph \(S^+\) adds vertex \(6\) adjacent to all three tips. Each tip then has one port, and \(6\) has either zero or one port, according to its degree in the host.
+\end{itemize}
+The group entries below are the internal endpoints. Repeated endpoint labels denote different ports. In the \(S\) row the two ports at one tip go into opposite groups.
+\[
+\begin{array}{c|c|c|r|r}
+X &\text{left}&\text{right}&\text{patterns}&\text{extra cycles allowed}\\\hline
+K_4     & 0,1   &2,3   &6&2\\
+W       & 1,2   &3,4   &6&3\\
+W       & 1,3   &2,4   &6&3\\
+D       & 0,2,2 &1,3,3 &765&2\\
+S       & 3,3,4 &4,5,5 &765&4\\
+S^+     & 3,4   &5     &1&5\\
+S^+     & 3,4   &5,6   &6&5
+\end{array}
+\]
+
+\begin{lemma}\label{lem:finite}
+For each row of the table, any CDC of the replacement lifts to a CDC of the original graph with at most the tabulated number of extra cycles.
+\end{lemma}
+\begin{proof}
+We describe the exact enumeration in the accompanying \texttt{verify.js}. The two cycles containing \(uv\) each give one across-group pair of ports. In each group the remaining ports form an unordered multiset of within-group pairs, so that every port occurs exactly twice over all pairs. A pair cannot use the same port twice. An original cycle that uses \(uv\) has no other local path. Every other cycle meeting the replacement contributes either one within-group pair or one pair in each group. We enumerate the latter possibilities by a partial matching between the occurrences of within-group pairs on the two sides.
+
+For each matched bundle of pairs \(ab,cd\), the two exterior arcs have endpoints paired as \(ac,bd\) or \(ad,bc\); the two arcs are vertex-disjoint since they belonged to one simple cycle. The check includes both choices, independently for every bundle. It may retain the original inside pairing, use the other pairing that keeps these arcs on a single cycle, or pair the endpoints of each exterior arc together and obtain two cycles in place of one. A bundled cycle kept as one must use vertex-disjoint internal paths. On split cycles and on distinct cycles no disjointness condition across paths is needed. Each original port remains present twice, regardless of these choices.
+
+For every specified pair, the program tries every simple internal path between the two attached vertices, including the length-zero path when they coincide. It rejects any internal edge load above two. The remaining internal loads must be covered by an explicitly enumerated multiset of simple internal cycles, with their number plus the number of splits at most the budget. The program enumerates all simple internal cycles by depth-first search and their allowed sums with digits in \(\{0,1,2\}\). This verifies every row. In particular, no global assumption about how distinct cycles meet away from \(X\) enters the computation: exterior arcs are only paired within an original cycle, so every resulting cycle is simple. The code also verifies the finite covers in Appendix~\ref{app:bases}.
+\end{proof}
+
+\section{Overlapping triangles}\label{sec:overlap}
+First exclude a \(K_4\) or the induced wheel \(W\) from a minimum counterexample. All its vertices lie in triangles and thus have degree four, and there are four ports. If an exterior vertex \(x\) receives \(r\geq3\) ports, adding it to the bank gives a cut of size
+\[
+4+d_G(x)-2r\leq 2.
+\]
+The enlarged bank is all of \(G\). The resulting graph is \(K_5\) or the octahedral graph, both covered in Appendix~\ref{app:bases}. Otherwise each repeated exterior endpoint occurs twice and its ports can be placed in opposite groups of size two. By symmetry the \(K_4\) row or one of the two wheel rows applies.
+
+Suppose two triangles share \(ab\), with their other vertices \(c,d\). Since \(K_4\) has been excluded, their union induces a diamond. Write \(x,y\) for the single exterior neighbour of \(a,b\), respectively, and \(C,D'\) for the two-element sets of exterior neighbours of \(c,d\). If either split
+\[
+(\{x\},C)\mid(\{y\},D')
+ \qquad\text{or}\qquad
+(\{y\},C)\mid(\{x\},D')
+\]
+has distinct exterior endpoints within each group, apply the diamond row. Such a split also implies that no exterior endpoint occurs three times, so the replacement is admissible.
+
+If both splits fail, either \(x\) or \(y\) belongs to \(C\cap D'\), or \(C\) or \(D'\) contains both \(x,y\). In the first case, say \(x\in C\cap D'\), the vertices \(a,b,c,d,x\) form the wheel with hub \(a\) and rim \(bcxdb\). If \(bx\) were present they would contain a \(K_4\); \(cd\) was already excluded. The case \(y\in C\cap D'\) is symmetric. In the second case suppose \(x,y\in C\); these are distinct, since otherwise \(a,b,c,x\) form a \(K_4\). The vertices \(a,b,c,d,x,y\) form a \(3\)-sun with central triangle \(abc\) and tips \(d,x,y\). The central vertices use all of their four incident edges in this set. Any edge joining two tips makes a wheel with hub their common central neighbour: the rim goes through the other two central vertices and the two tips, and the absence of rim diagonals follows from the saturated degrees of the central vertices. Thus there are no tip edges and this \(3\)-sun is induced.
+
+To exclude the \(3\)-sun, consider the set of exterior vertices adjacent to all three tips. There can be at most two.
+\begin{itemize}
+\item If there are none, let \(A,B,C'\) be the three two-element sets of neighbours outside the sun at the tips. No exterior vertex occurs in three sets. Choose the set to be split to differ from each of the other two (if two sets are equal, split the third). Put the two unsplit sets into opposite groups. Each split port can be put opposite to any unsplit port with the same exterior endpoint, and the two split ports cannot be forced into the same group because their set differs from each unsplit set. Thus a split of the form in the \(S\) row with no duplicate endpoint in either group exists.
+\item If there is precisely one such vertex \(w\), add it to \(X\), obtaining \(S^+\). There are three or four ports. No exterior vertex \(z\) receives three or more: by the same cut count, adding \(z\) would leave a cut of size at most two, so \(z\) would receive all ports. Then \(z\) would be a second common neighbour of the tips. Split \(2+1\) or \(2+2\), separating duplicate exterior endpoints. Up to permuting the tips these are the two \(S^+\) rows.
+\item If there are two, \(w,z\), the enlarged bank \(X\cup\{w,z\}\) has at most two outgoing edges and hence is all of \(G\). The two resulting graphs differ by the edge \(wz\); both are covered in Appendix~\ref{app:bases}.
+\end{itemize}
+This excludes the diamond and proves that no two triangles share an edge.
+
+\section{Eliminating edge-disjoint triangles and completing the proof}
+Assume there is at least one triangle. Form a simple graph on the triangles, with adjacency when they meet at a vertex. No vertex of \(G\) belongs to three triangles, since no two triangles share an edge and the degree bound is four.
+
+If a triangle has at most one neighbour, at least two of its vertices belong to no other triangle. Delete its three edges. The deletion is connected, since any component with outgoing edges only among the deleted edges would have an edge cut of size at most two in \(G\). If an edge becomes a bridge, its cut in the deletion uses just that edge and its cut in \(G\) must also use two triangle edges; this would be a cut of size three. It cannot isolate a degree-three vertex because every triangle vertex has degree four, so it is forbidden. The deletion is therefore bridgeless. The two chosen triangle vertices, now of degree two, can be suppressed while preserving simplicity: their exterior neighbour pairs are nonedges and are distinct. In fact a common exterior neighbour of any two triangle vertices would make an edge-overlapping triangle. Lift a cover of this smaller graph and add two copies of the deleted triangle. This is within the bound, because two vertices were suppressed.
+
+Otherwise the triangle-intersection graph has minimum degree at least two. Take a shortest cycle \(T_1,\ldots,T_\ell\) in it, with indices read cyclically. Write \(v_i\) for \(T_i\cap T_{i+1}\) and \(w_i\) for the third vertex of \(T_i\) besides \(v_{i-1},v_i\). The intersections are distinct, since membership in three triangles is impossible. If \(\ell=3\), the three intersection vertices form another triangle sharing an edge with one of the three, a contradiction. Thus \(\ell\geq4\). The cycle of triangles is chordless and two triangles cannot meet at two vertices; consequently all the \(v_i,w_i\) are distinct. Each \(v_i\) uses all of its degree in its two triangles. In \(G\), let \(Q\) be the cycle with edges \(v_{i-1}v_i\). Delete these \(\ell\) edges, leaving the simple perimeter cycle built from the paths \(v_{i-1}w_i v_i\). Its edges are not bridges. For any other remaining edge \(e\), paths demonstrating that \(G-e\) is connected can have every deleted edge replaced by its two-edge perimeter detour; these detours avoid \(e\). Hence \(G-E(Q)\) is connected and bridgeless. Suppressing all \(v_i\) replaces them by the distinct edges \(w_iw_{i+1}\). None of these edges previously existed, since it would form an edge-overlapping triangle with \(v_i\). The resulting graph is simple, bridgeless, of maximum degree at most four, and has \(n-\ell\) vertices. Lift its cover and add two copies of \(Q\). The lifted cover omits precisely the deleted edges and covers every retained edge twice, so the resulting CDC has at most \(n-\ell-1+2\leq n-1\) cycles. This contradiction eliminates the last possibility of triangles.
+
+It follows that the original minimum counterexample \(G\) is triangle-free. If some degree is smaller than four, then \(2|E(G)|\leq4n-2\). The ordinary cycle double cover theorem \cite{OpenAI,Oum} provides a cover, and in this graph each member has length at least four. Its number of members is therefore at most \(\lfloor(4n-2)/4\rfloor=n-1\). If \(G\) is \(4\)-regular, an end of a longest path has four neighbours on the path, so \(G\) contains a cycle of length at least five. Delete such a cycle, decompose the even remainder into cycles, and take two copies of the resulting decomposition of \(G\). The cover now has total length \(4n\), every cycle has length at least four, and at least one has length greater than four. Its size is at most \(n-1\). This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{AI Usage}
+OpenAI Dot with GPT-6.3 Astra (Max) developed the proof and the exact local verifier. OpenAI Dot separately replayed the finite checks. The argument is not formalized in Lean.
+
+\appendix
+\section{Finite covers}\label{app:bases}
+The following are lists of vertex sequences, with the final vertex joined to the first. Where two cycles are specified with the instruction \emph{twice}, each occurs twice. Labels for \(S,W\) are as in Section~\ref{sec:finite}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Graph & Cycles \\
+\midrule
+\(K_5-34\)
+ & \(\tup{0,1,3,2,4},\tup{0,1,4,2,3},\tup{0,2,1,3},\tup{0,2,1,4}\)\\
+\(K_5\)
+ & \(\tup{0,1,2,3,4},\tup{0,2,4,1,3}\), twice\\
+\(W\) plus \(5\) joined to the rim
+ & \(\tup{0,1,2,3,5,4},\tup{0,2,5,1,4,3}\), twice\\
+\(S\) plus \(6,7\) joined to all tips
+ & \(\tup{0,1,2,4,6,5,7,3},\tup{0,1,2,4,7,5,6,3},\)\\
+ & \(\tup{0,2,5,1,3,6,4},\tup{0,2,5,1,3,7,4}\)\\
+Same, with the edge \(67\)
+ & \(\tup{0,1,3,6,7,5,2,4},\tup{0,2,1,5,6,4,7,3}\), twice\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{10}
+\bibitem{Bondy} J.~A. Bondy, \emph{Small cycle double covers of graphs}, in \emph{Cycles and Rays}, NATO ASI Series C 301, Kluwer, 1990, 21--40. \href{https://doi.org/10.1007/978-94-009-0517-7_4}{DOI}.
+\bibitem{GM} A.~Granville and A.~Moisiadis, \emph{On Haj\'os' conjecture}, Congr. Numer. \textbf{56} (1987), 183--187. \href{https://dms.umontreal.ca/~andrew/1987.php}{Author's publication page}.
+\bibitem{LYZ} H.-J. Lai, X.~Yu, and C.-Q. Zhang, \emph{Small circuit double covers of cubic multigraphs}, J. Combin. Theory Ser.~B \textbf{60} (1994), 177--194. \href{https://doi.org/10.1006/jctb.1994.1012}{DOI}.
+\bibitem{OpenAI} OpenAI, \emph{A proof of the cycle double cover conjecture}, 2026. \href{https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf}{Proof}.
+\bibitem{Oum} S.-i. Oum, \emph{A proof of the cycle double cover conjecture by OpenAI: An exposition}, 2026. \href{https://arxiv.org/abs/2607.16356v2}{arXiv:2607.16356v2}.
+\end{thebibliography}
+\end{document}
