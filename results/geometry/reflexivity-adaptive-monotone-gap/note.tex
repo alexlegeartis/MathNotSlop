@@ -1,0 +1,269 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A linear gap for direction-monotone polygonizations}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\subjclass[2020]{52C10, 68U05}
+\keywords{Polygonization, reflex vertices, monotone polygons}
+
+\begin{document}
+\begin{abstract}
+We construct planar point sets that admit a polygonization with a bounded
+number of reflex vertices but require a linear number in every
+direction-monotone polygonization. The direction can be chosen after
+seeing the point set. For each fixed \(\varepsilon>0\), the monotone
+lower bound is \((1/3-\varepsilon)n-O_\varepsilon(1)\) along an infinite
+sequence of sizes, while unrestricted polygonizations use
+\(O_\varepsilon(1)\) reflex vertices.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let \(S\) be a set of \(n\) planar points in general position. A
+polygonization of \(S\) is a simple straight-line polygon with vertex
+set \(S\). A vertex is reflex if its interior angle exceeds \(\pi\).
+The minimum number of reflex vertices over polygonizations of \(S\)
+is the reflexivity \(\rho(S)\) introduced by Arkin et al.~\cite{AFHMNSS}.
+Let \(\rho_{\mathrm{mon}}(S)\) denote the analogous minimum restricted to
+polygons that are monotone in some direction, meaning that each line
+perpendicular to that direction meets the closed polygonal region in
+a segment, a point, or the empty set. This minimum exists: choose a
+generic direction, join the two extreme points by a line, and connect
+the points on each side of the line in order of projection, starting
+and ending at the extreme points.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers \(k,m\ge4\) there exists a nonconvex
+general-position point set \(S\) of size \(n=2mk\) such that
+\[
+  \rho(S)\le 4k,\qquad
+  \rho_{\mathrm{mon}}(S)\ge
+     (k-3)\left(\frac{2m-4}{3}-4\right).
+\]
+\end{theorem}
+
+Taking \(k=4\) gives \(\rho(S)\le16\) and
+\(\rho_{\mathrm{mon}}(S)\ge n/12-16/3\). Thus restricting to monotone
+polygons has a worst-case approximation ratio of order \(n\) along
+these sizes; the upper bound \(n\) holds on every nonconvex set since
+\(\rho(S)\ge1\). Taking \(k\ge\max\{4,1/\varepsilon\}\) gives the
+bounds in the abstract. The unrestricted extremal question of
+maximizing \(\rho(S)\) over all \(n\)-point sets is different
+\cite{AFHMNSS,AAK,TOPP}.
+
+\section{A pair of interleaved chains}
+
+Given \(m\ge4\), put \(B=100m^2\), \(x_j=2j\) for \(0\le j<m\),
+\(z_0=x_0\), \(z_{m-1}=x_{m-1}\), and \(z_j=2j+1\) for
+\(1\le j\le m-2\). Define
+\[
+ L_j=(x_j,-B-x_j^2),\qquad U_j=(z_j,B+z_j^2).
+\]
+The \(U\)-chain is strictly convex upward and the \(L\)-chain
+strictly convex downward. Every \(U\) lies above each line through
+two \(L\)'s, and every \(L\) lies below each line through two
+\(U\)'s. For example, the line through \(L_a,L_b\) has height
+\(-B+x_ax_b-(x_a+x_b)x\), which is less than \(0\) throughout the
+horizontal range of the set. The remaining formulas follow by the
+same calculation. The four end vertices lie on the hull, and the
+\(2m-4\) middle vertices project in the order
+\[
+ L_1,U_1,L_2,U_2,\ldots,L_{m-2},U_{m-2}.
+\]
+
+The following two facts use only strict signs of determinants,
+except where the projection order is stated explicitly. They survive
+positive vertical rescaling and sufficiently small perturbations
+that preserve these signs and this order.
+
+\begin{lemma}\label{lem:local}
+Suppose the middle vertices of one such pair of chains occur in the
+specified strict order on projection, allowing a reversal of the
+projection direction. Suppose also that their projection interval
+contains no other vertices of a polygonization, and that these
+vertices are not global projection extremes. In a polygonization
+monotone in this direction, at least \((2m-4)/3-4\) of these middle
+vertices are reflex.
+\end{lemma}
+
+\begin{proof}
+Choose the sign of the sweep so that projection preserves the local
+order. Orient the polygon counterclockwise. Its lower boundary is
+traversed from left to right and its upper boundary from right to
+left, with the two boundaries meeting at the extremes. The middle
+vertices on each boundary form a consecutive path, which for this
+count we read in increasing projection order. Call a vertex
+misplaced if it is a \(U\) on the lower path or an \(L\) on the upper
+path. Two successive misplaced \(U\)'s on the lower path are
+impossible: an \(L\) strictly between their projections cannot lie on
+the lower path by consecutiveness, and cannot lie on the upper path
+because it is strictly below their line. The same argument applies
+to misplaced \(L\)'s on the upper path. Here the side of a line
+relative to the sweep is determined by the oriented determinant of
+its two endpoints, taken in increasing projection order.
+
+An internal misplaced vertex is therefore flanked by vertices of the
+other chain. The strict mixed determinant signs give a reflex turn.
+An internal vertex of a run of correctly placed vertices is also
+reflex, by the curvature signs of the two chains. Write \(W\) for
+the total number of misplaced vertices among the \(N=2m-4\) middle
+vertices. At most four misplaced vertices are path endpoints, so
+there are at least \(W-4\) reflex vertices of that type. More
+precisely, let \(e\) be the number of misplaced path endpoints,
+counted once for a singleton path. The number of
+correctly placed runs is at most \(W+2-e\): an endpoint occupied by
+a misplaced vertex removes the adjacent potential run. This
+inequality also holds for empty or singleton paths. The two bounds
+are now \(W-e\) and \(N-3W-4+2e\) for disjoint types. Consequently the
+total is at least
+\[
+ \max\{W-4,N-2W-4\}\ \ge\ N/3-4.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+The two chains have a counterclockwise polygonization with two
+reflex vertices that contains the directed right support edge
+\(L_{m-1}U_{m-1}\).
+\end{lemma}
+
+\begin{proof}
+Use the cyclic order
+\[
+ U_{m-1},U_0,U_1,\ldots,U_{m-2},
+ L_{m-2},L_{m-3},\ldots,L_0,L_{m-1}.
+\]
+Edges in a single chain join consecutive vertices or form its hull
+chord, so they do not cross; edges in opposite chains are separated.
+For the mixed edge \(L_{m-2}U_{m-2}\), a same-chain chord not
+incident to it either has disjoint horizontal projections, or
+straddles its same-chain endpoint. In the latter case both endpoints
+of the mixed edge are on the same side of the chord line, by strict
+convexity and the mixed determinant signs. The right support edge
+has no crossing. It is traversed upwards with all other vertices to
+its left, so the orientation is counterclockwise. The mixed signs
+make precisely \(U_{m-2}\) and \(L_{m-2}\) reflex; the turns at the
+other vertices have positive determinant.
+\end{proof}
+
+\section{Separating the exceptional directions}
+
+Let \(c_1,\ldots,c_k\) be distinct centers on the unit circle in
+counterclockwise order, with distinct radial axes and distinct
+directions of all unordered chords. For example, take their angles
+to be \(2^i/2^{k+2}\), for \(1\le i\le k\): the sums of two distinct
+angles are distinct, and chord directions are determined by these
+sums modulo \(2\pi\). Set \(\tau_i=-c_i\), and let \(J\) denote
+counterclockwise rotation by \(\pi/2\). The local positive
+coordinate frame at \(c_i\) is \((\tau_i,J\tau_i)\).
+
+Choose \(\gamma>0\) so small that the sets of unoriented sweep
+directions \(e\) with \(\lvert e\cdot\tau_i\rvert\le\gamma\)
+are disjoint as \(i\) varies. Flatten the chains in the vertical
+coordinate by a positive factor until \(\lvert y\rvert<\gamma/4\)
+in local coordinates. Place one resulting pair of chains in each
+frame and multiply all local offsets by a small common scale
+\(\delta>0\). For a unit vector \(e\) with
+\(\lvert e\cdot\tau_i\rvert>\gamma\), reverse its sign locally if
+necessary. Each required projection comparison in block \(i\)
+then has a margin of at least \(\delta\gamma/2\), since its two
+local horizontal coordinates differ by at least \(1\), and the
+vertical coordinates differ by less than \(\gamma/2\). In particular,
+the middle vertices strictly interleave and all four end vertices
+project outside the middle interval.
+
+There is a constant \(R\), independent of \(\delta\), bounding
+the unscaled offsets. If projection intervals of blocks \(i,j\)
+meet, then
+\(\lvert e\cdot(c_i-c_j)\rvert\le2\delta R\). Since all the
+unordered chord directions are distinct, for sufficiently small
+\(\delta\) these sets of exceptional directions are disjoint over
+the pairs. Fix any sweep direction. We discard at most one block
+for being too nearly perpendicular to its radial axis, and at
+most two blocks whose projection intervals meet. Each remaining
+block satisfies Lemma~\ref{lem:local}, independently of any
+ties in the discarded blocks. If the local lower bound is positive,
+summing it over at least \(k-3\) blocks yields the asserted
+monotone bound; otherwise the bound holds trivially.
+
+\section{Joining the local polygons}
+
+Let \(U_i^*,L_i^*\) denote the right upper and right lower endpoints
+of block \(i\). Delete \(L_i^*U_i^*\) from its polygon in
+Lemma~\ref{lem:path}, and join \(L_i^*\) to \(U_{i+1}^*\), with
+indices cyclic. These connectors produce one directed cycle.
+They lie outside the hulls of their own blocks except at the
+endpoints: each neighbor center lies strictly on the inward side
+of the radial coordinate of \(c_i\), and each endpoint is rightmost
+in its block. These strict inequalities persist for small \(\delta\).
+Each connector is close to the corresponding center chord, so it
+misses unrelated blocks and nonadjacent connectors.
+
+For the two connectors at block \(i\), direct the line of the incoming
+connector from \(U_i^*\) toward \(L_{i-1}^*\). Both endpoints of
+the outgoing connector lie strictly on its right for sufficiently
+small \(\delta\). Indeed, \(L_i^*-U_i^*\) is a positive multiple of
+\(Jc_i\), and
+\[
+ \det(c_{i-1}-c_i,Jc_i)=(c_{i-1}-c_i)\cdot c_i<0.
+\]
+For the other endpoint the limiting determinant is
+\(\det(c_{i-1}-c_i,c_{i+1}-c_i)<0\) by the cyclic order.
+Thus adjacent connectors do not cross. This proves simplicity.
+The signed area tends to that of the counterclockwise center
+polygon as \(\delta\) tends to zero, so the cycle is counterclockwise.
+It has at most four reflex vertices per block: the original two
+and possibly the two endpoints of its deleted edge.
+
+Finally, perturb all the points arbitrarily slightly into general
+position. The local determinant signs and the nonintersection of
+nonadjacent polygon edges are strict. Projection separation outside
+the exceptional direction sets also persists, by choosing the
+perturbation small compared with the margins in the construction;
+equivalently, allow a small enlargement of the disjoint chord
+direction neighborhoods. The middle vertices remain strictly
+inside the four end vertices' hull in their own block. This gives
+a nonconvex general-position set and completes the proof of
+Theorem~\ref{thm:main}.
+
+\section*{An exact example}
+A rational example with $k=4$ and $m=55$ has $440$ vertices.
+The supplied checker verifies general position, simplicity of the
+joined tour, and the separation of the exceptional directions.
+The joined tour has $14$ reflex vertices; the lower bound in
+Theorem~\ref{thm:main} is $32$ for every direction-monotone tour.
+
+\section*{AI usage}
+OpenAI Dot with GPT-6.3 Astra (Max) assisted with the construction
+and drafted the note. Dot independently checked the local turn
+count and the joining argument.
+The accompanying example uses exact integer arithmetic; the
+proof does not rely on that example.
+
+\begin{thebibliography}{9}
+\bibitem{AFHMNSS}
+E.~M. Arkin, S.~P. Fekete, F.~Hurtado, J.~S.~B. Mitchell, M.~Noy,
+V.~Sacrist\'an, and S.~Sethia, \emph{On the reflexivity of point sets},
+in \emph{Discrete and Computational Geometry: The Goodman--Pollack
+Festschrift}, Springer, 2003, pp.~139--156.
+\href{https://arxiv.org/abs/cs/0210003}{arXiv:cs/0210003}.
+
+\bibitem{AAK}
+E.~Ackerman, O.~Aichholzer, and B.~Keszegh, \emph{Improved upper bounds
+on the reflexivity of point sets}, Comput.~Geom.~\textbf{42} (2009),
+241--249. \href{https://doi.org/10.1016/j.comgeo.2008.05.004}
+{doi:10.1016/j.comgeo.2008.05.004}.
+
+\bibitem{TOPP}
+The Open Problems Project, \emph{Problem 66: Reflexivity of Point Sets},
+\url{https://topp.openproblem.net/p66}.
+\end{thebibliography}
+\end{document}
+

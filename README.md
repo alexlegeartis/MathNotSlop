@@ -297,6 +297,8 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 ## Supporting examples (not named open problems)
 
+- [A linear gap for direction-monotone polygonizations](results/geometry/reflexivity-adaptive-monotone-gap/). For the reflexivity problem of Arkin et al. (2000; journal version 2003), even choosing the direction after seeing the points leaves a worst-case approximation factor of order \(n\). Companion result, not an unrestricted extremal bound.
+
 - **Probability and statistics:** [One prediction does not determine the value of another sample](results/probability-and-statistics/one-sample-forecast/). **Question:** Does the first forecast determine how useful a second sample will be? **Answer:** No. Two identical one-observation experiments give second-sample log-loss gains of 0 and about 0.216 nats. **Scope:** A finite counterexample to an identification shortcut in sequential forecasting. Proof recorded: 4 Dec 2026.
 
 ## Reading and verification
