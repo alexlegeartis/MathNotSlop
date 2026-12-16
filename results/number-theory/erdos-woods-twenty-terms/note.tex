@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\EW}{Erd\H{o}s--Woods}
+
+\title{Twenty terms suffice in the \EW{} conjecture (1981)}
+\author{Alexey Kravatskiy\\[.3em]\small Assisted by OpenAI Dot}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For distinct positive integers \(x\) and \(y\), the lists of radicals
+of the \(20\) consecutive integers starting at \(x\) and at \(y\)
+cannot agree term by term. This gives an explicit sufficient length
+in the \EW{} conjecture. The proof combines a primorial lower bound and a count of forced
+large repeated primes with the weighted inequality for three-term progressions from
+OpenAI's work on the Erd\H{o}s--Mollin--Walsh conjecture. The numerical
+comparison uses exact rational arithmetic and does not search over
+the two starting integers.
+\end{abstract}
+
+\section{Introduction}
+Write \(\rad(n)=\prod_{p\mid n}p\), with \(\rad(1)=1\).
+Erd\H{o}s \cite[Problem~60]{erdos1963} gave examples of distinct starts
+with the same radicals at the first two positions and asked for
+further such examples. The absolute-length question appears in
+Woods's 1981 thesis \cite{woods}: does some fixed number of consecutive
+radicals determine the starting integer? We count terms, including
+the first one.
+
+\begin{theorem}\label{main}
+If \(x,y\) are positive integers and
+\[
+ \rad(x+i)=\rad(y+i)\qquad(0\leq i\leq19),
+\]
+then \(x=y\). Thus any run of matching radicals at distinct starts has
+at most \(19\) terms.
+\end{theorem}
+
+Balasubramanian, Shorey and Waldschmidt \cite[\S4]{bsw} and
+Lebowitz-Lockard \cite[Theorem~4]{ll} give bounds on the matching
+length in terms of a starting integer. The former paper also records
+Woods's bound of at most \(20\) matching terms under a version of
+Hall's conjecture. Ordinary \(abc\) implies finiteness of the
+three-term exceptions \cite[Proposition~1]{blsw}, which already
+implies the existence of a sufficient length. Under Baker's stronger
+explicit \(abc\) conjecture, Shorey and Tijdeman \cite[Theorem~9.1]{st}
+exclude even three matching terms; see also \cite{am} on the
+three-term case. Theorem~\ref{main} gives a specific sufficient length
+by a different estimate. It does not assert that \(20\) is optimal
+or settle the three-term question.
+
+\section{A lower bound on the later start}
+Let \(B_j\) be the product of the first \(j\) primes.
+
+\begin{lemma}\label{primorial}
+Suppose \(1\leq x<y\) and the two runs match term by term for \(k\)
+terms. Put \(R=\rad\big(\prod_{i=0}^{k-1}(y+i)\big)\) and
+\(\omega=\#\{p:p\mid R\}\). Then \(R\mid(y-x)\). If \(\omega<k\),
+\[
+ y^{\,k-\omega}\leq(k-1)! .
+\]
+In particular, for \(k=20\) one has \(y>B_{20}\).
+\end{lemma}
+
+\begin{proof}
+Every prime dividing \(y+i\) divides \(x+i\), and hence \(y-x\), so
+\(R\mid(y-x)\) and \(y>R\). Use the usual deletion of maximal prime
+valuations in a block (cf.\ \cite[\S2]{bsw}). For each \(p\mid R\)
+choose an index \(j_p\) of maximal \(p\)-adic valuation and delete
+the union of the chosen indices. For each surviving \(i\), subtraction
+gives \(v_p(y+i)\leq v_p(i-j_p)\). For a fixed \(p\), summing over
+surviving indices gives at most \(v_p(j_p!(k-1-j_p)!)\), which is at
+most \(v_p((k-1)!)\). Thus the product of all surviving terms divides
+\((k-1)!\), and at least \(k-\omega\) terms survive.
+
+For \(k=20\), every prime up to \(20\) divides the block, so
+\(\omega\geq8\) and \(y>B_8=9699690\).
+The comparison \(B_8^3>19!\) forces \(\omega\geq18\).
+Then \(y>B_{18}>19!\), where \(B_{18}=117288381359406970983270\),
+forces \(\omega\geq20\). In particular,
+\[
+ y>R\geq B_{20}=557940830126698960967415390 .
+\]
+\end{proof}
+
+\section{Summing the progression estimate}
+For \(D=1\) and parameter \(b=\sqrt{3}\), the weighted Progressions
+theorem of \cite{openai} gives, for every integer \(N>1\),
+\begin{equation}\label{input}
+ A_0\log W_*(N)<
+ C(v_2(N))+Y_0\log P_1(N)+K_0\log P_1(N^2-1).
+\end{equation}
+Here \(P_1(M)=\prod_{v_p(M)=1}p\),
+\[
+ A_0=2-\frac{19}{6\sqrt3},\qquad
+ Y_0=2-\frac{2}{\sqrt3},\qquad
+ K_0=\frac{7}{2\sqrt3}.
+\]
+The values of \(C(m)\) for \(m=0,1,2,\geq 3\) are respectively
+\(15.625,14.22431,13.1952,13.3491\), and the weighted product is
+\[
+ W_*(N)=\prod_p p^{w(v_p(N))},\qquad
+ w(m)=\begin{cases}
+     m,&m\leq2,\\
+     m+3.09+1.801(m-3),&m\geq3.
+ \end{cases}
+\]
+We use rational relaxations \(A=0.1717<A_0\),
+\(Y=0.8454>Y_0\), and \(K=2.0208>K_0\).
+With \(a=2.801A\), one has \(Aw(m)=am-r_m\), where
+\[
+ (r_0,r_1,r_2,r_{\geq3})=A(0,1.801,3.602,2.313).
+\]
+Since all logarithms of products in \eqref{input} are nonnegative,
+\begin{equation}\label{linear}
+ a\log N<
+ C(v_2(N))+\sum_p\bigl(r_{v_p(N)}+Y\ind{v_p(N)=1}\bigr)\log p
+   +K\log P_1\bigl((N-1)(N+1)\bigr).
+\end{equation}
+
+Set \(k=20\), \(I=\{1,\ldots,k-2\}\), and sum \eqref{linear} at
+\(N=y+i\) for \(i\in I\). For each position \(j\) let
+\(d_j=\#(\{j-1,j+1\}\cap I)\) and \(m_{p,j}=\min(3,v_p(y+j))\);
+the value \(3\) in a subscript of \(r\) or \(C\) means \(\geq3\).
+For odd \(p\), at most one of \(N-1,N+1\) is divisible by \(p\).
+The prime \(2\) never has exponent one in this product. It follows
+that the total coefficient of \(\log p\) on the right is
+\begin{equation}\label{coeff}
+ S_p=\sum_{j\in I}\bigl(r_{m_{p,j}}+Y\ind{m_{p,j}=1}\bigr)
+      +\ind{p>2}K\sum_{j=0}^{k-1}d_j\ind{m_{p,j}=1}.
+\end{equation}
+These coefficients depend only on \(y\bmod p^3\). For \(p>k\) there
+is at most one multiple in the block. Hence
+\[
+ S_p\leq Q:=r_1+Y+2K=5.1962317\qquad(p>k),
+\]
+since \(Q\geq r_2,r_{\geq3}\).
+
+For primes \(p\leq k\), define two quantities for each
+\(b\bmod p^3\):
+\[
+ U_p(b)=S_p\log p+\ind{p=2}\sum_{j\in I} C(m_{2,j}),\qquad
+ M_p(b)=\{j:0\leq j<k,\ p^2\mid b+j\}.
+\]
+The quantities on the right are evaluated for \(y\equiv b\bmod p^3\)
+(the dyadic sum is used only for \(p=2\)).
+Write \(M=\bigcup_{p\leq k}M_p(y\bmod p^3)\).
+If \(y+j\) were squarefree, equality of the radicals would give
+\(y+j=\rad(x+j)\leq x+j\), which is impossible. Thus for every
+\(j\notin M\) some prime \(p>k\) divides \(y+j\) with exponent at
+least two. Choose one such prime for each \(j\notin M\); all the
+chosen primes are distinct because their multiples in the block
+are unique. For each chosen prime the coefficient in \eqref{coeff}
+is at most \(r_2\), since \(r_{\geq3}\leq r_2\) and there is no
+exponent-one contribution. Define \(\rho=Q-r_2=4.5777683\),
+and let \(q_1<q_2<\cdots\) be the primes greater than \(k\).
+The total contribution of primes \(p>k\) is therefore at most
+\[
+ Q(\log R-\theta(k))-\rho\sum_{\ell=1}^{k-|M|}\log q_\ell,
+ \qquad \theta(k)=\sum_{p\leq k}\log p.
+\]
+
+Put \(F(M)\) equal to the maximum of \(\sum_{p\leq k}U_p(b_p)\)
+over the choices of residues \(b_p\bmod p^3\) having union \(M\).
+Only achievable \(M\) enter the maximum below. The left side of the
+summed inequality is at least \(a(k-2)\log y\).
+Using \(R<y\), we conclude that
+\begin{equation}\label{target}
+ (a(k-2)-Q)\log y+Q\theta(k)<
+ \max_M\left(F(M)-\rho\sum_{\ell=1}^{k-|M|}\log q_\ell\right).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume \(x<y\); by symmetry this is the only distinct case. At
+\(k=20\) the coefficient \(a(k-2)-Q\) is \(3.4605389>0\).
+Lemma~\ref{primorial} allows us to replace \(\log y\) on the left of
+\eqref{target} by the smaller \(\log B_{20}\).
+The exact computation in Section~\ref{sec:certificate} shows that
+even this smaller left side exceeds the right side by more than
+\(9.57\), a contradiction.
+\end{proof}
+
+\section{The exact certificate}\label{sec:certificate}
+All coefficients in \eqref{coeff}, including \(C\), are integers
+after multiplication by \(D=10^7\). For logarithms use scale \(T=10^9\).
+For \(1\leq u/v\leq2\), put \(z=(u-v)/(u+v)\). Then
+\[
+ 0\leq \log(u/v)-2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1}
+      \leq \frac{2z^{33}}{33(1-z^2)} .
+\]
+Multiply by \(T\) and round the endpoints outwards. To bound \(\log p\),
+write \(p=2^e(u/v)\) in the same range and add \(e\) times the interval
+for \(\log 2\). This gives integer endpoints at scale \(T\), denoted
+\(\ell_p^-\) and \(\ell_p^+\).
+
+For a residue \(b=0,\ldots,p^3-1\), compute the clipped valuations
+by divisibility by \(p,p^2,p^3\), the set \(M_p(b)\), and the integer
+\[
+   DS_p\ell_p^++DT\ind{p=2}\sum_{j\in I}C(m_{2,j}).
+\]
+This integer bounds \(DTU_p(b)\) from above. For each distinct
+\(M_p(b)\), keep only the largest bound, denoted \(J_p(M_p(b))\).
+Starting with \(H(\varnothing)=0\), adjoin primes one at a time.
+For every pair of sets \(M,M'\) in the old table and the new prime
+table, update the bound for their union by
+\[
+ H_{\mathrm{new}}(M\cup M') \ \leftarrow\
+ \max\bigl(H_{\mathrm{new}}(M\cup M'),\,H(M)+J_p(M')\bigr).
+\]
+An absent entry is treated as \(-\infty\). Induction on the number of
+primes shows that the final \(H(M)\) bounds \(DT F(M)\) from above.
+The table sizes at each step are:
+\[
+\begin{array}{rrrr}
+\toprule
+ p & p^3 & \#\text{sets for }p & \#\text{unions so far}\\
+\midrule
+ 2 & 8    & 4  & 4\\
+ 3 & 27   & 9  & 36\\
+ 5 & 125  & 21 & 498\\
+ 7 & 343  & 21 & 3130\\
+11 & 1331 & 21 & 11890\\
+13 & 2197 & 21 & 30786\\
+17 & 4913 & 21 & 58510\\
+19 & 6859 & 21 & 86855\\
+\bottomrule
+\end{array}
+\]
+At the last step subtract \(D\rho\sum_{\ell=1}^{k-|M|}\ell^-_{q_\ell}\)
+from each final entry before taking the maximum. Using lower bounds
+for the logarithms here preserves an upper bound for the right side
+of \eqref{target} at scale \(DT\).
+The maximum is \(2871402811576408401\); a maximizing set has size
+\(14\). The lower sums of \(\ell_p^-\) for \(\theta(20)\) and
+\(\log B_{20}\) are \(16087604469\) and \(61586295094\), respectively.
+The resulting scaled margin in the opposite direction to~\eqref{target}
+is at least
+\[
+\begin{split}
+ &34605389\cdot61586295094+
+  51962317\cdot16087604469-2871402811576408401\\
+ &\hspace{2cm}=95764090409047838>9.57\cdot10^{16}.
+\end{split}
+\]
+The companion \texttt{verify.js} reproduces the table and the
+integer comparisons. It also checks the three rational relaxations using
+\(1.7320508<\sqrt{3}<1.7320509\), verified by squaring.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the argument and
+wrote the manuscript and certificate.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the weighted inequality against
+the cited source, checked the proof, and independently replayed the
+exact certificate.
+
+\begin{thebibliography}{9}
+\bibitem{am}
+I.~Alth\"ofer and K.~M\"uller,
+\newblock \emph{ABC gain decompositions and the \(k=3\) \EW{} problem},
+\newblock \href{https://arxiv.org/abs/2612.20200v1}{arXiv:2612.20200v1}, 2026.
+
+\bibitem{blsw}
+R.~Balasubramanian, M.~Langevin, T.~N.~Shorey and M.~Waldschmidt,
+\newblock \emph{On the maximal length of two sequences of integers in
+arithmetic progressions with the same prime divisors},
+\newblock Monatsh.\ Math.\ \textbf{121} (1996), 295--307.
+\href{https://doi.org/10.1007/BF01308722}{doi:10.1007/BF01308722}.
+
+\bibitem{bsw}
+R.~Balasubramanian, T.~N.~Shorey and M.~Waldschmidt,
+\newblock \emph{On the maximal length of two sequences of consecutive
+integers with the same prime divisors},
+\newblock Acta Math.\ Hungar.\ \textbf{54} (1989), 225--236.
+\href{https://doi.org/10.1007/BF01952052}{doi:10.1007/BF01952052}.
+
+\bibitem{erdos1963}
+P.~Erd\H{o}s,
+\newblock \emph{Quelques probl\`emes de th\'eorie des nombres},
+\newblock Monogr.\ Enseign.\ Math.\ \textbf{6} (1963), 81--135,
+\href{https://static.renyi.hu/~p_erdos/1963-14.pdf#page=46}{Problem~60}.
+
+\bibitem{ll}
+N.~Lebowitz-Lockard,
+\newblock \emph{On pairs of consecutive sequences with the same radicals},
+\newblock \href{https://arxiv.org/abs/2507.09899v1}{arXiv:2507.09899v1}, 2025.
+
+\bibitem{openai}
+OpenAI,
+\newblock \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in
+powerful progressions},
+\newblock 14 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L13000-L13040}{Progressions theorem, pinned source}.
+
+\bibitem{st}
+T.~N.~Shorey and R.~Tijdeman,
+\newblock \emph{Arithmetic properties of blocks of consecutive integers},
+\newblock \href{https://arxiv.org/abs/1612.05438v1}{arXiv:1612.05438v1}, 2016.
+
+\bibitem{woods}
+A.~R.~Woods,
+\newblock \emph{Some problems in logic and number theory, and their connections},
+\newblock Ph.D. thesis, University of Manchester, 1981.
+Reprinted in \emph{New Studies in Weak Arithmetics}, CSLI Publications, 2013.
+\end{thebibliography}
+\end{document}
