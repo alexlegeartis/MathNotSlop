@@ -1,0 +1,183 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The empty hexagon or pseudo-triangle threshold of Bhattacharya and Das (2010)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Empty hexagons, pseudo-triangles, order types}
+\begin{document}
+\begin{abstract}
+Bhattacharya and Das conjectured that every twelve planar points in
+general position contain an empty convex hexagon or an empty
+six-vertex pseudo-triangle. An explicit thirteen-point integer
+configuration avoids both polygons. We prove by a finite orientation
+certificate that every fourteen points have one of the two polygons;
+the exact threshold is \(14\).
+\end{abstract}
+\maketitle
+
+A \(6\)-hole is a convex hexagon with vertices in the given point set
+and with no point of the set in its interior. A pseudo-triangle is a
+simple polygon with exactly three convex vertices; its emptiness is
+defined in the same way. Bhattacharya and Das \cite[Remark~1]{BD}
+conjectured that \(E(6,6)=12\), where \(E(6,6)\) is the least \(n\)
+for which every planar set of at least \(n\) points in general
+position contains a \(6\)-hole or an empty six-vertex pseudo-triangle.
+
+\begin{theorem}
+The exact threshold is \(E(6,6)=14\).
+\end{theorem}
+
+\section{Reduction to triangle occupancies}
+
+Call a point set \(2\)-convex when every triangle with vertices in
+the set has at most two other points of the set in its interior.
+A pseudo-triangle with six vertices must have exactly three vertices
+on its convex hull: every hull vertex of a simple polygon is convex,
+and the pseudo-triangle has only three convex vertices. The other
+three vertices are strictly inside that hull triangle. Hence a
+\(2\)-convex set has no six-vertex pseudo-triangle, empty or otherwise.
+Conversely, if some triangle contains at least three points of the
+set, Bhattacharya and Das \cite[Lemma~2]{BD} find an empty
+six-vertex pseudo-triangle among the points in that closed triangle.
+Its emptiness also holds in the original set because its interior
+is contained in the triangle. Thus a counterexample is precisely
+a \(2\)-convex set without a \(6\)-hole.
+
+For a six-element subset \(Q\), let \(I(Q)\) be the union of the
+sets of original points in the interiors of all triangles with
+vertices in \(Q\). In general position, Carath\'eodory's theorem
+implies that \(I(Q)\) equals the set of original points strictly
+inside the convex hull of \(Q\). Indeed a point inside that hull
+which is not a vertex lies in some triangle of hull vertices, and
+cannot lie on any of its edges. The six points are in convex
+position if and only if \(I(Q)\cap Q=\varnothing\), and form a
+\(6\)-hole if and only if \(I(Q)=\varnothing\).
+
+\section{Thirteen points}
+
+Take the following points:
+\[
+\begin{gathered}
+ (0,0),\ (11,0),\ (34,6),\ (55,26),\ (55,35),\ (0,11),\\
+ (15,2),\ (30,7),\ (26,12),\ (51,25),\ (51,29),\ (3,2),\ (3,7).
+\end{gathered}
+\]
+Their first six points are the hull vertices. The smallest absolute
+determinant over all \(\binom{13}{3}=286\) triples is \(3\).
+To check the occupancies, for each triple \((a,b,c)\) and each other
+point \(d\), include \(d\) in the triangle's list precisely when the
+three orientations of \((a,b,d),(b,c,d),(c,a,d)\) all agree with
+\((a,b,c)\). The numbers of triangles with \(0,1,2\) points are
+\(141,106,39\), respectively. For each of the \(1716\) six-element
+subsets, take the union of the twenty lists. There are \(180\)
+convex six-element subsets; the counts with \(1,2,\ldots,7\) points
+inside are \(18,42,53,40,20,6,1\), respectively. None is a
+\(6\)-hole. The accompanying \texttt{verify.py witness} reproduces
+all these tests with integer arithmetic. The configuration is
+\(2\)-convex, so it proves \(E(6,6)\ge14\).
+
+\section{Fourteen points}
+
+Let \(S\) be a \(2\)-convex fourteen-point set with \(h\) hull
+vertices. Triangulating its hull into \(h-2\) triangles gives
+\(14-h\le2(h-2)\), and therefore \(h\ge6\).
+
+We recall how the octagon argument of \cite[Theorem~6]{BD} applies
+when \(h\ge8\). Choose eight of the original hull vertices and
+list them counterclockwise. The quadrilateral on their odd-indexed
+vertices contains at most four points, by triangulation. Its
+complement in the octagon is the union of four triangular caps.
+In each cap choose the point of \(S\) nearest to its base line,
+allowing the cap apex and excluding the two base vertices.
+The four replacement points and the odd-indexed vertices form a
+convex octagon. The original hull vertices are extreme, and each
+replacement is on the opposite side of its base line from the
+other seven points, except for the two base endpoints on the line.
+Its small cap triangle is empty by the nearest-point choice.
+Thus this new octagon contains at most four points in its interior.
+By \cite[Lemma~4]{BD}, its vertices and interior points contain
+a \(6\)-hole. The hull of the six chosen vertices lies within the
+octagon, so the hole is empty in all of \(S\).
+
+It remains to rule out \(2\)-convex hole-free configurations with
+\(h=6,7\). We use one finite Boolean formula for each case.
+For the fourteen labels let \(s(a,b,c)\in\{1,-1\}\) be the sign of
+the oriented area of the triple, with one variable per unordered
+triple and other orderings given by alternation. For each triple
+and distinct fourth label \(d\) introduce a membership variable
+\(t(a,b,c;d)\) for whether \(d\) is inside the triple.
+The formulas use the following constraints:
+\begin{enumerate}
+\item The membership variable is true exactly when
+  \(s(a,b,d),s(b,c,d),s(c,a,d)\) all equal \(s(a,b,c)\).
+  At most two membership variables for any triangle are true.
+\item For four distinct labels \(a,b,c,d\), the signs
+  \(s(b,c,d),-s(a,c,d),s(a,b,d),-s(a,b,c)\) are not all equal.
+  They are the signs of the cofactors for an affine dependence
+  of four points, whose coefficients sum to zero.
+\item For five distinct labels \(a,b,c,d,e\), the following
+  three signs are not all equal:
+  \[
+   s(a,b,c)s(a,d,e),\quad
+   -s(a,b,d)s(a,c,e),\quad
+   s(a,b,e)s(a,c,d).
+  \]
+  The corresponding signed products of determinants sum to zero
+  by the \(2\times 4\) Pl\"ucker identity applied to the four
+  vectors from \(a\).
+\item Label the hull vertices \(0,\ldots,h-1\) in
+  counterclockwise order. All hull triples in increasing label
+  order have positive sign, and every interior point lies to the
+  left of each directed hull edge. Label the interior points in
+  increasing angular order at vertex \(0\), so
+  \(s(0,i,j)>0\) for \(h\le i<j\). In the fan triangulation from each
+  hull vertex, every interior point belongs to exactly one triangle.
+\item For every six-element set \(Q\) of labels, at least one
+  membership variable \(t(a,b,c;d)\) with
+  \(\{a,b,c\}\subset Q\) and \(d\notin\{a,b,c\}\) is true.
+  The label \(d\) may be inside or outside \(Q\). This is the
+  condition \(I(Q)\ne\varnothing\), excluding a \(6\)-hole.
+\end{enumerate}
+Every geometric counterexample yields a satisfying assignment.
+We do not need the converse; realizability of arbitrary sign
+assignments is not assumed.
+
+Both formulas are unsatisfiable. They have \(4368\) variables and,
+for \(h=6,7\), respectively \(257689\) and \(257901\) clauses in
+the accompanying conjunctive-normal-form generator. The commands
+\texttt{python3 verify.py solve 6} and \texttt{python3 verify.py solve 7}
+replay the two SAT checks. The accompanying certificates were
+generated separately by PicoSAT and checked against the original
+DIMACS formulas by \texttt{drat-trim} in reverse-unit-propagation-only
+mode. The two certificates contain respectively \(5448\) and
+\(17552\) added clauses, including the empty clause. Every addition
+is justified by unit propagation from the preceding clauses. These
+certificates exclude the last two possible hull sizes.
+
+Finally, an arbitrary larger set has a fourteen-point subset
+whose convex hull contains no other original point: take its
+first fourteen points in a generic linear projection.
+Either empty polygon inside that convex hull is also empty in
+the larger set. Together with the integer example, this proves
+the theorem.
+
+\section*{AI usage}
+OpenAI Dot with GPT-6.3 Astra (Max) assisted with the construction, finite verification, and presentation.
+Dot separately checked the determinant counts, the reduction, and the resulting Boolean instances.
+
+\begin{thebibliography}{9}
+\bibitem{BD}
+B.~B. Bhattacharya and S.~Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+Moscow J. Comb. Number Theory \textbf{2} (2012), no.~1, 16--46.
+\href{https://arxiv.org/abs/1011.0517v1}{First preprint, 2 November 2010};
+\href{https://arxiv.org/abs/1011.0517v3}{revised preprint}.
+\end{thebibliography}
+\end{document}
+
