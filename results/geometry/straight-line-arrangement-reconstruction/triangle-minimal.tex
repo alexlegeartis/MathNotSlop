@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Triangle-minimal arrangements are not determined by their triangles (2001)}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Two non-isomorphic simple arrangements of eleven projective pseudolines have exactly eleven triangular faces and isomorphic triangle-incidence graphs. This gives a negative answer to Forge and Ram\'irez Alfons\'in's reconstruction question for triangle-minimal arrangements.
+\end{abstract}
+
+\section{Question (Q2)}
+For an arrangement \(\mathcal A\), write \(p_k(\mathcal A)\) for the number of faces with \(k\) sides. The triangle-incidence graph is bipartite, with the pseudolines on one side and triangular faces on the other; a face is adjacent to a pseudoline if that pseudoline supports one of its sides. Levi's lower bound is \(p_3(\mathcal A)\geq n\) for an arrangement of \(n\) projective pseudolines \cite[Theorem~1]{LRS}. Forge and Ram\'irez Alfons\'in \cite[\S4, p.~189]{FRA} ask whether an arrangement with \(p_3=n\) can be reconstructed from this graph.
+
+\begin{theorem}
+There are two non-isomorphic simple arrangements of eleven pseudolines in \(\mathbb{RP}^2\) whose triangle-incidence graphs are isomorphic and for which \(p_3=11\).
+\end{theorem}
+
+\section{The two arrangements}
+Begin with ten wires in order \(0,1,\ldots,9\). A digit \(j\in\{1,\ldots,9\}\) exchanges the wires at positions \(j-1,j\), counted from zero. The following two words are specified as three blocks of fifteen digits:
+\[
+\begin{array}{c|lll}
+ A&987675849382716&545362789765647&538675465678978\\
+ B&789876545362718&976564753864275&643545678978678 .
+\end{array}
+\]
+In each word, the 45 steps exchange every pair of wires exactly once and end in reverse order. Draw the wire crossings in the order specified by the word in a disk. The reverse endpoint orders allow each wire's two boundary endpoints to be antipodal. Identifying antipodal boundary points gives an arrangement in \(\mathbb{RP}^2\), with the boundary image added as the eleventh line (label \(10\)). The arrangement is simple: all wire crossings occur at separate positions, and the ten intersections with line \(10\) are distinct.
+
+The following table records all faces:
+\[
+\begin{array}{c|rrrr}
+ &p_3&p_4&p_5&p_6\\\hline
+ A&11&39&5&1\\
+ B&11&38&7&0
+\end{array}
+\]
+The triangular supporting triples of arrangement \(A\) are
+\[
+\begin{gathered}
+ \{0,1,3\},\ \{0,4,5\},\ \{1,4,6\},\ \{3,4,7\},\ \{2,6,7\},\\
+ \{2,3,8\},\ \{5,7,8\},\ \{5,6,9\},\
+ \{1,2,10\},\ \{0,9,10\},\ \{8,9,10\}.
+\end{gathered}
+\]
+The permutation of line labels from \(B\) to \(A\), written as the images of \(0,\ldots,10\), is
+\[
+ (1,9,10,8,2,6,4,5,7,3,0).
+\]
+It carries \(B\)'s eleven triangular triples to the displayed list and thus gives an incidence-graph isomorphism. The face counts rule out an arrangement isomorphism.
+
+\section{Exact verification}
+In an affine sweep strip, identify each face by the set of wires preceding it in the vertical order. This set is a prefix of the current wire order and is represented by a ten-bit mask. A mask appears in a contiguous interval of sweep positions: for each wire in the mask and each wire outside, the required order of that pair holds on a half-interval of positions, and the intersection of all these conditions is an interval. The mask therefore specifies a single affine face. Because the line at infinity is included, these affine faces are precisely the open faces of the projective arrangement.
+
+At a wire crossing between labels \(a,b\), let \(S\) be the prefix preceding both wires. Add the vertex pair \(\{a,b\}\) to the four face masks
+\[
+ S,\qquad S\cup\{a\},\qquad S\cup\{b\},\qquad S\cup\{a,b\}.
+\]
+At the vertex of wire \(i\) with the line at infinity, use the two prefixes just before and after \(i\) in the initial order, and their respective complements in the final order. Add the pair \(\{i,10\}\) to these four face masks. These prefixes describe the four sectors at that vertex, two at either end of the affine wire.
+
+There are 56 face masks in each word. The number of distinct vertex pairs of a face is its side count, and for a triangle the union of the labels of the three pairs gives its three supporting pseudolines. This determines the displayed table and relabelling by integer operations on the two words. The accompanying checker also independently counts its side labels by testing single sign changes, including complementation for adjacency across the line at infinity.
+
+\section{Related Work}
+Forge and Ram\'irez Alfons\'in's original Lemma~4.2 \cite{FRA} gives non-reconstruction in larger arrangements without requiring \(p_3=n\). Roudneff \cite{Roud} proved that a triangle-minimal straight-line arrangement is necessarily simple; the assertion fails for pseudolines. Ram\'irez Alfons\'in \cite{RA} constructed a triangle-minimal straight-line arrangement with no pair of triangles sharing a vertex. Our examples are already simple; we do not assert their stretchability or that eleven is the smallest counterexample order. Rote's NumPSLA \cite{Rote} enumerates small pseudoline arrangements, and Parpalak and Utkin \cite{PU} study the opposite extremum of the triangle count.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the examples, proof, and certificate.
+
+\section*{AI Reviewers}
+OpenAI Dot independently verified the two wiring words, triangle supports, and face counts using an exact vertex-sector calculation.
+
+\begin{thebibliography}{9}
+\bibitem{FRA}
+D.~Forge and J.~L. Ram\'irez Alfons\'in,
+\emph{On reconstructing arrangements from their sets of simplices},
+Discrete Math. \textbf{226} (2001), 175--190.
+\href{https://doi.org/10.1016/S0012-365X(00)00185-0}{doi:10.1016/S0012-365X(00)00185-0}.
+
+\bibitem{LRS}
+D.~Ljubi\'c, J.-P.~Roudneff, and B.~Sturmfels,
+\emph{Arrangements of lines and pseudolines without adjacent triangles},
+J. Combin. Theory Ser. A \textbf{50} (1989), 24--32.
+\href{https://doi.org/10.1016/0097-3165(89)90003-4}{doi:10.1016/0097-3165(89)90003-4}.
+
+\bibitem{PU}
+R.~Parpalak and D.~Utkin,
+\emph{Enumeration and Classification of Triangle-Maximal Pseudoline Arrangements},
+\href{https://arxiv.org/abs/2607.29236v1}{arXiv:2607.29236v1}, 2026.
+
+\bibitem{RA}
+J.~L. Ram\'irez Alfons\'in,
+\emph{A special arrangement with minimal number of triangles},
+Inform. Process. Lett. \textbf{67} (1998), 273--276.
+\href{https://doi.org/10.1016/S0020-0190(98)00125-2}{doi:10.1016/S0020-0190(98)00125-2}.
+
+\bibitem{Roud}
+J.-P.~Roudneff, \emph{Arrangements of lines with a minimum number of triangles are simple},
+Discrete Comput. Geom. \textbf{3} (1988), 97--102.
+\href{https://doi.org/10.1007/BF02187900}{doi:10.1007/BF02187900}.
+
+\bibitem{Rote}
+G.~Rote, \emph{NumPSLA: An experimental research tool for pseudoline arrangements and order types},
+SoCG 2025, LIPIcs \textbf{332}, 18:1--18:16.
+\href{https://doi.org/10.4230/LIPIcs.SOCG.2025.18}{DOI}; \href{https://arxiv.org/abs/2504.03558}{arXiv:2504.03558}.
+\end{thebibliography}
+\end{document}
