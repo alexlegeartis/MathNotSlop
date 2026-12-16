@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vp}{v_p}
+\newcommand{\Pone}{P_1}
+\title{Erd\H{o}s Problem 137 for nine consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the product of nine consecutive positive integers has a
+prime divisor of exponent one. A quadratic identity produces a
+three-term arithmetic progression of step six. A height inequality
+for this progression and a generalized Pell computation exclude
+starts at least \(2^{65}\). A separate exact enumeration treats
+the smaller starts. The problem for arbitrary lengths is not settled here.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge1\), some prime divides \(\prod_{i=0}^8(n+i)\)
+exactly once.
+\end{theorem}
+
+\section{Local restrictions}
+Write \(\Pone(j)=\prod_{v_p(j)=1}p\) for \(j>0\); thus \(j\) is
+powerful if \(\Pone(j)=1\). Erd\H{o}s distinguishes the conjecture \cite[pp.~27--28]{E82} from the theorem that a product of consecutive integers cannot be a perfect power; see also \cite{EG}.
+Suppose the nine-term product is powerful, contrary to
+Theorem~\ref{thm:main}. We use the previously verified exclusions of
+powerful products of lengths three through eight \cite{short}.
+Every prime at least \(11\) can divide at most one term of the block,
+and thus cannot be simple in any subinterval. Each eight-term
+prefix or suffix has a simple prime, and neither \(2\) nor \(3\)
+can be simple there. Consequently the deleted endpoint is divisible
+by \(5\) or \(7\), the other occurrence of that prime in the
+retained interval being simple. The endpoints cannot share a \(5\)
+or a \(7\), since they differ by eight. Solving these congruences
+gives \(n\equiv7,20\pmod{35}\).
+
+Set \(m=n\) when \(n\equiv7\pmod{35}\) and \(m=-n-8\) otherwise.
+The original terms are the \(\lvert m+j\rvert\) for \(0\le j\le8\),
+in direct or reverse order. We obtain
+\[
+ m\equiv7\pmod{35},\qquad v_5(m+3)=v_7(m+7)=1.
+\]
+Here and below valuations of negative integers mean valuations of
+their absolute values. Let \(r\in\{0,1,2\}\) and \(s\in\{4,5,6\}\)
+be the offsets divisible by \(3\) in their respective triples.
+Any proper subinterval of length at least three contains offset
+\(3\) without offset \(8\), contains offset \(7\) without offset
+\(0\), or is one of \([0,2]\) and \([4,6]\). Thus the remaining
+conditions are
+\[
+ \begin{split}
+ 9\mid m+s &\ \Longrightarrow\ m\equiv1\pmod4,\\
+ 49\mid m\ \text{and}\ 9\mid m+r
+ &\ \Longrightarrow\ m\equiv1\pmod4 .
+ \end{split}
+\]
+Indeed in either exposed triple the alternatives to a simple \(3\)
+or \(7\) are exhausted by a simple \(2\), which occurs precisely
+when its even midpoint is \(2\bmod4\). The conditions give
+\(1224\) residue classes of \(n\bmod44100\). The attached
+checker also tests every proper subinterval directly.
+
+\section{A quadratic progression}
+The three products
+\[
+ m(m+7),\qquad U=(m+1)(m+6),\qquad (m+3)(m+4)
+\]
+are positive and form an arithmetic progression with difference six.
+Let \(g=\gcd(U,6)\), \(N=U/g\), and \(D=6/g\). We have \(g=2\)
+when \(m\equiv1\pmod3\), and \(g=6\) otherwise. The fractions are a
+primitive progression \(N-D,N,N+D\) with \(N>D>0\).
+The center factors are prime to \(5\) and \(7\), and the first
+outer product contains both \(7\)-terms. The final product
+contains the simple \(5\). No term can have a simple prime at least
+\(11\). Since \(D\) is odd, \(2\) cannot be simple in the product
+\((N-D)(N+D)\): the factors are both odd or both even.
+For \(g=2\) none of the three products contains \(3\).
+For \(g=6\), the three products contain the three multiples of
+\(3\) in the original block, one in each product, and exactly
+one of these multiples is divisible by \(9\). Dividing the three
+products by \(3\) can therefore create at most one simple \(3\).
+After removing the possible simple \(2\) from \(\Pone(N)\), the
+upper bounds for \((\Pone(N),\Pone(N^2-D^2))\) are
+\[
+  (1,5)\quad(g=2),\qquad (1,15)\ \text{or}\ (3,5)\quad(g=6).
+\]
+
+Apply OpenAI's Progressions theorem \cite[Appendix A]{progressions}
+in its appendix form, with
+\[
+ W_*(N)=N\left(\prod_{p^3\mid N}p\right)^{3.09}
+ \left(\prod_{v_p(N)\ge4}p^{v_p(N)-3}\right)^{1.801}.
+\]
+At \(b=\sqrt3\), the theorem bounds \(W_*(N)\) by \(2^{190}\)
+when \(g=2\) and \(2^{178}\) when \(g=6\). At
+\(b=1+\sqrt{5/8}\), it bounds \(N\) by \(2^{189}\) and
+\(2^{177.4}\), respectively, after dropping the nonnegative
+extra weight on the left. The script \texttt{caps.py} checks the
+twelve comparisons by rational upper and lower bounds on square
+roots and logarithms, treating \(v_2(N)=0,1,2,\ge3\) separately.
+In particular, \(n<2^{96}\) because \(n^2<U=gN\).
+
+Let \(k\) be the product of all primes at least \(11\) occurring
+to odd exponent in either of the two center factors
+\(\lvert m+1\rvert,\lvert m+6\rvert\). The two factors are coprime
+(they differ by five and neither is divisible by \(5\)), and such
+an exponent is at least three. Thus \(W_*(N)\ge Nk^{309/100}\).
+If \(n\ge 2^{65}\), the exact cutoff for \(k\) follows by comparing
+\[
+ k^{309}<g^{100}2^{100(J_g-130)},\qquad (J_2,J_6)=(190,178).
+\]
+It gives \(k\le876321\) for \(g=2\), and \(k\le84727\) for \(g=6\).
+
+\section{The large starts}
+Write the two center factors as \(K_s x^2,K_l y^2\) with squarefree
+\(K_s\le K_l\), and set \(\Delta=K_sK_l\). These squarefree
+parts are coprime, each is \(2\) or \(3\bmod5\), and their product
+is a nonsquare modulo \(7\), since the factors have residues
+\(1,6\bmod7\) up to simultaneous negation. If \(g=2\), then
+\(\Delta\equiv2\bmod3\) as well.
+We enumerate \(\Delta=tk\) with \(t\in\{1,2\}\) or
+\(\{1,2,3,6\}\) according as \(g=2\) or \(6\), and all squarefree
+divisor splits meeting these conditions. With \(X=K_sx\) and
+\(Y=y\) we must solve
+\[
+ X^2-\Delta Y^2=M,\qquad M=\pm5K_s,\qquad
+ 1\le Y\le \left\lfloor\sqrt{(2^{96}+8)/K_l}\right\rfloor .
+\]
+Also \(X,Y\) are coprime.
+
+Let \(p_j/q_j,p_{j+1}/q_{j+1}\) be successive convergents of
+\(\sqrt\Delta\) with \(q_j\le Y<q_{j+1}\).
+Their numerator--denominator vectors form a unimodular basis of determinant
+\(\pm1\). Write \((X,Y)=f(p_j,q_j)+v(p_{j+1},q_{j+1})\).
+As \(\lvert X-Y\sqrt\Delta\rvert\le5/Y\) and
+\(\lvert q_j\sqrt\Delta-p_j\rvert<1/q_{j+1}\), we have
+\(\lvert v\rvert<6\). For each integer \(-5\le v\le5\), put
+\[
+ A=p_j^2-\Delta q_j^2,\qquad
+ B=p_jp_{j+1}-\Delta q_jq_{j+1}.
+\]
+The determinant identity for consecutive convergents then gives
+\[
+ f=\frac{-Bv\pm\sqrt{\Delta v^2+AM}}{A}.
+\]
+Here \(A\ne0\) because \(\Delta\) is nonsquare; divisibility,
+the Pell equation, and both denominator bounds are checked exactly.
+This enumerates every candidate. We reconstruct \(n\) by subtracting
+one or two from the lesser center factor in the direct or reflected
+orientation, respectively.
+
+The two branches check \(60303\) and \(34113\) squareclass splits,
+respectively. The \(326\) distinct starts passing the local tests
+each have an explicit prime \(p\ge11\) dividing one factor to
+exponent one. All witnesses, independent counts, and the source
+for this computation are included in the archive.
+
+\section{The small starts}
+For \(n<2^{65}\), let \(S\) be the unique odd member of the
+center pair in absolute value. It is prime to \(5\) and \(7\).
+It follows that
+\[
+ S=3^a k^3u^2,\qquad S\le2^{65}+6,
+\]
+with \(k\) squarefree and \(k,u\) prime to \(210\); the triple
+\((a,k,u)\) is unique. For each coefficient \(3^ak^3\), the
+local \(5,7\) conditions and \(\gcd(u,6)=1\) select exact residue
+classes of \(u\) modulo \(7350=6\cdot25\cdot49\) in each
+orientation and for each center offset. A direct scan visits
+all their positive representatives up to the square-root
+bound on \(u\). For sign \(\sigma\in\{1,-1\}\) and offset \(j\in\{1,6\}\),
+it sets \(m=\sigma S-j\) and \(n=S-j\) if \(\sigma=1\), or
+\(n=S+j-8\) if \(\sigma=-1\). It applies the \(n\) range and remaining local
+tests before testing the block.
+
+For its terminal test, the program first looks for a simple
+prime \(p\ge11\) by modular arithmetic. If none is found, it
+strips primes at most \(8192\) from each term, checking their
+valuations, and tests each remaining cofactor for being a square
+or cube. This last test is exact: the cofactor has at most four
+prime factors with multiplicity, since \(8193^5>2^{65}+7\). A
+partition of at most four with no singleton is empty, \(2\), \(3\),
+\(4\), or \(2+2\). The test therefore recognizes precisely the
+powerful cofactors.
+
+The scan used \(737840\) squarefree kernels and \(2406227\)
+coefficients, and visited \(339864906\) wheel representatives.
+Of these, \(219966324\) passed the full local tests. An initial
+simple-prime test excluded \(219862919\); of the rest, \(38488\)
+were excluded by an explicit simple prime and \(64917\) by the
+exact cofactor test. No start remained. An independent computation
+checked the range counts and all \(1224\) admissible classes; the
+source, arithmetic tests and complete run output are in the
+reproduction archive. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section*{AI Usage}
+OpenAI Dot, using GPT-6.3 Astra (Max), assisted with the reductions,
+implementation, and manuscript. Separate reviews checked the inequalities,
+enumeration, and witness tests.
+
+\begin{thebibliography}{9}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems
+and Results in Combinatorial Number Theory}, L'Enseignement Math\'ematique,
+Geneva, 1980; see \href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{E82} P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1982-08.pdf#page=4}{\emph{Miscellaneous problems in number theory}},
+Congr. Numer. \textbf{34} (1982), 25--45, p.~28.
+\bibitem{short} A. Kravatskiy, \href{https://github.com/alexlegeartis/MathNotSlop/tree/a83f440cffb09ae3ad809d992dc714b7e6fbb1ad/results/number-theory/erdos-137-perfect-power-center}{Erd\H{o}s Problem 137 for three through eight consecutive factors}, SLOP, 2026.
+\bibitem{progressions} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture
+and gaps in powerful progressions}, 14 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13015-L13038}{Pinned Progressions theorem}.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,13 @@
-# Erdős Problem 137 for three through eight consecutive factors (1980)
+# Erdős Problem 137 for three through nine consecutive factors (1980)
+
+## Nine consecutive factors
+
+**Theorem.** Every product of nine consecutive positive integers has a prime divisor of exponent one.
+
+A quadratic progression and a generalized Pell computation exclude starts at least \(2^{65}\): every one of 326 surviving starts has an explicit prime of exponent one. The exact smaller-start enumeration visits 339,864,906 congruence representatives, of which 219,966,324 pass the full local tests. None survives the prime or cofactor test. The unrestricted problem remains open.
+
+- [Proof (PDF)](length-nine.pdf) · [LaTeX](length-nine.tex)
+- [Reproduction archive](length-nine-replay.tar.xz) · [Large-start prime witnesses](length-nine-witnesses.txt) · [Small-start receipt](length-nine-receipt.txt)
 
 ## Eight consecutive factors
 
