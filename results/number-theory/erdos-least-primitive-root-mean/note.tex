@@ -1,0 +1,306 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Li}{\operatorname{Li}}
+\title[Mean least primitive roots]{Finite Means for Least Primitive Roots\\
+{\normalsize Erd\H{o}s's 1961 question}}
+\author{Alexey Kravatskiy}
+\dedicatory{\normalfont Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning)}
+\hypersetup{pdfauthor={Alexey Kravatskiy}}
+\thanks{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}.}
+\date{December 2026}
+\subjclass[2020]{11A07, 11N05, 11N36, 11R45}
+\keywords{Least primitive root, primitive primes, average order, Chebotarev}
+\begin{document}
+\begin{abstract}
+Let \(g(p)\) and \(G(p)\) be the least positive primitive root and
+the least prime primitive root modulo \(p\). From the extended
+Riemann hypothesis for Dedekind zeta functions and Dirichlet
+\(L\)-functions we derive that both functions have finite positive
+limiting means, answering the question of Erd\H{o}s. In fact every
+fixed positive moment converges. The tail of \(G(p)\) is bounded
+uniformly by any prescribed inverse power of the threshold. We
+control the large divisors of \(p-1\) jointly across many possible
+bases, using the order of the subgroup they generate.
+\end{abstract}
+\maketitle
+
+\section{The original question}
+
+For a prime \(p\), write \(g(p)\) for the least positive generator
+of \(\mathbb F_p^\times\), and \(G(p)\) for the least generator
+that is prime as a rational integer. In 1961 Erd\H{o}s asks for the
+analogue of his quadratic-nonresidue mean for the least primitive
+root \cite[p.~11, bottom paragraph]{erdos61}. In his English
+restatement, discussing bounds for \(r(p)=g(p)\), he writes
+\cite[p.~233]{erdos}:
+\begin{center}
+\begin{minipage}{0.80\linewidth}\centering
+It seems very hard to prove that
+\[
+ \sum_{p<x}r(p)=(1+o(1))\frac{cx}{\log x}.
+\]
+\href{https://www.renyi.hu/~p_erdos/1965-17.pdf#page=39}{Erd\H{o}s (1965), p.~233.}
+\end{minipage}
+\end{center}
+Elliott and Murata formulated a finite limiting mean explicitly
+\cite[(1.1)]{em97}; see also Murata's conference account
+\cite[(1)]{murata96}. Fan and Pollack \cite[end of \S1]{fp25}
+still list the ordinary finite mean as open assuming GRH.
+Their own theorem fixes the base and minimizes the prime
+modulus; the mean considered here reverses these roles.
+
+\begin{theorem}\label{thm:main}
+Assume the Riemann hypothesis for Dedekind zeta functions of
+number fields and for primitive Dirichlet \(L\)-functions.
+Then \(g(p)\) and \(G(p)\) each have a finite positive limiting
+mean as \(p\) ranges over the primes in increasing order.
+In fact, each fixed positive real moment converges.
+For every \(A>0\) there is a constant \(C_A\) such that,
+uniformly for sufficiently large \(x\) and every \(y\ge2\),
+\begin{equation}\label{eq:tail}
+ \#\{p\le x:G(p)>y\}\le C_A\pi(x)y^{-A}.
+\end{equation}
+\end{theorem}
+
+The two hypotheses are the statements formalized in
+OpenAI's December 12, 2026 release \cite{erh}, independently
+replayed by Sutherland \cite{sutherland}. We prove the
+implication and do not claim a new proof of ERH or a Lean
+formalization of the implication.
+
+\section{Analytic preliminaries and parameters}\label{sec:params}
+
+By Martin \cite[Corollary~3.1]{martin}, under Dirichlet GRH the \emph{least prime} primitive root satisfies
+\[
+  G(p)\ll [\omega(p-1)\max\{1,\log\omega(p-1)\}]^4(\log p)^2\ll (\log(2p))^6 .
+\]
+The final step uses \((\omega(n)+1)!\le n\) and the elementary factorial lower bound. Martin also attributes the prime-case bound to Shoup. Hence to prove \eqref{eq:tail} it is enough to take \(y\le C(\log(2x))^6\) for an absolute \(C\). Choose \(u=1/16\) and \(L=\lfloor y^u\rfloor\), and henceforth assume \(y\ge Y_0\) for a fixed sufficiently large number allowed to depend on \(A\). Let \(\mathcal Q=\{q\text{ prime}:L<q\le y\}\), \(J=|\mathcal Q|\asymp y/\log y\). Only primes \(p>y\) need be analyzed: the \(O(y)\) smaller primes have count \(o(\pi(x)y^{-A})\) uniformly in this range. For such \(p\), all tested \(q\) are units modulo \(p\).
+
+We use Lagarias and Odlyzko \cite[Theorem~1.1]{lo}. For finite Galois \(K/\mathbb Q\) of degree \(n\), absolute discriminant \(D\), and a conjugacy class, its count is its relative size times \(\operatorname{Li}x\), with error at most \(O(\sqrt x(\log |D|+n\log x))\). This weaker form follows directly from (1.3). It therefore gives error \(O(n\sqrt x(\log |D|+n\log x))\) for any conjugacy-invariant real function bounded by \(1\), by summing the errors for single classes. For completely split primes the single-class bound suffices. Mertens' theorem is only used for the lower bound on the conditional density of surviving the small obstructions.
+
+We use the following elementary estimates for discriminants. With base \(F=\mathbb Q(\zeta_m)\) the root discriminant is at most \(m\). Adjoining a positive real root of \(X^k-a\), \(a\in\mathbb Z_{>0}\), increases the logarithm of the root discriminant by at most \(k\log k+(k-1)\log a\). Indeed the discriminant of the monic minimal polynomial divides that of \(X^k-a\), since the latter factors into monic integral polynomials, and its order discriminant bounds the corresponding relative field discriminant. Taking norms and using the tower formula proves the asserted bound. This also shows ramification occurs only at primes dividing \(m\prod ka\) for a tower of these adjunctions.
+
+Fix a positive integer \(r\) large in terms of \(A\) (for instance \(r>32(A+2)\)) and \(\eta=1/(100(r+1))\). For all sufficiently large \(x\), \(L<x^\eta\) uniformly in \(y\le C(\log(2x))^6\). A prime \(q\in\mathcal Q\) is a primitive root exactly when it passes the tests \textquotedblleft not an \(\ell\)th power\textquotedblright  for every prime \(\ell\mid p-1\). These obstructions are treated in three ranges.
+
+\section{Small obstructions}
+
+Put \(m=\prod_{\ell\le L,\ \ell\ {\rm prime}}\ell\). Define \(X_q(p)=1\) if \(q\) is not an \(\ell\)th power modulo \(p\) for every \(\ell\le L\) dividing \(p-1\), and set
+\[
+  \delta(p)=\prod_{\substack{\ell\le L\\\ell\mid p-1}}(1-1/\ell).
+\]
+Mertens' product theorem gives \(\delta(p)\gg(\log(2L))^{-1}\) for all \(p\).
+
+For every tuple of \(j\le2r\) \emph{distinct} \(q_i\in\mathcal Q\), use the splitting field
+\[
+  K=\mathbb Q(\zeta_m,q_1^{1/m},\ldots,q_j^{1/m}).
+\]
+Because each \(q_i>L\), it is unramified in the field generated by earlier radicals, by the discriminant support above. \(X^m-q_i\) is Eisenstein at every prime over \(q_i\) of that field (normalized valuation of \(q_i\) is \(1\)). The extension degree at each step is \(m\). Thus for each fixed cyclotomic restriction \(a\in(\mathbb Z/m)^\times\) the lifts are in bijection with all tuples \(t\in(\mathbb Z/m)^j\), given by the factors \(\zeta_m^{t_i}\) in the action on the radicals. For an active \(\ell\) (\(\ell\mid m,\ a\equiv1\bmod\ell\)), \(q_i\) is an \(\ell\)th power modulo \(p\) exactly when \(t_i=0\bmod\ell\): \(p\) fixes all \(\ell\)th roots of unity and \(p\) is unramified in the splitting field. Consequently the \(X_{q_i}\) are independent Bernoulli variables of mean \(\delta(a)\) in each Frobenius fibre over \(a\). As class functions they are conjugacy invariant: zero versus nonzero of an \(\ell\)-coordinate when \(a\equiv1\bmod\ell\) records whether Frobenius fixes a root of a split-reduction binomial, equivalently all its roots.
+
+Since \(\log m=O(L)=O((\log x)^{6/16})\), the degrees and logarithms of discriminants of all the fields used here are \(x^{o(1)}\), uniformly in \(y\) and the tuple for fixed \(r\); this follows also from the crude tower bound in Section~\ref{sec:params}. Effective Chebotarev permits averaging each monomial in the variables \(X_q-\delta\) with error \(x^{1/2+o(1)}\). Omitting \(p\le y\) adds at most \(O(y)\) per bounded monomial. In the exact model the expectation of such a monomial is zero if any distinct index appears with exponent one, by conditioning on the cyclotomic restriction; otherwise its magnitude is at most \(1\). Expanding the moment therefore gives
+\[
+ \sum_{y<p\le x}\left(\sum_{q\in\mathcal Q}(X_q(p)-\delta(p))\right)^{2r}
+ \ll_r J^r\operatorname{Li}(x)+J^{2r}x^{1/2+o(1)}.
+\]
+There are \(O_r(J^r)\) tuples with no singletons, since they have at most \(r\) distinct entries. Markov's inequality now yields
+\[
+ \frac{\#\{y<p\le x:\sum_qX_q(p)<\tfrac12\delta(p)J\}}{\pi(x)}
+ \ll_r \frac{(\log(2L))^{2r}}{J^r}+x^{-1/2+o(1)}. \tag{2}\label{eq:small}
+\]
+Outside this exceptional set at least \(cJ/\log(2L)\) candidates remain, for an absolute \(c>0\).
+
+\section{Middle obstructions}
+
+Call \(q\in\mathcal Q\) middle-bad at \(p\) when some prime \(L<\ell\le x^\eta\) divides \(p-1\) and \(q\) is an \(\ell\)th power modulo \(p\). For distinct \(q_1,\ldots,q_r\), assign one \(\ell_i\) in this range to each. The corresponding simultaneous obstruction is complete splitting of \(p>y\) in
+\[
+ E=\mathbb Q\bigl(\zeta_{\prod_{\ell\text{ distinct}}\ell},q_i^{1/\ell_i}:1\le i\le r\bigr).
+\]
+There is no exceptional ramification of a prime satisfying all the assigned obstructions: \(p\ne q_i\) since \(p>y\), and \(\ell_i\mid p-1\) implies \(p\ne\ell_i\). Conversely the unramified split primes satisfy every condition, since splitting of the cyclotomic field gives \(p\equiv1\bmod\ell_i\), and splitting of the binomials is equivalent to the required residue condition.
+
+If \(s_\ell\) bases were assigned the same \(\ell\), then the corresponding \(\ell\)-Kummer field over the cyclotomic base has degree \(\ell^{s_\ell}\), including when one tested base equals a prime dividing the cyclotomic modulus. Indeed the only possible relation \(\prod q_i^{b_i}\in F^{\times\ell}\) in the abelian cyclotomic base \(F\) would make its positive real \(\ell\)th root lie in \(F\). Its field is a real normal extension of \(\mathbb Q\); as \(\ell\) is odd, that binomial has only one real root, so the root is rational. Unique factorization forces all \(b_i=0\bmod\ell\). The \(\ell\)-power-degree extensions for distinct \(\ell\) are Galois and of pairwise coprime degrees, hence their degrees multiply over \(F\). Thus
+\[
+  [E:\mathbb Q]=\prod_{\ell\ {\rm distinct}}(\ell-1)\ell^{s_\ell}. \tag{3}
+\]
+The assigned \(\ell\)'s need not be distinct. For each of the finitely many partitions of the indices according to equal assignments, summing reciprocals of (3) and dropping the distinctness restriction on the blocks is bounded by the product of \(\sum_{\ell>L}((\ell-1)\ell^s)^{-1}\ll_s L^{-s}\) for the block sizes \(s\). The total main term over assignments is \(\ll_r L^{-r}\operatorname{Li}x\).
+
+For every assignment \(n_E\le x^{2r\eta}\) and \(\log|D_E|\ll_r x^{(2r+1)\eta}\log x\) by Section~\ref{sec:params}: the cyclotomic modulus is at most \(x^{r\eta}\), each polynomial exponent is at most \(x^\eta\), and \(q_i\le y\). Summing Chebotarev's single-class error over at most \(x^{r\eta}\) assignments gives \(O_r(x^{1/2+(3r+1)\eta}\log x)=O_r(x^{3/5})\), uniformly. Therefore
+\[
+ \#\{y<p\le x:\ q_1,\ldots,q_r\text{ all middle-bad}\}
+ \ll_r L^{-r}\operatorname{Li}x+x^{3/5}.
+\]
+Let \(M(x,y)\) count primes \(y<p\le x\) with at least
+\(cJ/(2\log(2L))\) middle-bad candidates. Sum over all \(r\)-element
+subsets and divide by the number of subsets among this many candidates.
+Then
+\[
+ \frac{M(x,y)}{\pi(x)}
+ \ll_r \left(\frac{\log(2L)}{L}\right)^r+x^{-2/5+o(1)}. \tag{4}\label{eq:middle}
+\]
+The choice \(y\ge Y_0(r)\) ensures the threshold is at least \(2r\).
+
+\section{Large obstructions}\label{sec:large}
+
+Call a candidate large-bad when a prime \(\ell>x^\eta\) dividing \(p-1\) makes it an \(\ell\)th power. At most \(1/\eta\) distinct such \(\ell\) divide \(p-1\). If at least \(cJ/(2\log(2L))\) candidates are large-bad, one assigned \(\ell\) must spoil at least \(R=\lceil 2/\eta\rceil\) of them once \(Y_0\) is large enough; \(J/\log L\) grows unboundedly. Choose these distinct \(q_1,\ldots,q_R\). They generate a subgroup of size \(\le(p-1)/\ell\le x^{1-\eta}\). This is a joint statement in \(R\) bases and is the reason no separate estimate in the classical near-\(\sqrt x\) range is needed.
+
+Let \(H=\lfloor x^{(1-\eta)/R}\rfloor+1\). Among the \((H+1)^R>x^{1-\eta}\) products \(\prod q_i^{a_i}\pmod p\) for \(0\le a_i\le H\), two coincide. For their nonzero exponent difference \(v\in[-H,H]^R\cap\mathbb Z^R\), \(p\) divides the nonzero integer
+\[
+  \prod_i q_i^{\max(v_i,0)}-\prod_i q_i^{\max(-v_i,0)}.
+\]
+Nonzero follows from unique factorization, since \(v\ne0\) and the bases are distinct rational primes. Its logarithmic absolute value is at most \(RH\log y\). Multiplying these nonzero integers over the \(O_R(H^R)\) possible nonzero \(v\) shows that the total number of distinct primes arising for this fixed set of bases is \(O_R(H^{R+1}\log y)\), by dividing the log of the absolute product by \(\log 2\). Summing over at most \(y^R\) choices, and using
+\[
+ (1-\eta)(1+1/R)\le (1-\eta)(1+\eta/2)<1-\eta/2,
+\]
+gives \(O_{r}(x^{1-\eta/2}y^R\log y)\) exceptions. Since \(y\le C(\log(2x))^6\), their normalized number is \(O_r(x^{-\eta/2+o(1)})\). This is the elementary short multiplicative relation argument underlying rank-based order bounds; its role here is uniform control of a shared large obstruction, not the assertion that a large generated group has one primitive generator among the listed bases.
+
+\section{Uniform tail and the means}
+
+If \(G(p)>y\), all candidates that passed small tests must be middle- or large-bad. Either \eqref{eq:small} applies or there are at least \(cJ/\log(2L)\) small-test survivors, so one of \eqref{eq:middle} and the exception of Section~\ref{sec:large} applies. Thus the normalized number is
+\[
+ \ll_r \frac{(\log(2L))^{2r}}{J^r}
+       +\left(\frac{\log(2L)}{L}\right)^r
+       + x^{-\eta/2+o(1)} .
+\]
+This is \(O_A(y^{-A})\) for the chosen \(r\), since \(J\asymp y/\log y\), \(L=\lfloor y^{1/16}\rfloor\), and \(y\) is at most a fixed power of \(\log x\). Restore \(p\le y\), absorb bounded \(y<Y_0\) into the constant, and use the pointwise cap for larger \(y\). This proves \eqref{eq:tail}.
+
+For each fixed integer \(n\), the density of \(g(p)>n\) (and \(G(p)>n\)) exists by finite simultaneous Artin densities under ERH: apply finite inclusion--exclusion to the integer bases \(2,\ldots,n\) (or the prime bases \(\le n\)), omitting squares which cannot be primitive at odd \(p\). See \href{https://doi.org/10.4064/aa-29-2-113-146}{Matthews, Acta Arith. 29 (1976), 113--146} and Elliott--Murata \cite[\S4]{em97}. For least prime primitive roots, Paszkiewicz and Schinzel also give the explicit fixed-value densities in \href{https://doi.org/10.1090/S0025-5718-02-01370-4}{Math. Comp. 71 (2002), 1307--1321}. Alternatively this existence does not require the full simultaneous theorem: truncate the obstruction primes at a fixed \(T\). The resulting finite Frobenius events have densities by ordinary Chebotarev. For each one of the finitely many nonsquare fixed bases \(b\), the density of its truncated true/full false event is the difference of the finite truncation density and the Hooley density \(A(b)\); Hooley's theorem identifies \(A(b)\) with the limit of the truncation densities as \(T\to\infty\), by its absolutely convergent splitting-field series. The error for any finite Boolean combination is at most the sum of those differences, which vanishes when \(T\to\infty\).
+
+Since \(g(p)\le G(p)\), \eqref{eq:tail} bounds both tails uniformly. For \(f=g,G\) and \(s>0\), use
+\[
+ \frac1{\pi(x)}\sum_{p\le x}f(p)^s
+  =\sum_{n\ge0}((n+1)^s-n^s)\frac{\#\{p\le x:f(p)>n\}}{\pi(x)} .
+\]
+For \(A>s\) the series is dominated by a summable sequence independent of large \(x\). The limiting mean (and each moment) is the corresponding series of finite-event densities, finite and positive. The constant \(s=1,\ f=g\) is the conjectured first moment; no numerical value is needed to prove existence, and we do not claim a new computation of the approximate value reported in 2025. This treatment is for prime moduli, not \(p^2\) or \(2p^2\); a Wieferich obstruction at those moduli is outside the proof.
+
+\section{Related Work}
+
+Burgess and Elliott \cite{be68} gave logarithmic bounds for the
+mean of \(g(p)\). Murata \cite[\S3]{murata91} and Elliott--Murata
+\cite{em97} showed convergence of moments of order below
+\(1/2\) under GRH. Murata's Hypothesis A in \cite[p.~12]{murata96}
+isolates the difficulty of counting the residue condition in the
+near-\(\sqrt{x}\) range for a single base. Our proof instead
+bounds the primes at which one large divisor of \(p-1\) spoils
+many candidate bases simultaneously.
+
+Matthews \cite{matthews}, Elliott--Murata \cite[\S4]{em97}, and
+Paszkiewicz--Schinzel \cite{paszk} determine fixed-value
+densities under GRH. Pappalardi \cite[Theorem 4.13]{pappathesis}
+also obtains a uniform formula for the existence of a primitive
+root among the first \(j\) odd primes with an error exponential in
+\(j\) times \(x\log\log x/\log^2 x\); this error does not give
+uniform integrability up to the pointwise polylogarithmic cap.
+The short-relation bound for the reduction of a finitely generated
+subgroup is classical; see \cite[Appendix A]{pappathesis} and
+\cite{pappa96}. Martin \cite{martin} gives the pointwise cap, not
+the mean.
+
+Fan and Pollack \cite{fp25} solve the dual first-moment question
+under GRH and expressly leave the present mean open. The recent
+pointwise result of Ford, Gabdullin and Granville \cite{fgg26}
+improves the exponent \(1/4\) on a density-one set of moduli but
+does not give a finite mean. Vojdanovski \cite{voj26} and the
+OpenAI October 2026 primitive-root papers address fixed
+prescribed bases, not the least base as the modulus varies.
+Our use of OpenAI's released input is the December ERH
+\cite{erh}. No priority claim is based on this search.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the tail argument,
+checked the original and recent sources, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{be68}
+D. A. Burgess and P. D. T. A. Elliott, \emph{The average of the least
+primitive root}, Mathematika \textbf{15} (1968), 39--50.
+\href{https://doi.org/10.1112/S0025579300002357}{doi:10.1112/S0025579300002357}.
+
+\bibitem{em97}
+P. D. T. A. Elliott and L. Murata, \emph{On the average of the least
+primitive root modulo \(p\)}, J. London Math. Soc. \textbf{56}
+(1997), 435--454.
+\href{https://doi.org/10.1112/S0024610797005310}{doi:10.1112/S0024610797005310}.
+
+\bibitem{erdos61}
+P. Erd\H{o}s, \emph{Sz\'amelm\'eleti megjegyz\'esek I}, Mat. Lapok
+\textbf{12} (1961), 10--17.
+\href{https://www.renyi.hu/~p_erdos/1961-23.pdf#page=2}{Scan, p.~11}.
+
+\bibitem{erdos}
+P. Erd\H{o}s, \emph{Some recent advances and current problems in number
+theory}, Lectures on Modern Mathematics, Vol.~III, Wiley, 1965,
+196--244. \href{https://www.renyi.hu/~p_erdos/1965-17.pdf#page=39}{Scan, p.~233}.
+
+\bibitem{fp25}
+K. S. Fan and P. Pollack, \emph{Counting primes with a given primitive
+root, uniformly}, Mathematika (2025).
+\href{https://doi.org/10.1112/mtk.70055}{doi:10.1112/mtk.70055}.
+
+\bibitem{fgg26}
+K. Ford, M. R. Gabdullin and A. Granville, \emph{Primes with small
+primitive roots}, J. Th\'eor. Nombres Bordeaux \textbf{38} (2026).
+\href{https://doi.org/10.5802/jtnb.1355}{doi:10.5802/jtnb.1355}.
+
+\bibitem{lo}
+J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of the
+Chebotarev density theorem}, in Algebraic Number Fields:
+\(L\)-functions and Galois Properties, Academic Press, 1977,
+409--464.
+\href{https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf#page=4}{Theorem 1.1}.
+
+\bibitem{martin}
+G. Martin, \emph{The least prime primitive root and the shifted
+sieve}, Acta Arith. \textbf{80} (1997), 277--288.
+\href{https://doi.org/10.4064/aa-80-3-277-288}{doi:10.4064/aa-80-3-277-288}.
+
+\bibitem{matthews}
+K. R. Matthews, \emph{A generalisation of Artin's conjecture
+for primitive roots}, Acta Arith. \textbf{29} (1976), 113--146.
+\href{https://doi.org/10.4064/aa-29-2-113-146}{doi:10.4064/aa-29-2-113-146}.
+
+\bibitem{murata91}
+L. Murata, \emph{On the magnitude of the least primitive root},
+Ast\'erisque \textbf{198--200} (1991), 253--257.
+\href{https://www.numdam.org/item/?id=AST_1991__198-199-200__253_0}{Primary source}.
+
+\bibitem{murata96}
+L. Murata, \emph{On the average of the least primitive root modulo
+\(p\)}, RIMS K\^oky\^uroku \textbf{958} (1996), 10--13.
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0958-2.pdf}{Primary source}.
+
+\bibitem{erh}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta
+functions}, December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Formal statement scope at revision \texttt{0a7d702b}}.
+
+\bibitem{pappathesis}
+F. Pappalardi, \emph{On Artin's Conjecture for Primitive Roots},
+Ph.D. thesis, McGill University, 1993.
+\href{https://papparnta.github.io/pappa/papers/PhDthesis.pdf}{Primary source}.
+
+\bibitem{pappa96}
+F. Pappalardi, \emph{On the order of finitely generated subgroups
+of \(\mathbb Q^*\) \((\bmod\,p)\) and divisors of \(p-1\)},
+J. Number Theory \textbf{57} (1996), 207--222.
+\href{https://doi.org/10.1006/jnth.1996.0044}{doi:10.1006/jnth.1996.0044}.
+
+\bibitem{paszk}
+A. Paszkiewicz and A. Schinzel, \emph{On the least prime primitive
+root modulo a prime}, Math. Comp. \textbf{71} (2002), 1307--1321.
+\href{https://doi.org/10.1090/S0025-5718-02-01370-4}{doi:10.1090/S0025-5718-02-01370-4}.
+
+\bibitem{sutherland}
+A. Sutherland, \emph{The extended Riemann hypothesis: verification
+status}, December 2026. \url{https://math.mit.edu/~drew/erh/}.
+
+\bibitem{voj26}
+V. Vojdanovski, \emph{An unconditional Artin--Matthews theorem for
+simultaneous primitive roots}, Hexagon preprint, November 2026.
+\href{https://hexagonmath.org/pdf/2611.00341v1}{2611.00341v1}, Theorem 1.1.
+
+\end{thebibliography}
+\end{document}
