@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\vp}{v_p}
+\newcommand{\hsp}{h_{\mathrm{sp}}}
+\newcommand{\Log}{\log}
+
+\title{Powerful Fibonacci and Lucas numbers\\(Ribenboim's 2002 question)}
+\author{Posted by Alexey Kravatskiy}
+\thanks{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}. Assisted by OpenAI Dot.}
+\date{16 December 2026}
+\subjclass[2020]{11B39, 11D61, 11Y11}
+\keywords{Fibonacci numbers, Lucas numbers, powerful numbers, spectral height inequality}
+
+\begin{document}
+\begin{abstract}
+The positive powerful Fibonacci numbers are \(1,8,144\), and
+the positive powerful Lucas numbers are \(1,4\). We obtain an
+explicit index cutoff of \(400\) by applying the first-order
+spectral height inequality to a cyclotomic cover of a quadratic
+unit orbit. A finite prime-witness certificate finishes the
+classification. For every positive integer \(b\), any term of
+either sequence that is \(b\) times a powerful number has index
+less than \(400+11\log b\).
+\end{abstract}
+\maketitle
+
+\section{The question}
+A positive integer is \emph{powerful} if every prime dividing it
+divides it at least twice. Let \(F_n\) and \(L_n\) denote the
+Fibonacci and Lucas sequences, respectively. Their initial
+pairs are \(F_0=0,F_1=1\) and \(L_0=2,L_1=1\), and both
+satisfy \(X_{n+2}=X_{n+1}+X_n\). A proper power is powerful,
+but the converse fails in general. Ribenboim asked whether the
+distinction occurs in either of these two sequences
+\cite[\S4.2, p.~341]{Rib02}:
+\begin{quote}
+Non \`e noto se esistano numeri di Fibonacci o numeri di Lucas che
+non siano potenze proprie ma che siano numeri potenti.
+\end{quote}
+His Theorem~4.4 gives finiteness under the classical \(abc\)
+conjecture, without deciding whether there are any powerful
+terms greater than one other than proper powers.
+
+\begin{theorem}\label{thm:list}
+The powerful Fibonacci terms occur precisely at \(n=1,2,6,12\),
+and the powerful Lucas terms occur precisely at \(n=1,3\).
+Thus neither sequence contains a powerful term greater than one
+that is not a proper power.
+\end{theorem}
+Here \(F_0=0\) is not a positive integer, and \(L_0=2\) is not
+powerful. The usual sign formulas for negative indices give no
+new positive values.
+
+\begin{theorem}\label{thm:effective}
+Put
+\[
+ \varphi=\frac{1+\sqrt5}{2},\qquad H=n\log\varphi,\qquad
+ q_*=1-\sqrt{5/8},\qquad
+ S(N)=\sum_{\substack{p>5\\\vp(N)=1}}\log p .
+\]
+For \(n\ge400\), separately for \(N=F_n\) and for \(N=L_n\),
+\[
+ q_*S(N)\ge (q_*-1/6)H-q_*(\log n+4)-6>0.
+\]
+If a positive term of either sequence is \(b\) times a powerful
+integer with \(b\ge1\), then its index is less than
+\(400+11\log b\).
+\end{theorem}
+
+\section{The spectral input}
+We use the \emph{Spectral inequality} and its \emph{Frame
+estimate} in \cite{Spectral}, at the precise revision linked in the
+bibliography. The base and splitting fields for its coordinates are
+\[
+ F=\Q(\sqrt3),\quad K=\Q(\zeta),\quad \zeta=e^{\pi i/6},\qquad
+ P_0=\begin{pmatrix}1&\zeta\\1&\zeta^{-1}\end{pmatrix},\qquad
+ \Lambda(t)=(t,1)P_0 .
+\]
+The split height \(\hsp\) uses the Euclidean norm of the row
+after applying \(P_0^{-1}\) at each complex embedding, and
+sup norms at all finite places. Norm logarithms are averaged
+with the usual local-degree normalization. In particular, for
+a finite place \(v\) over \(p\) of a field \(E\), put
+\(\omega_v=[E_v:\Q_p]/[E:\Q]\), so
+\(\sum_{v\mid p}\omega_v=1\).
+We set
+\[
+ b_*=1+\sqrt{5/8},\quad a=\frac{3}{8b_*},\quad
+ B=\log(b_*/a),\quad R=a^{-1}-b_*^{-1},\quad \Theta=-0.9752 .
+\]
+These are the second quadratic interval and archimedean
+constant from \cite{Spectral}; the rational comparisons are
+also checked in the companion verifier.
+
+For a totally imaginary \(E\supset F\) Galois over \(\Q\), let
+\(k=[E:F]\), and let \(D_F=(\log|\operatorname{disc}F|)/2\).
+In our situation the frame version of the spectral inequality is
+\begin{equation}\label{eq:spectral}
+ \begin{split}
+ \sum_v\omega_v(\Psi_v-w_v\log2)
+ &\le R\left(2\hsp+\log(k/2)+B+2D_F+4\Theta\right)
+       +2\epsilon\sum_v\omega_vw_v,\\
+ \Psi_v&=\int_a^{b_*}\min(w_v,d_v/u,\,2c_v/u-w_v)\,\frac{du}{u}.
+ \end{split}
+\end{equation}
+Here \(w_v\) is the local weight, \(c_v,d_v\) are local bounds
+for a coordinate and its first-order coefficient, and \(\epsilon\le
+1/2\) bounds the off-diagonal modulus of the normalized conjugate
+frame. In addition to the exact local conditions, we verify rank
+two and stability in the next two sections. The frame lemma
+counts the \(k\) conjugates over \(F\) with multiplicity; distinct
+projective directions are not required.
+
+\section{A unit orbit and its local bounds}
+Let \(\varphi'=-\varphi^{-1}\). Fix \(n\ge400\), and set
+\(\sigma=1\) for \(N=F_n\), and \(\sigma=-1\) for \(N=L_n\).
+Choose \(\eta\in\{1,i\}\) with \(\eta^2=\sigma(-1)^n\), and then
+choose \(z\) with
+\begin{equation}\label{eq:cover}
+ z^6=\eta\varphi^{-n},\qquad z^{12}=\sigma(\varphi'/\varphi)^n.
+\end{equation}
+Set \(M=K(\sqrt5)\), \(E=M(z)\) and \(\lambda=\Lambda(z)\).
+The conjugates of \(z^{12}\) are itself and its inverse, so
+every conjugate of \(z\) lies in
+\(\mu_{12}z\cup\mu_{12}z^{-1}\subset E\). Thus \(E/\Q\) is
+Galois. It is totally imaginary since \(i\in E\); by
+\eqref{eq:cover}, \(k\le24\). The element \(z\) is a unit, and
+\(P_0\) is unimodular over \(\OO_K\), its determinant being
+\(-i\). Also \(K/F\) is unramified at all finite places: the
+equation \(X^2-\sqrt3 X+1=0\) for \(\zeta\) has discriminant
+\(-1\). The Minkowski bound \(\sqrt{12}/2<2\) shows that \(F\)
+has class number one, so each \(F\)-line admits a primitive
+integral row which extends to a basis.
+
+Write \(V_v\) for the valuation with \(V_v(p)=1\) at \(v\mid p\).
+The first-order comparisons use the completion \(F_0\) of \(F\)
+below \(v\), and its evaluation \(\theta\) and first-order
+generator \(\xi\), in the notation of \cite{Spectral}. An
+integral lift difference with evaluation zero belongs to
+\(\xi A_{F_0}\). The transfer lemma gives first coefficient of
+valuation at least \(V_v(s)-V_v(\pi_{F_0})\) relative to a
+multiplicative lift if \(s\) is integral and unramified.
+For general integral elements the bound
+\(V_v(\theta b_s)\ge-\Delta\) for the first coefficient is
+called defect at most \(\Delta\). A common nonnegative defect
+bound is preserved by sums, products and inversion of units.
+
+If \(p>5\), \(M/F\) is unramified locally; the unit sixth-root
+equation \eqref{eq:cover} has unit derivative and \(z\) is
+unramified over \(F_0\). Binet's formulas give
+\begin{equation}\label{eq:contact}
+ 1-z^{12}
+ =\begin{cases}\sqrt5 F_n/\varphi^n&(\sigma=1),\\
+ L_n/\varphi^n&(\sigma=-1).\end{cases}
+\end{equation}
+Activate the places over such \(p\) with \(m=\vp(N)\ge2\).
+The twelve roots \(\mu_{12}\subset E\) remain distinct under
+reduction. Consequently there is a unique \(t\in\mu_{12}\)
+with \(V_v(z-t)>0\), and \(V_v(z-t)=m\) by
+\eqref{eq:contact}. The root is defined by a valuation in
+\(E\), so each embedding inducing \(v\) carries the same choice
+to the unique contact root in its image.
+
+Since \(\overline{\Lambda(t)}=t^{-1}\Lambda(t)\), the line
+\([\Lambda(t)]\) is defined over \(F\). Choose a primitive row
+\(\alpha_v\) on it, and complete it to a flag basis
+\((\alpha_v,\beta_v)\in \mathrm{GL}_2(\OO_F)\). Write
+\(\lambda=r_v(\alpha_v+s_v\beta_v)\). The scalar \(r_v\) is a
+local unit because \(\Lambda(t)\) is primitive at \(v\) and
+\(\lambda\) reduces to that line. Taking a determinant shows
+\(V_v(s_v)=V_v(z-t)=m\). This coordinate is unramified, so its
+first coefficient has valuation at least \(m-1\).
+The data \(w_v=c_v=m\log p\), \(d_v=c_v/2\) are therefore valid.
+
+At every inactive \(v\), take \(w_v=c_v=0\) and the standard
+flag basis, swapping its rows if necessary so the first
+coordinate of \(\lambda\) is a unit. This is possible since
+\(\lambda\) is primitive at \(v\). Then \(s_v\) is integral,
+and if \(p>5\) it is unramified; take \(d_v=0\).
+
+At \(p=2,3\) both \(\eta\) and \(\varphi\) are unramified
+over \(F_0\), so \(\eta\varphi^{-n}\) has defect zero. With
+\(Z=[z^\flat]\), the identity
+\[
+ z^6=Z^6+\xi\,6Z^5 b_z
+\]
+in the first-order quotient implies \(V_v(\theta b_z)\ge-1\).
+Here \(Z^6\) is a multiplicative lift of \(\eta\varphi^{-n}\).
+Since \(P_0\) has unramified entries and the denominator in
+\(s_v\) is a unit, the bound transfers to \(s_v\).
+Take \(d_v=-\log p\).
+At \(p=5\), write \(U=[\varphi^\flat]\) and
+\(f(T)=T^2-T-1\). The evaluation of \(f(U)/\xi\) is integral
+because \(f(U)\) evaluates to zero. Expanding modulo \(\xi^2\)
+gives
+\[
+ (2\varphi-1)\theta b_\varphi=-\theta(f(U)/\xi).
+\]
+Since \(V_v(2\varphi-1)=1/2\), \(\varphi\) has defect at most
+\(1/2\), and so does \(\eta\varphi^{-n}\). The same sixth-power
+expansion now has unit derivative, so \(z\) and \(s_v\) have
+defect at most \(1/2\). Take \(d_v=-\tfrac12\log5\).
+This completes the local check for every embedding and every
+finite place. The choices of flag and local coordinate are
+unchanged on rescaling the global representative.
+
+\section{The global estimate}
+Put
+\[
+ W=\sum_{\substack{p>5\\\vp(N)\ge2}}\vp(N)\log p,
+ \qquad r=e^{-H/6}.
+\]
+The total weighted \(w_v\) is \(W\).
+The split ratios of all \(F\)-conjugates of \(\lambda\) have
+moduli \(r\) or \(r^{-1}\) at every embedding: their ratios
+are \(\tau z\) when \(\tau|_K=1\) and \(1/\tau z\) otherwise.
+The multiset is invariant under \(t\mapsto1/\bar t\) because
+\(F\) is totally real. This yields rank two, and the frame has
+diagonal entries one with \(\epsilon\le2r\). If \(E\ne M\),
+some \(\gamma\in\Gal(E/M)\) has \(\gamma z=\zeta^j z\) with
+\(\zeta^j\ne1\). Right multiplication \(\tau\mapsto\tau\gamma\)
+rotates all split ratios by \(\zeta^j\), even when
+\(\tau|_K\ne1\), since conjugation of \(\zeta\) and inversion
+of the ratio then cancel. Thus \(\epsilon=0\) in this case.
+If \(E=M\), then \(k=4\). Moreover all finite norms of
+\(\lambda\) equal one, and half of its archimedean embeddings
+have each radius. It follows that
+\begin{equation}\label{eq:splitheight}
+ \hsp=\frac H{12}+\tfrac12\log(1+r^2),\qquad
+ \hsp([\Lambda(t)])=\tfrac12\log2\quad(t^{12}=1).
+\end{equation}
+
+If \(W\ge H/2\), stability follows as follows. For an active
+\(F\)-line fix one primitive row \(\alpha\) representing it.
+At every assigned \(v\), \(\alpha\) and \(\alpha_v\) differ
+by a local unit, and
+\[
+ \log|\det(\alpha,\lambda)|_v
+ \le\log\|\alpha\|_v+\log\|\lambda\|_v-c_v .
+\]
+There is the same bound without \(c_v\) at all other finite
+places. At infinity apply Hadamard in split coordinates
+using \(|\det P_0|=1\) at every embedding. The determinant
+is nonzero because only the flag has split ratio of modulus
+one. The product formula bounds the total assigned mass
+for this actual \(F\)-line by \(\hsp+\tfrac12\log2\).
+The bound holds over all places together, without assuming
+any distinctness among other conjugate directions. Hence
+\(\rho\ge W/2-\hsp-\tfrac12\log2>H/6-1>R/[F:\Q]\),
+because \(H\ge192\) and \(R<5\). This verifies the required
+stability also when \(k=4\).
+
+At each active place, the integral in \eqref{eq:spectral} has
+breakpoints \(1/2,3/2\) and gives
+\[
+ (\Psi_v-w_v\log2)/c_v=2-2/b_*=R q_* .
+\]
+At an inactive place \(\Psi_v=R\min(0,d_v)\). All bad places
+therefore cost in total \(R(\log6+\tfrac12\log5)\).
+If \(\epsilon\ne0\), then \(k=4\) and
+\[
+ 2\epsilon W/R\le4(H+1)e^{-H/6}/R\le193e^{-32}<\log6 ,
+\]
+where \(W\le\log N<H+1\) by Binet. Thus in either frame
+case \(\log(k/2)+2\epsilon W/R\le\log12\).
+The inequality \eqref{eq:spectral}, with \(2D_F=\log12\),
+therefore gives
+\begin{equation}\label{eq:global}
+ q_*W\le H/6+6 .
+\end{equation}
+Indeed \(\log(1+r^2)<0.001\), \(\log12<2.49\),
+\(B<2.15\), \(\log6<1.80\), \(\frac12\log5<0.805\),
+and \(4\Theta=-3.9008\), giving an additive constant less
+than \(5.8352\). If \(W<H/2\), \eqref{eq:global} instead
+follows immediately from \(q_*<1/3\).
+
+The classical valuations \cite{Lengyel} give
+\[
+ v_2(N)\le v_2(n)+2,\quad v_3(N)\le v_3(n)+1,\quad
+ v_5(N)\le v_5(n)
+\]
+for both terms. Hence the \(2,3,5\)-part is at most \(12n\).
+As \(N\ge\varphi^n/(2\sqrt5)\) by Binet,
+\(W+S(N)\ge H-\log n-\log(24\sqrt5)>H-\log n-4\).
+Combining with \eqref{eq:global} gives the bound in
+Theorem~\ref{thm:effective}. It exceeds
+\[
+ g(n)=\frac{17}{400}\frac{12}{25}n-\frac{21}{100}(\log n+4)-6 :
+\]
+the comparisons use \(\log\varphi>12/25\),
+\(q_*-1/6>17/400\) and \(q_*<21/100\).
+Since \(\log400<6\), \(g(400)>0.06\) and
+\(g'(n)\ge159/8000\) for \(n\ge400\).
+If \(N=bM\) with \(M\) powerful, \(S(N)\le\log b\).
+For \(n\ge400\), this gives
+\((159/8000)(n-400)<(21/100)\log b\), hence
+\(n<400+11\log b\), which also holds for \(n<400\).
+The rational comparisons and \(\Theta\)-admissibility are
+replayed in the verifier using series with rational
+remainders.
+
+\section{The finite certificate}
+Theorem~\ref{thm:effective} excludes all indices \(n\ge400\)
+from Theorem~\ref{thm:list}. For the remaining 798 positive
+indices across the two sequences, compute the terms by their
+integer recurrences. The stated six exceptions give the
+values \(1,1,8,144\) and \(1,4\), respectively. In each of the
+other 792 cases the certificate gives a prime \(p\) with
+\(p\mid N\) and \(p^2\nmid N\). A sieve up to \(2{,}000{,}000\)
+gives 735 of these witnesses. The other 57 were identified
+using the tables of Kelly \cite{Kelly}; the tables are not
+used to certify primality.
+
+For a proposed large prime \(p\), the Pocklington certificate
+gives distinct already-certified primes \(q\), exponents
+\(e_q\ge1\) and witnesses \(a_q\) with
+\(D=\prod q^{e_q}\mid p-1\), \(D^2>p\),
+\(a_q^{p-1}\equiv1\bmod p\), and
+\(\gcd(a_q^{(p-1)/q}-1,p)=1\).
+For every prime factor \(r\) of \(p\), the order of \(a_q\)
+modulo \(r\) then contains the full \(q\)-part of \(p-1\).
+Thus \(D\mid r-1\), and \(r>\sqrt p\), proving primality.
+The recursion ends by trial division below \(10^6\).
+The files \texttt{verify.py} and \texttt{certificate.json}
+give the full check without probabilistic tests or external
+libraries. Run \texttt{python3 verify.py certificate.json}.
+This proves Theorem~\ref{thm:list}.
+
+\section*{Related work}
+Silverman \cite[p.~320]{Sil17} distinguished the open powerful-number classification from the known perfect-power classification.
+
+Ribenboim's Italian article \cite{Rib02} and its English
+counterpart \cite{Rib05} state the question and the
+conditional finiteness. The earlier work of Mollin
+\cite{Mollin}, Ribenboim and Walsh \cite{RW}, and Yabuta
+\cite{Yabuta} treats the powerful part by classical
+\(abc\), including wider families of Lucas sequences.
+Walsh's fixed-squarefree-\(b\) implication is reported in
+\cite[(5.23), p.~42]{Rib00}. Our numerical bound does not
+claim to improve their asymptotic \(abc\) power-part
+exponents or to classify arbitrary Lucas sequences.
+Bugeaud, Mignotte and Siksek \cite{BMS} classified the
+perfect powers, not all powerful terms. Brillhart,
+Montgomery and Silverman \cite{BMSfact} organized extensive
+finite factorizations; we independently certify the finite
+witnesses we use. The trureturing theorem \cite{TR} controls
+powerful Fibonacci indices with prescribed finite
+original odd-depth support and handles the separate
+5-smooth index branch; neither is a hypothesis here.
+Bates et al.\ \cite{Bates} treat polynomials over finite
+fields. Goel \cite{Goel} used the twelfth-root coordinates
+for factorial shifts and powers of rational integer bases.
+In this note the quadratic-unit orbit, its two conjugate
+radii, the local defect bounds, and the explicit Fibonacci
+and Lucas certificates yield the classification.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the proof and
+the deterministic verification. The spectral input is a
+separate upstream theorem.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the first-order local bounds and the hypotheses of the spectral estimate, and replayed the exact finite certificate.
+
+\begin{thebibliography}{99}
+\bibitem{Sil17} J. H. Silverman, \emph{Divisor divisibility sequences on tori}, Acta Arith. \textbf{177} (2017), 315--346. \href{https://www.impan.pl/shop/en/publication/transaction/download/product/92070#page=6}{p.~320}.
+\bibitem{Bates} G. Bates, R. Jesubalan, S. Lee, J. Lu, H. Shim,
+\emph{Powerful Fibonacci polynomials over finite fields},
+\href{https://arxiv.org/abs/2601.02664v1}{arXiv:2601.02664v1}, 2026.
+\bibitem{BMSfact} J. Brillhart, P. L. Montgomery, R. D. Silverman,
+\emph{Tables of Fibonacci and Lucas factorizations},
+Math. Comp. 50 (1988), 251--260,
+\href{https://doi.org/10.1090/S0025-5718-1988-0917832-6}{doi}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte, S. Siksek,
+\emph{Classical and modular approaches to exponential
+Diophantine equations I. Fibonacci and Lucas perfect powers},
+Ann. of Math. 163 (2006), 969--1018,
+\href{https://doi.org/10.4007/annals.2006.163.969}{doi}.
+\bibitem{Goel} D. Goel, \emph{Brocard's (1876) Problem Solved:
+Only Three Solutions Exist}, \href{https://hexagonmath.org/pdf/2612.02373v1}
+{Hexagon 2612.02373v1}, 15 December 2026.
+\bibitem{Kelly} B. Kelly, \emph{Fibonacci and Lucas Factorizations},
+\href{https://mersennus.net/fibonacci/}{online tables}.
+\bibitem{Lengyel} T. Lengyel, \emph{The Order of the Fibonacci and
+Lucas Numbers}, Fibonacci Quart. 33 (1995), 234--239,
+\href{https://www.fq.math.ca/Scanned/33-3/lengyel.pdf}{PDF}.
+\bibitem{Mollin} R. A. Mollin, \emph{Masser's conjecture used to
+prove results about powerful numbers}, J. Math. Sci. 7 (1996), 29--32.
+\bibitem{Spectral} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh
+conjecture and gaps in powerful progressions}, 14 December 2026,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}
+{pinned PDF};
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L1175-L1323}
+{spectral theorem and arithmetic data};
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L12286-L12428}
+{wedge and frame estimates};
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L12516-L12582}
+{first-order transfer}.
+\bibitem{Rib00} P. Ribenboim, \emph{My Numbers, My Friends},
+Springer, 2000.
+\bibitem{Rib02} P. Ribenboim, \emph{FFF. Fibonacci: di Fiore in Fiore},
+Boll. Un. Mat. Ital. (8) 5-A (2002), 329--353,
+\href{https://www.bdim.eu/item?fmt=pdf\&id=BUMI_2002_8_5A_2_329_0\#page=15}{PDF}.
+\bibitem{Rib05} P. Ribenboim, \emph{FFF: (Favorite Fibonacci Flowers)},
+Fibonacci Quart. 43 (2005), 3--14,
+\href{https://www.fq.math.ca/Papers1/43-1/paper43-1-1.pdf}{PDF}.
+\bibitem{RW} P. Ribenboim, G. Walsh, \emph{The ABC Conjecture and
+the Powerful Part of Terms in Binary Recurring Sequences},
+J. Number Theory 74 (1999), 134--147,
+\href{https://www.sciencedirect.com/science/article/pii/S0022314X98923150}{publisher}.
+\bibitem{TR} trureturing project, \emph{Powerful Fibonacci support
+bound}, \href{https://github.com/the-omega-institute/trureturing/blob/73f1139e9acef2c6aa183f35fc45cc7cfb1021bf/D5/S3/Arith/Primes/PowerfulFibonacciSupportBound.lean}
+{pinned Lean source}, theorem
+\texttt{powerful\_fibonacci\_support\_bound}.
+\bibitem{Yabuta} M. Yabuta, \emph{The ABC-conjecture and the
+powerful numbers in Lucas sequences}, Fibonacci Quart. 45
+(2007), 362--365,
+\href{https://www.fq.math.ca/Papers1/45-4/quartYabuta04_2007.pdf}{PDF}.
+\end{thebibliography}
+\end{document}
