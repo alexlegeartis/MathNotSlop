@@ -6,9 +6,13 @@ Assisted by OpenAI Dot.
 
 Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).
 
-## Question and scope
+## Original Question
 
-Ljubić, Roudneff and Sturmfels ask in Section 4, printed p. 29, of [Arrangements of lines and pseudolines without adjacent triangles](https://doi.org/10.1016/0097-3165(89)90003-4) whether the analogous extension theorems hold for straight lines. Their Theorem 4 concerns adding one pseudoline to a simple projective arrangement in which no two triangular faces have a common vertex. The fixed geometric straight-line analogue means adding one straight line to the given lines, leaving the old lines in place.
+[Ljubić, Roudneff and Sturmfels, §4, p. 29 (1989)](https://doi.org/10.1016/0097-3165(89)90003-4), immediately after Theorems 4 and 5:
+
+> It would be interesting to know whether similar extension theorems hold also for arrangements of (straight) lines.
+
+**What we answer.** The straight-line analogue of Theorem 4 for a fixed arrangement: can one add a single straight line, without moving any old line, and still have a simple arrangement with no adjacent triangles? Theorem 5 concerns adding three lines to reduce an existing number of adjacent pairs. We do not answer that part.
 
 **Theorem.** There is a simple arrangement of fifteen straight lines in the real projective plane with no two triangular faces sharing a vertex, for which every single straight line preserving simplicity produces at least one pair of triangular faces with a common vertex.
 

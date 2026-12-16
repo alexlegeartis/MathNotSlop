@@ -5,7 +5,15 @@
 Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).  
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot.
 
-## The question and the result
+## Original Question
+
+[Corvaja, Sookdeo, Tucker and Zannier, §7, arXiv:1201.1313v1 (2012)](https://arxiv.org/html/1201.1313v1#S7):
+
+> Hence, we may expect that an analog of Theorem 3.1 holds in this case.
+
+**What the question asks.** Given two rational maps of the same degree $d > 1$ whose second iterates have no common critical value, must the points integral relative to the second inverse image of the diagonal lie in a proper closed subset? Theorem 3.1 in the source gives non-density in the one-map setting. Our Theorem 1 makes the two-map non-density statement effective. The finite-list conclusion in Theorem 2 is an additional result.
+
+## Setting and results
 
 [Corvaja, Sookdeo, Tucker and Zannier, §7](https://arxiv.org/html/1201.1313v1#S7) (5 January 2012; *J. reine angew. Math.* 706 (2015), 19–33) asked for the analogue of their Theorem 3.1 for two rational maps with disjoint sets of critical values for their second iterates. The analogue is non-density, and they already gave the implication from Vojta’s conjecture. The arXiv text prints bidegree $(2d,2d)$; the second iterates have degree $d^2$, so the bidegree is $(d^2,d^2)$. We make their implication effective using [OpenAI, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf), and give a second reduction using a smooth projective cyclic cover. The additional result in §3 computes the finite list of sufficiently deep pairs off the axes with a coordinate exceptional for the opposite map. The disjointness of the two critical-value sets is a hypothesis throughout. The finite-list statement has to allow exceptional coordinates, as the example in §4 shows.
 
