@@ -1,5 +1,7 @@
 # Borg's Weak Conjecture at Rank Four (2013)
 
+The rank-four result now also has a [proof of Borg’s strong form](../borg-strong-rank-four/), which uses the weak theorem below.
+
 **Status:** Proof for rank four. Arbitrary finite hereditary families with minimum facet size at least eight are allowed. Higher ranks and the strong form are not resolved here.
 
 ## Statement
