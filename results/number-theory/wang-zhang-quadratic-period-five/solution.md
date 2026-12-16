@@ -4,7 +4,6 @@
 
 The argument below proves that no rational specialization of the period-five dynatomic polynomial Phi_5 of z²+c has an irreducible quadratic factor. Equivalently there is no exact five-cycle for rational c with points in a quadratic extension of Q. It also proves Krumm's period-five local-global assertion unconditionally via his Lemma 4.10 and the proof of Theorem 4.15. It does not claim that the genus-11 unordered trace-pair curve has only the two previously known affine rational points, since the final sieve uses the additional condition that the traces actually come from five-cycles over a quadratic field.
 
-Zhang subsequently proved nonexistence outside a finite exceptional set ([2021, Corollary 1.8 of the arXiv version](https://arxiv.org/abs/1610.00807)) and restated the question as Conjecture 1.7(a). Doyle and Krumm proved that \(X_1^{\mathrm{dyn}}(5)\) has finitely many quadratic points, even allowing quadratic \(c\) ([2024, Proposition 4.5(b)](https://doi.org/10.1007/s40993-024-00528-3)). The argument here excludes five-cycles for every rational parameter.
 
 ## 1. Jacobian and the rational trace case
 
@@ -83,7 +82,11 @@ See [the verification instructions](replay.md).
 
 ## Related Work
 
-[Flynn–Poonen–Schaefer](https://arxiv.org/abs/math/9508211) exclude rational five-cycles and provide the unconditional rank-one Jacobian. [Zhang, Corollary 1.8](https://arxiv.org/abs/1610.00807) excludes quadratic five-cycles away from finitely many rational parameters. [Doyle–Krumm, Proposition 4.5(b)](https://arxiv.org/abs/2301.00510) prove finiteness of the quadratic points on the full marked curve, allowing quadratic parameters. This proof eliminates all rational parameters outright; it does not classify points with quadratic parameters.
+[Flynn, Poonen, and Schaefer, Theorems 1 and 3](https://ora.ox.ac.uk/objects/uuid%3A9cb08053-2efc-4f8a-9c94-0abc196f62be/files/mcbaffabb86f4c7f2fe5bf6f1e5c565c6) exclude rational five-cycles and determine the Jacobian rank of the genus-two trace curve. [Wang and Zhang, Conjecture 1.4 and Proposition 1.5](https://arxiv.org/pdf/1504.00985v2#page=3) ask the quadratic-field question for rational \(c\) and prove finiteness of the possible parameters. [Zhang, Corollary 1.8 of the arXiv version](https://arxiv.org/pdf/1610.00807#page=4) proves nonexistence outside a finite exceptional set. [Doyle and Krumm, Proposition 4.5(b)](https://arxiv.org/pdf/2301.00510#page=11) prove finiteness of quadratic points on \(X_1^{\mathrm{dyn}}(5)\), without requiring \(c\) to be rational. These results do not exclude every rational parameter.
+
+[Krumm, §4.3 and Theorem 4.15](https://arxiv.org/abs/1508.03830) introduces the genus-eleven trace-pair curve and gives a criterion for the period-five local–global conclusion. This proof uses his trace pairs and the rank-one Jacobian from Flynn–Poonen–Schaefer. Its new step restricts their divisor classes at \(3\) and uses the marked-point condition in a sieve at \(367\). The [companion note](trace-pair.pdf) removes that condition and determines the entire affine rational locus of the trace-pair curve.
+
+[Doyle and Galarraga, Theorems 1.4–1.6 (2025)](https://arxiv.org/pdf/2511.11491#page=3) classify preperiodic portraits occurring for infinitely many parameters over cubic fields. That does not settle the isolated quadratic-point problem above rational parameters addressed here.
 
 ## AI Usage and Review
 

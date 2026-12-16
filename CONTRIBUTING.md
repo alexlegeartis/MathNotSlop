@@ -17,7 +17,7 @@ Use the README catalogue's Status cell for the precise scope and what remains op
 
 ## Related Work
 
-Compare the exact statement and the main proof step against both earlier and recent work, including AI-assisted preprints. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
+Include a dedicated Related Work section in both the PDF and the Markdown proof. Compare the exact statement and the main proof step against the original literature and work from 2025 onward through the date of publication, including AI-assisted preprints and equivalent formulations. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
 
 ## Attribution
 
