@@ -1,0 +1,474 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\title{Effective bounds for all fixed-field twisted Thue equations\\(Levesque--Waldschmidt, 2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning)}
+\date{December 16, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Levesque and Waldschmidt's 2013 fixed-field conjecture on
+effective height bounds for Thue equations twisted by arbitrary units.
+In fact the heights of both the twist and the projective solution are
+bounded linearly in the logarithm of the radical of the nonzero value
+of the twisted form. A six-term relation of Levesque--Waldschmidt is
+combined with an effective fixed-field radical estimate from
+OpenAI's effective truncated Vojta theorem. We also give an algorithm
+for their 2012 Thue--Mahler equivalence classes.
+\end{abstract}
+
+\section{The questions and the results}
+Fix an algebraic number $\alpha$ of degree at least three and put
+$K=\Q(\alpha)$. For a unit $\epsilon\in\OO_K^\times$ with
+$d=[\Q(\alpha\epsilon):\Q]\ge3$, let $F_\epsilon$ be the
+homogenization of the primitive irreducible polynomial of
+$\alpha\epsilon$ with positive leading coefficient. The form changes
+with $\epsilon$, so classical effective bounds for one fixed
+form do not give a bound uniform in the unit. Levesque and Waldschmidt
+asked for an effectively computable $\kappa_1>0$ depending only on
+$\alpha$, so that whenever $m\ge2$, $x,y\in\Z$,
+$xy\ne0$, and $|F_\epsilon(x,y)|\le m$, one has
+\begin{slopquestion}
+\textquotedblleft{}There exists an effectively computable constant
+$\kappa_1>0$, depending only upon $\alpha$, such that\textellipsis{}
+\[
+  \max\{|x|,|y|,e^{h(\alpha\epsilon)}\}\le m^{\kappa_1}.
+\]
+\textquotedblright
+\slopquestionsource{Levesque--Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ThueFamiliesMJCNT.pdf\#page=1}
+{Conjecture 1, p.~118} \cite{LW13}}
+\end{slopquestion}
+The conjecture was also stated in
+Waldschmidt's March 2013 Lahore lecture summary and in his later
+survey \cite[Sec.~3.3]{Wal}. There is no assumption on the rank of the
+unit group, the distribution of conjugate moduli, or whether
+$\Q(\alpha\epsilon)$ equals $K$. Write $h$ for absolute
+logarithmic Weil height.
+
+\begin{theorem}\label{t:thue}
+With the notation and hypotheses above put $M=|F_\epsilon(x,y)|>0$.
+There is an effectively computable $C_\alpha>0$ depending only on
+$\alpha$ for which
+\begin{align}
+ \max\{h(\alpha\epsilon),h(x/y)\}
+ &\le C_\alpha(1+\log\rad M),\label{e:rad}\\
+ \log\max\{|x|,|y|\}
+ &\le C_\alpha(1+\log\rad M)+\tfrac1d\log M. \label{e:ints}
+\end{align}
+For coprime $x,y$ the last term in \eqref{e:ints} can be omitted.
+In particular any integer $\kappa_1>C_\alpha(1+1/\log 2)+1/3$
+works in the conjecture.
+\end{theorem}
+
+Our argument also makes \cite[Theorem~3.1, p.~120]{LW12} effective.
+For a number field $E$, write $\OO_{E,S}$ for the ring of
+$S$-integers, where $S$ contains the archimedean places.
+
+\begin{theorem}\label{t:tm}
+Given $E,S$ and $\mu,\alpha_1,\alpha_2,\alpha_3\in E^\times$,
+there is an algorithm that returns exactly one representative of
+every solution class of
+\begin{equation}\label{e:tm}
+  (x-\alpha_1\epsilon_1 y)(x-\alpha_2\epsilon_2 y)
+       (x-\alpha_3\epsilon_3 y)z=\mu\epsilon,
+\end{equation}
+where $x,y,z\in\OO_{E,S}\setminus\{0\}$, the $\epsilon_i$ and
+$\epsilon$ are in $\OO_{E,S}^\times$, and the three
+$\alpha_i\epsilon_i$ are pairwise distinct. Two solutions are equivalent
+if related by
+\[
+\begin{aligned}
+ x'&=\eta_1x, & y'&=\eta_1\eta_3^{-1}y, & z'&=\eta_2z,\\
+ \epsilon_i'&=\eta_3\epsilon_i, &
+ \epsilon'&=\eta_1^3\eta_2\epsilon, &
+ \eta_j&\in\OO_{E,S}^\times .
+\end{aligned}
+\]
+\end{theorem}
+
+The deepest input is the effective truncated Vojta inequality
+\cite[Theorem~A]{OA}, used over a specified number field for points
+rational over that field. No result uniform in a varying underlying
+number field is claimed in Theorem~\ref{t:thue}.
+
+\section{An effective radical-height estimate over a fixed field}
+If $z=(z_1,\ldots,z_s)\in(E^\times)^s$ with $\sum_i z_i=0$,
+call it \emph{minimal} if no nonempty proper subsum is zero. Put
+\[
+ R_E(z)=\frac{1}{[E:\Q]}
+ \sum_{\substack{\mathfrak p\text{ finite}\\
+       \text{not all }v_{\mathfrak p}(z_i)\text{ equal}}}\log\Norm\mathfrak p .
+\]
+\begin{lemma}\label{l:abc}
+For every number field $E$ and every $s\ge2$ one can compute
+$B_{E,s}\ge1$ such that every minimal sum of $s$ terms in $E$ satisfies
+$h([z])\le B_{E,s}(1+R_E(z))$.
+\end{lemma}
+
+\begin{proof}
+This is the effective fixed-field form of the recursion in
+\cite[Lemma~13.4 and Proposition~13.5]{Gan}. In the hyperplane
+$H=\{\sum Z_i=0\}$ let $D$ be the coordinate boundary, and let
+$U\subset H\setminus D$ be the complement of the proper
+vanishing subsums. Induct on the dimension of closed subvarieties
+$Y\subset H$. Dimension zero is handled by factoring and
+elimination. An integral but not geometrically integral $Y$ has its
+$E$-points in the Galois-invariant union of pairwise intersections of
+its distinct geometric components. Compute this smaller closed
+subset, and omit components disjoint from $U$.
+
+For a geometrically integral positive-dimensional $Y$ meeting $U$,
+choose a projective resolution $f:W\to Y$ so that
+$\Delta=(f^{-1}D)_{\mathrm{red}}$ is simple normal crossings; one may
+use constructive resolution and principalization \cite{BEV}.
+The line bundle $L=K_W+\Delta$ is big by
+\cite[Lemma~13.4]{Gan}. In that lemma a positive-dimensional generic
+fiber of the logarithmic Gauss map yields an integral logarithmic
+tangent vector; powers of its diagonal derivation separate weight
+classes in the hyperplane equation, contradicting minimality.
+The logarithmic differential wedges giving the Gauss map have
+poles only along $\Delta$. In particular, there is no extra
+exceptional boundary over the interior.
+
+Let $H_0=f^*\OO_Y(1)$ with the pullback coordinate tuple, so
+$h_{H_0}(P)=h(f(P))$. Search for $j$ with a nonzero section of
+$jL-H_0$, which terminates by bigness. Then $A=2jL-H_0$ is big.
+Present $L=B-C$ as a difference of globally generated bundles and
+present $A=2jB-(2jC+H_0)$ by product generating tuples of the same
+sections. Heights add exactly on product tuples, by taking the
+coordinate maximum at each place. This gives
+$h_A=2jh_L-h_{H_0}$, as in \cite[Lemma~2.3]{GoEl}.
+
+For the proper model use the closure of the graph of $W\to H$
+in a product of projective spaces over $\OO_E$ and take the schematic
+inverse image of the coordinate boundary. Its generic support is
+$\Delta$. Since reduction commutes with base projection, every
+counted finite place upstairs is a place where some locally
+primitive coordinate downstairs reduces to zero. Its normalized
+weight is therefore counted in $R_E(z)$. Any excluded model places
+only decrease this count. Apply \cite[Theorem~A]{OA}, over $E$ with
+$r=1$ and rational coefficient $1/(2j)$, to this model and $A$.
+Off its computable exceptional set $Z$, exact cancellation gives
+\[
+ h(f(P))=h_{H_0}(P)\le
+ 2j\left(\frac{\log|\Disc(E)|}{[E:\Q]}+R_E(f(P))+C\right).
+\]
+The field in this application is exactly $E$ even if the tuple is
+already defined over a subfield. The image of $Z$ is proper closed
+by properness and dimension; also remove the complement of the open
+isomorphism locus and apply induction there. All branches and
+constants are computable, so their maximum proves the lemma.
+\end{proof}
+
+An alternative for Lemma~\ref{l:abc} is already available from
+\cite[Theorem~3.2, Eq.~(3.1)]{GoDF}, using the announced effective
+Subspace Theorem. Divide by $-z_s$ to produce a nondegenerate sum $1$
+of $s-1$ units supported exactly in the finite set in $R_E$.
+Its height is $h([z])$, and Goel's unnormalized prime-norm sum is
+$[E:\Q]R_E(z)$; his discriminant term is constant for fixed $E$.
+The case $s=2$ is one projective point. The proof above gives an
+independent route through the pinned truncated Vojta input.
+
+\section{The six products}
+\begin{lemma}\label{l:six}
+Let $u_1,u_2,u_3\in E^\times$ be pairwise distinct and let
+$\beta_i=x-u_i y\in E^\times$, with $x,y\in E^\times$.
+Suppose all $u_i,\beta_i$ are units outside a finite set
+$\mathcal P$ of finite places of $E$. Put
+\[
+ H_*= \Bigl(\max_{2\le s\le6}B_{E,s}\Bigr)
+       \left(1+\frac{\sum_{\mathfrak p\in\mathcal P}
+                    \log\Norm\mathfrak p}{[E:\Q]}\right).
+\]
+The ratios $u_i/u_j$ and $\beta_i/\beta_j$ have height at most
+$8H_*$, and $h(u_i y/x)\le24H_*+2\log2$.
+\end{lemma}
+
+\begin{proof}
+For $i\ne j$ put $T_{ij}=u_i\beta_j$. Use sign $+1$ on the cyclic pairs
+$(1,2)$, $(2,3)$, $(3,1)$, and sign $-1$ on the three reversed pairs.
+The identities are
+\[
+       \sum_{i\ne j}s_{ij}T_{ij}=0,\qquad
+       \prod_{i\ne j}T_{ij}^{s_{ij}}=1.
+\]
+The first is the determinant relation used in
+\cite[Eq.~(6.2), p.~130]{LW12}:
+$u_i\beta_j-u_j\beta_i=x(u_i-u_j)$, and the cyclic differences
+telescope. The second holds since each $u_i$ and each $\beta_i$
+appears once in both products.
+
+No oppositely oriented terms have equal unsigned value: such terms
+share either their first or their second index, or are reciprocal.
+Distinctness of the $u_i$ and $\beta_i$ excludes the first two
+possibilities, and $x(u_i-u_j)\ne0$ excludes the third. Partition
+the signed sum into minimal vanishing blocks. Each pair uses the
+same orientation twice, so three pairs cannot use three terms of
+each orientation. The only possible sizes are $6$, $2+4$, $3+3$.
+Within each block Lemma~\ref{l:abc} bounds the height of any ratio
+by $H_*$, since its projective radical is supported in $\mathcal P$.
+
+In the two-block case let $t_1,t_2$ be representatives and
+$e_1,e_2$ the sums of their orientations. Then
+$e_2=-e_1\ne0$, since a triple has odd imbalance and a pair has
+imbalance $\pm2$. The product identity gives
+\[
+ (t_1/t_2)^{e_1}
+  =\prod_{j=1}^2 \prod_{T\in A_j}(T/t_j)^{-s_T},
+\]
+where $A_j$ is the $j$th block and $s_T$ denotes the orientation of
+its indexed term. Thus $h(t_1/t_2)\le6H_*$, so every ratio among the
+six products has height at most $8H_*$. Ratios of the $u_i$ and
+of the $\beta_i$ follow by holding the unused second or first
+index fixed, respectively. For $a=u_j/u_i$, $b=\beta_j/\beta_i$
+with $i\ne j$ we have $b\ne1,a$ and
+\[
+               \frac{u_i y}{x}=\frac{b-1}{b-a}.
+\]
+The upper bound $2h(b)+h(a)+2\log2$ for this last height proves
+the assertion.
+\end{proof}
+
+\section{The fixed-field conjecture}
+\begin{proof}[Proof of Theorem~\ref{t:thue}]
+Let $u=\alpha\epsilon$ and let $E$ be the normal closure of $K$.
+The $d$ distinct conjugates $u_i\in E$ give $\beta_i=x-u_i y\ne0$.
+The $u_i$ are units outside the primes over a fixed rational prime
+set $P_\alpha$, because the conjugates of $\epsilon$ are units.
+Choose $D_0\in\Z_{>0}$ so that $D_0\alpha$ is integral and include
+in $P_\alpha$ its prime divisors. If $a_\epsilon$ is the leading
+coefficient of $F_\epsilon(T,1)$ and $P(T)$ the monic minimal
+polynomial of $D_0u$, then
+\[
+   P(D_0 T)=\frac{D_0^d}{a_\epsilon} F_\epsilon(T,1).
+\]
+Primitivity gives $a_\epsilon\mid D_0^d$.
+Outside the places over $P_\alpha$, the $\beta_i$ are integral.
+If one is not a unit, their product has positive valuation.
+The identity $a_\epsilon\prod_i\beta_i=F_\epsilon(x,y)$ gives
+a rational prime dividing $M$. All primes of $E$ over a
+rational prime $p$ contribute in total at most $\log p$ after
+division by $[E:\Q]$. Applying Lemma~\ref{l:six} to any three
+conjugates including $u$ gives
+\[
+               h(u/t)\le C'_\alpha(1+\log\rad M),\qquad t=x/y,
+\]
+with computable $C'_\alpha$.
+
+Write $D_K=[K:\Q]$ and take norms over $K$, even when $u$ belongs
+to a proper subfield. We have
+\[
+ \Norm_{K/\Q}(u/t)
+     =\Norm_{K/\Q}(\alpha)\Norm_{K/\Q}(\epsilon)t^{-D_K},
+     \qquad \Norm_{K/\Q}(\epsilon)\in\{1,-1\}.
+\]
+The height of a norm is at most $D_K$ times the height of its
+argument. Thus $h(t)\le h(u/t)+h(\alpha)$ and
+$h(u)\le h(u/t)+h(t)$. Finally, put $g=\gcd(|x|,|y|)$ and
+$(x_0,y_0)=(x/g,y/g)$. Since $F_\epsilon(x_0,y_0)$ is a
+nonzero integer, $g^d\le M$. The identity
+$h(t)=\log\max\{|x_0|,|y_0|\}$ proves \eqref{e:ints}; if $g=1$
+there is no additional term. The resulting $\kappa_1$
+follows using $M\le m$ and $d\ge3$.
+\end{proof}
+
+\section{Effective Thue--Mahler classes}
+\begin{proof}[Proof of Theorem~\ref{t:tm}]
+Put $u_i=\alpha_i\epsilon_i$ and $\beta_i=x-u_i y$. Outside
+the finite part of $S$ and the supports of
+$\mu,\alpha_1,\alpha_2,\alpha_3$ (taken separately), all $u_i$ are units.
+There each $\beta_i$ and $z$ is integral, and their product is a
+unit by \eqref{e:tm}, so each $\beta_i$ is a unit. Lemma~\ref{l:six}
+bounds the heights of the ratios $u_i/u_j$ and of $w_i=u_i y/x$.
+
+Normalize to $\epsilon_1=1$ using $\eta_3=\epsilon_1^{-1}$ and
+$\eta_1=\eta_2=1$. Now $q=y/x=w_1/\alpha_1$, and each
+$\epsilon_i=(u_i/u_1)(\alpha_1/\alpha_i)$.
+Compute the finite list of $q,\epsilon_2,\epsilon_3$ in $E$
+with the resulting height bounds. For instance, enumerate primitive
+integral minimal polynomials with coefficients bounded in terms
+of degree and Mahler measure and factor them over $E$.
+Keep only $q\ne0$, $S$-unit twists, three distinct $u_i$,
+and $1-u_iq\ne0$.
+
+For each such tuple set $B=\mu/\prod_i(1-u_iq)\in E^\times$.
+The remaining equation is $x^3z=B\epsilon$ with $y=qx$.
+The two ideals in $\OO_{E,S}$ are determined by nonnegative
+integers $a_{\mathfrak p}=v_{\mathfrak p}(x)$,
+$b_{\mathfrak p}=v_{\mathfrak p}(z)$ for $\mathfrak p\notin S$, with
+\[
+ 3a_{\mathfrak p}+b_{\mathfrak p}=v_{\mathfrak p}(B),\qquad
+ a_{\mathfrak p}+v_{\mathfrak p}(q)\ge0 .
+\]
+Only primes in the support of $B$ or $q$ need checking. The
+lists are finite, and we retain only pairs of principal ideals.
+This is effective by ordinary ideal class arithmetic with the
+prime classes inverted in $\OO_{E,S}$; after deciding principality,
+choose generators $x,z$. Set $y=qx$ and $\epsilon=x^3z/B$,
+an $S$-unit by the valuation conditions. Two generators of the
+same ideal differ by an $S$-unit. Since the remaining equivalence
+fixes $q,\epsilon_2,\epsilon_3$ in the normalization, this produces
+exactly one representative per class.
+\end{proof}
+
+For completeness, the rational-twist setting of
+\cite[Corollary~3.6, p.~122]{LW12} is also effective. Fix a finite set
+$P$ of rational primes, a nonzero integer $k$, and the nonzero
+leading coefficient $a_0$ of the original form for $\alpha$.
+Let $x,y\in\Z$, $xy\ne0$, $e_p\in\Z_{\geq 0}$, and let $\epsilon$ be
+a unit outside the places over $P$, with $\deg(\alpha\epsilon)\ge3$.
+Suppose
+\[
+ a_0\Norm_{K/\Q}(x-\alpha\epsilon y)
+     = k \prod_{p\in P}p^{e_p},\qquad
+ \gcd(xy,\prod_{p\in P}p)=1 .
+\]
+The conjugate factors
+are units off the primes above $P$ and the fixed supports of
+$\alpha,a_0,k$. With $t=x/y$ and $u=\alpha\epsilon$,
+Lemma~\ref{l:six} bounds $h(u/t)$. The part outside $P$ of
+$\Norm_{K/\Q}((u/t)/\alpha)$, up to sign, is $t^{-[K:\Q]}$, by the
+coprimality condition and the support of the norm of $\epsilon$.
+Deleting primes from a reduced rational cannot increase its height,
+so $h(t)$, $h(u)$ and $h(\epsilon)$ are bounded effectively.
+Choose $D_0\in\Z_{>0}$ with $D_0\alpha$ integral; it clears
+denominators of $u$ outside $P$. The integer $g=\gcd(|x|,|y|)$
+is prime to $P$. The norm identity therefore gives
+$g^{[K:\Q]}\mid |k|\,|D_0|^{[K:\Q]}$, by comparing valuations at
+primes outside $P$ on the primitive pair $(x/g,y/g)$.
+The bounded list can be enumerated, and exact norms recover the
+exponents. Here the binary form has the original fixed leading
+coefficient; one need not suppose it is monic or its coordinates
+integral at the inverted primes.
+
+\section{Related work}
+Levesque and Waldschmidt \cite[Theorem~3.1 and
+Sec.~6.2]{LW12} already establish finiteness by the Subspace
+Theorem and derive exactly the same determinant relation, including
+an analysis of its degenerate partitions. We use the multiplicative
+identity to combine two minimal blocks directly. The step that
+gives a computable radical-height bound in our main proof is the
+effective inequality in \cite{OA}, applied through Ganz's higher-abc
+recursion \cite{Gan}. Goel's all-arity effective unit-height bound
+\cite[Theorem~3.2]{GoDF} already supplies the same arithmetic input
+by another route; his enumeration theorem \cite[Theorem~4(b)]{GoSk}
+also suffices for the fixed-support class algorithm, though enumeration
+alone does not give the uniform linear bound in moving support.
+
+The authors' partial results control twists subject to conditions
+on conjugate moduli \cite{LW13}, fields with at most one real
+embedding \cite{LW16}, or twists by powers of one fixed unit
+\cite{LW17}. Hilgart--Ziegler \cite[Theorem~1.1]{HZ} treat norm one
+in fixed fields with a rank condition and at most $d-2$ twisting
+parameters. These restrictions are not present in
+Theorem~\ref{t:thue}.
+
+The distinct simplest-cubic-field question in
+\cite[Conjecture~1.1]{LW15} asks for uniformity as the field varies.
+Hilgart--Ziegler \cite{HZ2} treat a restricted range of double
+exponents; Hilgart--Premstaller--Ziegler \cite{HPZ} classify the
+once-twisted norm-one family. Lu \cite{Lu} gives a counterexample
+to the literal varying-field statement without primitivity and
+partial bounds for the corrected primitive formulation. Those
+statements neither give nor follow from the fixed-field constant
+claimed here.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed this reduction,
+checked the source scopes, and drafted this note.
+
+\section*{AI Reviewers}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) independently checked the proof, the hypotheses of its arithmetic input, and the Thue--Mahler class enumeration.
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11D59, 11D61, 11J87, 14G40.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BEV}
+A.~Bravo, S.~Encinas, and O.~Villamayor U.,
+\emph{A simplified proof of desingularization and applications},
+Rev. Mat. Iberoam. \textbf{21} (2005), 349--380,
+\href{https://arxiv.org/abs/math/0206244}{arXiv:math/0206244}.
+\bibitem{Gan}
+D.~Ganz, \emph{Stable maps of every degree and entire curves on
+a smooth hypersurface}, \href{https://hexagonmath.org/pdf/2612.01836v1\#page=79}
+{Hexagon 2612.01836v1}, 2026, Lemma~13.4 and Proposition~13.5.
+\bibitem{GoDF}
+D.~Goel, \emph{Norm form and decomposable form equations are
+effectively solvable}, \href{https://hexagonmath.org/pdf/2612.01090v1\#page=8}
+{Hexagon 2612.01090v1}, 2026, Theorem~3.2.
+\bibitem{GoEl}
+D.~Goel, \emph{Breaking the exponential barrier for unit equations and
+toric Mordell--Lang: iterated sumsets are near-maximal},
+\href{https://hexagonmath.org/pdf/2612.01634v1\#page=7}
+{Hexagon 2612.01634v1}, 2026, Lemma~2.3.
+\bibitem{GoSk}
+D.~Goel, \emph{The Skolem problem is decidable in every finitely generated
+commutative ring}, \href{https://hexagonmath.org/pdf/2612.01979v1\#page=7}
+{Hexagon 2612.01979v1}, 2026, Theorem~4(b).
+\bibitem{HPZ}
+T.~Hilgart, C.~Premstaller, and V.~Ziegler,
+\emph{Complete resolution of a family of twisted Thue equations},
+\href{https://arxiv.org/abs/2608.20995}{arXiv:2608.20995}, 2026.
+\bibitem{HZ}
+T.~Hilgart and V.~Ziegler, \emph{Twisted Thue equations with
+multiple exponents in fixed number fields},
+J. Th\'eor. Nombres Bordeaux \textbf{36} (2024), 621--635,
+\href{https://doi.org/10.5802/jtnb.1290}{doi:10.5802/jtnb.1290}.
+\bibitem{HZ2}
+T.~Hilgart and V.~Ziegler, \emph{On a conjecture of Levesque and
+Waldschmidt II}, Period. Math. Hungar. \textbf{90} (2025), 372--382,
+\href{https://doi.org/10.1007/s10998-025-00625-5}
+{doi:10.1007/s10998-025-00625-5}.
+\bibitem{LW12}
+C.~Levesque and M.~Waldschmidt, \emph{Familles d'\'equations de
+Thue--Mahler n'ayant que des solutions triviales},
+Acta Arith. \textbf{155} (2012), 117--138,
+\href{https://doi.org/10.4064/aa155-2-1}{doi:10.4064/aa155-2-1}.
+\bibitem{LW13}
+C.~Levesque and M.~Waldschmidt, \emph{Solving effectively some
+families of Thue Diophantine equations},
+Mosc. J. Comb. Number Theory \textbf{3} (2013), 118--144,
+\href{https://arxiv.org/abs/1312.7205}{arXiv:1312.7205}.
+\bibitem{LW15}
+C.~Levesque and M.~Waldschmidt, \emph{A family of Thue equations
+involving powers of units of the simplest cubic fields},
+J. Th\'eor. Nombres Bordeaux \textbf{27} (2015), 537--563,
+\href{https://doi.org/10.5802/jtnb.913}{doi:10.5802/jtnb.913}.
+\bibitem{LW16}
+C.~Levesque and M.~Waldschmidt, \emph{Solving simultaneously Thue
+Diophantine equations: almost totally imaginary case},
+Ramanujan Math. Soc. Lect. Notes Ser. \textbf{23} (2016), 137--156,
+\href{https://arxiv.org/abs/1505.06653}{arXiv:1505.06653}.
+\bibitem{LW17}
+C.~Levesque and M.~Waldschmidt, \emph{Families of Thue equations
+associated with a rank one subgroup of the unit group of a number field},
+Mathematika \textbf{63} (2017), 1060--1080,
+\href{https://arxiv.org/abs/1701.01230}{arXiv:1701.01230}.
+\bibitem{Lu}
+J.~Lu, \emph{Weighted unit equations and doubly twisted Thue
+equations}, \href{https://arxiv.org/abs/2611.20024v2}
+{arXiv:2611.20024v2}, 2026.
+\bibitem{OA}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026, Theorem~A,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L212-L271}{pinned source}.
+\bibitem{Wal}
+M.~Waldschmidt, \emph{Thue Diophantine equations: a survey},
+in \emph{Class Groups of Number Fields and Related Topics},
+Springer, 2020, 25--41,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProcHRI2017ThueEquations.pdf\#page=13}{author version, Sec.~3.3}.
+\end{thebibliography}
+\end{document}
