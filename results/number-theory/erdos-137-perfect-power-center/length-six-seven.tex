@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vp}{v_p}
+\newcommand{\Pone}{P_1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Erd\H{o}s Problem 137 for six and seven consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every product of six consecutive positive integers has a prime divisor with exponent one. A weighted inequality of OpenAI bounds a middle term and a generalized Pell computation excludes both families of admissible residue classes above \(2^{108}\). Below that threshold, an exhaustive integer computation reduces the remaining possibilities to nineteen starts, each with an explicit exponent-one prime. The case of seven factors follows by removing an endpoint. This treats two lengths in the question of Erd\H{o}s and Graham; it does not settle all lengths.
+\end{abstract}
+
+\section{Local conditions}
+For \(m\geq1\) put \(\Pone(m)=\prod_{v_p(m)=1}p\), with the empty product equal to \(1\). An integer is powerful precisely when \(\Pone(m)=1\). The question of whether the product of \(k\geq3\) consecutive positive integers can be powerful appears in Erd\H{o}s and Graham \cite{EG}. It differs from the perfect-power theorem of Erd\H{o}s and Selfridge \cite{ES}. An effective finiteness result for each fixed \(k\), using the \(abc\) theorem, was formalized by Prizmic \cite{Prizmic}. Here we use the exclusions of lengths four and five from \cite{Four,Five} and the stronger weighted inequality of \cite{OAI} to complete the next two lengths.
+
+\begin{theorem}\label{thm}
+For every positive integer \(n\),
+\[
+\Pone\bigl(n(n+1)\cdots(n+5)\bigr)>1.
+\]
+\end{theorem}
+
+\begin{lemma}\label{lanes}
+If the length-six product at \(n\) is powerful, then one of the following holds:
+\[
+\begin{array}{c|c|c|c|c}
+ &n\bmod9&n\bmod25&N&N\bmod25\\ \hline
+ \mathrm{A}&0,3&5,10,15,20&n+3&8,13,18,23\\
+ \mathrm{B}&1,4&0,5,10,15&n+2&2,7,12,17 .
+\end{array}
+\]
+In both cases \(v_3(N)=1\).
+\end{lemma}
+\begin{proof}
+A prime at least \(7\) divides at most one term, so cannot have exponent one in any term. If \(5\nmid n\), the only multiple of \(5\) in the block has valuation at least two. Of the two length-five subblocks, one contains both multiples of \(3\); it also contains at least two even terms. It would therefore have a powerful product, contrary to \cite{Five}. Thus \(5\mid n\) and the middle four terms contain no multiple of \(5\). Their only possible exponent-one prime is \(3\), so exactly one middle term \(N\) is divisible by \(3\), just once. This gives the two cases and the mod-\(9\) conditions. In A the first four terms contain two multiples of \(3\) and only one multiple of \(5\), so \(v_5(n)=1\). In B the last four give \(v_5(n+5)=1\). This gives the mod-\(25\) conditions.
+\end{proof}
+
+\section{Bounds for the three centres}
+For a centre \(x>1\), the progression inequality of \cite[Theorem A]{OAI} with step \(1\) and interval parameter \(\sqrt3\) is
+\[
+\left(2-\frac{19}{6\sqrt3}\right)\log W_*(x)
+<C_{v_2(x)}+\left(2-\frac{2}{\sqrt3}\right)\log\Pone(x)
++\frac{7}{2\sqrt3}\log\Pone(x^2-1),
+\]
+where \(C_j=15.625,14.22431,13.1952,13.3491\) for \(j=0,1,2,\geq3\), respectively, and
+\[
+ W_*(x)=x\prod_{v_p(x)\ge3}p^{309/100}
+          \prod_{v_p(x)\ge4}p^{(1801/1000)(v_p(x)-3)}.
+\]
+Write
+\[
+ N=3\cdot2^\lambda k^3u^2,\quad
+ R=N+1=2^\nu b^3t^2,\quad
+ M=N+\delta=2^\mu h^3w^2,
+\]
+where \(\delta=-1\) in A and \(+1\) in B. The odd variables are coprime to \(30\); \(k,b,h\) are squarefree. This follows by putting odd exponents at primes \(\geq7\) into the cubic part, since none equals one. Define
+\[
+ \beta(j)=
+ \begin{cases}0,&j\leq2,\\
+ 3.09+1.801(j-3),& j\geq3 .
+ \end{cases}
+\]
+The definition of \(W_*\) gives a factor at least \(r^{3.09}\) for each odd cubic part \(r\), beyond the ordinary factor \(x\), and the additional dyadic factor \(2^{\beta(j)}\). We obtain
+\begin{equation}\label{caps}
+ N k^{3.09}2^{\beta(\lambda)}<2^{J_N(\lambda)},\quad
+ M h^{3.09}2^{\beta(\mu)}<2^{J_M(\mu)},\quad
+ R b^{3.09}2^{\beta(\nu)}<2^{J_R(\nu)}
+\end{equation}
+with the following integer upper exponents:
+\[
+\begin{array}{c|c|rrrr}
+x &\Pone(x^2-1)&0&1&2&\geq3\\ \hline
+N &1&140&133&119&120\\
+M &3&150&144&130&131\\
+R,\ N\bmod25\notin\{8,13,18\} &3&150&144&130&131\\
+R,\ N\bmod25\in\{8,13,18\} &15&178&171&157&159
+\end{array}
+\]
+Here \(\Pone(N)=3\cdot2^{[\lambda=1]}\); the other two values of \(\Pone(x)\) are \(2^{[v_2(x)=1]}\). The two neighbours of \(M\) stay inside the middle four, so their only exponent-one prime is \(3\) in \(N\). For \(R\) in A the outer neighbour \(N+2\) can contribute one factor of \(5\); this happens in precisely the three listed residues. For the rounding, one may bound \(\sqrt3\) by adjacent multiples of \(10^{-50}\) and bound \(\log p=2\sum_{i\ge0}((p-1)/(p+1))^{2i+1}/(2i+1)\) for \(p=2,3,5\) using \(512\) terms and the geometric remainder. Raising \eqref{caps} to the thousandth power eliminates every fractional exponent in the checks.
+
+\begin{lemma}\label{pell}
+A powerful length-six product as above has \(N<2^{108}\).
+\end{lemma}
+\begin{proof}
+By \eqref{caps}, \(N<2^{140}\), \(\lambda\leq43\), and \(\mu\leq47\). Assume \(N\geq2^{108}\). The first two inequalities in \eqref{caps}, with \(M\geq2^{108}-1\), give separate upper bounds on \(k,h\) in each dyadic class. More explicitly, use
+\[
+ k^{3090}<2^{1000(J_N-\beta(\lambda)-108)},\qquad
+ h^{3090}(2^{108}-1)^{1000}<2^{1000(J_M-\beta(\mu))}.
+\]
+Both \(N\) and \(M\) are nonsquares modulo \(5\), and \(M\equiv\delta\pmod3\). These give \((k/5)=(-1)^\lambda\), \((h/5)=(-1)^{\mu+1}\), and \(h\equiv\delta(-1)^\mu\pmod3\). If \(N\) is odd, \(N\equiv3k\pmod8\); if even, \(M\) is odd. These tests and the exact bounds determine a finite list of squarefree factors
+\[
+ K=3\cdot2^{\lambda\bmod2}k,\quad H=2^{\mu\bmod2}h,\quad N=Ky^2,\quad M=Hz^2.
+\]
+The two factors are coprime and \(K\geq3\), so \(D=KH\) is nonsquare. If \(K<H\), the pair \((p,q)=(Ky,z)\) satisfies \(p^2-Dq^2=-K\delta\). If \(H<K\), then \((p,q)=(Hz,y)\) has norm \(H\delta\). In either case \(\gcd(p,q)=1\) because the norm is squarefree. Writing \(a=\min(K,H)\),
+\[
+ \left|\frac pq-\sqrt D\right|=\frac{a}{q^2(p/q+\sqrt D)}<\frac1{2q^2}.
+\]
+For negative norm, use \(p/q\geq\sqrt{D-a}\geq a\); positive norm is immediate from \(\sqrt D>a\). Thus \(p/q\) is a convergent of \(\sqrt D\), with \(q\leq2^{70}\) since \(N,M\leq 2^{140}\).
+
+The exact replay \texttt{pell-cap.mjs} checks 90,219 indexed fields and 3,636,038 convergents, reconstructs \(N,M\), and retests the exact inequalities and the lanes. It leaves two starts:
+\[
+ 17522854577078169391715396322146160,\qquad
+ 1717060925293515103790232386335797840.
+\]
+Their residues modulo \(121\) are \(22\) and \(99\), respectively. As \(11\) cannot divide two terms, each is excluded.
+\end{proof}
+
+\section{Exact enumeration below the cutoff}
+The computation divides at \(k=25{,}000\); it does not use a restriction on the number of factors with a nontrivial odd cubic part. The code and receipts accompany this note \cite{Replay}.
+
+\subsection{Direct enumeration}
+The first inequality in \eqref{caps} implies \(3^{100}k^{609}<2^{14000}\), hence \(k\leq6{,}948{,}399\), by comparing integer powers at the endpoint and its successor. For an inclusive range \(a\leq k\leq b\), bound \(u\) by replacing \(k\) by \(a\) in that inequality before taking a floor root. The code uses the more precise \(\lambda\)-dependent exponent obtained from \eqref{caps}, rounded upward to the next integer, and clips by \(N<2^{108}\). All reconstructed values obey \(N+3<2^{99}\), checked for each range by the stronger inequality \((2^{99}-3)^{100}a^{609}>2^{14000}b^{300}\).
+
+For each permitted \(k,\lambda\), enumerate \(u\) modulo \(150\) from \(v_2(u)=0\), \(\gcd(u,15)=1\), and the lanes of Lemma~\ref{lanes}. Test every lift modulo \(49\) and discard those with exponent-one prime \(7\). Each of the retained progressions in \(u\) is traversed up to the integer bound. Subsequent modular tests detect exponent-one primes from \(11\) to \(97\). The terminal check removes \(2,3,5\) and trial-divides further. If the remaining cofactor \(A\) has all prime factors at least \(q\) and \(A<q^5\), it is powerful if and only if it is a square or cube: the only possibilities for a nontrivial powerful such \(A\) are \(p^2,p^3,p^4,p^2r^2\). Since every term is less than \(2^{99}\), division through \(2^{20}\) suffices for this test. All roots used for decisions are checked by integer powers.
+
+\subsection{Enumeration in imaginary quadratic fields}
+For \(k<25{,}000\), write \(N=Ky^2\) as above and work in the maximal order of \(\Q(\sqrt{-K})\). For \(R\) odd take \(\alpha=1+y\sqrt{-K}\). For \(\nu=1,3\) take \(\alpha=2(1+y\sqrt{-K})\); for \(\nu=2\) or \(\nu\geq4\) take \(\alpha=(1+y\sqrt{-K})/2\). The half-element is integral because \(Ky^2\equiv3\pmod4\). The norms of the three forms are \(R,4R,R/4\), with traces \(2,4,1\), respectively.
+
+At odd primes the ideals generated by \(\alpha\) and its conjugate are coprime, as their sum has only dyadic prime divisors. Every nonzero odd ideal valuation of \((\alpha)\) is therefore at least two and occurs above a split prime, with exactly one prime ideal above that rational prime present. At \(2\), the ideal is trivial for odd \(R\) or \(\nu=2\); the cases \(\nu=1\) and \(3\) yield, respectively, exponent \(3\) at a ramified prime and exponents \(2,3\) at the two split primes. For \(\nu\ge4\) just one split prime occurs, with exponent \(\nu-2\). For example, \(\nu=3\) gives \(K\equiv7\bmod8\), then \(1+y\sqrt{-K}\) has valuations \(1,2\) at the split primes, and the factor \(2\) adds one to both. Thus \((\alpha)=\mathfrak A^2\mathfrak B^3\), where neither ideal has an integer prime divisor and the odd part of \(N(\mathfrak B)\) is squarefree.
+
+Put \(c=[\mathfrak A]+[\mathfrak B]\) in the class group. The relation \(2[\mathfrak A]+3[\mathfrak B]=0\) gives \([\mathfrak A]=3c\), \([\mathfrak B]=-2c\). Choose an integral reduced representative \(I\) of class \(-c\) and write \(a=N(I)\). We may take generators \(U,V\) of \(\mathfrak A I^3,\mathfrak B\overline I^{\,2}\) satisfying
+\begin{equation}\label{ideal}
+ U^2V^3=a^6\alpha.
+\end{equation}
+Indeed their powers generate the same ideal, and a unit is absorbed by multiplying \(U,V\) by units because \(\gcd(2,3)=1\). Neither generator has a common prime divisor in coordinates in its ideal-power lattice: such divisibility would put the rational ideal \((p)\) into the factorization of \(\mathfrak A\) or \(\mathfrak B\). Consequently both coordinate vectors are primitive.
+
+The norms \(S=N(U)/a^3\), \(T=N(V)/a^2\) satisfy \(S^2T^3=N(\alpha)\). Their admissible weighted bounds follow by substituting the norm of \(\alpha\) and the odd part of \(T\) in the last inequality of \eqref{caps}. The five profiles are \(\nu=0,1,2,3,\ge4\); for \(\nu\ge4\), if \(u_0=v_2(S)\) and \(v_0=v_2(T)\), then \(\nu=2+2u_0+3v_0\), \(v_0\in\{0,1\}\). In this profile,
+\[
+ S^2T^{6.09}<2^{J_R-3.289-3.602u_0-2.313v_0},
+\]
+so \(S^2T^{6.09}<2^{J_R-5.602}\) suffices as a common upper bound. The clean and extra-factor-\(5\) bounds are separate; the wider bound is retained whenever an admissible residue modulo \(25\) has the extra factor.
+
+For each field, reduced primitive quadratic forms of the field discriminant cover the ideal classes. Representatives up to conjugation suffice in \eqref{ideal}, because conjugation preserves the trace, norm, and all congruences on the reconstructed centres. In the two reduced ideal-power lattices, take the shorter normalized generator first, checking both choices. The remaining trace condition in \eqref{ideal} is a real binary form of degree \(2\) or \(3\) in the longer generator, with prescribed absolute trace \(1,2\), or \(4\) after division by \(a^6\).
+
+Here is the completeness argument for the trace enumeration. In a reduced basis, select one of the two coordinate charts so the two summands of the long vector \(q u_1+p u_2\) satisfy \(|p u_2|\le q|u_1|\) and \(q>0\), after signs. Axes are checked separately. Let \(s\) be the short normalized norm, \(L\) the long normalized norm, and \(r\in\{2,3\}\) the long exponent. The magnitude of the normalized trace is \(2s^{(5-r)/2}L^{r/2}\) times the sine of \(r\) times the angle from a trace-zero line. The reduced basis has sine at least \(\sqrt3/2\), and \(L\ge3q^2/4\). For \(s\ge32\), a candidate of trace magnitude \(H_0\le4\) is within
+\[
+ \frac{H_0}{s^{3/2}q^2}\quad(r=2),\qquad
+ \frac{H_0}{s q^3}\quad(r=3)
+\]
+of a finite trace-zero slope in its chart, in the slope coordinate \(p/q\). To see this, the angle is at most \(8H_0/(15r s^{(5-r)/2}L^{r/2})\). During the rotation to the nearest zero the component transverse to \(u_2\) stays at least \(9/10\) of its initial value. The determinant formula for the difference of slopes then bounds it by \(16H_0/(27r A s^{(5-r)/2}L^{r/2-1}q^2)\), with \(A\ge\sqrt3/2\) the normalized area. This gives both displayed bounds. For a denominator bound \(Q\ge q\), the certified zero brackets have width \(<1/(8Q^2)\); their midpoints therefore still satisfy Legendre's strict \(1/(2q^2)\) test. The code checks both finite expansions of the midpoint, or the slope itself if equal. Directed integer intervals and exact Sturm fallback certify the brackets. For \(s<32\), the code instead enumerates primitive rays by the Stern--Brocot recursion in reduced acute cones, pruning with the monotone norm bound and signed Bernstein coefficients. These are the same trace-search mechanisms as in \cite{Four}; the companion code retains the integer tests.
+
+The modular filters before the trace search are necessary tests on \eqref{ideal}. Modulo \(9\) and \(25\) both residues of each lattice coordinate are tested in full. At \(5\) the field discriminant is nonsquare and \(a\) is a unit, so division by the normalization factor is legitimate and the two caps can be distinguished. At other tested odd primes (at least \(7\)), a lift of the short factor on a unit component has the form \(z(1+ph)\) modulo \(p^2\); its effect on the product is covered by multiplying the long factor by \(1+p(5-r)h/r\). A nonunit component of the short factor at a split prime has zero contribution modulo \(p^2\) once raised to its prescribed exponent; a ramified nonunit cannot occur because the reconstructed norm is prime to a prime dividing \(K\). Tests using division are skipped when the normalizing factor is not a unit, apart from \(5\), where it always is. Reconstructed pairs are checked against the exact weights, dyadic cases, and congruences. An independent routine counts the reduced forms by factoring \((|\Delta|+b_0^2)/4\) for each admissible middle coefficient \(b_0\) of a reduced form of discriminant \(\Delta\).
+
+\section{Replay and conclusion}
+All 766 ranges are present in the accompanying archive; the count tables were recomputed independently. The direct search traversed \(4{,}573{,}476{,}291\) values after the modulo-\(49\) test. Its last checks rejected \(181{,}767{,}253\) by an exact simple-prime test and \(2{,}472{,}100\) by the cofactor criterion, with no remaining entries. The quadratic-field search ran 565,102 reduced-class and dyadic-profile combinations in 196 ranges. It returned 148 pair records giving nineteen distinct positive starts. For each start the independent read-only verifier finds a prime \(\ge7\) and an offset \(j\in\{0,\ldots,5\}\) with \(p\mid n+j\) and \(p^2\nmid n+j\). The nineteen witnesses and all range checks are recorded in \cite{Replay}. Such a prime cannot divide any other term in the block. This proves Theorem~\ref{thm}.
+
+\begin{corollary}
+For every positive integer \(n\), \(\Pone(n(n+1)\cdots(n+6))>1\).
+\end{corollary}
+\begin{proof}
+Suppose the seven-term product is powerful. Since \(5\) cannot divide both endpoints, remove an endpoint prime to \(5\). A prime at least \(7\) cannot divide both the removed endpoint and a surviving term. At least two even terms remain. If \(3\) divides an endpoint, it divides both endpoints and the middle term, so deleting one endpoint still leaves two multiples of \(3\). The six remaining terms therefore have a powerful product, contrary to Theorem~\ref{thm}.
+\end{proof}
+
+\noindent\emph{2020 Mathematics Subject Classification.} Primary 11N25; Secondary 11Y05, 11D09.
+
+\section*{AI use}
+OpenAI Dot with GPT-6.3 Astra Max was used to find the reduction, implement the computations, and perform independent arithmetic checks. The proof uses the published progression inequality as an external input. The finite verification is by exact integer arithmetic and is not a Lean formalization.
+
+\begin{thebibliography}{10}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980. See also T. Bloom, \href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{ES} P. Erd\H{o}s and J. L. Selfridge, The product of consecutive integers is never a power, \emph{Illinois J. Math.} \textbf{19} (1975), 292--301.
+\bibitem{Prizmic} M. Prizmic, \emph{Erd\H{o}s Problem \#373 and other \(abc\) consequences proved unconditionally in Lean via OpenAI's \(abc\) theorem}, \href{https://doi.org/10.5281/zenodo.25135074}{Zenodo 25135074}, 13 December 2026.
+\bibitem{OAI} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026, progression inequality.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L12066-L12114}{Pinned theorem and weight definition}.
+\bibitem{Four} A. Kravatskiy, \emph{Four consecutive integers do not have a powerful product}, 2026. \href{https://github.com/alexlegeartis/MathNotSlop/blob/d07a08a49673c54e26df5e6d951f938968fe0769/results/number-theory/erdos-137-perfect-power-center/length-four.pdf}{Proof and replay}.
+\bibitem{Five} A. Kravatskiy, \emph{Five consecutive integers do not have a powerful product}, 2026. \href{https://github.com/alexlegeartis/MathNotSlop/blob/30a21ace470b5b17459bc204dc6bcde863d46e91/results/number-theory/erdos-137-perfect-power-center/README.md#five-consecutive-factors}{Proof}.
+\bibitem{Replay} Companion archive, \href{https://github.com/alexlegeartis/MathNotSlop/tree/main/results/number-theory/erdos-137-perfect-power-center}{source, count tables, and exact witnesses}.
+\end{thebibliography}
+\end{document}

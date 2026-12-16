@@ -1,8 +1,19 @@
-# A Perfect Power in Erdős Problem 137 (1980)
+# Erdős Problem 137 for three through seven consecutive factors (1980)
 
-## Six consecutive factors: a necessary condition
+## Six and seven consecutive factors
 
-If the product is powerful, at least five of the six factors each have a prime \(p\ge7\) to an odd exponent. The proof maps the remaining case to 840 classes of generalized Pell equations. All 444 candidate starts have an exact exponent-one prime witness. Width six is still open.
+**Theorem.** Every product of six or seven consecutive positive integers has a prime divisor of exponent one.
+
+For six factors, two families of congruence classes survive the length-four and length-five results. The weighted progression inequality and a generalized Pell computation bound the central term by \(2^{108}\). The subsequent exact computation covers 766 ranges and leaves 19 distinct starts. Each has an explicit prime of exponent one. For seven factors, removing an endpoint prime to 5 would leave a powerful six-term product if the original product were powerful.
+
+- [Proof (PDF)](length-six-seven.pdf) · [LaTeX](length-six-seven.tex)
+- [Code, count tables, and all 766 receipts](length-six-seven-replay.tar.xz) · [19 exact witnesses](length-six-seven-witnesses.txt)
+
+This proves the two stated lengths, not the unrestricted question.
+
+## An earlier restriction for six factors
+
+If the product is powerful, at least five of the six factors each have a prime \(p\ge7\) to an odd exponent. The proof maps the remaining case to 840 classes of generalized Pell equations. All 444 candidate starts have an exact exponent-one prime witness. This restriction is superseded by the full result above.
 
 - [Proof (PDF)](length-six-pell.pdf) · [LaTeX](length-six-pell.tex)
 - [Exact Python verifier](length-six-verify.py) · [444 witnesses](length-six-witnesses.txt)
@@ -13,7 +24,7 @@ If the product is powerful, at least five of the six factors each have a prime \
 
 **Proof.** In a block of five consecutive integers, at least one endpoint is not divisible by \(3\): the two endpoints differ by \(4\). Remove such an endpoint. By the length-four theorem below, some prime occurs to exponent one in the remaining product. This prime is not \(2\), since the four consecutive factors contain two even numbers. If it is \(3\), the removed endpoint does not contribute to its exponent. If it is at least \(5\), it cannot divide two entries of the original block, whose largest difference is \(4\). In either case the exponent is still one in the product of all five factors. \(\square\)
 
-Thus lengths \(3,4,5\) are settled here; lengths \(k\ge 6\) are not covered by this argument.
+The case of five uses only the result for four.
 
 The [separate large-width result](../erdos-137-long-blocks/) determines the minimum number of exponent-one primes for all sufficiently large lengths.
 
