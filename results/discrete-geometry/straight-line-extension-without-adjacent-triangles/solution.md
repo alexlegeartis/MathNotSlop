@@ -8,15 +8,13 @@ Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github
 
 ## Original Question
 
-[Ljubić, Roudneff and Sturmfels, §4, p. 29 (1989)](https://doi.org/10.1016/0097-3165(89)90003-4), immediately after Theorems 4 and 5:
+Ljubić, Roudneff and Sturmfels construct a projective arrangement of twelve straight lines in which no two triangular faces share a vertex (Theorem 2). They also study what happens when one adds curves to an arrangement. In [§4, p. 29 (1989)](https://doi.org/10.1016/0097-3165(89)90003-4), their Theorem 4 states that a simple arrangement without adjacent triangles can be extended by one pseudoline without introducing any. Their Theorem 5 considers adding three pseudolines to decrease the number of adjacent pairs. After stating both results, they ask:
 
 > It would be interesting to know whether similar extension theorems hold also for arrangements of (straight) lines.
 
-**What we answer.** The straight-line analogue of Theorem 4 for a fixed arrangement: can one add a single straight line, without moving any old line, and still have a simple arrangement with no adjacent triangles? Theorem 5 concerns adding three lines to reduce an existing number of adjacent pairs. We do not answer that part.
+We address the one-line question for a fixed arrangement: can we add a straight line without moving the old lines, while keeping the arrangement simple and its triangles disjoint at the vertices? The answer is no. This does not settle the three-line question in the source or the one-line question if the old lines can be moved.
 
 **Theorem.** There is a simple arrangement of fifteen straight lines in the real projective plane with no two triangular faces sharing a vertex, for which every single straight line preserving simplicity produces at least one pair of triangular faces with a common vertex.
-
-In particular, the fixed-arrangement straight-line analogue of the one-line extension assertion has a negative answer. This does not address changing the realization of the old arrangement, adding an arbitrary pseudoline, or the multi-line question accompanying Theorem 5.
 
 ## The arrangement
 
@@ -85,7 +83,7 @@ Each cut old face is divided into two faces. A new triangle occurs exactly when 
 
 The relevant old question follows Theorems 4 and 5 of Ljubić–Roudneff–Sturmfels (1989), not the Grünbaum conjecture that they refuted using a 12-line arrangement. The exact fixed straight \(+1\) quantifier above follows the construction form of their Theorem 4: the proposed extension adds a single carrier to the supplied arrangement. Its validity under an abstract stretchable-extension interpretation, where the old carriers may move, is not decided here.
 
-In [Sandro Michel Roch's 2026 dissertation, *Arrangements: Combinatorial and Computational Problems*](https://doi.org/10.14279/depositonce-25298), Section 2.3.4, printed p. 47 of the [author draft](https://page.math.tu-berlin.de/~roch/files/diss_draft.pdf#page=55), Roch identifies a gap in the old proof of the pseudoline one-extension statement. Roch's Theorems 2.21 and 2.23 give extensions by sufficiently many carriers that removes adjacent triangles and that can be implemented with straight lines when the input is straight. That is not a result about adding exactly one line to a given arrangement. No earlier straight \(+1\) counterexample was located in the sources checked.
+In [Sandro Michel Roch's 2026 dissertation, *Arrangements: Combinatorial and Computational Problems*](https://doi.org/10.14279/depositonce-25298), Section 2.3.4, printed p. 47 of the [author draft](https://page.math.tu-berlin.de/~roch/files/diss_draft.pdf#page=55), Roch identifies a gap in the old proof of the pseudoline one-extension statement. Roch's Theorem 2.21 gives an extension by sufficiently many carriers that removes adjacent triangles and that can be implemented with straight lines when the input is straight. That is not a result about adding exactly one line to a given arrangement. No earlier straight \(+1\) counterexample was located in the sources checked.
 
 ## AI Usage
 
