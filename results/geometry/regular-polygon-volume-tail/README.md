@@ -1,6 +1,6 @@
-# A Volume Bound for Folds of Regular Polygons with at Least Thirteen Sides (2007)
+# A Volume Bound for Folds of Regular Polygons with at Least Twelve Sides (2007)
 
-Every convex Alexandrov perimeter gluing of a unit-area regular polygon with at least thirteen sides has volume less than 0.05554, below the square's maximum. The proof uses barycentric variance on the two caps and a straight-segment sweep of the convex body; it does not require classifying the crease patterns. Together with the comparisons through the octagon, it leaves four side counts, 9 through 12, for the regular-polygon conjecture.
+Every convex Alexandrov perimeter gluing of a unit-area regular polygon with at least twelve sides has volume less than 0.05573, below the square's maximum. The proof uses barycentric variance on the two caps and a straight-segment sweep of the convex body; it does not require classifying the crease patterns. Together with the comparisons through the octagon, it leaves three side counts: 9, 10, and 11, for the regular-polygon conjecture.
 
 - [Proof (PDF)](note.pdf)
 - [Proof (Markdown)](solution.md)

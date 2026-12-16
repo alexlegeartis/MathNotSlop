@@ -60,3 +60,40 @@ def odd13_mesh(N):
 v13 = odd13_mesh(200)
 assert v13 < F(5554,100000) < F(5584,100000)
 print("n=13 odd mesh upper bound",float(v13),"< 0.05554 < 0.05584")
+
+def even12_mesh(N):
+    assert N%3==0
+    p, pup = F(333,106), F(355,113)
+    ml, m = p/12,pup/12
+    assert m <= F(2,7)
+    assert F(36,35)**6*F(4,243)<F(7,50)**2
+    a0 = 1-m*m/2
+    a1 = 1-ml*ml/2+m**4/24
+    b1 = 1-ml*ml/6+m**4/120
+    L = sqrt_bounds(1+m)[1]
+    E = m*m*sqrt_bounds(F(1,4)+F(49,625)*m*m)[1]
+    e = F(7,25)*m**3
+    angles = []
+    for j in range(1,N+1):
+        z = pup*j/(2*N)
+        S = z-z**3/6+z**5/120
+        angles.append((2*L*S, 2*sqrt_bounds((S+e)**2+(E+e)**2/4)[1]))
+    ends = [N//3-1,2*N//3-1,N-1]
+    Cscale=10**11 # bound mesh summands above by this fixed rational grid
+    def up(x):
+        return -((-x.numerator*Cscale)//x.denominator)
+    coarse_acc=fine_acc=F(0)
+    for i in range(N):
+        r0,r1=F(i,N),F(i+1,N)
+        radicand = 1-r0*r0+F(28,75)*m+(r1+r1*r1+F(1,12))*m*m+((1+r1)*E/m)**2
+        v=min(m*sqrt_bounds(radicand)[1],2*(1-r0))
+        SH=[min(a,b) if r1<=a0 else a for a,b in angles]
+        WW=[up(min(v,r1*a))for a in SH]
+        w=(r1*r1-r0*r0)/Cscale
+        fine_acc += w*sum(WW)/N
+        coarse_acc += w*sum(WW[j]for j in ends)/3
+    return (b1*a1*fine_acc+b1**3*m*m/(8*a0)*coarse_acc)/(2*sqrt_bounds(p*(1-F(2,3)*m*m)**3)[0])
+
+v12 = even12_mesh(900)
+assert v12 < F(5573,100000) < F(5584,100000)
+print("n=12 even phase mesh upper bound",float(v12),"< 0.05573 < 0.05584")

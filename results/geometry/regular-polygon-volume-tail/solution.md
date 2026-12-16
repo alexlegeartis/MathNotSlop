@@ -1,10 +1,10 @@
-# A Volume Bound for Folds of Regular Polygons with at Least Thirteen Sides (2007)
+# A Volume Bound for Folds of Regular Polygons with at Least Twelve Sides (2007)
 
 Alexey Kravatskiy · 16 December 2026  
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems  
 Posted by Alexey Kravatskiy · Assisted by OpenAI Dot
 
-**Theorem.** Every Alexandrov perimeter gluing of a unit-area regular polygon with at least thirteen sides has volume \(<0.05554\), below the maximal square fold.
+**Theorem.** Every Alexandrov perimeter gluing of a unit-area regular polygon with at least twelve sides has volume \(<0.05573\), below the maximal square fold.
 
 ## Two matched caps
 
@@ -129,13 +129,41 @@ Use the minimum of these and (3) in the volume Jacobian integral. Writing \(s=2\
 \]
 Again this is monotone in \(m\) for fixed parity: the integrand is a minimum of increasing nonnegative functions of \(m\). For \(n=13\) use \(m\le355/(113\cdot13)\); this remains below \(1/4\). The supplied verifier takes a uniform \(200\)-by-\(200\) mesh of the \((r,s)\)-square. It bounds the three functions separately over each cell. For the first, use the left radius in \(1-r^2\) and the right in each increasing part, using \(E\ge E_0\). For the second use both right endpoints and the rational Taylor upper bound \(z-z^3/6+z^5/120\) with \(z=355s/(226)\). The polynomial is increasing on \([0,355/226]\) because its derivative decreases and is positive even at \(355/226\). For the third use just the left radius. Integrate the weight \(2r\) on each cell exactly. With directed rational square roots, this finite sum gives upper bound \(<0.05554<0.05584\). Together with §4 it proves the statement for all \(n\ge13\).
 
+## The 12-gon using even symmetry and an averaged shear
+
+For this step \(m=\pi/12<2/7\). The polar-angle estimates in §2 remain valid up to \(m=2/7\): one still has \(1-11m^2>0\), \(k\le36/35\), and \((36/35)^6(4/243)<(7/50)^2\). Put \(a=\cos m,\ b=\sin m/m\), and keep \(E\) from §2 with \(E_0=0\). Since \(O_\pm=0\), \(|x_--x_0|\le rm^2/2\) in (2), hence \(|\bar\zeta-x_0|\le(1+r)m^2/2\). This improves \(A(r)\) to
+\[
+ A_{\mathrm{ev}}(r)=1-r^2+\frac{28}{75}m+
+       (r+r^2+\tfrac1{12})m^2+\big((1+r)E/m\big)^2. \tag{5}
+\]
+In the even case the radial derivative bound is 1 and the operator norm bound is \(L=\sqrt{1+m}\) by the same Gram argument as in §5. Thus the base and arc bounds now give \(2Lr\sin\theta\) and \(2(1-r)\).
+
+Here is an additional improvement to the base estimate when \(r\le a\). Rotate each planar cap about the origin, independently for this estimate, so that both bases become the same horizontal segment \([-\rho_0,\rho_0]\), where \(\rho_0=|q_\pm(0)|\ge a\). These rotations have angular sizes at most \(7m^3/50\), and the rotated arc representatives \(\widetilde q_\pm\) have mutual discrepancy at most \(E+e\), where \(e=7m^3/25\), and imaginary component of absolute value at most \(\sin\theta+e\). In the two aligned frames, use as the common base point the mean of the real parts of the planar cap points \(r\widetilde q_\pm(\theta)\). Its absolute coordinate is \(\le r\le a\le\rho_0\), so it lies on the common segment. Nonexpansion from that matched base point gives
+\[
+ |X_+-X_-|\le
+ 2r\sqrt{(\sin\theta+e)^2+(E+e)^2/4}\qquad(r\le a).
+\]
+Let \(W(r,\theta)\) be the minimum of \(m\sqrt{A_{\mathrm{ev}}(r)}\), the base and arc bounds above, and this improved base bound when \(r\le a\). It is symmetric under \(\theta\mapsto\pi-\theta\) and increasing in \(\theta\) on \([0,\pi/2]\) at each fixed \(r\).
+
+For the horizontal area derivative use the following cancellation rather than the Frobenius bound. In each cap's side frame write the arc representative \(q_\pm=a n_\pm+b u_\pm v_\pm\), with outward radial normal \(n_\pm\), forward side tangent \(v_\pm\), and signed arclength angle from that side's center \(u_\pm\in[-m,m]\). Then \(q_\pm'=b v_\pm\) away from the side endpoints. Replace the horizontal radial derivative of the segment sweep by itself minus \(w=(u_++u_-)/2\) times the horizontal unit angular derivative; this does not change the horizontal wedge. Each cap radial derivative after the same subtraction has norm at most
+\(\sqrt{a^2+b^2(u_+-u_-)^2/4}\), by applying the cap's isometric or nonexpanding derivative to \(q_\pm-w q_\pm'\). The angular derivatives have norm at most \(b\), so the horizontal area factor of the interpolated sweep is at most
+\[
+ b\sqrt{a^2+b^2(u_+-u_-)^2/4}
+ \ \le\ ba+\frac{b^3}{8a}(u_+-u_-)^2. \tag{6}
+\]
+For rigor, the radial maps are local diffeomorphisms in their finitely many open side sectors away from the origin (the determinant in the polar orthonormal frame is \(ab>0\)), so inverse images of the planar crease segments are null. On the remaining set the derivative of the cap folding is an isometry on its triangle. The same bound also follows from contraction wherever those derivatives exist.
+
+On every period of length \(2m\), \(u_+,u_-\) are sawtooth functions of slope 1 with a common range \([-m,m]\) and possibly different phases. If their phase difference modulo \(2m\) is \(h\in[0,2m)\), their difference takes the values \(h\) and \(h-2m\), on fractions \(1-h/(2m)\) and \(h/(2m)\) of each period. Its mean square is \(h(2m-h)\le m^2\). Thus the angular integral of (6) times \(W\) is bounded by the sum of \(ba\) times the ordinary integral of \(W\) and \(b^3m^2/(8a)\) times the upper integral formed by replacing \(W\) on each period by its supremum. Since \([0,\pi]\) has six period intervals and \(W\) is symmetric, for the latter integral it is enough to use the three right endpoints of the equal-length intervals on \([0,\pi/2]\). This argument does not assume that \(W\) and the phase difference are independent.
+
+After averaging over the half-disk's radial density \(2r\), divide this upper mean by \(2\sqrt{\pi(1-2m^2/3)^3}\) as in (4). The supplied verifier uses the same cellwise upper bounds as §5, with the improved base bound only in cells whose right radius is \(\le 1-m_{\rm upper}^2/2\le a\). It uses 900 radial and 900 angular subintervals. All trigonometric coefficients use the indicated rational Taylor upper/lower bounds with \(333/106<\pi<355/113\); the mesh maxima are rounded upward to a rational grid and integrated with exact weights. The final rational estimate is \(<0.05573<0.05584\), giving the stated uniform threshold \(n\ge12\).
+
 ## References and scope
 
 1. M. Kano, M.-J. P. Ruiz, and J. Urrutia, [*Jin Akiyama: A Friend and His Mathematics*](https://doi.org/10.1007/s00373-007-0720-5), Graphs and Combinatorics 23 (2007), 1–39, §3.3.
 2. E. D. Demaine, M. L. Demaine, A. Lubiw, and J. O'Rourke, [*Examples, Counterexamples, and Enumeration Results for Foldings and Unfoldings between Polygons and Polytopes*](https://erikdemaine.org/papers/AleksTR/), Smith College Technical Report 069, 2000, §9.
 3. A. Kravatskiy, [*The Maximum Volume Folded from a Square*](https://mathnotslop.github.io/notes/unit-square-max-volume-fold/), 2026.
 
-The estimate holds for regular polygons only and does not use a classification of their crease patterns. Together with the separate comparisons through the octagon, it leaves the four side counts \(9,\ldots,12\).
+The estimate holds for regular polygons only and does not use a classification of their crease patterns. Together with the separate comparisons through the octagon, it leaves the three side counts \(9,10,11\).
 
 ## AI disclosure
 
