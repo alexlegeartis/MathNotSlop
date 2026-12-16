@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positivity and a joint spectral-radius threshold},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Positivity and the joint spectral-radius threshold for a positive idempotent reset\\{\large (after Blondel and Tsitsiklis, 2000)}}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deciding whether the joint spectral radius of two rational matrices is at most one is polynomial-time equivalent to linear recurrence Positivity when one generator is strictly positive and doubly stochastic and the other is a strictly positive rank-one idempotent. The idempotent can be fixed for each recurrence order, and both matrices can be prescribed arbitrarily close to the uniform matrix. A verified decision theorem for simple linear recurrences makes this threshold decidable when the doubly stochastic generator is diagonalizable. In dimension three, the shortest product with spectral radius greater than one can be arbitrarily long even for one fixed symmetric transition matrix.
+\end{abstract}
+
+\section{The threshold problem}
+For a finite matrix family \(\mathcal{M}\), let \(\widehat\rho(\mathcal{M})=\lim_{k\to\infty}\max_{M_i\in\mathcal{M}}\|M_1\cdots M_k\|^{1/k}\), using any submultiplicative matrix norm. A matrix is strictly positive if every entry is positive. Positivity for a rational linear recurrence asks whether every term, including the term at index zero, is nonnegative.
+
+Blondel and Tsitsiklis \cite{bt} proved undecidability of the threshold \(\widehat\rho\leq1\) for unrestricted rational pairs. When one generator has rank one, the spectral radius is governed by scalar returns; this is part of the general rank-one formula of Morris \cite{morris} and Liu and Xiao \cite{liuxiao}. Vahanwala \cite[\S3]{vahanwala} represents a recurrence using a perturbation of a strictly positive doubly stochastic matrix. Here we combine such a representation with a rank-one generator that is itself strictly positive and idempotent. The idempotence fixes the threshold for its return at time zero.
+
+\begin{theorem}\label{thm:threshold}
+Let \(A,R\in\mathbb{Q}^{m\times m}\), with \(A\) strictly positive and doubly stochastic and \(R\) a strictly positive rank-one idempotent. The problem of deciding whether \(\widehat\rho(\{A,R\})\leq 1\) is polynomial-time many-one equivalent to rational recurrence Positivity. From an order-\(d\) recurrence we obtain \(m=d+2\), and for any rational tolerance \(\varepsilon>0\) we may require that both matrices differ entrywise from \(J=\mathbf{1}\mathbf{1}^{\mathsf T}/m\) by less than \(\varepsilon\). The output \(R\) can be fixed for each \(d\) and \(\varepsilon\).
+\end{theorem}
+\begin{proof}
+Write \(R=xy\) with positive column \(x\), positive row \(y\) and \(yx=1\), and set \(c_n=yA^nx\). The factorization is rational and computable in polynomial time, for instance by taking \(x=R\mathbf{1}\) and dividing the first row of \(R\) by \(x_1\) to obtain \(y\). If \(c_n>1\), then \(A^nR\) has an eigenvalue \(c_n>1\), hence \(\widehat\rho>1\). If all \(c_n\leq1\), use \(RA^nR=c_nR\) and \(c_n>0\) to reduce every word containing \(R\) to a scalar in \((0,1]\) times \(A^a R A^b\). Powers of \(A\) are bounded because \(A\) is stochastic, so all words are bounded. Consequently
+\[
+ \widehat\rho(\{A,R\})\leq1 \quad\Longleftrightarrow\quad
+ 1-yA^nx\geq0\text{ for all }n\geq0.                 \tag{1}
+\]
+By Cayley--Hamilton and \(A\mathbf{1}=\mathbf{1}\), the scalar sequence on the right satisfies the characteristic recurrence of \(A\), which can be computed in polynomial time. If the input convention requires a nonzero constant coefficient, test the first \(m\) terms, shift by \(m\), and remove the zero-root factor from the annihilating polynomial.
+
+Conversely, take an order-\(d\) recurrence \(f_n=e_1^{\mathsf T}M^nu\) in companion coordinates, where \(u\) is the vector of its initial terms. On \(\mathbb{Q}^{d+1}\) set
+\[
+ D=\begin{pmatrix}M&u\\0&0\end{pmatrix},\qquad
+ v_0=e_{d+1},\qquad L_0=(e_1^{\mathsf T},0).
+\]
+Then \(g_n=L_0D^nv_0\) satisfies \(g_0=0\) and \(g_{n+1}=f_n\). Identify this space with \(W=\{z\in\mathbb{Q}^m:\mathbf{1}^{\mathsf T}z=0\}\) using \(E:z\mapsto(z,-\sum_i z_i)\). Let \(Pz\) be the first \(d+1\) coordinates of \((I-J)z\). Set
+\[
+ K=EDP,\qquad v=Ev_0,\qquad L=L_0P.
+\]
+We have \(PE=I\), \(K\mathbf{1}=0\), \(\mathbf{1}^{\mathsf T}K=0\), \(v\in W\), \(L\mathbf{1}=0\) and \(Lv=0\). Put \(\tau=\min(1,\varepsilon)\),
+\[
+ s=\frac{\tau}{4m\max(1,\|K\|_\infty)},\qquad
+ \eta=\frac{\tau}{8m\max(1,\|v\|_\infty,\|L\|_1)}.
+\]
+The matrix norm is the maximum absolute row sum. Then
+\[
+ A=J+sK,\qquad x=\mathbf{1}+\eta v,\qquad y=\mathbf{1}^{\mathsf T}/m-\eta L,\qquad R=xy
+\]
+have the advertised positivity and entrywise bounds. In particular \(y x=1\), so \(R^2=R\), and \(A\) has row and column sums one. On \(W\) the transition is \(sK\), while \(A\mathbf{1}=\mathbf{1}\); it follows that \(yA^nx=1-\eta^2s^n g_n\) for all \(n\geq0\). Equation (1) proves the reduction. All rational operations have polynomial bit complexity, and \(v,L,\eta\) depend only on \(d,\varepsilon\).
+\end{proof}
+
+\begin{corollary}\label{cor:decide}
+The threshold is decidable under the additional promise that \(A\) is diagonalizable over \(\mathbb C\). On the subclass where \(A\) has distinct eigenvalues it is polynomial-time many-one equivalent to Simple Positivity.
+\end{corollary}
+\begin{proof}
+For diagonalizable \(A\), the squarefree part of the characteristic polynomial annihilates \(1-yA^nx\), since it includes the root \(1\). A zero root is removed after testing the term at index zero and shifting once. A rational recurrence is converted to an integer recurrence without changing signs by multiplying its \(n\)-th term by \(D_0^{n+1}\), where the positive integer \(D_0\) clears the coefficient and initial-value denominators. Apply the verified simple-recurrence decision result of Alp\"oge, Anonymous and Claude \cite{simple}, or the alternative proof of He and Jian \cite{hejian}. For the reverse reduction from a simple recurrence, first remove a zero root in the same way if needed. Now \(M\) has distinct nonzero eigenvalues, so \(D\) has distinct eigenvalues. Scaling by \(s\) preserves distinctness, and \(s\|K\|_\infty<1\) separates them from the eigenvalue \(1\) of \(A\).
+\end{proof}
+
+\section{How long can the shortest witness be?}
+A word containing \(R\) has rank at most one. Cyclically moving its factors and using \(R=xy\) shows that its trace, hence its spectral radius, is the positive product of the scalar returns \(c_{n_i}\), where the \(n_i\) are the lengths of the intervening runs of \(A\). Thus the shortest word with spectral radius greater than one has length \(1+\min\{n:c_n>1\}\), whenever this set is nonempty.
+
+\begin{proposition}\label{prop:delay}
+In dimension two a witness exists only if there is one of length two. In dimension three there are pairs with arbitrarily long shortest witnesses, with the same strictly positive symmetric doubly stochastic \(A\) and the same positive column \(x\) in \(R=xy\).
+\end{proposition}
+\begin{proof}
+In dimension two \(A=J+\lambda(I-J)\) with \(|\lambda|<1\). Thus \(c_n-1=(yJx-1)(1-\lambda^n)\) has the same sign for all \(n\geq1\).
+For dimension three let \(v=(1,-1,0)^{\mathsf T}\), \(w=(1,1,-2)^{\mathsf T}\), and put \(\lambda=1/4\), \(t=1/8\) and \(a=1/128\). Define
+\[
+ A=J+\lambda vv^{\mathsf T}/2+\lambda^2ww^{\mathsf T}/6,\qquad
+ x=\mathbf{1}+t(v+w).
+\]
+For \(N\geq1\) put \(\delta=a\lambda^N\) and
+\[
+ y_N=(1+\delta)\mathbf{1}^{\mathsf T}/3
+       -(a+\delta)v^{\mathsf T}/(2t)+a w^{\mathsf T}/(6t).
+\]
+The entries of \(A,x,y_N\) are positive, \(A\) has row and column sums one, and \(y_Nx=1\). The three displayed eigenspaces of \(A\) give
+\[
+ y_NA^nx=1+a(1-\lambda^n)(\lambda^N-\lambda^n).
+\]
+This first exceeds one at \(n=N+1\), yielding shortest witness length \(N+2\).
+\end{proof}
+
+\paragraph{A fixed transition with exponential delay.}
+Take \(M=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)\), \(u=(1,0)^{\mathsf T}\) and the output row \(\ell_N=(1,-1/N)\) for an integer \(N\geq1\). Then \(\ell_NM^nu=1-n/N\). Use the delay construction of Theorem \ref{thm:threshold} with \(L_0=(\ell_N,0)\) and one sufficiently small fixed \(\eta\), possible since the output rows are uniformly bounded. In dimension four this gives fixed \(A,x\) and varying \(y_N\). The first scalar return above one is at \(n=N+2\), so the shortest witness has length \(N+3\). The varying rational data have \(O(\log N)\) bits. Here the transition is non-diagonalizable.
+
+An earlier example of long witnesses with one rank-one generator is due to Dai, Huang, Liu and Xiao \cite[Example 5]{dai}; their transition varies and their rank-one generator is nilpotent. The assertion here concerns the simultaneous positivity, idempotence and fixed transition. It is consistent with existence of a maximizing product for each individual pair. Theorem \ref{thm:threshold} leaves unrestricted Positivity undecided.
+
+\paragraph{AI usage.} Assisted by OpenAI Dot. An independent GPT-6.3 Astra (Max) run reviewed the reductions and derived the three-dimensional example.
+
+\begin{thebibliography}{9}
+\bibitem{bt} V. D. Blondel and J. N. Tsitsiklis, \emph{The boundedness of all products of a pair of matrices is undecidable}, Systems Control Lett. \textbf{41} (2000), 135--140. \href{https://web.mit.edu/jnt/www/Papers/J081-00-vb-products.pdf}{PDF}.
+\bibitem{morris} I. D. Morris, \emph{Rank one matrices do not contribute to the failure of the finiteness property}, preprint, 2011, Corollary 1.4. \href{https://arxiv.org/abs/1109.4648}{arXiv:1109.4648}.
+\bibitem{liuxiao} J. Liu and M. Xiao, \emph{Rank-one characterization of joint spectral radius of finite matrix family}, Linear Algebra Appl. \textbf{438} (2013), 3258--3277. \href{https://doi.org/10.1016/j.laa.2012.12.032}{DOI}.
+\bibitem{vahanwala} M. Vahanwala, \emph{Skolem and positivity completeness of ergodic Markov chains}, Inform. Process. Lett. \textbf{186} (2024), 106481. \href{https://arxiv.org/abs/2305.04881}{arXiv:2305.04881}.
+\bibitem{simple} L. Alp\"oge, Anonymous and Claude, \emph{The Skolem and Positivity problems for simple linear recurrence sequences}, Lean sources, December 2026. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#skolempositivityproved}{A. V. Sutherland's verification report}.
+\bibitem{hejian} K. He and W. Jian, \emph{Effective noncancellation and positivity for simple linear recurrences}, preprint, December 2026. \href{https://arxiv.org/abs/2612.20630}{arXiv:2612.20630}.
+\bibitem{dai} X. Dai, Y. Huang, J. Liu and M. Xiao, \emph{The finite-step realizability of the joint spectral radius of a pair of \(d\times d\) matrices one of which being rank-one}, Linear Algebra Appl. \textbf{437} (2012), 1548--1561. \href{https://doi.org/10.1016/j.laa.2012.04.053}{DOI}.
+\end{thebibliography}
+\end{document}
