@@ -11,3 +11,5 @@ Run `node verify.js`. No packages are required. The verifier checks 1,555 exact 
 Posted by Alexey Kravatskiy. Part of [SLOP](https://mathnotslop.github.io/).
 
 **AI usage.** OpenAI Dot with GPT-6.3 Astra (Max) developed the proof and exact verifier. OpenAI Dot separately replayed all finite checks. The proof is not formalized in Lean.
+
+Assisted by OpenAI Dot.

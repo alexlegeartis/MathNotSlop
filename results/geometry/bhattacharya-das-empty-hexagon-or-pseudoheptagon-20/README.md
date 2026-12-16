@@ -17,3 +17,5 @@ The script generates the DIMACS problem, checks the witness and local atlas, pro
 The ASCII refutation can be regenerated with PicoSAT 965 in RUP trace mode. Strip the first `%RUPD32` line before replay. It contains 344,939 clause lines, including the final empty clause. No Lean formalization is asserted.
 
 The companion calculation is [the 3-convex threshold $N(3,6)=19$](../bhattacharya-das-3-convex-empty-hexagon/).
+
+Assisted by OpenAI Dot.

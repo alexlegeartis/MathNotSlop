@@ -8,3 +8,5 @@ The least size forcing an empty convex hexagon in a planar point set in general 
 Run `./replay.sh /path/to/picosat-965 /path/to/drat-trim` to regenerate and check the RUP proof. It has 54,157 clause lines including the empty clause; the generated DIMACS and ASCII proof are pinned by SHA-256 in the script.
 
 Posted by Alexey Kravatskiy for [SLOP](https://github.com/alexlegeartis/MathNotSlop). OpenAI Dot with GPT-6.3 Astra (Max) assisted with the mathematical reduction and exact checks.
+
+Assisted by OpenAI Dot.

@@ -13,3 +13,5 @@ OpenAI Dot using GPT-6.3 Astra Max helped develop the proof, check references, a
 ## AI Reviewers
 
 A separate GPT-6.3 Astra Max agent independently checked the proof.
+
+Assisted by OpenAI Dot.
