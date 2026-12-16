@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=0.85in,vmargin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Li}{\operatorname{Li}}
+\title{Prime Divisors of Stable Quadratic Orbits\\
+       \large Jones's 2006 density conjecture}
+\author{Alexey Kravatskiy\\[4pt]
+\small Assisted by OpenAI Dot.\\
+\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(f\) be an integral quadratic polynomial whose iterates are
+irreducible over \(\mathbb Q\) and whose critical point has infinite
+orbit. Using OpenAI's effective truncated Vojta theorem, we prove
+that the prime divisors of each integer orbit have density zero,
+as conjectured by Rafe Jones in 2006. We give a computable depth
+after which every binary-tree ramification kernel is full.
+The number of these primes up to \(x\) is
+\(O_{f,a_0}(\pi(x)/\log\log\log x)\), without GRH.
+\end{abstract}
+
+\section*{Original Question}
+An orbit of \(f\in\mathbb Z[X]\) is the sequence \(a_n=f^n(a_0)\),
+where \(f^n\) denotes composition and \(a_0\in\mathbb Z\).
+Write \(P(f,a_0)\) for the primes dividing at least one nonzero term.
+A polynomial is \emph{stable} if \(f^n\) is irreducible over
+\(\mathbb Q\) for every \(n\ge1\). In the first public version of
+his paper, Jones conjectured that a stable, critically infinite
+quadratic satisfies \(D(P(f,a_0))=0\) \textquotedblleft for all
+\(a_0\in\mathbb Z\)\textquotedblright\ \cite[Conjecture~5.7]{Jones06}.
+Here \(D\) is natural density among primes, and \emph{critically infinite}
+means the finite critical point has infinite orbit. His archival 2007
+survey, uploaded unchanged in 2026, retains the integral-coefficient,
+not necessarily monic, hypothesis \cite[Conjecture~8]{Jones26}.
+
+\begin{theorem}\label{thm:main}
+Let \(f\in\mathbb Z[X]\) be stable, quadratic and critically infinite.
+Then \(P(f,a_0)\) has natural density zero among the primes for every
+\(a_0\in\mathbb Z\). Moreover, as \(x\to\infty\),
+\[
+ \#\{p\le x:p\in P(f,a_0)\}
+   \ll_{f,a_0} \frac{\pi(x)}{\log\log\log x}.
+\]
+\end{theorem}
+The passage from new prime divisors of the critical orbit to
+large Galois groups goes back to Jones. In particular,
+Juul, Krieger, Looper, Manes, Thompson and Walton already
+prove the finite-index result under \(abc\) for the larger
+eventually stable class with regular preimage trees
+\cite[Theorem~3]{JuulEtAl}. We use the effective height input
+to give a computable depth in the integral stable case.
+
+\section{New prime divisors of the critical orbit}
+Write \(f(X)=aX^2+bX+c\) with \(a\ne0\). Conjugacy by
+\(X\mapsto aX\) gives \(X^2+bX+ac\); it preserves stability
+and the critical orbit, and changes prime support only at the
+prime divisors of \(a\). Hence assume \(f=X^2+bX+c\).
+Let \(\gamma=-b/2\), \(u_j=f^j(\gamma)\), and \(v_j=f^j(0)\).
+For \(j\ge1\) neither \(u_j\) nor \(v_j\) is zero, since
+\(f^j\) is irreducible of degree \(2^j\). In particular
+the chain rule shows that every \(f^j\) has simple roots.
+The prime support ignores \(a_0=0\) at time zero as in the
+original question.
+
+\begin{lemma}\label{lem:new}
+There is a computable \(N\ge1\) such that, for every \(n>N\),
+there is an odd prime \(p\) with
+\[
+ v_p(u_n)=1,\qquad v_p(u_j)=0\quad(1\le j<n).
+\]
+\end{lemma}
+For the qualitative assertion, \(abc\) over \(\mathbb Q\)
+in \cite{OAabc} and Gratton, Nguyen and Tucker's result on
+valuation-one primitive divisors \cite[Theorem~1.2]{GNT}
+already suffice: apply it to the orbit of \(\gamma\) with
+target zero, which has infinitely many unramified preimages
+by the simple-root observation. We give the effective
+bound using the height argument of \cite[Propositions~11--12]{JuulEtAl}.
+
+\begin{proof}
+Use the logarithmic height \(h(A/B)=\log\max(|A|,B)\) for coprime
+integers with \(B>0\). Take \(D=(f^3=0)\) on \(\mathbb P^1\);
+it is a reduced divisor of degree eight with geometric normal
+crossings. Take \(S\) to include the infinite place, 2 and
+the primes dividing \(\disc(f^3)\).
+For \(x=u_{n-3}\) with \(n\ge4\), the points are \(S\)-integral.
+The truncated counting function in \cite[Theorem~A]{OAV} is
+\[
+  M_n=\sum_{\substack{p\notin S\\v_p(u_n)>0}}\log p,
+\]
+because \(f^3(x)=u_n\) and \(f^3\) is monic.
+For \(A=\mathcal O(1)\), \(r=1\) and error \(1/2\),
+\(K_{\mathbb P^1}+D\) has degree six, and the discriminant term
+for a rational point is zero. With the usual projective height
+presentations, the theorem gives a computable integer \(C\)
+and a computable finite exceptional set \(Z\) such that
+\begin{equation}\label{eq:vojta}
+ M_n\ge \tfrac{11}{2}h(x)-C\qquad (x\notin Z).
+\end{equation}
+A nonzero defining homogeneous polynomial for \(Z\) gives a
+computable upper bound for the heights of its rational points.
+
+Let \(R=2(1+|b|+|c|)\) and \(C_h=2\log R\).
+For \(x=A/B\), \(f(x)\) has denominator \(B^2\) in lowest terms,
+since its numerator is \(A^2+bAB+cB^2\). If \(|A|\ge RB\),
+this numerator is at least \(|A|^2/2\) in absolute value;
+otherwise \(B\ge\max(|A|,B)/R\). Together with the coefficient
+sum bound this gives \(|h(f(x))-2h(x)|\le C_h\).
+Hence \(|\widehat h(x)-h(x)|\le C_h\) for
+\(\widehat h(x)=\lim_{j\to\infty}2^{-j}h(f^j(x))\).
+Search for \(j\) with \(\exp h(u_j)>2R^2\);
+this terminates by bounded-height finiteness and the infinite
+critical orbit. Then \(\widehat h(\gamma)>\lambda=2^{-j-1}\).
+
+Let \(L_n\) sum \(\log p\) over \(p\notin S\) with \(v_p(u_n)=1\).
+Every other prime in \(M_n\) costs at least twice its log in
+the numerator of \(u_n\). Thus
+\[
+\begin{split}
+ L_n&\ge 2M_n-h(u_n)\\
+    &\ge 3h(u_{n-3})-2C-7C_h
+     \ \ge\ 3\lambda\,2^{n-3}-2C-10C_h .
+\end{split}
+\]
+If a prime outside \(S\) divides \(u_n\) and an earlier \(u_j\),
+then for \(j\le n/2\) it divides a first-half term \(u_j\).
+Otherwise it divides \(v_{n-j}\), since \(u_j\equiv0\bmod p\)
+and \(u_n=f^{n-j}(u_j)\). Their total log mass is at most
+\[
+ \sum_{j=1}^{\lfloor n/2\rfloor}(h(u_j)+h(v_j))
+   \le (h(\gamma)+2C_h)\,2^{1+\lfloor n/2\rfloor}.
+\]
+After division by \(2^n\) this upper bound decreases to zero
+and the lower bound for \(L_n\) increases to a positive constant.
+The canonical-height lower bound also makes \(h(u_{n-3})\)
+exceed the rational-height bound for \(Z\) at every large
+\(n\). Both thresholds can be found with strict rational
+bounds, and above them there must be a prime as asserted.
+\end{proof}
+
+\section{The Galois groups and prime density}
+The roots of all iterates up to level \(n\) form a full binary
+tree \(T_n\). Let \(K_n\) be the splitting field of \(f^n\)
+and \(G_n=\Gal(K_n/\mathbb Q)\). We show that, for \(n>N\),
+the kernel of \(G_n\to G_{n-1}\) is the full group of independent
+swaps of the two children of each level-\((n-1)\) vertex.
+
+For \(p\) as in Lemma~\ref{lem:new}, the derivative product
+\[
+ \disc(f^k)=\pm 2^{k2^k}\prod_{i=1}^{k}u_i^{\,2^{k-i}}
+\]
+shows that \(p\) is unramified in \(K_{n-1}\).
+Indeed \((f^k)'=2^k\prod_{j=0}^{k-1}(f^j-\gamma)\), and
+each distinct root of \(f^{k-j}\) occurs \(2^j\) times in the
+product at depth \(k\). Above a parent \(\alpha\), completing
+the square gives the two children from
+\(\sqrt{\alpha-f(\gamma)}\). These radicands are integral
+at a place above \(p\), and their product is \(u_n\) since
+there are an even number of parents. They therefore have
+valuation one at exactly one parent and zero at all others.
+At odd residue characteristic square roots of units are
+unramified, while a square root of valuation one is
+ramified quadratic. An inertia element swaps the two
+children of exactly one parent. Stability makes the action
+on parents transitive, so conjugation supplies the swap
+at each parent. This proves the claimed kernel. Equivalently,
+\(G_{N+t}\) is the full inverse image of \(G_N\) under depth
+restriction in \(\Aut(T_{N+t})\). The infinite Galois group
+has finite index in the full automorphism group.
+
+For a uniform random automorphism of a full binary tree of
+depth \(t\), let \(p_t\) be the probability it fixes any leaf.
+We have \(p_0=1\) and \(p_{t+1}=p_t-p_t^2/2\), by conditioning
+on the root swap. Thus \(p_t\le2/(t+2)\) and \(p_t\sim2/t\):
+the reciprocals have increments \((2-p_t)^{-1}\), and
+\(p_t\downarrow0\).
+If a group element at depth \(N\) fixes \(m\) vertices, the
+extensions over the \(m\) subtrees act independently.
+The conditional fixed-point probability at depth \(N+t\)
+is \(1-(1-p_t)^m=mp_t+O_N(p_t^2)\).
+Burnside's lemma gives mean \(m=1\) by stability. Thus the
+fixed-point proportion in \(G_{N+t}\) is at most \(2/(t+2)\)
+and asymptotic to \(2/t\).
+
+A prime dividing an orbit term with index at least \(n\)
+makes \(f^n\) have a root modulo that prime. Except at finitely
+many bad primes for each fixed \(n\), Frobenius in \(G_n\) then
+fixes a level-\(n\) vertex. Only finitely many primes arise in
+the earlier nonzero terms. By Chebotarev, the upper natural
+density is at most the fixed-point proportion at every \(n\);
+letting \(n\to\infty\) gives zero.
+
+For the prime-count bound put \(d_n=[K_n:\mathbb Q]\) and
+\(\Delta_n=|\disc(K_n)|\). Then \(d_n\le2^{2^n-1}\).
+For a ramified prime the local different bound
+\(e-1+e\,v_p(e)\), applied over the maximal unramified
+subfield, gives \(v_p(\Delta_n)\le d_n(1+v_p(d_n))\).
+The discriminant support formula and the height estimate
+therefore give
+\[
+ \log\Delta_n\le d_n\bigl(\log\rad(\disc(f^n))+\log d_n\bigr)
+            =O_f(d_n n2^n).
+\]
+Thorner and Zaman \cite[Theorem~1.1 and (1.9)]{TZ} give an
+upper bound \(O((|C|/|G_n|)\Li(x))\) for the primes in each
+conjugacy class \(C\). The bound holds for \(x\ge(\Delta_n d_n^{d_n})^c\)
+with absolute \(c\), even in the presence of a real exceptional zero. Set
+\[
+ n=\left\lfloor\log_2\left(\frac{\log\log x}{100\log2}\right)\right\rfloor .
+\]
+Then \(n\asymp\log\log\log x\), \(d_n\le(\log x)^{1/100}\)
+and \(c\log(\Delta_n d_n^{d_n})=o(\log x)\).
+Summing over the classes with fixed points costs \(O_f(1/n)\)
+in proportion. The early orbit primes and primes dividing
+\(\disc(f^n)\) number at most \(O_{f,a_0}(n2^n)\) by the same
+height bounds and are negligible. This proves
+Theorem~\ref{thm:main}.
+
+\clearpage
+\section{Extension to eventual stability}
+Jones's discussion following Conjecture~5.7 suggests the
+same density conclusion under eventual stability, meaning
+that the number of irreducible factors of the iterates is
+bounded. The rational-point case of \cite[Theorem~A]{OAV}
+for \((\mathbb P^1,\{0,1,\infty\})\) over any fixed number
+field supplies the \(abc\) hypothesis of
+\cite[Theorem~3]{JuulEtAl}: the log-canonical divisor has
+degree one and the relative discriminant term is constant.
+Finite-index arboreal image then gives density zero by the
+same subtree argument: the expected number of fixed vertices
+at the cutoff is the finite number of orbits there.
+
+The target may also be hit once by the wandering critical
+orbit. Take \(M\) after that hit and after factor counts
+stabilize. For every irreducible factor \(g_i\) of \(f^M\),
+\(g_i\circ f^j\) has simple roots for \(j\ge1\): a multiple
+root would give a critical hit at some time \(M+m>M\).
+The composed polynomials are pairwise coprime, so the
+factor count forces each \(g_i\circ f^j\) to be irreducible.
+By degree multiplication, if \(\alpha_i\) is a root of \(g_i\),
+then \(f^j-\alpha_i\) is irreducible over \(\mathbb Q(\alpha_i)\)
+(or over \(K(\alpha_i)\) for a number field \(K\)).
+The preceding regular-tree argument applies there after
+translating the target. For a prime dividing a nonzero orbit
+term of index \(n\ge M\), reduction of the orbit value at
+index \(n-M\) gives a root of some \(g_i\) in the base
+residue field. Outside finitely many bad reductions, there
+is a prime above it of relative residue-degree one
+where \(\alpha_i\) reduces to that root, by the factorization
+criterion for primes in a field defined by an irreducible
+polynomial. This prime divides the nonzero translated
+orbit term and has the same absolute norm. The sum of the
+finitely many density-zero counting functions upstairs is
+\(o(\Li(x))\) and bounds the count downstairs apart from
+finitely many primes. This is the suggested density extension,
+not a proof of eventual stability for arbitrary quadratics.
+
+\section*{Related Work}
+The use of primitive divisors in stable quadratic orbits
+is explicit in \cite{Jones06,Jones26}, and the sufficient mechanism
+is established in \cite{GNT,JuulEtAl}. Odoni obtained the same
+order of upper bound for the separate Sylvester example
+\cite{Odoni}. The 2026 work of Doyle and Hindes
+\cite[Theorem~1.14, Theorem~6.3 and Proposition~6.7]{DH}
+gives related tools for simultaneous towers and uniform
+large-degree semigroup results, not the full family of
+stable integral quadratics. Stoll's current Question~1.1
+\cite{Stoll} asks for exact maximality at all levels for
+certain centered polynomials. Goel's uniform primitive-divisor
+result \cite[Theorem~1.3]{Goel} concerns ordinary primitive
+divisors, not the valuation-one assertion and Galois image
+here. Pineda Montoya obtains independent inverse trees for
+selected moving targets \cite{PM}, rather than prescribing
+an arbitrary stable quadratic with a fixed target. Tucker and Zhu
+\cite{TuckerZhu} give a degree-six counterexample to the separate
+general eventual-stability conjecture.
+A prior SLOP note already treats a more uniform valuation-one
+primitive-divisor theorem \cite{SLOPprimitive}; the principal
+conclusion here is the precise density question of Jones.
+
+\section*{AI Usage}
+OpenAI Dot, with Astra 6.3 Max reasoning, assisted with
+source comparison, proof development and exposition.
+This note is not a Lean formalization.
+
+\section*{AI Reviewers}
+OpenAI Dot separately checked the valuation bounds, the inertia
+argument, the counting estimate and the scope of the cited prior work.
+
+\clearpage
+\begin{thebibliography}{20}
+\bibitem{Jones06}
+R.~Jones, \emph{The density of prime divisors in the arithmetic
+dynamics of quadratic polynomials},
+J. Lond. Math. Soc. (2) 78 (2008), 523--544;
+\href{https://arxiv.org/abs/math/0612415v1}{first version, December 2006}.
+\bibitem{Jones26}
+R.~Jones, \emph{2007: An Arboreal Odyssey}, archival survey;
+\href{https://arxiv.org/abs/2605.21666v1}{arXiv:2605.21666v1} (2026).
+\bibitem{GNT}
+C.~Gratton, K.~Nguyen and T.~J.~Tucker,
+\emph{ABC implies primitive prime divisors in arithmetic dynamics},
+Bull. Lond. Math. Soc. 45 (2013), 1194--1208;
+\href{https://arxiv.org/abs/1208.2989}{arXiv:1208.2989}.
+\bibitem{JuulEtAl}
+J.~Juul, H.~Krieger, N.~Looper, M.~Manes, B.~Thompson and L.~Walton,
+\emph{Arboreal representations for rational maps with few critical points},
+in Research Directions in Number Theory, pp.~133--151, Springer, 2019;
+\href{https://arxiv.org/abs/1804.06053v2}{arXiv:1804.06053v2}.
+\bibitem{OAabc}
+OpenAI, \emph{The abc conjecture}, preprint, December 2026;
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026}{version used here}.
+\bibitem{OAV}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 2026;
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L221-L279}{Theorem~A, version used here}.
+\bibitem{TZ}
+J.~Thorner and A.~Zaman, \emph{A unified and improved Chebotarev density theorem},
+Algebra Number Theory 13 (2019), 1039--1068;
+\href{https://arxiv.org/abs/1803.02823v3}{arXiv:1803.02823v3}.
+\bibitem{Odoni}
+R.~W.~K.~Odoni, \emph{On the prime divisors of the sequence
+\(w_{n+1}=1+w_1\cdots w_n\)}, J. Lond. Math. Soc. (2) 32
+(1985), 1--11; \href{https://doi.org/10.1112/jlms/s2-32.1.1}{DOI}.
+\bibitem{DH}
+J.~R.~Doyle and W.~Hindes, \emph{Unicritical polynomials over \(abc\)-fields:
+from uniform boundedness to dynamical Galois groups},
+\href{https://doi.org/10.1017/etds.2026.10349}{Ergodic Theory Dynam. Systems, 2026}.
+\bibitem{Stoll}
+M.~Stoll, \emph{When do all iterates of \(x^2+a\) have maximal Galois group?},
+\href{https://arxiv.org/abs/2611.14014v1}{arXiv:2611.14014v1}, 2026.
+\bibitem{Goel}
+D.~Goel, \emph{The uniform dynamical S-unit conjecture holds with linear
+bounds; dynamical Lang captures minimal resultants},
+\href{https://hexagonmath.org/2612.01670v1}{Hexagon Math 2612.01670v1}, 2026.
+\bibitem{PM}
+S.~Pineda Montoya, \emph{Independent inverse trees and joint orbit visits
+for a single unicritical polynomial},
+\href{https://hexagonmath.org/2612.02772v1}{Hexagon Math 2612.02772v1}, 2026.
+\bibitem{TuckerZhu}
+T.~J.~Tucker and Z.~Zhu, \emph{A counterexample to the eventual stability conjecture},
+\href{https://arxiv.org/abs/2610.28688v1}{arXiv:2610.28688v1}, 2026.
+\bibitem{SLOPprimitive}
+MathNotSlop, \href{https://mathnotslop.github.io/notes/uniform-squarefree-dynamical-primitive/}{Uniform bounds for valuation-one dynamical primitive divisors}, 2026.
+\end{thebibliography}
+\end{document}
