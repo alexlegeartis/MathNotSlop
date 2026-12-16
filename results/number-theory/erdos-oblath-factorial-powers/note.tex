@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Perfect powers among sums and differences of two factorials (1937)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026}
+\subjclass[2020]{Primary 11D61; Secondary 11B65, 11N05}
+\begin{document}
+\begin{abstract}
+We determine all perfect powers of the form \(n!\pm m!\) with \(n>m>1\). Erd\H{o}s and Obl\'ath listed the three solutions in 1937 and conjectured that there were no others. An explicit prime estimate reduces their argument to a finite integer computation; the accompanying script checks that range.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+Let \(n>m>1\) and \(x,p>1\) be integers. Then \(n!\pm m!=x^p\) holds exactly in the following cases:
+\[
+3!-2!=2^2,\qquad 3!+2!=2^3,\qquad 5!+4!=12^2.
+\]
+If equality \(n=m\) is allowed, the only additional solution is \(2!+2!=2^2\).
+\end{theorem}
+
+\begin{proof}
+Write \(P=(m+1)\cdots n\), let \(\sigma\) be the chosen sign, and suppose that \(m!(P+\sigma)\) is a perfect power. Each prime \(\ell\in(m/2,m]\) occurs to the first power in \(m!\), so it must divide \(P+\sigma\). In particular \(\ell\nmid P\), which forces \(n<2\ell\): otherwise \(2\ell\) lies in \((m,n]\).
+
+Suppose first that \(m\ge1{,}000{,}002\). Set \(u=m/2\), \(L=\log u>3\), and \(y=u(1+1/(10L))<1.1u\). Write \(\vartheta(t)=\sum_{\ell\le t}\log\ell\), summing over primes. The entries \(m_1=M_1=0.026724\) in Table~15 of \cite{bklnw}, with Theorem~1, give \(|\vartheta(t)-t|<0.027t/\log t\) for \(t>500{,}000\). Hence
+\[
+ \vartheta(y)-\vartheta(u)>
+ \frac{u}{L}\bigl(0.1-0.027\cdot2.1\bigr)>0.
+\]
+A prime in \((u,y]\) gives \(d=n-m<m/(10L)\). Since \(n<2m\), \(\log(2m)=L+\log4<L+2\), so
+\[
+ \log(P+1)\le\log2+d\log(2m)
+ <1+\frac m{10}\left(1+\frac23\right)<\frac m5.
+\]
+On the other hand the product of the distinct primes in \((u,m]\) divides \(P+\sigma>0\), and the same estimate gives
+\[
+ \log(P+\sigma)\ge\vartheta(m)-\vartheta(u)>
+ \frac m2-\frac{0.027(1.5m)}{3}>\frac{2m}5.
+\]
+This contradicts \(P+\sigma\le P+1\).
+
+For \(2\le m<1{,}000{,}002\), sieve the primes through \(1{,}000{,}001\). Let \(\ell_0\) be the smallest in \((m/2,m]\), let \(b\) be the number of such primes, and put \(e=\lfloor\log_2\ell_0\rfloor\). We have \(n\le2\ell_0-1<2^{e+2}\), so \(P+\sigma\le2^{(e+2)(2\ell_0-1-m)}\). The prime product is at least \(2^{eb}\). The accompanying Python script uses this integer comparison to discard \(m\) when \(eb>(e+2)(2\ell_0-1-m)\). For the remaining \(m\) it tries each permissible \(n\) and both signs, checking divisibility by all the primes in \((m/2,m]\). Only seven triples survive:
+\[
+(3,2,-),(3,2,+),(5,4,+),(8,6,-),(9,6,+),(12,10,+),(13,10,-).
+\]
+The first three give the displayed solutions. The next three have a prime of exponent one, respectively \(11,101,19\). For the last one, \(13!-10!=10!\cdot1715=10!\cdot 5\cdot7^3\); the valuations at \(2\) and \(5\) are \(8\) and \(3\), which are coprime. Thus it is not a perfect power.
+
+On the diagonal the minus sign gives zero. When \(m\ge3\), an odd prime in \((m/2,m]\) (by Bertrand's postulate, or inspection for \(m=3\)) has valuation one in \(2m!\), completing the proof.
+\end{proof}
+
+\section*{Prior work}
+Erd\H{o}s and Obl\'ath gave the list of candidate solutions and proved finiteness using primes in \((m/2,m]\) \cite[Section~6, Satz~4]{eo}. Gawron used a similar prime-product comparison to prove finiteness for the perfect-power equation involving \(n!+m!\) \cite[Theorem~3.1 and Note~3.2]{gawron}. Here the explicit estimate and exact sieve finish the classification for both signs. The case \(m=1\) is outside the theorem.
+
+\section*{Reproducibility}
+Run \texttt{python3 classify.py}. It uses only the Python standard library and integer arithmetic. The script checks 632 pairs \((n,m)\) after the prime-product test and prints the seven survivors and all three solutions for \(n>m>1\).
+
+\section*{AI usage}
+OpenAI Dot drafted the argument, text, and verification code. An independent GPT-6.3 Astra (Max) agent checked the prime cutoff and used a separate integer enumeration to reproduce the seven candidates.
+
+\begin{thebibliography}{9}
+\bibitem{eo}
+P. Erd\H{o}s and R. Obl\'ath,
+\emph{\"Uber diophantische Gleichungen der Form \(n!=x^p+y^p\) und \(n!\pm m!=x^p\)},
+Acta Sci. Math. (Szeged) \textbf{8} (1937), 241--255.
+\href{https://acta.bibl.u-szeged.hu/13485/}{Publisher record}.
+\bibitem{gawron}
+M. Gawron, \emph{A note on the Diophantine equation \(P(z)=n!+m!\)},
+Colloq. Math. \textbf{131} (2013), 53--58.
+\href{https://www.impan.pl/shop/publication/transaction/download/product/86825}{Article}.
+\bibitem{bklnw}
+S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk,
+\emph{Sharper bounds for the Chebyshev function \(\theta(x)\)},
+\href{https://arxiv.org/abs/2002.11068v2}{arXiv:2002.11068v2}, Theorem~1 and Table~15.
+\end{thebibliography}
+\end{document}
+
