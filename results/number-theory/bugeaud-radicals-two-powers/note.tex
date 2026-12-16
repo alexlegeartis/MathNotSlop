@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Norm}{\operatorname{N}}
+\hypersetup{pdftitle={Radicals of 1+a^m+b^n (2016)},pdfauthor={Alexey Kravatskiy}}
+
+\title{Radicals of \(1+a^m+b^n\) (2016)}
+\author{Posted by Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed multiplicatively independent positive integer bases \(a,b>1\), the
+radical of \(1+a^m+b^n\), even after discarding any fixed set of primes, is at least
+\(\max(a^m,b^n)^{1-\varepsilon}\) times an effectively computable positive constant.
+Without independence the exponent \(1\) still holds outside two explicit
+square families, on which the optimal general radical exponent is \(1/2\).
+We also bound the part supported on any fixed prime set by an effectively
+computable constant times \(\max(a^m,b^n)^\varepsilon\), answering Bugeaud's
+Problem~4.2 for \(1+2^m+2^n\). The radical estimate recovers effective linear
+growth for the greatest prime factor of \(1+2^m+3^n\) in his Problem~4.4,
+which already follows from the effective many-term radical bound.
+Our proof applies the effective truncated Vojta inequality and treats every
+exceptional curve. It also gives a finite effective list of
+\(1+a^m+b^n=y^q\) over each fixed number field, for all \(q\ge2\) together,
+apart from the explicitly parametrized square families.
+\end{abstract}
+
+\section*{Original questions}
+Bugeaud proved an effective lower bound for the greatest prime factor of
+\(1+a^m+b^n\) when the bases \(a,b\) share a prime divisor
+\cite[Theorem~4.3]{Bugeaud2016}. His hypothesis excludes \(a=2,\ b=3\).
+He asked the following in \href{https://arxiv.org/pdf/1609.07926v1\#page=9}{Problem~4.4},
+first posted in September 2016 and published in 2018:
+\begin{quote}
+Give an effective lower bound for the greatest prime factor of \(2^m+3^n+1\)
+in terms of \(\max\{m,n\}\).
+\end{quote}
+On the same page, Problem~4.2 asks for a computable \(m_0\) such that
+\([2^m+2^n+1]_{\{3,5\}}\le 2^{3m/4}\) whenever \(m>m_0\) and \(m>n>0\).
+Here \([N]_S=\prod_{p\in S}p^{\ord_p N}\).
+
+\section{The radical and the fixed-prime part}
+Write \(\rad_S(N)=\prod_{p\notin S,\ p\mid N}p\) for a finite set \(S\) of
+rational primes, and \(P^+(N)\) for the greatest prime divisor of \(N>1\).
+
+\begin{theorem}\label{thm:rad}
+Fix integers \(a,b>1\), a finite set \(S\) of primes and a rational
+\(\varepsilon>0\). There is a computable \(C\ge0\) such that for every
+\(m,n\ge0\),
+\[
+  \log\rad_S(1+a^m+b^n)
+     \ \ge\ (\kappa-\varepsilon)\max(m\log a,n\log b)-C,
+  \qquad
+  \kappa=
+  \begin{cases}
+    1/2 &\text{if \(a^{2m}=4b^n\) or \(b^{2n}=4a^m\)},\\
+    1   &\text{otherwise.}
+  \end{cases}
+\]
+For multiplicatively independent \(a,b\), one may take \(\kappa=1\)
+everywhere by adjusting \(C\). For the same inputs there is also a computable \(C'\ge0\) such that
+\[
+  \log[1+a^m+b^n]_S\le \varepsilon\max(m\log a,n\log b)+C'
+\]
+for all \(m,n\ge0\), with no independence assumption. The radical exponents
+are optimal: \(1\) cannot be increased even for independent bases, and
+\(1/2\) cannot be increased uniformly over all choices of bases.
+\end{theorem}
+
+We use OpenAI's effective truncated Vojta inequality \cite[Theorem A]{OA}.
+For a smooth projective variety \(X/F\), a reduced geometrically normal
+crossings divisor \(D\), a big line bundle \(A\), a finite set of places
+\(S_F\), a specified model and height presentations, and \(\eta\in\QQ_{>0}\),
+the degree-one assertion supplies a proper computable closed set \(Z\)
+containing \(D\) and a computable constant \(C_0\), such that
+\[
+ h_{K_X+D}(P)\le N^{(1)}_{S_F}(D,P)+\eta h_A(P)
+              +[F:\QQ]^{-1}\log|\Disc F|+C_0
+\]
+for \(P\in(X\setminus Z)(F)\).
+A finite place with boundary contact contributes just
+\([F:\QQ]^{-1}\log\Norm\mathfrak p\), regardless of multiplicity.
+
+\begin{lemma}\label{lem:curve}
+For a smooth geometrically integral projective curve \(C/F\) and a reduced
+divisor \(B\) with \(2g(C)-2+\deg B>0\), one can compute all \(F\)-points
+off \(B\) whose model reductions avoid \(B\) outside a given finite set
+of places.
+\end{lemma}
+\begin{proof}
+Put \(L=K_C+B\) and apply Theorem A with \(A=L\) and \(\eta=1/2\).
+The truncated count vanishes at the stated points, giving an upper bound
+for \(h_L\) off a computable finite set. The points in this set can be
+calculated by solving zero-dimensional systems.
+
+For the height comparison choose \(j\) with \(j\deg L\ge 2g(C)+1\) and let
+\(M=L^j\), \(N=L^{j+1}\). Use the height presentation
+\(h_L=h_N-h_M\) with complete generating tuples. Since \(N^j=M^{j+1}\),
+the corresponding product tuples give
+\(\lvert j h_N-(j+1)h_M\rvert\le C_1\) with an effective \(C_1\).
+One way to compute \(C_1\) is to join the two product tuples \(s,t\) as a
+single projective morphism, with image coordinates \(z=(s,t)\). Neither
+subtuple vanishes on its image. Homogeneous Nullstellensatz identities
+\(z_i^e=\sum_j s_j Q_{ij}(z)\) modulo the image ideal exist, and similarly
+for \(t\); find them by elimination. At each place they bound
+\(\max|z_i|/\max|s_i|\) and \(\max|z_i|/\max|t_i|\) by the coefficient norms
+(and finite term counts at infinite places). These bounds are at most
+\(1\) at nonarchimedean places away from their coefficient denominators
+and give a finite computable height difference. The identity
+\(j h_L=h_M+O(C_1)\) thus bounds the height in the embedding by \(M\).
+Bounded-degree, bounded-height points are effectively enumerable by
+bounding the integer coefficients of the minimal polynomials of the
+coordinate ratios. Testing the equations and the finitely supported
+reduction conditions gives the stated algorithm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rad}]
+We may enlarge \(S\) to include the divisors of \(ab\); this decreases the
+radical being bounded. We take \(0<\varepsilon<1/2\), which suffices.
+Put \(u=a^m,\ v=b^n\) and \(H=\max(\log u,\log v)\). In
+\(X=\PP^2_{\QQ}\) with coordinates \([U:V:W]\), let \(D\) consist of the four
+lines \(U=0,V=0,W=0,U+V+W=0\). They are smooth and every intersection is
+double and transverse. Both \(K_X+D\) and \(A=\mathcal O(1)\) have the
+standard height \(H\) at \(P=[u:v:1]\). At \(p\notin S\) these locally
+primitive coordinates are units, so the only contact is with the fourth
+line, occurring precisely when \(p\mid 1+u+v\). Thus the truncated count
+is exactly \(\log\rad_S(1+u+v)\) for the standard integral model. Theorem A
+gives
+\begin{equation}\label{eq:off}
+ \log\rad_S(1+u+v)\ge (1-\varepsilon)H-C_0
+ \qquad(P\notin Z).
+\end{equation}
+Writing \(N=1+u+v\), we have
+\(\log N-\log[N]_S\ge\log\rad_S(N)\) and \(\log N\le H+\log3\);
+thus \eqref{eq:off} gives both estimates off \(Z\).
+
+We next treat every component of \(Z\) meeting the coordinate torus
+\(T=\{UVW\ne0\}\), omitting \(U+V+W=0\) itself, which has no such positive
+points. Zero-dimensional components and the singular points of the
+reduced geometric curves are finite and effective; an upper bound on
+their heights can be absorbed into the constant. Factor the exceptional
+curves geometrically and work over a computable finite extension \(F\)
+defining the chosen curve, its smooth projective normalization \(C\), and
+the points of the reduced inverse image \(B\) of \(UVW=0\). At the
+nonsingular points of that curve the normalization is an isomorphism.
+Outside a computable finite enlargement of the places above \(S\), the
+normalization map extends to the models and each point of the boundary
+maps into the coordinate triangle on reduction. This follows by spreading
+out the morphism and the boundary inclusions, clearing the denominators
+in their finite presentations. Consequently the lifts of \(P\) are
+integral off \(B\) there, because the coordinates of \(P\) are units.
+If \(2g(C)-2+\deg B>0\), Lemma~\ref{lem:curve} bounds their heights
+effectively (one may enumerate the finite list and map it back).
+
+Suppose \(2g(C)-2+\deg B\le0\). The functions \(u,v\) are units on
+\(C\setminus B\), and at least one is nonconstant, since their pair gives
+the original curve. The divisor of a nonconstant rational function
+contains both a zero and a pole, so \(\deg B\ge2\). It follows that
+\(C\) has genus zero and exactly two punctures. Since the punctures are
+\(F\)-rational, \(C\simeq\PP^1_F\); a parameter \(t\) taking the punctures
+to \(0,\infty\) is found by Riemann--Roch. Thus
+\begin{equation}\label{eq:mon}
+ u=\alpha t^i,\qquad v=\beta t^j,\qquad
+ f(t)=1+\alpha t^i+\beta t^j
+\end{equation}
+with \(i,j\in\mathbb Z\) not both zero and \(\alpha,\beta\in F^\times\).
+At the lifted points \(t\) is a unit outside a fixed finite set.
+
+When \(a,b\) are independent and \(ij\ne0\), the equation
+\(a^{jm}b^{-in}=\alpha^j\beta^{-i}\) admits at most one integer pair.
+One computes it, if it exists, by checking that the right side is
+positive rational, taking valuations at its prime divisors and those
+of \(ab\), and solving the resulting rank-two linear system. Thus it
+suffices in that case to treat the nonconstant binomial with \(i=0\) or
+\(j=0\).
+
+For the general case, combine equal exponents in \(f\). No cancellation
+is possible on a component containing a point under consideration:
+if \(i=0\) or \(j=0\) the constant term is \(1+u>0\) or \(1+v>0\);
+if \(i=j\ne0\), the combined term is \(u+v>0\) at that point.
+Components where a cancellation is identically forced may therefore be
+discarded. Let \(l=\min(0,i,j)\), \(h=\max(0,i,j)\), and \(d=h-l>0\).
+Write \(f(t)=t^l g(t)\) with \(g\in F[t]\) of degree \(d\) and nonzero
+constant coefficient. A binomial \(g\) has \(d\) distinct nonzero roots.
+If \(g=A_0+A_1t^e+A_2t^d\), where \(0<e<d\) and all coefficients are
+nonzero, then \(t^{1-e}g'(t)=eA_1+dA_2t^{d-e}\) has simple nonzero roots
+in characteristic zero. Thus all roots of \(g\) have multiplicity at most
+two, so the number \(r\) of distinct roots is at least \(d/2\).
+
+For dependent bases there is an integer \(c>1\) of which \(a\) and \(b\)
+are powers: their prime-valuation vectors have a common primitive
+direction. If the component contains a point under consideration at \(t_0\),
+set \(s=t/t_0\). After removing the least monomial and dividing by its
+coefficient, the trinomial coefficients are \(1,A,B\), with \(A,B\)
+integer powers of \(c\), possibly with negative exponents. They are ratios
+of the three positive numbers \(1,u(t_0),v(t_0)\).
+Let \(g_0=\gcd(e,d)\), \(E=e/g_0\) and \(D_0=d/g_0\). A multiple nonzero
+root gives a multiple root \(x=s^{g_0}\) of \(1+A x^E+B x^{D_0}\).
+The equation and its derivative give
+\[
+ A x^E=-\frac{D_0}{D_0-E},\qquad B x^{D_0}=\frac{E}{D_0-E},\qquad
+ \frac{B^E}{A^{D_0}}
+ =(-1)^{D_0}\frac{E^E(D_0-E)^{D_0-E}}{D_0^{D_0}}.
+\]
+The left side is positive, so \(D_0\) is even. The numerator and
+denominator are coprime, as \(\gcd(E,D_0)=1\). Both exceed \(1\) except
+when \(D_0=2,E=1\), so the right side is not a power of the integer \(c\)
+except in that case. The quadratic in \(s^e\) then has zero discriminant:
+the middle monomial squared equals four times the product of its extreme
+monomials, an identity unchanged by the rescaling and normalization.
+This gives \(u^2=4v\), \(v^2=4u\), or \(4uv=1\); the last cannot hold at
+positive integral power-points.
+
+No algorithm must find \(t_0\): multiplicity of roots and these monomial
+identities are exact algebraic tests. A component with multiple roots
+and dependent-base power-points is contained in one of the two square
+families. Thus \(r=d\) for the relevant components off the families and
+\(r\ge d/2\) always. In the independent case the only components needing
+an estimate rather than a finite check have \(r=d\) by the binomial argument.
+
+Extend \(F\) to split \(g\), and enlarge the excluded places so the roots
+are units and stay distinct from each other and from \(0,\infty\) upon
+reduction, and the leading coefficient of \(g\) is a unit. Apply
+Theorem A on \(\PP^1_F\) with the reduced divisor consisting of
+\(0,\infty\) and those \(r\) distinct roots. Its log canonical line bundle
+has degree \(r\); choose its Veronese presentation, for which the height
+is \(r h(t)\), and use \(A=\mathcal O(1)\) and tolerance \(\varepsilon d\).
+The exceptional set here is finite and computable.
+At each nonexcluded place, \(t\) is a unit and root contact implies a
+positive local valuation of \(f(t)=1+u+v\). Since this is a rational
+integer at the points being estimated, the total normalized weight over
+a rational prime \(p\) is at most \(\log p\): if \(f_w\) denotes the
+residue degree, \(\sum_{w\mid p} f_w\le[F:\QQ]\). A counted prime is not
+in the initial \(S\). We obtain
+\begin{equation}\label{eq:p1}
+ \log\rad_S(1+u+v)
+    \ge (r-\varepsilon d) h(t)-C_2.
+\end{equation}
+The three homogeneous monomials representing \([\alpha t^i:\beta
+t^j:1]\) on \(\PP^1\), after shifting the exponents by \(-l\) and
+homogenizing to degree \(d\), have no common zero. Their coefficient
+heights give \(H\le d h(t)+C_3\) by the place-by-place maximum norm bound.
+Since \(r\ge\kappa d\) at the relevant points, \eqref{eq:p1} proves the desired inequality on
+this component, after adjusting the constant for the finite exceptional
+set.
+
+For the \(S\)-part, write \(f(t)=a_d t^l\prod_\rho(t-\rho)^{e_\rho}\),
+where \(\sum_\rho e_\rho=d\). Apply Theorem A separately to the three
+marks \(0,\infty,\rho\) for each root, with tolerance \(\varepsilon\).
+Off the union of the resulting finite sets, the truncated count for
+contacts with each \(\rho\) alone is at least
+\((1-\varepsilon)h(t)-C_\rho\). Use the same enlarged excluded set as
+above, so \(a_d,t\) and each \(\rho\) are units there. At a nonexcluded place
+\(w\) the sum of these indicators weighted by \(e_\rho\) is no greater than
+\(\ord_w f(t)=\sum_\rho e_\rho\ord_w(t-\rho)\). The ordinary valuations
+over \(p\notin S\) sum, with the same normalized logarithmic weights,
+to at most \(\ord_p N\log p\): use \(\ord_w N=e(w/p)\ord_p N\)
+and \(\sum_{w\mid p}e(w/p)f_w=[F:\QQ]\). The weighted sum therefore gives
+\[
+ \log N-\log[N]_S
+ \ \ge\ (1-\varepsilon)d h(t)-C_4
+ \ \ge\ (1-\varepsilon)H-C_5.
+\]
+Comparing with \(\log N\le H+\log3\) proves the part bound. The exponents
+\(e_\rho\) occur only in this ordinary-valuation argument, not in the
+radical bound. Taking a maximum over all computed constants and height
+bounds completes both global estimates.
+
+Finally, \(\log\rad_S(1+u+v)\le H+\log 3\), so \(1\) cannot be increased.
+For \(a=b=2,\ n\ge3,\ m=2n-2\) one has
+\(1+2^m+2^n=(1+2^{n-1})^2\); hence its logarithmic radical is at most
+half its logarithm. This proves the general optimality assertion.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}\label{cor:ps}
+There is an effective threshold beyond which
+\[
+ P^+(1+2^m+3^n)\ge \tfrac{\log 2}{16}\max(m,n).
+\]
+There is also a computable \(m_0\) such that
+\([\,1+2^m+2^n\,]_{\{3,5\}}\le 2^{3m/4}\) for \(m>m_0\) and \(m>n>0\).
+\end{corollary}
+\begin{proof}
+For the first bound take any \(\varepsilon<1/2\) in the independent
+case and weaken the coefficient to \(1/2\). The elementary bound
+\(\sum_{p\le x}\log p\le4x\) follows by summing over dyadic intervals
+using the central binomial coefficient. Consequently \(4P^+\ge
+H/2-C\), which gives the assertion for \(H\ge4C\). For the second bound
+take \(a=b=2\), \(\varepsilon=1/4\), and \(S=\{3,5\}\) in the
+fixed-prime part of Theorem~\ref{thm:rad}; it gives
+\(\log[N]_S\le (1/4)m\log2+C'\), hence the requested exponent beyond
+a computable \(m_0\). The same proof works with any positive exponent
+in place of \(3/4\).
+\end{proof}
+
+\begin{corollary}\label{cor:pp}
+For fixed integers \(a,b>1\) and a fixed number field \(K\), the set of
+\[
+ (m,n,q,y)\in\mathbb Z_{\ge0}^{\,2}\times\mathbb Z_{\ge2}\times K,
+ \qquad 1+a^m+b^n=y^q
+\]
+consists of a computable finite list and the explicit square families
+\[
+ \begin{array}{c|c|c}
+ q & \text{equation on }m,n & y\\ \hline
+ 2 & a^{2m}=4b^n & \pm(1+a^m/2)\\
+ 2 & b^{2n}=4a^m & \pm(1+b^n/2).
+ \end{array}
+\]
+For independent \(a,b\) these families are also finite and computable.
+\end{corollary}
+\begin{proof}
+Include the primes ramified in \(K\) in \(S\), and set \(\varepsilon=1/12\).
+If \(N=1+a^m+b^n=y^q\), for \(p\notin S\) and \(w\mid p\) in \(K\),
+\(\ord_p N=\ord_w N=q\ord_w y\). Thus
+\(\log\rad_S(N)\le q^{-1}\log N\le (H+\log3)/q\).
+For \(q\ge3\), the lower coefficient \(1/2-1/12=5/12\) is sufficient to
+bound \(H\), even inside the square families. For \(q=2\) off the
+families one has the stronger coefficient \(1-1/12\). For each of the
+resulting finitely many \(N>1\), any \(p\mid N\) and \(w\mid p\) give
+\(q\le\ord_w N\le[K:\QQ]\log N/\log2\), since \(\ord_w y\) is a positive
+integer. Factor these finitely many \(Y^q-N\) over \(K\) and keep the linear roots.
+
+On the displayed identities the two displayed \(y\) are the only square
+roots. The equations on \(m,n\) are solved by taking valuations at primes
+dividing \(2ab\), giving integer linear equations and \(m,n\ge0\).
+Independent bases give rank two. Dependent bases give, when nonempty,
+the intersection of an integral arithmetic progression with the
+nonnegative quadrant. No numerical solution list is asserted.
+\end{proof}
+
+\section*{Related work}
+Zannier \cite[p.~1]{Zannier2004} singled out \(y^2=1+2^m+3^n\) as an
+open example related to integral points on a two-line and conic complement;
+Corvaja and Zannier \cite[p.~76]{CZ} discuss that example and give a
+fixed-exponent theorem in other cases. Bennett, Bugeaud and Mignotte
+\cite[Theorem~2]{BBM} bound prime exponents under a common-divisor
+hypothesis for the bases. Bugeaud \cite[Theorems~1.1--1.2 and 4.3]{Bugeaud2016}
+obtained an ineffective subpower part bound for fixed digit count, an
+effective part bound with a fixed exponent below \(1\) for three digits,
+and effective greatest-prime-factor growth for \(1+a^m+b^n\) when the
+bases have a common divisor. Evertse's earlier inequality
+\cite[Theorem~2, (14)]{Evertse} already gives the subpower exponent
+ineffectively for \(1+a^m+b^n\): with vector \((1,a^m,b^n)\) its
+unit-coordinate factors are \(1\) by the product formula, all subsums
+are nonzero, and the product of the norms of its sum over the desired
+finite primes is \([1+a^m+b^n]_S^{-1}\). Bugeaud and Evertse
+\cite[Theorems~1.1--1.2]{BE} treat fixed \(S\)-parts of one-index
+recurrences. The added assertion here is the computability of the
+constant at arbitrarily small exponents in the two-index setting.
+
+Ganz's many-term radical theorem \cite[Proposition~13.5]{Ganz}, under
+his stated arithmetic hypothesis, bounds the height of a minimal
+vanishing sum by a constant times \(1+\log\rad\), with a fixed loss
+depending on the number of terms. Its effective rational version in
+\cite[\S2]{Shorey} applies to the primitive tuple
+\((1,a^m,b^n,-(1+a^m+b^n))\). All three positive entries are needed to
+cancel the negative entry, so no proper subsum vanishes.
+The radical of the product divides \(\rad(ab)\rad(1+a^m+b^n)\).
+Thus the earlier effective bound already gives the linear scale in
+Problem~4.4. Its unspecified four-term coefficient does not give the
+sharp radical exponents, the effective subpower part bound, or
+effectively finite simultaneous power exponents proved here.
+The effective algorithm for finite torus covers \cite[Theorem~1]{torus}
+also handles any one fixed \(q\), but not the simultaneous range.
+Our arithmetic input is \cite[Theorem~A]{OA}; we keep the coefficient by
+handling the exceptional curves using the monomial restrictions, not just
+bigness of the log canonical divisor.
+
+\section*{AI usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the reduction,
+checked the primary sources, and drafted the proof.
+
+\section*{AI reviewers}
+A separate OpenAI Dot review checked the arithmetic input, the finite
+height comparison, the exceptional curve analysis, and the consequences.
+This is written mathematics, not a Lean formalization.
+
+\begin{thebibliography}{99}
+\bibitem{Bugeaud2016} Y. Bugeaud,
+\emph{On the digital representation of integers with bounded prime factors},
+\href{https://arxiv.org/pdf/1609.07926v1\#page=9}{arXiv:1609.07926v1},
+26 September 2016, Problems 4.2 and 4.4.
+Osaka J. Math. \textbf{55} (2018), 315--324.
+\href{https://doi.org/10.18910/68354}{doi:10.18910/68354}.
+
+\bibitem{Zannier2004} U. Zannier,
+\emph{Polynomial squares of the form \(aX^m+b(1-X)^n+c\)},
+Rend. Sem. Mat. Univ. Padova \textbf{112} (2004), 1--9.
+\href{https://www.numdam.org/item/RSMUP_2004__112__1_0.pdf\#page=1}{Primary text}.
+
+\bibitem{CZ} P. Corvaja and U. Zannier,
+\emph{\(S\)-unit points on analytic hypersurfaces},
+Ann. Sci. \'Ec. Norm. Sup. \textbf{38} (2005), 76--92.
+\href{https://doi.org/10.1016/j.ansens.2004.09.003}{doi:10.1016/j.ansens.2004.09.003}.
+
+\bibitem{BBM} M. A. Bennett, Y. Bugeaud and M. Mignotte,
+\emph{Perfect powers with few binary digits and related Diophantine problems},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. \textbf{12} (2013), 941--953.
+\href{https://numdam.org/item/ASNSP_2013_5_12_4_941_0/}{Primary text}.
+
+\bibitem{OA} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L212-L271}{Pinned Theorem A and height conventions}.
+
+\bibitem{Evertse} J.-H. Evertse,
+\emph{On sums of \(S\)-units and linear recurrences}, Compos. Math.
+\textbf{53} (1984), 225--244.
+\href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf\#page=5}{Primary text, p.~228}.
+
+\bibitem{BE} Y. Bugeaud and J.-H. Evertse,
+\emph{\(S\)-parts of terms of integer linear recurrence sequences},
+Mathematika \textbf{63} (2017), 840--851.
+\href{https://doi.org/10.1112/S0025579317000298}{doi:10.1112/S0025579317000298}.
+
+\bibitem{Ganz} D. Ganz,
+\emph{Stable maps of every degree and entire curves on a smooth hypersurface},
+\href{https://hexagonmath.org/pdf/2612.01836v1\#page=80}{Hexagon 2612.01836v1},
+14 December 2026, Proposition~13.5.
+
+\bibitem{Shorey} A. Kravatskiy (posted by),
+\emph{Shorey's conjecture on perfect powers of sparse polynomial values (2000)},
+MathNotSlop, 16 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/main/results/number-theory/shorey-sparse-polynomial-powers/solution.md}{Section 2, effective many-term radical bound}.
+
+\bibitem{torus} A. Kravatskiy (posted by),
+\emph{Effective Hilbert irreducibility on finitely generated subgroups of a torus},
+MathNotSlop, 15 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/main/results/number-theory/effective-hilbert-torus/solution.md}{Theorem 1}.
+\end{thebibliography}
+\end{document}
