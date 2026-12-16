@@ -1,5 +1,7 @@
 # Steinhaus’s dense tetrahedral chain (1956)
 
+**Companion (Stewart, 2019).** [Dense face-reflection chains of the Platonic solids (PDF)](platonic-companion.pdf) treats the other regular solids: the octahedron, dodecahedron and icosahedron admit dense chains, but the cube does not. [Proof in Markdown](platonic-companion.md) · [LaTeX](platonic-companion.tex).
+
 Posted by Alexey Kravatskiy · December 16, 2026
 
 In [P 175](https://www.impan.pl/shop/en/publication/transaction/download/product/112060#page=3), Steinhaus asks whether one chain of regular tetrahedra, obtained by reflecting each tetrahedron in one of its faces and using each face as a mirror only once, can have vertices dense in a given region. The printed source dates the question to **February 29, 1956**, New Scottish Book Problem 288; it appeared in *Colloquium Mathematicum* 4 (1957), p. 243. The adjacent date and number, March 1 and Problem 290, belong to the billiard question P 176.
