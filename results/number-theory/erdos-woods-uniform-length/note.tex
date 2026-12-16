@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rad}{rad}
+\hypersetup{pdftitle={The Erdos--Woods conjecture: 72 consecutive terms (1981)},pdfauthor={Alexey Kravatskiy}}
+\title{The Erd\H{o}s--Woods conjecture: 72 consecutive terms (1981)}
+\author{Posted by Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two blocks of 72 consecutive positive integers with the same set
+of prime divisors at every aligned position must have the same
+start. This proves the existence assertion in the Erd\H{o}s--Woods
+conjecture, not the proposed length three. We multiply a December
+2026 spectral estimate for simple prime factors over disjoint
+triples and compare it with a lower bound from the number of
+distinct primes in the block. The only numerical check compares
+fixed integers; there is no search over potential block starts.
+\end{abstract}
+
+\section{Original question}
+In 1963 Erd\H{o}s gave infinitely many distinct starts whose first
+two successive prime supports agree and asked for other two-term
+examples \cite[Problem~60]{Erdos}. The uniform uniqueness question
+is associated with Woods's 1981 thesis \cite{Woods}, in connection
+with the definability of arithmetic. C\'egielski and Richard
+\cite[\S\S2 and 6]{CR} record the question with offsets
+\(0,\dots,k\). Balasubramanian, Shorey and Waldschmidt
+\cite[\S1]{BSW} ask whether some fixed \(k\) has the following property:
+\begin{quote}
+if \(x\) and \(y\) are positive integers such that for \(1\le i\le k\), the two numbers \(x+i\) and \(y+i\) have the same prime factors, then \(x=y\).
+\end{quote}
+
+\begin{theorem}
+Let \(x,y\) be positive integers. If \(x+i\) and \(y+i\) have
+the same set of prime divisors for each \(0\le i<72\), then \(x=y\).
+\end{theorem}
+Thus 72 terms suffice, or an ending offset of 71 in the convention
+of \cite{CR}. This does not answer the more stringent
+\href{https://www.erdosproblems.com/850}{Erd\H{o}s Problem \#850},
+which asks whether three terms already suffice. Nor does it equate
+whole block products or address the separate endpoint condition in
+the definition of Erd\H{o}s--Woods numbers.
+
+\begin{corollary}
+Addition and multiplication on the natural numbers are first-order definable using only successor and the coprimality predicate.
+\end{corollary}
+\begin{proof}
+Apply Woods's implication (iv) \(\Rightarrow\) (ii) in Grigorieff--Richard \cite[\S4.7, p.~151]{GR} to the theorem. Their use of \(0\) causes no exception: its prime support is the set of all primes, so it cannot match that of a positive integer.
+\end{proof}
+
+\section{Proof of the theorem}
+Set \(k=72\), denote the \(j\)-th prime by \(q_j\) and define
+\(Q_j=\prod_{a=1}^j q_a\). For a positive integer, write \(\rad\) for
+the product of its distinct prime divisors. Assume \(1\le x<y\) and put
+\[
+ R=\rad\Bigl(\prod_{i=0}^{k-1}(y+i)\Bigr).
+\]
+Every prime dividing \(y+i\) divides \(x+i\) and hence \(y-x\).
+Consequently \(R\mid y-x\), so \(R<y\). Every prime \(p\le k\)
+divides some term of any \(k\)-term block, so \(Q_{20}\mid R\)
+because \(\pi(72)=20\).
+
+\paragraph{A lower bound from the distinct primes.}
+For each \(p\le k\), choose an index where \(v_p(y+i)\) is
+maximal. Discard the union of the chosen indices, leaving at
+least \(k-\pi(k)=52\) terms. There are at most
+\(1+\lfloor(k-1)/p^a\rfloor\) multiples of \(p^a\) in the
+full block. If any exist, the index chosen for \(p\) is
+one of them, so at most \(\lfloor(k-1)/p^a\rfloor\) remain.
+Summing in \(a\ge1\) gives, for every \(p\le k\), a total
+exponent at most \(v_p(71!)\). Thus the product of the parts
+of the remaining terms supported on primes at most \(k\)
+divides \(71!\). This is the standard deletion argument
+\cite[Lemma~2.3]{BSW}.
+
+A remaining term without a prime factor exceeding 72 contributes
+its whole value, at least \(y\), to that product. Since
+\(y>Q_{20}\) and \(Q_{20}^4>71!\), at most three remaining
+terms have this property. At least 49 terms each have a prime factor
+exceeding 72, and these primes are distinct because such a prime
+cannot divide a nonzero difference of at most 71. The 20 small primes
+together with these 49 primes give \(R\ge Q_{69}>71!\).
+This shows \(y>71!\), so actually no remaining term is
+supported on the small primes alone. The 52 remaining terms give
+at least 52 distinct large primes, hence
+\begin{equation}\label{eq:lower}
+                 y>R\ge Q_{72}.
+\end{equation}
+
+\paragraph{An upper bound from the simple prime factors.}
+For positive integers \(a\), let \(P(a)=\prod_{p\parallel a}p\).
+The explicit spectral estimate \cite[Theorem~1.2(ii)]{OpenAI}
+states that for each integer \(N\ge2\),
+\[
+ P(N-1)P(N)P(N+1)>N^\chi/1173,\qquad
+        \chi=5/3-\sqrt{5/2}.
+\]
+There is no powerfulness hypothesis in this part of the theorem.
+Use the 24 disjoint triples centered at \(N=y+3j+1\) for
+\(0\le j<24\). These centers are at least 3, and their triples
+partition the block. Multiplication yields
+\begin{equation}\label{eq:application}
+ \frac{y^{24\chi}}{1173^{24}}
+ <\prod_{i=0}^{71}P(y+i).
+\end{equation}
+For \(p\le72\), at most \(1+\lfloor71/p\rfloor\) terms in the
+block are divisible by \(p\), and at least \(\lfloor72/p^2\rfloor\)
+are divisible by \(p^2\). Only those divisible exactly once are
+counted in \eqref{eq:application}. Each prime \(p>72\) can be
+counted at most once. All counted primes divide \(R\), so
+\[
+ \prod_{i=0}^{71}P(y+i)\le RC,\qquad
+ C=\prod_{p\le72}p^{\max(0,\lfloor71/p\rfloor-\lfloor72/p^2\rfloor)}.
+\]
+The factor \(C\) is the allowance for repeated simple contacts.
+
+Together with \(R<y\) this gives \(y^{24\chi-1}<1173^{24}C\).
+Now \(\chi>171/2000\) because \(9487^2>90\,000\,000\), and
+\(24\cdot171-2000=2104\). By \eqref{eq:lower},
+clearing the positive denominator in the exponent gives
+\[
+                  Q_{72}^{2104}<1173^{48000}C^{2000}.
+\]
+But the left integer has \(1\,017\,092\) binary digits and the right
+integer has \(982\,920\). This contradiction proves the theorem.
+\qed
+
+\paragraph{Exact arithmetic.}
+The accompanying \texttt{verify.js} uses integer trial division
+up to 359, constructs \(Q_{20},Q_{69},Q_{72},C,71!\) and
+checks all inequalities above using \texttt{BigInt}. For
+orientation \(q_{69}=347\) and \(q_{72}=359\). The comparisons
+use no floating-point logs or searches over starts.
+
+\section*{Related work}
+The 1989 work \cite{BSW} bounds the possible matching length in
+terms of the smaller start and gives separation bounds. It already
+records \(R\mid y-x\) and attributes a bound to Woods under the
+sharp Hall conjecture. Langevin \cite{Langevin} derives finiteness
+for length three from ordinary \(abc\). Shorey and Tijdeman
+\cite[\S9, Theorem~9.1]{ShTi} exclude length three under
+Baker's stronger explicit \(abc\) conjecture. The present
+argument instead uses the explicit spectral inequality
+\cite{OpenAI} and leaves no unevaluated upper range for length 72.
+
+Lebowitz--Lockard \cite[Theorems~4 and 6]{LL} bounds the
+length in terms of the larger start and counts matching pairs;
+its radical overlap estimate is the precursor of our estimate
+for simple factors. Hercher \cite{Hercher} gives a two-term census.
+Davis's 2026 research record \cite{Davis} studies fixed algebraic
+curves and uses a radical overlap bound for counting. It does
+not give an absolute matching length. Alth\"ofer and M\"uller
+\cite{AlMu} study the approximation and power gains of a
+hypothetical length-three match. Their bounds do not settle
+the uniform question or the proposed length three.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the reduction,
+checked sources, and drafted the proof and certificate.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot independently checked the input theorem
+and replayed the exact arithmetic.
+
+\begin{thebibliography}{10}
+\bibitem{GR} S. Grigorieff and D. Richard, \emph{Contribution \`a l'\'etude d'une conjecture de th\'eorie des nombres par le codage ZBV}, L'Enseignement Math. \textbf{35} (1989), 125--189. \href{https://doi.org/10.5169/seals-57370}{doi:10.5169/seals-57370}.
+\bibitem{Erdos} P. Erd\H{o}s, \emph{Quelques probl\`emes de th\'eorie des nombres},
+Monographies de l'Enseignement Math\'ematique 6, 1963, pp.~81--135,
+\href{https://users.renyi.hu/~p_erdos/1963-14.pdf\#page=46}{Problem 60, p.~126}.
+\bibitem{Woods} A.~R. Woods, \emph{Some problems in logic and number theory,
+and their connections}, Ph.D. thesis, University of Manchester, 1981.
+\href{https://web.stanford.edu/group/cslipublications/cslipublications/site/9781575867236.shtml}{Reprint information}.
+\bibitem{CR} P. C\'egielski and D. Richard, \emph{In memoriam of Alan Robert Woods:
+Some of our works related to his nice results in his 1981 thesis},
+\href{https://www.lacl.fr/cegielski/papers/Cegielski_R_2013.pdf\#page=4}{author manuscript, \S\S2 and 6}.
+\bibitem{BSW} R. Balasubramanian, T.~N. Shorey and M. Waldschmidt,
+\emph{On the maximal length of two sequences of consecutive integers with the
+same prime divisors}, Acta Math. Hungar. 54 (1989), 225--236,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ActaMathHungar54-1989.pdf}{author copy}.
+\bibitem{Langevin} M. Langevin, \emph{Sur quelques cons\'equences de la conjecture
+\((abc)\) en arithm\'etique et en logique}, Rocky Mountain J. Math. 26 (1996),
+\href{https://doi.org/10.1216/rmjm/1181072035}{doi:10.1216/rmjm/1181072035}.
+\bibitem{ShTi} T.~N. Shorey and R. Tijdeman, \emph{Arithmetic properties of blocks of
+consecutive integers}, 2016, \href{https://arxiv.org/pdf/1612.05438\#page=13}{arXiv:1612.05438, \S9}.
+\bibitem{LL} N. Lebowitz--Lockard, \emph{On pairs of consecutive sequences with the
+same radicals}, \href{https://arxiv.org/pdf/2507.09899v1\#page=2}{arXiv:2507.09899v1}, 2025.
+\bibitem{Hercher} C. Hercher, \emph{On one of Erd\H{o}s' problems: An efficient search for Benelux pairs},
+J. Integer Seq. 28 (2025), Article 25.8.5,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher3/hercher15.pdf}{journal PDF}.
+\bibitem{Davis} C. Davis, \emph{Erd\H{o}s--Woods conjecture},
+\href{https://itsdavis.com/solved-conjectures/docs/erdos-woods-research/}{research record}, 2026.
+\bibitem{AlMu} I. Alth\"ofer and K. M\"uller, \emph{ABC gain decompositions and
+the \(k=3\) Erd\H{o}s--Woods problem},
+\href{https://arxiv.org/abs/2612.20200v1}{arXiv:2612.20200v1}, December 2026.
+\bibitem{OpenAI} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps
+in powerful progressions}, December 14, 2026, Theorem~1.2(ii).
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L246-L268}{Pinned primary source}.
+\end{thebibliography}
+\end{document}
