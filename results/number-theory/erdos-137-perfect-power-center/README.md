@@ -1,8 +1,16 @@
 # A Perfect Power in Erdős Problem 137 (1980)
 
+## Five consecutive factors
+
+**Corollary.** Every product of five consecutive positive integers has a prime divisor of exponent one.
+
+**Proof.** In a block of five consecutive integers, at least one endpoint is not divisible by \(3\): the two endpoints differ by \(4\). Remove such an endpoint. By the length-four theorem below, some prime occurs to exponent one in the remaining product. This prime is not \(2\), since the four consecutive factors contain two even numbers. If it is \(3\), the removed endpoint does not contribute to its exponent. If it is at least \(5\), it cannot divide two entries of the original block, whose largest difference is \(4\). In either case the exponent is still one in the product of all five factors. \(\square\)
+
+Thus lengths \(3,4,5\) are settled here; lengths \(k\ge 6\) are not covered by this argument.
+
 ## Four consecutive factors
 
-For every positive integer (n), the product (n(n+1)(n+2)(n+3)) has a prime divisor of exponent one. The [length-four proof](length-four.pdf) applies OpenAI’s weighted progression inequality, then exhausts the resulting ranges by exact searches. Every one of 305 final lattice receipts passed independent verification. Across the square and lattice branches, all 26 distinct candidates were excluded by certified primes occurring exactly once. This treats length four, not lengths five and higher.
+For every positive integer (n), the product (n(n+1)(n+2)(n+3)) has a prime divisor of exponent one. The [length-four proof](length-four.pdf) applies OpenAI’s weighted progression inequality, then exhausts the resulting ranges by exact searches. Every one of 305 final lattice receipts passed independent verification. Across the square and lattice branches, all 26 distinct candidates were excluded by certified primes occurring exactly once.
 
 - [Proof (PDF)](length-four.pdf) · [LaTeX](length-four.tex)
 - [Code, logs, and certificates](length-four-replay.tar.xz) · [Replay guide](length-four.md)
