@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathbb K}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\rg}{rg}
+
+\title{When range inclusion preserves \(\sigma\)-finite variation (2007)}
+\author{Posted by Alexey Kravatskiy\\[2pt]{\normalsize Assisted by OpenAI Dot}}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sofi's Problem 12 asks when inclusion of the ranges of Fr\'echet-valued vector measures preserves \(\sigma\)-finite variation. The printed definition uses a cover whose \(n\)th set has finite variation for the \(n\)th defining seminorm. For this definition the proposed characterization by nuclearity is false, even with a defining sequence of norms on \(\ell_2\). We give the criterion for a fixed defining sequence. If instead every seminorm must have finite variation on each set of a common countable cover, the characterization by nuclearity holds.
+\end{abstract}
+
+\section{Original Question}
+
+A vector measure \(m\) with values in a Fr\'echet space \(X\) has range \(\rg m=\{m(B):B\text{ measurable}\}\). The variation \(V_p(m;B)\) corresponding to a continuous seminorm \(p\) is the supremum of \(\sum_{E\in\mathcal P} p(m(E))\) over finite measurable partitions of \(B\). For Banach spaces, Rodr\'iguez-Piazza showed that monotonicity of \(\sigma\)-finite variation under range inclusion characterizes finite dimensionality \cite[Theorem~3.3]{rp}. Sofi asks in Problem~12 \cite[p.~293]{sofi}:
+\begin{quote}
+Is it true that monotonicity of \(\sigma\)-finite variation in a Fr\'echet space \(X\) holds exactly when \(X\) is nuclear?
+\end{quote}
+
+Here monotonicity means that whenever \(\rg\mu\subseteq\rg\nu\) and \(\nu\) satisfies the variation condition, so does \(\mu\). Fix a defining sequence of continuous seminorms \((p_n)_{n\ge1}\). The printed definition requires a countable cover \(\Omega=\bigcup_n A_n\) with \(V_{p_n}(m;A_n)<\infty\) for all \(n\), with no requirement that the sets \(A_n\) increase. We call this a \emph{diagonal cover}. A stronger condition asks for a \emph{common finite-variation cover}: \(V_{p_k}(m;A_n)<\infty\) for every \(k,n\). This condition does not depend on the defining sequence. With an increasing defining sequence \((p_n)\), it is equivalent to an increasing diagonal cover. Indeed, forward one can take finite unions; conversely, \(A_j\subseteq A_n\) and \(p_k\leq p_n\) for \(n\geq j,k\), which gives finite \(p_k\)-variation on \(A_j\).
+
+Call \(p\) a \emph{summing seminorm} if there is a continuous seminorm \(q\geq p\) and \(C<\infty\) such that for every finite tuple \(x_1,\ldots,x_d\) in \(X\),
+\begin{equation}\label{tuple}
+ \sum_{i=1}^d p(x_i)
+ \leq C\sup_{|\alpha_i|\leq1}q\Big(\sum_{i=1}^d\alpha_i x_i\Big).
+\end{equation}
+The scalars belong to the field of \(X\). By Hahn--Banach and density in the quotient completions, \eqref{tuple} says exactly that the canonical map from the Banach completion for \(q\) to that for \(p\) is absolutely \(1\)-summing.
+
+\begin{theorem}\label{main}
+Let \(X\) be a real or complex Fr\'echet space.
+\begin{enumerate}
+\item For a fixed defining sequence \((p_n)\), monotonicity for diagonal covers holds if and only if at least one \(p_n\) is a summing seminorm.
+\item Monotonicity for common finite-variation covers holds if and only if \(X\) is nuclear.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Counterexample for the printed condition}
+On \(X=\ell_2\), take the defining norms \(p_1(x)=\sum_{j\ge1}2^{-j}|x_j|\) and \(p_n(x)=\|x\|_2\) for \(n\ge2\). For each \(j\), phases aligned in coordinate \(j\) show that \(\sum_i |(x_i)_j|\leq \sup_{|\alpha_i|\leq1}\|\sum_i\alpha_i x_i\|_2\). The weights sum to one, so \(p_1\) satisfies \eqref{tuple} with \(q=\|\cdot\|_2\). Thus monotonicity holds for the printed condition even though \(\ell_2\) is not nuclear. In contrast, for the defining sequence constantly equal to \(\|\cdot\|_2\), testing \(x_i=e_i\) in \eqref{tuple} gives left side \(d\) and a right supremum of order \(\sqrt d\) for every continuous \(q\). This defining sequence fails the condition. If monotonicity for diagonal covers is required for \emph{every} defining sequence, it characterizes nuclearity: in a nonnuclear space, adjoining a nonsumming seminorm by taking its maximum with each member of a defining sequence gives a list with no summing member.
+
+\section{The summing estimate and variation}
+
+A countably additive vector measure projected into the Banach completion for \(q\) has bounded range, by the uniform boundedness principle applied to its scalar evaluations. In fact
+\begin{equation}\label{semi}
+ \sup_{\mathcal P,\,|\alpha_E|\leq1}
+ q\Big(\sum_{E\in\mathcal P}\alpha_E m(E)\Big)
+ \leq 4\sup_{B}q(m(B))<\infty .
+\end{equation}
+For each norm-one scalar evaluation, the variation of a real signed measure is at most twice the supremum of its absolute values on measurable sets. In the complex case apply this to the real and imaginary parts. Taking the supremum over the scalar evaluations proves \eqref{semi}. Thus \eqref{tuple} implies \(V_p(m;\Omega)<\infty\) for every \(m\).
+
+If each defining seminorm is summing, then every \(X\)-valued measure has bounded variation in every defining seminorm, and \(X\) is nuclear by Ducho\v{n}'s theorem \cite[Theorem~2]{duchon}. His proof in the complete metrizable case uses the measures determined by unconditionally summable series on the power set of \(\N\). Conversely, if \(X\) is nuclear, each \(p\) admits \(q\geq p\) for which the canonical map of Banach completions is nuclear. An absolutely summable rank-one representation of this map implies \eqref{tuple}: for each functional \(\ell\) of norm at most one on the \(q\)-completion, \(\sum_i|\ell(x_i)|\) is bounded by the supremum in \eqref{tuple}.
+
+\section{Measures witnessing failure of monotonicity}
+
+\begin{proposition}\label{construction}
+Let \(\mathcal P_0\) be a nonempty countable collection of continuous seminorms on \(X\), none of which satisfies \eqref{tuple}. There are countably additive \(X\)-valued measures \(\mu,\nu\) such that \(\rg\mu\subseteq\rg\nu\), \(\nu\) has a common finite-variation cover, and
+\[
+ V_p(\mu;B)=\infty\quad(p\in\mathcal P_0)
+\]
+on every measurable set \(B\) of positive measure for the product probability on \(\mu\)'s domain.
+\end{proposition}
+
+\begin{proof}
+Choose a sequence \(r_n\) visiting each member of \(\mathcal P_0\) infinitely often. Put
+\[q_n=\max(p_1,\ldots,p_n,r_1,\ldots,r_n).\]
+We construct finite-valued step functions \(f_n\) on \([0,1)\). When \(f_1,\ldots,f_{n-1}\) have been chosen with \(D_i\) cells for \(f_i\), put
+\[
+ \varepsilon_n=\frac{2^{-n}}{1+\sum_{i<n}D_i},\qquad
+ M_n=n+\sum_{i<n}\sup_t r_n(f_i(t)).
+\]
+Since \eqref{tuple} fails for \(r_n\), deleting any terms on which \(r_n\) vanishes and rescaling gives a finite tuple \((x_{n,i})_i\) with \(r_n(x_{n,i})>0\), \(\sum_i r_n(x_{n,i})=M_n\), and
+\[
+ \sup_{|\alpha_i|\leq1}q_n\Big(\sum_i\alpha_i x_{n,i}\Big)\leq\varepsilon_n .
+\]
+Make a pair of intervals \(I_{n,i}^+,I_{n,i}^-\), each of length \(r_n(x_{n,i})/(2M_n)\), for every \(i\), partitioning \([0,1)\). On this pair let \(f_n\) take values \(+M_nx_{n,i}/r_n(x_{n,i})\) and \(-M_nx_{n,i}/r_n(x_{n,i})\), respectively. Then \(r_n(f_n)=M_n\) and the two cell integrals are \(x_{n,i}/2\) and \(-x_{n,i}/2\). In particular, for all measurable \(|h|\leq1\),
+\begin{equation}\label{small}
+ q_n\Big(\int_0^1 h f_n\,\dd t\Big)\leq\varepsilon_n ,
+\end{equation}
+since the coefficient of \(x_{n,i}\) is half the difference of the averages of \(h\) on the two cells.
+
+Let \(P\) be Lebesgue product probability on \([0,1)^\N\). Define
+\[
+ \mu(B)=\sum_{n\ge1}\int_B f_n(t_n)\,\dd P(t),\qquad
+ \nu(A)=\sum_{n\ge1}\int_{A_n} f_n(t)\,\dd t,
+\]
+where \(A_n\) denotes the \(n\)th slice of \(A\) in the disjoint union of countably many copies of \([0,1)\). The \(n\)th summand of \(\mu(B)\) is an integral of \(h f_n\) on \([0,1)\) for \(0\le h\le1\): on a cell \(I\) use \(h=P(B\cap\{t_n\in I\})/|I|\). Thus \eqref{small} bounds both summands in \(q_n\). The series converge in \(X\) uniformly over measurable sets in each seminorm. Their limits are countably additive, since the finite sums are countably additive and the tails are uniformly small. Each slice of \(\nu\) has finite variation in every seminorm.
+
+For exact range inclusion, choose inside each \(I\) an initial subinterval of length \(P(B\cap\{t_n\in I\})\), and let \(A_n\) be the union of these subintervals. Then the \(n\)th summands agree and \(\nu(A)=\mu(B)\). If proper inclusion is desired, adjoin to \(\nu\) a single atom whose value is outside the bounded range of \(\mu\).
+
+Now fix \(p\in\mathcal P_0\) and \(B\) with \(P(B)>0\). Choose \(0<\eta<P(B)/6\) and approximate \(B\) by an event \(B_0\) determined by the first \(k\) coordinates with \(P(B\triangle B_0)<\eta\). Such events form a generating algebra dense in the symmetric-difference metric. For \(n>k\) with \(r_n=p\), let \(C_i^\pm=\{t:t_n\in I_{n,i}^\pm\}\). For \(j\ne n\), the \(j\)th summands of \(\mu(B_0\cap C_i^+)\) and \(\mu(B_0\cap C_i^-)\) coincide: \(B_0\) and \(f_j(t_j)\) are jointly independent of coordinate \(n\), and the two cells have the same measure. For \(j=n\), their difference equals \(P(B_0)x_{n,i}\). Hence
+\begin{equation*}
+ \sum_i p\big(\mu(B_0\cap C_i^+)-\mu(B_0\cap C_i^-)\big)=M_nP(B_0).
+\end{equation*}
+This is an identity for the vector integrals; no pointwise convergence of \(\sum_n f_n(t_n)\) is needed.
+
+The partition of \(B\) by the \(D_n\) cells bounds \(V_p(\mu;B)\) below by the analogous sum with \(B\) in place of \(B_0\). For \(j\leq n\), the total error due to the \(j\)th summand, over all cells, is at most \(\sup_t p(f_j(t))P(B\triangle B_0)\). Summing over \(j\le n\) costs at most \(2M_n\eta\) by the definition of \(M_n\). For \(j>n\), \(q_j\geq p\), so \eqref{small} bounds each cell error by \(2\varepsilon_j\). Their total is at most \(2D_n\sum_{j>n}\varepsilon_j\leq 2^{1-n}\). It follows that
+\[
+ V_p(\mu;B)\geq M_n\big(P(B)-3\eta\big)-2^{1-n}.
+\]
+There are arbitrarily large such \(n\), with \(M_n\geq n\). The right side tends to infinity.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{main}.}
+If one \(p_n\) is summing, every measure has finite \(p_n\)-variation on its entire domain, by \eqref{semi}: put the entire domain at that index and the empty set at all others. If there is no summing member, use Proposition~\ref{construction} for the whole defining sequence. Each set of any proposed diagonal cover for \(\mu\) would be \(P\)-null, even though \(\nu\) has a common finite-variation cover. For the intrinsic statement, nuclearity gives bounded variation in each seminorm by \eqref{tuple}--\eqref{semi}. In a nonnuclear space at least one defining seminorm is not summing, by Ducho\v{n}'s criterion, so apply Proposition~\ref{construction} to that one seminorm.
+
+\begin{corollary}
+For an arbitrary fixed defining list \((p_n)\), monotonicity for \emph{increasing} diagonal covers holds precisely when at most finitely many \(p_n\)'s are not summing. With an increasing list, this is equivalent to nuclearity.
+\end{corollary}
+
+If there are only finitely many nonsumming entries, take the sets empty through their last index and take the entire domain thereafter. With infinitely many nonsumming indices, use Proposition~\ref{construction} for their seminorms. Every cover set at a nonsumming index is \(P\)-null, and the increasing property would then force every cover set to be \(P\)-null. For an increasing list, once a member is not summing all later ones are not summing, and the previous nuclearity criterion applies.
+
+\section{Related Work}
+
+Ducho\v{n} \cite{duchon} characterized nuclearity by bounded variation of all vector measures in the complete metrizable setting. Rodr\'iguez-Piazza \cite[Theorem~3.3]{rp} proved the Banach-space range-inclusion theorem using a product measure and a disjoint sum, with uniformly bounded projections onto the blocks of a basic sequence. We use the same product and disjoint sum for exact range inclusion. Pairing opposite values on equal cells isolates the contribution of each coordinate without those projections, and allows one pair of measures to witness failure simultaneously in countably many seminorms. The distinction between the printed and common-cover definitions is specific to having a family of seminorms.
+
+\section*{AI Usage}
+ OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the argument and drafted this note. No Lean formalization is claimed.
+\section*{AI Reviewers}
+ A separate OpenAI Dot review checked the definition comparison, exact range inclusion, coordinate cancellation, and variation error bounds.
+
+\begin{thebibliography}{9}
+\bibitem{sofi} M.~A. Sofi, \emph{Structural properties of Banach and Fr\'echet spaces determined by the range of vector measures}, Extracta Math. \textbf{22} (2007), 257--296. \href{https://dehesa.unex.es/server/api/core/bitstreams/67faa8db-b671-41ab-b797-0a0cea04047f/content\#page=37}{Problem~12, p.~293}.
+\bibitem{duchon} M.~Ducho\v{n}, \emph{Vector measures and nuclearity}, Math. Slovaca \textbf{38} (1988), 79--83. \href{https://dml.cz/handle/10338.dmlcz/130929}{DML-CZ}.
+\bibitem{rp} L.~Rodr\'iguez-Piazza, \emph{Derivability, variation and range of a vector measure}, Studia Math. \textbf{112} (1995), 165--187. \href{https://doi.org/10.4064/sm-112-2-165-187}{DOI}.
+\end{thebibliography}
+
+\end{document}
