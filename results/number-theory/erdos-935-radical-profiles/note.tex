@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joint radical profiles of polynomial values in short intervals},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\rad}{rad}
+\title{Joint radical profiles of polynomial values in short intervals}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed, pairwise coprime squarefree polynomials \(F_i\in\mathbb Z[x]\), consider the normalized logarithmic excess of \(|F_i(n)|\) over its radical. We prove that the joint limit set of these excesses is the simplex of nonnegative vectors whose sum is at most one. Every vector in the simplex is approximated in each interval \([X,X+H)\) with \(\log H/\log X\to1\), even in a fixed arithmetic progression. The upper bound uses the published \(abc\) estimates; for the lower bound, one extra polynomial accounts for the unused mass in the target vector, and the Chinese remainder theorem prescribes all the local masses.
+\end{abstract}
+
+\section{Statement}
+For a positive integer \(N\), put \(\rad(N)=\prod_{p\mid N}p\). Let \(F_1,\ldots,F_m\in\mathbb Z[x]\) be nonconstant and squarefree over \(\mathbb Q\), and assume any two are relatively prime over \(\mathbb Q\). At positive integers \(n\) greater than all their integer zeros, define
+\[
+ D_i(n)=\frac{\log\bigl(|F_i(n)|/\rad(|F_i(n)|)\bigr)}{\log n},
+ \qquad
+ \Delta_m=\biggl\{u\in[0,\infty)^m:\ \sum_{i=1}^m u_i\leq1\biggr\}.
+\]
+Write \(\Lambda_j(X)=\log_2^{\circ j}X\) when the iterated logarithm is defined. We take Hausdorff distance with respect to the maximum norm.
+
+\begin{theorem}\label{thm:main}
+Fix a residue class \(a\bmod q\) with \(q\geq1\). There is an effectively determined \(H_0\) such that, for sufficiently large real \(X\) and \(H_0\leq H\leq X\), the cloud
+\[
+ \bigl\{(D_i(n))_{i=1}^{m}: X\leq n<X+H,\ n\equiv a\bmod q\bigr\}
+\]
+has Hausdorff distance from \(\Delta_m\) at most
+\[
+ 1-\frac{\log H}{\log X}
+       +O_{F_1,\ldots,F_m,q}\!\left(\frac{1}{\Lambda_6(X)}\right).
+ \tag{1}
+\]
+The term \(1/\Lambda_6(X)\) follows from OpenAI's explicit \(abc\) theorem \cite{openai}. It can be replaced by \(1/\Lambda_3(X)\) when using the separate estimate of Alp\"oge, Anonymous, and Claude \cite{alpoge}. In particular the joint limit set is \(\Delta_m\), and the cloud converges to it in every such interval with \(\log H/\log X\to1\).
+\end{theorem}
+
+The aggregate upper bound for a squarefree polynomial is a classical consequence of \(abc\), due to Langevin and Granville \cite{langevin,granville}. It implies upper bounds for powerful parts of consecutive products in Erd\H{o}s's 1976 question \cite{erdos}; see also Prizmic's formalization \cite{prizmic}. Unlike the aggregate bound, Theorem \ref{thm:main} prescribes the individual excesses simultaneously, and does so in every interval of the stated length. Results on the density of squarefree polynomial values concern the zero-excess case, not these logarithmic profiles.
+
+\section{Filling the simplex}
+
+\begin{lemma}\label{lem:aggregate}
+For any fixed list as above there is a bound
+\[
+ \sum_i D_i(n)\leq 1+O_{F_1,\ldots,F_m}(\Lambda_j(n)^{-1}),
+\]
+where \(j=6\) with \cite{openai}, or \(j=3\) with \cite{alpoge}. The constants and the starting point are effective.
+\end{lemma}
+
+We give the effective derivation in Section \ref{sec:radical}. For now, the lemma implies that every observation in (1) is within \(O(\Lambda_j(X)^{-1})\) of \(\Delta_m\): if its sum is greater than one, divide the vector by that sum.
+
+To approximate a prescribed \(u\in\Delta_m\), adjoin a linear polynomial \(F_{m+1}=x-b\) with \(b\in\mathbb Z\) not a root of any \(F_i\). Set \(u_{m+1}=1-\sum_{i=1}^m u_i\). Choose distinct primes \(p_i\nmid q\) such that each \(F_i\) has a simple root modulo \(p_i\). These primes can be found by Schur's theorem on prime divisors of polynomial values, avoiding the fixed finite set of bad primes and primes already used. For completeness, given \(F_i(c)\ne0\) and any finite product \(M_0\) of primes, the integer polynomial \(F_i(c+F_i(c)M_0t)/F_i(c)\) is \(1\bmod M_0\) and unbounded on the integers. This produces a prime divisor outside the finite set. At a prime not dividing the leading coefficient or discriminant the root is simple.
+
+Put \(C_0=q\prod_{i=1}^{m+1}p_i^2\) and \(H_0=2C_0\). For \(H\geq H_0\), choose
+\[
+ e_i=\max\left\{1,\left\lfloor
+     \frac{u_i\log(H/(2C_0))}{\log p_i}\right\rfloor\right\}.
+\]
+A lift of a simple root modulo \(p_i^{e_i}\), followed by a choice of a nonroot lift modulo \(p_i^{e_i+1}\), gives a class with \(v_{p_i}(F_i(n))=e_i\). Use the Chinese remainder theorem for these classes and \(n\equiv a\bmod q\). Since \(\sum_{i=1}^{m+1}u_i=1\), the modulus is
+\[
+ q\prod_{i=1}^{m+1}p_i^{e_i+1}
+ \ \leq\ C_0\exp\bigl(\log(H/(2C_0))\bigr)=H/2.
+\]
+Hence the required residue class has a representative \(n\) in \([X,X+H)\).
+
+Set \(\theta=\log H/\log X\). For this \(n\), each prescribed prime gives
+\[
+ D_i(n)\geq\frac{(e_i-1)\log p_i}{\log n}
+        \geq \theta u_i-O\bigl((\log X)^{-1}\bigr),
+ \qquad 1\leq i\leq m+1,
+\]
+uniformly in \(u,X,H\). Apply Lemma \ref{lem:aggregate} to the augmented list. Subtracting the lower bounds on the other \(m\) coordinates gives
+\[
+ D_i(n)\leq\theta u_i+(1-\theta)+
+           O_{F_1,\ldots,F_m,q}(\Lambda_j(X)^{-1}).
+\]
+Since \(0\leq u_i\leq1\), these two inequalities give the claimed approximation in the maximum norm. This proves Theorem \ref{thm:main}.
+
+\section{An effective radical estimate}\label{sec:radical}
+
+We include the quantitative transfer from the explicit \(abc\) inequalities. Let \(P=\prod_i F_i\) have degree \(d\). There is a constructible polynomial \(f\in\mathbb Q[x]\) whose finite critical values are in \(\{0,1\}\) and which sends all roots of \(P\) into \(\{0,1\}\). Here is the standard polynomial form of Belyi's construction used in this setting \cite{langevin,granville}. Maintain a finite Galois-stable set of marked values, including the images of the roots and of all previous critical values. If \(s>0\) nonrational marks remain, compose with the monic polynomial whose roots are those marks, and add its finite critical values to the image set. The polynomial has rational coefficients, sends all \(s\) nonrational marks to zero, and introduces at most \(s-1\) new nonrational values. Once the marks are rational, normalize the extreme values to \(0,1\) (append rational marks if necessary). For any marked rational \(u/v\) in the open unit interval, in lowest terms, compose with
+\[
+ t\longmapsto \frac{v^v}{u^u(v-u)^{v-u}}\ t^u(1-t)^{v-u}.
+\]
+Its finite critical values belong to \(\{0,1\}\); it sends \(0,1\) to zero and \(u/v\) to one, decreasing the number of distinct marks. Iterating gives \(f\).
+
+Write \(f=A/c_0\) with \(A\in\mathbb Z[x]\), \(c_0\in\mathbb Z_{>0}\) and \(N=\deg A\). The primitive squarefree part of \(A(A-c_0)\) has degree \(N+1\): the two fibers together have total multiplicity \(2N\), and their excess multiplicities sum to \(N-1\), the degree of \(A'\). This squarefree part is the primitive part of \(P\) times an integer polynomial \(G\) of degree \(N+1-d\). In particular, with a computable \(B>0\) depending only on \(f,P\), every prime in the product \(c_0 A(n)(c_0-A(n))\) is either among finitely many coefficient primes, or divides \(P(n)G(n)\). Thus its radical is at most \(B n^{N+1-d}\rad(|P(n)|)\) for all large \(n\). The signed equation \(A(n)+(c_0-A(n))=c_0\), after sign rearrangement and division by its common divisor (at most \(c_0\)), gives a positive coprime \(abc\) triple with height at least \(n^N/(2c_0)\). For example, the latter bound holds whenever \(n>\max\{2\|A\|_1,4c_0,1\}\), with \(\|\cdot\|_1\) the sum of absolute coefficients.
+
+Write \(T_0(t)=t,\ T_{k+1}(t)=2^{T_k(t)}\). OpenAI's explicit rational \(abc\) theorem \cite[Theorem A]{openai} bounds the height \(c\) by the maximum of the radical term \(\rad(abc)^{1+\delta}\) and the number \(T_6(10^{15}(1+\lceil1/\delta\rceil))\). When the latter is less than \(n/(2c_0)\), the preceding triple therefore gives
+\[
+ \log\frac{|P(n)|}{\rad(|P(n)|)}
+ \leq \left(1+\frac{N\delta}{1+\delta}\right)\log n+\log C
+ \tag{2}
+\]
+for a computable constant \(C\). Choose
+\(\delta=2\cdot10^{15}/\Lambda_6(n/(4c_0))\) for all sufficiently large \(n\). The tower cutoff is then smaller than \(n/(4c_0)\) and dividing (2) by \(\log n\) gives the stated error. For the alternative result \cite{alpoge}, use \(\delta=1/(k+1)\) and \(c\leq T_3(12k+90)\rad(abc)^{1+\delta}\). Take \(k=\lfloor(\Lambda_3(n)-93)/12\rfloor\) for large \(n\). The contribution of the prefactor in (2), after division by \(\log n\), is bounded by
+\[
+ \frac{\log T_3(12k+90)}{\log n}
+ \leq \frac{T_2(\Lambda_3(n)-3)}{T_2(\Lambda_3(n))}
+ = o\!\left(\Lambda_3(n)^{-1}\right).
+\]
+Finally \(\prod_i\rad(|F_i(n)|)\geq\rad(|P(n)|)\), which proves Lemma \ref{lem:aggregate}.
+
+\section{Powerful parts with a sublogarithmic threshold}
+For \(r\geq2\), define \(Q_r(N)=\prod_{v_p(N)\geq r}p^{v_p(N)}\).
+
+\begin{corollary}
+If \(r(n)\to\infty\) and \(r(n)=o(\log n)\), replacing \(D_i(n)\) by \(\log Q_{r(n)}(|F_i(n)|)/\log n\) in Theorem \ref{thm:main} gives the same simplex as a joint limit set, and convergence to it in every interval with \(\log H/\log X\to1\).
+\end{corollary}
+
+\begin{proof}
+Prime by prime, \(Q_r(N)^{(r-1)/r}\leq N/\rad(N)\). Thus the sum of the new coordinates has upper bound \(1+o(1)\), uniformly on large intervals. For the lower bound, at the same Chinese remainder representative the exponent \(e_i\) reaches \(r(n)\) whenever its target coordinate \(u_i\) is bounded below by any fixed positive number. More quantitatively, an exponent below \(r(n)\) gives
+\(u_i=O(\sup_{X\leq n\leq 2X}r(n)/\log H)\). This tends to zero. The other prescribed exponents give the lower bounds \(\theta u_i-O(1/\log X)\). Include the dummy coordinate and subtract these lower bounds from the aggregate upper bound as before.
+\end{proof}
+
+\section*{AI Usage}
+OpenAI Dot used GPT-6.3 Astra (Max) in the development of these proofs. The proofs and nearest prior work were checked separately before preparation of this note. The new deductions here are written proofs, not Lean formalizations.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, \href{https://old.renyi.hu/~p_erdos/1976-39.pdf#page=8}{Problems and results on number theoretic properties of consecutive integers and related questions}, Congressus Numerantium XVI (1976), 25--44.
+\bibitem{langevin} M.~Langevin, \href{https://doi.org/10.3406/cras.1993.57389}{Cas d'\'egalit\'e pour le th\'eor\`eme de Mason et applications de la conjecture \(abc\)}, C. R. Acad. Sci. Paris S\'er. I Math. 317 (1993), 441--444.
+\bibitem{granville} A.~Granville, \href{https://doi.org/10.1155/S1073792898000592}{ABC allows us to count squarefrees}, Int. Math. Res. Not. 1998 (1998), 991--1009.
+\bibitem{prizmic} M.~V.~Prizmic, \href{https://doi.org/10.5281/zenodo.25134529}{Software snapshot on Erd\H{o}s Problems 935 and 367}, 13 December 2026.
+\bibitem{openai} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The \(abc\) conjecture}, 11 December 2026.
+\bibitem{alpoge} L.~Alp\"oge, Anonymous, and Claude, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#abcinequalityrationalsproved}{ABC inequality over the rationals}, 2026. Lean result and independent verification hosted by Andrew Sutherland.
+\end{thebibliography}
+\end{document}
