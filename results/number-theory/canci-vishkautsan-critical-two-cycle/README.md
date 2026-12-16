@@ -1,6 +1,6 @@
 # Infinitely many realizations of six rational portraits with a critical two-cycle (2015)
 
-**Full classification.** The [2-adic proof of Conjecture 1 (PDF)](full-classification.pdf) rules out periods greater than two, so the classification into thirteen portraits and the sharp bound of nine vertices are unconditional. [LaTeX source](full-classification.tex).
+**Full classification.** The [2-adic proof of Conjecture 1 (PDF)](full-classification.pdf) rules out periods greater than two, so the classification into thirteen portraits and the sharp bound of nine vertices are unconditional. [Markdown proof](full-classification.md) · [LaTeX source](full-classification.tex).
 
 Each of the six nonexceptional portraits in Canci and Vishkautsan’s Table 5.2 is the complete rational preperiodic graph of infinitely many conjugacy classes, without a dynamical boundedness assumption.
 
