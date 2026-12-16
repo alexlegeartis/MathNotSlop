@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\title{Nonconvex Riemann-Sum Limit Sets in \texorpdfstring{$c_0$}{c0} (1987)}
+\author{Alexey Kravatskiy\\[3pt]\small Assisted by OpenAI Dot.}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt] December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the Kadets question on convexity of the set of norm limits of tagged Riemann sums for bounded $c_0$-valued functions. There is a bounded Borel function, zero off a countable set, whose limit set is exactly the union of two coordinate segments. This also refutes the Kadets--Kadets conjecture that the weak and norm convexity properties are equivalent. The same construction realizes any bounded closed star-shaped set in a separable Banach space after adjoining a $c_0$ summand.
+\end{abstract}
+
+\section{Original Question}
+
+For a bounded function $f\colon[0,1]\to X$ into a Banach space, write
+\[
+ R(f,P)=\sum_{i=1}^{s}(x_i-x_{i-1})f(t_i),
+ \qquad 0=x_0<x_1<\cdots<x_s=1,\quad
+ t_i\in[x_{i-1},x_i],
+\]
+and let $I(f)$ be the set of norm limits of $R(f,P)$ along sequences of tagged partitions $P$ with mesh tending to zero. Kadets \cite[p.~13]{Kadets87} singled out $c_0$ as an unsettled case of the convexity question in 1987. Kadets and Kadets returned to the question in their book \cite[Appendix, pp.~131, 138]{KK97}; it is stated explicitly in \href{https://arxiv.org/pdf/1607.07787v1\#page=9}{Rodr\'iguez's 2016 preprint, Problem~3.3, p.~9} \cite{Rodriguez}:
+\begin{quote}
+Is the set $I(f)$ convex for any bounded function $f\colon [0,1]\to c_0$?
+\end{quote}
+
+\section{The result}
+
+\begin{theorem}\label{thm:c0}
+There is a bounded Borel $f\colon[0,1]\to c_0$, zero off a countable set, such that
+\[
+ I(f)=[0,e_1]\cup[0,e_2],
+\]
+where $e_1,e_2$ are the first two unit vectors. In particular, the Riemann-sum limit set need not be convex.
+\end{theorem}
+
+We prove a realization result that includes Theorem~\ref{thm:c0}. The roles of its two coordinates are different: the $E$ coordinate prescribes the limits, and the auxiliary coordinates prevent a norm limit from combining positive amounts of two or more tag scales.
+
+\begin{theorem}\label{thm:realize}
+Let $E$ be a separable Banach space and let $K\subset E$ be nonempty, bounded, and norm closed, with $[0,v]\subset K$ for every $v\in K$. There is a bounded Borel function $f\colon[0,1]\to E\oplus_\infty c_0$, zero off a countable set, such that $I(f)=K\times\{0\}$.
+\end{theorem}
+
+\section{The construction}
+
+Choose $v_n\in K$ so that every tail of $(v_n)$ is dense in $K$. Let $m_1=2$ and, given $m_1,\ldots,m_j$, take $N_j$ to be the least power of two at least $2^{j+10}M_j$, where $M_j=\sum_{n\le j}m_n$. Put $m_{j+1}=2N_j$. Thus $N_j$ divides $N_k$ for $k>j$ and divides $m_n$ for $n>j$. Let $D_n$ consist of the midpoints of the $m_n$ equal subintervals of $[0,1]$. These finite sets are disjoint: their midpoints have distinct reduced denominators $2m_n$ at distinct levels.
+
+Let $\mathcal U_j$ be the family of unions of cells of the half-open grid of step $1/N_j$ on $[0,1)$. Index $c_0$ by the countable set of pairs $(j,U)$ with $U\in\mathcal U_j$. For $t\in D_n$ set
+\begin{equation}\label{eq:f}
+ f(t)=\bigl(v_n,g(t)\bigr),
+ \qquad g(t)_{(j,U)}=\ind_{\{j<n\}}\bigl(\ind_U(t)-|U|\bigr),
+\end{equation}
+where $|U|$ is Lebesgue measure. Put $f(t)=0$ off $\bigcup_nD_n$. Each $g(t)$ has finite support, since only finitely many finite families $\mathcal U_j$ are active. The function is bounded and Borel.
+
+Tagging the $m_n$ equal subintervals by their midpoints gives precisely $(v_n,0)$. Indeed, for $j<n$ each $U\in\mathcal U_j$ contains exactly $m_n|U|$ midpoints in $D_n$, and the coordinates for $j\ge n$ vanish. Since $m_n\to\infty$, we obtain $K\times\{0\}\subset I(f)$.
+
+For an arbitrary tagged partition $P$, write $w_n$ for the sum of the lengths of intervals whose tags belong to $D_n$. Put
+\[
+ w=\sum_{n\ge1}w_n\le 1,\qquad A_j=\sum_{n\le j}w_n,
+ \qquad \eta_j=\frac{8M_j}{N_j}\le 2^{-(j+7)}.
+\]
+For every $j$, at most $2M_j$ intervals have tags in the first $j$ levels, because any point can occur as a tag in at most two intervals. In particular $A_j\le 2M_j\operatorname{mesh}(P)$.
+
+\begin{lemma}\label{lem:cut}
+For each $P$ and $j$, some $U\in\mathcal U_j$ satisfies $|U|\ge A_j-\eta_j$ and
+\[
+ R(f,P)_{(j,U)}=-|U|(w-A_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Take all grid cells whose closures lie in the interior of an interval whose tag belongs to one of the first $j$ levels. At each end of such an interval at most $2/N_j$ of length is lost, so the union $U$ has the stated measure bound. No later tag lies in $U$: the interiors of the early intervals meet no other partition interval. Early tags make zero contribution to coordinate $(j,U)$ by \eqref{eq:f}; later tags contribute $-|U|$ times their interval lengths. Tags outside $\bigcup_nD_n$ contribute nothing.
+\end{proof}
+
+\begin{lemma}\label{lem:modal}
+If $R(f,P_\ell)$ converges in norm with $\operatorname{mesh}(P_\ell)\to0$, its auxiliary limit is zero, and
+\[
+ w-\max_n w_n\longrightarrow 0
+\]
+along these partitions.
+\end{lemma}
+
+\begin{proof}
+Fix $(j,U)$ and any $k>j$. The same $U$ belongs to $\mathcal U_k$ by grid refinement. The difference between the two coordinates $(j,U)$ and $(k,U)$ in the sums has magnitude at most $A_k$ and hence tends to zero. In the auxiliary limit the coordinate $(j,U)$ therefore agrees with infinitely many distinct coordinates $(k,U)$. The limit lies in $c_0$, so the coordinate is zero.
+
+Write $b=\max_n w_n$. This maximum exists, since only finitely many $w_n$ are nonzero in a partition. Suppose $w-b\ge 2\delta>0$ on a subsequence. For each partition of that subsequence choose the first $j$ with $A_j\ge\delta$. Such $j$ exist, and tend to infinity by the bound for each fixed $A_j$ in terms of mesh. Minimality gives $A_j\le\delta+b\le w-\delta$. Lemma~\ref{lem:cut} supplies an auxiliary coordinate of absolute value at least $(\delta-\eta_j)\delta\ge\delta^2/2$ for all sufficiently large $j$. This contradicts convergence to zero in the auxiliary norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:realize}]
+For any norm-convergent sequence of sums with mesh tending to zero, let $w_n=b$ at a maximizing index $n$, which can vary with the partition. With $B=\sup_{v\in K}\|v\|$, the $E$ coordinate satisfies
+\[
+ \left\|\sum_{k\ge1}w_kv_k-wv_n\right\|
+ \le 2B(w-b).
+\]
+Since $wv_n\in K$, Lemma~\ref{lem:modal} and closedness show that the limit is in $K\times\{0\}$. The reverse inclusion was proved by the midpoint partitions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c0}]
+Apply Theorem~\ref{thm:realize} with $E=\ell_\infty^2$ and $K=[0,e_1]\cup[0,e_2]$ and identify $\ell_\infty^2\oplus_\infty c_0$ with $c_0$ by keeping its two $E$ coordinates first.
+\end{proof}
+
+For this example the midpoint is uniformly separated from \emph{all} tagged sums, not just their norm limits. If a sum were within $1/100$ of $(e_1+e_2)/2$, each of the two types of levels (whose $v_n$ lies on the corresponding axis) would have weight greater than $0.49$. Levels with $v_n=0$ can be assigned either type. Consequently $w>0.98$ and each single level has weight at most $0.51$. At the first $j$ with $A_j\ge 1/4$ we have $A_j\le0.76$ and $w-A_j>0.22$. Lemma~\ref{lem:cut} then gives a coordinate of magnitude greater than $0.24\cdot0.22$, a contradiction. The negative result also holds in any Banach space containing an isomorphic copy of $c_0$: such an embedding takes these Riemann sums and precisely their norm limits to the corresponding sums and limits in its closed image.
+
+\section{Related Work}
+
+Kadets \cite[Theorem~2]{Kadets88}, also \cite[Appendix, Theorem~5, p.~133]{KK97}, proved that, for every bounded function into $X$, the set of \emph{weak} sequential limits of its Riemann sums is convex if and only if $X$ contains no isomorphic copy of $\ell_1$. In particular $c_0$ has this weak convexity property: its dual is separable, as is the dual of any closed subspace by Hahn--Banach, whereas $\ell_1^*$ is nonseparable. Theorem~\ref{thm:c0} therefore refutes Kadets's Hypothesis~2 \cite[p.~45]{Kadets88}, repeated as Conjecture~2 in \cite[Appendix, p.~138]{KK97}, which asserts equivalence of the weak and norm convexity properties.
+
+The example for $\ell_1$ in Kadets and Kadets \cite[Theorem~2]{KK84} does not address $c_0$. Slobodianiuk \cite[p.~2]{Slobodianiuk} still records the $c_0$ question while studying a different, Hausdorff limit notion for multifunctions. The result here concerns ordinary tagged sums and norm convergence. It is consistent with Kadets's theorem \cite{Kadets91} that the limits for bounded functions with separable range space form a star-shaped set: Theorem~\ref{thm:realize} realizes bounded closed sets of that kind in a prescribed complemented summand. More recently, Artstein and Kadets \cite[Theorem~3.1]{ArtKad} characterize the Banach spaces in which Minkowski averages of arbitrary bounded sets approach their convex hulls in Hausdorff distance. Their theorem concerns that uniform convexification property, not limits of tagged sums for a fixed function. We do not characterize the full class of spaces with convex norm limit sets.
+
+\section*{AI Usage}
+
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the construction, located the sources, and drafted the proof.
+
+\section*{AI Reviewers}
+
+A separate OpenAI Dot review independently checked the auxiliary-coordinate limit, the dyadic cut bound, and the exact realization theorem.
+
+\begin{thebibliography}{9}
+\bibitem{ArtKad}
+Z. Artstein and V. Kadets,
+\href{https://doi.org/10.68381/jca32005}{B-convexity, convexification of Minkowski averages in a Banach space, and SLLN for random sets},
+\emph{J. Convex Anal.} \textbf{32} (2025), 61--70.
+
+\bibitem{KK84}
+V.~M. Kadets and M.~I. Kadets,
+\href{https://www.mathnet.ru/eng/mzm5631}{Conditions for the convexity of the limit set of Riemann sums of a vector-valued function},
+\emph{Math. Notes} \textbf{35} (1984), 85--88.
+
+\bibitem{Kadets87}
+V.~M. Kadets,
+\href{https://www.researchgate.net/profile/Vladimir-Kadets/publication/255685950_Riemann_integral_sums_and_Banach_space_geometry/links/0deec525044316d1ef000000/Riemann-integral-sums-and-Banach-space-geometry.pdf\#page=2}{Riemann integral sums and Banach space geometry},
+\emph{Dopovidi Akad. Nauk URSR, Ser.~A} (1987), no.~12, 12--14.
+
+\bibitem{Kadets88}
+V.~M. Kadets,
+\href{https://www.mathnet.ru/eng/ivm8015}{The domain of weak limits of Riemann integral sums of an abstract function},
+\emph{Izv. Vyssh. Uchebn. Zaved. Mat.} (1988), no.~9(316), 39--46.
+See \href{https://www.mathnet.ru/links/2f0660af7dbc9e3bc8ea396f437585fc/ivm8015.pdf\#page=8}{Hypothesis~2, p.~45}.
+
+\bibitem{Kadets91}
+V.~M. Kadets,
+\href{https://www.researchgate.net/publication/258222618_The_starness_of_the_domain_of_limits_of_Riemann_integral_sums_of_a_vector-valued_function}{The star-shapeness of the domain of limits of Riemann integral sums for a vector-valued function},
+in V.~A. Marchenko (ed.), \emph{Operator Theory, Subharmonic Functions},
+Naukova Dumka, Kiev, 1991, 60--67.
+
+\bibitem{KK97}
+M.~I. Kadets and V.~M. Kadets,
+\emph{Series in Banach Spaces: Conditional and Unconditional Convergence},
+Operator Theory: Advances and Applications, vol.~94, Birkh\"auser, Basel, 1997.
+\href{https://link.springer.com/content/pdf/bbm:978-3-0348-9196-7/1\#page=13}{Appendix}.
+
+\bibitem{Rodriguez}
+J. Rodr\'iguez,
+\href{https://doi.org/10.2989/16073606.2017.1315749}{Open problems in Banach spaces and measure theory},
+\emph{Quaest. Math.} \textbf{40} (2017), 811--832.
+See Problem~3.3 in \href{https://arxiv.org/pdf/1607.07787\#page=9}{arXiv:1607.07787} (2016).
+
+\bibitem{Slobodianiuk}
+D. Slobodianiuk,
+\href{https://arxiv.org/pdf/2308.03178\#page=2}{The set of limits of Riemann integral sums of a multifunction and Banach space geometry},
+arXiv:2308.03178 (2023).
+\end{thebibliography}
+
+\end{document}

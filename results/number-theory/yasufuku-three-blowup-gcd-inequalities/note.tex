@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Bl}{Bl}
+\hypersetup{pdftitle={Three gcd inequalities of Yasufuku (2012)},pdfauthor={Alexey Kravatskiy}}
+\title{Three gcd inequalities of Yasufuku (2012)}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We deduce the three inequalities asked for in \S4 of Yasufuku's
+\emph{Integral points and Vojta's conjecture on rational surfaces}:
+the line--conic example, the elliptic cubic example, and the
+example with integrality along two sides of a triangle.  We use
+OpenAI's effective truncated Vojta inequality on the same point
+blowups described by Yasufuku.  The finite union of exceptional
+plane curves is computable.  In the third example, each prime
+outside the given set of places contributes at most once, instead
+of with its full valuation.
+\end{abstract}
+
+\section{Original Question}
+In \href{https://www.cck.dendai.ac.jp/~yasufuku/vojtaP2.pdf\#page=15}{\S4, pp.~781--782 (2012)}, Yasufuku considers what happens to Theorem~1.1
+\begin{quote}
+``when we change the divisor from a triangle or when we remove the integrality condition.''
+\end{quote}
+We answer the three inequalities he writes down there: (4.2) for a line and a conic, (4.3) for an elliptic cubic, and the unnumbered inequality for integrality along two sides of a triangle.
+
+\section{Statements}
+
+Let \(K\) be a number field and \(S\) a finite set of places of \(K\)
+containing all archimedean places.  At a place \(w\) put
+\(v_w(t)=-n_w\log |t|_w\), with \(|\cdot|_w\) extending the
+usual absolute value on the completion of \(\Q\) below \(w\) and
+\(n_w=[K_w:\Q_w]/[K:\Q]\).  At a finite prime \(\mathfrak p\),
+\(v_{\mathfrak p}(t)=\ord_{\mathfrak p}(t)\log \#\kappa(\mathfrak p)/[K:\Q]\).
+Set \(v_w(0)=+\infty\).  For \((u,v)\ne(0,0)\), define
+\[
+ G(u,v)=\log\gcd^+(u,v)
+       =\sum_w\max\{0,\min(v_w(u),v_w(v))\}.
+\]
+All heights \(h\) are absolute logarithmic Weil heights with the
+usual projective sup norm; \(h(t)=h([t:1])\).
+For \(y\in\OO_{K,S}\setminus\{0\}\) let
+\[
+ T_S(y)=\frac{1}{[K:\Q]}
+ \sum_{\substack{\mathfrak p\notin S\\ \ord_{\mathfrak p}(y)>0}}
+     \log\#\kappa(\mathfrak p).
+\]
+
+\begin{theorem}\label{thm:main}
+Fix \(K,S\) as above and \(\eps>0\).
+Each of the following assertions holds outside a finite union of
+curves in the indicated plane coordinates.  Given \(K,S\) and a
+positive rational tolerance, equations for these curves can be computed.
+\begin{enumerate}
+\item If \(x,y\in\OO_{K,S}\) and \(xy-1\in\OO_{K,S}^{\times}\), then
+\[
+ G(x-1,y-2)<\eps\max\{h(x),h(y)\}.
+\]
+Here and in part \emph{(3)} the plane coordinates are \([x:y:1]\).
+\item Suppose \(x,y,z\in\OO_{K,S}\), \(z\ne0\), and
+\(y^2z-x(x-z)(x+z)=1\).  At \([x:y:z]\) we have
+\[
+ G(x/z-1,y/z-2)<\eps\max\{h(x),h(y),h(z)\}.
+\]
+\item If \(x\in\OO_{K,S}^{\times}\) and
+\(y\in\OO_{K,S}\setminus\{0\}\), then
+\[
+ G(x-1,y-1)<\eps\max\{h(x),h(y)\}+T_S(y).
+\]
+\end{enumerate}
+\end{theorem}
+
+The first two statements are (4.2) and (4.3) of \cite[\S4,
+pp.~781--782]{Yas12}.  The last is the unnumbered inequality below
+(4.3), with \(T_S(y)\) in place of the larger
+\(\sum_{w\notin S}v_w(y)\).  If \(y=0\), the point belongs to
+the excluded boundary \(Y=0\).  The absence of an additive
+constant here is achieved by allowing the exceptional curves to
+depend on that choice, as well as on \(K,S,\eps\).
+
+\section{A plane cubic and an off-boundary point}
+
+Let \(F(X,Y,Z)\) be a homogeneous cubic with coefficients in
+\(\OO_{K,S}\), defining a reduced divisor \(D_0\) with geometric
+normal crossings.  Let \(P_0=[a:b:1]\notin D_0\), where \(a,b\) are
+integers.  For \(P=[X:Y:Z]\notin D_0\) define
+\[
+ \Delta_w(P)=v_w(F(X,Y,Z))-3\min\{v_w(X),v_w(Y),v_w(Z)\},\qquad
+ T_F(P)=\frac{1}{[K:\Q]}
+       \sum_{\substack{\mathfrak p\notin S\\ \Delta_{\mathfrak p}(P)>0}}
+       \log\#\kappa(\mathfrak p).
+\]
+The expression \(\Delta_w\) is independent of the representative
+of \(P\).  At a finite place outside \(S\), choose a representative
+with coordinates in the local ring and at least one unit.  Then
+\(\Delta_{\mathfrak p}>0\) is equivalent to vanishing of \(F\) after
+reduction.  We use the closed subscheme given by the integral equation
+\(F=0\), including at primes of bad reduction.
+
+\begin{lemma}\label{lem:graph}
+For any rational \(\eta>0\) one can compute a proper closed plane
+subset \(Z_\eta\) containing \(P_0,D_0\) and the line \(Z=0\).
+For \(P=[x:y:1]\notin Z_\eta\) write
+\(g_w(P)=\max\{0,\min(v_w(x-a),v_w(y-b))\}\).
+Then
+\[
+ G(x-a,y-b)+\sum_{w\in S}g_w(P)
+ \ \le\ \eta h(P)+T_F(P)-1.                       \tag{*}\label{eq:graph}
+\]
+\end{lemma}
+
+\begin{proof}
+The blowup \(\pi:W=\Bl_{P_0}\PP^2_K\to\PP^2_K\) is the graph
+\[
+ (X-aZ)V=(Y-bZ)U \quad\text{in}\quad
+ \PP^2_K\times \PP^1_K,\qquad [U:V]=[X-aZ:Y-bZ]
+ \quad\text{away from }P_0.
+\]
+The same equation gives a proper model over \(\OO_{K,S}\).
+Let \(E\) be the exceptional divisor, and put \(B=\pi^*D_0\).
+Since \(P_0\notin D_0\), \(B\) is the strict transform of \(D_0\) and
+is disjoint from \(E\) over \(K\).  In particular \(B+E\)
+is reduced with geometric normal crossings.  The applications
+below even have simple normal crossings with components defined
+over \(K\).  The model need not have normal crossings in every
+special fiber.
+
+Let \(H'\) be the pullback of a line in the plane, presented
+by the coordinates \([X-aZ:Y-bZ:Z]\); let \(L\) be the pullback
+of the degree-one bundle on the direction line, presented by
+\([U:V]\).  Since the pencil of lines through \(P_0\) has exactly
+one exceptional divisor as its common factor, \(E\sim H'-L\).
+The blowup formula gives \(K_W\sim-3H'+E\), so
+\(K_W+B+E\sim 2E\).  Use the height
+\(h_E=h_{H'}-h_L\), and for \(K_W+B+E\) use \(2h_E\), obtained
+by taking products of pairs of generating sections in each tuple.
+At the lift of \(P=[x:y:1]\) the contribution to \(h_E\) at \(w\) is
+\[
+ n_w\log
+ \frac{\max\{1,|x-a|_w,|y-b|_w\}}{\max\{|x-a|_w,|y-b|_w\}}
+ =g_w(P).
+\]
+In particular the presented global height is exactly \(G(x-a,y-b)\).
+
+Take the ample line bundle \(A=H'+L\), given by the graph embedding
+and the Segre map, with \(h_A=h_{H'}+h_L\).
+For the lift of \(P\not=P_0\) we have \(h_L\le h_{H'}\);
+this follows place by place using the first two entries of the
+three-coordinate tuple.  The shift from \([X:Y:Z]\) to
+\([X-aZ:Y-bZ:Z]\) is an isometry for the finite-place sup norms
+since its matrix and inverse have integral entries.
+At archimedean places the norm increases by at most a factor
+\(M=\max\{1+|a|,1+|b|\}\). Hence
+\[
+ h_A\le 2h_{H'}\le 2h(P)+2\log M.                \tag{1}\label{eq:ample}
+\]
+
+Apply \cite[Theorem A]{OpenAI} to \(W,B+E,A\) with degree bound
+\(1\), tolerance \(t=\eta/2\) and the above height presentations.
+For the contact support take the union of the inverse image of
+\(F=0\) and the fiber over the section \(P_0\) of the plane model.
+This is closed and has generic support \(B\cup E\).
+Above a finite place outside \(S\), reduction meets its first
+part precisely when \(\Delta_{\mathfrak p}>0\).
+If it meets its second part, \(Z\) is a local unit in locally
+primitive coordinates and both \(x-a\) and \(y-b\) reduce to zero;
+then \(g_{\mathfrak p}\ge \log\#\kappa(\mathfrak p)/[K:\Q]\).
+Thus the truncated contact count satisfies
+\[
+ N_S^{(1)}(B+E,\widetilde P)
+    \le T_F(P)+\sum_{w\notin S}g_w(P).           \tag{2}\label{eq:local}
+\]
+This is an upper bound also if the two pieces meet after reduction,
+or if the presentation omits additional primes.
+
+Theorem A allows a prescribed integer additive constant in
+positive dimension.  Use
+\(C=-|\Disc K|-\lceil 2tM\rceil-1\).
+At these \(K\)-points the normalized logarithmic discriminant
+is \(\log|\Disc K|/[K:\Q]\le|\Disc K|\);
+the constant cancels it and the shift error in \eqref{eq:ample}
+with at least one unit to spare, since \(\log M\le M\).
+The result is \(2G\le N_S^{(1)}(B+E,\widetilde P)+\eta h(P)-1\)
+off the computed exceptional subset of \(W\).
+Now use \eqref{eq:local} and \(G=\sum_w g_w\) to obtain
+\eqref{eq:graph}.  The proper image of the exceptional subset
+under \(\pi\) is closed, of dimension at most one, and can be computed
+by projective elimination.  Adjoining \(D_0,P_0\) and \(Z=0\)
+keeps the image proper and makes all assertions in the lemma
+well defined.
+\end{proof}
+
+The estimate also implies the original untruncated formulation
+with boundary \(B+E\).  In fact \(\sum_w\Delta_w(P)=3h(P)\) by
+the product formula, and \(\Delta_w(P)\) is a local height for
+\(D_0\) with its chosen equation.  Choose
+\(h_{K_W}=-3h(P)+G(x-a,y-b)\) and
+\(\lambda_{B+E,w}=\Delta_w(P)+g_w(P)\).
+The left side \(h_{K_W}+\sum_{w\in S}\lambda_{B+E,w}\) equals
+\[
+ G(x-a,y-b)+\sum_{w\in S}g_w(P)-\sum_{w\notin S}\Delta_w(P).
+\]
+It is at most \(\eta h(P)-1\) by Lemma~\ref{lem:graph}, because
+\(T_F(P)\le\sum_{w\notin S}\Delta_w(P)\).
+
+\section{The three applications}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a rational \(0<\eta\le\eps/3\).
+
+For (1) take \(F=Z(XY-Z^2)\) and \((a,b)=(1,2)\).
+The conic is smooth and meets \(Z=0\) transversely at
+\([1:0:0]\) and \([0:1:0]\); the center lies on neither component.
+At every finite place outside \(S\) the triple \((x,y,1)\) is
+locally primitive, and \(F(x,y,1)=xy-1\) is a unit. Thus \(T_F=0\).
+
+For (2) take \(F=Y^2Z-X(X-Z)(X+Z)\) and the same center.
+The cubic is smooth: on \(Z\ne0\) the polynomial \(X^3-X\) has
+distinct roots in characteristic zero, and the unique point at
+infinity is smooth since \(F_Z(0,1,0)=1\).
+The value of \(F\) at \((1,2,1)\) is \(4\), so the center is
+off the cubic.  If all three displayed coordinates of a solution
+were divisible by a prime outside \(S\), their cubic would be
+divisible by that prime, contrary to \(F(x,y,z)=1\).
+The representatives are therefore locally primitive, \(T_F=0\),
+and no principal-ideal or cube-root extension is needed.
+In fact the lemma treats all projective points with
+\(\Delta_{\mathfrak p}=0\) outside \(S\), including those that
+are not presented by \(F(x,y,z)=1\).
+
+For (3) take \(F=XYZ\) and \((a,b)=(1,1)\).
+The three lines are a simple normal crossings divisor
+not containing the center.  Since \(F(x,y,1)=xy\) and \(x\) is
+a unit outside \(S\), \(\Delta_{\mathfrak p}=v_{\mathfrak p}(y)\)
+there, and \(T_F(P)=T_S(y)\).
+
+In each case the local summands on the left of \eqref{eq:graph}
+are nonnegative.  The elementary bound
+\(h([z_0:z_1:z_2])\le h(z_0)+h(z_1)+h(z_2)\)
+follows by comparing the sup norm to the product of the three
+maxima with \(1\) at each place.  This proves the three strict
+inequalities, using the margin \(-1\) in \eqref{eq:graph}.
+A nonzero homogeneous equation vanishing on \(Z_\eta\)
+can be produced from its computed ideal.  Its zero locus is
+a finite union of plane curves, as requested.
+\end{proof}
+
+\section*{Related work}
+Yasufuku \cite[\S4]{Yas12} identified the three inequalities
+as instances of Vojta's conjecture, using the exceptional divisor
+of a point blowup.  A line--conic precursor with a different center
+appears in his thesis \cite[\S5.2, p.~53]{Yas08}.  Silverman's earlier
+blowup argument links exceptional heights and gcd inequalities
+\cite{Silverman}; the effective coordinate-boundary argument over
+\(\Q\), which also gives the rational-field specialization of (3),
+is recorded in \cite{Triangle}.  The present deduction applies the
+truncated theorem to the boundary \emph{including} the exceptional
+divisor.  This bounds the proximity term at the places of \(S\)
+as well as the full gcd height, on both non-toric complements.
+
+Wang and Yasufuku \cite{WY} and Huang and Levin
+\cite[Theorems 1.5--1.10]{HL} treat integrality with respect to
+\(n+1\) divisors on an \(n\)-fold, with additional conditions
+on those divisors.  In the examples (1)--(2) there are only two
+and one geometric components, respectively, while (3) only
+assumes integrality along two sides.  The 2026 estimates of
+Yasufuku \cite[Theorem 1.2]{BLMS} allow nonunit coordinates
+but have an input-dependent positive threshold for the height
+coefficient.  Noubissie's quantitative results
+\cite[Theorem 9]{Nou} take almost-unit inputs; neither
+unit value of the displayed cubic nor two-line integrality
+alone imposes their coordinate-height hypothesis.
+
+\section*{AI Usage}
+Developed and drafted with OpenAI Dot (Astra 6.3 Max).
+Theorem A is a separate mathematical input.  This note does not
+claim a Lean formalization.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the three boundary models, height comparisons, and the exceptional set calculation. There is no Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Yas12} Y. Yasufuku, \emph{Integral points and Vojta's
+conjecture on rational surfaces}, Trans. Amer. Math. Soc. \textbf{364}
+(2012), 767--784.
+\href{https://www.cck.dendai.ac.jp/~yasufuku/vojtaP2.pdf#page=15}{Author's copy};
+\href{https://doi.org/10.1090/S0002-9947-2011-05320-1}{DOI}.
+\bibitem{Yas08} Y. Yasufuku, \emph{Vojta's conjecture and blowups},
+Ph.D. thesis, Brown University, 2008.
+\href{https://www.cck.dendai.ac.jp/~yasufuku/phd.pdf#page=60}{Author's copy}.
+\bibitem{OpenAI} OpenAI, \emph{Vojta's conjecture and strong
+Bombieri--Lang}, 11 December 2026, Theorem A.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L211-L269}{Pinned source}.
+\bibitem{Silverman} J. H. Silverman, \emph{Generalized greatest common
+divisors, divisibility sequences, and Vojta's conjecture for blowups},
+Monatsh. Math. \textbf{145} (2005), 333--350.
+\href{https://arxiv.org/abs/math/0407415}{2004 preprint}.
+\bibitem{Triangle} A. Kravatskiy, \emph{Silverman's gcd inequality
+beyond S-units (2004) and its sharp radical exponent},
+MathNotSlop, 16 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/tree/main/results/number-theory/silverman-near-units-sharp-gcd}{Note}.
+\bibitem{WY} J. T.-Y. Wang and Y. Yasufuku, \emph{Greatest common
+divisors of integral points of numerically equivalent divisors},
+Algebra Number Theory \textbf{15} (2021), 287--305.
+\href{https://doi.org/10.2140/ant.2021.15.287}{DOI}.
+\bibitem{HL} K. Huang and A. Levin, \emph{Greatest common divisors
+and an unlikely intersection type conjecture},
+\href{https://arxiv.org/abs/2207.14432v2}{arXiv:2207.14432v2},
+17 November 2026.
+\bibitem{BLMS} Y. Yasufuku, \emph{GCD inequalities arising from
+codimension-2 blowups}, Bull. Lond. Math. Soc. \textbf{58} (2026),
+e70349. \href{https://doi.org/10.1112/blms.70349}{DOI}.
+\bibitem{Nou} A. Noubissie, \emph{On quantitative aspects of ideal
+membership certificate and GCD inequality for polynomials evaluated
+at almost units}, \href{https://arxiv.org/abs/2611.11341}{arXiv:2611.11341},
+8 November 2026.
+\end{thebibliography}
+\end{document}
