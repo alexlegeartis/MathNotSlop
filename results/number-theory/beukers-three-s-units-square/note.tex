@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OU}{\mathcal O_{K,S}^{\times}}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\Str}{\mathcal T}
+\DeclareMathOperator{\ord}{ord}
+\hypersetup{pdftitle={When three S-units sum to a square (1995)},pdfauthor={Alexey Kravatskiy}}
+\title{When three \(S\)-units sum to a square (1995)}
+\author{Posted by Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[2pt]\small December 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed number field and fixed places \(S\), we give six explicit
+families of triples of \(S\)-units whose sum is a square, up to common
+unit-square scaling, together with an algorithm for the remaining
+finite list. More generally, for two \(S\)-units \(u,v\) the logarithmic
+radical of \(1+u+v\) outside \(S\) has slope \(1\) in
+\(h([1:u:v])\), except on three cancellation curves and an explicitly
+computable finite list of torus cosets. On each such coset the slope is
+\(1-1/D\) for an explicit integer \(D\ge2\). The proof uses the effective
+truncated Vojta inequality; a Laurent trinomial calculation determines
+the exceptional cosets and their prime-multiplicity profiles.
+\end{abstract}
+
+\section{The question and the results}
+Beukers studied ternary form equations by examining integral points on the
+complement of their projective zero curves. One of his examples leads to
+the question of when \(x^2+y^2+z^2\) is an \(S\)-unit for
+\(S\)-units \(x,y,z\). Then \(x^2=(x^2+y^2+z^2)-y^2-z^2\) is a sum of
+three \(S\)-units. In \href{https://webspace.science.uu.nl/~beuke106/ternaryforms.pdf\#page=6}
+{\emph{Ternary Form Equations}, author version p.~6} \cite{Beukers}, he writes:
+\begin{quote}
+The difficult question seems to be, how often can the sum of three \(S\)-units be a square?
+\end{quote}
+Fuchs, Mantova and Zannier \cite[\S1.2]{FMZ} write the normalized example
+as \(y^2=1+u+v\), the double cover of a two-dimensional torus.
+We work over any fixed number field \(K\), with \(S\) a fixed finite set
+of places containing the infinite ones, and put \(U=\OU\).
+We impose no sign condition or choice of real embedding.
+
+Let \(\delta\) run over computable representatives of \(U/U^2\), with
+\(1\) the representative of the trivial class. Every solution
+\(a+b+c=z^2\) with \(a,b,c\in U\) has \(c=\delta w^2\) for \(w\in U\).
+It is equivalent to
+\[
+ u=a/c,\qquad v=b/c,\qquad y=z/w,\qquad
+ y^2=\delta(1+u+v).
+\]
+Conversely, from \(u,v,y,\delta\) in this equation all original triples
+arise by \((a,b,c,z)=(\delta w^2 u,\delta w^2 v,\delta w^2,wy)\).
+This is the common unit-square scaling used below.
+
+\begin{theorem}[Square solutions]\label{thm:square}
+For each \(\delta\) as above, every solution with \(u,v\in U\) and
+\(1+u+v\ne0\) is in an effectively computable finite list or one of the
+following families. In the table \(t\in U\), and both displayed
+coordinates must belong to \(U\); signs of \(y\) may be chosen freely.
+\[
+\begin{array}{c|c|c|c}
+ & (u,v) & y & \text{condition on }\delta\\ \hline
+ u=-1 & (-1,\delta^{-1}t^2) & \pm t & \text{none}\\
+ v=-1 & (\delta^{-1}t^2,-1) & \pm t & \text{none}\\
+ u+v=0 & (t,-t) & \pm1 & \delta=1\\
+ u^2=4v & (t,t^2/4) & \pm(1+t/2) & \delta=1\\
+ v^2=4u & (t^2/4,t) & \pm(1+t/2) & \delta=1\\
+ 4uv=1 & (\delta t^2,(4\delta t^2)^{-1}) &
+       \pm(\delta t+1/(2t)) & \text{none}.
+\end{array}
+\]
+The zero-sum case \(1+u+v=0,\ y=0\) is a separate finite, effectively
+computable list for every \(\delta\). Every entry of the table under the
+stated conditions is a solution; there is no assertion that a numerical
+residual list has been run for arbitrary \(K,S\).
+\end{theorem}
+
+Here is the quantitative result behind the classification. For
+\(W=1+u+v\ne0\), put \(H=h([1:u:v])\) and, for integers \(j\ge1\), set
+\[
+ P_j(W)=\frac{1}{[K:\Q]}\sum_{\substack{\mathfrak p\notin S\\
+                            \ord_{\mathfrak p}W=j}}\log \mathrm N\mathfrak p,
+ \qquad R_S(W)=\sum_{j\ge1}P_j(W).
+\]
+Valuations \(\ord_{\mathfrak p}\) have value group \(\mathbb Z\). Since
+\(W\) is \(S\)-integral, all its valuations outside \(S\) are nonnegative.
+The cancellation curves are
+\[
+ \Cp=\{u=-1\}\cup\{v=-1\}\cup\{u+v=0\}.
+\]
+Let \(S_{\Q}=\{p\text{ prime}:\text{every place of }K\text{ above }p
+\text{ belongs to }S\}\). Form the finite set
+\[
+ \mathcal E_S=
+ \{(E,D): 0<E<D,\ \gcd(E,D)=1,\
+             \text{all prime divisors of }E(D-E)D\text{ are in }S_\Q\}.
+\]
+It is computable: \(E/D+(D-E)/D=1\) is a positive rational three-term
+unit equation; apply the effective three-mark inequality on
+\(\PP^1\setminus\{0,1,\infty\}\), or the classical effective unit-equation
+theorem. For every \((E,D)\in\mathcal E_S\) and permutation
+\((L,M,R)\) of \((1,u,v)\), include the torus coset
+\begin{equation}\label{eq:coset}
+  \frac{R^E L^{D-E}}{M^D}
+  =(-1)^D\,\frac{E^E(D-E)^{D-E}}{D^D}.
+\end{equation}
+Write \(\Str\) for this computable finite collection, retaining \(D\) as
+part of each coset's description. At \(D=2\) the cosets are just the
+three quadratic curves in the last three rows of the table, whenever
+the corresponding constant \(1/4\) is an \(S\)-unit.
+
+\begin{theorem}[Radical and prime multiplicities]\label{thm:profile}
+For each rational \(\varepsilon>0\) all constants below are computable from
+\(K,S,\varepsilon\). On \(\Cp\), \(R_S(W)=0\). Outside \(\Cp\) the estimates
+are as follows, with \(W\ne0\).
+\begin{itemize}
+\item Off the union of \(\Str\),
+\(P_1(W)=H+O(\varepsilon H+1)\) and
+\(\sum_{j\ge2}jP_j(W)\le\varepsilon H+C\).
+\item On a coset in \(\Str\) with parameter \(D\),
+\[
+ P_1(W)=\frac{D-2}{D}H+O(\varepsilon H+1),
+ \qquad
+ P_2(W)=\frac1D H+O(\varepsilon H+1),
+ \qquad
+ \sum_{j\ge3}jP_j(W)\le\varepsilon H+C.
+\]
+\end{itemize}
+Here \(O(\varepsilon H+1)\) denotes a bound \(\varepsilon H+C\) after
+choosing the tolerances, with a computable \(C\). In particular on
+a \(D\)-coset,
+\[
+ (1-1/D-\varepsilon)H-C\le R_S(W)\le (1-1/D)H+C;
+\]
+off the cosets and \(\Cp\), \(R_S(W)\ge(1-\varepsilon)H-C\).
+The positive local valuations of \(W\) at the finite places in \(S\),
+with the same normalized logarithmic weights, sum to at most
+\(\varepsilon H+C\) off \(\Cp\).
+\end{theorem}
+
+\section{Arithmetic effectivity and the plane}
+We use OpenAI's effective truncated Vojta inequality
+\cite[Theorem~A]{OA}. For a smooth projective \(X/F\), reduced geometric
+normal-crossing boundary \(B\), and big \(A\), it computes a proper
+closed exceptional set and a constant for
+\[
+ h_{K_X+B}(P)\le N^{(1)}_{S_F}(B,P)+\eta h_A(P)
+               +[F:\Q]^{-1}\log|\operatorname{Disc}(F)|+C_\eta
+\]
+at \(P\in X(F)\) outside the set, given the model and the generating
+height presentations. Only relative degree one is used.
+On a smooth projective curve with reduced boundary \(B\) and
+\(2g-2+\deg B>0\), the same statement effectively enumerates all
+points avoiding \(B\) on reduction outside a fixed finite set:
+use \(A=K_X+B\) and \(\eta=1/2\), then \(N^{(1)}=0\) and the ample
+height is bounded off a computable finite set.
+
+For clarity, a bound for this ample height gives an effective
+projective height bound. Write \(A=A^{k+1}\otimes(A^k)^{-1}\) with
+\(A^k\) very ample. Take the projective heights given by these two
+generating tuples. Products of the tuples compute
+\(k h_{A^{k+1}}\) and \((k+1)h_{A^k}\) for the same bundle.
+The two tuples of product sections can be joined in one projective
+map. Each subtuple is base-point free, so powers of each joined
+coordinate are in the ideal of either subtuple modulo the image
+ideal. Compute homogeneous Nullstellensatz certificates and evaluate
+them locally to compare the tuple maximum norms, with constants
+equal to \(1\) away from finitely many denominator places.
+This gives an effective bounded difference and hence an upper bound
+on \(h_{A^k}\). Enumerate bounded-height coordinate ratios by bounding
+the integer coefficients of their minimal polynomials, and solve
+the finite exceptional set separately. This is the same effectivity
+step used in \cite{Bugeaud}.
+
+For the plane take the four lines \(X,Y,Z,X+Y+Z=0\) on \(\PP^2_K\).
+They are geometrically simple normal crossings and both \(K_{\PP^2}+B\)
+and \(A=\mathcal O(1)\) use the standard height \(H\) at \([1:u:v]\).
+Outside \(S\), each coordinate is a unit and only the diagonal
+\(X+Y+Z=0\) can be met on reduction. The contact condition is exactly
+\(\ord_{\mathfrak p}W>0\); thus the truncated count is \(R_S(W)\).
+Theorem A gives
+\begin{equation}\label{eq:plane}
+ R_S(W)\ge(1-\eta)H-C_\eta
+\end{equation}
+off a computable proper set, with the four lines included.
+The plane height also gives
+\begin{equation}\label{eq:ordinary}
+ \sum_{j\ge1} jP_j(W)\le h(W)\le H+\log3.
+\end{equation}
+The first inequality uses \(h(W^{-1})=h(W)\) and the positive
+valuations of \(W\); the second follows from the projective height of
+\([X+Y+Z:X]\) at \([1:u:v]\), with the factor \(3\) only at the
+archimedean places.
+
+\section{Accounting for every exceptional curve}
+Discard components in the coordinate triangle and the diagonal;
+\(W=0\) will be treated separately. The isolated points and the
+singular points of the reduced geometric curves have computable
+height bounds. For every other curve, normalize it projectively over
+a finite computed extension \(F/K\) splitting the geometric
+components and the punctures, the latter being the reduced preimage
+of the coordinate triangle. Away from its singular points every
+point of a geometric curve has a unique lift. After enlarging the
+places above \(S\), the normalization map and the inclusion of the
+punctures over the coordinate triangle extend on the models: clear
+the finitely many denominators in their morphism presentations.
+Thus the lifted points avoid the punctures on reduction outside
+that fixed set. The preceding curve observation enumerates the
+points if \(2g-2+\deg B>0\).
+
+Otherwise \(u,v\) restrict to units and at least one is nonconstant.
+Its divisor has distinct zero and pole, so there are at least two
+punctures; necessarily the genus is zero and there are exactly two.
+The punctures are split over \(F\), and Riemann--Roch gives a
+coordinate \(t\) taking them to \(0,\infty\). Then
+\[
+     u=\alpha t^i,\qquad v=\beta t^j
+\]
+with \(i,j\) integers not both zero. The parameter is a unit outside
+a fixed enlarged set. After combining equal exponents, cancellation
+can occur only if \(u=-1\), \(v=-1\), or \(u+v=0\) identically, giving
+\(\Cp\). In other cases a binomial or trinomial remains. Let \(d\)
+be the largest exponent minus the smallest among the original three
+monomials \(1,u,v\); all extreme coefficients remain nonzero.
+Remove the least monomial to obtain a polynomial of degree \(d\)
+with nonzero constant. A binomial is squarefree.
+
+For the trinomial order the monomials as \((L,M,R)\) in increasing
+exponent. Thus \(M/L=A t^e,\ R/L=B t^d\), with \(0<e<d\).
+Put \(g=\gcd(e,d)\), \(E=e/g,\ D=d/g\). A double root of
+\(1+A t^e+B t^d\), after setting \(x=t^g\), would satisfy
+\[
+ A x^E=-\frac{D}{D-E},\qquad B x^D=\frac{E}{D-E},\qquad
+ \frac{B^E}{A^D}=(-1)^D\frac{E^E(D-E)^{D-E}}{D^D}.
+\]
+All identities follow by combining the value and derivative
+equations and eliminating \(x\). The ratio on the left is
+\((R/L)^E/(M/L)^D\), since the parameter exponent cancels.
+Thus a multiple root forces the coset identity \eqref{eq:coset}.
+If there is any \(S\)-unit point of this type, the constant on the
+right is a rational \(S\)-unit in \(K\). The three positive integers
+\(E,D-E,D\) are pairwise coprime, so every prime dividing any of them
+occurs in its reduced numerator or denominator. Such a prime must
+lie in \(S_\Q\). This proves that the listed cosets exhaust the
+repeated-root obstruction; the test does not require finding a
+point on a curve.
+
+\begin{lemma}[Parameter estimate]\label{lem:param}
+Suppose \(t\in F^\times\) is a unit outside a fixed enlargement of
+the places above \(S\), and a Laurent polynomial has \(r\) distinct
+nonzero roots. Enlarge \(F\) if necessary to split the roots. After
+removing a monomial unit factor outside these places, its value at
+\(t\) has truncated positive local valuation sum at least
+\((r-\eta)h(t)-C_\eta\), over the nonexcluded places, whenever it is
+nonzero. The constants are effective.
+\end{lemma}
+\begin{proof}
+Apply Theorem A on \(\PP^1_F\) to the boundary \(0,\infty\) and the
+distinct roots. Its log canonical bundle has degree \(r\), and the
+Veronese presentation has height exactly \(r h(t)\). Outside a
+fixed enlarged set of places, the parameter and roots are units,
+distinct roots remain distinct upon reduction, and the leading
+coefficient is a unit. Thus the counted places are exactly those
+where the polynomial value has positive valuation. The theorem
+gives the claim off a computable finite set and its nonzero values
+on the finite set are covered by enlarging the constant.
+\end{proof}
+
+If the value is \(W\in K^\times\) up to factors which are units
+outside the enlarged set, the normalized sum over \(F\) is at most
+\(R_S(W)\). Indeed over a given \(\mathfrak p\) the sum of the
+relative residue degrees is at most \([F:K]\), and
+\(\log \mathrm N\mathfrak q=f(\mathfrak q/\mathfrak p)\log\mathrm N\mathfrak p\).
+This comparison uses the original normalized \(K\)-radical even
+though \(t\) need not be \(K\)-rational.
+The parameter gives the height identity
+\begin{equation}\label{eq:degree}
+ H=d\,h(t)+O(1)
+\end{equation}
+with computable constant. Indeed after shifting to least exponent
+zero the projective coordinate tuple consists of three monomials
+of degrees between \(0\) and \(d\), including both extremes.
+At each place, their maximum lies between
+\(\min(|c_0|,|c_d|)\max(1,|t|)^d\) and
+\(\max_\nu|c_\nu|\max(1,|t|)^d\), with \(c_0,c_d\) two
+coefficients of the extreme degrees. Sum the logarithms; both
+coefficient contributions vanish at all but finitely many places.
+
+On the exceptional curves not covered by \(\Cp,\Str\), the
+polynomial is squarefree wherever there are points to consider.
+Take \(r=d\) and tolerance \(\eta d\) in Lemma~\ref{lem:param}.
+Together with \eqref{eq:degree} and the finite exceptions this
+extends \eqref{eq:plane} to every point off \(\Cp,\Str\).
+Subtract this radical lower bound from \eqref{eq:ordinary} to bound
+\(\sum_{j\ge2}(j-1)P_j\), and use \(j\le2(j-1)\) for \(j\ge2\).
+This gives the asserted first-multiplicity profile with any
+prescribed error by taking \(\eta\) smaller. In particular the
+weighted excess at the finitely many excluded primes need not be
+assumed bounded.
+
+\section{The exact profile on a coset}
+Fix \((E,D)\in\mathcal E_S\) and an ordering \((L,M,R)\).
+Set \(x=M/L,\ z=R/L\), and let \(\lambda\) be the constant in
+\eqref{eq:coset}. The change to \(x,z\) is a torus isomorphism and
+\(h([1:x:z])=H\), by projective scaling and permutation.
+Choose integers \(b,a\) with \(Eb-Da=1\). With
+\(\alpha=\lambda^a,\ \beta=\lambda^b\), the solutions of
+\(z^E/x^D=\lambda\) are exactly
+\[
+     x=\alpha t^E,\qquad z=\beta t^D,\qquad t\in U.
+\]
+For the converse, \(z'=z/\beta,\ x'=x/\alpha\) obey
+\(z'^E=x'^D\). If \(mE+nD=1\), then \(t=x'^m z'^n\) gives
+\(t^E=x'\) and \(t^D=z'\). Hence in this parametrization
+\(H=D h(t)+O(1)\) by \eqref{eq:degree}, now over \(K\).
+Also \(W=L f(t)\), where \(f(t)=1+\alpha t^E+\beta t^D\) and
+\(L\) is a unit.
+
+Write \(U_0=-D/((D-E)\alpha)\) and \(V_0=E/((D-E)\beta)\).
+The defining relation gives \(U_0^D=V_0^E\), so the unique simultaneous
+solution of \(t_*^E=U_0,\ t_*^D=V_0\) is \(t_*=U_0^m V_0^n\in U\).
+It is a double root of \(f\), and there are no other multiple roots:
+each must satisfy these two equations, and the nonzero roots of
+\(t^{1-E}f'(t)\) are simple. This also works at \(D=2\).
+The polynomial \(f/(t-t_*)\) has degree \(D-1\); it and
+\(f/(t-t_*)^2\) have \(S\)-integral coefficients by synthetic division.
+Outside \(S\) the radical of \(f(t)\) is exactly that of
+\(f(t)/(t-t_*)\): the second copy of \(t-t_*\) remains in the latter.
+Its evaluation has height at most \((D-1)h(t)+O(1)\), giving the
+claimed upper bound. The lower bound on its \(D-1\) distinct
+roots follows from Lemma~\ref{lem:param} after an effective finite
+extension splitting the remaining roots.
+
+For the full multiplicity statement write
+\(f(t)=Q_1(t)^2 Q_2(t)\) with \(Q_1=t-t_*\) and \(Q_2\) squarefree of
+degree \(D-2\). Remove a fixed finite set of additional places so
+the leading coefficients and resultant of the two factors are units
+(remove all places above a bad place of \(K\), including the places
+ramified in the splitting extension).
+Then a nonexcluded prime cannot contact both factors, and the
+truncated weights after splitting agree with those over \(K\)
+at such primes. For each factor its ordinary positive valuations
+are at most \(h(Q_i(t))\le\deg(Q_i)h(t)+C\), and its truncated sum is
+at least \((\deg(Q_i)-\eta)h(t)-C\) by Lemma~\ref{lem:param}
+(the constant factor case contributes no places).
+Subtracting shows that the exact multiplicity-one weight for
+each factor differs from \(\deg(Q_i)h(t)\) by at most
+\(O(\eta h(t)+1)\), with the same bound for its higher multiplicity
+weight. Thus the nonexcluded exact multiplicity-one weight for
+\(W\) is \((D-2)h(t)+O(\eta h(t)+1)\), and the exact multiplicity-two
+weight is \(h(t)+O(\eta h(t)+1)\). Restoring the finitely many
+removed primes changes these two \emph{fixed}-multiplicity counts
+by at most a computable constant. The total weighted contribution
+of multiplicities above two, even at removed primes, is bounded
+by subtracting \(P_1+2P_2\) from \eqref{eq:ordinary}.
+This proves the asserted profiles with arbitrarily small effective
+error. Distinct cosets either coincide with the same \(D\) or have
+only finitely many intersections: the primitive exponent vector is
+a permutation of \((D-E,-D,E)\), whose maximal absolute entry is
+\(D\). A computable constant can also absorb all finite intersections.
+
+Finally \(P_1+2P_2\) on a coset and \(P_1\) off the cosets give an
+ordinary outside-\(S\) lower bound of \((1-\varepsilon)H-C\).
+All finite positive valuations, including those in \(S\), sum to
+at most \(h(W)\le H+\log3\). This proves the last assertion of
+Theorem~\ref{thm:profile}. On \(\Cp\), \(W\) is \(v,u\), or \(1\),
+so its outside-\(S\) radical is zero as stated.
+\qed
+
+\section{The square classification and power exponents}
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+If \(y^2=\delta W\ne0\) and \(\delta\in U\), each positive outside-\(S\)
+valuation of \(W\) is at least two. Therefore
+\(R_S(W)\le h(W)/2\).
+Off \(\Cp\) and the \(D=2\) cosets, the profile lower bound has slope
+at least \(2/3-\varepsilon>1/2\) for \(\varepsilon<1/6\), bounding
+\(H\) effectively. Enumerate these pairs by Northcott and take the
+roots in \(K\) of \(Y^2-\delta W\). The diagonal \(W=0\) gives the
+three-term unit equation \(u+v=-1\), effectively finite by the
+three-mark inequality.
+
+On \(u=-1\) or \(v=-1\) the other unit is \(y^2/\delta\), and
+\(y\in U\) by its valuations. On \(u+v=0\) the condition is
+\(y^2=\delta\), requiring the trivial unit-square class.
+On \(u^2=4v\) one has \(W=(1+u/2)^2\), and on \(v^2=4u\) the
+symmetric identity; away from \(W=0\) these again require
+\(\delta=1\). Finally \(4uv=1\) gives
+\(uW=(u+1/2)^2\). If \(W\ne0\), \(\delta W\) is a square precisely
+when \(\delta/u\) is a square in \(K\), equivalently \(u=\delta t^2\)
+for \(t\in U\). Substitution gives the last row.
+Here every square root in \(K\) of an \(S\)-unit is an \(S\)-unit.
+These identities verify the converse in every row.
+\end{proof}
+
+\begin{corollary}[Optional application to higher powers]
+For any fixed \(\delta\in U\), the solutions of
+\(y^q=\delta(1+u+v)\) with \(q\ge3\), \(u,v\in U\), and
+\(y\in K\), off the cancellation curves, have an effectively
+computable finite list of normalized pairs \((u,v)\).
+For each pair, the solutions in \(q,y\) are effectively described.
+\end{corollary}
+\begin{proof}
+For \(W\ne0\) outside \(\Cp\), the radical slope is at least
+\(1/2-\varepsilon\), whereas \(q\) divides the outside-\(S\)
+valuations and \(R_S(W)\le h(W)/q\). Take \(\varepsilon<1/6\) to
+bound \(H\), and enumerate the pairs as before.
+If \(W\notin U\), choose one positive valuation outside \(S\);
+it bounds \(q\), so factor the finitely many \(Y^q-\delta W\).
+If \(W\in U\), the equation is a power equation in the finitely
+generated group \(U\). With a nonzero free-coordinate vector for
+\(\delta W\), \(q\) divides its coordinate gcd; otherwise \(y\)
+is torsion and \(q\) is specified by a congruence for each root of
+unity. If \(W=0\), \(y=0\) for every \(q\).
+On the excluded curves the equation reduces to \(y^q=\delta v\),
+\(y^q=\delta u\), or \(y^q=\delta\); the first two are parametrized
+by \(y\in U\) and the third is the same unit-group calculation.
+\end{proof}
+
+\paragraph{Sharpness.}
+The smallest nonzero slopes in the signed setting occur as follows.
+Over \(\Q\) with
+\(S\) above \(2,3\) and \(t=2^k\), the identity
+\(1-3t+4t^3=(t+1)(2t-1)^2\) realizes \(D=3\).
+Its projective height is \(3\log t+O(1)\) and its outside-\(S\)
+logarithmic radical is at most \(2\log t+O(1)\). Thus \(2/3\)
+is the best universal slope off the cancellation and square curves.
+Similarly \(u=2t,v=t^2\) realizes \(D=2\) and slope \(1/2\).
+If both units are positive at a real embedding, in
+\eqref{eq:coset} the left side is positive, so \(D\) must be even;
+the best slope off the squares in that setting is \(3/4\),
+witnessed over \(\Q\) with \(S\) above \(2,3\) by \(t=2^k\) in
+\(1+4t+27t^4=(3t+1)^2(3t^2-2t+1)\).
+
+\section*{Related work}
+The closest analogue is Corvaja and Zannier's function-field
+\emph{abcd} theorem \cite[Theorem~1.1 and its Corollary]{CZabcd}.
+It bounds distinct zeros of \(1+u+v\), with the coefficient
+\(1-1/\max(|r|,|s|)\) in their dependent case \(u^r=\lambda v^s\).
+They already isolate exceptional coefficients by factoring a Laurent
+trinomial, and the remark on Theorem~1.1 gives the square identity on
+\(4uv=1\). Their Theorem~1.2 treats powers of rational functions with
+prescribed exponents. The distinction here is the arithmetic
+classification of the bad ratios for each fixed \(S\) and the
+two-sided profiles for the places of multiplicity one and two.
+See also \cite[\S3]{CZ} on the two-line and conic complement.
+Fuchs, Mantova and Zannier \cite[\S1.2, Theorem~1.3]{FMZ} explain
+the square problem and parametrize one-parameter maps into finite
+torus covers over the complex function field.
+The recent work of Premstaller, Vondru\v{s}ka and Ziegler
+\cite[Theorem~1.1]{PVZ} instead gives a boundedness or trace
+alternative for rational integers that are sums of three integral
+units in a cyclic cubic field. It does not concern arbitrary
+squares in a fixed field or the radical profiles. Zannier's \(1+2^m+3^n\)
+example \cite{Zannier} concerns a fixed subgroup of the torus.
+Our earlier Bugeaud note \cite{Bugeaud} treats fixed integer power
+bases; it does not cover arbitrary signed units in a number field.
+
+The earlier MathNotSlop algorithm for finite torus covers
+\cite[Theorem~1]{torus} already computes all lifts of a finitely
+generated subgroup for fixed \(q\), including the square equation
+both before and after normalization. Thus computability alone is
+not the new claim. Ganz's many-term inequality
+\cite[Proposition~13.5]{Ganz} bounds the radical at an unspecified
+positive slope under its arithmetic hypothesis; it does not
+identify any of the sharp slopes or their exact exceptional
+cosets. The present calculation computes these cosets from a
+rational three-term unit equation, gives the effective normalized
+prime-multiplicity profiles, and gives the six explicit families
+in the square problem. The arithmetic input remains
+\cite[Theorem~A]{OA}. No Lean formalization is claimed.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the reduction,
+checked primary sources and drafted the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewed the curve descent, the torus
+parametrizations and the normalized prime weights.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{99}
+\bibitem{Beukers} F. Beukers,
+\emph{Ternary Form Equations}, J. Number Theory \textbf{54} (1995),
+113--133. \href{https://webspace.science.uu.nl/~beuke106/ternaryforms.pdf\#page=6}{Author version, p.~6}.
+\bibitem{CZ} P. Corvaja and U. Zannier,
+\emph{Some cases of Vojta's conjecture on integral points over function fields},
+J. Algebraic Geom. \textbf{17} (2008), 295--333.
+\href{https://arxiv.org/pdf/math/0512074v3\#page=9}{Revised version, \S3}.
+\bibitem{CZabcd} P. Corvaja and U. Zannier,
+\emph{An \(abcd\) theorem over function fields and applications},
+Bull. Soc. Math. France \textbf{139} (2011), 437--454.
+\href{https://www.numdam.org/item/BSMF_2011__139_4_437_0.pdf\#page=5}{Theorems~1.1--1.2}.
+\bibitem{PVZ} C. Premstaller, J. Vondru\v{s}ka and V. Ziegler,
+\emph{On integers that are representable as the sum of three units},
+\href{https://arxiv.org/abs/2612.05968}{arXiv:2612.05968v1},
+3 December 2026, Theorem~1.1.
+\bibitem{FMZ} C. Fuchs, V. Mantova and U. Zannier,
+\emph{On fewnomials, integral points and a toric version of Bertini's theorem},
+J. Amer. Math. Soc. \textbf{31} (2018), 107--134.
+\href{https://arxiv.org/pdf/1412.4548v3\#page=3}{Preprint, \S1.2}.
+\bibitem{Zannier} U. Zannier,
+\emph{Polynomial squares of the form \(aX^m+b(1-X)^n+c\)},
+Rend. Sem. Mat. Univ. Padova \textbf{112} (2004), 1--9.
+\href{https://www.numdam.org/item/RSMUP_2004__112__1_0.pdf}{Primary text}.
+\bibitem{OA} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L212-L271}{Pinned theorem and height conventions}.
+\bibitem{Bugeaud} A. Kravatskiy (posted by), \emph{Radicals of \(1+a^m+b^n\) (2016)},
+MathNotSlop, 16 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/main/results/number-theory/bugeaud-radicals-two-powers/solution.md}{Curve effectivity and fixed integer power bases}.
+\bibitem{torus} A. Kravatskiy (posted by),
+\emph{Effective Hilbert irreducibility on finitely generated subgroups of a torus},
+MathNotSlop, 15 December 2026.
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/main/results/number-theory/effective-hilbert-torus/solution.md}{Theorem~1}.
+\bibitem{Ganz} D. Ganz, \emph{Stable maps of every degree and entire curves on a smooth hypersurface},
+\href{https://hexagonmath.org/pdf/2612.01836v1\#page=80}{Hexagon 2612.01836v1},
+14 December 2026, Proposition~13.5.
+\end{thebibliography}
+\end{document}
