@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pone}{P_1}
+\title{Erd\H{o}s Problem 137 for eight consecutive factors (1980)}
+\author{Alexey Kravatskiy}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems\\16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every product of eight consecutive positive integers has a prime divisor of exponent one. Reductions using the weighted progression inequality of OpenAI and two Pell-type equations bound one of the middle terms by \(2^{90}\). An exact computation covering the remaining possibilities completes the proof. This does not settle the question for arbitrary lengths.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+For every integer \(n\geq1\), the product \(\prod_{j=0}^{7}(n+j)\) has a prime divisor of exponent one.
+\end{theorem}
+
+\section{The admissible residues}
+Write \(\Pone(m)=\prod_{v_p(m)=1}p\). A positive integer is powerful if this product is \(1\). We use the exclusion of powerful products of three through seven consecutive positive integers from \cite{short}. The eight-term case of the question recorded by Erd\H{o}s and Graham \cite{EG} requires a separate argument.
+
+\begin{lemma}\label{lem:lanes}
+If the eight-term product at \(n\) is powerful, then \(7\mid n\). The possibilities have the following necessary conditions, with \(N=n+i\) of \(3\)-valuation one:
+\[
+\begin{array}{c|c|c|c|c}
+n\bmod105&i&N\bmod25&n\bmod49&\Pone((N+1)^2-1)\\ \hline
+0&3&3,8,13,18&7,14,21,28,35,42&15\\
+70&2&2,7,12,17&7,14,21,28,35,42&3\\
+28&5&8,13,18,23&0,7,14,21,28,35&105\ \text{or }21\\
+98&4&7,12,17,22&0,7,14,21,28,35&3 .
+\end{array}
+\]
+In the third row the value is \(21\) precisely when \(N\equiv23\bmod25\). In every row \(\Pone(N^2-1)=1\), and \(N+1\) is prime to \(3,5,7\).
+\end{lemma}
+\begin{proof}
+A prime at least \(11\) divides at most one term and hence cannot appear there exactly once. Removing either endpoint must leave an exponent-one prime by the seven-term theorem. The removed endpoint and an interior term must both be divisible by that prime, which can only be \(5\) or \(7\): an endpoint divisible by \(3\) leaves at least two multiples in the seven-term block, and \(2\) is immediate. The prime \(5\) cannot divide both endpoints. Thus \(7\) divides both endpoints.
+
+In the middle six terms there are at least two multiples of \(2\) and of \(3\), and no multiple of \(7\). Their exponent-one prime must be \(5\). In the full block the \(5\)-valuation is therefore supported by an endpoint as well. The possibilities are \(n\equiv0\bmod5\) with \(v_5(n+5)=1\), or \(n\equiv3\bmod5\) with \(v_5(n+2)=1\). In the former case removing the right endpoint forces \(v_7(n)=1\); in the latter removing the left endpoint forces \(v_7(n+7)=1\). Neither deduction requires the other \(7\)-valuation to be one.
+
+For \(n\equiv0\bmod5\) use the subblock with offsets \(1,2,3,4\); otherwise use \(3,4,5,6\). In either subblock the only possible exponent-one prime is \(3\), and its unique occurrence is at one of the two middle positions. This gives the four rows. The neighbours of \(N\) have no \(3,5,7\); one of the neighbours of \(N+1\) is \(N\). Its other neighbour adds the stated simple \(5\) or \(7\) exactly in the displayed cases. Neither neighbour product has a simple \(2\), since its two factors have the same parity.
+\end{proof}
+
+\section{A finite bound for the middle term}
+For \(v_2(N)=\lambda\), write
+\[
+N=3\cdot2^\lambda k^3u^2,\qquad
+N+1=2^\nu b^3t^2 ,
+\]
+where \(kubt\) is coprime to \(210\), and \(k,b\) are squarefree. All odd primes outside \(3,5,7\) have exponent at least two in a block member where they occur. Define \(\beta(j)=0\) for \(j\leq2\), and \(\beta(j)=3.09+1.801(j-3)\) otherwise. The progression inequality of \cite{OAI}, specialised to step \(1\) and the interval parameter \(\sqrt3\), gives
+\[
+N k^{3.09}2^{\beta(\lambda)}<2^{J_\lambda},
+\qquad (N+1)b^{3.09}2^{\beta(\nu)}<2^{J'_\nu},
+\]
+where the exponents for \(j=0,1,2,\ge3\) are
+\[
+\begin{array}{c|rrrr}
+\text{centre or neighbour multiplier}&0&1&2&\ge3\\ \hline
+N&140&133&119&120\\
+3&150&144&130&131\\
+15&178&171&157&159\\
+21&183&177&163&164\\
+105&211&204&190&192 .
+\end{array}
+\]
+The constants are obtained by bounding \(\log 2,\log3,\log5,\log7\) by finite rational series with a geometric tail; the companion program checks all the rounding margins. In particular \(N<2^{140}\).
+
+\begin{lemma}\label{lem:cap}
+For a powerful product as in Lemma~\ref{lem:lanes}, \(N<2^{90}\).
+\end{lemma}
+\begin{proof}
+Suppose \(N\geq2^{90}\). The preceding inequality bounds \(k\leq74307\) by integer powers. In the four-term subblock in Lemma~\ref{lem:lanes}, call a term other than \(N\) \emph{clean} if it has no odd exponent at a prime at least \(11\). A clean term equals \(cz^2\) with \(c\in\{1,2\}\). Set \(K=3\cdot2^{\lambda\bmod2}k\), \(N=Ky^2\), and write the term as \(N+\delta\) with \(0<|\delta|\leq2\). Then \(X=cz\) satisfies
+\[
+ X^2-cK y^2=c\delta,\qquad k\mid y.
+\]
+The norm on the right has magnitude at most four. For \(cK>64\), Legendre's inequality makes the reduced \(X/y\) a convergent of \(\sqrt{cK}\). A cancelling common divisor has square dividing \(c\delta\), and is coprime to \(k\). Thus the denominator of the convergent remains divisible by \(k\). The bound on \(N\) gives an integer upper bound for \(y\). For \(cK\leq64\), choose consecutive convergents with \(q_j\leq y<q_{j+1}\) and express \((X,y)\) in their unimodular basis. The coefficient of the older convergent has absolute value
+\[
+ |p_jy-q_jX|<1+\frac{|c\delta|}{\sqrt{cK}}
+\]
+by the two approximation errors. Solve the norm equation for the other coefficient by an exact discriminant square test, checking the denominator interval again. The clean-term replay tests 16,467 admissible \(k\), and retains seven starts. Each has an explicit exponent-one prime \(11\) or \(13\) in the eight-term block. Hence the other three terms in the subblock are all nonclean.
+
+Consider first the adjacent two terms \(a,a+1\) among those three, and then the pair \(N-1,N+1\). Let \(D\) denote the squarefree part of their product in either case. The corresponding norm-one unit is \(X+Y\sqrt D\), where \(X=2a+1\) or \(X=N\), respectively. In both cases \(D\mid Y\) and \(\gcd(D,105)=1\): every odd prime in the squarefree part has valuation at least three, and the possible prime \(2\) divides the coefficient as well. For the second pair, if \(2\mid D\) then its two valuations are one and an even integer at least two. Neither even powers of the positive fundamental unit nor a norm-minus-one generator are possible; the identity \(X=2x^2-\operatorname{Norm}(x+y\sqrt D)\) for the real coordinate of a squared unit would make one of the terms a square in the first pair and twice a square in the second.
+
+For an odd power \(t\in\{3,5,7\}\), divisibility \(D\mid Y\) forces divisibility of the fundamental coefficient by \(D\), by reducing the binomial expression modulo each \(p\mid D\). This bounds \(D<2^{32}\), since the fundamental unit exceeds \(2D^{3/2}\). For \(t=1\) the same coefficient condition holds. The published census in \cite[Remark 5.5]{Reinhart} is exhaustive for \(D\leq1.5\cdot10^{12}\). Its maximal-order condition agrees here with the order \(\Z[\sqrt D]\): if they differ, the unit index is one or three by reduction modulo \(2\), and \(3\nmid D\) preserves divisibility by \(D\) under the power. For \(t\geq9\), the raw bound \(N<2^{140}\) bounds the real part of the fundamental unit by \(2^{16}\); exact powers in this range can be checked directly. The companion replay excludes the finite alternatives in both pairs. In particular, each squarefree product parameter \(D\) exceeds \(1.5\cdot10^{12}\). The product of the odd squarefree kernels is then greater than \(7.5\cdot10^{11}\); for a gap-two pair with \(N\) even it is greater than \(1.5\cdot10^{12}\) because \(D\) is odd.
+
+We finally add two weighted progression inequalities. Call offsets \(3,4\) the inner placements and \(2,5\) the outer placements. In the inner placements use the gap-two pair \(N-1,N+1\). If \(N\) is odd, the two step-one neighbour penalties are at most \(3,15\); the dyadic valuations are \(1,j\geq2\). If \(N\) is even, use step two at the outside odd neighbour: both resulting neighbours lie in the original block and are free of \(5,7\), so their exponent-one-prime product is at most \(3\). In the outer placements use the adjacent nonclean pair \(R=N\pm1,Z=N\pm2\), towards the interior. At \(R\) use step one. For \(N\) odd use step two at \(Z\), whose neighbours are \(N,N\pm4\). For \(N\) even apply the step-one inequality to \(Z/2\), then restore the factor \(2\) in \(RZ\); its neighbours are \(N/2,(N\pm4)/2\). These have the same parity and are free of \(5,7\). In every case subtract the kernel weight from the sum. The exact upper bounds for the base-two logarithm of the unweighted product are
+\[
+\begin{array}{c|r}
+\text{placement and valuation}&\log_2(\text{product})\text{ is less than}\\ \hline
+\text{inner, }N\text{ odd},\,j=2&178.3\\
+\text{inner, }N\text{ odd},\,j\geq3&176.6\\
+\text{inner, }N\text{ even}&171.2\\
+\text{outer, }N\text{ odd}&167.4\\
+\text{outer, }N\text{ even}&179.2
+\end{array}
+\]
+These bounds are checked by rational intervals in the replay. All paired terms differ from \(N\) by at most two. Thus \(N\geq2^{90}\) is impossible.
+\end{proof}
+
+\section{Exhaustion below the bound}
+We split at \(k=25{,}000\). The standard source weight bounds \(k\leq6{,}948{,}399\), by comparing the neighbouring integer powers \(3^{100}k^{609}\) with \(2^{14000}\).
+
+\subsection{Direct branch}
+For each integer shell \(a\leq k\leq b\), bound the positive \(u\) by replacing \(k\) by \(a\) in the weighted and ordinary height bounds and taking outward integer roots. Visit squarefree \(k\) prime to \(210\) and the values \(u\) in the joint congruence classes modulo \(150\cdot49\) from Lemma~\ref{lem:lanes}. The independent count enumerates the two moduli separately and combines them by the Chinese remainder theorem. The first modular rejections use \(11^2,13^2,\ldots,97^2\); a prime at least \(11\) divides at most one term. The terminal tests remove \(2,3,5,7\), whose exponent in the whole block cannot be one. If the least possible prime in a remainder is \(q\) and the remainder is less than \(q^5\), a powerful remainder is exactly a square or a cube. Trial division below \(2^{18}+1\) suffices since \(N<2^{90}\) and \(n+7\leq N+5\). The source term itself already has the required valuation property for primes at least \(11\) by its \(k^3u^2\) representation.
+
+\subsection{Quadratic-field branch}
+The imaginary-quadratic algorithm of \cite{short} applies with \(K=3\cdot2^{\lambda\bmod2}k\). Take the algebraic integer \(1+y\sqrt{-K}\), twice it, or half of it according to \(\nu=0\), \(\nu\in\{1,3\}\), or \(\nu=2\) or \(\nu\ge4\), respectively. Its absolute trace is \(2,4,1\) and norm is \(N+1,4(N+1),(N+1)/4\), respectively. The coprime odd factors and the dyadic case analysis factor the principal ideal as \(\mathfrak A^2\mathfrak B^3\). A reduced ideal \(I\) of class \(-([\mathfrak A]+[\mathfrak B])\), of norm \(a\), gives primitive generators \(U,V\) of \(\mathfrak A I^3,\mathfrak B\overline I^2\) with \(U^2V^3=a^6\alpha\). Exhaust reduced classes modulo conjugation, and try both choices for the shorter normalized vector. A fixed short vector yields a degree-two or degree-three trace form on the longer one. Its primitive rays are enumerated by the exact continued-fraction and cone procedures of \cite{short}. Both norm and weighted bounds are outward integer roots and are rechecked exactly on reconstruction.
+
+In length eight the right bound depends on the five cases in Lemma~\ref{lem:lanes} (including the split of the third row). The local test at \(5\) keeps all possible families modulo \(25\), and the one at \(7\) keeps all possible families modulo \(49\). Both normalize \(a^6\) by dividing the long vector component when \(a\) is a unit at the modulus. At \(5\) this always holds, since \(-K\) is nonsquare modulo \(5\). At \(7\) a nonunit \(a\) disables the test, without dropping any family. If \(a\) is a unit at \(7\), the norms under test are units. Replacing a short lift by a multiplier \(1+7h\) is compensated by multiplying the long lift by \(1+7(5-r)h/r\), where \(r\in\{2,3\}\) is its exponent. Thus the compressed short test and all long lifts preserve every admissible family. Take the maximum weighted bound over families still possible. This is tested against independent enumeration of all short and long lifts and rechecked with the true exact centres on every hit.
+
+\section{Certificates}
+The direct manifest contains 570 disjoint inclusive ranges with a total of \(968{,}076{,}232\) scheduled visits. The ordinary-height check rejects \(4{,}653{,}232\), the test at \(11\) rejects \(510{,}867{,}278\), and the remaining small-prime tests reject \(444{,}318{,}507\). The exact terminal tests exclude the last \(8{,}237{,}215\) entries by explicit exponent-one division or by the cofactor test. No whole-block candidate remains in this branch. The independent count and the native count agree on every row.
+
+The quadratic-field branch has 196 ranges and covers \(493{,}330\) reduced-class and valuation-profile combinations. Independent divisor-based and native reduced-form counts agree on every range. The full trace search returned 42 pair records, giving the following five distinct starts. In every row the prime in the right column divides \(n\) exactly once, hence cannot divide any other term of the eight-term block.
+\[
+\begin{array}{r|r}
+n & p\\ \hline
+131040 &13\\
+25421760 &13\\
+956722646880 &11\\
+1355023461779503195680 &11\\
+50994952924604523198960960 &13
+\end{array}
+\]
+The archive includes all 766 range receipts, both executables with their matching source, the independent counting programs, and a portable read-only verifier for every receipt and the exact witnesses. This proves Theorem~\ref{thm:main}.
+
+\medskip
+\noindent\emph{2020 Mathematics Subject Classification.}
+Primary 11N25; Secondary 11D09, 11Y05.
+\section*{AI Usage}
+OpenAI Dot using GPT-6.3 Astra Max assisted with the proof, exact code, and manuscript.
+\paragraph*{AI Reviewers.}
+Independent GPT-6.3 Astra Max runs checked the arithmetic reduction, coverage, and finite verification.
+\begin{thebibliography}{9}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980. See also \href{https://www.erdosproblems.com/137}{Erd\H{o}s Problem 137}.
+\bibitem{short} A. Kravatskiy, \emph{Erd\H{o}s Problem 137 for six and seven consecutive factors}, 2026. \href{https://github.com/alexlegeartis/MathNotSlop/blob/e192b959947e3862acbd2da78617a65927c39d93/results/number-theory/erdos-137-perfect-power-center/length-six-seven.pdf}{Proof and references for lower lengths}.
+\bibitem{OAI} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L12066-L12114}{Pinned progression inequality}.
+\bibitem{Reinhart} A. Reinhart, On orders in quadratic number fields with unusual sets of distances, \emph{Acta Arith.} \textbf{211} (2023), 61--92. \href{https://imsc.uni-graz.at/reinhart/ordersrev.pdf#page=20}{Remark 5.5}.
+\end{thebibliography}
+\end{document}

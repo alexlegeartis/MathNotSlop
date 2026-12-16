@@ -1,4 +1,13 @@
-# Erdős Problem 137 for three through seven consecutive factors (1980)
+# Erdős Problem 137 for three through eight consecutive factors (1980)
+
+## Eight consecutive factors
+
+**Theorem.** Every product of eight consecutive positive integers has a prime divisor of exponent one.
+
+The weighted progression inequality and exact Pell-type computations bound one of the middle terms by \(2^{90}\). The finite verification covers 766 ranges. Each of the five surviving starts has a prime divisor of exponent one in the eight-term product. The unrestricted problem remains open.
+
+- [Proof (PDF)](length-eight.pdf) · [LaTeX](length-eight.tex)
+- [Code, count tables, and all 766 receipts](length-eight-replay.tar.xz) · [Five exact witnesses](length-eight-witnesses.txt)
 
 ## Six and seven consecutive factors
 
