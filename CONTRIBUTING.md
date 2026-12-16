@@ -4,9 +4,20 @@ Fork this repository and open a pull request from a branch in your fork. A note 
 
 Give the original question and its source, state the result and its hypotheses, and include a proof. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
 
+## Catalogue labels
+
+For each new catalogue row, add its folder slug to `result-types.json`. Use the type of result actually obtained, not the method of verification:
+
+- **Proof:** settles the stated question. **Proof via reduction:** settles it using an already established theorem.
+- **Restricted proof:** proves the result only for a subclass or range. **Reduction:** an implication to an open assumption, not an unconditional solution.
+- **Refutation / Counterexample:** state the exact claim that fails. **Bounds / Certified approximation:** do not claim an exact optimum or classification.
+- **Finite verification:** checks a bounded range. **Case reduction / Reformulation:** simplifies the question without settling it. **Example:** exhibits a construction without claiming a classification.
+
+Use the README catalogue's Status cell for the precise scope and what remains open. Add `result-scopes.json` metadata if the note needs a shorter scope line next to its type badge. Keep the mathematical claim and Lean verification status separate.
+
 ## Attribution
 
-Name the mathematical authors in the byline and identify the person who posted the note separately, when known. The series imprint is “Part of Solving Small and Large Open Problems”; link the series name, not the words “Part of.”
+Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Do not list the tool as a mathematical author. The series imprint is “Part of Solving Small and Large Open Problems”; link the series name, not the words “Part of.”
 
 - **AI Usage:** If AI was used, name the tool, the model, and the reasoning level when known. Describe what it did, such as proposing a reduction, drafting a proof, or formalizing a lemma.
 - **AI Reviewers:** If a separate AI review took place, identify the tool, model, and reasoning level when known, and state what it checked. Do not describe AI review as human peer review or as Lean verification.

@@ -6,4 +6,8 @@ This note answers the no-renorming assertion of [Cabello Sánchez, Ferenczi and 
 - [Article PDF](note.pdf)
 - [LaTeX source](note.tex)
 
-Posted by Alexey Kravatskiy. OpenAI Dot using GPT-6.3 Astra Max helped develop the reduction, check the references, and prepare the manuscript. This note contains a mathematical proof, not a Lean formalization.
+Posted by Alexey Kravatskiy.
+
+Assisted by OpenAI Dot.
+
+OpenAI Dot using GPT-6.3 Astra Max helped develop the reduction, check the references, and prepare the manuscript. This note contains a mathematical proof, not a Lean formalization.
