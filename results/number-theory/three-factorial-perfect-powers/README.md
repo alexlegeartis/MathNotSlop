@@ -19,9 +19,9 @@ For each fixed positive integer \(A\), essentially all the logarithmic prime-fac
 
 - [Proof (PDF)](fixed-shift-radical.pdf) · [Proof text](fixed-shift-radical.md) · [LaTeX](fixed-shift-radical.tex)
 
-## An explicit cutoff when one summand is (1!)
+## An explicit cutoff when one summand is \(1!\)
 
-If (1+m!+n!) is powerful, with (2le m<n), then (n<25cdot2^{4{,}000{,}000}). The proof also gives explicit lower bounds on the product of the primes of exponent one. The bound is too large for exhaustive search; it does not classify the powerful values.
+If \(1+m!+n!\) is powerful, with \(2\le m<n\), then \(n<25\cdot2^{4{,}000{,}000}\). The proof also gives explicit lower bounds on the product of the primes of exponent one. The bound is too large for exhaustive search; it does not classify the powerful values.
 
 - [Proof (PDF)](explicit-factorial-cutoff.pdf) · [LaTeX source](explicit-factorial-cutoff.tex)
 
