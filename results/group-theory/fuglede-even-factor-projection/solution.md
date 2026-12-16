@@ -1,5 +1,16 @@
 # Removing the Even Factor of a Cyclic Spectral Pair (Fuglede, 1974)
 
+## Two fourth powers (16 December 2026)
+
+Let \(p,r\) be distinct odd primes and \(b\ge0\). Every odd-cardinality spectral pair in \(C_{2^b}\times C_{p^4}\times C_{r^4}\) projects injectively on both sides and preserves the two given masks as an ordinary spectral pair. Consequently, an odd-cardinality subset of this group is spectral if and only if it tiles by translations.
+
+In the disconnected case, a rank bound from the binary Fourier matrix contradicts exact inequalities in the original complex Gram matrices. The connected case uses successive Fourier comparisons and genuine contractions to the smaller quartic-by-cubic theorem.
+
+- [Full proof (PDF)](quartic-quartic.pdf)
+- [Source text](quartic-quartic.md) · [LaTeX](quartic-quartic.tex) · [LaTeX body](quartic-quartic-body.tex)
+
+Neither even-cardinality sets nor the real-line conjecture are covered.
+
 ## Quartic-by-cubic extension (16 December 2026)
 
 Let \(q,r\) be distinct odd primes and \(b\ge0\). For an odd-cardinality spectral pair in \(C_{2^b}\times C_{q^4}\times C_{r^3}\), both projections onto the odd factor are injective and **the two given projected sets form a spectral pair**. There is no requirement on which prime is larger. The odd quotient therefore tiles by the two-prime tiling theorem, and its complement lifts to a tiling of the original cyclic group.
