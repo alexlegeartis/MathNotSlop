@@ -2,6 +2,8 @@
 
 Alexey Kravatskiy · SLOP: Solving Small and Large Open Problems
 
+Antunes, Ferenczi, Grivaux and Rosendal already used coordinate sign changes and shrinking rotations for groups that are not light ([Proposition 4.3 and Theorem 4.6](https://arxiv.org/pdf/1711.03482v1#page=7)). Here a separate shift action isolates the identity in the weak operator topology.
+
 ## Abstract
 
 An infinite cyclic group of isometries on a separable real Banach space can be light without being orbitwise light. There is also a countable locally finite abelian example on the space $c$ with its usual norm. This answers [Remark 2.4 of Antunes, Ferenczi, Grivaux and Rosendal](https://arxiv.org/pdf/1711.03482v2#page=5).
