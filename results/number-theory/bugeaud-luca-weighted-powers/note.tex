@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+
+\title{Bugeaud--Luca's question on weighted differences of powers (2006)}
+\author{Alexey Kravatskiy\\[2pt]\small Assisted by OpenAI Dot}
+\date{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\[3pt]16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a finite set of primes $S$. We prove effective finiteness for
+$A(a^X-a^x)=B(b^Y-b^y)$ with positive bases $a,b>1$, $A,B,b$ supported on $S$, $\gcd(Aa,Bb)=1$, and $X>x$, $Y>y$. This simultaneously removes the primality restriction on $a$ and replaces the fixed positive $b$ by an $S$-unit in the extensions proposed by Bugeaud and Luca in 2006. The effective Vojta inequality bounds points outside a computed exceptional set on a plane. We treat the exceptional curves using contact orders and an identity of Laurent polynomials. If negative bases are allowed in the proposed relaxation, an elementary family shows that finiteness is false.
+\end{abstract}
+
+\section{The question}
+
+Bugeaud and Luca \cite[Theorem 2.1]{BL} prove finiteness for their weighted equation with $a$ prime and $b$ fixed. Their introduction specifies positive $b$ (p.~194), although Theorem~2.1 describes the fixed $b$ as nonzero (p.~195). In \cite[\S7, p.~216]{BL} they propose replacing the prime $a$ by an arbitrary integer, or replacing the fixed $b$ by an $S$-unit, and separately ask for effectivity. We keep their coprimality condition and prove the positive-base assertion with both extensions at once.
+
+\begin{theorem}\label{thm:main}
+Given a finite set $S$ of rational primes, one can enumerate in finite time the complete set of positive integer tuples $(a,b,A,B,X,x,Y,y)$ with $a,b>1$, $A,B,b$ supported on $S$, $\gcd(Aa,Bb)=1$, $X>x$ and $Y>y$, satisfying
+\begin{equation}\label{eq:weighted}
+ A(a^X-a^x)=B(b^Y-b^y).
+\end{equation}
+\end{theorem}
+
+In the formulation without ordering the exponents, simultaneously reversing them covers the second ordering. In the positive-base equation $b=1$ contributes no solution with unequal $a$-exponents. The theorem asserts termination, not a practicable running time.
+
+\paragraph{What happens for a negative base.}
+The proposed extension to arbitrary $a$ is false if read as permitting negative $b$. For each odd $v\ge1$, take
+\[
+ b=-2,\quad a=2^v+1,\quad A=1,\quad B=2^{v-1},
+ \qquad (X,x,Y,y)=(2,1,v+1,1).
+\]
+Here the two $b$-exponents have opposite parity. Both sides of \eqref{eq:weighted} equal $2^v(2^v+1)$, the coprimality condition holds, and $S=\{2\}$ suffices. For odd $v>1$, $3\mid a$, so the family does not contradict the prime-$a$ hypothesis of the earlier theorem.
+
+\section{Two effectivity facts}
+
+\begin{lemma}\label{lem:siegel}
+Let $C/K$ be a smooth projective geometrically integral curve and $D$ a reduced divisor with
+\[
+ 2g(C)-2+\#D(\overline K)>0.
+\]
+For a fixed model and a given finite set of places, its integral points on $C\setminus D$ can be enumerated effectively.
+\end{lemma}
+
+\begin{proof}
+Use \cite[Theorem A]{Vojta} with relative degree one and with both height bundles equal to $M=K_C+D$, of positive degree. With tolerance $1/2$, it computes a finite closed exceptional set and an absolute upper bound for $h_M$ off that set: the truncated count is zero and the discriminant term is the fixed logarithmic root discriminant of $K$.
+
+For the height comparison choose $mM$ very ample and $(m-1)M$ globally generated, and present $M$ by computed generating tuples $s,t$ for these bundles. The difference $m h_M-h_s=(m-1)h_s-mh_t$ compares two generating tuples of $m(m-1)M$, using monomials of degrees $m-1$ and $m$. On the joint projective image homogeneous Nullstellensatz certificates bound the ratio of the tuple norms in each direction, with computable local constants trivial away from finitely many places. This gives a computable projective height bound. The points of bounded height over fixed $K$ can be enumerated by bounding the degree and integer coefficients of minimal polynomials for the coordinate ratios. Add the $K$-points of the finite exceptional set.
+\end{proof}
+
+When using Lemma~\ref{lem:siegel}, take the union of poles of functions required to be integral and the zeros and poles of those required to be units. After enlarging the places for the models of the curve and maps to $\PP^1$, the specified values imply the requisite integral-point condition by reduction. The lemma on $(\PP^1,\{0,1,\infty\})$ also gives effective enumeration for the two-term $S$-unit equation.
+
+\begin{lemma}\label{lem:fixedgap}
+For solutions of \eqref{eq:weighted} with prescribed $a^{X-x}$ or prescribed $b^{Y-y}$ there is an effective finite list. A finite list of the triples $\bigl(a^{X-x},b^{Y-y},Aa^x/(Bb^y)\bigr)$ gives an effective finite list of original tuples.
+\end{lemma}
+
+\begin{proof}
+Write $f_0=a^{X-x}$, $g_0=b^{Y-y}$ and $h_0=Aa^x/(Bb^y)$. Then $g_0-1=h_0(f_0-1)$. If $f_0$ is fixed, $Bb^y\mid f_0-1$ by coprimality, and $a,X-x$ come from the finite factorizations of $f_0$ as a power. Both $g_0$ and $g_0-1$ are then units in a fixed enlarged set of primes. If $g_0$ is fixed, use $Aa^x\mid g_0-1$ and the two-term unit equation for $f_0$ and $f_0-1$. In either case the resulting list of $(f_0,g_0,h_0)$ reconstructs the tuples: enumerate the bases and exponent gaps from $f_0,g_0$, and read $Aa^x,Bb^y$ as the numerator and denominator of $h_0$ in lowest terms. For fixed bases this leaves finitely many $x,y$ and determines $A,B$. Check all conditions exactly.
+\end{proof}
+
+\section{A plane and its exceptional curves}
+
+Let $V\subset\PP^3$ be the plane $U_1-U_2=U_3-U_4$, and let $D$ be its four coordinate sections. These lines have simple normal crossings: any triple of their linear forms in plane coordinates has determinant $\pm1$. In particular $K_V+D\sim\mathcal O(1)$. The point associated to a solution is
+\[
+ P=[Aa^X:Aa^x:Bb^Y:Bb^y].
+\]
+The coordinates are primitive, by coprimality, and the standard height satisfies $H(P)\ge2\log a$. In the standard integral model, outside $S$ only primes dividing $a$ can give boundary contact, so $N^{(1)}_S(D,P)\le\log a\le H(P)/2$. Apply \cite[Theorem A]{Vojta} over $\QQ$ with tolerance $1/4$ and with the standard height of $\mathcal O(1)$ for both bundles. This computes a proper closed set $Z$ and a constant $C_0$, with $H(P)\le4C_0$ off $Z$. Enumerate that region and the isolated or singular points of the curves of $Z$. A rational point on a geometric component not fixed by Galois is in its finite intersection with a different conjugate. Components contained in $D$ cannot meet the points under consideration. Thus it remains to treat normalized curves over $\QQ$ and points lifting from the smooth locus away from $D$.
+
+Fix one such curve $C$. The ratios $f_0,g_0,h_0$ are rational functions on it. If either $f_0$ or $g_0$ is constant, Lemma~\ref{lem:fixedgap} applies. Otherwise enlarge $S$ to a computed $S_0$ for the curve, the functions, and the geometric points over $[0:0:1:1]$. In a splitting extension choose a local parameter at each such point and express the functions as a power of this parameter times a regular unit there. Away from the finitely many primes required to spread out these neighborhoods, local orders specialize in the corresponding residue tubes; include the underlying rational primes in $S_0$.
+
+If $a$ is supported on $S_0$, all of $f_0,g_0,h_0$ are $S_0$-units. Otherwise choose $p\mid a$ outside $S_0$. The reduction of $P$ is $[0:0:1:1]$, because the first two coordinates vanish and the remaining unit coordinates agree. The lift to the normalization reduces to a point above this vertex. The valuations of $f_0,h_0$ at the lift are $(X-x)v(a)$ and $xv(a)$ respectively. Thus the reduced ratio
+\[
+ \frac{k}{\ell}=\frac{X-x}{x}
+\]
+is the ratio of two positive orders at one of the finitely many computed branches. For that pair $f_0^\ell h_0^{-k}$ is an $S$-unit, by cancellation at every prime outside $S$.
+
+\section{The case of three unit values}
+
+If $f_0,g_0,h_0$ are all units in a fixed set of places, take the support of their zero and pole divisors for the boundary on $C$. Apply Lemma~\ref{lem:siegel} if the log canonical degree is positive. Otherwise a nonconstant function forces at least two geometric punctures, so the curve has genus zero and exactly two punctures. Split them over a finite extension and put them at $0,\infty$. Then all three functions are monomials in the new coordinate. In the Laurent identity $1+h_0f_0=h_0+g_0$, no exponent group can occur on just one side: it would sum to zero despite having positive terms at any valid point. If there is only one group, the functions are constant. Otherwise the two groups each pair one term from each side, so $1$ equals either $h_0$ or $g_0$. The first is impossible since $\gcd(Aa,Bb)=1$ and $a,b>1$, and the second contradicts $Y>y$. This handles any fixed enlarged set of places.
+
+\section{The remaining support: a Laurent identity}
+
+For any pair $(k,\ell)$ above, switch the two sides by putting $f=g_0$, $g=f_0$, and $h=1/h_0$. We have
+\begin{equation}\label{eq:relation}
+ g-1=h(f-1),\qquad f\text{ and }g^\ell h^k\text{ are }S\text{-units}.
+\end{equation}
+The functions $f,g$ take integral values. Form the boundary of their poles and of the zeros and poles of the two unit-valued functions. As before apply Lemma~\ref{lem:siegel} if the log canonical degree is positive. Otherwise, since $f$ is nonconstant, we have genus zero and two punctures. In a coordinate $T$ with those punctures at $0,\infty$, the functions $f=C_1T^m$ and $g^\ell h^k$ are monomials, and $g$ is Laurent. If $g$ is monomial, all three original functions are units in one fixed enlarged set and the previous section applies. Otherwise a finite nonzero root of $g$ forces $h$ to have a pole by \eqref{eq:relation}; hence $f=1$ there. Since $f-1$ has a simple zero there, $\operatorname{ord}h=-1$ and $\ell\operatorname{ord}g=k$. Thus $\ell=1$, and all finite nonzero zeros of $g$ have multiplicity exactly $k$.
+
+We may work on a real branch at a common pole where $f,g$ both tend to $+\infty$. If no such branch exists, $\min(f,g)$ is bounded on the positive real locus by compactness of the normalized projective curve, and a bound is computable by real algebraic quantifier elimination directly on the normalization. The finitely many possible small integer values are covered by Lemma~\ref{lem:fixedgap}. If such a branch exists, send its real pole to infinity and the other puncture, automatically real in a real two-point divisor, to zero. Orient $T>0$ near the selected branch. Then $C_1>0$ and $m>0$.
+
+Make the substitution $T=s^k$. Removing a monomial from $g$ and taking the $k$th root of its remaining polynomial gives a Laurent polynomial $z(s)$ with real coefficients and $g(s^k)=z(s)^k$. The real scalar root exists (for even $k$, $g$ is positive near the selected branch). As $g h^k$ is a monomial, $z h=E s^e$ as a rational-function identity for some nonzero real $E$ and integer $e$. Then \eqref{eq:relation} gives
+\begin{equation}\label{eq:laurent}
+ z^{k+1}-z=E s^e(C_1s^{km}-1).
+\end{equation}
+Its right-hand side has opposite coefficient signs. If $z$ has poles at zero and infinity, for odd $k$ both leading coefficients on the left are positive, a contradiction. For even $k$ their being of opposite signs forces $z$ to tend to opposite infinities along $s>0$. It then attains $-1,0,1$ at distinct positive arguments, giving three positive roots of \eqref{eq:laurent}, whereas the right-hand side has just one. Hence $z$ is polynomial of degree $n>0$, and $e\ge0$.
+
+If $e>0$, all roots of the outer polynomial $P_0(Z)=Z^{k+1}-Z$ are simple, so $\operatorname{ord}_0(z-z(0))=e\le n$. Any one of the simple nonzero critical values of $P_0$ comes from a unique simple critical point of $P_0$. Its $n$ preimages under $z$ are nonzero and unramified for $z$: a ramified preimage would produce a nonsimple nonzero critical point on the right of \eqref{eq:laurent}, which is impossible by differentiation. The critical values on that side are proportional to the $e$th powers of the critical arguments, which differ by $(km)$th roots of unity. Therefore no nonzero critical value can occur more than $\gcd(e,km)$ times. It follows that $n\le\gcd(e,km)\le e$, so $z=z(0)+c s^e$. For $k>1$ comparison of the coefficient of $s^{ke}$ in \eqref{eq:laurent} forces $z(0)=0$, making $g$ monomial. If $k=1$, then $z(0)$ is either $0$ or $1$. The first again makes $g$ monomial; the second gives $f=1-g$ by comparing the two coefficients in \eqref{eq:laurent}, impossible.
+
+If $e=0$, the binomial on the right has at most one critical value. Every critical value of $P_0$ is attained by composition with the nonconstant polynomial $z$. The $k$ critical points of $P_0$ have distinct critical values, since $Z^k=1/(k+1)$ there and the values are proportional to $Z$. Thus $k=1$ and $z=g$. Now $(g-1/2)^2=EC_1s^m+1/4-E$. A nonconstant binomial with nonzero constant term has simple roots, so $E=1/4$. This gives $g h=1/4$. But $k=\ell=1$ means $X-x=x$, and in the original variables
+\[
+ g h=f_0/h_0=Bb^y/A,
+\]
+which cannot equal $1/4$ because $\gcd(Aa,Bb)=1$ and $b>1$.
+
+Every curve branch either has an effective finite list or reduces to the earlier case of three supported units. The finite reconstruction in Lemma~\ref{lem:fixedgap} completes the proof of Theorem~\ref{thm:main}.
+
+\section{Related Work}
+
+Luca \cite{Luca} treats the earlier prime-base problem. Bugeaud and Luca's Theorem~4.2 \cite{BL} treats positive $S$-unit $b$ with the two $a$-exponents prescribed, and is qualitative. Their Theorem~6.1 treats the separate unweighted equation under ordinary $abc$. Miyazaki and Pink \cite[Theorem~1.7, Corollary~1.9 and Proposition~4.13]{MP} link their unweighted fixed-base finiteness to the question in \cite[\S7]{BL} and revisit a fixed-exponent subcase. Theorem~\ref{thm:main} treats the weighted equation, both base extensions, and all exponents at once. It does not remove the coprimality condition or classify the eleven identities in Bennett's conjecture.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the proof and drafted the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical review checked the plane model, the valuation ratios, and the Laurent and critical-value arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+Y.~Bugeaud and F.~Luca, \emph{On Pillai's Diophantine equation}, New York J.\ Math.\ \textbf{12} (2006), 193--217, published 6 August 2006. \href{https://nyjm.albany.edu/j/2006/12-12.html}{Journal page}; \href{https://nyjm.albany.edu/j/2006/12-12.pdf#page=24}{\S7, p.~216}.
+\bibitem{Luca}
+F.~Luca, \emph{On the diophantine equation $p^{x_1}-p^{x_2}=q^{y_1}-q^{y_2}$}, Indag.\ Math.\ (N.S.) \textbf{14} (2003), 207--222.
+\bibitem{MP}
+T.~Miyazaki and I.~Pink, \emph{Number of solutions to a special type of unit equations in two unknowns, III}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{179} (2025), 737--784. \href{https://doi.org/10.1017/S030500412510131X}{DOI}; \href{https://arxiv.org/abs/2403.20037v1}{arXiv:2403.20037, first posted 29 March 2024}.
+\bibitem{Vojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026, Theorem A. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L269}{Pinned source}.
+\end{thebibliography}
+\end{document}
