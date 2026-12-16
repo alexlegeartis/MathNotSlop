@@ -1,14 +1,14 @@
-# A shorter open inspection curve for the sphere (2003)
+# A shorter open inspection curve for the sphere (1992)
 
 Alexey Kravatskiy · 16 December 2026  
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems  
 Posted by Alexey Kravatskiy · Assisted by OpenAI Dot
 
-Zalgaller [asked for the shortest open curve](https://www.mathnet.ru/eng/znsl1034) outside the open unit ball from which every point of the sphere is visible. He proposed a symmetric curve with two visibility caps that touch at their boundaries. We show that allowing the caps to overlap shortens his curve.
+Zalgaller [asked for the shortest open curve](https://www.mathnet.ru/eng/znsl1034) outside the open unit ball from which every point of the sphere is visible. The question and the numerical trajectory are attributed to his 1992 manuscript by [Finch, §8.11](https://lib.ysu.am/disciplines_bk/8d6a1692e567ede24330d574ac30044b.pdf#page=535); we use the geometry of the published 2003 version. Zalgaller proposed a symmetric curve with two visibility caps that touch at their boundaries. We show that allowing the caps to overlap shortens his curve.
 
 **Theorem.** There is an open inspection curve of length less than \(9.57635\). Moreover, Zalgaller's proposed curve has a strict length-decreasing perturbation through open inspection curves.
 
-We do not determine the optimal length. The length \(4\pi\) for [closed inspection curves](https://ghomi.math.gatech.edu/Papers/sphere.pdf) pertains to a different problem.
+We do not determine the optimal length. The [companion lower bound](lower.pdf) is 8.4. The length \(4\pi\) for [closed inspection curves](https://ghomi.math.gatech.edu/Papers/sphere.pdf) pertains to a different problem.
 
 ## 1. A coverage condition
 
