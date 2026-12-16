@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\distz}[1]{\lVert #1\rVert}
+\newcommand{\res}{\mathcal R}
+
+\title{Subset Sums Near the Ends of a\\ Prescribed Multiplicative Band}
+\author{Alexey Kravatskiy}
+\date{\href{https://mathnotslop.github.io/}{Part of Solving Small and Large Open Problems}\\16 December 2026}
+\hypersetup{pdftitle={Subset Sums Near the Ends of a Prescribed Multiplicative Band},
+pdfauthor={Alexey Kravatskiy}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(A,B,C>1\) be pairwise coprime integers and fix \(\lambda>1\).
+Consider subset sums of the numbers \(A^iB^jC^k\), with nonnegative
+integer exponents, in a prescribed band \([t,\lambda t)\).
+For every sufficiently large real \(t\), these sums contain all
+integers between zero and the total weight except possibly within
+\(O(t\log t/\log\log t)\) of either endpoint.
+The minimal width of these exclusions, divided by
+\(t\log t/\log\log t\), has lower limit at least one. The proof extends a prior
+central interval by using residue representatives with a bounded
+number of terms modulo a growing power of \(A\). For rational
+\(\lambda\), the construction also gives a polynomial-time algorithm
+in the bit length of the scale.
+\end{abstract}
+
+\section{The prescribed-band problem}
+
+Fix pairwise coprime integers \(A,B,C>1\) and a real number \(\lambda>1\).
+Let
+\[
+ \Sg=\{A^iB^jC^k:i,j,k\in\Z_{\ge0}\},\qquad
+ \Wt_t=\Sg\cap[t,\lambda t),\qquad W(t)=\sum_{w\in\Wt_t}w .
+\]
+Every term may be used at most once. All intervals of represented
+integers below are intersected with \(\Z\), and \(\log\) denotes the
+natural logarithm.
+
+Erd\H{o}s asked for representations of all large integers by distinct
+terms of the form \(2^i3^j5^k\) whose largest-to-smallest ratio is
+arbitrarily close to one \cite[item~21, p.~239]{erdos}. In that
+question the band may depend on the target. Hou, Shakov, Kudeba and
+Principia Harness \cite[Theorems~1.1 and 1.2]{principia} proved such
+eventual representations and a local limit theorem that supplies
+a central interval of subset sums in a prescribed band.
+We use their central interval as an input and ask how close the
+consecutive subset sums extend to the endpoints of a prescribed band.
+
+\begin{theorem}\label{thm:main}
+There are constants \(K,t_0>0\), depending only on \(A,B,C,\lambda\),
+such that for every real \(t\ge t_0\), every integer \(n\) with
+\[
+ K\frac{t\log t}{\log\log t}\le n\le
+ W(t)-K\frac{t\log t}{\log\log t}
+\]
+is a subset sum of \(\Wt_t\). For sufficiently large \(t\), define \(F(t)\)
+to be the least nonnegative integer \(L\le W(t)/2\) for which every
+integer in \([L,W(t)-L]\) is a subset sum of \(\Wt_t\). Then
+\[
+ 1\le \liminf_{t\to\infty}\frac{F(t)\log\log t}{t\log t}
+ \le \limsup_{t\to\infty}\frac{F(t)\log\log t}{t\log t}<\infty .
+\]
+\end{theorem}
+
+The correction method of choosing a residue, subtracting a
+representative and dividing by a base appears in Erd\H{o}s and
+Lewin \cite[pp.~839--840]{erdos-lewin} and in Star Fleet's proof of
+eventual representations for Erd\H{o}s Problem~123 \cite{star-fleet}.
+Here the corrections lie in each prescribed band and use
+\(O(1)\) terms even though the modulus grows with the scale.
+The earlier central interval has width of order \(t\log t\);
+the interval in Theorem~\ref{thm:main} covers all but two intervals
+of the stated endpoint order out of \(W(t)\asymp t(\log t)^2\).
+The theorem does not identify a leading constant for \(F(t)\).
+
+\section{A central interval}\label{sec:central}
+
+\begin{lemma}\label{lem:central}
+For a constant \(c_0>0\) and all sufficiently large real \(t\),
+the subset sums of \(\Wt_t\) contain a symmetric interval
+\([L_0,W(t)-L_0]\) whose endpoint difference is at least
+\(c_0t\log t\). Also \(W(t)\asymp t(\log t)^2\).
+\end{lemma}
+
+\begin{proof}
+For any fixed ratio \(\rho>1\), the number of terms in
+\(\Sg\cap[x,\rho x)\) is \(O((\log x)^2)\): choose the exponents of
+\(A,B\) in ranges of length \(O(\log x)\); the exponent of \(C\)
+then lies in an interval of fixed length.
+For the opposite bound, write \(Y=\log x\) and restrict the
+first two exponents to
+\(0\le i\le Y/(4\log A)\) and \(0\le j\le Y/(4\log B)\).
+For each \(i,j\), the condition on the exponent \(k\) becomes
+\[
+ \frac{Y-i\log A-j\log B}{\log C}\le k<
+ \frac{Y-i\log A-j\log B+\log\rho}{\log C}.
+\]
+The left side is positive for large \(x\).
+As \(j\) varies its fractional part moves by
+\(-\log B/\log C\), an irrational rotation. In every block of some
+fixed length, independent of the starting fractional part, one
+value allows an integer \(k\) strictly between the endpoints:
+a sufficiently long finite segment of an irrational orbit has
+gaps smaller than \(\min\{1,\log\rho/\log C\}/2\).
+Distinct exponent triples yield distinct terms by pairwise
+coprimality. Hence there are \(\gg(\log x)^2\) terms.
+The same argument with \(i=0\) gives \(\gg\log x\) terms of the form
+\(B^jC^k\); we shall use this count in the algorithm.
+
+Choose a rational \(1<\rho<\min\{\lambda,A,B,C\}\) and
+\(x=\lceil t\rceil\). The band \([x,\rho x)\) is contained in
+\([t,\lambda t)\) for all sufficiently large \(t\).
+Let \(S_1\) and \(S_2\) be the sum and the sum of squares of its terms.
+The coverage assertion of \cite[Theorem~1.1]{principia} gives
+every integer \(n\) with \((2n-S_1)^2\le S_2\), once \(x\) is large.
+Both endpoints before rounding are nonnegative, since
+\(\sqrt{S_2}\le S_1\). Rounding inwards keeps symmetry and loses less
+than two in width. Since \(S_2\gg x^2(\log x)^2\), the resulting
+width is \(\gg t\log t\).
+
+If a represented interval has endpoints \(a,b\), adjoining an unused
+weight \(w\le b-a+1\) combines \([a,b]\) and \([a+w,b+w]\)
+into \([a,b+w]\). All unused weights are less than \(\lambda t\), so
+they can be adjoined in turn to the interval just obtained.
+This preserves symmetry about half the total of the permitted
+weights. The size estimates with ratio \(\lambda\) also give
+\(W(t)\asymp t(\log t)^2\).
+\end{proof}
+
+\section{Residue representatives in the band}\label{sec:residues}
+
+Put \(\theta=\log B/\log C\). By Matveev's bound on linear forms
+in logarithms \cite[Theorem~2.1 and Corollary~2.3]{matveev}, there
+are effectively computable \(c>0\) and \(\kappa\ge1\) such that
+\begin{equation}\label{eq:log-bound}
+ \distz{q\theta}\ge c q^{-\kappa}\qquad(q\ge1),
+\end{equation}
+where \(\distz{\cdot}\) is distance to the nearest integer.
+Indeed, for \(p\) nearest to \(q\theta\), apply the bound over
+\(\mathbb Q\) to \(q\log B-p\log C\), which is nonzero by coprimality.
+The coefficients are \(O(q)\), and the remaining finitely many
+cases \(p=0\) are absorbed in \(c\).
+
+It follows that the largest gap on the circle among \(N\) consecutive
+multiples of \(\theta\) is \(O(N^{-1/\kappa})\), uniformly under
+translations. If \(q_s\le N<q_{s+1}\) are successive convergent
+denominators of \(\theta\), then
+\(\distz{q_s\theta}<1/N\), so \(q_s\gg N^{1/\kappa}\).
+The first \(q_s\) multiples of \(\theta\) are within \(1/N\)
+of the corresponding multiples of the convergent \(p_s/q_s\).
+Those form a lattice with mesh \(1/q_s\), giving a gap at most
+\(1/q_s+2/N\).
+
+Choose a fixed integer \(E\) with
+\[
+ \eta:=1/E<\min\{1/2,1/(\kappa+1)\}.
+\]
+For \(t>0\), put \(J(t)=\max\{1,\lfloor\log_2 t\rfloor\}\),
+and let \(r(t)\) be the greatest nonnegative integer with
+\(A^{E r(t)}\le J(t)\). Define \(Q(t)=A^{r(t)}\). In particular
+\begin{equation}\label{eq:modulus-size}
+ Q(t)\asymp (\log t)^\eta,\qquad
+ \log Q(t)=\eta\log\log t+O(1),\qquad t\to\infty .
+\end{equation}
+
+\begin{lemma}\label{lem:residues}
+There is a fixed positive integer \(D\) such that, for all
+sufficiently large \(t\), some set \(\res_t\subset\Wt_t\) of
+\(O(Q(t))\) terms of the form \(B^jC^k\) has the following property.
+Every residue \(a\bmod Q(t)\) is the sum modulo \(Q(t)\) of at most
+\(D\) distinct members of \(\res_t\).
+\end{lemma}
+
+\begin{proof}
+Choose \(\ell\ge1\) so that \(B^\ell\equiv1\pmod p\) for every
+prime \(p\mid A\), and \(B^\ell\equiv1\pmod4\) if \(2\mid A\).
+Set
+\[
+ d_p=v_p(B^\ell-1),\qquad D=\prod_{p\mid A}p^{d_p}.
+\]
+If \(m\ge1\), then \(v_p(B^{\ell m}-1)=d_p+v_p(m)\).
+This lifting identity follows by the binomial expansion for one
+factor of \(p\) in \(m\); an exponent prime to \(p\) preserves the
+valuation, and at \(p=2\) the condition \(d_2\ge2\) gives the
+same increment. For \(Q=A^r\) with \(D\mid Q\), the order of
+\(B^\ell\) modulo \(p^{rv_p(A)}\) is \(p^{rv_p(A)-d_p}\).
+The orders are relatively prime across distinct \(p\), so
+\(B^\ell\) generates \(Q/D\) residues modulo \(Q\).
+They all equal \(1\bmod D\) and hence exhaust that class.
+Every such residue therefore has the form \(B^{b_0}\bmod Q\)
+for some \(0\le b_0<\ell Q\).
+
+Fix a residue of this form and let \(M=\varphi(Q)\). The term
+\(B^{b_0+Mj}C^{Mk}\) has the chosen residue for all nonnegative
+\(j,k\). To put it in \([t,\lambda t)\), write \(Y=\log t\) and set
+\[
+ Z=\frac{Y-b_0\log B}{M\log C},\qquad
+ \Delta=\frac{\log\lambda}{M\log C}.
+\]
+It suffices to find \(j,k\ge0\) with \(j\theta+k\in[Z,Z+\Delta)\).
+For small fixed \(\varepsilon>0\), split the first
+\((D+1)N\) values of \(j\) into \(D+1\) consecutive blocks of
+length \(N=\lfloor\varepsilon Y/M\rfloor\).
+Uniformly over \(b_0\), all these indices satisfy \(j\theta\le Z-1\)
+once \(t\) is large: \(b_0\log B=O(Q)=o(Y)\),
+\(Mj\log B\le (D+1)\varepsilon Y\log B\), and \(M\log C=o(Y)\).
+The ratio of the gap bound to the length of the desired arc is
+\[
+ O(MN^{-1/\kappa})
+ =O\!\left(Y^{\eta(1+1/\kappa)-1/\kappa}\right)=o(1).
+\]
+Thus each block contains some \(j\) whose phase lies in the
+interior of the arc \((Z,Z+\Delta)\bmod1\), and the corresponding
+\(k\) is nonnegative. If the interval length is at least one
+the conclusion follows directly by rounding \(k\).
+The blocks give distinct representatives.
+
+Reserve one term for each residue congruent to \(1\bmod D\)
+and keep \(D\) representatives in that class for the specific
+residue \(1\bmod Q\). This uses at most \(Q/D+D\) terms. For any
+desired \(a\bmod Q\), choose \(m\in\{1,\ldots,D\}\) with
+\(m\equiv a\bmod D\). Use \(m-1\) terms of residue \(1\bmod Q\)
+and a term of residue \(a-m+1\bmod Q\), which belongs to the
+reserved classes. If the last residue is also \(1\bmod Q\),
+there is still one unused representative. This proves the claim.
+\end{proof}
+
+\section{Lifting the interval and proving sharpness}\label{sec:lifting}
+
+\begin{lemma}\label{lem:lift}
+Let \(t\) be large, \(Q=Q(t)\), and \(s=t/Q\).
+Suppose \([L,W(s)-L]\) is represented at scale \(s\) and
+has width at least \(c_0s\log s\). At scale \(t\) there is a
+represented symmetric interval of width at least \(c_0t\log t\)
+whose left endpoint does not exceed \(QL+D\lambda t\).
+\end{lemma}
+
+\begin{proof}
+The terms divisible by \(Q\) in \(\Wt_t\) are exactly
+\(Q\Wt_s\). Indeed \(A^r\mid A^i B^j C^k\) if and only if
+\(i\ge r\), which remains true for composite \(A\) by
+coprimality. This set is disjoint from \(\res_t\) in
+Lemma~\ref{lem:residues}. Let \(R=\sum_{w\in\res_t}w=O(Qt)\).
+Choose a shift \(\sigma_a\) from \(\res_t\) for each residue
+\(a\bmod Q\), with each shift a sum of at most \(D\) terms.
+Let \(H=\max_a\sigma_a\), so \(H\le R\) and \(H\le D\lambda t\).
+Write \(U=W(s)-L\) and \(P=Q(U-L)\).
+
+Subtracting the appropriate shift from a target and dividing
+by \(Q\) shows that the partial band
+\(Q\Wt_s\cup\res_t\) covers \([QL+H,QU]\).
+By taking complements it also covers
+\([QL+R,QU+R-H]\).
+These intervals are nonempty and overlap or abut as integer
+intervals if \(H\le P\) and \(R\le P+1\).
+The conditions hold for large \(t\), as
+\(P\ge c_0t\log s\gg t\log t\) and \(R=O(t(\log t)^\eta)\).
+The union is symmetric about \((QW(s)+R)/2\)
+and has width \(P+R-2H>\lambda t\) for large \(t\).
+All unused weights can therefore be adjoined as in
+Lemma~\ref{lem:central}. The new left endpoint is
+\(QL+H\le QL+D\lambda t\).
+Taking the wider of this interval and the central interval at \(t\)
+preserves the endpoint bound and gives the required width.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a fixed threshold large enough for the preceding lemmas.
+Starting from \(t\), pass down the scales \(v\mapsto v/Q(v)\)
+until the next scale would fall below that threshold.
+On these scales \(Q(v)\ge A\), and \(v/Q(v)\to\infty\) with \(v\),
+so the terminal scale belongs to a fixed bounded interval.
+Use Lemma~\ref{lem:central} there; its left endpoint divided
+by the scale is bounded. At each upward step
+Lemma~\ref{lem:lift} increases that quotient by at most
+\(D\lambda\).
+
+Writing \(Y=\log v\), each downward step subtracts
+\(\log Q(v)\), which is at least \((\eta/2)\log Y\)
+at large \(v\) by \eqref{eq:modulus-size}.
+If \(Y_0=\log t\), there are \(O(Y_0/\log Y_0)\) steps with
+\(Y\ge\sqrt{Y_0}\), and at most \(O(\sqrt{Y_0})\) remaining
+steps because each subtracts at least \(\log A\).
+This proves the stated upper bound, and also the existence
+of a nonempty centered interval for large \(t\).
+
+For the lower bound, fix \(0<\beta<\alpha<1\) and put
+\(T=t\log t/\log\log t\).
+A sum at most \(\alpha T\) uses at most
+\(h=\lfloor\alpha\log t/\log\log t\rfloor\) terms because
+each term is at least \(t\). With \(N=|\Wt_t|\asymp(\log t)^2\),
+the number of such subsets is at most
+\[
+ \sum_{j=0}^h\binom Nj\le(h+1)(eN/h)^h
+   =\exp((\alpha+o(1))\log t).
+\]
+Here \(h<N/2\) for large \(t\), and
+\(\log(N/h)=\log\log t+O(\log\log\log t)\).
+This count is smaller than the number of integers in
+\([\beta T,\alpha T]\). Thus some integer in that interval is
+not represented. Since \(W(t)\gg t(\log t)^2\), the interval
+\([\beta T,\alpha T]\) would be contained in
+\([F(t),W(t)-F(t)]\) if \(F(t)\le\beta T\).
+It follows that \(F(t)>\beta T\) eventually for every
+\(\beta<1\), which gives the lower limit.
+\end{proof}
+
+\clearpage
+\appendix
+\section{A representation algorithm for rational ratios}\label{app:algorithm}
+
+\begin{theorem}\label{thm:algorithm}
+Fix \(A,B,C\) as above and fix a rational \(\lambda>1\).
+On input an integer \(t\ge1\), a deterministic algorithm
+returns either a symmetric interval of subset sums of \(\Wt_t\)
+or an empty interval. It reconstructs a representing subset
+for any target in the returned interval.
+For all sufficiently large \(t\), the returned interval contains
+the range of Theorem~\ref{thm:main} with a suitable constant \(K\).
+Both stages use a number of bit operations polynomial in
+\(\log(t+2)\) for the fixed parameters.
+\end{theorem}
+
+\begin{proof}
+Use \(Q(v)\) from \eqref{eq:modulus-size} at each rational scale
+\(v\). Compute \(J(v)\) by comparison with powers of two. Enumerate
+the band by integer powers and rational comparisons. The fallback
+computes the reachable sums by exact subset-sum dynamic programming
+and returns the largest represented symmetric interval, or the
+empty interval, with a backtracking table.
+
+\paragraph{Interval construction.}
+Fall back if \(r(v)=0\), if \(D\nmid Q(v)\), or if the enumerated
+terms without \(A\) do not supply the reserve in
+Lemma~\ref{lem:residues}. The reserve requires one representative
+per principal class and \(D\) distinct representatives of \(1\bmod Q\).
+Otherwise call the algorithm once at \(s=v/Q(v)\).
+Fall back if the child returns an empty interval.
+For a nonempty child interval, form \(P,R,H\) as in
+Lemma~\ref{lem:lift}. Fall back if \(H>P\), so the first partial
+interval is empty, or if \(R>P+1\), so the two intervals have a gap.
+Take their union and adjoin the remaining weights, falling back if
+one exceeds the current interval's number of integers.
+Finally, check that the resulting width is at least
+\(v\sqrt{J(v)}\); otherwise fall back. This last comparison is made
+by squaring a nonnegative width. Recursion terminates since each
+call divides the scale by at least \(A\).
+
+\paragraph{Subset reconstruction.}
+Process the appended weights backwards. If \([a,b]\) was enlarged
+by \(w\), omit it when the target is at most \(b\); otherwise take
+it and subtract it. In the latter case \(w\le b-a+1\) ensures the
+new target is in \([a,b]\).
+If the resulting target needs the reflected partial interval,
+replace it by its complement with respect to \(QW(s)+R\).
+Subtract its recorded residue shift and divide by \(Q\).
+Reconstruct at the child, scale its subset by \(Q\), and add
+the shift's terms. Undo any reflection by complementing in the
+partial band, and restore the chosen appended terms.
+
+\paragraph{Bit complexity and endpoint bound.}
+At each sufficiently large scale \(v\), the returned width is
+at least \(v\sqrt{J(v)}\), either by the width check or by
+Lemma~\ref{lem:central} in the fallback. The reserve then exists
+and the child's width, scaled by \(Q\), is at least
+\(v\sqrt{J(s)}\gg v\sqrt{\log v}\).
+This dominates \(R=O(v(\log v)^\eta)\) since \(\eta<1/2\).
+The partial union has width \(P+R-2H\), exceeding \(\lambda v\)
+since \(H\le D\lambda v\). Thus the overlap and append checks pass.
+The final width is \(P+W_{\mathrm{nd}}-2H\), where
+\(W_{\mathrm{nd}}\gg v\log v\) is the total weight not divisible by
+\(Q\), by the count of \(B^jC^k\) in Lemma~\ref{lem:central}.
+It exceeds \(v\sqrt{J(v)}\) for large \(v\). Fallbacks thus occur
+only at bounded scales. At larger scales the normalized left
+endpoint increases by at most \(D\lambda\), as in the main proof.
+
+There are \(O(\log(t+2))\) levels. At each, the band, reserves
+and shifts have polynomial size in the bit length of \(t\), and
+their data use \(O(\log(t+2))\)-bit operands. Indeed every scale
+remains at least one since \(Q(v)\le J(v)^{1/E}\le v\) when a
+child is used; the product of the divided moduli is at most \(t\).
+The fallback tables have bounded size for fixed parameters.
+Each reconstruction uses just one child call. This proves the
+claim without a numerical threshold from the local limit theorem.
+\end{proof}
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the argument and
+drafted the manuscript. The central interval in
+Lemma~\ref{lem:central} uses the prior Lean-checked coverage
+theorem of Hou, Shakov, Kudeba and Principia Harness.
+The endpoint theorem and the algorithm proved here have not
+been formalized in Lean.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent (Astra 6.3, Max reasoning) independently
+checked the proof, its external hypotheses, and the lifting and
+reconstruction identities, including exact finite replays.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{erdos}
+P. Erd\H{o}s,
+\emph{Some of my favourite problems in various branches of combinatorics},
+Le Matematiche \textbf{47} (1992), no.~2, 231--240.
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/587/555/#page=9}{Item 21, p.~239}.
+
+\bibitem{erdos-lewin}
+P. Erd\H{o}s and M. Lewin,
+\emph{\(d\)-Complete sequences of integers},
+Math. Comp. \textbf{65} (1996), no.~214, 837--840.
+\href{https://www.jstor.org/stable/2153618}{Article}.
+
+\bibitem{principia}
+E. Hou, A. Shakov, C. Kudeba, and Principia Harness,
+\emph{Antichain subset sums in rank-three multiplicative semigroups},
+2026.
+\href{https://github.com/antoshashakov/Principia-Math-Solutions/blob/ea33fd0a7482f2d19d0cf2ae1745f1e4d22cb076/erdos123/paper/erdos123_lean_journal.tex}{Pinned manuscript};
+\href{https://github.com/antoshashakov/Principia-Math-Solutions/blob/ea33fd0a7482f2d19d0cf2ae1745f1e4d22cb076/erdos123/Solution.lean#L37-L44}{Lean declaration \texttt{glclt\_coverage}}.
+
+\bibitem{matveev}
+E. M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in
+the logarithms of algebraic numbers. II},
+Izv. Math. \textbf{64} (2000), no.~6, 1217--1269.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{DOI: 10.1070/IM2000v064n06ABEH000314}.
+
+\bibitem{star-fleet}
+Star Fleet Math, \emph{Solving Erd\H{o}s Problem 123},
+online proof report, 2026.
+\href{https://www.starfleetmath.com/solutions/8f5a1e07-50cb-45fc-94d4-dd64980e137e}{Filling residues with face corrections; Completing the induction}.
+
+\end{thebibliography}
+\end{document}
