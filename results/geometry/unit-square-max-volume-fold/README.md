@@ -1,6 +1,6 @@
 # The Maximum Volume Folded from a Square (2002)
 
-**Status:** Exact proof for the fixed unit square. The square is also optimal among regular sheets by [the full regular-polygon theorem](../akiyama-nakamura-volume-conjecture/). The problem over arbitrary convex sheets remains open.
+**Status:** Exact proof for the fixed unit square. The square is also optimal among regular sheets by [the full regular-polygon theorem](../akiyama-nakamura-volume-conjecture/). The problem over arbitrary convex sheets remains open, and a [rectangular fold](../topp62-rectangle-volume-lower-bound/) has larger volume than the square, so the regular-polygon restriction is necessary.
 
 Among all Alexandrov perimeter gluings of the unit square, one fold maximizes volume up to the square's symmetries. It is the octahedron that Alexander, Dyson and O'Rourke found numerically. Its exact folding parameter is an isolated root of a degree-23 polynomial, and its volume lies between 0.05584679309 and 0.05584679310.
 
