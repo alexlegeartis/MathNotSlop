@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Disc}{Disc}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\PP}{\mathbb P^1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+
+\title{Pasten's question on powerful values of primitive polynomials (2013)}
+\author{Posted by Alexey Kravatskiy\\
+\small Assisted by OpenAI Dot}
+\date{\small Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}\\
+December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pasten asked whether uniform theorems on powerful values extend from
+monic to primitive nonmonic polynomials. We prove that over any number
+field, for degree \(n\) and \(2\leq\mu\leq n\), there is a computable
+finite list up to units of primitive polynomials taking
+\(\mu\)-powerful values at
+\((2\mu+1)(n-\mu+2)+1\) prescribed distinct inputs, unless the polynomial
+has a factor of multiplicity at least \(\mu\). This gives a computable
+uniform bound on consecutive \(\mu\)-powerful values in the same class.
+The proof uses the effective bounded-degree truncated Vojta inequality.
+The local argument charges the field discriminant and repeated residue
+contacts to disjoint sets of root pairs.
+\end{abstract}
+
+\section{Original Question}
+
+Pasten \cite[Theorem~2.1 and Corollary~2.2]{pasten} used a
+bounded-degree case of Vojta's conjecture to prove a finite-exception
+theorem for monic polynomials over a number field. The theorem controls
+polynomials with powerful values at sufficiently many prescribed
+distinct inputs; the corollary bounds the length of a consecutive
+string of powerful values when no factor has high multiplicity. At
+the end of the introduction he asked about the extension to
+\cite[p.~3 of the author's version]{pasten}:
+\begin{quote}
+non-monic polynomials under reasonable hypothesis
+(such as no common factor among all coefficients)
+\end{quote}
+We take primitivity to mean that the coefficients generate the unit ideal.
+Over the integers this is the usual gcd-one condition.
+
+For a number field \(K\), call \(z\in K\) \(\mu\)-powerful if \(z=0\)
+or every positive valuation \(\ord_{\mathfrak p}(z)\) is at least
+\(\mu\). This includes arbitrary poles, as in Pasten's definition.
+
+\begin{theorem}\label{thm:main}
+Fix a number field \(K\) and integers \(n\geq\mu\geq2\). Put
+\[
+ M=(2\mu+1)(n-\mu+2)+1.
+\]
+For every choice of distinct \(b_1,\ldots,b_M\in K\), one can compute
+the finite list, up to multiplication by \(\OK^\times\), of all
+primitive polynomials \(F\in\OK[T]\) of degree \(n\) for which every
+irreducible factor has multiplicity less than \(\mu\) and
+\(F(b_i)\) is \(\mu\)-powerful for every \(i\).
+
+One can also compute \(B=B(K,n,\mu)\) such that any primitive
+polynomial of degree \(n\) taking \(\mu\)-powerful values on \(B\)
+consecutive integers has a factor over \(K\) of multiplicity at least
+\(\mu\).
+\end{theorem}
+
+For squareful values the fixed-input count is \(5n+1\); for
+\(n\)-powerful values it is \(4n+3\). In the latter case the
+consecutive-value conclusion is \(F=a(T-\alpha)^n\), with
+\(a\in K^\times\) and \(\alpha\in K\). Over \(\mathbb Z\), primitivity
+then gives \(F=\pm(uT+v)^n\) for coprime integers \(u,v\) with
+\(u\ne0\). These counts are sufficient, not asserted to be optimal.
+
+\section{The marked line and local estimates}
+
+Write
+\[
+ F=a\prod_j G_j^{m_j},\qquad r_j=\deg G_j,\qquad
+ d=\sum_j r_j,\qquad m_*=\max_j m_j ,
+\]
+where the \(G_j\in K[T]\) are distinct monic irreducibles.
+For one root \(\alpha_j\) of \(G_j\), put \(L_j=K(\alpha_j)\).
+Let \(h\) denote absolute logarithmic Weil height and set
+\(\HH=\sum_j r_jh(\alpha_j)\), the sum of heights of the \(d\)
+distinct geometric roots of \(F\). Under the multiplicity hypothesis,
+\[
+ d\geq2,\qquad m_*\leq\min(\mu-1,n-d+1).
+\]
+Indeed \(n-d=\sum_j(m_j-1)r_j\geq m_*-1\).
+At most \(d\) of the \(M\) marked values vanish. Retain any
+\(q=M-d\) marks at which \(F\) is nonzero, and relabel them
+\(b_1,\ldots,b_q\); there are finitely many choices.
+
+Let \(S\) contain the archimedean places and the finite places where
+one of these marks has a pole or two have equal residues.
+On \(X=\PP_K\) take the reduced divisor \(D=\sum_{i=1}^q[b_i]\).
+The closures of the sections are disjoint in the standard proper
+model over \(\mathcal O_{K,S}\). Apply the effective truncated Vojta
+inequality \cite[Theorem~A]{openai} with degree bound \(n\),
+\(A=\mathcal O(1)\), and \(\eps=1/(2\mu)\). Present
+\(K_X+D\simeq\mathcal O(q-2)\) by all monomial sections, so its height
+is \((q-2)h\). The exceptional closed set is proper and computable,
+hence finite on \(\PP_K\). Its points off \(D\) have computably bounded
+height: for the affine points, use a nonzero defining polynomial
+and the coefficient bound for its roots, and the point at infinity
+has height zero. The discriminant and counting terms below are
+nonnegative, so increasing the constant includes those exceptional
+points. We obtain
+\begin{equation}\label{eq:vojta}
+ (q-2-\eps)h(\alpha_j)
+ \leq d(L_j)+N^{(1)}_S(D,\alpha_j)+C ,
+ \qquad d(L)=\frac{\log|\Disc L|}{[L:\mathbb Q]} .
+\end{equation}
+No \(\alpha_j\) is a retained mark.
+
+For a finite place \(v\) of \(K\), write \(v\) for the valuation
+with \(v(\varpi_v)=1\), extended to \(\overline{K_v}\), and put
+\(\omega_v=\log\#\kappa(v)/[K:\mathbb Q]\).
+For an unordered pair of distinct roots in \(\overline{K_v}\) let
+\[
+ \delta_v(\alpha,\beta)=v(\alpha-\beta)
+  -\min(0,v(\alpha))-\min(0,v(\beta)),\qquad
+ P_v=2\sum_{\{\alpha,\beta\}}\delta_v(\alpha,\beta).
+\]
+These distances are nonnegative, with \(\min(0,v(0))=0\).
+For \(w\mid v\) in \(L_j\) let \(f_{w/v}\) be the residue degree,
+\(\mathfrak D_w\) the different of \(L_{j,w}/K_v\), and
+\(\alpha_{j,w}\) the image of \(\alpha_j\) in \(L_{j,w}\). Set
+\[
+ D_v=\sum_j\sum_{w\mid v}f_{w/v}\ord_w(\mathfrak D_w),
+ \qquad
+ T_v=\sum_{i=1}^q\sum_j\sum_{w\mid v}f_{w/v}
+             \mathbf1_{v(\alpha_{j,w}-b_i)>0}\quad(v\notin S).
+\]
+The discriminant tower formula and the conventions of
+\cite[Theorem~A]{openai} give
+\begin{align}
+ \sum_j r_jd(L_j)&=d\,d(K)+\sum_{v\text{ finite}}\omega_vD_v,
+   \label{eq:disc-sum}\\
+ \sum_j r_jN^{(1)}_S(D,\alpha_j)
+   &=\sum_{v\notin S}\omega_vT_v. \label{eq:count-sum}
+\end{align}
+For the second identity a place contributes to at most one mark
+because the residues are distinct outside \(S\).
+
+\begin{lemma}\label{lem:local}
+For every finite \(v\), \(D_v\leq P_v\). For \(v\notin S\),
+\[
+ D_v+T_v\leq P_v+\frac1\mu\sum_{i=1}^q v(F(b_i)).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition the embeddings giving the roots by the polynomial \(G_j\)
+and the completion \(L_{j,w}\), and then by restriction to its maximal
+unramified subfield \(U/K_v\). A completion with residue degree \(f\)
+and ramification index \(e\) gives \(f\) blocks of size \(e\). We use
+pairs within each block to bound the different and pairs between
+blocks for repeated contacts.
+
+Fix a block and identify the chosen embedding of \(U\) with its image
+in \(\overline{K_v}\). The element \(\alpha\) generates the corresponding
+totally ramified degree-\(e\) field over \(U\). Write
+\(g(T)=\sum_{\ell=0}^e a_\ell T^\ell\) for a primitive integral
+multiple of its monic minimal polynomial over \(U\). The elements
+\[
+ 1,\quad
+ \zeta_t=a_e\alpha^t+a_{e-1}\alpha^{t-1}
+                   +\cdots+a_{e-t+1}\alpha\quad(1\leq t<e)
+\]
+are integral over \(\mathcal O_U\). This is immediate if \(v(\alpha)\geq0\);
+otherwise \(g(\alpha)=0\), divided by \(\alpha^{e-t}\), expresses
+\(\zeta_t\) as minus an integral polynomial in \(\alpha^{-1}\).
+The triangular change from the power basis has determinant
+\(a_e^{e-1}\). The trace discriminant of the displayed integral
+lattice is therefore \(a_e^{2e-2}\) times the discriminant of the
+monic minimal polynomial. Its valuation bounds the field-discriminant
+valuation from above by the index formula. Since \(U/K_v\) is
+unramified, the valuation on \(U\) has the same normalization as
+on \(K_v\); Gauss-norm multiplicativity yields
+\[
+ v(a_e)=-\sum_{\alpha\ \text{in block}}\min(0,v(\alpha)).
+\]
+Thus the lattice discriminant valuation is
+\(2\sum_{\text{pairs within block}}\delta_v(\alpha,\beta)\).
+By transitivity of the different and total ramification over \(U\),
+the field-discriminant valuation over \(U\) is
+\(\ord_w(\mathfrak D_w)\). Summing across the \(f\) blocks accounts
+for the corresponding term of \(D_v\).
+
+Suppose now \(v\notin S\) and \(g_i\) blocks contact \(b_i\).
+All \(e\) roots in a block are images of one element of \(L_{j,w}\),
+so their valuation of \(\alpha-b_i\) is the same. When it is positive
+it is at least \(1/e\). If two blocks of sizes \(e,e'\) contact the same
+mark, their roots are integral and every cross pair has
+\(\delta_v\geq1/\max(e,e')\). Their \(ee'\) cross pairs therefore have
+total budget at least \(2\min(e,e')\) after the factor~2 in \(P_v\).
+A tree on the \(g_i\) blocks, if \(g_i\geq2\), pays for \(g_i-1\)
+contacts using pair sets disjoint from each other and from the
+within-block budget. No block can contact two different marks.
+
+For the first contact, note that primitivity of \(F\) and
+multiplicativity of the Gauss norm give, for integral \(b_i\),
+\[
+ v(F(b_i))=\sum_{\alpha}m(\alpha)\max(0,v(b_i-\alpha)).
+\]
+Here \(m(\alpha)\) is the multiplicity of a distinct root of \(F\).
+Every pole-root term \(v(b_i-\alpha)=v(\alpha)<0\) is cancelled
+by the contribution of the leading coefficient. Thus the identity
+also holds where that coefficient is not a unit.
+If there is any contact, the positive integer \(v(F(b_i))\)
+is at least \(\mu\), paying for one contact. If there is no contact
+its contribution to the bound is nonnegative. Summation proves the
+lemma.
+\end{proof}
+
+\section{Global bounds and effectivity}
+
+In a splitting field extend the local root distances to all places
+by the expression
+\[
+ -\log|\alpha-\beta|+\log^+|\alpha|+\log^+|\beta|.
+\]
+At finite places this is the same collision expression with the
+local absolute value. Under the standard absolute height weights,
+summing over the places above \(v\) gives the \(\omega_v\)-weighted
+collision sum, by the local degree formula and the invariance of the
+sum over all unordered pairs. At an archimedean place the expression
+is at least \(-\log 2\). The product formula for \(\alpha-\beta\)
+shows that its global sum is \(h(\alpha)+h(\beta)\). Consequently
+\begin{equation}\label{eq:pair}
+ \sum_{v\text{ finite}}\omega_vP_v
+ \leq 2(d-1)\HH+d(d-1)\log2.
+\end{equation}
+
+Write \([F]\) for the projective coefficient vector. For each
+retained mark the product formula applied to \(F(b_i)\ne0\) gives
+\begin{equation}\label{eq:value}
+ \sum_{v\notin S}\omega_vv(F(b_i))
+ \leq h([F])+n h(b_i)+\log(n+1).
+\end{equation}
+Indeed, at the archimedean places bound the evaluation by
+\((n+1)\max_\ell|a_\ell|\max(1,|b_i|)^n\), where \(a_\ell\) here
+denotes the coefficient of \(T^\ell\) in \(F\).
+At a finite place in \(S\) we have
+\(v(F(b_i))\geq n\min(0,v(b_i))\), since \(F\) is integral.
+Every finite local coefficient maximum of \(F\) is \(1\) by
+primitivity. The archimedean coefficient maxima therefore contribute
+exactly \(h([F])\). Gauss multiplicativity at the finite places and
+the elementary symmetric coefficient bound at the archimedean
+places, applied to the monic scalar multiple of \(F\), give
+\begin{equation}\label{eq:coeff}
+ h([F])\leq \sum_j m_jr_jh(\alpha_j)+n\log 2
+       \leq m_*\HH+n\log 2.
+\end{equation}
+
+Multiply \eqref{eq:vojta} by \(r_j\), sum over \(j\), and use
+\eqref{eq:disc-sum}--\eqref{eq:count-sum},
+Lemma~\ref{lem:local}, and \eqref{eq:pair}--\eqref{eq:coeff}.
+This yields
+\begin{equation}\label{eq:bound}
+ \big[(1-m_*/\mu)(M-d)-2d-\eps\big]\HH\leq C',
+\end{equation}
+where \(C'\) is computable from \(K,n,\mu\) and the marks only.
+Take a maximum over the possible \(d\) and retained mark subsets.
+
+The bracket in \eqref{eq:bound} is at least \(1/(2\mu)\).
+Set \(d_0=n-\mu+2\). If \(d\leq d_0\), then
+\(d+2\mu d/(\mu-m_*)\leq(2\mu+1)d_0\).
+If \(d\geq d_0\), use \(m_*\leq n-d+1\); the resulting upper bound
+\(d+2\mu d/(d-d_0+1)\) is convex on \([d_0,n]\).
+The value at \(d_0\) minus the value at \(n\) is
+\[
+  (\mu-2)\left(\frac{2\mu n}{\mu-1}-(2\mu+1)\right)\geq0 .
+\]
+In both cases \(M\) exceeds \(d+2\mu d/(\mu-m_*)\) by at least \(1\).
+Multiplication by \(1-m_*/\mu\geq1/\mu\), and subtraction of
+\(\eps=1/(2\mu)\), prove the lower bound on the bracket.
+
+We can therefore enumerate a finite superset of the possible roots.
+Use their height bound and their degree bound \(n[K:\mathbb Q]\)
+to bound the integer coefficients of their primitive minimal
+polynomials by the Mahler-measure formula. Exact arithmetic and
+factorization over number fields give the candidate \(K\)-rational
+monic polynomials. Such a candidate has a primitive representative
+exactly when its coefficient fractional ideal is principal:
+a generator of the inverse ideal is the required scalar. This is
+computable by number-field ideal and class-group algorithms.
+The representative is unique up to \(\OK^\times\); evaluate at
+the original marks and test the nonzero values' prime-ideal
+valuations to return the exact list.
+
+Finally, obtain an effective root-height bound \(H_0\) for the
+marks \(1,\ldots,M\). Choose an integer \(R\) with
+\(\log R>2H_0+\log2\). Integral translations preserve primitivity
+by the integral binomial change and its inverse, and preserve all
+multiplicities. If \(F\) took \(\mu\)-powerful values on \(M+R\)
+consecutive integers with no factor of multiplicity at least
+\(\mu\), translate the first input to \(1\), and apply the root bound
+to \(F(T)\) and \(F(T+R)\). For any root \(\alpha\) this gives
+\[
+ \log R=h(R)\leq h(\alpha)+h(\alpha-R)+\log2
+        \leq2H_0+\log2,
+\]
+a contradiction. This proves Theorem~\ref{thm:main}.
+For \(\mu=n\), the factor of multiplicity \(n\) is linear over \(K\);
+over \(\mathbb Q\), normalizing its coefficients to coprime integers
+and using Gauss's lemma leaves only a factor \(\pm1\).
+
+\section{Related work}
+
+Pasten's monic theorem applies to \(K[T]\) and uses
+\(2n^2+9n+1\) marks for \(\mu=n\), or \(2\mu n^2+(2\mu+1)n+1\)
+in general, assuming his bounded-degree Vojta input.
+Salami \cite[Theorem~1.1]{salami} gives conditional monic thresholds
+\(2n^2+6n+1\) and \(2\mu n^2+\mu n+1\), respectively, for nonzero values
+and also addresses the size of the exceptional set.
+Our new thresholds concern primitive integral polynomials; they
+do not purport to treat all monic polynomials over \(K\) with
+unrestricted denominators. The marked-line strategy and the use
+of translations for consecutive values are due to Pasten.
+The additional estimate here accounts simultaneously for the
+discriminant and for repeated contacts, including at primes dividing
+the leading coefficient.
+
+Ryan \cite[Theorem~3.1 and Lemma~3.2]{ryan} treats the related
+B\"uchi finiteness problem for projective binary forms whose
+nonzero evaluation ratios are actual powers. His local estimate
+also bounds ramification and truncated contacts jointly by
+projective root collisions, using valuation divisibility of a
+power ratio. That divisibility is not implied by powerful values:
+for example, \(8\) and \(9\) are both squareful but \(8/9\) is not
+a square. Here primitivity pays for the first contact and a
+separation into unramified embedding blocks pays for repeat
+contacts and the full different, including wild ramification.
+We do not determine a least B\"uchi length. The argument uses
+the bounded-degree and effective form of Theorem~A in \cite{openai};
+we do not give a Lean formalization of this argument.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.3, Max reasoning) developed the argument, checked
+the literature, and drafted the note.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the local and global
+estimates and effectivity.
+
+\begin{thebibliography}{9}
+
+\bibitem{pasten}
+H. Pasten,
+\emph{Powerful values of polynomials and a conjecture of Vojta},
+J. Number Theory \textbf{133} (2013), 2964--2998,
+\href{https://doi.org/10.1016/j.jnt.2013.03.001}{doi:10.1016/j.jnt.2013.03.001}.
+See \href{https://people.math.harvard.edu/~hpasten/preprints/PowJNT.pdf\#page=3}{the author's version, p.~3}.
+
+\bibitem{salami}
+S. Salami,
+\emph{On powerful values of polynomials over number fields},
+Albanian J. Math. \textbf{17} (2023),
+\href{https://doi.org/10.51286/albjm/1701717650}{doi:10.51286/albjm/1701717650};
+\href{https://arxiv.org/abs/1707.05349v5}{arXiv:1707.05349v5}.
+
+\bibitem{openai}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L212-L270}{pinned Theorem~A}.
+
+\bibitem{ryan}
+J. Ryan,
+\emph{Sharp low-genus geometry at seven inputs, effective B\"uchi problems,
+and diagonal equations over subrings of number fields},
+preprint, December 2026,
+\href{https://hexagonmath.org/pdf/2612.01741v1\#page=9}{Hexagon 2612.01741v1, pp.~9--10}.
+
+\end{thebibliography}
+\end{document}
