@@ -1,0 +1,155 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A convex hexagon or a seven-vertex pseudo-triangle (2010)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Pseudo-triangles, convex polygons, order types}
+\begin{document}
+\begin{abstract}
+Bhattacharya and Das placed the threshold for a convex hexagon or a
+seven-vertex pseudo-triangle between sixteen and seventeen points.
+We determine the threshold to be sixteen. The upper bound reduces
+to six local sign clauses and an unsatisfiable Boolean formula.
+\end{abstract}
+\maketitle
+
+A pseudo-triangle is a simple straight-line polygon with exactly
+three convex vertices. Write \(F(k,\ell)\) for the minimum \(n\)
+such that any planar set of at least \(n\) points in general position
+contains a convex \(k\)-gon or an \(\ell\)-vertex pseudo-triangle.
+Neither polygon must be empty. Bhattacharya and Das
+\cite[Theorem~8]{BD} proved \(16\le F(6,7)\le17\).
+
+\begin{theorem}
+\(F(6,7)=16\).
+\end{theorem}
+
+\section{The local sign test}
+
+Given a triangle containing four other points in general position,
+label its vertices \(0,1,2\) counterclockwise and the interior
+points \(3,4,5,6\) in increasing angular order from vertex \(0\).
+Write \(abc\) for the Boolean assertion that the labeled triple
+has positive orientation.
+
+\begin{lemma}\label{lem:local}
+If these seven points do not form a pseudo-triangle, then
+they satisfy all six clauses
+\[
+\begin{gathered}
+ 135\lor145\lor245\lor246,\qquad
+ 135\lor\neg245\lor\neg246,\qquad 246\lor\neg256,\\
+ \neg135\lor\neg145\lor246,\qquad
+ \neg134\lor\neg256,\qquad \neg134\lor135 .
+\end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Hull orientation, containment of the four interior points and angular
+ordering fix nineteen of the thirty-five triple signs. We check all
+assignments of the remaining sixteen signs against two geometric
+necessities. For four labels, the four alternating signed cofactors
+in an affine dependence cannot all have the same sign, since their
+sum is zero. For five labels, let \([abc]\) denote the determinant of
+the vectors from \(a\) to \(b,c\). The three terms in
+\[
+ [abc][ade]-[abd][ace]+[abe][acd]=0
+\]
+cannot all have the same sign. The check retains 268 patterns.
+
+For each retained pattern, place the four interior labels in all
+permutations along the three side chains from \(0\) to \(1\) to
+\(2\) to \(0\). For each resulting cyclic ordering, test the seven
+turn signs and all nonadjacent edge pairs. The three hull turns
+must be positive, the four others negative, and the edges must
+not cross. A successful ordering on real points is a
+counterclockwise pseudo-triangle: the positive turn at a hull
+vertex fixes the orientation. Conversely, the counterclockwise
+boundary of such a polygon visits the hull vertices in the
+prescribed order and passes the tests. Thus these tests are exact
+for realizable sign patterns. There is no need to decide which
+patterns are realizable.
+
+The command \texttt{python3 verify.py atlas} enumerates the 268
+patterns. Exactly 174 admit a successful ordering, and they are
+precisely the patterns violating at least one of the six clauses.
+\end{proof}
+
+\section{Sixteen points}
+
+Suppose that a set of sixteen points has neither polygon.
+By \cite[Lemma~3]{BD}, every triangle contains at most four points
+of the set. The convex hull has at most five vertices, since
+any six hull vertices form a convex hexagon. With at most four
+hull vertices, a triangulation has at most two triangles and
+holds at most eight interior points, a contradiction. The hull
+is therefore a pentagon. Every triangle of hull vertices belongs
+to some triangulation into three triangles. Since the eleven
+interior points are shared among the three, with at most four
+in each triangle, every hull triangle contains at least three.
+
+Label the hull \(0,1,2,3,4\) in counterclockwise order and the
+interior points in increasing angular order from vertex \(0\).
+For a six-element subset \(Q\), Carath\'eodory's theorem shows
+that \(Q\) fails to be in convex position exactly when a
+triangle formed by three points of \(Q\) contains a fourth
+point of \(Q\). General position excludes points on the
+triangle's boundary. We now use a Boolean formula for a putative
+counterexample, constructed by the accompanying program:
+\begin{enumerate}
+\item Each sorted triple has one orientation variable.
+  Other orders are obtained by alternation. Impose the two
+  necessary sign rules used in Lemma~\ref{lem:local}.
+\item A membership variable for a triple and a fourth label
+  is true exactly when its three side orientations agree with
+  the triangle's orientation. Each triangle has at most four
+  interior points, and each hull triangle has at least three.
+\item Impose the given hull and angular order. In every
+  fan triangulation of the hull, each interior point
+  belongs to exactly one triangle.
+\item For every six-element subset \(Q\), at least one
+  membership variable for a triangle and another point of
+  \(Q\) is true.
+\item In each hull triangle with vertex \(0\), guard the
+  six local clauses by the assertion that the triangle contains
+  a given choice of four interior points. Check all such choices.
+  The global angular ordering agrees with the one in
+  Lemma~\ref{lem:local}.
+\end{enumerate}
+Every geometric counterexample induces a satisfying assignment.
+The formula has \(31360\) variables and \(481938\) clauses
+and is unsatisfiable. The command \texttt{python3 verify.py solve}
+replays the check; \texttt{python3 verify.py cnf} emits the
+unsatisfiable instance in DIMACS format. The accompanying PicoSAT
+certificate has \(8529\) clauses, ending in the empty clause.
+We checked it against the emitted instance using \texttt{drat-trim}
+in reverse-unit-propagation-only mode.
+
+Thus any set of sixteen points contains one of the two polygons.
+The same is true for larger sets by choosing any sixteen points,
+since the polygons need not be empty. The fifteen-point construction
+in \cite[Theorem~8 and Figure~11(a) of v3; Figure~10(a) of v1]{BD} contains neither polygon.
+This proves the theorem.
+
+\section*{AI Usage}
+OpenAI Dot with GPT-6.3 Astra (Max) assisted with the reduction, exact enumeration, and manuscript.
+Dot checked the primary source, formula, and independent RUP replay.
+
+\begin{thebibliography}{9}
+\bibitem{BD}
+B.~B. Bhattacharya and S.~Das,
+\emph{Holes or empty pseudo-triangles in planar point sets},
+Moscow J. Comb. Number Theory \textbf{2} (2012), no.~1, 16--46.
+\href{https://arxiv.org/abs/1011.0517v1}{First preprint, 2 November 2010};
+\href{https://arxiv.org/abs/1011.0517v3}{revised preprint}.
+\end{thebibliography}
+\end{document}
+
