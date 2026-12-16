@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.83in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Pell restriction for six consecutive factors},pdfauthor={Alexey Kravatskiy}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{P_1}
+\title{A Pell restriction for six consecutive factors\\in Erd\H{o}s Problem 137 (1980)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+\begin{abstract}
+If a product of six consecutive positive integers is powerful, then at least five of its factors each have an odd valuation at a prime at least seven. We reduce the contrary case to finitely many generalized Pell equations and certify all 444 candidate starts. This excludes blocks with two or more factors whose squarefree parts divide \(30\); it does not establish nonexistence for width six.
+\end{abstract}
+
+\begin{theorem}\label{thm:result}
+Let \(n\ge1\). If \(n(n+1)\cdots(n+5)\) is powerful, then at least five of the \(n+i\) have a prime divisor \(p\ge7\) of odd exponent. That exponent is at least three, and primes chosen from different factors are distinct.
+\end{theorem}
+
+\section{Congruences and height}
+For a positive integer \(a\), put \(\one(a)=\prod_{p:v_p(a)=1}p\). Thus \(a\) is powerful precisely when \(\one(a)=1\). Suppose that the six-factor product is powerful. Any prime of exponent one in a proper subwindow must divide two different factors of the full block, so it is among \(2,3,5\). We use the width-four and width-five results \cite{four}.
+
+At least one of the two five-factor subwindows contains both multiples of three in the full block. This subwindow also contains two even numbers, so its exponent-one prime must be \(5\). To recur in the full block, \(5\) must divide both endpoints, hence \(n\equiv0\pmod5\). The middle four terms contain two even numbers and no multiple of \(5\). The width-four theorem forces \(3\) to occur there with exponent one. If \(n\equiv2\pmod3\), both multiples of three are in the middle four, a contradiction. In the other two cases the five-factor subwindow containing both multiples of three gives a simple \(5\) at its endpoint. We have proved
+\[
+ n\bmod30\in\{0,10,15,25\},\qquad
+ \begin{cases}
+ v_5(n)=v_3(n+3)=1,& n\equiv0\pmod3,\\
+ v_5(n+5)=v_3(n+2)=1,& n\equiv1\pmod3.
+ \end{cases}                                                   \tag{1}
+\]
+
+Use OpenAI \cite[Theorem 1.2(ii)]{emw}, which gives, for \(u\ge2\),
+\[
+ \one(u)\one(u^2-1)>u^\chi/2345,\qquad
+ \chi=5/3-\sqrt{5/2}.
+\]
+One of the two interior triples starts at an even integer. Its product has no exponent-one prime other than possibly \(3\), because it has two even terms, no multiple of \(5\), and any prime at least seven would be simple in the whole block as well. As \(u\) and \(u^2-1\) are coprime, the left hand side in the displayed inequality is \(\one((u-1)u(u+1))\le3\) for its centre \(u\ge n+2\). Thus
+\[
+ n+2<7035^{1/\chi}<2^{150}.                                      \tag{2}
+\]
+For the final strict inequality, \(\chi>171/2000\) follows from \(2\cdot9487^2>5\cdot6000^2\), and \(7035^5<2^{64}\), with \(64/5<150\cdot171/2000\).
+
+\section{Pell equations}
+If Theorem \ref{thm:result} fails, there are two positions \(0\le i<j\le5\) with \(n+i=cz^2\) and \(n+j=dw^2\), for positive integers \(z,w\) and squarefree divisors \(c,d\) of \(30\). For \(c=d\), the gap between the squares is at most five. The only such positive gaps are \(2^2-1^2=3\) and \(3^2-2^2=5\); necessarily \(c=1\), and the only positive starts are \(n=1,4\), excluded by (1).
+
+For \(c\ne d\), set \(h=\gcd(c,d)\), \(D=cd/h^2\), \(M=d(j-i)\), \(U=dw\) and \(V=hz\). We obtain
+\[
+ U^2-DV^2=M,\qquad U,V>0.
+\]
+Conversely, if \(d\mid U\) and \(h\mid V\), the start is \(n=c(V/h)^2-i\), and the equation gives \(n+j=d(U/d)^2\). The possible \(D\) are \(2,3,5,6,10,15,30\). For these respectively choose integral pairs
+\[
+ (a,b)=(3,2),(2,1),(9,4),(5,2),(19,6),(4,1),(11,2),
+ \qquad a^2-Db^2=1.
+\]
+The pairs need not generate the full unit group.
+
+Write \(\epsilon=a+b\sqrt D>1\). Since the conjugate of \(U+V\sqrt D\) is positive, successive divisions by \(\epsilon\) give a representative
+\(\beta=x+y\sqrt D\) in \([\sqrt M,\epsilon\sqrt M)\).
+The coefficients remain integral, \(x>0\), and
+\[
+ 0\le y=\frac{\beta-M/\beta}{2\sqrt D}<b\sqrt M.
+\]
+The representatives can therefore be found by testing each integer \(y\ge0\) with \(y^2<b^2M\) for a square \(x^2=M+Dy^2\). Starting with each pair found, iterate
+\[
+ (x,y)\longmapsto(ax+Dby,bx+ay).
+\]
+The second component grows strictly. Once \(cy^2>h^2(2^{150}+i-1)\), no later term can yield a positive integer start below \(2^{150}\). Before that point retain integral starts satisfying (1); no condition is imposed on the other four factors in this enumeration.
+
+\section{Exact checks}
+There are \(15\cdot8\cdot7=840\) unequal-coefficient choices. The verifier finds 370 representatives, runs 7,995 Pell steps, and retains 457 indexed starts satisfying (1), giving 444 distinct integers. For each start it finds an offset \(i\) and a prime \(7\le p\le3301\) with \(n+i\equiv0\pmod p\) and \(n+i\not\equiv0\pmod {p^2}\). The verifier tests primality by trial division through \(\lfloor\sqrt p\rfloor\); no probabilistic primality test or factorization of the full product is used. Because \(p\ge7\), it divides at most one of the six terms. Thus every candidate has a simple prime in the full product, proving Theorem \ref{thm:result}.
+
+The sorted witness file has one line \(n,p,i\) per start, represented by three space-separated integers. The Python verifier reproduces it by its SHA-256 digest; a separate JavaScript replay using a larger seed region found the same set and witnesses.
+
+\paragraph{AI usage.} Assisted by OpenAI Dot. A GPT-6.3 Astra (Max) run developed the Pell reduction and independent exact implementations. OpenAI Dot independently checked the analytic cutoff, parametrization and final replay.
+
+\begin{thebibliography}{9}
+\bibitem{four}
+A. Kravatskiy, \emph{Erd\H{o}s Problem 137: the cases of three, four, and five factors}, 16 December 2026. \href{https://github.com/alexlegeartis/MathNotSlop/tree/30a21ace470b5b17459bc204dc6bcde863d46e91/results/number-theory/erdos-137-perfect-power-center}{Proof and exact checks}.
+\bibitem{emw}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, 14 December 2026, Theorem 1.2(ii). \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L257-L275}{Pinned source}.
+\end{thebibliography}
+\end{document}

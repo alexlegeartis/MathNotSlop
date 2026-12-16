@@ -1,0 +1,421 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.73in]{geometry}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\title{Explicit bounds for powerful sums\\of three factorials including \(1!\) (1988)}
+\author{Alexey Kravatskiy}
+\date{16 December 2026\\[.25em]\small Part of \href{https://mathnotslop.github.io/}{SLOP}: Solving Small and Large Open Problems}
+\begin{document}
+\maketitle
+Put \(M=1+m!+n!\) for \(n>m\ge2\), and let \(P_1(M)\) be the product of
+the primes occurring in \(M\) to exponent one. Write \(Q=1-\sqrt{5/8}\).
+An integer is powerful if \(P_1(M)=1\).
+
+\begin{theorem}
+For \(M=1+m!+n!\), with \(n>m\ge2\), the following hold.
+\begin{enumerate}
+ \item If \(M\) is powerful, then \(n<25\cdot2^{4{,}000{,}000}\).
+ \item If \(n\ge40\cdot2^{10^9}\), then \(P_1(M)>M^{2/25}\).
+ \item Let \(0<\varepsilon\le1/100\) and \(L=\lceil100/\varepsilon\rceil\). If \(n\ge2^{3000L^4}\), then \(P_1(M)>M^{1-1/(6Q)-\varepsilon}\).
+\end{enumerate}
+\end{theorem}
+
+The proof uses the spectral height inequality of OpenAI and a sparse
+polynomial with a controlled discriminant. The explicit powerful cutoff
+is too large for direct enumeration. In contrast, a
+\href{fixed-shift-radical.pdf}{companion proof} gives the stronger
+asymptotic exponent \(1-\varepsilon\), with an effective but
+non-numerical threshold, for every fixed positive shift of two
+factorials. Neither proof settles
+\href{https://www.erdosproblems.com/1108}{Erd\H{o}s Problem 1108}~\cite{erdos}, which
+allows any number of factorials.
+
+\section{Inputs and notation}\label{inputs-and-notation}
+
+We use
+\href{https://github.com/david44hello/paper_brocard-factorial-powers/blob/v1.11/paper/paper_167_v1.11.tex\#L665-L699}{Goel,
+version 1.11, Proposition 3.2 and Theorem 1.4(2)}~\cite{goel}, in conjunction with
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L1357-L1429}{OpenAI,
+\emph{The Erdős--Mollin--Walsh conjecture and gaps in powerful
+progressions}, Theorem 3.5 and Sections 15.7--15.12}~\cite{emw}. Put
+\(\lambda=Q-1/6\) and \(\lambda_0=49/1146<\lambda\). The rate \(R_s\)
+for Goel's fixed spectral interval satisfies \(4<R_s<5\). For local data
+\(c=w>0\) and \(d=c/2\), the gain after subtracting \(w\log 2\) is
+\(Q R_s c\). Write \[
+\mathcal{T}(k!)=\sum_{p\mid k!}\left(1-\frac{v_p(k!)}{12}\right)_+\log p.
+\] Goel gives \(\mathcal{T}(k!)<0.7416k\) for \(k\ge 6.1\cdot 10^7\). We
+use \href{https://arxiv.org/pdf/2002.11068v2\#page=32}{Broadbent et al.,
+Corollary 2.1, Theorem 1 and Table 15}~\cite{bkl} for \(\vartheta(x)\le 1.000001x\)
+globally and \(\vartheta(x)\ge 0.999x\) for \(x\ge 5\cdot10^6\). Below,
+\(T(k!)\) denotes \(\mathcal{T}(k!)\).
+
+If \(M\) is powerful, apply the universal spectral bound to
+\(X=m!(1+n!/m!)\) with shift 1. The inactive cost contributed by the
+extra factor is at most \((11/12)\log(1+n!/m!)\), so \[
+\lambda_0\log(m!)-T(m!)-20
+\le (11/12-\lambda_0)\log(1+n!/m!).
+\] Applying the same bound to \(X=n!\) with shift \(m!+1\) gives \[
+\lambda_0\log(n!)-T(n!)-20\le \log(m!+1).
+\] For \(m\ge 10^{40}\) these imply \(41/40<n/m<40\). Indeed, if
+\(n-m\le m/40\), bound \(\log(1+n!/m!)\) above by
+\((m/40)(\log m+1/40)+\log 2\) in the first inequality. If
+\(m\le n/40\), bound \(\log(m!+1)\) above by \((n/40)\log n+\log 2\) in
+the second inequality. In both cases \(\log(k!)\ge k(\log k-1)\) and
+\(\log k\ge 92\) give contradictions, and the gap increases with
+\(\log k\). The second inequality alone rules out \(m\le n/40\) when
+\(n\ge10^{40}\).
+
+\section{A sparse polynomial}\label{a-sparse-polynomial}
+
+Assume \(m\ge 2^{10^9}\) and write \(\rho=n/m\in(41/40,40)\).
+Dirichlet's pigeonhole argument on the circle, applied to
+\(0,\rho,\ldots,60\rho\), gives coprime positive integers \(d,e\) with
+\[
+ 1\le d\le60,\qquad d<e\le2500,\qquad
+ \delta=|\rho-e/d|\le\frac{1}{61d},\qquad
+ e/d\le(62/61)\rho.
+\] Here and below reducing the fraction only weakens the stated
+approximation bound. Put \[
+ B=\log(m!),\quad H=\log(n!),\quad
+ U=\prod_p p^{\lfloor v_p(m!)/d\rfloor},\quad
+ A=m!/U^d,\quad a/b=n!/U^e,
+\] where \(a,b\) are coprime positive integers, and let
+\(J=\log\max(a,bA,b)\). Legendre's formula \(v_p(k!)=(k-s_p(k))/(p-1)\),
+with digit sum \(s_p(k)\le(p-1)(1+\log_p k)\), yields \[
+ \sum_{p\le n}\lvert v_p(n!)-\rho v_p(m!)\rvert\log p
+ \le(1+\rho)\bigl(\vartheta(n)+\pi(n)\log n\bigr)\le246n.
+\] In the last step use \(\vartheta(n)\le2n\) and
+\(\pi(n)\log n\le\sqrt n\log n+2\vartheta(n)<4n\), using the sharper
+bound for \(\vartheta\) in the second estimate. Also \(\log A\le120m\)
+and \((e/d)\log A<122n\). Thus the absolute valuation sum of \(a/b\) is
+at most \(246n+\delta B+(e/d)\log A\). Allowing \(\log A\) for the
+coefficient \(bA\) proves \[
+ J\le 500n+\delta B,\qquad e\delta B\le (62/3721)H. \tag{1}
+\] The second estimate uses \(B/H\le m/n\), since the mean of the first
+\(k\) logarithms is nondecreasing.
+
+Set \[
+ P(T)=aT^e+bAT^d+b,\qquad G(X)=n!X^e+m!X^d+1,\qquad P(UX)=bG(X).
+\] Write \(\gamma_1,\ldots,\gamma_e\) for the roots of \(P\), and define
+\[
+ K=(-e)^{e-d}(ea)^d-(-dbA)^d((e-d)A)^{e-d}.
+\] A simultaneous zero of \(P,P'\) would obey \(\gamma^d=-e/((e-d)A)\)
+and \(\gamma^{e-d}=-dbA/(ea)\), forcing \(K=0\). But the quoted
+estimates for \(\vartheta\) give a prime \(q\in(m,n]\), with \(q>e\),
+since \(n>41m/40\). The prime \(q\) divides \(a\) and not \(bAed(e-d)\),
+so \(K\ne0\). The coefficient bound gives \[
+ \log|K|\le eJ+e\log e+\log 2, \tag{2}
+\] since each integer power factor is at most \(e^e\), and
+\(a^d,b^d A^e\le \exp(eJ)\). Every prime divisor of \(U,A,b\) is at most
+\(m\), and every prime divisor of \(a\) is at most \(n\). Since
+\(\log U\ge B/d-2m\), \(B\ge m(5\cdot10^8-1)\), and \(n<40m\), (1) gives
+\(\log U-J-\log2\ge B/(2d)\). The Cauchy bound \(|\gamma_i|\le2\exp(J)\)
+now yields \[
+ |\gamma_i/U|\le \exp(-B/(2d))<1. \tag{3}
+\]
+
+\section{Spectral data and heights}\label{spectral-data-and-heights}
+
+We use the base field \(F=\mathbb Q(\sqrt3)\) from the cited spectral
+inequality. Write \(\zeta=\zeta_{12}\) and \(K_0=F(\zeta)\). The
+Minkowski bound \(\sqrt{12}/2<2\) makes the ring of integers of \(F\)
+principal. The polynomial \(T^2-\sqrt3T+1\) for \(\zeta\) has unit
+discriminant \(-1\), so \(K_0/F\) is unramified at finite places. Let
+\(E\) be the splitting field of \(P(UZ^{12})(Z^{12}-1)\) over
+\(\mathbb Q\). It is totally imaginary and Galois, contains \(K_0\), and
+has degree at most \((12e+12)!\). For each \(\gamma_i\) choose \(z\)
+with \(z^{12}=\gamma_i/U\), and use the point \([L(z)]\) represented by
+\[
+ (z,1)P_0,\qquad P_0=\begin{pmatrix}1&\zeta\\1&\zeta^{-1}\end{pmatrix}.
+\] The determinant is \(-i\), a unit. Scale representatives to be
+integral. At a finite \(p\)-adic place we use \(V(p)=1\) and the local
+weights \(n_v=[E_v:\mathbb Q_p]/[E:\mathbb Q]\).
+
+At each real embedding of \(F\), the split ratios of the
+\(F\)-conjugates are conjugates of \(z\) or their reciprocals. By (3)
+their moduli are at most \(1/M_0\) or at least \(M_0\), where
+\(M_0=\exp(B/(24d))\). Complex conjugation acts by \(t\mapsto1/\bar t\)
+on these ratios. Hence twice the average normalized projector has both
+diagonal entries one and off-diagonal modulus at most \(2/M_0\). It has
+rank two, since the split moduli are not one. The proof of EMW Lemma
+15.9 then applies with \(\varepsilon_{\mathrm{frame}}=2/M_0\): its
+determinant bound and least-eigenvalue bound follow from this projector,
+and Minkowski approximation equalizes the norms of the archimedean
+representatives. The argument does not require the small split moduli to
+be equal. An active flag uses \([L(t_v)]\) with \(t_v\in\mu_{12}\); its
+split height is \(\ell=(\log2)/2\), and primitive representatives have
+finite norms one.
+
+The finite unimodularity and the archimedean norm comparison give
+\(2h_{\mathrm{sp}}([L(z)])\le h(\gamma_i/U)/6+\log 2\). Since \(G\) is
+primitive and all its roots lie in the open unit disk, its Mahler
+measure is \(n!\). The sum of the heights of its roots is \(\log(n!)\),
+by factoring \(G\) into primitive irreducibles and using the
+minimal-polynomial height formula. Thus \[
+ \sum_{i=1}^e 2h_{\mathrm{sp}}([L(z_i)])\le H/6+e\log 2. \tag{4}
+\]
+
+\section{Finite places}\label{finite-places}
+
+\subsection{Inactive primes}\label{inactive-primes}
+
+At a finite embedding let \(F_0\) denote the local base and put
+\(J_0=F_0(\gamma/U)\); the local extension has degree at most \(e\). For
+a local field \(L\) write \(g_L=V(\pi_L)\), with uniformizer \(\pi_L\).
+For integral \(a_0\in J_0\) the canonical scalar lift and the bracket
+\([a_0^\flat]\) have the same Gauss valuation \(V(a_0)\). Their
+difference is divisible by the prism generator \(\xi_{J_0}\); the
+resulting coefficient has evaluated valuation at least
+\(V(a_0)-g_{J_0}\). Returning to \(F_0\) through the comparison of the
+prism generators incurs \(V(\mathfrak D_{J_0/F_0})\), by EMW Lemma 2.7
+and compatibility of first-order canonical lifts. Choose \(u=z\) or
+\(u=z^{-1}\) so it is integral and put \(a_0=u^{12}\), with compatible
+tilt \(a_0^\flat=(u^\flat)^{12}\). Expansion to first order gives
+\(\theta(b_{a_0})=12u^{11}\theta(b_u)\), where \(b\) is the coefficient
+of the difference of the two lifts. Hence \[
+ V(\theta(b_u))\ge V(u)-g_{J_0}
+                   -V(\mathfrak D_{J_0/F_0})-v_p(12). \tag{5}
+\] If the ramification index is \(r_0\), take the maximal unramified
+intermediate field and an Eisenstein polynomial of degree \(r_0\) for a
+uniformizer. The nonzero valuations of its derivative terms are distinct
+modulo the base uniformizer valuation. The leading derivative term
+therefore bounds the different by \(v_p(r_0)+(r_0-1)g_{J_0}\); the
+unramified case has different zero. In particular
+\(g_{J_0}+V(\mathfrak D_{J_0/F_0})\le 1+v_p(r_0)\). At an inactive prime
+choose a unit coordinate of the unimodular transform of \((u,1)\) or
+\((1,u)\) and use the corresponding standard flag. EMW Lemma 15.12
+transfers (5) through the integral ratio, since the coefficients
+\(1,\zeta,\zeta^{-1}\) lie in an unramified extension. Take \(c=w=0\)
+and let \(d\) be the negative of this defect in logarithmic units. Below
+\(n\) the total inactive charge per root, after division by the spectral
+rate, is at most \[
+ \vartheta(n)+\pi(e)\log e+\log12. \tag{6}
+\] Here \(r_0\le e\), and for each \(p\) the \(n_v\) sum to one.
+
+\subsection{Active primes and allocation of
+valuations}\label{active-primes-and-allocation-of-valuations}
+
+Let \(p>m\) and \(s_p=v_p(M)\). A root \(\gamma\in\mathbb Q_p\) matching
+\(U\) at depth \(j=V(\gamma/U-1)\ge2\) admits a twelfth root at depth
+\(j\) from \(1\), by Hensel's lemma. At a place of \(E\), the chosen
+\(z\) is therefore at depth \(j\) from a unique \(t_v\in\mu_{12}\). This
+same flag works at every embedding inducing the place. In its flag the
+slope has depth \(j\), and lies in an unramified extension over \(F_0\).
+Its first-order depth is at least \(j-1\ge j/2\). Take \(c=w=j\log p\),
+\(d=c/2\); write \(W_i\) for the resulting total active weight of root
+\(i\).
+
+No \(p\le m\) divides \(M\). If \(m<p\le n\), then \(U,b,A\) are units
+and \(a\) is divisible by \(p\). The reduction of \(P\) is \(bAT^d+b\),
+with all roots simple and nonzero. If \(p\mid M\), the root matching
+\(U\) is unique and has depth \(s_p\), by the unit derivative and
+\(P(U)=bM\). This gives the whole weight when \(s_p\ge2\).
+
+For \(p>n\), all coefficients and \(U\) are units and \(p>e\). The
+simultaneous monomial equations for a repeated root have coprime
+exponents \(d,e-d\), so there is at most one such root, necessarily
+defined over the residue field. Its multiplicity is two: the second
+derivative at a repeated root is a unit times \(d(d-e)bA\). Also
+\(v_p(\operatorname{disc}P)=v_p(K)\). Indeed, take the resultant with
+\(P'=T^{d-1}(eaT^{e-d}+dbA)\). The zero factor contributes a unit. At
+the other derivative roots \(t\), one has \(P(t)=b(1+(e-d)At^d/e)\). The
+powers \(t^d\) run through the roots of \(X^{e-d}-(-dbA/(ea))^d\), so
+their product of these linear terms gives \(K\) up to a \(p\)-unit.
+
+A simple residual root matching \(U\) gives weight \(s_p\) if
+\(s_p\ge2\); other simple residual roots are inactive with zero defect.
+They and their twelfth roots are unramified, so the bracket comparison
+in (5) has no loss for unit ratios over that base.
+
+In the remaining case Hensel factorization isolates a monic quadratic
+\(q\) whose discriminant has valuation \(\Delta_p=v_p(K)\). All other
+factors and pairwise resultants are units. If \(U\) reduces to the
+double root and \(s_p>\Delta_p\), completing the square in \(q(U)\)
+shows that the discriminant is a square in \(\mathbb Q_p\). Indeed, in
+the expression \(x^2-\operatorname{disc}(q)/4\) the two terms have equal
+valuations and their unit ratio is \(1\bmod p\). Thus \(\Delta_p\) is
+even and the two matching depths are \(s_p-\Delta_p/2\) and
+\(\Delta_p/2\). The former is at least two and is used as an active
+depth. If \(s_p\le\Delta_p\), discard the repeated-prime mass at cost at
+most \(\Delta_p\log p\).
+
+For an inactive root of the quadratic, the first-order defect is at most
+\((1-\Delta_p/2)_+\): express the root as its rational centre plus or
+minus half the square root of the discriminant. The latter has a local
+extension of degree at most two, tame because \(p>n>3\), so (5) charges
+at most one unit of valuation against its depth \(\Delta_p/2\). Addition
+of the rational centre, division by the unit \(U\), and then compatible
+first-order expansion of the twelfth power preserve that bound;
+\(12z^{11}\) is a unit in the last step. For \(\Delta_p=1\) the two
+inactive defects total at most \(\log p\), and there is no lost
+repeated-prime mass: a matching \(s_p\ge2\) would force even
+\(\Delta_p\). For \(\Delta_p\ge2\) the inactive defect is zero, and the
+missing weight multiplied by \(Q<1\) is at most \(\Delta_p\log p\).
+Hence the aggregate of the two kinds of charge above \(n\) is at most
+\(\log|K|\). The sum over all roots at each embedding accounts for every
+local root, and the \(n_v\) sum to one.
+
+\section{The resulting inequality}\label{the-resulting-inequality}
+
+For root \(i\), the wedge estimate in EMW Lemma 15.8 gives margin at
+least \(W_i/2-h_{\mathrm{sp}}-\ell\). When the latter exceeds \(R_s/2\),
+apply the spectral theorem with the local data above. Otherwise
+\(QW_i\le 2h_{\mathrm{sp}}+2\ell+R_s\), which already lies within our
+claimed estimate. In the stable case, subtract \(w\log 2\) as in the
+frame lemma, divide by \(R_s\), and use the gain \(Qc\) for an active
+flag. Inactive flags pay only their defect. The frame error is at most
+\(4W_i/(R_sM_0)<1\), since \(W_i\le\log M\le41B\) and
+\(M_0\ge (B/(24d))^2/2>164B\). The remaining additive terms per root are
+bounded by \((12e+12)\log(12e+12)+10\): this covers \(\log(k/2)\) for
+\(k=[E:F]\), the profile term \(B_s<3\), the term \(2D_F=\log12<3\), and
+the unstable-branch constant. The term \(-4\Theta\) can be omitted for
+the stated profile.
+
+Activate only primes of valuation at least two in \(M\). Their original
+logarithmic mass is \(\log M-\log P_1(M)\). Sum the root inequalities,
+use (4), (6), and the combined estimate above \(n\). This gives \[
+ Q(\log M-\log P_1(M))\le
+ \frac{H}{6}
+ +e\bigl((12e+12)\log(12e+12)+\vartheta(n)+\pi(e)\log e+20\bigr)
+ +\log|K| . \tag{A}
+\] In the fixed strip with \(m\ge2^{10^9}\), equations (1) and (2) bound
+the right-hand side by \[
+ \bigl(1/6+62/3721\bigr)H+1{,}255{,}000 n+2\cdot10^9.
+\] In particular this makes a powerful value impossible in this strip.
+The next sections combine (A) with the two extreme strips and improve
+the cutoff by using a narrower range of ratios and a more precise
+coefficient estimate.
+
+\section{The two extreme strips}\label{the-two-extreme-strips}
+
+\href{https://github.com/david44hello/paper_brocard-factorial-powers/blob/v1.11/paper/paper_167_v1.11.tex\#L665-L669}{Goel,
+Proposition 3.2, v1.11} at \(X=n!\), shift \(m!+1\), gives \[
+ Q\log P_1(M)\ge\lambda H-T(n!)-\log(m!+1)-20. \tag{B}
+\] Here \(T(k!)<.7416k\) for \(k\ge 6.1\cdot10^7\). For the diagonal,
+use the same result at \(X=m!+n!\), shift \(1\), and set
+\(C=\log(1+n!/m!)\). Raising a prime exponent in \(m!\) can only
+decrease its summand in \(T\), and new primes contribute at most
+\((11/12)C\) in total. Hence \[
+ Q\log P_1(M)\ge \lambda B-T(m!)-20-(11/12-\lambda)C. \tag{C}
+\] Also \(\log M\le H+\log3\) for all indices, and
+\(\log M\le B+C+\log2\).
+
+For the first estimate on \(P_1(M)\), if \(m\le n/40\), then
+\(\log(m!+1)\le H/40+n/40+\log2\), since \(H\ge n(\log n-1)\); (B) is
+greater than \(0.0177H\). If \(n\le41m/40\), then
+\(C\le(m/40)\log n+\log2\le B/40+41m/1600+\log2\). Since
+\(\log m\ge5\cdot10^8\), (C) is greater than \(0.0198B\) and
+\(\log M<1.026B\). Otherwise the fixed proof with repeated mass as in A
+gives \(Q\log P_1(M)>H/40-1{,}255{,}000n-2\cdot10^9>0.022H\); here
+\(m\ge n/40\ge2^{10^9}\). In every case the claimed strict \(2/25\)
+lower exponent follows from \(Q<0.21\) and \(\log M<1.001H\) where
+needed.
+
+\section{A uniform lower bound for the simple-prime
+part}\label{a-uniform-lower-bound-for-the-simple-prime-part}
+
+Assume \(1+1/L<n/m<L\) and \(\log m\ge1000L^4\); the latter follows from
+the stated threshold on \(n\). With \(\rho=n/m\), the exact Dirichlet
+argument with \(2L+1\) points gives coprime \(1\le d\le2L\),
+\(d<e\le3L^2\) and \(\delta=|\rho-e/d|\le1/((2L+1)d)\). In the notation
+of the base proof, \[
+ J\le20Ln+\delta B,\qquad e\delta B\le H/(2L). \tag{D}
+\] For the first bound use \((1+\rho)(\theta(n)+\pi(n)\log n)\le 7Ln\),
+\(\log A\le4Lm\) by Legendre, and \((e/d)\log A\le5Ln\), because
+\(e/d\le(1+1/(2L))\rho\). For the second use \(B/H\le m/n\) and the same
+bound on \(e/d\).
+
+All algebraic and local assertions from the fixed proof continue without
+changing factors. There is a prime \(q\in(m,n]\) larger than \(e\):
+\href{https://arxiv.org/pdf/2002.11068v2\#page=32}{Broadbent--Kadiri--Lumley--Ng--Wilk,
+Theorem 1 and Table 15} give \(|\theta(x)-x|<x/\log^2 x\) for
+\(x>5\cdot10^7\), and therefore
+\(\theta(n)-\theta(m)\ge n-m-(n+m)/\log^2m>m/L-2Lm/\log^2m>0\). Thus
+\(K\ne0\) exactly as before. The Cauchy bound follows since \[
+ \log U-J-\log2\ge (1-1/(2L))B/d-(20L^2+2)m-\log2\ge B/(2d).
+\] Indeed \(B/d\ge m(\log m-1)/(2L)\) and \(L\ge10^4\). The frame
+parameter \(M_0=\exp(B/(24d))\) is greater than \(4\log M\):
+\(\log M\le3LB\), and \(M_0\ge B^2/(2(24d)^2)>12LB\). Both the frame
+error and all additive constants are covered by (A). Since \(e\le3L^2\),
+\(\theta(n)\le2n\), \(\pi(e)\le e\), and \(\log(12e+12)<10L\),
+substituting (D) and \(\log|K|\le eJ+e\log e+\log2\) into (A) bounds the
+errors besides \(H/(2L)\) by \(100L^3n+5000L^5\). These are less than
+\(H/L\), since \(H\ge n(1000L^4-1)\) and \(n>5000L^5\). Thus the
+middle-strip result is \(Q\log P_1(M)>(\lambda-2/L)H\).
+
+In the far strip \(n/m\ge L\), \(\log(m!+1)\le (H+n)/L+\log2\); (B)
+gives the same lower bound \((\lambda-2/L)H\), since
+\(\log n\ge1000L^4\). In the diagonal strip \(n/m\le1+1/L\), one has
+\(C\le (B+2m)/L+\log2\) and \(\log m\ge1000L^4\); (C) gives
+\(Q\log P_1(M)>(\lambda-2/L)B\), with \(\log M<(1+2/L)B\). The far and
+middle strips have \(\log M<(1+2/L)H\) as well. Therefore in all three
+cases \[
+ \frac{\log P_1(M)}{\log M}>
+ \frac{\lambda-2/L}{Q(1+2/L)}>
+ \frac{\lambda}{Q}-\frac{3}{QL}>
+ 1-\frac1{6Q}-\varepsilon .
+\] This uses \(Q>1/5\), \(\lambda<1/2\), and \(L\ge100/\varepsilon\). No
+implicit Vojta constant, numerical modular replay, or information about
+the factorization of a particular large \(M\) is used here.
+
+\section{An explicit cutoff for powerful
+values}\label{an-explicit-cutoff-for-powerful-values}
+
+The fixed-strip estimate can be sharpened to \(n<25\cdot2^{4,000,000}\)
+without changing the local argument. For \(m\ge2^{800}\) and
+\(\log m>400\), inequality (C) excludes powerful \(M\) if
+\(n\le26m/25\): \(C\le(m/25)\log n+\log2\le B/25+(26/625)m+\log2\), and
+substitution into (C) uses \((49/1146)-(11/12-49/1146)/25>0.0077\). The
+far inequality (B) excludes \(m\le n/25\) when \(n\ge2^{800}\), since
+\(\log(m!+1)\le (H+n)/25+\log2\) and \((49/1146)-1/25>0.00275\). Both
+checks use \(T(k!)<0.7416k\) and \(\log k>400\) for the larger index
+relevant to the respective estimate.
+
+Assume now \(m\ge2^{4,000,000}\), \(26/25<n/m<25\). Use \(49\)
+Dirichlet-circle points, which give
+\(d\le48,\ e\le1201,\ \delta\le1/(49d)\), and
+\(e\delta B\le(50/2401)H\). We can take \(J\le25n+\delta B\). Indeed,
+for \(p\le m\) the valuation difference from \(\rho=n/m\) is at most
+\(\rho\) for each \(p\)-power in Legendre's sum, because
+\(|\lfloor\rho u\rfloor-\rho\lfloor u\rfloor|\le\rho\); their total
+prime-power logarithm is no more than
+\(\theta(m)+(1.000001)\sqrt n\log_2n\le3m\). For \(p>m\), powers \(p^2\)
+exceed \(n\); the total is bounded by \(\sum_{j\le25}\theta(n/j)<5n\).
+Likewise \(\log A<8m\): use at most \(d-1\) on \(p\le m/d\), and
+\(\sum_{j\le d}\theta(m/j)\) on \(p>m/d\), where the exponents are only
+\(\lfloor m/p\rfloor\). Consequently
+\(\log A+(e/d)\log A<8m+(400/49)n<17n\). These bounds imply the stated
+\(J\).
+
+The archimedean estimates apply with room to spare:
+\(\log U\ge B/d-2m\), \(J\le625m+B/(49d)\), \(B\ge(2,000,000-1)m\), and
+thus \(\log U-J-\log2\ge B/(2d)\); also \(M_0=\exp(B/(24d))>4\log M\) by
+the same squared estimate. From (A), \(\theta(n)\le 2n\), \(e\le1201\),
+\(\log(12e+12)<10\), \(\log e<8\), and \(\log|K|\le eJ+e\log e+\log2\)
+give \[
+ (\lambda-50/2401)H\le 32,427\,n+250,000,000
+\] if \(P_1(M)=1\). But \(\lambda-50/2401>1/50\), so
+\(H/50\ge n(2,000,000-1)/50\) is strictly greater than the right-hand
+side, contradiction. Thus \(m<2^{4,000,000}\) for every powerful \(M\),
+and the far inequality bounds \(n<25\cdot2^{4,000,000}\). Neither cutoff
+comes close to the practical modular range.
+
+\paragraph{AI usage}\label{ai-usage}
+
+OpenAI Dot with GPT-6.3 Astra (Max) assisted the proof. An independent GPT-6.3 Astra (Max) run checked the local estimates, resultant and constants. The proof is not formalized in Lean.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{erdos} T. Bloom, \emph{Erd\H{o}s Problem 1108}, with the original 1988 reference. \href{https://www.erdosproblems.com/1108}{Problem record}.
+\bibitem{goel} D. Goel, \emph{Brocard's (1876) problem solved: only three solutions exist}, version 1.11, December 2026. \href{https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11}{Versioned source}.
+\bibitem{emw} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, preprint, 14 December 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{Pinned PDF}.
+\bibitem{bkl} S. Broadbent, H. Kadiri, A. Lumley, N. Ng, and K. Wilk, \emph{Sharper bounds for the Chebyshev function \(\theta(x)\)}, Math.\ Comp.\ \textbf{90} (2021), 2281--2315. \href{https://arxiv.org/abs/2002.11068}{arXiv:2002.11068}.
+\end{thebibliography}
+
+\end{document}

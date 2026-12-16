@@ -1,5 +1,12 @@
 # A Perfect Power in Erdős Problem 137 (1980)
 
+## Six consecutive factors: a necessary condition
+
+If the product is powerful, at least five of the six factors each have a prime (pge7) to an odd exponent. The proof maps the remaining case to 840 classes of generalized Pell equations. All 444 candidate starts have an exact exponent-one prime witness. Width six is still open.
+
+- [Proof (PDF)](length-six-pell.pdf) · [LaTeX](length-six-pell.tex)
+- [Exact Python verifier](length-six-verify.py) · [444 witnesses](length-six-witnesses.txt)
+
 ## Five consecutive factors
 
 **Corollary.** Every product of five consecutive positive integers has a prime divisor of exponent one.
