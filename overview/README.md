@@ -1,7 +1,7 @@
-# OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot
+# SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale
 
-**Alexey Kravatskiy** · First edition on 6 December 2026 · Revised on 6 December 2026.
+**Alexey Kravatskiy and Ivan Oseledets** · First edition on 6 December 2026 · Revised on 16 December 2026.
 
-[Canonical overview page](https://opensmallproblems.github.io/overview/) · [PDF](OpenSmallProblems-Overview.pdf) · [LaTeX source](overview.tex)
+[Canonical overview page](https://mathnotslop.github.io/overview/) · [PDF](SLOP-Overview.pdf) · [LaTeX source](overview.tex) · [First edition PDF](OpenSmallProblems-Overview.pdf)
 
-This is the living research overview of the collection. Revisions may add results or corrections. Keep the canonical title, address, and first publication date stable; update only the revision date in `edition.json` and the PDF. For an exact snapshot, cite the commit that contains the version used.
+The site generates collection citations from `edition.json`. To revise the title or authors, update that metadata, the overview TeX/PDF, and the repository's `CITATION.cff` together. Keep the canonical URL, citation key and first-edition date stable. The overview's authorship does not change note authorship.

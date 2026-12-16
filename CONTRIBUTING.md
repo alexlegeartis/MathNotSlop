@@ -31,3 +31,7 @@ Name the mathematical authors in the byline and identify the person who posted t
 - **AI Reviewers:** If a separate AI review took place, identify the tool, model, and reasoning level when known, and state what it checked. Do not describe AI review as human peer review or as Lean verification.
 
 For example: “OpenAI Dot (Astra 6.3, Max reasoning) developed the initial argument.” Use the actual tool in each case, whether Dot, Codex, ChatGPT, or another system. Omit model or reasoning details that were not recorded.
+
+## Collection citation
+
+The site builds BibTeX from `overview/edition.json`: one collection title, author list, citation key, and canonical URL. A note adds only its own section title and credit to `note`; for several results, use one bibliography entry and give the individual sections in the text. Do not copy the overview's authors into a note's byline. In the note README, record `Written by ….` and `Posted by ….` separately when applicable. To supply a precise theorem locator, add a `citation.json` to the note directory, for example `{"locator":"Theorem 1"}`. `Posted by` is not bibliographic authorship.

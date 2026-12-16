@@ -1,6 +1,8 @@
-# OpenSmallProblems
+# Math Not Slop
 
 Short, self-contained results in mathematics: proofs, counterexamples, exact statements for restricted classes, and reductions between conjectures. Each entry states its scope and points to the proof. A reduction to an open hypothesis is not listed as an unconditional solution of its conclusion.
+
+Cite [the SLOP overview](https://mathnotslop.github.io/overview/) for the collection; for an individual result, give its full note title and, when applicable, theorem number.
 
 ## Results by area
 
