@@ -1,5 +1,7 @@
 # A Rectangle That Folds to Greater Volume Than the Square (2002)
 
+The strongest explicit witness in this package is [a beveled hexagon](hexagon-witness.md), with a certified volume above 0.07004898979. The argument below records the original rectangle comparison.
+
 **Theorem.** The perimeter-halving fold below of a \(1\times 5/12\) rectangle, rescaled to area one, has volume in \((0.06674101,0.06674102)\), whereas every fold of a unit square has volume \(<0.05584679310\). This is not a determination of the maximum for arbitrary convex sheets in TOPP Problem 62.
 
 The varying-sheet question goes back to Malkevitch (2002); the perimeter-halving version is [Open Problems Project, Problem 62](https://topp.openproblem.net/p62), also recorded in Demaine and O’Rourke (2007, Open Problem 25.4).
