@@ -1,0 +1,24 @@
+# SLOP research-note style
+
+Use the [LaTeX template](templates/latex/note-template.tex) and [shared style package](templates/latex/slopnote.sty) for new notes. The style is for research notes, not a replacement for an external journal's or arXiv submission's requirements.
+
+## First page
+
+1. Start with **Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)**, once, on its own line **above** the title. The words “Part of” are not linked. LaTeX prints the line automatically; the site inserts it before the note heading.
+2. Use a short title describing the result, with the **original question year**. The date of publication, if supplied, belongs separately below the byline.
+3. List the human authors. Identify the poster separately when different or useful. Use **Research led by** for documented agent-led research and **Assisted by** when the tool helped with human-led work. Name the actual tool; add model and reasoning level when known. Do not infer the tool’s role from the presence of AI credit.
+4. Use a short abstract that says what was proved and, if needed, what was not.
+
+## Readable mathematical layout
+
+- PDF: A4, 12 pt body and abstract, about 21 pt title, one-inch margins, and slightly open leading. Use the same readable size for references, the quoted question, and its source. Avoid small-print blocks and manual negative spacing. Let content continue onto a new page rather than compressing it.
+- Web: use the note's prose styles, 19 px at the default browser font size on desktop and 18 px on narrow screens. Keep formulas within their containing block (allow horizontal scrolling for long displays).
+- Number theorems and equations when the text refers to them. Define notation before using it. Use a display for an equation that does not fit the text line. Keep the default footer and at least 12 PDF points of clear space above the page number.
+
+## From question to proof
+
+Explain the original setup in a sentence or two, then put a short **verbatim** quotation in a separate centered block and cite the exact source page and label. Use a Markdown block quote online. If the original words are unavailable, label a paraphrase and cite the source you actually used. State the new result separately, with full hypotheses and scope. Use **Related Work** to compare the exact statement and the decisive proof step against both the original literature and work from 2025 onward, including relevant AI-assisted results. Describe **AI Usage**, **AI Reviewers**, and Lean status separately where applicable.
+
+## Build and check
+
+From the repository root, run `python3 tools/build_note.py path/to/note.tex`. It compiles twice, rejects overfull boxes, checks the top imprint and footer clearance, then replaces the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.

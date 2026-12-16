@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{slopnote}[2026/12/16 SLOP research note typography]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,amsmath,amssymb,amsthm}
+\RequirePackage[margin=1in,footskip=30pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{etoolbox}
+\RequirePackage[hidelinks]{hyperref}
+
+% Use with \documentclass[12pt,a4paper]{article}.
+\AtBeginDocument{\linespread{1.08}\selectfont\raggedbottom}
+\newcommand{\slopseries}{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\newcommand{\slop@credit}{}
+\newcommand{\slopcredit}[1]{\gdef\slop@credit{#1}}
+\date{}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup
+    \centering
+    {\normalsize\slopseries\par}%
+    \vspace{0.9em}%
+    {\LARGE\bfseries\@title\par}%
+    \vspace{0.65em}%
+    {\large\@author\par}%
+    \ifdefempty{\slop@credit}{}{\vspace{0.25em}{\normalsize\slop@credit\par}}%
+    \ifdefempty{\@date}{}{\vspace{0.25em}{\normalsize\@date\par}}%
+  \endgroup
+  \par\vspace{1.2em}%
+}
+\renewenvironment{abstract}{%
+  \par\noindent\textbf{\abstractname}\par\nobreak\smallskip\noindent\ignorespaces
+}{\par\medskip}
+\newenvironment{slopquestion}{%
+  \begin{center}\begin{minipage}{0.88\linewidth}\centering\normalsize
+}{\end{minipage}\end{center}}
+\newcommand{\slopquestionsource}[1]{\par\smallskip{\normalfont #1\par}}

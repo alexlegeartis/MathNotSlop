@@ -1,6 +1,6 @@
 # Contributing a research note
 
-Fork this repository and open a pull request from a branch in your fork. A note may be written with or without AI. Lean formalization is optional.
+Fork this repository and open a pull request from a branch in your fork. A note may be written with or without AI. Lean formalization is optional. Start with the [shared note style and template](STYLE.md).
 
 Give the original question and its source, state the result and its hypotheses, and include a proof. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
 
@@ -25,7 +25,7 @@ Include a dedicated Related Work section in both the PDF and the Markdown proof.
 
 ## Attribution
 
-Name the mathematical authors in the byline and identify the person who posted the note separately, when known. When OpenAI Dot assisted, add a separate **Assisted by OpenAI Dot** line beneath the author on the PDF title block and declare it as its own sentence in the note README. Add the actual model and reasoning level in parentheses when recorded. Do not list the tool as a mathematical author. Use [the exact series imprint in AGENTS.md](AGENTS.md): link the whole name “SLOP: Solving Small and Large Open Problems” but leave “Part of” unlinked.
+Name the mathematical authors in the byline. Identify the person who posted the note separately when known. Record any AI credit below the authors and as a standalone sentence in the note README, such as **Assisted by OpenAI Dot** or **Research led by OpenAI Dot**, according to what it did. Add the actual model and reasoning level in parentheses when recorded. The [series imprint](STYLE.md#first-page) goes above the title; the shared LaTeX package and website add it. Do not list the tool as a mathematical author.
 
 - **AI Usage:** If AI was used, name the tool, the model, and the reasoning level when known. Describe what it did, such as proposing a reduction, drafting a proof, or formalizing a lemma.
 - **AI Reviewers:** If a separate AI review took place, identify the tool, model, and reasoning level when known, and state what it checked. Do not describe AI review as human peer review or as Lean verification.
@@ -38,4 +38,4 @@ The site builds BibTeX from `overview/edition.json`: one collection title, autho
 
 ## PDF layout check
 
-Keep the standard body area and footer separation. Do not use `\enlargethispage` or negative vertical space to squeeze references onto the previous page. If they do not fit, let them continue on the next page. Before publishing, visually inspect the bottom of every rendered PDF page at reading size and leave at least one body line of clearance above the page number, including on bibliography pages.
+Build with `python3 tools/build_note.py path/to/note.tex` from the repository root. This compiles the PDF, checks the top imprint and footer clearance, and only then replaces the output. Keep the standard body area and footer separation. Do not use `\enlargethispage` or negative vertical space to squeeze references onto the previous page. If they do not fit, let them continue on the next page. Before publishing, visually inspect the bottom of every rendered PDF page at reading size and leave at least one body line of clearance above the page number, including on bibliography pages.
