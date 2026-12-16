@@ -11,7 +11,7 @@ Use the [LaTeX template](templates/latex/note-template.tex) and [shared style pa
 
 ## Readable mathematical layout
 
-- PDF: A4, 12 pt body and abstract, about 21 pt title, one-inch margins, and slightly open leading. Use the same readable size for references, the quoted question, and its source. Avoid small-print blocks and manual negative spacing. Let content continue onto a new page rather than compressing it.
+- PDF: A4, 12 pt body and abstract, a regular-weight title, a centered abstract heading with an inset abstract, and quiet section headings. Keep one-inch margins and slightly open leading. Use the same readable size for references, the quoted question, and its source. Avoid small-print blocks and manual negative spacing. Let content continue onto a new page rather than compressing it. If a short bibliography would otherwise split across pages, give it a fresh page without shrinking the type or moving the footer.
 - Web: use the note's prose styles, 19 px at the default browser font size on desktop and 18 px on narrow screens. Keep formulas within their containing block (allow horizontal scrolling for long displays).
 - Number theorems and equations when the text refers to them. Define notation before using it. Use a display for an equation that does not fit the text line. Keep the default footer and at least 12 PDF points of clear space above the page number.
 
