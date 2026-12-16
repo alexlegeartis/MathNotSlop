@@ -1,5 +1,7 @@
 # No quadratic five-cycles for rational quadratic polynomials (Wang–Zhang and Krumm, 2015)
 
+**Companion result.** [Krumm’s full affine trace-pair question (PDF)](trace-pair.pdf): the rational points are exactly `(1, 8, −2)` and `(−2, −1, −4/3)`. The sieve no longer assumes that the traces lift to periodic points. See the [replay instructions](trace-pair-replay.md).
+
 The argument below proves that no rational specialization of the period-five dynatomic polynomial Phi_5 of z²+c has an irreducible quadratic factor. Equivalently there is no exact five-cycle for rational c with points in a quadratic extension of Q. It also proves Krumm's period-five local-global assertion unconditionally via his Lemma 4.10 and the proof of Theorem 4.15. It does not claim that the genus-11 unordered trace-pair curve has only the two previously known affine rational points, since the final sieve uses the additional condition that the traces actually come from five-cycles over a quadratic field.
 
 Zhang subsequently proved nonexistence outside a finite exceptional set ([2021, Corollary 1.8 of the arXiv version](https://arxiv.org/abs/1610.00807)) and restated the question as Conjecture 1.7(a). Doyle and Krumm proved that \(X_1^{\mathrm{dyn}}(5)\) has finitely many quadratic points, even allowing quadratic \(c\) ([2024, Proposition 4.5(b)](https://doi.org/10.1007/s40993-024-00528-3)). The argument here excludes five-cycles for every rational parameter.
