@@ -29,447 +29,703 @@
 \author{Alexey Kravatskiy}
 \address{MIRIAI (Moscow Independent Research Institute of Artificial Intelligence), Moscow, Russia}
 \email{\href{mailto:kravatskii.a@miriai.org}{kravatskii.a@miriai.org}}
-\date{14 December 2026}
+\date{15 December 2026}
+\subjclass[2020]{Primary 11B37; Secondary 11U05, 11D61}
 
 \begin{document}
 \begin{abstract}
-We compute the zero set of a rational linear recurrence using the effective truncated
-Vojta inequality. On a nondegenerate subsequence, a minimal vanishing sum gives a torus
-point: its coordinate heights grow linearly with the index, but its truncated boundary
-count grows at most logarithmically. This gives an effective cutoff outside a proper
-closed subset. Repeating the argument on its components bounds the isolated zeros; the
-arithmetic progressions of zeros are obtained separately. A Lean formalization verifies
-computability and exactness of the zero set.
+We prove that the Skolem problem is decidable for rational linear
+recurrences. More precisely, we compute the entire zero set as a finite set
+and finitely many arithmetic progressions. After a finite prefix, we split
+the indices into residue classes. If the recurrence vanishes identically on
+a class, that class contributes an arithmetic progression of zeros. On each
+remaining class, we use an effective form of Vojta's inequality to compute
+how far to search for zeros. We give a short proof of this result and its
+Lean adaptation.
 \end{abstract}
 \maketitle
 
 \section*{Introduction}
 
-Let $r\ge 1$, and let $u_0,\ldots,u_{r-1}$ and $c_0,\ldots,c_{r-1}$ be rational numbers.
-They define the sequence
+Let $r$ be a positive integer. Rational coefficients $c_0,\ldots,c_{r-1}$ and initial values
+$u_0,\ldots,u_{r-1}$ determine the sequence
 \[
 u_{n+r}=c_{r-1}u_{n+r-1}+\cdots+c_0u_n \qquad (n\ge 0).
 \]
+The Skolem problem asks whether $u_n=0$ for some $n\ge0$. The
+Skolem--Mahler--Lech theorem~\cite{skolem,lech} says that the zero set
+is the union of a finite set and finitely many arithmetic progressions.
+This qualitative statement does not by itself establish decidability:
+it gives no stopping bound for the search for zeros outside those
+progressions.
 
-The Skolem problem asks whether this sequence has a zero. The Skolem--Mahler--Lech theorem
-describes the form of the zero set~\cite{skolem,luca} but provides no cutoff for the
-search for isolated zeros.
+After reducing Rudin's conjecture on squares in arithmetic progressions
+to $abc$~\cite{rudin}, we investigated whether the Skolem problem could
+also be reduced to a Diophantine inequality. From the coefficients and
+initial values we compute the progressions and use OpenAI's effective
+truncated Vojta theorem~\cite[Theorem A]{vojta} to obtain a cutoff for
+the remaining zeros. We prove the following effective form of the
+Skolem--Mahler--Lech theorem.
 
 \begin{theorem}[Effective zero set]\label{theorem:1}
-From the coefficients and initial values one can compute a finite set $F\subseteq\mathbb
-N$ and finitely many integer pairs $(a_j,q_j)$ with $a_j\ge 0$ and $q_j>0$ such that
+From the coefficients and initial values one can compute a finite set
+$F\subseteq\mathbb N$ and finitely many integer pairs $(a_j,q_j)$, with
+$a_j\ge 0$ and $q_j>0$, such that
 \[
 \{n\in\mathbb N:u_n=0\}=F\cup\bigcup_j(a_j+q_j\mathbb N),
 \qquad \mathbb N=\{0,1,2,\ldots\}.
 \]
-
 In particular, the Skolem problem is decidable.
 \end{theorem}
 
-On each nondegenerate subsequence, a ratio of two distinct terms has the form
-$R(n)\beta^n$, with $R$ a rational function and $\beta$ not a root of unity. Its height is
-$n h(\beta)+O(\log(n+2))$. The powers of $\beta$ introduce no new primes, so the truncated
-boundary count grows only logarithmically. The effective truncated Vojta
-inequality~\cite[Theorem A]{vojta} bounds the height by this slower growth outside an
-exceptional set.
+Appendix~\ref{app:lean} describes our Lean formalization of this
+result~\cite{skolemlean}.
 
-We can repeat the estimate on each exceptional component where the sum remains minimal:
-such a component has finite torus stabilizer and is therefore of log general type.
-Section~\ref{sec:1-minimal-vanishing-sums} reduces the problem to minimal sums,
-Section~\ref{sec:2-a-height-bound-on-each-component} gives the cutoff on a component, and
-Section~\ref{sec:3-descent-and-termination} descends in dimension. Appendix~\ref{app:lean}
-describes the formal proof.
+On a nondegenerate residue class, a minimal vanishing sum gives a
+point whose height grows linearly with the index, while its truncated
+boundary count grows at most logarithmically. Vojta's inequality then
+bounds the index outside a computable proper closed subset. Descent
+on its lower-dimensional components completes the bound.
 
-\subsection*{Related work}
+Section~\ref{sec:1-minimal-vanishing-sums} reduces the problem to minimal
+sums. Section~\ref{sec:2-a-height-bound-on-each-component} gives the cutoff
+on a component, and Section~\ref{sec:3-descent-and-termination} handles the
+exceptional components by induction on dimension.
 
-On 7 December 2026, Alpöge and a collaborator announced results implying
-decidability~\cite{alpoge}. The Lean sources and Andrew Sutherland's independent
-verification are now public; their Skolem statement passed all listed
-checks~\cite{alpoge}. Our argument does not use their proof. It computes a bound for
-each input without their explicit quantitative bound.
+\section*{Related work}
 
-Goel's contemporaneous preprint~\cite{goel} also uses effective Vojta for minimal
-vanishing sums and descent on the exceptional sets. The available record suggests that
-OpenAI Dot outlined our reduction before encountering Goel's preprint. Goel first bounds
-heights on a torus hyperplane~\cite[Proposition 6.2]{goel} and uses Dong and
-Shafrir~\cite{dong} in positive characteristic to treat finitely generated commutative
-rings. We bound the index directly on each component for rational recurrences. Goel's
-33-page v1.04 contains no Lean formalization; the author lists one as planned for
-v2~\cite{goel}.
+Luca, Ouaknine, and Worrell~\cite[Conjecture 4.2 and \S 6]{luca} showed
+that their conjecture on gaps between good primes, a strengthening of the
+Cramér--Granville conjecture, would imply decidability of the Skolem problem.
+
+See Appendix~\ref{app:comparison} for a detailed comparison of our proof with
+the concurrent proofs of Alp\"oge, Anonymous, and Claude and of Goel.
 
 \section{Minimal vanishing sums}\label{sec:1-minimal-vanishing-sums}
+
 \subsection{Reduction to residue classes}\label{sec:11-reduction-to-residue-classes}
 
 \begin{proposition}[Nondegenerate decomposition]\label{proposition:1.1}
-One can compute integers $s\ge 0$ and $q>0$, a number field $K$, and, for each $0\le a<q$,
-an expression
+One can compute integers $s\ge 0$ and $q>0$, a number field $K$, and, for
+each $0\le a<q$, an expression
 \begin{equation}\label{eq:sequence}
 v_n=u_{s+a+qn}=\sum_{i=1}^{k}P_i(n)\alpha_i^n
-\qquad(n\ge 0),
+\qquad(n\ge 0).
 \end{equation}
-
-where the $P_i$ are nonzero polynomials over $K$, the bases $\alpha_i$ lie in $K^\times$,
-and no quotient $\alpha_i/\alpha_j$ with $i\ne j$ is a root of unity. The empty sum is
-allowed.
+Here $P_i\in K[x]$ are nonzero, $\alpha_i\in K^\times$, and no quotient
+$\alpha_i/\alpha_j$ with $i\ne j$ is a root of unity. The terms may depend
+on $a$, and the sum may be empty.
 \end{proposition}
 
 \begin{proof}
-Factor the characteristic polynomial over a splitting field. Put $s$ equal to the
-multiplicity of the zero root, or zero if there is no such root. Its contribution to the
-recurrence vanishes from index $s$ onwards. Each nonzero root $\lambda$ of multiplicity
-$e$ contributes a term $P(n)\lambda^n$ with $\deg P\le e-1$. The polynomials are obtained
-by computing the decomposition of the companion matrix over the splitting field.
+Let $M$ be the companion matrix that sends
+$(u_n,\ldots,u_{n+r-1})^{\mathsf T}$ to
+$(u_{n+1},\ldots,u_{n+r})^{\mathsf T}$. Compute a splitting field
+$K$ of its characteristic polynomial $t^r-\sum_{i=0}^{r-1}c_i t^i$:
+factor over the current field and adjoin a root of a nonlinear
+irreducible factor until the polynomial splits. Each extension
+adds at least one distinct root.
 
-Choose $q$ divisible by the order of every root of unity among the quotients of nonzero
-characteristic roots. In a splitting field of degree $D$ over $\mathbb Q$ it suffices to
-test orders $m\le 2D^2$: a primitive $m$th root has degree $\varphi(m)$ and the
-prime-power formula gives $\varphi(m)^2\ge m/2$. Take the least common multiple of the
-orders found, or $q=1$ if there are none.
+Compute the Jordan form of $M$ over $K$. On a block $\lambda I+J$
+of size $b$ with $\lambda\ne0$, its $n$th power is
+\[
+\sum_{t=0}^{b-1}\binom nt\lambda^{n-t}J^t.
+\]
+Consequently the contribution of a root $\lambda$ of multiplicity
+$e$ to the first coordinate is $P_\lambda(n)\lambda^n$, with
+$\deg P_\lambda<e$ when the contribution is nonzero. The blocks for
+the zero eigenvalue vanish by index $s$, the multiplicity of the zero
+root, with $s=0$ if that root is absent.
 
-On the residue class $s+a+q\mathbb N$, combine terms with equal $q$th powers of their
-bases and discard any zero polynomials. If the quotient of two remaining bases were a root
-of unity, so would be the quotient of the original roots. Their $q$th powers would then be
-equal, contrary to the grouping.
+Let $D_0=[K:\mathbb Q]$. If $\beta\in K$ has order $m$ as a root of
+unity, then $\varphi(m)=[\mathbb Q(\beta):\mathbb Q]\le D_0$. The formula
+\[
+\frac{\varphi(m)^2}{m}=\prod_{p^b\parallel m}p^{b-2}(p-1)^2\ge\frac12
+\]
+holds because all factors are at least one except possibly the factor
+$1/2$ from $p^b=2$. Hence $m\le2D_0^2$. For each quotient of two nonzero
+characteristic roots, test its first $2D_0^2$ positive powers in $K$.
+The first power equal to one gives the order, if there is one.
+Let $q$ be the least common multiple of these orders, or $1$ if
+none is found.
+
+After substituting $s+a+qn$ for $n$, the new base associated with
+$\lambda$ is $\lambda^q$, with polynomial coefficient
+$\lambda^{s+a}P_\lambda(s+a+qn)$. Combine equal bases and remove zero
+polynomials. If two of the remaining bases had a root-of-unity
+quotient, the original quotient would also have finite order, which
+divides $q$ by construction. The new bases would therefore have been
+equal.
 \end{proof}
 
 \subsection{Normalized minimal sums}\label{sec:12-normalized-minimal-sums}
 
-For the rest of this section fix a residue class in \eqref{eq:sequence}. If $k=0$, the
-entire progression is a zero class. If $k>0$, compute the finite set $\mathcal E_a$ of
-nonnegative integers at which some $P_i$ vanishes. We will test those indices and the
-prefix $0,\ldots,s-1$ directly. In what follows, $n$ is outside $\mathcal E_a$ so that
-every term is nonzero.
+Fix a residue class in \eqref{eq:sequence}. If the sum is empty, the
+whole class consists of zeros. Otherwise let $\mathcal E_a$ be the
+finite set of nonnegative integers at which at least one $P_i$ vanishes.
+Factor the $P_i$ over $K$ and keep the roots of the linear factors
+that are nonnegative integers. We test $\mathcal E_a$ separately
+and consider $n\notin\mathcal E_a$ below, so that every summand is nonzero.
 
-For a subset $I\subseteq\{1,\ldots,k\}$ with $|I|\ge 2$, fix $j\in I$ and set $d=|I|-1$.
-The ratios to the $j$th term define a point in the torus $T=\mathbb G_m^d$:
+For $I\subseteq\{1,\ldots,k\}$ with $|I|\ge 2$, choose $j\in I$.
+Put $d=|I|-1$ and let $T=\mathbb G_m^d$ be the torus with coordinates
+indexed by $I\setminus\{j\}$. The ratios to the $j$th term give
+the point $y_n\in T(K)$ with coordinates
 \begin{equation}\label{eq:coordinates}
 y_{n,i}=\frac{P_i(n)}{P_j(n)}
-\left(\frac{\alpha_i}{\alpha_j}\right)^n
-\qquad(i\in I\setminus\{j\}).
+          \left(\frac{\alpha_i}{\alpha_j}\right)^n
+\qquad (i\in I\setminus\{j\}).
 \end{equation}
-
-Let $H\subset T$ be the hypersurface $1+\sum_i y_i=0$. Let $B\subset H$ be the union of
-the loci on which a nonempty proper subsum of $1$ and the coordinates $y_i$ vanishes.
+Let $H\subset T$ be given by $1+\sum_{i\in I\setminus\{j\}}y_i=0$.
+Let $B\subset H$ be the closed union of the zero loci of all nonempty
+proper subsums of the list consisting of $1$ and the $y_i$.
 
 \begin{lemma}[Minimal-sum criterion]\label{lemma:1.2}
-The subsum indexed by $I$ is zero with no nonempty proper vanishing subsum if and only if
-$y_n\in H\setminus B$. If $v_n=0$ and $k>0$, at least one such $I$ exists.
+For $n\notin\mathcal E_a$, the subsum indexed by $I$ vanishes and has no
+nonempty proper vanishing subsum if and only if $y_n\in H\setminus B$.
+If the full sum is nonempty and $v_n=0$ at such an index, there is at
+least one such $I$.
 \end{lemma}
 
 \begin{proof}
-Dividing the subsum by its $j$th term preserves the vanishing of every subsum. If $v_n=0$,
-choose an inclusion-minimal nonempty subset of vanishing sum. It has at least two terms,
-because $n\notin\mathcal E_a$.
+Division by the nonzero $j$th term preserves the vanishing of every
+subsum. If the full sum vanishes, choose a nonempty vanishing subsum with
+the fewest terms. It has at least two since all summands are nonzero.
 \end{proof}
 
-We will bound the indices of points in $H\setminus B$ for each possible $I$. A zero of a
-proper subsum need not be a zero of $v_n$, so the resulting candidates must still be
-tested in the original recurrence.
+It is enough to bound the indices with $y_n\in H\setminus B$ for each
+$I$. A zero of a proper subsum need not be a zero of $v_n$, so we will
+evaluate the original recurrence at the resulting candidate indices.
 
 \section{A height bound on each component}\label{sec:2-a-height-bound-on-each-component}
 
-Fix a residue class and $I,j$ as in Section~\ref{sec:12-normalized-minimal-sums}. All
-heights are absolute logarithmic Weil heights.
+Fix the residue class and the choice of $I,j$. In this section $h$ denotes
+absolute logarithmic Weil height, and $n$ lies outside $\mathcal E_a$.
 
 \subsection{Log general type}\label{sec:21-log-general-type}
 
 \begin{lemma}[Log-canonical bigness]\label{lemma:2.1}
-Let $Y\subseteq H$ be a positive-dimensional geometrically irreducible closed subvariety
-not contained in $B$. The stabilizer of $Y$ in $T$ is finite. One can compute a proper
-birational morphism $\pi:X\to\overline Y\subset P=(\mathbb P^1)^d$ from a smooth
-projective variety. It is an isomorphism over a dense open $U\subseteq Y$, and the reduced
-boundary
+Let $Y\subseteq H$ be a positive-dimensional geometrically irreducible
+closed subvariety not contained in $B$, defined over a number field
+containing the recurrence data. Its stabilizer in $T$ is finite. Write
+$\overline Y$ for its closure in $P=(\mathbb P^1)^d$. One can compute a
+projective birational morphism $\pi:X\to\overline Y$ from a smooth
+projective variety, with an isomorphism over a dense open $U\subseteq Y$.
+The reduced boundary
 \begin{equation}\label{eq:boundary}
 D=\bigl(\pi^{-1}(P\setminus T)\bigr)_{\mathrm{red}}
 \end{equation}
-
-is a normal crossings divisor. The log-canonical bundle $L=K_X+D$ is big.
+is a divisor with geometric normal crossings, and the log-canonical
+line bundle $L=\omega_X(D)$ is big.
 \end{lemma}
 
 \begin{proof}
-Work over a number field over which $Y$ is defined. If the stabilizer were infinite, its
-identity component would be a positive-dimensional subtorus $G$. For every geometric point
-$y\in Y$ we would then have
+If the stabilizer had positive dimension, its identity component over
+the algebraic closure would be a positive-dimensional subtorus $G$.
+For a geometric point $y\in Y\setminus B$, the translate $yG$ lies in
+$Y\subset H$. Thus
 \[
-1+\sum_i y_i\chi_i(g)=0 \qquad(g\in G),
+1+\sum_{i\in I\setminus\{j\}}y_i\chi_i(g)=0
+\qquad(g\in G),
 \]
+where $\chi_i$ is the restriction of the $i$th coordinate character to
+$G$. Include the constant term in the trivial character class. There
+is at least one other class, since the coordinate characters separate
+points of $G$. Independence of distinct characters forces the subsum
+in each class to vanish. Each class is proper, contrary to $y\notin B$.
 
-where $\chi_i$ is the restriction of the $i$th coordinate character. Group the terms by
-character, putting the constant term in the trivial character class. There are at least
-two classes, since the coordinate characters separate points of $G$. Distinct characters
-are linearly independent, so the subsum for each class vanishes. This would put $Y$ in
-$B$.
+Resolve $\overline Y$, then principalize the ideal of the inverse image
+of $P\setminus T$ on the smooth model~\cite[Theorems 2.4 and 2.5]{bravo}.
+The resulting reduced inverse image is $D$ as in
+\eqref{eq:boundary}. The embedded resolution is an isomorphism above
+the smooth locus of $\overline Y$, and principalization is an
+isomorphism away from the inverse image of the boundary. Thus we may
+take $U$ to be the smooth locus of $Y$, computable by the Jacobian
+criterion. Since $Y$ is closed in $T$, we have
+$X\setminus D=\pi^{-1}(Y)$, a smooth variety mapping properly and
+birationally to $Y$.
 
-Resolve the closure of $Y$ and the inverse image of the toric boundary~\cite{bravo}. This
-gives the indicated proper birational map and divisor. The divisor in \eqref{eq:boundary}
-does not include exceptional divisors over the interior of $Y$. By Abramovich's
-theorem~\cite[Theorem 3]{abramovich}, the finite stabilizer gives $\overline\kappa(Y)=\dim
-Y$, so $L$ is big.
+By Abramovich's theorem~\cite[Theorem 3]{abramovich}, the finite stabilizer
+implies $\overline\kappa(Y)=\dim Y$. In Abramovich's definition, the
+plurilogarithmic forms are regular at divisorial valuations centered
+over $Y$~\cite[\S 2.1.4]{abramovich}. On this resolution their ring is
+the section ring of $L$. In particular the exceptional divisors
+over the interior of $Y$ do not enter $D$. Thus $L$ is big over the
+algebraic closure, and hence over its field of definition by base change
+of global sections.
 \end{proof}
 
 \subsection{Arithmetic estimates}\label{sec:22-arithmetic-estimates}
 
 \begin{lemma}[Coordinate heights and boundary counting]\label{lemma:2.2}
-For any fixed $i\in I\setminus\{j\}$ there are computable constants $\delta>0,c_1,c_2$
-such that
+For each fixed $i\in I\setminus\{j\}$ one can compute rational constants
+$\delta>0$ and $c_1,c_2\ge 0$ such that
 \begin{equation}\label{eq:coordinate-height}
 h(y_{n,i})\ge \delta n-c_1\log(n+2)-c_2.
 \end{equation}
-
-For the model of Lemma~\ref{lemma:2.1}, enlarge $K$ to contain the model data. Write $x_n$
-for the unique lift of $y_n\in U(K)$. There is a computable finite set $S$ of places of
-$K$ such that
+For the model in Lemma~\ref{lemma:2.1}, enlarge $K$ to contain the model
+data. If $y_n\in U(K)$, let $x_n$ be its unique lift. One can choose a
+proper integral model and a finite set $S$ of places of $K$ such that,
+after a common scaling of the $P_i$ to make their coefficients integral,
 \begin{equation}\label{eq:boundary-count}
 \begin{aligned}
 N_S^{(1)}(D,x_n)
 &\le \frac{1}{[K:\mathbb Q]}\sum_{i\in I}
-\log\bigl|\operatorname{Norm}_{K/\mathbb Q} P_i(n)\bigr|\\
+         \log\left|\operatorname{Norm}_{K/\mathbb Q} P_i(n)\right|\\
 &\le c_3\log(n+2)+c_4
 \end{aligned}
 \end{equation}
-
-for computable $c_3,c_4$, after a common scaling of the $P_i$ to have integral
-coefficients.
+with computable rational $c_3,c_4\ge 0$. Here $N_S^{(1)}$ counts places
+of contact with the boundary outside $S$, without multiplicity and
+with weight $\log\operatorname{Norm}\mathfrak p/[K:\mathbb Q]$.
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:coordinates},
+The height inequalities applied to \eqref{eq:coordinates} give
 \[
 h(y_{n,i})\ge n h(\alpha_i/\alpha_j)-h(P_i(n)/P_j(n)).
 \]
+The first height on the right is positive by Kronecker's theorem,
+since $\alpha_i/\alpha_j$ is nonzero and not a root of unity.
+The primitive integral minimal polynomial of $\alpha_i/\alpha_j$
+gives its height from the leading coefficient and the absolute
+values of its conjugates. Since these admit certified approximation,
+one can compute a positive rational lower bound $\delta$. For the other term use
+$h(P_i(n)/P_j(n))\le h(P_i(n))+h(P_j(n))$. If $P$ has degree $e$
+and coefficients $a_0,\ldots,a_e$, the local triangle inequalities
+give
+\[
+h(P(n))\le e\log(n+2)+h([1:a_0:\cdots:a_e])+\log(e+1).
+\]
+This gives \eqref{eq:coordinate-height}, independently of the component.
 
-Kronecker's theorem makes $h(\alpha_i/\alpha_j)$ positive. Approximate it with certified
-errors until the lower endpoint gives a positive rational $\delta$. For the remaining
-term, $h(P_i(n)/P_j(n))\le h(P_i(n))+h(P_j(n))$. The local triangle inequalities bound
-each summand by its polynomial's degree times $\log(n+2)$ plus a computable constant
-depending on the coefficients. This proves \eqref{eq:coordinate-height} independently of
-$Y$ or its model.
+For the boundary estimate, multiply all $P_i$ by a common integer
+to make their coefficients integral; the point $y_n$ is unchanged.
+Take $S$ to contain the archimedean places and the finite places where
+some $\alpha_i$ is not a unit. Enlarge $S$ to spread out the graph of
+$\pi$ over the ring of $S$-integers, using an embedding
+$X\hookrightarrow\mathbb P^M$. A proper model is obtained from the
+graph in $\mathbb P^M\times(\mathbb P^1)^d$ by clearing the denominators
+in its defining equations. If needed one can invert the finitely many
+primes required for a monic Gr\"obner basis, giving a flat model.
+For the boundary model take the inverse image of the union of the zero
+and infinity sections in the projective-line factors. Its generic
+support is $D$, and contact is tested in the original torus coordinates.
 
-For the boundary estimate, multiply the $P_i$ by one common integer to make their
-coefficients integral. This leaves \eqref{eq:coordinates} unchanged. Take $S$ to contain
-the archimedean places, the finite places where a base $\alpha_i$ is not a unit, and the
-finitely many places excluded by the integral models of $\pi$ and the boundary identity
-\eqref{eq:boundary}. The exclusions are effective: clear the denominators in the equations
-for the maps and the identities expressing equality of the two supports~\cite[Lemma
-2.2]{vojta}.
-
-If $\mathfrak p\notin S$ divides none of the $P_i(n)$ for $i\in I$, all coordinates of
-$y_n$ are units at $\mathfrak p$. The reduction of $x_n$ therefore misses $D$. Each prime
-of contact contributes $\log\operatorname{Norm}\mathfrak p/[K:\mathbb Q]$ only once to the
-truncated count, which gives the first inequality in \eqref{eq:boundary-count}. To obtain
-the second, bound each polynomial value at every embedding of $K$ into $\mathbb C$. In the
-simple-root case all $P_i$ are constant, so the count is bounded independently of $n$.
+If $\mathfrak p\notin S$ divides none of the $P_i(n)$ with $i\in I$,
+every coordinate of $y_n$ is a unit at $\mathfrak p$. Properness gives
+a reduction of $x_n$, and that reduction misses the boundary. Each
+possible contact is therefore charged to a prime dividing at least
+one $P_i(n)$; counting such primes at most once gives the norm bound in
+\eqref{eq:boundary-count}. Bounding $P_i(n)$ at each embedding
+$K\hookrightarrow\mathbb C$ gives the logarithmic bound with
+computable constants. In particular, if all $P_i$ are constant the
+truncated count is bounded independently of $n$.
 \end{proof}
 
 \subsection{The cutoff on a component}\label{sec:23-the-cutoff-on-a-component}
 
 \begin{lemma}[Effective height comparison]\label{lemma:2.3}
-On the model of Lemma~\ref{lemma:2.1}, one can compute a very ample bundle $A$, an integer
-$m>0$, an effective divisor $E$, and a constant $c_5$ such that
+On the model of Lemma~\ref{lemma:2.1}, one can compute a very ample
+line bundle $A$, an integer $m>0$, an effective divisor $E$, and
+height presentations for $A$ and $L$ such that
 \begin{equation}\label{eq:height-comparison}
 m h_L(x)\ge h_A(x)-c_5
-\qquad (x\notin\operatorname{Supp}E).
+\qquad (x\notin\operatorname{Supp}E)
 \end{equation}
-
-The height $h_A$ may be chosen so that $h_A(x_n)\ge h(y_{n,i})$ for each coordinate of
-$y_n\in U(K)$.
+for a computable rational $c_5\ge 0$. The choice of $h_A$ satisfies
+$h_A(x_n)\ge h(y_{n,i})$ for every coordinate of $y_n$ whenever
+$x_n$ is defined.
 \end{lemma}
 
 \begin{proof}
-Choose a very ample bundle $H_X$ and take $A=H_X\otimes\pi^*\mathcal O_P(1,\ldots,1)$. In
-the product presentation its height is the sum of the projective height from $H_X$ and the
-heights of the coordinates of $\pi(x)$. In particular it dominates every coordinate
-height.
+Take $A=H_X\otimes\pi^*\mathcal O_P(1,\ldots,1)$ for a very ample
+bundle $H_X$. Use products of embedding coordinates for $H_X$ and the
+pullbacks of the coordinate sections of $\mathcal O_P(1,\ldots,1)$.
+This is the Segre presentation of a very ample bundle. Its height is
+the sum of the embedding height on $X$ and the coordinate heights of
+$\pi(x)$, so it dominates each coordinate height.
 
-Compute $H^0(X,L^{\otimes m}\otimes A^{-1})$ for successive $m\ge 1$ until it is nonzero.
-Bigness of $L$ guarantees termination. Choose a nonzero section and let $E$ be its zero
-divisor. To obtain a computable constant in \eqref{eq:height-comparison}, choose a
-globally generated twist $M$ such that $\mathcal O(E)\otimes M$ is also globally
-generated. To a generating list of sections for the latter bundle, add the defining
-section of $E$ times the generators of $M$. Away from $E$, the height from this sublist
-alone is $h_M$. The full list has height at least $h_M$. Write $L$ as the difference of
-two globally generated bundles to fix its height presentation. Comparing the presentation
-of $\mathcal O(E)$ with that of $L^{\otimes m}\otimes A^{-1}$ gives
-\eqref{eq:height-comparison}, using homogeneous ideal identities and bounds on their
-coefficients~\cite[Lemma 2.2]{vojta}.
+To make the height presentations effective, start with finite affine
+trivializations of $L$ and $A$. For $L=\omega_X(D)$ these are obtained
+by taking determinants of regular differentials on the smooth charts
+and using local equations for $D$. A proposed section is a tuple of local
+functions whose values agree under the transition maps. Agreement and
+whether the tuple is nonzero are checked in the affine coordinate rings.
+
+Enumerate $m\ge1$ together with candidate tuples representing a nonzero
+global section of $L^{\otimes m}\otimes A^{-1}$. Bigness of $L$ gives
+such a section for some $m$ by Kodaira's lemma. The joint enumeration
+therefore terminates. Let $E$ be the zero divisor of the section found.
+
+Twisting by a sufficiently high power of $H_X$ presents $L$ as the tensor quotient
+of two globally generated bundles. To present $\mathcal O(E)$ choose
+a power $M$ of $H_X$ for which $\mathcal O(E)\otimes M$ is globally
+generated. These generating lists can be found by enumerating powers
+and finite lists of sections together: on each affine chart the
+list must generate the unit ideal, an ideal membership test.
+Append to the generating list for $\mathcal O(E)\otimes M$ the
+products of the defining section of $E$ and the generators of $M$.
+Off $E$, this sublist has projective height $h_M$, so the full list
+has height at least $h_M$. This presentation gives
+$h_{\mathcal O(E)}\ge 0$ there.
+
+The identity $\mathcal O(E)\simeq L^{\otimes m}\otimes A^{-1}$ compares
+the presented heights up to a computable additive constant. Indeed,
+after tensoring with a common globally generated twist, the comparisons
+reduce to coefficient bounds in polynomial expressions for the lists
+and homogeneous ideal identities showing that they generate, as in
+\cite[Lemma 2.2]{vojta}. Such identities are found by ideal membership
+and give numerical bounds by the local triangle inequalities.
+This gives \eqref{eq:height-comparison} for the presentations used below.
 \end{proof}
 
 \begin{proposition}[Effective cutoff outside a proper closed subset]\label{proposition:2.4}
-Under the hypotheses of Lemma~\ref{lemma:2.1}, one can compute a proper closed subset
-$W\subsetneq Y$ and an integer $N_Y$ such that $y_n\in Y\setminus W$ implies $n\le N_Y$.
+Under the hypotheses of Lemma~\ref{lemma:2.1}, one can compute a proper
+closed subset $W\subsetneq Y$ and an integer $N_Y$ such that
+$y_n\in Y\setminus W$ implies $n\le N_Y$.
 \end{proposition}
 
 \begin{proof}
-Use the lifts $x_n$ and set of places $S$ from Lemma~\ref{lemma:2.2}. Apply~\cite[Theorem
-A]{vojta} to $(X,D)$ with the height presentations of Lemma~\ref{lemma:2.3}, degree bound
-one over $K$, and $\epsilon=1/(2m)$. It computes a proper closed subset $Z\subsetneq X$
-and a constant $C$ such that
+Apply the effective truncated Vojta inequality~\cite[Theorem A]{vojta}
+to $(X,D)$ with the model of Lemma~\ref{lemma:2.2} and the height
+presentations of Lemma~\ref{lemma:2.3}. The auxiliary bundle $A$ is very
+ample, hence big. Use degree bound one over $K$ and
+$\epsilon=1/(2m)$. This computes a proper closed set $Z\subsetneq X$
+containing $D$ and a constant. Adding a rational upper bound for the
+logarithmic root discriminant of $K$ gives a computable $C$ such that
 \[
 h_L(x_n)\le N_S^{(1)}(D,x_n)+\frac{1}{2m}h_A(x_n)+C
 \qquad(x_n\notin Z).
 \]
 
-Here $C$ absorbs the fixed logarithmic root discriminant of $K$, since the lift $x_n$ is
-$K$-rational. Combining \eqref{eq:boundary-count} and \eqref{eq:height-comparison}, we
-obtain, outside $Z\cup\operatorname{Supp}E$,
+For $x_n\notin Z\cup\operatorname{Supp}E$, \eqref{eq:height-comparison}
+allows us to absorb the $h_A$ term into the left-hand side:
 \[
 \frac{1}{2m}h_A(x_n)
-\le N_S^{(1)}(D,x_n)+C+\frac{c_5}{m}
-\le c_3\log(n+2)+c_6 .
+ \le N_S^{(1)}(D,x_n)+C+\frac{c_5}{m}
+ \le c_3\log(n+2)+c_6,
 \]
-
-The lower bound \eqref{eq:coordinate-height} and $h_A(x_n)\ge h(y_{n,i})$ now give $\delta
-n\le b_1\log(n+2)+b_2$ for computable positive rationals $b_1,b_2$. For $n\ge 2$,
-$\log(n+2)\le 2\sqrt{n+2}\le 3\sqrt n$. We may therefore take
+where $c_6=c_4+C+c_5/m$. The lower bound
+\eqref{eq:coordinate-height} now gives
+$\delta n\le b_1\log(n+2)+b_2$ for computable positive rationals
+$b_1,b_2$. For $n\ge 2$, $\log(n+2)\le 2\sqrt{n+2}\le 3\sqrt n$,
+so we can take
 \begin{equation}\label{eq:cutoff}
 N_Y=\left\lceil\max\left\{2,\left(\frac{6b_1}{\delta}\right)^2,
-                              \frac{2b_2}{\delta}\right\}\right\rceil .
+                           \frac{2b_2}{\delta}\right\}\right\rceil.
 \end{equation}
+If $n>N_Y$, both $3b_1\sqrt n$ and $b_2$ are strictly less than
+$\delta n/2$, a contradiction.
 
-For $n>N_Y$, each of $3b_1\sqrt n$ and $b_2$ is strictly less than $\delta n/2$, a
-contradiction.
-
-The cutoff applies to points of $U$ whose lifts avoid $Z\cup\operatorname{Supp}E$. To
-account for all other points, set
+Finally set
 \[
 W=(Y\setminus U)\cup\bigl(Y\cap\pi(Z\cup\operatorname{Supp}E)\bigr).
 \]
-
-The image in this expression is closed by properness and computable by projective
-elimination. Its dimension is less than $\dim Y$ because both $Z$ and
-$\operatorname{Supp}E$ are proper closed subsets of the irreducible variety $X$ and $\dim
-X=\dim Y$. Since $U$ is dense, $W$ is proper.
+The second set in this union is closed in $Y$ by properness and can be
+computed by projective elimination. Both it and $Y\setminus U$ have
+dimension less than $\dim Y$: for the second set use
+$\dim X=\dim Y$ and that $Z$ and $\operatorname{Supp}E$ are proper
+closed subsets of the irreducible variety $X$.
+Every point of $Y\setminus W$ has a lift to which the bound applies.
 \end{proof}
 
 \section{Descent and termination}\label{sec:3-descent-and-termination}
+
 \subsection{Descent on the exceptional locus}\label{sec:31-descent-on-the-exceptional-locus}
 
 \begin{proposition}[Bound for a minimal vanishing sum]\label{proposition:3.1}
-For a fixed normalized sum as in Section~\ref{sec:12-normalized-minimal-sums}, one can
-compute a bound $C(H)$ on the indices for which $y_n\in H\setminus B$.
+For a fixed normalized sum as in Section~\ref{sec:12-normalized-minimal-sums},
+one can compute a bound $C(H)$ on the indices for which $y_n\in H\setminus B$.
 \end{proposition}
 
 \begin{proof}
-More generally, compute such a bound $C(Y)$ for $y_n\in Y\setminus B$ on each
-geometrically irreducible closed subvariety $Y\subseteq H$. If $Y\subseteq B$, there are
-no such indices and we may return zero. If $\dim Y=0$, compute the algebraic points of $Y$
-and an upper bound on their coordinate heights. Combining this bound with
-\eqref{eq:coordinate-height} yields a cutoff by \eqref{eq:cutoff}, with the constants
-appropriate to this case. No application of Vojta's inequality is needed.
+Fix one $i\in I\setminus\{j\}$ for the lower bound
+\eqref{eq:coordinate-height}. We compute a bound $C(Y)$ for the
+indices with $y_n\in Y\setminus B$, by induction on dimension for
+geometrically irreducible closed $Y\subseteq H$.
 
-For $\dim Y>0$, apply Proposition~\ref{proposition:2.4} to obtain $N_Y$ and $W$. Compute
-the geometric irreducible components of $W$, extending the number field as needed. Keep
-the components $Y_1,\ldots,Y_t$ not contained in $B$ and put
+If $Y\subseteq B$, as tested by ideal membership in the coordinate
+ring of the torus, return zero, since there are no such indices.
+If $\dim Y=0$, compute an upper bound $h_0$ for the height of the
+chosen coordinate on $Y$. For example, in the finite coordinate
+algebra of $Y$, the characteristic polynomial of multiplication
+by that coordinate vanishes at each of its possible values.
+Its algebraic roots can be found exactly, and their heights
+bounded above by a rational number. Thus a point $y_n$ of $Y$
+satisfies
+\[
+\delta n\le c_1\log(n+2)+c_2+h_0.
+\]
+Taking positive rational majorants for the coefficients on the
+right, \eqref{eq:cutoff} gives the desired bound.
+
+For $\dim Y>0$ and $Y\not\subseteq B$, Proposition~\ref{proposition:2.4}
+gives $N_Y$ and $W\subsetneq Y$. Compute the geometric irreducible
+components $Y_1,\ldots,Y_t$ of $W$ not contained in $B$ by absolute
+primary decomposition. This produces equations over finite
+extensions of $K$, which we use as the coefficient fields on the
+respective branches. The points $y_n$, already defined over $K$,
+remain rational over these fields. Every $Y_j$ has smaller
+dimension than $Y$, so its bound is computable by induction.
+Set
 \[
 C(Y)=\max\{N_Y,C(Y_1),\ldots,C(Y_t)\}.
 \]
+If $y_n\in Y\setminus B$ and $n\le N_Y$, this bounds $n$.
+If $n>N_Y$, then $y_n\in W\setminus B$ by the proposition. At least one
+component containing $y_n$ is retained, since a component contained in
+$B$ cannot contain $y_n$. Its bound applies. This also covers $t=0$:
+there are then no points of $W\setminus B$. Every branch has strictly
+decreasing dimension and each step has finitely many children.
 
-If $n>N_Y$ and $y_n\in Y\setminus B$, then $y_n\in W\setminus B$, hence $y_n$ belongs to
-at least one of the retained components. This proves the bound by induction on dimension.
-The recursion terminates because the number of components is finite and each child has
-strictly smaller dimension.
-
-Start at $Y=H$. Eliminating one coordinate shows that $H$ is isomorphic to an open subset
-of $\mathbb A^{d-1}$ and is thus geometrically irreducible. For a two-term sum, $H$ is a
-single point and the zero-dimensional case applies immediately.
+Finally, $H$ is geometrically irreducible: eliminating one coordinate
+identifies it with the open subset of $\mathbb A^{d-1}$ where the other
+coordinates and $1$ plus their sum are all nonzero. For a two-term
+sum this is a single point. Use $Y=H$ to obtain the required bound.
 \end{proof}
 
 \subsection{Reconstruction of the zero set}\label{sec:32-reconstruction-of-the-zero-set}
 
 \begin{proof}[Proof of Theorem~\ref{theorem:1}]
-Compute the data of Proposition~\ref{proposition:1.1} and test the initial indices
-$0,\ldots,s-1$. For each residue class, if \eqref{eq:sequence} is the empty sum, include
-the progression $s+a+q\mathbb N$ in the output. On any other class, take the maximum of
-the bounds in Proposition~\ref{proposition:3.1} over all choices of $I$, taking zero if
-there are none. By Lemma~\ref{lemma:1.2}, only indices up to this bound and indices in
-$\mathcal E_a$ can be zeros. Evaluate the original recurrence at the corresponding indices
-$s+a+qn$, retaining exactly the zeros. These and the zeros in the initial prefix form $F$.
-Together with the recorded progressions they give the asserted zero set.
+Compute $s,q$ and the formulas of Proposition~\ref{proposition:1.1}.
+Let $\mathcal R=\{0,\ldots,q-1\}$ and let $\mathcal A\subseteq\mathcal R$
+consist of the classes whose sum in \eqref{eq:sequence} is empty.
+For each $a\in\mathcal R\setminus\mathcal A$ and each subset $I$ of
+at least two terms of its sum, compute the bound $C_{a,I}$ given
+by Proposition~\ref{proposition:3.1}. Put
+\[
+N_a=\max\bigl(\{0\}\cup\{C_{a,I}: |I|\ge 2\}\bigr),
+\qquad B_a=\mathcal E_a\cup\{0,\ldots,N_a\}.
+\]
+In particular $N_a=0$ if there are no such subsets. Define the finite
+candidate set
+\[
+\mathcal C=\{m\in\mathbb N:m<s\}
+\;\cup\!\bigcup_{a\in\mathcal R\setminus\mathcal A}
+           \{s+a+qn:n\in B_a\}.
+\]
+Evaluate the original recurrence at the indices in $\mathcal C$
+using exact rational arithmetic, and set $F=\{m\in\mathcal C:u_m=0\}$.
+The progressions in the output are $s+a+q\mathbb N$ for $a\in\mathcal A$.
+
+Every $m\in F$ is a zero by the evaluation test. If $m$ belongs to
+one of the recorded progressions, its sum in \eqref{eq:sequence} is
+empty, so $u_m=0$ as well.
+
+Conversely, suppose $u_m=0$. If $m<s$, it was tested and included
+in $F$. If $m\ge s$, division of $m-s$ by $q$ gives a unique expression
+$m=s+a+qn$ with $a\in\mathcal R$ and $n\in\mathbb N$. For
+$a\in\mathcal A$ this puts $m$ on a recorded progression. Otherwise
+either $n\in\mathcal E_a$, or Lemma~\ref{lemma:1.2} gives a minimal
+vanishing subsum indexed by some $I$. In the latter case
+$n\le C_{a,I}\le N_a$. Thus $n\in B_a$ in both cases, and
+$m\in F$ because the evaluation test succeeds at $m$.
+
+This proves the claimed equality of zero sets. The procedure returns
+yes precisely when $F\ne\varnothing$ or $\mathcal A\ne\varnothing$.
 \end{proof}
 
 \appendix
+\section{Comparison with concurrent proofs}\label{app:comparison}
+
+\subsection{Alp\"oge, Anonymous, and Claude}
+
+On 7 December 2026, Alp\"oge and an anonymous collaborator released Lean
+statements including an explicit bound for the Skolem problem~\cite{alpoge}.
+Sutherland received the proof files on 12 December. His
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/timeline.txt}{verification log}
+records a successful comparison against \texttt{SkolemProblem.Statement}
+at 00:23:09 UTC on 13 December. The
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{source archives}
+are now public. We do not know when the proof files were first made public.
+The archive also contains their proof of
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html\#VojtaConjectureProved}{a form of the truncated Vojta inequality with explicit bounds}.
+
+Their Skolem proof and ours pass to nondegenerate residue classes
+and examine minimal vanishing subsums. In the Alp\"oge development, a height bound for such
+a subsum counts the finite places at which its terms do not all have the
+same valuation, and includes an explicit discriminant term
+(\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/Arithmetic_part4of14.tar.gz}{\texttt{P.M41196}}, \texttt{w716406}).
+After division by one term, this is the same boundary-contact test that
+we use outside the fixed excluded places.
+Their height bound uses a quantitative inequality for linear forms.
+The exceptional subspaces furnished by that inequality are excluded:
+membership in one forces a proper subsum to vanish
+(\texttt{P.M42570}, \texttt{w239715}). The bound on a zero index then
+compares the linear growth of the height of a power of a nontorsion root
+quotient with the logarithmic growth of the heights of the polynomial
+values (\texttt{P.M18667}, \texttt{w781877}).
+
+Our proof also compares these two growth rates. Instead of excluding
+special linear subspaces, we apply OpenAI's effective truncated Vojta
+theorem~\cite[Theorem A]{vojta} on each resolved component, compute a
+proper closed exceptional set, and descend on its components. The
+Alp\"oge group's checked theorem gives an algorithm for the zero set
+and explicit first-zero and eventual-periodicity bounds for integer
+recurrences in terms of their order and input size
+(\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html\#SkolemProblemProved}{\texttt{SkolemProblem.Statement}}).
+Their integer-input result also applies to rational recurrences by
+scaling $u_n$ to $CD^n u_n$ for suitable positive integers $C,D$.
+Our cutoff is computed for each input without invoking their explicit
+bounds.
+
+\subsection{Goel's proof}
+
+Goel posted an AI-assisted proof in prose on
+\href{https://hexagonmath.org/2612.01979v1}{Hexagon Math}, establishing
+decidability of the Skolem problem over every finitely generated
+commutative ring~\cite[Theorem 2(c)]{goel}. In the
+\href{https://hexagonmath.org/pdf/2612.01979v1\#page=32}{acknowledgments}
+he credits most of the work to Anthropic's Claude, OpenAI's ChatGPT, and
+Google's Gemini, working under his direction.
+
+Goel dates the first version of his paper to 13 December 2026.
+DataCite records registration of the
+\href{https://api.datacite.org/dois/10.5281/zenodo.25179554}{DOI for version~1.04}
+at 06:49:14 UTC on 14 December. Hexagon Math dates its posted version to
+the same day.
+
+Our argument and Goel's argument overlap over number fields: both
+normalize a minimal vanishing sum, rule out positive-dimensional
+stabilizers, and descend on the exceptional locus in Vojta's inequality.
+Goel first proves a height bound on subvarieties of a torus hyperplane,
+then applies it to polynomial-exponential equations in several
+indices~\cite[Lemma 6.1, Proposition 6.2 and Theorem 6.3]{goel}.
+We bound a single index directly on each component. Goel's extension
+to rings of arbitrary characteristic uses Dong and Shafrir~\cite{dong}
+in positive characteristic. His 33-page version~1.04 does not include
+a Lean formalization; the Hexagon Math record lists one as planned
+for version~2.
+
+On 14 December, OpenAI Dot outlined our proof at 10:53 UTC.
+The \href{https://github.com/alexlegeartis/MathNotSlop/commit/22fa5a61b8fe13587462737525cae390588e7a3a}{first commit containing our proof}
+is timestamped 11:03:01 UTC. Both events followed Sutherland's verification
+and the DOI registration for Goel's preprint. The earliest reference
+to Goel's preprint we found in our correspondence with Dot is at 21:18
+UTC that day. We do not know whether our Dot had encountered Goel's
+preprint or the Lean sources of Alp\"oge, Anonymous, and Claude before
+outlining our proof.
+
 \section{Lean formalization}\label{app:lean}
 
-The Lean proof has the same input and output as Theorem~\ref{theorem:1}. Its algorithm
-searches for finite certificates in place of several of the constructions in the written
-proof. Soundness shows that each accepted certificate gives a valid bound. Existence of a
-certificate for each input proves termination of the search.
+In our Lean development~\cite{skolemlean} we prove the conclusion of Theorem~\ref{theorem:1}
+for rational recurrences. It uses the same reduction to minimal sums
+and the effective Vojta inequality, but it does not implement the
+written algorithm verbatim. It searches for finite certificates
+in place of several geometric constructions and proves both
+that a valid certificate exists and that an accepted one gives
+a correct bound.
 
 \subsection{Checking the residue-class formulas}\label{sec:a1-checking-the-residue-class-formulas}
 
-The formal counterpart of Proposition~\ref{proposition:1.1} checks a proposed
-decomposition. A certificate describes a number field by a monic irreducible polynomial
-and gives an exponential-polynomial formula on each residue class. After removing the
-zero-root prefix, the checker compares the first $r+\sum_i\ell_i$ values on each class,
-where $\ell_i$ is the number of coefficients of $P_i$. The shifts of the difference span a
-space of dimension at most this bound. A later first disagreement would produce more
-linearly independent shifts than the dimension allows.
+The formal counterpart of Proposition~\ref{proposition:1.1} checks a
+proposed number field and exponential-polynomial formulas on the
+residue classes. After removing the zero-root prefix, it compares
+the first $r+\sum_i\ell_i$ terms on each class, where $r$ is the order
+of the trimmed recurrence and $\ell_i$ is the length of the coefficient
+list for $P_i$. The shifts of the difference span a space of dimension
+at most $r+\sum_i\ell_i$. A later first disagreement would make the
+shifts up to that index linearly independent, since they have distinct
+first nonzero indices. This is the check proved correct by
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemCheckedPhaseCompiler.lean\#L50-L60}{\texttt{matchesPhase\_iff}}.
 
-The checker verifies that the bases are nonzero and that no quotient of distinct bases is
-a root of unity by testing orders up to $2D^2$, where $D$ bounds the field degree.
-Factorization and grouping prove that a valid certificate exists.
+The checker also verifies nonzero bases and tests quotients for torsion
+of order at most $2D_0^2$, where $D_0$ bounds the field degree.
+Factoring and grouping show that an acceptable proposal exists, so
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemCheckedPhaseCompiler.lean\#L115-L123}{\texttt{compilePhases\_dom}}
+proves termination of the search.
 
 \subsection{The geometry of the height bound}\label{sec:a2-the-geometry-of-the-height-bound}
 
-In place of the product of projective lines in Lemma~\ref{lemma:2.1}, Lean uses the
-projective closure of $[1:y_1:\cdots:y_d]$ and a Segre embedding that retains the original
-coordinates. The formalization of~\cite{vojta} supplies a resolution whose reduced inverse
-image of the coordinate boundary has simple normal crossings.
+Our Lean proof uses the projective closure of $[1:y_1:\cdots:y_d]$ and a Segre
+embedding that retains those coordinates. The resolution available in
+the formalization of~\cite{vojta} supplies simple normal crossings
+for the reduced inverse image of the coordinate boundary.
 
-Lean proves bigness without invoking Abramovich's theorem: the function field is algebraic
-over the field generated by ratios of minors of logarithmic differentials. The argument
-also gives a polynomial relation that bounds a coordinate height in terms of the
-log-canonical height. This replaces Lemma~\ref{lemma:2.3}. In Theorem A of~\cite{vojta}
-the formal proof uses the same bundle $L$ for both heights, with degree bound one and
-$\epsilon=1/2$, avoiding an auxiliary ample bundle and a search for a section of $mL-A$.
+For bigness we use
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemModelRatios.lean\#L671-L705}{\texttt{fixedRank\_big\_of\_projective\_orbit}}.
+It shows that the function field is algebraic over the field of ratios of
+the minors of the logarithmic differentials, without invoking Abramovich's
+theorem. The resulting polynomial
+relations bound the orbit coordinate heights in terms of the
+log-canonical height, as checked by
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemModelHeight.lean\#L373}{\texttt{orbit\_height\_le\_logSelf}}.
+Consequently the formal proof uses the log-canonical bundle $L$ both
+as the log-canonical term and as the auxiliary big bundle in Theorem A,
+with degree bound one and $\epsilon=1/2$. There is no separate ample
+height or search for a section of $L^{\otimes m}\otimes A^{-1}$.
 
 \subsection{A finite certificate for descent}\label{sec:a3-a-finite-certificate-for-descent}
 
-In place of the geometric decomposition of
-Section~\ref{sec:31-descent-on-the-exceptional-locus}, Lean works with polynomial ideals.
-A certificate for a prime ideal specifies the model, the lift, and the equations for the
-boundary and heights over a single field. The checker reruns the algorithm of~\cite{vojta}
-for the recorded number of steps. If the lift is defined where $g\ne 0$, let $p$ be the
-numerator obtained by pulling back an equation for the exceptional set and clearing
-denominators. Then every relevant point above the bound satisfies $gp=0$, including points
-where the lift is undefined. The checker verifies that $gp$ is outside the original prime
+Rather than decomposing exceptional loci into irreducible components,
+our Lean proof uses polynomial ideals. At a prime ideal, the
+certificate specifies the model, lift, boundary and height data over
+one field. The checker replays the Vojta solver for the recorded
+number of steps. On an open set where the lift denominator $g$ is
+nonzero, pull back an equation of the exceptional set and clear denominators
+to obtain a polynomial $p$. Every sufficiently late point satisfies
+$gp=0$: either $g=0$ or the lift lies in the exceptional set.
+The certificate checks nonmembership of $gp$ in the original prime
 ideal, so adjoining it strictly enlarges that ideal.
 
-For a nonprime proper ideal $\mathfrak a$, take $a,b\notin\mathfrak a$ with
-$ab\in\mathfrak a$ and pass to $\mathfrak a+(a)$ and $\mathfrak a+(b)$. The zero loci of
-these strictly larger ideals cover that of $\mathfrak a$. Noetherian induction gives a
-finite tree of certificates. The program searches for such a tree with children listed
-before their parents and checks the covering identities; the search does not perform
-resolution or irreducible decomposition.
+At a proper nonprime ideal $\mathfrak a$, take $a,b\notin\mathfrak a$
+with $ab\in\mathfrak a$. The zero loci of $\mathfrak a+(a)$ and
+$\mathfrak a+(b)$ cover the zero locus of $\mathfrak a$, and both
+ideals are strictly larger. Noetherian induction gives a finite tree.
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemDescentSearch.lean\#L112-L132}{\texttt{findBound\_dom} and \texttt{findBound\_sound}}
+establish termination and soundness for the corresponding certificate
+search. The concrete checker meets the local hypotheses of both lemmas
+by
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteResolves.lean\#L17-L23}{\texttt{concrete\_resolvesBlocks}}.
+The search does not execute a resolution or a geometric irreducible
+decomposition.
 
 \subsection{The zero-set and decision theorems}\label{sec:a4-the-zero-set-and-decision-theorems}
 
-The
-\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteZeroSet.lean\#L31-L33}{zero-set
-theorem} (\texttt{computeZeroSet\_correct}) proves exact membership at every original
-index. The
-\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteZeroSet.lean\#L41-L43}{decision
-theorem} (\texttt{decideSkolem\_correct}) proves that the answer is true exactly when the
-set is nonempty. The
-\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteZeroSet.lean\#L20-L43}{computability
-proofs} establish termination without a running-time bound. Lean reports only
-\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} as axioms. The
-repository
-\href{https://github.com/alexlegeartis/SkolemProblem/blob/main/lean/CROSSWALK.md}{matches
-each step to its Lean declarations} and gives
-\href{https://github.com/alexlegeartis/SkolemProblem/blob/main/lean/README.md}{instructions
-for replaying the proof}.
+The last step of Section~\ref{sec:32-reconstruction-of-the-zero-set}
+corresponds to
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemRawZeroOutput.lean\#L29-L60}{\texttt{rawReport\_spec}}.
+The Lean algorithm uses one common cutoff for all residue classes,
+tests the prefix and the indices below that cutoff, and starts its
+progressions at the cutoff rather than at local index zero.
+The period is the length of a nonempty list of class indicators, as
+proved in
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemRationalFinalWire.lean\#L71-L97}{\texttt{trimReportPlan\_spec}},
+so the recorded steps are positive. The correctness proof uses
+division with remainder to show both directions of membership in
+the finite list and progressions.
+
+In the \href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteZeroSet.lean\#L20-L43}{final Lean module},
+\texttt{computable\_computeZeroSet} proves computability from the finite
+input alone, and \texttt{computeZeroSet\_correct} proves exact membership
+in the output at every original index. Likewise
+\texttt{computable\_decideSkolem} and \texttt{decideSkolem\_correct}
+prove computability and correctness of the yes/no decision.
+The signatures require no supplied period, cutoff or certificate. Lean
+reports only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} as axioms for the four declarations.
+The repository gives a
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/main/lean/CROSSWALK.md}{step-by-step cross-reference}
+and
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/main/lean/README.md}{replay instructions}.
 
 \section*{Acknowledgments}
 
-OpenAI Dot helped develop the reduction to the effective truncated Vojta theorem, write
-and revise this note, and formalize the argument in Lean.
+OpenAI Dot helped develop the reduction to the effective truncated
+Vojta theorem, write and revise this note, and formalize the argument
+in Lean.
 
-\begin{thebibliography}{8}
+\begin{thebibliography}{11}
 
 \bibitem{skolem}
-T. Skolem, \emph{Ein Verfahren zur Behandlung gewisser exponentialer Gleichungen},
-Comptes rendus du congrès des mathématiciens scandinaves (1934).
+T. Skolem, \emph{Ein Verfahren zur Behandlung gewisser exponentialer Gleichungen
+und diophantischer Gleichungen}, Comptes rendus du 8e Congrès des mathématiciens
+scandinaves, Stockholm, 1934, pp.~163--188.
+
+\bibitem{lech}
+C. Lech, \href{https://doi.org/10.1007/BF02590997}{\emph{A note on recurring series}},
+Arkiv för Matematik 2 (1953), 417--421.
 
 \bibitem{abramovich}
 D. Abramovich, \href{https://www.numdam.org/item/CM_1994__90_1_37_0/}{\emph{Subvarieties
@@ -486,17 +742,22 @@ OpenAI,
 conjecture and strong Bombieri--Lang}}, 11 December 2026.
 
 \bibitem{alpoge}
-L. Alpöge, \href{https://alpo.ge/statements_only.tar.gz}{statement archive}, 7 December
-2026, \texttt{SkolemProblem.lean}. See also
-\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{Rubinstein's
-index} and Andrew Sutherland's
-\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html}{verification and Lean sources}.
+L. Alp\"oge, Anonymous, and Claude,
+\href{https://alpo.ge/statements_only.tar.gz}{Lean statement archive},
+7 December 2026, \texttt{SkolemProblem.lean} and
+\texttt{VojtaConjecture.lean}. See also M. Rubinstein's
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{index}
+and A. Sutherland's verification of the
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html\#SkolemProblemProved}{Skolem}
+and
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html\#VojtaConjectureProved}{Vojta}
+statements.
 
 \bibitem{goel}
 D. Goel,
-\href{https://github.com/david44hello/paper_skolem-problem-commutative-rings/blob/a0dbd83483b171417f1c4e4d04b7af6666142bed/paper/Goel_skolem_commutative_rings.pdf}{\emph{The
-Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring}}, preprint
-v1.04, 14 December 2026. See also the \href{https://hexagonmath.org/2612.01979v1}{Hexagon record}.
+\href{https://doi.org/10.5281/zenodo.25179554}{\emph{The Skolem Problem Is
+Decidable in Every Finitely Generated Commutative Ring}}, preprint
+v1.04, 14 December 2026; \href{https://hexagonmath.org/2612.01979v1}{Hexagon Math 2612.01979v1}.
 
 \bibitem{luca}
 F. Luca, J. Ouaknine and J. Worrell,
@@ -507,6 +768,16 @@ problem}}, arXiv:2607.15510 (2026).
 R. Dong and D. Shafrir,
 \href{https://arxiv.org/abs/2510.27603v3}{\emph{The Skolem problem in rings of
 positive characteristic}}, arXiv:2510.27603v3 (2026).
+
+\bibitem{rudin}
+A. Kravatskiy, \emph{Rudin's Conjecture on Squares in Arithmetic Progressions from
+the $abc$ Conjecture}, \href{https://arxiv.org/abs/2611.37753v1}{\mbox{arXiv:2611.37753v1}},
+27 November 2026.
+
+\bibitem{skolemlean}
+A. Kravatskiy, \emph{Lean formalization of Decidability of the Skolem Problem
+from Vojta's Conjecture}, SkolemProblem, 2026.
+\href{https://github.com/alexlegeartis/SkolemProblem/blob/6f6568d1200bfedeb68ecbe658503c4bf043b0d6/lean/SkolemConcreteZeroSet.lean\#L20-L43}{Commit \texttt{6f6568d}}.
 
 \end{thebibliography}
 

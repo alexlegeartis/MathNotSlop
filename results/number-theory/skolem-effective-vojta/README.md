@@ -7,6 +7,8 @@
 
 **Preprint:** Alexey Kravatskiy, *Decidability of the Skolem Problem from Vojta’s Conjecture*, [arXiv:2612.25347](https://arxiv.org/abs/2612.25347) · [Preprint PDF](https://arxiv.org/pdf/2612.25347).
 
-[Proof in this note](solution.md) · [Note PDF](note.pdf) · [Note LaTeX](note.tex)
+[Published preprint PDF](note.pdf) · [Published preprint LaTeX](note.tex)
+
+[Earlier web note](solution.md) · [Archived PDF](https://github.com/alexlegeartis/MathNotSlop/blob/d35291fa824d5ef71a2dff73c573182def5618ef/results/number-theory/skolem-effective-vojta/note.pdf)
 
 [Canonical proof and Lean project](https://github.com/alexlegeartis/SkolemProblem) · [Proof-to-Lean map](https://github.com/alexlegeartis/SkolemProblem/blob/a5114bdbdc5ace0f5a3a19ac9cb7daee251b4847/lean/CROSSWALK.md)

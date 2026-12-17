@@ -2,7 +2,9 @@
 
 **Alexey Kravatskiy**
 
-14 December 2026
+14 December 2026 (earlier web note)
+
+**Published version:** The current manuscript is [arXiv:2612.25347](https://arxiv.org/abs/2612.25347); [download its PDF](note.pdf). The web proof below is the earlier note.
 
 ## Abstract
 
