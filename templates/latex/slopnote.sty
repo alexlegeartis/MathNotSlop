@@ -1,31 +1,50 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{slopnote}[2026/12/17 SLOP research note typography]
-\RequirePackage[T1]{fontenc}
-\RequirePackage{lmodern,amsmath,amssymb,amsthm}
-\RequirePackage[margin=1in,footskip=30pt]{geometry}
-\RequirePackage{microtype}
+\ProvidesPackage{slopnote}[2026/12/20 SLOP research note typography]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \@ifpackageloaded{fontenc}{}{\RequirePackage[T1]{fontenc}}
+  \RequirePackage{lmodern}
+\fi
+\RequirePackage{amsmath,amssymb,amsthm}
+\@ifpackageloaded{geometry}{}{\RequirePackage{geometry}}
+\geometry{a4paper,margin=1in,footskip=30pt}
+\@ifpackageloaded{microtype}{}{\RequirePackage{microtype}}
 \RequirePackage{etoolbox}
-\RequirePackage[hidelinks]{hyperref}
+\@ifpackageloaded{hyperref}{}{\RequirePackage[hidelinks]{hyperref}}
 
-% Use with \documentclass[12pt,a4paper]{article}.
-\AtBeginDocument{\linespread{1.05}\selectfont\raggedbottom}
+% Use a 12pt class. Keep native AMS metadata/thanks and article footnotes.
+\AtBeginDocument{\linespread{1.05}\selectfont\raggedbottom\pagestyle{plain}}
 \newcommand{\slopseries}{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
 \newcommand{\slop@credit}{}
 \newcommand{\slopcredit}[1]{\gdef\slop@credit{#1}}
-\date{}
-\renewcommand{\maketitle}{%
-  \thispagestyle{plain}%
-  \begingroup
-    \centering
-    {\small\slopseries\par}%
-    \vspace{0.82em}%
-    {\normalfont\fontsize{17}{20}\selectfont\@title\par}%
-    \vspace{0.72em}%
-    {\normalsize\@author\par}%
-    \ifdefempty{\slop@credit}{}{\vspace{0.25em}{\small\slop@credit\par}}%
-    \ifdefempty{\@date}{}{\vspace{0.25em}{\small\@date\par}}%
-  \endgroup
-  \par\vspace{1.05em}%
+\newcommand{\slop@title}{%
+  {\small\slopseries\par}%
+  \vspace{0.82em}%
+  {\normalfont\fontsize{17}{20}\selectfont\@title\par}%
+  \vspace{0.72em}%
+}
+\newcommand{\slop@details}{%
+  \ifdefempty{\slop@credit}{}{\vspace{0.25em}{\small\slop@credit\par}}%
+  \ifdefempty{\@date}{}{\vspace{0.25em}{\small\@date\par}}%
+}
+\@ifclassloaded{amsart}{%
+  \let\ps@firstpage\ps@plain
+  \renewcommand{\@settitle}{%
+    \topskip10pt\relax
+    \begingroup\centering\slop@title
+    \ifx\@empty\authors\else
+      {\normalsize\author@andify\authors\authors
+       \ifx\@empty\contribs\else, \@setcontribs\fi\par}%
+    \fi
+    \slop@details\endgroup}%
+  \renewcommand{\@setauthors}{}%
+  \patchcmd{\@adminfootnotes}{\ifx\@empty\@date\else \@footnotetext{\@setdate}\fi}{}{ }{\PackageError{slopnote}{Could not move the AMS date to the byline}{}}
+}{%
+  \renewcommand{\@maketitle}{%
+    \newpage\null\vspace*{-\topskip}%
+    \begingroup\centering\slop@title
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}%
+    \slop@details\endgroup\par\vspace{1.05em}}%
 }
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
   {-2.8ex \@plus -0.8ex \@minus -.2ex}%
@@ -33,14 +52,21 @@
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
   {-2.4ex \@plus -0.7ex \@minus -.2ex}%
   {1ex \@plus .15ex}{\normalfont\normalsize\bfseries}}
-\renewenvironment{abstract}{%
+\newcommand{\slop@abstractbegin}{%
   \begin{list}{}{%
     \setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}%
     \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
     \setlength{\listparindent}{\parindent}}%
   \item\relax\normalsize
-  {\centering\textbf{\abstractname}\par}\nobreak\smallskip\noindent\ignorespaces
-}{\end{list}\par\medskip}
+  {\centering\textbf{\abstractname}\par}\nobreak\smallskip\noindent\ignorespaces}
+\@ifclassloaded{amsart}{%
+  \renewenvironment{abstract}{%
+    \global\setbox\abstractbox=\vtop\bgroup\normalfont
+    \slop@abstractbegin
+  }{\end{list}\egroup\ifx\@setabstract\relax\@setabstracta\fi}%
+}{%
+  \renewenvironment{abstract}{\slop@abstractbegin}{\end{list}\par\medskip}%
+}
 \newenvironment{slopquestion}{%
   \begin{center}\begin{minipage}{0.88\linewidth}\centering\normalsize
 }{\end{minipage}\end{center}}

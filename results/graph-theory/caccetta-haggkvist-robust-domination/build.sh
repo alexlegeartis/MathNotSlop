@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+export TEXINPUTS="../../../templates/latex:${TEXINPUTS:-}:"
 for pass in 1 2 3; do
     if [ -n "${PDFLATEX_FORMAT:-}" ]; then
         pdflatex -fmt "$PDFLATEX_FORMAT" -halt-on-error -file-line-error -interaction=nonstopmode note.tex

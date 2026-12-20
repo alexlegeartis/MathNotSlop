@@ -9,6 +9,6 @@
 
 [Published preprint PDF](note.pdf) · [Published preprint LaTeX](note.tex)
 
-[Earlier web note](solution.md) · [Archived PDF](https://github.com/alexlegeartis/MathNotSlop/blob/d35291fa824d5ef71a2dff73c573182def5618ef/results/number-theory/skolem-effective-vojta/note.pdf)
+[Math Not Slop edition (PDF)](slop-note.pdf) · [Earlier web note](solution.md) · [Archived PDF](https://github.com/alexlegeartis/MathNotSlop/blob/d35291fa824d5ef71a2dff73c573182def5618ef/results/number-theory/skolem-effective-vojta/note.pdf)
 
 [Canonical proof and Lean project](https://github.com/alexlegeartis/SkolemProblem) · [Proof-to-Lean map](https://github.com/alexlegeartis/SkolemProblem/blob/a5114bdbdc5ace0f5a3a19ac9cb7daee251b4847/lean/CROSSWALK.md)

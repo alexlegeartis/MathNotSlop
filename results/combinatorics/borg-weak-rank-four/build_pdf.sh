@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+export TEXINPUTS="../../../templates/latex:${TEXINPUTS:-}:"
 python3 assemble.py
-pandoc --no-highlight --from=markdown+tex_math_single_backslash --to=latex body.md > body.tex
+pandoc --no-highlight --from=markdown+tex_math_single_backslash+autolink_bare_uris --to=latex body.md > body.tex
 python3 - <<'PY'
 from pathlib import Path
 import re
