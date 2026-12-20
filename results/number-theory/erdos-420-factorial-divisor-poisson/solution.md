@@ -82,7 +82,7 @@ For comparison, the upper Cramér prime-gap conjecture answers the remaining cla
 
 ## AI Usage
 
-OpenAI Dot developed and checked the marked-prime argument and drafted this note as part of OpenSmallProblems.
+OpenAI Dot developed and checked the marked-prime argument and drafted this note as part of Math Not Slop.
 
 ## References
 

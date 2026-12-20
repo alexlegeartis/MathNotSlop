@@ -1,6 +1,6 @@
 # Linear Dimension and Alphabet Size of Two-Block Factors
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

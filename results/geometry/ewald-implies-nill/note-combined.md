@@ -164,20 +164,20 @@ To finish Theorem 1, apply Theorem 2 to \(K=P\cap(-P)\) using the integral gener
 
 # 5. Computational certificate and Lean scope
 
-The rank-four proof reduces the five possible quotient types to the analytic estimates of Section 4 and a finite list of candidate families. The [verifier](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/ewald-implies-nill/verify-rank-four.js) uses exact integer and rational arithmetic. From the source directory, with Node.js 18 or newer, run:
+The rank-four proof reduces the five possible quotient types to the analytic estimates of Section 4 and a finite list of candidate families. The [verifier](https://github.com/alexlegeartis/MathNotSlop/blob/main/results/geometry/ewald-implies-nill/verify-rank-four.js) uses exact integer and rational arithmetic. From the source directory, with Node.js 18 or newer, run:
 
 ~~~sh
 node verify-rank-four.js > replay.jsonl
 node verify-rank-four.js --audit replay.jsonl
 ~~~
 
-The complete run checks 348 finite cases and two rational cutoff bounds. The first command checks the witnesses; the second confirms that the output covers every required case. The [alternative index-five certificate](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/ewald-implies-nill/index-five-cutoff.md) gives a shorter replay for that branch.
+The complete run checks 348 finite cases and two rational cutoff bounds. The first command checks the witnesses; the second confirms that the output covers every required case. The [alternative index-five certificate](https://github.com/alexlegeartis/MathNotSlop/blob/main/results/geometry/ewald-implies-nill/index-five-cutoff.md) gives a shorter replay for that branch.
 
-The [Lean files and replay instructions](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/ewald-implies-nill/lean) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The rank-four result in this note uses the mathematical proof and exact verifier above.
+The [Lean files and replay instructions](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/geometry/ewald-implies-nill/lean) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The rank-four result in this note uses the mathematical proof and exact verifier above.
 
 # AI Usage
 
-OpenAI’s Dot developed the reduction and its computational certificate, checked the argument, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot developed the reduction and its computational certificate, checked the argument, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 
 # References
 

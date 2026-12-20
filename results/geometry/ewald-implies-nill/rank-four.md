@@ -119,4 +119,4 @@ The optional [short index-five certificate](index-five-cutoff.md) replaces the l
 
 ## AI Usage
 
-OpenAI’s Dot developed and checked the dimension-four argument and its computational certificates and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot developed and checked the dimension-four argument and its computational certificates and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.

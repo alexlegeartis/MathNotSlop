@@ -6,7 +6,7 @@
 
 ## Replay
 
-Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`, with its cache prepared. From this directory in a checkout of OpenSmallProblems:
+Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`, with its cache prepared. From this directory in a checkout of MathNotSlop:
 
 ```sh
 bash verify.sh /path/to/mathlib

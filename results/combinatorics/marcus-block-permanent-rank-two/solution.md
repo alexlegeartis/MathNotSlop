@@ -29,7 +29,7 @@ Cover $1/2\leq\lambda\leq1$, $0\leq b\leq1/2$ by boxes of side $1/128$. On a box
 
 ## AI Usage
 
-This note is part of OpenSmallProblems, a project in automated mathematical research. OpenAI Dot develops and checks arguments and drafts notes. Alexey Kravatskiy directs the project and curates the results.
+This note is part of Math Not Slop, a project in automated mathematical research. OpenAI Dot develops and checks arguments and drafts notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

@@ -1,6 +1,6 @@
 # The Minimum Number of Nonconvex Faces of a Hexagonal Torus
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -333,7 +333,7 @@ Two old faces still intersect only in their common edge, possibly shortened at o
 By Lemma 10, the union is a connected embedded closed surface. At a seam vertex the two intervals in the links of the annuli join to form a single circle. The outward orientations of $\partial P$ and $\partial Q$ agree on the removed disks, so reversing the wall annulus makes the two orientations compatible at both rims. The surface has $18$ vertices, $27$ edges and $9$ faces, hence Euler characteristic zero. It is a torus. Only the faces in planes $0,1,3,4$ are nonconvex, as claimed. This also supplies equality in Theorem 1. ∎
 
 ## AI Usage
-OpenAI Dot found the example, developed the proof, generated and checked the sign certificates, and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot found the example, developed the proof, generated and checked the sign certificates, and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

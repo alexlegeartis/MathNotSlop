@@ -65,4 +65,4 @@ Fix \(k,\ell\ge2\) and put \(q=\ell-1\). The cases \(k\le3\) are immediate. Supp
 
 ## AI Usage
 
-OpenAI Dot developed the implication, checked the hypotheses and prior literature, and drafted the proof. Alexey Kravatskiy directed and curated the OpenSmallProblems work.
+OpenAI Dot developed the implication, checked the hypotheses and prior literature, and drafted the proof. Alexey Kravatskiy directed and curated the Math Not Slop work.

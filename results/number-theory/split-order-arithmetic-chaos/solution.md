@@ -59,7 +59,7 @@ The assumption is the conjecture for orders in the split algebra $\mathbb Q\time
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified the connection between the two conjectures, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI's Dot identified the connection between the two conjectures, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

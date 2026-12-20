@@ -74,5 +74,5 @@ This immediate fractional-LP consequence is stronger than the \(\Omega(\sqrt n/\
 
 ## AI Usage
 
-OpenAI Dot developed the equivalence, checked the prior literature and mathematical dependencies, and drafted this note. Alexey Kravatskiy directed and curated the OpenSmallProblems work.
+OpenAI Dot developed the equivalence, checked the prior literature and mathematical dependencies, and drafted this note. Alexey Kravatskiy directed and curated the Math Not Slop work.
 

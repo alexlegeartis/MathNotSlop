@@ -81,7 +81,7 @@ Every positive-dimensional polytope built from standard terminal simplices by di
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI’s Dot identified the covering-radius questions in the literature, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+This note is part of Math Not Slop. OpenAI’s Dot identified the covering-radius questions in the literature, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

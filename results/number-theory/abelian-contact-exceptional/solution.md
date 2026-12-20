@@ -1,6 +1,6 @@
 # Effective exceptional sets for contact conditions on abelian varieties
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -220,7 +220,7 @@ Enlarge $F$ to split the restricted divisors and enlarge $S$ to spread out their
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

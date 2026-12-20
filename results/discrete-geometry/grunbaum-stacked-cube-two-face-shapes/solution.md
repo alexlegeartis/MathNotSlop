@@ -1,6 +1,6 @@
 # Two Face Shapes for Grünbaum’s Stacked Cube
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -70,7 +70,7 @@ Thus the suggested impossibility in Fig. 6 fails. This does not classify general
 
 ## AI Usage
 
-OpenAI Dot developed the construction and proof, wrote and ran the exact checker, and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction and proof, wrote and ran the exact checker, and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## Reference
 

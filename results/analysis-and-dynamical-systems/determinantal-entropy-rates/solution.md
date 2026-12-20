@@ -1,6 +1,6 @@
 # Failure of Entropy-Rate Concavity for Determinantal Processes on Abelian Groups
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

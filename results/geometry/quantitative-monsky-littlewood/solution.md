@@ -77,5 +77,5 @@ Indeed its integrand has constant sign; rewrite \(e^t-1=e^t(1-e^{-t})\) and \(1-
 
 ## AI Usage
 
-OpenAI's Dot located the quantitative problem, developed the estimate, checked the argument, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI's Dot located the quantitative problem, developed the estimate, checked the argument, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

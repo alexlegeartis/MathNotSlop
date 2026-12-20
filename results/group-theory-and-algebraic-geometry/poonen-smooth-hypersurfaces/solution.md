@@ -1,6 +1,6 @@
 # Poonen’s Question on Smooth Hypersurfaces (2007)
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)** This is separate from the unconditional §12(i) dimension-increase construction. The arithmetic input for this note is the fixed-field truncated logarithmic Vojta inequality, supplied by the pinned effective Theorem A cited below. The remaining argument is classical algebraic geometry and the explicit construction given here; there is no new Lean formalization. No assertion about decidability of Hilbert's tenth problem over a number field is made.
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)** This is separate from the unconditional §12(i) dimension-increase construction. The arithmetic input for this note is the fixed-field truncated logarithmic Vojta inequality, supplied by the pinned effective Theorem A cited below. The remaining argument is classical algebraic geometry and the explicit construction given here; there is no new Lean formalization. No assertion about decidability of Hilbert's tenth problem over a number field is made.
 
 ## Result
 

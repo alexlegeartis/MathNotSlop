@@ -266,7 +266,7 @@ To reproduce them with integers, set $B_0=10^6$ and compute $v_k=\lfloor B_0 k^{
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

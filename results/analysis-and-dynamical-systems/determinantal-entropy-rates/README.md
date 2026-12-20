@@ -8,4 +8,4 @@ The finite witness and gap are due to [Sra's Count ex Machina archive, Theorem 2
 
 [Proof (PDF)](note.pdf) · [Proof (Markdown)](solution.md) · [LaTeX](note.tex)
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026

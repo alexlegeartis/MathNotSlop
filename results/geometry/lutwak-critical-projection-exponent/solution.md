@@ -93,4 +93,4 @@ For \(k=3\) and \(k=4\) there is one positive root by Descartes' rule and the re
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot developed the cubic expansion, checked the exact polynomial identities and signs, and drafted the proof. Alexey Kravatskiy directs and curates the project.
+This note is part of Math Not Slop. OpenAI's Dot developed the cubic expansion, checked the exact polynomial identities and signs, and drafted the proof. Alexey Kravatskiy directs and curates the project.

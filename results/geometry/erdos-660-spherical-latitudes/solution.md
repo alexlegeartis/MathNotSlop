@@ -34,7 +34,7 @@ Since \(m\) is odd, each cosine list is a fixed sign times \(\zeta_m^j+\zeta_m^{
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot develops and checks proofs and drafts notes. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot develops and checks proofs and drafts notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

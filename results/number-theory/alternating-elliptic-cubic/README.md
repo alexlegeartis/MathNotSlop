@@ -4,7 +4,7 @@
 
 **Answer.** The cubic is always separable and irreducible. Its Galois group is $A_3$ for every odd $n$ and $S_3$ for every nonzero even $n$. There are no exceptional nonzero indices.
 
-**Scope.** [The general specialization theorem](https://opensmallproblems.github.io/notes/semiabelian-specialization-galois-groups/) gives this pattern up to finitely many exceptions. Here direct descent settles every index independently. The square classes along the elliptic curve detect parity. For even multiples irreducibility follows from a rank-zero calculation by [Cohen and Pazuki's 3-isogeny descent](https://www.impan.pl/shop/publication/transaction/download/product/82564#page=4).
+**Scope.** [The general specialization theorem](https://mathnotslop.github.io/notes/semiabelian-specialization-galois-groups/) gives this pattern up to finitely many exceptions. Here direct descent settles every index independently. The square classes along the elliptic curve detect parity. For even multiples irreducibility follows from a rank-zero calculation by [Cohen and Pazuki's 3-isogeny descent](https://www.impan.pl/shop/publication/transaction/download/product/82564#page=4).
 
 **Status:** Proof. Not formalized in Lean.
 

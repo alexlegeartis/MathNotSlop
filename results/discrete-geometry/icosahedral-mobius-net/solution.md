@@ -1,6 +1,6 @@
 # Sharp Side Counts in the Icosahedral Möbius Net
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -110,7 +110,7 @@ $$
 The accompanying [`verify.py`](verify.py) checks the two examples, generates all pole cells, checks acyclicity and computes the table. All signs use integer pairs representing $a+b\phi$; comparison with zero reduces to the signs and squares of $2a+b$ and $b\sqrt5$. The maximum is 21. This proves Theorem 1.
 
 ## AI Usage
-OpenAI Dot found the polygons, developed the proof, wrote the exact checker and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot found the polygons, developed the proof, wrote the exact checker and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Embedded Hexagonal Tori with Every Number of Faces from Seven Onwards
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -137,11 +137,11 @@ For completeness, no vertex lies on an unintended face plane. For planes from an
 Finally the common denominator of the scaled plane entries divides $1000kR^4$. The three-by-three determinants therefore have numerators and denominators bounded by polynomials in $N$. This proves the bit bound and finishes the construction. ∎
 
 ## AI Usage
-OpenAI Dot developed the construction, checked the starting examples, wrote the verifier and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction, checked the starting examples, wrote the verifier and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 
 1. B. Grünbaum and L. Szilassi, [Geometric realizations of special toroidal complexes](https://faculty.washington.edu/moishe/branko/BG277%20Toroidal%20complexes.pdf), *Contributions to Discrete Mathematics* 4 (2009), no. 1, 21–39. [doi:10.55016/ojs/cdm.v4i1.61986](https://doi.org/10.55016/ojs/cdm.v4i1.61986).
 2. L. Szilassi, [Locally and globally regular toroids with less than 16 hexagonal faces](https://archive.bridgesmathart.org/2010/bridges2010-511.pdf), *Bridges 2010: Mathematics, Music, Art, Architecture, Culture*, 511–512.
 3. D. I. McCooey, [Regular hexagonal toroid with 8 faces (version 1)](https://dmccooey.com/polyhedra/RegularHexagonalToroid8_1.txt), *Visual Polyhedra*, coordinate and face data.
-4. A. Kravatskiy, [A hexagonal torus with four nonconvex faces](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/discrete-geometry/four-nonconvex-hexagons), *OpenSmallProblems*, 2026.
+4. A. Kravatskiy, [A hexagonal torus with four nonconvex faces](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/discrete-geometry/four-nonconvex-hexagons), *Math Not Slop*, 2026.

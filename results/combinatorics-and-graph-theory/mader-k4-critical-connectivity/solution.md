@@ -1,6 +1,6 @@
 # A Four-Clique in Every Graph of Criticality at Least Twenty
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -131,7 +131,7 @@ The contradiction proves Theorem 1.
 
 ## AI Usage
 
-OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

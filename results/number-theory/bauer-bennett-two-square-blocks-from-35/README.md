@@ -1,6 +1,6 @@
 # Square Products of Two Disjoint Blocks of Consecutive Integers
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 **Proof via reduction for fixed lengths $15\le h\le L$.** Under the truncated Vojta inequality, given two disjoint blocks of $h$ and $L$ consecutive positive integers, the product of all their entries can be a square for only finitely many pairs of starting points.
 

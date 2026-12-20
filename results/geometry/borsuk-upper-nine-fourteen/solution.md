@@ -63,7 +63,7 @@ $$
 $$
 For a cross-band axis pair, the lower direction has coordinate at least $x_0$ along the signed axis by the same proposition's proof, and the middle direction has coordinate at least $h$. The defect is thus bounded by $\sqrt{1-x_0^2}\sqrt{1-h^2}-x_0h$.
 
-For a cross-band half-cube pair, change signs by the common label. The lower cone satisfies $x_i+x_j\ge0$ for distinct indices and $\sum x_i\ge a|x_j|$ for each $j$ [2, (5.2)]. The middle vector either has no negative coordinate or has just one, of smallest modulus. As in [*The Eight-Dimensional Borsuk Number Is at Most 79*](https://opensmallproblems.github.io/notes/borsuk-eight-upper-79/) [3, Section 2], the dot product is nonnegative unless their negatives occur at distinct positions: if just the lower vector has a negative, normalize it to $-1$ and use $\sqrt{1-h^2}\ge h$; if just the middle vector does, use the lower cone's sum inequality; if negatives coincide every term is nonnegative.
+For a cross-band half-cube pair, change signs by the common label. The lower cone satisfies $x_i+x_j\ge0$ for distinct indices and $\sum x_i\ge a|x_j|$ for each $j$ [2, (5.2)]. The middle vector either has no negative coordinate or has just one, of smallest modulus. As in [*The Eight-Dimensional Borsuk Number Is at Most 79*](https://mathnotslop.github.io/notes/borsuk-eight-upper-79/) [3, Section 2], the dot product is nonnegative unless their negatives occur at distinct positions: if just the lower vector has a negative, normalize it to $-1$ and use $\sqrt{1-h^2}\ge h$; if just the middle vector does, use the lower cone's sum inequality; if negatives coincide every term is nonnegative.
 
 For distinct negative positions, normalize the lower vector's negative entry to $-1$, put $b\ge1$ for its value opposite the middle negative entry $-\delta$, and put $r\le h$ for the middle coordinate opposite $-1$. On the remaining $m-2$ coordinates write the lower vector as $1+p_i$. The sum inequality gives $\sum p_i\ge(a-1)(b-\ell)_+$. The sum of the corresponding middle entries is at least
 $$
@@ -94,10 +94,10 @@ The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<
 
 # AI Usage {-}
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 # References {-}
 
 1. K. Borsuk. [Drei Sätze über die $n$-dimensionale euklidische Sphäre](https://doi.org/10.4064/fm-20-1-177-190). *Fundamenta Mathematicae* **20** (1933), 177–190.
 2. A. Tolmachev. [Novel upper bounds for Borsuk numbers from contact points and spherical partitions](https://arxiv.org/html/2611.16775v1). Preprint, November 2026. Table 1 and Propositions 3.3 and 5.2.
-3. A. Kravatskiy. [*OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*](https://opensmallproblems.github.io/overview/). 2026.
+3. A. Kravatskiy. [*First edition of the SLOP overview*](https://mathnotslop.github.io/overview/OpenSmallProblems-Overview.pdf). 2026.

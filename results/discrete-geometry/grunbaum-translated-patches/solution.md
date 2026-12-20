@@ -1,6 +1,6 @@
 # A Counterexample to the Necessity of Grünbaum’s Translated-Patch Condition
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -78,7 +78,7 @@ Every $d\in D$ occurs on some face, since its contact has positive area and is a
 The conclusion concerns the general statement in [1]. In the companion paper [2, parts (iii)–(iv)], Grünbaum discusses a restriction to polyhedra with congruent rhombic faces. The present examples do not address that restriction, the sufficiency direction, or a condition on adjacency alone without paired translations. Indentations of the rhombic triacontahedron [3, Figs. 14–15] and the ten-face zone examples of [4] concern a different assertion in [2, part (iii)(d)].
 
 ## AI Usage
-OpenAI Dot developed the construction and proof and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction and proof and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

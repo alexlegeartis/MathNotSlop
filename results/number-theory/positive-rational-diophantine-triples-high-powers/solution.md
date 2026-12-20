@@ -1,6 +1,6 @@
 # Positive Rational Diophantine Triples in High Powers
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 14 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 14 December 2026
 
 ## Abstract
 
@@ -126,7 +126,7 @@ Corvaja and Zannier [CZ, Theorem 1.3] classify triples of nonzero complex polyno
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified the problem in the literature, developed the reduction and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI's Dot identified the problem in the literature, developed the reduction and drafted this note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

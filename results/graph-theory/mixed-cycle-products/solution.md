@@ -1,6 +1,6 @@
 # Pebbling Mixed Cartesian Products of Cycles
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 [PDF](note.pdf) · [LaTeX](note.tex)
 
@@ -18,7 +18,7 @@ $$
 
 If a distribution of $N$ pebbles on $Y$ has $q$ vertices bearing an odd number of pebbles and $N+q>2p$, it can put two pebbles on any prescribed vertex.
 
-The factors in the bound are individual cycles, not two arbitrarily grouped subproducts. Nor do we claim equality in the first assertion. Herscovici proved the two-cycle case [[H]](https://doi.org/10.1002/jgt.10080) and treated products of many cycles by adjoining non-pentagons to a base satisfying an additional condition [[M]](https://doi.org/10.1016/j.disc.2007.12.045), in particular to the square of the pentagon. We allow arbitrarily many pentagons by using the result on their pure powers [[K]](https://github.com/alexlegeartis/OpenSmallProblems/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers). The proof below does not assume the general product inequality of [[C]](https://doi.org/10.1137/0402041).
+The factors in the bound are individual cycles, not two arbitrarily grouped subproducts. Nor do we claim equality in the first assertion. Herscovici proved the two-cycle case [[H]](https://doi.org/10.1002/jgt.10080) and treated products of many cycles by adjoining non-pentagons to a base satisfying an additional condition [[M]](https://doi.org/10.1016/j.disc.2007.12.045), in particular to the square of the pentagon. We allow arbitrarily many pentagons by using the result on their pure powers [[K]](https://github.com/alexlegeartis/MathNotSlop/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers). The proof below does not assume the general product inequality of [[C]](https://doi.org/10.1137/0402041).
 
 For a distribution $F$ on a graph $G$ with $m$ vertices, put
 
@@ -197,7 +197,7 @@ $$
 \pi_4(X_1)=17,\qquad \pi_4(X_d)\le3\cdot5^d\quad(d\ge2).
 $$
 
-**Proof.** The first two statements concerning $\mathcal P$ and $\pi$ are Theorem 1 of [[K]](https://github.com/alexlegeartis/OpenSmallProblems/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers). The cycle formula gives $17$. Gao and Yin [[G]](https://doi.org/10.1016/j.disc.2013.08.024) give $\pi_t(X_2)=16t+7$ for $t\ge2$, in particular $\pi_4(X_2)=71$. Thus a fiber $X_2$ yielding a maximum of $k$ pebbles has mass at most $24+16k$, improved by two if $k>0$.
+**Proof.** The first two statements concerning $\mathcal P$ and $\pi$ are Theorem 1 of [[K]](https://github.com/alexlegeartis/MathNotSlop/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers). The cycle formula gives $17$. Gao and Yin [[G]](https://doi.org/10.1016/j.disc.2013.08.024) give $\pi_t(X_2)=16t+7$ for $t\ge2$, in particular $\pi_4(X_2)=71$. Thus a fiber $X_2$ yielding a maximum of $k$ pebbles has mass at most $24+16k$, improved by two if $k>0$.
 
 For $X_3=X_2\square C_5$, failure to gather four implies $\sum k_v\le16$. If the sum is positive, total mass is at most $5\cdot24+16\cdot16-2=374$, and the zero case is smaller. This proves $\pi_4(X_3)\le375$. For $d\ge4$, use (2) with $Q=X_2$, $h=25$, $D=16$ and $G=X_{d-2}$. Induction gives $\pi_4(X_d)\le(24+16\cdot3)5^{d-2}<3\cdot5^d$. ∎
 
@@ -298,7 +298,7 @@ Again row II applies. These cases exhaust the product. ∎
 
 ## Acknowledgment
 
-OpenAI Dot developed the argument and assisted in checking the estimates and writing the note. The proof of Theorem 1 uses the finite certificate in the separate pentagon-power result [[K]](https://github.com/alexlegeartis/OpenSmallProblems/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers).
+OpenAI Dot developed the argument and assisted in checking the estimates and writing the note. The proof of Theorem 1 uses the finite certificate in the separate pentagon-power result [[K]](https://github.com/alexlegeartis/MathNotSlop/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers).
 
 ## References
 
@@ -308,5 +308,5 @@ OpenAI Dot developed the argument and assisted in checking the estimates and wri
 - [T] D. S. Herscovici, B. D. Hester and G. H. Hurlbert, [$t$-Pebbling and extensions](https://glennhurlbert.github.io/Papers/tPE.pdf), Graphs Combin. 29 (2013), 955–975; Proposition 2.3 in the linked version.
 - [G] Z.-T. Gao and J.-H. Yin, [The $t$-pebbling number of $C_5\square C_5$](https://doi.org/10.1016/j.disc.2013.08.024), Discrete Math. 313 (2013), 2778–2791.
 - [X] Z.-J. Xia, Y.-L. Pan and J.-M. Xu, [Pebbling numbers of the Cartesian product of cycles and graphs](https://ajc.maths.uq.edu.au/pdf/65/ajc_v65_p124.pdf), Australas. J. Combin. 65 (2016), 124–136, Theorem 2.2.
-- [K] A. Kravatskiy, [Pebbling Cartesian Powers of the Pentagon](https://github.com/alexlegeartis/OpenSmallProblems/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers), OpenSmallProblems (2026), Theorem 1.
+- [K] A. Kravatskiy, [Pebbling Cartesian Powers of the Pentagon](https://github.com/alexlegeartis/MathNotSlop/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers), Math Not Slop (2026), Theorem 1.
 

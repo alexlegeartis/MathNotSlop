@@ -1,6 +1,6 @@
 # Graphs in Acoptic Complexes of Prescribed Edge Valence
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -75,7 +75,7 @@ In either case gluing along a shared edge unites the two links at each endpoint 
 
 ## AI Usage
 
-OpenAI Dot developed the constructions and drafted the proof. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the constructions and drafted the proof. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

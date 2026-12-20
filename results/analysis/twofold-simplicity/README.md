@@ -1,6 +1,6 @@
 # Twofold Simplicity Implies Simplicity for Transformations
 
-**Alexey Kravatskiy · OpenSmallProblems · 15 December 2026**
+**Alexey Kravatskiy · Math Not Slop · 15 December 2026**
 
 [Paper (PDF)](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex)
 

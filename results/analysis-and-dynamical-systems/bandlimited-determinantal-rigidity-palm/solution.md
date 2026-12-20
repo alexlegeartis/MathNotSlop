@@ -1,6 +1,6 @@
 # Rigidity and Reduced Palm Laws for Band-Limited Determinantal Processes (2015 Question)
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 [PDF](note.pdf) · [LaTeX](note.tex)
 

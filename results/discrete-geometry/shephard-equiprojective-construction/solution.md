@@ -1,6 +1,6 @@
 # Constructing All Equiprojective Convex Polyhedra (1968)
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 ## Abstract
 

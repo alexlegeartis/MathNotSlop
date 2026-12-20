@@ -71,7 +71,7 @@ Thus the spanning-tree reduction does not restore individual-wall convexity. The
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot developed the spanning-tree reduction, constructed the nine-center example, and prepared the exact arithmetic checks. Alexey Kravatskiy directed and curated the research.
+This note is part of Math Not Slop. OpenAI's Dot developed the spanning-tree reduction, constructed the nine-center example, and prepared the exact arithmetic checks. Alexey Kravatskiy directed and curated the research.
 
 ## References
 

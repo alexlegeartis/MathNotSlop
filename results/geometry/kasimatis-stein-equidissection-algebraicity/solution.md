@@ -53,7 +53,7 @@ Let $K=K_0(a_1,\ldots,a_n)$. For a fixed completed type the equations in the aff
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

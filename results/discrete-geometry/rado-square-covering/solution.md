@@ -1,6 +1,6 @@
 # A One-Eighth Bound for Radó’s Covering Problem for Squares
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -129,7 +129,7 @@ $$
 The case $Y\ge q$ is symmetric. In all cases $D>1$, contradicting $|U|>8$. Thus an admissible triple exists whenever selecting $S$ is insufficient. The selection argument in the first section finishes the proof. ∎
 
 ## AI Usage
-OpenAI Dot developed the argument, checked the rational inequalities and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the argument, checked the rational inequalities and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

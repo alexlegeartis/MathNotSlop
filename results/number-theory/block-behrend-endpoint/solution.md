@@ -1,6 +1,6 @@
 # The critical exponent for block Behrend sequences
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -251,7 +251,7 @@ This includes the equality in [5, (2.17)–(2.18)]; the conclusion concerns exis
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted the note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted the note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Two Exceptional Values in the Bremner–Xuan Equation (2018)
 
-**Alexey Kravatskiy** · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+**Alexey Kravatskiy** · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 **Abstract.** Bremner and Xuan (2018) found positive rational representations by the product of four numbers' sum and their reciprocal sum for every $n=4m^2<20000$ with $m\equiv2\pmod4$, except $n=10000$ and $15376$. We prove that neither missing value has such a representation. A Hilbert-symbol lemma of Bremner and Xuan forces a primitive positive representation to have four odd entries, and an elementary $2$-adic discriminant argument rules out that parity.
 

@@ -63,4 +63,4 @@ Flipping \(\sigma_i\) shows that \(x=\sum_i\sigma_i v_i\) satisfies \(\sigma_i(u
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot developed the cap-flow and phase-averaging argument and helped check and draft the proof. Alexey Kravatskiy directs and curates the project.
+This note is part of Math Not Slop. OpenAI's Dot developed the cap-flow and phase-averaging argument and helped check and draft the proof. Alexey Kravatskiy directs and curates the project.

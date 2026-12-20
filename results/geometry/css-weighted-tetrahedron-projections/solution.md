@@ -58,4 +58,4 @@ The left coefficients are positive and the right coefficient is negative. The tw
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot identified the weighted covering-minimum question, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+This note is part of Math Not Slop. OpenAI's Dot identified the weighted covering-minimum question, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.

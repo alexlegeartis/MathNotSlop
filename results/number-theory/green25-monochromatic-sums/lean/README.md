@@ -15,7 +15,7 @@ Lean checks the digit and midpoint argument, both concentration estimates, the t
 Use Lean 4.33.1 and a Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474` with its build cache. From that checkout run:
 
 ```sh
-lake env bash /absolute/path/to/OpenSmallProblems/results/number-theory/green25-monochromatic-sums/lean/replay.sh
+lake env bash /absolute/path/to/MathNotSlop/results/number-theory/green25-monochromatic-sums/lean/replay.sh
 ```
 
 The script builds all 32 modules in a fresh directory and prints the axioms of the final theorem.

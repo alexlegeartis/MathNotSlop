@@ -1,6 +1,6 @@
 # Ayad–Bouchenna–Kihel’s Prime-Splitting Conjecture (2017)
 
-**OpenSmallProblems. Alexey Kravatskiy · 15 December 2026.**
+**Math Not Slop. Alexey Kravatskiy · 15 December 2026.**
 
 ## Abstract
 

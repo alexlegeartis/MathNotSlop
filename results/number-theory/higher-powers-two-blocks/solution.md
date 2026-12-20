@@ -1,6 +1,6 @@
 # Higher powers from two blocks of consecutive integers
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -87,4 +87,4 @@ M. Skałba, [Products of disjoint blocks of consecutive integers which are power
 
 ## AI usage
 
-OpenAI Dot developed and checked the argument and prepared the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed and checked the argument and prepared the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.

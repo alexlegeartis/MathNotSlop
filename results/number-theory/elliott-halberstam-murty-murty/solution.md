@@ -148,4 +148,4 @@ Subtract the least-common-multiple-restricted harmonic sum, whose leading factor
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identified the link to the Elliott–Halberstam conjecture, developed and checked the argument, and drafted the note. Alexey Kravatskiy directs the project and curates its results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identified the link to the Elliott–Halberstam conjecture, developed and checked the argument, and drafted the note. Alexey Kravatskiy directs the project and curates its results.

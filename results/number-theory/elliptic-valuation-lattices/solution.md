@@ -1,6 +1,6 @@
 # Valuation lattices on products of elliptic orbits
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -192,7 +192,7 @@ To interpret the question, distinguish independence after restriction from indep
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
@@ -201,4 +201,4 @@ OpenAI Dot developed and checked the argument and drafted this note for OpenSmal
 3. J. H. Silverman, [Generalized greatest common divisors, divisibility sequences, and Vojta's conjecture for blowups](https://arxiv.org/abs/math/0407415), Monatsh. Math. **145** (2005), 333–350.
 4. D. Goel, [The elliptic Bugeaud–Corvaja–Zannier bound holds effectively](https://hexagonmath.org/pdf/2612.01095v1), Hexagon 2612.01095v1, 2026.
 5. J. Ax and S. Kochen, [Diophantine problems over local fields. III. Decidable fields](https://annals.math.princeton.edu/1966/83-3/p03), Ann. Math. **83** (1966), 437–456.
-6. A. Kravatskiy, [Primitive prime ideals in shifted elliptic denominators](https://opensmallproblems.github.io/notes/shifted-elliptic-primitive-divisors/), OpenSmallProblems, 15 December 2026.
+6. A. Kravatskiy, [Primitive prime ideals in shifted elliptic denominators](https://mathnotslop.github.io/notes/shifted-elliptic-primitive-divisors/), Math Not Slop, 15 December 2026.

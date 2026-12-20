@@ -70,4 +70,4 @@ The coefficient is strictly negative under the theorem's hypothesis. For \(n=r=5
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot identified Gardner's open comparison, developed and checked the radial perturbation argument, and drafted the note. Alexey Kravatskiy directs and curates the project.
+This note is part of Math Not Slop. OpenAI's Dot identified Gardner's open comparison, developed and checked the radial perturbation argument, and drafted the note. Alexey Kravatskiy directs and curates the project.

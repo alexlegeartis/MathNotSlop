@@ -1,6 +1,6 @@
 # A One-Dependent Binary Process with Correlation Below Minus One Third
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

@@ -73,4 +73,4 @@ The argument also gives a Blaschke symmetrization inequality in dimension three:
 
 ## AI Usage
 
-OpenAI’s Dot identified the nonsymmetric reduction, developed and checked the proof, and drafted the note. Alexey Kravatskiy directs and curates OpenSmallProblems.
+OpenAI’s Dot identified the nonsymmetric reduction, developed and checked the proof, and drafted the note. Alexey Kravatskiy directs and curates Math Not Slop.

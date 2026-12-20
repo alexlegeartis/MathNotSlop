@@ -1,6 +1,6 @@
 # Routing Six Exceptions to the Antipodal Permutation of a Hypercube
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -102,7 +102,7 @@ The check does not rely on the search rejecting any particular choice. For each 
 The extra-path counts refer only to the five-dimensional verification. No uniform bound on changes outside the exceptional set is asserted after lifting.
 
 ## AI Usage
-OpenAI Dot developed the reduction, constructed the routing tables, ran the finite verification and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the reduction, constructed the routing tables, ran the finite verification and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

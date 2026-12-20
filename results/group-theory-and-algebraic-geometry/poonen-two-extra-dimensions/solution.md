@@ -1,6 +1,6 @@
 # Poonen’s Rational-Point Decision Question (2007): Two Extra Dimensions
 
-Alexey Kravatskiy · 15 December 2026 · OpenSmallProblems
+Alexey Kravatskiy · 15 December 2026 · Math Not Slop
 
 ## Abstract
 

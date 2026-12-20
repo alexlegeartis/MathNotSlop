@@ -1,6 +1,6 @@
 # Perfect Powers in Arbitrary Integer Linear Recurrences
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 [PDF](note.pdf) · [LaTeX](note.tex)
 
@@ -24,7 +24,7 @@ $$
 
 where $\rho\in[0,1]\cap\mathbb Q$ and $c\ge0$ is real algebraic. Both constants are computable. The algorithm also decides whether infinitely many distinct perfect-power values occur.
 
-Bugeaud and Kaneko [[BK]](https://www.jstage.jst.go.jp/article/kyushujm/73/2/73_221/_pdf), Theorem 1.1, proved finiteness for nonzero integer recurrences with irreducible characteristic polynomial of degree at least two and a dominant root. They asked about relaxing dominance. The earlier note [[K]](https://opensmallproblems.github.io/notes/simple-recurrence-perfect-powers/) treats the nondegenerate irreducible case and fixed powers in simple recurrences. Goel [[G]](https://hexagonmath.org/pdf/2612.01119v1), Theorem 1.2, gives an effective sparse $d$-th root theorem for simple recurrences with a strictly dominant root at some place. His Section 6 (p. 25) also discusses variable exponents in the dominant-root setting by combining this with the bound of Shorey and Stewart. The quantitative Hadamard quotient results of Noubissie [[N]](https://arxiv.org/abs/2611.11341) address a different problem. Here the characteristic polynomial may factor, its roots may repeat, and distinct roots may have torsion quotients.
+Bugeaud and Kaneko [[BK]](https://www.jstage.jst.go.jp/article/kyushujm/73/2/73_221/_pdf), Theorem 1.1, proved finiteness for nonzero integer recurrences with irreducible characteristic polynomial of degree at least two and a dominant root. They asked about relaxing dominance. The earlier note [[K]](https://mathnotslop.github.io/notes/simple-recurrence-perfect-powers/) treats the nondegenerate irreducible case and fixed powers in simple recurrences. Goel [[G]](https://hexagonmath.org/pdf/2612.01119v1), Theorem 1.2, gives an effective sparse $d$-th root theorem for simple recurrences with a strictly dominant root at some place. His Section 6 (p. 25) also discusses variable exponents in the dominant-root setting by combining this with the bound of Shorey and Stewart. The quantitative Hadamard quotient results of Noubissie [[N]](https://arxiv.org/abs/2611.11341) address a different problem. Here the characteristic polynomial may factor, its roots may repeat, and distinct roots may have torsion quotients.
 
 Examples explain why the conclusion changes. The sequence $u_{2j}=u_{2j+1}=2^j$ has irreducible polynomial $X^2-2$ but infinitely many square terms. For $u_n=n$, even the square indices are not eventually periodic. For $u_n=2^n(n+1)$, every odd prime $q$ occurs infinitely often: take $n=z^q-1$ with $z\equiv1\bmod q$. The theorem allows all these phenomena.
 
@@ -59,7 +59,7 @@ This argument uses the multiplicities in the factorization of $F$, not multiplic
 
 Suppose the minimal characteristic polynomial is irreducible of degree at least two. There are two cases. If the $\alpha_i^M$ are all equal, every nonzero class is geometric, treated exactly in Section 5. Otherwise, outside the identically zero classes, only effectively finitely many indices give perfect powers.
 
-Indeed the distinct $\alpha_i^M$ form one Galois orbit. On any nonzero class their coefficients are all nonzero by invariance. Thus the $X$ exponents are permuted transitively by lattice automorphisms, so each is a vertex of their convex hull, as in [[K]](https://opensmallproblems.github.io/notes/simple-recurrence-perfect-powers/). If a prime $q$ divided all $e_i$, then $F$ would be a monomial times a $q$-th power up to a scalar, since $f=1$. Expose an edge of its Newton polytope by a linear functional, taking the whole segment in dimension one. The terms on that face form a binomial, yet the face of a power is the power of the corresponding face. A binomial in the torus has only simple zeros in characteristic zero: after a monomial change and removal of a unit it becomes $a+bX_1^m$ with $ab\ne0$, $m>0$. This is impossible. The exponent restriction proves the assertion.
+Indeed the distinct $\alpha_i^M$ form one Galois orbit. On any nonzero class their coefficients are all nonzero by invariance. Thus the $X$ exponents are permuted transitively by lattice automorphisms, so each is a vertex of their convex hull, as in [[K]](https://mathnotslop.github.io/notes/simple-recurrence-perfect-powers/). If a prime $q$ divided all $e_i$, then $F$ would be a monomial times a $q$-th power up to a scalar, since $f=1$. Expose an edge of its Newton polytope by a linear functional, taking the whole segment in dimension one. The terms on that face form a binomial, yet the face of a power is the power of the corresponding face. A binomial in the torus has only simple zeros in characteristic zero: after a monomial change and removal of a unit it becomes $a+bX_1^m$ with $ab\ne0$, $m>0$. This is impossible. The exponent restriction proves the assertion.
 
 ## 3. Descent to a rational polynomial
 
@@ -303,7 +303,7 @@ OpenAI Dot assisted with the reduction, the case analysis and the writing. The p
 
 - [BK] Y. Bugeaud and H. Kaneko, [On perfect powers in linear recurrence sequences of integers](https://www.jstage.jst.go.jp/article/kyushujm/73/2/73_221/_pdf), Kyushu J. Math. 73 (2019), 221–227.
 - [B] A. Bérczes, Y. Bugeaud, K. Győry, J. Mello, A. Ostafe and M. Sha, [Explicit bounds for the solutions of superelliptic equations over number fields](https://arxiv.org/pdf/2310.09704v1), arXiv:2310.09704v1 (2023).
-- [K] A. Kravatskiy, [Perfect powers in simple linear recurrences without a dominant root](https://opensmallproblems.github.io/notes/simple-recurrence-perfect-powers/), OpenSmallProblems (2026).
+- [K] A. Kravatskiy, [Perfect powers in simple linear recurrences without a dominant root](https://mathnotslop.github.io/notes/simple-recurrence-perfect-powers/), Math Not Slop (2026).
 - [G] D. Goel, [Effective growth, Pisot $d$-th root, and sparse Hadamard quotient theorems for linear recurrence sequences](https://hexagonmath.org/pdf/2612.01119v1), preprint, v1.02 (10 December 2026), Theorem 1.2 and Section 6.
 - [N] A. Noubissie, [On quantitative aspects of ideal membership certificate and GCD inequality for polynomials evaluated at almost units](https://arxiv.org/abs/2611.11341), preprint (2026).
 - [S] D. Goel, [The Skolem problem is decidable in every finitely generated commutative ring](https://github.com/david44hello/paper_skolem-problem-commutative-rings/blob/a0dbd83483b171417f1c4e4d04b7af6666142bed/paper/Goel_skolem_commutative_rings.pdf), preprint, v1.04 (2026).

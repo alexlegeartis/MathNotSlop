@@ -29,4 +29,4 @@ The numerator is nondecreasing in $c$, so consider $c=0$. Then it is $2+\max(b,s
 
 ## AI Usage
 
-OpenAI’s Dot found the candidate, developed and independently checked the proof, and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+OpenAI’s Dot found the candidate, developed and independently checked the proof, and drafted this note as part of Math Not Slop. Alexey Kravatskiy directs and curates the project.

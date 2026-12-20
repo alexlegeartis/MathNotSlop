@@ -36,7 +36,7 @@ Taking the minimum of the finitely many exponents and a common constant proves a
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identified this implication, developed and checked the proof, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identified this implication, developed and checked the proof, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

@@ -1,6 +1,6 @@
 # A Finitely Dependent Process That Is Not a Factor of IID
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

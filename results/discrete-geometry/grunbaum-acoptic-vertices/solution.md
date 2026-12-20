@@ -1,6 +1,6 @@
 # Fewer Vertices in Grünbaum’s Acoptic Complex Construction
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -71,7 +71,7 @@ There are no extra vertices splitting a straight edge. At a base vertex the cone
 
 ## AI Usage
 
-OpenAI Dot developed the construction and drafted the proof. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction and drafted the proof. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

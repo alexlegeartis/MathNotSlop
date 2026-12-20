@@ -91,4 +91,4 @@ A connected graph with at most one cycle has $m\le n$. Otherwise leaf-pruning gi
 
 ## AI Usage
 
-OpenAI’s Dot developed and checked the curvature argument and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+OpenAI’s Dot developed and checked the curvature argument and drafted this note as part of Math Not Slop. Alexey Kravatskiy directs and curates the project.

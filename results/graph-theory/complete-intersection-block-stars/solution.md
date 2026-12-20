@@ -157,7 +157,7 @@ The unrestricted conjecture is not proved.
 
 ## AI Usage
 
-OpenAI Dot developed the trace comparison and the heredity transfer and checked the finite examples as part of OpenSmallProblems.
+OpenAI Dot developed the trace comparison and the heredity transfer and checked the finite examples as part of Math Not Slop.
 
 ## References
 

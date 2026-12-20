@@ -41,11 +41,11 @@ Deng [3, §3.2] previously reported numerical evidence for the transition near $
 
 The $60^\circ$ covering theorem is classical. The statement here concerns the precise threshold for diagonal optimality, not the full shortest-path problem below $60^\circ$, not arbitrary parallelograms, and not Bellman's problem for general convex regions.
 
-Lean checks both conclusions over the reals for arbitrary continuous rectifiable curves, with the Gerriets–Poole 60° cover for curves of length at most one as an explicit hypothesis. See the [formal statement and replay instructions](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/bellman-rhombus-diagonal/lean).
+Lean checks both conclusions over the reals for arbitrary continuous rectifiable curves, with the Gerriets–Poole 60° cover for curves of length at most one as an explicit hypothesis. See the [formal statement and replay instructions](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/geometry/bellman-rhombus-diagonal/lean).
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

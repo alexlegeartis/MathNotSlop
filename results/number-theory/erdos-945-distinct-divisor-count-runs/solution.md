@@ -68,7 +68,7 @@ Then $\log k\sim\log\log x$ and the constructed block ends below $x$. Letting $\
 
 ## AI Usage
 
-OpenAI Dot developed the odd-prime partition construction, checked the bounds, and drafted this note as part of OpenSmallProblems.
+OpenAI Dot developed the odd-prime partition construction, checked the bounds, and drafted this note as part of Math Not Slop.
 
 ## References
 

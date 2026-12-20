@@ -1,6 +1,6 @@
 # A Compact One-Dependent Markov Chain with Jumps Bounded Away from Zero
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

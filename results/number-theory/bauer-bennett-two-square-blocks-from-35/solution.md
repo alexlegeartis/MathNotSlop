@@ -1,6 +1,6 @@
 # Square Products of Two Disjoint Blocks of Consecutive Integers
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 ## Abstract
 

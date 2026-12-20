@@ -14,6 +14,6 @@
 
 Build with `latexmk -pdf note.tex`. The source references are also included in the LaTeX document, so BibTeX is not required to build it. There is no computational verification step.
 
-To cite, use Alexey Kravatskiy (2026), *The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski*, OpenSmallProblems, with a commit-pinned link to this package. Please also cite the original conjecture and OpenAI theorem when using the result.
+To cite, use Alexey Kravatskiy (2026), *The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski*, Math Not Slop, with a commit-pinned link to this package. Please also cite the original conjecture and OpenAI theorem when using the result.
 
 [Lean verification](lean/README.md): intrinsic Euclidean section volumes, log-concavity for all finite $p>0$, and equality characterized in both ways, from the named external theorems.

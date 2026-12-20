@@ -6,7 +6,7 @@
 
 **Status:** Proof via reduction. Not formalized in Lean.
 
-**Scope.** We count indices where $u_n=y^d$ for some integer $y$ and $d\ge2$, including $0,1,-1$. The result concerns indices, not all pairs $(n,d)$. The answer need not be ultimately periodic. It extends [the simple-recurrence result](https://opensmallproblems.github.io/notes/simple-recurrence-perfect-powers/) and addresses the question of relaxing dominance in [Bugeaud and Kaneko (2019)](https://irma.math.unistra.fr/~bugeaud/travaux/BuKaLRS1.pdf#page=2).
+**Scope.** We count indices where $u_n=y^d$ for some integer $y$ and $d\ge2$, including $0,1,-1$. The result concerns indices, not all pairs $(n,d)$. The answer need not be ultimately periodic. It extends [the simple-recurrence result](https://mathnotslop.github.io/notes/simple-recurrence-perfect-powers/) and addresses the question of relaxing dominance in [Bugeaud and Kaneko (2019)](https://irma.math.unistra.fr/~bugeaud/travaux/BuKaLRS1.pdf#page=2).
 
 **Alexey Kravatskiy** · 15 December 2026
 

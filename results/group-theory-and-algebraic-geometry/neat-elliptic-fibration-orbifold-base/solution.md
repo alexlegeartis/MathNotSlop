@@ -66,7 +66,7 @@ This distinction does not affect the global-section argument of [BJR, Lemma 2.5]
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

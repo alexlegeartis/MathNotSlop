@@ -1,6 +1,6 @@
 # Effective Hilbert irreducibility on finitely generated subgroups of a torus
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -162,7 +162,7 @@ Finally suppose the image of $\gamma$ is dense and (PB) holds. The image of ever
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

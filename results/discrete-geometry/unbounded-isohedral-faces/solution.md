@@ -1,6 +1,6 @@
 # Isohedra with Arbitrarily Many Sides per Face
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -102,7 +102,7 @@ $$
 which is at least as large as every radius on the $i$-th radial side, with equality possible only at its outer endpoint.
 
 ## AI Usage
-OpenAI Dot developed the construction and proof and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction and proof and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

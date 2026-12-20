@@ -50,7 +50,7 @@ Since $(1+t)^{-2}\ge1-2t$ for $t\ge0$, this proves the second inequality.
 
 ## AI Usage
 
-OpenAI Dot developed the quantitative bounds and the rational construction, checked the exact finite examples, and drafted the note as part of OpenSmallProblems.
+OpenAI Dot developed the quantitative bounds and the rational construction, checked the exact finite examples, and drafted the note as part of Math Not Slop.
 
 ## References
 

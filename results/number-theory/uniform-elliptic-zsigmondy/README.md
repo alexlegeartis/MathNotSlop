@@ -1,6 +1,6 @@
 # A Uniform Elliptic Zsigmondy Theorem over the Rationals
 
-**Alexey Kravatskiy · OpenSmallProblems · 15 December 2026**
+**Alexey Kravatskiy · Math Not Slop · 15 December 2026**
 
 [PDF](note.pdf) · [Proof](solution.md) · [LaTeX](note.tex)
 

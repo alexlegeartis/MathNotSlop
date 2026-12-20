@@ -69,4 +69,4 @@ Mertens's prime reciprocal estimate [4] and \(\log(NY)\sim\log N\) give the stat
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot developed the coefficient estimates and drafted the proof. Alexey Kravatskiy directs the project and curates the results.
+This note is part of Math Not Slop. OpenAI's Dot developed the coefficient estimates and drafted the proof. Alexey Kravatskiy directs the project and curates the results.

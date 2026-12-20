@@ -138,7 +138,7 @@ Take a maximal disjoint family of these open neighborhoods at the first level, t
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot developed the collar perturbation and nested Baire argument, checked the proof against the cited literature, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
+This note is part of Math Not Slop. OpenAI's Dot developed the collar perturbation and nested Baire argument, checked the proof against the cited literature, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
 
 ## References
 

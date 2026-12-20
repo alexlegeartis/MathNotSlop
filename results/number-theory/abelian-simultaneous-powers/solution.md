@@ -1,6 +1,6 @@
 # Simultaneous power tests for rational functions on abelian varieties
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -180,13 +180,13 @@ The second factor is written multiplicatively and includes its torsion. If the o
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
 1. OpenAI, [Vojta's conjecture and strong Bombieri–Lang, Theorem A and height conventions](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271), preprint, 11 December 2026.
-2. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://opensmallproblems.github.io/notes/semiabelian-specialization-galois-groups/), OpenSmallProblems, 15 December 2026, [Theorem 3, exact source](https://github.com/alexlegeartis/OpenSmallProblems/blob/c5f17815dd937ce6f2244aad7e1b1ac7997f1b26/results/number-theory/semiabelian-specialization-galois-groups/solution.md?plain=1#L43-L54).
-3. A. Kravatskiy, [Valuation lattices on products of elliptic orbits](https://opensmallproblems.github.io/notes/elliptic-valuation-lattices/), OpenSmallProblems, 15 December 2026.
+2. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://mathnotslop.github.io/notes/semiabelian-specialization-galois-groups/), Math Not Slop, 15 December 2026, [Theorem 3, exact source](https://github.com/alexlegeartis/MathNotSlop/blob/c5f17815dd937ce6f2244aad7e1b1ac7997f1b26/results/number-theory/semiabelian-specialization-galois-groups/solution.md?plain=1#L43-L54).
+3. A. Kravatskiy, [Valuation lattices on products of elliptic orbits](https://mathnotslop.github.io/notes/elliptic-valuation-lattices/), Math Not Slop, 15 December 2026.
 4. J. Włodarczyk, [Simple Hironaka resolution in characteristic zero](https://arxiv.org/pdf/math/0401401#page=2), Theorems 1.0.1 and 1.0.2.
 5. M. Brion, [Some structure theorems for algebraic groups](https://www-fourier.univ-grenoble-alpes.fr/~mbrion/course_fin.pdf#page=19), Theorem 2.7.2.
 6. J. S. Milne, [Abelian varieties](https://www.jmilne.org/math/xnotes/AVs.pdf#page=9), Corollary 6.6, Theorem 6.7 and Remark 6.9.

@@ -1,6 +1,6 @@
 # The Bipartite Minimum-Degree Threshold for Edge Connectivity
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -316,11 +316,11 @@ The lemma gives rational bounds converging to $p_*$, proving the remaining asser
 
 ## AI Usage
 
-OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 
 [1] M. Krone, [Sufficient minimum degree conditions for the existence of highly connected or edge-connected subgraphs](https://arxiv.org/abs/2508.07997), arXiv:2508.07997, [v5 (2026), Theorems 5–6, pp. 10–12](https://arxiv.org/pdf/2508.07997v5#page=10).
 
-[2] A. Kravatskiy, [The Minimum Degree Forcing a Highly Edge-Connected Subgraph](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/combinatorics-and-graph-theory/minimum-degree-edge-connectivity-threshold), OpenSmallProblems, 15 December 2026.
+[2] A. Kravatskiy, [The Minimum Degree Forcing a Highly Edge-Connected Subgraph](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/combinatorics-and-graph-theory/minimum-degree-edge-connectivity-threshold), Math Not Slop, 15 December 2026.
 

@@ -1,6 +1,6 @@
 # Coset partitions of wreath products with alternating or symmetric top group
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -104,7 +104,7 @@ Combining Corollary 4 with Petkov's Theorem 1.9 [3] for the other simple groups 
 
 ## AI Usage
 
-OpenAI Dot developed the argument, checked the bounds, and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument, checked the bounds, and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

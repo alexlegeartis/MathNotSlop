@@ -82,7 +82,7 @@ If \(m\equiv4\pmod8\) and no odd prime square divides \(m(m+1)\), then \(d_0(m)=
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted the note as part of OpenSmallProblems.
+OpenAI Dot developed the argument and drafted the note as part of Math Not Slop.
 
 ## References
 

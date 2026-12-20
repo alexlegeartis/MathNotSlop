@@ -1,6 +1,6 @@
 # An Extreme Weak Tiling of the Cube with Fractional Weights
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

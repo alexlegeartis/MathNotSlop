@@ -170,7 +170,7 @@ The [Lean files and replay instructions](lean/README.md) cover the integral proj
 
 ## AI Usage
 
-OpenAI’s Dot developed the reduction and its computational certificate, checked the argument, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot developed the reduction and its computational certificate, checked the argument, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 
 ## References
 

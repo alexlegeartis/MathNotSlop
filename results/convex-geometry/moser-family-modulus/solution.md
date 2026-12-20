@@ -1,6 +1,6 @@
 # The Sharp Modulus Threshold for Moser Families
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 14 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 14 December 2026
 
 ## Abstract
 
@@ -217,7 +217,7 @@ A disk of radius $\delta$ about the initial point contains the first $\delta$ un
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note as part of OpenSmallProblems.
+OpenAI Dot developed the argument and drafted this note as part of Math Not Slop.
 
 ## References
 

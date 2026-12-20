@@ -135,5 +135,5 @@ In the square-deformation branch of Theorem 1 the witness may instead be a squar
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI’s Dot identified the unresolved square case, developed and checked the argument and enumeration, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
+This note is part of Math Not Slop. OpenAI’s Dot identified the unresolved square case, developed and checked the argument and enumeration, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
 

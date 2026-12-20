@@ -1,6 +1,6 @@
 # A Strict Minimum-Degree Bound for Highly Connected Subgraphs
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -191,7 +191,7 @@ But (6) gives $m\ge88$, and the harmonic sum is at least $\log(m+1)>4$. The cont
 
 ## AI Usage
 
-OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

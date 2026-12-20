@@ -1,6 +1,6 @@
 # High Criticality for Vertex Connectivity Forces Large Cliques
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -14,7 +14,7 @@ Mader [1] asked whether an absolute value of $\ell$ forces a $K_4$; see Kriesell
 
 **Theorem 1.** For every integer $t\ge2$ there is an $L_t=\exp(O(t\log t))$ such that in every noncomplete $K_t$-free graph some set of at most $L_t$ vertices lies in no minimum vertex cut. Consequently every $L_t$-critically $k$-connected graph contains a $K_t$.
 
-Equivalently, criticality $\ell$ forces clique number $\Omega(\log\ell/\log\log\ell)$ as $\ell$ tends to infinity. For $t=4$, a [separate argument](https://opensmallproblems.github.io/notes/mader-k4-critical-connectivity/) gives the much smaller threshold $\ell=20$. We do not claim an optimal threshold or the conjecture that no noncomplete graph has every clique contained in a minimum cut [2, Conjecture 5.4]. Our argument uses only elementary properties of minimum cuts.
+Equivalently, criticality $\ell$ forces clique number $\Omega(\log\ell/\log\log\ell)$ as $\ell$ tends to infinity. For $t=4$, a [separate argument](https://mathnotslop.github.io/notes/mader-k4-critical-connectivity/) gives the much smaller threshold $\ell=20$. We do not claim an optimal threshold or the conjecture that no noncomplete graph has every clique contained in a minimum cut [2, Conjecture 5.4]. Our argument uses only elementary properties of minimum cuts.
 
 ## 2. Restricting the vertices, not the cuts
 
@@ -168,7 +168,7 @@ Applying Proposition 4 with $U=V(G)$ proves Theorem 1, since each minimum cut is
 
 ## AI Usage
 
-OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

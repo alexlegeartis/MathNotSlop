@@ -26,4 +26,4 @@ The first program is the long step; midpoint and all eight named boxes must pass
 
 ## How to cite
 
-Alexey Kravatskiy, [*OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*](https://opensmallproblems.github.io/overview/) (2026), section “The Three-Dimensional Sylvester Problem for Polytopes with at Most Six Vertices.”
+Alexey Kravatskiy, [*First edition of the SLOP overview*](https://mathnotslop.github.io/overview/OpenSmallProblems-Overview.pdf) (2026), section “The Three-Dimensional Sylvester Problem for Polytopes with at Most Six Vertices.”

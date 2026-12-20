@@ -1,6 +1,6 @@
 # Quadrilateral Tori with Ten and Eleven Faces
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -95,7 +95,7 @@ $$
 is at most quadratic in $t$. We kept rational roots and varied the affine chart. This search is not needed to verify the two tables.
 
 ## AI Usage
-OpenAI Dot found the coordinates, developed the proof, wrote the checker and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot found the coordinates, developed the proof, wrote the checker and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

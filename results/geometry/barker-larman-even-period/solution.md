@@ -56,5 +56,5 @@ Since every lift increment lies strictly between $0$ and $\pi$, a two-step orbit
 
 ## AI Usage
 
-OpenAI’s Dot developed and checked the reduction and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+OpenAI’s Dot developed and checked the reduction and drafted this note as part of Math Not Slop. Alexey Kravatskiy directs and curates the project.
 

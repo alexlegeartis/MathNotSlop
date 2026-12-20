@@ -11,7 +11,7 @@ Lean constructs the residue algebra, proves determinant nonvanishing and the low
 From Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474` with Lean 4.33.1, use `lake exe cache get` to fetch Mathlib's build cache. If using a selective cache, build any missing imports including `Mathlib.Algebra.QuadraticAlgebra.Basic` and `Mathlib.NumberTheory.DiophantineApproximation.Basic`. From that Mathlib checkout run:
 
 ```sh
-lake env bash /path/to/OpenSmallProblems/results/geometry/explicit-k-grid-dense-forests/lean/replay.sh
+lake env bash /path/to/MathNotSlop/results/geometry/explicit-k-grid-dense-forests/lean/replay.sh
 ```
 
 The script builds the square-grid dependencies in a temporary directory before checking the endpoint.

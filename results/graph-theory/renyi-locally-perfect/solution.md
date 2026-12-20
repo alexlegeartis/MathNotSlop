@@ -51,4 +51,4 @@ Triangle-free graphs have independent neighborhoods. The neighbors of an edge in
 
 ## AI Usage
 
-OpenAI’s Dot developed and checked the weighted extension and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+OpenAI’s Dot developed and checked the weighted extension and drafted this note as part of Math Not Slop. Alexey Kravatskiy directs and curates the project.

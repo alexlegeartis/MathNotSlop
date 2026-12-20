@@ -1,6 +1,6 @@
 # Odd boundaries and minimal obstructions to word-representability
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -273,7 +273,7 @@ Finally, non-word-representability is in coNP, while the existence of word-repre
 
 ## AI Usage
 
-OpenAI Dot developed the boundary rules and the prism-strip reductions, checked the proofs and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the boundary rules and the prism-strip reductions, checked the proofs and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

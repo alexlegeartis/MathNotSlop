@@ -1,6 +1,6 @@
 # A cubic whose Galois group alternates on an elliptic curve
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -60,9 +60,9 @@ Finally the discriminant is $16\cdot18^3(4\cdot9^3-27\cdot18)$. Counting at the 
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
 1. H. Cohen and F. Pazuki, [Elementary 3-descent with a 3-isogeny](https://www.impan.pl/shop/publication/transaction/download/product/82564#page=4), Acta Arith. **140** (2009), no. 4, 369–404. DOI: [10.4064/aa140-4-6](https://doi.org/10.4064/aa140-4-6). [Author version](https://arxiv.org/pdf/0903.4963#page=4).
-2. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://opensmallproblems.github.io/notes/semiabelian-specialization-galois-groups/), OpenSmallProblems, 15 December 2026.
+2. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://mathnotslop.github.io/notes/semiabelian-specialization-galois-groups/), Math Not Slop, 15 December 2026.

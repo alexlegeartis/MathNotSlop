@@ -1,6 +1,6 @@
 # Minor-Minimal $k$-Connected Graphs with a Balanced $k$-Cut
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -124,7 +124,7 @@ To justify every choice, never use a vertex as an auxiliary after it has served 
 
 ## AI Usage
 
-OpenAI Dot developed the construction and drafted the proof. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction and drafted the proof. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

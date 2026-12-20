@@ -1,6 +1,6 @@
 # How Many Convex Quadrilaterals Can Form a Torus?
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -104,7 +104,7 @@ In each pair the function vanishes at the shared vertex $5$ and is strictly posi
 This gives an embedding and completes the proof of Theorem 1. The accompanying [`verify.py`](verify.py) checks the incidence and sign tables using integers. Independently it subdivides each face by a diagonal and separates every pair of triangles by summing suitable signed determinants.
 
 ## AI Usage
-OpenAI Dot found the construction, developed the proof, wrote the checker and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot found the construction, developed the proof, wrote the checker and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

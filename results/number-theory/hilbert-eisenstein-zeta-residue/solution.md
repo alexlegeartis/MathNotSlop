@@ -55,7 +55,7 @@ Goren [1, §3] already connected Eisenstein lifting in high weights to Leopoldt 
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identified the literature connection, developed and checked the weight criterion, replayed the Pell arithmetic, and drafted this note. Alexey Kravatskiy directs the project and curates its results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identified the literature connection, developed and checked the weight criterion, replayed the Pell arithmetic, and drafted this note. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

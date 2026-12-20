@@ -58,5 +58,5 @@ This proves the exact bound. For \(k=\lfloor\log p\rfloor\), the binary addition
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot identified the counting problem, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+This note is part of Math Not Slop. OpenAI's Dot identified the counting problem, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
 

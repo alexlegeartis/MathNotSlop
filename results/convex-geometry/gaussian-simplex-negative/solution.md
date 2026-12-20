@@ -1,6 +1,6 @@
 # Gaussian Simplex Stability at Small Negative Correlations
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 14 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 14 December 2026
 
 ## Abstract
 
@@ -218,7 +218,7 @@ To pass to the actual labels, observe that $\sum_{i\ne j}\int h_{ij}(X)N_{ij}\cd
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note as part of OpenSmallProblems, adapting the positive-correlation method of Roy van Rijn.
+OpenAI Dot developed the argument and drafted this note as part of Math Not Slop, adapting the positive-correlation method of Roy van Rijn.
 
 ## References
 

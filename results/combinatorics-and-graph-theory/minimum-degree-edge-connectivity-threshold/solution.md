@@ -1,6 +1,6 @@
 # The Minimum Degree Forcing a Highly Edge-Connected Subgraph
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -199,7 +199,7 @@ Here the zero padding in (6) accounts for the last generations; no further steps
 
 ## AI Usage
 
-OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

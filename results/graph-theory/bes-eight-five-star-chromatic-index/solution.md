@@ -42,5 +42,5 @@ Gyárfás and Sárközy [5] used this three-part encoding in their study of the 
 
 ## AI Usage
 
-OpenAI’s Dot identified the two problems, derived and checked the implication, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot identified the two problems, derived and checked the implication, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

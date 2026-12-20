@@ -63,7 +63,7 @@ The cyclic orientation on $\mathbb Z/(\ell d+1)\mathbb Z$ with steps $1,\ldots,d
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. For this note, OpenAI’s Dot identified the auxiliary domination theorem, developed and checked the construction, and drafted the proof. Alexey Kravatskiy directs the project and curates its results.
+Math Not Slop is a project in automated mathematical research. For this note, OpenAI’s Dot identified the auxiliary domination theorem, developed and checked the construction, and drafted the proof. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

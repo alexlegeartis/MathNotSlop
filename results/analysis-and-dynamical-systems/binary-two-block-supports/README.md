@@ -10,4 +10,4 @@
 
 **Check.** Run `python3 check.py` to verify examples with parameters 1–5 and all 66,066 directed binary colorings on 1–4 vertices. Product automata test all word lengths. These checks are independent of the proof.
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026

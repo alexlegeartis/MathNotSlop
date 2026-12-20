@@ -1,7 +1,7 @@
 # Perfect Powers in Simple Linear Recurrences without a Dominant Root
 
 **Alexey Kravatskiy**  
-[OpenSmallProblems](https://opensmallproblems.github.io/) · 14 December 2026
+[Math Not Slop](https://mathnotslop.github.io/) · 14 December 2026
 
 ## Abstract
 
@@ -137,7 +137,7 @@ At an infinite place all four absolute values are equal. Above $3$ and $5$ two r
 
 ## AI usage
 
-OpenAI Dot developed the reduction, checked the example and drafted this note as part of OpenSmallProblems. The mathematical inputs are cited below. The argument has not been formalized in Lean.
+OpenAI Dot developed the reduction, checked the example and drafted this note as part of Math Not Slop. The mathematical inputs are cited below. The argument has not been formalized in Lean.
 
 ## References
 

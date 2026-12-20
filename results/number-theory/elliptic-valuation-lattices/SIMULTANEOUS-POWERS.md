@@ -1,6 +1,6 @@
 # Simultaneous power tests on elliptic orbits over number fields
 
-**Alexey Kravatskiy · Version 1.0 · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · Version 1.0 · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -94,13 +94,13 @@ Every infinite arithmetic progression in $j$ gives points dense in the circle $E
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
-1. A. Kravatskiy, [Valuation lattices on products of elliptic orbits](https://opensmallproblems.github.io/notes/elliptic-valuation-lattices/), OpenSmallProblems, 15 December 2026, [Lemma 2, exact source](https://github.com/alexlegeartis/OpenSmallProblems/blob/c5f17815dd937ce6f2244aad7e1b1ac7997f1b26/results/number-theory/elliptic-valuation-lattices/solution.md?plain=1#L98-L106).
+1. A. Kravatskiy, [Valuation lattices on products of elliptic orbits](https://mathnotslop.github.io/notes/elliptic-valuation-lattices/), Math Not Slop, 15 December 2026, [Lemma 2, exact source](https://github.com/alexlegeartis/MathNotSlop/blob/c5f17815dd937ce6f2244aad7e1b1ac7997f1b26/results/number-theory/elliptic-valuation-lattices/solution.md?plain=1#L98-L106).
 2. OpenAI, [Effective truncated Vojta inequality, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271), 11 December 2026.
-3. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://opensmallproblems.github.io/notes/semiabelian-specialization-galois-groups/), OpenSmallProblems, 15 December 2026, Theorem 1.
+3. A. Kravatskiy, [Galois groups of specializations on semiabelian varieties](https://mathnotslop.github.io/notes/semiabelian-specialization-galois-groups/), Math Not Slop, 15 December 2026, Theorem 1.
 4. J. H. Silverman, [The Arithmetic of Elliptic Curves](https://doi.org/10.1007/978-0-387-09494-6), second edition, Graduate Texts in Mathematics **106**, Springer, 2009.
 5. J. H. Silverman, [Generalized greatest common divisors, divisibility sequences, and Vojta's conjecture for blowups](https://arxiv.org/abs/math/0407415), Monatsh. Math. **145** (2005), 333–350.
 6. D. Goel, [The elliptic Bugeaud–Corvaja–Zannier bound holds effectively](https://hexagonmath.org/pdf/2612.01095v1), Hexagon 2612.01095v1, 2026.

@@ -1,6 +1,6 @@
 # Real-Rooted Trigonometric Systems without a Lee–Yang Representation
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

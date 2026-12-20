@@ -1,6 +1,6 @@
 # Four-term arithmetic progressions with matching prime divisors
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -167,7 +167,7 @@ $\square$
 
 ## AI Usage
 
-OpenAI Dot developed the reduction, checked its steps, and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the reduction, checked its steps, and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

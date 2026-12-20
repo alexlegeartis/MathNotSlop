@@ -1,6 +1,6 @@
 # Higher Powers from Two Blocks of Consecutive Integers
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 **Question.** How often can the product of two disjoint blocks of consecutive positive integers, with both lengths fixed and at least three, be an integer power of exponent at least three? This is the two-block higher-power direction of [Erdős and Graham, p. 337 (1976)](https://users.renyi.hu/~p_erdos/1976-25.pdf#page=1).
 

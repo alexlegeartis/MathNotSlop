@@ -93,5 +93,5 @@ This separates two-color strong commonness from Sidorenko; it does not assert co
 
 ## AI Usage
 
-OpenAI's Dot found the question, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs and curates OpenSmallProblems.
+OpenAI's Dot found the question, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs and curates Math Not Slop.
 

@@ -1,6 +1,6 @@
 # The Five-Term Radical Bound on Curves of Degree at Most Fifteen
 
-Alexey Kravatskiy · OpenSmallProblems · 14 December 2026
+Alexey Kravatskiy · Math Not Slop · 14 December 2026
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Replay certificate](verify.cpp)
 
@@ -184,7 +184,7 @@ The exponent cannot be uniformly lowered even on a single curve of degree at mos
 
 ## AI Usage
 
-OpenAI's Dot developed the argument, wrote and ran the verification program and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates the results.
+OpenAI's Dot developed the argument, wrote and ran the verification program and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates the results.
 
 ## References
 

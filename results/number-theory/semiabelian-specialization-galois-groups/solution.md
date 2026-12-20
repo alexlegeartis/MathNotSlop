@@ -1,6 +1,6 @@
 # Galois groups of specializations on semiabelian varieties
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -165,7 +165,7 @@ Theorem 1 now gives an effectively finite exceptional list outside which the spe
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
@@ -176,4 +176,4 @@ OpenAI Dot developed and checked the argument and drafted this note for OpenSmal
 5. A. Grothendieck et al., [Revêtements étales et groupe fondamental (SGA 1)](https://arxiv.org/abs/math/0206203), Lecture Notes in Math. **224** (1971), Exposés V and XII. [Riemann existence theorem](https://arxiv.org/pdf/math/0206203#page=267).
 6. M. Brion, [Some structure theorems for algebraic groups](https://www-fourier.univ-grenoble-alpes.fr/~mbrion/course_fin.pdf), Theorem 2.7.2, Corollary 5.4.6 and Lemma 5.4.8.
 7. J. H. Silverman, [Canonical heights on abelian varieties](https://swc-math.github.io/aws/2024/2024SilvermanNotes.pdf#page=25), Arizona Winter School lecture notes, 2024, Theorem 5.4.
-8. A. Kravatskiy, [Effective Hilbert irreducibility on finitely generated subgroups of a torus](https://opensmallproblems.github.io/notes/effective-hilbert-torus/), OpenSmallProblems, 15 December 2026. [Pinned source](https://github.com/alexlegeartis/OpenSmallProblems/tree/15b4200d129d8b9bde68a38dfdc457f29067af24/results/number-theory/effective-hilbert-torus).
+8. A. Kravatskiy, [Effective Hilbert irreducibility on finitely generated subgroups of a torus](https://mathnotslop.github.io/notes/effective-hilbert-torus/), Math Not Slop, 15 December 2026. [Pinned source](https://github.com/alexlegeartis/MathNotSlop/tree/15b4200d129d8b9bde68a38dfdc457f29067af24/results/number-theory/effective-hilbert-torus).

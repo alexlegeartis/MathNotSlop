@@ -34,7 +34,7 @@ The 8 December version assumed Vojta’s truncated-counting conjecture [1]. Theo
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted the note as part of OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted the note as part of Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

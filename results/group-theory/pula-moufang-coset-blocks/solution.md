@@ -1,6 +1,6 @@
 # Nonisotopic Coset Blocks in a Commutative Moufang Loop
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -61,7 +61,7 @@ $$
 It is a group law: the identity is zero, the inverse is negation, and associativity follows from $\omega(x,y)+\omega(x+y,u)=\omega(y,u)+\omega(x,y+u)$. For $r=s$ we obtain addition, in particular $H\cong C_3^3$. For $r\ne s$, multiplying $(e_1,0)$ and $(e_2,0)$ in the two orders gives last coordinates $c$ and $-c$, which differ. Here $e_1,e_2$ are the standard basis vectors of $F^2$. The two nonzero choices of $c$ give isomorphic groups by negating the last coordinate. No subloop of $Q$ can be isomorphic to either group, since every subloop is commutative. Lemma 1 now excludes every isotopy in question. ∎
 
 ## AI Usage
-OpenAI Dot worked out the coset blocks of the classical loop, developed the proof, checked the finite tables and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot worked out the coset blocks of the classical loop, developed the proof, checked the finite tables and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

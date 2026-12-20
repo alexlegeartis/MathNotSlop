@@ -1,6 +1,6 @@
 # Computing maps to abelian varieties with prescribed contacts over number fields
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -121,11 +121,11 @@ Ignore identically zero entries in minima. Indeed, after normalizing the coordin
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
-1. A. Kravatskiy, [Effective exceptional sets for contact conditions on abelian varieties](https://opensmallproblems.github.io/notes/abelian-contact-exceptional/), OpenSmallProblems, Sections 5–6 and Corollary 5.
+1. A. Kravatskiy, [Effective exceptional sets for contact conditions on abelian varieties](https://mathnotslop.github.io/notes/abelian-contact-exceptional/), Math Not Slop, Sections 5–6 and Corollary 5.
 2. F. Bartsch, [On the finiteness of maps into simple abelian varieties satisfying certain tangency conditions](https://doi.org/10.1112/blms.70119), Bull. London Math. Soc. **57** (2025), no. 9, 2723–2730; [preprint](https://arxiv.org/abs/2502.09414).
 3. OpenAI, [Vojta's conjecture and strong Bombieri–Lang, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271).
 4. D. Abramovich, [Subvarieties of semiabelian varieties](https://www.numdam.org/item/CM_1994__90_1_37_0.pdf#page=3), Compositio Math. 90 (1994), Theorem 3.

@@ -36,5 +36,5 @@ Finally, in any circular interval digraph (CSS §5), each out-neighborhood induc
 
 ## AI Usage
 
-OpenAI’s Dot located the problem, found and generalized the counterexample, checked the proof, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot located the problem, found and generalized the counterexample, checked the proof, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

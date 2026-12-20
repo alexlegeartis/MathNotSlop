@@ -1,6 +1,6 @@
 # Effective weak Bombieri–Lang over finitely generated fields
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -183,15 +183,15 @@ All searches use arithmetic over the presented fields, finite extensions, elimin
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
 1. F. Bartsch, [On the finiteness of maps into simple abelian varieties satisfying certain tangency conditions](https://doi.org/10.1112/blms.70119), Bull. London Math. Soc. 57 (2025), 2723–2730.
 2. OpenAI, [Vojta's conjecture and strong Bombieri–Lang, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271).
-3. A. Kravatskiy, [Computing maps to abelian varieties with prescribed contacts over number fields](https://opensmallproblems.github.io/notes/abelian-effective-maps/), OpenSmallProblems, Sections 2–5.
+3. A. Kravatskiy, [Computing maps to abelian varieties with prescribed contacts over number fields](https://mathnotslop.github.io/notes/abelian-effective-maps/), Math Not Slop, Sections 2–5.
 4. D. Abramovich, [Subvarieties of semiabelian varieties](https://www.numdam.org/item/CM_1994__90_1_37_0.pdf#page=3), Compositio Math. 90 (1994), Theorem 3.
-5. A. Kravatskiy, [Effective exceptional sets for contact conditions on abelian varieties](https://opensmallproblems.github.io/notes/abelian-contact-exceptional/), Sections 5–6.
+5. A. Kravatskiy, [Effective exceptional sets for contact conditions on abelian varieties](https://mathnotslop.github.io/notes/abelian-contact-exceptional/), Sections 5–6.
 6. G. Bresciani, [On the Bombieri–Lang conjecture over finitely generated fields](https://arxiv.org/pdf/2012.15765#page=3), Theorems A–C.
 7. D. Goel, [The Skolem problem is decidable in every finitely generated commutative ring](https://hexagonmath.org/pdf/2612.01979v1#page=5), Theorem 1.
 8. OpenAI, [Theorem C and its effectivity qualification](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L409-L430), [vertical adjustment and specialization](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L7061-L7150).

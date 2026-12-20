@@ -1,6 +1,6 @@
 # The Face Numbers of Tori with Convex Pentagonal Faces
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -154,7 +154,7 @@ Its perimeter is strictly less than $2\pi$. Indeed, a uniformly random great cir
 Every vertex would therefore have angle sum less than $2\pi$. But the ten pentagons have total angle sum $10\cdot3\pi=15\cdot2\pi$, a contradiction. This excludes ten faces and completes the spectrum. ∎
 
 ## AI Usage
-OpenAI Dot developed the proof, wrote the checker and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the proof, wrote the checker and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

@@ -10,4 +10,4 @@ The separate Question 10.1 asks for a prescribed law of the difference. A four-s
 
 Run `python3 check.py` to verify every branch of 84 rational test cases and the four-site example. The checker uses exact fractions and no third-party packages. It enumerates small cases for validation, not for the sampling algorithm.
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026

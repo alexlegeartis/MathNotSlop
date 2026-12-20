@@ -1,6 +1,6 @@
 # Computing the geometric exceptional locus in strong Bombieri–Lang
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -308,7 +308,7 @@ One can find a representation $\alpha=a/b$ over $R$ by enumeration since $L=\ope
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
@@ -322,4 +322,4 @@ OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. A
 
 [BDPP] S. Boucksom, J.-P. Demailly, M. Păun and T. Peternell, [The pseudo-effective cone of a compact Kähler manifold and varieties of negative Kodaira dimension](https://arxiv.org/pdf/math/0405285#page=6), Theorems 2.2 and 2.4.
 
-[F] A. Kravatskiy, [Effective weak Bombieri–Lang over finitely generated fields](https://opensmallproblems.github.io/notes/effective-weak-lang-fg/), §5.
+[F] A. Kravatskiy, [Effective weak Bombieri–Lang over finitely generated fields](https://mathnotslop.github.io/notes/effective-weak-lang-fg/), §5.

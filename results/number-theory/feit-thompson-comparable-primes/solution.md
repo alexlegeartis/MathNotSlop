@@ -1,6 +1,6 @@
 # A radical bound for common divisors and the Feit–Thompson conjecture for comparable primes
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -151,7 +151,7 @@ Consequently (1) fails infinitely often if $6(\alpha+\beta)+\gamma<2$. In partic
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted the note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted the note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

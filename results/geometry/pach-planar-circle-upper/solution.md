@@ -51,7 +51,7 @@ Bárány, Füredi, and Lovász [1, Lemma 10] guarantee one twelfth of each color
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot found the question in the literature, developed and checked the circle argument, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot found the question in the literature, developed and checked the circle argument, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

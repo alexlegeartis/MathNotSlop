@@ -1,7 +1,7 @@
 # Positive-Definite Extension on Balls (2017) and Convex Domains
 
 Alexey Kravatskiy  
-[OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+[Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 [PDF](note.pdf) · [LaTeX source](note.tex)
 

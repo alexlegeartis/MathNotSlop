@@ -45,7 +45,7 @@ For fixed positive asymptotic proportions, the same overlap bound is uniformly p
 
 ## AI Usage
 
-OpenAI Dot developed the argument, checked it, and drafted this note within OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument, checked it, and drafted this note within Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

@@ -1,6 +1,6 @@
 # A Translation-Invariant Projection Determinantal Process Without Number Rigidity
 
-Alexey Kravatskiy · [OpenSmallProblems](https://opensmallproblems.github.io/) · 15 December 2026
+Alexey Kravatskiy · [Math Not Slop](https://mathnotslop.github.io/) · 15 December 2026
 
 [PDF](note.pdf) · [LaTeX](note.tex)
 

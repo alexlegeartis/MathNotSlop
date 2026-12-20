@@ -40,7 +40,7 @@ cannot account for ten edges. The three cap lengths, up to cyclic order
 and reversal, are $4,4,2$ or $4,3,3$.
 
 We use two other necessary conditions, as in the
-[octagon case](https://opensmallproblems.github.io/notes/erdos-982-convex-octagons/).
+[octagon case](https://mathnotslop.github.io/notes/erdos-982-convex-octagons/).
 
 1. For each unordered base $\{u,v\}$, each open cyclic arc from $u$
    to $v$ has at most one vertex equidistant from $u,v$. In either
@@ -102,10 +102,10 @@ and both sharp examples.
 ## AI Usage
 
 OpenAI Dot developed the finite exhaustion, checked it with two
-implementations, and drafted the note for OpenSmallProblems.
+implementations, and drafted the note for Math Not Slop.
 
 ## References
 
 1. P. Erdős, [On sets of distances of $n$ points](https://doi.org/10.1080/00029890.1946.11991674), *Amer. Math. Monthly* **53** (1946), 248–250.
 2. G. Nivasch, J. Pach, R. Pinchasi and S. Zerbib, [The number of distinct distances from a vertex of a convex polygon](https://doi.org/10.20382/jocg.v4i1a1), *J. Comput. Geom.* **4** (2013), 1–12.
-3. A. Kravatskiy, [Erdős's pinned-distance conjecture for convex octagons](https://opensmallproblems.github.io/notes/erdos-982-convex-octagons/), OpenSmallProblems (2026).
+3. A. Kravatskiy, [Erdős's pinned-distance conjecture for convex octagons](https://mathnotslop.github.io/notes/erdos-982-convex-octagons/), Math Not Slop (2026).

@@ -104,5 +104,5 @@ OpenAI’s Dot developed and checked the proof, built the certificate, and prepa
 1. J. Pál, *Ein Minimumproblem für Ovale*, Mathematische Annalen **83** (1921), 311–319. [DOI](https://doi.org/10.1007/BF01458387).
 2. K. Bezdek, *Tarski's plank problem revisited*, in *Geometry—Intuitive, Discrete, and Convex*, Springer (2013), Theorem 6.2 and Remark 6.3. [arXiv:0903.4637](https://arxiv.org/abs/0903.4637).
 3. J. Dibble and J. A. Hoisington, *Area and antipodal distance in convex hypersurfaces* (2026), Remark 3.7 and Appendix A.13. [arXiv:2604.02667v3](https://arxiv.org/html/2604.02667v3).
-4. A. Kravatskiy, *A Contact–Chord Bound for the Three-Dimensional Pál Problem*, OpenSmallProblems (2026). [Earlier proof](https://github.com/alexlegeartis/OpenSmallProblems/tree/a41a9a8277c7a5236503b158858cd53147c4cfd5/results/geometry/pal-isominwidth-three).
+4. A. Kravatskiy, *A Contact–Chord Bound for the Three-Dimensional Pál Problem*, Math Not Slop (2026). [Earlier proof](https://github.com/alexlegeartis/MathNotSlop/tree/a41a9a8277c7a5236503b158858cd53147c4cfd5/results/geometry/pal-isominwidth-three).
 5. H. T. Croft, K. J. Falconer and R. K. Guy, *Unsolved Problems in Geometry*, Springer (1991), Problem A18. [DOI](https://doi.org/10.1007/978-1-4612-0963-8).

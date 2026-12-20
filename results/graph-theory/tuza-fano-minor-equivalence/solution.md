@@ -35,7 +35,7 @@ Consequently (i) rules out all possible smallest counterexamples to (iii). The c
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identified the connection with graph Tuza, developed the separation argument, checked the reduction, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identified the connection with graph Tuza, developed the separation argument, checked the reduction, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

@@ -37,7 +37,7 @@ With \(k=m,\ d=\max(2,m),\ \varepsilon=1/m\), obtain \(F_m\) and choose increasi
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified the finite cyclic question, developed the transfer from the integer theorem, checked the quantifiers, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI's Dot identified the finite cyclic question, developed the transfer from the integer theorem, checked the quantifiers, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

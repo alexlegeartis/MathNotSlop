@@ -67,4 +67,4 @@ On \(\mathbb S^2\), lift the cone over each clipped piece by an orthogonal line 
 
 ## AI Usage
 
-OpenAI Dot identified the equality question, developed the proof, and drafted the note within OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+OpenAI Dot identified the equality question, developed the proof, and drafted the note within Math Not Slop. Alexey Kravatskiy directs and curates the project.

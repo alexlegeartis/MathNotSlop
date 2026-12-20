@@ -8,4 +8,4 @@ Schur complements reduce the connected case without rank-one cuts to [Loewy’s 
 
 [Proof (PDF)](note.pdf) · [Proof (Markdown)](solution.md) · [LaTeX](note.tex)
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026

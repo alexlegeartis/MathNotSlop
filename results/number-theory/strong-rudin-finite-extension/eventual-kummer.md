@@ -66,14 +66,14 @@ The coefficient gap is \(3-(5/2)(11/10)=1/4\). And \(\log H\ll D(\log q+\log N)\
 ## References
 
 1. E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS J. Comput. Math. **17** (2014), 58–76.
-2. A. Kravatskiy, [*Four equal differences and a conditional bound for Rudin's problem*](equal-differences.pdf), OpenSmallProblems, 2026.
+2. A. Kravatskiy, [*Four equal differences and a conditional bound for Rudin's problem*](equal-differences.pdf), Math Not Slop, 2026.
 3. J. Cilleruelo and A. Granville, [*Lattice points on circles, squares in arithmetic progressions and sumsets of squares*](https://arxiv.org/abs/math/0608109), in *Additive Combinatorics*, CRM Proc. Lecture Notes **43**, Amer. Math. Soc., 2007, 241–262, §9.
 4. J. C. Lagarias and A. M. Odlyzko, [*Effective versions of the Chebotarev density theorem*](https://websites.umich.edu/lagarias/PUBLICATIONS/algebraic.html), in *Algebraic Number Fields*, Academic Press, 1977, 409–464.
 5. J.-H. Ahn and S.-H. Kwon, [*An explicit upper bound for the least prime ideal in the Chebotarev density theorem*](https://doi.org/10.5802/aif.3274), Ann. Inst. Fourier **69** (2019), 1411–1458, Theorem A.
 
-6. A. Kravatskiy, [*Large steps in a counterexample to the strong Rudin conjecture*](large-step.pdf), OpenSmallProblems, 2026.
+6. A. Kravatskiy, [*Large steps in a counterexample to the strong Rudin conjecture*](large-step.pdf), Math Not Slop, 2026.
 
 ## AI Usage
 
-OpenAI's Dot developed and checked the argument and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI's Dot developed and checked the argument and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

@@ -98,5 +98,5 @@ If $Q$ is scalar, the $j=d$ flag term alone gives the exact conjectural bound: a
 
 ## AI Usage
 
-OpenAI’s Dot developed and checked the argument and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot developed and checked the argument and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

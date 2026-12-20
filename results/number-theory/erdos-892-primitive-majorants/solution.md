@@ -1,6 +1,6 @@
 # Primitive majorants of arbitrary integer sequences
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -254,7 +254,7 @@ Check each resulting sorted tuple for primitivity and evaluate its actual intege
 
 ## AI Usage
 
-OpenAI Dot developed the rounding argument and the finite algorithm, checked the estimates and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the rounding argument and the finite algorithm, checked the estimates and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 

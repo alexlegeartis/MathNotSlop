@@ -1,6 +1,6 @@
 # Radicals of Products of Disjoint Blocks of Consecutive Integers
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 For any fixed number $r\ge2$ of pairwise disjoint blocks of consecutive positive integers, of fixed individual lengths $k_i\ge3$, the radical of their product $P$ satisfies $\operatorname{rad}(P)>P^{\rho+\delta}$ for all sufficiently large $P$. Here $\rho=(\sum_i k_i/(k_i-1))^{-1}$ and $\delta>0$ depends on the lengths.
 

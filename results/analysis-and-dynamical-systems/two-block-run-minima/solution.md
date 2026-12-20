@@ -1,6 +1,6 @@
 # Sharp Run Probabilities for Binary Two-Block Factors
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

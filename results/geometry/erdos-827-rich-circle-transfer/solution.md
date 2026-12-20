@@ -40,7 +40,7 @@ For a polynomial saving in \(U(P)\), a simpler bound is useful. Sample with prob
 
 ## AI Usage
 
-OpenAI Dot developed the conflict-count refinement, checked the thinning argument, and drafted the note as part of OpenSmallProblems.
+OpenAI Dot developed the conflict-count refinement, checked the thinning argument, and drafted the note as part of Math Not Slop.
 
 ## References
 

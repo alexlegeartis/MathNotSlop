@@ -1,6 +1,6 @@
 # The geometric exceptional locus in a projective family
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -134,11 +134,11 @@ These are the algebraic loci discussed by Coskun [Co], with “rational or ellip
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
-[G] A. Kravatskiy, [Computing the geometric exceptional locus in strong Bombieri–Lang](https://opensmallproblems.github.io/notes/computing-geometric-exceptional/), Theorem 1(1), Lemma 2 and §7.1.
+[G] A. Kravatskiy, [Computing the geometric exceptional locus in strong Bombieri–Lang](https://mathnotslop.github.io/notes/computing-geometric-exceptional/), Theorem 1(1), Lemma 2 and §7.1.
 
 [V] OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (11 December 2026), [definition of the slope](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L391-L400) and [geometric bound](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L6772-L6792).
 

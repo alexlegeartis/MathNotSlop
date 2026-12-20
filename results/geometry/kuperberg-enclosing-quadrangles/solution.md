@@ -126,5 +126,5 @@ There is consequently a normalized quadrilateral of area less than $8/(xy)$, i.e
 
 ## AI Usage
 
-This work is part of OpenSmallProblems. OpenAI’s Dot developed the tilted-support construction, checked the rational inequalities, and prepared the draft. Alexey Kravatskiy directed and curated the research.
+This work is part of Math Not Slop. OpenAI’s Dot developed the tilted-support construction, checked the rational inequalities, and prepared the draft. Alexey Kravatskiy directed and curated the research.
 

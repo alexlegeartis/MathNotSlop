@@ -1,6 +1,6 @@
 # Erdős’s Question on Mahler’s Bound (1976)
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 **Abstract.** Erdős asked for an effective version of Mahler’s bound on the part of a product of consecutive integers supported on a fixed set of primes. We give an explicit threshold and a loss in the exponent that tends to zero. The proof uses the two-dimensional case of the effective Subspace Theorem. A separate estimate from effective abc is uniform in the set of primes after retaining a radical factor.
 

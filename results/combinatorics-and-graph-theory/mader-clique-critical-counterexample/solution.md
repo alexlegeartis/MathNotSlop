@@ -1,6 +1,6 @@
 # A Finite Clique-Critical Graph for Vertex Connectivity
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -66,7 +66,7 @@ After checking degrees we enumerate all intersections of open neighborhoods in t
 
 ## AI Usage
 
-OpenAI Dot developed the construction, proof and verification code and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot developed the construction, proof and verification code and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## References
 

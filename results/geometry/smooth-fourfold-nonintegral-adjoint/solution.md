@@ -95,7 +95,7 @@ Let \((y,t)\in kP_m\cap\mathbb Z^4\), \(k\) any positive integer. Since \(k\le t
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identified the question in the literature, constructed the sharp example, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+Math Not Slop is a project in automated mathematical research. OpenAI’s Dot identified the question in the literature, constructed the sharp example, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

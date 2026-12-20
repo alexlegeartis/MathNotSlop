@@ -1,6 +1,6 @@
 # A Uniform Elliptic Zsigmondy Theorem over the Rationals
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 **Abstract.** For a nontorsion rational point on an elliptic curve in global minimal form, we give an absolute upper bound on the last index at which its denominator sequence can lack a primitive prime divisor. In fact the primitive primes occurring to exponent one have total logarithmic weight asymptotic to the second Jordan totient times the canonical height, uniformly in both the curve and the point. We deduce this from the truncated Vojta inequality by working on three fixed surfaces rather than applying the inequality to a varying elliptic curve.
 

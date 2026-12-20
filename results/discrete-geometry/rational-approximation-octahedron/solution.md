@@ -1,6 +1,6 @@
 # Rational Edge Lengths Are Not Dense for the Octahedral Graph
 
-**Alexey Kravatskiy · 14 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 14 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -143,7 +143,7 @@ The proof of Lemma 4 uses only the internal-edge inequality and the $n-1$ blocks
 For the final assertion, let $G$ be the line graph of a simple three-connected cubic graph $H$. Partition the edges of $H$ into two colours with at least two edges of each colour. Each vertex of $H$ incident to both colours contributes two edges to the cut in $G$, and all other vertices contribute none. If there were at most two such mixed vertices, deleting them would leave a connected graph all of whose vertices have the same pure colour. Edges of the other colour could only join mixed vertices, giving at most one edge, a contradiction. Thus the cut in $G$ has size at least six. The line graph of a cubic planar graph is planar: in a planar embedding, replace each vertex by a triangle in a small neighbourhood and then contract each of the links that came from the original edges. The line graph of the cube is the cuboctahedral graph. ∎
 
 ## AI Usage
-OpenAI Dot developed the reduction, checked its steps and drafted this note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results. The arithmetic input is Theorem C(i) of [6].
+OpenAI Dot developed the reduction, checked its steps and drafted this note. Alexey Kravatskiy directs the Math Not Slop project and curates its results. The arithmetic input is Theorem C(i) of [6].
 
 ## References
 

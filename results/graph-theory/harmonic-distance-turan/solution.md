@@ -34,7 +34,7 @@ where $a_L=1/(L-1)-2/L+1/(L+1)$ for $L<r$ and $a_r=1/(r-1)-1/r$ if $r\ge2$ (empt
 
 ## Consequence for blocking visibility
 
-For points on a strictly convex graph arc, each blocker charges at most one unit of the linear harmonic sum. For vertices of a strictly convex polygon the same fact holds for cyclic distance, by Matoušek's blocker calculation [2, Theorem 3]. If the ambient visible clique number on those vertices is at most $q$, the number of ambient blockers is at least the corresponding minimum above. On the polygon, one may replace $m$ by $q\lfloor m/q\rfloor$: any point dropped from the strictly convex vertex set lies outside the convex hull of the retained vertices and cannot block their chords. The case $q=1$ recovers the classical harmonic bound. These formulas are sharp for the graph optimization; they do not assert that a geometric blocking configuration attains them. The result strengthens the dyadic missing-edge count in the [Green 69 to Big-Line–Big-Clique note](https://opensmallproblems.github.io/notes/green69-implies-big-line-big-clique/) without solving either conjecture.
+For points on a strictly convex graph arc, each blocker charges at most one unit of the linear harmonic sum. For vertices of a strictly convex polygon the same fact holds for cyclic distance, by Matoušek's blocker calculation [2, Theorem 3]. If the ambient visible clique number on those vertices is at most $q$, the number of ambient blockers is at least the corresponding minimum above. On the polygon, one may replace $m$ by $q\lfloor m/q\rfloor$: any point dropped from the strictly convex vertex set lies outside the convex hull of the retained vertices and cannot block their chords. The case $q=1$ recovers the classical harmonic bound. These formulas are sharp for the graph optimization; they do not assert that a geometric blocking configuration attains them. The result strengthens the dyadic missing-edge count in the [Green 69 to Big-Line–Big-Clique note](https://mathnotslop.github.io/notes/green69-implies-big-line-big-clique/) without solving either conjecture.
 
 ## References
 
@@ -43,4 +43,4 @@ For points on a strictly convex graph arc, each blocker charges at most one unit
 
 ## AI Usage
 
-OpenAI Dot developed the weighted interval argument and drafted the note as part of OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the weighted interval argument and drafted the note as part of Math Not Slop. Alexey Kravatskiy directs the project and curates its results.

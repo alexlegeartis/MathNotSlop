@@ -1,6 +1,6 @@
 # Deleting a Path and an Edge Can Destroy Every Three-Vertex Path Factor
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -69,7 +69,7 @@ There are $136$ labeled completions. Each has $12\binom{3}{2}=36$ three-vertex p
 
 ## AI Usage
 
-OpenAI Dot found the example, checked it and drafted the note. Alexey Kravatskiy directs the OpenSmallProblems project and curates its results.
+OpenAI Dot found the example, checked it and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
 
 ## Reference
 

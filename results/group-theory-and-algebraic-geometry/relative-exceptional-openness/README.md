@@ -8,7 +8,7 @@
 
 **Scope.** With boundary, the fiberwise exceptional set is constructible but need not be closed. We do not assert openness of Brody or Kobayashi hyperbolicity or equivalence with algebraic hyperbolicity in general.
 
-**Status:** Proof via reduction to [the geometric exceptional-set algorithm](https://opensmallproblems.github.io/notes/computing-geometric-exceptional/) and [Takayama’s lower semicontinuity theorem](https://www.mathsoc.jp/section/algebra/algsymp_past/algsymp08_files/takayama.pdf#page=2). The former uses the cited preprints on Vojta, minimal models and log abundance. Not formalized in Lean.
+**Status:** Proof via reduction to [the geometric exceptional-set algorithm](https://mathnotslop.github.io/notes/computing-geometric-exceptional/) and [Takayama’s lower semicontinuity theorem](https://www.mathsoc.jp/section/algebra/algsymp_past/algsymp08_files/takayama.pdf#page=2). The former uses the cited preprints on Vojta, minimal models and log abundance. Not formalized in Lean.
 
 **Alexey Kravatskiy** · 15 December 2026
 

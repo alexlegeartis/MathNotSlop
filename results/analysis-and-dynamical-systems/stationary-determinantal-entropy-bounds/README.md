@@ -16,4 +16,4 @@ where $b$ is the binary entropy. This follows from relative entropy under measur
 
 [Proof (PDF)](note.pdf) · [Proof (Markdown)](solution.md) · [LaTeX](note.tex)
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026

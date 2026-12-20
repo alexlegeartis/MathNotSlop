@@ -61,5 +61,5 @@ The checker completed the covering with 1,476,835 total nodes; 5,673 linear reje
 
 ## AI Usage
 
-OpenAI's Dot developed the geometric estimate, constructed and replayed the exact verifier, checked the argument, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI's Dot developed the geometric estimate, constructed and replayed the exact verifier, checked the argument, and drafted the note. Alexey Kravatskiy directs Math Not Slop and curates its results.
 

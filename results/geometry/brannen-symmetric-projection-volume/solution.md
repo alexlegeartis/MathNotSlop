@@ -78,5 +78,5 @@ Combining the last column gives the asserted strict rational comparison. The dif
 
 ## AI Usage
 
-This work is part of OpenSmallProblems. OpenAI's Dot identified the symmetric variant in Brannen's paper, developed the Cartesian-product counterexample, checked its exact ratio, and prepared the draft. Alexey Kravatskiy directed and curated the research.
+This work is part of Math Not Slop. OpenAI's Dot identified the symmetric variant in Brannen's paper, developed the Cartesian-product counterexample, checked its exact ratio, and prepared the draft. Alexey Kravatskiy directed and curated the research.
 

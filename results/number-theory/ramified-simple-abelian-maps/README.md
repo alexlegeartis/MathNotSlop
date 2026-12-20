@@ -6,7 +6,7 @@
 
 **Scope.** Over a specified finite extension $L/K$ we require simplicity of $A_L$ over $L$. This holds for every such extension if $A$ is geometrically simple. Javanpeykar already proved qualitative finiteness of nonconstant maps for geometrically simple targets.
 
-**Status:** Proof via reduction to [Kawamata's product theorem](https://www.numdam.org/article/CM_1981__43_2_253_0.pdf#page=6) and [effective weak Bombieri–Lang over finitely generated fields](https://opensmallproblems.github.io/notes/effective-weak-lang-fg/), using OpenAI's effective truncated Vojta inequality. Not formalized in Lean.
+**Status:** Proof via reduction to [Kawamata's product theorem](https://www.numdam.org/article/CM_1981__43_2_253_0.pdf#page=6) and [effective weak Bombieri–Lang over finitely generated fields](https://mathnotslop.github.io/notes/effective-weak-lang-fg/), using OpenAI's effective truncated Vojta inequality. Not formalized in Lean.
 
 **Alexey Kravatskiy** · 15 December 2026
 

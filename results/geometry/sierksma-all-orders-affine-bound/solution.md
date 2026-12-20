@@ -60,5 +60,5 @@ Finally, some \(q\) has \(S(p,q)=O((\log p)^2)\). A quotient of \(q/p\) at least
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI's Dot identified the counting approach, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+This note is part of Math Not Slop. OpenAI's Dot identified the counting approach, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
 

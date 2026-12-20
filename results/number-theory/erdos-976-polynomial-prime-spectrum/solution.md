@@ -52,7 +52,7 @@ Finally \(B_D>0\), since each valuation defining the fixed divisor is attained a
 
 ## AI Usage
 
-OpenAI Dot developed the cofactor count and deduplication argument, checked the local factors, and drafted the note as part of OpenSmallProblems.
+OpenAI Dot developed the cofactor count and deduplication argument, checked the local factors, and drafted the note as part of Math Not Slop.
 
 ## References
 

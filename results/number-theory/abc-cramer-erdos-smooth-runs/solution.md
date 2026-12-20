@@ -39,7 +39,7 @@ A \(y\)-smooth block above \(y\) is prime-free and has length less than \(y\) by
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted the note as part of OpenSmallProblems. Alexey Kravatskiy directs the project and curates the results.
+OpenAI Dot developed the argument and drafted the note as part of Math Not Slop. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

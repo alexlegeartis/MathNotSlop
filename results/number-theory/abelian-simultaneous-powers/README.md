@@ -6,7 +6,7 @@
 
 **Scope.** The abelian variety need not split into elliptic curves. The functions may depend on all factors and their divisors need not be smooth. We do not assume independent generators or a dense orbit. The same uniform statement would be false on a torus.
 
-**Status:** Proof via reduction to [OpenAI's effective truncated Vojta inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271) and the [finite-map theorem on semiabelian varieties](https://opensmallproblems.github.io/notes/semiabelian-specialization-galois-groups/). Not formalized in Lean.
+**Status:** Proof via reduction to [OpenAI's effective truncated Vojta inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L212-L271) and the [finite-map theorem on semiabelian varieties](https://mathnotslop.github.io/notes/semiabelian-specialization-galois-groups/). Not formalized in Lean.
 
 **Alexey Kravatskiy** · 15 December 2026
 

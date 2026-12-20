@@ -1,7 +1,7 @@
 # Decidability of the ABCD-Z Problem for Two-by-Two Algebraic Matrices
 
 **Alexey Kravatskiy**  
-[OpenSmallProblems](https://opensmallproblems.github.io/) · 14 December 2026
+[Math Not Slop](https://mathnotslop.github.io/) · 14 December 2026
 
 ## Abstract
 

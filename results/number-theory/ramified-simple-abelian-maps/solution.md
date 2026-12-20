@@ -1,6 +1,6 @@
 # Computing maps into a ramified cover of a simple abelian variety
 
-**Alexey Kravatskiy** · OpenSmallProblems · 15 December 2026
+**Alexey Kravatskiy** · Math Not Slop · 15 December 2026
 
 ## Abstract
 
@@ -57,13 +57,13 @@ For geometrically simple $A$, the qualitative conclusion including constants als
 
 ## AI Usage
 
-OpenAI Dot developed the argument and drafted this note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed the argument and drafted this note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
 1. A. Javanpeykar, [Finiteness of non-constant maps over a number field](https://arxiv.org/pdf/2112.11408#page=3), Math. Res. Lett. 30 (2023), no. 5, 1521–1534; p. 1 conventions and Thm 1.6.
 2. F. Bartsch, [On the finiteness of maps into simple abelian varieties satisfying certain tangency conditions](https://doi.org/10.1112/blms.70119), §1.1, incl. discussion of the Galois case.
-3. A. Kravatskiy, [Effective weak Bombieri–Lang over finitely generated fields](https://opensmallproblems.github.io/notes/effective-weak-lang-fg/), Theorem 1(2).
+3. A. Kravatskiy, [Effective weak Bombieri–Lang over finitely generated fields](https://mathnotslop.github.io/notes/effective-weak-lang-fg/), Theorem 1(2).
 4. Y. Kawamata, [Characterization of abelian varieties](https://www.numdam.org/article/CM_1981__43_2_253_0.pdf#page=6), Compositio Math. 43 (1981), 253–276, Thm 13 and proof (printed pp. 257–258).
 5. J. Milne, [Abelian Varieties](https://www.jmilne.org/math/xnotes/AVs.pdf#page=3), §2, Thm 2.1 and Cor. 2.2.
 6. Stacks Project, [Section 35.31](https://stacks.math.columbia.edu/tag/036V), Lemma 35.31.1.

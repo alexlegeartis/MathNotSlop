@@ -1,6 +1,6 @@
 # One-Dependent Binary Processes Beyond Finite Windows
 
-Alexey Kravatskiy · OpenSmallProblems · 15 December 2026
+Alexey Kravatskiy · Math Not Slop · 15 December 2026
 
 ## Abstract
 

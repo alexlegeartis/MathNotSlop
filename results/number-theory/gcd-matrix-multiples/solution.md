@@ -1,6 +1,6 @@
 # Approximating the density of a set of multiples by a truncated gcd matrix
 
-**Alexey Kravatskiy · 15 December 2026 · [OpenSmallProblems](https://opensmallproblems.github.io/)**
+**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
 
 ## Abstract
 
@@ -299,7 +299,7 @@ Here $\sum_{p\in P_j}z_p=m_j s_j$, and no positivity of the weights is needed. I
 
 ## AI Usage
 
-OpenAI Dot developed and checked the argument and drafted the note for OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+OpenAI Dot developed and checked the argument and drafted the note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
 ## References
 
