@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Monotonicity of Harmonic Dimension on Galton-Watson Trees (1997)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\GW}{\mathsf{GW}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\title{Monotonicity of Harmonic Dimension on Galton--Watson Trees (1997)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a Galton--Watson tree have no leaves and a nonconstant offspring
+law of finite mean \(m>1\). The Hausdorff dimension of its harmonic
+measure is strictly increasing in the bias toward the root, throughout
+the transient range \(0\le \lambda<m\). This answers Question~3.4 of
+Lyons, Pemantle, and Peres. We use a Laplace representation of the
+harmonic ray to control the derivative of the dimension. The individual
+covariance terms in that derivative need not be controlled separately:
+their weighted sum has a positive adjoint representation.
+\end{abstract}
+
+\section{Original question}
+
+For the \(\lambda\)-biased walk on a tree, at a nonroot vertex with \(n\)
+children the transition to its parent has probability
+\(\lambda/(\lambda+n)\) and the transition to each child has probability
+\(1/(\lambda+n)\). In the transient regime the walk converges to a ray.
+Its law is the harmonic measure on the boundary, with the metric in
+which rays having a common prefix of length \(j\) are at distance \(e^{-j}\).
+Lyons, Pemantle, and Peres asked:
+\begin{slopquestion}
+\textquotedblleft{}For \(0\le \lambda<m\), is \(\dim(\lambda,T)\) for a
+Galton--Watson tree \(T\) monotonic nondecreasing in the parameter
+\(\lambda\)? Is it strictly increasing?\textquotedblright
+\slopquestionsource{Lyons, Pemantle, and Peres, Question~3.4 (1997) \cite{lpp1997}}
+\end{slopquestion}
+The same question appears as Question~17.29 in the book of Lyons and
+Peres \cite[p.~582]{lyonsperes2016}.
+Lin proved that the dimension at every positive bias exceeds its
+value at zero \cite[Theorem~1]{lin2019}. Rousselin computed numerical
+examples for positive biases and left their ordering open
+\cite[Section~4.2]{rousselin2018}.
+
+\begin{theorem}\label{thm:main}
+Let \(N\ge1\) be a nonconstant offspring variable with
+\(m=\E N\in(1,\infty)\). For a Galton--Watson tree with this offspring
+law, the almost-sure harmonic dimension \(d(\lambda)\) is strictly
+increasing on \(0\le\lambda<m\).
+\end{theorem}
+
+\section{Harmonic measure and its derivative}
+
+Fix \(0<\lambda<m\). Denote the tree law by \(\GW\) and its expectation
+by \(\E\). Let \(b=b_\lambda(T)\) be the probability of escaping from
+the root without visiting its parent, \(b_i\) the corresponding
+probabilities in its child subtrees, and put
+\[
+ C=\sum_i b_i,\qquad G(x)=\frac{x}{\lambda+x},
+ \qquad b=G(C),\qquad r=1-b,\qquad a=\lambda-1.
+\]
+Write \(P\) for the kernel which chooses the next subtree along the
+harmonic ray, with probabilities \(b_i/C\). By Lin
+\cite[Section~4, Lemma~5]{lin2019}, \(P\) has an ergodic invariant
+probability \(\pi\) equivalent to \(\GW\), unique among absolutely
+continuous invariant probabilities. Its density is proportional to
+\begin{equation}\label{eq:kappa}
+ \kappa(C)=C J(C),\qquad J(x)=\E\frac{b'}{a+b'+x},
+ \qquad
+ \kappa(C)=\lambda\,\E_{b'}\frac{bb'}{\lambda-(1-b)(1-b')},
+\end{equation}
+with \(b'\) from an independent tree. The density is comparable with
+\(b\) on compact subcritical bias intervals (see Section~\ref{sec:regularity}).
+In particular, \(\pi|\log b|<\infty\), since \(b|\log b|\) is bounded.
+The dimension is the stationary entropy of the harmonic ray
+\cite[Section~4]{lin2019}. The difference between \(-\log(b_i/C)\)
+and \(F(T)=\log(\lambda+C)\) is \(\log b-\log b_i\), whose stationary
+mean vanishes. Thus \(d(\lambda)=\pi F\).
+
+Write \(Q=P^*\) for the adjoint under \(\pi\). For a ray with subtrees
+\(T_0=T,T_1,\ldots\), set
+\begin{equation}\label{eq:h}
+ h_L(T)=\sum_{j=0}^{L-1}\E_P^T\prod_{i=0}^j r(T_i),\qquad
+ h_0=0,\qquad
+ h_{L+1}=r(1+Ph_L),\qquad h=\lim_L h_L.
+\end{equation}
+This escape response also appears in the study of the walk's speed
+\cite[Proposition~2.5]{kortchemski2026}, a different observable.
+We show in Section~\ref{sec:regularity} that \(h\) has all finite
+moments under \(\pi\) and that \(\partial_v b=-bh\) in
+\(L^1(\GW)\) for \(v=\log\lambda\).
+At \(\lambda\ne1\) the normalized stationary law has a mean-zero
+score \(\ell=\partial_v\log(d\pi/d\GW)\) in \(L^2(\pi)\).
+Differentiating stationarity gives
+\begin{equation}\label{eq:score}
+ (I-Q)\ell=-(I-QP)h,\qquad
+ \frac{d}{dv}d(\lambda)=\langle F,\ell\rangle_\pi.
+\end{equation}
+Indeed the derivative of \(Pf\) is \(-\Cov_P(f,h)\) on bounded
+tests, and the derivative of \(F\) is \(h-Ph\), of zero stationary
+mean. Section~\ref{sec:regularity} justifies both differentiations.
+
+The Abel mean ergodic theorem applied to \(Q\) and the centered
+\(\ell\) in \eqref{eq:score} now gives
+\begin{equation}\label{eq:abel}
+ \frac{d}{dv}d(\lambda)
+   =-\lim_{\alpha\uparrow1}
+       \sum_{j\ge0}\alpha^j\,\E_\pi\Cov_P(P^j F,h).
+\end{equation}
+For this identity, move \(Q^j\) to \(P^j\) in the inner product.
+Ergodicity implies that the Abel averages of \(\ell\) tend to zero.
+We next establish a strict positive lower bound for the right side.
+
+\section{A scalar representation of the harmonic ray}
+
+Let \(\phi(z)=\E z^N\) and, for \(t\ge0\), define
+\(L(t)=\E e^{-tb}\), \(M(t)=\E[b e^{-tb}]\), and \(A(t)=\phi'(L(t))\).
+Use the probability laws
+\[
+  \mu_t(dT)=\frac{b e^{-tb}}{M(t)}\GW(dT),\qquad
+  \nu_t(dT)=\frac{e^{-tb}}{L(t)}\GW(dT).
+\]
+If a tree of law \(\mu_t\) is marked at one harmonic child, it can be
+generated by first sampling \(s\) from the kernel \(R\) given by
+\begin{align}
+ k(t,s)&=e^{-t-\lambda s}\sum_{n\ge0}\frac{(t\lambda s)^n}{(n!)^2},
+ &
+ R(t,ds)&=k(t,s)\frac{A(s)M(s)}{M(t)}\,ds. \label{eq:R}
+\end{align}
+Conditional on \(s\), the count \(n\) has weights
+\(np_n L(s)^{n-1}\), the marked child has law \(\mu_s\), and the
+other \(n-1\) children are independent with law \(\nu_s\).
+Indeed the parent contributes \(b e^{-tb}/C=e^{-tG(C)}/(\lambda+C)\)
+after one mark. Expanding \(\exp(t\lambda/(\lambda+C))\) shows that the
+latter is \(\int_0^\infty k(t,s)e^{-sC}\,ds\).
+This also proves \(\int k(t,s)A(s)M(s)\,ds=M(t)\).
+
+All \(2\times2\) minors of \(k\) on ordered arguments are nonnegative,
+by its series in paired monomials; the exponential factors do not
+affect the signs. Hence \(R\) is stochastically increasing in \(t\)
+by monotone likelihood ratios. With
+\[
+ m_*(t)=e^{(1-\lambda)t}M(t),\qquad Z=\int_0^\infty A(t)M(t)m_*(t)\,dt,
+ \qquad \rho(t)=Z^{-1}A(t)M(t)m_*(t),
+\]
+\(R\) is reversible with density \(\rho\), since \(e^{(1-\lambda)t}k(t,s)\)
+is symmetric. The integral is finite: \(A\le m\), \(M\le1\),
+\(M(t)\le 1/(et)\) for \(t>0\), and \(M(t)\le e^{-(1-\lambda)t}\)
+when \(\lambda<1\). The mixture \(\int \rho(t)\mu_t\,dt\) is
+\(P\)-invariant by \eqref{eq:R}, so it is \(\pi\).
+
+Fix a bounded truncation \(F_B=\min(F,B)\) and \(g=P^jF_B\).
+Write \(m_f(t)=\mu_t f\) for any integrable \(f\).
+Then \(m_g(t)\) is nonincreasing: \(F_B\) increases with \(b\),
+and further steps apply the stochastically increasing kernel \(R\).
+In contrast \(m_{h_L}(t)\) is nondecreasing for every \(L\).
+For the induction, condition on \(s,n\) in the marked construction.
+The law of the unmarked parent conditional on \(s,n\) is the
+\(C\)-size bias of \(n\) independent \(\nu_s\) children.
+By exchangeability, the conditional mean of \(h_{L+1}\) equals
+\begin{equation}\label{eq:hmean}
+ \E\left[\frac{\lambda}{\lambda+C}\bigl(1+h_L(T_*)\bigr)\right],
+ \qquad T_*\sim\mu_s,
+\end{equation}
+with the other children independent \(\nu_s\).
+Expanding the denominator as a Laplace integral yields, apart from
+\(\lambda e^{-\lambda q}\), the factors
+\[
+ \left(\frac{L(s+q)}{L(s)}\right)^{n-1}
+ \frac{M(s+q)}{M(s)}\bigl(1+m_{h_L}(s+q)\bigr),\qquad q\ge0.
+\]
+Each is nondecreasing in \(s\), the first two by exponential tilting.
+At fixed \(s\), the mean in \eqref{eq:hmean} decreases with \(n\)
+by adding independent siblings. The count tilt above is stochastically
+decreasing in \(s\). Thus the conditional parent mean increases in
+\(s\), and averaging with \(R\) proves the induction.
+
+\section{The covariance recursion}
+
+For this section and the next, set
+\(q_j^L(t)=-\Cov_{\mu_t}(P^jF_B,h_L)\).
+We first have, for \(L\ge1\),
+\begin{equation}\label{eq:qbase}
+ q_0^L(t)\ \ge\ -\Cov_{\mu_t}(F_B,r)>0
+ \quad\text{if \(F_B\) is nonconstant.}
+\end{equation}
+To see this, sample one marked ray of length \(l\) under \(\mu_t\).
+The independent base variables are its sibling sums \(S_0,\ldots,S_{l-1}\)
+with the size-biased offspring law, and the final probability \(b_l\)
+of original law. Their density relative to the product base is
+proportional to
+\[
+ e^{-t b_0}\,b_l\prod_{i<l}(\lambda+b_{i+1}+S_i)^{-1},
+ \qquad b_i=G(b_{i+1}+S_i).
+\]
+This follows by canceling the factors \(b_i\) in the successive
+harmonic probabilities. The log-density is supermodular: each
+\(b_i\), and each \(\log(\lambda+b_{i+1}+S_i)\), is increasing
+with nonpositive mixed second partials, since \(G\) and \(\log\)
+are increasing concave functions of their arguments.
+A positive log-supermodular weight on a scalar product law yields
+association. This follows by conditioning one coordinate at a time:
+the conditional measures retain log-supermodularity and ordered
+coordinates give increasing likelihood ratios, to which induction
+applies. Here \(F_B(b_0)\) is increasing and each product of the
+\(r(T_i)\) is decreasing. Every term therefore has nonpositive
+covariance, with strict negativity for the first term \(r\).
+Nondegeneracy of \(N\) precludes constant \(b\), by the recursion.
+
+\paragraph{Signed recursion.}
+There are nonnegative functions \(p_j^L\) such that
+\begin{align}
+ q_{j+1}^{L+1} &= p_j^L+\mathcal T q_j^L, \label{eq:qrec}\\
+ \mathcal T(t,x)&=\frac{M(x)}{M(t)}
+             \frac{\partial}{\partial x}[A(x)\,j(t,x)],
+ &
+ j(t,x)&=\int_0^x k(t,s)(1-e^{-\lambda(x-s)})\,ds. \label{eq:T}
+\end{align}
+For the proof, evaluate \(g=P^jF_B\) at the marked child under the
+parent law \(\mu_t\). In the covariance with parent \(h_{L+1}\) the
+outer covariance, over \(s\), is nonpositive by \(m_g\) decreasing
+and the conditional parent mean in \eqref{eq:hmean} increasing.
+For a fixed \(s\), center \(g\) at \(m_g(s)\), writing \(\bar g=g-m_g(s)\).
+The contribution of the first term \(r\) of \(h_{L+1}=r(1+Ph_L)\)
+is nonpositive by the Laplace transform of \(\lambda/(\lambda+C)\) and
+\[
+ \E_{\mu_s}[\bar g\,e^{-qb}]
+  =\frac{M(s+q)}{M(s)}(m_g(s+q)-m_g(s))\le0.
+\]
+For \(rPh_L\) set \(K(q)=1-e^{-\lambda q}\),
+\(Z_s(q)=\E_{\mu_s}[\bar g\,h_L e^{-qb}]\), and
+\(a_s(q)=A(s+q)/A(s)=\E[e^{-qS}\mid s]\), with \(S\) the sibling sum.
+The contributions from the marked child and the other children,
+respectively, are
+\begin{equation}\label{eq:diag}
+ -\int_0^\infty K a_s Z_s'\,dq,\qquad
+ -\int_0^\infty K a_s' m_{h_L}(s+q)\,
+            \E_{\mu_s}[\bar g\,e^{-qb}]\,dq.
+\end{equation}
+These follow from \(r/C=\int K(q)e^{-qC}\,dq\) and exchangeability
+of the siblings. Integrating the first by parts has no boundary
+term, since \(K(0)=0\), \(b>0\), and \(g,h_L\) are bounded.
+In \(Z_s\), separate the covariance at \(\mu_{s+q}\) from the
+product of the mean of \(\bar g\) and the mean of \(h_L\).
+The product term containing \(K a_s'\) cancels the second integral
+in \eqref{eq:diag}; the product term with \(K'a_s\) is nonpositive.
+The covariance term has coefficient
+\((K'a_s+Ka_s')M(s+q)/M(s)\).
+Averaging it with \(R(t,ds)\) and putting \(x=s+q\) gives
+\eqref{eq:T}. The sign in \eqref{eq:qrec} then comes from
+\(q_j^L=-\Cov_{\mu_t}(g,h_L)\).
+
+\section{Positive sums of the signed kernel}
+
+With two independent harmonic child marks conditional on the
+same parent, the conditional covariance is half the mean product
+of their differences. Equal child marks contribute zero.
+For distinct marks, the parent weight uses
+\[
+ \frac{e^{-tG(C)}}{C(\lambda+C)}
+  =\int_0^\infty e^{-xC}\int_0^x k(t,s)\,ds\,dx .
+\]
+The two marked children are then independent \(\mu_x\) subtrees;
+the offspring and unmarked siblings contribute \(\phi''(L(x))\)
+and the marked children give \(M(x)^2\).
+Averaging \(t\) under \(\rho\), and using \eqref{eq:R}, gives
+\begin{equation}\label{eq:fork}
+ -\E_\pi\Cov_P(P^jF_B,h_L)
+     = Z^{-1}\int_0^\infty W(x)q_j^L(x)\,dx,
+\end{equation}
+where \(W=M(-A')I\) and \(I(x)=\int_0^x m_*(s)\,ds\).
+
+The kernel \(\mathcal T\) in \eqref{eq:T} is signed. For \(0\le\alpha\le1\),
+define \(V_0=W\), \(V_{n+1}=W+\alpha\mathcal T^*V_n\), where \(\mathcal T^*\)
+is the Lebesgue adjoint of the integral kernel. We claim the
+uniform pointwise bound
+\begin{equation}\label{eq:V}
+ V_n(x)\ge M(x)(-A'(x))I_e(x),\qquad
+ I_e(x)=\int_0^x m_*(s)e^{-\lambda(x-s)}\,ds .
+\end{equation}
+Set \(H_n(x)=\int_0^x V_n(t)/M(t)\,dt\) and
+\(H_*(x)=\int_0^x A(s)m_*(s)\,ds\).
+The key is that \(t\mapsto j(t,x)\) is decreasing.
+In fact \(\lambda k(t,s)\,ds\) is the law of a gamma random
+variable of rate \(\lambda\) and shape \(1+\operatorname{Pois}(t)\);
+this law increases stochastically in \(t\). Apply that comparison
+to the decreasing function \((1-e^{-\lambda(x-s)})\mathbf1_{\{s\le x\}}\).
+Detailed balance gives
+\[
+ \int_0^\infty H_*'(t)\,j(t,x)\,dt = I(x)-I_e(x).
+\]
+Also \(\int_0^x W/M=H_*(x)-A(x)I(x)\), by integration by parts.
+Consequently the cumulative adjoint recursion is
+\begin{equation}\label{eq:cum}
+ H_{n+1}(x)=H_*(x)-A(x)I(x)
+       +\alpha A(x)\int_0^\infty H_n(t)(-\partial_t j(t,x))\,dt .
+\end{equation}
+There is no boundary term at infinity, since \(H_*(t)\le mt\)
+and \(j(t,x)\) decays exponentially in \(t\) at fixed \(x\).
+The last kernel is nonnegative, and \(H_*\) is a supersolution by
+the detailed balance identity. Starting with \(0\le H_0\le H_*\)
+therefore gives \(0\le H_n\le H_*\).
+
+To obtain \eqref{eq:V}, use the derivative form of \eqref{eq:cum}.
+Write \(J_n(x)=\int_0^\infty (V_n/M)(t)j(t,x)\,dt\) and
+\(K_n(x)=\int_0^\infty (V_n/M)(t)\partial_x j(t,x)\,dt\).
+If \(V_n\ge0\), then \(K_n\ge0\); the cumulative order gives
+\(J_n\le I-I_e\). Thus
+\[
+ \frac{V_{n+1}}{M}= -A'I+\alpha A'J_n+\alpha A K_n
+ \ge (-A')\bigl((1-\alpha)I+\alpha I_e\bigr)
+ \ge (-A')I_e .
+\]
+The base \(V_0=W\) satisfies the same bound. All the adjoint pairings
+used here are absolutely convergent against bounded functions:
+\(\partial_x j\le\lambda\int_0^x k(t,s)\,ds\), whose right-hand
+side decreases in \(t\). It follows that \(K_n\le\lambda I\)
+by cumulative order and detailed balance. The resulting bound is
+\(\int_0^\infty M(-A'+\lambda A)I<\infty\).
+Here \(I\) is bounded for \(\lambda>1\), \(I\le1\) when
+\(\lambda=1\) since \(M=-L'\), and \(I(x)\le x\) while \(M\)
+decays exponentially for \(\lambda<1\).
+The derivative \(A'\) is integrable even when \(\E N^2=\infty\).
+
+Now iterate \eqref{eq:qrec} at bounded truncations, increasing the
+truncation length together with the index. For integers \(l\ge1,n\ge0\),
+\begin{align*}
+ \sum_{j=0}^n\alpha^j\langle W,q_j^{\,l+j}\rangle
+ &=\langle V_n,q_0^l\rangle+
+   \sum_{j=0}^{n-1}\alpha^{j+1}
+                   \langle V_{n-j-1},p_j^{\,l+j}\rangle\\
+ &\ge\int_0^\infty M(-A') I_e\,
+                   [-\Cov_{\mu_x}(F_{B_0},r)]\,dx>0,
+\end{align*}
+where \(\langle\cdot,\cdot\rangle\) denotes Lebesgue integration.
+Choose \(B\ge B_0\) so \(F_{B_0}\) is nonconstant. The bound is
+independent of \(\alpha,n,l,B\) by \eqref{eq:qbase},
+\eqref{eq:V}, and the fact that \(F_B-F_{B_0}\) is increasing.
+It is strict because \(-A'>0\) and \(I_e>0\) on \(x>0\).
+For fixed \(n\) send \(l,B\) to infinity using \eqref{eq:fork}
+and Cauchy--Schwarz on the stationary pair of harmonic marks.
+The marginal on each marked child is \(\pi\), and \(F,h\in L^2(\pi)\).
+The same bound permits \(n\to\infty\) for \(\alpha<1\).
+Equation~\eqref{eq:abel} now proves \(d'(\lambda)>0\) at all
+positive \(\lambda\ne1\).
+
+\section{Parameter limits and integrability}\label{sec:regularity}
+
+On a compact \([\lambda_-,\lambda_+]\subset(0,m)\),
+the density \(\kappa(C)\) is comparable with \(b\), uniformly.
+For the lower bound \(J(C)\ge \E[b_{\lambda_+}]/(C+\lambda_++1)\).
+For the upper bound \(\kappa(C)\le\min(1,2C)\):
+\(J(C)\le1\) when \(\lambda\ge1\), and otherwise
+\(b,b'\ge1-\lambda\) by comparison with an infinite ray,
+so splitting \(b'=(a+b')+(1-\lambda)\) gives \(J(C)\le2\).
+The relation \(C=\lambda b/(1-b)\) gives comparability, which
+survives normalization since \(\E b_{\lambda_+}>0\).
+
+In the reversed stationary step \(Q_{\lambda_1}\) the parent is
+formed by grafting siblings onto the given child, with the
+size-biased offspring law and independent \(\GW\) siblings,
+reweighted by \(J_{\lambda_1}(b_{\lambda_1}+S)\). This follows
+by canceling \(C\) in (1) against the mark probability.
+The reweighting is bounded above by \(2\). Choose a finite offspring
+count \(n\ge2\) of positive probability and an event on which one
+sibling has \(b_{\lambda_+}\ge\varepsilon>0\).
+On this event the reweighting is bounded below, since \(b+S\le n\),
+and the parent has \(b_{\lambda_2}\ge\varepsilon/(\lambda_++\varepsilon)\)
+for every \(\lambda_2\) in the compact. Every reversed step therefore
+has a uniform positive probability of giving this bound. Reading a
+stationary \(P_{\lambda_1}\)-path backwards proves
+\(\E_{\pi_{\lambda_1}}\E_{P_{\lambda_1}}^T\prod_{i=0}^j
+ r_{\lambda_2}(T_i)\le (1-\delta)^j\) for some uniform \(\delta>0\).
+Jensen's and Minkowski's inequalities give uniform \(L^p\) summability
+and geometric residual bounds for all fixed finite \(p\).
+In particular \(h\) has all finite moments under \(\pi\).
+
+For \(\lambda_1<\lambda_2\), write \(\theta=\lambda_1/\lambda_2\).
+Subtracting the escape recursions shows that
+\[
+ H_{12}=\frac{b_{\lambda_1}-b_{\lambda_2}}
+                {(1-\theta)b_{\lambda_1}}
+ \ =\ r_{\lambda_2}+\theta r_{\lambda_2}P_{\lambda_1}H_{12}
+ \ =\ \sum_{j\ge0}\theta^j\,\E_{P_{\lambda_1}}^T
+                    \prod_{i=0}^j r_{\lambda_2}(T_i).
+\]
+The last step is justified by \(0\le H_{12}\le(1-\theta)^{-1}\);
+monotonicity of \(b_\lambda\) itself follows from electrical
+network comparison or the finite-depth recursion.
+Comparability of \(\pi_{\lambda_1}\) and \(b_{\lambda_1}\GW\)
+and the preceding geometric bounds imply Lipschitz continuity
+of \(b_\lambda\) in \(L^1(\GW)\), hence almost-sure continuity at
+each fixed parameter along one-sided limits, by monotonicity.
+Finite path terms in \(H_{12}\) therefore converge to those in \(h\)
+at a fixed limit \(\lambda\). Uniform tails justify \(L^p(\pi_\lambda)\)
+convergence from both sides; for left increments use
+\(\pi_\lambda\le\mathrm{const}\,\pi_{\lambda_1}\).
+In recovering the derivative under \(\GW\), replacing the weight
+\(b_{\lambda_1}\) by \(b_\lambda\) on a left increment costs at most
+\((1-\theta)\E[b_{\lambda_1}H_{12}^2]=O(1-\theta)\).
+This proves \(\partial_v b=-bh\) in \(L^1(\GW)\), and bounds its
+difference quotients uniformly in every fixed finite \(L^p(\GW)\).
+
+For completeness, write \(w=bb'/D\) with \(D=\lambda-(1-b)(1-b')\).
+On the compact admissible domain, \(D\ge \min(1,\lambda_-)\max(b,b')\).
+The partial derivatives \(|w_\lambda|=bb'/D^2\) and
+\(w_b=b'(a+b')/D^2\) are uniformly bounded there, using
+\(0\le a+b'\le D\); likewise for \(w_{b'}\).
+Hence difference quotients of \(w\) are uniformly \(L^p(\GW\times\GW)\).
+At \(\lambda\ne1\) the denominator also has a positive lower bound
+independent of the trees, and the raw log derivative is
+\[
+ -\frac{\lambda}{D}-\frac{a+b'}{D}\,h
+                    -\frac{a+b}{D}\,h'.
+\]
+Its square is integrable under the normalized joint law of weight
+\(w\), whose marginals are \(\pi\). Averaging over the partner and
+centering therefore gives the \(L^2(\pi)\) score.
+
+For differentiating the dimension, \(F\) is dominated in absolute
+value by a constant plus \(\log(1+N)\), which has every finite
+moment. The difference quotients of \(F\) are bounded by a constant
+times \(1+\sum_i b_{\lambda_1,i} H_{12,i}\).
+These are uniformly integrable: with \(N\) bounded use the uniform
+\(L^p\) bound for each child, and on \(N>K\) the expected sum is at
+most a constant times \(\E[N\mathbf1_{\{N>K\}}]\), which tends to zero.
+This and the \(L^p\) bounds for \(w\) justify the product derivative. In particular, \(\partial_v F=(\lambda-\sum_i b_i h_i)/(\lambda+C)=h-Ph\).
+For stationarity tested against bounded \(f\), the kernel
+difference is controlled by
+\(\sum_i|b_{\lambda_1,i}/C_{\lambda_1}
+     -b_{\lambda_2,i}/C_{\lambda_2}|
+ \le 2\sum_i(b_{\lambda_1,i}-b_{\lambda_2,i})/C_{\lambda_1}\).
+The density of \(\pi_{\lambda_1}\) is at most a constant times
+\(C_{\lambda_1}\), so exactly the same offspring truncation
+justifies the derivative of \(\pi P\).
+The limits in probability of the local expressions follow from
+the finite child sets and the \(L^1\) convergence above.
+This proves \eqref{eq:score}.
+
+At \(\lambda=1\), continuity follows from \(b_\lambda\) continuity
+and the dominated formula (1) for \(\pi F\).
+At zero, \(1-\lambda\le b_\lambda\le1\) implies
+\(\kappa(C)\to1\) and \(F\to\log N\), with the same domination.
+The resulting limit \(\E\log N\) is the dimension of the equally
+splitting flow at zero \cite[Section~3]{lpp1997}.
+This proves Theorem~\ref{thm:main} on the full interval.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
