@@ -375,6 +375,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 | Problem | Result | Status | Proof package |
 | --- | --- | --- | --- |
+| **[Stationary law of Aldous’s drift–jump process (2018)](https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html)** | Explicit joint stationary density for every number of particles; successive mean gaps are strictly increasing. | Full answers to Aldous’s stationary-law question and the gap-monotonicity question in the 1993 Aldous–Diaconis notes. The stationary positions are not Markov in the particle index. | [Proof and PDF](results/probability-and-statistics/aldous-drift-jump-stationary-law/) · Proof completed: 21 December 2026 |
 | [Conductance of Galton–Watson trees (Lyons–Pemantle–Peres, 1997), Question 4.1](https://rdlyons.pages.iu.edu/pdf/opentree7.pdf#page=14) | The effective conductance law of every leafless Galton–Watson tree with nonconstant offspring is absolutely continuous, with no moment assumption. | Full proof. Conditioning on an infinite path of bounded offspring yields a Fourier-decaying component; the conductance recursion upgrades it to absolute continuity of the entire law. | [Proof and PDF](results/probability-and-statistics/galton-watson-conductance-density/) · 22 December 2026 |
 
 ### Group theory and algebraic geometry

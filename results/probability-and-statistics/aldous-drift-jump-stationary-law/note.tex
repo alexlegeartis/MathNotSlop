@@ -1,0 +1,248 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Stationary Law of Aldous's Drift-Jump Process (2018)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\title{The Stationary Law of Aldous's Drift--Jump Process (2018)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give the joint stationary density for any number of particles
+in Aldous's drift--jump process. Its coefficients are finite
+tableau sums, with explicit truncation bounds. They also show that
+the stationary positions are not Markov in the particle index.
+A coupling proves that the mean gaps strictly increase and are
+asymptotic to half the particle index.
+\end{abstract}
+
+\section{Original question}
+
+There are $k$ particles at $0<X_1(t)<\cdots<X_k(t)$. Each particle
+moves according to $\dot X_i=X_i$ between jumps. At each point of
+a unit-intensity Poisson process on space and time, the nearest
+particle to its right moves to the point, if there is such a
+particle. Aldous asked:
+\begin{slopquestion}
+\textquotedblleft{}Give some (fairly explicit) description of the
+stationary distribution.\textquotedblright
+\slopquestionsource{Aldous (2018) \cite{aldous2018}}
+\end{slopquestion}
+The 1993 notes of Aldous and Diaconis give a stationary sampling
+law and the two-particle density \cite[Sections~4.1--4.2]{ad1993}.
+We give the joint density for arbitrary $k$.
+
+\section{Joint stationary density}
+
+For a partition $\lambda$, let $f^\lambda$ be the number of
+standard Young tableaux of shape $\lambda$ and $f^{\lambda/\mu}$
+the corresponding skew count. Set $f^\varnothing=1$.
+For integers $1=a_1<\cdots<a_k$, put
+$r_j=a_{j+1}-a_j-1$ for $1\le j<k$. Define
+\begin{equation}\label{eq:coeff}
+ p(a_1,\ldots,a_k)=\frac{1}{a_k!}
+ \sum_{\mu_0,\ldots,\mu_{k-1}}
+ f^{(k,\mu_{k-1})}
+ \prod_{j=1}^{k-1}f^{\mu_j/\mu_{j-1}},
+\end{equation}
+where $\mu_0=\varnothing$, $\mu_{j-1}\subseteq\mu_j$,
+$|\mu_j/\mu_{j-1}|=r_j$, and $(\mu_j)_1\le j$.
+Here $(k,\mu_{k-1})$ means adjoining a first row of length $k$.
+
+\begin{theorem}
+Let $L_M$ be the longest increasing subsequence length of a uniform permutation on $M$ letters. On $0<x_1<\cdots<x_k$, the unique stationary law has density
+\begin{equation}\label{eq:density}
+ f_k(x_1,\ldots,x_k)
+ = e^{-x_k}\!
+ \sum_{1=a_1<\cdots<a_k}
+ p(a_1,\ldots,a_k)
+ \prod_{j=1}^{k-1}\frac{(x_{j+1}-x_j)^{r_j}}{r_j!}.
+\end{equation}
+With only the terms $a_k\le M$ retained, for $M\ge k$, the
+pointwise error is at most
+$e^{-x_1}\Prob(\operatorname{Pois}(x_k-x_1)>M-k)$ and the
+omitted total mass is exactly
+\begin{equation}\label{eq:error}
+ \Prob(L_M<k)=\frac{1}{M!}
+ \sum_{\substack{\lambda\vdash M\\ \lambda_1<k}}(f^\lambda)^2 ,
+\end{equation}
+\end{theorem}
+
+For explicit evaluation one may use Aitken's determinant \cite{aitken1943}:
+\[
+ f^{\lambda/\mu}
+ = |\lambda/\mu|!\det\!\left[\frac{1}{(\lambda_i-\mu_j-i+j)!}\right]_{i,j=1}^\ell ,
+\]
+Pad both partitions with zeros to length $\ell$, and put $1/n!=0$ for $n<0$.
+
+\section{Proof}
+
+\paragraph{Stationary construction.}
+The change $y=e^{-t}x$, $u=e^t$ removes the drift and preserves
+Poisson intensity: $dy\,du=dx\,dt$ \cite[Section~4.1]{ad1993}.
+Let $H_i(u)$ be the Hammersley positions started empty at $u=0$.
+In a bounded interval, create a particle if none lies to the
+right of an arrival within that interval. Each $H_k(u)$ is
+finite for $u>0$, since disjoint horizontal intervals have
+independent positive chances of containing $k$ points increasing
+in both coordinates. The first $k$ of $X_i(t)=e^t H_i(e^t)$ have
+the stated dynamics. The intensity-preserving dilation
+$(y,u)\mapsto(e^s y,e^{-s}u)$ acts on $X$ by time translation.
+
+For uniqueness, couple two starts with the same future Poisson
+input in $(y,u)$ coordinates. Choose $b>0$ below both first
+positions. The two restrictions to $(0,b)$ start empty and evolve
+identically up to $k$ particles. They fill in finite time almost
+surely: take $k$ ordered, disjoint spatial intervals in $(0,b)$
+and wait for a point in each in turn. These form an increasing
+chain. At that time the first $k$ positions agree in both copies.
+
+\paragraph{Poisson times and Young tableaux.}
+The number of Hammersley particles in $(0,x]$ at $u=1$ is the
+length of the longest increasing chain of Poisson points in
+$(0,x]\times(0,1]$, by the patience-sorting rule
+\cite{ad1999}. Read the strip points in increasing order of their
+horizontal coordinate. Their horizontal arrival times form a
+rate-one Poisson process, independent of the vertical marks,
+which are i.i.d.\ uniform on $(0,1]$. Let $A_j$ be the index of
+the mark that first makes the longest increasing subsequence
+reach length $j$. These indices are finite almost surely:
+each disjoint block of $j$ marks is increasing with
+probability $1/j!$ independently. Thus the stationary $X_j$
+is the $A_j$th horizontal arrival time.
+
+Under the Robinson--Schensted correspondence, the indices $A_j$
+are the entries of the first row of the recording tableau.
+The shapes form the usual Plancherel growth chain
+\cite[Section~1]{mms2023}. For any particular recording tableau
+of shape $\lambda$ on $n$ boxes, its probability is $f^\lambda/n!$:
+the relative order of the first $n$ marks is a uniform
+permutation, and every insertion tableau of the same shape can
+be paired with this recording tableau. If $A_j=a_j$ for
+$1\le j\le k$, the shape at $a_k$ has first row of length $k$.
+Between successive first-row entries $a_j$ and $a_{j+1}$,
+the lower rows grow by $r_j$ boxes, from $\mu_{j-1}$ to $\mu_j$,
+while their first row has length at most $j$.
+Their orders of addition are counted by $f^{\mu_j/\mu_{j-1}}$.
+This proves \eqref{eq:coeff}.
+
+\paragraph{Density and truncation.}
+Conditional on $A=a$, the differences $X_{j+1}-X_j$ are
+independent Erlang variables of shapes $a_{j+1}-a_j$, with
+unit rate. The first coordinate is an independent unit
+exponential since $a_1=1$. The product of these densities,
+mixed over $A$, gives \eqref{eq:density}. In particular
+$X_1$ is independent of the vector of all successive gaps.
+
+For the pointwise tail bound, use $p(a)\le1$. The indices with
+$a_k>M$ have $\sum_j r_j>M-k$. By the multinomial identity,
+the sum of the corresponding products of gap powers over
+factorials is at most the tail of the exponential series at
+$x_k-x_1$. This gives the stated Poisson bound and uniform
+convergence on compact sets. The omitted integral is
+$\Prob(A_k>M)=\Prob(L_M<k)$. Counting uniform permutations by the
+pair of tableaux supplied by Robinson--Schensted gives
+\eqref{eq:error}.
+
+\section{Successive gaps}
+
+For $k=2$, $p(1,m)=(m-1)/m!$, since the first $m-1$ marks must
+be decreasing but the first $m$ must not be.
+For $y=X_2-X_1$, \eqref{eq:density} then gives the density
+$e^{-y}\sum_{r\ge0}y^r/[(r+2)(r!)^2]$, equivalent to the
+two-particle formula of Aldous and Diaconis
+\cite[Section~4.2, equations (45)--(48)]{ad1993}.
+In any dimension the familiar Poissonized subsequence marginal is
+$\Prob(X_k>x)=e^{-x}\det[I_{i-j}(2\sqrt{x})]_{i,j=1}^{k-1}$ by
+Gessel's formula \cite{gessel1990}, with empty determinant $1$.
+
+Write $Y=X_2-X_1$ and $Z=X_3-X_2$. Their density shows
+that they are dependent: $p(1,2,3)=1/6$ and $p(1,3,4)=1/8$,
+from the unique admissible recording tableaux of shapes
+$(3)$ and $(3,1)$. Independence would make the density at $Z=0$
+proportional to the density of $Y$. Comparing the constant and
+linear coefficients after cancelling the exponential in $Y$
+would give $p(1,3,4)/p(1,3)=p(1,2,3)/p(1,2)$, whereas the two
+ratios are $3/8$ and $1/3$.
+
+This proves that the stationary sequence is not Markov in the
+particle index, as Aldous and Diaconis suspected
+\cite[after equation~(48)]{ad1993}. Independence of $X_1$ from
+$(Y,Z)$ makes the law of $Z$ given $(X_1,X_2)$ a function of $Y$.
+If the sequence were Markov, it would also be a function of
+$X_2$. The pair $(Y,X_2)$ has a positive density on $0<Y<X_2$,
+so such a function is constant almost everywhere. This would
+make $Y$ and $Z$ independent.
+
+\section{The mean gaps increase with the index}
+
+Aldous and Diaconis asked whether $c(i)=\mathbb E(X_i-X_{i-1})$
+increases with $i$, with $X_0=0$ \cite[equations (24) and (44)]{ad1993}.
+In fact, the whole gap vector grows in stochastic order when
+shifted by one place.
+
+\begin{theorem}
+Write $G_i=X_i-X_{i-1}$ in stationarity. For every $k$, the vectors
+$(G_1,\ldots,G_k)$ and $(G_2,\ldots,G_{k+1})$ admit a coupling in
+which the first is coordinatewise at most the second. Moreover,
+$c(i+1)>c(i)$ for every $i$, and $c(i)\sim i/2$.
+\end{theorem}
+
+\begin{proof}
+Use independent unit-intensity Poisson marks $(u,t)$ at each gap
+site. A mark with $0<u<G_i(t-)$ resets $G_i$ to $u$ and transfers
+$G_i(t-)-u$ to the next site, discarding it if $i$ is last.
+Between marks $\dot G_i=G_i$. This has the stated particle
+dynamics, since at a given configuration the mark for site $i$
+corresponds to a spatial jump to $X_{i-1}+u$ with intensity $du$.
+For any finite time interval the total gap length is bounded by
+its initial value times the exponential growth factor, so only
+finitely many marks affect a finite chain.
+
+Shared marks preserve coordinatewise order. If a mark hits both
+copies, their gaps at the site become equal and the larger copy
+transfers at least as much. If just the larger gap is hit, its
+new value $u$ is still at least the smaller gap. Compare a
+$k$-site chain with the last $k$ sites of a $(k+1)$-site chain,
+starting all gaps at one. Use the same marks on the matched
+sites. The longer chain has a nonnegative extra input from
+its first site, so its matched gaps dominate at all times.
+The coupling in Section~3 with a stationary start gives
+convergence of each marginal. Tightness then gives an ordered
+joint limit of the two stationary marginals.
+
+Start the shared dynamics from this limiting coupling. With
+positive probability all initial gaps are in $[\varepsilon,M]$
+for some $0<\varepsilon<M$. During the next unit interval, force
+a mark of height in $(\varepsilon/4,\varepsilon/2)$ at the extra
+site, then one such shared mark at each of the first $i-1$ matched
+sites, in ordered disjoint time windows. Exclude all other marks
+below $e(k+1)M$. This Poisson event has positive probability.
+The first mark injects a positive difference and each shared
+mark transfers it to the next site; the smaller gap has not
+yet been hit there and is at least $\varepsilon$. Thus the
+$i$th inequality is strict with positive probability, with
+stationary marginals. The means are finite, since $A_i$ is
+bounded by $i$ times the number of disjoint $i$-mark blocks
+until the first increasing block.
+
+Finally $\mathbb E X_i=\mathbb E A_i$. The classical limit
+$L_n/\sqrt n\to2$ in probability \cite{ad1995} gives
+$A_i/i^2\to1/4$ in probability by inversion. For large $i$ a block
+of $i^2$ marks reaches subsequence length $i$ with probability at
+least $1/2$. Independent such blocks give
+$\Prob(A_i>\ell i^2)\le 2^{-\ell}$ and hence $\mathbb E A_i\sim i^2/4$.
+Since $\mathbb E A_i=\sum_{j=1}^i c(j)$ and $c(j)$ increases, bound
+$c(i)$ below and above by average increments on
+$[(1-\delta)i,i]$ and $[i,(1+\delta)i]$ (rounding endpoints).
+These give asymptotic bounds $(2-\delta)i/4$ and
+$(2+\delta)i/4$. Let $\delta\downarrow0$.
+\end{proof}
+
+
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
