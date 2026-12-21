@@ -370,6 +370,12 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 | **[del Junco–Rudolph’s twofold simplicity question (1987)](https://doi.org/10.1017/S0143385700004193)** | For one ergodic invertible probability-preserving transformation, twofold simplicity implies simplicity of all finite orders, without an abelian-centralizer assumption. | Proof via reduction to the ordered-array lemma from OpenAI’s multiple-mixing work. Includes twofold minimal self-joinings; does not claim general group actions or end-to-end Lean formalization. | [Proof and PDF](results/analysis/twofold-simplicity/) · Proof recorded: 15 December 2026 |
 | **[Danilenko’s spectral multiplicity problem (2011, Pr1)](https://arxiv.org/pdf/1104.1961#page=2)** | Every nonempty set of positive integer multiplicities, with or without infinite multiplicity, is realized by a weakly mixing probability-preserving automorphism. | Full Pr1, including sets without 1 or 2 such as {3,4}. This result does not require or assert strong mixing. | [Proof and PDF](results/analysis/spectral-multiplicity-realization/) · 15 December 2026 |
 
+### Probability and statistics
+
+| Problem | Result | Status | Proof package |
+| --- | --- | --- | --- |
+| [Conductance of Galton–Watson trees (Lyons–Pemantle–Peres, 1997), Question 4.1](https://rdlyons.pages.iu.edu/pdf/opentree7.pdf#page=14) | The effective conductance law of every leafless Galton–Watson tree with nonconstant offspring is absolutely continuous, with no moment assumption. | Full proof. Conditioning on an infinite path of bounded offspring yields a Fourier-decaying component; the conductance recursion upgrades it to absolute continuity of the entire law. | [Proof and PDF](results/probability-and-statistics/galton-watson-conductance-density/) · 22 December 2026 |
+
 ### Group theory and algebraic geometry
 
 | Problem | Result | Status | Proof package |

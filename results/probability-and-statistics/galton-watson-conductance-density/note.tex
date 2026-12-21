@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Absolute Continuity of Galton--Watson Conductance (1997)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Absolute Continuity of Galton--Watson Conductance (1997)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a leafless Galton--Watson tree with nonconstant offspring and
+unit edge resistances, the effective conductance to infinity has
+an absolutely continuous law. This answers Question~4.1 of Lyons,
+Pemantle, and Peres without any offspring moment assumption.
+Conditioning on a bounded-degree infinite path gives a
+Fourier-decaying submeasure to which Sobolev smoothing applies.
+\end{abstract}
+
+\section{Original question}
+
+Let $C$ be the effective conductance from the root of a leafless
+Galton--Watson tree to infinity, with unit edge resistances.
+The escape probability from the root avoiding an added parent
+is $\Gamma=C/(1+C)$. Lyons, Pemantle, and Peres asked:
+\begin{slopquestion}
+\textquotedblleft{}Is $F_\gamma$ absolutely continuous?\textquotedblright
+\slopquestionsource{Lyons, Pemantle, and Peres (1997), Question~4.1 \cite{lpp97,lpp25}}
+\end{slopquestion}
+Here $F_\gamma$ is the distribution function of $\Gamma$.
+We adapt the approach of Bordiga, Cipolloni, and Salvi
+\cite[Sections~4.1--4.3]{bcs26} for the adjacency resolvent.
+
+\begin{theorem}
+Let the offspring number $N$ be finite almost surely, with
+$N\ge1$ and a nonconstant law. Then the laws of $\Gamma$ and $C$
+are absolutely continuous with respect to Lebesgue measure.
+\end{theorem}
+
+\section{Conditioning on a bounded-degree path}
+
+The root degree bounds $C$ above. To see $C>0$, retain at most
+two children per vertex and split a unit flow equally at successive
+branchings. The lengths between branchings have geometric law with
+mean $1/\Prob(N\ge2)$. At binary level $j$ there are $2^j$ such paths
+of current $2^{-j}$. Their expected energies are summable, as is
+the initial unary path's energy, so the flow has finite energy
+almost surely \cite[Chapter~2]{lp16}.
+
+With $\mu=\mathcal L(\Gamma)$ and $g(z)=z/(1+z)$, the series and parallel
+laws give
+\begin{equation}\label{eq:recursion}
+ \Gamma \ \stackrel{\mathrm d}=\ g\Bigl(\sum_{i=1}^{N}\Gamma_i\Bigr),
+\end{equation}
+where the $\Gamma_i$ form an i.i.d.\ sequence independent of $N$.
+By monotone convergence choose $M$ with
+$\E[N\mathbf 1_{\{N\le M\}}]>1$ and at least two support values
+of $N$ at most $M$. A vertex is good if its offspring is at most
+$M$; put $p=\Prob(N\le M)$. Given a good root, its connected
+subtree of good vertices is Galton--Watson, with offspring
+$\operatorname{Bin}(N,p)$ mixed over $N\mid N\le M$. Its mean is
+$p\E[N\mid N\le M]=\E[N\mathbf 1_{\{N\le M\}}]>1$. Hence the
+event $A$ of an infinite downward good path from the root
+has positive probability $q$.
+
+Write $\nu=\mathcal L(\Gamma\mid A)$, so $\mu\ge q\nu$. Under $A$,
+choose the first child $J$ whose subtree has the event $A$.
+Indeed, for $n\le M$ the event $\{A,N=n,J=j\}$ specifies $N=n$,
+failure of $A$ at children $1,\ldots,j-1$, and success at child
+$j$, with no restrictions on later children. By independence of
+the original child subtrees, the selected subtree has the
+Galton--Watson law conditioned on $A$, independently of $N$, $J$,
+and the sibling subtrees under the conditional law given $A$.
+Consequently under that law $\Gamma_J\sim\nu$ is independent of
+$S=\sum_{i\ne J}\Gamma_i$, and $\nu$ is the law of $g(\Gamma_J+S)$.
+
+The law of $S$ is bounded, since $N\le M$ under $A$. It is
+nonconstant: for every support value $n\le M$, the event
+$\{A,N=n,J=1\}$ has probability $p_n q>0$, where
+$p_n=\Prob(N=n)$. On this event the remaining children have
+unconditional i.i.d.\ subtree laws, and the conditional expectation
+of $S$ is $(n-1)\E\Gamma$. These expectations differ for the two
+chosen values of $n$.
+
+\section{Fourier decay of the conditional law}
+
+The map $x\mapsto g(x+s)$ is induced in
+the affine coordinate $[x:1]$ of $\mathbb P^1(\mathbb R)$ by
+\[
+ A_s=\begin{pmatrix}1&s\\1&1+s\end{pmatrix}=LU_s,\qquad
+ L=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ U_s=\begin{pmatrix}1&s\\0&1\end{pmatrix}.
+\]
+Thus $\nu$ is stationary for the law of $A_S$ under $A$.
+
+For different $s,t$ in the support of $S$, the generated subgroup
+contains $A_s^{-1}A_t=U_{t-s}$. Any polynomial vanishing on this
+subgroup vanishes on the whole upper unipotent subgroup, by
+restriction to the integer powers of $U_{t-s}$. The Zariski closure
+therefore contains $U_{-s}$ and $L=A_sU_{-s}$. The powers of $L$
+give the whole lower unipotent subgroup by the same reasoning.
+These two unipotent subgroups generate $\mathrm{SL}_2(\mathbb R)$
+by elementary elimination. Since $0\le S\le M-1$ under $A$, the
+matrix law is compactly supported, and in particular has the
+finite exponential moment required by Li's Fourier-decay
+theorem \cite[Theorem~1.5]{li22}.
+
+Use a smooth phase on $\mathbb P^1(\mathbb R)$ equal to the
+affine coordinate $x$ on a neighborhood of $[0,1]$, with a cutoff
+supported there, taking values in $[0,1]$ and equal to one on $[0,1]$.
+In angular coordinates the absolute derivative is $1+x^2$ on the
+cutoff. Fixed smooth norms and this lower bound meet Li's conditions
+for large frequencies. Since $\nu$ is supported on $[0,1]$, 
+\begin{equation}\label{eq:fourier}
+ \bigl|\widehat\nu(\xi)\bigr|\lesssim (1+\xi^2)^{-\delta/2}
+ \quad\text{for all }\xi\in\mathbb R
+\end{equation}
+for some $\delta>0$.
+
+\section{Absolute continuity}
+
+Fix any $k\ge2$ of positive offspring probability $p_k$. Set
+$\rho_0=\nu$ and $\rho_{j+1}=g_*(\rho_j*\nu^{*(k-1)})$.
+Each $\rho_j$ is a probability on $[0,1]$. The recursion gives
+$\mu\ge p_k\,g_*(\mu^{*k})$, and $\mu\ge q\nu$. Inductively,
+\[
+  \mu\ \ge\ q(p_k q^{k-1})^j\rho_j.
+\]
+In fact, at each step use the previous domination for the first
+convolution factor and $\mu\ge q\nu$ for the remaining factors.
+
+Every finite measure on the line belongs to $H^{-1}$, since its
+Fourier transform is bounded. By \eqref{eq:fourier}, convolution by
+$\nu^{*(k-1)}$ maps $H^a$ into $H^{a+(k-1)\delta}$. The pushforward
+by $g$ on measures supported in $[0,k]$ preserves each $H^a$ with
+$-1\le a\le0$. Indeed, extend $g$ near $[0,k]$ to a smooth
+bi-Lipschitz diffeomorphism $G$ of the line, by extending its
+positive derivative to be one off a compact interval and then
+integrating. Composition with $G$ is bounded on $H^t$ for
+$0\le t\le1$. For $t=0,1$ this follows from change of variables
+and the chain rule, and for $0<t<1$ from the Gagliardo seminorm
+and the two Lipschitz bounds. Duality gives the claimed boundedness
+of pushforward on $H^{-t}$.
+
+Choose an integer $r\ge1$ with $1/r\le(k-1)\delta$. At each of the
+first $r$ iterations, the convolution is supported in $[0,k]$, so
+the preceding gain followed by the pushforward gives
+$\rho_j\in H^{-1+j/r}$. In particular $\rho_r\in L^2$, and the
+domination above yields an absolutely continuous
+component of positive mass.
+
+Write $s$ for the mass of the singular component of $\mu$. In the
+recursion \eqref{eq:recursion}, any convolution term with at least
+one absolutely continuous factor is absolutely continuous, and $g$
+preserves absolute continuity. The all-singular choice has mass
+$s^n$ conditional on $N=n$, and need not itself be singular.
+Consequently
+\[
+ s\le \E[s^N].
+\]
+The right-hand side is strictly smaller than $s$ if $0<s<1$,
+because $\Prob(N\ge2)>0$. The positive component proved above
+excludes $s=1$, so $s=0$. Finally $\Gamma<1$ almost surely since
+$C$ is finite, and $x\mapsto x/(1-x)$ is smooth with nonzero
+derivative on $[0,1)$. It sends $\Gamma$ to $C$ and preserves
+absolute continuity.
+
+\paragraph{Related results.}
+Perlin's bounded-density result assumes bounded nonconstant
+offspring with no unary vertices \cite[Section~17.10]{lp16}.
+Bordiga, Cipolloni, and Salvi \cite[Sections~4.1--4.3]{bcs26}
+isolate the first infinite child under ordinary survival and use
+Li's theorem and Sobolev smoothing for the adjacency resolvent.
+Here survival of a bounded-degree subtree makes the matrix law
+bounded even when the offspring law has no positive moment, and
+the singular-mass inequality gives a density of the whole law.
+When $N\equiv d$ the conductance is the constant $d-1$.
+
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
