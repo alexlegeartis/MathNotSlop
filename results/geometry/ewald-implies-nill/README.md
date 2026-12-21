@@ -17,3 +17,11 @@ Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in a
 - [Proof](solution.md)
 - [PDF: dimensions three and four](note.pdf) · [LaTeX](note.tex) · [Combined source](note-combined.md)
 - [Original 3D PDF](note-three.pdf) · [Original 3D LaTeX](note-three.tex) · [Bibliography](refs.bib)
+
+## Rank-five companion
+
+The [rank-five obstruction](rank-five/README.md) shows that the convex
+basis-extraction step does not extend to arbitrary centrally symmetric
+convex bodies in dimension five. The example first contains a basis at
+dilation \(6/5\); this does not refute either the classical Ewald conjecture
+or Nill's generalization.
