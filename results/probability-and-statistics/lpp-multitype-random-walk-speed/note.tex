@@ -1,0 +1,431 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Speed of Simple Random Walk on Multitype Galton--Watson Trees (1997)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title{The Speed of Simple Random Walk on Multitype Galton--Watson Trees (1997)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an explicit convergent series for the speed of simple
+random walk on a surviving, supercritical, irreducible
+finite-type Galton--Watson tree. The coefficients depend only on
+the offspring laws and single-edge escape probabilities computed
+by a scalar recursion for each type. The formula requires only
+finite first offspring moments and gives certified finite-accuracy
+enclosures for rational laws of finite support. It answers
+Question~2.4 of Lyons, Pemantle, and Peres.
+\end{abstract}
+
+\section{The speed formula}
+
+Lyons, Pemantle, and Peres \cite[\S2, Question~2.4]{lpp}
+asked for an explicit speed formula in the supercritical,
+irreducible multitype setting. Their single-type formula
+\cite{lppspeed} and A\"id\'ekon's formula for biased walks
+\cite{aidekon} concern single-type trees. Dembo and Sun
+\cite{dembosun} study the multitype walk at critical bias.
+Here we treat the simple walk. Our formula is a series over
+offspring lists, rather than a closed expression in a single
+offspring count.
+
+Let \(S\) be a finite type set. For type \(i\), let
+\(p_i(\boldsymbol c)\) be the probability of the ordered
+offspring list \(\boldsymbol c\). The order is arbitrary and does
+not affect simple random walk. The mean offspring matrix \(M\)
+is finite and irreducible, with Perron root \(\rho>1\).
+Write \(N(v)\) for the number of children of \(v\). In an
+independent type-\(i\) tree, add an artificial parent to the root,
+and let \(\beta\) be the quenched probability, starting at the
+root, of never visiting that parent. Set \(b_i=\E_i\beta\).
+Its law is computed by starting with \(\beta^{(0)}=1\)
+and iterating, with conditionally independent child values,
+\begin{equation}\label{eq:beta}
+ \beta^{(h+1)}
+   =\frac{\sum_j\beta_j^{(h)}}{1+\sum_j\beta_j^{(h)}}.
+\end{equation}
+The value at depth \(h\) is the probability of reaching
+generation \(h\) before the artificial parent. It decreases to
+\(\beta\), since a walk cannot stay in a finite interior forever.
+
+\begin{theorem}\label{thm:speed}
+The matrices defined by \eqref{eq:coef} below are finite, and \(P\) is irreducible
+and stochastic, and its stationary distribution \(\pi\) gives
+the speed
+\begin{equation}\label{eq:speed}
+ \lim_{n\to\infty}\frac{|X_n|}{n}
+   =\frac{\pi A\ind}{\pi B\ind}>0 .
+\end{equation}
+The limit holds almost surely for the walk on almost every
+surviving tree, for any initial type. For rational offspring
+laws of finite support, \eqref{eq:speed} admits certified finite
+approximations of arbitrarily small error.
+\end{theorem}
+
+For types \(i,j\), enumerate finite paths \(\omega=(v_0,\dots,v_n)\)
+with \(n\ge1\) from a type-\(i\) root, including the offspring
+list at every distinct vertex departed. Each step is to a parent
+or child and the path does not visit the artificial parent.
+The terminal vertex \(v_n\) is first visited at time \(n\) and
+has type \(j\). Every earlier first visit to a nonroot vertex
+is followed by a visit to its parent within this prefix. Let
+\(\mathcal W_{ij}\) be the set of these marked paths and put
+\[
+ w(\omega)=
+ \prod_{v\text{ departed}}p_{\mathrm{type}(v)}(\boldsymbol c_v)
+ \prod_{r=0}^{n-1}\frac{1}{1+N(v_r)}.
+\]
+Define the nonnegative matrices
+\begin{equation}\label{eq:coef}
+ (P_{ij},A_{ij},B_{ij})
+ =\frac{b_j}{b_i}\sum_{\omega\in\mathcal W_{ij}}
+       w(\omega)(1,|v_n|,n).
+\end{equation}
+
+
+A first visit to a nonroot vertex is successful if the walk
+never subsequently visits its parent. The first successful
+visit occurs at \(v_n\) precisely on a prefix in
+\(\mathcal W_{ij}\) followed by escape from \(v_n\). Indeed, if
+an earlier first visit had not yet returned to its parent,
+then \(v_n\) would lie below that earlier vertex and escape from
+\(v_n\) would make the earlier visit successful as well. At a
+fresh terminal vertex the descendant tree is still unobserved.
+The probability of the prefix and success is thus
+\(w(\omega)b_j\). This event also guarantees no visit to the
+starting artificial parent. Conditioning on escape from that
+parent divides by \(b_i\). The same factorization shows that
+the future, given the terminal type and the prefix of a
+successful visit, has the type-\(j\) law conditioned on escape
+from its own parent. Thus the successive types, times, and
+depth increments form a finite-type Markov renewal process
+once the first success occurs. This argument uses a
+factorization of path events, not a Markov property at a
+non-stopping time.
+
+We prove the needed integrability in the next two sections.
+The difficulty is not just the time spent in a failed
+excursion; the walk can also revisit explored vertices for a
+long time before discovering another fresh vertex.
+
+\section{Return probabilities and electrical estimates}
+
+Let \(f=(f_i)\) be the offspring generating functions and
+\(q=f(q)\) the extinction probability vector. All \(q_i<1\):
+truncate the offspring lists at a sufficiently large size
+to preserve irreducibility and supercriticality. For the
+bounded law with Perron root \(\rho_0>1\), the Perron martingale
+is bounded in \(L^2\): its expected conditional variance
+increments are \(O(\rho_0^{-n})\). Its descendant limits define a
+flow by assigning \(\rho_0^{-|v|}W(v)\) to the edge into \(v\),
+where \(W(v)\) is the martingale limit from \(v\).
+The flow has finite expected energy, by a second sum of
+\(O(\rho_0^{-n})\), and has positive strength with positive
+probability in each type. Rayleigh's principle gives constants
+\(a,p_*>0\) with \(\Prob_i(\beta\ge a)\ge p_*\) for the
+original laws.
+
+For later use, \(f^{\circ n}(t)\to q\) for any
+\(0\le t<\ind\) coordinatewise. To see this, put
+\(s=\ind-q>0\). By convexity
+\(f(q+\theta s)\le q+\theta s\) for \(0<\theta<1\),
+strictly in every row with positive probability of two
+or more children. If \(r\ne q\) were a fixed point in
+\([q,\ind)\), a row attaining the maximum of
+\((r_i-q_i)/s_i\) could not be a strict row. Its offspring law
+has at most one child, so every positive mean edge from it
+leads to another maximizing row. Irreducibility gives a
+contradiction. The iterations from \(q+\theta s\) decrease
+to \(q\), and every \(t<\ind\) is bounded by such a vector.
+In particular, on survival the original tree contains a
+surviving bounded-law subtree almost surely: the probability
+of having a generation \(h\) but no such subtree rooted in
+that generation is at most
+\(f_i^{\circ h}(\ind-p_*\ind)-f_i^{\circ h}(0)\to0\)
+using a lower bound \(p_*\) for bounded-law survival.
+Consequently \(\beta>0\) exactly on survival, almost surely.
+
+The matrix \(H=Df(q)\) has spectral radius less than one.
+In fact \(Hs\le s\), strictly in the branching rows just
+described. In other rows \(H\) equals \(M\), so every row has
+an \(H\)-path to a strict row. Conjugating by \(s\) gives a
+substochastic matrix with such a path to loss from every row.
+This argument includes extinction probabilities equal to zero.
+The extinction-conditioned laws, on types with \(q_i>0\),
+have generating functions \(f_i(q\cdot x)/q_i\). They have
+exponential offspring moments and subcritical mean matrix
+(a diagonal conjugate of a principal submatrix of \(H\)).
+Their total progeny also has an exponential moment: for
+their pgf \(f_{\rm ext}\), choose \(h>0\) with
+\(Df_{\rm ext}(\ind)h<h\); then for small \(\delta>0\) some
+\(z>1\) satisfies \(z f_{\rm ext}(\ind+\delta h)\le
+\ind+\delta h\). Iterate the generating function for truncated
+total progeny.
+
+Two further estimates will be used. With
+\(r_i(t)=\Prob_i(0<\beta\le1/t)\), \eqref{eq:beta} implies
+\[
+ r(t)\le f(q+r(t-1))-f(q),\qquad t>2 .
+\]
+In a positively weighted maximum norm in which
+\(\|Df(q)\|<1\), continuity of \(Df\) at \(q\) and
+\(r(t)\to0\) give an exponential bound in integer \(t\).
+Thus all moments of \(\beta^{-1}\) on survival are finite.
+Also, conditional on any offspring list of length \(N\),
+independence and \(\Prob_i(\beta\ge a)\ge p_*\) give
+\begin{equation}\label{eq:chernoff}
+ \Prob\Big(\sum_j\beta_j<cN\,\Big|\,\boldsymbol c\Big)
+     \le e^{-c'N}
+\end{equation}
+for fixed \(c,c'>0\).
+
+For an edge along a downward path call it screened if the
+sum of the \(\beta\)'s of the siblings of its child (not of
+that child itself) is at least \(\varepsilon>0\). Let
+\(D_\varepsilon(i,j)\) be the expected number of unscreened
+choices of a type-\(j\) child at a type-\(i\) vertex.
+As \(\varepsilon\downarrow0\), \(D_\varepsilon\to H\),
+because an edge is unscreened at every threshold precisely
+when all its sibling trees die. For small \(\varepsilon\)
+and \(t\in(0,1)\), the matrix
+\(J=D_\varepsilon+t(M-D_\varepsilon)\) has spectral radius
+less than one. Weight each screened edge by \(t\) and every
+other edge by \(1\). Off-path data are independent of the
+chosen descendant tree conditional on its type, so the
+expected sum of weights over paths of length \(k\) is
+\((J^k\ind)_i\). For some \(\gamma>0\) it follows that
+the expected number of paths with fewer than \(\gamma k\)
+screens decays exponentially: multiply the weighted sum
+by \(t^{-\gamma k}\).
+
+Let \(u(v)\) be the probability of ever reaching the
+artificial parent from \(v\), and \(\beta(v)\) the escape
+probability in the subtree of \(v\). With the artificial
+parent set to potential \(1\) and infinity to \(0\), we have
+\(u(v)=u(v^-)(1-\beta(v))\), where \(v^-\) is the
+parent of \(v\). The unit-edge currents
+\(j(v)=u(v^-)\beta(v)\) sum to at most one over each generation.
+When the branch at \(v\) is removed, let \(a_v\) be the
+potential at \(v^-\). For \(|v|=k\),
+\begin{equation}\label{eq:thevenin}
+ \frac{a_v}{k+1}\le u(v^-)\le a_v.
+\end{equation}
+In a finite wired truncation, adding the branch puts a conductance
+\(x\in[0,1]\) to ground at \(v^-\). The voltage there becomes
+\(a_v/(1+xR_v)\), where \(R_v\) is the resistance from \(v^-\)
+to the grounded boundary with the source set to zero.
+Indeed the Dirichlet Laplacian changes by
+\(x e_{v^-}e_{v^-}^{\,T}\), and its inverse has diagonal
+entry \(R_v\). The direct path to the artificial parent has
+resistance \(k\), so \(R_v\le k\). Passing to the limit proves
+\eqref{eq:thevenin}; at the root it is immediate. For a path with at least \(\gamma k\)
+screens, \(a_v\le(1+\varepsilon)^{-\gamma k}\), since removing
+the terminal branch does not remove any of the off-path
+branches that supplied those screens.
+
+\begin{lemma}\label{lem:screen}
+Let \(R(T)\ge0\) depend only on a descendant tree. If
+\(Q=R/\beta\) on survival (and zero otherwise) has finite
+\(p\)-th moments in every type, \(p\ge1\), then so does the sum
+\[
+ L=\sum_{v:\,\beta(v)>0} u(v^-)^2R(T_v).
+\]
+\end{lemma}
+
+\begin{proof}
+For each generation the sum is \(\sum_v j(v)u(v^-)Q(T_v)\).
+Jensen's inequality for the currents, whose sum is at most one,
+bounds its \(p\)-th moment by
+\(\E\sum_v j(v)u(v^-)^p Q(T_v)^p\).
+On paths with fewer than \(\gamma k\) screens, use
+\(j(v),u(v^-)\le1\) and the exponentially small expected
+path count. Conditional on the path data and terminal type,
+\(Q(T_v)\) has its untouched type law. For the other paths
+use \(u(v^-)\le (1+\varepsilon)^{-\gamma k}\).
+Conditioning outside the terminal subtree, \eqref{eq:thevenin}
+bounds \(\E[j(v)Q(T_v)^p]\) by \(C(k+1)\E[j(v)]\);
+indeed the respective conditional bounds are \(a_v\E_i[\beta Q^p]\)
+above and \(a_v b_i/(k+1)\) below. Hence these contributions
+also decay exponentially, up to \(C(k+1)\). Minkowski's
+inequality sums the generation norms.
+\end{proof}
+
+\section{Failed visits and renewal times}
+
+Let \(D\) be the time to hit the artificial parent and
+\(D=\infty\) on escape. On a given tree write
+\[
+ G_T(z)=\E^T[z^D;D<\infty],
+ \quad g_m(T)=\E^T\!\left[\binom{D}{m};D<\infty\right],
+ \quad F_T=G_T(1)=1-\beta .
+\]
+We show that every \(g_m\) has all polynomial moments over the
+tree laws. The elementary excursion decomposition gives
+\[
+ G_T(z)=\frac{z}{1+N-z\sum_jG_{T_j}(z)}.
+\]
+Use the expansion at \(z=1\) first for walk paths killed when
+they reach a fixed generation; the finite killed chain has
+finite exponential moments of absorption time. Writing
+\(z=1+y\), its denominator expansion gives
+\[
+ G_T(1+y)
+ = (1+y)F_T\left(1-F_T\sum_{\ell\ge1}y^\ell
+         \sum_j\bigl(g_\ell(T_j)+g_{\ell-1}(T_j)\bigr)\right)^{-1}
+\]
+with each quantity interpreted for this truncation.
+The \(m\)-th coefficient, \(m\ge1\), is
+\(F_T^2\sum_jg_m(T_j)+Z_m(T)\), where \(Z_m\) is a fixed
+polynomial with nonnegative coefficients in \(F_T\) and
+in the lower aggregates \(F_T\sum_jg_\ell(T_j)\), \(\ell<m\).
+For instance \(Z_1=F_T+F_T^2\sum_jF_{T_j}\).
+These polynomials also define \(Z_m\) from full-tree lower
+moments without asserting analytic continuation of the
+full-tree generating function.
+
+The induction starts at \(g_0=F_T\le1\).
+If all lower \(g_\ell\) have every polynomial moment,
+the lower aggregates do too. On the complement of
+\eqref{eq:chernoff}, \(F_T\le1/(1+cN)\) and conditional
+power-mean Jensen bounds the moments of the child averages
+uniformly in the list. On the rare event in
+\eqref{eq:chernoff}, use \(F_T\le1\), Cauchy--Schwarz,
+and the exponential factor to absorb any power of \(N\).
+So \(Z_m\) has all moments. On any extinct finite bush of
+size \(D_0\), the maximum mean time to the parent is
+\(O(D_0^2)\): the expected occupation at a vertex is bounded
+by its degree times its effective resistance to the exit,
+and the sum of degrees is \(2D_0-1\).
+Markov's inequality and the strong Markov property then give
+\(g_m\le C_m(1+D_0)^{2m}\).
+
+In the finite-generation recurrence for \(g_m\), upper bound
+all lower terms and \(F_T\) by their infinite-tree values
+and unfold the remaining linear term. The weight of
+\(Z_m(T_v)\) is exactly \(u(v^-)^2\).
+In an extinct child bush all descendant \(F\)'s equal one,
+so its total contribution is at most its untruncated \(g_m\).
+Thus on survival we can group all terms with their surviving
+ancestors and use Lemma~\ref{lem:screen} with
+\[
+ R(T)=Z_m(T)+F_T^2\sum_{j:\,T_j\text{ extinct}}g_m(T_j).
+\]
+The second term has every moment by the same averaging and
+\eqref{eq:chernoff}, now using the exponential size
+moments of extinct child bushes. Division by \(\beta\)
+preserves every moment on survival by H\"older's inequality
+and the inverse tail estimate. The lemma gives a bound
+uniform in the truncation, and monotone convergence completes
+the induction. In particular
+\(C_F=\max_i\E_i[D^4;D<\infty]<\infty\).
+
+Try the first fresh vertex, revealing its child list only
+when departing. If a parent return occurs, finish that
+excursion and try the next fresh vertex. All discoveries
+inside a failed excursion are themselves followed by a return
+to their parents, so the first successful trial is exactly
+the first successful fresh visit. The next trial exists
+whenever the path still runs on a surviving tree, since the
+walk cannot stay on a finite visited set. Before each trial,
+the fresh subtree has its original type law. Hence with
+\(b_*=\min_i b_i>0\), the probability of \(k\) failures
+is at most \((1-b_*)^k\), prior to any conditioning on
+escape from the starting parent. In particular a success
+occurs almost surely on survival in the original walk and
+almost surely under the escape-conditioned law of each type.
+
+After \(k\) failures the size \(V_k\) of the explored vertex
+set is at most one plus the sum of the \(k\) failed durations;
+the waits between trials add no vertices. For the \(j\)-th
+failed duration its fourth moment restricted to the event of
+\(k\) failures is at most \(C_F(1-b_*)^{k-1}\): apply the
+uniform failure bound before trial \(j\) and after its return.
+Consequently
+\[
+ \E[V_k^4;k\text{ failures}]
+ \le 8\big[(1-b_*)^k+k^4 C_F(1-b_*)^{k-1}\big]\quad(k\ge1).
+\]
+The wait on a visited set of size \(V\) before another
+discovery or absorption has mean at most \(6V^2\), uniformly
+in its starting vertex. Removing all but one exit increases
+this wait, after which the occupation bound above applies.
+The strong Markov property and Markov's inequality at
+intervals of \(12V^2\) give a second moment at most
+\(1728V^4\). Minkowski's inequality therefore sums the
+\(L^2\) norms of the successive waits and failed durations,
+using the displayed geometric bounds. Dividing by the
+starting escape probability gives a finite second moment
+for each inter-renewal duration with the escape-conditioned
+type law.
+
+We may now apply the Markov renewal description from
+Section~1. One-step successes give
+\(P_{ij}\ge(b_j/b_i)\E_i[N_j/(1+N)]\), where \(N_j\) is the
+number of type-\(j\) children, so \(P\) is irreducible even
+if the type laws are periodic. Cycles between returns to a
+fixed type and the strong law give mean time \(\pi B\ind\)
+and mean advance \(\pi A\ind\) per renewal. The second-moment
+bound and Borel--Cantelli show that the duration between
+successes is \(o(k)\) at the \(k\)-th renewal. This also bounds
+the depth fluctuation between renewals and proves the full
+time limit. Fubini gives the asserted quenched statement.
+The mean advance is at least one, proving positivity.
+
+\section{Certified truncation for finite-support laws}
+
+For rational finite-support input, let \(C_D\) bound the
+typewise mean failed duration and \(C_2\) bound the typewise
+escape-conditioned second moment of the time to success.
+The inequalities just proved give computable choices of both
+constants, as detailed below. Enumerate the finitely many
+prefixes of length at most \(L\) in \eqref{eq:coef}. The
+omitted row mass in \(P\) is at most \(C_2/L^2\), and
+the omitted row sums in \(A,B\) are at most \(C_2/L\).
+The factors \(b_i\) are enclosed by
+\[
+ 1-\Prob_i(D\le L)-C_D/L\le b_i\le1-\Prob_i(D\le L),
+\]
+with \(\Prob_i(D\le L)\) obtained by another finite prefix
+sum. A positive lower bound for \(b_i\) and the finite
+stationary equations for \(P\) (or the Markov-chain tree
+formula) then enclose \eqref{eq:speed}.
+
+The bounded-law flow gives rational \(a,p_*>0\) by
+Paley--Zygmund for its strength and Markov's inequality for
+its energy. Bracket \(q\) by the pgf iterates at \(0\) and
+\(\ind-p_*\ind\), and find rational \(s>q\) with
+\(Df(s)h_0\le\theta h_0\) for rational \(h_0>0,\theta<1\).
+A level-\(h\) descendant with \(\beta\ge a\) gives
+\(\beta(\text{root})\ge1/(h+1/a)\).
+Choose \(h\) with \(f^{\circ h}(\ind-p_*\ind)\le s\)
+and \(\varepsilon<1/(h+1/a)\). Then
+\(\Prob_i(\beta\le\varepsilon)\le s_i\), and
+\(D_\varepsilon\le Df(s)\). Both exponential estimates
+in Section~2 are now effective. For extinct sizes choose
+a rational \(q<x\le s\) in approximately direction \(h_0\)
+with \(f(x)<x\), using the contraction and fine brackets on \(q\).
+Then \(z f(x)\le x\) for some rational \(z>1\), so iteration
+from zero gives \(\E_i[z^{|T|};T\text{ extinct}]\le x_i\).
+
+If \(C_Q\) bounds all \(\E_i Q^p\), Lemma~\ref{lem:screen}'s
+generation moment bound is
+\(C_Q[C_b r_b^k+(k+1)b_*^{-1}r_g^{pk}]\), with computable
+rates \(r_b,r_g<1\). Its \(p\)-th roots are summable by
+geometric series. Bounded \(N\) bounds each lower aggregate
+in \(L^p\) by \(N_{\max}\) times a bound on the child moments.
+The return-moment induction through order four, using
+H\"older's inequality and the screen bound, gives \(C_D,C_F\).
+The explicit wait bound then gives \(C_2\), with \(ap_*\)
+as a lower bound on \(b_*\). No efficiency claim is needed
+for these enclosures.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
