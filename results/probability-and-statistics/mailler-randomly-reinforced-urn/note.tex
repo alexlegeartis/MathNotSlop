@@ -1,0 +1,241 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Limit Laws for Randomly Reinforced Polya Urns (2017)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Limit Laws for Randomly Reinforced P\'olya Urns (2017)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit joint moments for the limiting color proportions
+of a P\'olya urn that adds an independent random number of balls
+of the sampled color at each draw. With finite positive mean
+reinforcement, a one-dimensional integral computes each mixed moment.
+The second moments determine the reinforcement law conditional on a
+positive addition, if the initial counts can vary. With infinite mean,
+the limit is a simplex vertex, with probabilities given by the initial
+proportions.
+\end{abstract}
+
+\section{Original question}
+In the model posed by Mailler in 2017, the replacement matrix is
+\(S I_d\). Here \(S\) is the nonnegative integer number of balls added
+and is drawn afresh at every step. Mailler attributes the question to
+independent inquiries by B\'en\'edicte Haas and Bat{\i} \c{S}eng\"ul.
+If \(V\) is the limiting vector of color proportions, the main question
+is:
+\begin{slopquestion}
+\textquotedblleft{}what can be said about the law about the random vector
+\(V\) itself?\textquotedblright
+\slopquestionsource{\href{https://problab.ca/louigi/talks/op.pdf\#page=6}{Mailler (2017), item (iii), p.~6 in \cite{mailler}}}
+\end{slopquestion}
+The neighboring items ask about convergence, the marginal laws
+and their dependence on the reinforcement, and the martingale limit
+under the exponential-clock embedding.
+
+\section{The urn limit}
+Start with positive integer counts \(\alpha_1,\ldots,\alpha_d\);
+write \(A=\sum_i\alpha_i\). A zero initial count simply gives a zero
+coordinate and can be dropped.
+
+\begin{theorem}\label{thm:main}
+The proportions converge almost surely to a vector \(V\). If \(S=0\)
+almost surely, \(V_i=\alpha_i/A\). If \(\mathbb E S=\infty\), then
+\(\mathbb P(V=e_i)=\alpha_i/A\) for each simplex vertex \(e_i\).
+
+Suppose \(0<\mu=\mathbb E S<\infty\). For \(0<x<1\), set
+\[
+ h(x)=x(1-\mathbb E x^S), \qquad
+ L(x)=\int_{1/2}^{x}\frac{du}{h(u)},\qquad
+ \ell(s)=L^{-1}(-\mu^{-1}\log s)\quad(s>0).
+\]
+Then \(V\) has the law of \((Q_i/\sum_j Q_j)_i\), where the \(Q_i\)
+are independent positive random variables of Laplace transforms
+\(\ell^{\alpha_i}\). For a nonnegative integer vector
+\(\mathbf k=(k_i)_i\) of sum \(k>0\), define
+\(P_{\alpha,0}(x)=x^\alpha\) and
+\[
+ P_{\alpha,r+1}(x)
+ =rP_{\alpha,r}(x)+\frac{h(x)}{\mu}P'_{\alpha,r}(x).
+\]
+The mixed moments are
+\begin{equation}\label{eq:mixed}
+ \mathbb E\prod_i V_i^{k_i}
+ =\frac{\mu}{\Gamma(k)}\int_0^1
+   \frac{\prod_i P_{\alpha_i,k_i}(x)}{h(x)}\,dx .
+\end{equation}
+In particular, for \(i\ne j\),
+\begin{equation}\label{eq:cross}
+ \mathbb E(V_iV_j)=\frac{\alpha_i\alpha_j}{A\mu}
+                  \,\mathbb E\frac{S}{A+S}.
+\end{equation}
+Together, these cross moments for varying \(A\ge2\) determine the law
+of \(S\) conditional on \(S>0\).
+\end{theorem}
+
+\begin{proof}
+Let \(Z_{n,i}\) be the current proportion, \(T_n\) the current total, and
+\(I_{n+1,i}\) the indicator that color \(i\) is drawn. Then
+\[
+ Z_{n+1,i}=(1-a_n)Z_{n,i}+a_n I_{n+1,i},
+ \qquad a_n=\frac{S_{n+1}}{T_n+S_{n+1}}.
+\]
+Given the past and \(S_{n+1}\), the indicator has mean \(Z_{n,i}\).
+Bounded martingale convergence gives \(V\) and
+\(\mathbb E V_i=\alpha_i/A\).
+
+For infinite mean, Kesten's ratio theorem \cite{kesten} gives
+\(\limsup_n S_{n+1}/(S_1+\cdots+S_n)=\infty\) almost surely.
+Thus \(\sum_n a_n^2=\infty\).
+Conditional on the entire reinforcement sequence, the update gives
+\[
+ \mathbb E[Z_{n,i}(1-Z_{n,i})\mid (S_j)_{j\ge1}]
+ =Z_{0,i}(1-Z_{0,i})\prod_{r=0}^{n-1}(1-a_r^2).
+\]
+The product tends to zero, so \(V_i(1-V_i)=0\) almost surely.
+The martingale means give the stated vertex probabilities.
+
+For \(0<\mu<\infty\), embed the urn by giving every ball a rate-one
+clock. When it rings, replace that ball by \(S+1\) balls of the same
+color. The size \(Y_i(t)\) of each color is an independent branching
+process started at \(\alpha_i\); the embedded event chain, including
+events with no addition, has the urn law. There is no explosion:
+stopping a color at its first size at least \(M\), its expected
+stopped size is at most \(\alpha_i e^{\mu t}\) by the drift bound
+and Gr\"onwall's inequality. The probability of reaching \(M\)
+by time \(t\) is at most \(\alpha_i e^{\mu t}/M\); with bounded size
+the event rate is bounded. The ratios of sizes therefore converge
+almost surely to \(V\).
+
+The single-ancestor generating function \(F_t(z)\) solves
+\(\partial_t F_t(z)=-h(F_t(z))\), hence
+\(F_t(z)=L^{-1}(L(z)-t)\). For \(c=\mathbb P(S>0)\), we have
+\(h(x)\sim cx\) at zero and \(h(x)\sim\mu(1-x)\) at one.
+Thus \(L\) maps \((0,1)\) increasingly onto \(\mathbb R\). Put
+\(q_t=L^{-1}(t)\) and \(b_t=-\log q_t\). For each \(s>0\),
+\[
+ L(e^{-s b_t})-L(e^{-b_t})\longrightarrow -\mu^{-1}\log s
+\]
+by integrating \(1/h(x)\) near one.
+Hence the transform of \(b_tY_i(t)\) tends to \(\ell(s)^{\alpha_i}\).
+The limits \(\ell(0+)=1\) and \(\ell(+\infty)=0\) show that the
+limit variables are finite and positive almost surely. Independence
+gives joint convergence, so the ratios have the asserted joint law.
+
+Differentiation and \(\mu s\ell'(s)=-h(\ell(s))\) give
+\[
+ s^r(-1)^r\frac{d^r}{ds^r}\ell(s)^\alpha
+ =P_{\alpha,r}(\ell(s)).
+\]
+For \(s>0\), these derivatives need no moments of the \(Q_i\).
+For \(y=\sum_j Q_j\), use the identity
+\[
+ y^{-k}=\Gamma(k)^{-1}\int_0^\infty s^{k-1}e^{-sy}\,ds.
+\]
+Apply Tonelli's theorem and independence.
+The substitution \(x=\ell(s)\), with \(ds/s=-\mu\,dx/h(x)\),
+gives \eqref{eq:mixed}. The moments determine the joint law on the
+compact simplex. For \(i\ne j\), use
+\[P_{\alpha,1}(x)=\frac{h(x)}{\mu}\alpha x^{\alpha-1},\]
+and integrate \(x^{A-2}h(x)\) to obtain \eqref{eq:cross}.
+
+For each \(A\ge2\), the cross moment gives the integral of
+\(x^{A-2}h(x)/\mu\) over \([0,1]\). Polynomial density then determines
+the continuous function \(h/\mu\) uniquely. Divide
+\(h(x)/(\mu x)\) by its limit \(c/\mu\) at zero to obtain
+\(1-\mathbb E[x^S\mid S>0]\). The mass at zero is not determined:
+skipping zero additions leaves the same urn with positive
+reinforcements. To see directly that the mean alone is insufficient,
+compare \(S\equiv1\) with \(S\in\{0,2\}\) equally likely in
+\eqref{eq:cross}; \(s/(A+s)\) is strictly concave.
+\end{proof}
+
+\section{The exponential martingale}
+The ordinary branching martingale in item (iv) is
+\(e^{-\mu t}Y_i(t)\). For \(0<\mu<\infty\), let
+\[
+ C=\lim_{x\uparrow1}\bigl[L(x)+\mu^{-1}\log(1-x)\bigr].
+\]
+The limit is finite or \(+\infty\), since \(h(x)\le\mu(1-x)\).
+As \(e^{-\mu t}/b_t\to e^{-\mu C}\), its almost-sure limit \(W_i\)
+has the law of \(e^{-\mu C}Q_i\).
+
+For completeness, \(C<\infty\) holds exactly when
+\(\mathbb E[S\log^+ S]<\infty\). Set \(\delta=1-x\); the derivative
+of the expression defining \(C\) is comparable near one to
+\((\mu\delta-h(1-\delta))/\delta^2\). The numerator equals
+\[
+ \mu\delta^2+(1-\delta)
+   \mathbb E[S\delta-(1-(1-\delta)^S)].
+\]
+For an integer \(m\), the bracket with \(S=m\) is bounded above by
+\(\min(m\delta,m(m-1)\delta^2/2)\) and bounded below by \(m\delta/2\)
+for \(\delta\ge2/m\). Its integral against \(d\delta/\delta^2\)
+on \((0,1/2)\) thus has order \(m\log m\) as \(m\to\infty\);
+Tonelli proves the criterion. In particular the ratio law remains
+valid when all the \(W_i\) vanish. When \(S=m>0\) deterministically,
+evaluation gives \(\mathbb E e^{-sW_i}=(1+ms)^{-\alpha_i/m}\),
+so \(W_i/m\) has a unit-scale gamma law, and the ratios are
+Dirichlet.
+
+\section{Related Work}
+Mailler already proposes the branching embedding \cite[pp.~6--7]{mailler}.
+The inverse Laplace transform is the classical Zolotarev formula
+for normalized Markov branching limits, as presented by Hoppe
+\cite[Eq.~(1)]{hoppe}. Aletti, May and Secchi \cite{ams}
+characterize the bounded equal-reinforcement two-color law by a
+distribution-valued functional equation. Zhang et al.\ \cite[Theorem~4.1]{zhang}
+give almost-sure and distributional asymptotics for more general
+multicolor urns under additional moment assumptions, not the
+mixed-moment formula here. For infinite mean,
+Kesten's large-jump theorem supplies the input to the square-increment
+criterion for time-dependent urns studied by Pemantle \cite{pemantle};
+we include the conditional product calculation above.
+The mixed-moment quadrature \eqref{eq:mixed} and identification
+from \eqref{eq:cross} are the focus of this note. A targeted
+literature search from 2025 onward found no exact match for these
+formulas; this does not establish priority.
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the mixed-moment and identification arguments,
+worked out the infinite-mean limit using Kesten's theorem, and drafted
+the note. The argument does not use a numerical or formal certificate.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent checked the branching normalization,
+mixed moments, identification, and infinite-mean conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{mailler}
+C. Mailler, \emph{Random-replacement P\'olya urns} (2017), reproduced
+in L. Addario-Berry, \emph{How to Create an Open Problem} (2022),
+\href{https://problab.ca/louigi/talks/op.pdf#page=6}{pp.~6--7}.
+\bibitem{ams}
+G. Aletti, C. May, and P. Secchi,
+\emph{On the distribution of the limit proportion for a two-color,
+randomly reinforced urn with equal reinforcement distributions}.
+Adv. Appl. Probab. 39 (2007), 690--707.
+\href{https://doi.org/10.1239/aap/1189518634}{Journal version}.
+\bibitem{zhang}
+L.-X. Zhang, F. Hu, S. H. Cheung, and W. S. Chan,
+\emph{Asymptotic properties of multicolor randomly reinforced P\'olya urns}.
+Adv. Appl. Probab. 46 (2014), 585--602.
+\href{https://doi.org/10.1017/aap/1401369708}{Journal version}.
+\bibitem{hoppe}
+F. M. Hoppe, \emph{A note on Markov branching processes}.
+Adv. Appl. Probab. 17 (1985), 463--464.
+\href{https://doi.org/10.2307/1427152}{Journal version}.
+\bibitem{kesten}
+H. Kesten, \emph{Solution to Problem 5716}.
+Amer. Math. Monthly 78 (1971), 305--308.
+\href{https://doi.org/10.2307/2317542}{Journal version}.
+\bibitem{pemantle}
+R. Pemantle, \emph{A time-dependent version of P\'olya's urn}.
+J. Theoret. Probab. 3 (1990), 627--637.
+\href{https://www2.math.upenn.edu/~pemantle/papers/timedependenturn.pdf}{Author copy}.
+\end{thebibliography}
+\end{document}
+
