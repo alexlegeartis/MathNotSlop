@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Growing Factor for Clique Transversals (1992)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A Growing Factor for Clique Transversals (1992)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\tau(G)\) be the smallest number of vertices meeting every maximal clique of size at least two in an \(n\)-vertex graph \(G\). We prove that \(\tau(G)\le n-c\sqrt n(\log n)^{1/4}\) for an absolute \(c>0\). This proves the diverging-factor improvement proposed by Erd\H{o}s, Gallai and Tuza in 1992. It does not give the stronger \(\sqrt{n\log n}\) scale asked for later.
+\end{abstract}
+
+\paragraph{The question.}
+On p.~280, Erd\H{o}s, Gallai and Tuza~\cite{egt} ask whether
+\(\tau(G)\le n-f(n)\sqrt n\) with \(f(n)\to\infty\).
+The stronger comparison with the triangle-free independence bound in their Problem~1 is separate.
+
+\begin{theorem}
+There is an absolute constant \(c>0\) such that, for every finite simple graph on \(n\ge 2\) vertices,
+\[
+n-\tau(G)\ge c\sqrt n(\log n)^{1/4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Call a set admissible if it contains no maximal clique of \(G\) of size at least two. Write \(R(G)=n-\tau(G)\) for the largest size of an admissible set, \(\Delta\) for the maximum degree, and \(I\) for a uniformly random admissible set. All logarithms are natural. Put \(x=\mathbb E|I|/n\).
+
+Fix a vertex \(v\), and condition on an outside state \(O=I\setminus N[v]\) of positive probability. Set \(H=G[N(v)]\). With \(v\) absent, the choices for \(I\cap N(v)\) form the downset
+\[
+\mathcal B=\{S\subseteq V(H): O\cup S \text{ is admissible}\}.
+\]
+This family is obtained by forbidding prescribed nonempty cliques of \(H\): for each maximal clique of \(G\) avoiding \(v\) whose outside part is contained in \(O\), forbid its intersection with \(N(v)\). No such forbidden intersection can be empty, since \(O\) is admissible. Let \(U\) consist of the vertices whose singletons are allowed in \(\mathcal B\). In particular, every independent subset of \(H[U]\) belongs to \(\mathcal B\).
+
+With \(v\) present, we must additionally avoid maximal cliques of \(H\), including maximal singletons; denote these choices by \(\mathcal B_0\subseteq\mathcal B\). If \(N(v)=\emptyset\), there is no additional constraint. Let \(p=|\mathcal B_0|/|\mathcal B|\), and let \(E\) be the mean size of a uniform member of \(\mathcal B\). Counting the two equally weighted kinds of admissible sets gives
+\[
+ \mathbb P(v\in I\mid O)=\frac{p}{1+p},\qquad
+ \mathbb E[|I\cap N(v)|\mid O]\ge\frac{E}{1+p}\ge\frac E2.
+ \tag{1}
+\]
+
+\paragraph{Counting deletions in reverse.}
+Put \(m=\lfloor 2E\rfloor\) and \(\alpha=\alpha(H[U])\). By Markov's inequality at least half the members of \(\mathcal B\) have size at most \(m\). Starting from such a set, repeatedly delete one vertex from a maximal clique of \(H\) contained in the current set until the remaining set lies in \(\mathcal B_0\). There are at most \(m\) deletions. To count the possible reverse paths from a terminal set, at each step choose the rest \(D\) of the deleted clique from the current set. There are at most \(2^m\) choices for \(D\). The possible new vertices \(u\in U\) with \(D\cup\{u\}\) maximal in \(H\) form an independent set: if two were adjacent, each putative maximal clique could be extended by the other vertex. This includes \(D=\emptyset\), when each candidate is isolated in \(H\). Thus every reverse step has at most \(2^m\alpha\) choices. Summing the resulting bounds for lengths \(0,\ldots,m\) gives
+\[
+ \log(1/p)\le \log 2+(m+1)\bigl(m\log 2+\log(1+\alpha)\bigr).
+ \tag{2}
+\]
+Every subset of a maximum independent set of \(H[U]\) belongs to \(\mathcal B\). Conversely, the entropy of a uniform member of \(\mathcal B\) is bounded by the sum of its binary coordinate entropies. Concavity and the usual binary entropy bound give, if \(E>0\),
+\[
+ \alpha\log 2\le\log|\mathcal B|\le E\log(e\Delta/E).
+ \tag{3}
+\]
+For \(E=0\) we have \(p=1\).
+
+Fix \(a=1/16\) and set \(T=a\sqrt{\log\Delta}\). For \(0<E\le T\), the right side of (3) is at most \(T\log(e\Delta/T)=O((\log\Delta)^{3/2})\), since \(E\log(e\Delta/E)\) increases on \([0,\Delta]\). Now (2), with \(m\le 2T\), gives uniformly over the conditioning
+\[
+ \log(1/p)\le
+ 4a^2(\log 2)\log\Delta+
+ O\bigl(\sqrt{\log\Delta}\log\log\Delta\bigr)
+ \le \tfrac12\log\Delta
+\]
+for all sufficiently large \(\Delta\). Therefore \(p\ge\Delta^{-1/2}\) whenever \(E\le T\).
+
+Choose \(v\) uniformly as well, and average (1) over \(v\) and the outside state drawn from \(I\). By the degree sum, \(\mathbb E_{v,O}E\le 2\Delta x\). If \(x<T/(4\Delta)\), at least half the states have \(E\le T\). This gives \(x=\mathbb E_{v,O}[p/(1+p)]\ge\Delta^{-1/2}/4\), a contradiction for sufficiently large \(\Delta\). Hence
+\[
+ R(G)\ge \frac{a n\sqrt{\log\Delta}}{4\Delta}
+ \qquad(\Delta\text{ sufficiently large}).
+\]
+Also \(R(G)\ge\Delta\), since any clique contained in an open neighborhood extends by its center. If \(\Delta\le n^{1/4}\), a greedy independent set already gives \(R(G)\ge n/(\Delta+1)\ge n^{3/4}/2\). Otherwise \(\log\Delta>\tfrac14\log n\), and the geometric mean of the two lower bounds for \(R(G)\) gives the result. Decreasing \(c\) covers the finitely many remaining orders.
+\end{proof}
+
+\paragraph{Scope.}
+The reported reconstruction gap~\cite{erdos610} affects the clique-colouring proof~\cite{jmrs} used by the April~2026 note~\cite{ulam}. The proof here is independent and answers the 1992 diverging-factor question, not the later \(\sqrt{n\log n}\) question.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{egt}
+P. Erd\H{o}s, T. Gallai and Zs. Tuza,
+\href{https://doi.org/10.1016/0012-365X(92)90681-5}{Covering the cliques of a graph with vertices}.
+\emph{Discrete Math.} 108 (1992), 279--289.
+\bibitem{erdos610}
+\href{https://erdosproblems.ai/problems/610}{\emph{Erd\H{o}s Problems}, Problem 610 and reconstruction assessment}.
+\bibitem{jmrs}
+G. Joret, P. Micek, B. Reed and M. Smid,
+\href{https://doi.org/10.37236/9659}{Tight bounds on the clique chromatic number}.
+\emph{Electron. J. Combin.} 28 (2021), P3.51.
+\bibitem{ulam}
+\href{https://www.ulam.ai/research/erdos610.pdf}{A note on the clique-transversal number}, 21 April 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
