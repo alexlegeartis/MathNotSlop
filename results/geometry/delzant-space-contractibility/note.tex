@@ -1,0 +1,190 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Space of Delzant Polytopes Is Contractible (2023)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D(n)}
+\newcommand{\C}{\mathcal C_p(n)}
+\newcommand{\Fan}{\mathcal N}
+\newcommand{\dist}{d_{\mathrm H}}
+\title{The Space of Delzant Polytopes Is Contractible (2023)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pelayo and Santos asked whether the space of Delzant polytopes has
+trivial fundamental group in the metric topology. We prove that it is
+contractible in every dimension. The key is to approximate all convex
+bodies continuously by Delzant polytopes. A partition of unity selects
+nearby polytopes, and the barycentric subdivision arranges their normal
+fans in refinement chains so that Minkowski interpolation stays Delzant.
+\end{abstract}
+
+\section{Original question}
+A full-dimensional polytope in \(\R^n\) is \emph{Delzant} if the
+primitive integral edge directions at each vertex form a basis of
+\(\Z^n\). Equivalently, its normal fan is unimodular. The vertices
+themselves need not be integral. Write \(\D\) for the space of these
+polytopes as subsets of \(\R^n\), without identifying
+integral-affine images.
+
+Pelayo and Santos proved path-connectedness in every dimension and
+simple connectedness in dimension two. They asked:
+\begin{slopquestion}
+\textquotedblleft{}Is the fundamental group of \(D(n)\)
+trivial?\textquotedblright
+\slopquestionsource{Pelayo and Santos, Question~3.48 in the
+  \href{https://arxiv.org/pdf/2303.02369v1\#page=31}{2023 preprint};
+  Question~3.46 in the 2025 journal version \cite{pelayo-santos}}
+\end{slopquestion}
+Their weak contractibility result (Corollary~3.51) concerns the
+strictly finer CW topology, not the metric topology in this question.
+
+\begin{theorem}\label{thm:main}
+For every \(n\ge1\), the space \(\D\) is contractible with the
+Hausdorff metric topology, equivalently with the topology induced by
+the volume of the symmetric difference.
+\end{theorem}
+
+\section{Normal fans and approximation}
+Let \(\C\) be the space of compact convex subsets of \(\R^n\) with
+nonempty interior. Proposition~3.3(1) of \cite{pelayo-santos} identifies
+the two metric topologies on \(\C\). We work with the Hausdorff
+distance \(\dist\). In terms of the support function
+\(h_K(u)=\max_{x\in K}u\cdot x\), this distance is the uniform
+distance on the unit sphere. Minkowski addition adds the support
+functions. In particular, if \(a_j\ge0\) and \(\sum_j a_j=1\), then
+\begin{equation}\label{eq:mink}
+ \dist\!\left(\sum_j a_j A_j,K\right)
+ \le \sum_j a_j\,\dist(A_j,K).
+\end{equation}
+
+The normal fan of a positive Minkowski combination of polytopes is the
+common refinement of the summands' normal fans
+\cite[Lemma~3.17]{pelayo-santos}. In particular, it is the finest
+summand's fan if there is one. Terms with zero coefficient are omitted.
+
+We need a \emph{polytopal} common unimodular refinement of the normal
+fans of any finite family of Delzant polytopes. Each is simple with
+rational facet normals. Its support numbers can be perturbed to
+rational ones without changing the fan: the finitely many intersection
+points of independent facet hyperplanes vary continuously, and all
+strict feasibility or infeasibility tests for those points persist.
+The normal fan of the sum of these realizations is rational and
+polytopal and refines every fan in the family. Theorem~2.15 of
+\cite{pelayo-santos} gives a finite sequence of stellar subdivisions
+that makes it unimodular; Proposition~2.13(1) preserves polytopality
+at each step. This is the refinement used in their proof of
+Theorem~3.18(1). The resulting fan therefore has a Delzant realization.
+We also use their density theorem: \(\D\) is dense in \(\C\)
+\cite[Theorem~3.18(2)]{pelayo-santos}.
+
+\section{Continuous approximation by Delzant polytopes}
+
+\begin{lemma}\label{lem:approx}
+There is a continuous map \(H:\C\times[0,1]\to\C\) with \(H(K,0)=K\)
+and, for every \(0<t\le1\),
+\[
+ H(K,t)\in\D,\qquad \dist(H(K,t),K)<3t/4 .
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(Y=\C\times(0,1]\). Around each point \((K_0,t_0)\), take the
+open box \(\dist(K,K_0)<t_0/8\), \(|t-t_0|<t_0/2\), and choose a
+Delzant polytope within \(t_0/8\) of \(K_0\). Since \(Y\) is
+metrizable, take a locally finite open refinement \((V_i)\) of the
+box cover and a locally finite continuous partition of unity
+\((\varphi_i)\) subordinate to \((V_i)\). Attach to each \(V_i\) the
+polytope \(P_i\) of a box containing \(V_i\), and set
+\(\varepsilon_i=t_0/8\) for that box. Thus for \((K,t)\in V_i\) we have
+\begin{equation}\label{eq:local}
+ \dist(P_i,K)<t/2,\qquad \varepsilon_i<t/4 .
+\end{equation}
+
+Let \(N\) be the nerve of \((V_i)\): a nonempty finite set
+\(\sigma\) of indices is a simplex if the corresponding sets
+intersect. For each such \(\sigma\) write
+\(A_\sigma=|\sigma|^{-1}\sum_{i\in\sigma}P_i\).
+By induction on \(|\sigma|\), choose Delzant polytopes \(P_\sigma\)
+such that
+\begin{equation}\label{eq:faces}
+ \Fan(P_\sigma)\text{ refines }\Fan(P_\tau)
+ \quad(\varnothing\ne\tau\subseteq\sigma),\qquad
+ \dist(P_\sigma,A_\sigma)<\min_{i\in\sigma}\varepsilon_i .
+\end{equation}
+For a singleton use \(P_{\{i\}}=P_i\). Otherwise choose a Delzant
+polytope \(R_\sigma\) whose fan refines those of all previously
+chosen \(P_\tau\) for proper nonempty faces \(\tau\) of \(\sigma\).
+In particular, its fan refines those of the \(P_i\), hence also that
+of \(A_\sigma\). Set
+\[
+ P_\sigma=(1-\delta_\sigma)A_\sigma+\delta_\sigma R_\sigma
+\]
+for a sufficiently small \(0<\delta_\sigma<1\). Its fan is that of
+\(R_\sigma\), and \eqref{eq:mink} gives the required approximation.
+The mean \(A_\sigma\) always uses the original \(P_i\), so errors
+do not accumulate through the induction.
+
+Now take the barycentric subdivision of \(N\). Send its vertex
+corresponding to \(\sigma\) to \(P_\sigma\), and interpolate by
+Minkowski convex combination on each simplex. Such a simplex is a
+chain of faces of \(N\). On the boundary of the simplex the
+coefficients of the omitted vertices are zero, so the formulas agree
+on shared faces. Among the faces with \emph{positive} coefficient,
+the largest has a normal fan refining every other one by
+\eqref{eq:faces}. The interpolated polytope thus has this Delzant fan.
+
+For \(y=(K,t)\in Y\), apply the interpolation to the point of \(N\)
+with coordinates \((\varphi_i(y))_i\), and call the result \(H(K,t)\).
+The positive coordinates give a simplex of \(N\) since all their
+sets \(V_i\) contain \(y\). Near any fixed \(y\) only finitely many
+partition functions can be nonzero. On the finite subcomplex on
+these indices, the finitely many continuous interpolation formulas
+agree on their common faces. Their union is continuous, so \(H\) is
+continuous on \(Y\).
+
+In the interpolation of \(y\), any face \(\sigma\) with positive
+coefficient is contained in the support of \((\varphi_i(y))_i\):
+the barycenter of \(\sigma\) contributes positively to every original
+coordinate in \(\sigma\). For each \(i\in\sigma\), \eqref{eq:local} applies. By
+\eqref{eq:mink} and \eqref{eq:faces},
+\[
+ \dist(P_\sigma,K)
+ \le \dist(P_\sigma,A_\sigma)+\dist(A_\sigma,K)
+ < t/4+t/2 .
+\]
+Applying \eqref{eq:mink} once more gives the bound for \(H(K,t)\).
+For any \(K_*\in\C\) this gives
+\(\dist(H(K,t),K_*)\le 3t/4+\dist(K,K_*)\).
+Thus setting \(H(K,0)=K\) extends \(H\) continuously at each \((K_*,0)\).
+\end{proof}
+
+\section{Contraction}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(Q\in\C\). Then
+\[
+ (P,s)\longmapsto H((1-s)P+sQ,s),\qquad
+ (P,s)\in\D\times[0,1],
+\]
+is continuous. At \(s=0\) it equals \(P\), and for \(s>0\) its value
+is Delzant by Lemma~\ref{lem:approx}. At \(s=1\) its value is
+\(H(Q,1)\), independent of \(P\). This contracts \(\D\).
+\end{proof}
+
+Thus the fundamental group in the metric topology is trivial in
+every dimension. By Delzant correspondence the result also holds
+for the space of strict isomorphism classes of symplectic toric
+manifolds with its transferred metric topology
+\cite[Theorem~4.6]{pelayo-santos}. The construction does not assert
+contractibility of the quotient by integral-affine transformations.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
