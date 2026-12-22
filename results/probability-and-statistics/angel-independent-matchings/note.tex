@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={One Infinite Path from Independent Matchings (2015)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{One Infinite Path from Independent Matchings (2015)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two independent translation-invariant perfect matchings of the
+integers can form one doubly infinite path visiting every vertex.
+This answers a question of Omer Angel. If uniqueness holds almost
+surely, one matching must have infinitely many edges across every cut
+almost surely.
+\end{abstract}
+
+\section{A spanning path from independent matchings}
+Angel \cite[Question~4]{angel} asked whether the union of two
+independent translation-invariant matchings of \(\mathbb Z\)
+can have exactly one infinite path almost surely. The laws may
+differ, and there is no noncrossing hypothesis in this question.
+
+\begin{theorem}
+There exist two independent translation-invariant perfect
+matchings of \(\mathbb Z\) whose union is almost surely a single
+doubly infinite path visiting every integer.
+\end{theorem}
+
+\begin{proof}
+Choose \(U\) uniformly from \(\{0,1\}\) and put in the red
+matching all edges \(\{U+2m,U+2m+1\}\), \(m\in\mathbb Z\).
+Independently of \(U\), choose i.i.d. uniform ternary digits \(D_0,D_1,\ldots\).
+Set \(W_0=0\) and \(W_k=\sum_{j=0}^{k-1}D_j3^j\).
+The level-\(k\) blocks are the consecutive intervals of
+\(3^k\) integers with left endpoints \(W_k+m3^k\).
+The congruence \(W_{k+1}\equiv W_k\bmod 3^k\) shows that each
+block has three consecutive children of the preceding level.
+The law of the whole hierarchy is translation-invariant:
+each finite collection of levels is determined by the uniform
+residue at its largest level.
+
+In each parent block, put a blue edge between the centers of
+its two outer children. The center of its middle child is also
+the center of the parent. Thus, inductively, the edges added
+through level \(k\) match every vertex of a level-\(k\) block
+except its center. A fixed vertex is a level-\(k\) center
+with probability \(3^{-k}\), so almost surely every vertex is
+eventually matched. The blue edges have even length and are
+disjoint from the red edges, which have length one.
+
+The induced union on each block is a spanning path, by induction
+from singletons. After contracting the paths in the three
+children, the blue edge joins the two outer children.
+Exactly one of the two internal interfaces carries a red edge:
+the two interfaces are separated by an odd number of sites,
+and the red edges alternate between consecutive interfaces.
+No higher-level blue edge has both endpoints within the block.
+Thus the block is connected with maximum degree two and one
+fewer edge than vertex, completing the induction.
+
+For \(a<b\), a level-\(k\) boundary separates them with
+probability at most \((b-a)3^{-k}\). Almost surely every pair
+eventually shares a block. The union is a connected infinite
+graph of degree two, hence a doubly infinite path.
+\end{proof}
+
+This is not the uniform noncrossing model of \cite{ckst}.
+It also does not meet the ergodicity requirement of their
+conjecture on p.~225, since the red matching is not ergodic
+under a shift by two.
+
+\section{Why finite mean edge lengths cannot suffice}
+An edge crosses the cut at \(a\) if one endpoint is at most \(a\)
+and the other is larger.
+
+\begin{theorem}
+If two independent translation-invariant perfect matchings
+have almost surely a unique infinite component, then at least
+one of the matching laws has almost surely infinitely many
+edges crossing every cut. In particular, both matching lengths
+at the origin cannot have finite mean.
+\end{theorem}
+
+\begin{proof}
+Finiteness at one cut is equivalent to finiteness at every
+cut because changing the cut by one site changes the count
+by at most one. Suppose that both matching laws have positive
+probability of finite crossings. Condition each law on this
+event. Independence and translation invariance are preserved,
+and there is still a unique infinite component almost surely.
+
+Moving a cut one site toggles the crossing parity of each
+matching. Stationarity gives fair parities, and independence
+gives probability \(1/2\) that their sum is odd.
+
+Count red and blue edges with multiplicity, so a common edge
+forms a two-edge cycle. Every vertex has degree two and the
+unique infinite component is a doubly infinite path.
+Because it crosses each cut only finitely often, each of its
+two tails tends spatially to \(+\infty\) or \(-\infty\).
+Indeed, any tail eventually lies on one side of each cut,
+and cannot stay in a bounded interval. If both tails tended
+to \(+\infty\), the component would have a least vertex.
+Its conditional law on this shift-invariant event would be
+translation-invariant, impossible for an integer-valued
+random variable. The same argument excludes both tails
+tending to \(-\infty\).
+
+The infinite path thus crosses a fixed cut an odd number of
+times, while each finite cycle contributes an even number.
+Only finitely many components cross that cut. The total must
+therefore be odd almost surely, a contradiction.
+
+For a stationary matching with partner \(p(0)\) at the origin,
+the expected number of edges crossing the cut at zero is
+\(\sum_{\ell\ge1}\ell\,\Pr(p(0)=\ell)=\tfrac12\mathbb E|p(0)|\):
+there are \(\ell\) possible translations of a length-\(\ell\)
+edge across that cut, and stationarity implies
+\(\Pr(p(0)=\ell)=\Pr(p(0)=-\ell)\).
+This proves the finite-mean assertion.
+\end{proof}
+
+In the construction, the blue edge at a fixed vertex is added
+at level \(k\) with probability \(2\cdot3^{-k}\) and has
+length \(2\cdot3^{k-1}\). Each level contributes \(4/3\) to
+the expected length, so that expectation is infinite.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
