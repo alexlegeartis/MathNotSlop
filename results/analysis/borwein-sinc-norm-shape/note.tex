@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{The global shape of the sinc norm (2009)}
+\author{Alexey Kravatskiy}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the Borwein--Borwein--Leonard conjecture: the scaled sinc norm has exactly one minimum and is strictly concave above an inflection point near 4.469. That inflection is the only one at exponents at least 2. The proof combines analytic bounds at both ends of the exponent range with a reproducible interval certificate on a compact interval.
+\end{abstract}
+
+\paragraph{Original question.}
+Borwein, Borwein and Leonard \cite{bbl}, in their \href{https://carmamaths.org/resources/db90/pdfs/db90-133.00.pdf#page=3}{March 2009 preprint, p.~3}, Figure~2 and the following conjecture, ask whether
+\[
+ I(p)=\sqrt p\int_0^\infty\left|\frac{\sin x}{x}\right|^p\,dx
+\]
+is increasing above the global minimum near \(3.36\) and concave above an inflection point near \(4.469\). Their conjecture and the exact printed values are linked in the accompanying README.
+
+\paragraph{Theorem.}
+There are unique \(p_{\min}\in(429/128,431/128)\) and \(p_{\mathrm{inf}}\in(571/128,573/128)\) such that \(I\) strictly decreases on \((1,p_{\min})\) and strictly increases on \((p_{\min},\infty)\). Moreover \(I''>0\) on \([2,p_{\mathrm{inf}})\) and \(I''<0\) on \((p_{\mathrm{inf}},\infty)\).
+
+\paragraph{Small exponents.}
+Write \(s=-\log|\sin x/x|\), \(M_j(p)=\int_0^\infty s^j e^{-ps}dx\) and \(J_j=I^{(j)}/\sqrt p\).
+The ratio \(M_1/M_0\) decreases with \(p\), by the variance identity. At \(p=2\), this ratio is \(1-\gamma>2/5\): the Fourier transform of \(\operatorname{sinc}^2\) is triangular and vanishes at all frequencies \(2k\), \(k\ge1\), so the Abel-smoothed Fourier series of \(\log(2|\sin x|)\) integrates to zero against it. Logarithmic differentiation at \(t=0\) of
+\[
+ \int_0^\infty x^{t-2}\sin^2 x\,dx
+ =\frac{\pi 2^{-t}}{2\Gamma(2-t)\cos(\pi t/2)}
+\]
+gives the claimed ratio. Abel convergence under the integral follows by domination for \(r\in[1/2,1)\) by a constant plus \(|\log|\sin x||\).
+On \([0,\pi/2]\), use \(\operatorname{sinc}x\ge1-x^2/6\) and Bernoulli's inequality; on \([\pi/2,\pi]\) use \(\operatorname{sinc}x\ge 2(\pi-x)/\pi^2\); on the middle half of every subsequent lobe, use \(|\sin x|\ge 2^{-1/2}\). These give
+\[
+ M_0(5/4)\ge \pi/2-5\pi^3/576+(2/9+2^{1/8})\pi^{-1/4}
+ >(\pi/2)e^{3/8}.
+\]
+Convexity of \(\log M_0\) gives \(M_1(5/4)/M_0(5/4)>1/2\). Hence \(J_1<0\) for \(1<p\le2\).
+
+\paragraph{Large exponents.}
+On \((0,\pi)\) put \(S(x)=-\log(\sin x/x)\), let \(x(s)=S^{-1}(s)\), and let \(h(s)=x(s)/\sqrt s\). The first lobe contributes
+\(I_0(p)=\int_0^\infty e^{-u}\sqrt u\,h(u/p)\,du\).
+The Euler product gives \(S(x)=\sum_{n\ge1}c_nx^{2n}\), \(c_n>0\), \(c_1=1/6,c_2=1/180\). Put \(A=xS'/S\) and \(B=xS''/S'\). Then \(A>2\), and \(B\ge A-1\) by nonnegativity of the variance of the powers with weights \(c_nx^{2n}/S\). Differentiating gives
+\[
+ -h'=\frac{h(A-2)}{2As},\qquad
+ (sh)''\le-\frac{x}{4s^{3/2}}\left(1-\frac4{A^2}\right).
+\]
+For \(1\le u\le2,\ p\ge12\), one has \(x(u/p)<1\), \(S'\le x/2\), and \(x^2/6\le S\le x^2/5\), by the Euler series and product. Thus \(A\le3\), \(h\ge\sqrt5\), and \(A-2\ge x^4/(90S)\ge5s/18\). It follows that \(-h'>1/10\) and \(-(sh)''>3/50\) there. Integrating just this \(u\)-interval gives \(I_0'>1/(80p^2)\) and \(-I_0''>3/(400p^3)\). Differentiation is legitimate by analytic inversion of \(S(\sqrt y)\) at zero and of \(\sin x/x\) at \(\pi\).
+On all later lobes \(|\operatorname{sinc}x|\le1/4\). For \(j=1,2\), the absolute normalized derivative factor is bounded by \(s^j\) when \(p\ge12\). The maximum of \(s^je^{-(p-2)s}\) over \(s\ge\log4\) is at the left endpoint. Thus the absolute tail derivative is bounded by \((2/3)\sqrt p\,4^{2-p}\), smaller than both first-lobe bounds from \(p=12\) onward.
+
+\paragraph{Compact certificate.}
+The accompanying verifier encloses the finite lobe integrals by midpoint sums, using half the mesh size times total variation as the error bound. The phase \(s\) is monotone in the first lobe and has at most two monotone pieces in every later lobe; \(s^m e^{-ps}\) has at most one turning point, giving the stated variation enclosure. Omitted tails have the appropriate sign for lower bounds on \(J_2\) and upper bounds on \(J_3\); for the upper bound on \(J_2\) the verifier integrates \(x^{-p}(\log x)^2\) on the tail. It bounds parameter variation on each dyadic cell by differentiating the following finite-lobe expressions:
+\[
+ J_2=M_2-M_1/p-M_0/(4p^2),\qquad
+ J_3=-M_3+3M_2/(2p)+3M_1/(4p^2)+3M_0/(8p^3).
+\]
+Elementary Taylor enclosures for sine, logarithm and exponential, with binary64 rounding allowances, are detailed in \texttt{proof.md}. The verifier closes 39 cells for \(I''>0\) on \([2,33/8]\), 16 cells for \(I'''<0\) on \([33/8,39/8]\), and 135 cells for \(I''<0\) on \([39/8,12]\). A separate endpoint pass certifies the two root brackets.
+
+\paragraph{Conclusion.}
+These signs show that \(I''\) has exactly one zero on \([2,\infty)\), changing from positive to negative. Strict concavity after that zero and the finite limit \(\sqrt{3\pi/2}\) force \(I'>0\) there. The strict positive curvature back to \(2\), and \(I'<0\) below \(2\), give the unique global minimum.
+
+\section*{Related Work}
+Bailey and Borwein \cite{bb} numerically estimated the two locations to high precision, and explicitly left the global sign assertion unresolved. Kerman, Ol'hava and Spektor \cite{kos} obtained the asymptotic expansion, which yields eventual signs but does not settle the finite exponent range.
+
+\section*{AI Usage}
+OpenAI Dot developed the first-lobe Euler-product estimates, the low-exponent moment bounds and the midpoint certificate with explicit rounding allowances. The verifier is part of the proof.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent checked the analytic inequalities, the IEEE binary64 enclosure, the primary wording and numerical antecedents, and independently replayed both certificates under Node v24.24.0.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
