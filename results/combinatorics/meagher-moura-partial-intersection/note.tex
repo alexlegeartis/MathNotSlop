@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Partially Intersecting Uniform Partitions}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct nonvacuous counterexamples to the proposed canonical bound for every number of blocks and determine the exact maximum and equality case for balanced bipartitions when the intersection threshold is larger than two thirds of the block size.
+\end{abstract}
+
+Two partitions of $[n]$ are \emph{partially $t$-intersecting} if a block of one meets a block of the other in at least $t$ points. Let $U(c,\ell)$ count the partitions of $[c\ell]$ into $\ell$ blocks of size $c$. The \emph{canonical} family consists of partitions for which some block contains a given $t$-set; its size is $\binom{c\ell-t}{c-t}U(c,\ell-1)$.
+
+\begin{slopquestion}
+Is the largest partially $t$-intersecting family of uniform partitions always the family of partitions having a block that contains a fixed $t$-set, uniquely up to relabeling?
+\slopquestionsource{Meagher and Moura (2005), Conjecture 16, p.~11 \cite{mm}. Paraphrased.}
+\end{slopquestion}
+
+\begin{theorem}
+For every $\ell\ge2$ there is a nonvacuous counterexample to the canonical bound, with $t=\ell+2$ and $c=\ell(t-1)$.
+\end{theorem}
+\begin{proof}
+For any ordinary $t$-intersecting family $\mathcal A$ of $c$-sets, take all uniform partitions having a block in $\mathcal A$. This family is partially $t$-intersecting, and each member has exactly one qualifying block, since $t\ge1$ and the blocks are disjoint. Its size is $|\mathcal A|U(c,\ell-1)$. The ordinary $t$-star gives the canonical partition family.
+
+Instead, fix a $(t+2)$-set $S$ and let $\mathcal A$ consist of the $c$-sets containing at least $t+1$ points of $S$. Any two share at least $t$ such points. Writing $n=c\ell$, the size of $\mathcal A$ minus the size of the $t$-star is
+\[
+ t\binom{n-t-2}{c-t-1}-\binom{n-t-2}{c-t},
+\]
+by Pascal's identity. This is positive for the stated parameters because $n<(t+1)(c-t+1)$: the difference of the right-hand side and $n$ is $(\ell+1)(2\ell-3)$. Finally, place $t-1$ distinct points in every cell of an $\ell$-by-$\ell$ array. The row partition and column partition have all cross intersections equal to $t-1$ and thus are not partially $t$-intersecting.
+\end{proof}
+
+\begin{theorem}
+For balanced bipartitions into two blocks of size $c$, suppose $2\le t\le c$ and $3t>2c$. Put $h=\lfloor(c-t)/2\rfloor$. The unique type of maximum family, up to relabeling, consists of bipartitions having a block with at least $t+h$ points of a fixed $(t+2h)$-set. Its size is
+\[
+\sum_{j\ge t+h}\binom{t+2h}{j}\binom{2c-t-2h}{c-j}.
+\]
+\end{theorem}
+\begin{proof}
+Fix a member $\{A_0,A_0^c\}$. Every member has a unique block $A$ meeting $A_0$ in at least $t$ points: complementing both blocks preserves intersection size on $[2c]$, and $2t>c$. For two chosen blocks $A,B$, we have $x=|A\cap B|\ge2t-c>c-t$. The four block intersections have sizes $x,c-x,c-x,x$, so $x\ge t$. Thus the orientation is an injection into the ordinary $t$-intersecting $c$-set problem on $[2c]$. Conversely an ordinary family folds into bipartitions with its size unchanged, since it cannot contain complementary blocks. For $t=c$ the only optimizers are singletons, as required.
+
+For $2\le t<c$, the complete intersection theorem \cite[p.~126]{ak} says all ordinary optimizers are isomorphic to a maximum template $\mathcal A_i=\{A:|A\cap S_i|\ge t+i\}$, with $|S_i|=t+2i$, $0\le i\le d=c-t$. For nested $S_i\subset S_{i+1}$, the gains have exactly $t+i-1$ points in $S_i$ and both new points, and the losses exactly $t+i$ points in $S_i$ and neither new point. The ratio of their counts for $0\le i<d$ is
+\[
+\frac{\binom{t+2i}{t+i-1}\binom{2c-t-2i-2}{d-i-1}}
+{\binom{t+2i}{t+i}\binom{2c-t-2i-2}{d-i}}
+=\frac{(t+i)(d-i)}{(i+1)(c-i-1)}.
+\]
+The numerator minus denominator on the right is $(t-1)(d-1-2i)$. Hence the middle index is optimal, with a tie between the adjacent middle indices when $d$ is odd. Complementing each selected block and replacing $S_i$ by $S_i^c$ maps $\mathcal A_i$ to the complementary-index template $\mathcal A_{d-i}$ and does not change the folded family. This proves uniqueness of its type and the formula.
+\end{proof}
+
+\section*{Related Work}
+Conjecture~16 of Meagher and Moura \cite[p.~11]{mm} claims that only canonical families attain the maximum, including the claim that the canonical bound holds. Brunk \cite[p.~24]{brunk} observed that it fails where partial intersection is automatic; the later discussion acknowledges this issue, and Meagher's revised slide formulation explicitly imposes $c\le\ell(t-1)$ \cite[p.~2]{mss}, \cite[slide~15]{slides}. Theorem~1 satisfies this restriction. They do not contradict Kupavskii's theorem for fixed $c,t$ and sufficiently large $\ell$ \cite[Thm.~8]{kup}.
+
+\section*{AI Usage} OpenAI Dot derived the nonvacuous parameter family, the reduction from balanced bipartitions to ordinary intersecting sets, and the middle-index calculation. The ordinary extremal theorem is due to Ahlswede and Khachatrian.
+\section*{AI Reviewers} An independent OpenAI reviewer checked the lift, parameter constraints, orientation, binomial calculation and equality case, verified the primary statements, and identified Meagher's explicit nonvacuous reformulation.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
