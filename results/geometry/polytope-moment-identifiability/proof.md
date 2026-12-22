@@ -28,8 +28,6 @@ At each step choose $H$ greater than both base diameters. The apex is the only v
 
 A common dilation preserves moment equality and can make the Hausdorff distance exceed any prescribed positive threshold. This excludes uniform absolute-error reconstruction without a size normalization, but does not settle normalized approximation.
 
-**Scope.** A common dilation preserves moment equality and can make the Hausdorff distance exceed any prescribed positive threshold. This excludes uniform absolute-error reconstruction without a size normalization, but does not settle normalized approximation.
-
 ## Related Work
 
 Inverse-moment and stability results (Gravin et al. 2012; Kousholt and Schulte 2021) address positive reconstruction questions, but do not give the dimension-independent identification asked here. The UnsolvedMath note (UnsolvedMath 2026) gives a parameter-count lower bound and discusses a scale obstruction. Our conclusion concerns exact normalized uniform moments, not stability with approximate data. Targeted searches through December 2026 found no exact prior for this moment-matching construction, without establishing priority.
