@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A converse random-index limit theorem (2002)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A converse random-index limit theorem (2002)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Glynn and Whitt asked whether a central limit theorem for an i.i.d.\ sum at an asymptotically deterministic random index implies the same limit at the corresponding deterministic index. We prove that it does without the renewal hypothesis. More generally, at any fixed deterministic choice of normalization, tightness at either index implies that the normalized difference tends to zero in probability.
+\end{abstract}
+
+\section{Original question}
+Let \(S_j=\sum_{i=1}^{j}X_i\), with i.i.d.\ real summands. In Glynn and Whitt's question, (1.2) says \(N(t)/t\to\lambda>0\) in probability, (1.3) assumes a centered Gaussian limit for \(S_{N(t)}/\sqrt t\), and (1.4) asks for that same limit for \(S_{\lfloor\lambda t\rfloor}/\sqrt t\). They prove the implication for renewal counts and then ask:
+\begin{slopquestion}
+\textquotedblleft{}It remains an open problem to determine whether limits (1.2) and (1.3) imply (1.4) more generally, when \(N\) is not a renewal process.\textquotedblright
+\slopquestionsource{Glynn and Whitt, \S1, p.~200, after (1.4) \cite{gw}.}
+\end{slopquestion}
+
+\section{The converse}
+\begin{theorem}\label{thm:main}
+Let \(X_1,X_2,\ldots\) be i.i.d.\ real random variables, and put \(S_0=0\). Let \(N_n\) be nonnegative integer-valued random variables with \(N_n/n\to1\) in probability, and let \(b_n>0\) be deterministic. If either \(\{S_{N_n}/b_n\}\) or \(\{S_n/b_n\}\) is tight, then
+\[
+  \frac{S_{N_n}-S_n}{b_n}\longrightarrow0
+  \quad\text{in probability}.
+\]
+In particular, tightness and weak limits transfer in both directions. The indices may depend on the entire sequence of summands.
+\end{theorem}
+
+\begin{proof}
+For \(a>0\), let
+\[
+ v(a)=\mathbb E\min\{(X_1/a)^2,1\},\qquad
+ m(a)=\mathbb E\,\operatorname{clip}(X_1/a),\qquad
+ F(a)=v(a)+|m(a)|,
+\]
+where \(\operatorname{clip}(x)=\max(-1,\min(x,1))\).
+If \(X_1=c\) almost surely with \(c\ne0\), tightness at the random index forces \(n/b_n\) bounded because \(N_n/n\to1\); fixed-index tightness also forces this bound. The desired conclusion follows directly, as it does when \(c=0\). Assume \(X_1\) is nonconstant.
+
+\paragraph{A bound on short windows.}
+Suppose \(nF(a_n)\le C\). For \(L=\lceil\delta n\rceil\) with \(0<\delta<1/2\), the \(L\) increments on each side of \(n\), divided by \(a_n\), agree with their clipped versions except on an event of probability at most \(2Lv(a_n)\). The clipped increments have variance at most \(v(a_n)\), and a sum of at most \(L\) means has absolute size at most \(C(\delta+1/n)\). Take \(\delta\) so small that this is at most \(\varepsilon/2\) for large \(n\). Kolmogorov's maximal inequality, applied separately in each direction, gives
+\[
+ \mathbb P\!\left[\max_{|j-n|\le L}|S_j-S_n|>\varepsilon a_n\right]
+ \le 2Lv(a_n)(1+4/\varepsilon^2).
+\]
+Since \(\mathbb P(|N_n-n|>L)\to0\) for each fixed \(\delta>0\), letting \(\delta\) decrease to zero proves
+\begin{equation}\label{eq:window}
+   (S_{N_n}-S_n)/a_n\longrightarrow0
+   \quad\text{if } nF(a_n)\text{ is bounded}.
+\end{equation}
+This argument uses no independence between the index and the summands.
+
+\paragraph{A vanishing deterministic sum.}
+Suppose \(a_n\to\infty\) and \(S_n/a_n\to0\) in probability. Let \(\phi_n(t)=\mathbb E e^{itX_1/a_n}\). Independence gives the characteristic function \(\phi_n(t)^n\) for \(S_n/a_n\), which tends uniformly to \(1\) for \(0\le t\le1\): its deviation is at most \(\mathbb E\min(2,|S_n/a_n|)\). Hence \(|\phi_n(t)|^{2n}\to1\) uniformly and so \(n(1-|\phi_n(t)|^2)\to0\) uniformly, using \(1-u\le-\log u\). If \(X'_1\) is an independent copy, integrate in \(t\) to obtain
+\[
+ n\mathbb E[1-\operatorname{sinc}((X_1-X'_1)/a_n)]\to0,
+ \qquad \operatorname{sinc}(x)=\sin(x)/x,
+\]
+with value \(1\) at zero. The expression \(1-\operatorname{sinc}(x)\) is bounded below by \(c_0\min(x^2,1)\) for some \(c_0>0\), by its quadratic behavior at zero, strict positivity off zero and limit at infinity. Thus
+\[
+ n\mathbb E\min\{((X_1-X'_1)/a_n)^2,1\}\to0 .
+\]
+Nonconstancy gives an event of positive probability on which \(|X_1-X'_1|\) is bounded above and bounded away from zero. It follows that \(n/a_n^2\to0\). Fix \(R>0\) with \(\mathbb P(|X'_1|\le R)>0\). On \(|X_1|>2R,\ |X'_1|\le R\), we have \(|X_1-X'_1|\ge |X_1|/2\). Independence and the last bound show that the contribution of \(|X_1|>2R\) to \(nv(a_n)\) tends to zero. The remaining contribution is at most \(4R^2n/a_n^2\). Hence \(nv(a_n)\to0\).
+
+All \(n\) increments agree with their clips with probability tending to one, and their total clipped variance is at most \(nv(a_n)\). Thus \(S_n/a_n-nm(a_n)\to0\) in probability. We have proved
+\begin{equation}\label{eq:vanishing}
+   nF(a_n)\to0
+   \quad\text{if } a_n\to\infty\text{ and }S_n/a_n\to0.
+\end{equation}
+
+\paragraph{Choosing a larger scale.}
+Suppose the random-index sums \(S_{N_n}/b_n\) are tight but \(nF(b_n)\to\infty\) along a subsequence. For every fixed \(A\ge1\),
+\[
+ v(b)\le A^2v(Ab),\qquad
+ |m(b)/A-m(Ab)|\le \mathbb P(|X_1|>b)\le v(b).
+\]
+For the middle bound, the two rescaled clips agree for \(|X_1|\le b\), and otherwise their difference is at most \(1\). These inequalities give \(F(b)\le(A+1)A^2F(Ab)\), so \(nF(Ab_n)\to\infty\) along the same subsequence.
+
+The function \(F\) is continuous on \((0,\infty)\) and tends to zero at infinity. Choose the largest \(a_n\ge b_n\) solving \(nF(a_n)=1\) on this subsequence. This solution exists by continuity. Since \(nF(Ab_n)>1\) eventually for every \(A\), the largest solution satisfies \(a_n/b_n\to\infty\). Also \(a_n\to\infty\), as \(v(a_n)\le1/n\) and \(v(a)>0\) at every fixed \(a\). Tightness now gives \(S_{N_n}/a_n\to0\). By \eqref{eq:window}, \(S_n/a_n\to0\); by \eqref{eq:vanishing}, \(nF(a_n)\to0\), contradicting its defining value \(1\).
+
+Consequently \(nF(b_n)\) is bounded and \eqref{eq:window} proves the assertion. If instead the deterministic sums \(S_n/b_n\) are tight, first apply the argument with \(N_n=n\) to get the same bound, and then use \eqref{eq:window} with the given indices.
+\end{proof}
+
+For the original question, the proof is unchanged along any deterministic sequence of baseline sample sizes \(n_j\to\infty\). Take any times \(t_j\to\infty\), baselines \(n_j=\lfloor\lambda t_j\rfloor\) and scales \(\sqrt{t_j}\). The assumed Gaussian limit supplies tightness, and the theorem and Slutsky's lemma give (1.4). This holds for every sequence of times and uses no renewal structure.
+
+\section{Related Work}
+Anscombe's theorem \cite[Theorem~1]{anscombe} transfers a fixed-index limit to a random index under an oscillation condition; Gut \cite[Theorems~2.1, 2.3]{gut} reviews that direction and its finite-variance i.i.d.\ specialization. Glynn and Whitt \cite[Theorem~3.1]{gw} prove their comparison in the regenerative setting. Korolev \cite{korolev} treats inverse transfer under independence of the random indices. More recently, Tran \cite[Theorem~3.9]{tran} uses a variance clock to transfer limits to dependent random indices with finite-variance summands. In contrast, the comparison here obtains the needed small-window estimate from tightness at the random index, with no moment hypothesis and no exogenous bound on oscillations.
+
+\section*{AI Usage}
+OpenAI Dot developed the clipped-moment scale calibration and used a maximal inequality and characteristic-function symmetrization to prove the converse comparison.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the original question, both directions of the arbitrary-scale comparison, and the passage to the stated Gaussian limit.
+
+\begin{thebibliography}{9}
+\bibitem{gw} P.~W.~Glynn and W.~Whitt, \emph{Necessary conditions in limit theorems for cumulative processes}, Stochastic Processes and their Applications \textbf{98} (2002), 199--209. \href{https://web.stanford.edu/~glynn/papers/2002/GWhitt02.pdf\#page=2}{Original question}.
+\bibitem{anscombe} F.~J.~Anscombe, \emph{Large-sample theory of sequential estimation}, Proceedings of the Cambridge Philosophical Society \textbf{48} (1952), 600--607. \href{https://doi.org/10.1017/S0305004100076386}{DOI}.
+\bibitem{gut} A.~Gut, \emph{Anscombe's theorem 60 years later}, Sequential Analysis \textbf{31} (2012), 368--396. \href{https://www.diva-portal.org/smash/get/diva2:438123/FULLTEXT01.pdf}{Author report}.
+\bibitem{korolev} V.~Yu.~Korolev, \emph{Convergence of random sequences with the independent random indices I}, Theory of Probability and its Applications \textbf{39} (1994). \href{https://doi.org/10.1137/1139018}{DOI}.
+\bibitem{tran} T.~M.~Tuong, \emph{Non-asymptotic bounds for the random Rotar central limit theorem via Trotter operators}, \href{https://arxiv.org/abs/2612.13046v1}{arXiv:2612.13046v1} (2026).
+\end{thebibliography}
+\end{document}

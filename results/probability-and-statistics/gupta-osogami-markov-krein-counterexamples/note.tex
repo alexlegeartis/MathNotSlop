@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Two counterexamples to Gupta and Osogami's Markov--Krein conjecture (2011)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Two counterexamples to Gupta and Osogami's\\Markov--Krein conjecture (2011)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gupta and Osogami conjectured that certain principal representations of service-time moments maximize or minimize stationary mean waiting in an \(M/G/K\) queue. In an \(M/G/2\) queue we give a four-moment counterexample to their upper prescription and a five-moment counterexample to their lower prescription. Both inequalities hold at positive arrival rates, not just for the leading light-traffic term.
+\end{abstract}
+
+\section{Original question}
+In the first-come, first-served \(M/G/K\) model, arrivals are Poisson and the service times are independent with a common law. Fix the first \(n\) service moments \(m=(1,m_1,\ldots,m_n)\). Write \(W_h(m)\) and \(W_l(m)\) for the supremum and infimum of the stationary mean wait over compatible laws. Gupta and Osogami use \(D^*(m)\) for the lower principal representation when \(n\) is even (including an atom at zero), and \(D(m)\) when \(n\) is odd. The two clauses at issue are:
+\begin{slopquestion}
+\(\begin{aligned}
+&\text{Case 1: }n\text{ odd},\quad
+  \text{(ii)}\quad W_l(m)=\mathbb E[W_{M/D(m)/K}].\\
+&\text{Case 2: }n\text{ even},\quad
+  \text{(i)}\quad W_h(m)=\mathbb E[W_{M/D^*(m)/K}].
+\end{aligned}\)
+\slopquestionsource{Gupta and Osogami, Conjecture~1, \S3.1, p.~345 \cite{g-o}.}
+\end{slopquestion}
+
+\section{Counterexamples}
+\begin{theorem}
+Let \(w_\lambda(\rho)\) be the stationary mean wait in the \(M/G/2\) queue with service law \(\rho\) and arrival rate \(\lambda\). Write \(\delta_s\) for unit mass at \(s\). The laws
+\begin{align*}
+\mu_4&=(\delta_0+10\delta_3+9\delta_5)/20,&
+\nu_4&=(3\delta_1+15\delta_4+2\delta_6)/20,\\
+\mu_5&=(6\delta_2+20\delta_4+6\delta_6)/32,&
+\nu_5&=(\delta_1+15\delta_3+15\delta_5+\delta_7)/32
+\end{align*}
+match moments through degree \(n\) in row \(n\), and \(\mu_n\) is the corresponding lower principal representation. For every \(0<\lambda\leq 10^{-10}\),
+\[
+w_\lambda(\nu_4)>w_\lambda(\mu_4),
+\qquad
+w_\lambda(\nu_5)<w_\lambda(\mu_5).
+\]
+\end{theorem}
+
+\begin{proof}
+The first pair has common moment numerators \(20,75,315,1395,6435\) over \(20\), in degrees \(0,\ldots,4\). The second difference, multiplied by \(32\), is the sixth forward-difference row on \(1,\ldots,7\), hence annihilates polynomials of degree at most five.
+
+On any interval \([0,B]\) with \(B>7\), the lower principal representation has two interior nodes and the endpoint zero for \(n=4\), and three interior nodes for \(n=5\) \cite[\S2]{g-o}. These moment vectors lie in the interior: a nonzero nonnegative polynomial vanishing at every node of \(\mu_4\) would have degree at least five, and one vanishing at every node of \(\mu_5\) would have degree at least six. The principal-representation support conditions identify \(\mu_4,\mu_5\), independently of \(B\). Both alternative laws have strictly positive service times.
+
+For a service law \(\rho\) put \(H_\rho(t)=\mathbb E_\rho(S-t)_+\) and \(J_\rho=\int_0^\infty H_\rho(t)^2\,dt\). For \(a,b\geq0\), \(r=\min(a,b)\), the pair contribution is
+\[
+  \int_0^\infty (a-t)_+(b-t)_+\,dt
+   =abr-\tfrac12(a+b)r^2+\tfrac13 r^3 .
+\]
+Weighting these contributions by the atom probabilities gives
+\[
+\begin{array}{c|ccc}
+ & J_{\mu_n}&J_{\nu_n}&J_{\nu_n}-J_{\mu_n}\\ \hline
+n=4 &1503/80 &753/40 &3/80\\
+n=5 &1057/48 &8453/384 &-1/128
+\end{array}
+\]
+
+To pass to positive arrival rates, suppose \(\rho\) is supported on \([0,B]\) and \(\lambda B<1\). Place a tagged arrival at zero; its strict past is an unchanged marked Poisson process. Run a stationary \(M/D/1\) queue using the same arrivals and service time \(B\). The total unfinished processing in the original queue is dominated by that workload: its arrivals add at most \(B\), and its work drains at rate at least one whenever it is positive.
+
+Let \(0<u_1<u_2<\cdots\) be the ages of past arrivals. The dominating workload at zero is the maximum of \(0\) and \(mB-u_m\), \(m\geq1\). The maximum is achieved at a finite index \(M\), because \(u_m/m\to1/\lambda>B\); use \(M=0\) when the queue is empty. If \(M=m>0\), immediately before the arrival of age \(u_m\) the dominating queue was empty: every earlier candidate contributes \((j-m)B-(u_j-u_m)\leq0\) for \(j>m\). Consequently both queues start empty at that instant. Also, all arrivals of age less than \(B\) belong to those \(m\) arrivals, since otherwise the same inequality would fail (for \(M=0\), none has age less than \(B\)). In particular,
+\[
+ \mathbb P(M=m)\leq \mathbb P(\operatorname{Poi}(\lambda m B)\geq m)
+ \leq (e\lambda B)^m,\qquad m\geq1 .
+\]
+The Poisson bound follows from the \(m\)-th factorial moment and \(m!\geq(m/e)^m\).
+
+Consider the sum \(V\) over unordered pairs of arrivals of ages \(u,v<B\) of \(\min((S-u)_+,(S'-v)_+)\). When \(M\leq2\), these previous jobs can start on arrival, and the tagged wait \(W\) equals \(V\). When \(M=m\geq3\), \(W\leq Bm\) and \(V\leq B\binom m2\), so \(|W-V|\leq Bm^2\). The second factorial moment measure of the Poisson process gives
+\[
+ \mathbb E V
+ = \frac{\lambda^2}{2}\int_0^\infty
+        \left(\int_0^B\mathbb P(S>t+u)\,du\right)^2\,dt
+ = \frac{\lambda^2}{2}J_\rho .
+\]
+Here the first identity uses the independence of the marks and integrates the tail of the minimum. We obtain
+\[
+ \left|w_\lambda(\rho)-\frac{\lambda^2}{2}J_\rho\right|
+   \leq B\sum_{m\geq3}m^2(e\lambda B)^m .
+\]
+For \(B=7\) and \(21\lambda\leq1/2\), this is at most \(252(21\lambda)^3\), since \(\sum_{k\geq0}(k+3)^2 2^{-k}=36\). The total error in either comparison is less than \(\lambda^2/256\) for \(0<\lambda\leq10^{-10}\). This is the smaller magnitude of the two leading differences, which therefore retain their signs.
+\end{proof}
+
+\section{Related Work}
+Burman and Smith \cite{b-s} derived the light-traffic residual-life formula for phase-type service. Gupta and Osogami \cite[\S3.2]{g-o} used that formula to study two and three moments. Their extended report \cite[\S3]{g-o-t} treated higher orders within the completely monotone service class and noted complications with fractional moments. Our examples have integer moment constraints, fail already in the leading light-traffic comparison, and by the explicit remainder fail in the exact stationary queue. They do not address the completely monotone class or identify the actual constrained extrema. Chen and Whitt \cite{c-w} study the decay rate of the tail rather than the mean. The recent two-moment counterexamples in \cite{ep} concern a different single-server arrival-law problem.
+
+\section*{AI Usage}
+OpenAI Dot constructed the moment-matched examples from signed divided differences and developed the finite-rate estimate using a dominating deterministic-service queue.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the original clauses, the principal representations, the exact arithmetic, and the stationary queue comparison.
+
+\begin{thebibliography}{9}
+\bibitem{g-o} V.~Gupta and T.~Osogami, \emph{On Markov--Krein characterization of the mean waiting time in M/G/K and other queueing systems}, Queueing Systems \textbf{68} (2011), 339--352. \href{https://doi.org/10.1007/s11134-011-9248-8}{DOI}.
+\bibitem{b-s} D.~Y.~Burman and D.~R.~Smith, \emph{A light-traffic theorem for multi-server queues}, Mathematics of Operations Research \textbf{8} (1983), 15--25. \href{https://doi.org/10.1287/moor.8.1.15}{DOI}.
+\bibitem{g-o-t} V.~Gupta and T.~Osogami, \emph{On Markov--Krein characterization of mean sojourn time in queueing systems}, CMU-CS-11-109, April 2011. \href{https://www.varungupta.info/papers/CMU-CS-11-109.pdf\#page=27}{Report, \S6}.
+\bibitem{c-w} Y.~Chen and W.~Whitt, \emph{Extremal models for the GI/GI/K waiting-time tail-probability decay rate}, Operations Research Letters \textbf{48} (2020), 770--776. \href{https://doi.org/10.1016/j.orl.2020.09.004}{DOI}.
+\bibitem{ep} EvidencePress, \emph{Worst-case queueing delay from two moments: exact counterexamples, transition laws and a certified bracket}, version 0.1.0-candidate, 9 December 2026. \href{https://www.evidencepress.org/releases/worst-case-queueing-delay-two-moments/}{Release}.
+\end{thebibliography}
+\end{document}
