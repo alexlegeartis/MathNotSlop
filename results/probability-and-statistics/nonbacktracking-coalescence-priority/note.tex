@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Collision Priority Can Prevent Site Recurrence (2015)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Collision Priority Can Prevent Site Recurrence (2015)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a bounded-degree tree and two priority rules for
+non-backtracking coalescing random walk under which every vertex
+is eventually vacant. On a tripod, outward-moving particles
+prevent inward-moving particles farther along the same ray from
+reaching its centre. This disproves Conjecture~10 of Benjamini,
+Foxall, Gurel-Gurevich, Junge and Kesten.
+\end{abstract}
+
+\section{The process and the counterexample}
+
+We use the model of \cite[Section 3]{crw}. Each vertex starts with
+one particle and an independently chosen uniform forbidden incident
+edge. Independent rate-one Poisson processes put arrows on the
+oriented edges. At an arrow, a particle at its source follows it
+unless the edge is forbidden. After a jump the traversed edge is
+the particle's new forbidden edge. If the destination is occupied,
+exactly one of the two states is kept according to a priority rule.
+Conjecture~10 asks whether every such rule yields site recurrence
+on bounded-degree trees. Site recurrence means that each site
+is visited at arbitrarily large times almost surely. Bounded degree
+makes the graphical process well-defined: the chance of a time-ordered
+chain of \(m\) arrows leading to a given site by \(T\) is at most
+\((6T)^m/m!\), by counting local arrows and ordering their times.
+
+\begin{theorem}\label{thm:main}
+Let \(o\) be the centre of a tripod formed by joining three
+infinite rays. There is an automorphism-invariant priority rule
+on this tree under which almost surely every site is eventually
+vacant. The same failure of site recurrence is possible with a
+fixed priority order over the initially labelled particles.
+\end{theorem}
+
+\section{Outward priority}
+
+At each site other than \(o\), a particle can move in just one
+direction: inward toward \(o\), or outward along its ray. In a
+collision between different headings, keep the outward state.
+In ties and at \(o\), keep the resident. These rules distinguish
+\(o\) only by its unique degree three, so preserve all
+automorphisms of the tree.
+
+On a ray, let \(L\) be the distance to the first initially outward
+particle. The initial headings are independent fair choices;
+in particular \(\mathbb P(L>j)=2^{-j}\) for \(j\ge0\).
+Follow the free outward trajectory starting there using the
+arrow clocks. An inward particle arriving at its location cannot
+remove the outward state. If the outward trajectory jumps onto
+an occupied site, the outward state is again retained, including
+when both states have the same heading. Thus the free trajectory
+always carries an outward state in the full process.
+
+On a ray two nearest-neighbour trajectories cannot exchange
+their spatial order without meeting, since distinct arrow clocks
+do not ring simultaneously almost surely. An inward particle
+initially farther from \(o\) than \(L\) therefore cannot pass
+this outward trajectory while keeping its state.
+
+Only particles starting strictly inside the three outward
+trajectories can reach \(o\). To count these arrivals, retain the
+origin label of whichever state survives each collision.
+A surviving label continues along its own non-backtracking path
+and cannot reach \(o\) twice on a tree. The number of arrivals
+after time zero is consequently at most
+\(\sum_{i=1}^{3}(L_i-1)\), where \(L_i\) is the first outward
+position on ray \(i\). For any finite ball about \(o\), instead
+choose the first initially outward state on each ray strictly
+beyond that ball. The same argument limits the labels that can
+ever enter the ball to a finite set. Each label visits each vertex
+at most once; after the last arrival a resident has at least one
+allowed outgoing arrow and leaves in finite time. This proves
+eventual vacancy at every vertex simultaneously.
+
+\paragraph{Time of the last occupation at the centre.}
+Under this rule let \(U\) be the last time \(o\) is occupied,
+taking the supremum of its occupied times. For a hypothetical
+free inward trajectory from position \(j\) on a ray, let \(H_j\)
+be its first arrival at \(o\). Then \(H_j\) is a sum of \(j\)
+independent unit exponentials, independently of the initial
+headings. A root sojourn started by this trajectory can occur
+only if \(j<L\); once it starts, its duration has the
+exponential distribution of rate two, because the resident
+keeps its state and has two allowed outgoing directions.
+For \(0<\eta<1/2\), the union bound and exponential moments give
+\[
+ \mathbb P(U>t)\le e^{-2t}
+ +\frac{3e^{-\eta t}}{1-\eta/2}
+   \sum_{j\ge1}\left(\frac{1}{2(1-\eta)}\right)^j .
+\]
+Here the first term accounts for the initial resident. For each
+potential entry time the future allowed clocks at \(o\) have
+their usual exponential waiting law; the initial event \(j<L\)
+only uses the independent headings.
+
+\section{An order fixed before the walk starts}
+
+Give every initial label priority over all labels born farther
+from \(o\), breaking ties by a fixed order of the rays. At every
+collision keep the higher-priority label. The outward trajectory
+started at \(L\) now always carries an outward label born at
+distance at most \(L\). To see this, suppose the outward state
+is at radius \(k\ge L\). An inward particle jumping into it
+comes from radius \(k+1\) and must have been born at radius at
+least \(k+1>L\). If the outward state instead jumps into an
+inward occupant at radius \(k+1\), that occupant was also born
+at radius at least \(k+1\). Neither inward label can win.
+An outward label can win only by maintaining the same heading
+and not increasing the birth radius past \(L\). Thus the
+blocking trajectories persist for the static rule as well,
+and the finite-label argument applies unchanged.
+
+Both rules use the uniform forbidden-edge initialization in
+the statement of the model in Section~3 of \cite{crw}.
+Neither contradicts the recurrence theorem for priority toward
+the root, proved under the specialized initialization in its
+Section~3.1.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
