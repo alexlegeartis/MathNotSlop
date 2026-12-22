@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Endpoint Atoms in a Time-Dependent Pólya Urn (1990)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Endpoint Atoms in a Time-Dependent Pólya Urn (1990)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the time-dependent Pólya urn, a deterministic scalar iteration characterizes
+when the law of the limiting color proportion has atoms at zero and one.
+The criterion is necessary and sufficient for arbitrary positive deterministic
+reinforcements. An integer schedule has positive mass at both endpoints and
+in the interior, although both colors are drawn infinitely often almost surely.
+\end{abstract}
+
+\section{Original question}
+Begin with positive masses of red and black balls, with total \(T_0>0\).
+At draw \(n\), sample one ball uniformly and add a prescribed mass \(a_n>0\)
+of its color. Write \(T_n=T_0+\sum_{j=1}^n a_j\),
+\(\gamma_n=a_n/T_n\), and \(X_n\) for the red proportion after draw \(n\).
+The bounded martingale \(X_n\) converges almost surely to \(X_\infty\).
+Pemantle identified when all limiting mass is at the endpoints and
+showed that bounded additions give no endpoint atoms. He asked for an
+interpolation between these results,
+\begin{slopquestion}
+\textquotedblleft{}giving a necessary condition for the probability that
+\(v\in\{0,1\}\) to be nonzero.\textquotedblright
+\slopquestionsource{\href{https://www2.math.upenn.edu/~pemantle/papers/timedependenturn.pdf\#page=3}{Pemantle (1990), p.~629, after Theorem~4} \cite{pemantle}}
+\end{slopquestion}
+Here \(v\) denotes the limiting red proportion.
+
+\section{A deterministic criterion}
+For \(0<\gamma<1\), put
+\[
+  H_\gamma(u)=(1-\gamma)u+\frac{\gamma u}{1+\gamma u},
+  \qquad u\ge0.
+\]
+It is increasing, concave, onto \([0,\infty)\), and \(H_\gamma(u)\le u\).
+For \(N\ge m\), define \(C_{m,N}=H_{\gamma_{m+1}}\circ\cdots
+\circ H_{\gamma_N}\), taking \(C_{m,m}\) to be the identity. Define
+\begin{equation}
+ C_m(v)=\lim_{N\to\infty} C_{m,N}(v),\qquad
+ D_m=\lim_{v\to\infty}C_m(v).
+ \label{eq:threshold}
+\end{equation}
+The first limit is decreasing in \(N\), since each new rightmost map is at
+most the identity, and \(C_m\) is nondecreasing. Thus both limits exist in
+the order displayed and \(D_m\) may be infinite.
+
+\begin{theorem}
+For arbitrary positive deterministic reinforcements, both endpoint atoms
+are positive if and only if \(D_0<\infty\), equivalently if some forward
+orbit \(W_0=w>0,\ W_n=H_{\gamma_n}^{-1}(W_{n-1})\) is unbounded.
+Finiteness of \(D_0\) is independent of the positive initial masses.
+\end{theorem}
+
+One step of the inverse iteration is the positive root of
+\[
+ \gamma_n(1-\gamma_n)W_n^2
+ +(1-\gamma_n W_{n-1})W_n-W_{n-1}=0 .
+\]
+The possibilities \(D_0=\infty\), \(0<D_0<\infty\), and \(D_0=0\)
+give, respectively, no endpoint mass, positive endpoint and interior mass,
+and all mass at the endpoints.
+
+\begin{proof}
+\emph{One draw.}
+Let \(F(s)=1-e^{-s}\) for \(s\ge0\). The two elementary bounds
+\begin{equation}
+ \frac{s}{1+s}\le F(s)\le \frac{2s}{2+s}
+ \label{eq:f}
+\end{equation}
+follow from \(e^s\ge1+s\) and, for \(s<2\),
+\(\log((2+s)/(2-s))\ge s\); the latter upper bound is trivial for \(s\ge2\).
+Conditional on \(X_{i-1}=x\), the transform at \(v\) is
+\[
+ \mathbb E[e^{-vX_i}\mid X_{i-1}=x]
+ =e^{-v(1-\gamma_i)x}\bigl(1-xF(v\gamma_i)\bigr).
+\]
+Using \(1-y\le e^{-y}\) and \eqref{eq:f} gives the upper bound
+\(e^{-xH_{\gamma_i}(v)}\).
+For \(x\le1/2\), concavity of \(\log(1-xF(s))\) in \(x\) gives
+\[
+ \log(1-xF(s))\ge 2x\log((1+e^{-s})/2)
+ \ge -2xF(s/2).
+\]
+Indeed \(\log((1+u^2)/2)-u+1\) vanishes at \(u=1\) and has
+derivative \(-(u-1)^2/(1+u^2)\le0\) on \([0,1]\).
+With \(s=4v\gamma_i\), the upper bound in \eqref{eq:f} gives
+\[
+ \mathbb E[e^{-4vX_i}\mid X_{i-1}=x]\ge
+ e^{-4x H_{\gamma_i}(v)}\qquad (x\le1/2).
+\]
+
+\emph{Iteration and stopping.}
+Fix \(m,N,v\), and condition on a state \(X_m=x\).
+The process \(\exp(-X_i C_{i,N}(v))\), \(m\le i\le N\), is a
+supermartingale by the upper bound. The corresponding process with
+exponent multiplied by four, stopped at the first state \(X_i>1/2\)
+or at \(N\), is a submartingale by the lower bound. The probability of
+an exit by time \(N\) is at most \(2x\) by the martingale maximal
+inequality, and the test takes values in \([0,1]\). Consequently
+\begin{align*}
+ \mathbb E[e^{-vX_N}\mid X_m=x]&\le e^{-x C_{m,N}(v)},\\
+ \mathbb E[e^{-4vX_N}\mid X_m=x]&\ge e^{-4x C_{m,N}(v)}-2x .
+\end{align*}
+For \(x>1/2\) the last lower bound is automatic.
+First let \(N\to\infty\) at fixed \(v\), and then let \(v\to\infty\).
+Bounded convergence in both limits gives
+\begin{equation}
+ e^{-4xD_m}-2x\le\mathbb P(X_\infty=0\mid X_m=x)
+ \le e^{-xD_m}. \label{eq:mass}
+\end{equation}
+The same bounds apply to the other color after replacing \(x\) by \(1-x\).
+
+\emph{Positive mass.}
+Since \(H_{\gamma_i}(u)\ge(1-\gamma_i)u\) and
+\(\prod_{i=1}^m(1-\gamma_i)=T_0/T_m\), we have
+\(D_m\le (T_m/T_0)D_0\).
+If \(T_\infty<\infty\), the same product gives
+\(C_0(v)\ge (T_0/T_\infty)v\), so \(D_0=\infty\).
+When \(D_0<\infty\), therefore \(T_m\to\infty\).
+If the initial red mass is \(r>0\), the event that the first \(m\)
+draws are all black has positive probability and gives \(x=r/T_m\).
+On that event the lower bound in \eqref{eq:mass} is at least
+\[
+ \exp(-4r D_0/T_0)-2r/T_m,
+\]
+which is positive for large \(m\). Exchange the colors to obtain the
+other atom. For \(D_0=\infty\), \eqref{eq:mass} at \(m=0\) rules out both.
+
+\emph{Forward test and initial masses.}
+The forward iterates are nondecreasing, and \(W_N<v\) is equivalent to
+\(w<C_{0,N}(v)\). For \(w<D_0\) choose a \(v\) with \(C_0(v)>w\);
+all \(W_N<v\). For \(w>D_0\), each fixed \(v\) satisfies \(C_0(v)<w\);
+eventually \(W_N>v\). This proves the equivalence without a claim about
+the threshold \(w=D_0\).
+
+Fix the additions and increase the initial total to \(T_0'\ge T_0\).
+Write primes for the resulting parameters. Then \(\gamma_i'\le\gamma_i\)
+and
+\[
+ H_{\gamma_i}(u)\le H_{\gamma_i'}(u)
+ \le \frac{1-\gamma_i'}{1-\gamma_i}H_{\gamma_i}(u).
+\]
+For the first inequality use
+\(u-H_\gamma(u)=(\gamma u)^2/(1+\gamma u)\);
+for the second use the two terms defining \(H\).
+Concavity lets the multipliers pass through each composition, and their
+product is \( (T_0'/T_0)(T_N/T_N')\le T_0'/T_0\).
+Thus \(D_0\le D_0'\le (T_0'/T_0)D_0\), which proves the assertion.
+
+\emph{The three regimes.}
+If \(\sum_i\gamma_i^2=\infty\), then \(C_0(v)=0\) for each finite \(v\):
+otherwise every intermediate argument in the backward composition lies
+between \(C_0(v)>0\) and \(v\), so the total loss would be at least
+\[
+ \frac{C_0(v)^2}{1+v}\sum_{i=1}^N\gamma_i^2,
+\]
+contradicting the bound \(v\). If the square sum is finite, choose
+\(v>0\) with \(v\sum_i\gamma_i^2\le1/2\). The total loss is then at
+most \(v^2\sum_i\gamma_i^2\le v/2\), giving \(D_0>0\).
+Finally, the standard identity
+\[
+ \mathbb E[X_n(1-X_n)]=X_0(1-X_0)
+       \prod_{i=1}^n(1-\gamma_i^2)
+\]
+follows by conditioning on each draw. Its limit is positive exactly
+when the square sum is finite. Together with the atom criterion this
+gives the stated three regimes.
+\end{proof}
+
+\section{Domination without monopoly}
+Start with eight balls of each color. At stage \(k\ge2\) the total is
+\(k^4\). Make \(k^3\) unit additions and then one addition of size
+\((k+1)^4-k^4-k^3>0\), reaching total \((k+1)^4\).
+The unit blocks imply \(\sum_n 1/T_n=\infty\), since each contributes
+at least \(1/(k+1)\). Each color's sampling probability is at least
+its initial mass divided by the current total, so conditional
+Borel--Cantelli gives infinitely many draws of each color almost surely.
+The square sum is finite: the unit block contributes at most \(k^{-5}\)
+and the final fraction added is at most \(4/(k+1)\).
+
+In the deterministic forward test, start with \(W_0=16\) and set
+\(z_n=W_n/T_n\). The exact inverse equation is
+\[
+ z_{n-1}=z_n+\frac{1}{T_{n-1}}\frac{a_n z_n}{1+a_n z_n}.
+\]
+It implies \(z_n\ge (T_{n-1}/T_n)z_{n-1}\), and an addition decreases
+\(z\) by at most \(1/T_{n-1}\).
+If \(Z_k\) is its value at the start of stage \(k\), the unit block
+retains a factor at least \(k/(k+1)\), while the last addition
+loses at most \(k^{-4}\). Hence
+\[
+ (k+1)Z_{k+1}\ge kZ_k - (k+1)/k^4 .
+\]
+Since \(Z_2=1\) and \(\sum_{k\ge2}(k+1)/k^4\le
+2\int_1^\infty x^{-3}\,dx=1\), we get \(kZ_k\ge1\).
+Thus \(W_n\) at stage starts is at least \(k^3\), and the forward
+test proves both endpoint atoms. The finite square sum gives positive
+interior mass as well. In Sidorova's terminology \cite[Remark~3]{sidorova},
+domination has positive probability strictly below one, while monopoly
+has probability zero.
+
+\section{Related Work}
+Pemantle \cite[Theorems~2--4]{pemantle} established the square-sum
+test for all mass lying at the endpoints, non-atomicity in the interior,
+and no endpoint atoms for bounded additions. Sidorova
+\cite[Theorems~1.1--1.3 and Proposition~2.3]{sidorova} used Laplace
+estimates and obtained absence and existence criteria on specified
+classes of schedules. Her absence theorem for a divergent reciprocal
+sum also imposes regularity. Neither is the arbitrary-schedule
+criterion proved here. The stopped comparison in \eqref{eq:mass}
+gives both directions and uses only the explicit scalar maps.
+The stage example addresses existence of domination without monopoly,
+not its rate of convergence in general. Schapira's 2026 preprint
+\cite[Section~1.2]{schapira} studies a different batched, nonlinear
+reinforcement model, notably the strong reinforcement regime.
+
+\section*{AI Usage}
+OpenAI Dot developed the two-sided stopped Laplace comparison,
+the rational inverse criterion, and the integer schedule. It checked the
+primary question and the scope of later results.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the stopped comparison,
+the finite-prefix argument, the rational inverse test, and the
+initial-total comparison. It also checked the integer-stage method and
+compared the scope with Pemantle and Sidorova.
+
+\begin{thebibliography}{9}
+\bibitem{pemantle}
+R.~Pemantle, \emph{A time-dependent version of Pólya's urn},
+J. Theoret. Probab. 3 (1990), 627--637.
+\href{https://doi.org/10.1007/BF01046101}{doi:10.1007/BF01046101}.
+
+\bibitem{sidorova}
+N.~Sidorova, \emph{Time-dependent Pólya urn},
+\href{https://arxiv.org/abs/1807.04844}{arXiv:1807.04844}, 2018.
+
+\bibitem{schapira}
+B.~Schapira, \emph{Vertex reinforced branching random walks and
+generalized time-dependent Pólya urns},
+\href{https://arxiv.org/abs/2607.16707}{arXiv:2607.16707}, 2026.
+\end{thebibliography}
+\end{document}

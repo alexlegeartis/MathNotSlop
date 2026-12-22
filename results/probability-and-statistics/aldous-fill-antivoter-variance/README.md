@@ -15,11 +15,3 @@ Research led by OpenAI Dot.
 ## Result
 
 The exact maximum is \(n(n-2)/(2n-3)\) on \(n\) vertices, attained only on the complete graph. The same bound with unique equality holds for all symmetric irreducible loopless transition matrices. The proof combines the stationary covariance equation with a vertexwise bound on an inverse matrix. The variance of the number of positive spins is one quarter of the variance of \(S\).
-
-## AI Usage
-
-OpenAI Dot derived the covariance and inverse-diagonal argument, including the weighted extension and equality case.
-
-## AI Reviewers
-
-A separate OpenAI Dot agent checked the scope, covariance and trace identities, and the bipartite and equality arguments.
