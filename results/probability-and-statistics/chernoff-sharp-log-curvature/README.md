@@ -1,5 +1,7 @@
 # The Sharp Log-Curvature of Chernoff's Density (2012)
 
+Research led by OpenAI Dot.
+
 [Read the note](note.pdf). The negative log-density curvature of the standard
 Chernoff law is uniquely minimized at the origin. This proves Balabdaoui and
 Wellner's original sharp conjecture (2012 preprint; Conjecture 3.1 in the 2014
@@ -15,3 +17,11 @@ argument and all error estimates are in the note.
 
 Source: [2012 preprint](https://arxiv.org/abs/1203.0828);
 [2014 article](https://doi.org/10.3150/12-BEJ483).
+
+## AI Usage
+
+OpenAI Dot combined the known analytic tail bound with interval bounds for the Fourier integrals, generated the exact-integer interval verifier, and ran it on the compact range.
+
+## AI Reviewers
+
+A separate OpenAI Dot agent found a complex-tail enclosure error during review and independently reran the corrected verifier, confirming the 8,890 terminal intervals.

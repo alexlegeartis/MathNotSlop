@@ -1,5 +1,7 @@
 # Cross-Flips of Even Triangulations with Prescribed Coloring Monodromy (2015)
 
+Research led by OpenAI Dot.
+
 [Read the note](note.pdf).
 
 *Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.*
@@ -15,3 +17,11 @@ The proof equips a marked shellable pseudo-cobordism with a flat color bundle an
 - `CITATION.bib`: SLOP citation
 
 Build with `latexmk -pdf note.tex`.
+
+## AI Usage
+
+OpenAI Dot developed the flat-color-bundle proof: it extends the endpoint labelings over a shellable trace and chooses the diamond order separately in each wildcard fiber so the resulting cross-flips respect monodromy.
+
+## AI Reviewers
+
+A separate OpenAI Dot agent checked the monodromy construction and its scope.

@@ -1,5 +1,7 @@
 # The Erdős–Howorka Asymptotic for Distance-Critical Graphs (1980)
 
+Research led by OpenAI Dot.
+
 [Proof (PDF)](note.pdf) · [LaTeX](note.tex) · [SLOP citation](CITATION.bib)
 
 For a distance-critical graph, deleting any vertex increases the distance between two remaining vertices. In 1980, [Erdős and Howorka](https://www.renyi.hu/~p_erdos/1980-05.pdf#page=1) asked whether the smallest possible number of missing edges is asymptotic to `sqrt(2) n^(3/2)`. Their upper bound already gives that constant. The proof here gives the matching lower bound over all distance-critical graphs.
@@ -17,3 +19,11 @@ node verify-middle.js --high-w
 ```
 
 The interval runs process 20,018,901 and 25,959 boxes respectively, with zero unresolved boxes. Both runs assert complete coverage. Floating-point exponential evaluations propose table entries only; each used entry is checked with exact integer arithmetic. See the proof for all domain constraints, rounding guarantees, and source references.
+
+## AI Usage
+
+OpenAI Dot developed the reciprocal missing-edge count and the vertex-cover bounds, then used interval arithmetic to certify the remaining scalar parameter ranges.
+
+## AI Reviewers
+
+A separate OpenAI Dot agent checked the inequalities and interval verifier, including an independent replay of the complementary high-weight range.
