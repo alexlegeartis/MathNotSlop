@@ -1,0 +1,49 @@
+# The question
+
+Stenger (Stenger 1997) introduced the sinc integration matrix with entries $I^{(-1)}_{ij}=\tfrac12+\operatorname{Si}(\pi(i-j))/\pi$, where $\operatorname{Si}(s)=\int_0^s\sin(u)/u\,du$. Han and Xu (Han and Xu 2014, concluding remarks) proved that its eigenvalues lie in the open right half-plane and asked whether this remains true for $I^{(-1)}D$, and more generally for $A(\omega)D$, where $A(\omega)=\omega\mathbf1\mathbf1^{\mathsf T}+K$ on the same integer grid, $\omega>0$, and $D$ is positive diagonal. We answer both questions affirmatively. Their separate arbitrary skew-matrix class is not the sine-integral class.
+
+#### Theorem.
+
+Let $x_1,\dots,x_m$ be distinct real numbers, set $K_{ij}=\operatorname{Si}(\pi(x_i-x_j))/\pi$, and let $D$ be a real diagonal matrix with positive diagonal entries. For every $\omega>0$, the eigenvalues of $(\omega\mathbf1\mathbf1^{\mathsf T}\pm K)D$ have strictly positive real parts.
+
+# Proof
+
+It suffices to prove the plus sign: the corresponding symmetric diagonal conjugates for the two signs are transposes of each other. The plus-sign matrix is similar to $B=\omega vv^*+S$, where $v=D^{1/2}\mathbf1$ and $S=D^{1/2}KD^{1/2}$ is skew-Hermitian. The Hermitian part of $B$ is positive semidefinite, so an eigenvalue outside the open right half-plane must be $i\tau$, $\tau\in\mathbb R$. For any corresponding eigenvector $u\ne0$, taking real parts in $u^*Bu=i\tau u^*u$ gives $v^*u=0$. Thus $Su=i\tau u$ and $u^*S=i\tau u^*$. In particular, if $X=\operatorname{diag}(x_i)$, then $u^*[X,S]u=0$.
+
+Set $z=D^{1/2}u$. We have $\sum_jz_j=0$, and since $X$ commutes with $D^{1/2}$, $$u^*[X,S]u=\sum_{i,j}\overline z_i z_j f(x_i-x_j),\qquad f(t)=t\operatorname{Si}(\pi t)/\pi .$$ But $f(0)=f'(0)=0$, and $$f''(t)=\frac{\sin(\pi t)}{\pi t}+\cos(\pi t)=\int_0^1\cos(\pi rt)\,dr+\cos(\pi t).$$ Integrating twice gives $$f(t)=\int_0^1\frac{1-\cos(\pi rt)}{(\pi r)^2}\,dr+
+\frac{1-\cos(\pi t)}{\pi^2}.$$ Put $P(r)=\sum_j z_j e^{i\pi r x_j}$. The constant terms in this formula vanish in the quadratic form, because $P(0)=0$. The form is therefore $$-\int_0^1 \frac{|P(r)|^2+|P(-r)|^2}{2\pi^2r^2}\,dr
+-\frac{|P(1)|^2+|P(-1)|^2}{2\pi^2}.$$ The integrand is bounded at zero, and this expression is strictly negative. Indeed, equality would force $P$ to vanish on $(0,1)$; the derivatives of orders $0,\dots,m-1$ at zero would then give an invertible Vandermonde system forcing $z=0$. This contradicts the vanishing commutator form and completes the proof.
+
+# Related work and scope
+
+Han and Xu’s unscaled theorem is prior work. Okayama (Okayama 2025, sec. 1 and 9) distinguishes the strict spectral question in sinc convolution from a convergence proof that bypasses it. His finite single- and double-exponential collocation matrices are positive scalar multiples of $I^{(-1)}D$ with positive diagonal $D$. The conclusion concerns these matrices, or the nonzero spectrum of the corresponding finite-rank operators on the ambient function spaces. It does not assert diagonalizability. Conjectures about polynomial integration matrices on Gaussian nodes are different questions.
+
+# AI Usage
+
+OpenAI Dot developed the commutator argument and the strictly conditionally negative definite kernel representation.
+
+# AI Reviewers
+
+An independent OpenAI reviewer checked the complex quadratic form, the strictness argument, and the scope of the published spectral question.
+
+
+
+
+
+Han, Lixing, and Jianhong Xu. 2014. “Proof of Stenger’s Conjecture on Matrix $I^{(-1)}$ of Sinc Methods.” *Journal of Computational and Applied Mathematics* 255: 805–11. <https://doi.org/10.1016/j.cam.2013.07.001>.
+
+
+
+
+
+Okayama, Tomoaki. 2025. “Refinement of the Theory and Convergence of the Sinc Convolution—Beyond Stenger’s Conjecture.” <https://arxiv.org/abs/2507.12406v3>.
+
+
+
+
+
+Stenger, Frank. 1997. “Matrices of Sinc Methods.” *Journal of Computational and Applied Mathematics* 86: 297–310. <https://doi.org/10.1016/S0377-0427(97)00163-5>.
+
+
+
+
