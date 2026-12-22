@@ -10,7 +10,7 @@ Write $\kappa_j$ for the volume of the Euclidean unit $j$-ball, and use probabil
 
 
 **Theorem 1**. *Let $a=A_K/\kappa_{n-1}$ and, for $T\in\mathrm{SL}(n,\mathbb R)$, let $$a_T(u)=\frac{a(T^{\mathsf T}u/|T^{\mathsf T}u|)}
- {|T^{\mathsf T}u|}.$$ Define $C=\int_{S^{n-1}}a(u)^{n+2}uu^{\mathsf T}\,d\omega(u)$ and $T_0=C^{1/2}/(\det C)^{1/(2n)}$. Then $$\label{eq:main}
+ {|T^{\mathsf T}u|}.$$ Define $C=\int_{S^{n-1}}a(u)^{n+2}uu^{\mathsf T}\,d\omega(u)$ and $T_0=C^{1/2}/(\det C)^{1/(2n)}$. Then $$\tag{1}
  |K|_n
  \leq\kappa_n\!\left[\min_{T\in\mathrm{SL}(n,\mathbb R)}
      \mathcal E_n(a_T)\right]^{n/(2(n-1))}
@@ -18,32 +18,32 @@ Write $\kappa_j$ for the volume of the Euclidean unit $j$-ball, and use probabil
 
 
 
-For example, the last expression in <a href="#eq:main" data-reference-type="eqref" data-reference="eq:main">[eq:main]</a> is $\frac{4\pi}{3}\big(\int(a_{T_0}^2+
+For example, the last expression in (1) is $\frac{4\pi}{3}\big(\int(a_{T_0}^2+
 \frac12|\nabla a_{T_0}|^2)\,d\omega\big)^{3/4}$ when $n=3$. Both upper bounds use only the section data. The equality class is affine even though the derivatives are taken on a Euclidean sphere.
 
 # Proof
 
 #### Volume at a fixed affine position.
 
-For a symmetric convex body $L$ write $\rho_L$ for its radial function and $f=\rho_L^{\,n-1}$. Polar coordinates in $u^\perp$ give $A_L/\kappa_{n-1}=F_nf$, where $F_n$ is the normalized equatorial average (the Funk transform). The Funk–Hecke formula makes $F_n$ diagonal on spherical harmonics: its multiplier on degree $2k$ is $$\label{eq:mult}
- r_{n,2k}=(-1)^k\frac{(1/2)_k}{((n-1)/2)_k},$$ and the odd multipliers vanish. Here $(b)_k=b(b+1)\cdots(b+k-1)$ and $(b)_0=1$. Indeed, with $\nu=(n-2)/2$ the even eigenvalue is $C_{2k}^\nu(0)/C_{2k}^\nu(1)$; the generating function of the Gegenbauer polynomials gives the numerator $(-1)^k(\nu)_k/k!$, and the denominator $(2\nu)_{2k}/(2k)!$. The duplication identities give <a href="#eq:mult" data-reference-type="eqref" data-reference="eq:mult">[eq:mult]</a>.
+For a symmetric convex body $L$ write $\rho_L$ for its radial function and $f=\rho_L^{\,n-1}$. Polar coordinates in $u^\perp$ give $A_L/\kappa_{n-1}=F_nf$, where $F_n$ is the normalized equatorial average (the Funk transform). The Funk–Hecke formula makes $F_n$ diagonal on spherical harmonics: its multiplier on degree $2k$ is $$\tag{2}
+ r_{n,2k}=(-1)^k\frac{(1/2)_k}{((n-1)/2)_k},$$ and the odd multipliers vanish. Here $(b)_k=b(b+1)\cdots(b+k-1)$ and $(b)_0=1$. Indeed, with $\nu=(n-2)/2$ the even eigenvalue is $C_{2k}^\nu(0)/C_{2k}^\nu(1)$; the generating function of the Gegenbauer polynomials gives the numerator $(-1)^k(\nu)_k/k!$, and the denominator $(2\nu)_{2k}/(2k)!$. The duplication identities give (2).
 
 We claim $Q_n(2k(2k+n-2))\geq |r_{n,2k}|^{-2}$. If $n=2m$, the reciprocal multiplier in absolute value is $\prod_{j=0}^{m-2}(2k+2j+1)/(2j+1)$. Pairing the factors in the two identical products for its square, using $(l+a)(l+n-2-a)=l(l+n-2)+a(n-2-a)$, gives equality. If $n\ge5$ is odd, the reciprocal multiplier is no greater than that for ambient dimension $n+1$, by the rising factorial. For $l\ge0$, $l(l+n-1)\leq (n-1)l(l+n-2)/(n-2)$; monotonicity of $P_{n+1}$ on nonnegative arguments proves the claim. If $n=3$, put $G_k=|r_{3,2k}|^{-2}$. Then $G_1=4$ and $G_{k+1}/G_k=((k+1)/(k+1/2))^2\leq(k+1)/k$ for $k\geq1$. Thus $G_k\leq4k\leq1+2k^2+k$ for $k\geq1$; $k=0$ gives equality.
 
-By Parseval, $\mathcal E_n(A_L/\kappa_{n-1})\geq\|f\|_2^2$. The volume formula and the strict power-mean inequality give $$\label{eq:holder}
+By Parseval, $\mathcal E_n(A_L/\kappa_{n-1})\geq\|f\|_2^2$. The volume formula and the strict power-mean inequality give $$\tag{3}
  |L|_n/\kappa_n=\int f^{n/(n-1)}\,d\omega
  \leq\|f\|_2^{\,n/(n-1)}
- \leq\mathcal E_n(A_L/\kappa_{n-1})^{n/(2(n-1))}.$$ The first inequality is strict unless $f$ is constant; a ball does give equality throughout. The energy is finite: the radial function is Lipschitz, since it is the reciprocal of the positive support function of the polar body. Thus $f$ is in $H^1$. Formula <a href="#eq:mult" data-reference-type="eqref" data-reference="eq:mult">[eq:mult]</a> gives $|r_{n,l}|^{-2}\asymp (1+l)^{n-2}$ on even degrees, so that $Q_n(l(l+n-2))|r_{n,l}|^2=O(1+l)$. This also justifies the weak derivative interpretation for every convex body in the statement.
+ \leq\mathcal E_n(A_L/\kappa_{n-1})^{n/(2(n-1))}.$$ The first inequality is strict unless $f$ is constant; a ball does give equality throughout. The energy is finite: the radial function is Lipschitz, since it is the reciprocal of the positive support function of the polar body. Thus $f$ is in $H^1$. Formula (2) gives $|r_{n,l}|^{-2}\asymp (1+l)^{n-2}$ on even degrees, so that $Q_n(l(l+n-2))|r_{n,l}|^2=O(1+l)$. This also justifies the weak derivative interpretation for every convex body in the statement.
 
 #### Affine position and sharpness.
 
-The $(n-1)$-Jacobian of $T$ on the plane normal to a unit vector $v$ is $|\det T|\,|T^{-\mathsf T}v|$, as follows by extending an orthonormal basis of the plane by $v$. The preimage of $u^\perp$ has unit normal $v=T^{\mathsf T}u/|T^{\mathsf T}u|$. Consequently $a_T=A_{TK}/\kappa_{n-1}$, and <a href="#eq:holder" data-reference-type="eqref" data-reference="eq:holder">[eq:holder]</a> applies at every $T$.
+The $(n-1)$-Jacobian of $T$ on the plane normal to a unit vector $v$ is $|\det T|\,|T^{-\mathsf T}v|$, as follows by extending an orthonormal basis of the plane by $v$. The preimage of $u^\perp$ has unit normal $v=T^{\mathsf T}u/|T^{\mathsf T}u|$. Consequently $a_T=A_{TK}/\kappa_{n-1}$, and (3) applies at every $T$.
 
 To see why the infimum is attained, take $r>0$ with $rB^n\subset K$. Polar coordinates give $$\|\rho_{TK}^{\,n-1}\|_2^2
   =\frac{2n-2}{n\kappa_n}\int_{TK}|x|^{n-2}\,dx
   \geq c(n,r)\|T\|_{\mathrm{op}}^{\,n-2}.$$ For the last inequality restrict to $T(rB^n)$, change variables, and use $|Tx|\geq\|T\|_{\mathrm{op}}|x\cdot v|$ for a top right singular vector $v$. The constant is positive by rotation invariance. The energy bounds the left-hand side. On $\mathrm{SL}(n,\mathbb R)$ the map $T\mapsto a_T$ is continuous in the uniform norm, and each summand of the energy is continuous and nonnegative, so the energy is lower semicontinuous. Its sublevels are closed and bounded, and therefore compact. Equality of the volume with the minimized bound implies that the minimizing $TK$ is a ball. Conversely an origin-centered ellipsoid can be sent to a ball by a determinant-one map.
 
-For the explicit position, let $I(a)$ be the star body with radial function $a$. The section transformation gives $I(a_T)=T^{-\mathsf T}I(a)$. By polar integration its second moment matrix is $n\kappa_n C/(n+2)$, so the corresponding matrix $C$ for $a_T$ is $T^{-\mathsf T}CT^{-1}$. For $T=T_0$ this matrix is $(\det C)^{1/n}\mathrm{Id}$. If $K$ is an ellipsoid, then $I(a)$ is an ellipsoid by the section transformation applied to a ball (with a scalar volume factor if the map is not volume preserving). A centered ellipsoid with scalar second moment matrix is a ball, since the moment matrix of $MB^n$ is a positive scalar times $MM^{\mathsf T}$. Thus $a_{T_0}$ is constant, and <a href="#eq:mult" data-reference-type="eqref" data-reference="eq:mult">[eq:mult]</a> implies $\rho_{T_0K}^{\,n-1}$ is constant as well. This gives equality in the last upper bound. In the other direction equality forces $T_0K$ to be a ball by <a href="#eq:holder" data-reference-type="eqref" data-reference="eq:holder">[eq:holder]</a>.
+For the explicit position, let $I(a)$ be the star body with radial function $a$. The section transformation gives $I(a_T)=T^{-\mathsf T}I(a)$. By polar integration its second moment matrix is $n\kappa_n C/(n+2)$, so the corresponding matrix $C$ for $a_T$ is $T^{-\mathsf T}CT^{-1}$. For $T=T_0$ this matrix is $(\det C)^{1/n}\mathrm{Id}$. If $K$ is an ellipsoid, then $I(a)$ is an ellipsoid by the section transformation applied to a ball (with a scalar volume factor if the map is not volume preserving). A centered ellipsoid with scalar second moment matrix is a ball, since the moment matrix of $MB^n$ is a positive scalar times $MM^{\mathsf T}$. Thus $a_{T_0}$ is constant, and (2) implies $\rho_{T_0K}^{\,n-1}$ is constant as well. This gives equality in the last upper bound. In the other direction equality forces $T_0K$ to be a ball by (3).
 
 # Derivative order and prior work
 

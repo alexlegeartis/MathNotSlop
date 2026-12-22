@@ -1,4 +1,4 @@
-# Universal intrinsic chirality of finite two-complexes (Flapan, 2016)
+# Universal intrinsic chirality of finite two-complexes (2016)
 
 **Status:** Proved for finite simplicial complexes, and for finite regular PL cell complexes with their cell markings. Embeddings may be wild.
 

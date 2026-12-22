@@ -1,4 +1,4 @@
-# The T-Neighborhood Distance Conjectures (2010, 2014)
+# The T-Neighborhood Distance Conjectures (2010)
 
 Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 
