@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Complete Graphs Maximize Antivoter Variance (1994)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Complete Graphs Maximize Antivoter Variance (1994)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the stationary antivoter model on a connected regular graph with \(n\)
+vertices, the variance of the sum of the spins is at most \(n(n-2)/(2n-3)\),
+with equality only on the complete graph. This answers the variance question
+of Aldous and Fill. The same extremum holds for symmetric loopless transition
+matrices. The proof uses the stationary covariance equation and a
+vertexwise bound on a diagonal entry of its inverse coefficient matrix.
+\end{abstract}
+
+\section{Original question}
+In the antivoter model, each vertex updates at rate one. It chooses a
+uniform neighbour and takes the opposite of that neighbour's spin.
+Aldous and Fill consider this process on a connected regular graph. Writing
+\(S\) for the stationary sum of the spins, they ask:
+\begin{slopquestion}
+\textquotedblleft{}The open problem is to show that \(\mathrm{var}\ S\)
+is in fact maximized on the complete graph.\textquotedblright
+\slopquestionsource{\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S4.html}{Aldous and Fill, \S14.4.1, after Proposition~14.22}
+\cite[p.~478]{aldousfill}}
+\end{slopquestion}
+The count of positive spins is \((n+S)/2\); its variance is one quarter of
+the variance of \(S\).
+
+\section{Result and proof}
+\begin{theorem}
+Let \(P\) be a symmetric irreducible stochastic \(n\times n\) matrix with
+zero diagonal, where \(n\ge2\). At each update of site \(i\), choose the site
+\(j\) with probability \(P_{ij}\), and replace \(\xi_i\) by \(-\xi_j\).
+Under any stationary law,
+\[
+ \operatorname{Var}\left(\sum_i\xi_i\right)\le\frac{n(n-2)}{2n-3},
+\]
+with equality if and only if \(P_{ij}=1/(n-1)\) for all \(i\ne j\).
+\end{theorem}
+\begin{proof}
+The statement for \(n=2\) is immediate: the only kernel is the walk on
+\(K_2\), and every stationary configuration has opposite spins.
+More generally, if the support graph is bipartite, its two parts have equal
+sizes, by summing \(P_{ij}\) across the cut in both directions. Flipping the
+signs in one part turns the process into the voter model. From every
+configuration that process can reach consensus in a fixed time with
+uniformly positive probability by copying a root's spin along a spanning
+tree. Iteration and absorption imply that any stationary law in the
+original coordinates is a mixture of the two checkerboards. Both give
+\(S=0\).
+
+Now suppose the support is nonbipartite. Put \(A=I+P\). The identity
+\(
+z^{\mathsf T}Az=\tfrac12\sum_{i,j}P_{ij}(z_i+z_j)^2
+\)
+shows that \(A\) is positive definite: a null vector would alternate
+sign along every edge, hence vanish on an odd cycle and then everywhere.
+Stationarity gives \(A\,\mathbb E\xi=0\), so \(\mathbb E\xi=0\).
+Let \(C=\mathbb E[\xi\xi^{\mathsf T}]\). Its diagonal is one. Applying
+stationarity to each product \(\xi_i\xi_j\) with \(i\ne j\) gives
+\[
+ AC+CA=D,\qquad
+ D\text{ diagonal},\qquad D_{ii}=2\Bigl(1+\sum_jP_{ij}C_{ij}\Bigr).
+\]
+Each \(D_{ii}\) is nonnegative, and in fact is positive. If \(C_{ij}=-1\)
+on an edge, opposite spins at \(i,j\) would persist throughout the support
+of the stationary law. That support is closed under every legal update.
+Updating either endpoint from any neighbour would then force opposite
+spins on every incident edge. Propagating through the connected graph
+contradicts an odd cycle.
+
+With \(\mathbf 1\) the constant vector, \(A\mathbf1=2\mathbf1\).
+Summing the matrix equation and taking its trace after multiplication by
+\(A^{-1}\) give, respectively,
+\begin{equation}\label{eq:trace}
+ \sum_i D_{ii}=4\operatorname{Var}S,\qquad
+ \sum_i D_{ii}(A^{-1})_{ii}=2\operatorname{tr}C=2n.
+\end{equation}
+The spectral measure of \(A\) at \(e_i\) has mass \(1/n\) at eigenvalue
+\(2\) from the constant eigenvector, and mean \(A_{ii}=1\).
+The remaining mass has normalized mean \(m=(n-2)/(n-1)\).
+Strict convexity of \(x\mapsto 1/x\) gives
+\begin{equation}\label{eq:jensen}
+ (A^{-1})_{ii}\ge \frac1{2n}+\frac{1-1/n}{m}
+ =\frac{2n-3}{2(n-2)}.
+\end{equation}
+The claimed upper bound follows from \eqref{eq:trace} and
+\eqref{eq:jensen}. If equality holds, all \(D_{ii}>0\), so the remaining
+spectral measure must be concentrated at \(m\) at every \(i\). Thus each
+\(e_i-n^{-1}\mathbf1\) is an \(m\)-eigenvector. These vectors span the
+orthogonal complement of the constants, which yields
+\(P_{ij}=1/(n-1)\) for \(i\ne j\). Conversely, the uniform complete kernel
+has this spectrum, making \eqref{eq:jensen} an equality.
+\end{proof}
+
+\section{Related Work}
+Donnelly and Welsh \cite{donnellywelsh} use the dual description in terms
+of walks meeting with even or odd jump count. Aldous and Fill use that
+description to obtain the bound \(n/2\) in Proposition~14.22 and compute
+the exact variance on \(K_n\). The diagonal inverse bound above gives the
+sharp extremum without a return-time estimate. Rinott and Rotar
+\cite{rinottrotar} study normal approximation for the stationary
+antivoter sum under graph conditions. Recent voter--antivoter work on
+directed regular graphs \cite{lipowski} treats phase transitions in a
+mixed Ising model. Neither of these statements gives the finite-graph
+variance extremum proved here.
+
+\section*{AI Usage}
+OpenAI Dot derived the stationary covariance equation, used the constant
+spectral mode to bound the diagonal of \(A^{-1}\), and checked the equality
+case and the weighted extension.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent checked the original scope, the covariance
+and trace identities, and the bipartite and equality cases.
+
+\begin{thebibliography}{9}
+\bibitem{aldousfill}
+D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks
+on Graphs}. Unfinished monograph, 2002; recompiled 2014.
+\href{https://www.stat.berkeley.edu/users/aldous/RWG/book.pdf\#page=478}{Chapter 14 dated 1994, \S14.4.1, p.~478}.
+
+\bibitem{donnellywelsh}
+P. J. Donnelly and D. J. A. Welsh, The antivoter problem: random
+2-colourings of graphs. In \emph{Graph Theory and Combinatorics
+(Cambridge, 1983)}, Academic Press, 1984, pp.~133--144.
+
+\bibitem{rinottrotar}
+Y. Rinott and V. Rotar, On coupling constructions and rates in the CLT
+for dependent summands with applications to the antivoter model and
+weighted \(U\)-statistics. \emph{Ann. Appl. Probab.} 7 (1997), 1080--1105.
+\href{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/antivoter.pdf}{Full text}.
+
+\bibitem{lipowski}
+A. Lipowski, A. L. Ferreira, D. Lipowska, and A. Napiera{\l}a-Batygolska,
+Mean-field approximation and phase transitions in an Ising-voter model
+on directed regular random graphs.
+\emph{Phys. Rev. E} 111 (2025), 024317.
+\href{https://doi.org/10.1103/PhysRevE.111.024317}{DOI}.
+\end{thebibliography}
+\end{document}
