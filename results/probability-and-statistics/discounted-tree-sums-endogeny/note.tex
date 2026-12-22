@@ -1,0 +1,156 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Endogenous Nonminimal Discounted Tree Sums (2004)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Endogenous Nonminimal Discounted Tree Sums (2004)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aldous and Bandyopadhyay conjectured that certain nonminimal fixed laws
+for discounted tree sums require randomness beyond the tree and its
+marks. We give a counterexample with a fixed discount strictly below
+one and independent Bernoulli costs. The number of children is finite
+almost surely but has infinite mean. Its generation sizes produce a
+nonconstant boundary value that is itself determined by the tree.
+\end{abstract}
+
+\section{The conjecture}
+
+At each vertex \(v\), let \(N_v\) be its number of children, \(\eta_v\)
+its cost, and \(\xi_{vi}\) the discount on the edge to child \(vi\).
+The data at different vertices are independent and identically
+distributed. For nonnegative \(X\) the distributional update \(T\) is
+\[
+ X\ \stackrel{\mathrm d}=\ \eta+\sup_{i\ge 1}\xi_i X_i ,
+\]
+where the \(X_i\) are independent copies of \(X\), independent of
+the data at the vertex. We set \(\xi_i=0\) for indices beyond the
+last child, so those terms contribute zero. A recursive tree process
+is called endogenous if its values are measurable functions of the
+offspring, discounts and costs on the tree, with no external
+randomness.
+
+Corollary~33 of Aldous and Bandyopadhyay \cite{ab2005} assumes the
+minimal discounted path sum is finite almost surely and starts from
+a nonzero solution \(Y\) to the homogeneous equation
+\(Y\stackrel{\mathrm d}=\sup_i \xi_iY_i\). It defines the fixed law
+\(\mu_a=\lim_{n\to\infty}T^n\mathcal L(aY)\).
+Under assumption~(39), namely independence of the cost and discounts
+and zero in the support of the cost, their Conjecture~34 says the
+associated process is not endogenous for \(a>0\). This conjecture
+already appeared in the \href{https://arxiv.org/pdf/math/0401388v1#page=29}{2004 preprint}.
+Corollary~33 does not require the sufficient moment assumptions of
+their preceding Theorem~32.
+
+\begin{theorem}\label{thm:main}
+Fix \(0<\beta<1\). Take the offspring distribution with probability
+generating function \(f(s)=1-(1-s)^\beta\), the discount \(\beta\) on
+every edge, and independent Bernoulli\((1/2)\) costs. Then the
+homogeneous equation has an endogenous solution \(Y\) of rate-one
+exponential law. Every resulting law \(\mu_a\) is endogenous, and the
+laws for different \(a\ge 0\) are distinct. In particular,
+Conjecture~34 is false.
+\end{theorem}
+
+\section{A boundary value determined by the offspring}
+
+The coefficients \((-1)^{k+1}\binom{\beta}{k}\), \(k\ge1\), are
+positive and sum to one. Thus this offspring law, called the Sibuya
+law, is supported on positive finite integers; its mean is infinite
+because \(f'(1-)=\infty\).
+
+Let \(Z_n\) be the number of vertices in generation \(n\), with
+\(Z_0=1\). We show that
+\begin{equation}\label{eq:growth}
+ W_n=\beta^n\log Z_n\ \longrightarrow\ W
+ \quad\text{almost surely},\qquad W\sim\operatorname{Exp}(1).
+\end{equation}
+This is an instance of infinite-mean branching-process norming
+studied by Davies \cite{davies1978}; the marginal weak limit is
+also a case of Sagitov and Zhumayev \cite[Theorem~6(ii)]{sz2024}.
+We give a short proof to make the measurable version explicit.
+
+For \(x>0\) define \(q_n(x)=1-\exp(-x/\beta^n)\).
+The identity \(f(q_{n+1}(x))=q_n(x)\) shows that
+\(M_n(x)=q_n(x)^{Z_n}\) is a bounded martingale, with expectation
+\(1-e^{-x}\). If \(W_n\le x-\varepsilon\) along a subsequence,
+then \(Z_n(1-q_n(x))\to0\) there, and \(M_n(x)\to1\).
+If \(W_n\ge x+\varepsilon\), then \(Z_n(1-q_n(x))\to\infty\)
+and \(M_n(x)\to0\). Convergence of these martingales simultaneously
+for positive rational \(x\) rules out any distinct lower and upper
+subsequential limits of \(W_n\). Write \(W\) for its extended limit.
+
+For each fixed \(x>0\), the limit of \(M_n(x)\) is one on
+\(\{W<x\}\) and zero on \(\{W>x\}\). Taking expectations gives
+\[
+ \mathbb P(W<x)\le 1-e^{-x}\le\mathbb P(W\le x).
+\]
+Letting nearby thresholds decrease or increase to \(x\) proves
+\eqref{eq:growth}, including finiteness of \(W\).
+
+Use \eqref{eq:growth} on every descendant tree and denote its limit
+at \(v\) by \(Y_v\). The identity
+\(Z_{n+1}(v)=\sum_{i=1}^{N_v}Z_n(vi)\) gives
+\[
+ Y_v=\beta\max_{1\le i\le N_v}Y_{vi}.
+\]
+Indeed the logarithm of the sum differs from the logarithm of its
+largest summand by at most \(\log N_v\), which vanishes after multiplication
+by \(\beta^{n+1}\). The limits hold simultaneously at all vertices.
+The \(Y_v\) are functions of their offspring trees alone. Conditional on
+the data at earlier generations, the values in a given generation are
+independent and have the same exponential law.
+
+\section{Adding the costs}
+
+For \(a\ge0\), \(v=v_0\), and \(n\ge0\), define
+\[
+ X_{a,v}^{(n)}
+ =\max_{v=v_0\to v_1\to\cdots\to v_n}
+   \left(\sum_{j=0}^{n-1}\beta^j\eta_{v_j}
+         + a\beta^nY_{v_n}\right).
+\]
+The term for \(n=0\) is \(aY_v\). Extending a maximizing path by a
+child attaining the maximum in the homogeneous recursion preserves
+its boundary term and adds a nonnegative cost. Thus
+\(X_{a,v}^{(n)}\) is nondecreasing. Expanding that recursion to
+depth \(n\) also gives
+\(\max_{v\to\cdots\to v_n}\beta^nY_{v_n}=Y_v\). Hence for every \(n\),
+\[
+ aY_v\ \le\ X_{a,v}^{(n)}\ \le\ aY_v+\frac{1}{1-\beta}.
+\]
+There is a finite limit \(X_{a,v}\), determined by the marked tree.
+Passing the limit through the finite maximum at \(v\) gives
+\[
+ X_{a,v}=\eta_v+\beta\max_{1\le i\le N_v}X_{a,vi}.
+\]
+Values on disjoint descendant trees are independent, and they use no
+data above their roots. This supplies all the independence required
+for the invariant recursive tree process.
+
+At depth \(n\) the terminal values \(aY_{v_n}\) have law
+\(\mathcal L(aY)\) and are independent of the innovations through
+depth \(n-1\). Consequently \(\mathcal L(X_{a,v}^{(n)})\) is
+\(T^n\mathcal L(aY)\); the limit just constructed is the law \(\mu_a\)
+in Corollary~33, not a different fixed law. All hypotheses of
+Conjecture~34 hold: the Bernoulli cost is independent of the whole
+discount vector, including the zero entries beyond \(N_v\), and the
+minimal path sum is bounded by \(1/(1-\beta)\).
+
+Finally, \(\mu_0\) is bounded, while for \(a>0\) the displayed
+comparison with \(aY_v\) yields
+\[
+ \lim_{t\to\infty}\frac{1}{t}
+    \log\mathbb P(X_{a,v}>t)=-\frac1a .
+\]
+Thus every positive-\(a\) law is distinct from the minimal law and
+from the other positive-\(a\) laws. In each case its value is
+determined by the tree and its costs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
