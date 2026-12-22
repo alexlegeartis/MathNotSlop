@@ -1,0 +1,186 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Ties Between Favourite Sites Have Zero Time Density (1984)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Ties Between Favourite Sites Have Zero Time Density (1984)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A site is a favourite of a simple random walk if it has been visited
+as often as any other site. For the walk on the integers, we show that
+the number of times up to \(N\) when two or more sites tie for the lead
+is \(O(N^{1/2+\delta})\) almost surely for every \(\delta>0\). This
+answers Erd\H{o}s and R\'ev\'esz's question about the frequency of
+ties. The proof bounds the number of tie intervals at each local-time
+height and controls their lengths by first returns.
+\end{abstract}
+
+\section{The question}
+
+Let \((S_t)_{t\ge0}\) be simple symmetric random walk on \(\mathbb Z\)
+started at \(0\). Write \(L_t(x)=\sum_{j=0}^t\mathbf 1_{\{S_j=x\}}\),
+\(M_t=\max_xL_t(x)\), and \(V_t=\{x:L_t(x)=M_t\}\). Erd\H{o}s and
+R\'ev\'esz \cite[Section 4, item 4]{erdosrevesz} asked whether the
+\(j\)th time \(\nu_j\) with \(|V_{\nu_j}|\ge2\) satisfies
+\(\nu_j/j\to\infty\) almost surely; see also Shi and T\'oth
+\cite[Section 3.3]{shitoth}.
+
+\begin{theorem}\label{thm:main}
+Let \(\kappa_N=\#\{1\le t\le N:|V_t|\ge2\}\).
+For every \(\delta>0\),
+\[
+ \kappa_N=O(N^{1/2+\delta})\quad\text{almost surely},
+ \qquad
+ \mathbb E\kappa_N=O(N^{3/4+\delta}).
+\]
+In particular, \(\kappa_N/N\to0\) and \(\nu_j/j\to\infty\)
+almost surely.
+\end{theorem}
+
+\section{Counting the starts of ties}
+
+A tie starts with a visit to a site that has just caught up with a
+unique favourite. In particular its starting time is counted by
+\[
+ C_h:=\#\{t\ge1:M_t=h,\ S_t\in V_t,\ |V_t|=2\}.
+\]
+We prove \(\mathbb E C_h\le C_\varepsilon h^{-1/2+3\varepsilon}\)
+for any fixed \(0<\varepsilon<1/8\).
+
+\paragraph{Branching estimates.}
+Let \(G\) have probabilities \(\mathbb P(G=j)=2^{-j-1}\) for
+\(j\ge0\). Let \(Y\) transition from \(i\) to a sum of \(i\)
+independent copies of \(G\); let \(Z\) instead use \(i+1\) copies.
+Define \(A_{h,p}\) by requiring all \(Y_{j-1}+Y_j\), \(j\ge1\),
+to be at most \(h\) with exactly \(p\) equalities. Define
+\(B_{m,h,q}\) by the same requirements for \(Z_{j-1}+Z_j+1\)
+over \(1\le j<m\).
+T\'oth \cite[Proposition 1, (4.15)--(4.17)]{toth} proves the
+following bounds, with \(a=C_\varepsilon h^{-1/2+\varepsilon}\):
+\[
+ \mathbb P_k(A_{h,p})\le a^{p+1},\qquad
+ \sum_{m\ge1}\mathbb P_k(B_{m,h,q})\le h a^{q+1}.
+\]
+Each bound applies for \(0\le k<h\) if \(|2k-h|\le h^{1/2+\varepsilon}\)
+or if its equality count, \(p\) or \(q\), is positive.
+Without the central condition one still has
+\(\sum_m\mathbb P_k(B_{m,h,q})\le C_\varepsilon h\).
+We also need the ordinary chain started at \(k\ge h\):
+\(A_{h,1}\) has probability \(2^{-h}\) if \(k=h\)
+(it requires \(Y_1=0\)) and zero if \(k>h\).
+
+\paragraph{The local-time field at a visit.}
+Fix \(x\ge1\) and stop at its \(h\)th visit. Use independent stacks
+of fair left/right coins at all vertices, one coin per departure.
+Of the first \(h-1\) departures from \(x\), the number \(K\)
+going left is \(\operatorname{Bin}(h-1,1/2)\). Conditional on
+\(K=k\), the stacks at the other sites retain their independent
+fair laws.
+
+At the edge \((x-1,x)\) there have been \(k\) crossings away from
+\(x\). For each \(y=x-1,\ldots,0\), there is one more crossing from
+\(y\) towards \(x\) than there are crossings from \(y+1\) to \(y\),
+because the walk began at \(0\) and ended at \(x\). The last
+departure from \(y\) is towards \(x\). The departures away from
+\(x\) in its stack therefore count failures before this many
+successes, giving the transition from \(Z_{j-1}\) to \(Z_j\),
+with \(Z_0=k\). The local time at \(y=x-j\), including the start
+when \(y=0\), is \(Z_{j-1}+Z_j+1\), for \(1\le j\le x\).
+Beyond \(0\) there is no net crossing, and the same construction
+uses an ordinary chain \(Y'\) started from \(Z_x\). To the right
+of \(x\) it uses an ordinary chain \(Y\) started from \(h-1-k\).
+Each ordinary chain gives local times equal to successive
+population sums. These two outer chains use disjoint stacks;
+the law of \(Y'\) given the inner chain depends only on \(Z_x\).
+
+\paragraph{Summing over the possible visited sites.}
+For a contribution to \(C_h\) at \(x\ge1\), there must be exactly
+one further site at height \(h\) and none above it. Let \(p,q,r\)
+count the equalities in the right, inner and left portions,
+so \(p+q+r=1\). Given \(K=k\), the three factors are bounded by
+\(\mathbb P_{h-1-k}(A_{h,p})\),
+\(\mathbb P_k(B_{x+1,h,q})\), and
+\(\sup_{\ell\ge0}\mathbb P_\ell(A_{h,r})\), respectively.
+If \(|2k-(h-1)|\le \tfrac12 h^{1/2+\varepsilon}\),
+both initial states in the first two factors meet the central
+condition for all sufficiently large \(h\). Summing over \(x\)
+bounds the product of those two factors by \(h a^{p+q+2}\).
+The last factor is at most \(1\) for \(r=0\) and at most
+\(C_\varepsilon h^{-1+2\varepsilon}\) for \(r=1\).
+The central contribution is thus \(O_\varepsilon(h^{-1/2+3\varepsilon})\).
+The complementary binomial tail has probability at most
+\(C_\varepsilon\exp(-c_\varepsilon h^{2\varepsilon})\);
+there the summed middle factor is at most \(C_\varepsilon h\),
+and the other factors are at most \(1\).
+
+Reflection handles \(x<0\). At \(x=0\) both half-lines use ordinary
+chains, and at least one must realize \(A_{h,1}\), which gives a
+bound \(2C_\varepsilon h^{-1+2\varepsilon}\). Since at each site
+a contribution is possible only at its \(h\)th visit, summing and
+absorbing finitely many small \(h\) proves
+\begin{equation}\label{eq:entrances}
+ \mathbb E\sum_{h\le H} C_h \le C_\varepsilon H^{1/2+3\varepsilon}.
+\end{equation}
+
+\section{From starts to elapsed time}
+
+During a contiguous tie interval \(M_t\) cannot increase: every
+increase makes its newly visited site the unique favourite.
+It follows that an interval starting at time \(t\) ends no later
+than the first strict return to its starting site \(S_t\). Denote
+that return lag by \(R_t\) and put
+\(I_t=\mathbf 1_{\{S_t\in V_t,\ |V_t|=2,\ M_t\le H\}}\).
+On \(\{M_N\le H,\ \kappa_N\ge r\}\) we have
+\(\sum_{t\le N} I_t\min(R_t,r)\ge r\): otherwise the sum of the
+covered interval lengths could not reach \(r\).
+Conditional on the history through \(t\), \(I_t\) is known and
+\(R_t\) has the ordinary first-return law \(R\).
+The first-return generating function \(\mathbb E z^R=1-\sqrt{1-z^2}\)
+follows from renewal and \(\mathbb P(S_{2n}=0)=4^{-n}\binom{2n}{n}\). It gives
+\(\mathbb P(R>m)=O((m+1)^{-1/2})\) and
+\(\mathbb E\min(R,r)=O(\sqrt r)\).
+Taking the expectation without conditioning on \(M_N\), and then
+using Markov's inequality and \eqref{eq:entrances}, gives
+\[
+ \mathbb P(\kappa_N\ge r)
+ \le \mathbb P(M_N>H)+C_\varepsilon H^{1/2+3\varepsilon}/\sqrt r .
+\]
+Truncating the interval lengths at \(N\) instead gives
+\(\mathbb E\kappa_N\le N\mathbb P(M_N>H)
++C_\varepsilon\sqrt N H^{1/2+3\varepsilon}\).
+
+\newpage
+\section{The maximum local time and the limit}
+
+After a site's first visit, \(H-1\) further visits require \(H-1\)
+independent return lags. Use the return generating function at
+\(z=e^{-1/N}\) and sum over at most \(2N+1\) reachable sites to get
+\[
+ \mathbb P(M_N\ge H)\le (2N+1)e\,e^{-c(H-1)/\sqrt N}.
+\]
+Take \(H=\lceil \sqrt N\,\log^2(N+2)\rceil\).
+With \(r=\lceil N^{1/2+\delta}\rceil\) and \(\varepsilon<\delta/8\),
+the probability bound is summable along dyadic \(N\).
+Borel--Cantelli and monotonicity extend the almost-sure bound to all
+\(N\). Taking a countable sequence \(\delta\downarrow0\) gives the bound
+simultaneously for all positive exponents in the theorem. The expectation bound follows by absorbing logarithms
+and taking \(\varepsilon\) small.
+
+Ties occur infinitely often. Otherwise the unique favourite is
+eventually a fixed site, since it cannot change without a tie.
+For each fixed \(x\), between successive returns to \(x\) the
+number of visits to \(x+1\) is zero with probability \(1/2\),
+and otherwise is positive geometric with mean \(2\). The local-time
+difference \(L_t(x+1)-L_t(x)\) at returns to \(x\) thus has centered,
+nondegenerate independent increments of finite variance, and
+oscillates. A countable union rules out a fixed eventual favourite.
+As \(\kappa_{\nu_j}=j\), zero time density yields the asserted
+limit for \(\nu_j/j\).
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
