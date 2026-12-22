@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{booktabs}
+\hypersetup{pdftitle={The Erdos--Howorka Asymptotic for Distance-Critical Graphs (1980)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\BB}{\mathrm{BB}}
+\newcommand{\AL}{\mathrm{AL}}
+\newcommand{\AB}{\mathrm{AB}}
+\newcommand{\typeAA}{\mathrm{AA}}
+\title{The Erd\H{o}s--Howorka Asymptotic for Distance-Critical Graphs (1980)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(g(n)\) be the minimum number of missing edges in a distance-critical graph on \(n\) vertices. Erd\H{o}s and Howorka asked in 1980 whether \(g(n)\sim\sqrt2\,n^{3/2}\). We prove the matching lower bound. We count reciprocated missing edges among light vertices and use a truncated form of the weighted set-pair inequality to relate the number of heavy witness pairs to their minimum vertex cover. These estimates reduce the lower bound to inequalities in a bounded number of real variables. The two boundary ranges have short proofs; a reproducible interval certificate verifies the remaining range.
+\end{abstract}
+
+\section{The problem}
+A finite simple graph \(G\) is \emph{distance-critical} if deleting any vertex increases the distance between two remaining vertices. We take the distance between different components to be infinite. Define
+\[
+ g(n)=\min\left\{\binom n2-|E(G)|:G \text{ is distance-critical and } |V(G)|=n\right\}.
+\]
+On p.~249 of their 1980 paper, Erd\H{o}s and Howorka \cite{erdos-howorka} asked whether \(g(n)\sim\sqrt2\,n^{3/2}\). Their upper bound already has the desired leading coefficient. This asymptotic question is different from their exact prediction on p.~251, which has counterexamples. Cooper and Tauscheck \cite{cooper-tauscheck} revisited distance-critical graphs. More recently, Schubr \cite{schubr} disproved the exact prediction for all sufficiently large orders in its proposed sequence and proved
+\[
+ (5/4-o(1))n^{3/2}\le g(n)\le\sqrt2\,n^{3/2}-3n+O(n^{3/4}).
+\]
+We use Schubr's heavy--light partition and weighted set-pair argument. The new estimates below exploit that the two endpoints of a distance witness are nonadjacent.
+
+\begin{theorem}\label{thm:main}
+For distance-critical graphs,
+\[
+ \lim_{n\to\infty}\frac{g(n)}{n^{3/2}}=\sqrt2 .
+\]
+\end{theorem}
+
+A \emph{witness} for a vertex \(x\) is a nonadjacent pair \(\{u,v\}\) whose common neighborhood is exactly \(\{x\}\). Every vertex of a distance-critical graph has a witness: take a shortest path whose length increases when \(x\) is deleted and take the two neighbors of \(x\) on this path. An edge between them would shorten the path. Another common neighbor would give a walk of the same length avoiding \(x\), also a contradiction. Conversely, deleting the owner of such a pair increases its distance from two. We choose one witness for each vertex and refer to that vertex as its \emph{owner}. Chosen pairs are distinct.
+
+\section{Set pairs and covers}
+For a collection of selected rows \(x\), assign its chosen pair \(S_x\) as just described. A row is the adjacency row of its owner. On any column set containing all these pairs, write \(T_x\) for the columns not adjacent to \(x\), including the diagonal if present. Then \(S_x\cap T_x=\varnothing\) and \(S_x\cap T_y\ne\varnothing\) for \(x\ne y\). Put rates \(\lambda_v\in[0,1]\) on the columns, set \(b_x=\sum_{v\in T_x}\lambda_v\), and set \(\delta_x=\prod_{v\in S_x}\lambda_v\). The weighted set-pair inequality of Schubr \cite[\S4.1]{schubr}, in the form needed here, is
+\begin{equation}\label{eq:setpair}
+ \sum_x(b_x+2)\ge\sqrt2\left(\sum_x\delta_x^{1/3}\right)^{3/2}.
+\end{equation}
+For completeness, give the columns independent exponential clocks of their indicated rates. The event that both clocks of \(S_x\) precede all clocks of \(T_x\) is disjoint from the corresponding event for any other row, by the two cross-intersections. The two orders in which the witness clocks arrive give probability at least \(2\delta_x/(b_x+2)^2\). Sum these probabilities and apply H\"older's inequality. Zero rates follow by continuity.
+
+Here are two useful refinements for a block of witnesses entirely in a column set. Regard the witness pairs as the edges of a graph \(F\) on the columns. Let \(K\) be a minimum vertex cover of \(F\), let \(D\) be its independent complement, and write \(J=|E(F)|\), \(\tau=|K|\). Write \(P_{\rm raw}\) for the total number of missing entries in the \(J\) owner rows on the chosen columns.
+\begin{lemma}\label{lem:cover}
+With this notation,
+\begin{equation}\label{eq:basic-cover}
+ P_{\rm raw}\ge J^2/\tau-J,\qquad P_{\rm raw}\ge J(\tau-1)
+\end{equation}
+when \(J>0\). If \(J\ge 3\tau^2/2\), there is also the bound
+\begin{equation}\label{eq:strong-cover}
+ P_{\rm raw}\ge J^2/\tau+J\tau/4-5\tau^3/192-O(J).
+\end{equation}
+Consider a sequence with \(J/n\to z>0\), \(\tau/\sqrt n\to h>0\), and \(P_{\rm raw}/n^{3/2}\to P\). Write \(l=P/z\). Then for every fixed \(t>0\),
+\begin{equation}\label{eq:cover-time}
+ 2z\int_0^t v e^{-lv}\,dv
+ \le 1-e^{-ht}\left(1+ht\,e^{-z_1t/h}\right),
+\end{equation}
+where \(z_1\) is the limiting number of \(K\)--\(D\) witness edges divided by \(n\). In particular one may replace \(z_1\) by \(z\), or drop the term \(ht\,e^{-z_1t/h}\).
+\end{lemma}
+
+\begin{proof}
+Assign every edge of \(F\) to a cover endpoint. If \(d\) edges are assigned to a vertex, the \(d\) owners each miss the other \(d-1\) partners. Cauchy--Schwarz gives the first inequality in \eqref{eq:basic-cover}. The missing columns of any owner, together with one endpoint of its own witness, cover \(F\). This gives the second inequality.
+
+For \eqref{eq:strong-cover}, let \(J_0\) count edges inside \(K\), \(J_1=J-J_0\), and let \(u_i,v_i\) be the internal and cross degrees of \(i\in K\). Put
+\[
+ \mu=J_1/\tau\ge\tau,\qquad V=\sum_{i\in K}(v_i-\mu)^2,\qquad
+ L=\sum_{i\in K}(\mu-v_i)_+\le\tfrac12\sqrt{\tau V}.
+\]
+For a cross edge \(ib\) with \(b\in D\), let \(q_{ib}\) count missing cover columns in its owner row, and \(t_{ib}\) missing columns of \(D\) outside \(N_D(i)\). The row misses \(v_i-1+q_{ib}+t_{ib}\) columns or more. Average \(q_{ib},t_{ib}\) over \(b\in N_D(i)\) to obtain \(q_i,t_i\); terms with \(v_i=0\) are multiplied by zero. Let \(\Omega_i\) count the edges from \(K\) into \(N_D(i)\). Each row owning \(ib\) misses all other \(K\)-neighbors of \(b\), so \(\Omega_i\le v_i(q_i+1)\). On the other hand, the \(K\)-columns present in that row have total \(D\)-degree at least \(\mu(\tau-q_{ib})-L\). At most \(\tau t_{ib}\) of their edges go outside \(N_D(i)\), because those endpoints must be missing from the row. Hence
+\[
+ (\mu+v_i)q_i+\tau t_i\ge\mu\tau-L-v_i,\qquad q_i\ge u_i.
+\]
+Use the identity
+\[
+ \sum_i\frac{v_i}{\mu+v_i}
+ =\frac{\tau}{2}-\sum_i\frac{(v_i-\mu)^2}{4\mu(\mu+v_i)}
+ \ge\frac{\tau}{2}-\frac{V}{4\mu^2}.
+\]
+It follows that \(\sum_i v_i(q_i+t_i)\) is at least both \(\sum_i v_i u_i\) and \(J_1\tau/2-L\tau/2-\tau V/(4\mu)-O(J)\). Average these two bounds. An internal edge \(ij\) has an owner that misses at least \((v_i+v_j+u_i+u_j)/2-1\) columns, by taking the union of the neighborhoods of its endpoints separately in \(K\) and \(D\). Adding the cross and internal contributions gives
+\[
+ P_{\rm raw}\ge\sum_i(v_i^2+u_iv_i+u_i^2/2)
+  +J_1\tau/4-L\tau/4-\tau V/(8\mu)-O(J).
+\]
+Center both degree sequences. Completing the covariance square bounds the variance contribution in the sum below by \(V/2\). The full variance term is therefore at least
+\((3/8)V-\tau^{3/2}\sqrt V/8\ge-\tau^3/96\).
+The remaining contribution is
+\[
+ J^2/\tau+J\tau/4+\tau^3\left[(J_0/\tau^2)^2-(J_0/\tau^2)/4\right],
+\]
+and the bracket is at least \(-1/64\). This proves \eqref{eq:strong-cover}.
+
+For \eqref{eq:cover-time}, give all columns rate-one clocks. Truncate the disjoint set-pair events at time \(t/\sqrt n\), requiring both witness clocks to arrive by that time. A row with \(b_x\) missing columns then contributes
+\[
+ 2\int_0^{t/\sqrt n} e^{-(b_x+1)u}(1-e^{-u})\,du.
+\]
+Average the exponential over the owner rows by convexity and pass to the limit at fixed \(t\). This gives the left side of \eqref{eq:cover-time}. The early set must contain an edge of \(F\). It contains no edge if no cover vertex arrives early. It also contains no edge if exactly one cover vertex \(i\) arrives early and no \(D\)-neighbor of \(i\) arrives early. These events are disjoint. With \(p=1-e^{-t/\sqrt n}\), their probabilities are \((1-p)^\tau\) and
+\[
+ \sum_{i\in K}p(1-p)^{\tau-1+v_i},
+\]
+respectively. Jensen's inequality for the last sum and passage to the limit prove \eqref{eq:cover-time}.
+\end{proof}
+
+\section{The heavy--light partition}
+It suffices to consider a sequence of distance-critical graphs with \(n\to\infty\), whose number of missing edges divided by \(n^{3/2}\) tends to a finite limit \(C\). In particular, we may assume this number of missing edges is \(O(n^{3/2})\). Let \(H\) consist of all vertices with at least \(n^{3/4}\) nonneighbors or at least \(n^{1/4}\) appearances as chosen witness endpoints, and let \(L=V(G)\setminus H\). We retain the witness owner rows \(W=L\). There are \(O(n^{3/4})\) high vertices, by summing missing degrees and witness appearances, and so \(|W|=n-O(n^{3/4})\). Every chosen pair contains a high endpoint: the union of the two sets of nonneighbors includes every vertex except its owner and, possibly, the endpoints.
+
+Let \(A\subseteq H\) be the high endpoints used in a witness of a row in \(W\) with a light partner, and set \(B=H\setminus A\). Every \(i\in A\) has \(O(n^{3/4})\) present neighbors because it has a light witness partner; every neighbor of \(i\) other than the unique owner has to be nonadjacent to that partner. Consequently the missing edges between \(W\) and \(A\) already number \((n-O(n^{3/4}))|A|\), and \(|A|=O(\sqrt n)\). Let
+\[
+ a=\lim |A|/\sqrt n .
+\]
+Let \(m,y,z,w\) be the limiting proportions of the types \(\AL,\AB,\BB,\typeAA\) among the rows \(W\), with denominator \(n\). Take subsequences for these and other bounded scalar limits as needed. Thus
+\begin{equation}\label{eq:mass}
+ m+y+z+w=1,\qquad 0\le w\le a^2/2,\qquad 0\le a\le C .
+\end{equation}
+If \(a=0\), the \(\AL\) and \(\AB\) witness counts are \(o(n)\). Indeed their site loads have sum of squares \(O(n^{3/2})\), as follows from the required omissions within each group (see below), and Cauchy--Schwarz applies to \(o(\sqrt n)\) sites. Also \(w=0\), so \eqref{eq:setpair} on the \(\BB\) rows proves \(C\ge\sqrt2\). We may assume \(a>0\).
+
+For each \(i\in A\), let \(M_i,Y_i,D_i\) be the numbers of \(\AL\) pairs, \(\AB\) pairs, and \(\typeAA\) pair incidences at \(i\), divided by \(\sqrt n\). Write \(\int\) for the sum over \(A\) with weight \(1/\sqrt n\) per site. When expressions with these site loads are used in limiting inequalities, they represent finite sums before passage to a subsequence; a limit object for these profiles is not needed. In particular
+\begin{equation}\label{eq:profiles}
+ \int M=m,\qquad \int Y=y,\qquad \int D=2w,\qquad \int D^2\le2aw
+\end{equation}
+in the limiting notation, since \(D_i\le |A|/\sqrt n\). Let \(E\) denote the limiting normalized number of missing edges within \(W=L\). Let \(h\) and \(P\) denote the normalized minimum cover size and normalized total owner deficit for the \(\BB\) witnesses on the columns \(B\), with scales \(\sqrt n\) and \(n^{3/2}\). The cover is bounded on these scales: every row in \(W\) misses at least the cover size minus one in \(B\), the exception accounting for a possible own \(\BB\) pair.
+
+\begin{lemma}[Reciprocal light incidences]\label{lem:reciprocal}
+In limiting notation,
+\begin{equation}\label{eq:light}
+ E\ge\int\big(M^2/2+M(Y+D)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For this counting proof let \(P_i\) be the unscaled set of light partners of \(i\), so \(|P_i|=\sqrt n M_i\). For each row \(x\), let \(S_x^A\) be its set of witness endpoints in \(A\). If \(i\in S_x^A\) and \(t\in P_i\), the incidence \(x\to t\) is missing unless \(x\) owns \(\{i,t\}\) or the incidence is diagonal. The errors just specified sum to \(O(n)\). Duplicated directed incidences can occur only in \(\typeAA\) rows. For fixed \(t\), a duplicate requires a chosen \(\typeAA\) pair among the centers using \(t\). If there are \(k_t\) such centers, there are at most \(\binom{k_t}{2}\) duplicates. We have \(k_t<n^{1/4}\) and \(\sum_t k_t\le n\), so the total is \(O(n^{5/4})\). Thus the number of distinct forced directed incidences is at least
+\[
+ n^{3/2}\int M(M+Y+D)-O(n^{5/4}).
+\]
+
+To pass to missing undirected edges, put \(b_{ij}=|\{x\in P_j:i\in S_x^A\}|\). Two different rows have at most one common witness endpoint in \(A\): a common pair would have two owners. Therefore
+\[
+ \sum_i b_{ij}(b_{ij}-1)\le |P_j|(|P_j|-1),\qquad
+ \sum_i b_{ij}\le 2|P_j|,\qquad
+ \sum_i b_{ij}^2\le |P_j|^2+|P_j|.
+\]
+A reciprocated missing edge is counted by some \(b_{ij}b_{ji}\) with \(i\ne j\). In fact \(i=j\) would make its endpoint both a light witness partner of \(i\), hence nonadjacent to \(i\), and a row with \(i\) as an endpoint of its own witness, hence adjacent to \(i\). Thus there are at most
+\(\sum_{i<j}b_{ij}b_{ji}\le \frac12\sum_j(|P_j|^2+|P_j|)\)
+reciprocated incidences to subtract. Divide by \(n^{3/2}\).
+\end{proof}
+
+The \(O(n^{3/2})\) bound on the sums of squared site loads, used above, follows for the \(\AL\) groups from \eqref{eq:light} at finite \(n\), and for the \(\AB\) groups from missing all other \(B\)-partners in each owner row. Giving weight one to \(H\) and weight \(1/8\) to \(L\) in \eqref{eq:setpair} gives another useful inequality. The weighted missing-row count is at most \(C-\tfrac34 E\) asymptotically; an \(L\)--\(L\) edge is now counted at most \(1/4\). The normalized sum of witness weights is \(1-m/2\). Therefore
+\begin{equation}\label{eq:weighted}
+ C\ge \tfrac34 E+\sqrt2(1-m/2)^{3/2}.
+\end{equation}
+
+\section{Scalar estimates}
+The \(\AL\) and \(\AB\) owner rows at a site \(i\) miss a \(B\)-cover of the \(\BB\) witnesses and all its \(\AB\)-partners except a possible own partner. An \(\typeAA\) owner at \(ij\) similarly misses at least the maximum of the cover size and the numbers of \(B\)-partners of its two sites. Averaging this last maximum over the two endpoints gives total \(B\)-deficit in the three kinds of rows at least
+\[
+ \int (M+Y+D/2)\max(h,Y).
+\]
+Here and below the possible own-partner corrections total \(O(n)\) at the unscaled level. In addition every row of \(W\) that does not own a \(\BB\) pair misses a \(B\)-cover. Its cost, disjoint from \(E\) and the missing \(W\)--\(A\) edges, is at least \((1-z)h\).
+
+Put \(X=M+Y+D\) and \(R=1-z+w=\int X\). From \eqref{eq:light}, the sum of the light contribution and the displayed \(B\)-deficit, less the baseline \((1-z)h\), is at least
+\[
+ \int\left[X^2/2-D^2/2+Y^2/2-DY/2-h(Y+D/2)\right].
+\]
+Indeed, use \((M+Y+D/2)(Y-h)_+\ge(Y+D/2)(Y-h)\) and expand. Complete the square in \(Y-D/2\), or instead use \(DY\le aY\), and use \eqref{eq:profiles} and Cauchy--Schwarz. This proves
+\begin{align}
+ C&\ge a(1-5w/4)+\frac{R^2+(y-w)^2}{2a}+P+mh,\label{eq:scalar1}\\
+ C&\ge a(1-w-y/2)+\frac{R^2+y^2}{2a}+P+mh.\label{eq:scalar2}
+\end{align}
+Using just \(E\ge\int M^2/2+MD\), complete the square in \(M+D\) to obtain the third estimate
+\begin{equation}\label{eq:scalar3}
+ C\ge a(1-w)+\frac{(m+2w)^2}{2a}+P+(1-z)h.
+\end{equation}
+
+\subsection{The residual \texorpdfstring{\(\BB\)}{BB} graph}
+The foregoing accounting used only the size of the \(\BB\) cover and the number of partners at each site. We now use some of the cover information after deleting those partners.
+
+Let \(U\subset B\) be the set of \(\AB\)-partners of a given site, of normalized size \(Y\). The \(\BB\) graph after deleting \(U\) has normalized edge count \(r\) and cover size \(u\). Its edges need to be covered in every row owning an \(\AB\) pair at the site, in addition to the omissions inside \(U\). In the row whose partner is \(v\in U\), all neighbors of \(v\) in \(B\setminus U\) must also be missing. The number of witness edges crossing from \(U\) to \(B\setminus U\) is at least \(z-Y^2/2-r\). Summing over the \(Y\)-group, and taking the maximum rather than adding these two requirements, gives a \(B\)-deficit at least
+\[
+ Y^2+\max(Yu,(z-Y^2/2-r)_+).
+\]
+There are \(z-r\) owner rows outside the residual graph, with deficit at least \(h\) per unit row mass. The remaining \(r\) rows alone have deficit at least \(r^2/u\), by cover assignment as in \eqref{eq:basic-cover}. Thus
+\begin{equation}\label{eq:resid-cover}
+ P\ge (z-r)h+r^2/u .
+\end{equation}
+These row collections are disjoint. At finite \(n\), the total error in \eqref{eq:resid-cover} is at most \(z/\sqrt n\) in the normalized units: if the respective counts are \(J,R'\) and the covers have sizes \(\tau,\tau'\), the exact estimate is \((J-R')(\tau-1)+(R')^2/\tau'-R'\). Accordingly one may use \(P+z/\sqrt n\) in the finite formula, a uniform adjustment for all sites. A quotient with \(r=u=0\) is zero.
+
+Write \(F(Y;z,P,h)\) for
+\begin{equation}\label{eq:F}
+ \min_{0\le r\le z}\max\left(\frac{Y r^2}{P-zh+rh},(z-Y^2/2-r)_+\right),
+\end{equation}
+with the same zero convention. The \(\AL\) owner rows have \(B\)-deficit at least \(hM\), and the \(\typeAA\) rows contribute at least \(DY/2\) by averaging over sites. Then \eqref{eq:light}, the residual estimate and \(DY\le aY\) imply
+\begin{equation}\label{eq:scalar4}
+ C\ge a(1-w-y/2)+\frac{R^2}{2a}+P+mh+\int\big(Y^2/2+F(Y;z,P,h)\big).
+\end{equation}
+For \(z=0\) the last term can be discarded. We next give two explicit lower estimates for it when \(z>0\).
+
+Put \(b=\sqrt{2z}\), \(\lambda=P/(zb)\), \(\rho=h/b\). We have \(\lambda\ge1\) by \eqref{eq:setpair}, \(1/(2\lambda)\le\rho\le\lambda\) by \eqref{eq:basic-cover}. The following bounds hold, with both lines in the second row available when \(\lambda\le 11/10\):
+\begin{equation}\label{eq:gamma-lines}
+ \begin{gathered}
+ \int(Y^2/2+F)\ \ge\ \frac{b\gamma y}{2\lambda}+\frac{\beta y^2}{2\lambda a},
+ \\[4pt]
+ \begin{array}{c|c}
+ \text{range}&(\gamma,\beta)\\ \hline
+ \lambda\ge1&(748/1000,150/1000)\\
+ 1\le\lambda\le11/10&(773/1000,150/1000),\quad (850/1000,0).
+ \end{array}
+ \end{gathered}
+\end{equation}
+To verify this, set \(s=Y/b\). If \(s\ge1\), use \(Y^2/2\) alone. For \(0<s<1\), the two terms in \eqref{eq:F} are monotone in opposite directions and meet at some \(r\le z(1-s^2)\). With \(v=r/z\), the equation for the intersection is
+\[
+ v+\frac{s v^2}{\lambda-\rho+\rho v}=1-s^2 .
+\]
+An upper bound \(L'\) on \(\lambda-\rho+\rho v\) yields a lower bound for \(F\) by using the solution \(v'\) of \(v'+s(v')^2/L'=1-s^2\): indeed \(v\le v'\), and \(F/z=1-s^2-v\). Universally take \(L'=\lambda L_0\) with \(L_0=1\). If \(\lambda\le 11/10\), use \(L_0=1-50s^2/121\), since
+\(\lambda-\rho+\rho v\le\lambda-\rho s^2\le\lambda(1-s^2/(2\lambda^2))\).
+Write \(A'=s(1-s^2)\) and \(x=A'/L'\). The exact solution is \(v'=2(1-s^2)/(1+\sqrt{1+4x})\). Now \(A'/L_0\le1/2\), as follows from \(1-s^2/2-2s+2s^3\ge0\). For \(0\le x\le1/2\) we have \(\sqrt{1+4x}\le1+2x-x^2\) by squaring. Also \(1+x-x^2/2\) is increasing there. We obtain the lower bound
+\[
+ \frac{Y^2/2+F}{Y}
+ \ \ge\ \frac{b}{2\lambda}\left[
+ s+\frac{(1-s^2)^2}{L_0(1+A'/L_0-(A'/L_0)^2/2)^2}
+ \right].
+\]
+This passes to \(s=0\) by continuity. The bracket is at least \(\gamma+\beta s\) for the corresponding lines \eqref{eq:gamma-lines}. Here is an exact verification. Write \(L_p=1,\ B_0=1\) or \(L_p=121-50s^2,\ B_0=121\), respectively, and put \(A_p=B_0(s-s^3)\), \(V=2L_p^2+2A_pL_p-A_p^2\). For \(\gamma=g/1000,\ \beta=b_1/1000\) the nonnegative polynomial is
+\[
+ [(1000-b_1)s-g]V^2+4000B_0 L_p^3(1-s^2)^2 .
+\]
+In the order of the three lines in \eqref{eq:gamma-lines}, subdivide \([0,1]\) into \(8,4,8\) equal intervals. Every Bernstein coefficient is nonnegative, with minimum scaled numerators
+\[
+ \begin{gathered}
+ 3308575402914318028800,\quad 131326112809827367442841600,\\
+ 1389539186116500488266874880000.
+ \end{gathered}
+\]
+To reproduce the test for an integer power polynomial \(\sum_{i=0}^d p_i s^i\), on interval \(j/N\le s\le(j+1)/N\) compute
+\[
+ q_k=\sum_{i=k}^d p_i\binom ik j^{\,i-k}N^{d-i},
+ \qquad
+ B_v=\sum_{k=0}^v q_k\binom vk \frac{d!}{\binom dk}.
+\]
+The reported numbers are the minima of \(B_v\) over all intervals and \(v\). The degree is \(13\) in these tests. The same test for \(2-4s-s^2+4s^3\), with \(d=3,N=4\), has minimum \(8\), giving the preceding auxiliary cubic bound. Finally integrate and use \(\int Y^2\ge y^2/a\) to obtain \eqref{eq:gamma-lines}. All the bounds can be applied to finite normalized profiles with a uniformly vanishing error. In particular at \(\lambda=11/10\), the formulas are continuous and the three coefficient checks have positive margins.
+
+\subsection{A scalar bound from the high--high rows}
+Put \(Z=1-m\), \(c=\sqrt2\), and define
+\[
+ f(r)=(1-\sqrt r)^2(1+2\sqrt r)\quad(0\le r\le1),
+ \qquad f(r)=0\quad(r\ge1).
+\]
+In the \(\HH\)-owner rows, that is, all rows whose two witness endpoints lie in \(H=A\cup B\), apply \eqref{eq:setpair} on the \(H\)-columns with weights \(t_i^3\) at \(i\in A\) and one on \(B\), where \(0\le t_i\le1\). The lost normalized witness weight is at most \(\int(Y+D)(1-t_i)\): on an \(\typeAA\) pair use \(1-t_it_j\le (1-t_i)+(1-t_j)\). The weighted row estimate reclaims \(Z\int(1-t_i^3)\) of the missing-edge weight, because all but \(o(n)\) rows are missing at each \(A\)-column, uniformly in \(i\). 
+For an \(\AL\) owner at \(i\), the unweighted deficit in \(H\) is at least \(a+\max(Y_i,h)\) in normalized row units. These rows are disjoint from the \(\HH\) rows. Use the tangent to the function \(c v^{3/2}\) at \(v=1\) in the weighted \(\HH\) bound, and then choose \(t_i=\min\{1,\sqrt{(Y_i+D_i)/(c Z)}\}\). Together with \(E\) this gives
+\[
+ C-c\ge\int \left[ Z f\!\left(\frac{Y+D}{c Z}\right)
+   + M\left(a+\max(Y,h)+Y+D+M/2-3c/2\right)\right].
+\]
+For \(0\le\theta<1\) lower \(\max(Y,h)\) by \((1-\theta)h+\theta Y\).
+If \(V'=c\sqrt{Z f((Y+D)/(c Z))}\), the combination \(M^2/2+Z f\) is \(M V'+(M-V')^2/2\). Apply \((M-V')^2/2-\theta M D\ge-\theta D V'-\theta^2D^2/2\) and \(V'\le c\sqrt Z\). We get
+\begin{equation}\label{eq:threshold}
+ C-c\ \ge\
+ m\big[a+(1-\theta)h+c\,G(Z,\theta)-3c/2\big]
+  -w\big[2\theta c\sqrt Z+\theta^2 a\big],
+\end{equation}
+where
+\[
+ G(Z,\theta)=Z(1+\theta)\,u^2+\sqrt Z(1-u)\sqrt{1+2u},
+ \qquad u=\max\{0,\min\{1,9/[8Z(1+\theta)^2]-1/2\}\}.
+\]
+Indeed \(G\) is the minimum over \(0\le u\le1\) of the displayed expression. Its derivative in \(u\) is \(u[2Z(1+\theta)-3\sqrt Z/\sqrt{1+2u}]\), yielding the formula. The range \(\HH\) empty is not needed in this estimate.
+
+\section{Boundary ranges}
+\subsection{The range \texorpdfstring{\(m\ge1/2\)}{m>=1/2}}
+By \eqref{eq:basic-cover}, \(P+mh\ge2z\sqrt m\ge\sqrt2 z\). If \(w\le3/8\), \((1+w)\sqrt{1-5w/4}\ge1\): the difference of the squares is \(w(3/4-3w/2-5w^2/4)\ge0\). The arithmetic--geometric mean inequality in \eqref{eq:scalar1} now gives
+\[
+ C/\sqrt2\ge(1-z+w)\sqrt{1-5w/4}+z\ge1 .
+\]
+If \(w\ge3/8\), then \(w\le1/2\) and \(y\le1/2-w-z\). Therefore \eqref{eq:scalar2} gives
+\[
+ C/\sqrt2\ge (1-z+w)\sqrt{3/4-w/2+z/2}+z.
+\]
+This expression is increasing in \(z\) in the stated range. At \(z=0\) it increases with \(w\) for \(3/8\le w\le1/2\) and is already \(33/32\) at \(w=3/8\). Thus \(C\ge\sqrt2\) throughout.
+
+\subsection{The range \texorpdfstring{\(0\le m\le1/50\)}{0<= m<=1/50}}
+The case \(m=0\) follows directly from \eqref{eq:setpair} with unit rates on \(H\). Suppose \(0<m\le1/50\) and \(C<c=\sqrt2\). Apply Lemma~\ref{lem:cover} to the \(\HH\) witness graph on \(H\), with cover size \(h_{\HH}\) and owner deficit \(P_{\HH}\). Set
+\[
+ Z=1-m,\quad b_{\HH}=\sqrt{2Z},\quad
+ \lambda_{\HH}=\frac{P_{\HH}}{Z b_{\HH}},\quad
+ \eta=\frac{h_{\HH}}{b_{\HH}} .
+\]
+Every \(\AL\) row misses a cover of this graph, so \(C\ge E+P_{\HH}+m h_{\HH}\).
+Use the same weights \(t_i^3\) on the \(\HH\) rows as before, but take the tangent to \(c v^{3/2}\) at \(v=Z\). Optimizing at each site gives
+\[
+ P_{\HH}\ge Z b_{\HH}+ Z\int f((Y+D)/b_{\HH}).
+\]
+For any \(\sigma\ge0\), use this estimate for a fraction \(\sigma\) of \(P_{\HH}\) (equivalently subtract a nonnegative difference). The pointwise bound \(M^2/2+\sigma Z f(r)\ge M b_{\HH}\sqrt{\sigma f(r)}\) gives
+\begin{equation}\label{eq:small}
+ \frac Cc\ \ge\
+ Z^{3/2}[1+(1-\sigma)(\lambda_{\HH}-1)]
+   +m\sqrt Z[\eta+\Gamma(\sigma)],\qquad
+ \Gamma(\sigma)=\min_{0\le r\le1}(r+\sqrt{\sigma f(r)}).
+\end{equation}
+For \(0\le\sigma\le4/9\) the minimum is \(\sqrt\sigma\). For \(4/9\le\sigma\le4/3\) it is \(1/4+9\sigma/8-27\sigma^2/64\); differentiate at \(r=u^2\), as in the computation of \(G\). For \(r>1\) the expression is at least one, so introduces no smaller value for the \(\sigma\)'s used below.
+
+Because \(P_{\HH}\le C<c\), \(1\le\lambda_{\HH}\le Z^{-3/2}\le1+2m\); the last inequality follows by differentiating \((1+2m)^2(1-m)^3\) on this interval. Write \(q=(\lambda_{\HH}-1)/m\in[0,2]\). In the interval \(q\in[j/8,(j+1)/8]\), we have \(\lambda_{\HH}\le(401+j)/400\). Dropping the second term on the right in \eqref{eq:cover-time} and using normalized time \(T/b_{\HH}\) gives \(\eta\ge\eta_*\) provided
+\begin{equation}\label{eq:small-cover}
+ e^{-\eta_* T}> 1-\lambda_{\max}^{-2}(1-(1+\lambda_{\max}T)e^{-\lambda_{\max}T}),
+ \qquad \lambda_{\max}=(401+j)/400 .
+\end{equation}
+The left side of the integral estimate is decreasing in \(\lambda_{\HH}\), which justifies using the upper bound \(\lambda_{\max}\).
+
+Use the following table; the last column, where present, is a rational lower bound on \(\sqrt{\sigma}\) multiplied by \(10^6\).
+\[
+\begin{array}{c|rrrl@{\qquad}c|rrrl}
+j&50\sigma&1000\eta_*&T&10^6\operatorname{lb}(\sqrt\sigma)&
+j&50\sigma&1000\eta_*&T&10^6\operatorname{lb}(\sqrt\sigma)\\ \hline
+0&59&634&6&&8&13&518&4&509901\\
+1&52&603&6&&9&10&511&4&447213\\
+2&50&584&5&&10&8&504&4&400000\\
+3&45&569&5&&11&7&498&4&374165\\
+4&38&555&5&&12&6&491&4&346410\\
+5&30&542&5&&13&5&485&4&316227\\
+6&23&533&4&&14&4&479&4&282842\\
+7&17&526&4&583095&15&4&473&4&282842
+\end{array}
+\]
+For each row, check \eqref{eq:small-cover} using \(S_{48}(x)=\sum_{k=0}^{48}x^k/k!\) to enclose \(e^x\) below and \(S_{48}(x)+(x^{49}/49!)/(1-x/50)\) above, and take reciprocals. All 16 inequalities hold as strict rational comparisons. The square-root lower bounds follow by squaring. Finally, subtract one from \eqref{eq:small}, divide by \(m\), and use \((Z^{3/2}-1)/m\ge-3/2\), \(Z^{3/2}\ge97/100\), and \(\sqrt Z\ge9899/10000\). A lower bound in row \(j\) is
+\[
+ -\tfrac32+(1-\sigma)
+ \begin{cases}(97/100)j/8,&\sigma\le1,\\(j+1)/8,&\sigma>1\end{cases}
+ +(9899/10000)(\eta_*+\Gamma(\sigma)).
+\]
+Its minimum over the table (using the indicated lower bounds) is \(3555027/320000000>0\). This contradicts \(C<c\).
+
+\section{The middle-range certificate}
+It remains to consider \(1/50\le m\le1/2\) under the assumption \(C<c=\sqrt2\). The checks in this section are scalar: they do not enumerate graphs, degree profiles, or witness pairs.
+
+Put \(\alpha=a/c\). By \eqref{eq:light}, \(1>C/c\ge E/c\ge m^2/(4\alpha)\), so \(\alpha\ge m^2/4\). Also \(\alpha\le1,\ w\le\alpha^2,\ y=1-m-z-w\ge0\). For \(z>0\) put \(h=c\sqrt z\,\rho\) and \(P=c z^{3/2}\lambda\). If the actual \(h\) exceeds \(c\sqrt z\), replace it by \(c\sqrt z\) in the scalar lower bounds: every appearance of \(h\) in their right sides is nondecreasing. At the clipped endpoint \(\rho=1\) use the unconditional \(\lambda\ge1\); no cover-time estimate for a fictitious cover is needed. The residual estimate \eqref{eq:gamma-lines} needs only \(P\) and the true-cover inequalities used in deriving it. If \(z=0\), use \(h=P=0\) as lower bounds and take dummy \(\rho=0\). For this endpoint \(\lambda\) is only a dummy arithmetic coordinate: the base terms containing \(z^{3/2}\lambda\) vanish, and the residual bound can be weakened to zero by the high-\(\lambda\) infimum. No cover hypothesis is used at \(z=0\). These conventions place the variables in the box
+\[
+ m\in[1/50,1/2],\quad z,w\in[0,49/50],
+ \quad \alpha,\rho\in[0,1].
+\]
+
+\paragraph{Scalar predicates.}
+Write \(R=1-z+w\), \(H_0=\rho\sqrt z\), and \(P_0=z^{3/2}\lambda\). The following are lower bounds on \(C/c\), from \eqref{eq:scalar1}--\eqref{eq:scalar4}, \eqref{eq:weighted}, and \eqref{eq:threshold}:
+\begin{align*}
+ L_1&=\alpha(1-5w/4)+\frac{R^2+(y-w)^2}{4\alpha}+mH_0+P_0,\\
+ L_2&=\alpha(1-w-y/2)+\frac{R^2+y^2}{4\alpha}+mH_0+P_0,\\
+ L_3&=\alpha(1-w)+\frac{(m+2w)^2}{4\alpha}+(1-z)H_0+P_0,\\
+ L_4(\gamma,\beta)&=\alpha(1-w-y/2)+\frac{R^2}{4\alpha}+mH_0+P_0
+    +\frac{\gamma\sqrt z\,y/2+\beta y^2/(4\alpha)}{\lambda},\\
+ L_5&=\frac{3m^2}{16\alpha}+(1-m/2)^{3/2},\\
+ L_6(\theta)&=1+m\big[\alpha+(1-\theta)H_0+G(1-m,\theta)-3/2\big]
+  -w\big[2\theta\sqrt{1-m}+\theta^2\alpha\big].
+\end{align*}
+The verifier uses the \((\gamma,\beta)\) in \eqref{eq:gamma-lines} and the fixed list \(\theta=0,1/32,1/16,1/8,1/4,3/8,1/2\). A box is discarded either as infeasible or because its bounds imply \(C/c\ge1\).
+
+\paragraph{Certified lower bounds on \texorpdfstring{\(\lambda\)}{lambda}.}
+For an actual cover with \(\rho\le1\), put \(t=T/b\) in \eqref{eq:cover-time} and weaken \(z_1\) to \(z\). This gives
+\begin{equation}\label{eq:dimensionless}
+ A(\lambda,T):=\frac{1-(1+\lambda T)e^{-\lambda T}}{\lambda^2}
+ \ \le\
+ B(\rho,T):=1-e^{-\rho T}\left(1+\rho T e^{-T/(2\rho)}\right).
+\end{equation}
+The left side, also equal to \(\int_0^T u e^{-\lambda u}\,du\), is decreasing in \(\lambda\). The right side increases in \(\rho\). To see the latter, put \(v=\rho T,\ r=T^2/(2v)\); the derivative of \(e^{-v}(1+v e^{-r})\) is \(e^{-v}[-1+e^{-r}(1+r-v)]\le0\). Round the upper endpoint of a box's \(\rho\)-interval upward to an integer multiple \(i/2000\). At that rational point test candidate lower bounds on \(\lambda\). The certificate accepts a candidate \(L\) if one of the following holds:
+\[
+\begin{gathered}
+ L\le 1,\qquad L\le\frac{1}{2\rho},\\
+ \rho<\frac1{\sqrt3}\ \ \text{and}\ \ L\le\frac{1}{2\rho}+\frac{\rho}{4}-\frac{5\rho^3}{96},\\
+ A(L,T)>B(\rho,T)\ \text{for a tested }T .
+ \end{gathered}
+\]
+The third test is \eqref{eq:strong-cover}; if the rounded upper endpoint satisfies \(3i^2<2000^2\), the actual cover lies in the applicable range, and the bound decreases as \(\rho\) increases there. The second test is \eqref{eq:basic-cover}. The fourth test refutes \(\lambda\le L\) by monotonicity. For the clipped endpoint \(i=2000\), the bound used is \(1\), accepted by the first test alone.
+
+In the fourth test all comparisons are exact. Positive exponentials are enclosed by Taylor sums with 128 terms beyond the constant, with floor and ceiling at 96-bit fixed precision and a geometric upper tail. Taking reciprocals encloses the negative exponentials. If an exponent is at least \(130\), the cruder upper bound \(e^{-x}\le2^{-\lfloor x\rfloor}\) is sufficient and zero is a valid lower bound. Floating-point exponential evaluation only proposes table entries; a proposal is never used without one of the foregoing tests. A rejected proposal is lowered or replaced by the unconditional bound \(1\).
+
+\paragraph{Interval subdivision.}
+The five coordinates are bisected at binary64 midpoints. Each split covers its parent, with the two closed child boxes sharing their midpoint. The verifier derives lower and upper bounds on \(y,\ R,\ |y-w|\), and uses \(w\le\alpha^2\) and \(m+z+w\le1\) to discard impossible boxes or tighten endpoints. It evaluates \(L_1\)--\(L_6\) using monotone outward bounds. The two elementary minimizations used to reduce dependence on an interval coordinate are
+\[
+ \min_{x\in I}\left(kx+\frac{d}{4x}\right),\qquad
+ \min_{\ell\in J}\left(s\ell+\frac{K}{\ell}\right)
+ \quad(k,d,s,K\ge0).
+\]
+Use an endpoint if it is certified to be on the monotone side of the minimum; otherwise use the arithmetic--geometric mean \(\sqrt{kd}\) or \(2\sqrt{sK}\), respectively. The branch for \(L_1\) is simply omitted when the upper endpoint of \(w\) is too large to certify \(1-5w/4\ge0\). The coefficients \(1-w-y/2\) and \(1-w\) of the other branches are nonnegative on the feasible region. For \(L_4\), the ranges \(\lambda\le11/10\) and \(\lambda\ge11/10\) are checked separately, with the lines applicable in each range. The split is made outward at \(11/10\), so there is no gap between the cases.
+
+All basic \texttt{Number} arithmetic is binary64. For additions and subtractions, the implementation pads the rounded output by \(2^{-49}\max(1,|x|)\) in the desired direction. For a finite nonnegative normal result of a multiplication or division it multiplies the rounded output by \(1\pm2^{-49}\), again in the desired direction; a relative rounding error of at most \(2^{-53}\) in each of the two operations is dominated by that padding. Exact zero is handled separately. The asserted replay checks finiteness, signs, and that all nonzero products and quotients to which a relative guard is applied are at least \(2^{-1000}\); this rules out underflow without requiring a bound on the search depth to justify relative arithmetic. Square-root proposals are tested by squaring in the opposite direction and are adjusted until enclosed. Exponential proposals have the exact checks just described. Thus an enclosure does not depend on the accuracy of the platform's transcendental functions. Search order and caps do not contribute to any lower bound. A cap, a nonempty stack, an unresolved box, or a failed arithmetic assertion is not a successful verification.
+
+\paragraph{Reproduction.}
+The accompanying JavaScript verifier is standalone and uses no external libraries. Run the normal-range asserted version with a recent Node.js:
+\begin{verbatim}
+node verify-lemmas.js
+node verify-middle.js
+node verify-middle.js --high-w
+\end{verbatim}
+The first command verifies the rational boundary table and the four Bernstein tests. The two middle runs cover \(w\in[0,1/2]\) and \(w\in[1/2,49/50]\), respectively. The SHA-256 of \texttt{verify-middle.js} is
+\begin{verbatim}
+5a2b6e3e275ee46ddb14075796c9a458e0788c138b0e064a0d61935d61ce0c58
+\end{verbatim}
+The SHA-256 of \texttt{verify-lemmas.js} is
+\begin{verbatim}
+d62a5df628b197cfad394d5d6fb0e5549515f66eed99890d462f7c3509995372
+\end{verbatim}
+The complete-tree receipts from Node.js v24.24.0 are:
+\[
+\begin{array}{l|r r r r r}
+ \text{range}&\text{nodes}&\text{leaves}&\text{depth}
+ &\text{remaining}&\text{table entries}\\\hline
+ w\le1/2&20{,}018{,}901&10{,}009{,}451&55&0&293\\
+ w\ge1/2&25{,}959&12{,}980&30&0&64 .
+\end{array}
+\]
+In each case \texttt{failed=null} and the leaf count satisfies the full binary-tree invariant. The larger replay took 49.045 seconds and the smaller 0.230 seconds in the recorded run. The corresponding category counts are \(5{,}461{,}809/6{,}781/897{,}556/3{,}643{,}305\) for the first check and \(7{,}959/120/4{,}888/13\) for the second, in the order base, infeasible, threshold, residual. This verifies \(C\ge\sqrt2\) also in the middle range. Together with the boundary ranges and the Erd\H{o}s--Howorka upper bound it proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{erdos-howorka}
+P.~Erd\H{o}s and E.~Howorka,
+An extremal problem in graph theory,
+\emph{Ars Combinatoria} \textbf{9} (1980), 249--251.
+\href{https://www.renyi.hu/~p_erdos/1980-05.pdf}{Author archive PDF}.
+
+\bibitem{cooper-tauscheck}
+J.~Cooper and G.~Tauscheck,
+Distance Critical Graphs,
+\emph{Graphs and Combinatorics} \textbf{41} (2025), article 87.
+\href{https://doi.org/10.1007/s00373-025-02943-4}{doi:10.1007/s00373-025-02943-4}.
+
+\bibitem{schubr}
+S.~Schubr,
+Distance-critical graphs: extremal edge counts, convexity and random-graph counts,
+Luminary Research Archive LO-2026-0268, edition 2, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24800644}{doi:10.5281/zenodo.24800644}.
+\end{thebibliography}
+
+\end{document}
