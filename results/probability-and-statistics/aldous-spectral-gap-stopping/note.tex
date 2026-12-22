@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Stopping Rule for the Graph Spectral Gap (2015)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A Stopping Rule for the Graph Spectral Gap (2015)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aldous asked when one can stop observing Poisson events on
+the edges of a graph and know that the empirical Laplacian gap is
+accurate. Stop when the gap of the observed multigraph, before dividing
+by elapsed time, crosses a fixed threshold. The resulting estimate has
+relative error at most \(\varepsilon\) with probability at least \(1-\delta\).
+The observation time is of order \(\lambda^{-1}\varepsilon^{-2}\log(n/\delta)\),
+where \(\lambda\) is the unknown true gap. This order is optimal in the worst case, even
+on stars with known edge sets.
+\end{abstract}
+
+\section{The stopping rule}
+
+Fix a known vertex set of size \(n\geq2\). For each unordered pair
+\(e=\{u,v\}\), events arrive as an independent Poisson process \(N_e\)
+of unknown rate \(a_e\geq0\). Assume that the positive-rate edges form
+a connected graph. Put \(b_e=\mathbf e_u-\mathbf e_v\), and define the
+true and observed Laplacians by
+\[
+ L=\sum_e a_e b_e b_e^\top,
+ \qquad
+ Y(t)=\sum_e N_e(t)b_e b_e^\top.
+\]
+Write \(\lambda=\lambda_2(L)>0\) and \(g(t)=\lambda_2(Y(t))\),
+with eigenvalues counted in increasing order. In particular,
+\(g(t)=0\) while the observed graph is disconnected. Aldous
+\cite[slides 19--20]{aldous2015} asked for a stopping time at which
+the empirical estimate \(g(t)/t\) is close to \(\lambda\) in
+relative error, uniformly over the unknown rates.
+
+\begin{theorem}\label{thm:stop}
+For \(0<\varepsilon\leq 1/2\) and \(0<\delta<1\), set
+\[
+ B=\left\lceil 32\varepsilon^{-2}\log(n/\delta)\right\rceil,
+ \qquad
+ T_B=\inf\{t:g(t)\geq B\}.
+\]
+Then \(T_B<\infty\) almost surely. With probability at least
+\(1-\delta\), both
+\[
+ \frac{B}{(1+\varepsilon/2)\lambda}
+ \leq T_B\leq
+ \frac{B}{(1-\varepsilon/2)\lambda}
+ \qquad\text{and}\qquad
+ \left|\frac{g(T_B)}{T_B\lambda}-1\right|\leq\varepsilon.
+\]
+\end{theorem}
+
+The rule uses only the observed counts. The threshold is an integer,
+so one can decide whether it has been reached by testing positive
+semidefiniteness of the rational matrix
+\(Y(t)-B(I-\mathbf1\mathbf1^\top/n)\).
+
+\begin{proof}
+Work on \(H=\mathbf1^\perp\), where \(L\) is positive definite
+and \(g(t)\) is the smallest eigenvalue of \(Y(t)\).
+The matrix \(Y(t)\) increases in the positive semidefinite order.
+By the strong law, \(Y(t)/t\to L\) almost surely, giving finiteness.
+The Poisson processes have no simultaneous jumps almost surely,
+and each jump adds a matrix of norm \(2\). Consequently
+\begin{equation}\label{eq:overshoot}
+ B\leq g(T_B)\leq B+2.
+\end{equation}
+
+We use opposite bounds at two deterministic times. For
+\(0<s<1\), let
+\[
+ h_+(s)=(1+s)\log(1+s)-s,\qquad
+ h_-(s)=s+(1-s)\log(1-s).
+\]
+We will show
+\begin{align}
+ \mathbb P(g(t)\geq(1+s)t\lambda)
+   &\leq \exp[-t\lambda h_+(s)/2], \label{eq:upper}\\
+ \mathbb P(g(t)\leq(1-s)t\lambda)
+   &\leq(n-1)\exp[-t\lambda h_-(s)/2]. \label{eq:lower}
+\end{align}
+For \eqref{eq:upper}, take a unit eigenvector \(v\in H\) for the
+true eigenvalue \(\lambda\). Write \(c_e=(v^\top b_e)^2\); then
+\(0\leq c_e\leq2\), \(\sum_e a_ec_e=\lambda\), and
+\(g(t)\leq v^\top Y(t)v\). By the secant bound for the exponential,
+for \(\theta>0\),
+\[
+ \log\mathbb E e^{\theta v^\top Y(t)v}
+   =t\sum_e a_e(e^{\theta c_e}-1)
+   \leq \frac{t\lambda}{2}(e^{2\theta}-1).
+\]
+Markov's inequality at \(\theta=\log(1+s)/2\) gives \eqref{eq:upper}.
+
+For \eqref{eq:lower}, define on \(H\)
+\[
+ A_e=L^{-1/2}b_e b_e^\top L^{-1/2},\qquad
+ Z=L^{-1/2}Y(t)L^{-1/2},\qquad R=2/\lambda.
+\]
+Then \(\sum_e a_e A_e=I_H\) and \(0\preceq A_e\preceq R I_H\).
+The matrix Poisson moment formula and the same secant bound give,
+for every real \(\theta\),
+\[
+ \log\mathbb E e^{\theta N_e(t)A_e}
+  =ta_e(e^{\theta A_e}-I_H)
+  \preceq \frac{ta_e}{R}(e^{\theta R}-1)A_e.
+\]
+The trace moment inequality for independent self-adjoint summands
+\cite[Lemma~3.4]{tropp2012} gives
+\[
+ \mathbb E\,\operatorname{tr}e^{\theta Z}
+   \leq (n-1)\exp\!\left[\frac{t}{R}(e^{\theta R}-1)\right].
+\]
+For \(\theta=\log(1-s)/R<0\), on
+\(\{\lambda_{\min}(Z)\leq (1-s)t\}\) the trace on the left is
+at least \(\exp[\theta(1-s)t]\). If \(Z\succ(1-s)t I_H\),
+then \(Y(t)\succ(1-s)t L\) on \(H\); this proves
+\eqref{eq:lower}.
+
+Now set \(s=\varepsilon/2\) and \(t_\pm=B/[(1\mp s)\lambda]\).
+The event \(T_B<t_-\) implies \(g(t_-)\geq B\); \(T_B>t_+\)
+implies \(g(t_+)<B\). Thus \eqref{eq:upper} bounds early stopping
+and \eqref{eq:lower} bounds late stopping. Integrating their second
+derivatives gives \(h_+(s)\geq s^2/[2(1+s)]\) and
+\(h_-(s)\geq s^2/2\). The two exponents are at least
+\(B\varepsilon^2/25\) and \(B\varepsilon^2/16\), respectively.
+The failure probabilities sum to at most
+\(n\exp(-B\varepsilon^2/25)\leq\delta\).
+On the resulting event, \eqref{eq:overshoot} puts
+\(g(T_B)/(T_B\lambda)\) between \(1-s\) and
+\((1+s)(1+2/B)\leq1+\varepsilon\).
+\end{proof}
+
+\section{Why the observation time is necessary}
+
+\begin{theorem}\label{thm:necessity}
+There is an absolute constant \(c>0\) with the following
+property. For \(n\geq3\), \(0<\varepsilon,\delta\leq1/8\), and
+\(a>0\), there is a family of \(n\)-vertex weighted stars, all
+with gaps in \([a/2,a]\), on which any sequential estimator with
+the following two guarantees on every member,
+\[
+ \mathbb P\bigl(|\widehat\lambda/\lambda-1|\leq\varepsilon\bigr)
+   \geq 1-\delta,
+ \qquad
+ \mathbb P(T\leq t)\geq 1-\delta,
+\]
+must have \(t\geq c\,a^{-1}\varepsilon^{-2}\log(n/\delta)\).
+\end{theorem}
+
+\begin{proof}
+The null star has \(m=n-1\) leaves and all edge rates equal to \(a\).
+Its gap is \(a\): the vectors with zero center coordinate and
+zero sum over leaves form the \(a\)-eigenspace, and the remaining
+nonconstant eigenvalue is \(na\).
+In alternative \(j\), only the \(j\)-th leaf edge is slowed
+to \(a(1-\rho)\), where \(\rho=4\varepsilon\leq1/2\).
+Comparison of Laplacians gives \(\lambda_j\geq(1-\rho)a\).
+Using the test vector with center zero, leaf \(j\) equal to \(1\),
+and all other leaves equal to \(-1/(m-1)\), we also have
+\[
+ \lambda_j\leq a\bigl(1-\rho(m-1)/m\bigr)
+              \leq (1-2\varepsilon)a.
+\]
+The relative-error interval about each \(\lambda_j\) is
+strictly below that about \(a\), since
+\((1+\varepsilon)(1-2\varepsilon)<1-\varepsilon\).
+
+Truncate the procedure at \(t\), returning an arbitrary value if it
+has not stopped. The result is a fixed-time estimator of failure
+probability at most \(\eta=2\delta\leq1/4\). By thresholding between
+the two kinds of error intervals it gives a test of the null against
+every alternative with both error probabilities at most \(\eta\).
+Conditional on the Poisson counts through \(t\), the event times have
+the same laws under all hypotheses; any independent random seed of
+the test also has the same law. Thus it suffices to calculate
+likelihood ratios from the counts.
+
+Let \(P_0,P_1,\ldots,P_m\) be the laws through time \(t\).
+Under \(P_0\) the likelihood ratio for alternative \(j\) is
+\(D_j=e^{at\rho}(1-\rho)^{N_j(t)}\), where \(N_j\) is the count
+on leaf edge \(j\). It has mean one and second moment
+\(e^{at\rho^2}\); the ratios for distinct \(j\) are independent under
+\(P_0\). With \(\overline P=m^{-1}\sum_j P_j\), this gives
+\[
+ \chi^2(\overline P\Vert P_0)
+     =\frac{e^{at\rho^2}-1}{m}.
+\]
+The test yields \(\|\overline P-P_0\|_{\mathrm{TV}}\geq1-2\eta\geq1/2\).
+By Cauchy--Schwarz total variation is at most
+\(\frac12\sqrt{\chi^2(\overline P\Vert P_0)}\), so
+\(at\rho^2\geq\log(m+1)\).
+
+For the confidence term, the Poisson relative entropy of one
+alternative against the null is
+\[
+ D(P_j\Vert P_0)
+    =at[(1-\rho)\log(1-\rho)+\rho]\leq at\rho^2,
+\]
+using \(\rho\leq1/2\). By data processing onto the binary test
+outcome this entropy is at least
+\((1-\eta)\log(1/\eta)-\log2\geq\frac14\log(1/\eta)\).
+Together the two lower bounds give the stated order.
+\end{proof}
+
+\paragraph{Scope.}
+The result uses positive true gap but does not require the support
+or any nonzero rate to be known. It answers the frequentist stopping
+question, not the separate \href{https://www.stat.berkeley.edu/~aldous/Research/OP/gap_ion.html}{Bayesian formulation} or the problem
+of inferring connectivity from an observed giant component
+\cite[Section~4.1]{aldousli2018}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
