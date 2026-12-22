@@ -17,3 +17,6 @@ Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github
 **AI Usage:** OpenAI Dot (Astra 6.3, Max reasoning) developed the proof, checked sources, and drafted the note.
 
 **AI Reviewers:** An independent OpenAI Dot pass checked the isometry cases, polar cover, and disconnected construction.
+
+Revision (22 December 2026): the PDF includes an elementary translation lemma in place of the Brouwer input and clarifies the distinct point-contact relaxation. The original theorem and date are unchanged.
+

@@ -1,0 +1,265 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Waiting Times for Random-Walk Patterns (2014)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Waiting Times for Random-Walk Patterns (2014)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer both parts of Pitman and Tang's open problem on waiting
+for patterns of length \(n\) in simple symmetric random walk.
+For bridges, the mean waiting time is asymptotic to \(n\) times an
+explicit Slepian-process constant. For a first-passage pattern
+ending at a negative level near \(\lambda\sqrt n\), the mean is
+asymptotic to \(e^{\lambda^2/2}n\log n/(2|\lambda|\sqrt{2\pi})\).
+The logarithm comes from overlapping occurrences across time scales.
+\end{abstract}
+
+\section{The question}
+
+Pitman and Tang \cite[Section~2.5]{pt2015} asked for the exact
+asymptotics of the expected waiting time for two families of
+length-\(n\) patterns in a simple symmetric random walk:
+bridges to height near \(\lambda\sqrt n\), for \(\lambda\in\mathbb R\),
+and first passages to the same height, for \(\lambda<0\).
+The questions appeared as Open Problem~2.3 in the
+\href{https://arxiv.org/pdf/1411.0041v1#page=13}{2014 preprint}
+and Open Problem~1 in the
+\href{https://www.columbia.edu/~wt2319/Patterns.pdf#page=17}{2015 publication}.
+Their Theorem~5 gives order \(n\) for bridges and bounds of
+orders \(n\) and \(n^{5/4}\) for first passages.
+
+Let \(S\) be a simple symmetric random walk with \(S_0=0\).
+Take integers \(\lambda_n\equiv n\pmod 2\) with
+\(\lambda_n/\sqrt n\to\lambda\). A window starting at \(k\)
+matches the bridge pattern if \(S_{k+n}-S_k=\lambda_n\).
+For a first-passage match, we require in addition that
+\(S_{k+j}-S_k>\lambda_n\) for \(0\le j<n\).
+If the first matching window starts at \(\tau\), the waiting
+time is \(T=n+\tau\), as in \cite[Section~2]{pt2015}.
+
+\begin{theorem}\label{thm:main}
+Let \(B\) be standard Brownian motion and let \(Z_t=B_{t+1}-B_t\).
+For every fixed \(\lambda\in\mathbb R\),
+\begin{equation}\label{eq:bridge}
+ \mathbb E T_{\rm BR}\sim n C_{\rm BR}(\lambda),
+ \qquad C_{\rm BR}(\lambda)=1+\mathbb E\inf\{t\ge0:Z_t=\lambda\}.
+\end{equation}
+The constant is finite and can be evaluated by finite Gaussian
+integrals with an explicit error bound. For every fixed \(\lambda<0\),
+\begin{equation}\label{eq:fp}
+ \mathbb E T_{\rm FP}\sim
+ \frac{e^{\lambda^2/2}}{2|\lambda|\sqrt{2\pi}}\;n\log n.
+\end{equation}
+\end{theorem}
+
+\section{Bridge patterns}
+
+Write \(S^{\rm lin}\) for the walk linearly interpolated in time.
+Donsker's theorem gives, locally uniformly in distribution,
+\[
+ Z^{(n)}(t)=
+ \frac{S^{\rm lin}(nt+n)-S^{\rm lin}(nt)}{\sqrt n}
+ \ \Longrightarrow\ Z_t.
+\]
+At consecutive mesh points \(k/n\), \(Z^{(n)}\) changes by
+\(0\) or \(\pm2/\sqrt n\), and all values belong to the same lattice
+\(\lambda_n/\sqrt n+(2/\sqrt n)\mathbb Z\). Thus avoiding the target at starts
+\(0,\ldots,\lfloor nt\rfloor\) is equivalent to all these values
+being strictly below it or all strictly above it.
+
+For fixed \(t\), split \(B_s\) on \([0,t+1]\) into a Brownian
+bridge and the independent linear part \(sB_{t+1}/(t+1)\).
+The latter adds the same independent \(N(0,1/(t+1))\) variable
+to all \(Z_s\), \(0\le s\le t\).
+Each extremum of \(Z\) on \([0,t]\) therefore has density bounded
+by \(\sqrt{(t+1)/(2\pi)}\). The mesh maximum and minimum of
+\(Z^{(n)}\) converge in law to their continuous counterparts.
+Consequently \(\mathbb P(\tau_{\rm BR}/n>t)\to G_\lambda(t)\), where
+\begin{equation}\label{eq:tail}
+ G_\lambda(t)=
+ \mathbb P\!\left(\max_{0\le s\le t} Z_s<\lambda\right)
+ +\mathbb P\!\left(\min_{0\le s\le t} Z_s>\lambda\right).
+\end{equation}
+
+In a block of \(2n\) increments, compare the sums of the first
+and last \(n\) increments. If they strictly straddle
+\(\lambda_n\), a window starting somewhere in that block
+matches, by the parity argument. The straddling probabilities
+tend to \(2\Phi(\lambda)(1-\Phi(\lambda))>0\), where \(\Phi\) is the
+standard normal distribution function. Independent blocks therefore
+give a uniform exponential tail for \(\tau_{\rm BR}/n\).
+Integrating the tails proves \eqref{eq:bridge}, with
+\(C_{\rm BR}(\lambda)=1+\int_0^\infty G_\lambda(t)\,dt\).
+
+The zero-level weak limit was already proved in
+\cite[Proposition~1]{pt2015}; their companion paper
+\cite[Sections~2--3]{ptSlepian} studies the limiting bridge and
+its Slepian first-hit distribution. The mean here follows from
+uniform integrability, with arbitrary fixed \(\lambda\).
+
+\paragraph{Evaluation of the constant.}
+The integer observations \(Z_0,Z_1,\ldots\) are independent.
+With \(p=\Phi(\lambda)\) and \(q=1-p\), the integral after an
+integer \(L\) is bounded by \(p^{L+1}/(1-p)+q^{L+1}/(1-q)\).
+Before \(L\), Riemann sums at mesh \(h=1/m\) have a bracket of
+width at most \(h\) because \(G_\lambda\) is decreasing.
+For \(t=jh\), use the Gaussian vector \((Z_{ih})_{i=0}^j\), with
+covariance \((1-|i-i'|h)_+\), instead of the full path in
+\eqref{eq:tail}. Outside a set of probability at most
+\(4(L+1)h^{-1}e^{-r^2/(2h)}\), the Brownian deviation from its left
+mesh endpoint is at most \(r\) on every mesh interval up to
+\(L+1\), by the reflection principle and a union bound.
+Since \(h\) divides \(1\), the same deviation for \(Z\) is at
+most \(2r\). The density bound for the extrema then puts the
+error in each Gaussian probability below
+\(2r\sqrt{(L+1)/(2\pi)}+4(L+1)h^{-1}e^{-r^2/(2h)}\).
+Taking \(r=h^{1/4}\) makes this error vanish at fixed \(L\).
+Alternatively, the continuous probabilities can be evaluated
+with Shepp's formulas \cite{shepp1971}.
+
+\section{First-passage patterns}
+
+Put \(a_n=-\lambda_n\) and \(a=-\lambda>0\).
+Let \(f_d(b)\) be the probability that a simple walk first
+hits \(-b\) at time \(d\) for \(b>0\), and set \(f_d(b)=0\) for
+\(b\le0\). The ballot identity and Stirling's formula give
+\begin{equation}\label{eq:rare}
+ f_d(b)=\frac{b}{d}\mathbb P(S_d=-b)\quad (b>0),
+ \qquad p_n:=f_n(a_n)\sim \frac{a\sqrt{2/\pi}\,e^{-a^2/2}}{n}.
+\end{equation}
+We also have \(f_d(b)\le C/d\) uniformly. Indeed,
+\(\mathbb P(S_d=x)\le C d^{-1/2}e^{-c x^2/d}\): split the signs
+into two halves, apply a binomial tail bound to the half with
+absolute sum at least \(|x|/2\), and use a \(C/\sqrt d\) bound
+on the maximal atom of the other half. The case \(d=1\) is immediate.
+
+Let \(A_k\) denote a match at start \(k\), and let \(s_d\) be the
+relative partial sums in its matching word \(w\). A shifted
+window with start \(k+d\), \(0<d<n\), has target
+\(S_{k+n}+s_d\). If \(s_d\ge0\), its strict minimum condition
+fails at the old endpoint. If \(s_d<0\), all the already seen
+positions of the new window are above the new target.
+The remaining \(d\) increments must then first hit \(s_d\)
+relative to the old endpoint exactly on the last step. Thus,
+conditional on the walk through \(k+n\), the probability of
+\(A_{k+d}\) on \(A_k\) is \(f_d(-s_d)\). This is the overlap
+computed in \cite[Section~2.4]{pt2015}. Define
+\[
+ K_n(w)=\sum_{d=1}^{n-1}f_d(-s_d),\qquad 0\le K_n(w)\le C(1+\log n).
+\]
+
+\paragraph{Waiting-time identity.}
+The count \(N=\sum_{k=0}^{n-1}\mathbf 1_{A_k}\) has
+\(\mathbb EN=np_n\) and
+\(\mathbb EN^2\le np_n(1+2C(1+\log n))\) by the overlap bound.
+Cauchy--Schwarz gives \(\mathbb P(N>0)\ge c/\log n\) for large \(n\).
+Repeating in independent \(2n\)-step blocks yields
+\begin{equation}\label{eq:waitingtail}
+ \mathbb P(T_{\rm FP}>u n\log n)\le C_0e^{-c_0 u},\qquad u\ge0 .
+\end{equation}
+In particular the mean is finite. The event \(k<T_{\rm FP}\) is
+determined by the walk through \(k\), so it is independent of \(A_k\).
+Hence summing over \(k\) gives
+\begin{equation}\label{eq:stop}
+ p_n\mathbb ET_{\rm FP}=
+ \mathbb E\sum_{k<T_{\rm FP}}\mathbf 1_{A_k}
+ =1+\mathbb E K_n(w_\tau),
+\end{equation}
+where \(w_\tau\) is the first matching word. For the last equality,
+no start before \(\tau\) matches. The start \(\tau\) contributes one,
+and the conditional means at starts \(\tau+d\), \(1\le d<n\),
+are the overlaps above. The future increments after the
+\emph{completion} time \(T_{\rm FP}\) are fresh; conditioning is
+not at the non-stopping start \(\tau\).
+
+\paragraph{Concentration for a window at a fixed start.}
+First use an unconditioned walk and let \(U_d=d f_d(-S_d)\).
+These variables are uniformly bounded. Their means satisfy
+\begin{equation}\label{eq:meand}
+ \mathbb E U_d
+ =4^{-d}\sum_{k=0}^{\lfloor(d-1)/2\rfloor}
+   (d-2k)\binom{d}{k}^{\!2}
+ = d\,4^{-d}\binom{d-1}{\lfloor(d-1)/2\rfloor}^{\!2}
+ \longrightarrow \frac1{2\pi}.
+\end{equation}
+The sum telescopes using
+\((d-2k)\binom{d}{k}^2
+=d[\binom{d-1}{k}^2-\binom{d-1}{k-1}^2]\).
+
+Let \(V_d=U_d-\mathbb EU_d\). To control the sum of \(V_d/d\),
+the following elementary mixing estimate suffices. For bounded
+\(F\) measurable up through time \(i\) and bounded \(G\) depending
+on positions from time \(j\) onward,
+\begin{equation}\label{eq:mix}
+ |\operatorname{Cov}(F,G)|
+ \le C\|F\|_\infty\|G\|_\infty\sqrt{i/j},
+ \qquad 1\le i\le j.
+\end{equation}
+Indeed, for \(j\ge2i\), compare the law started from \(S_i\)
+with that started from an independent copy \(S_i'\).
+The total variation between the two laws at time \(j\) is at
+most \(C|S_i-S_i'|/\sqrt{j-i}\). To see this, one even lattice
+shift of two changes the binomial mass by at most its maximal
+atom in total variation, by unimodality; telescope even shifts.
+The future is a common Markov kernel applied to those laws,
+and \(\mathbb E|S_i-S_i'|\le\sqrt{2i}\). For \(j<2i\)
+the trivial covariance bound suffices.
+
+For \(i\le j\le k\le l\), split after \(i\) or before \(l\) in
+\eqref{eq:mix}, using the respective centered factor. This gives
+\[
+ |\mathbb E[V_iV_jV_kV_l]|
+ \le C\min\{\sqrt{i/j},\sqrt{k/l}\}
+ \le C(i/j)^{1/4}(k/l)^{1/4}.
+\]
+Summing over ordered indices with weights \(1/(ijkl)\), the sums
+over \(i\le j\) and \(l\ge k\) are bounded uniformly after extracting
+\(1/(jk)\). The remaining two harmonic sums yield
+\[
+ \mathbb E\left(\sum_{d\le m} V_d/d\right)^4
+ \le C(1+\log m)^2 .
+\]
+
+Fix \(\varepsilon>0\), choose a sufficiently small fixed \(\eta>0\),
+and set \(m=\lfloor n^{1-\eta}\rfloor\).
+Conditional on \(A_0\), the initial \(m\) steps have density
+with respect to the unconditioned walk equal to
+\[
+ \mathbf 1_{\{\min_{0\le j\le m}S_j>-a_n\}}
+ \frac{f_{n-m}(a_n+S_m)}{p_n}.
+\]
+By \eqref{eq:rare} and the uniform bound on \(f_d\), this density
+is bounded uniformly in \(n\). The mean of the unconditioned
+truncated sum \(\sum_{d\le m}U_d/d\) is
+\((2\pi)^{-1}\log m+o(\log m)\) by \eqref{eq:meand}.
+The omitted terms of \(K_n\) are bounded by
+\(C\eta\log n+O(1)\). The fourth-moment estimate and the bounded
+density therefore imply
+\[
+ \mathbb P\!\left(\left|\frac{K_n}{\log n}-\frac1{2\pi}\right|
+ >\varepsilon\ \middle|\ A_0\right)=O_\varepsilon((\log n)^{-2}).
+\]
+
+\paragraph{The first matching word.}
+For a fixed \(M>0\), by a union bound over starts before
+\(M n\log n\), the chance of any matching word with the
+previous deviation is at most
+\[
+ (\lfloor M n\log n\rfloor+1)p_n\,O_\varepsilon((\log n)^{-2})
+ =O_\varepsilon(M/\log n).
+\]
+The probability that the first start lies later is at most
+\(C_0e^{-c_0M}\) by \eqref{eq:waitingtail}. Sending \(n\to\infty\)
+then \(M\to\infty\) gives \(K_n(w_\tau)/\log n\to1/(2\pi)\) in
+probability, and also in mean by the uniform bound.
+Substituting in \eqref{eq:stop} and applying \eqref{eq:rare}
+proves \eqref{eq:fp}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
