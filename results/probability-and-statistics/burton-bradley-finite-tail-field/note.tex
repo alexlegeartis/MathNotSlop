@@ -1,0 +1,251 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Finite-State Tail Determinism with Independent Halfspaces (2005)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Finite-State Tail Determinism with Independent Halfspaces (2005)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(d\ge2\) there is a strictly stationary random field on
+\(\mathbb Z^d\), taking at most \(512\) values per site, whose opposite
+coordinate halfspaces are independent across one missing layer.
+Nevertheless, the field outside any finite set determines all its
+values almost surely. This answers the finite-state part of Burton's
+question recorded by Bradley. The two-state version is not addressed.
+\end{abstract}
+
+\section{Original question}
+A field is lattice-halfspace one-dependent if for each \(i,m\) the
+fields on \(\{z:z_i\le m\}\) and \(\{z:z_i\ge m+2\}\) are
+independent. Tail determinism means that the entire field is measurable
+modulo null sets with respect to the intersection of its exterior
+\(\sigma\)-fields over all finite deletions \cite[p.~593]{bradley1994}.
+After Bradley constructed a real-valued example on \(\mathbb Z^d\),
+Burton asked whether the alphabet could be made finite:
+\begin{slopquestion}
+\textquotedblleft{}does there exist a nondegenerate, strictly stationary,
+finite-state (or even 2-state) random field\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0511078\#page=30}{Burton's question in Bradley (2005), Question~10, p.~136} \cite{bradley2005}}
+\end{slopquestion}
+The question requires both properties above for each \(d\ge2\).
+
+\begin{theorem}
+For every \(d\ge2\), there is a nondegenerate, strictly stationary,
+lattice-halfspace one-dependent, tail-deterministic field on
+\(\mathbb Z^d\) taking at most \(512\) values per site.
+\end{theorem}
+
+\section{Construction in the plane}
+Use the triangular-lattice graph \(G\) on \(\mathbb Z^2\) with step set
+\(\mathcal D=\{\pm e_1,\pm e_2,\pm(e_1+e_2)\}\).
+At each site \(z\), take mutually independent fair bits: an open-site
+indicator \(\eta_z\), a seed \(\xi_z\), and seven primitive bits
+\(U_{z,p}\) indexed by \(p\in\{0\}\cup\mathcal D\).
+The observed field \(X_z\) consists of \(\eta_z,\xi_z\) and seven
+output mask bits \(M_{z,p}\). The open clusters are those of independent
+site percolation at density \(1/2\). Almost surely all clusters are
+finite, and arbitrarily large open circuits surround the origin
+\cite[Section~1.4, Lemma~1.2 and Corollary~1.2]{werner}.
+Indeed the annular circuit bound applies to each color by symmetry.
+Independence in disjoint annuli gives infinitely many circuits of each
+color, and closed circuits rule out an infinite open cluster.
+
+\paragraph{Mask blocks.}
+For each open cluster \(C\) let \(P(C)\) consist of the central ports
+\((z,0)\), \(z\in C\), and the ordered ports \((y,z-y)\) for edges with
+\(z\in C\), \(y\notin C\). A boundary port points from a closed site to
+a specified open neighbor, so it belongs to at most one block.
+Thus the blocks are disjoint, and the set of sites occupied by \(P(C)\)
+is the closed graph neighborhood \(N[C]\). A cluster is certified by
+the open sites of \(C\) and the closed sites of \(N[C]\setminus C\).
+
+\paragraph{Interior sources.}
+Write \(I(C)\) for the union of the finite graph components of
+\(\mathbb Z^2\setminus C\), and use source sites
+\[
+  J(C)=\{z\in I(C):\operatorname{dist}_G(z,C)\ge 2\}.
+\]
+The complement has a unique infinite component, since the sites outside
+a large coordinate box are connected. All holes are finite and each
+has an edge to \(C\); the infinite component also has an edge to \(C\).
+If another open cluster \(D\) meets a hole \(K\) of \(C\),
+then \(D\subset K\). Every site outside \(K\) can reach infinity
+without entering \(K\), by passing through \(C\) if necessary.
+Consequently \(D\cup I(D)\subset K\), and in fact \(N[D]\subset K\):
+an edge leaving \(K\) goes to \(C\), and distinct open clusters are
+not adjacent. A mask at a site in \(J(C)\) is either unowned or has
+an owner in the same hole, since an owner uses that site or a neighbor
+and the site is at distance at least two from \(C\). In the owned
+case its cluster has strictly smaller hull \(D\cup I(D)\), in
+cardinality, than \(C\cup I(C)\).
+
+\paragraph{Coefficients and outputs.}
+Number the nine observed bits at each site by \(b=0,\ldots,8\).
+Let \(a(C)\) be the lexicographically least site of \(C\), and put
+\(q(C)=\lfloor\sqrt{|C|/9}\rfloor\). For \(q(C)=0\) use zero
+coefficients. Otherwise, in lexicographic order, assign the first
+\(9q(C)^2\) seed bits of \(C\) to the triples
+\((r_1,r_2,b)\in \{0,\ldots,q(C)-1\}^2\times\{0,\ldots,8\}\).
+Set \(\kappa_C(z,b)\) to the seed indexed by the two coordinate
+residues of \(z-a(C)\) modulo \(q(C)\), together with \(b\).
+
+Set each unowned port to its primitive bit. In \(P(C)\) do the same
+except for the central port at \(a(C)\). Set that bit so the following
+identity holds over \(\mathbb F_2\):
+\begin{equation}
+ \bigoplus_{p\in P(C)}M_p =
+ \bigoplus_{\substack{z\in J(C)\\0\le b\le8}}
+                 \kappa_C(z,b)X_{z,b}.
+ \label{eq:parity}
+\end{equation}
+The right side uses fixed labels, unowned ports and masks from strictly
+smaller hulls. Hence the construction proceeds in increasing hull
+cardinality. All choices commute with lattice translations, so the
+field is strictly stationary, with at most \(2^9\) states per site.
+It is nondegenerate because \(\eta_z\) is fair.
+
+\section{Independence across a missing layer}
+Fix opposite coordinate halfspaces \(L,R\) separated by one missing
+layer and write \(V=L\cup R\). Call a check internal to \(H\) if
+\(N[C]\subset H\). Since \(N[C]\) is \(G\)-connected and each edge
+changes each coordinate by at most one, a complete mask block on
+\(V\) is internal to just one side.
+The list of checks internal to \(H\) is recognizable from \(\eta\)
+on \(H\), including the closed neighbors that certify each cluster,
+and their coefficients are known from \(\xi\) on \(H\).
+All holes of an internal cluster are also in \(H\): a site on the
+other side of its bounding coordinate has an axis ray avoiding
+the cluster. Moreover each nonfree source port of an internal check
+has an owner internal to the same side, by the neighborhood inclusion
+for smaller clusters proved above.
+
+Condition on all the \(\eta,\xi\) bits. Consider a finite parity
+character of the mask bits on \(V\), namely the sign of the sum
+of any finite subset. Eliminate represented blocks in order of decreasing
+hull size. Conditional on the smaller blocks and the unowned bits,
+the masks in a block are uniform subject to one parity:
+the primitive bits apart from its distinguished bit are independent fair
+bits. A nonempty proper subset of a block has zero conditional
+character expectation. For a complete block, use \eqref{eq:parity}
+to replace its character by that of the right side, times a fixed
+sign from the labels. This adds only smaller blocks or unowned ports,
+so the elimination is finite.
+
+A complete block in the elimination is always internal to a single
+side, and its replacement stays on that side and cannot introduce
+a port owned by a noninternal cluster. Thus any initially represented
+noninternal block contributes a proper subset, unchanged until its
+elimination, and gives zero. Otherwise the calculation uses only the
+internal rules. These are precisely the character expectations of
+the following local construction on \(V\): treat ports not owned by
+an internal check as independent fair bits and impose just the
+internal rules, in increasing hull size. Finite parity characters
+determine the law of each finite mask marginal.
+
+In this local construction the two sides use disjoint independent
+primitive bits. Moreover a side's conditional law depends only on
+its own marker and seed bits. Those bits are independent between
+the two sides, so integration gives independence of \(X|_L\)
+and \(X|_R\). In particular, conditioning on the full percolation
+geometry has not introduced any common parameter into the two
+marginals.
+
+\section{Recovery after a finite deletion}
+Let \(F\) be any finite erased set. Almost surely there are infinitely
+many distinct open clusters \(C\) with \(F\subset J(C)\),
+\(N[C]\cap F=\varnothing\), and arbitrarily large \(|C|\).
+To see this, take a connected box containing \(F\) and its distance-two
+neighborhood. The finitely many clusters that meet the box are finite.
+Sufficiently large enclosing open circuits belong to other clusters,
+which avoid the box and put it in a finite hole. Increasing circuit
+diameters force unbounded cluster sizes.
+
+The resulting checks can be found from \(\eta\) outside \(F\):
+enumerate finite candidate clusters with closed external boundary
+whose neighborhoods avoid \(F\), and test \(F\subset J(C)\) from
+the cluster geometry alone. Restrict to \(q(C)\) larger than both
+coordinate spans of \(F\), so the coefficient bank assigns distinct
+seeds to the \(9|F|\) erased coordinates. Conditional on \(\eta\),
+every resulting coefficient row on those coordinates is an
+independent uniform binary vector. Different clusters have disjoint
+seed banks. Here the cluster selection uses only the percolation
+labels, not the seeds.
+
+The left side of \eqref{eq:parity}, the coefficient row and all
+terms on the right outside \(F\) are observed. Thus each eligible
+cluster supplies a known equation in the erased bits. Almost surely
+every unit row appears, since each has fixed positive probability in
+infinitely many independent trials. Its equation reads out that bit.
+This recovers all nine bits at each site in \(F\), including the
+percolation and seed labels.
+
+For an increasing exhaustion by finite boxes, each recovery is
+measurable with respect to the corresponding exterior sigma-field.
+For each fixed binary coordinate take the limsup of the recoveries
+over boxes containing its site, defining a default value on failure.
+For any fixed exterior, all sufficiently late recoveries are
+measurable in that exterior. The limsup is therefore measurable in
+the raw tail and equals the coordinate almost surely. This proves tail
+determinism.
+
+\section{Dimensions above two}
+Place independent copies of the planar field on the slices with
+fixed \((z_3,\ldots,z_d)\). This yields a stationary field with the
+same alphabet. In the first two coordinate directions use independence
+of the halves in each slice and independence between slices.
+In any higher coordinate direction the two halfspaces comprise
+disjoint independent families of slices. A finite deletion affects
+only finitely many slices and is repaired in each. The two-state
+strengthening is not settled by this construction.
+
+\section{Related Work}
+Bradley \cite[Proposition~1 and Theorem~1]{bradley1994} constructed
+a binary \emph{nonstationary} example and a real-valued stationary
+example. The latter uses a countable array of independently shifted
+fields encoded in each site's value. The parity masking in his
+nonstationary construction already hides any check missing a coordinate.
+Here the percolation clusters place and certify the checks in a
+translation-covariant way, while the seed bits on enclosing clusters
+allow a fixed finite alphabet.
+Burton, Denker and Smorodinsky \cite{bdsm} constructed a
+finite-state bilaterally deterministic \emph{sequence} with strong
+mixing, which does not give the halfspace independence in Question~10.
+The enclosing-circuit input used here is the standard RSW consequence
+given in Werner \cite[Section~1.4]{werner}.
+
+\section*{AI Usage}
+OpenAI Dot developed the percolation mask construction, the conditional
+halfspace argument, and the residue-seed reconstruction. It checked the
+primary formulation and the scope of the earlier constructions.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the mask assignment,
+hull ordering, halfspace marginalization, exterior reconstruction and
+reduction to higher dimensions.
+
+\begin{thebibliography}{9}
+\bibitem{bradley1994}
+R.~C. Bradley, \emph{On regularity conditions for random fields},
+Proc. Amer. Math. Soc. 121 (1994), 593--598.
+\href{https://doi.org/10.1090/S0002-9939-1994-1219721-3}{doi:10.1090/S0002-9939-1994-1219721-3}.
+
+\bibitem{bradley2005}
+R.~C. Bradley, \emph{Basic properties of strong mixing conditions.
+A survey and some open questions}, Probab. Surv. 2 (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{doi:10.1214/154957805100000104}.
+
+\bibitem{bdsm}
+R.~M. Burton, M.~Denker and M.~Smorodinsky,
+\emph{Finite state bilaterally deterministic strongly mixing processes},
+Israel J. Math. 95 (1996), 115--133.
+\href{https://doi.org/10.1007/BF02761036}{doi:10.1007/BF02761036}.
+
+\bibitem{werner}
+W.~Werner, \emph{Lectures on two-dimensional critical percolation},
+\href{https://arxiv.org/abs/0710.0856}{arXiv:0710.0856}, 2007.
+\end{thebibliography}
+\end{document}

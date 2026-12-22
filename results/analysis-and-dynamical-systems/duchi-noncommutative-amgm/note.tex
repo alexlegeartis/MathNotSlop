@@ -1,19 +1,19 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
 \newtheorem{theorem}{Theorem}
-\title{A Counterexample to Duchi's Noncommutative AM--GM Conjecture (2012)}
+\title{Alternating-Path Projections for Duchi's Matrix AM--GM Inequality (2012)}
 \author{Alexey Kravatskiy}
 \date{}
 \slopcredit{Research led by OpenAI Dot}
 \begin{document}
 \maketitle
 \begin{abstract}
-Duchi asked whether the expected operator norm of a product of positive semidefinite matrices can only decrease when the indices are sampled without replacement. We construct a counterexample using twelve real orthogonal projections. For products of length \(n\) drawn from \(n\) projections, the ratio of the two expectations, with replacement divided by without replacement, can be \(\exp(-n+o(n))\). This is optimal at the exponential scale.
+We give a balanced alternating-path variant of the projection construction for Duchi's expected-norm matrix AM--GM inequality. De Sa refuted the inequality in 2020, and Liu established the sharp leading exponential rate in 2026 using path-Gram projections over all permutations. Our variant, for an even number \(n\) of matrices, uses one block per undirected alternating Hamilton path on two fixed classes of \(n/2\) labels, giving dimension \((n+1)((n/2)!)^2\). The ratio retains the known \(\exp(-n+O(\sqrt n))\) scale, and an exact recurrence gives \(50094036377/61917364224\) for twelve factors.
 \end{abstract}
 
 \section*{Original question}
 For positive semidefinite matrices \(A_1,\ldots,A_n\), write \(W_m\) and \(D_m\) for the averages of
-\(\|A_{i_1}\cdots A_{i_m}\|_{\rm op}\) over all ordered \(m\)-tuples and over ordered \(m\)-tuples of distinct indices, respectively. Duchi asked in 2012 whether \(D_m\le W_m\) for \(1\le m\le n\) \cite[Eqs.~(2)--(3)]{duchi2012}. 
+\(\|A_{i_1}\cdots A_{i_m}\|_{\mathrm{op}}\) over all ordered \(m\)-tuples and over ordered \(m\)-tuples of distinct indices, respectively. Duchi asked in 2012 whether \(D_m\le W_m\) for \(1\le m\le n\) \cite[Eqs.~(2)--(3)]{duchi2012}. 
 \begin{slopquestion}
 \[
  \frac{(n-m)!}{n!}\sum_{\substack{i_1,\ldots,i_m\\\text{distinct}}}
@@ -25,7 +25,7 @@ Does this hold for all positive semidefinite matrices and $m\le n$?
 \slopquestionsource{\href{https://proceedings.mlr.press/v23/duchi12/duchi12.pdf\#page=1}{Duchi (2012), Eqs.~(2)--(3)}.}
 \end{slopquestion}
 \section*{Related Work}
-Israel, Krahmer and Ward proved the inequality for \(m\le3\), more generally for any unitarily invariant norm \cite{ikw2016}. Placing the norm \emph{outside} the averages gives the separate Recht--R\'e conjecture, refuted by Lai and Lim \cite{lailim2020}. Georgiev et al.\ \cite[Problem~6.47]{alphaevolve2025} reposed the conjecture within a broader optimization problem for each fixed choice of parameters. Their AlphaEvolve searches over small matrix dimensions did not find a counterexample. We refute Duchi's general conjecture and determine the optimal exponential rate when $m=n$ and dimension may grow; we do not determine the exact constant for every fixed triple of parameters.
+Israel, Krahmer and Ward proved the inequality for \(m\le3\), more generally for any unitarily invariant norm \cite{ikw2016}. Placing the norm \emph{outside} the averages gives the separate Recht--R\'e conjecture, refuted by Lai and Lim \cite{lailim2020}. De Sa \cite[\S2.3]{desa2020} refuted Duchi's norm-inside-expectation conjecture using six projections and six factors. Georgiev et al.\ \cite[Problem~6.47]{alphaevolve2025} included a fixed-parameter optimization problem. Liu \cite[Theorem~5.3, Corollary~5.4 and \S6]{liu2026} gave path-Gram projection counterexamples and established the optimal leading exponential rate in unrestricted dimension. We record a variant with fixed balanced color classes and a smaller ambient dimension than Liu's stated all-permutation implementation, not a new refutation or a new optimal rate.
 
 \begin{theorem}
 There are twelve real orthogonal projections with
@@ -42,23 +42,25 @@ For every even \(n\ge2\), there are \(n\) real orthogonal projections with \(D_n
 \section{The construction}
 Let \(n=2d\), divide the labels into two classes of size \(d\), and take one real Euclidean block \(\mathbb R^{n+1}\) for each undirected alternating Hamilton path on these labels. In the block for \(h=(h_1,\ldots,h_n)\), set \(u_{h_j}=(e_j+e_{j+1})/\sqrt2\); orientation of the path is arbitrary. Let \(A_i\) be the direct sum of the rank-one projections \(u_i u_i^{\mathsf T}\), one per block. In a block the norm of the product is the product of the absolute inner products at its successive steps. An identical step gives \(1\), a step between neighbors on the path gives \(1/2\), and every other step gives \(0\).
 
-Thus a word is nonzero exactly when its unequal consecutive pairs form a simple alternating path on the visited labels (including a one-vertex path). Indeed, these pairs form a connected graph, and any simple alternating path on a subset extends to an alternating Hamilton path: append all missing labels at one end, starting with the color opposite to that endpoint. The remaining counts are equal if the used path has even order, and otherwise there is exactly one more missing label of the required starting color. If the word is nonzero, its norm is \(2^{-c}\) for \(c\) color switches. Consequently the sum \(S_{\rm dist}\) over distinct words is \(H_n2^{1-n}\), where \(H_n=2(d!)^2\) is the number of ordered alternating Hamilton paths.
+There are \(((n/2)!)^2\) such undirected paths: choose which color starts and order both colors, then identify the two orientations. Thus the literal dimension here is \((n+1)((n/2)!)^2\), compared with \(n\,n!\) in Liu's stated all-permutation family. Here only alternating distinct orders survive. This compares the stated implementations, not the least dimension needed for any counterexample.
 
-\section{The optimal exponential rate}
+Thus a word is nonzero exactly when its unequal consecutive pairs form a simple alternating path on the visited labels (including a one-vertex path). Indeed, these pairs form a connected graph, and any simple alternating path on a subset extends to an alternating Hamilton path: append all missing labels at one end, starting with the color opposite to that endpoint. The remaining counts are equal if the used path has even order, and otherwise there is exactly one more missing label of the required starting color. If the word is nonzero, its norm is \(2^{-c}\) for \(c\) color switches. Consequently the sum \(S_{\mathrm{dist}}\) over distinct words is \(H_n2^{1-n}\), where \(H_n=2(d!)^2\) is the number of ordered alternating Hamilton paths.
+
+\section{Recovering the known exponential rate}
 A word visiting \(r=n-j\) labels has \(r-1\) transitions to a new label and \(j\) other transitions. Encode its path by consecutive integers, the starting vertex at \(0\) and the first new transition to \(+1\). Visited vertices always form an interval; at a subsequent new transition the outward neighbor is determined by the current endpoint. Each new transition has weight \(1/2\). At any other transition, a stay has weight \(1\) and each of at most two visited neighbors has weight \(1/2\), so the total weight of these choices is at most \(2\). For fixed positions of the \(j\) non-new transitions, summing over encoded words gives weight at most \(2^{-(r-1)}2^j\), before assigning labels. The number of assignments to the used interval is
 \[
   2(d)_{\lfloor r/2\rfloor}(d)_{\lceil r/2\rceil}
     =\frac{H_n}{\lfloor j/2\rfloor!\,\lceil j/2\rceil!},
 \]
-where \((d)_k=d!/(d-k)!\). This holds also for \(r=1\). The sum \(S_{\rm all}\) over all words obeys
+where \((d)_k=d!/(d-k)!\). This holds also for \(r=1\). The sum \(S_{\mathrm{all}}\) over all words obeys
 \[
- \frac{S_{\rm all}}{S_{\rm dist}}
+ \frac{S_{\mathrm{all}}}{S_{\mathrm{dist}}}
  \le \sum_{j=0}^{n-1}
  \binom{n-1}{j}\frac{4^j}{\lfloor j/2\rfloor!\,\lceil j/2\rceil!}
  \le \sum_{j\ge0}\frac{(8n)^j}{(j!)^2}
  \le e^{4\sqrt{2n}} .
 \]
-For the last step retain the equal-index terms in the product of two exponential series for \(e^{\sqrt{8n}}\). The lower bound follows because \(S_{\rm all}\) includes \(S_{\rm dist}\); the two averaging denominators are \(n^n\) and \(n!\). Stirling's formula gives \(\log(W_n/D_n)=-n+o(n)\). In particular no positive universal lower constant for \(W_m/D_m\) exists. The lower bound \(n!/n^n\) for \(m=n\) holds for every family with \(D_n>0\).
+For the last step retain the equal-index terms in the product of two exponential series for \(e^{\sqrt{8n}}\). The lower bound follows because \(S_{\mathrm{all}}\) includes \(S_{\mathrm{dist}}\); the two averaging denominators are \(n^n\) and \(n!\). Stirling's formula gives \(\log(W_n/D_n)=-n+o(n)\). In particular no positive universal lower constant for \(W_m/D_m\) exists. The lower bound \(n!/n^n\) for \(m=n\) holds for every family with \(D_n>0\).
 
 \section{Twelve projections}
 For \(d=6\), scale all word norms by \(2^{11}\) and put
@@ -73,11 +75,12 @@ where \(P_k\) is a \(k\)-vertex path and \(V_0=0\). The weight of walks covering
 The two scaled sums are \(15\,613\,725\,624\) and \(1\,036\,800\). Dividing them by \(12^{12}\) and \(12!\), respectively, yields the stated rational ratio. This example does not assert that twelve is the minimum possible.
 
 \section*{AI Usage}
-OpenAI Dot developed the alternating-path projection construction, derived the sharp exponential rate, and computed the twelve-matrix ratio using the integer walk recurrence shown above. The asymptotic proof does not use computational search.
+OpenAI Dot developed the alternating-path variant, checked that it recovers the known exponential rate, and computed the twelve-matrix ratio using the integer walk recurrence shown above. The asymptotic proof does not use computational search.
 
 \section*{AI Reviewers}
-An independent review checked the exact Duchi formulation, the projection construction, the word count and rate estimate, and independently reproduced the twelve-matrix ratio.
+An independent review checked the exact Duchi formulation, the projection construction, the word count and rate estimate, and independently reproduced the twelve-matrix ratio. A subsequent source audit checked the priority and the distinctions from De Sa and Liu.
 
+\clearpage
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}
