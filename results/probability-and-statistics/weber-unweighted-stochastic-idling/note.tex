@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={When Waiting Improves Stochastic Scheduling (2011)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{When Waiting Improves Stochastic Scheduling (2011)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On two identical machines, four independent jobs with equal weights
+can be scheduled better by briefly leaving a machine idle than by
+any non-idling policy. Each processing time takes at most two
+strictly positive values. This disproves Richard Weber's general
+non-idling conjecture for expected total completion time. Four jobs
+are necessary for a counterexample on two machines.
+\end{abstract}
+
+\section{The conjecture}
+All jobs are available at time zero. Their processing times are
+independent with known distributions, but their realized lengths
+are not revealed on assignment. A policy observes completions and
+elapsed time, and may not preempt a job. Weber \cite{weber}
+asked whether there is always an optimal policy for expected
+unweighted total completion time that starts a job whenever a
+machine is free and some job has not started. Call such a policy
+\emph{non-idling}. Its definition includes time zero.
+
+\begin{theorem}\label{thm:main}
+For two identical machines there are four independent jobs with
+processing times supported on at most two strictly positive values
+each such that an idling policy gives an expected sum of start times
+of \(229\), whereas the minimum over non-idling policies is
+\(14797/64>229\). No such strict improvement is possible on \(m\)
+identical machines when there are at most \(m+1\) jobs.
+\end{theorem}
+
+A job's completion time is its start time plus its processing time.
+The total processing time is independent of the schedule, so it
+suffices to compare the expected sum of start times.
+
+\section{Four jobs on two machines}
+Use the following independent processing times:
+\[
+\begin{array}{c|c|c}
+\text{Job}&\text{Possible lengths}&\text{Probabilities}\\\hline
+ A & 1,\ 2048 & 7/8,\ 1/8\\
+ B & 256 & 1\\
+ C & 64,\ 512 & 1/2,\ 1/2\\
+ D & 128,\ 1024 & 3/4,\ 1/4
+\end{array}
+\]
+Start \(A\) at zero and leave the other machine idle until time~1.
+If \(A\) finishes at time~1, start \(C,D\) together and start \(B\)
+at their first completion. The expected sum of starts in this
+branch is \(3+\mathbb E\min(C,D)=147\), writing a job's name also
+for its processing time. If \(A\) is still running at time~1,
+start \(B,C,D\) in that order on the other machine. All fit before
+\(A\) finishes, and the expected sum of starts in this branch is
+\(3+2\cdot256+\mathbb E C=803\). The unconditional value is \(229\).
+
+\section{The best non-idling policy}
+Without \(A\) in the initial pair, both remaining starts are at
+least the first completion. The expected sum is at least \(288\),
+since \(\mathbb E\min(C,D)=144\) is smaller than
+\(\mathbb E\min(B,C)=\mathbb E\min(B,D)=160\).
+
+For an initial pair \(A,X\), if \(A=1\), none of the possible
+lengths of \(X\) has been ruled out. Starting \(Y\) at time~1
+gives \(1+\min(X,1+Y)\) for the sum of starts.
+If \(A=2048\), only one machine is available while there are
+unstarted jobs, since the total of their maximum lengths and that
+of \(X\) is \(1792\). The expected sum is \(2\mathbb E X+\mathbb E Y\),
+so independence makes the shorter-mean job the best choice of \(Y\).
+
+\[
+\begin{array}{c|c|r|c|r|r}
+ &\multicolumn{2}{c|}{A=1}&\multicolumn{2}{c|}{A=2048}&\\[-0.2em]
+ X&Y&\text{Expected sum}&Y&\text{Expected sum}&
+       \text{Unconditional}\\\hline
+ B&C&323/2&C&800&3861/16\\
+ C&D&1163/8&B&832&14797/64\\
+ D&C&1165/8&B&960&15835/64
+\end{array}
+\]
+Each row minimizes over the two candidates \(Y\) in each branch.
+The best non-idling first pair is \(A,C\); randomization cannot
+improve the minimum. The idling policy improves on it by \(141/64\)
+without necessarily attaining the overall optimum.
+
+\paragraph{Why four jobs are necessary.}
+For \(n\le m\), start all jobs at zero. For \(n=m+1\), fix the
+internal randomness of a candidate and record the jobs it would
+start along a history without completions. Pad this set to \(m\),
+start it at zero, and launch the last job at the first completion.
+For any realization, the candidate's first completed job lies in
+the set, so the new first completion is no later. The candidate
+starts at least one job at or after its first completion, while
+the new sum of starts is just the new first completion time.
+This pathwise bound also covers randomized candidates.
+
+\paragraph{Scope and prior work.}
+The wait ends at time~1 even if \(A\) has not finished. We refute
+the general claim with elapsed-time decisions, not a claim about
+decisions restricted to completions. Uetz \cite[Example~4.4]{uetz}
+used the same information principle with five jobs and unequal
+weights. With independent exponential times, shortest expected
+processing time is already optimal \cite{bruno}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
