@@ -1,6 +1,6 @@
 # Original question
 
-> “Building off of Theorem 14.6, do all two-vertex, rigid-foldable crease patterns have connected configuration spaces? ” *Thomas C. Hull, *Origametry* (2020), [Open Problem 14.3, p. 318](https://doi.org/10.1017/9781108778633.019) (Hull 2020).*
+> “Building off of Theorem 14.6, do all two-vertex, rigid-foldable crease patterns have connected configuration spaces? ” *Thomas C. Hull, Origametry (2020), [Open Problem 14.3, p. 318](https://doi.org/10.1017/9781108778633.019) (Hull 2020).*
 
 Hull’s configuration space records signed crease angles of actual noncrossing rigid foldings of a region of the plane (Hull 2020, Definition 13.9 and Section 14.2).
 
@@ -24,9 +24,9 @@ See the crease-pattern schematic in the PDF.
 
 The sector angles are $(a,b,\pi-a,\pi-b)$, with $a=2\arctan(3/2)$, $b=2\arctan(1/2)$, $a+b<\pi$. Write $R_d(v)$ for rotation about $d$ through $2\arctan v$. Angles are signed with respect to the counterclockwise traversal of each star. The shared crease has the same signed value at both stars: both its axis and the traversal from one common panel to the other reverse at $B$.
 
-For $0<\rho_1<\pi$, the only possible local tuples in half-angle tangents, $t=\tan(\rho_1/2)$, are $$\label{eq:modes}
+For $0<\rho_1<\pi$, the only possible local tuples in half-angle tangents, $t=\tan(\rho_1/2)$, are $$
   (t,2t,-t,2t) \quad\text{and}\quad (t,-t/7,t,t/7).$$ These are the standard two degree-four modes (Hull 2020, Theorem 13.22); here is a derivation including the endpoint exclusion needed here. For the folded unit rays $r_j$, compute $r_2\cdot r_4$ about $r_1$ and about $r_3$. Both expressions have the form $-\cos a\cos b-\sin a\sin b\cos\rho$, with $\rho$ the hinge angle at the intervening ray. Thus $\cos\rho_1=\cos\rho_3$. Computing $r_1\cdot r_3$ in the same way gives $\cos\rho_2=\cos\rho_4$. The quaternion lifts $q_j=(\cos(\rho_j/2),\sin(\rho_j/2)d_j)$ satisfy $q_1q_2=\eta q_4^{-1}q_3^{-1}$, $\eta=\pm1$, by the cyclic rotation identity. If $\rho_2=0$, this would require the nonparallel $d_1,d_3$ rotations to cancel. If $|\rho_2|=\pi$, then $|\rho_4|=\pi$, and the $xy$ component would require $d_2,d_4$ to be parallel. Neither is possible. Hence the tangents can be written $(t,u,\epsilon t,\kappa u)$ with $tu\ne0$ and $\epsilon,\kappa=\pm1$. Their common quaternion normalizations cancel. Scalar and vertical components give $$1-tu\cos a=\eta(1+\epsilon\kappa tu\cos a),\qquad
- tu\sin a=-\eta\epsilon\kappa tu\sin a.$$ So $\eta=1$, $\epsilon\kappa=-1$; the remaining components give $t(d_1+\epsilon d_3)+u(d_2+\kappa d_4)=0$, yielding <a href="#eq:modes" data-reference-type="eqref" data-reference="eq:modes">[eq:modes]</a>. The same equations verify the converse rotation identities, including the flat tuple at $t=0$.
+ tu\sin a=-\eta\epsilon\kappa tu\sin a.$$ So $\eta=1$, $\epsilon\kappa=-1$; the remaining components give $t(d_1+\epsilon d_3)+u(d_2+\kappa d_4)=0$, yielding the two displayed modes. The same equations verify the converse rotation identities, including the flat tuple at $t=0$.
 
 Fix the upper common panel in place. If both stars use the first mode, the lower one is rotated by $D_t=R_{e_x}(-t)$, and the two $3$–$4$ wings have rotations about $A,B$, respectively, $$F_t=R_{d_2}(2t)R_{d_3}(-t),\qquad G_t=R_{d_4}(2t).$$ The rotations of the other wings about $A,B$ are $R_{d_2}(2t)$ and $G_tR_{d_3}(-t)$, respectively. These follow by crossing the intervening rays starting at the upper panel; at $B$ the crossing across $-d_4$ is clockwise. The cyclic identities give the same lower panel at either star. This constructs a continuous, piecewise rigid map. Conversely the signed angles and the fixed upper panel determine the placement through successive hinge rotations. The arithmetic below follows from the formula $$R_d(v)w=\frac{(1-v^2)w+2v(d\times w)+2v^2(d\cdot w)d}{1+v^2}.$$
 
@@ -56,7 +56,7 @@ There is also a rigid folding from flat using all the creases. The first-mode ma
 # Separation in the full configuration space
 
 Take the relatively open subset specified by $$\pi/2<\rho_{AB}<2\arctan 2,\qquad
- \rho_{A,2}>\pi/2,\qquad \rho_{B,2}>\pi/2.$$ Each star must use the first mode in <a href="#eq:modes" data-reference-type="eqref" data-reference="eq:modes">[eq:modes]</a>. A limit of such tuples within the configuration space is therefore a first-mode tuple at some $t\in[1,2]$. Both endpoints are forbidden, and each other limit still satisfies the three strict inequalities. The set is thus also relatively closed. It contains the fold at $t=3/2$ but not the flat state, proving disconnectedness. Even if the angle endpoints were identified, the same argument applies: the closure of this set has every absolute angle at most $2\arctan 4<\pi$, strictly inside the common angle chart.
+ \rho_{A,2}>\pi/2,\qquad \rho_{B,2}>\pi/2.$$ Each star must use the first displayed mode. A limit of such tuples within the configuration space is therefore a first-mode tuple at some $t\in[1,2]$. Both endpoints are forbidden, and each other limit still satisfies the three strict inequalities. The set is thus also relatively closed. It contains the fold at $t=3/2$ but not the flat state, proving disconnectedness. Even if the angle endpoints were identified, the same argument applies: the closure of this set has every absolute angle at most $2\arctan 4<\pi$, strictly inside the common angle chart.
 
 # Related Work
 
