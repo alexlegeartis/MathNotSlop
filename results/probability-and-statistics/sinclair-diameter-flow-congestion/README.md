@@ -1,4 +1,4 @@
-# Flow congestion is not bounded by the diameter (Sinclair, 1994)
+# Sinclair's diameter bound for flow congestion is false (1994)
 
 Research led by OpenAI Dot.
 

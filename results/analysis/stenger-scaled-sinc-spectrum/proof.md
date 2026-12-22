@@ -14,17 +14,31 @@ Set $z=D^{1/2}u$. We have $\sum_jz_j=0$, and since $X$ commutes with $D^{1/2}$, 
 \frac{1-\cos(\pi t)}{\pi^2}.$$ Put $P(r)=\sum_j z_j e^{i\pi r x_j}$. The constant terms in this formula vanish in the quadratic form, because $P(0)=0$. The form is therefore $$-\int_0^1 \frac{|P(r)|^2+|P(-r)|^2}{2\pi^2r^2}\,dr
 -\frac{|P(1)|^2+|P(-1)|^2}{2\pi^2}.$$ The integrand is bounded at zero, and this expression is strictly negative. Indeed, equality would force $P$ to vanish on $(0,1)$; the derivatives of orders $0,\dots,m-1$ at zero would then give an invertible Vandermonde system forcing $z=0$. This contradicts the vanishing commutator form and completes the proof.
 
-# Related work and scope
+# Gaussian regularization
+
+The same conclusion holds when $K_{ij}=K_c(x_i-x_j)$, where $$K_c(t)=\int_0^t e^{-cs^2}\frac{\sin(\pi s)}{\pi s}\,ds,\qquad c\ge0 .$$ In particular this proves strict right-half-plane location for both Gaussian-regularized integration matrices of Baumann (Baumann 2026, sec. 3.1.3, Eqs. (62)–(68)): take consecutive integer nodes, the prefactor $h>0$, and $\omega=\tfrac12\operatorname{erf}(\pi/(2\sqrt c))$ for $c>0$ (and $\omega=\tfrac12$ for $c=0$). Baumann states strict positivity of the real parts; his diagonal-conjugation identity (79) gives nonnegativity, and we supply the exclusion of imaginary-axis eigenvalues.
+
+For $c>0$, the integrand in $K_c$ is the Fourier transform, in the convention $e^{it\xi}$, of the probability density $$\rho(\xi)=\frac{1}{2\pi}\int_{\xi-\pi}^{\xi+\pi}
+       \frac{e^{-u^2/(4c)}}{\sqrt{4\pi c}}\,du .$$ The density is even and strictly decreasing on $(0,\infty)$, since its derivative is proportional to the difference of the Gaussian at $\xi+\pi$ and $\xi-\pi$. Writing $\rho(\xi)=\int_{|\xi|}^\infty -\rho'(b)\,db$ gives $$e^{-ct^2}\frac{\sin(\pi t)}{\pi t}
+ =\int_0^\infty \frac{\sin(bt)}{bt}\,(-2b\rho'(b))\,db.$$ The mixing measure has mass one by Tonelli; the bounded sinc makes the integrations interchangeable. For every $b>0$, the kernel $t\int_0^t\sin(bs)/(bs)\,ds$ is $(\pi/b)^2 f(bt/\pi)$, where $f$ is the strictly conditionally negative definite kernel in the preceding proof. Thus $tK_c(t)$, a positive mixture of those kernels, has the same strict property on nonzero complex vectors with zero coordinate sum at distinct nodes. The same commutator contradiction excludes imaginary-axis eigenvalues. The case $c=0$ is the preceding theorem.
+
+# Related Work and Scope
 
 Han and Xu’s unscaled theorem is prior work. Okayama (Okayama 2025, sec. 1 and 9) distinguishes the strict spectral question in sinc convolution from a convergence proof that bypasses it. His finite single- and double-exponential collocation matrices are positive scalar multiples of $I^{(-1)}D$ with positive diagonal $D$. The conclusion concerns these matrices, or the nonzero spectrum of the corresponding finite-rank operators on the ambient function spaces. It does not assert diagonalizability. Conjectures about polynomial integration matrices on Gaussian nodes are different questions.
 
 # AI Usage
 
-OpenAI Dot developed the commutator argument and the strictly conditionally negative definite kernel representation.
+OpenAI Dot developed the commutator argument and the strictly conditionally negative definite kernel representation and the positive mixture extension.
 
 # AI Reviewers
 
-An independent OpenAI reviewer checked the complex quadratic form, the strictness argument, and the scope of the published spectral question.
+An independent OpenAI reviewer checked the complex quadratic form, the strictness argument, and the scope of the published spectral question. A separate reviewer checked the Gaussian mixture, the strictness, and Baumann’s stated normalization and scope.
+
+
+
+
+
+Baumann, Gerd. 2026. “On Runge–Kutta Methods Based on the Operators $\mathcal{J}^{\pm}$.” *Axioms* 15 (8): 573. <https://doi.org/10.3390/axioms15080573>.
 
 
 

@@ -1,0 +1,71 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Utility of M\"obius Ladders (2014)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine exactly how many vertices of a M\"obius ladder admit an individual expansion in an optimal \(L(2,1)\)-labeling, answering Question~2 of Bahls and Mahoney. The answer depends on the number of rungs modulo three. A finite integer certificate supplies a uniform upper bound, and short explicit label patterns attain it at every order.
+\end{abstract}
+
+\section*{Original Question}
+Bahls and Mahoney asked in 2014: \textit{What is \(U(M_n)\), for the M\"obius ladder \(M_n\)?} \cite[Question~2, p.~84]{bahlsmahoney2014} We write \(M_n\) for the ordinary cubic M\"obius ladder with \(n\) rungs and \(2n\) vertices \cite{mcsorley1998}. An \(L(2,1)\)-labeling assigns integers so that adjacent labels differ by at least two and labels at distance two are distinct. Its span is the largest label minus the smallest. For an optimal labeling, a vertex may be expanded if we can add a new vertex adjacent to it and all its neighbors, giving the new vertex a label in the existing range while keeping all original labels. The utility \(U(G)\) is the largest number of vertices where such an individual expansion is possible, over minimum-span labelings. Expansions are counted individually, not performed together.
+
+\section*{Related Work}
+Bahls and Mahoney determined utility for several families, including prism graphs \cite{bahlsmahoney2014}. Rojas and Diaz found the minimum span for the ordinary M\"obius ladder, but did not determine utility \cite{rojasdiaz2013}. We recover that span as part of the proof.
+
+\begin{theorem}
+For \(n=2,3,4\), \(U(M_n)=0\). For all \(n\ge5\),
+\[
+U(M_n)=\frac{2n-d_{n\bmod 3}}{3},\qquad (d_0,d_1,d_2)=(9,14,7).
+\]
+\end{theorem}
+
+\section*{Rung Words}
+A normalized labeling uses labels in \(\{0,\ldots,L\}\). A vertex is expandable exactly when its label can be changed by at least two without invalidating the labeling \cite[Lemma~4.1]{bahlsmahoney2014}: the added vertex sees the original adjacent and distance-two exclusion conditions, and is adjacent to the vertex being expanded.
+
+Write rung \(i\) as \((x_i,y_i)\), with a within-rung edge and corresponding rails joined between consecutive rungs. Extend the sequence by \((x_{i+n},y_{i+n})=(y_i,x_i)\). The conditions are
+\[
+|x_i-y_i|\ge2,\quad |x_i-x_{i+1}|,|y_i-y_{i+1}|\ge2,\quad
+x_i\ne y_{i+1},\ y_i\ne x_{i+1},\quad
+x_i\ne x_{i+2},\ y_i\ne y_{i+2}.
+\]
+These exhaust paths of length one and two, including across the twist.
+
+Form a directed graph on legal words of four rungs. An arc appends one rung and shifts away the first, enforcing the above conditions on the five-rung window. Give it weight \(w\) equal to the number of expandable vertices in the middle rung. For each of its two entries, forbid each label within one of the original label or of any of the three adjacent labels, and forbid the four distance-two labels. The vertex counts if any label survives. Let \(J\) swap the rails at every rung; it preserves arc weights. A labeling of \(M_n\) is exactly a length-\(n\) walk \(s\to Js\), of weight equal to its number of expandable vertices. To see the reverse implication, append the \(J\)-image of the walk and repeat; this gives exactly the twisted sequence of rungs. A positive-weight walk can rotate its start to a positive arc. Continuing across the former endpoint uses \(J\)-image arcs, so the new walk still has relative endpoint \(J\) of its own start.
+
+\section*{Upper Bound for Every Order}
+At \(L=5\), the state graph has 32 states and 36 arcs. The checker verifies that no state \(s\) can reach \(Js\). Hence for \(n\ge3\) the minimum span is at least six. At \(L=6\), there are 1248 states, 3320 arcs of weight zero and 64 arcs of weight one. Put cost \(2-3w\) on each arc, so a walk of length \(n\) and utility \(W\) has cost \(2n-3W\). Lift the state graph to three phases, advancing the phase by one modulo three along every arc.
+
+The certificate computes an integer potential \(\phi\) and checks that every reduced arc cost \(c'(u,v)=2-3w+\phi(u)-\phi(v)\) is nonnegative. For each of the 40 tails \(s\) of positive arcs, it checks a function \(D\) on the lift with \(D(s,0)=0\) and \(D(v)\le D(u)+c'(u,v)\) on every lifted arc. These inequalities imply that any walk ending at \((Js,r)\) has original cost at least \(D(Js,r)+\phi(Js)-\phi(s)\). The minima over the 40 starts for phases \(0,1,2\) are \(9,14,7\), respectively. This is a finite integer comparison, independent of \(n\), bounding every positive-utility walk. For \(n\ge5\) a zero-utility walk already satisfies the bound.
+
+\section*{Optimal Labelings}
+Here \(xy\) denotes the rung \((x,y)\). The following witnesses, including distances across the twist, are checked by the certificate:
+\[
+\begin{array}{c|l|c}
+n & \text{rung word} & W \\ \hline
+5 & 04,52,30,14,62 & 1\\
+6 & 14,36,52,14,60,25 & 1\\
+7 & 14,36,52,14,30,62,05 & 0\\
+8 & 03,25,41,03,25,40,62,14 & 3
+\end{array}
+\]
+The triples \(14,36,52\) and \(03,25,41\), when repeated, each give a length-three closed walk of weight two. The first is based at the initial four-rung state of the words for \(n=6,7\) and the second at the initial state for \(n=8\). Inserting any number of copies of the appropriate closed walk preserves the twisted endpoint. Thus the witnesses prove span six and attain the upper bound in all three residue classes.
+
+For completeness, \(M_2=K_4\), whose minimum-span labels \(0,2,4,6\) are rigid. For \(M_3=K_{3,3}\) every label is distinct because the diameter is two. The sorted label order must switch between the two parts at least once, requiring a gap. Span six is attained by \(0,1,2\) and \(4,5,6\) on the two parts, and every optimum has exactly one gap separating the two parts. No vertex can use this label, because one of the two gap endpoints is adjacent to it. The graph \(M_4\) also has diameter two, so it needs eight distinct labels. The order \(0,2,4,6,1,3,5,7\) of vertices along increasing label has consecutive vertices nonadjacent in \(C_8\) with antipodal edges, and attains span seven. Since all labels are occupied, no expansion is possible.
+
+\section*{Reproduction}
+Run \texttt{node verify.js}. The verifier constructs the two finite rung graphs directly, checks the reachability obstruction for span five with the rail-reversed targets, validates all integer potential inequalities, and checks the four base words and the three insertion loops. The finite comparison certifies the formula for all orders through the argument above; no search over ladder size is used.
+
+\section*{AI Usage}
+An OpenAI research agent found the twisted rung model, the finite deficit certificate, and the repeating optimal labelings.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the original question, the local expansion conditions, the twisted-walk correspondence, the phase and potential inequalities, the repeatable witnesses and the small cases. The reviewer replayed the unchanged verifier and obtained the same exact minima.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
