@@ -1,0 +1,124 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Random Walks Meet Before a Stationary Trap (2012)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Random Walks Meet Before a Stationary Trap (2012)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two independent walkers on any finite irreducible reversible chain,
+started from stationarity, meet before either finds an independent
+stationary trap with probability at least \(16/729\), counting ties.
+This answers Addario-Berry's two equivalent questions about whether
+that probability has a positive bound independent of the chain.
+\end{abstract}
+
+\section{The question}
+
+Let \(X,Y\) be independent copies of a finite irreducible reversible
+continuous-time Markov chain, each started from its stationary law
+\(\pi\). Draw \(Z\) independently from \(\pi\) and leave it fixed.
+Write \(M=\inf\{t\ge0:X_t=Y_t\}\) and \(H_X(z)=\inf\{t\ge0:X_t=z\}\),
+with \(H_Y(z)\) defined analogously. Addario-Berry
+\cite[OP~2.1--2.2]{addarioberry2022} asks for a positive uniform lower
+bound on \(\mathbb P(M\le\min(H_X(Z),H_Y(Z)))\), or equivalently for a
+uniform upper bound below one on the expected stationary mass visited
+strictly before meeting.
+
+\begin{theorem}\label{thm:main}
+For every such chain,
+\[
+ \mathbb P\bigl(M\le\min(H_X(Z),H_Y(Z))\bigr)\ge\frac{16}{729}.
+\]
+In particular, the expected stationary mass visited by the two walkers
+strictly before meeting is at most \(1-16/729\).
+\end{theorem}
+
+Addario-Berry, Oliveira, Peres, and Sousi \cite[Theorem~1.2]{abops2016}
+proved a uniform bound when the chain is transitive. Their
+Conjecture~1.5 asks for \(1/3\) for all reversible chains.
+Theorem~\ref{thm:main} removes transitivity at the cost of a smaller
+constant; it does not settle the conjectured \(1/3\).
+
+\section{Proof}
+
+Let \(p_t(x,y)\) be the transition kernel. For \(s>0\) set
+\[
+ g_x(s)=\frac{s}{\pi(x)}\int_0^\infty e^{-st}p_t(x,x)\,dt .
+\]
+An orthonormal eigenbasis \((\phi_i)\) of the generator in \(L^2(\pi)\),
+with \(\phi_0=1\) and nonzero eigenvalues \(-\lambda_i<0\), gives
+\[
+ \frac{p_t(x,x)}{\pi(x)}=1+\sum_{i>0}\phi_i(x)^2e^{-\lambda_i t},
+ \qquad
+ g_x(s)=1+\sum_{i>0}\phi_i(x)^2\frac{s}{s+\lambda_i}.
+\]
+Thus \(p_t(x,x)\) is nonincreasing in \(t\), and \(g_x(s)\) increases
+continuously from \(1\) to \(1/\pi(x)\), strictly for a nonsingleton
+chain. Stationarity gives expected discounted occupation of \(z\) equal
+to \(\pi(z)/s\); the strong Markov property at the first hit \(H_z\)
+factors the same expectation as the discount to that hit times
+the expected occupation starting at \(z\). Consequently
+\begin{equation}\label{eq:hit}
+ \mathbb E_\pi e^{-s H_z}=\frac{1}{g_z(s)}.
+\end{equation}
+
+Set \(C=9/2\). If \(\max_x\pi(x)\ge1/C\), the two walkers start together
+with probability at least \(1/C^2=4/81\), which suffices. Otherwise
+each \(g_x\) crosses \(C\) at a unique rate \(r_x\).
+Choose \(s\) as the smallest crossing rate with
+\(\pi\{x:r_x\le s\}\ge1/3\). Then
+\[
+ A=\{x:g_x(s)\le C\}=\{x:r_x\ge s\},\qquad
+ B=\{z:g_z(s)\ge C\}=\{z:r_z\le s\}
+\]
+have masses \(q=\pi(A)\ge2/3\) and \(\pi(B)\ge1/3\).
+The sets may overlap at equality.
+
+Fix \(z\in B\) and let
+\[
+ W_z=\int_0^\infty e^{-st}
+ \frac{\mathbf 1\{X_t=Y_t\in A,\ t<\min(H_X(z),H_Y(z))\}}{\pi(X_t)}\,dt .
+\]
+Reversing the stationary path on \([0,t]\) gives
+\(\mathbb P_\pi(X_t=x,H_z>t)=\pi(x)\mathbb P_x(H_z>t)\).
+By independence,
+\[
+ \mathbb E W_z=\int_0^\infty e^{-st}
+       \sum_{x\in A}\pi(x)\,\mathbb P_x(H_z>t)^2\,dt .
+\]
+Apply Jensen's inequality under the product of \(\pi\) conditioned on
+\(A\) and the exponential density \(se^{-st}\,dt\). By \eqref{eq:hit},
+the integrated loss of survival mass over \(A\) is at most the
+unrestricted loss \(1/g_z(s)\le 1/C\). Hence
+\begin{equation}\label{eq:lower}
+ s\mathbb E W_z\ge \frac{(q-1/C)^2}{q}
+   \ge \frac{(2/3-2/9)^2}{2/3}=\frac8{27}.
+\end{equation}
+
+Let \(T\) be the first meeting in \(A\). The integral defining \(W_z\)
+is zero before \(T\), and it vanishes unless \(T\) precedes both hits
+of \(z\). On that event, conditional on the path through \(T\) and
+the meeting site \(x\in A\), discard the discount already accumulated
+and the restriction of avoiding \(z\) thereafter. The strong Markov
+property bounds the remaining expected integral by
+\[
+ \int_0^\infty e^{-st}\sum_y\frac{p_t(x,y)^2}{\pi(y)}\,dt
+   =\int_0^\infty e^{-st}\frac{p_{2t}(x,x)}{\pi(x)}\,dt
+   \le \frac{g_x(s)}s\le\frac Cs .
+\]
+The equality uses detailed balance and the semigroup law.
+Together with \eqref{eq:lower}, this gives
+\(\mathbb P(T<\min(H_X(z),H_Y(z)))\ge 16/243\).
+Since \(M\le T\), averaging over \(z\in B\) proves the probability
+bound. Its complement is exactly the event that the independent
+stationary draw belongs to the range visited strictly before \(M\),
+which proves the second assertion.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
