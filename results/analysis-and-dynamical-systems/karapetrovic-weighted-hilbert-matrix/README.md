@@ -1,11 +1,10 @@
-# A Counterexample to Karapetrović’s Weighted Hilbert-Matrix Norm Conjecture (2017)
-
-Full negative answer to [Karapetrović’s conjecture, p. 516](https://doi.org/10.1017/S0017089517000258), by a strict inequality for finite p along a ray in the original weighted Bergman parameter domain. Dai’s earlier weighted supremum norm result is distinct and credited. The exact finite-p norms are not computed.
-
+# A Family of Counterexamples to Karapetrović’s Weighted Hilbert-Matrix Norm Conjecture (2017)
 
 Written by Alexey Kravatskiy.
 
 Research led by OpenAI Dot.
 
-[Full proof](proof.md) · [PDF](note.pdf) · [LaTeX source](note.tex)
+Extends the prior finite-p counterexample of [Wulan, Zhou and Zhu, Theorem 1.1](https://arxiv.org/abs/2607.23540) from one fixed ray to every ray above Dai’s limiting threshold, for sufficiently large p depending on the ray. The transfer is analytic and does not compute the finite-p norms or provide the earlier explicit cutoff.
 
+
+[Full proof](proof.md) · [PDF](note.pdf)

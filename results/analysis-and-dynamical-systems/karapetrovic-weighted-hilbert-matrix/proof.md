@@ -6,7 +6,7 @@ Karapetrović’s conjecture, published online in 2017 and in print in 2018, ass
 
 # Related Work
 
-The author proved the lower bound. Bao, Tian and Wulan recently confirmed equality on additional regions of this parameter domain (Bao, Tian, and Wulan 2026). A separate problem concerns the Hilbert matrix on the weighted supremum (Korenblum) space with weight $(1-|z|^2)^\gamma$. Dai showed in 2022 that this supremum-space norm exceeds $\pi/\sin(\pi\gamma)$ exactly when $\gamma>\gamma_0$, where $\gamma_0$ is the unique root in $(1/2,1)$ of $(2\gamma_0-1)B(1/2,1-\gamma_0)/2=1$ (Dai 2022, Theorem 3.3); his Theorem 3.1 identifies the witness $(1-z^2)^{-\gamma}$. We show that the strict inequality persists at finite $p$, in the spaces of the original conjecture. For the direct counterexamples above $\sqrt3-1$, we also give a short self-contained estimate for Dai’s witness.
+The author proved the lower bound. Bao, Tian and Wulan recently confirmed equality on additional regions of this parameter domain (Bao, Tian, and Wulan 2026). Wulan, Zhou and Zhu disproved the finite-$p$ conjecture in July 2026: with $a_0=800001/1000000$, their Theorem 1.1 gives strict inequality at $\alpha=a_0p-2$ for every real $p\ge1100000$, using $(1-z^2)^{-4/5}$, a certified scalar estimate, and monotonicity (Wulan, Zhou, and Zhu 2026). A separate problem concerns the Hilbert matrix on the weighted supremum (Korenblum) space with weight $(1-|z|^2)^\gamma$. Dai showed in 2022 that this supremum-space norm exceeds $\pi/\sin(\pi\gamma)$ exactly when $\gamma>\gamma_0$, where $\gamma_0$ is the unique root in $(1/2,1)$ of $(2\gamma_0-1)B(1/2,1-\gamma_0)/2=1$ (Dai 2022, Theorem 3.3); his Theorem 3.1 identifies the witness $(1-z^2)^{-\gamma}$. We use a limiting-to-finite transfer to extend the refutation to every fixed ray above Dai’s threshold, at sufficiently large finite $p$, in the spaces of the original conjecture, without an explicit cutoff. For the direct counterexamples above $\sqrt3-1$, we also give a short self-contained estimate for Dai’s witness.
 
 
 
@@ -60,6 +60,12 @@ Dai, Jineng. 2022. “Norm of the Hilbert Matrix Operator on the Korenblum Space
 
 
 Karapetrović, Boban. 2018. “Norm of the Hilbert Matrix Operator on the Weighted Bergman Spaces.” *Glasgow Mathematical Journal* 60 (3): 513–25. <https://doi.org/10.1017/S0017089517000258>.
+
+
+
+
+
+Wulan, Hasi, Mengmeng Zhou, and Jian-Feng Zhu. 2026. “Hilbert Matrix Norms on Weighted Bergman Spaces: Even Exponents and a Counterexample to the Beta Formula.” <https://doi.org/10.48550/arXiv.2607.23540>.
 
 
 

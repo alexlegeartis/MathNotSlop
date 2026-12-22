@@ -6,48 +6,49 @@ The source compares orders of growth: it records a square-root lower bound for d
 
 # Related Work
 
-Conder and Potočnik catalogue and enumerate cubic edge-transitive graphs, including the semisymmetric class (Conder and Potočnik 2026). Honeycomb tori give classical square-root-scale examples; see the nanotorus diameter study (Andova et al. 2024). The external input to the upper bound is the moderate-growth theorem of Tessera and Tointon (Tessera and Tointon 2021, Corollary 2.8). We use it only in the regime where diameter is already at least the square root of the order.
+Conder and Potočnik catalogue and enumerate cubic edge-transitive graphs, including the semisymmetric class (Conder and Potočnik 2026). Honeycomb tori give classical square-root-scale examples; see the nanotorus diameter study (Andova et al. 2024). Tessera and Tointon (Tessera and Tointon 2021) give a general structure theorem for vertex-transitive graphs of polynomial growth, including a moderate-growth result. Our proof does not use this theorem or a classification of edge-transitive graphs.
 
 
 
-**Theorem 1**. *There is an absolute $C$ such that a regular edge-transitive graph of odd degree and order $n$ has diameter at most $C\sqrt n$. The maximum diameter of a cubic edge-transitive graph on at most $N$ vertices is $\Theta(\sqrt N)$.*
+**Theorem 1**. *There is an absolute $c>0$ such that in every connected simple regular edge-transitive graph of odd degree and order $n$, every ball of integer radius $r\ge1$ has at least $c\min(r^2,n)$ vertices. In particular its diameter is at most $C\sqrt n$ for an absolute $C$, and the maximum diameter of a cubic edge-transitive graph on at most $N$ vertices is $\Theta(\sqrt N)$.*
 
 
 
-# The spectral lower bound
+# Odd valency and a spectral band
 
-Let $G$ have odd degree $d$ and let $\lambda$ be the first positive eigenvalue of $I-A/d$, where $A$ is its adjacency matrix. We may assume $\lambda<1$, since otherwise $\lambda n\ge1$. Choose a real orthonormal basis of this eigenspace and let $F(v)$ be its evaluations at $v$.
+Let $G$ have odd degree $d$, and let $L=I-A/d$, with adjacency matrix $A$. Take $0<\epsilon\le1/2$, and write $\lambda_1,\ldots,\lambda_k$ for all eigenvalues in $[\epsilon/2,\epsilon]$, including multiplicities. We may assume $k>0$. Choose a real orthonormal eigenbasis $f_1,\ldots,f_k$ for this spectral subspace, with counting measure in the inner product, and put $F(v)=\sqrt{n/k}(f_j(v))_{j=1}^k$.
 
-The automorphism group acts orthogonally on these vectors. Edge transitivity gives either one vertex orbit or two orbits forming the sides of a bipartition. In the first case all $\|F(v)\|$ are equal. In the second, the sides have equal size by regularity, and the norms are constant on each side. In block notation for an eigenvector $(u,w)$ of $A$ with eigenvalue $\mu=d(1-\lambda)\ne0$, its equations are $Bw=\mu u$ and $B^{\mathsf T}u=\mu w$. Taking inner products with $u,w$ gives $\|u\|=\|w\|$. Summing this equality of squares over the eigenspace basis shows that the two constant evaluation norms coincide. We may therefore scale so that all $F(v)$ are unit vectors. Edge transitivity and the eigenvector equation give $$\sum_{w\sim v}F(w)=d(1-\lambda)F(v),
-  \qquad \|F(w)-F(v)\|=s:=\sqrt{2\lambda}\quad(w\sim v).$$
+Automorphisms preserve the band, so act orthogonally on the vectors $F(v)$. There are either one vertex orbit or two orbits forming the sides of a bipartition (consider the endpoints of one edge). For one orbit, evaluation norms are constant. For two, the sides are equally large by regularity. Their evaluation norms are constant separately, and agree: in bipartite block notation an adjacency eigenvector $(u,w)$ of nonzero eigenvalue $\mu=d(1-\lambda_j)$ satisfies $Bw=\mu u$ and $B^{\mathsf T}u=\mu w$. Inner products with $u,w$ give $\|u\|^2=\|w\|^2$. Sum over the band basis and divide by the side sizes. In either case all $F(v)$ have norm one by the chosen normalization.
 
-The stabilizer of any $v$ is transitive on its neighbors. This is immediate in the two-orbit case. In the one-orbit case, if the graph were not arc-transitive, one of the two arc orbits would orient the edges with constant in- and out-degree, equal by counting arcs, contrary to the parity of $d$.
+Edge transitivity gives a constant edge length $s=\|F(w)-F(v)\|$ for $w\sim v$. With $\Lambda=\mathrm{diag}(\lambda_1,\ldots,\lambda_k)$, the eigenvector equations give $\sum_{w\sim v}F(w)=d(I-\Lambda)F(v)$, so $$\frac{s^2}{2}=\langle F(v),\Lambda F(v)\rangle,
+  \qquad \epsilon\le s^2\le2\epsilon.$$ Write $\delta_w=(F(w)-F(v))/s$ and $m_v=d^{-1}\sum_{w\sim v}\delta_w=-\Lambda F(v)/s$ for these unit increments and their mean at $v$. Then $\|m_v\|\le\epsilon/s\le s$.
 
-For fixed $v$ and its neighbors $w$, put $$\delta_w=\frac{F(w)-F(v)}s,\qquad
- \tau_w=\delta_w+\frac{s}{2}F(v).$$ The tangent vectors $\tau_w$ are perpendicular to $F(v)$, have squared norm $1-s^2/4$, and sum to zero. Their covariance without the factor $1/d$, $M=\sum_{w\sim v}\tau_w\tau_w^{\mathsf T}$, is invariant under the stabilizer of $v$. If its largest positive eigenvalue were simple, its eigenline would be invariant. For a unit vector $u$ on that line all $|\langle u,\tau_w\rangle|$ would be equal by transitivity, and nonzero by positivity. An odd number of equal-magnitude signs cannot sum to zero. Thus every largest positive eigenvalue has multiplicity at least two, and $\|M\|\le\operatorname{tr}(M)/2\le d/2$. The full covariance of the $\delta_w$ additionally has an orthogonal normal block of eigenvalue $ds^2/4\le d/2$. Consequently $$\sum_{w\sim v}\langle u,\delta_w\rangle^2\le d/2
- \quad\text{for every unit vector }u.
- \tag{1}$$
+The vertex stabilizer acts transitively on neighbors: in the case of two vertex orbits any map from one incident edge to another fixes the distinguished endpoint; in the one-orbit case failure of arc transitivity would split the arcs into two orbits with exactly one arc over each edge in each orbit. One orbit would orient the edges with constant in- and out-degree, equal by counting arcs, impossible for odd $d$. Thus the centered increments $\tau_w=\delta_w-m_v$ sum to zero and their covariance $M=\sum_{w\sim v}\tau_w\tau_w^{\mathsf T}$ is invariant under the transitive stabilizer action. If its top eigenvalue were both simple and positive, its eigenline would be preserved by this action. The projections of the $\tau_w$ on it would have a constant nonzero absolute value, and could not sum to zero as there are an odd number of them. Hence its largest eigenvalue is at most half its trace (or it is zero), and $\mathrm{tr}(M)\le d$. Adding back the mean gives, for each unit vector $u$, $$\tag{1}
+  \sum_{w\sim v}\langle u,\delta_w\rangle^2
+  \le d(1/2+s^2).$$
 
-Fix $o$ and write $r_v=\|F(v)-F(o)\|/s$ and $V(t)=|\{v:r_v\le t\}|$. Adjacent radii differ by at most one. For $r_v>0$, set $u=(F(v)-F(o))/(sr_v)$ and $z=r_w-r_v$. The identity $2r_v(z-\langle u,\delta_w\rangle)=1-z^2$ and $|z|\le1$ imply $$z^2\le \langle u,\delta_w\rangle^2+1/r_v.$$ Together with equation (1) and the eigenvector equation this gives $$\sum_{w\sim v}(r_w-r_v)^2\le d/2+d/r_v,\qquad
- \sum_{w\sim v}(r_w^2-r_v^2)=d(1-s^2r_v^2/2).
- \tag{2}$$
+# A shell estimate
 
-#### Shell estimate.
+Fix $o$ and set $r_v=\|F(v)-F(o)\|/s$ and $V(t)=|\{v:r_v\le t\}|$. Along every edge $|r_w-r_v|\le1$. When $r_v>0$, set $z=r_w-r_v$ and $u=(F(v)-F(o))/(s r_v)$. Squaring gives $2r_v(z-\langle u,\delta_w\rangle)=1-z^2$. Since $|z|,|\langle u,\delta_w\rangle|\le1$, we have $z^2\le\langle u,\delta_w\rangle^2+1/r_v$. Thus (1) and direct expansion give $$\begin{aligned}
+  \sum_{w\sim v}(r_w-r_v)^2&\le d(1/2+s^2+1/r_v) \qquad (r_v>0), \tag{2}\\
+  \sum_{w\sim v}(r_w^2-r_v^2)&\ge d(1-2sr_v). \tag{3}
+\end{aligned}$$ Indeed the second sum is $d(1+2r_v\langle u,m_v\rangle)$ for $r_v>0$, and $d$ for $r_v=0$.
 
-Take $a\ge16$, let $b=a+2+\sqrt a$, and assume $b\le R:=1/(2s)$. Sum the second identity of equation (2) over $r_v\le t$. Internal edge contributions cancel, leaving the sum of $r_w^2-r_v^2$ over edges crossing $t$ in increasing order. Integrating over $a+1\le t\le b-1$, the lower bound is $$d\sqrt a\,\bigl(1-s^2(b-1)^2/2\bigr)V(a).$$ Only edges with both endpoints in the shell $a<r_v\le b$ contribute on a set of positive measure, since a radius changes by at most one across an edge. An edge contributes at most $2b(r_w-r_v)^2$ to the integral. The first inequality of equation (2), summed over shell vertices, counts every such edge twice. Hence the integral is at most $$b\bigl(d/2+d/a\bigr)\bigl(V(b)-V(a)\bigr).$$ We have proved $$\frac{V(b)}{V(a)}\ge 1+
-  \frac{2\sqrt a}{b}\frac{1-s^2(b-1)^2/2}{1+2/a}.
- \tag{3}$$ To iterate with summable errors, put $t=a^{-1/2}$, $\eta=s^2(b-1)^2/2$, and write $b/a=1+\Delta$, where $\Delta=t+2t^2\le3t/2$. The added term $z$ in equation (3) satisfies $z\le2t$ and $z\ge2t(1-\eta-\Delta-2/a)$. Therefore $\log(1+z)\ge z-z^2/2$ and $2\log(1+\Delta)\le2\Delta$ give $$\log(V(b)/V(a))\ge 2\log(b/a)-10/a-2s^2a^{3/2},
- \tag{4}$$ using $b\le(11/8)a$ for the last term.
+Put $R=1/(8s)$. For $a\ge16$, let $b=a+2+\sqrt a\le R$. Sum (3) over $r_v\le t$ and integrate in $a+1\le t\le b-1$. The sum equals the outward flux of $r_w^2-r_v^2$ across the boundary of this set, since all internal edges cancel. The integral is at least $d\sqrt a(1-2s(b-1))V(a)$. An edge contributing on a set of thresholds of positive measure has both ends strictly between $a$ and $b$ since its radial length is at most one. Its integral is at most $2b(r_w-r_v)^2$: the flux at each threshold is at most $2b|r_w-r_v|$ and the threshold interval length at most $|r_w-r_v|$. Summing (2) over the shell counts each such edge twice. Consequently $$\tag{4}
+ \frac{V(b)}{V(a)}\ge 1+\frac{2\sqrt a}{b}\frac{1-2s(b-1)}{1+2s^2+2/a}.$$
 
-If $R\ge32$, start at $a_0=16$ and take $a_{i+1}=a_i+2+\sqrt{a_i}$ up to the last $a_m\le R$. Then $a_m\ge R/2$ and $\sqrt{a_{i+1}}-\sqrt{a_i}\ge1/3$. Thus $\sum_{i<m}a_i^{-1}\le\sum_{i\ge0}(4+i/3)^{-2}<1$. Also $$\sum_{i<m}a_i^{3/2}\le\sum_{i<m}a_i(a_{i+1}-a_i)\le a_m^2/2.$$ Summing equation (4) and using $V(16)\ge1$ gives $n\ge V(a_m)\ge e^{-11}(R/32)^2$. If $R<32$, then $\lambda=s^2/2>1/8192$. In all cases there is an absolute $c>0$ such that $\lambda\ge c/n$.
+For explicit losses, put $t=1/\sqrt a$, $\Delta=(b-a)/a=t+2t^2$, $\eta=2s(b-1)$ and write the added term in (4) as $z$. Then $z\le2t$ and $$z\ge2t(1-\eta-\Delta-2s^2-2/a).$$ For the lower inequality, use $1-(1-\eta)/((1+\Delta)(1+2s^2+2/a))\le\eta+\Delta+2s^2+2/a$, by bounding the complement of a product of numbers in $[0,1]$ by the sum of their complements. Combining $\log(1+z)\ge z-z^2/2$ with $2\log(1+\Delta)\le2\Delta$ gives $$\log\!\frac{V(b)}{V(a)}\ge2\log\!\frac ba
+     -\frac{10}{a}-6s\sqrt a-\frac{4s^2}{\sqrt a}.$$ In fact the terms independent of $\eta,s^2$ cost at most $8t^2+8t^3\le10t^2$ and $2t\eta=4s(b-1)/\sqrt a\le6s\sqrt a$ since $b/a\le 11/8$. If $R\ge32$, start at $a_0=16$ and take $a_{i+1}=a_i+2+\sqrt{a_i}$ up to the last $a_m\le R$. Then $a_m\ge R/2$ and $\sqrt{a_{i+1}}-\sqrt{a_i}\ge1/3$. Hence $\sum_{i<m}1/a_i<1$, by summing $(4+i/3)^{-2}$; also $\sum_{i<m}\sqrt{a_i}\le a_m$ by telescoping the increments, and $\sum_{i<m}1/\sqrt{a_i}\le a_m/16$. The total log loss is less than $10+6/8+s/32<11$. Using $V(16)\ge1$ yields $$V(a_m)\ge e^{-11}(R/32)^2=\frac{e^{-11}}{2^{16}s^2}.$$ For $r_v\le R$, the unit vectors satisfy $\langle F(v),F(o)\rangle\ge1-1/128$, whose square is at least $1/2$. Orthogonality in the original eigenbasis gives $\sum_v\langle F(v),F(o)\rangle^2=n/k$. Thus $V(a_m)\le2n/k$, and $$k\le 2^{17} e^{11} n s^2\le A_0 n\epsilon,\qquad A_0=2^{18}e^{11}.$$ If $R<32$, then $\epsilon\ge s^2/2>2^{-17}$, so the same band bound follows from $k\le n$. Summing over dyadic bands (which may overcount endpoints) now gives $$\tag{5}
+ \#\{j:0<\lambda_j(L)\le\epsilon\}\le2 A_0 n\epsilon
+ \qquad (0<\epsilon\le1/2).$$
 
-# From the eigenvalue to the diameter
+# Heat kernel and actual graph balls
 
-Write $D=\operatorname{diam}(G)$. We may take $D\ge \sqrt n$ and $n$ large, since the other cases are automatic after increasing the absolute constant. In the vertex-transitive case, Tessera–Tointon (Tessera and Tointon 2021, Corollary 2.8) with exponent $1/3$ guarantees that every radius-$D/4$ ball has at least $\rho n$ vertices for some absolute $\rho>0$. Indeed the theorem gives uniform moderate growth once the diameter is at least the cube root of the order, a stronger requirement than its diameter condition with the one-ball correction.
+Write $K_t=e^{-tL}$ in counting measure. The orthogonal projection onto each eigenspace with $0<\lambda\le1/2$ has constant diagonal, equal to its multiplicity divided by $n$, by the same evaluation-norm argument as for bands. The zero eigenspace contributes $1/n$ since $G$ is connected. By (5), the number of positive eigenvalues at most both $a$ and $1/2$ is at most $2A_0 na$ for every $a>0$. Integrating $e^{-t\lambda}=\int_\lambda^\infty t e^{-ta}\,da$ gives a diagonal contribution at most $2A_0/t$ from these small positive eigenvalues. The rest contributes at most $e^{-t/2}\le1/t$ because the sum of projection diagonals is $1$. Therefore, with $C_0=2A_0+1$, $$|K_t(v,w)|\le 1/n+C_0/t .$$ The bound off the diagonal follows by Cauchy–Schwarz for the positive definite operator $K_t$.
 
-For a non-vertex-transitive $G$, take the graph $H$ on one bipartition side, joining distinct vertices at distance two in $G$. It is vertex-transitive, and its distances are half the original distances on that side. By moving diameter endpoints to that side at cost at most one each, $$(D-2)/2\le\operatorname{diam}(H)\le D/2.$$ For large $n$, $D\ge\sqrt n$ implies $\operatorname{diam}(H)\ge |V(H)|^{1/3}$. Its radius-$\lfloor D/10\rfloor$ balls thus contain a fixed positive fraction of its $n/2$ vertices, by the same moderate-growth statement. Every radius-$D/4$ ball in $G$ contains one of these half-square balls, centered at its own center if it is on the chosen side, and at a neighbor otherwise. This gives the same conclusion with a possibly smaller absolute $\rho$.
+If a nonzero real function $f$ has support size $S\le n/4$, let $\mathcal R(f)=\langle f,Lf\rangle/\|f\|_2^2$. Spectral Jensen’s inequality gives $\langle f,K_t f\rangle\ge e^{-t\mathcal R(f)}\|f\|_2^2$. With $t=4C_0S$, the kernel bound and $\|f\|_1^2\le S\|f\|_2^2$ give $\langle f,K_t f\rangle\le\|f\|_2^2/2$. In particular $\mathcal R(f)\ge \kappa/S$ for $\kappa=(\log 2)/(4C_0)$.
 
-Let $x,y$ be diameter endpoints. The function $f(v)=\mathrm{dist}(x,v)/D$ is at most $1/4$ on the first ball and at least $3/4$ on the second. Its variance under the uniform measure is at least $\rho^2/4$, while its normalized Laplacian energy is at most $1/(2D^2)$, since each edge changes $f$ by at most $1/D$. The Rayleigh quotient yields $\lambda\le2/(\rho^2D^2)$. Combined with $\lambda\ge c/n$ this proves the bound.
+Fix a center $o$ and write $\beta(r)=|B(o,r)|$ in the graph metric. For an integer $r\ge2$ with $\beta(r)\le n/4$, use $f(v)=\max\{0,1-\mathrm{dist}(o,v)/r\}$. Every varying edge touches $B(o,r)$ and changes $f$ by at most $1/r$, so $\langle f,Lf\rangle\le\beta(r)/r^2$. Moreover $\|f\|_2^2\ge\beta(\lfloor r/2\rfloor)/4$. Since the support size is at most $\beta(r)$, we get $$\beta(r)^2\ge\frac{\kappa r^2}{4}\,\beta(\lfloor r/2\rfloor).$$ Induction yields $\beta(r)\ge c_0r^2$ whenever $\beta(r)\le n/4$, with $c_0=\min\{1/4,\kappa/36\}$: the base case $r=1$ is immediate; in the induction use $\lfloor r/2\rfloor\ge r/3$, and smaller balls still have size at most $n/4$. For larger balls the claimed $\beta(r)\ge c_0\min(r^2,n)$ is automatic. In particular every ball of radius $r=\lfloor\sqrt n\rfloor$ contains at least $c_0n/4$ vertices. Along a diameter geodesic choose centers spaced $2r+1$ apart. The corresponding radius-$r$ balls are pairwise disjoint, so there are at most $4/c_0$ centers and the diameter is at most $(4/c_0)(2r+1)$.
 
 # Matching order in degree three
 
@@ -55,11 +56,11 @@ On two copies of $(\mathbb Z/m\mathbb Z)^2$, join $x$ on the first side to $x+a$
 
 # AI Usage
 
-OpenAI Dot developed the odd-valency covariance argument and the discrete shell proof, identified and checked the moderate-growth input, and wrote the note.
+OpenAI Dot developed the odd-valency covariance argument, the shell estimate on spectral bands, and the heat-kernel proof of quadratic graph-ball volume.
 
 # AI Reviewers
 
-An independent OpenAI reviewer checked the normalized eigenspace embedding, the odd-valency covariance bound, the shell integration and accumulated errors, the moderate-growth theorem and its hypotheses, the half-square reduction for semisymmetric graphs, and the matching honeycomb construction. The original source asks about maximum diameter; the result determines its sharp order of growth, not exact maxima for fixed orders.
+A separate OpenAI Dot research agent independently checked the band eigenmap and equal diagonals, centered covariance, shell integration and all losses, the passage from spectral counts to the heat kernel, and the Dirichlet cutoff induction and constants.
 
 
 

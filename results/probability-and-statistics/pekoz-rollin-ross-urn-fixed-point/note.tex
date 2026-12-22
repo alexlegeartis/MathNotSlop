@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The fixed point for Polya urns with random immigration (2016)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{The fixed point for P\'olya urns with random immigration (2016)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pek\"oz, R\"ollin and Ross asked whether their urn-limit fixed point
+is unique up to scaling. We prove that it exists and is unique up to scaling
+for every mixing distribution on the positive integers. The result requires
+no moment assumption on that distribution. Under their original urn
+convergence hypotheses, it also proves their proposed inversion of the
+limit theorem.
+\end{abstract}
+
+\section{Original question}
+
+For a positive random variable \(X\) with \(m_k=\mathbb E X^k<\infty\),
+its \(k\)-power-biased law is \(x^k\,dP_X(x)/m_k\).
+Write \(X^{(\psi)}\) for the mixture of these laws with weights
+\(\psi_k\), where \(\psi\) is a probability on the positive integers.
+Only the occupied powers need have finite moments. A nonnegative law with
+positive mass away from zero cannot have a fixed-point atom at zero:
+each occupied power tilt removes that atom, and \(B_w>0\) almost surely.
+Pek\"oz, R\"ollin and Ross \cite{prr} identify limits of P\'olya urns
+with randomly timed black-ball immigration through the equation
+\begin{equation}\label{eq:fixed}
+X\ \stackrel{\mathrm d}=\ B_w X^{(\psi)},\qquad
+B_w\sim\operatorname{Beta}(w,1),\quad w>0,
+\end{equation}
+with the two factors on the right independent. They ask:
+\begin{slopquestion}
+\textquotedblleft{}Are solutions to the distributional fixed point equation
+(2.3) unique up to scaling?\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1607.03211v1\#page=7}{Pek\"oz, R\"ollin and Ross, Question 3.1, p.~7 (2016 preprint)}}
+\end{slopquestion}
+Existence for arbitrary \(w,\psi\) is also left open in their Remark 2.3.
+
+\section{Uniqueness up to scale}
+
+\begin{theorem}\label{thm:unique}
+For every \(w>0\) and \(\psi\), any two positive solutions of
+\eqref{eq:fixed} differ only by a deterministic scale factor.
+\end{theorem}
+
+\begin{proof}
+Write \(\mu=\mathcal L(\log X)\), \(\mu_k(dy)=e^{ky}\mu(dy)/m_k\),
+and \(\rho=\sum_k\psi_k\mu_k\). Since \(-\log B_w\) is exponential of
+rate \(w\), the log law has density
+\[
+ f(y)=w\int_{(y,\infty)}e^{-w(z-y)}\,\rho(dz).
+\]
+Its open support is \(I=(-\infty,r)\), where \(r\) is the common right
+endpoint of \(\mu\) and \(\rho\). Both laws are atomless.
+On a compact subinterval of \(I\) choose a point \(b\) to its right with
+\(\mu([b,\infty))>0\). The bound \(m_k\ge e^{kb}\mu([b,\infty))\) shows
+locally uniform convergence of the density ratio
+\(\sum_k\psi_k e^{ky}/m_k\) of \(\rho\) with respect to \(\mu\).
+The convolution formula first gives continuity of \(f\), and then
+\(f'=w(f-d\rho/dy)\) on \(I\). In particular \(\int_I|f'|\le2w\).
+At an infinite endpoint, \(f\) tends to zero by integrability and finite
+variation. At a finite \(r\) it also tends to zero, since
+\(f(y)\le w\rho((y,r])\).
+
+For any bounded continuously differentiable \(h\) whose derivative is
+bounded on one side,
+\begin{equation}\label{eq:ibp}
+ \int h'\,d\mu=w\left(\int h\,d\rho-\int h\,d\mu\right).
+\end{equation}
+Indeed, integration by parts on compact subintervals has vanishing boundary
+terms in the limit. The bounded side of \(h'\) and the finite limit of the
+integral imply integrability of its other side.
+
+For a second solution's log law \(\nu\), let \(T=F_\nu^{-1}\circ F_\mu\) be
+the increasing quantile map. The two positive continuous densities on their
+open supports imply that \(T\) is continuously differentiable and \(T'>0\).
+Put \(D=T-\mathrm{id}\), \(a(t)=\tanh t\), \(h=a(D)\), and
+\(\widetilde h\circ T=h\). Then \(h'=a'(D)(T'-1)\ge-1\) and
+\((\widetilde h'\circ T)=a'(D)(1-1/T')\le1\).
+Subtract \eqref{eq:ibp} for \(\mu,h\) from its version for
+\(\nu,\widetilde h\). The ordinary expectations cancel, so
+\begin{equation}\label{eq:sign}
+-\mathbb E_\mu\!\left[a'(D)\frac{(T'-1)^2}{T'}\right]
+=w\sum_k\psi_k\left(
+  \mathbb E_{\nu_k}\widetilde h-\mathbb E_{\mu_k}h\right).
+\end{equation}
+Transporting \(\nu_k\) back by \(T^{-1}\) gives relative density proportional
+to \(e^{kD}\) with respect to \(\mu_k\). Both \(a(D)\) and \(e^{kD}\) are
+increasing functions of \(D\). Their covariance is nonnegative, by writing
+it as half the expectation of the product of their two-copy differences.
+It is finite since \(a\) is bounded and this relative density is integrable.
+Thus every term on the right of \eqref{eq:sign} is nonnegative, while the
+left side is nonpositive. Since \(a'>0\), \(T'=1\) on the open support,
+first almost everywhere and then everywhere by continuity. The log laws
+differ by a translation.
+\end{proof}
+
+\section{Existence for every mixing law}
+
+\begin{theorem}\label{thm:exist}
+For every \(w>0\) and every probability \(\psi\) on the positive integers,
+\eqref{eq:fixed} has a positive solution with all moments finite.
+\end{theorem}
+
+\begin{proof}
+First suppose the support \(S\) of \(\psi\) is finite. Put \(r=\min S\) and
+use a vector \(b=(b_k)_{k\in S}\) with \(b_r=0\). Define
+\begin{align*}
+ U_b(y)&=w\sum_{k\in S}\frac{e^{b_k+ky}}{k},&
+ Z(b)&=\int_{\mathbb R}e^{wy-U_b(y)}\,dy,\\
+ \Phi(b)&=\log Z(b)+w\sum_{k\in S}\frac{\psi_k b_k}{k}.
+\end{align*}
+For each \(k\), retaining just term \(k\) in \(U_b\) and translating \(y\)
+gives \(\log Z(b)\le C_k-wb_k/k\), where
+\(C_k=\log\int e^{wy-(w/k)e^{ky}}\,dy<\infty\). Hence
+\[
+\Phi(b)\le \max_{k\in S}C_k-
+w\min_{k\in S}\psi_k
+\left(\max_{k\in S}\frac{b_k}{k}-\min_{k\in S}\frac{b_k}{k}\right).
+\]
+The term in parentheses tends to infinity as \(\|b\|\to\infty\) in the gauge
+subspace. Thus the continuous function \(\Phi\) attains a maximum.
+Local dominated differentiation follows from the exponential tails at
+\(-\infty\) and the bound retaining one term of \(U_b\) at \(+\infty\).
+For \(Y\) with density \(f=Z(b)^{-1}e^{wy-U_b(y)}\) at this maximum, the
+derivatives give \(e^{b_k}\mathbb E e^{kY}=\psi_k\) for \(k\ne r\).
+The same equation holds for \(r\) by invariance of \(\Phi\) under
+\(b_k\mapsto b_k+kc\). Consequently \(f'=w(f-\sum_k\psi_k f_k)\),
+where \(f_k\) are the exponential tilts. Integrating the derivative of
+\(e^{-wy}f(y)\) to \(+\infty\) gives the exponential-convolution identity
+in Theorem~\ref{thm:unique}'s proof. Thus \(e^Y\) is a solution.
+
+Now let \(\psi^{(N)}\) be \(\psi\) restricted to \(k\le N\) and normalized.
+For \(r=\min\operatorname{supp}\psi\) and \(N\ge r\), take the finite-support
+solution \(X_N\) and scale it so \(m_{N,r}=\mathbb E X_N^r=1\).
+Then \(m_{N,k}=\mathbb E X_N^k\ge1\) for \(k\ge r\), by Jensen's inequality.
+In this scale the density is
+\[
+ C_N x^{w-1}\exp\left(-w\sum_{k\le N}
+         \frac{\psi^{(N)}_k x^k}{k m_{N,k}}\right).
+\]
+For \(0<x\le1/2\), the sum in the exponent, including its factor \(w\),
+is at most \(w2^{-r}/r\). Integrating there bounds \(C_N\) above by
+\(w2^w\exp(w2^{-r}/r)\). On the entire half-line, retaining term \(r\) gives
+an upper bound for the density by that constant times
+\(x^{w-1}\exp(-w\psi_r x^r/r)\), since \(\psi^{(N)}_r\ge\psi_r\).
+The laws are tight on \((0,\infty)\) and every fixed moment is uniformly
+integrable. Along a weakly convergent subsequence, each fixed power-biased
+law therefore converges to the corresponding tilt of the limit.
+The tail of the tilt mixture beyond \(L\) has mass at most
+\(\sum_{k>L}\psi_k/\psi_r\), uniformly in \(N\). Testing the finite fixed
+point equation against bounded continuous functions now proves the equation
+for the limit. It has all moments finite and \(r\)th moment \(1\).
+Theorem~\ref{thm:unique} also gives convergence of the whole normalized
+sequence, weakly and in moments.
+\end{proof}
+
+\section{Consequences for the urn limit}
+
+Proposition~2.2 of \cite{prr} identifies an urn-limit law
+\(\mathrm{UL}(w;(a_k))\) with a solution of \eqref{eq:fixed} at
+\(\psi_k=a_k\mathbb E X^k\). Hence two such laws with the same sequence
+of products must be scaled versions of one another, answering Question~3.3
+in the negative.
+
+For the inversion in Conjecture~3.2, take a proposed law \(Z\) and set
+\(\pi_k=a_{k+1}\mathbb E Z^{k+1}\). If \(\pi\) satisfies their
+Theorem~1.3, the scaled urn with one initial black ball converges to a law
+solving \eqref{eq:fixed} for \(\psi_k=\pi_{k-1}\).
+By Theorem~\ref{thm:unique} this law is the stated multiple of \(Z\);
+matching first moments gives \(m_1(1,w,\pi)/\mathbb E Z\).
+Theorem~1.3 assumes positive mean and either all positive moments of the
+interarrival time, or the eventual tail lower bound
+\(\Pr(\tau>n)\ge Cn^{-(1-\varepsilon)}\) for some \(C,\varepsilon>0\).
+Our fixed-point results do not extend their urn convergence theorem beyond
+these hypotheses.
+
+\section{Related Work}
+
+Pakes and Navarro \cite[Theorem 3.1]{pn} characterize beta scaling with a
+prescribed weighting function, an input to Proposition~2.2 of \cite{prr}.
+For one power, the generalized gamma characterization goes back to Pakes
+and Khattree \cite[Theorem 5.1]{pk}; see also
+\cite[Remark 1.15]{prrgg}.
+Johnson and Pek\"oz \cite{jp} apply single-power transformations to
+concentration. The issue posed in \cite{prr} is different: every term in
+the weighting function is normalized by an unknown moment of the solution,
+and the support of the mixing law may be infinite.
+
+\section*{AI Usage}
+OpenAI Dot developed the uniqueness proof from the log-quantile transport
+and bounded displacement tests, and the existence proof from the
+finite-dimensional variational problem and uniform moment bounds.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent checked the endpoint integration and
+transport comparison, the coercive existence argument, the moment bounds
+and the scope of the urn inversion.
+
+\begin{thebibliography}{9}
+\bibitem{prr}
+E. Pek\"oz, A. R\"ollin and N. Ross,
+\emph{P\'olya urns with immigration at random times}.
+Bernoulli 25 (2019), 189--220.
+\href{https://arxiv.org/pdf/1607.03211v1\#page=7}{2016 preprint, \S3}.
+
+\bibitem{pn}
+A. G. Pakes and J. Navarro,
+\emph{Distributional characterizations through scaling relations}.
+Aust. N. Z. J. Stat. 49 (2007), 115--135.
+
+\bibitem{pk}
+A. G. Pakes and R. Khattree,
+\emph{Length-biasing, characterizations of laws and the moment problem}.
+Aust. J. Stat. 34 (1992), 307--322.
+
+\bibitem{prrgg}
+E. A. Pek\"oz, A. R\"ollin and N. Ross,
+\emph{Generalized gamma approximation with rates for urns, walks and trees}.
+Ann. Probab. 44 (2016), 1776--1816.
+\href{https://arxiv.org/abs/1309.4183}{arXiv:1309.4183}.
+
+\bibitem{jp}
+T. Johnson and E. Pek\"oz,
+\emph{Concentration inequalities from monotone couplings for graphs,
+walks, trees and branching processes}.
+Stochastic Process. Appl. 152 (2022), 1--31.
+\end{thebibliography}
+\end{document}
