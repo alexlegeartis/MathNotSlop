@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Exact constants for unordered fringe subtrees (2020)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Exact constants for unordered fringe subtrees (2020)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first-order asymptotics for the number of unordered
+fringe subtree shapes in a uniform full binary tree and in a random
+binary search tree. The constants are approximately \(1.0591261434\)
+at scale \(n/\sqrt{\log n}\) and \(1.5470025923\) at scale \(n/\log n\),
+respectively, both in expectation and in probability. These are the
+lower endpoints proved by Seelbach Benkner and Wagner in 2020. The
+matching upper bounds, together with Wagner's 2024 ordered-tree result,
+answer their question.
+\end{abstract}
+
+\section{Original question}
+A fringe subtree consists of a vertex and all its descendants. Count
+distinct shapes, not occurrences, and count the size of a tree by its
+leaves. Let \(F_n\) count unordered shapes in a uniformly sampled
+ordered full binary tree and \(G_n\) count them in a random binary
+search tree. The latter is constructed by inserting a uniformly
+permuted list of \(n-1\) keys and filling missing children with
+external leaves. The count of \emph{ordered} shapes in that same
+search-tree model is \(J_n\). In their 2020 preprint, Seelbach
+Benkner and Wagner give lower and upper endpoints \(c_i\) for the
+three normalized counts and ask:
+
+\begin{slopquestion}
+\textquotedblleft{}Is it possible to determine constants
+\(\alpha_1,\alpha_2,\alpha_3\) with
+\(c_1\le\alpha_1\le c_2\), \(c_3\le\alpha_2\le c_4\) and
+\(c_5\le\alpha_3\le c_6\), such that
+\[
+\begin{aligned}
+\mathbb E(F_n)&=\frac{\alpha_1 n}{\sqrt{\log n}}(1+o(1)),\\
+\mathbb E(G_n)&=\frac{\alpha_2 n}{\log n}(1+o(1)),\quad
+\mathbb E(J_n)=\frac{\alpha_3 n}{\log n}(1+o(1)),
+\end{aligned}
+\]
+respectively, and
+\[
+\frac{F_n}{n/\sqrt{\log n}}\xrightarrow{\mathbb P}\alpha_1,\quad
+\frac{G_n}{n/\log n}\xrightarrow{\mathbb P}\alpha_2,\quad
+\text{and }\frac{J_n}{n/\log n}\xrightarrow{\mathbb P}\alpha_3
+\text{?\textquotedblright}
+\]
+\slopquestionsource{Seelbach Benkner and Wagner (2020),
+  \href{https://arxiv.org/pdf/2003.03323\#page=21}{Section 5, p.~21}
+  \cite{bw20}.}
+\end{slopquestion}
+
+\section{The constants}
+All unmarked logs are natural. Write
+\(C_r=\binom{2r}{r}/(r+1)\) for the Catalan numbers. Let
+\(c_r^{\mathrm U}\) and \(c_r^{\mathrm B}\) be the probabilities that
+two independent \(r\)-leaf trees have the same unordered shape in the
+uniform model and the search-tree model, respectively. Define
+\begin{align*}
+\gamma&=\sum_{r\ge1}4^{1-2r}C_{r-1}^2 c_r^{\mathrm U},\\
+\mu&=\sum_{j\ge1}\frac{2\log_2 j}{(j+1)(j+2)},&
+\nu&=\sum_{r\ge1}\frac{2c_r^{\mathrm B}}{(2r-1)(2r)(2r+1)},\\
+h_{\mathrm U}&=(1+\gamma)\log 2,&
+h_{\mathrm B}&=(\mu+\nu-1)\log 2 .
+\end{align*}
+
+\begin{theorem}
+In probability and in \(L^1\),
+\[
+\frac{F_n}{n/\sqrt{\log n}}\longrightarrow
+2\sqrt{\frac{h_{\mathrm U}}{\pi}},
+\qquad
+\frac{G_n}{n/\log n}\longrightarrow 2h_{\mathrm B}.
+\]
+\end{theorem}
+
+The series give exact constants: each probability \(c_r^{\mathrm U}\)
+or \(c_r^{\mathrm B}\) is a finite sum of squared shape probabilities.
+The two symmetry series have tails \(O(R^{-2})\) beyond \(R\) terms
+by the Catalan estimate and \(c_r^{\mathrm U},c_r^{\mathrm B}\le1\);
+the tail for \(\mu\) is \(O((1+\log R)/R)\). The numerical constants
+are those computed for the lower bounds in \cite{bw20}. For the
+third model, Wagner \cite[Theorem~1]{w24} proved the constant
+\(2\mu\log 2\simeq 2.4071298335\).
+
+\section{Proof}
+
+\paragraph{Probability of an unordered shape.}
+Let \(p_k(t)\) be the probability of an ordered \(k\)-leaf shape \(t\)
+and \(w_k([t])\) the probability of its unordered class. All ordered
+representatives of one class have the same \(p_k\). In the uniform
+model this follows from uniformity. In the search-tree model the
+ordered split at a \(k\)-leaf root is uniform on the \(k-1\) possible
+splits, with independent subtrees given their sizes. Thus
+\(
+p_k(t)=\prod_{v\text{ internal}}(k(v)-1)^{-1}
+\),
+where \(k(v)\) is the leaf count below \(v\); it is invariant under
+child swaps. Moreover, a class has \(2^{k-1}/|\operatorname{Aut}(t)|\)
+ordered representatives. Indeed, the child order contributes a factor
+two if the two classes differ, and a swap of the root children
+contributes a factor two to the automorphism group precisely when
+they agree. Induction at the root proves the formula. Hence
+\begin{equation}
+w_k([t])=p_k(t)\,\frac{2^{k-1}}{|\operatorname{Aut}(t)|}.
+\label{eq:mass}
+\end{equation}
+
+For a random \(k\)-leaf tree \(T_k\), the logarithm in base two of
+\(|\operatorname{Aut}(T_k)|\) is the number of vertices whose children
+have the same unordered fringe shape. In the uniform model this
+number divided by \(k\) tends in probability to \(\gamma\), by
+B\'ona--Flajolet \cite[Theorem~2]{bf09} (also \cite[Theorem~5]{bw20}).
+In the search-tree model the analogous limit is \(\nu\), by the
+additive-functional theorem of Holmgren--Janson
+\cite[Theorem~1.14]{hj15}, applied to this symmetry count as in
+\cite[pp.~14--16]{bw20}. The series for these constants are the
+corresponding mean symmetry counts per leaf. In the uniform model the
+limiting expected number of \(j\)-leaf occurrences per leaf is
+\(4^{1-j}C_{j-1}\), by the Catalan subtree-replacement count. These
+weights sum to \(2\), the limit of the total vertex count divided by
+the number of leaves, so one may truncate the sum over sizes with
+vanishing error. Given \(j=2r\) leaves, the root split \(r,r\) has
+probability \(C_{r-1}^2/C_{2r-1}\), and then the two ordered child
+trees are independent uniforms. In the search-tree model the size
+weights are \(2/[j(j+1)]\) and the equal split has probability
+\(1/(2r-1)\). This yields the displayed symmetry series by
+multiplication by the appropriate \(c_r\); the odd sizes contribute zero.
+
+In the uniform model \(-k^{-1}\log_2 p_k(T_k)\to2\) by the Catalan
+asymptotic. For search trees this quantity tends in probability to
+\(\mu\), by Fill \cite[Theorem~4.1]{fill96} (also
+\cite[Theorem~6]{bw20}). Inserting these limits in \eqref{eq:mass}
+gives
+\begin{equation}
+-\frac1k\log w_k([T_k])\xrightarrow{\mathbb P} h,
+\qquad
+h=h_{\mathrm U}\text{ or }h_{\mathrm B}
+\label{eq:info}
+\end{equation}
+in the respective models.
+
+\paragraph{Counts above logarithmic size.}
+Let \(X_{n,k}\) count all \(k\)-leaf fringe occurrences. Set
+\((A,s)=(1/\sqrt\pi,3/2)\) in the uniform model and \((A,s)=(2,2)\)
+in the search-tree model. For any fixed \(a>0\) and
+\(0<\eta<1/3\), uniformly for \(a\log n\le k\le n^\eta\),
+Lemmas 1--2 of \cite{bw20} give
+\[
+\mathbb E X_{n,k}=(A+o(1))nk^{-s},\qquad
+\operatorname{Var}X_{n,k}=O(nk^{-s}).
+\]
+The mean total count beyond \(n^\eta\) is \(O(n^{1-\eta(s-1)})\).
+The same lemmas give the mean count whose class belongs to any given
+set of size-\(k\) classes: it is \(\mathbb E X_{n,k}\) times the
+\(w_k\)-probability of that set. One applies their ordered-shape
+formula to its preimage.
+
+For \(u=a\log n+O(1)\), summing the means and using the variance
+bounds gives
+\begin{equation}
+\frac{(\log n)^{s-1}}{n}\sum_{k\ge u}X_{n,k}
+\xrightarrow{L^1}\frac{A}{s-1}a^{1-s}.
+\label{eq:profile}
+\end{equation}
+Indeed, up to \(n^\eta\) the mean absolute deviation of the sum
+is at most the sum of the standard deviations, which is
+\(O(\sqrt n\,n^{\eta/4})\) in the uniform model and
+\(O(\sqrt n\log n)\) in the search-tree model. Both are negligible
+on the displayed scale, as is the upper tail by its mean bound.
+
+\paragraph{Matching upper bound.}
+Choose \(0<\varepsilon<1\) and \(\delta>0\) with
+\((1-\varepsilon)(h+\delta)<h\). Put
+\(u=\lceil(1-\varepsilon)\log n/h\rceil\).
+There are at most \(\exp((h+\delta)k)\) classes with
+\(w_k\ge\exp(-(h+\delta)k)\), since their probabilities sum to at
+most one. Over \(k<u\) their total number is
+\(O(n^{(1-\varepsilon)(h+\delta)/h})\), negligible against
+\(n/(\log n)^{s-1}\). At sizes \(k<b\log n\), with
+\(0<b<(1-\varepsilon)/h\) and \(b\log 4<1\), even the count of all
+ordered shapes is \(O(n^{b\log 4})\), also negligible.
+
+For the other sizes \(b\log n\le k<u\), \eqref{eq:info} shows that
+the \(w_k\)-mass of classes with \(w_k<\exp(-(h+\delta)k)\) is
+\(o(1)\), uniformly in this interval. Their expected number of
+occurrences, and hence of distinct classes, is bounded by that
+uniform \(o(1)\) times the expected total count above \(b\log n\).
+Equation \eqref{eq:profile} makes this negligible on the same
+scale, both in expectation and in probability. All classes at sizes
+\(k\ge u\) are bounded in number by the total occurrences.
+Equation \eqref{eq:profile} with \(a=(1-\varepsilon)/h\) thus gives
+the upper constant
+\(
+\frac{A}{s-1}(h/(1-\varepsilon))^{s-1}
+\)
+for normalized expectations and in probability. Let
+\(\varepsilon\) decrease to zero.
+
+The lower bounds of \cite[Theorems~1 and 2]{bw20} hold in expectation
+and with probability tending to one, with constants arbitrarily close
+to \(\frac{A}{s-1}h^{s-1}\). They match the upper bounds just proved.
+Finally, for nonnegative variables, convergence in probability to
+\(c\) and convergence of expectations to \(c\) imply \(L^1\)
+convergence: apply bounded convergence in probability to
+\((c-Z_n)_+\) and use
+\(\mathbb E|Z_n-c|=\mathbb E Z_n-c+2\mathbb E(c-Z_n)_+\).
+
+\section{Related Work}
+Seelbach Benkner and Wagner supplied the lower constants and
+fringe-count estimates in the 2020 preprint \cite{bw20}.
+Their expanded article \cite{bw22} retains unequal lower and
+upper constants in its Theorems~3--4. Wagner's 2024 paper
+\cite{w24} proves the ordered search-tree asymptotic in Theorem~1
+and the unordered \emph{recursive}-tree asymptotic in Theorem~4,
+which concerns another random-tree model. Section~5 identifies
+the typical-shape strategy as applicable when probabilities of
+typical shapes are known. The present proof uses that strategy
+with the probabilities of unordered classes, rather than those
+of their ordered representatives. The contribution is the two
+matching upper bounds, not a new general strategy or a new proof
+of the ordered case. Holmgren, Ischebeck and Janson
+\cite[Section~1]{hij26} study additive counts of fringe occurrences
+in split trees, not the number of distinct unordered shapes.
+A targeted search through December~2026, including arXiv, Hexagon
+and author bibliographies, found no later statement of the two exact
+unordered asymptotics.
+
+\section{AI Usage}
+OpenAI Dot developed the matching upper bounds by applying the
+ordered-to-unordered mass formula to the 2024 typical-shape
+strategy. It checked the size and logarithm normalizations and
+drafted the proof and literature comparison.
+
+\section{AI Reviewers}
+A separate OpenAI research agent checked the class probabilities,
+entropy constants, uniform size-profile estimates and the proof
+of the matching upper bounds, as well as the original scope and
+the distinction from the 2024 results.
+
+\begin{thebibliography}{9}
+\bibitem{bf09}
+M.~B\'ona and P.~Flajolet.
+Isomorphism and symmetries in random phylogenetic trees.
+\emph{J. Appl. Probab.} 46 (2009), 1005--1019.
+\href{https://doi.org/10.1239/jap/1261670685}{DOI}.
+
+\bibitem{fill96}
+J.~A.~Fill.
+On the distribution of binary search trees under the random
+permutation model.
+\emph{Random Structures Algorithms} 8 (1996), 1--25.
+
+\bibitem{hj15}
+C.~Holmgren and S.~Janson.
+Limit laws for functions of fringe trees for binary search trees
+and random recursive trees.
+\emph{Electron. J. Probab.} 20 (2015), paper 4, 1--51.
+\href{https://arxiv.org/abs/1406.6883}{arXiv:1406.6883}.
+
+\bibitem{bw20}
+L.~Seelbach Benkner and S.~Wagner.
+On the collection of fringe subtrees in random binary trees.
+\emph{LATIN 2020}, LNCS 12118 (2020), 546--558.
+\href{https://arxiv.org/abs/2003.03323}{arXiv:2003.03323}.
+
+\bibitem{bw22}
+L.~Seelbach Benkner and S.~Wagner.
+Distinct fringe subtrees in random trees.
+\emph{Algorithmica} 84 (2022), 3686--3728.
+\href{https://doi.org/10.1007/s00453-022-01013-y}{DOI}.
+
+\bibitem{w24}
+S.~Wagner.
+On the number of distinct fringe subtrees in binary search trees.
+\emph{AofA 2024}, LIPIcs 302 (2024), 13:1--13:11.
+\href{https://doi.org/10.4230/LIPIcs.AofA.2024.13}{DOI}.
+\bibitem{hij26}
+C.~Holmgren, J.~Ischebeck, and S.~Janson.
+Fringe subtrees of split trees.
+\emph{AofA 2026}, LIPIcs 381 (2026), 19:1--19:17.
+\href{https://doi.org/10.4230/LIPIcs.AofA.2026.19}{DOI}.
+\end{thebibliography}
+\end{document}
+
