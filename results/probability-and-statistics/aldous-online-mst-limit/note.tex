@@ -1,0 +1,329 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Limit of the Online Minimum Spanning Tree Cost (2008)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\evec}{\mathbf e}
+\title{The Limit of the Online Minimum Spanning Tree Cost (2008)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The optimal expected cost of an online spanning tree of the complete
+graph with independent uniform edge weights and uniformly ordered
+offers converges. The model with repeated Poisson offers converges to
+the same limit. We specify the constant by a sequence of finite
+control problems with a certified error bound, and give a rational
+discretization that computes it to any prescribed accuracy.
+\end{abstract}
+
+\section{Original question and the constant}
+
+Give the edges of \(K_n\) independent uniform \([0,1]\) weights and
+reveal them in an independent uniformly random order. The algorithm
+sees each edge and its weight and must accept or reject it irrevocably.
+The accepted edges must form a spanning tree almost surely. Aldous
+asks for the limit of the optimal expected cost
+\cite{aldousquestion}, following the 2008 draft of Aldous, Angel,
+and Berestycki \cite{aab2008}. They also study a different model:
+each edge receives repeated independent Poisson offers of
+intensity \(dt\,dw\) on \([0,1]\times[0,\infty)\), where an offer
+at \((t,w)\) has weight \(w\). The draft derives a recursion in
+this second model and leaves open the existence of the limit
+and the equality of the two models' limits.
+
+\begin{theorem}\label{thm:main}
+For both models the optimal expected cost converges to the same
+constant \(L\). For each integer \(j\ge2\), put
+\[
+ V_j=V(1-j^{-4},j^2,j^2,8j),\qquad
+ \kappa_j=\frac{1-j^{-4}}{1-j^{-1}} .
+\]
+Then
+\begin{equation}\label{eq:enclosure}
+ V_j-\frac{148}{j}\ \le\ L\ \le\ \kappa_j V_j+\frac{8}{j}.
+\end{equation}
+The enclosure has width at most \(320/j\). Each \(V_j\) is
+computable to any prescribed accuracy by the finite rational
+algorithm in Section~\ref{sec:effective}.
+\end{theorem}
+
+Here is the finite control problem used to specify the constant.
+Fix \(0<T<1\), a weight cutoff \(B>0\), an integer \(K\ge2\), and a
+terminal penalty \(\mu>0\). The state \(x=(x_i)_{1\le i<K}\) is
+in the simplex \(x_i\ge0,\ \sum_{i<K}i x_i\le1\). Set
+\(p_i=i x_i\) and \(p_* =1-\sum_{i<K}p_i\).
+For \(1\le i\le j<K\) and for \(1\le i<K,\ j=*\), set
+\begin{align*}
+ a_{ij}(x)&=\frac{p_i p_j}{1+\one_{\{i=j\}}},
+ &d_{ij}&=-\evec_i-\evec_j+\one_{\{i+j<K\}}\evec_{i+j},\\
+ a_{i*}(x)&=p_i p_*,
+ &d_{i*}&=-\evec_i .
+\end{align*}
+The positive jump term is omitted when \(i+j\ge K\).
+Using \(e\) to index these pair types, define \(V(T,B,K,\mu)\) as the
+infimum, over all measurable controls \(0\le u_e\le B\), of
+\begin{equation}\label{eq:ode}
+  \int_0^T \frac12\sum_e a_e(x(t))u_e(t)^2\,dt
+       +\mu\sum_{i<K}x_i(T),
+ \qquad
+ x'(t)=\sum_e a_e(x(t))d_e u_e(t),\quad x(0)=\evec_1.
+\end{equation}
+
+
+
+\section{Completing a partially built tree}\label{sec:completion}
+
+We may attach independent uniform times in \([0,1]\) to the
+one-pass offers. The order statistics of the times are independent
+of the order of the edge labels and of the weights. Hence a timed
+policy can be simulated in the untimed model by sampling its times
+internally; the optimum is unchanged. Given the observed history
+at time \(t\), unseen edges have independent uniform residual times
+on \((t,1)\) and independent unrevealed weights.
+
+Write \(b\) for the number of components minus one.
+For any fixed \(\delta>0\) we show that a forest present at
+time \(1-\delta\) admits an online completion at expected
+additional cost at most
+\begin{equation}\label{eq:completion}
+ \frac{8}{n\delta}\E b + o(1)
+\end{equation}
+uniformly over feasible prefixes. The Poisson bound has no \(o(1)\). A prefix is feasible if the accepted
+forest together with the unseen edges is connected.
+Maintain this property by accepting an edge whenever rejecting
+it would disconnect that graph. Such an edge connects distinct
+accepted components. In particular this safeguard never forces
+acceptance as long as the raw unseen graph is connected.
+
+Set \(q=1-t\), \(\eta_n=D\log(n)/n\) with \(D\) a sufficiently large
+absolute constant, and \(t_*=1-\eta_n\). With probability
+\(1-O(n^{-4})\), every nontrivial cut \(A,A^c\) simultaneously
+has at least \(q|A||A^c|/2\) unseen edges for all \(t\le t_*\).
+For the proof check \(q\) on a geometric grid with ratio \(3/2\)
+starting at \(\eta_n\), checking the stronger factor \(3/4\)
+there. For a side of size \(s\le n/2\), the Chernoff failure
+probability on the grid is at most \(\exp(-c\eta_n n s)\),
+and there are at most \(n^s\) such sides and \(O(\log n)\)
+grid values. Monotonicity then supplies the factor \(1/2\)
+between grid values.
+
+The number of possible intercomponent pairs is at least \(nb/2\);
+among partitions with \(b+1\) components this number is minimized
+by sizes \(n-b,1,\ldots,1\). Summing the cut estimates over the
+components gives at least \(qnb/4\) unseen intercomponent edges.
+Until \(t_*\), use the weight threshold \(8/(nq)\), which is at
+most one for large \(n\), on these edges. Under the cut condition
+the acceptance rate is at least \(2b/q\), and the conditional
+mean accepted weight is \(4/(nq)\). Consequently accumulated
+completion cost plus \(8b/(nq)\) has nonpositive drift.
+The process \(b/q^2\) has nonpositive drift as well.
+
+For these drift bounds, stop a threshold-only copy of the
+completion when the cut condition first fails. On histories with
+no failure through \(t_*\) it agrees with the safeguarded policy,
+and the stopped quantities are nonnegative. On the other
+histories the actual safeguarded policy may switch to accepting
+all intercomponent edges, and its cost is at most \(n\).
+The first drift bound gives the main term in \eqref{eq:completion}.
+The second bounds the expected residual at \(t_*\) on good
+histories by \(n(\eta_n/\delta)^2=o(1)\).
+Accepting all subsequent intercomponent edges costs at most this
+residual, while bad histories contribute \(n\,O(n^{-4})\).
+This proves \eqref{eq:completion}.
+
+For repeated Poisson offers all intercomponent pairs are
+available, so the same threshold gives the two drift bounds
+without any cut condition. Apply them up to \(t<1\) and let
+\(t\uparrow1\). The nonincreasing integer \(b\) has expectation
+tending to zero, so completion occurs almost surely. Monotone
+convergence of accrued costs gives the exact upper bound.
+Starting empty with \(\delta=1\) shows that in both models
+the optimal cost is at most \(8+o(1)\).
+
+\section{The limit of the capped prefix problem}
+
+In a prefix of length \(T\), keep only accepted edges with
+scaled weight \(y=nw\le B\). Keep track of components of size
+\(i<K\) and amalgamate every component that reaches size \(K\)
+into a single virtual pool. An edge within a virtual component
+is ignored. Write \(X_i\) for the number of size-\(i\) components
+divided by \(n\). The capped prefix value \(V_n(T,B,K,\mu)\) is
+the infimum of expected accepted cost in this virtual process
+plus \(\mu\,\E\sum_{i<K}X_i(T)\).
+Policies may use the full observed history, even offers above
+the cutoff. We prove that \(V_n\to V\) in both models.
+
+In the one-pass model, for all disjoint vertex sets and all
+\(t\le T\), the number of unseen edges between the sets differs
+from \(1-t\) times the number of possible edges by \(O(n^{3/2})\)
+with exponentially small failure probability. The same holds
+for edges within one arbitrary set. At a fixed time these are
+sums of independent Bernoulli variables. Apply Hoeffding's
+inequality with a sufficiently large constant in the deviation
+and take a union bound over the at most \(3^n\) disjoint pairs,
+all single sets, and a time grid of spacing \(1/n\). Monotonicity
+extends the estimate between grid points. As the assertion holds
+for \emph{all} vertex sets, it applies to the sets of vertices
+in each type even for adaptive policies. Within a small type,
+the within-component pairs removed from consideration number
+only \(O(nK)\).
+
+For a type \(e\), let \(N_e(t)\) count its eligible unseen pairs
+and let \(\beta_e(t)=N_e(t)/[n^2(1-t)]\).
+Its conditional offer intensity in \(dt\,dy\) is \(n\beta_e(t)\).
+The above shows uniformly that
+\(\beta_e(t)=a_e(X(t))+O_{T,K}(n^{-1/2})\) on the good event.
+In the Poisson model all pairs offer at rate \(dt\,dw\),
+so the same formula holds with no \(1-t\) factor and only the
+\(O_K(n^{-1})\) within-component correction.
+
+For each type, average a policy's conditional acceptance
+probabilities over its eligible edge labels and integrate over
+\(y\in[0,B]\). Call this integrated acceptance mass \(u_e(t)\),
+set to zero when there is no eligible pair.
+Then the accepted count rate is \(n\beta_e u_e\) and the
+expected cost rate is at least \(\beta_e u_e^2/2\):
+given mass \(u_e\) in \([0,B]\), its cheapest placement is
+the interval \([0,u_e]\). The same threshold for all labels
+in the type attains equality. This argument allows the policy
+to depend on the weight, the offered label, and the entire
+past.
+
+The state process has drift \(\sum_e\beta_e d_e u_e\) and
+jumps \(d_e/n\). Its compensated martingale has expected
+squared supremum \(O_{T,B,K}(1/n)\), by the bounded jumps, total
+intensity \(O_{T,B,K}(n)\), and Doob's inequality.
+Compare this process with the ODE in \eqref{eq:ode} driven by
+the \emph{same realized control}, which can be random. Boundedness
+and the uniform rate estimate, followed by Gr\"onwall's
+inequality, give expected supremum state error \(O_{T,B,K}(n^{-1/2})\).
+The running and terminal costs are Lipschitz in the state for
+bounded controls. Thus a policy's expected objective is at
+least the deterministic infimum \(V-o(1)\), since every
+realized control is admissible in \eqref{eq:ode}. Conversely,
+implement any deterministic measurable control using its
+type-dependent thresholds. Its cost rate has equality and its
+state converges to the ODE path. Taking infima proves
+\(V_n(T,B,K,\mu)\to V(T,B,K,\mu)\).
+
+This ODE preserves the simplex: losses in coordinate \(i\) vanish
+at \(x_i=0\), and \(\sum i x_i\) never increases.
+
+\newpage
+\section{Removing the prefix restrictions}
+
+Let \(c_n\) be the original optimum in either model and set
+\(T=1-\tau\). Consider an original near-optimal algorithm and
+let \(b(T)\) be its residual number of components minus one.
+It must accept exactly \(b(T)\) edges after \(T\).
+For any cutoff \(u/n\), the expected number of late offers
+below it is at most \(\tau u n/2\), and expensive accepted
+edges have expected count at most \(n c_n/u\), up to a
+vanishing near-optimality error. Taking \(u=\tau^{-1/2}\)
+and \(c_n\le9\) for large \(n\) gives
+\(\E b(T)/n\le (19/2)\sqrt{\tau}\) in the limit.
+
+Internally replay this original algorithm, including its
+expensive offers, and propose for the capped virtual process
+only the cheap prefix edges that it accepts.
+Omitting edges already internal to a virtual component is
+harmless: the virtual partition stays coarser than the
+partition of the original cheap prefix forest.
+Thus the virtual small-component count is at most \(b(T)+1\)
+plus the number of dropped expensive edges, whose mean
+is at most \(n c_n/B\).
+The new cost cannot exceed the original cost. Prefix convergence
+then gives
+\begin{equation}\label{eq:lower}
+ V(T,B,K,\mu)\le
+ \liminf_n c_n+\mu\left(\tfrac{19}{2}\sqrt{\tau}+\tfrac9B\right).
+\end{equation}
+
+For the converse, implement a virtual threshold policy without
+physically making any free mergers. Each accepted small--pool
+edge attaches the small group to the actual large tree containing
+the offered endpoint. Pool--pool edges are ignored.
+The actual small components are exactly the virtual small
+components; the other actual trees all have size at least \(K\),
+so there are at most \(n/K\) of them. In the one-pass model add
+the safeguard of Section~\ref{sec:completion} and abandon the prefix plan if it
+forces a change. For any fixed prefix length, this event has
+negligible expected cost by the cut estimate.
+
+Choose \(\delta>\tau\) and compress the ODE path to the
+shorter horizon \(1-\delta\). Replace \(u_e(t)\) by
+\(\kappa u_e(\kappa t)\), \(\kappa=(1-\tau)/(1-\delta)\).
+This preserves the state path with rescaled time, leaves its
+terminal state unchanged, and multiplies running cost by
+\(\kappa\). The finite prefix convergence applies with cutoff
+\(\kappa B\). Complete physically using \eqref{eq:completion}.
+Since \(b/n\le\sum_i X_i+1/K\), for \(\mu\ge8/\delta\) the
+terminal penalty covers the limiting cost of completing the
+small components. This gives
+\begin{equation}\label{eq:upper}
+ \limsup_n c_n\le\kappa\,V(T,B,K,\mu)+\frac{8}{\delta K}.
+\end{equation}
+Here the penalty on the right is multiplied by \(\kappa\ge1\),
+which only weakens the bound.
+
+Set \(\delta=1/j\), \(\tau=j^{-4}\), \(B=K=j^2\), and
+\(\mu=8j\) in \eqref{eq:lower}--\eqref{eq:upper}.
+Both models' lower and upper limits are in the interval
+\eqref{eq:enclosure}. Its width is at most
+\[
+ 156/j+(\kappa_j-1)V_j\le320/j,
+\]
+because \(V_j\le8+148/j\) and \(\kappa_j-1\le2/j\).
+Thus the two limits exist and coincide.
+
+\newpage
+\section{A rational approximation algorithm}\label{sec:effective}
+
+Here is an explicit discretization error for \eqref{eq:ode}.
+Use the \(\ell^1\) state norm and set
+\[
+ D_0=3 B/2,\qquad L_f=12KB,\qquad L_c=2KB^2 .
+\]
+These bound the drift speed and the state Lipschitz constants
+of the drift and running cost, respectively: \(\sum a_e\le1/2\),
+\(\|d_e\|_1\le3\), and \(\|p(x)-p(x')\|_1\le2K\|x-x'\|_1\).
+Divide \(T\) into equal rational steps of length
+\(h\le1/(KB)\), and choose a rational grid in \([0,B]\)
+with mesh at most \(\eta\). Enumerate piecewise constant
+grid controls and minimize the forward Euler running plus
+terminal cost exactly over these finitely many sequences.
+Euler states stay feasible: the loss rate of coordinate \(i\)
+is at most \(Bi x_i\), and each step cannot increase small
+mass. With rational inputs the calculation is entirely rational.
+
+For any measurable control, average it on each time cell and
+then round its average to the grid. At the frozen state, averaging
+preserves the affine drift and Jensen's inequality lowers running
+cost. The one-step error in the state is at most
+\(L_fD_0h^2/2+(3\eta/2)h\); the latter term bounds the rounding.
+The total error at the grid times is therefore at most
+\[
+ E_x=e^{L_f}(L_fD_0 h/2+3\eta/2).
+\]
+Freezing the state in the running cost costs at most
+\(L_cD_0 h/2\) in total. Rounding costs at most \(B\eta/2\).
+Comparison with arbitrary controls in one direction, and with
+the piecewise constant grid controls run in the actual ODE in
+the other, shows that the absolute error of the Euler minimum is
+at most
+\[
+ (L_c+\mu)E_x+L_cD_0h/2+B\eta/2.
+\]
+Together with \eqref{eq:enclosure}, this determines \(L\) by finite
+calculations with an arbitrarily small certified error.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
