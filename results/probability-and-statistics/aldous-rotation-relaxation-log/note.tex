@@ -1,0 +1,231 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Logarithmic Obstruction to Aldous's Rotation Bound (2003)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title{A Logarithmic Obstruction to Aldous's Rotation Bound (2003)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aldous asked whether the relaxation times of the branch-rotation walk
+on cladograms and the flip walk on polygon triangulations are both
+\(O(n^{3/2})\). We prove a lower bound of order \(n^{3/2}\log n\)
+for each walk. The test function records how four marked leaves are
+paired and varies logarithmically with the length of the path that
+separates the two pairs.
+\end{abstract}
+
+\section{The two walks}
+In his 2003 problem description \cite[p.~2]{aldous}, Aldous asks:
+\begin{quote}
+For each chain, show that the relaxation time is at most order
+\(n^{3/2}\).
+\end{quote}
+The first chain is the branch-rotation walk on uniformly distributed
+cladograms, or rooted binary trees whose leaves are labeled and whose
+children are unordered. The second chooses a diagonal uniformly in a
+triangulation of a convex \(n\)-gon and flips it to the other diagonal
+of the quadrilateral formed by its two incident triangles. Our result
+concerns the relaxation time \(t_{\mathrm{rel}}=(1-\lambda_2)^{-1}\),
+where \(\lambda_2\) is the second-largest eigenvalue, not the
+total-variation mixing time.
+
+\begin{theorem}
+There is an absolute constant \(c>0\) such that, for all sufficiently
+large \(n\), each of the two walks in Aldous's problem description has
+\[
+ t_{\mathrm{rel}}\ \ge\ c\, n^{3/2}\log n .
+\]
+In particular, the proposed \(O(n^{3/2})\) upper bound is false for
+both walks.
+\end{theorem}
+
+Treat the root end of the cladogram's stem as a distinguished
+additional leaf. Write \(N=n+1\) for the total number of leaves in
+this case. For triangulations, use the planar dual tree with a leaf
+for each boundary side, so \(N=n\). Both trees have trivalent internal
+vertices. Each nontrivial step is a nearest-neighbor interchange:
+contract an internal edge, then reconnect its four attached subtrees
+in a different pairing. For the polygon walk just one different
+pairing preserves their cyclic order.
+
+To see this for the precise cladogram walk, fix an internal edge
+and one of its two nontrivial new pairings. A cut--regraft description
+of this change removes one of the four attached subtrees and grafts
+it onto the appropriate edge at the opposite endpoint. Conversely,
+a regraft onto an adjacent edge crosses just the corresponding
+internal edge of the original tree. Each of the four attached
+subtrees gives one description, except the subtree containing the
+distinguished root leaf, which the rooted move cannot cut. Each
+neighbor therefore has probability \(3/[4(2n-2)]\); missing regraft
+slots give holding probability. In particular, both walks are
+reversible under the uniform law, and the total probability for
+moves across any specified internal edge is at most \(2/N\).
+
+\section{A test function of a marked quartet}\label{sec:quartet}
+Mark four leaves. Their minimal connecting subtree, after
+suppressing degree-two vertices, is a quartet with five edges: four
+pendant edges and one central edge. Let \(B\ge 1\) be the number of
+edges of the unsuppressed path corresponding to that central edge.
+Equivalently, \(B\) counts the edges whose removal separates the
+four marks into two pairs. All such edges give the same pairing.
+
+A nearest-neighbor interchange changes just one edge bipartition
+of the full leaf set. It follows that \(B\) changes by at most one.
+If the quartet pairing changes, none of the old two-pair splits
+survives, and the old and new values of \(B\) are both one. Moreover,
+a move that decreases \(B=k\) must remove one of the \(k\)
+two-pair splits. Thus its total probability is at most \(2k/N\).
+
+Give the possible quartet pairings signs
+\(\sigma\in\{-1,0,1\}\), to be specified for each chain, and put
+\[
+ \phi(k)=\frac{\log(\min\{k,K\})}{\log K},\qquad f=\sigma\phi(B),
+\]
+where \(K\ge 2\). Moves that change the pairing contribute nothing to
+the Dirichlet form because \(\phi(1)=0\). For all remaining moves,
+reversibility lets us count only those that decrease \(B\). Hence,
+for stationary probability \(\pi\),
+\begin{equation}\label{eq:energy}
+ \mathcal E_\pi(f,f)\ \le\
+ \frac{2}{N(\log K)^2}
+ \sum_{k=2}^K \Prob_\pi(B=k)\,k
+             \left(\log\frac{k}{k-1}\right)^2 .
+\end{equation}
+The same formula holds after averaging both sides over any
+choice of marks independent of the tree. Since
+\(k(\log(k/(k-1)))^2\le 4/k\), a bound
+\(\Prob_\pi(B=k)=O(N^{-1/2})\) implies
+\(\mathcal E_\pi(f,f)=O(N^{-3/2}/\log K)\). We will show that
+\(K\) can be taken to be a small constant times \(\sqrt N\) while
+keeping the variance bounded away from zero.
+
+\section{Uniform cladograms}
+A uniform labeled tree can be grown from its restriction to the four
+marks by repeatedly inserting the next leaf into a uniformly chosen
+edge. This follows by deleting the last leaf and suppressing its
+parent, which recovers the smaller tree and the chosen edge uniquely.
+Start with a uniform four-leaf tree, and let \(L_m\) be the total
+length of the marked subtree when there are \(m\) leaves.
+Conditional on \(L_m\), it grows by one with probability
+\(L_m/(2m-3)\); otherwise it stays unchanged. Thus
+\begin{align*}
+ \E[(L_{m+1}-1)^{-1}\mid L_m]
+   &= \left(1-\frac{1}{2m-3}\right)(L_m-1)^{-1},\\
+ \E[L_{m+1}(L_{m+1}+1)\mid L_m]
+   &= \left(1+\frac{2}{2m-3}\right)L_m(L_m+1).
+\end{align*}
+Since \(L_4=5\), multiplication of the first factors, using
+\(\sum_{m=4}^{N-1}(2m-3)^{-1}\ge \tfrac12\log(N/4)\), gives
+\(4\E[(L_N-1)^{-1}]\le 2/\sqrt N\). The second product telescopes,
+giving \(\E[L_N(L_N+1)]=6(2N-3)\).
+
+\newpage
+At each growth of the marked subtree, one of the five reduced
+edges is chosen with probability proportional to its current
+length. This choice can use randomness independent of the
+growth times, which depend only on the total length. Conditional
+on \(L_N=\ell\), the five lengths form a uniform positive
+composition of \(\ell\). Indeed, starting from five ones, the
+probability of a given ordered sequence of increments with totals
+\(r_1,\ldots,r_5\) is proportional to \(\prod_i r_i!\), while the
+number of such orders is \((\ell-5)!/\prod_i r_i!\). Consequently
+\begin{equation}\label{eq:mass}
+ \Prob(B=k\mid L_N=\ell)
+    =\frac{\binom{\ell-k-1}{3}}{\binom{\ell-1}{4}}
+    \le \frac{4}{\ell-1},\qquad
+ \sup_k\Prob(B=k)\le\frac{2}{\sqrt N},
+\end{equation}
+where the numerator is zero when \(\ell-k<4\). We also have
+\(\E B^2\le 6(2N-3)\).
+
+Assign signs \(-1,0,1\) to the three possible pairings. By
+permutation symmetry, the pairing is uniform and independent of
+\(B\). For \(K\le\sqrt N/4\), \eqref{eq:mass} gives
+\(\Prob(B<K)\le 1/2\), so \(\Var_\pi f\ge 1/3\).
+For \(K=\lfloor\sqrt N/4\rfloor\), the variational bound
+\(t_{\mathrm{rel}}\ge \Var_\pi f/\mathcal E_\pi(f,f)\)
+and \eqref{eq:energy} prove the result for cladograms.
+
+\section{Polygon triangulations}
+Let \(q\) be a uniform four-subset of the boundary sides, independently
+of the uniform triangulation. We first average over \(q\).
+Equivalently, assign an independent uniform permutation of \(N\) labels
+to the \(N\) boundary sides and mark the sides with four prescribed
+labels. The abstract labeled dual tree is then uniform. To see this,
+each labeled unrooted trivalent tree has \(2^{N-2}\) cyclic
+embeddings, from the two cyclic orders at each internal vertex,
+and \(N\) alignments of its leaves with the polygon sides. These
+choices count distinct labeled triangulations, and every labeled
+triangulation arises from them. Therefore \eqref{eq:mass} also holds
+for the marginal law of \(B\) obtained by averaging over \(q\), and
+\begin{equation}\label{eq:second}
+  \E_q \E_\pi B^2\le 6(2N-3) < 12N.
+\end{equation}
+
+For each \(q\), give the two noncrossing pairings of its four sides
+signs \(+1\) and \(-1\), and define \(f_q\) as in
+Section~\ref{sec:quartet}. Call \(q\) balanced if all four cyclic gaps between its
+marked sides have length at least \(N/8\). The probability of this
+event is at least \(\beta=24/64^4\) for large \(N\): require one
+mark in each of four blocks of length \(\lfloor N/32\rfloor\)
+spaced a quarter-circle apart.
+
+Fix a balanced \(q\) and a sign \(s\). The variable
+\(X_s=B\mathbf 1_{\{\sigma=s\}}\) counts the diagonals separating
+the two prescribed pairs. There are at least \(N^2/64\) candidate
+diagonals, from choosing one endpoint in each of the two
+inter-mark gaps separating the pairs. Each candidate cuts the
+boundary into lengths \(p,N-p\), both at least \(N/8\). In terms
+of Catalan numbers \(C_r=(r+1)^{-1}\binom{2r}{r}\), the
+probability that it belongs to the uniform triangulation is
+\[
+ \frac{C_{p-1} C_{N-p-1}}{C_{N-2}} \ \ge\ c_1 N^{-3/2}
+\]
+for an absolute \(c_1>0\). The numerator counts independent
+triangulations of the two subpolygons, and the inequality follows
+from the Catalan estimates \(C_r\asymp 4^r/(r+1)^{3/2}\).
+In particular, with \(a=c_1/64\), we have
+\(\E_\pi X_s\ge a\sqrt N\) for both signs.
+
+By \eqref{eq:second} and Markov's inequality, the set of balanced
+\(q\) for which \(\E_\pi B^2\le HN\), with \(H=24/\beta\), has
+probability at least \(\beta/2\). For each such \(q\) and each sign,
+Cauchy--Schwarz gives
+\[
+ \Prob_\pi\{X_s\ge a\sqrt N/2\}\ \ge\ \frac{a^2}{4H}.
+\]
+Indeed, the contribution to \(\E_\pi X_s\) from this event is at
+least \(a\sqrt N/2\), and \(\E_\pi X_s^2\le HN\).
+Take \(K=\lfloor \min\{a/2,1/4\}\sqrt N\rfloor\). For these
+\(q\), \(f_q\) attains each of \(+1\) and \(-1\) with probability
+at least \(\delta=a^2/(4H)\). Two independent copies give
+\(\Var_\pi f_q\ge 4\delta^2\), hence
+\(\E_q\Var_\pi f_q\ge 2\beta\delta^2\). Meanwhile
+\eqref{eq:energy} with the averaged version of \eqref{eq:mass}
+bounds \(\E_q\mathcal E_\pi(f_q,f_q)\) by
+\(O(N^{-3/2}/\log N)\). Averaging the variational inequality
+\(\Var_\pi f_q\le t_{\mathrm{rel}}\mathcal E_\pi(f_q,f_q)\)
+completes the proof.
+
+\section{Scope of the lower bound}
+For the polygon walk, Molloy, Reed, and Steiger gave an
+\(\Omega(n^{3/2})\) mixing lower bound \cite{mol99}, and
+Alev, Frishberg, Sarantis, and Tetali give a
+\(\widetilde O(n^2)\) relaxation upper bound \cite{alev26}.
+The logarithmic factor in our relaxation lower bound contradicts
+the exact upper bound posed in \cite{aldous}. It does not exclude
+a \(\widetilde O(n^{3/2})\) upper bound of the kind discussed
+in \cite{caraceni22,cohen15}, and we do not determine the sharp
+order for either walk. The leaf-replanting chain on cladograms
+\cite{aldous00} uses a different transition.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
