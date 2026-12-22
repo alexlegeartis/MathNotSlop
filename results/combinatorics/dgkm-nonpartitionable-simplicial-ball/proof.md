@@ -36,6 +36,27 @@ Suppose there were a partition. We show that each slot has an interval with a fa
 
 In each half, at most one of the three slots can cover the vertex $5$ in an interval with a facet of its own five-tetrahedron ball as upper endpoint. Thus each half must cover at least two of the shared edges using its own facets. But the two halves together share only three such edges. This contradicts disjointness of the intervals.
 
+# A stronger obstruction: fractional partitions
+
+Adiprasito asked in 2023 whether, for a triangulated ball with real weights on all faces (including the empty face), the conditions $$\sum_{U\in[G,F]}\omega(U)\geq 0
+ \quad\text{for all facets }F\text{ and faces }G\subseteq F$$ imply nonnegative total weight (Adiprasito 2023). The same ball gives a negative answer.
+
+
+
+**Theorem 2**. *The PL ball above has a signed face weighting of total weight $-1$ whose sum on every interval ending at a facet is nonnegative. It has no fractional partition.*
+
+
+
+
+
+*Proof.* In each of the six slots assign weight $-1$ to $489,148,45,57$ and $+1$ to $1489,1458,457$. Also give weight $+1$ to each of the three shared edges $48$, once across both halves, and to each half’s vertex $5$, once per half. Give weight zero to every other face. The 24 negative and 23 positive faces are distinct after these identifications, so the total is $-1$.
+
+Only the four local facets listed above contain negative faces. In an interval ending at $1489$, its positive top offsets either negative triangle; if the interval contains both $489$ and $148$, it contains their intersection $48$ as well. In an interval ending at $1458$, the positive top offsets either negative face; if it contains both $148$ and $45$, it contains $458$ above $45$ and hence their intersection $48$. Finally, in intervals ending at $1457$ or $4578$, either negative edge $45$ or $57$ forces the positive superface $457$; both force their intersection vertex $5$. Other intervals contain no negative face. Thus every interval sum is nonnegative. The included verifier independently enumerates all 1,248 intervals: 1,068 have sum zero and 180 have sum one.
+
+If nonnegative coefficients of the facet intervals covered every face with total coefficient one (a fractional partition), weighting those intervals by their coefficients and summing would force the total face weight to be nonnegative, a contradiction. ◻
+
+
+
 # Facet list
 
 For each $i$, take the following 13 tetrahedra of $H$: $$\begin{gathered}
@@ -48,15 +69,21 @@ For each $i$, take the following 13 tetrahedra of $H$: $$\begin{gathered}
 
 # Related Work
 
-The five-tetrahedron ball and the local interval obstruction come from Duval, Goeckner, Klivans and Martin (Duval et al. 2016), specifically Remark 3.6 and the argument of Theorem 3.3. We use three copies with a common vertex to force two distinct edges in each half, and glue the halves along one induced boundary disk. This avoids the nonmanifold gluing in their absolute counterexample. They also note that convexly realizable simplicial balls are partitionable; the construction does not contradict that result.
+The five-tetrahedron ball and the local interval obstruction come from Duval, Goeckner, Klivans and Martin (Duval et al. 2016), specifically Remark 3.6 and the argument of Theorem 3.3. We use three copies with a common vertex to force two distinct edges in each half, and glue the halves along one induced boundary disk. This avoids the nonmanifold gluing in their absolute counterexample. They also note that convexly realizable simplicial balls are partitionable; the construction does not contradict that result. Sanyal’s answer to Adiprasito’s question exhibited a non-ball Cohen–Macaulay complex with no fractional partition (Sanyal 2023); the signed certificate here uses a PL ball.
 
 # AI Usage
 
-An OpenAI topology research agent assembled the three-slot construction, found the induced-disk modification, and checked the facet counts and interval obstruction.
+An OpenAI topology research agent assembled the three-slot construction, found the induced-disk modification, and checked the facet counts and interval obstruction. A separate OpenAI research pass derived the signed-face witness for the stronger fractional question.
 
 # AI Reviewers
 
-An independent OpenAI geometry research agent checked the PL gluings, the boundary disk and its inducedness, the full face counts from the facet list, and the survival and use of the local interval obstruction in the final ball.
+An independent OpenAI geometry research agent checked the PL gluings, the boundary disk and its inducedness, the full face counts from the facet list, and the survival and use of the local interval obstruction in the final ball. The signed-face certificate was also independently checked by direct interval analysis and exact enumeration.
+
+
+
+
+
+Adiprasito, Karim. 2023. “Signed Measures and Poset Inequalities.” <https://mathoverflow.net/questions/454551/signed-measures-and-poset-inequalities>.
 
 
 
@@ -69,6 +96,12 @@ Duval, Art M., Bennet Goeckner, Caroline J. Klivans, and Jeremy L. Martin. 2015.
 
 
 ———. 2016. “A Non-Partitionable Cohen–Macaulay Simplicial Complex.” *Advances in Mathematics* 299: 381–95. <https://doi.org/10.1016/j.aim.2016.05.011>.
+
+
+
+
+
+Sanyal, Raman. 2023. “Answer to Signed Measures and Poset Inequalities.” <https://mathoverflow.net/a/454739>.
 
 
 

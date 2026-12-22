@@ -49,3 +49,34 @@ if "--facets" in sys.argv:
     for f in B:
         print(" ".join(f))
 
+
+# Signed weight obstruction to fractional partitionability.
+from collections import Counter
+weight = {}
+def add(face, value):
+    face = frozenset(face)
+    assert face in faces_B and face not in weight
+    weight[face] = value
+faces_B = faces(B)
+for side in ('L','R'):
+    add((side+'5',), 1)
+    for i in range(3):
+        def lab(s):
+            v = s if s in '5c' else s+str(i)
+            return v if v in shared else side+v
+        for f in ('489','148','45','57'):
+            add(map(lab, f), -1)
+        for f in ('1489','1458','457'):
+            add(map(lab, f), 1)
+for i in range(3):
+    add((f'4{i}',f'8{i}'),1)
+assert len(weight) == 47 and sum(weight.values()) == -1
+sums = Counter()
+for F in B:
+    F = frozenset(F)
+    for G in faces([tuple(F)]):
+        total = sum(v for H,v in weight.items() if G <= H <= F)
+        assert total >= 0
+        sums[total] += 1
+assert sums == {0:1068,1:180}
+print('Fractional-partition witness: total =',sum(weight.values()),', interval sums =',dict(sorted(sums.items())))
