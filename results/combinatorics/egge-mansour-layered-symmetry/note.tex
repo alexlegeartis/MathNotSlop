@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{Layer-order symmetry for restricted permutations and involutions (2003)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Newton interpolation proves Egge's layer-order conjecture for restricted involutions, its bivariate refinement, and the signed, colored and ordinary permutation consequences.
+\end{abstract}
+
+\section{Original conjecture}
+Write $[\ell_1,\ldots,\ell_m]$ for the direct sum of decreasing permutations of positive lengths $\ell_1,\ldots,\ell_m$. Egge conjectured that the number of involutions of any length avoiding both $3412$ and $[\ell_1,\ldots,\ell_m]$ is unchanged by permuting the layer lengths \cite[Conj.\ 6.10 in the 2003 preprint, Conj.\ 6.9 in the journal]{egge}. \begin{slopquestion}
+For all \(m\ge1\) and all \(l_1,\ldots,l_m\ge1\), the generating function \(F_{[l_1,\ldots,l_m]}(x)\) is symmetric in \(l_1,\ldots,l_m\).
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0307050v1\#page=21}{Egge, Conjecture 6.10 (2003)} \cite{egge}}
+\end{slopquestion}
+Egge and Mansour conjectured the same symmetry for the generating function refining by the number of $2$-cycles \cite[Conj.\ 3.14]{bivariate}. We prove the bivariate statement. Egge's 2026 talk still lists the univariate involution and ordinary $312$-avoidance statements as conjectures \cite[both conjectures (E), PDF pp.~18 and 31]{slides}.
+
+\section{Recurrence}
+Let $F_{i:j}$ enumerate involutions avoiding $3412$ and the layered pattern $[\ell_i,\ldots,\ell_j]$, with $s$ marking fixed points and $z$ marking $2$-cycles. Set $A=1-s$ and $a_i=F_{i:i}$. For a single block of length $\ell$ its series $a(\ell)$ satisfies
+\[
+a(0)=0,\qquad a(1)=1,\qquad
+a(\ell)=\frac{1}{1-s-za(\ell-2)}\quad(\ell\ge2).
+\]
+In fact the first position is either fixed or belongs to the outer $2$-cycle of the first component in the standard decomposition of a $3412$-avoiding involution. In the latter case the interior must avoid the decreasing block of length $\ell-2$, and the suffix must avoid the full block. For $\ell=1$ only the empty involution qualifies.
+
+For $m\ge2$, put $e=\mathbf 1_{\ell_1=1}$ and $H=a(\ell_1-2)$ if $\ell_1\ge3$, or $H=0$ otherwise. The recurrence of Egge and Mansour \cite[Theorem 3.3, Eq.\ (6)]{bivariate} is
+\[
+\begin{aligned}
+F_{1:m}&=1+s\{(1-e)F_{1:m}+eF_{2:m}\}+zH F_{1:m}\\
+&\quad+z\sum_{j=2}^m (F_{1:j}-T_{j-1})F_{j:m},\\
+T_1&=H,\quad T_{j-1}=F_{1:j-1}\ (j\ge3).
+\end{aligned}
+\]
+The trimming in their recurrence affects only the one-block prefix: an occurrence of two or more layers inside the wrapped component cannot use either outer endpoint. Since $a_1^{-1}=1-s(1-e)-zH$, define
+\[
+w_i=a_i^{-1}-A+za_i.
+\]
+Rearrangement, using $w_1=se+z(a_1-H)$, gives
+\begin{equation}\label{eq:rec}
+a_1^{-1} F_{1:m}=1+w_1F_{2:m}
+ +z\sum_{j=2}^m(F_{1:j}-F_{1:j-1})F_{j:m}.
+\end{equation}
+The coefficient of $F_{1:m}$ after moving its term from the right is $a_1^{-1}-za_m$, which has constant term one. Thus \eqref{eq:rec} determines the series from shorter patterns.
+
+\section{Interpolation formula}
+Let $f(w)=f(s,z,w)$ be the analytic solution near $(s,z,w)=(0,0,0)$ of
+\begin{equation}\label{eq:quad}
+wf=1-Af+zf^2,\qquad f(0,0,0)=1.
+\end{equation}
+The implicit function theorem applies because the derivative of $zf^2-(A+w)f+1$ with respect to $f$ is $-1$ at the base point. In particular $f(w_i)=a_i$. For a function $g$, let $I_{p:q}(g)$ be the value at zero of its polynomial interpolant at $w_p,\ldots,w_q$, using Hermite interpolation at repeated nodes. Then
+\begin{equation}\label{eq:answer}
+ F_{1:m}=I_{1:m}(f).
+\end{equation}
+In particular the generating function depends only on the multiset of layer lengths.
+
+To verify \eqref{eq:answer}, first take arbitrary distinct nodes near zero. Let $D_1=f(w_1)$ and $D_j=I_{1:j}(f)-I_{1:j-1}(f)$ for $j\ge2$. Newton interpolation and the product rule for divided differences give
+\begin{align*}
+\sum_{j=1}^m D_j I_{j:m}(f)
+&=\sum_{k=1}^m\left(\prod_{\ell<k}(-w_\ell)\right)
+  \sum_{j=1}^k f[w_1,\ldots,w_j]f[w_j,\ldots,w_k]\\
+&=I_{1:m}(f^2).
+\end{align*}
+Indeed $D_j$ is the $j$th Newton term evaluated at zero, and multiplying it by the $k$th term of the suffix interpolation yields the displayed product over $\ell<k$. The interpolant of $(w-w_1)f$ factors as $(w-w_1)$ times the suffix interpolant of $f$. Consequently
+\[
+I_{1:m}(wf)=w_1\bigl(I_{1:m}(f)-I_{2:m}(f)\bigr).
+\]
+These identities hold at coincident nodes by continuity: analytic divided differences extend jointly across coincidences by the contour formula with integrand $g(\zeta)/\prod_i(\zeta-w_i)$. Apply $I_{1:m}$ to \eqref{eq:quad} and insert the two identities. At $f(w_i)=a_i$, the relation $A+w_1=a_1^{-1}+za_1$ cancels the $j=1$ term and gives \eqref{eq:rec} for $I(f)$. The one-block case is immediate, so uniqueness in the recurrence proves \eqref{eq:answer}. Taking $s=x$ and $z=x^2y$ gives the stated bivariate result.
+
+\section{Consequences}
+The specialization $y=1$ proves Egge's conjecture. Taking $y=-1$ gives the signed generating function; its sum and difference with the unsigned series enumerate the even and odd involutions separately, proving Egge and Mansour's signed conjectures \cite[Conjs.\ 4.17--4.18]{signed}. Egge's transfer \cite[Theorem 3.3, Eq.\ (14)]{colored} expresses the colored avoidance series as a fixed substitution and prefactor applied to the univariate involution series for the doubled layers $[2\ell_1,\ldots,2\ell_m]$. This proves the colored conjectures \cite[Conjs.\ 3.7 and 3.9]{colored}, including ordinary permutations avoiding $312$ when the only color is zero. These are enumerative identities, not claims of a direct bijection.
+
+\section*{Related Work}
+The source papers establish small-layer formulas. Interpolation yields symmetry for arbitrarily many, possibly repeated, layers.
+
+\section*{AI Usage}
+An OpenAI research agent derived the Newton interpolation identity and resolved coincident nodes by analytic confluence.
+\section*{AI Reviewers}
+An independent OpenAI reviewer checked the recurrence, interpolation, confluence, original statements and 2026 slides.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+
