@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Degree-dependent conductances can speed up a Galton-Watson walk (2011)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Degree-dependent conductances can speed up a Galton--Watson walk (2011)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gantert et al. conjectured that a random walk on a Galton--Watson tree
+cannot be accelerated by assigning conductance means according to
+vertex degrees. We refute the conjecture using only conductances
+\(1\) and \(2\). In a second family the weighted speeds tend to \(1\) while the
+simple speeds on the same trees tend to \(0\).
+\end{abstract}
+
+\section{Original question}
+
+Consider a supercritical Galton--Watson tree with no leaves and finite mean
+offspring. The index of a vertex is its degree minus \(1\). Given the tree,
+the edge conductances are independent, with a distribution depending on the
+two endpoint indices. The walk chooses an incident edge with probability
+proportional to its conductance. Gantert, M\"uller, Popov and Vachkovskaia
+\cite{gmpv} proved a slowdown theorem for equal conductance means across
+all degree classes. For unequal means they asked for the following inequality,
+where \(\xi_0\) is the distinguished edge's conductance, \(T_0^*\) its branch,
+and \(C\) is effective conductance to infinity:
+\begin{slopquestion}
+\textquotedblleft{}This amounts to proving that
+\(\displaystyle \operatorname{Cov}\!\left(\xi_0,\frac{C(T_0^*)}{C(T)}\right)
+\ge 0.\)\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1101.2769v1\#page=26}{Gantert et al., \S6, Question 1, p.~26 (2011 preprint)}}
+\end{slopquestion}
+
+\section{A two-weight counterexample}
+
+\begin{theorem}
+Take offspring probabilities \(p_2=p_{20}=1/2\). Assign conductance \(2\) to
+edges whose endpoints both have degree \(21\), and \(1\) to all other edges.
+The weighted walk's speed exceeds the simple walk's speed on the same tree
+by at least \(1/105\).
+\end{theorem}
+
+\begin{proof}
+Use the unweighted augmented tree law of \cite[\S2]{gmpv}: take two independent
+ordinary trees and join their roots by the distinguished edge. The endpoint
+indices \(K,M\) are independent with law \(p\). Let \(C_i\) be the effective
+conductance of branch \(i\) at the first root, including its initial edge.
+Write \(R=C_0/\sum_{i=0}^K C_i\), with branch \(0\) distinguished.
+Conditionally on \(K=k\), the \(k+1\) branches are exchangeable under this
+augmented law. Their shares sum to \(1\), so
+\(\mathbb E[R\mid K=k]=1/(k+1)\). Equations (4.3) and (4.9) of \cite{gmpv}
+give the two equivalent formulas
+\begin{equation}\label{eq:speed}
+v=1-\frac{2}{\gamma}\mathbb E[\xi_0R]
+  =v_{\mathrm{SRW}}-\frac{2}{\gamma}\operatorname{Cov}(\xi_0,R),
+ \qquad \gamma=\mathbb E\xi_0.
+\end{equation}
+In particular \(v_{\mathrm{SRW}}=1-2\mathbb E R\).
+
+On \(H=\{K=M=20\}\) every nondistinguished branch has conductance at least
+\(1/2\): below its initial edge is an infinite binary subtree of conductance
+at least \(1\), and the initial edge has conductance at least \(1\).
+Here the unit binary subtree has resistance
+\(\sum_{j\ge1}2^{-j}=1\); Rayleigh monotonicity and the series law give the
+claimed bound. Since \(C_0\le \xi_0=2\), the parallel law gives \(R\le1/6\)
+on \(H\).
+
+Now \(\mathbb E R=\tfrac12(1/3+1/21)=4/21\), \(\Pr(H)=1/4\) and
+\(\xi_0=1+\mathbf 1_H\). Thus \(\gamma=5/4\) and
+\[
+\operatorname{Cov}(\xi_0,R)
+=\tfrac14\bigl(\mathbb E[R\mid H]-4/21\bigr)
+\le \tfrac14(1/6-4/21)=-1/168 .
+\]
+Substitution in \eqref{eq:speed} gives the claimed difference.
+\end{proof}
+
+\section{The largest possible contrast}
+
+\begin{theorem}
+There is a sequence of finite-support offspring laws and bounded positive
+conductance assignments for which \(v_{\mathrm{SRW}}\to0\) and \(v\to1\).
+In particular the supremum of \(v-v_{\mathrm{SRW}}\) over these models is \(1\).
+\end{theorem}
+
+\begin{proof}
+For each integer \(n\ge8\), take \(p_1=1-1/n\) and \(p_{n^3}=1/n\).
+Call index \(n^3\) high. Give high--high edges conductance \(A=n^4\) and
+all other edges conductance \(1\). Now \(v_{\mathrm{SRW}}\le1/n\).
+Let \(H\) be the event that the distinguished edge joins two high vertices.
+
+Conditional on \(H\), the ordinary tree on the first root's side has
+probability at least \(1-1/n\) of containing a full infinite \(n\)-ary
+subtree of high vertices from that root. In fact, if \(s_\ell\) is the
+probability of such a height-\(\ell\) subtree given a high root, then
+\[
+s_0=1,\qquad
+s_{\ell+1}=\Pr\{\operatorname{Bin}(n^3,s_\ell/n)\ge n\}.
+\]
+When \(s_\ell\ge1-1/n\), the mean \(\mu\) is at least \(n(n-1)\) and
+\(n\le\mu/2\). Hence the binomial lower-tail bound
+\(\Pr(B<n)\le e^{-\mu/8}\le1/n\) preserves the inequality.
+The height events decrease, and finite branching makes a compatible infinite
+subtree exist on their intersection.
+
+On this event the conductance through the nondistinguished branches is
+at least \(A(n-1)\), the conductance of the full \(n\)-ary subtree with
+conductances \(A\). Since \(C_0\le A\), we have \(R\le1/n\), and hence
+\(\mathbb E[R\mid H]\le2/n\). Also
+\(\gamma=1+(A-1)/n^2\ge n^2\) and \(\Pr(H)A\le\gamma\).
+Using \(R\le1\) off \(H\) in \eqref{eq:speed} yields
+\[
+v\ge1-4/n-2/n^2.
+\]
+Every step changes distance by at most \(1\), so the limiting contrast is
+the largest possible. The conductance bounds in this family depend on \(n\).
+\end{proof}
+
+\section{Related Work}
+
+The augmented tree law and speed comparison come from Gantert et al.\
+\cite[\S2 and Theorems 4.1 and 4.4]{gmpv}. Their equal-mean proof uses
+positive correlation within each class. In our counterexample the heavy
+edge class instead has a smaller average share \(R\) than the overall
+average, giving the opposite unconditional sign.
+The simple-walk speed formula is due to Lyons, Pemantle and Peres
+\cite[Theorem 3.2]{lpp}. Glatzel and Nagel study speed limits for vanishing
+conductances \cite[\S2]{gn} and fluctuations for i.i.d.\ elliptic conductances
+\cite[Theorems 2.1--2.2]{gnclt}; Glatzel's 2025 dissertation collects these
+directions \cite{glatzel}. These works address different questions.
+Our construction does not affect the equal-mean theorem or the separate
+question about identically distributed conductances on unimodular graphs.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexample by bounding the distinguished
+branch's conductance share, and used a height recursion for the high-degree
+subtree to obtain the sharp limiting contrast.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent checked the original question's
+hypotheses, the augmented-tree expectation and both proofs, including
+the covariance constants and binomial induction.
+
+\begin{thebibliography}{9}
+\bibitem{gmpv}
+N. Gantert, S. M\"uller, S. Popov and M. Vachkovskaia,
+\emph{Random walks on Galton--Watson trees with random conductances}.
+Stochastic Process. Appl.\ 122 (2012), 1652--1671.
+\href{https://arxiv.org/pdf/1101.2769v1\#page=26}{2011 preprint, \S6}.
+
+\bibitem{lpp}
+R. Lyons, R. Pemantle and Y. Peres,
+\emph{Ergodic theory on Galton--Watson trees: speed of random walk and
+dimension of harmonic measure}.
+Ergodic Theory Dynam. Systems 15 (1995), 593--619.
+
+\bibitem{gn}
+T. Glatzel and J. Nagel,
+\emph{The speed of random walk on Galton--Watson trees with vanishing
+conductances}.
+\href{https://arxiv.org/abs/2011.10519}{arXiv:2011.10519} (2020).
+
+\bibitem{gnclt}
+T. Glatzel and J. Nagel,
+\emph{Central limit theorem for a random walk on Galton--Watson trees
+with random conductances}.
+\href{https://arxiv.org/abs/2410.08768}{arXiv:2410.08768} (2024).
+
+\bibitem{glatzel}
+T. Glatzel, \emph{Random walks on Galton--Watson trees with random
+conductances}. Dissertation, TU Dortmund, 2025.
+\href{https://eldorado.tu-dortmund.de/items/08a2f735-cb93-43ae-b91f-fb68a6d805db}{Repository record}.
+\end{thebibliography}
+\end{document}

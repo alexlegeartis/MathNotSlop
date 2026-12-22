@@ -1,0 +1,241 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Compulsive gambler fortunes on Galton-Watson trees (2014)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Compulsive gambler fortunes on Galton--Watson trees (2014)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the one-time distribution of the root fortune in the
+compulsive gambler process on a Galton--Watson tree, for any
+offspring distribution. A scalar differential equation replaces the
+two-variable recursion, with certified upper and lower approximations.
+The full root trajectory stabilizes almost surely under depth
+truncation, even for infinite-mean offspring. At any positive time,
+the conditional fortune of a solvent root is geometric exactly for
+Poisson offspring.
+\end{abstract}
+
+\section{Original question}
+Start every vertex with one unit of money. Each edge has one
+independent uniform meeting time in \([0,1]\). If its endpoints
+both have money at the meeting, a player wins with probability
+proportional to their current fortune and takes all the money of the
+other player. Bankruptcy is permanent. This is equivalent to using
+independent exponential first meetings at rate one and changing time
+from \(s\) to \(1-e^{-s}\).
+
+Aldous, Lanoue and Salez derive a two-variable equation for the
+annealed generating function of the root fortune on a Galton--Watson
+tree and state:
+
+\begin{slopquestion}
+\textquotedblleft{}Extracting useful information from this equation
+for a general distribution \(\{\pi_n:n\ge0\}\) remains an open
+problem.\textquotedblright
+\slopquestionsource{Aldous, Lanoue and Salez,
+ \href{https://arxiv.org/pdf/1406.1214v1\#page=17}{2014 preprint,
+ p.~17, below (24)}; journal \cite[\S3.2, p.~15]{als}, below (3.10).}
+\end{slopquestion}
+
+Here \(\pi\) is the offspring distribution, the law of the number
+of children. The authors solved the equation explicitly when
+\(\pi\) is Poisson. Our answer covers every offspring law.
+
+\section{The root fortune}
+Write \(F(x)=\sum_{n\ge0}\pi_n x^n\). Couple the games in all
+depth truncations of the same tree using the same edge clocks and
+token ranks, defined below.
+
+\begin{theorem}
+The root trajectories in the depth truncations are almost surely
+eventually identical on \([0,1]\). Write \(Z_t\) for the resulting
+root fortune. Then, for \(0\le z,t\le1\) and \(0^0=1\),
+\begin{equation}
+ 1-\mathbb E z^{Z_t}=(1-z)u'(t(1-z)),
+ \label{eq:law}
+\end{equation}
+where \(u\) is the unique solution in \(0\le u(s)\le s\) of
+\begin{equation}
+ (s u'(s))'=F(1-u(s)),\qquad u(0)=0,\quad u'(0)=1.
+ \label{eq:ode}
+\end{equation}
+In particular \(\mathbb P(Z_t>0)=u'(t)\) and \(\mathbb E Z_t=1\).
+\end{theorem}
+
+\section{Scalar recursion and uniqueness}
+For the token construction of \cite[\S2.4]{als}, assign each
+vertex an independent uniform rank to its original token. The
+solvent vertex with the smaller rank wins at every meeting. It
+keeps its original token as its lowest-ranked one. On finite
+trees the resulting token counts have the stipulated fortune law.
+
+Before a vertex meets its parent, its descendant subtree evolves
+in isolation. A vertex of rank \(r\) is solvent at time \(t\)
+in that subtree if and only if it has no child with lower rank
+which is solvent just before a meeting with the vertex by \(t\).
+Consequently, conditional on its own rank \(r\), survival in a
+depth-\(h\) tree has probability \(q_h(rt)\), where \(q_0(s)=1\).
+Indeed, if the previous level is described by \(q_{h-1}\), each
+child is a threat with probability
+\[
+  \int_0^r\!\int_0^t q_{h-1}(xv)\,dv\,dx
+  =\int_0^{rt}\log(rt/a)\,q_{h-1}(a)\,da .
+\]
+The right side is zero if \(rt=0\). Independence across the
+children gives the recursion. Define
+\[
+ (Kf)(s)=\int_0^s\log(s/a)f(a)\,da,\qquad (Kf)(0)=0 .
+\]
+For \(u_h=Kq_h\), we have \(u_0(s)=s\) and
+\begin{equation}
+ u_{h+1}=K F(1-u_h),\qquad
+ u_{h+1}'(s)=\frac{1}{s}\int_0^s F(1-u_h(a))\,da .
+ \label{eq:iter}
+\end{equation}
+At \(s=0\) the displayed derivative is understood to be one.
+
+For a finite depth \(h\) the original generating-function
+recursion \cite[Lemma~3.3]{als}, averaged over offspring, gives
+\begin{equation}
+ 1-\mathbb E z^{Z^{(h)}_t}=(1-z)u_h'(t(1-z)).
+ \label{eq:finite}
+\end{equation}
+The base \(h=0\) is \(1-z\). For the induction, the inner time
+integral of \((1-\xi)u_{h-1}'(v(1-\xi))\) is
+\(u_{h-1}(t(1-\xi))\). In the outer integral substitute
+\(a=t(1-\xi)\), giving \eqref{eq:iter} and \eqref{eq:finite}.
+
+The operator \(K F(1-\cdot)\) reverses order and maps
+\(0\le u(s)\le s\) into itself. The even iterates decrease and
+the odd iterates increase, and all are 1-Lipschitz. By dominated
+convergence their limits \(u^+\ge u^-\) obey the crossed integral
+equations. Both are increasing and at least \(sF(1-s)\).
+Choose \(b>0\) small so that \(F(1-b)>1/2\) and
+\(\eta=2[1-F(1-b/2)]<1\). On \(0<a\le b\) both functions are
+at least \(a/2\). Convexity of \(F\) gives
+\[
+ a F'(1-a/2)\le 2[1-F(1-a/2)]\le\eta .
+\]
+Set \(D=\sup_{0<s\le b}|u^+(s)-u^-(s)|/s\). Subtracting the
+crossed equations at \(s\le b\) bounds their difference by
+\(\eta D(K1)(s)=\eta Ds\), so \(D=0\). On \([b,1]\) the
+arguments of \(F\) are at most \(1-b/2\), where \(F'\) is bounded.
+Also \(\log(s/a)\le\log(1/b)\) for \(b\le a\le s\le1\).
+Now the difference is at most a constant times its own integral
+from \(b\) to \(s\); Gronwall gives \(u^+=u^-\) on \([0,1]\).
+No finite mean was used. Every solution of the integral equation
+in this range lies between the iterates, which gives uniqueness.
+Differentiating yields \eqref{eq:ode}; integrating that equation
+using the initial slope gives the converse.
+
+The parity bounds in \eqref{eq:iter} also bracket \(u'\), with
+their order reversed. Thus the scalar integrals give certified
+approximations. If the offspring probabilities are given with a
+tail bound, each use of \(F\) can be uniformly approximated by a
+polynomial; in \(K\) the logarithmic endpoint has an explicitly
+integrable bound. If \(m=F'(1^-)<\infty\), \(F\) is \(m\)-Lipschitz
+and \(K(a^k)(s)=s^{k+1}/(k+1)^2\). Induction from
+\(|u_0-u|\le s\) gives
+\[
+ |u_h(s)-u(s)|\le \frac{m^h s^{h+1}}{((h+1)!)^2}.
+\]
+Using the derivative in \eqref{eq:iter} gives
+\(\lvert u_h'(s)-u'(s)\rvert\le m^h s^h/(h!(h+1)!)\);
+the case \(h=0\) has the bound one.
+
+\section{Almost-sure stabilization}
+The Boolean survival rule also reverses order pathwise. At each
+fixed test time and vertex in an isolated descendant subtree,
+the even-depth indicators decrease and the odd-depth indicators
+increase. Their expected values have the same limit, by the
+scalar recursion. Thus the two limits coincide almost surely,
+and the indicators are eventually constant. This applies also
+at each vertex's meeting time with its parent, since that clock
+is independent of the descendant subtree and its internal labels.
+There are only countably many vertices; we may take all these
+incoming-time survival decisions simultaneously.
+
+Fix a deterministic test time \(t\) for the root. If the root
+is eventually bankrupt at \(t\), its fortune stabilizes at zero.
+Otherwise consider the cluster of token origins that contribute
+to its fortune. Starting at the root, include a child precisely
+when its rank is larger, its edge clock precedes the reporting
+time for the parent, and it survives to that edge clock within
+its descendant tree. The reporting time is \(t\) at the root,
+and the time of its meeting with its own parent at every other
+included vertex. This is exactly how tokens reach the root on
+a finite truncation when the root survives. Every finite part
+of the limiting cluster is therefore included in all sufficiently
+deep truncations. The finite-tree mean fortune is one by fairness,
+so Fatou's lemma rules out an infinite cluster: it would make
+\(\liminf_h Z^{(h)}_t\) infinite. The finite cluster and its
+outer boundary have only finitely many decisions, which all
+stabilize. This proves stabilization of the full fortune at \(t\).
+
+At each of the root's finitely many child meetings, the child's
+full subtree fortune immediately before that meeting also
+stabilizes, by the fixed-time result and independence of the
+incoming clock. These fortunes and the root's meeting times
+and ranks determine its entire trajectory. This proves the
+claimed simultaneous stabilization. Passing to the limit in
+\eqref{eq:finite} gives \eqref{eq:law}. Letting \(z\uparrow1\)
+then gives unit mean by monotone convergence and \(u'(0)=1\).
+
+\section{When the positive fortune is geometric}
+The one-time root law at any fixed \(t>0\) determines the entire
+offspring law. Indeed, \eqref{eq:law} gives \(u'\) on \((0,t)\),
+and \eqref{eq:ode} then recovers \(F\) on an interval, since
+\(u'(0)=1\). Analyticity of the pgf on \((0,1)\) determines it
+everywhere. This is an identifiability statement, not numerical
+stability of the inverse. If the conditional positive fortune
+is geometric of parameter \(p\), unit mean requires the
+survival probability to equal \(p\). The Poisson offspring law
+with mean \(2(1-p)/(pt)\) produces exactly that distribution
+by \cite[\S3.3]{als}. Identifiability forces this offspring law,
+including mean zero if \(p=1\).
+
+\section{Related Work}
+Salez's 2012 working note \cite[\S5]{salez} already gives the
+two-variable recursion and the Poisson formula. Aldous, Lanoue
+and Salez \cite[\S\S3.2--3.4]{als} give the regular-tree asymptotic,
+the explicit Poisson law and a sufficient path-growth condition
+for locality. We use their token construction and finite-tree
+recursion. The new conclusions concern the general annealed
+one-time law and depth-truncation stabilization on Galton--Watson
+trees. They do not give a closed joint trajectory law or a
+local weak convergence theorem for arbitrary graphs.
+A targeted search through December~2026, including arXiv and
+public AI-assisted mathematical repositories, found no later
+statement of the same general result.
+
+\section{AI Usage}
+OpenAI Dot developed the scalar recursion, the alternating
+bounds and the no-moment stabilization proof. It checked the
+time convention and the scope of the original question, and
+drafted the argument.
+
+\section{AI Reviewers}
+A separate OpenAI research agent checked the scalar
+uniqueness and error bounds, the passage from survival indicators
+to full fortunes, and the geometric characterization.
+
+\begin{thebibliography}{9}
+\bibitem{als}
+D.~Aldous, D.~Lanoue, and J.~Salez.
+The compulsive gambler process.
+\emph{Electron. J. Probab.} 20 (2015), paper 35, 1--18.
+\href{https://doi.org/10.1214/EJP.v20-3582}{DOI};
+\href{https://arxiv.org/abs/1406.1214}{arXiv:1406.1214} (2014).
+
+\bibitem{salez}
+J.~Salez.
+\emph{The compulsive gambler process}.
+Working note, 22 August 2012.
+\href{https://www.stat.berkeley.edu/~aldous/Papers/salez-cg.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}
