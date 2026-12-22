@@ -1,4 +1,4 @@
-# Shining boundaries beyond the plane (1997, 2020)
+# Shining boundaries beyond the plane (1997)
 
 Rodríguez's planar equivalence between the half-line and shining boundary properties fails in every dimension n ≥ 3. A rational rectilinear shell with baffled apertures has connected interior and complement and the required linear accessibility. Every boundary point begins a ray avoiding the interior, but every ray from the origin meets the interior. A second hunk, a notched cube, answers the related 2020 question: it has a shining boundary and a point that sees all its 0-extreme points, but it is not starshaped.
 
