@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Two Colors for Box Products of High-Chromatic Hypergraphs (2004)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\BoxP}{\mathbin{\square}}
+\title{Two Colors for Box Products of High-Chromatic Hypergraphs (2004)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every \(r\ge 2\) there are pairs of finite \(r\)-uniform hypergraphs with arbitrarily large individual chromatic numbers whose box product has chromatic number two. This proves Mubayi and R\"odl's Conjecture~7, including its two-color question for ordinary graphs. The proof uses a graph of disjoint monochromatic-edge signatures and the Kneser alternation bound. In a high-girth graph, a bounded number of defects in an alternating sequence can be handled by prescribing colors on a forest.
+\end{abstract}
+
+For hypergraphs \(G,H\), the \emph{box product} \(G\BoxP H\) has vertex set \(V(G)\times V(H)\), with a hyperedge \(e\times f\) for each \(e\in E(G)\) and \(f\in E(H)\). In particular, for ordinary graphs its hyperedges are four-point rectangles. This is not the categorical graph product. Mubayi and R\"odl~\cite[Conjecture~7, p.~155]{mr} asked whether for each \(r\ge 2\) one can bound the box chromatic number of suitable pairs of \(r\)-uniform hypergraphs whose individual chromatic numbers tend to infinity. The conjecture appeared in their January 2004 manuscript and the journal version in 2007. They asked expressly for two colors when \(r=2\). We obtain two colors for every \(r\).
+
+\begin{theorem}
+For every pair of integers \(r\ge2\) and \(k\ge1\), there exist finite \(r\)-uniform hypergraphs \(G,H\) with
+\[
+  \chi(G)>k,\qquad \chi(H)>k,\qquad \chi(G\BoxP H)=2.
+\]
+\end{theorem}
+
+\section{The graph of cut signatures}
+
+For a finite nonbipartite graph \(G\), use the ground set \(W=E(G)\times\{0,1\}\). For each binary vertex coloring \(f\) of \(G\), set
+\[
+M(f)=\{(uv,i): f(u)=f(v)=i\}.
+\]
+Let \(\mathcal K\) be the hypergraph on \(W\) whose edges are the distinct sets \(M(f)\), and let \(B(G)=KG(\mathcal K)\), the graph on those signatures in which disjoint signatures are adjacent. Every signature is nonempty because \(G\) is nonbipartite. For each signature \(S\) choose a representative coloring \(f_S\) with \(M(f_S)=S\). The coloring
+\[
+    (v,S)\longmapsto f_S(v)
+\]
+of \(G\BoxP B(G)\) has no monochromatic rectangle. Indeed, the rectangle determined by \(uv\in E(G)\) and adjacent \(S,T\) would be monochromatic in color \(i\) only if \((uv,i)\in S\cap T\).
+
+\section{Long alternating sequences}
+
+We use the Alishahi--Hajiabolhassan alternation bound~\cite{ah}. For any prescribed order of the \(N\) vertices of a hypergraph, let \(a\) be the maximum length of a subsequence colored alternately red and blue in which neither color class contains a hyperedge. Then its Kneser graph has chromatic number at least \(N-a\). This is the fixed-order consequence of the usual formulation, which minimizes \(a\) over all orders.
+
+\begin{lemma}
+Fix an integer \(k\ge2\) and put \(L=k+2\). If a nonbipartite graph \(G\) has girth greater than
+\[
+    \max\left\{4L,\,2L\binom{k}{2}\right\},
+\]
+then \(\chi(B(G))\ge k+1\).
+\end{lemma}
+
+\begin{proof}
+Order the vertices of \(G\), direct each edge from its earlier endpoint to its later endpoint, and order the edges in blocks by their tails. Order the two marks for each edge consecutively, putting \((e,0)\) immediately before \((e,1)\). We show that the blue class of every alternating subsequence omitting at most \(k\) marks contains a signature \(M(f)\).
+
+On each edge \(e=uv\), forbid both endpoints receiving label \(i\) whenever the mark \((e,i)\) is not blue. Thus omitted marks are forbidden as well. If the pair of marks is intact, exactly one label is forbidden. Let \(X\) be the tails of edges with incomplete pairs. There are at most \(k\) such tails. For any \(v\notin X\) with outgoing edges, the forbidden label, denoted \(s(v)\), is constant across all its outgoing edges. To see this, the first mark of an intact pair has its red/blue phase determined by the parity of the number of earlier omissions: in the full order each earlier pair has two marks. Hence the sequence of labels \(s(v)\), over nonexceptional vertices with outgoing edges in increasing order, has at most \(k\) switches.
+
+For each pair of vertices of \(X\), include the simple path of length at most \(2L\) between them, if there is one. There cannot be two such paths, since their union would contain a cycle of length at most \(4L\). The union \(F\) of all these paths, together with the vertices of \(X\), has at most \(2L\binom{k}{2}\) edges. The girth assumption makes \(F\) a forest. Take a proper binary coloring of \(F\) and prescribe its colors at vertices of \(X\).
+
+Now process the vertices in increasing order. An earlier endpoint of color \(i\) forces the current endpoint to have color \(1-i\) if their edge forbids \((i,i)\). Keep the prescribed color at an exceptional vertex. At any other vertex, obey any incoming force; if there is none, use the default \(1-s(v)\) (or any default if there are no outgoing edges). A conflict would be two different incoming forces at an ordinary vertex, or an incoming force incompatible with a prescribed color at an exceptional vertex.
+
+At the first putative conflict, trace any incoming force backwards. An ordinary predecessor \(u\) can issue such a force only if it was colored \(s(u)\), the opposite of its default. Thus some earlier vertex forced that choice, and we continue backwards. The resulting directed path starts at an exceptional vertex. Each intermediate vertex is ordinary and has color \(s(u)\). These labels alternate along the intermediate vertices: a force from an ordinary \(u\) assigns the next vertex color \(1-s(u)\). There are at most \(k+1\) intermediate vertices because their labels form an increasing subsequence of a sequence with at most \(k\) switches. Thus every such path has length at most \(L\).
+
+An incompatible force at an exceptional vertex has a trace between two distinct vertices of \(X\). This trace lies in \(F\), whose proper coloring starts with the same prescribed source color and must obey every implication along the trace, a contradiction at the prescribed endpoint. If two forces disagree at an ordinary vertex, their traces have different last edges, since a fixed earlier color sends at most one force across an edge. If the traces met before their endpoint, they would give two distinct paths from a common earlier vertex to the endpoint, forming a cycle of length at most \(2L\). Thus they meet only at their endpoint and start at distinct exceptional vertices. Their union is a simple path of length at most \(2L\) between two vertices of \(X\), hence lies in \(F\). Its proper coloring would have to obey both incompatible forces, again a contradiction.
+
+The process therefore gives a coloring \(f\) obeying every prohibition, so \(M(f)\) is contained in the blue class. It follows that \(a\le |W|-k-1\). The alternation bound proves the lemma.
+\end{proof}
+
+\section{Arbitrarily high chromatic numbers}
+
+By Erd\H{o}s's high-girth, high-chromatic existence theorem~\cite{erdos}, choose \(G\) with \(\chi(G)>k\) and the girth required by the lemma (use \(k=2\) if the input bound is smaller). Then \(\chi(B(G))>k\) and the evaluation coloring gives the theorem for \(r=2\).
+
+For general \(r\), start with such graph factors of chromatic numbers above \((r-1)k\). Replace each graph by the \(r\)-uniform hypergraph whose edges are the \(r\)-element sets containing a graph edge. A \(k\)-coloring of the uniform hypergraph would give a proper graph coloring with at most \((r-1)k\) colors: each color class of size at least \(r\) is already independent in the graph, and each smaller one can be split into at most \(r-1\) singletons. This is impossible. Every box of two uniform hyperedges contains a graph-edge rectangle, so the evaluation coloring is still proper. The product has a hyperedge and hence its chromatic number is exactly two.
+
+\paragraph{Related results.}
+Raanes's four-color bound for the categorical graph product~\cite{raanes} implies a four-color box bound: a monochromatic rectangle would contain a monochromatic categorical edge. It does not yield the two-color assertion. Alm\'asi, Axenovich and Sagdeev~\cite[Proposition~3]{aas} construct a five-chromatic example with a two-coloring of its Cartesian powers avoiding monochromatic four-cycles. Our proof gives unbounded chromatic numbers for the box question and does not claim the no-four-cycle property for all Cartesian powers.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
