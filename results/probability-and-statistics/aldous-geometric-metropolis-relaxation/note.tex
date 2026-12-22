@@ -1,0 +1,203 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Optimal Relaxation Bound for Geometric-Time Metropolis Walks (2009)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Var}{\operatorname{Var}}
+\title{The Optimal Relaxation Bound for Geometric-Time Metropolis Walks (2009)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Start simple random walk at a vertex of a finite regular graph
+and stop it at an independent geometric time. We find the
+optimal upper bound, given the degree and stopping parameter,
+on the relaxation time of the Metropolis chain targeting that
+stopped law. The bound is strictly decreasing in the stopping
+parameter and is approached by finite Cayley graphs of large
+girth. This answers the third item of Aldous's 2009 question.
+\end{abstract}
+
+\section{The optimal bound}
+
+Let \(G\) be a finite connected simple \(d\)-regular graph,
+\(o\) a chosen vertex, and \(P\) its simple random walk kernel.
+For \(0<p<1\), put \(q=1-p\) and define
+\[
+ \mu_G=p\sum_{m\ge0}q^m\delta_oP^m .
+\]
+This is the law at time \(T_p-1\), where \(T_p\) is geometric
+on \(\{1,2,\ldots\}\) with success probability \(p\).
+Use \(P\) as the proposal for the Metropolis chain \(M_G\)
+with target \(\mu_G\). We write
+\(\tau_G(p)=[1-\lambda_2(M_G)]^{-1}\), using the second
+largest eigenvalue, not the absolute spectral gap.
+
+Aldous \cite{aldous} asked whether this relaxation time decreases
+with \(p\), whether it admits a universal comparison with an
+endpoint relaxation time, and whether a decreasing upper bound
+is available. Ferudun \cite{ferudun} gives negative answers to
+the first two items and leaves the third open. We prove an
+optimal degree-based bound for that third item.
+
+\begin{theorem}\label{thm:main}
+For \(d\ge2\) define
+\[
+ s=s_d(q)=\frac{d-\sqrt{d^2-4(d-1)q^2}}{2q}.
+\]
+Then \(\tau_G(p)<d/(1-\sqrt{s})^2\) on every finite connected
+simple \(d\)-regular graph. For every fixed \(d,p\),
+\begin{equation}\label{eq:sup}
+ \sup_{G\ \mathrm{finite}\ d\text{-regular Cayley}}\tau_G(p)
+      =\frac{d}{(1-\sqrt{s_d(1-p)})^2}.
+\end{equation}
+The same supremum holds over all finite connected simple
+\(d\)-regular graphs, and it is strictly decreasing in \(p\).
+\end{theorem}
+
+\section{Comparison with the tree cover}
+
+Let \(\mathbb T_d\) be the universal cover of \(G\), with a
+root \(r\) above \(o\), and let \(\pi:\mathbb T_d\to G\) be
+the covering map. One can construct the tree by extending
+nonbacktracking paths starting at \(o\), with \(\pi\) giving
+the endpoint. Simple walk on the tree projects to simple
+walk on \(G\), so its geometric stopped law \(\mu_{\mathbb T}\)
+projects to \(\mu_G\).
+
+For every edge \(xy\) of \(G\), the lifted edges pair
+\(\pi^{-1}(x)\) with \(\pi^{-1}(y)\) bijectively. Consequently
+\[
+ \sum_{\substack{uv\ \mathrm{above}\ xy\\\pi(u)=x,\ \pi(v)=y}}
+       \min(\mu_{\mathbb T}(u),\mu_{\mathbb T}(v))
+       \le \min(\mu_G(x),\mu_G(y)).
+\]
+An unoriented edge \(xy\) has Metropolis conductance
+\(\min(\mu_G(x),\mu_G(y))/d\). Summing the inequality with
+the squared differences of \(f\) across base edges gives
+\begin{equation}\label{eq:cover}
+ \mathcal E_{\mathbb T}(f\circ\pi)\le \mathcal E_G(f),
+ \qquad
+ \Var_{\mu_{\mathbb T}}(f\circ\pi)=\Var_{\mu_G}(f).
+\end{equation}
+Thus the spectral gap on \(G\) is at least the variational
+spectral gap on the tree.
+
+\section{The exact tree gap}
+
+The stopped mass per vertex in shell \(k\) is
+\(\mu_k=Cz^k\), where \(z=s/(d-1)\) and \(s\in(0,1)\)
+is the smaller root of \(ds=q(d-1+s^2)\).
+Indeed, off the root the resolvent obeys
+\(d\mu_k=q(\mu_{k-1}+(d-1)\mu_{k+1})\); summability
+discards the larger characteristic root.
+Every nonroot vertex has one inward move accepted with
+probability \(1/d\) and \(d-1\) outward moves, each accepted
+with probability \(z/d\), including the proposal probabilities.
+At the root the total probability of moving out is \(z\).
+
+Conjugate \(I-M_{\mathbb T}\) to counting \(\ell^2\) by
+multiplication by \(h=\sqrt{\mu_{\mathbb T}}\). The resulting
+operator is
+\[
+ L=L_0+\frac{z-1}{d}\,e_re_r^{\,T},
+ \qquad
+ L_0=\frac{1+s}{d}I-\frac{\sqrt z}{d}A,
+\]
+where \(A\) is the adjacency operator and \(e_r\) is the
+root coordinate vector. On each edge the off-diagonal
+entry of \(L\) is \(-\sqrt z/d\); the root diagonal is \(z\).
+Orient the edges toward any fixed end of the tree. Each
+vertex then has one parent and \(d-1\) children, so applying
+\(2ab\le\sqrt{d-1}\,a^2+b^2/\sqrt{d-1}\)
+with \(a\) at the child and \(b\) at its parent gives
+\(\|A\|\le2\sqrt{d-1}\). Hence \(L_0\ge cI\), where
+\(c=(1-\sqrt s)^2/d\).
+
+The vector \(h\) satisfies \(Lh=0\). For any \(g\perp h\)
+subtract \(g(r)h/h(r)\) to obtain a vector \(f\) with root
+coordinate zero. Its energy is unchanged, and
+\(\|f\|^2\ge\|g\|^2\). Thus
+\(\langle g,Lg\rangle=\langle f,L_0 f\rangle\ge c\|g\|^2\).
+The inequality is strict for nonzero \(g\).
+In fact equality in the adjacency estimate would require
+the modulus at each parent to be \(\sqrt{d-1}\) times that
+at every child. This would give constant positive squared
+mass in each of the descendant generations of a nonzero
+vertex, impossible in \(\ell^2\).
+Together with \eqref{eq:cover} and attainment of the minimum
+Rayleigh quotient on a finite graph, this proves the strict
+upper bound in Theorem~\ref{thm:main}.
+
+To attain the gap as a limit on the tree, let \(\pi_k\) be
+its stopped mass on shell \(k\); \(\pi_k\) is proportional
+to \(s^k\) for \(k\ge1\). For a radial function with value
+\(f_k\) on shell \(k\), put \(u_k=\sqrt{\pi_k}f_k\).
+For \(u\) supported on shells \(k\ge2\), the energy is
+\[
+ \mathcal E_{\mathbb T}(f)
+  =\frac1d\sum_{k\ge1}(\sqrt{s}\,u_k-u_{k+1})^2 .
+\]
+Indeed the total conductance between shells \(k,k+1\)
+is \(\pi_{k+1}/d\). Set \(u_k=m^{-1/2}\) on \(m\)
+consecutive shells after shell \(K\), and zero otherwise.
+The squared norm is one, the squared mean is at most the
+stopped mass beyond \(K\), and the energy equals
+\([ (m-1)(1-\sqrt s)^2+1+s]/(dm)\). Taking \(K,m\to\infty\)
+shows that the tree gap is \(c\).
+
+\section{Sharpness on finite Cayley graphs}
+
+Finite \(d\)-regular Cayley graphs of arbitrarily large
+girth can be constructed directly. Color the regular tree
+with \(d\) edge colors, one of each at every vertex.
+On a radius-\(R\) ball take the permutation for each color
+that swaps the endpoints of every internal edge of that
+color and fixes unmatched vertices. These permutations
+are distinct involutions. No nonempty reduced word of
+length at most \(R\) in them is the identity: applied at
+the center, it follows a nonbacktracking tree path within
+the ball and does not return. The finite groups they
+generate therefore give Cayley graphs whose girth tends
+to infinity.
+
+For any fixed finite support of a radial test above,
+all its incident edges match the tree in these graphs
+for sufficiently large girth. The stopped probabilities
+on the support and its neighbors converge to the tree
+probabilities: walks of each fixed length from the root
+agree in a sufficiently large ball, and the geometric tail
+after length \(R\) has mass \(q^{R+1}\).
+The energy and variance of the fixed test therefore
+converge. Applying this to tests with Rayleigh quotient
+arbitrarily close to \(c\) proves \eqref{eq:sup}.
+
+The root equation makes \(s_d(q)\) strictly increasing in
+\(q\), so \eqref{eq:sup} is decreasing in \(p\).
+It tends to \(d\) as \(p\uparrow1\). As \(p\downarrow0\)
+it is asymptotic to \(4/p\) for \(d=2\), and to
+\(4(d-2)^2/(dp^2)\) for \(d\ge3\), by the same root equation.
+These are statements about the supremum over graph sizes,
+not the small-\(p\) behavior of a fixed graph.
+For \(d=1\) the only graph is a single edge, with relaxation
+time \(1/(2-p)\), bounded by the constant \(1\).
+
+A finite upper envelope at \(p=0\) can be obtained by
+also using \(\tau_G(p)\le d(n-1)^2\) for \(n=|G|\).
+For \(p>0\), at every nonroot vertex the mean of its
+neighbors' stopped masses is its own mass divided by \(q\).
+Following an edge of strictly increasing mass at every
+nonroot vertex gives paths to \(o\) of length at most
+\(n-1\). Bounding \((f(x)-f(o))^2\) along its path by
+Cauchy--Schwarz, an edge out of \(x\) receives total
+descendant weight at most \((n-1)\mu_G(x)\), while its
+conductance is \(\mu_G(x)/d\). This gives the bound;
+at \(p=0\) the same proof uses a spanning tree and uniform
+masses. The minimum of the two bounds is nonincreasing
+and finite at zero.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
