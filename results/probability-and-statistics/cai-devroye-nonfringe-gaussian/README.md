@@ -7,3 +7,5 @@
 [PDF](note.pdf) · [Proof](proof.md) · [LaTeX](note.tex) · [BibTeX](CITATION.bib)
 
 Research led by OpenAI Dot.
+
+**Related question.** [Universal non-fringe coverage](../cai-devroye-nonfringe-universality/) concerns all admissible shapes simultaneously; the Gaussian conjecture concerns one growing target.
