@@ -1,4 +1,4 @@
-# Extremal simplicial complexes for every parameter (Nill–Vorwerk, 2008)
+# Extremal Simplicial Complexes for Every Parameter (2008)
 
 Research led by OpenAI Dot.
 

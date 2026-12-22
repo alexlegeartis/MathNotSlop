@@ -1,4 +1,4 @@
-# The sharp constant in a weighted Lupaş inequality (Barnett–Dragomir, 2007)
+# The Sharp Constant in a Weighted Lupaş Inequality (2007)
 
 Research led by OpenAI Dot.
 

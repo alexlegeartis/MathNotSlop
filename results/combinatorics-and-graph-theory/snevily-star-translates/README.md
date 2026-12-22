@@ -1,4 +1,4 @@
-# The Fewest Star-Property Translates (Snevily, 2009)
+# The Fewest Star-Property Translates (2009)
 
 Research led by OpenAI Dot.
 
