@@ -1,0 +1,243 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Which Polygons Have an Alexandrov Flat Folding? (2002)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+A simple polygon has a flat Alexandrov folding if and only if a
+bounded triangulation admits two compatible tilings of a common
+convex polygon. The bound is explicit in the input, rather than in
+a proposed gluing. The key is to view a gluing-tree edge in the
+doubled target as a billiard path: the source angles and an inradius
+bound give a uniform bound on the number of rim crossings. This
+answers the existence question of Demaine, O'Rourke and Hirata.
+It gives an exact semialgebraic decision procedure, not an
+efficient algorithm.
+\end{abstract}
+
+\section{Original question}
+Demaine and O'Rourke \cite[p.~423, Open Problem~25.5]{book}, in a
+question posed with Koichi Hirata in December 2002, ask:
+\begin{slopquestion}
+Characterize those polygons that have a flat folding, that is, which
+fold to a doubly covered convex polygon.
+\slopquestionsource{Demaine and O\'Rourke, Open Problem~25.5, p.~423 (posed with Koichi Hirata, 2002). \cite{book}}
+\end{slopquestion}
+Here an Alexandrov gluing uses equal-length boundary intervals,
+identifies their endpoints consistently, makes a metric sphere, and
+glues at most $2\pi$ of material angle at each boundary class.
+A flat folding has that quotient metric isometric to the double
+$DQ$ of a positive-area convex polygon $Q$, with its two copies
+glued along the whole boundary, called the rim. We ask about the
+existence of such a gluing, not the realization of a supplied gluing
+or an ordinary multilayer flat origami folding.
+
+\section{A finite test depending only on the source}
+Let $P$ have $n$ corners, area $A>0$, and perimeter $L$. Ignore any
+redundant collinear vertices. Set $D=2L$ and $r=A/(12D)$.
+From the interior angles $\alpha_i$ of $P$, form the finite list
+\[
+  \mathcal F=\left\{\pi-\tfrac12\left(\sum_{i\in I}\alpha_i+k\pi\right):
+       I\subseteq\{1,\ldots,n\},\quad k\in\{0,1\}\right\}.
+\]
+Let $\sigma$ be the least nonzero absolute sine of a sum of at
+most $n+4$ entries of $\mathcal F$, allowing repetitions; use
+$\sigma=1$ if there are no such values. This uses only source data
+and is exact: the sines and cosines of the half angles follow
+from the incident unit edge vectors by square roots and signs.
+Define
+\[
+\begin{split}
+ E_*&=n+3,\qquad
+ B=(\lceil L/r\rceil+2)\bigl(1+2\lceil 2D/(r\sigma)\rceil\bigr),\\
+ M&=E_*(4+2B),\qquad N=n+2M .
+\end{split}
+\]
+
+\begin{theorem}
+The polygon $P$ admits a flat Alexandrov gluing if and only if
+there are a triangulation of $P$ with at most $N$ vertices, all
+on the boundary, and a convex polygon $Q$ with between $3$ and
+$n+4$ true corners, satisfying the following conditions.
+\begin{enumerate}
+\item Every triangle is assigned one of two colors and a planar
+      isometry into $Q$. For each color the images tile $Q$ with
+      pairwise disjoint interiors.
+\item On a common interior edge of two source triangles their
+      isometries agree pointwise. If the colors differ, the image
+      of the edge lies in $\partial Q$.
+\end{enumerate}
+This is a finite semialgebraic test given only $P$, and gives an
+exact decision procedure for rational or real-algebraic inputs.
+\end{theorem}
+
+\section{Proof of necessity}
+Start with any flat gluing $f:P\to DQ$. The gluing tree
+$T=f(\partial P)$ is a connected finite graph whose complement is
+the single open disk corresponding to $P^\circ$, so the Euler
+characteristic of the sphere makes it a tree. Every open edge of
+$T$ has two lifts to the boundary. A degree-$d$ vertex has $d$
+lifts: its $d$ incident half-edges have two lifts each, and every
+boundary lift contributes two rays. This also accounts for a fold
+point with just one lift. See \cite{enum,book} for the general
+gluing-tree setup.
+
+Suppress a degree-two tree vertex if it has no source corner
+over it. Both lifted boundary germs are straight, so across the
+point the quotient is locally Euclidean and the tree arc locally
+straight. A branch vertex without a source corner is impossible,
+as three material angles $\pi$ would exceed $2\pi$. A leaf
+without a corner is a fold point with cone deficit $\pi$. The
+corner deficits in $DQ$ sum to $4\pi$, so there are at most four
+such leaves. Every other retained vertex uses a source corner.
+Hence there are at most $n+4$ vertices, and at most $E_*$ reduced
+edges, each locally straight on its interior. Their total length
+is $L/2$. Every cone point of $DQ$ is among the retained tree
+vertices. Its cone angle is a sum of source corner angles and
+at most one straight angle $\pi$, since it is less than $2\pi$.
+Therefore the exterior angles of $Q$ lie in $\mathcal F$. Two
+nonparallel outward edge normals of $Q$ have absolute determinant
+at least $\sigma$.
+
+The target has area $A/2$. It has diameter at most $D$: the
+quotient cannot increase distances, two points in one copy of
+$Q$ have intrinsic distance their Euclidean distance, and points
+in $P$ can be joined by going to the boundary, along at most
+half the perimeter and back into the interior. Each approach to
+the boundary can be chosen to have length at most the Euclidean
+diameter of $P$, itself at most $L/2$. Also $Q$ contains a disk of
+radius $r$. Indeed, if $xy$ is a diameter of length $d$, the
+projection of $Q$ along $xy$ has length at most $d$. Some point
+$z\in Q$ is at distance at least $A/(4d)$ from the line $xy$.
+The triangle $xyz$ has area at least $A/8$ and perimeter at most
+$3D$, hence inradius at least $r$.
+
+\subsection{The crossing bound}
+On the interior of a reduced edge of $T$, the path is straight
+in every flat local chart. It cannot reach a corner of $Q$
+there. At a smooth rim point it either crosses transversally
+or follows the rim. In the latter case the whole open reduced
+edge lies on a rim edge: it cannot leave that line at an ordinary
+point of the rim. In the former case projection to one copy of
+$Q$ gives a billiard path, because unfolding across an edge
+reflects the next face in that edge \cite{billiards}.
+
+Take a subpath of length at most $r/2$, starting at $p_*$, and let
+$o$ be the center of the inball. At every collision point $p_j$
+the outward unit normal $\nu_j$ satisfies
+$\nu_j\cdot(p_j-o)\ge r$. As $|p_j-p_*|\le r/2$, the unit vector
+$w=(p_*-o)/|p_*-o|$ satisfies $\nu_j\cdot w\ge r/(2D)$ for
+every hit (if there are none there is nothing to bound).
+For incident unit velocity $v_j$ let $c_j=v_j\cdot\nu_j>0$.
+Reflection changes velocity by $-2c_j\nu_j$. Its component
+along $w$ decreases by at least $(r/D)c_j$ at each collision,
+and remains in $[-1,1]$. Thus $\sum_j c_j\le2D/r$.
+
+Two consecutive hits cannot be on the same side, as the first
+reflection points into that side's half-plane. Distinct sides
+cannot have equal outward normals, and opposite normals are
+excluded by their positive dot products with $w$. If $u$ is
+the intermediate flight velocity, then $|u\cdot\nu_j|=c_j$ and
+$|u\cdot\nu_{j+1}|=c_{j+1}$. Expressing the determinant in the
+orthonormal directions $u,u^\perp$ yields
+\[
+   \sigma\le|\det(\nu_j,\nu_{j+1})|\le c_j+c_{j+1}.
+\]
+Pairing disjoint consecutive hits gives at most
+$1+2\lceil 2D/(r\sigma)\rceil$ hits in the subpath. The same
+bound on every finite consecutive block excludes an infinite
+sequence accumulating at an endpoint. There is no accumulation
+inside an open reduced edge by the local straight-line chart.
+Each edge has length at most $L/2$, so arclength subdivision
+into intervals of size at most $r/2$ proves the bound $B$.
+
+\subsection{The rim in the source}
+In $P^\circ$ the preimage of the rim is relatively closed and
+locally a single straight line. Each connected component is
+therefore an open straight chord with both endpoints on
+$\partial P$; distinct such chords do not cross in the interior.
+Every endpoint is a lift of a retained tree vertex or a lift
+of an isolated rim crossing. Indeed an interior point of a
+rim-following tree edge lifts to a boundary germ whose half-disk
+maps to one side of the rim, so it admits no incoming interior
+chord. There are at most $4E_*+2E_*B=M$ candidate endpoint
+locations. At any one there are at most two incoming chords:
+in the cone at its boundary class the rim has just two rays,
+and each ray lifts at most once inside that source sector.
+Counting endpoints gives at most $M$ chords.
+
+Cut along these chords. There are at most $2M$ new boundary
+vertices and no interior vertices. Each piece lies in one face
+of $DQ$ and its local planar isometry there is a single
+Euclidean isometry. Triangulate the pieces consistently on the
+chords. The resulting triangulation with at most $N$ vertices
+gives the claimed tilings and agreements, since the original
+map identifies only boundary points.
+
+\section{Sufficiency and decision}
+From a certificate, map each triangle isometrically into its
+colored copy of $Q$. Agreements on edges and the connected
+triangle fan at a boundary vertex make this a continuous onto
+map to $DQ$. Across an interior edge of one color, the target
+triangles lie on opposite sides by disjointness of interiors.
+Across an edge between colors the two images form a flat
+neighborhood in the doubled rim. No true corner of $Q$ lies
+inside such a straight rim edge. There are no interior source
+vertices. Thus the map is a local isometry and open in $P^\circ$.
+
+If two distinct interior points had the same image, their
+disjoint neighborhoods would have overlapping open images,
+contradicting disjointness of target triangle interiors. An
+interior point cannot share an image with a separate boundary
+point either: a triangle adjacent to the boundary point would
+provide an open image arbitrarily close to that image. Hence
+only boundary points can be identified. Subdivide the finite
+triangle edges at image incidences and pull the subdivisions
+back. The resulting quotient uses the same Euclidean pieces
+with exactly the edge identifications of $DQ$, so this is a
+length-preserving boundary gluing to the double, as required.
+
+Finally enumerate the bounded boundary subdivisions
+combinatorially, triangulations, colorings, and number of corners
+of $Q$. The remaining variables are boundary parameters, target
+coordinates, and planar isometries. Validity of the source
+triangulation, target convexity, containment and disjointness of
+triangle interiors are semialgebraic, for example by orientation
+tests or barycentric inequalities. For coverage in each color
+it suffices that the sum of triangle areas equals the area of
+$Q$, since the tiles are closed and interior-disjoint. Edge
+agreement is checked at the endpoints, with one of finitely
+many target rim edges specified when required. Real-closed-field
+decision now gives the asserted input-only test.
+
+\section*{Related Work}
+O'Rourke \cite{flat} gives an algorithm for testing a specified
+gluing. The authors' addendum \cite{addendum} distinguishes this
+from finding whether some gluing is flat. The general
+gluing-tree and folding literature \cite{enum,book} permits
+nonflat convex targets; the June 2026 update \cite{update}
+concerns edge-to-edge families. The standard local billiard
+interpretation is not new. It is the bound from the source
+polygon, uniform over the allowed targets and gluings, that makes
+the present criteria finite. No claim is made about efficient
+computation or a continuous physical folding motion.
+
+\section*{AI Usage}
+OpenAI Dot developed the source-controlled billiard estimate,
+the bounded pullback triangulation, and the proof that the
+two-color certificate characterizes a flat Alexandrov gluing.
+No numerical search or formal verification is used.
+
+\section*{AI Reviewers}
+An independent OpenAI reviewer checked the original formulation,
+the reduced gluing-tree and collision bounds, all rim behaviors,
+and the two implications of the finite certificate.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
