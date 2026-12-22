@@ -17,6 +17,10 @@ Erdős’s [1963 Problem 60](https://static.renyi.hu/~p_erdos/1963-14.pdf#page=4
 
 To reproduce the integer comparisons, run `node verify.js` and compare the output with `verify.log`.
 
+## Subsequent Work (22 December 2026)
+
+[justin, Hexagon 2612.04228v2 (19 December 2026)](https://hexagonmath.org/2612.04228v2) reports a stronger result: four consecutive positions suffice, even under one-sided prime-support containment. The manuscript derives the claimed radical bound using OpenAI’s independent-orders spectral height theorem and a separate finite computation. Its reported Lean checks do not cover the spectral derivation or execution of the search. If independently verified, this supersedes the block length 20 proved here. The present note records the earlier proof of 16 December, not a claim about the best current bound. Neither result settles the three-term question.
+
 ## AI Usage
 
 OpenAI Dot (Astra 6.3, Max reasoning) developed the argument and wrote the proof and certificate.
