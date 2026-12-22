@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Extremes in Weighted Random Allocations (2011)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Extremes in Weighted Random Allocations (2011)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer three questions of Janson on the largest occupancies in weighted random allocations. At zero density, the maximum is sublogarithmic in probability, but the independent tilted approximation may fail in total variation. At positive density, under the finite-variance hypotheses of Janson's maximum theorem, the joint law of any fixed number of largest occupancies is asymptotically the corresponding independent order-statistic law.
+\end{abstract}
+
+\section{Setting and results}
+Let $w_k\geq0$, $w_0>0$, with some positive integer in the support. Write
+\[
+\Phi(t)=\sum_{k\geq0}w_kt^k,\qquad
+\Psi(t)=t\Phi'(t)/\Phi(t).
+\]
+Let $\rho$ be the radius of convergence and $\nu=\lim_{t\uparrow\rho}\Psi(t)$, with the boundary convention of \cite{janson}. For positive partition function, a weighted allocation $(Y_1,\ldots,Y_n)$ of $m$ balls has mass proportional to $\prod_iw_{y_i}$ on $\sum_i y_i=m$. For $t>0$ with $\Phi(t)<\infty$, let $p_t(k)=w_kt^k/\Phi(t)$. The allocation is a row of $n$ independent variables with law $p_t$ conditioned on their sum being $m$. Let $Y_{(i)}$ denote decreasing order statistics.
+
+Janson \cite{janson2011,janson} conjectured that the maximum is sublogarithmic at zero density when $\rho>0$. He also asked whether his independent maximum approximation extends to zero density and whether it holds for higher order statistics (2011, Conjecture 18.4 and Problems 18.9--18.10; published 2012, Conjecture 19.4 and Problems 19.9--19.10).
+
+\begin{theorem}
+The three questions have the following answers.
+\begin{enumerate}
+\item If $\rho>0$ and $m/n\to0$, then $Y_{(1)}=o_{\mathbb P}(\log n)$.
+\item The zero-density extension of Theorem 19.7 in \cite{janson} is false, even for $m\to\infty$.
+\item Under the hypotheses of Theorem 19.7, the joint law of the top $j$ occupancies, for every fixed $j$, converges in total variation to the top $j$ order-statistic law of the independent comparison row.
+\end{enumerate}
+\end{theorem}
+In part 3 the comparison is $p_\tau$ when $0<\lambda\leq\nu$, $\Psi(\tau)=\lambda$, $m=\lambda n+o(\sqrt n)$ and $p_\tau$ has finite variance. At $0<\lambda<\nu$, it is also $p_{\tau_n}$, $\Psi(\tau_n)=m/n\to\lambda$; the fixed law $p_\tau$ works if $m/n=\lambda+o(1/\log n)$. The unbounded-support hypothesis of that theorem is retained.
+
+\section{A sublogarithmic maximum at zero density}
+Dividing occupancies and $m$ by the gcd of the positive support reduces to gcd one, without changing the claim. Bounded $m$ is immediate; it suffices to treat $m\to\infty$. Let $d$ be the smallest positive support value and $t=\tau_n$. As $t\downarrow0$,
+\[
+\Psi(t)\sim d(w_d/w_0)t^d,\qquad t^d\asymp m/n.
+\]
+For $X\sim p_t$, analyticity near zero gives
+$\mathbb E[X^2\mathbf1_{X>d}]=O(t^{d+1})$ and $p_t(d)\asymp t^d$.
+
+The support residues generate $\mathbb Z/d\mathbb Z$ as a semigroup, since the gcd is one. For each residue $r$ fix a legal tuple of sum $a_r\equiv r\pmod d$, padded by zeros to a common length $L$. Put $D=\max_r a_r$. Each specified tuple in $L$ reserved independent boxes has probability at least $ct^D$ for small $t$.
+
+Reveal all occupancies greater than $d$ among the other $n-L$ independent boxes. Let $J$ count those revealed, $H$ be their sum, and $N=n-L-J$. Conditional upon the revealed record, the remaining occupancies are $0$ or $d$, independently, with probability
+$b_t=\mathbb P(X=d\mid X\leq d)\sim m/(dn)$ of the latter. The conditional mean of the sum in the $n-L$ boxes is $M=H+dNb_t$. Its expectation is $(n-L)m/n$, while
+\[
+\operatorname{Var}M
+\leq Cn\mathbb E[X^2\mathbf1_{X>d}]
+=O(mt)=o(m).
+\]
+Indeed, the summands in this conditional mean are independent copies of $db_t+(X-db_t)\mathbf1_{X>d}$. Also $J/n\to0$ in probability. With probability tending to one, $N\geq n/2$ and $|M-m|\leq\sqrt m$. For any such record select the reserved tuple of residue $r\equiv m-H\pmod d$. Then $k=(m-H-a_r)/d$ is integral and
+\[
+|k-Nb_t|\leq (\sqrt m+D)/d.
+\]
+The binomial variance is of order $m$. Stirling's formula yields conditional mass at least $c'/\sqrt m$ at $k$, uniformly in these records. Including the reserved tuple and averaging over records gives
+\[
+\mathbb P\left(\sum_{i=1}^nX_i=m\right)\geq c''t^D/\sqrt m\geq n^{-C_1}
+\]
+for a fixed constant $C_1$, using $t^d\asymp m/n$.
+
+Fix $0<u<\rho$. For $K\geq1$ and sufficiently small $t$,
+\[
+\mathbb P(X\geq K)\leq(\Phi(u)/w_0)(t/u)^K.
+\]
+A union bound and the conditioning lower bound give
+\[
+\mathbb P(Y_{(1)}\geq K)\leq C_2n^{C_1+1}(t/u)^K.
+\]
+Setting $K=\lceil\varepsilon\log n\rceil$, this tends to zero for every $\varepsilon>0$, since $t\to0$. This proves part 1.
+
+\newpage
+\section{Sparse approximation can fail}
+Set $w_1=0$ and $w_k=1$ for every $k\ne1$, and take odd $m\sim n^{1/4}$. The partition function is positive for large $n$: one three, $(m-3)/2$ twos and zeros give a legal allocation. Every allocation of odd total must have an odd occupancy of at least three. In contrast, $\tau_n\asymp(m/n)^{1/2}$ since $d=2$, and the independent comparison row satisfies
+\[
+n\,\mathbb P_{p_{\tau_n}}(X\geq3)=O(n\tau_n^3)=O(n^{-1/8}).
+\]
+Thus the event that the maximum is at least three has probability one in the allocation and tends to zero in the independent row. Their maximum laws have total variation tending to one. This proves part 2, without affecting part 1.
+
+\section{Joint approximation of upper order statistics}
+We first prove a general conditioning statement. In row $n$, suppose $X_1,\ldots,X_n$ are independent with common law $P_n$ on a fixed lattice $g\mathbb Z_{\geq0}$, $P_n\Rightarrow P$, where $P$ has unbounded support and span $g$, and the row squares are uniformly integrable. In the applications $P(0)>0$, and we assume this here. Write $\mu_n$ for the row mean and assume admissible $m-n\mu_n=o(\sqrt n)$. The top $j$ order statistics have asymptotically the same joint law in total variation before and after conditioning on $\sum_iX_i=m$.
+
+Fix $K>0$. Reveal each value above a threshold $h_n$ and an independently chosen fraction of those equal to $h_n$, so that each coordinate is revealed with probability exactly $K/n$. This is possible by splitting the threshold atom. Since the limit law has unbounded support, $h_n\to\infty$. Let $R$ be the labelled record of the revealed values and indicators, $L_n$ their count, and $W_n$ their sum. Then $L_n\sim\operatorname{Bin}(n,K/n)$ is tight. Given $R$, the unrevealed variables are independent with law $Q_n$, the law of a variable conditional on non-revelation. This law differs from $P_n$ in total variation by at most $K/n$, also converges to $P$, and has uniformly integrable squares. Its support contains a finite subset generating the limit lattice for large $n$, since that subset lies below $h_n$.
+
+If $I$ is the revelation event for a single coordinate, then by uniform integrability and Cauchy--Schwarz,
+\[
+n\mathbb E[X_1\mathbf1_I]\leq
+\sqrt{nK\mathbb E[X_1^2\mathbf1_I]}=o(\sqrt n).
+\]
+In particular $W_n=o_{\mathbb P}(\sqrt n)$. Writing $\eta_n$ for the mean of $Q_n$, the mixture identity gives $n(\mu_n-\eta_n)=o(\sqrt n)$. It follows that
+\[
+m-W_n-(n-L_n)\eta_n=o_{\mathbb P}(\sqrt n).
+\]
+The density of the conditional law of $R$ relative to its original law is
+\[
+D_n(R)=\frac{Q_n^{*(n-L_n)}(m-W_n)}{P_n^{*n}(m)},
+\]
+where convolution is evaluated at a lattice point. Janson's triangular-array lattice local central limit theorem \cite[Lemma 14.1 and Remark 14.2]{janson} applies to both rows. Both masses are asymptotic to $g/\sqrt{2\pi n\operatorname{Var}_P(X)}$ in probability. For the random target in the numerator, restrict first to $L_n\leq M$ and deviations at most $\varepsilon_n\sqrt n$ with deterministic $\varepsilon_n\downarrow0$ chosen so that the latter event has probability tending to one. Uniformity over these central targets follows from the same local limit theorem by the subsequence criterion, for each of the finitely many sample lengths $n-\ell$, $0\leq\ell\leq M$. Then let $M\to\infty$.
+
+\pagebreak[3]
+Thus $D_n\to1$ in probability. Since $\mathbb E D_n=1$, the total variation distance of the record laws is $\mathbb E(1-D_n)_+\to0$. On $L_n\geq j$, the record determines the top $j$ values, including ties. Completing the record-to-vector map arbitrarily in the other case, contraction of total variation shows that the desired limit superior is at most $2\mathbb P(\operatorname{Poi}(K)<j)$. Letting $K\to\infty$ proves the conditioning statement.
+
+For the fixed comparison law $P_n=p_\tau$, its finite variance and the central deviation assumption give the stated result. For the moving law $P_n=p_{\tau_n}$ in the subcritical regime, $\tau_n\to\tau<\rho$, so uniform exponential moments imply uniform integrability of squares and the row means are exactly $m/n$.
+
+It remains to compare the moving and fixed independent rows when $m/n=\lambda+o(1/\log n)$ in the subcritical regime. Since $d\Psi(t)/d\log t=\operatorname{Var}_{p_t}(X)>0$, we have $\delta_n=\log(\tau_n/\tau)=o(1/\log n)$. Uniform exponential moments allow a cutoff $B\log n$ above which both single-coordinate tails are $o(1/n)$. On the positive support below this cutoff,
+\[
+\frac{p_{\tau_n}(k)}{p_\tau(k)}
+=e^{k\delta_n}\frac{\Phi(\tau)}{\Phi(\tau_n)}=1+o(1)
+\]
+uniformly. Use the same threshold revelation rule under both laws, with probability $K/n$ under $p_\tau$. The sum of differences of revealed-point probabilities is $o(1/n)$ by the uniform ratio and the two tails. The unrevealed symbol contributes at most this sum. Coupling the $n$ independent records therefore costs $o(1)$ in total variation. Letting $K\to\infty$ as before compares every fixed upper vector, proving part 3 in all stated regimes.
+
+The proof also covers the below-boundary moving-tilt extension in Janson's Remark 19.8 when the boundary variance is finite: $p_{\tau_n}$ is uniformly dominated by a constant times $p_\rho$ when $\tau_n\uparrow\rho$. No infinite-variance boundary extension is asserted.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
