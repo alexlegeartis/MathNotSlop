@@ -1,0 +1,212 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Logarithmic Threshold for Sparse Euclidean Tours (2005)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title{The Logarithmic Threshold for Sparse Euclidean Tours (2005)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(n\) uniform points in a cube of volume \(n\), consider the
+shortest Euclidean tour through any \(m\) of the points. When
+\(m=o(n)\), its average edge length converges to the
+Aldous--Krikun constant precisely above the logarithmic scale.
+At \(m\sim q\log n\), we identify the limiting average length in
+terms of Verges's anchored-path rate function. This answers
+Open Problem~5 of Aldous and Krikun under a sharp growth condition.
+\end{abstract}
+
+\section{The sparse-tour limit}
+
+Fix \(d\ge 2\). Write \(C_V=[0,V^{1/d}]^d\), and let \(L(V,m)\)
+be the smallest length of a cycle through exactly \(m\) distinct
+points of a rate-one Poisson process in \(C_V\). Use \(+\infty\)
+if fewer than \(m\) points are available. We also consider the
+original model of \(n\) independent uniform points in \(C_n\).
+In that model Aldous and Krikun \cite[\S2.1, Open Problem~5]{ak}
+ask whether \(L(n,m)/m\to c(0+)\) in probability when
+\(m=o(n)\) and \(m/(\log n)^\alpha\to\infty\) for every finite
+\(\alpha\). Here \(c(0+)=\lim_{\delta\downarrow0}c(\delta)\),
+where \(c(\delta)\) is their limiting average edge length for
+visiting a fraction \(\delta\) of the points.
+
+Let \(P_z(\ell)\) be the maximum number of distinct Poisson
+points among the vertices of a polygonal walk of length at most
+\(\ell\) that starts and ends at \(z\) in \(\mathbb R^d\), for the
+unit intensity process. The anchor need not be a Poisson point.
+Write \(J(0,\zeta)\) for Verges's upper-tail rate function for
+\(P_0(\ell)\) \cite[Theorem~1.6 and Proposition~5.2]{verges}. For \(a>0\) put
+\[
+  I(a)=aJ(0,1/a).
+\]
+
+\begin{theorem}\label{thm:main}
+In either point model, suppose \(m\to\infty\), \(m=o(V)\), and
+\(m/\log V\to q\in[0,\infty]\), using \(V=n\) in the uniform model.
+Then \(L(V,m)/m\) converges in probability to
+\[
+ a_q=\begin{cases}
+ 0, & q=0,\\
+ \text{the unique \(a\in(0,c(0+))\) with \(I(a)=1/q\)}, & 0<q<\infty,\\
+ c(0+), & q=\infty .
+ \end{cases}
+\]
+In addition, for each fixed \(0<a<c(0+)\), the largest number
+\(M_V(a)\) of vertices of any cycle with average edge length
+at most \(a\) satisfies \(M_V(a)/\log V\to 1/I(a)\) in probability.
+\end{theorem}
+
+\newpage
+\section{The rate for a tour based at one point}
+
+Let \(\mu\) be the almost sure limit of \(P_0(\ell)/\ell\).
+Verges \cite[Theorem~1.4]{verges} obtains the same \(\mu\) if the
+walk is not required to return to the anchor. In the latter
+case, the inverse counting function is exactly the shortest
+length \(T_m\) from the origin through \(m\) distinct Poisson
+points: extra vertices may be removed by the triangle
+inequality. Aldous and Krikun
+\cite[Theorem~2.1(e)]{ak} show that \(T_m/m\to c(0+)\) in
+probability. Inverting the monotone counting function therefore
+gives \(\mu=1/c(0+)\).
+
+The unit marks satisfy Verges's exponential moment assumption.
+His length limit at coincident endpoints gives, for fixed \(a>0\),
+\begin{equation}\label{eq:local}
+ p_m(a):=\Prob\{P_0(am)\ge m\}
+           = \exp[-m(I(a)+o(1))].
+\end{equation}
+The function \(J(0,\zeta)\) is finite, continuous and convex,
+zero for \(\zeta\le\mu\) and positive for \(\zeta>\mu\).
+For \(0<a_1<a_2<c(0+)\), set \(\zeta_i=1/a_i\). Convexity
+between \(\mu\) and \(\zeta_1\) gives
+\[
+ J(0,\zeta_2)
+ \le \frac{\zeta_2-\mu}{\zeta_1-\mu}J(0,\zeta_1),
+ \qquad
+ \frac{J(0,\zeta_2)}{\zeta_2}
+      <\frac{J(0,\zeta_1)}{\zeta_1}.
+\]
+Thus \(I\) is strictly decreasing on \((0,c(0+))\) and goes to
+zero at its right endpoint.
+
+For completeness, as \(a\downarrow0\) the rate obeys
+\begin{equation}\label{eq:small}
+ I(a)=d\log(1/a)+O(1).
+\end{equation}
+For the lower bound on \(I\), a walk counted by \(p_m(a)\)
+gives an ordered list of \(m\) distinct atoms reachable
+from \(0\) at total length at most \(am\), without imposing
+the return constraint. The Poisson factorial moment formula
+and exponential Markov inequality, as in
+\cite[\S3.3]{ak}, bound its probability by
+\[
+ p_m(a)\le
+ \left[e^{\theta a}\int_{\mathbb R^d}e^{-\theta|x|}\,dx\right]^m.
+\]
+Use \(\theta=d/a\). Conversely, prescribe one atom in each of
+the \(m\) disjoint balls of radius \(a/32\) centered at
+\((ja/8)e_1\), \(1\le j\le m\). These atoms can be visited in
+order from the origin and followed by a return to the origin
+in length \(<am\). The event has probability
+\((1-e^{-v_d(a/32)^d})^m\), where \(v_d\) is the unit-ball
+volume. Applying \eqref{eq:local} proves \eqref{eq:small}.
+In particular the root defining \(a_q\) exists and is unique, and
+\eqref{eq:small} implies \(q\log a_q\to-1/d\) as \(q\downarrow0\).
+
+\section{Finding a tour in the cube}
+
+\paragraph{Ruling out shorter tours.}
+If a cycle in \(C_V\) has length at most \(am\), choose one
+of its vertices and a nearest unit-lattice site. The cycle
+can be reached from that site and left back to it at total
+additional cost at most \(\sqrt d\). There are \(O(V)\)
+possible lattice sites. Extend the Poisson process outside
+\(C_V\) and apply \eqref{eq:local} after translation.
+For fixed \(a<a'<c(0+)\) and sufficiently large \(m\),
+\begin{equation}\label{eq:union}
+ \Prob\{L(V,m)\le am\}\ \le\ C_d V p_m(a').
+\end{equation}
+This probability tends to zero if \(qI(a)>1\), by taking
+\(a'\) close enough to \(a\). It also tends to zero for
+every \(a<c(0+)\) if \(q=\infty\).
+
+\newpage
+\paragraph{Producing a tour.}
+For a closed walk of length \(am\) based at \(z\), the two
+parts of the walk between \(z\) and any vertex have lengths
+summing to at most \(am\). Every such walk lies in
+\(B(z,am/2)\). When \(m=O(\log V)\), one can pack at least
+\(c_{d,a}V/m^d\) disjoint such balls inside \(C_V\).
+The events that the associated anchored walks contain
+at least \(m\) atoms are independent. If one occurs,
+shortcutting that walk gives a cycle through exactly
+\(m\) atoms. Hence
+\begin{equation}\label{eq:pack}
+ \Prob\{L(V,m)>am\}
+ \le \exp\left[-c_{d,a}\frac{V}{m^d}p_m(a)\right].
+\end{equation}
+If \(qI(a)<1\) this tends to zero. This proves the claimed
+limit for \(0<q<\infty\) together with \eqref{eq:union},
+and gives the zero limit when \(q=0\).
+
+For \(q=\infty\), choose fixed \(0<\delta<1\) and
+\(\eta>0\), and take \(r=\lceil m/\delta\rceil\).
+A subcube of volume \((1+\eta)r\) fits inside \(C_V\)
+because \(m=o(V)\). Its Poisson count exceeds \(r\)
+with probability tending to one. In that case select
+\(r\) points uniformly among them, giving \(r\)
+independent uniform points in the subcube. The optimal
+tour through \(\lceil\delta r\rceil\) of the selected
+points has length per visited point converging to
+\((1+\eta)^{1/d}c(\delta)\), by
+\cite[Theorem~2.1(a)]{ak} and scaling. Since
+\(\lceil\delta r\rceil\ge m\) and
+\(\lceil\delta r\rceil/m\to1\), shortcutting to \(m\)
+points costs no more. Sending \(\delta,\eta\) down
+to zero gives the upper bound \(c(0+)\).
+
+\paragraph{The largest cheap tour.}
+Fix \(0<a<c(0+)\). If \(b>1/I(a)\), choose \(a'>a\)
+and \(s<I(a')\) so that \(bs>1\). Applying
+\eqref{eq:union} and summing over all integers
+\(m\ge b\log V\) gives an upper probability bounded
+by \(C_d V\sum_{m\ge b\log V} e^{-sm}\to0\).
+If \(b<1/I(a)\), use \eqref{eq:pack} at
+\(m=\lfloor b\log V\rfloor\) to produce a cycle of
+that size with average length at most \(a\).
+This gives the asserted limit for \(M_V(a)\).
+
+\section{Returning to exactly \(n\) points}
+
+In \(C_n\), couple the first \(n\) of an i.i.d.\ sequence of
+uniform points with the first \(N_-\) and \(N_+\) points,
+where \(N_\pm\) are independent of the positions and Poisson
+with means \((1\pm n^{-1/4})n\). With high probability
+\(N_-\le n\le N_+\), so the shorter and longer samples bound
+the \(n\)-point sample. The minimum tour length is
+nonincreasing as points are added, and \(M_n(a)\) is
+nondecreasing. Rescaling the Poisson samples by
+\((1\pm n^{-1/4})^{1/d}\) gives unit intensity and volumes
+\(V_\pm=(1\pm n^{-1/4})n\). These volumes satisfy
+\(\log V_\pm\sim\log n\), and the length multipliers tend
+to one. For \(M_n(a)\), apply the Poisson limits at costs
+\(a\pm\varepsilon\) and then let \(\varepsilon\downarrow0\),
+using continuity of \(I\). This finishes the proof for
+the original fixed-size sample.
+
+The condition \(m/\log n\to\infty\) is therefore sufficient,
+and no bounded multiple of \(\log n\) gives the same
+limit. The argument does not address the separate questions
+about variance or the strict monotonicity of \(c(\delta)\)
+in \cite{ak}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
