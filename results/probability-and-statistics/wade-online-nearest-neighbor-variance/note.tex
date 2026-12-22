@@ -1,0 +1,323 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Exact Gaussian Limits for the Online Nearest-Neighbor Graph (2009)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Exact Gaussian Limits for the Online Nearest-Neighbor Graph (2009)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We identify the limiting variances of the power-weighted length
+of the online nearest-neighbor graph for \(0<\alpha\le d/2\),
+for both a fixed number of uniform points and a Poisson number.
+These limits give the Gaussian laws with the deterministic
+normalizations in Wade's Conjectures~2.1 and~2.2. At the critical
+exponent the variance is asymptotic to an explicit constant
+times \(\log n\), with a closed expression in dimension one.
+\end{abstract}
+
+\section{The limit laws}
+
+Let \(X_1,X_2,\ldots\) be independent uniform points in
+\(Q=[0,1]^d\). Connect each point after the first to its nearest
+predecessor, and let \(H_n\) be the sum of the \(\alpha\)-powers
+of the resulting edge lengths. Let \(N_n\) be Poisson with mean
+\(n\), independent of the locations. Write \(a=\alpha/d\),
+\(v_d=|B(0,1)|\) and
+\(\kappa=v_d^{-a}\Gamma(1+a)\).
+
+Penrose \cite{penrose} proved the Gaussian limit for
+\(0<\alpha<d/4\). Wade \cite[\S2, Conjectures~2.1 and~2.2]{wade}
+asked for limits throughout the subcritical range and at
+\(\alpha=d/2\), with the corresponding deterministic variance
+scales. Trauthwein \cite[Theorem~5.3]{trauthwein} gave
+quantitative Poisson normal approximation using the actual
+standard deviation and matching variance order bounds, using
+predictable add-one costs in the critical case. We determine
+the asymptotic constants and pass to fixed sample size.
+
+Let \(\Pi\) be a unit Poisson process on \(\mathbb R^d\), and set
+\[
+ V_r(y)=\ind\{\Pi(B(y,r))=0\},\qquad
+ A_r=\frac{1}{v_dr^d}\int_{B(0,r)}V_r(y)\,dy .
+\]
+For \(u\in[0,\infty]\), define
+\begin{equation}\label{eq:phi}
+ \Phi_u=\int_0^\infty \alpha r^{\alpha-1}
+       \big[V_r(0)-(1-e^{-u v_dr^d})A_r\big]\,dr ,
+\end{equation}
+where the exponential is zero for \(u=\infty\).
+
+\begin{theorem}\label{thm:main}
+If \(0<\alpha<d/2\), the centered \(H_{N_n}\) and \(H_n\)
+divided by \(n^{1/2-a}\) converge to centered Gaussians with
+respective variances
+\begin{equation}\label{eq:variances}
+ \sigma_{\rm P}^2=\int_0^1 s^{-2a}\E\Phi_{1/s-1}^2\,ds,
+ \qquad
+ \sigma_{\rm B}^2=\int_0^1 s^{-2a}\Var(\Phi_{1/s-1})\,ds
+                 =\sigma_{\rm P}^2-\kappa^2 .
+\end{equation}
+If \(\alpha=d/2\), both centered variables divided by
+\(\sqrt{\log n}\) converge to \(N(0,\sigma_c^2)\), where
+\(\sigma_c^2=\E\Phi_\infty^2\). All limiting variances are
+strictly positive, and the variances under these normalizations
+converge to the same constants.
+\end{theorem}
+
+\section{The predictable edge increment}
+
+Generate the Poisson model by a process on \(Q\times[0,n]\)
+with intensity \(dx\,dt\), and let \(\eta_t\) be its spatial
+points strictly before time \(t\). Sorting by time gives the
+ordered uniform locations, independently of the arrival times
+and their count. In an empty past use the distance \(D=\sqrt d\)
+instead of assigning zero to the first edge. The resulting
+sum \(F_n\) differs from \(H_{N_n}\) by
+\(D^\alpha\ind\{N_n>0\}\), negligible after centering in \(L^2\).
+Use \(R_t(x)\) for the distance to the past with that convention
+and \(b(y,r)=|Q\cap B(y,r)|\).
+The predictable Poisson representation \cite[Theorem~3.1]{last}
+writes \(F_n-\E F_n\) as the compensated integral of
+\(\varphi_n(t,x)=\E[D_{(x,t)}F_n\mid\eta_t]\), where
+\(D_{(x,t)}F_n\) is the change on inserting \((x,t)\).
+The functional and its add-one difference are square
+integrable, being bounded in absolute value by
+\(D^\alpha(N_n+1)\).
+
+Inserting \(x\) creates its own edge and can only shorten
+future edges. For a future point at \(y\), at time \(q>t\),
+the shortening is the integral of
+\(\alpha r^{\alpha-1}\ind\{B(y,r)\text{ is empty before }q\}\)
+over \(r\in[|y-x|,D]\). By Mecke's formula and independence
+of the time increments,
+\begin{equation}\label{eq:increment}
+ \varphi_n(t,x)=R_t(x)^\alpha-
+ \int_Q\int_{|y-x|}^D \alpha r^{\alpha-1}
+ \ind\{\eta_t(B(y,r))=0\}
+ \frac{1-e^{-(n-t)b(y,r)}}{b(y,r)}\,dr\,dy .
+\end{equation}
+This integrates the future time out explicitly.
+
+For \(t\ge1\) put \(L=t^{1/d}\). Rescaling space by \(L\)
+makes the past unit intensity on \(Q_L=[0,L]^d\), so
+\(\varphi_n(t,x)=t^{-a}\Phi_u^{Q_L}(Lx)\) with \(u=(n-t)/t\).
+The finite-window field \(\Phi_u^{Q_L}\) is the expression in
+\eqref{eq:increment} with the rescaled window, remaining time
+\(u\), and past at unit intensity. On the full space the
+integral can be taken in radius-first order and gives
+\eqref{eq:phi}. The cube satisfies \(b(y,r)\ge c_dr^d\) up
+to its diameter; the same bound holds in \(Q_L\) with the
+same \(c_d\). For each \(r\), only \(y\) within distance \(r\)
+of \(x\) contribute. Their volume cancels the factor of
+order \(r^{-d}\) in \eqref{eq:increment}. In particular
+\(\varphi_n(t,x)\) is bounded uniformly for \(0<t\le1\).
+
+Truncate the integrals defining \(\Phi_u^{Q_L}\) at \(r=R\),
+including the radius integral for the own edge. For any
+\(p\ge1\) the resulting error in \(L^p\) is at most
+\[
+ C_p\int_R^\infty r^{\alpha-1}e^{-c_d r^d/p}\,dr ,
+\]
+uniformly in \(u,L,x\), by Minkowski's inequality and the
+Poisson empty-ball probability. In particular all \(L^p\)
+norms are uniformly bounded. The truncated field depends on
+points within \(2R\) of its spatial argument. Its spatial
+averages of powers \(k=1,2\) therefore have variance
+\(O_R(L^{-d})\); this follows by integrating the covariance,
+which is zero beyond distance \(4R\). Away from a boundary
+strip of width \(2R\), its law is the full-space truncated law.
+First taking \(L\to\infty\) and then \(R\to\infty\) proves
+\begin{equation}\label{eq:spatial}
+ \frac{1}{L^d}\int_{Q_L}\big(\Phi_u^{Q_L}(x)\big)^k\,dx
+     -\E\Phi_u^k \longrightarrow 0
+ \quad\text{in }L^1,\quad k=1,2,
+\end{equation}
+uniformly in \(u\). In the full space, the void probability
+also gives the exact mean
+\begin{equation}\label{eq:mean}
+ \E\Phi_u=\int_0^\infty \alpha r^{\alpha-1}
+             e^{-(1+u)v_dr^d}\,dr=\kappa(1+u)^{-a}.
+\end{equation}
+At \(u=\infty\) this mean is zero, and dominated convergence
+gives \(\Phi_u\to\Phi_\infty\) in \(L^p\).
+
+\section{Gaussian limits and positive variances}
+
+In the subcritical case use the compensated martingales for
+\(F_n\) and \(N_n\), scaled by \(n^{a-1/2}\) and \(n^{-1/2}\).
+At time \(ns\), \(0\le s\le1\), the first predictable bracket
+converges in \(L^1\) to
+\(\int_0^s z^{-2a}\E\Phi_{1/z-1}^2\,dz\)
+by \eqref{eq:spatial}; \(z^{-2a}\) is integrable. The count
+bracket is \(s\), and the cross bracket converges to
+\(\int_0^s z^{-a}\E\Phi_{1/z-1}\,dz=\kappa s\)
+by \eqref{eq:mean}. These bracket limits are continuous.
+For a small \(\delta>0\) with \((2+\delta)a<1\), the expected
+integral of the \((2+\delta)\)-power of each scaled jump
+integrand tends to zero: on \(t\ge1\) use
+\(\|\varphi_n(t,x)\|_{2+\delta}\le C t^{-a}\), and on
+\(t<1\) use the uniform bound. This implies the martingale
+Lindeberg condition. The martingale central limit theorem
+\cite{rebolledo}, applied to linear combinations, gives the
+joint Gaussian limit. The \(L^1\) bracket convergence also
+identifies the limiting variance by the martingale isometry.
+
+At criticality, use times \(t=n^s\), \(0\le s\le1\), and
+scale the compensated integral by \((\log n)^{-1/2}\).
+The bracket uses \(dt/(t\log n)\). In the range \(t\ge T\)
+and \(n/t\ge U\), its spatial average is close in \(L^1\) to
+\(\E\Phi_\infty^2\), by \eqref{eq:spatial} and the limit
+in \(u\). For fixed \(T,U\) the excluded ranges have
+vanishing logarithmic mass and uniformly bounded rescaled
+integrands in expectation. Thus the bracket through \(n^s\)
+tends to \(s\sigma_c^2\). The portion \(t\le1\) vanishes in
+\(L^2\) after normalization. For \(\delta>0\),
+\(\int_1^n t^{-(2+\delta)/2}\,dt\) is bounded, giving Lindeberg.
+This proves the critical Poisson limit and its variance
+asymptotic. In fact the Poisson variance differs from
+\(\sigma_c^2\log n\) by \(O(1)\): for expectations in
+\eqref{eq:spatial} truncate at half the distance to the
+boundary and integrate the exponential error, giving
+\(O(L^{-1})\); also
+\(\|\Phi_u-\Phi_\infty\|_2=O((1+u)^{-a})\) directly
+from \eqref{eq:phi}. Both errors are integrable against
+\(dt/t\) uniformly in \(n\), since \(L=t^{1/d}\)
+and \(1+u=n/t\).
+
+Here is a uniform nondegeneracy argument. Consider a
+deterministic past given by the unit sphere. Its own
+distance at zero is \(1\), and the shortening term at
+\(u=\infty\) is
+\[
+ \alpha\int_0^1 r^{\alpha-d-1}\min(r,1-r)^d\,dr<1 .
+\]
+Indeed the distance to the sphere at a point of radius
+\(\rho\) is \(|1-\rho|\); interchange the target and radius
+integrals. Take a fine finite net of guard points on the
+sphere and small disjoint balls around them. Requiring a
+Poisson point in each ball and no point at radii below
+\(1-2\varepsilon\) has positive probability. The guards
+exclude targets at distance greater than \(2\), and the
+distance-to-guards function converges uniformly to
+distance-to-sphere as the net and ball radii shrink.
+The shortening integral converges by dominated convergence:
+it is on a bounded range of radii, with integrable bound
+after taking the target volume. Arbitrary additional points
+only reduce the shortening and preserve the lower bound on
+the own distance. Hence \(\Phi_\infty\), and therefore
+\(\Phi_u\), is at least some \(b>0\) on this event.
+A guard net at a much smaller radius \(\varepsilon'\) gives
+a separate positive-probability event on which the own
+distance, the influenced region, and all contributing radii
+are \(O(\varepsilon')\), so \(|\Phi_u|\le C(\varepsilon')^\alpha
+<b/2\). These same two events work for every \(u\), proving
+\(\inf_u\Var(\Phi_u)>0\).
+
+\clearpage
+\section{From Poisson to a fixed sample size}
+
+Write \(e_j\) for the \(j\)-th edge contribution and put
+\[
+ G_i=\int_Q\operatorname{dist}(y,\{X_1,\ldots,X_i\})^\alpha\,dy .
+\]
+The increment \(e_j-G_{j-1}\) is a martingale difference
+with second moment \(O(j^{-2a})\) by the binomial empty-ball
+bound. Also
+\(\|G_i-\E G_i\|_2=O(i^{-a-1/2})\).
+Indeed adding one point \(x\) to \(i-1\) points drops \(G\)
+by the radius integral in \eqref{eq:increment} without its
+future-time factor, that is, with \(1\) in place of
+\((1-e^{-(n-t)b})/b\). The uniform binomial empty-ball
+bound and \(|B(x,r)|\le v_dr^d\) give \(L^2\) norm
+\(O(i^{-1-a})\) for this drop, uniformly in \(x\).
+Resampling costs at most two such drops, and Efron--Stein
+gives the claimed bound. The same void formula, scaled by
+\(i^{1/d}\) at interior points and dominated by
+\(e^{-c_d r^d}\), gives \(j^a\E e_j\to\kappa\).
+
+For deterministic \(k\in[n/2,2n]\) and \(m=|k-n|\), martingale
+orthogonality and the triangle inequality for the drifts give
+\[
+ \|H_k-H_n-\E(H_k-H_n)\|_2
+       \le Cn^{-a}\sqrt m+Cn^{-a-1/2}m .
+\]
+Use the independent \(k=N_n\) and its first two centered
+absolute moments \(O(\sqrt n)\), \(O(n)\). Uniformly for
+\(|k-n|\le n^{3/4}\), the mean difference is
+\(\kappa n^{-a}(k-n)+o(1)n^{-a}|k-n|\). The remaining
+counts within \([n/2,2n]\) contribute \(o(n^{1-2a})\) to
+the squared error by the Poisson fourth centered moment
+and \(\E e_j=O(n^{-a})\) on that interval. Beyond this
+interval, \(H_k\le D^\alpha k\) and the exponentially
+small Poisson tails give the same conclusion. Thus
+\[
+ H_{N_n}-H_n-\kappa n^{-a}(N_n-n)
+    =o_{L^2}(n^{1/2-a}) .
+\]
+Subtracting expectations preserves the bound. The joint
+Poisson and count limit now gives the fixed-size Gaussian
+with variance \(\sigma_{\rm P}^2-\kappa^2\); the \(L^2\)
+bound also transfers variance convergence. Equality to the
+variance integral in \eqref{eq:variances} follows from
+\eqref{eq:mean}. At criticality the count correction is
+\(O_{L^2}(1)\) and vanishes on the logarithmic scale.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\clearpage
+\section{The critical constant}
+
+There is also a deterministic geometric integral for
+\(\sigma_c^2\). Let \(\nu=\delta_0-\mathrm{Unif}(B(0,1))\).
+The Poisson two-ball void formula in \eqref{eq:phi}, with
+zero total mass of \(\nu\), gives at \(\alpha=d/2\)
+\begin{equation}\label{eq:geom}
+ \sigma_c^2=\frac d4\int_0^\infty z^{d/2-1}
+   \iint\frac{\nu(dx)\nu(dy)}
+             {|B(x,1)\cup B(zy,z)|}\,dz .
+\end{equation}
+To see this, set the two radii to \(r,rz\) in the second
+moment; the union volume is \(r^d\) times the denominator,
+and \(\int_0^\infty r^{d-1}e^{-r^d V}\,dr=1/(dV)\).
+The denominator is at least \(v_d\max(1,z^d)\), so the
+integral is absolutely convergent against the total variations.
+
+In \(d=1\), let \(L,R\) be the distances to the nearest
+left and right Poisson points. They are independent unit
+exponentials. If \(L\le R\), the length of
+\([-r,r]\cap[r-L,R-r]\) is \(2r\) until \(L/2\), then
+\(L\) until \(R/2\), and then \(L+R-2r\) until
+\((L+R)/2\). Integrating this length against
+\((1/4)r^{-3/2}\,dr\) gives the shortening term
+\(\sqrt{2}(\sqrt L+\sqrt R-\sqrt{L+R})\);
+the expression is symmetric. Since \(L/(L+R)\) is uniform
+and independent of \(L+R\), whose mean is \(2\), the variance is
+\[
+ 4\int_0^{1/2}
+ \left[(1-\sqrt{2})\sqrt w-\sqrt{2}\sqrt{1-w}+\sqrt{2}\right]^2dw
+ =\frac12-\sqrt{2}+\pi(1-1/\sqrt{2}).
+\]
+Here the cross integral
+\(\int_0^{1/2}\sqrt{w(1-w)}\,dw=\pi/16\) gives the
+\(\pi\) term; the three polynomial terms and the two
+single square-root terms give \(1/2-\sqrt2\).
+
+For a fixed convex body \(K\) of positive volume, the same
+local proof uses the uniform lower bound on ball intersections
+from convexity and an inball, and a boundary strip of
+vanishing relative volume. The critical coefficient for a
+unit-intensity process on an expanding window \(tK\) is
+therefore \(d|K|\sigma_c^2\) in front of \(t^d\log t\):
+rescaling space multiplies the variance by \(t^d\), and the
+arrival horizon on \(K\) is \(t^d\).
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
