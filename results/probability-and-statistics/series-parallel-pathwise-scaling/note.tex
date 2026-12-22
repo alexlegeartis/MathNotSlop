@@ -1,0 +1,312 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Almost-Sure Critical Series-Parallel Resistance (2004, 2016)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Almost-Sure Critical Series--Parallel Resistance (2004, 2016)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At criticality, the resistance of the random series--parallel
+network converges almost surely to zero or infinity, each with
+probability one half. This holds both when all edges are split
+at each step and when one uniformly chosen edge is split.
+In fact the scaled log resistance converges almost surely to
+a shifted beta law, on the generation scale \(n^{1/3}\) and
+the single-edge scale \((\log n)^{1/3}\), respectively.
+The proof starts from Morfe's synchronous limit in distribution.
+\end{abstract}
+
+\section{Two growth rules}
+
+Start with a single unit resistor between two terminals. To split an
+edge, replace it by two unit resistors in series or in parallel,
+each with probability \(1/2\), independently. Write \(R^{\mathrm{gen}}_n\)
+for the effective resistance after \(n\) generations when every edge
+is split at each step. Write \(R^{\mathrm{edge}}_n\) for the resistance
+when the network first has \(n\) edges under the rule that splits one
+uniformly chosen live edge at a time. Both rules can use the same
+independent series/parallel labels on the infinite binary tree of
+edge descendants.
+
+Hambly and Jordan \cite[remark after Corollary~2.2]{hj2004} predicted
+the critical endpoint law in the generation model. Galis, Gurel-Gurevich,
+and Peled \cite[p.~6]{ggp2026} state the almost-sure version as open and
+report a subsequential result of Gurel-Gurevich and Jacobs.
+Addario-Berry \cite[OP~2.3]{ab2016} separately asked about convergence
+in distribution and almost surely under the single-edge rule.
+
+\begin{theorem}\label{thm:main}
+Set \(c=(72\zeta(3))^{1/3}\). On the common label tree there is a
+random variable \(B\), measurable from the labels and with law
+\(\operatorname{Beta}(2,2)\), such that almost surely
+\[
+ \frac{\log R^{\mathrm{gen}}_n}{c\,n^{1/3}}+\frac12
+ \;\longrightarrow\; B,\qquad
+ \frac{\log R^{\mathrm{edge}}_n}{c\,(\log n)^{1/3}}+\frac12
+ \;\longrightarrow\; B.
+\]
+In each model the resistance tends to zero if \(B<1/2\) and to
+infinity if \(B>1/2\), each with probability one half. In the
+single-edge model there is no proper finite limiting law and
+no almost-sure limit taking only finite values.
+\end{theorem}
+
+Let \(G\) be the CDF of \(c(B_0-1/2)\) for \(B_0\sim
+\operatorname{Beta}(2,2)\). The input from the literature is
+Morfe's theorem \cite[Corollary~1(ii) and Section~4.1]{morfe2025}:
+\(n^{-1/3}\log R^{\mathrm{gen}}_n\) converges in law to \(G\).
+Chen, Duquesne, and Shi \cite[Example~1.15]{cds2025} obtained the
+same marginal limit independently. We first explain how to turn that marginal limit into an
+almost-sure limit. We then derive the corresponding marginal
+limit in continuous time and return to the single-edge rule.
+
+\section{From marginal to almost-sure convergence}
+
+\paragraph{Boolean reliability.}
+On the first \(k\) levels of the label tree, treat series as OR
+and parallel as AND. Write \(M_k(p)\) for the probability of
+output one if the depth-\(k\) leaves are independent
+Bernoulli variables of parameter \(p\), with the first \(k\)
+levels held fixed. Thus \(M_0(p)=p\), and \(M_k(p)\) is
+nondecreasing in \(p\). For fixed \(p\) it is a bounded
+martingale as levels of labels are revealed: a fresh fair gate
+with two independent Bernoulli inputs of parameter \(p\) has
+output probability \(p\). Averaging the new gates restores the
+independent inputs of the preceding level.
+
+For \(0<a\leq b<1\), put
+\[
+ m_k(a,b)=\mathbb E\bigl[M_k(a)(1-M_k(b))\bigr].
+\]
+In two independent subtrees write \(A_i=M_k^{(i)}(a)\) and
+\(D_i=1-M_k^{(i)}(b)\), so that
+\(\mathbb EA_i=a\), \(\mathbb ED_i=1-b\), and
+\(\mathbb E(A_iD_i)=m_k(a,b)=m\).
+At an OR root the product is
+\([1-(1-A_1)(1-A_2)]D_1D_2\), with expectation
+\(2(1-b)m-m^2\). At an AND root it is
+\(A_1A_2[1-(1-D_1)(1-D_2)]\), with expectation \(2am-m^2\).
+Consequently,
+\begin{equation}\label{eq:polar}
+ m_{k+1}(a,b)=(1-b+a)m_k(a,b)-m_k(a,b)^2 .
+\end{equation}
+For \(a=b=p\) the sequence decreases to zero. The martingale
+limit \(W(p)=\lim_k M_k(p)\) therefore belongs to \(\{0,1\}\)
+almost surely, with \(\mathbb E W(p)=p\). Simultaneously for
+rational \(p\in(0,1)\) these limits are nondecreasing. Defining
+\(U=\inf\{p\in\mathbb Q\cap(0,1):W(p)=1\}\), with empty infimum
+equal to one, gives a uniform \(U\) by rational approximation.
+For every such rational \(p\), almost surely \(W(p)=\mathbf1_{\{U<p\}}\).
+For \(a<b\), \eqref{eq:polar} also gives
+\begin{equation}\label{eq:mdecay}
+ m_k(a,b)\leq (1-b+a)^k .
+\end{equation}
+
+\paragraph{Thresholding log resistance.}
+For two input log resistances \(x_1,x_2\), a series gate gives
+\(\max(x_1,x_2)+\ell(|x_1-x_2|)\) and a parallel gate gives
+\(\min(x_1,x_2)-\ell(|x_1-x_2|)\), where
+\(\ell(r)=\log(1+e^{-r})\leq\log2\).
+Replacing the first \(k\) levels by max/min, with the same
+depth-\(k\) inputs, changes the root output by at most
+\(k\log2\), by the sup-norm Lipschitz bounds for max and min.
+Strict exceedance of a threshold for the max/min formula is
+exactly its Boolean OR/AND output on the input exceedances.
+
+We give the upgrade for both clocks at once. Let \(X(t)\) be the
+log resistance at generation \(t\) (integer) or at time \(t\)
+when each edge splits after an independent rate-one exponential
+lifetime. In both cases assume for now that \(X(t)/t^{1/3}\)
+converges in law to \(G\). For the generation rule this is
+Morfe's theorem. For the exponential rule it is proved below.
+
+Fix a rational \(y\) and put \(p(y)=1-G(y)\). Let \(t\)
+run through positive integers. Choose \(k=\lceil C\log t\rceil\).
+In the generation rule, conditioning on the first \(k\) levels
+leaves independent inputs with law \(X(t-k)\). In the
+exponential rule, also condition on the lifetimes of the edges
+at heights below \(k\). If \(\sigma_v\) is the birth time of
+the depth-\(k\) edge \(v\), then the inputs are independent
+subnetworks of ages \(t-\sigma_v\) whenever all
+\(\sigma_v\leq\sqrt t\). Along each lineage \(\sigma_v\) is a
+sum of \(k\) rate-one exponentials, so a union bound and the
+exponential moment at \(1/2\) give
+\[
+ \mathbb P\!\left(\max_{|v|=k}\sigma_v>\sqrt t\right)
+ \leq 4^k e^{-\sqrt t/2}.
+\]
+This is summable; call its complement the good event.
+For the generation rule the good event holds deterministically
+for all sufficiently large \(t\).
+
+On the good event the input ages \(s\) have \(s/t\to1\)
+uniformly over the leaves. The conditional probability of an
+input exceeding either \(yt^{1/3}+k\log2\) or
+\(yt^{1/3}-k\log2\) therefore tends uniformly to \(p(y)\).
+Indeed, the threshold divided by \(s^{1/3}\) tends uniformly to
+\(y\), and one can bracket it by any two fixed continuity
+points of \(G\) around \(y\).
+
+If \(a<b<p(y)\) are rational, the upper input threshold has
+exceedance probabilities at least \(b\) for all large \(t\) on
+the good event. By monotonicity of the Boolean formula and the
+\(k\log2\) error bound, the conditional probability of
+\(X(t)\leq yt^{1/3}\) is at most \(1-M_k(b)\).
+The conditional probability of \(W(a)=1\) is \(M_k(a)\):
+the added top lifetimes are independent of the labels.
+The two events need not be conditionally independent.
+Their joint conditional probability is at most the minimum
+of their two bounds; that minimum is at most
+\(\sqrt{M_k(a)(1-M_k(b))}\). Cauchy--Schwarz gives
+\[
+ \mathbb P\bigl(W(a)=1,\ X(t)\leq yt^{1/3}\bigr)
+ \leq \sqrt{m_k(a,b)}+\mathbb P(\text{not good}).
+\]
+Choose \(C\) so large that \eqref{eq:mdecay} makes this summable.
+If \(p(y)<a<b\), the lower input threshold gives, by the
+same comparison, a bound by the same right side for
+\(\{W(b)=0,\ X(t)>yt^{1/3}\}\).
+Borel--Cantelli applies to every such rational choice.
+For \(y<G^{-1}(1-U)\) take \(U<a<b<p(y)\), and for
+\(y>G^{-1}(1-U)\) take \(p(y)<a<b<U\).
+It follows that, through integer times,
+\begin{equation}\label{eq:asl}
+ X(t)/t^{1/3}\longrightarrow G^{-1}(1-U)\quad\text{almost surely}.
+\end{equation}
+This completes the proof for synchronous generations.
+
+\section{Marginal convergence for exponential clocks}
+
+Let \(T\) map an input CDF \(F\) to the CDF of the result of a
+single fair gate on two independent inputs with CDF \(F\).
+Let \(S_tF\) be the CDF in the exponential process at time
+\(t\) with independent log resistances of law \(F\) on the
+leaves alive at observation, and all internal labels fair.
+This is a distributional construction for each \(t\); when
+\(F\) is a point mass at zero it is the actual unit-resistor law.
+
+Besides preserving stochastic order and commuting with log
+translations, \(T\) is nonexpansive in CDF sup norm. To see
+this, replace one input marginal at a time. Given the other
+input \(z\) and any threshold \(x\), if \(z\geq x\) the
+series outcome is always above \(x\), and if \(z\leq x\) the
+parallel outcome is always below \(x\). Thus at most one
+branch can change the CDF, by at most the sup norm of the
+marginal change (the event is a half-line by monotonicity).
+The fair coin costs a factor \(1/2\) per replacement, giving
+the asserted bound after both replacements.
+
+\paragraph{Comparison of the two clocks.}
+Conditioning on the first split gives the integral equation
+\[
+ u(t)=e^{-t}F+\int_0^t e^{-(t-s)}T u(s)\,ds,
+ \qquad u(t)=S_tF.
+\]
+Set \(d=\|TF-F\|_\infty\), \(v_j=T^jF\), and
+\(d_j(t)=\|u(t)-v_j\|_\infty\). For \(j\geq1\),
+nonexpansion and \(\|F-v_j\|_\infty\leq jd\) give
+\[
+ d_j(t)\leq e^{-t}jd+\int_0^t e^{-(t-s)}d_{j-1}(s)\,ds.
+\]
+Comparing to the constant \(F\) in the integral equation yields
+\(d_0(t)\leq \int_0^t e^{-(t-s)}(d_0(s)+d)\,ds\), hence
+\(d_0(t)\leq td\). The functions \(d\,\mathbb E|j-P_t|\),
+where \(P_t\) is a rate-one Poisson count, satisfy the same
+recursion with equality by conditioning on the first arrival.
+Induction on \(j\) gives
+\begin{equation}\label{eq:poissonsandwich}
+ \|S_tF-T^{\lfloor t\rfloor}F\|_\infty\leq d(\sqrt t+1).
+\end{equation}
+This compares the clocks without representing the nonlinear
+evolution as a Poisson mixture of its discrete iterates.
+
+\paragraph{A small one-step change after smoothing.}
+For a smooth input density \(f\) with bounded derivative, put
+\(\mathcal D=\{u,v>0:e^{-u}+e^{-v}>1\}\). Then
+\[
+ (TF-F)(x)=\frac12\int_{\mathcal D}
+       [f(x+u)f(x+v)-f(x-u)f(x-v)]\,du\,dv .
+\]
+To verify the identity, the fair mixture of max and min has CDF
+\(F\). For the series branch, an upward crossing of \(x\) relative
+to max requires both inputs to be below \(x\); write them as
+\(x-u,x-v\). The actual log sum exceeds \(x\) exactly on
+\(\mathcal D\). The parallel crossing relative to min is its
+reflection. This accounts for both signs and the factor \(1/2\).
+The integrand is bounded in absolute value by
+\(2\|f\|_\infty\|f'\|_\infty(u+v)\).
+The integral of \(u+v\) over \(\mathcal D\) is finite: by symmetry
+it is \(2\int_0^\infty u[-\log(1-e^{-u})]\,du\).
+Thus the one-step change is \(O(A^{-3})\) when the input density
+is a dilation by \(A\) of a fixed compactly supported smooth
+density.
+
+Take \(A=t^{1/4}\) and sandwich the zero initial
+log resistance by two such smooth laws on \([-A,0]\) and
+\([0,A]\). Order is preserved by \(S_t\). For each smooth law,
+\eqref{eq:poissonsandwich} compares \(S_t\) to
+\(T^{\lfloor t\rfloor}\) with \(o(1)\) CDF error.
+The latter discrete iterates are themselves bracketed by the
+iterates from point masses at \(-A,0,A\). These are translates
+of the synchronous law, and \(A=o(t^{1/3})\).
+Morfe's marginal theorem and continuity of \(G\) now imply
+\(X(t)/t^{1/3}\Rightarrow G\) for the exponential rule.
+Equation \eqref{eq:asl} therefore applies at its integer times.
+
+\section{Return to the single-edge rule}
+
+Let \(R(t)=\exp X(t)\) for the exponential process.
+Condition on the network and its natural history at an
+integer time \(j\), without revealing future clocks or labels.
+For each live edge \(e\), let \(K_e\) be its number of
+descendant edges at \(j+1\). These counts have conditional
+mean \(\mathrm e\), the mean population after one unit of
+rate-one binary splitting from one edge. For all
+\(s\in[j,j+1]\), replacing that descendant network by its
+effective single resistance gives a weight between \(1/K_e\)
+and \(K_e\). The upper bound follows from a path of at most
+\(K_e\) unit resistors; the lower bound follows by bounding
+conductance with a separating \(0/1\) potential.
+
+Normalize the old optimal unit-flow energies to weights
+\(w_e\), and the old optimal unit-voltage energies to weights
+\(w'_e\). Each family sums to one. The old flow and voltage
+remain feasible on the old graph with its new edge weights.
+By Thomson's and Dirichlet's principles, simultaneously for
+all \(s\in[j,j+1]\),
+\[
+ \frac{R(s)}{R(j)}\leq\sum_e w_e K_e,\qquad
+ \frac{R(j)}{R(s)}\leq\sum_e w'_e K_e .
+\]
+Thus Markov's inequality bounds the probability that
+\(\sup_{j\leq s\leq j+1}|X(s)-X(j)|>\eta j^{1/3}\)
+by \(2\mathrm e\,e^{-\eta j^{1/3}}\).
+This is summable for every \(\eta>0\), so
+\eqref{eq:asl} holds through all real times.
+
+When there are \(i\) live edges, the next clock rings after
+an exponential time of rate \(i\), and its edge is uniform.
+Successive holding times have the laws of independent
+\(E_i/i\) with \(E_i\) rate-one exponential.
+The time \(\tau_n\) to reach \(n\) edges satisfies
+\[
+ \tau_n=\sum_{i=1}^{n-1} E_i/i,\qquad
+ \frac{\tau_n}{\log n}\longrightarrow1\quad\text{almost surely},
+\]
+since the centered sum converges by the square-summable
+variances. Sampling the all-time limit at \(\tau_n\) proves
+the single-edge limit in Theorem~\ref{thm:main}. Both limits
+use the same label-measurable \(U\), hence
+\(B=G^{-1}(1-U)/c+1/2\) in both formulas.
+Its continuous symmetric law gives the claimed endpoint
+probabilities. The extended law has positive mass at
+infinity, which rules out convergence in law on the ordinary
+finite half-line.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
