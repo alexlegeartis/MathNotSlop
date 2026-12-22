@@ -1,3 +1,5 @@
+# Sharp scalar constants in Khabibullin’s inequalities (2018)
+
 Explicit finite linear programs bracket the sharp scalar constants in
 Khabibullin's integral inequalities, with an error bound tending to zero.
 A strict gap also rules out the value asserted in the 2021 preprint's
