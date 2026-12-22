@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Petrie Schemes of Products (2005)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Petrie Schemes of Products (2005)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Williams's two conjectures on Petrie schemes of
+crosspolytope products and cube--crosspolytope products.
+More generally, we classify the Petrial products of cubes,
+crosspolytopes, and even polygons. For a cube or crosspolytope
+times an even polygon, we also determine exactly when the
+schemes repeat no vertices or no edges. The proof interprets
+one flag sweep as a cyclic shift of the order in which the
+factors enter the flag.
+\end{abstract}
+
+\section{The questions}
+
+In an \(n\)-polytope let \(\rho_i\) change only the rank-\(i\)
+face of a flag to its other possible value. A \emph{sweep}
+applies each of \(\rho_0,\dots,\rho_{n-1}\) once, in a fixed order.
+Its Petrie scheme is the cyclic sequence obtained by iterating the
+sweep from a flag, sampling after each complete sweep and stopping
+at the first flag return. A scheme is \emph{acoptic} if no proper
+face occurs in two sampled flags. Following Williams, a polytope
+is \emph{Petrial} if every scheme is acoptic. A polytope is
+\(\{i\}\)-Petrial if every scheme avoids repeated rank-\(i\) faces.
+
+\begin{slopquestion}
+Are products of two crosspolytopes, and products of a cube with a
+crosspolytope, always Petrial? Do products of a cube or crosspolytope
+with a \(4k\)-gon always have acoptic Petrie polygons? What happens at
+edge rank for products with a \(2k\)-gon?
+\slopquestionsource{Williams,
+  \href{https://doi.org/10.4153/CJM-2005-033-6}{Conjectures~4.2--4.3
+  and the questions on p.~868} (2005) \cite{williams};
+  wording paraphrased.}
+\end{slopquestion}
+
+The first two bullets of Schulte and Weiss's Problem~28 also ask
+about these product classes \cite{sw}. Their uniform and
+regular-star bullets are separate.
+
+\section{One sweep on a product}
+
+It suffices to study the ascending order \(0,1,\dots,n-1\).
+First, nonconsecutive ranks commute. Second, move the first
+update, say \(\rho_i\), to the end and apply \(\rho_i\) to the
+starting flag. The new scheme is obtained by applying \(\rho_i\)
+to each flag of the old one. All other rank sequences are unchanged,
+and the rank-\(i\) sequence merely shifts one place in the cycle:
+after the first update, that rank does not change again in the
+block. Thus both operations preserve the repeat test at each rank.
+
+For completeness, orient each edge of the path on ranks by the
+order of its two ranks in the update word. A source may be commuted
+to the front and moved to the end, reversing its incident arrows.
+Take the rightmost backward arrow. If it is not the final arrow,
+its junction with the next, forward arrow is a source; reversing
+there moves the backward arrow one place right. At the endpoint
+one final reversal makes it forward. Repeating leaves the ascending
+order. This is the path case of Coxeter-word conjugacy, with the
+rank-by-rank repeat test preserved; compare \cite[Theorem~2.5]{williams}.
+
+Now let \(P=\prod_f P_f\), with factor dimensions \(d_f>0\) and
+total dimension \(n\). A product flag consists of a full flag in
+each factor and a word \(w\) of length \(n\) specifying which factor
+grows in each step from the vertex to the whole polytope. There are
+\(d_f\) copies of the letter \(f\). The rank-\(r\) face uses the
+first \(r\) letters to specify its factor dimensions.
+
+The global rank-zero update is the rank-zero update in the
+first-letter factor. A rank-\(i\) update for \(i\ge1\) compares
+letters \(i,i+1\), numbered from one: different letters exchange,
+while equal letters \(f\) apply the rank-\(j\) update in \(P_f\),
+where \(j\) counts the copies of \(f\) in positions \(1,\dots,i\).
+Indeed the two consecutive increments then pass through exactly
+one intermediate face of factor rank \(j\).
+Consequently one ascending sweep rotates \(w\) left by one
+and applies one local ascending sweep only to the departing
+first-letter factor. As that letter passes equal letters it
+performs its local updates in increasing rank order.
+
+\section{When the full schemes are acoptic}
+
+\begin{theorem}
+Suppose every factor has a local ascending period \(p_f=R_fd_f\)
+from every starting flag, where \(R_f\ge2\) is an integer, and
+none of the proper faces of that starting flag returns before
+\(p_f\). Then \(P\) is Petrial if and only if all \(R_f\) are equal.
+\end{theorem}
+
+\begin{proof}
+If \(R_f<R_g\), choose a flag with a product face proper only
+in factor \(f\). After \(R_fn\) sweeps the word returns, each
+factor \(h\) has performed \(R_f d_h\) local sweeps, and the face
+returns. But the flag in \(g\) has not returned.
+
+With a common \(R\), every flag returns after \(Rn\) sweeps.
+If two distinct positions modulo \(Rn\) give the same proper face,
+start at one occurrence and follow the shorter forward arc between
+the occurrences. Its length is at most \(Rn/2\), so factor \(f\)
+advances at most \(\lceil R/2\rceil d_f\le (R-1)d_f<p_f\) times.
+The last departing color now occupies the final position in the
+word, hence its factor is proper in the ending face: the prefix
+for any proper face does not include that final increment.
+Equality of the two product faces means that the same proper
+factor face has returned after a positive number of sweeps
+smaller than its period, a contradiction. This also rules out a
+flag return before \(Rn\).
+\end{proof}
+
+For the cube and crosspolytope, write the starting flag as an
+ordered list of signed axes. The cube frees successive axes of
+its signed vertex; the crosspolytope adds successive signed
+vertices to its chain. In both, an ascending sweep shifts
+the list left and reverses the sign of the departed axis.
+For the cube the sign flip is the first update, and for the
+crosspolytope it is the last; in dimension one the only update
+flips the sign. Any proper face that uses a nonempty proper-size
+set of signed axes uses an interval in the starting list
+(the fixed axes for the cube, the selected vertices for the
+crosspolytope). Its support cannot return under a nonzero rotation
+modulo \(d_f\). At \(d_f\) the signs all reverse. The full-support
+face of either chain cannot return early either: \(t\) signs
+have flipped after \(t\le d_f\) sweeps, and \(2d_f-t\) after
+\(d_f\le t\le2d_f\). Thus \(p_f=2d_f\).
+
+In an \(m\)-gon the two local updates advance one step around
+the boundary, and both ranks have period \(m\). A \(2k\)-gon
+therefore has rate \(k\). It follows that:
+\begin{itemize}
+\item Every product of cubes and crosspolytopes is Petrial,
+including both Williams conjectures.
+\item With any cube or crosspolytope factor, a product with
+even polygon factors is Petrial exactly when the polygons
+are squares. If all factors are even polygons, the product
+is Petrial exactly when their sizes agree.
+\end{itemize}
+Williams already established the equal-\(4k\)-gon two-factor
+case and gave higher-rank failures for some mixed products
+\cite[Theorem~4.1 and Table~7]{williams}.
+
+\section{Vertices and edges with one even polygon}
+
+Let \(Q\) be a cube or crosspolytope of dimension \(d\ge1\),
+and let the other factor be a \(2k\)-gon \(B\), where \(k\ge2\).
+Set \(n=d+2\), and write a positive elapsed time
+\(t=\ell n+b\) with \(0\le b<n\). The two factor update counts
+are \(\ell d\) and \(2\ell\), plus the counts of \(Q\) and \(B\)
+in the first \(b\) letters.
+
+For a repeated face whose two factors are proper, the local update
+counts must be divisible by \(2d\) and \(2k\), respectively.
+The first \(b\) letters therefore contain either none or all of each
+color. If \(b=0\) the divisibility gives a full flag return. If \(b>0\),
+the prefix contains all copies of exactly one color, so the first
+color changes when the word rotates. This is impossible for a
+repeated edge, which determines the first color. At vertex rank
+and for even \(k\), the nonempty one-color prefix is impossible
+as well: a \(Q\)-prefix requires \(\ell+1\) even and \(k\mid\ell\),
+and a \(B\)-prefix requires \(\ell\) even and \(k\mid\ell+1\).
+For odd \(k\), the word \(Q^dBB\) instead gives a repeated vertex at
+\(\ell=k,\ b=d\): the update counts are \((k+1)d\) and \(2k\),
+but the word has changed.
+
+The only edge with a full factor occurs when \(d=1\) and the edge
+uses the entire segment \(Q\). Equality again forces the first
+color to remain \(Q\), its unique occurrence, so \(b=0\). The edge
+returns when \(k\mid\ell\), while the flag also needs \(\ell\) even.
+For odd \(k\) the word \(QBB\) and \(\ell=k\) give an actual repeat.
+Thus these products avoid repeated vertices in all schemes exactly
+when \(k\) is even, and avoid repeated edges exactly when
+\(d\ge2\) or \(k\) is even. In particular every \(4k\)-gon product
+in Williams's question has acoptic Petrie polygons. The general
+edge-rank question for even polygons has exactly the segment times
+\((4k+2)\)-gon exceptions.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
