@@ -1,0 +1,47 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\title{The first superlinear threshold for permutation traces}
+\author{Alexey Kravatskiy}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cheong, Goaoc and Nicaud asked whether a family of permutations with maximum trace exactly \(m\) on sets of \(m\) labels must have linear size for all sufficiently large fixed \(m\). For every \(m\geq6\), we construct families of size \(\Omega_m(n^{1+1/(\lfloor m/2\rfloor-1)})\) with maximum \(m\)-trace exactly \(m\). The same construction attains the lower threshold \(2\lfloor m/2\rfloor\), matching the known cutoff for a linear upper bound.
+\end{abstract}
+
+\paragraph{Original question.}
+Write \(\phi_{\mathcal F}(m)=\max_{|X|=m}|\mathcal F|_X|\), where restriction keeps only the relative order of the labels in \(X\). In the 2009 preprint conclusion \cite[\S4, p.~10]{cgn09}, Cheong, Goaoc and Nicaud singled out the condition \(\phi_{\mathcal F}(m)=m\) and asked whether it still implies \(|\mathcal F|=O(n)\) when \(m\) is large enough. Their preceding linear upper bound covers trace caps strictly below \(2\lfloor m/2\rfloor\). The question is distinct from the full extremal Question~2 and from Raz's exponential-bound question, addressed by Cibulka and Kyn\v{c}l \cite{ck}.
+
+\begin{theorem}
+Fix \(m\geq6\), and put \(b=\lfloor m/2\rfloor\). For all sufficiently large \(n\), there exist families of permutations of \([n]\) of size \(\Omega_m(n^{1+1/(b-1)})\) with maximum \(m\)-trace exactly \(2b\), and families of that size with maximum \(m\)-trace exactly \(m\).
+\end{theorem}
+
+\begin{proof}
+Partition \(2N\) labels, \(N=\lfloor n/2\rfloor\), into consecutive pairs. Keep all pairs in their fixed block order and, if present, put the leftover label last. A set \(S\subseteq[N]\) specifies the permutation that reverses just the pairs indexed by \(S\). Include \(S=\varnothing\), all singletons, and the two-sets of a pair family \(H\).
+
+For a visible label set \(X\), write \(J\) for the indices of pairs entirely contained in \(X\). A partly visible pair contributes no choice of order. The trace cardinality is exactly
+\[
+       1+|J|+\left|H\cap\binom J2\right|.
+\]
+Every \(m\)-set has \(|J|\leq b\), and any given \(b\)-set of indices is realized by taking its \(2b\) labels and an additional label if needed.
+
+On \(M=N-b\) indices choose a pair family with \(\Omega_b(M^{1+1/(b-1)})\) pairs and no cycle of length \(3,\ldots,b\). For completeness, choose each pair independently with probability \(p=\tfrac12M^{-1+1/(b-1)}\). The expected pair count is \((1/4+o(1))M^{1+1/(b-1)}\); the expected number of cycles of length \(\ell\) is at most \((Mp)^\ell/(2\ell)\). The sum over \(3\leq\ell\leq b\) is bounded by \((2^{-b}/(2b)+o(1))M^{1+1/(b-1)}\). Deleting one pair from each short cycle still present therefore leaves a pair family of the required size in some realization.
+
+On the remaining \(b\) indices put a path with \(b-1\) pairs. There are no pairs between the two parts. An induced pair family on at most \(b\) indices is a forest; the reserved \(b\)-set has exactly \(b-1\) pairs. Thus the maximum \(m\)-trace is \(2b\). For odd \(m=2b+1\), replace the reserved path by a \(b\)-cycle. Any set of at most \(b\) indices is still a forest except the reserved set itself, which has exactly \(b\) pairs. This gives maximum trace \(m\). The path construction already gives exact trace \(m\) for even \(m\), and all retained two-sets specify distinct full permutations.
+\end{proof}
+
+\paragraph{Scope and prior work.}
+Cheong, Goaoc and Nicaud already used restrictions of adjacent-pair switches at the linear and exponential ends of their range; they also used empty/singleton/pair set systems in the set-trace problem. The new step is the many-pair support with no short cycle, which crosses their missing permutation threshold. Their \(\phi_{\mathcal F}(m)<2\lfloor m/2\rfloor\) upper bound, together with the construction, gives the exact first superlinear cap, not the optimal exponent at that cap. For \(m=4,5\), the same threshold \(4\) already follows from all independent adjacent-pair switches. We refer to the dated preprint for the literal original formulation; the related journal article is \cite{cgn13}.
+
+\section*{AI Usage}
+OpenAI Dot found the sparse-support construction, verified the trace and parity accounting, and drafted the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the exact preprint question, the visible-pair trace formula, short-cycle deletion, and the all-\(m\) path and cycle witnesses.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
