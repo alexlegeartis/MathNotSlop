@@ -78,7 +78,7 @@ Kim, Jinha, Ryan R. Martin, Tomáš Masařík, Warren Shull, Heather C. Smith, A
 
 
 
-Kravatskiy, Alexey. 2026. “The Largest Local Dimension of an n-Point Poset.” SLOP. <https://mathnotslop.github.io/results/combinatorics/kim-local-dimension-leading-constant/>.
+Kravatskiy, Alexey. 2026. “The Largest Local Dimension of an n-Point Poset.” SLOP. <https://mathnotslop.github.io/notes/kim-local-dimension-leading-constant/>.
 
 
 
