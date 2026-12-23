@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Stochastic optimality of the myopic rule in the many-armed Feldman problem (2018)}
+\author{Alexey Kravatskiy}\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+One of finitely many arms has a different win probability from all the others, but its identity is hidden. Playing an arm most likely to be good maximizes the probability of at least $k$ wins in $n$ draws, for every $n,k$. This answers the conjecture of Nouiehed and Ross, previously proved for two arms. The proof couples two strategies with a single deck: plays of one arm consume cards from the right, and all other plays consume cards from the left. The same argument applies to two arbitrary reward laws and bounded utilities.
+\end{abstract}
+
+\section{The conjecture}
+Given the hidden index $i$, arm $i$ pays a Bernoulli reward with parameter $\alpha$ and all other arms pay Bernoulli rewards with parameter $\beta$. Each play gives a fresh draw. An arm is \emph{good} if its parameter is $\max(\alpha,\beta)$. For the rule that always plays an arm with greatest posterior probability of being good, Nouiehed and Ross \cite[p.~318]{nr} wrote:
+\begin{slopquestion}
+\emph{we conjecture that it also stochastically maximizes the number of wins.}
+\end{slopquestion}
+Thus the same rule must maximize every tail probability, not merely the mean. We prove the following stronger result. For probability laws $F_0,F_1$ on $\mathbb R$ and bounded Borel $\varphi$, set
+\[
+ h(s)=\int\varphi(s+y)\,(F_1-F_0)(dy).
+\]
+\begin{theorem}\label{thm:main}
+Suppose exactly one of $m\ge2$ arms has reward law $F_1$ and the others have law $F_0$, with an arbitrary prior over its identity. If $h\ge0$ on $\mathbb R$, always playing an arm of greatest posterior exceptional probability maximizes $\E\varphi(s+S_n)$ for every initial amount $s$ and horizon $n$, where $S_n$ is the sum of rewards. If $h\le0$, the least posterior is optimal. Every tie between eligible arms may be broken arbitrarily.
+\end{theorem}
+Each sign condition is necessary for the corresponding assertion uniformly in $s,n$ and priors: take $n=1$ with a known exceptional arm. For the Bernoulli problem use $\varphi(s)=\mathbf1_{\{s\ge k\}}$. The sign of $h$ is that of $\alpha-\beta$ wherever $h$ is nonzero. Hence in either order of the two parameters the optimal choice is the arm most likely to be good.
+
+\section{A pivotal draw and a two-ended deck}
+We first assume the laws are equivalent and write $L=dF_1/dF_0$. With all observations drawn under the reference law $F_0$, the unnormalized posterior weights are updated by multiplying just the played coordinate by $L(y)$, for observed reward $y$. Denote the update of coordinate $i$ by $D_i(y)$. Fix a deterministic, nonanticipating policy $\pi$ for the moment; $\E_i^\pi$ denotes expectation with exceptional arm $i$, and $\E_0$ denotes the all-$F_0$ reference expectation.
+
+Prepare $n-1$ iid $F_0$ cards. Reveal cards for the first $n-1$ plays, each time from either end as determined by the past and the current action. No card is needed for the $n$th action. Write $T$ for the sum of the entire deck and
+\[
+ H_i(\pi)=\sum_{t=1}^n \mathbf1_{\{A_t=i\}}
+             \prod_{u<t:\,A_u=i}L(Y_u),
+\]
+where $Y_u$ is the card revealed at play $u$.
+\begin{lemma}\label{lem:deck}
+For every such reveal rule,
+\[
+ \E_i^\pi\varphi(s+S_n)-\E_0\varphi(s+S_n)
+    =\E_{\mathrm{deck}}\big[h(s+T)H_i(\pi)\big].
+\]
+\end{lemma}
+\begin{proof}
+Interpolate between using the true model for the first $t$ plays and using $F_0$ thereafter, for $t=0,\ldots,n$. At step $t$ the increment vanishes if $A_t\ne i$. Otherwise the true prefix has reference likelihood $\prod_{u<t:A_u=i}L(Y_u)$ and the pivotal draw has signed law $F_1-F_0$. The suffix consists of $n-t$ fresh ordinary draws. Conditionally on the revealed $t-1$ cards, the unexposed deck supplies exactly this suffix. Integrating out the pivotal draw gives $h$ evaluated at $s$ plus the sum of the prefix and suffix, which is $s+T$ in every term. The prefix likelihood has expectation one under the reference law, so summation is justified.
+\end{proof}
+
+Let $G$ be the proposed greatest- or least-weight rule, with ties resolved by a fixed label order. Write $jG$ for playing $j$ once and then following $G$.
+\begin{lemma}\label{lem:sign}
+For a fixed starting prior and $h\ge0$,
+\[
+ \E_i^G\varphi(s+S_n)-\E_i^{jG}\varphi(s+S_n)
+ \begin{cases}\ge0,&i\ne j,\\ \le0,&i=j.\end{cases}
+\]
+For $h\le0$ both inequalities reverse.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:deck} on the same deck to both policies. Each reads from the right for $j$ and from the left for any other arm. The right-hand sequence of $j$-observations is fixed. The sequence of non-$j$ plays is autonomous: among these arms each policy always chooses the best current weight in the same fixed label order, and $j$-plays do not change any of these weights. The identity of the $r$th non-$j$ play therefore depends only on the first $r-1$ left cards.
+
+After one play, $jG$ has used $j$ at least as often as $G$. When the two counts coincide at any later time, both runs have used identical left and right prefixes; all weights coincide and both continue identically. Since the count difference can change by at most one per play, it never becomes negative. At time $n$, $G$ has used a longer or equal prefix of the same non-$j$ sequence and a shorter or equal prefix of the same $j$ sequence. Hence $H_i(G)\ge H_i(jG)$ for $i\ne j$ and the reverse holds for $i=j$: each is a sum of nonnegative contributions from its own successive pulls. The final pull needs no subsequent observation. Multiplying by the common fixed-sign factor $h(s+T)$ proves the lemma. This argument compares occupations, not the realized numbers of wins on the two paths.
+\end{proof}
+
+\section{Why the one-step comparisons imply optimality}
+For unnormalized weights $x=(x_1,\ldots,x_m)\ge0$, let $V_n(x,s)=\sup_\pi \sum_i x_i\E_i^\pi\varphi(s+S_n)$. Let $Q_{i,n}$ be the same value with first arm fixed to $i$. With $V_0=(\sum_i x_i)\varphi(s)$ the recursion is
+\[
+ Q_{i,n}=U_iV_{n-1},\quad V_n=\max_i Q_{i,n},\qquad
+ (U_iW)(x,s)=\int W(D_i(y)x,s+y)\,F_0(dy).
+\]
+The two fixed-play operators $U_i,U_j$ commute by Fubini: their coordinate multiplications and reward additions commute. For fixed $s$, both unrestricted and restricted values are convex Lipschitz functions of $x$, being suprema of linear payoffs with uniformly bounded coefficients. Randomizing cannot improve these finite-action optima.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The one-step formula is $Q_{i,1}=(\sum_\ell x_\ell)\int\varphi(s+y)F_0(dy)+x_i h(s)$. Inductively suppose $G$ is optimal through horizon $n-1$ for every state. At horizon $n-1$ the forced-play regret is $R_j=V_{n-1}-Q_{j,n-1}$. On a coordinate line in $x_i$, both terms are differentiable almost everywhere. At such a point, fix the two policies $G$ and $jG$ associated with this prior. By induction they attain, respectively, the unrestricted and restricted values there. Each fixed policy's linear payoff supports the corresponding convex value, so its slope equals the derivative on the line. In particular
+\[
+ \partial_i R_j
+   = \E_i^G\varphi(s+S_{n-1})-
+     \E_i^{jG}\varphi(s+S_{n-1}).
+\]
+By Lemma~\ref{lem:sign} and absolute continuity on lines, if $h\ge0$ then $R_j$ is nondecreasing in every other weight and nonincreasing in its own, for every $s$. For $h\le0$ the directions reverse.
+
+For $i\ne j$ commutation cancels the common two-fixed-pull term:
+\[
+ Q_{i,n}-Q_{j,n}=U_iR_j-U_jR_i.
+\]
+If $h\ge0$, the right side is nondecreasing in $x_i$ since the diagonal updates have nonnegative multipliers. At $x_i=x_j$ the left side is zero by label symmetry. Hence $x_i\ge x_j$ implies $Q_{i,n}\ge Q_{j,n}$. For $h\le0$ the inequalities reverse in the required way. This proves the induction, including ties.
+
+Finally replace $F_1,F_0$ by $(1-\varepsilon)F_1+\varepsilon F_0$ and $(1-\varepsilon)F_0+\varepsilon F_1$, respectively, for $0<\varepsilon<1/2$. These laws are equivalent and their gap is $(1-2\varepsilon)h$. For every fixed policy and true index, couple its observations to the original experiment until a contamination coin fires. The probability of a discrepancy is at most $n\varepsilon$, uniformly in the policy. All restricted first-action values therefore converge to their original values. Their ordering by the \emph{initial} weights survives the limit at every state and horizon. Applying that optimal first-action rule successively gives the claimed policy for the original laws, including singular and deterministic ones.
+\end{proof}
+
+\section{Related work}
+Feldman \cite{feldman} and Rodman \cite{rodman} established earlier expected-reward results. Nouiehed and Ross \cite{nr} proved the extreme thresholds $k=1,n$ and the two-arm case $k=n-1$. Chen, Lin and Zhang \cite{clz} established full stochastic optimality for two arms, as well as a general utility criterion there. Our fixed-action commutation and monotonicity argument is related to theirs. The common pivotal deck and the autonomous subsequence on deleting one arm establish the signs for every other arm separately. This is the step needed for the arbitrary finite-arm claim.
+
+\section*{AI Usage}
+OpenAI Dot developed the pivotal-deck identity, two-ended coupling and coordinate-monotonicity proof, checked the scope against the two-arm literature, and drafted the note.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the exact original question and the two-arm precedent, the shared-deck likelihood calculation, the terminal no-reveal case, the coordinate supporting-line argument, commutation, and the approximation for singular reward laws. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}
