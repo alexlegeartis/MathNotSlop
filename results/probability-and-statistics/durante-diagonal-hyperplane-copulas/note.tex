@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Lifting the law of block maxima: the diagonal hyper-plane question of Durante and coauthors (2015)}
+\author{Alexey Kravatskiy}\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}\maketitle
+\begin{abstract}
+A section of a copula obtained by setting coordinates equal within blocks is the joint distribution function of block maxima. We characterize the sections that can occur, construct a lift by a quantile formula, and determine when it is unique or can be absolutely continuous. The minimum relative entropy of a lift is the sum of the blockwise minima and the mutual information already present in the prescribed section.
+\end{abstract}
+\section{The prescribed section}
+A copula is the joint distribution function of random variables uniform on $[0,1]$. Let $B_1,\ldots,B_r$ partition the $n$ coordinates, $k_j=|B_j|$, and put $S_j(x)=\max_{i\in B_j} x_i$. The restriction of a copula to the arguments $x_i=s_j$ for $i\in B_j$ is the distribution function of $S=(S_1,\ldots,S_r)$.
+\begin{slopquestion}
+\emph{The determination of high-dimensional copulas with given diagonal hyper-plane functions remains an open problem.} \hfill\cite[\S5]{durante}
+\end{slopquestion}
+The source specifies any one block of equal coordinates and leaves the rest unrestricted (singleton blocks). It had treated the case $n=3$, $k_1=2$. This question was repeated as Open Problem~4 in \cite{survey}. Our result allows several disjoint nonsingleton blocks.
+\begin{theorem}
+A probability law $\mu$ on $[0,1]^r$, with coordinate distribution functions $\delta_j$, is the joint law of the block maxima of an $n$-copula if and only if, for every $j$,
+\[
+ \delta_j(0)=0,\qquad \delta_j(t)\le t,\qquad
+ 0\le\delta_j(t)-\delta_j(s)\le k_j(t-s)\quad(0\le s\le t\le1).
+\]
+There are no further constraints on the dependence between the maxima.
+\end{theorem}
+\begin{proof}
+Necessity follows because the maximum dominates each individual uniform coordinate, and a maximum in $(s,t]$ requires at least one of the $k_j$ coordinates to lie in that interval.
+
+Draw $S\sim\mu$. Leave singleton blocks unchanged. In a block with $k\ge2$ write $F=\delta_j$ and
+\[
+ G(t)=\frac{kt-F(t)}{k-1}.
+\]
+It is a continuous distribution function with $G\ge F$. Write $A=F^{-1}$ and $B=G^{-1}$ for left quantiles. The rank $U=F(S_j)$ is uniform, $S_j=A(U)$ almost surely, and $B(U)\le A(U)$. Choose a uniformly random coordinate in this block for $A(U)$ and put $B(U)$ in every other coordinate. Each coordinate has distribution $(F+(k-1)G)/k$, the uniform distribution. The maximum remains precisely $S_j$. This construction may be performed independently over blocks conditional on $S$.
+\end{proof}
+For completeness, \emph{all} lifts are described by kernels $K_s$ on the cube, measurable in $s$, supported on $\{x:S(x)=s\}$ for $\mu$-almost every $s$, satisfying
+\[
+ \int K_s\{x:x_i\le t\}\,\mu(ds)=t
+ \quad (i=1,\ldots,n,\ t\in\mathbb Q\cap[0,1]).
+\]
+Integrating $K_s$ against $\mu$ then gives a lift; disintegration of any lift gives such a kernel, unique up to $\mu$-null sets. These constraints do not require conditional independence of different blocks.
+
+\section{Uniqueness and singularity}
+\begin{theorem}
+The lift is unique if and only if every nonsingleton block has $\delta_j(t)=t$ for all $t$. In every other case there are continuum many lifts. Whenever there is a nonsingleton block, there is a singular lift.
+\end{theorem}
+\begin{proof}
+When $\delta_j$ is the identity, the block's maximum and each coordinate are uniform. The coordinate is bounded above by the maximum, so the two are equal almost surely. If all blocks have this property the full law is forced.
+
+Conversely, if $F\ne\mathrm{id}$ in a block, then $G>F$ somewhere. Thus $B(U)<A(U)$ with positive probability. The two quantile functions are strictly increasing on $(0,1)$, since their laws are atomless. Choose a common continuity point of strict inequality and a small interval $J$ around it such that $\sup_J B<\inf_J A$. Exchange the two halves of $J$ by a measure-preserving map $T$, fixing the complement. The alternative assignment $B(TU)$ at all nonwinning sites still lies below the maximum and still has distribution $G$. In the first lift the minimum is $B(F(S_j))$ almost surely; this identity fails on $J$ in the second. Their convex mixtures yield continuum many distinct lifts.
+
+In the original construction all nonwinning coordinates in a nonsingleton block are measurable functions of its winning coordinate. For any location of the winner this describes a Lebesgue-null subset of the full cube, by Fubini.
+\end{proof}
+
+\section{Densities and entropy}
+\begin{theorem}
+There is an absolutely continuous lift if and only if $\mu$ is absolutely continuous and, for each $k_j\ge2$,
+\[
+ \big|\{t\in[0,1]:\delta_j(t)=t\}\big|=0 .
+\]
+\end{theorem}
+\begin{proof}
+A full law with density has absolutely continuous block marginals. Their diagonals satisfy the stated condition by the ordinary-diagonal criterion of Jaworski \cite{jaworski}. Its maxima also have a joint density: split into the finitely many chambers with distinct designated winners, ignoring ties of Lebesgue measure zero; on each chamber $S$ is an ordinary coordinate projection.
+
+Conversely, use the same ordinary-diagonal criterion to choose in each block a copula density $c_j$ with the prescribed maximum law; take $c_j=1$ on singletons. Write $h$ for the density of $\mu$, $d_j=\delta_j'$, and $\nu$ for the product of its marginal laws. We have $\mu\ll\nu$: the set where some $d_j(s_j)=0$ is $\mu$-null, and on its complement $\nu$ and Lebesgue measure are equivalent. With zero convention for a zero denominator, a lift has density
+\[
+ c(x)=\frac{h(S(x))}{\prod_{j}d_j(S_j(x))}
+         \prod_j c_j(x_{B_j}).
+\]
+Indeed the independent product of the block laws sends $S$ to $\nu$; tilting it by $(d\mu/d\nu)(S)$ gives $S$ law $\mu$ and leaves each block marginal unchanged, since $\mathbb E_\nu[d\mu/d\nu\mid S_j]=1$.
+\end{proof}
+Write $e_j$ for the minimum relative entropy to the uniform cube of a single block copula having maximum law $\mu_j$ (zero for a singleton). Butucea et al.\ \cite{entropy} give the finiteness criterion and minimizing density in this one-block problem.
+\begin{theorem}
+The infimum of the relative entropy of a lift to the full uniform cube equals
+\[
+ D\!\left(\mu\,\middle\|\,\bigotimes_j\mu_j\right)+\sum_j e_j.
+\]
+If finite, the minimizing lift is unique and is given by the preceding density formula using the entropy-minimizing block densities.
+\end{theorem}
+\begin{proof}
+For a full law $P$ with block laws $P_j$, decomposition of relative entropy gives the sum of the block relative entropies plus $D(P\|\bigotimes_jP_j)$. Under the maxima map, the latter is at least $D(\mu\|\bigotimes_j\mu_j)$ by data processing. For finite right-hand side take optimal block densities and tilt their independent product as above: equality follows because its likelihood ratio is already a function of $S$. Strict convexity gives uniqueness. If the right side is infinite no finite-entropy lift exists.
+\end{proof}
+
+\section{What if different sections are imposed simultaneously?}
+A different problem prescribes laws $\mu_\pi$ for a finite collection of different partitions $\pi$; the constraints may overlap. The single-partition conclusion of unconstrained dependence must not be used. There is nevertheless an exact compactness test. Divide $[0,1]$ into $N=2^m$ equal bins (upper endpoints included; the first also contains zero). At \emph{every} such level require a nonnegative $N^n$ joint cell table with uniform one-coordinate sums and, for every $\pi$, aggregate cell sums equal to those of $\mu_\pi$. Here the aggregate indices are coordinatewise maxima within each block. This is a finite linear feasibility test per level. Necessity follows by rounding any true lift, since rounding commutes with maxima. Conversely draw a cell from each feasible table and jitter its coordinates independently and uniformly within their bins. The resulting laws have exact uniform margins. Their aggregate laws can be coupled to $\mu_\pi$ within $1/N$ in the sup norm since aggregate bin masses agree. A converging subsequence of the full laws exists on the compact cube; all maxima maps are continuous, so its limit is a simultaneous lift. This generic test does not provide the simple marginal criterion proved above for a fixed partition.
+
+\section{Related Work}
+Durante et al.\ \cite{durante} identified the block-maximum interpretation and constructed trivariate lifts. Ordinary one-block diagonal existence and the condition for an absolutely continuous ordinary-diagonal realization predate their hyper-plane question \cite{jaworski,entropy}. The ordinary-diagonal entropy optimizer is also prior \cite{entropy}. The joint law of maxima is the extra prescribed information here: its dependence enters the optimal relative entropy as a separate, explicit term.
+\section*{AI Usage}
+OpenAI Dot developed the residual-quantile construction, the rank-swap nonuniqueness argument, and the density and entropy extensions. It compared these with the trivariate and ordinary-diagonal results.
+\section*{AI Reviewers}
+An independent Dot agent checked the primary question, the construction, uniqueness, absolute continuity and entropy formula. No human review or machine-checked formalization is claimed.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}
