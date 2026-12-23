@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{A flow algorithm for total weak discrepancy (2010)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We turn the constrained circulation of Shuchat, Shull and Trenk
+into an ordinary minimum-cost circulation and recover an optimal
+integer labeling by residual shortest paths. This gives
+deterministic almost-linear time in the size of the explicit
+input and also a purely combinatorial polynomial-time option.
+\end{abstract}
+
+\section*{Original question}
+For a finite poset $P$ on $V$, its total weak discrepancy is
+\[
+  \operatorname{tw}(P)=
+  \min_{\substack{f:V\to\mathbb Z\\ a<b\Rightarrow f(b)-f(a)\ge1}}
+     \ \sum_{\{a,b\}:\,a\parallel b}|f(a)-f(b)| .
+\]
+Incomparability is denoted by $a\parallel b$; the sum is
+over unordered distinct pairs.
+\begin{slopquestion}
+Find a fast algorithm to compute total weak discrepancy without
+using linear programming.
+\slopquestionsource{REGS 2010, Problem 4, presented by David Howard
+on the problem page crediting Trenk, Fishburn and Tanenbaum \cite{regs}.}
+\end{slopquestion}
+
+\begin{theorem}
+Given the cover arcs and incomparable pairs explicitly, one can
+compute $\operatorname{tw}(P)$ and an optimal integer labeling
+in deterministic time $M^{1+o(1)}$, where
+$M=|V|+\#\{\text{covers}\}+2\#\{\text{incomparable pairs}\}$.
+For a full comparison table the same result holds in time
+$(|V|^2)^{1+o(1)}$. No generic linear program is required.
+\end{theorem}
+
+\begin{proof}
+Write $q$ for the number of incomparable pairs. For each cover
+$a<b$ use an arc $a\to b$ with cost $-1$ and capacity $q+1$.
+For each incomparable pair use two opposite arcs, each of cost
+zero and capacity one. Compute a minimum-cost circulation $x$.
+
+Every cover is forward-residual. Indeed, take a topological ordering
+of the cover DAG, and a prefix cut separating the endpoints of
+that cover. No cover arc enters the prefix, so conservation bounds
+all outgoing cover flow across the cut by the total incoming
+incomparable capacity, at most $q$. The same argument applies if
+all comparisons are used as arcs.
+
+The residual network has no negative cycle because $x$ is
+optimal. Add a new source with a zero-cost arc to each vertex,
+let $d(v)$ be its shortest-path distances, and set $f(v)=-d(v)$.
+The distances are finite and integral, and every residual arc
+$a\to b$ of cost $c$ satisfies
+\[
+ c+f(b)-f(a)\ge0 .
+\]
+Forward residual cover arcs give feasible labels. Positive flow
+on a cover creates a reverse residual arc and forces label
+difference exactly one. For an incomparable pair with
+$f(a)<f(b)$, the flow from $a$ to $b$ is zero and the flow from
+$b$ to $a$ is one: the alternative in either case would make
+a residual arc with strictly negative reduced cost. If the
+labels coincide, neither direction contributes to the sum below.
+
+Conservation gives $\sum_{a\to b}x_{ab}(f(b)-f(a))=0$.
+The cover contribution is $\sum_{\mathrm{cover}}x_{ab}$;
+the incomparable contribution is the negative of the objective
+at $f$. Thus the objective equals $-\operatorname{cost}(x)$.
+For any feasible labeling $g$, the same conservation identity
+has cover contribution at least $\sum_{\mathrm{cover}}x_{ab}$,
+and an incomparable pair contributes at least $-|g(b)-g(a)|$.
+So the objective at $g$ is at least $-\operatorname{cost}(x)$.
+This gives an exact network certificate for the labels.
+
+Use the deterministic exact minimum-cost flow algorithm
+\cite{vdbrand} and the deterministic negative-weight shortest-path
+algorithm \cite{hjs}. The costs and capacities are polynomially
+bounded, and the residual graph has $O(M)$ arcs. With the full
+comparison table we can use all comparisons directly. There is
+no claim about obtaining all incomparable pairs from a Hasse
+diagram within the same bound.
+\end{proof}
+
+\section*{Related work and implementation}
+Shuchat, Shull and Trenk gave the constrained circulation dual
+in \cite[\S2, equation (2.5)]{sst}, and already noted that
+covers suffice. Their opposing incomparable flows sum to one.
+Retaining separate unit capacities suffices: for $x,y\in[0,1]$
+replace them by $(1+x-y)/2$ and $(1-x+y)/2$, preserving the net
+flow and objective. The improvement here is to use the ordinary
+network and recover labels by shortest paths, not a new duality.
+
+The almost-linear minimum-cost flow algorithm uses an
+interior-point framework internally. For a purely combinatorial
+implementation use the Goldberg--Tarjan cycle-canceling
+algorithm \cite{gt} and Bellman--Ford instead. Their bound
+specializes to $O(|V|M\log^2(2|V|))$ for the present costs.
+Both implementations answer Problem 4; no total linear
+discrepancy result is asserted.
+
+\section*{AI Usage}
+OpenAI Dot reduced the older side-pair constraints to ordinary
+capacities, derived the residual-distance certificate, and
+checked the relevant algorithmic running-time bounds.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent checked the original
+scope, the cut argument and optimality certificate, and the
+distinction from the existing circulation dual.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -9,7 +9,7 @@ Research led by OpenAI Dot.
 [Connelly et al. (2010), Figure 24(b)](https://erikdemaine.org/papers/LockedShapes_DCG/paper.pdf#page=21)
 shows a closed chain of six hinged squares that the authors conjectured
 to be locked. An explicit collision-free motion makes its hinge polygon
-strictly convex. The open chain in Figure 24(a) is not addressed.
+strictly convex. The open chain in Figure 24(a) is unlocked in the companion [open nine-square chain](https://mathnotslop.github.io/notes/unlocking-open-nine-square-chain/) note.
 
 - [Proof](proof.md)
 - [Article source](note.tex)
