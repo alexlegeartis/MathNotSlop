@@ -1,0 +1,6 @@
+# Counting Strongly k-Abelian Powers
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX](note.tex) · [Citation](CITATION.bib)
+Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+
+A solution to the second counting question in [Huova–Saarela, WORDS 2013, §4](https://www.utupub.fi/server/api/core/bitstreams/19cd5869-8099-4c77-af77-7d07ed70927d/content#page=7). An exact determinant sum counts the words of every length; at lengths divisible by the exponent \(r\), the limiting fraction is \(r^{-(q^k-q^{k-1})}\) with exponential convergence. Huova–Saarela's modular criterion is credited. The separate power-class question is prior, and the avoidance questions are not addressed. Independent mathematical review passed. No Lean certificate or experiments claimed.
