@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The sharp Simpson bound for H\"older functions (2002)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Cruz-Uribe and Neugebauer's conjecture on the sharp composite Simpson error for H\"older functions, classify equality modulo cubics, and obtain the exact error for symmetric three-point rules and subadditive moduli of continuity.
+\end{abstract}
+\section{The conjectured constant}
+Write $I=[a,a+nh]$. Composite Simpson quadrature $S$ sums, over $n$ panels of width $h$, the values at their endpoints and midpoints with weights $h/6,2h/3,h/6$. Write $L(f)=\int_I f-S(f)$ and let $[f]_\alpha=\sup_{u\ne v}|f(u)-f(v)|/|u-v|^\alpha$. For $0<\alpha\le1$, Cruz-Uribe and Neugebauer \cite[Theorem~1.1]{cn} proved
+\begin{equation}
+ |L(f)|\le C_{n,\alpha}(I)\inf_{P\in\mathcal P_3}[f-P]_\alpha,\qquad
+ C_{n,\alpha}(I)=\frac{2(1+2^{\alpha+1})|I|^{1+\alpha}}
+ {(1+\alpha)6^{1+\alpha}n^\alpha},                     \label{eq:est}
+\end{equation}
+where $\mathcal P_3$ consists of polynomials of degree at most three. Their condition $P(0)=0$ leaves the infimum unchanged, since the seminorm ignores constants. Remark~1.2 of \cite{cn} asks:
+\begin{slopquestion}
+We conjecture that inequality (1.5) is sharp, but we have been unable to construct an example which shows this.
+\end{slopquestion}
+Their (1.5) is \eqref{eq:est}.
+\section{The extremizer}
+Let $E=\{a+jh:0\le j\le n\}$ be the endpoint grid and $O=\{a+(j+\frac12)h:0\le j<n\}$ the midpoint grid. Write $d_E(t)$ and $d_O(t)$ for distances to those sets. More generally, fix $0<\lambda<1/2$ and let $Q_\lambda$ use weights $h(\lambda,1-2\lambda,\lambda)$ on each panel. Let $\omega$ be a continuous nondecreasing subadditive modulus with $\omega(0)=0$. Write $\mathcal H_\omega$ for the functions satisfying $|f(u)-f(v)|\le\omega(|u-v|)$.
+\begin{theorem}
+The maximum of $|\int_I f-Q_\lambda(f)|$ on $\mathcal H_\omega$ is
+\[
+ 2n\left(\int_0^{\lambda h}\omega(u)\,du+
+ \int_0^{(1/2-\lambda)h}\omega(u)\,du\right).
+\]
+It is attained by
+\[
+ F(t)=\min\{c+\omega(d_E(t)),\,\omega(d_O(t))\},\qquad
+ c=\omega((1/2-\lambda)h)-\omega(\lambda h).
+\]
+\end{theorem}
+\begin{proof}
+Assign the three consecutive cells of lengths $h(\lambda,1-2\lambda,\lambda)$ to the left endpoint, midpoint and right endpoint. Integrate $|f(t)-f(v)|\le\omega(|t-v|)$ in each cell with node $v$.
+
+Distance to a set is $1$-Lipschitz and subadditivity gives $|\omega(u)-\omega(v)|\le\omega(|u-v|)$. Both operands and their minimum therefore have the required modulus. On the first half-panel the operands increase and decrease, respectively, meeting at distance $\lambda h$ from its left endpoint; the right half is reflected. Since $F=c$ at endpoints and $F=0$ at midpoints, it saturates $F(t)-F(v)=\omega(|t-v|)$ on every assigned cell.
+\end{proof}
+Taking $\lambda=1/6$ and $\omega(u)=u^\alpha$ produces $C_{n,\alpha}(I)$ in \eqref{eq:est}. The function $F$ has $[F]_\alpha=1$ since it saturates the modulus on a node cell. As $L(F)=C_{n,\alpha}(I)$, \eqref{eq:est} forces $\inf_P[F-P]_\alpha=1$ as well.
+\section{Equality modulo cubic polynomials}
+Every nontrivial equality case of \eqref{eq:est} is $P+kF$ with $P\in\mathcal P_3$ and $0\ne k\in\mathbb R$. To see necessity, minimize $[f-P]_\alpha$ first: modulo constants the polynomial subspace is finite-dimensional, and bounded subsets of it have compact closure, so a minimizer exists. After subtracting it, normalizing and choosing the sign, equality requires $g(t)-g(v)=|t-v|^\alpha$ on every assigned cell. Indeed the integral of each continuous nonnegative slack is zero. At a meeting point this forces the adjacent endpoint and midpoint data to differ by $c$. The cells cover a connected chain, so all nodal values, and then the function, agree with $F$ up to a common additive constant. Conversely $L$ annihilates $\mathcal P_3$, and the quotient seminorm of $F$ is one, proving sufficiency. Polynomials give the trivial equality $0=0$.
+\section{Related work}
+Cruz-Uribe and Neugebauer proved the upper estimate, the trapezoid analogue, and the Lipschitz endpoint \cite[Corollary~1.4 and Remark~1.11]{cn}. The distance envelope is the classical Lipschitz extension construction \cite{mcshane} applied with the modulus distance $\omega(|u-v|)$ (a pseudometric if it vanishes away from zero). The point here is the choice of two nodal heights making the envelope's cells exactly match Simpson's weights. We optimize the error of this prescribed rule, not the choice of quadrature nodes.
+\section*{AI Usage}
+OpenAI Dot derived the extremizer, modulus formula and equality class.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the original conjecture, cell weights, saturation and equality classification. No human or formal review is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

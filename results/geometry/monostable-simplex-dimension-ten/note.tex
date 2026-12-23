@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{Why the Smallest Homogeneous Monostable Simplex Has Dimension Ten\\(Conway--Guy, 1969; Dawson--Finbow--Mak, 1998)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum dimension of a uniform-density simplex with exactly one stable facet is ten. The lower bound is an immediate polarity consequence of Papp, Reg\H{o}s, Domokos and Boz\'oki's 2023 bound for equal point masses. We spell out the implication, including equality cases in the tipping test, and give an independently replayable alternative using 719 small integer certificates.
+\end{abstract}
+
+\section{Original question}
+A facet is stable if the perpendicular foot of the volume centroid is in that facet's relative interior. A simplex is \emph{monostable} if exactly one facet is stable. Dawson, Finbow and Mak~\cite[p.~209]{dfm} credit Conway~\cite{cg} with asking for the smallest dimension of a homogeneous monostable simplex. Dawson~\cite{dawson} constructed one in dimension ten. Dawson, Finbow and Mak explicitly state the remaining negative answer as the first clause of their conjecture:
+\begin{slopquestion}
+\textquotedblleft{}we conjecture that there is no monostatic simplex in $\mathbb R^9$\textquotedblright
+\slopquestionsource{\href{https://www.academia.edu/98485932/Monostatic_Simplexes_II}{Dawson, Finbow and Mak (1998), p.~219}}
+\end{slopquestion}
+Dawson and Finbow~\cite{df} later published exclusion through dimension eight and answered the separate clause about a sequential ten-dimensional fall. The nine-dimensional question is also stated explicitly in the public \href{https://lefttosolve.com/physics/p/monostable-homogeneous-simplex-dimension-nine}{Left to Solve record}.
+
+\section{Proof by polarity}
+\begin{theorem}
+Every homogeneous simplex of dimension $1$ through $9$ has at least two stable facets. The least dimension of a homogeneous monostable simplex is $10$.
+\end{theorem}
+\begin{proof}
+Dimensions $d\ge2$ suffice for the lower bound, as a segment has both endpoints stable. Translate a nondegenerate $d$-simplex to have centroid zero. Its affine barycentric functions are
+\[
+ \lambda_i(x)=\frac{1-v_i\cdot x}{d+1},\qquad i=0,\ldots,d.
+\]
+The $v_i$ span $\mathbb R^d$, since the barycentric functions separate points, and sum to zero. Consequently they are affinely independent: the kernel of the matrix with columns $v_i$ is spanned by the all-one vector. Thus they form the vertices of the polar simplex, whose centroid with equal masses at its vertices is zero.
+
+The foot on facet $i$ is $v_i/\|v_i\|^2$. It lies in the relative interior exactly when
+\begin{equation}\label{crit}
+ (v_j-v_i)\cdot v_i<0\qquad(j\ne i).
+\end{equation}
+This is also exactly the condition for $v_i$ to be a strict unstable vertex of the polar with equal point masses, that is, a strict local maximum of squared distance from zero on its boundary. To see the forward direction, put $a=\min_{j\ne i}-(v_j-v_i)\cdot v_i>0$ and $D=\max_{j\ne i}\|v_j-v_i\|$. If $y=\sum_j s_jv_j$ is in the polar, then
+\[
+ v_i\cdot(y-v_i)\le-a\sum_{j\ne i}s_j
+ \le -(a/D)\|y-v_i\|.
+\]
+For nearby $y\ne v_i$ this dominates the quadratic term in $\|y\|^2-\|v_i\|^2$. If \eqref{crit} fails, then along a segment from $v_i$ to a violating $v_j$ the squared distance increases, even when the first derivative is zero. This segment is an edge of the polar simplex. No point in the relative interior of a positive-dimensional face can be a local maximum, since squared distance is strictly convex along a line through it in that face. Thus the stable facets correspond exactly to unstable vertices.
+
+Papp et al.~\cite[Corollary 6, Theorem 7 and \S2.2]{papp} prove that a mono-unstable equal-mass vertex model in dimension at least two has at least eleven vertices. Their theorem applies to the polar, which has $d+1$ vertices. It rules out a monostable simplex for $2\le d\le9$. Together with Dawson's ten-dimensional construction~\cite{dawson,dk}, this gives the minimum.
+\end{proof}
+
+\section{A compact exact certificate replay}
+For an alternative dimension-nine proof, suppose the simplex had just one stable facet. Every other index $i$ fails \eqref{crit} for a chosen $p(i)$ with $\|v_{p(i)}\|>\|v_i\|$: Cauchy--Schwarz gives the weak inequality, and equality would force $v_{p(i)}=v_i$. Thus every edge $i\to p(i)$ leads ultimately to the sole stable index. These edges form a rooted tree; no actual sequential fall through all facets is required.
+
+For every unlabelled rooted tree on ten vertices, the attached \texttt{weights.txt} gives nine nonnegative integers $w_i$ for which
+\[
+ Q(x)=\sum_{i\ne0} w_i\big(x_i^2-x_i x_{p(i)}\big)
+\]
+is positive definite on $\sum_i x_i=0$. Each scalar coordinate of the normals is a vector in this hyperplane. Summing $Q$ over those coordinates would give a positive number by definiteness and a nonpositive number by the blocker inequalities. This contradiction proves the assertion even with weak blocker inequalities.
+
+The attached \texttt{verify.py} generates all 719 rooted shapes by successive leaf insertion, normalizing each branch list recursively. It checks the matrix of $2Q$ in the basis $e_i-e_0$ by rational Schur elimination. A positive pivot reduces positive definiteness to that of its Schur complement by completing the square. No floating-point search or library is used in verification. The certificates compress the case split by rooted-tree isomorphism: the 2023 proof handled $9!$ ordered choices for the ten-vertex case~\cite[\S\S2.1--2.2]{papp}.
+
+\section{Related Work}
+Dawson and Finbow already used rooted falling trees~\cite{dfcccg}. Boz\'oki et al.~\cite{bdkr} use integer linear combinations of quadratic inequalities as certificates for point-mass problems. Papp et al.~\cite{papp} prove the stronger dimension-free exclusion for the very same inequality system and their result already implies the minimum-dimension answer. The note's purpose is to make that consequence explicit and provide a smaller independent verification, not to claim a first solution. The December 2026 preprint of Alm\'adi, Dawson and Domokos~\cite[p.~2]{add} still describes the nine-dimensional case as open. Its focus is variable density, not the polarity consequence above.
+
+\section*{AI Usage}
+OpenAI Dot developed the explicit polarity argument, reduced the direct certificate replay to unlabelled rooted trees, generated candidate integer weights with numerical optimization, and wrote the exact rational verifier. Floating-point computation does not enter the proof or its replay.
+\section*{AI Reviewers}
+Two independent OpenAI reviewers checked the geometric argument and independently replayed all 719 certificates, using different rooted-tree enumerations, coordinate bases, and exact determinant or elimination methods. The second review identified the 2023 prior result.
+
+\begin{thebibliography}{9}
+\bibitem{cg} J.~H.~Conway and R.~K.~Guy, \emph{Stability of polyhedra}, SIAM Rev. 11 (1969), 78--82, \href{https://doi.org/10.1137/1011014}{doi:10.1137/1011014}.
+\bibitem{dawson} R.~J.~MacG.~Dawson, \emph{Monostatic simplexes}, Amer. Math. Monthly 92 (1985), 541--546, \href{https://doi.org/10.1080/00029890.1985.11971676}{doi:10.1080/00029890.1985.11971676}.
+\bibitem{dfm} R.~Dawson, W.~Finbow and P.~Mak, \emph{Monostatic simplexes II}, Geom. Dedicata 70 (1998), 209--219, \href{https://doi.org/10.1023/A:1004941706441}{doi:10.1023/A:1004941706441}.
+\bibitem{dfcccg} R.~J.~MacG.~Dawson and W.~A.~Finbow, \emph{A computational approach to stability problems}, CCCG, 1999, \href{https://www.cccg.ca/proceedings/1999/c09.pdf}{paper}.
+\bibitem{df} R.~J.~MacG.~Dawson and W.~Finbow, \emph{Monostatic simplexes III}, Geom. Dedicata 84 (2001), 101--113, \href{https://doi.org/10.1023/A:1010339220243}{doi:10.1023/A:1010339220243}.
+\bibitem{dk} G.~Domokos and F.~Kov\'acs, \emph{Conway's spiral and a discrete G\"omb\"oc with 21 point masses}, \href{https://arxiv.org/pdf/2103.13727#page=6}{arXiv:2103.13727}, 2021, \S2.2.
+\bibitem{bdkr} S.~Boz\'oki, G.~Domokos, F.~Kov\'acs and K.~Reg\H{o}s, \emph{Mono-unstable polyhedra with point masses have at least 8 vertices}, Int. J. Solids Struct. 234--235 (2022), 111276, \href{https://doi.org/10.1016/j.ijsolstr.2021.111276}{doi:10.1016/j.ijsolstr.2021.111276}.
+\bibitem{papp} D.~Papp, K.~Reg\H{o}s, G.~Domokos and S.~Boz\'oki, \emph{The smallest mono-unstable convex polyhedron with point masses has 8 faces and 11 vertices}, Eur. J. Oper. Res. 310 (2023), 511--517, \href{https://doi.org/10.1016/j.ejor.2023.04.028}{doi:10.1016/j.ejor.2023.04.028}; \href{https://arxiv.org/pdf/2302.04252v2#page=5}{arXiv:2302.04252v2}.
+\bibitem{add} G.~Alm\'adi, R.~J.~MacG.~Dawson and G.~Domokos, \emph{Weighting convex bodies}, \href{https://arxiv.org/pdf/2612.20133#page=2}{arXiv:2612.20133}, 2026.
+\end{thebibliography}
+\end{document}
