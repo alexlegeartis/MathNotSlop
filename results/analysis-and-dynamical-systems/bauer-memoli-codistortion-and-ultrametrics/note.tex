@@ -1,0 +1,79 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newcommand{\co}{D}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Rips}{\mathrm{VR}}
+\title{Codistortion on ultrametrics and sharp stability for persistence (2023)}
+\author{Alexey Kravatskiy}
+\date{}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+A variant of Gromov--Hausdorff distance measures only the codistortion of two maps. We prove that it agrees with Gromov--Hausdorff distance on compact ultrametric spaces. On general finite metric spaces, however, single linkage can double codistortion distance and the bottleneck distance between Vietoris--Rips diagrams can be four times as large. Both constants are optimal, the latter in every homological degree.
+\end{abstract}
+
+\section{Three comparison questions}
+For nonempty compact metric spaces $X,Y$, let
+\[
+ \co(X,Y)=\tfrac12\inf_{f,g}\ \sup_{x\in X,\ y\in Y}
+       |d_X(x,g(y))-d_Y(f(x),y)|,
+\]
+where $f:X\to Y$, $g:Y\to X$ need not be continuous. The supremum is their \emph{codistortion}. Bauer and M\'emoli \cite[\S4.1, Further insights and questions, items 2, 3, 7]{bm} ask:
+\begin{slopquestion}
+Does $\co=\GH$ for compact ultrametric spaces? Is single linkage nonexpansive for $\co$? Can the known bound $d_B\le4\co$ for Vietoris--Rips persistence be improved to $d_B\le2\co$?
+\end{slopquestion}
+We use the diameter parameter for the Rips filtration, complexes including their edges at the threshold, and coefficients in a fixed field. The first question has an affirmative answer; the other two have sharp negative answers.
+
+\section{The periodic part of a pair of maps}
+\begin{theorem}\label{ultra}
+If $X,Y$ are compact ultrametric spaces, then $\co(X,Y)=\GH(X,Y)$.
+\end{theorem}
+\begin{proof}
+Suppose first that both spaces are finite. Fix $f,g$ of codistortion $\delta$. Then
+\[
+ d_X(x,gf(x))\le\delta,\qquad d_Y(y,fg(y))\le\delta.
+\]
+Define $S:X\sqcup Y\to X\sqcup Y$ by $S|_X=f$, $S|_Y=g$. On the stable image $C=\bigcap_{m\ge0}S^m(X\sqcup Y)$, which consists of its periodic points, $S$ is a permutation. Consequently $f:X_0\to Y_0$ and $g:Y_0\to X_0$ are bijections, where $X_0=C\cap X$, $Y_0=C\cap Y$. Every $gf$-orbit reaches $X_0$. Successive points are at distance at most $\delta$, so the ultrametric inequality puts the entire orbit within $\delta$ of its initial point. Thus $X_0$ is a $\delta$-net, as is $Y_0$.
+
+Fix $x,x'\in X_0$. Set $A=d_X(x,x')$ and $B=d_Y(fx,fx')$. If $A>\delta$, then $d_X(x,gfx')=A$, so codistortion at $(x,fx')$ gives $|A-B|\le\delta$. If $B>\delta$, take $y=g^{-1}(x')$ in $Y_0$. Since $d_Y(y,fx')\le\delta$, one has $d_Y(fx,y)=B$, and codistortion at $(x,y)$ gives the same conclusion. If $A,B\le\delta$, the bound holds automatically. Thus the graph of $f$ on the periodic part has distortion at most $\delta$.
+
+Choose nearest-point retractions $p:X\to X_0$ and $q:Y\to Y_0$, breaking ties with a fixed total order on each target. Both are nonexpansive. Indeed, if $\ell=d_X(x,x')$ is smaller than the distance of either point to $X_0$, the two distance lists to $X_0$ coincide, so $px=px'$. Otherwise both displacements are at most $\ell$, giving $d_X(px,px')\le\ell$. The same proof applies to $q$.
+
+Pull back the core graph to a correspondence
+\[
+ R=\{(x,y)\in X\times Y:\ f(px)=q(y)\}.
+\]
+For two pairs of $R$ let $A,B$ denote their distances in $X,Y$ and $A_0,B_0$ the distances after the retractions. Then $A_0\le A$, $B_0\le B$ and $|A_0-B_0|\le\delta$. If $A>\delta$, the $\delta$-bound on both displacements gives $A_0=A$, whence $A-B\le\delta$. If $A\le\delta$ this also holds. Interchanging $A,B$ proves that $R$ has distortion at most $\delta$. The correspondence formula for $\GH$ gives $\GH\le\co$; the reverse inequality holds in general. For compact spaces take finite nets. They converge in $\GH$, hence also in the metric $\co\le\GH$ \cite{bm}; the finite result gives equality in the limit.
+\end{proof}
+
+\section{Sharp failures of improved stability}
+Let $\SL(X)$ denote single linkage on a finite space: the distance between two points is the minimum over connecting chains of their largest edge length. Write $\mathrm{dgm}_k(X)$ for the persistence diagram of $\Rips(X)$ in degree $k$.
+\begin{theorem}
+The best universal constants $L$ and $C_k$ in
+\[
+ \co(\SL(X),\SL(Y))\le L\co(X,Y),\qquad
+ d_B(\mathrm{dgm}_k(X),\mathrm{dgm}_k(Y))\le C_k\co(X,Y)
+\]
+for finite metric spaces are $L=2$ and $C_k=4$ for every $k\ge0$.
+\end{theorem}
+\begin{proof}
+Bauer--M\'emoli give $\co\le\GH\le2\co$ \cite{bm}. Single linkage does not increase $\GH$ \cite{cm}: a correspondence between two spaces lets one lift a chain vertex by vertex, with the largest edge enlarged by at most the distortion. Applying this in both directions gives the asserted $\GH$ inequality and hence $L\le2$. The usual Rips stability bound $d_B\le2\GH$ \cite{cdo} gives $C_k\le4$.
+
+For $k=0$ take $X=\{0,4\}$ and $Y=\{0,1,3,4\}$ in the real line with the induced metrics. Inclusion and projection to a nearest endpoint have codistortion at most~1. A smaller value would give codistortion zero since distances are integers; this would force $fg(y)=y$ for all $y$, contrary to cardinality. Thus $\co(X,Y)=1/2$. The single-linkage diameters are 4 and 2, respectively. By Theorem~\ref{ultra} and the $\GH$ diameter bound, $\co(\SL(X),\SL(Y))\ge1$. The upper bound shows equality. The finite degree-zero bars of $X$ and $Y$ start at zero and end at $4$ and at $1,1,2$, respectively. Matching the longest two and sending the others to the diagonal has cost 2. Sending the bar ending at 4 to the diagonal also costs 2, and it has no cheaper partner. Thus the bottleneck distance is 2.
+
+For $k\ge1$, take $k+1$ disjoint copies of $\{0,10\}$ in $X$ and $\{0,1,9,10\}$ in $Y$. Distances within a copy come from the line and all cross-copy distances are 5. This defines metrics since the largest within-copy distance is 10. Blockwise inclusion and nearest-endpoint projection again give $\co=1/2$, using integrality and cardinality for the reverse bound. Below scale 5 a Rips complex is a disjoint union of vertices and intervals and has no positive homology. From scale 5 onward it is the join of all within-copy complexes. In $X$ this is the join of $k+1$ two-point sets, a $k$-sphere, until scale 10, when it becomes a simplex. For $5\le r<8$, each $Y$-block consists of two disjoint edges, so its join has the homotopy type of the same sphere and the complex is constant on that interval. At scales $8\le r<9$ each block is a path, at $9\le r<10$ it consists of two triangles sharing an edge, and thereafter it is a simplex. Their joins are contractible. The sole degree-$k$ bars are therefore $[5,10)$ and $[5,8)$. Matching costs 2; deleting the longer one costs $5/2$. This gives the sharp ratio 4.
+\end{proof}
+
+\section{Related Work}
+Bauer and M\'emoli \cite{bm} established the general factor-two comparison with $\GH$ and asked whether its loss can be eliminated for ultrametrics or reduced in persistence estimates. The older single-linkage and Rips stability results \cite{cm,cdo} use $\GH$, not codistortion alone. Our result concerns the infimum of \emph{codistortion}; the distinct modified distance obtained by discarding codistortion and keeping only the separate distortions is not used.
+
+\section*{AI Usage}
+OpenAI Dot developed the periodic-core correspondence and the sharp finite counterexamples, including the join construction in higher homological degrees.
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the two distortion comparisons on the finite periodic core, the ultrametric retraction and compact limit, and the sharp single-linkage and Rips constants, including the joined examples in every degree. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
