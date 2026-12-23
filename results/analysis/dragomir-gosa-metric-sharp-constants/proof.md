@@ -42,7 +42,11 @@ The elementary triangle and variance bounds are classical. The two original shar
 
 # AI Usage
 
-An OpenAI research agent selected the questions and derived the sharp constants and Gram certificate. OpenAI Dot independently reviewed the proof and prepared this note. No formal proof-assistant verification is claimed.
+An OpenAI research agent selected the questions and derived the sharp constants and Gram certificate. OpenAI Dot prepared the note.
+
+# AI Reviewers
+
+An independent coordinating OpenAI Dot review checked the proof. No formal proof-assistant verification is claimed.
 
 
 

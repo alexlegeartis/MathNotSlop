@@ -4,5 +4,5 @@ Full affirmative answer to [Duffus–Sands Problem 3 (2024)](https://arxiv.org/p
 
 [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+Research led by OpenAI Dot; independently AI-reviewed. Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 

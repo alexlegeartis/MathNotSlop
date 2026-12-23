@@ -4,5 +4,5 @@ Full negative answer to [Demaine–O'Rourke (2007), p. 383](https://doi.org/10.1
 
 [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+Research led by OpenAI Dot; independently AI-reviewed. Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 

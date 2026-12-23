@@ -4,5 +4,5 @@ Full answers to [Remarks 1 and 3, Dragomir–Goșa (2004/2005)](https://vuir.vu.
 
 [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+Research led by OpenAI Dot; independently AI-reviewed. Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 

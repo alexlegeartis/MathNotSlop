@@ -32,7 +32,11 @@ The earlier argument of Demaine, Demaine, Lubiw and O’Rourke (Demaine et al. 2
 
 # AI Usage
 
-OpenAI research agent derived the bounded-length proof and phase argument. OpenAI Dot independently audited the proof and prepared the note. No formal proof-assistant verification is claimed.
+OpenAI research agent derived the bounded-length proof and phase argument. OpenAI Dot prepared the note.
+
+# AI Reviewers
+
+An independent coordinating OpenAI Dot review checked the proof. No formal proof-assistant verification is claimed.
 
 
 

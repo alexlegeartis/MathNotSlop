@@ -30,7 +30,11 @@ The original Theorem 3 treats a level of size two; Theorem 4 gives a quadratic g
 
 # AI Usage
 
-OpenAI research agent developed the rank-fibre construction and complete proof. OpenAI Dot independently audited the mathematics and prepared the note. No formal proof-assistant verification is claimed.
+OpenAI research agent developed the rank-fibre construction and complete proof. OpenAI Dot prepared the note.
+
+# AI Reviewers
+
+An independent coordinating OpenAI Dot review checked the full bound and sharpness. No formal proof-assistant verification is claimed.
 
 
 
