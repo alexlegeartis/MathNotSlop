@@ -11,4 +11,4 @@ over finite posets with comparability degree at most \(d\) has order
 No exact coefficient is claimed for the latter question.
 
 The construction shares its ordered regularity decomposition
-with [the integral local-dimension note](../kim-local-dimension-leading-constant/).
+with [the integral local-dimension note](https://mathnotslop.github.io/notes/kim-local-dimension-leading-constant/).

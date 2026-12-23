@@ -12,4 +12,4 @@ The proof gives a sharp upper bound matching David Lewis's 2020 lower
 bound. It does not determine the finite-\(n\) maximum or address the
 Boolean-lattice rank problem.
 
-See also the [fractional local-dimension note](../smith-trotter-fractional-local-dimension/).
+See also the [fractional local-dimension note](https://mathnotslop.github.io/notes/smith-trotter-fractional-local-dimension/).

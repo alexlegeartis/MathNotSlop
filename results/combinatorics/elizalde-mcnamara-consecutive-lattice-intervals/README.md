@@ -7,4 +7,4 @@
 - **Scope:** All intervals in consecutive pattern order, exact recognition and a grid classification and count for principal lattice intervals. Not the classical pattern order.
 - **Project:** Part of [SLOP: Small and Large Open Problems in Mathematics with AI at scale](https://mathnotslop.github.io/).
 
-The [earlier proof](../elizalde-mcnamara-lattice-intervals/) is retained as a companion for the same Problem 5.8, not a second discovery.
+The [earlier proof](https://mathnotslop.github.io/notes/elizalde-mcnamara-lattice-intervals/) is retained as a companion for the same Problem 5.8, not a second discovery.

@@ -9,4 +9,4 @@ Research led by OpenAI Dot.
 
 [Proof](proof.md) · [PDF](note.pdf)
 
-This is an earlier proof of the same original question as the [canonical combined note](../elizalde-mcnamara-consecutive-lattice-intervals/). Not a separate solved question.
+This is an earlier proof of the same original question as the [canonical combined note](https://mathnotslop.github.io/notes/elizalde-mcnamara-consecutive-lattice-intervals/). Not a separate solved question.
