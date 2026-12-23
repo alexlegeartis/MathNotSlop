@@ -1,0 +1,5 @@
+# Point-deleted locally finite graphs: a disconnected counterexample and connected positive results (2015)
+
+Gartside, Pitz and Suabedissen, [Question 5.2](https://arxiv.org/abs/1509.07769). Two countable locally finite forests of degree at most four share the same two-card deck, including multiplicities. The unrestricted question has a negative answer. Connected locally finite trees, and connected locally finite graphs with finite first Betti number or finitely many bare ends, are reconstructible. The connected case when both counts are infinite is not decided here. The alternating precursor of Göös, quoted by Pitz and Suabedissen, was not locally finite; prior combinatorial vertex-deletion results use different cards.
+
+AI Usage: OpenAI Dot developed the construction, compared prior results and wrote the note. AI Reviewers: an independent Dot review checked the endpoint of the branch chain, the absorbing components, degree bound, both card types and their multiplicities. No human or Lean verification claimed.
