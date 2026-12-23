@@ -12,7 +12,7 @@ How small a quadrilateral is guaranteed to contain an arbitrary planar convex bo
 $
  |Q|<\frac{320}{227}|K|.
 $
-Here $|\cdot|$ is ordinary area. The conjectured sharp constant $3/\sqrt5$ remains open. The new rational fraction is approximately $1.409691630$; $141/100-320/227=7/22700>0$.
+Here $|\cdot|$ is ordinary area. This intermediate bound was proved on 8 December 2026. [Chris Heddon](https://hexagonmath.org/pdf/2612.05302v1) subsequently proved the sharp constant $3/\sqrt5$ on 21 December 2026, with a [Lean artifact](https://github.com/9mdlr975/kuperberg-quadrilateral-three-over-root-five/releases/tag/v1.1.0). The original sharp-constant question is answered; the later equality-case uniqueness assertion was not addressed there. The new rational fraction is approximately $1.409691630$; $141/100-320/227=7/22700>0$.
 
 ## 1. Normalize a minimum
 Take a minimum-area convex polygon with at most four vertices containing $K$. For existence, take coordinates with $r_0 B\subset K$, $r_0>0$. Any candidate of area at most $C$ has all vertices of norm at most $C/r_0$, because the triangle with a vertex $w$ and the two opposite points of $r_0B$ on the line perpendicular to $w$ has area $r_0\|w\|$. Apply compactness to four vertices (allowing repetitions), then use Hausdorff continuity of convex hull and of area on convex bodies. This is the existence step of Fodor–Grundbacher §2. If it is a triangle, $K$ equals it: otherwise one vertex is outside the closed $K$, and clipping a sufficiently small corner strictly improves the area with at most four vertices. If exactly four noncollinear vertices are wanted in this case, move an interior point of one edge a sufficiently small distance outward and take its convex hull with the triangle.
@@ -124,7 +124,10 @@ There is consequently a normalized quadrilateral of area less than $8/(xy)$, i.e
 - V. Vígh, *A note on Kuperberg's quadrilateral conjecture*, [arXiv:2610.08168](https://arxiv.org/abs/2610.08168), October 2026. A different global $\sqrt2$ theorem with chord-parallel supporting sides, and a stronger chord-parallel conjecture; neither is claimed here.
 - T. Tanaka, *Explicit 141/100 Upper Bound for Kuperberg's Planar Quadrilateral Conjecture*, [Palomar Dec 5 2026 announcement](https://delphi.science/r/palomar/PALOMAR-2026-12-05-000045), [pinned primary Lean master declaration](https://github.com/truth-mines/kuperberg-quadrilateral-bound/blob/efedbaef187eac5f86743b8cc293614285b26679/KuperbergQuadrilateral/MainBound.lean#L72) and [proof overview at same commit](https://github.com/truth-mines/kuperberg-quadrilateral-bound/blob/efedbaef187eac5f86743b8cc293614285b26679/PROOF.md). The master declaration was read: compact convex bodies with nonempty interior in EuclideanSpace $\mathbb R$ (Fin 2); convex hull of four points and Lebesgue volume; exact bound $141/100$ with no further hypothesis. The proof uses two excess regions, corner geometry and a 1188-leaf Lean certificate; the checker was not replayed here. This note shares the classical normalization and area-charging idea but uses a different one-/two-/four-side construction, with only elementary rational inequalities. No novelty priority or sharpness claim.
 
+- C. Heddon, *Chord-parallel quadrilaterals around convex polygons: a computer-assisted proof of the inequalities conjectured by Kuperberg and Vígh*, [hexagon:2612.05302v1](https://hexagonmath.org/pdf/2612.05302v1), 21 December 2026. Proves the sharp ratio; the intermediate result above is unchanged.
+
 ## AI Usage
 
 This work is part of Math Not Slop. OpenAI’s Dot developed the tilted-support construction, checked the rational inequalities, and prepared the draft. Alexey Kravatskiy directed and curated the research.
+
 
