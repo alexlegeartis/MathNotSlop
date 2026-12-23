@@ -6,6 +6,8 @@ For a convex polyhedron with $v\ge4$ vertices, Shephard asked in 1968:
 
 Immediately afterward he asks more generally whether a universal exponent $0<d<1$ works in place of $1/2$. The planes in these questions are arbitrary affine planes.
 
+Both versions were answered negatively by Chazelle, Edelsbrunner and Guibas in 1989 (Chazelle, Edelsbrunner, and Guibas 1989), as explained below. The following explicit construction gives another proof of the negative answers.
+
 
 
 **Theorem 1**. *For every integer $k\ge0$, there is a bounded simple rational convex polyhedron $P_k\subset\mathbf R^3$ with $2^{k+1}+2$ vertices such that every affine plane section has at most $4+4k$ sides.*
@@ -48,7 +50,9 @@ At each stage choose the cap neighborhoods within these $\varepsilon$-balls, and
 
 # Related Work
 
-The exact square-root question is restated in Croft, Falconer and Guy (Croft, Falconer, and Guy 1991, B10, p. 61); Shephard’s original (Shephard 1968, Problem VI) also asks whether any power bound exists. Klee’s section and projection characterizations (Klee 1959) address when sections of a convex set are polyhedral, not the quantitative lower bound in Problem VI. Tóth (Tóth 2008) studies low line-stabbing numbers for subdivisions of space; those partitions are a different object from our actual affine sections of a convex polyhedron. Orthogonal projections, arbitrary cycles in a polyhedral graph, and section polygons are not interchangeable. Targeted searches, including recent literature, did not identify an exact earlier answer; we make no priority assertion.
+Chazelle, Edelsbrunner and Guibas (Chazelle, Edelsbrunner, and Guibas 1989, Theorem 3 and Section 5.2) proved that the minimum cross-section span of a convex three-dimensional polytope with $f$ facets is $\Theta(\log f/\log\log f)$. A polygonal section has at most one side supplied by each intersected facet, and $f\leq 2v-4$ by Euler’s formula. Their construction therefore refutes both the square-root and the positive-power bounds strictly more strongly than the estimate in this note. Our contribution is the different rational truncation proof and its explicit vertex count and bound; it is not a new resolution of Problem VI.
+
+The simple rational scope alone does not evade this antecedent. The maximum number of *closed* facets met by a plane cannot rise under sufficiently small perturbations of a fixed irredundant supporting-halfspace description. Otherwise choose a sequence of perturbations and planes meeting a fixed excessive set of facet labels; by boundedness, a limit plane meets every corresponding old facet. For the perturbations, boundedness and facet survival follow from positive spanning of the old normals and strict slack at a relative-interior point of each facet, respectively. If only proper facet crossings are counted, the closed-facet count is at most twice the proper count plus one: translate the plane slightly to either side, and every touched facet other than a coincident one is crossed on at least one of the two translations. Thus generic rational perturbations of the 1989 examples also give simple rational polytopes with the stronger order bound. The present construction instead gives the displayed elementary estimate at the explicit vertex counts.
 
 # AI Usage
 
@@ -62,25 +66,7 @@ An independent OpenAI reviewer checked the source and both formulations, the rat
 
 
 
-Croft, Hallard T., Kenneth J. Falconer, and Richard K. Guy. 1991. “Polygons, Polyhedra, and Polytopes.” In *Unsolved Problems in Geometry*, 48–78. Springer.
-
-
-
-
-
-Klee, Victor. 1959. “Some Characterizations of Convex Polyhedra.” *Acta Mathematica* 102: 79–107.
-
-
-
-
-
-Shephard, Geoffrey C. 1968. “Twenty Problems on Convex Polyhedra Part II.” *The Mathematical Gazette* 52 (382): 359–67. <https://doi.org/10.2307/3611851>.
-
-
-
-
-
-Tóth, Csaba D. 2008. “Convex Subdivisions with Low Stabbing Numbers.” *Periodica Mathematica Hungarica* 57: 217–25.
+Chazelle, Bernard, Herbert Edelsbrunner, and Leonidas J. Guibas. 1989. “The Complexity of Cutting Complexes.” *Discrete & Computational Geometry* 4: 139–81. <https://doi.org/10.1007/BF02187720>.
 
 
 
