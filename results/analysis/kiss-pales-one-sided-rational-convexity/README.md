@@ -1,7 +1,13 @@
-# One-Sided Convexity at a Rational Weight (2015)
+# One-Sided Convexity at an Algebraic Weight (2015)
 
-**Result.** For finite real functions on any interval, the one-sided test at any single rational weight forces all rational-weight tests in both endpoint orders. The full rational-weight question, including 1/3 highlighted by Kiss–Páles, is answered. The problem for irrational algebraic weights is not resolved here.
+Kiss and Páles asked whether, for algebraic t, the convexity inequality at a single weight must hold in both orders if it holds for increasing endpoints alone. **Yes, on every real interval and without regularity assumptions.** The universally forced weights are precisely the elements of Q(t) strictly between 0 and 1; endpoints are trivial. The new part is recovery of the missing endpoint order, not the classical field theorem once both orders are known.
 
-- [Primary question, 2015 preprint, introduction](https://arxiv.org/abs/1507.05295), [2016 journal version](https://doi.org/10.1016/j.jmaa.2015.10.009).
-- [2014 transcendental obstruction](https://doi.org/10.7153/mia-17-06) and [April 2026 status and equality-only result](https://arxiv.org/abs/2604.26699).
-- [TeX](note.tex) · [PDF](note.pdf) · [Bibliography](refs.bib) · [SLOP citation](CITATION.bib).
+The proof produces an available weight whose arithmetic grid has arbitrarily small mesh in the full conjugate space. A finite two-step steering argument gives continuity on that grid, and the extension cannot depend on the other conjugates. This does not imply continuity of the function on the real interval.
+
+- [Earlier midpoint question, recorded by Mrowiec in 2008](https://rep.up.krakow.pl/xmlui/handle/11716/9953). Combined with Example 3.2 of the 2014 paper below, the theorem also gives its algebraic/transcendental dichotomy.
+- [Original question, 2015 preprint, p. 2](https://arxiv.org/pdf/1507.05295#page=2)
+- [2014 transcendental counterexample](https://doi.org/10.7153/mia-17-06)
+- [2026 equality-case study explicitly restating the algebraic inequality question](https://arxiv.org/html/2604.26699v1#S1)
+- [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib) · [SLOP citation](CITATION.bib).
+
+This supersedes the earlier rational-only version under the same entry. Not a second discovery count.
