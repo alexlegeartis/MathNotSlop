@@ -9,3 +9,5 @@ This answers [Kasimatis–Stein Question 5 (1990)](https://doi.org/10.1016/0012-
 [PDF](note.pdf) · [TeX source](note.tex) · [References](refs.bib) · [BibTeX citation](CITATION.bib)
 
 [Proof](proof.md)
+
+**AI credit.** OpenAI Dot developed the degenerate-ear and fixed-collar extension of Frolov’s projective proof; independent AI review passed. The declaration and review scope appear in the note.

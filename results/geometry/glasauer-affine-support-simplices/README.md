@@ -9,3 +9,5 @@ This concerns the separate covering question, not the normal-cone transversality
 [PDF](note.pdf) · [TeX source](note.tex) · [References](refs.bib) · [BibTeX citation](CITATION.bib)
 
 [Proof](proof.md)
+
+**AI credit.** OpenAI Dot developed the exposed rough-graph construction and planar variation argument; independent AI review passed. The declaration and review scope appear in the note.

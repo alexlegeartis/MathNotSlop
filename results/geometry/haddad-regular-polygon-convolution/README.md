@@ -9,3 +9,5 @@ Haddad already proved the corresponding result for smooth perturbations of the d
 [PDF](note.pdf) · [TeX source](note.tex) · [References](refs.bib) · [BibTeX citation](CITATION.bib)
 
 [Proof](proof.md)
+
+**AI credit.** OpenAI Dot derived the signed-shell expansion and phase coefficient; independent AI review passed. The declaration and review scope appear in the note.

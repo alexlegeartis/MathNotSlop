@@ -7,3 +7,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 The conjecture is attributed to an unpublished 2014 manuscript. This is a full refutation, not a solution to the broader [Johnson–Leader–Russell Question 9](https://arxiv.org/pdf/1309.4643#page=5). The prior fixed-layer compression and small-size exact results are not contradicted.
 
 [Proof](proof.md)
+
+**AI credit.** OpenAI Dot found the strict greedy counterexample and checked the chain-count argument; independent AI review passed. The declaration and review scope appear in the note.

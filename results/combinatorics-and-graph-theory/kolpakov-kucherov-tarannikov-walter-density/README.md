@@ -11,3 +11,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 See [BibTeX](CITATION.bib).
 
 [Proof](proof.md)
+
+**AI credit.** OpenAI Dot developed the finite discrepancy argument and sharp prefix calculation; independent AI review passed. The declaration and review scope appear in the note.
