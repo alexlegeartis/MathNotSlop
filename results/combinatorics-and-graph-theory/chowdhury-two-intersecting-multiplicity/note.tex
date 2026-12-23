@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A sharp pair-multiplicity bound for nontrivial two-intersecting families}
+\author{Alexey Kravatskiy}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chowdhury conjectured that a nontrivial two-intersecting family of $m$ sets contains at least $2\binom m2$ pairs counted with multiplicity, except for one seven-set family. Affine planes give infinitely many counterexamples. The sharp universal coefficient in front of $\binom m2$ is $1$, as follows from known one-intersection and uniform two-intersection results applied to size-ordered prefixes. This does not refute the separate conjecture on distinct pairs.
+\end{abstract}
+
+\section{The original question}
+A family is \emph{two-intersecting} if any two distinct members intersect in exactly two elements, and \emph{nontrivial} if the intersection of all its members is empty. Define
+\[
+ S(\mathcal F)=\sum_{F\in\mathcal F}\binom{|F|}{2}.
+\]
+Chowdhury \cite[p.~14, Eq.~(6)]{W} asked whether $S(\mathcal F)\ge m(m-1)$ for every nontrivial two-intersecting family of $m$ sets with $m<|\bigcup\mathcal F|$. The booklet restates this by excluding Ryser's seven-set exception, and the same restatement appears as Conjecture~1.4 of \cite[p.~3]{C}. This counts pairs with multiplicity, unlike the Frankl--F\"uredi conjecture \cite{FF} that at least $\binom m2$ \emph{distinct} pairs occur.
+
+\section{The sharp replacement}
+\begin{theorem}
+Every nontrivial two-intersecting family $\mathcal F$ of $m$ sets satisfies
+\[
+ S(\mathcal F)\ge\binom m2.
+\]
+The coefficient $1$ is optimal. There are infinitely many families outside the seven-set exception with $S(\mathcal F)<2\binom m2$.
+\end{theorem}
+
+\begin{proof}
+Order the sets by size, $|F_1|\le\cdots\le|F_m|$. Let $r$ be the last prefix length with nonempty common intersection; $2\le r<m$. For $h>r$ the prefix of length $h$ is nontrivial. Enlarge its sets to size $|F_h|$ by adding fresh private elements, preserving nontriviality and all intersections. Hall's bound \cite{H} for uniform nontrivial two-intersecting families gives
+\[
+ \binom{|F_h|}{2}\ge h-1.
+\]
+If the common intersection at length $r$ has size one, remove that element. The resulting prefix is a nontrivial one-intersecting family, so its pair-multiplicity sum is at least $\binom r2$ by the Frankl--F\"uredi theorem \cite{FF}. Restoring the point cannot decrease the sum, and adding the bounds for the remaining rows gives $\binom m2$.
+
+Otherwise the common intersection at length $r$ has size two, and the petals left after deleting those two elements are pairwise disjoint. The set $F_{r+1}$ misses both common elements and meets each petal in two points. Therefore $|F_{r+1}|\ge 2r$, and this term alone contributes at least $\binom{2r}{2}\ge\binom r2+r$. Summing the Hall bounds from $h=r+2$ again gives $\binom m2$.
+
+For sharpness, take an affine plane of prime-power order $q\ge4$. Use its line identifiers as ground elements and add a new element $*$.
+For each affine point $p$, take the set of all $q+1$ lines through $p$, with $*$ added. Also take the exceptional set of $2q$ lines in two chosen parallel classes, without $*$. Two point sets meet at $*$ and their unique joining line. The exceptional set meets each point set in one line from each chosen class. Every line misses some affine point and $*$ misses the exceptional set, so the family is nontrivial. There are $m=q^2+1$ sets and $q^2+q+1$ ground elements.
+
+Their sum and deficit are
+\begin{align*}
+ S_q&=q^2\binom{q+2}{2}+\binom{2q}{2}
+ =\tfrac12(q^4+3q^3+6q^2-2q),\\
+ 2\binom m2-S_q&=\tfrac q2\big(q(q-4)(q+1)+2\big)>0 .
+\end{align*}
+These give counterexamples for every such $q$. Also $S_q/\binom m2\to1$, proving optimality.
+\end{proof}
+
+The asymptotic minimum at every sufficiently large family size $m$ is $(1+o(1))\binom m2$. Indeed choose a prime $q\ge\sqrt{m-1}$ with $q/\sqrt{m-1}\to1$ and retain any $m-1$ affine points together with the exceptional set. No line contains all chosen points for large $m$, and the same counting formula with $m-1$ in place of the number $q^2$ of point sets gives the upper estimate.
+
+For the full affine-plane example, the pairs occurring distinctly are marker--line pairs, pairs of lines from different parallel classes, and pairs within either of the two chosen parallel classes. Their total is
+\[
+ q(q+1)+q^2\binom{q+1}{2}+2\binom q2
+ =\binom{q^2+1}{2}+\tfrac12(q^3+3q^2)>\binom m2.
+\]
+Thus these counterexamples do not answer the separate Frankl--F\"uredi distinct-shadow conjecture. The original stronger multiplicity bound in the uniform two-intersecting case remains Hall's theorem.
+
+\section*{AI Usage}
+An OpenAI research agent located the historical question, devised the affine-plane counterexamples and sorted-prefix argument, and checked the literature. The proof requires no computation.
+
+\section*{AI Reviewers}
+A separate OpenAI reasoning pass checked the private padding, both prefix cases, every intersection in the affine-plane family, the exact deficit, and the distinct-shadow scope. No Lean formalization is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
