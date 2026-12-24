@@ -1,4 +1,8 @@
--2.8ex -0.8ex -.2ex 1.45ex .2exStatement For fixed nonnegative integers
+# Proof
+
+## Statement
+
+ For fixed nonnegative integers
 $p,q$, $p+q>0$, call $\mathcal F\subseteq 2^{[n]}$ a $(p,q)$-tilted
 Sperner family with patterns if there are no distinct $A,B\in\mathcal F$
 such that $p|A\setminus B|=q|B\setminus A|$ and every element of
@@ -13,7 +17,9 @@ $p\ne q$ the bound is sharp in order, so the original conjecture holds
 for every fixed unequal pair.*
 :::
 
--2.8ex -0.8ex -.2ex 1.45ex .2exThe weighted bound For positive $p,q$,
+## The weighted bound
+
+ For positive $p,q$,
 reversing the ground set and exchanging the two sets reduces to
 $p\le q$. For a subset $A$ let $a_t=|A\cap[t]|$,
 $b_t=|([n]\setminus[t])\setminus A|$, and $D_t=p b_t-q a_t$. The
@@ -31,7 +37,9 @@ in the same residue form a forbidden ordered pair. The expectation of
 the number in $\mathcal F_t$ is at most one; summing over residues gives
 the estimate.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exRetaining the local decay Uniformly for
+## Retaining the local decay
+
+ Uniformly for
 integers $0\le s\le m$, $$\binom ms\le \frac{C2^m}{\sqrt{m+1}}
    \exp\left[-c\frac{(s-m/2)^2}{m+1}\right]$$ for absolute $C,c>0$. The
 central coefficient bound follows from Stirling. For

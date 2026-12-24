@@ -1,4 +1,8 @@
--2.8ex -0.8ex -.2ex 1.45ex .2exThe question Let $f:X\to X$ be continuous
+# Proof
+
+## The question
+
+ Let $f:X\to X$ be continuous
 on a compact metric space. Write $RR_\varepsilon(f)$ for the set of
 points $x$ for which some integer $N\ge1$ satisfies
 $d(f^{kN}(x),x)<\varepsilon$ for every $k\ge1$. The intersection over

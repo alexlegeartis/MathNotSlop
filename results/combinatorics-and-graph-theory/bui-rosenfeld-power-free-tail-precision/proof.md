@@ -1,4 +1,8 @@
--2.8ex -0.8ex -.2ex 1.45ex .2exQuestions and theorem Fix $\beta>1$ and
+# Proof
+
+## Questions and theorem
+
+ Fix $\beta>1$ and
 choose strict $\beta$-free words (forbid exponent at least $\beta$) or
 $\beta^+$-free words (forbid exponent greater than $\beta$). For period
 $p\ge1$ define the least forbidden tail length
@@ -27,7 +31,9 @@ truncation.*
 This is fixed-$\beta$ asymptotics; no uniformity as $\beta\downarrow1$
 or cutoff grows with alphabet size is claimed.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exTruncated automaton For fixed $R$, take
+## Truncated automaton
+
+ For fixed $R$, take
 $H\ge1$ to be the maximum of one and the largest forbidden minimal
 length minus one in the truncated language. States are equality patterns
 of valid length-$H$ suffixes, independent of $m$ sufficiently large. A
@@ -56,7 +62,9 @@ particular valid extension of length $L$ in the Perron transition
 measure equals $x_{\rm end}/(\lambda^Lx_{\rm start})$, hence is
 $m^{-L}(1+O(m^{-1}))$ uniformly for fixed $L$.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exLower bound for the complete language
+## Lower bound for the complete language
+
+
 Write $b_N$ for the total Perron weight of full-valid words of length
 $N$. Every invalid extension of a full-valid prefix by a truncated-valid
 symbol has a minimal forbidden suffix of some period $p$ with tail
@@ -73,7 +81,9 @@ $b_N\ge q b_{N-1}$, because prior ratios imply
 $b_{N-l}\le q^{1-l}b_{N-1}$. Uniformly bounded weights yield
 $\alpha\ge q$.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exUpper bound by rare forbidden windows For
+## Upper bound by rare forbidden windows
+
+ For
 each fixed period $p$ with $t(p)=l_*$, a minimal forbidden window
 imposes exactly $l_*$ independent equalities among its $p+l_*$
 positions, leaving $p$ free classes. Given any truncated-valid past, its
@@ -113,7 +123,9 @@ $\lambda_1=m-c_1$. If $c_2>0$ the theorem gives the first-order
 correction, and if $c_2=0$ the error is $O(m^{-2})$. This proves the
 first assertion.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exAll orders For a fixed cutoff the
+## All orders
+
+ For a fixed cutoff the
 transition matrix is $T_R(m)=mF+D$ with integer matrices. The
 fresh-symbol transition matrix $F$ has exactly one nonzero entry per
 row, equal to one, and $F^H$ maps every state to the all-distinct state

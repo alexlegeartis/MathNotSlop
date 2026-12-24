@@ -1,4 +1,8 @@
--2.8ex -0.8ex -.2ex 1.45ex .2exThe conjecture Let $\mathcal K^n$ be all
+# Proof
+
+## The conjecture
+
+ Let $\mathcal K^n$ be all
 nonempty compact convex subsets of $\mathbb R^n$, including
 lower-dimensional ones. Milman--Schneider [@report; @ms] consider
 $F:(\mathcal K^n)^n\to\mathbb R$ with:
@@ -25,7 +29,9 @@ $$F(K_1,\ldots,K_n)=
  \qquad c_\sigma\ge0 .$$ The coefficients are unique.*
 :::
 
--2.8ex -0.8ex -.2ex 1.45ex .2exExtension and a measure bound Write
+## Extension and a measure bound
+
+ Write
 $S=S^{n-1}$, $B$ for the unit ball and identify bodies with support
 functions. Degeneracy gives zero with a singleton argument, so
 additivity implies translation invariance. Translate the arguments to
@@ -54,7 +60,7 @@ bodies by $DK_j$ is a sum of $2^{n-1}$ nonnegative measures, including
 $\nu_i$. By Theorem 2 of [@ms], applied with slot $i$ arbitrary, this
 yields $$0\le\nu_i\le \frac an S(DK_j:j\ne i;\cdot),
  \qquad a=F(B,\ldots,B)/|B|,
- \label{bound}$$ where $S(\cdot;\cdot)$ on the right is the mixed area
+ \tag{1}$$ where $S(\cdot;\cdot)$ on the right is the mixed area
 measure of the indicated $n-1$ bodies. Indeed the restricted identity on
 support functions extends to all smooth tests and gives equality of
 measures. The coefficient is common to each choice of slot by evaluating
@@ -69,13 +75,15 @@ density vanishes. Weak continuity of mixed area measures and uniform
 support convergence give the claim for the original bodies
 (see [@schneider]).
 
--2.8ex -0.8ex -.2ex 1.45ex .2exLocality on the projective diagonal Let
+## Locality on the projective diagonal
+
+ Let
 $g$ in slot $i$ be compactly supported in a small spherical round cap
 about $p$. Suppose a smooth $f$ in another slot $j$ is linear on
 slightly larger neighborhoods of the cap and its antipode, possibly with
 different linear functions on the two neighborhoods. Then
 $$F(\ldots,g,\ldots,f,\ldots)=0
- \label{local}$$ for arbitrary smooth remaining slots. To prove this,
+ \tag{2}$$ for arbitrary smooth remaining slots. To prove this,
 put $b(u)=\max(1,M|p\cdot u|)$, the support of the convex hull of $B$
 and $\pm Mp$. Choose $M>1$ so its two crease latitudes lie strictly
 between the small caps containing the supports and the larger regions of
@@ -90,9 +98,9 @@ Hence $f=((b+\epsilon f)-b)/\epsilon$ is a difference of two supports
 both locally linear on the required two caps. Decompose the remaining
 smooth slots into supports as above. Symmetrizing slot $j$ gives local
 linearity on the support of $g$, so the measure
-bound [\[bound\]](#bound){reference-type="eqref" reference="bound"} and
+bound (1) and
 locality of the mixed area measure make every term vanish. This
-proves [\[local\]](#local){reference-type="eqref" reference="local"}.
+proves (2).
 
 By the Schwartz kernel theorem, the continuous multilinear functional on
 smooth tests defines a distribution $T$ on the product $S^n$, acting
@@ -101,8 +109,7 @@ $$\mathcal D=\{(u_1,\ldots,u_n):u_j=\pm u_1\ (j\ge2)\}.$$ Indeed outside
 this set there exist slots $i,j$ with $u_j\ne\pm u_i$. Take a small
 product neighborhood with the $j$ neighborhood disjoint from the $i$ cap
 and its antipode and their small enlargements. For all test products in
-this neighborhood, [\[local\]](#local){reference-type="eqref"
-reference="local"} applies with $f$ identically zero on the two caps.
+this neighborhood, (2) applies with $f$ identically zero on the two caps.
 Density of finite sums of test products on the coordinate rectangle
 gives the desired distributional vanishing.
 
@@ -115,7 +122,7 @@ neighborhood of the distribution support. Also $\sum T_\sigma=T$.
 Reflect each factor to put the kernel of the corresponding functional
 $G_\sigma$ on the ordinary diagonal, so that $$F(f_1,\ldots,f_n)=
  \sum_\sigma G_\sigma(f_1,f_2(\sigma_2\cdot),\ldots,f_n(\sigma_n\cdot)).
- \label{split}$$ One must separate the components as distributions,
+ \tag{3}$$ One must separate the components as distributions,
 rather than restrict pointwise to a diagonal; derivatives of tests are
 allowed.
 
@@ -128,23 +135,23 @@ near $\sigma_j\operatorname{supp}g$, supported in a slightly larger cap
 about $\sigma_jp$ and vanishing near the opposing cap. Then
 $$G_\sigma(\ldots,g,\ldots)=
  F(\ldots,\tilde g,\ldots,\chi_j\tilde f_j,\ldots).
- \label{eval}$$ The product on the right vanishes locally on every other
+ \tag{4}$$ The product on the right vanishes locally on every other
 sign diagonal: relative to the anchor, at least one other sign is wrong,
 so its cutoff vanishes on a neighborhood. On the desired diagonal all
 cutoffs equal one wherever the anchor product need not vanish. These are
 neighborhood statements and hence apply to distributions of arbitrary
-order. Equation [\[eval\]](#eval){reference-type="eqref"
-reference="eval"} follows from the kernel split. Consequently every
+order. Equation (4) follows from the kernel split. Consequently every
 $G_\sigma$ annihilates linear functions in any slot: localize a
-different anchor slot and use [\[local\]](#local){reference-type="eqref"
-reference="local"} with the linear test on the selected cap and zero on
+different anchor slot and use (2) with the linear test on the selected cap and zero on
 the other.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exSeparate positivity and extension Fix
+## Separate positivity and extension
+
+ Fix
 arbitrary slot $i$, smooth convex supports in all other slots, and
 smooth $g\ge0$ in slot $i$. Partition $g$ by a nonnegative partition of
 unity into small cap tests. On each use the
-evaluator [\[eval\]](#eval){reference-type="eqref" reference="eval"}.
+evaluator (4).
 For each $j\ne i$, the support $\tilde h_j=h_j(\sigma_j\cdot)$ can be
 realized on the chosen cap while being linear on its opposite: take the
 convex hull of the corresponding body and the point $-M\sigma_jp$ for
@@ -153,10 +160,10 @@ neighborhood slightly larger than the cutoff support, and equals the
 linear point support on a larger opposing cap. Smooth by rotations as
 above to obtain convex $H_{j,t}$ converging in $C^\infty$ on the cutoff
 support, and still exactly linear on the smaller opposing cap.
-Equation [\[local\]](#local){reference-type="eqref" reference="local"}
+Equation (2)
 kills $H_{j,t}-\chi_jH_{j,t}$ in each such slot, even with the remaining
 slots arbitrary smooth. Positivity in slot $i$
-and [\[eval\]](#eval){reference-type="eqref" reference="eval"} then give
+and (4) then give
 $$0\le F(\ldots,\tilde g,\ldots,H_{j,t},\ldots)
  =F(\ldots,\tilde g,\ldots,\chi_jH_{j,t},\ldots)
  \longrightarrow G_\sigma(\ldots,g,\ldots).$$ Thus each component
@@ -165,10 +172,10 @@ smooth supports elsewhere. It satisfies monotonicity on smooth convex
 tuples and nonnegativity by translation invariance. Multilinearity gives
 Minkowski additivity.
 
-By [\[split\]](#split){reference-type="eqref" reference="split"} and
+By (3) and
 positivity of all components, on smooth convex tuples
 $$0\le G_\sigma(K_1,\ldots,K_n)\le F(K_1,\sigma_2K_2,\ldots,\sigma_nK_n).
- \label{dom}$$ The monotonicity comparison used in Section 2 now gives a
+ \tag{5}$$ The monotonicity comparison used in Section 2 now gives a
 uniform one-argument Lipschitz bound for $G_\sigma$ on bounded smooth
 tuples: a change by Hausdorff distance $\delta$ is bounded in absolute
 value by $G_\sigma(\delta B,\ldots)\le \delta R^{n-1}F(B,\ldots,B)$ when
@@ -176,12 +183,14 @@ the other bodies lie in $RB$. Smooth supports are Hausdorff dense by
 rotation convolution, so $G_\sigma$ extends uniquely and continuously to
 all nonempty convex compact sets. Monotonicity persists (use the same
 rotation smoothing for nested pairs), as do additivity
-and [\[dom\]](#dom){reference-type="eqref" reference="dom"}. A
+and (5). A
 degenerate tuple remains degenerate after independent reflections,
-so [\[dom\]](#dom){reference-type="eqref" reference="dom"} also gives
+so (5) also gives
 (P5) for every component including lower-dimensional bodies.
 
--2.8ex -0.8ex -.2ex 1.45ex .2exReduction to the known characterization
+## Reduction to the known characterization
+
+
 Milman--Schneider Theorem 2 applies to each $G_\sigma$. Thus
 $G_\sigma=c_\sigma V$ with $c_\sigma\ge0$ when all but first argument
 are centrally symmetric. By the smooth support-difference extension this
@@ -194,8 +203,7 @@ antipode. This changes neither $G_\sigma$, whose kernel has ordinary
 diagonal support, nor $V$, by the smooth mixed area formula. Applying
 the restricted identity to these even replacements and summing proves
 $G_\sigma=c_\sigma V$ on all smooth tuples and, by continuity, all
-bodies. Substitution in [\[split\]](#split){reference-type="eqref"
-reference="split"} proves the theorem. Uniqueness follows since the
+bodies. Substitution in (3) proves the theorem. Uniqueness follows since the
 reflected mixed-volume kernels are nonzero on their mutually disjoint
 sign diagonals (localize one nonnegative test and set all others equal
 to one near that cap). The converse was already noted in [@ms].
