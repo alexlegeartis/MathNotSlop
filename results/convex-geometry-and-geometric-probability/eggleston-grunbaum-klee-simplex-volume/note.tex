@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{A Simplex Contains No Larger Small-Vertex Polytope Than Its Largest Face}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}\maketitle
+\begin{abstract}
+Eggleston, Gr\"unbaum and Klee asked in 1964 whether an $r$-polytope with at most $r+2$ vertices inside a $d$-simplex has volume at most that of a largest $r$-face. We prove this in all dimensions, with equality for $r\ge1$ only at a largest face. The argument splits barycentric coordinates along a Radon relation and reduces the absolute exterior coefficient mass to a weighted bipartite spanning-tree determinant.
+\end{abstract}
+\section{Question and statement}
+The problem is Question (2) of \cite[\S7, p.~185]{egk}, restated by Lawrence \cite[\S6]{law}. The codimension-one case and endpoints were known; the unrestricted question without the vertex bound has a negative answer \cite{walkup}.
+\begin{theorem}
+Let $S$ be a $d$-simplex and $P\subseteq S$ an $r$-dimensional polytope with at most $r+2$ vertices. Then
+\[
+ \operatorname{vol}_r(P)\le \max_{F\text{ an }r\text{-face of }S}\operatorname{vol}_r(F).
+\]
+For $r\ge1$, equality holds exactly when $P$ itself is a largest $r$-face. For $r=0$ the numerical statement is automatic.
+\end{theorem}
+\section{Splitting the Radon relation}
+Assume $r\ge1$. Write the vertices of $P$ as barycentric columns of a nonnegative matrix $A$ whose columns sum to one, using the vertices $v_m$ of the ambient simplex. Its rank is $r+1$. The map from the barycentric basis to $(v_m,1)$ is invertible. Wedge $r+1$ homogeneous columns and contract with the final-coordinate functional: the resulting oriented $r$-vector has norm $r!$ times the volume of that simplex. A wedge of basis elements maps either to zero (repeated vertex) or an oriented $r$-face vector of norm at most $B=r!\max_F\operatorname{vol}_r F$.
+ 
+If $P$ has $r+1$ vertices, multilinearity gives a raw expansion with nonnegative product weights whose sum is one. Thus the triangle inequality proves the result. Now assume $P$ has $r+2$ vertices. Its unique affine relation has positive coefficients $s_i$, $i\in I$, negative coefficients $-t_j$, $j\in J$, and zero coefficients on a set $Z$, normalized by $\sum s_i=\sum t_j=1$. Both $I,J$ have at least two elements (otherwise one vertex is a convex combination of the others).
+ 
+The $r$-simplices obtained by omitting one vertex $i\in I$ triangulate $P$: nonnegative affine-coordinate representations of any point form an interval parallel to this relation. Move toward decreasing the positive coefficients' coordinates until one of them vanishes. The endpoint is unique and interiors of the omitted-vertex simplices are disjoint, since an interior representation with that one zero must be this endpoint. The deleted coefficient is nonzero, so each simplex is nondegenerate. Orient all simplex volume vectors consistently in the affine span.
+ 
+For each ambient row $m$ the relation implies
+\[
+ L_m=\sum_i s_i A_{mi}=\sum_j t_j A_{mj}.
+\]
+Choose nonnegative transportation weights $w^m_{ij}$ with these weighted marginals, for instance their product divided by $L_m$ if $L_m>0$, otherwise zero. Split row $m$ into virtual rows containing $w^m_{ij}/s_i$ and $w^m_{ij}/t_j$ at columns $i,j$, and singleton rows for $a\in Z$ containing $A_{ma}$. Each virtual row maps to the same ambient vertex as its original row; grouping back gives $A$. The aggregate weights $w_{ij}=\sum_m w^m_{ij}$ have marginals $s,t$.
+\section{A spanning-tree bound}
+Consider the wedge of the columns omitting $i_0\in I$ in the split matrix. Each coefficient is a square minor. A nonzero minor selects exactly one singleton of each zero-coefficient column $a$, and these choices' total multiplicative weight is one since $\sum_m A_{ma}=1$.
+ 
+The remaining rows correspond to edges of a bipartite graph on $I,J$. Multiply columns by $s_i$ and $-t_j$ to obtain weighted signed incidence rows with column $i_0$ deleted. An unweighted incidence minor is $\pm1$ for a spanning tree, and zero otherwise: cycles and repeated edges give dependencies, disconnected components give kernel vectors, and a tree determinant follows by successively deleting leaf columns. Summing absolute coefficients, each tree's virtual representative choices combine to the aggregate product. The resulting absolute coefficient mass in the omitted wedge is
+\[
+ s_{i_0}\frac{\tau(w)}{\prod_i s_i\prod_j t_j},
+ \qquad \tau(w)=\sum_{T\text{ spanning tree}}\prod_{ij\in T}w_{ij}.
+\]
+The graph must be connected, since the omitted wedge has full rank even after grouping. Summing over $i_0$ gives the ratio without $s_{i_0}$.
+ 
+The normalized weighted Laplacian is $N=\begin{pmatrix}I&-C\\-C^T&I\end{pmatrix}$, with $C_{ij}=w_{ij}/\sqrt{s_it_j}$. It has eigenvalues $0,2$, pairs $1\pm\sigma$ for other singular values of $C$, and possibly ones. Its top singular value is one, with vectors $\sqrt{s},\sqrt{t}$ by the marginals; it is simple by connectivity and all others lie in $[0,1)$ by positive semidefiniteness. The normalized kernel vector is $(\sqrt{s},\sqrt{t})/\sqrt2$. A diagonal cofactor of the ordinary Laplacian, or Cauchy--Binet applied to the signed incidence matrix, gives the weighted matrix-tree formula. Using the adjugate of $N$ on its kernel yields
+\[
+ \frac{\tau(w)}{\prod_i s_i\prod_j t_j}
+  =\frac12\prod_{\lambda\ne0}\lambda(N)
+  =\prod_{\sigma\ne1}(1-\sigma^2)\le1.
+\]
+Thus the sum of the consistently oriented simplex volume vectors has norm at most $B$ by the triangle inequality applied to all split-row terms. Its norm is $r!\operatorname{vol}_r P$, proving the bound.
+\section{Equality}
+Distinct $r$-faces of a simplex have distinct direction subspaces for $r\ge1$: in barycentric coordinates the coordinate support of their tangent subspace identifies the face's vertex set. Equality in the triangle inequality and coefficient-mass bound requires every term of positive absolute weight to map to a nonzero largest face vector in a single direction, hence to the same set of $r+1$ ambient vertices.
+ 
+For $r+1$ columns, any shared support entry would allow repeated host vertices in the raw expansion; any column with more than one possible row would then allow two different host vertex sets. Equality therefore requires singleton disjoint column supports, precisely a face.
+ 
+For $r+2$ columns equality forces all nonprincipal singular values to vanish, hence $w_{ij}=s_it_j>0$. Choose one positive virtual representative of each edge of the complete bipartite graph and each zero-column singleton. Any two distinct edges lie in a common spanning tree, and all chosen singletons occur in every such term. The coefficient formula shows they give nonzero terms. They must therefore all have distinct ambient vertex labels; otherwise some term maps to zero. Each chosen representative occurs in a term, all of whose vertex sets must be the same $r+1$-set. This requires $|I||J|\le |I|+|J|-1$, impossible since both sizes are at least two. This proves strictness and the equality classification.
+\section*{Scope and priority}
+The original codimension-one theorem and endpoints are credited; no unrestricted-section bound is claimed. The connection to nested simplices anticipated by the authors is not a new problem count. Targeted primary literature and Left to Solve searches found no full exact prior answer.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the transportation splitting and spanning-tree proof.
+\paragraph{AI Reviewers.} Independent root AI reviewed the original question, triangulation, exterior minors, and determinant/equality arguments. No external peer review or Lean verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

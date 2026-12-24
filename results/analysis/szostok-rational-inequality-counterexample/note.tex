@@ -1,0 +1,54 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=.68in,bottom=.68in,left=.80in,right=.80in}
+\AtBeginDocument{\linespread{1.0}\selectfont}
+\newtheorem{theorem}{Theorem}
+\title{Rational Functional Inequalities Need Not Imply Jensen Convexity}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}\maketitle
+\begin{abstract}
+Szostok conjectured in 2020 that a rational-node linear functional inequality characterizing higher-order convexity among continuous functions must imply the corresponding Jensen convexity for arbitrary functions. We disprove this for every odd order of convexity, using a symmetric difference polynomial and an adaptation of Lawrence's factorial-denominator construction.
+\end{abstract}
+\section{The question}
+Szostok \cite[Remark 2, pp.~301--302]{sz} asks whether an inequality with nodes $\alpha_i\in[0,1]\cap\mathbb Q$,
+\[
+ \sum_i a_i f(\alpha_i x+(1-\alpha_i)y)\ge0,
+\]
+which is satisfied by continuous functions precisely when they are $k$-convex, implies Jensen $k$-convexity for arbitrary functions. Here $k$-convexity means nonnegative divided differences of order $k+1$.
+\begin{theorem}
+For every even integer $r\ge2$, there is a rational-node linear inequality characterizing $(r-1)$-convexity among continuous functions, yet admitting a solution on $\mathbb R$ with a negative $r$th equal-step difference.
+\end{theorem}
+\section{The difference polynomial}
+Set $K=r+1$ and
+\[
+ P(z)=(z-1)^r(1+Kz+z^2)=\sum_{i=0}^{r+2}a_i z^i.
+\]
+It is palindromic because $r$ is even. The four outer coefficients $a_0,a_1,a_{r+1},a_{r+2}$ equal one, so all negative coefficients are among the interior indices. With $T_h f(x)=f(x+h)$, the inequality is $P(T_h)f(x)\ge0$ for every $x,h\in\mathbb R$, and comes from the rational nodes $i/(r+2)$. 
+   
+For a continuous function, $(r-1)$-convexity implies this inequality, since
+\[
+ P(T_h)=(I+KT_h+T_h^2)\Delta_h^r
+\]
+is a positive combination of $r$th differences, whose sign is nonnegative for both signs of $h$ because $r$ is even. Conversely convolve the given continuous solution with a nonnegative smooth compactly supported approximate identity. This preserves the inequality, and dividing by $h^r$ and letting $h\to0$ for the smooth approximation $f_\varepsilon$ gives $(K+2)f_\varepsilon^{(r)}\ge0$. The mean value theorem for divided differences yields $(r-1)$-convexity of $f_\varepsilon$; taking the pointwise limit proves the converse.
+\section{A nonregular solution}
+On $\mathbb Q$ let $\nu(q)$ be the least positive integer with $q\nu(q)!\in\mathbb Z$. Choose an integer $B\ge\max(2,\sum_{a_i<0}|a_i|)$ and define $F(q)=0$ for $q\le0$ and $F(q)=B^{q\nu(q)!}$ otherwise. The factorial-denominator construction is adapted from Lawrence's example reported by Laczkovich \cite[p.~109]{lacz}.
+ 
+For rational $x,h$ with $h>0$, suppose a negative-coefficient node $q=x+ih$ has positive $F(q)$, and choose such a node of maximum value. It is an integer affine combination of the two consecutive rightmost nodes $q_1=x+(r+1)h$ and $q_2=x+(r+2)h$. If both had factorial level smaller than $\nu(q)$, so would $q$. One therefore has at least that level. As both are strictly greater than $q>0$, its positive integer exponent strictly exceeds $q\nu(q)!$; its value is at least $BF(q)$. Its coefficient is one, dominating the sum of all negative contributions; all other positive terms are nonnegative. If no negative index has positive value the inequality is immediate. Negative $h$ follows by palindromy and $h=0$ by the zero coefficient sum. Thus $P(T_h)F(x)\ge0$ on $\mathbb Q$.
+ 
+Choose a $\mathbb Q$-linear projection $A:\mathbb R\to\mathbb Q$ fixing $\mathbb Q$, via a Hamel basis. Then $f=F\circ A$ on $\mathbb R$ satisfies the same inequality because all arguments $x+ih$ map to rational points $A(x)+iA(h)$.
+ 
+Nevertheless $f$ is not Jensen $(r-1)$-convex. For a sufficiently large prime $p>r$, choose $h=1/p$ and $x=1-r/p$. The first $r$ rational nodes $x+jh$, $0\le j<r$, all have factorial level $p$ and increasing exponents, while the final node equals one and has level one. Among the first $r$ nodes, the largest exponent is $E=p!-(p-1)!$, at $j=r-1$ with coefficient $-r$ in the $r$th difference. All earlier exponents are at most $E-(p-1)!$. Hence
+\[
+ \Delta_h^r f(x)\le-rB^E+2^rB^{E-(p-1)!}+B<0
+\]
+for large $p$. For $r=2$, $B=4$, the operator is $1+z-4z^2+z^3+z^4$ and a concrete midpoint violation is $f(2/3)=256>(f(1/3)+f(1))/2=10$.
+\section*{Scope and priority}
+If the inequality is required for both signs of $h$ as printed, no odd difference order $r$ can characterize the continuous $r$th divided difference sign: testing positive and negative monomials of all degrees below $r$ forces the lower moments to vanish, while testing the monomial of degree $r$ with opposite signs of $h$ forces the $r$th moment to vanish as well. Then the negative monomial also satisfies the inequality. Our family thus covers every nonvacuous such order; under the alternative one-direction convention it still refutes the universal conjecture for every odd $k=r-1$. Existing continuous classifications, including \cite{ps}, and Lawrence's earlier one-sided rational construction are credited. Targeted literature and Left to Solve found no exact prior answer to the stated conjecture.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) adapted the factorial construction and derived the higher-order polynomial argument.
+\paragraph{AI Reviewers.} Independent root AI checked source, smooth equivalence, denominator construction and negative differences. No external peer review or Lean verification is claimed.
+\begingroup\small\setlength{\parskip}{0pt}
+\bibliographystyle{plain}
+\bibliography{refs}\endgroup
+\end{document}
