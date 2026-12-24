@@ -273,7 +273,64 @@
         "string",
         "null"
       ]
+    },
+    "from_question_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_question_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "new_attempt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "switch_kind": {
+      "enum": [
+        "substantive_attempt",
+        "pre_attempt_triage",
+        "after_verified",
+        "resume"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "pause",
+        "abandon",
+        "verified",
+        "prior",
+        "duplicate"
+      ]
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "switch"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "from_question_key",
+          "to_question_key",
+          "switch_kind",
+          "disposition"
+        ]
+      }
+    }
+  ]
 }
