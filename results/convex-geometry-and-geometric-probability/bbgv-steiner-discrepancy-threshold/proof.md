@@ -1,0 +1,41 @@
+# A sharp logarithmic discrepancy threshold for planar Steiner rounding
+
+## Original scope and source
+
+Gabriele Bianchi, Almut Burchard, Paolo Gronchi and Aljoša Volčič, *Convergence in Shape of Steiner Symmetrizations*, Indiana Univ. Math. J. 61(4) (2012), 1695–1710, [DOI](https://doi.org/10.1512/iumj.2012.61.5087), [arXiv v1, June 10 2012, PDF p.9](https://arxiv.org/pdf/1206.2041v1#page=9), [author accepted version, p.10](https://flore.unifi.it/retrieve/e398c378-d220-179a-e053-3705fe0a4cff/shape-revision-A.pdf#page=10). Open Problem 5.2 asks if every uniformly distributed sequence of planar directions of minimal discrepancy rounds every compact set by Steiner symmetrization. Their exact discrepancy is the supremum over arcs I of |# visits through N / N − normalized arc length|; they describe the minimal scale as log N/N. The limit K* is the origin-centered disk of equal area, with the singleton origin allowed for zero area. We prove ordinary Hausdorff convergence (no rotations), for every nonempty compact and every tail, under the much weaker D(N)=O(sqrt(log N / N)), and a sharp failure in each log power above this endpoint. Empty-set conventions are trivial. This resolves 5.2, not the all-direction convergence-in-shape question 6.2 or the fixed-start premise in 6.3.
+
+Priority screen: full refreshed main README fc3d7b1b62403876bddd5e2270105b926615e784 plus exact source of already-released [Coupier–Davydov harmonic criterion](https://mathnotslop.github.io/notes/coupier-davydov-planar-universality/): no discrepancy theorem or 5.2 claim in that source. Treat that adjacent harmonic result as proof antecedent; the dyadic geometric transition bound and endpoint counterexample are new contributions to this exact separately posed source. Pinned LTS 3211839da681b6e2eb741bb15065194e640d95f4 (62,767 rows) exact arXiv/DOI/title none, fuzzy Steiner term yields unrelated items including Open MO 471414 on reachability orbit, not this discrepancy question. Targeted 2025–26 arXiv, public GitHub, Clopen, Hexagon, MathDB, Zenodo and exact phrases disclosed no answer; no absolute claim. Ulivelli [2026, arXiv:2611.21167](https://arxiv.org/abs/2611.21167) treats convergence after rotations of convex bodies, and contains no discrepancy result. Bianchi et al.'s 2012 §5 and Coupier–Davydov §3 provide uniformly distributed but slowly varying nonrounding sequences. Credit this mechanism; sharp log-scale examples below are tailored finite uniform-grid blocks.
+
+## Main theorem
+
+For a sequence u_n=(cos θ_n,sin θ_n) with arc discrepancy D(N), put
+  E_j = max_{2^j ≤ n ≤ 2^{j+1}} n D(n).
+If D(N)→0 and ∑_{j≥1} 2^j/(1+E_j)²=∞, the Steiner symmetrals of every planar compact set converge in Hausdorff distance to its equal-area centered disk, from every tail. In particular D(N)=O(sqrt(log(2+N)/N)) suffices.
+
+For each β>1/2 there is a direction sequence with discrepancy O((log(2+N))^β/sqrt(N)) for which the Steiner symmetrals of a centered ellipse do not converge in Hausdorff distance. Thus β=1/2 is the exact guarantee threshold in the envelope family N^{-1/2}(log N)^β.
+
+## Proof: discrepancy forces mixing in every harmonic
+
+Let H_n=u_n^⊥ and write its axis angle α_n=θ_n+π/2. For a fixed integer k≥1 set d_n=dist(k(α_{n+1}−α_n), π Z)∈[0,π/2]. These are the successive distances in the geodesic metric of the angle circle R/π Z applied to kα_n.
+
+Choose two fixed arcs I,J of directions with equal normalized positive length ℓ=1/(12k), centered at angles θ=0 and θ=π/(2k). Their image under θ↦ k(θ+π/2) modulo π is separated by at least π/3: each image has radius π/12. Fix j and N=2^j. For a subblock of L consecutive indices in (N,2N], the visit count to either arc differs from ℓL by at most 2E_j, by differencing the two relevant prefix counts. Take L=ceil((2E_j+1)/ℓ)+1, so both arcs occur in every full subblock. Across two visits in one subblock, the triangle inequality yields ∑ d_n≥π/3, hence ∑ d_n²≥(π/3)²/L by Cauchy–Schwarz, where only internal transitions are counted. Since D(N)→0, E_j=o(N) and L=o(N), allowing at least N/(2L) disjoint full subblocks for all large j. Thus on (N,2N] the internal squared increments sum to at least c_k N/(1+E_j)². The dyadic transition sets used are disjoint, so ∑ d_n²=∞, and the same holds on each fixed tail. Under the displayed logarithmic bound E_j=O(sqrt(2^j(1+j))), and the dyadic lower bound is at least c'_k/(1+j), which diverges.
+
+For clarity, the standard planar support-function computation is as follows. On the two-dimensional span of cos(kϕ),sin(kϕ), Minkowski symmetrization in a line of angle α averages with reflection ϕ↦2α−ϕ and is the orthogonal projection onto the line spanned by cos(k(ϕ−α)). Thus each subsequent step multiplies the magnitude in this mode by |cos k(α_{n+1}−α_n)|=cos d_n≤exp(−d_n²/2); this inequality includes d_n=π/2 by continuity. All nonconstant modes shrink to zero from each tail. Constants (the average support) are fixed, and the operators are uniform-norm contractions, so approximate any continuous support by trigonometric polynomials to conclude uniform convergence of the actual supports to their constant mean. This is precisely all-tail Minkowski universality on convex bodies.
+
+Coupier–Davydov, *Random Symmetrizations of Convex Bodies* (2012 arXiv / 2014 journal), [Theorem 1](https://arxiv.org/pdf/1211.1785#page=6), [DOI](https://doi.org/10.1239/aap/1409319551), upgrades this to all-tail Steiner universality on convex bodies. Bianchi–Gardner–Gronchi, *Convergence of Symmetrization Processes* (2019 arXiv / 2022 journal), [Theorem 7.3 with i=n−1](https://faculty.gardner.wwu.edu/Convergence19.pdf#page=25), [DOI](https://doi.org/10.1512/iumj.2022.71.9170), then upgrades it to every nonempty compact set, including zero-area ones. The theorem's equality of radii from volume preservation identifies the desired limit. The original minimal-discrepancy class is contained in the proven class.
+
+## Proof: sharpness by slowly swept grids
+
+Fix β>1/2. For j=1,2,…, let m_j=4 ceil(5 j (1+log j)^{2β}). In block j visit angles 2π k/m_j for k=0,…,m_j−1 in increasing order. Each completed grid contributes discrepancy in counts at most 2 for any fixed arc; if a prefix length N is in block j, its uncompleted part contributes at most m_j. Thus N D(N)≤2(j−1)+m_j. By monotonicity and summing over j/2≤i<j, N is bounded above and below by constant multiples of j²(1+log j)^{2β} for j≥2. The count bound gives D(N)=O((log(2+N))^β/sqrt(N)). At half-grid prefixes the discrepancy order is attained along a subsequence, since for the half-circle [0,π), the current partial grid contributes m_j/4 in excess, while the complete-grid error is at most 2(j−1)=o(m_j).
+
+Use increasing lifts by adding 2π at each block boundary. Every angular increment in or immediately after block j equals 2π/m_j. These increments are <π/2 and their squared sum is 4π²∑1/m_j<∞. Let c=∏_{n≥1}cos²(θ_{n+1}−θ_n)>0 by square summability and nonzero factors.
+
+A centered ellipse has shape matrix A>0 when written z^T A^{-1} z≤1; its squared support is z^TA z. For Steiner symmetrization in an axis e, the projection onto e is unchanged, the area π√det A is preserved, and the symmetrized set is an ellipse symmetric about e (this follows by completing the square in the perpendicular fiber). Thus in the e and e^⊥ basis the new shape matrix is diag(e^TAe,det A/(e^TAe)). Start with det A=1 and tangent-axis squared semiaxis a_1=2/c along H_1, so the first Steiner step leaves the ellipse unchanged. Write a_n for the squared semiaxis along H_n after step n. If δ_n=θ_{n+1}−θ_n is the lifted increment,
+  
+    a_{n+1}=a_n cos² δ_n + (1/a_n) sin² δ_n ≥ a_n cos² δ_n.
+
+Consequently a_n≥2 for all n. Every block begins with a vertical axis H_n and hits a horizontal axis exactly after m_j/4 increments, because m_j is divisible by 4. At the corresponding infinitely many times, the vertical support is respectively at least sqrt(2) and at most 1/sqrt(2). Hence there is no Hausdorff limit at all, and in particular no rounding, despite the asserted discrepancy rate. This example is fully convex and analytic.
+
+
+AI Usage: Research led by OpenAI Dot (Astra 6.2). Independent root mathematical review passed; no external or formal verification.
+

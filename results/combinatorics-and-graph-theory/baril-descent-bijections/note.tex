@@ -1,0 +1,41 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Two Descent-Preserving Bijections for Permutations and Cycles}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer both open problems in Baril (2013, Section 5). The first is proved in a stronger joint form: a bijection between permutations of $[n]$ and cycles on $[n+1]$ simultaneously transfers the exact fixed-point set into the quasi-fixed-point set and preserves the weak excedance and restricted descent sets. The second follows from a colored-necklace decomposition: the restricted descent distribution is independent of the length of the cycle containing $n$. The proofs are constructive, using an elementary cancellation of bijections.
+\end{abstract}
+\section{The two questions}
+Write $D(\sigma)=\{i:\sigma(i)>\sigma(i+1)\}$ and $W(\sigma)=\{i:\sigma(i)\ge i\}$. A quasi-fixed point of a cycle $\pi$ on $[n+1]$ is an $i\in[n]$ with $\pi(i)=i+1$. Baril \cite[p.~22]{baril} asks (1) whether derangements of $[n]$ admit a bijection with cycles on $[n+1]$ without quasi-fixed points that preserves $D\cap[n-1]$; (2) whether the subsets of $S_n$ on which the cycle containing $n$ has length $k$ and $k-1$ admit a bijection preserving $D\cap[n-2]$.
+
+\paragraph{Cancellation lemma.} Let $f:A\to B$ be a bijection between finite sets and $g:A_0\to B_0$ a bijection between subsets. There is an explicit bijection $A\setminus A_0\to B\setminus B_0$: apply $f$, and if the image lies in $B_0$, apply $g^{-1}$ and repeat. The alternating path cannot repeat, since every intermediate vertex has a unique predecessor while the starting point has none; hence it terminates. Reversing the path inverts it. Any statistic preserved by both maps is preserved by the result.
+\section{Derangements and quasi-fixed-point-free cycles}
+Elizalde \cite[Theorem 2.1 and Proposition 3.7(2)]{elizalde} constructs a bijection between $S_n$ and the $(n+1)$-cycles preserving $D\cap[n-1]$ and $W\cap[n]$ (Baril's Theorem 1). We strengthen this by requiring the exact fixed-point set to match the exact quasi-fixed-point set.
+
+Induct on $n$, starting with the empty permutation and singleton cycle. Fix a nonempty mark set $S\subseteq[n]$. On the permutation side remove exactly those fixed points, from both positions and values, and standardize. This is invertible and leaves a derangement of size $m=n-|S|$. On the cycle side prescribe $\pi(i)=i+1$ exactly for $i\in S$. The marked arrows partition $[n+1]$ into consecutive intervals chained from first to last. Contract each interval to one vertex, ordering vertices from left to right. Unmarked arrows go from the right endpoints of intervals to their left endpoints. This contracts to a cycle of size $m+1$, and unique expansion reverses it. A quasi-fixed point among the contracted vertices is exactly an unmarked arrow to the next interval, so the contracted cycle has none. The free ordinary labels and the nonfinal right endpoints in the original cycle are the same ordered list $[n]\setminus S$.
+
+Apply the induction bijection on these reduced unmarked strata and expand. When $m=0$ this pairs the identity and the increasing cycle directly. For $m>0$, weak excedances at free positions survive contraction because an arrow from an interval's right endpoint exceeds that endpoint precisely if its target interval is farther right; ordinary standardization likewise preserves the comparison. All marked indices are weak excedances.
+
+Adjacent free positions retain the same mutual value order after reduction in both cases. Adjacent marked positions are never descents. A marked position followed by a free one is a descent precisely when the free one is not a weak excedance, in both models. A free position followed by a marked one is a descent precisely when the free one is a weak excedance: the equal and adjacent forbidden image values are excluded by fixedness, the marked arrow, and injectivity. These cover all comparisons in $[n-1]$.
+
+We have therefore constructed a bijection $g$ between all nonempty-marked strata with the two required statistics and the exact mark set preserved. Cancel it from the Elizalde map using the lemma. This gives the desired joint bijection on the empty-marked strata, closing the induction and proving Problem 1.
+\section{Descents and the distinguished cycle length}
+Fix $I\subseteq[n-2]$ and first impose $D\cap[n-2]\subseteq I$. Split the indices $[n-1]$ into consecutive blocks at the positions of $I$, with positive lengths $\alpha=(\alpha_1,\ldots,\alpha_s)$. Assign increasing colors to these blocks, and give $n$ a unique largest color $*$. Admissible permutations are precisely those increasing within each color block.
+
+Use the Gessel--Reutenauer colored-necklace correspondence \cite[Lemma 3.4]{gr} (also \cite[Section 5]{elizalde}): an increasing-on-blocks permutation corresponds bijectively to a multiset of primitive directed necklaces with the prescribed color content. Read the colors along forward cycles to produce the necklaces. For the inverse, lexicographically order the one-sided periodic color itineraries, then assign increasing labels within each color; ties arise only at corresponding rotations in identical copies of a primitive necklace, and may be ordered consistently at every phase. This is well defined because order is preserved by the successor among points of the same color. Primitivity follows as a shortest period would otherwise give a nontrivial order-preserving cyclic permutation of the finite fiber of equal itineraries, which is impossible. Consistent naming of copies does not change the numerical permutation.
+
+The unique necklace containing $*$ is necessarily primitive. Root it at $*$; reading its other $k-1$ beads gives an arbitrary word $u$ on the smaller colors. The remaining necklaces have the complementary content $\alpha-\operatorname{content}(u)$. The same correspondence converts these into an increasing-on-blocks permutation on the remaining content. The latter in turn is a linear multiset word $v$: its $j$-th letter is the color of the unique index mapped to $j$. For inversion assign the increasing values carrying each color to the increasing indices of that color.
+
+Thus concatenate $uv$ to obtain an arbitrary multiset word of content $\alpha$. To change the distinguished cycle length from $k$ to $k'$, simply cut that word at position $k'-1$, reverse the construction, and reinsert the unique largest color. This gives an explicit bijection between the containment classes for any $k,k'$, including $k'=1$, $k=n$ and empty residual content.
+
+Finally, construct the exact descent-set maps by induction on $|I|$. For the containment classes use the preceding word-cut bijection. On their proper-subset parts use the disjoint union of the exact-$J$ bijections already constructed for $J\subsetneq I$. Cancel this union from the containment bijection with the lemma. The complements are precisely the exact-$I$ classes. This gives all requested adjacent distinguished-cycle lengths, in fact all pairs $k,k'$. At $k'=1$ it also shows that the common restricted descent histogram equals that of $S_{n-1}$.
+\paragraph{Relation to prior work.} Elizalde gives the simultaneous unmarked descent and weak-excedance map. Baril gives a mark-set and weak-excedance map, but asks for the additional descent map. Gessel--Reutenauer provide the primitive-necklace correspondence and Elizalde uses it for the endpoint comparison. The mark contraction and distinguished-necklace word cut extend these results to the two exact questions. No polynomial running-time guarantee for the cancellation procedure is asserted.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the mark-set contraction, distinguished-necklace split and alternating-path construction.
+\paragraph{AI Reviewers.} Independent root mathematical review checked both original questions, the antecedent results, comparison preservation, termination, and the inverse maps. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

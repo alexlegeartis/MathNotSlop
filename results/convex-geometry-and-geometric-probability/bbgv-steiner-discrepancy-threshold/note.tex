@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A Sharp Discrepancy Threshold for Planar Steiner Rounding}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer Open Problem 5.2 of Bianchi, Burchard, Gronchi and Vol\v{c}i\v{c} (2012): every minimally discrepant direction sequence rounds every nonempty planar compact set by Steiner symmetrization. More generally, arc discrepancy $O(\sqrt{\log(2+N)/N})$ suffices. This logarithmic exponent is sharp: for every $\beta>1/2$, a direction sequence with discrepancy $O(N^{-1/2}\log^\beta(2+N))$ fails to round even a centered ellipse.
+\end{abstract}
+\section{The original question}
+For directions $u_n=(\cos\theta_n,\sin\theta_n)$, write
+\[
+D(N)=\sup_{I\subset S^1}\left|\frac{\#\{n\le N:u_n\in I\}}{N}-\frac{|I|}{2\pi}\right|,
+\]
+where $I$ ranges over arcs. Open Problem 5.2 of \cite{bbgv} asks whether uniformly distributed sequences of minimal discrepancy, of order $(\log N)/N$, round every compact planar set by successive Steiner symmetrizations. Rounding means Hausdorff convergence to the origin-centered disk of the same area (the singleton origin when the area is zero).
+
+\paragraph{Theorem.} Put $E_j=\max_{2^j\le n\le 2^{j+1}}nD(n)$. If $D(N)\to0$ and
+\[
+\sum_{j\ge1}\frac{2^j}{(1+E_j)^2}=\infty,
+\]
+then every nonempty compact set is rounded, even from every fixed tail of the sequence. In particular $D(N)=O(\sqrt{\log(2+N)/N})$ suffices. For every $\beta>1/2$ there exists a direction sequence with $D(N)=O(N^{-1/2}\log^\beta(2+N))$ for which the successive Steiner symmetrals of a centered ellipse have no Hausdorff limit.
+
+\section{Discrepancy and harmonic mixing}
+Write $\alpha_n=\theta_n+\pi/2$ for the axis angle. Fix an integer $k\ge1$ and define $d_n=\operatorname{dist}(k(\alpha_{n+1}-\alpha_n),\pi\mathbb Z)\in[0,\pi/2]$. These are successive geodesic distances on the angle circle $\mathbb R/\pi\mathbb Z$. Choose two arcs $I,J$ of normalized length $\ell=1/(12k)$ centered at $0$ and $\pi/(2k)$. Their images under $\theta\mapsto k(\theta+\pi/2)\bmod\pi$ are separated by at least $\pi/3$.
+
+For $N=2^j$, any consecutive subblock of length $L$ in $(N,2N]$ has visit counts to either arc within $2E_j$ of $\ell L$, by subtracting the two prefix counts. Set $L=\lceil(2E_j+1)/\ell\rceil+1$, so both arcs occur in each full subblock. By the triangle and Cauchy--Schwarz inequalities, the sum of squared internal increments in each such subblock is at least $(\pi/3)^2/L$. Since $E_j=o(N)$, for all large $j$ at least $N/(2L)$ disjoint full subblocks fit. Therefore
+\[
+\sum_{n=N+1}^{2N-1}d_n^2\ge c_k\frac{2^j}{(1+E_j)^2}.
+\]
+The dyadic internal transition sets are disjoint. The assumed series divergence implies $\sum_n d_n^2=\infty$ for every $k$, also on every fixed tail. In the stated logarithmic case the dyadic lower bound is at least a constant times $1/(1+j)$.
+
+Minkowski symmetrization about an axis of angle $\alpha$ acts on support functions by averaging with reflection $\varphi\mapsto 2\alpha-\varphi$. On the harmonic plane spanned by $\cos k\varphi,\sin k\varphi$, it is the orthogonal projection onto $\cos k(\varphi-\alpha)$. Thus successive factors on this mode are $|\cos k(\alpha_{n+1}-\alpha_n)|=\cos d_n\le e^{-d_n^2/2}$. All nonconstant harmonics vanish in the limit. Constants are preserved, and the operators contract the uniform norm; approximation by trigonometric polynomials proves uniform convergence of each support function to its mean. This proves all-tail Minkowski universality on convex bodies.
+
+Coupier--Davydov \cite[Theorem 1]{cd} deduce all-tail Steiner universality on convex bodies. Bianchi--Gardner--Gronchi \cite[Theorem 7.3, with $i=n-1$]{bgg} then extend it to nonempty compact sets. Area preservation identifies the radius, completing the affirmative answer.
+\section{Sharpness: slowly swept grids}
+Fix $\beta>1/2$ and, for $j\ge1$, set
+\[
+m_j=4\left\lceil5j(1+\log j)^{2\beta}\right\rceil.
+\]
+In block $j$ visit the $m_j$ equally spaced angles in increasing order from zero. Each complete block contributes count discrepancy at most two on any arc; a partial block contributes at most $m_j$. For a prefix of length $N$ in block $j$,
+\[
+ ND(N)\le2(j-1)+m_j,\qquad
+ N\asymp j^2(1+\log j)^{2\beta}\quad(j\ge2).
+\]
+Hence $D(N)=O(N^{-1/2}\log^\beta(2+N))$. At half-grid prefixes, the visited half-circle produces excess $m_j/4$ before the previous grids' error $O(j)=o(m_j)$, so this upper order is attained along a subsequence.
+
+Lift the angles increasingly by full revolutions. Each increment in or immediately after block $j$ equals $2\pi/m_j<\pi/2$. Their squared sum is finite since $\sum_j1/m_j<\infty$. Accordingly $c=\prod_{n\ge1}\cos^2(\theta_{n+1}-\theta_n)>0$.
+
+For a centered ellipse $z^T A^{-1}z\le1$, Steiner symmetrization about a unit axis $e$ leaves its projection on $e$ and its area unchanged; completing the square in each perpendicular fiber shows the new ellipse has squared semiaxes $e^TAe$ and $\det A/(e^TAe)$. Start with determinant one and squared semiaxis $a_1=2/c$ along the first axis. If $a_n$ is the squared semiaxis along the current axis after step $n$, and $\delta_n=\theta_{n+1}-\theta_n$, then
+\[
+a_{n+1}=a_n\cos^2\delta_n+a_n^{-1}\sin^2\delta_n\ge a_n\cos^2\delta_n.
+\]
+Thus $a_n\ge2$ for all $n$. Each block begins with a vertical axis and reaches a horizontal axis after $m_j/4$ increments. The vertical support is at least $\sqrt2$ at the former and at most $1/\sqrt2$ at the latter, ruling out a Hausdorff limit.
+
+\paragraph{Related work.} The transfer from Minkowski to Steiner and the extension to compact sets are established theorems \cite{cd,bgg}. The nonrounding mechanism of square-summable angles is present in \cite{bbgv}. The discrepancy-to-transition estimate and the matching logarithmic threshold above address their exact separate question, beyond a harmonic criterion alone.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the original question, derived the dyadic harmonic estimate and constructed the sharp grid sequence.
+\paragraph{AI Reviewers.} Independent root mathematical review checked the original question, transfer theorem hypotheses, harmonic mixing, discrepancy and the ellipse recurrence. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

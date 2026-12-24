@@ -1,0 +1,53 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Conditional Centering on a Hyperplane Does Not Characterize the Gaussian}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Klebanov's 1979 SIAM Review Problem 79-6 asks whether an integral centering identity restricted to zero-sum observations forces a probability density to be Gaussian. We give a counterexample for each fixed sample size $n\ge3$, even when both densities are strictly positive, real analytic, strongly log-concave and have all exponential moments. A periodic modulation makes the restricted identity insensitive to a non-Gaussian factor.
+\end{abstract}
+\section{Question and construction}
+Klebanov \cite{klebanov}, Problem 79-6, asks whether probability densities $f,g$ on $\mathbb R$, with $g>0$, satisfying
+\[
+\int_{\mathbb R}(u-c)\prod_{j=1}^n f(x_j-u)g(u)\,du=0
+\quad\text{whenever }\sum_{j=1}^n x_j=0,
+\]
+for fixed $n\ge3$ and constant $c$, imply that $f$ is Gaussian. The editor's archived reprint \cite[p.~92]{klamkin} records that the question may be false without extra regularity.
+
+\paragraph{Theorem.} For every fixed $n\ge3$ and $c\in\mathbb R$, the identity admits non-Gaussian $f$, even within the strictly positive real analytic strongly log-concave densities having all exponential moments.
+
+\emph{Proof.} First take $c=0$. Choose $a>0$ and $0<\sigma^2<1/n$. Let $H$ be a positive bounded nonconstant continuous function of period $2a$. Define
+\[
+\begin{split}
+f(x)&=C e^{-x^2/2}H(x),\\
+W(u)&=e^{-(u-a)^2/(2\sigma^2)}-e^{-(u+a)^2/(2\sigma^2)},\\
+g(u)&=C' e^{nu^2/2}\frac{W(u)}{u},
+\end{split}
+\]
+with continuous extension at $u=0$ and positive normalizing constants. The function $W$ is odd, with the sign of $u$; thus $g>0$. The extension at zero is positive since $W'(0)>0$. The tails are Gaussian up to an exponential linear factor, so the normalizations exist and all exponential moments are finite.
+
+For $\sum_jx_j=0$, write $P_x(u)=\prod_jH(x_j-u)$, also $2a$-periodic. Expanding the Gaussian factors gives
+\[
+\prod_j f(x_j-u)=C^n e^{-\sum_j x_j^2/2-nu^2/2}P_x(u).
+\]
+The required integral is a positive constant times $\int W(u)P_x(u)\,du$. Substituting $u=v+a$ in the first Gaussian term and $u=v-a$ in the second gives identical integrals by periodicity. The difference vanishes. A bounded nonconstant periodic $H$ cannot be the exponential of a quadratic polynomial, as would be required for $f$ to be Gaussian.
+
+For the strengthened regularity assertion, choose $\sigma^2=1/(2n)$, $a=1/(4\sqrt n)$, $k=\pi/a$ and $H(x)=1+\epsilon\cos(kx)$, with $0<\epsilon\le1/[4(1+k^2)]$. Then
+\[
+(\log f)''\le -1+\frac{\epsilon k^2}{1-\epsilon}<-2/3.
+\]
+Let $b=a/\sigma^2=\sqrt n/2$. The density $g$ is proportional to $e^{-nu^2/2}\sinh(bu)/u$. The analytic positive factor $\sinh(bu)/u$ equals $\frac12\int_{-b}^b e^{tu}\,dt$. Its log second derivative is the variance of $t$ under an exponentially tilted uniform law on $[-b,b]$, at most $b^2$. Hence
+\[
+(\log g)''\le -n+b^2=-3n/4.
+\]
+Both functions are therefore strongly log-concave and real analytic. Finally for general $c$ replace the constructed densities by $f_c(x)=f(x+c)$ and $g_c(u)=g(u-c)$. The substitution $v=u-c$ gives the original zero-centered integral, proving the claim.\hfill$\square$
+
+\paragraph{Relation to prior work.} The editorial note \cite[p.~92]{klamkin} identifies a stronger characterization by linear regression for all observations in \cite[Theorem B.2.1, p.~480]{klr}. The restricted hyperplane assumption here is much weaker; the constructed densities are not counterexamples to that characterization. The construction is for each fixed $n$ and allows $g$ to depend on $n$, as in the stated question.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the historical problem and developed the periodic Gaussian-modulation counterexample and strong log-concavity bounds.
+\paragraph{AI Reviewers.} Independent root mathematical review checked the archived statement, normalization, cancellation, regularity and shift. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
