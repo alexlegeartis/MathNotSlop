@@ -81,6 +81,25 @@ projections of compact tuples of boundary parameters. Fatou's lemma and
 area convergence give $$\liminf_{\epsilon\downarrow0}\bar n(K_\epsilon)
 \ge \bar n(P)>8.$$ This proves the stronger smooth existence statement.
 
+# A product consequence in all higher dimensions
+
+For convex bodies $P,Q$ and interior reference points $(c,d)$, the
+product normal cone identity gives
+$$n(P\times Q,(c,d))+1=(n(P,c)+1)(n(Q,d)+1).$$ Indeed a factor boundary
+point must be a normal point for its reference, or the factor coordinate
+must equal the interior reference point (zero normal component). All
+combinations except the pair of interior reference points lie on the
+product boundary and are normal points. These statements use the normal
+line through a specified boundary point, so each such pair is counted
+exactly once. By Fubini,
+$\bar n(P\times Q)+1=(\bar n(P)+1)(\bar n(Q)+1)$. An interval has two
+normal endpoints through every interior point. Hence for $m\ge2$ the
+polygon above times an $(m-2)$-dimensional box satisfies
+$$\bar n(P\times[-1,1]^{m-2})+1=\frac{515}{57}3^{m-2}>3^m.$$ Thus the
+broader existence question mentioned in the introduction of the source,
+with threshold $3^m-1$, also has a positive answer in every dimension.
+This product argument is not a higher-dimensional smoothness assertion.
+
 #### Scope and prior.
 
 The classical upper bound $12$ and the centrally symmetric bound $8$ are
