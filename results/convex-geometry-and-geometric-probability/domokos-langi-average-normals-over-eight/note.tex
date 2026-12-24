@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{A convex plane body with mean normal count greater than eight}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Domokos and L\'angi (2014/2015) asked whether the mean number of normals through a uniformly chosen interior point of a convex plane body can exceed eight. An explicit hexagon has mean $458/57>8$, by exact strip-area computation. A smoothing argument yields an analytic strictly positively curved example as well.
+\end{abstract}
+\section{Question}
+Write $n(K,c)$ for the number of normals of $K$ passing through $c$. Following Domokos and L\'angi~\cite[Definition~1]{dl}, define\[\bar n(K)=|K|^{-1}\int_K n(K,c)\,dc.\] At a nonsmooth boundary point a normal means a line perpendicular to a supporting line, starting at that point. Their Question~1~\cite[\S4, p.~11 of the preprint]{dl} asks whether $\bar n(K)>8$ is possible. The issue is distinct from the maximum normal count or the mean over the boundary.
+\begin{theorem}
+The convex polygon with vertices in cyclic order
+\[
+(0,6),(0,3),(1,1),(3,0),(6,3),(6,6)
+\]
+has $\bar n(P)=458/57>8$. There also exists a real-analytic strictly positively curved plane convex body $K$ with $\bar n(K)>8$.
+\end{theorem}
+\section{Exact polygon calculation}
+For a convex polygon with strictly turning vertices $v_i$, let $d_i=v_{i+1}-v_i$ and
+\[
+S_i=\{c:0\le(c-v_i)\cdot d_i\le |d_i|^2\}.
+\]
+For almost every interior point $c$, the normals starting on the relative interior of edge $i$ are exactly the unique strict distance minimum on that edge when $c$ belongs to the interior of this strip. At a vertex $v$, the vector $c-v$ is a positive combination of its inward-pointing incident edge vectors $e,f$. This vertex is a normal point exactly when $(c-v)\cdot e$ and $(c-v)\cdot f$ are both positive, outside the exceptional perpendicular lines through vertices. The distance then strictly decreases when moving away from the vertex on either edge, so the vertex is a strict local maximum of squared distance. Both products cannot be negative, since their appropriate positive combination is $|c-v|^2$. All other vertices are locally monotone. Distinct maxima and minima alternate around the boundary, since the distance function is piecewise quadratic with a finite set of strict extrema. Hence
+\[
+n(P,c)=2\sum_i\mathbf1_{S_i}(c),\qquad
+\bar n(P)=\frac{2}{|P|}\sum_i|P\cap S_i|.
+\]
+This is also consistent with Hann's face-wedge formulas reported in the original survey.
+  
+The displayed polygon is convex: the oriented edges each leave every other vertex strictly to their left. Its area is $57/2$. Clipping by both halfplanes of each perpendicular strip and applying the shoelace formula gives the exact table, in cyclic edge order:
+\[
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\\hline
+ |P\cap S_i|&18&55/4&55/4&45/2&18&57/2
+\end{array}
+\]
+The calculation is elementary: for a halfplane $F(x)\ge0$ with affine $F$, an edge with opposite-sign endpoint values at $a,b$ is clipped at
+$a+[F(a)/(F(a)-F(b))](b-a)$, then the surviving cyclic vertices are used in the area formula. The companion \texttt{check.py} replays the complete calculation with rational arithmetic. The sum of the six areas is $229/2$, proving
+\[
+\bar n(P)=\frac{2(229/2)}{57/2}=\frac{458}{57}=8+\frac{2}{57}.
+\]
+\section{Smooth approximation}
+Translate $P$ so the origin lies in its interior. With $n(\theta)=(\cos\theta,\sin\theta)$ and $z_i=v_i\cdot n(\theta)$, set
+\[
+h_\epsilon(\theta)=\epsilon\log\sum_i e^{z_i(\theta)/\epsilon}.
+\]
+Then $h_P\le h_\epsilon\le h_P+\epsilon\log 6$; differentiating twice gives
+$h_\epsilon+h_\epsilon''=\epsilon H(p)+\epsilon^{-1}\operatorname{Var}_p(z_i')>0$, where $p_i$ are the positive exponential weights and $H$ their entropy. Thus $h_\epsilon$ is the support function of a real-analytic positively curved convex body $K_\epsilon$. As $\epsilon\downarrow0$, $P\subseteq K_\epsilon$ and the radial parametrizations converge uniformly, since $P$ contains a fixed positive-radius disk and $K_\epsilon\subset P+\epsilon(\log6)B_2$.
+  
+For each fixed generic interior point $c\in P$, all its finitely many strict local distance extrema admit separated closed angular arcs with strict comparisons against both endpoints. Uniform convergence of the radial distance functions preserves these comparisons for sufficiently small $\epsilon$ depending on $c$. Every preserved extremum yields a distinct normal of $K_\epsilon$ through $c$. Therefore
+$\liminf_{\epsilon\downarrow0} n(K_\epsilon,c)\ge n(P,c)$ almost everywhere on $P$. The normal count is measurable: at least $k$ different stationary normal parameters can be expressed as a countable union over a positive lower angular separation bound of closed projections of compact tuples of boundary parameters. Fatou's lemma and area convergence give
+\[
+\liminf_{\epsilon\downarrow0}\bar n(K_\epsilon)
+\ge \bar n(P)>8.
+\]
+This proves the stronger smooth existence statement.
+\paragraph{Scope and prior.}
+The classical upper bound $12$ and the centrally symmetric bound $8$ are described by Domokos and L\'angi, with earlier work of Santal\'o, Hann and Hug credited. We answer their explicit Question~1; we do not determine the global supremum or answer the separate surface mean conjecture.
+\paragraph{AI Usage.} OpenAI Dot found the hexagon and derived the exact polygon calculation and smoothing argument.
+\paragraph{AI Reviewers.} Independent review checked the primary definition, strict extrema, rational area calculation and Fatou argument.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
