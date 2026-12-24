@@ -1,0 +1,2 @@
+# Proof
+See [the note](note.tex), Sections 2–3. Count strict maps via standardized tie patterns and binomial choices of ordered levels. For the positive sign, two two-point layers force negative covariance by log-concavity of binomial coefficients. For the negative sign, disjoint two- and three-chains below a final antichain give a strictly positive sum of two-by-two binomial minors. Linear-extension limits have equality in both examples.

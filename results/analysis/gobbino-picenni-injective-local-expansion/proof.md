@@ -1,0 +1,2 @@
+# Proof
+See Sections 2–3 of [the complete note](note.tex). Permute canonical binary digits so early output digits include exponentially remote binary positions, then encode in a ternary Cantor expansion. Agreement on all early digits has exponentially small relative measure inside short input intervals by independent counting in dyadic cells; any disagreement gives a quotient growing to infinity. This proves the original absolute local-expansion property and injectivity with null image.

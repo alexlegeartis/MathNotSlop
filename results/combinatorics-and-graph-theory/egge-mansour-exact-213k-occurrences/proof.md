@@ -1,0 +1,2 @@
+# Proof
+See the full formula and derivation in [the TeX](note.tex). The known maximum decomposition gives exact 213…j occurrence transfers. Binomial-weighted profiles shift depth by Pascal's identity, so positive inversion weight forces finite coefficient polynomials; the remaining zero-weight depths iterate a fractional linear map. Expanding its power gives the rational generating function and its unique leading pole.

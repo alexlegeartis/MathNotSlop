@@ -1,0 +1,2 @@
+# Proof
+See the complete [TeX](note.tex), Sections 2–3. Variable-length Cantor gaps concentrate nonzero slopes in disjoint intervals avoiding the integrand's high spikes. A single sum controls all earlier gaps, giving every exponent below one and derivative zero a.e. For the L¹ endpoint, averaged bad endpoint sets shrink as o(1/μ) by density and dominated convergence. The authors' local expansion inequality then forces the required lower slope density and infinite energy.

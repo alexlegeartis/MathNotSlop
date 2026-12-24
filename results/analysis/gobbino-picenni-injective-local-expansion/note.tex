@@ -1,0 +1,49 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{An Injective Local Expansion into a Cantor Set}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer Open Problem 5 of Gobbino and Picenni (2022) affirmatively, contrary to their expectation. There is a Borel injection from $(0,2)$ into a null subset of $(0,1)$ for which the approximate limit of the absolute difference quotient is $+\infty$ at every point.
+\end{abstract}
+\section{The problem}
+Gobbino and Picenni \cite[Open problem 5, Eq.~(6.3), p.~27]{gp}, following their 2020 preprint, ask for a measurable injection $\varphi:(0,2)\to(0,1)$ with
+\[
+ \operatorname*{ap\,liminf}_{h\to0^+}
+ \left|\frac{\varphi(x+h)-\varphi(x)}h\right|\ge1
+ \qquad\text{for a.e. }x.
+\]
+The authors suspect the answer is negative even if the approximate limit is required to be $+\infty$. Our construction gives that stronger property at every point, with null image. The absolute value in the stated problem is essential; we make no claim about a signed approximate derivative or the separate Open Problem 4.
+\section{Digit permutation}
+For $0<t<1$ write $t=\sum_{i\ge1}b_i(t)2^{-i}$ in its canonical binary expansion, choosing trailing zeros at dyadic rationals. Define a permutation $\pi$ of the positive integers by
+\[
+ \pi(2j-1)=2^j,\qquad
+ \pi(2j)=\text{the $j$th smallest positive integer outside }\{2,4,8,\ldots\}.
+\]
+Set
+\[
+ \varphi(x)=\frac14+\frac12\sum_{k\ge1}\frac{2b_{\pi(k)}(x/2)}{3^k}.
+\]
+The image is contained in a scaled middle-third Cantor set, hence has Lebesgue measure zero. The map is Borel as a uniformly convergent series of Borel digit functions. If two inputs differ, their permuted binary sequences first differ at some index $k$. The leading ternary difference before scaling is $2\cdot3^{-k}$, and the total possible opposing tail is $3^{-k}$. Their images therefore differ by at least $3^{-k}/2$, proving injectivity on the whole open interval.
+\section{Uniform approximate expansion}
+Fix $x\in(0,2)$, take $0<r<2-x$, and choose $n$ so that $2^{-n-1}\le r<2^{-n}$. Put $m=\lfloor n/4\rfloor$. If the first $m$ permuted digits of $x/2$ and $(x+h)/2$ differ for $0<h<r$, then
+\[
+ \frac{|\varphi(x+h)-\varphi(x)|}{h}\ge
+ \frac{3^{-m}}{2r}\longrightarrow+\infty
+ \qquad(n\to\infty).
+\]
+We bound the exceptional proportion on which all first $m$ permuted digits agree. At least
+\[
+ q=\max\big(0,\lceil m/2\rceil-\lfloor\log_2(n+2)\rfloor\big)
+\]
+of those prescribed input-bit indices exceed $n+2$: use the early odd indices of the permutation. Partition $(0,1)$ into dyadic cells of size $\ell=2^{-n-2}$. Within any entire cell the first $n+2$ bits are fixed, and specifying the values of $q$ later distinct bits leaves exactly a fraction $2^{-q}$ of its Lebesgue measure. This follows by subdividing into equal dyadic subcells up to the largest specified bit index; the dyadic endpoints have measure zero.
+\par
+The interval $(x/2,(x+r)/2)$ has length between $\ell$ and $2\ell$ and meets at most three cells, ignoring endpoints. Therefore the relative measure of increments with all these early permuted digits unchanged is at most $3\cdot2^{-q}$, which tends to zero uniformly in $x$. For every fixed positive threshold $A$ the measure proportion of increments with absolute quotient below $A$ tends to zero. This is precisely the claimed one-sided approximate limit $+\infty$ at every $x$. The same proof gives the two-sided assertion by considering left increments separately. The image is null and the map injective, completing the requested construction.
+\paragraph{Scope and priority.} This construction uses classical binary and ternary expansions, but the sparse digit permutation supplies the quantitative relative-measure bound needed for the exact question. We checked the stated primary version, related nonlocal-functional literature, and Left to Solve; no matching solution was found. It does not resolve Open Problem 4 or the original broader constant-function question.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the digit-permutation construction and approximate-expansion estimate.
+\paragraph{AI Reviewers.} Independent root AI review checked the original absolute-value formulation, binary endpoint convention, ternary separation, bit-count and uniform relative-measure estimate. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}

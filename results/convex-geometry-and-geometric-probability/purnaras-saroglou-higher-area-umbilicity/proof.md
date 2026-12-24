@@ -1,0 +1,2 @@
+# Proof
+See the complete argument in [the TeX](note.tex), Sections 2–3. A planar disk with singular atomless surface area measure is thickened to a strictly convex body. Its support function on the patch is the planar support, with zero a.e. Hessian and vanishing higher area measures by the rank-one smooth approximation and parallel-body polynomial. Its inverse image is a noncircular planar convex boundary.

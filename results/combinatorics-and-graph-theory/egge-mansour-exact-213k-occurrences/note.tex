@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact Occurrences of $213\cdots k$ in Schr\"oder Permutations}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We solve Egge and Mansour's Problem 5 (2002/2003) by giving a rational generating function for permutations avoiding $1243$ and $2143$ with exactly $r$ occurrences of $213\cdots k$, for every $k\ge3$ and $r\ge2$. A finite polynomial recurrence determines the numerator independently of the target permutation length. We also obtain the sharp coefficient asymptotic $K_{k,r}n^r\rho_k^{-n}$ with explicit constant and identify the unique dominant singularity.
+\end{abstract}
+\section{The problem and the decomposition}
+Let $\mathcal C=\operatorname{Av}(1243,2143)$. Egge and Mansour \cite[Section 9, Problem 5]{em} ask for the generating function for elements of $\mathcal C$ with exactly $r\ge2$ occurrences of $213\cdots k$ for $k\ge3$. They already give $r=0,1$; their result for exactly $r$ increasing subsequences is a different pattern. We use their maximum decomposition (Propositions 3.3 and 3.6).
+\par
+A nonempty element of $\mathcal C$ is a singleton, a leftmost maximum $n$ followed by a nonempty permutation in $\mathcal C$, or a product $A*B$ of two nonempty elements with length $|A|+|B|$. In this last product write $\widetilde A\,n\,\widetilde B$: $\widetilde A$ has the type of $A$, with one low entry $p$ (the first entry of $B$), all its other entries larger than any entry of $B$, and $\widetilde B$ is $B$ with $p$ deleted. Thus the standardized subpermutations share only $p$, and $n$ is separate.
+\par
+Let $t_j$ count occurrences of $213\cdots j$, $j\ge3$, and let $t_2$ count inversions. Directly from the decomposition,
+\begin{align*}
+ t_j(n\pi)&=t_j(\pi),\\
+ t_j(A*B)&=t_j(A)+t_j(B)+t_{j-1}(A),\\
+ t_2(n\pi)&=t_2(\pi)+|\pi|,\\
+ t_2(A*B)&=t_2(A)+t_2(B)+|A|(|B|-1).
+\end{align*}
+Indeed, an occurrence of length $j\ge3$ cannot contain a high $A$ entry and a later $B$-suffix entry: once a high entry has appeared the necessary increasing tail cannot be completed from the lower suffix, including the case where a lower suffix entry supplies the second entry. Occurrences using $n$ have it last and correspond to one shorter occurrence within $A$. A leading maximum cannot be used. The extra inversions are the $|A|$ high entries (including $n$) with each $B$-suffix entry. The two subpermutations share only one position.
+\section{Finite polynomial calculation}
+Fix $k\ge3$ and $r\ge1$, put $m=k-2$, $w_d=\binom d m$ and define
+\[
+ S_d(\pi)=\sum_{j=2}^k\binom d{k-j}t_j(\pi),\qquad
+ F_d(x,y)=\sum_{\pi\in\mathcal C}x^{|\pi|}y^{S_d(\pi)}
+ \pmod{y^{r+1}}.
+\]
+In particular $S_0=t_k$. Pascal's identity and the preceding formulas give
+\[
+ S_d(n\pi)=S_d(\pi)+w_d|\pi|,\quad
+ S_d(A*B)=S_{d+1}(A)+S_d(B)+w_d|A|(|B|-1).
+\]
+Let $D$ be the least $d\ge m$ with $w_d>r$; then $D\le m+r$. At that depth only increasing permutations survive truncation, and $F_D=1/(1-x)$.
+\par
+For $d=D-1,\ldots,m$ put $R_d=\lfloor r/w_d\rfloor$. In the ring of series truncated at $y^{r+1}$ the exact recursion is
+\begin{align*}
+ F_d={}&1+xF_{d+1}
+ +\sum_{\ell=1}^{R_d} x^{\ell+1}y^{w_d\ell}[x^\ell]F_d\\
+ &+\sum_{\substack{a\ge1,b\ge2\\a(b-1)\le R_d}}
+ x^{a+b}y^{w_da(b-1)}([x^a]F_{d+1})([x^b]F_d).
+\end{align*}
+The first two terms collect the empty permutation, singleton and products with $B$ singleton. Every coefficient of $F_d$ on the right has strictly smaller degree in $x$ than its output. Thus calculate coefficients through $R_d+1$ first and then evaluate the finite sums. Since $a+b\le a(b-1)+2$, positive-weight sums have degree at most $r+2$. It follows that
+\[
+ F_m=\frac1{1-x}+P(x,y),\qquad
+ P\in y\mathbb Z_{\ge0}[x,y]/(y^{r+1}),\quad \deg_xP\le2r+1.
+\]
+The positive-weight terms of degree one in $y$ at $d=m$ arise only from a unary child of length one and two binary children of lengths one and two; deeper $w_d>1$. Hence $[y]P=x^2(1+x)$.
+\section{The rational generating function}
+For $d<m$ we have $w_d=0$ and the decomposition simplifies to
+\[
+ F_d=\mathcal L_x(F_{d+1}),\qquad
+ \mathcal L_x(z)=\frac{2-z}{2-x-z}.
+\]
+Define polynomials $Q_0=1$, $Q_1=1-x$ and $Q_j=(1-x)Q_{j-1}-xQ_{j-2}$ for $j\ge2$.
+\paragraph{Theorem.}
+For every $k\ge3,r\ge1$, the required generating function is
+\[
+ x^{k-2}(1-x)^2\sum_{j=1}^r
+ \frac{((1-x)Q_{k-3}(x))^{j-1}[y^r]P(x,y)^j}
+ {Q_{k-1}(x)^{j+1}},
+\]
+where the finite recursion above determines $P$.
+\paragraph{Proof.}
+The matrix of $\mathcal L_x$ is $M=\left(\begin{smallmatrix}-1&2\\-1&2-x\end{smallmatrix}\right)$, with determinant $x$. Let $(c,d)$ be the bottom row of $M^m$. Cayley--Hamilton gives $c=-Q_{m-1}$ and $c+(1-x)d=Q_{m+1}$, by the initial values at $m=0,1$ (take $Q_{-1}=0$). Use the difference formula for a fractional linear map with determinant $x^m$, at inputs $z_0=(1-x)^{-1}$ and $z_0+P$. Expanding the denominator geometrically in $P$ gives
+\[
+ \mathcal L_x^m(z_0+P)-\mathcal L_x^m(z_0)
+ =\frac{x^m(1-x)^2}{Q_{m+1}^2}P
+ \sum_{h\ge0}\left(\frac{(1-x)Q_{m-1}}{Q_{m+1}}P\right)^h .
+\]
+Taking $[y^r]$ establishes the formula, and the finite recurrence computes it without enumeration at the target $n$. When $r=1$, substitution of $[y]P=x^2(1+x)$ recovers the known formula. For $r=2$, the polynomial coefficient $[y^2]P$ is $3x^3+3x^4$ if $k=3$, and $2x^3+2x^4$ if $k\ge4$.
+\section{Sharp asymptotics}
+The recurrence gives $Q_j(x)=x^{j/2}U_j((1-x)/(2\sqrt x))$ in terms of Chebyshev polynomials of the second kind. All zeros of $Q_j$ are positive and simple, since the argument is strictly decreasing from $+\infty$ to $-\infty$ on $x>0$. Let
+\[
+ \rho=\big(\sqrt{1+c^2}-c\big)^2,\quad c=\cos(\pi/k).
+\]
+This is the smallest zero of $Q_{k-1}$. It is in $(0,1)$, $Q_{k-3}(\rho)>0$, and $Q'_{k-1}(\rho)<0$. The term $j=r$ is the unique pole of order $r+1$ at $\rho$, since $[y^r]P^r=(x^2(1+x))^r$. Other terms have pole order at most $r$, and every other pole is farther from zero. Extracting coefficients of the leading pole proves the sharp asymptotic $K_{k,r}n^r\rho^{-n}$, with
+\[
+ K_{k,r}=\frac{\rho^{k-2}(1-\rho)^{r+1}Q_{k-3}(\rho)^{r-1}
+ (\rho^2(1+\rho))^r}{r!(-\rho Q'_{k-1}(\rho))^{r+1}}.
+\]
+\paragraph{Prior work and verification.} Egge and Mansour's maximum decomposition, Chebyshev approach, and $r=0,1$ formulas are explicitly used and credited. Reifegerste \cite{reif} resolves other open problems about diagrams and Schr\"oder permutations, not the exact positive occurrence counts here. Direct enumeration through $n=8$, $k=3,\ldots,6$, $r=0,\ldots,6$ was checked during discovery, e.g. for $n=8,k=3$ the counts start $610,589,740,622,627,494,507$. The proof itself is analytic. No equivalent exact solution was found in the checked literature.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the occurrence-profile transfer and finite rational recurrence.
+\paragraph{AI Reviewers.} Independent root AI review checked the primary problem, the cross-occurrence identities, the recursion, and the dominant-pole calculation. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
