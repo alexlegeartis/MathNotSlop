@@ -1,0 +1,43 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{A Counterexample to Kalai's Absorption-Time Conjecture}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We refute Gil Kalai's absorption-time conjecture, recorded in 1995 as Open Problem 9.27 of Aldous and Fill. A downward Markov chain can have their cut parameter at most four and mean absorption time of order at least the square root of its number of states. More generally any fixed cut parameter bound greater than one permits a power-law absorption time.
+\end{abstract}
+\section{The question}
+Aldous and Fill \cite[\S9.6.3, Open Problem 9.27, p.332]{af} consider a Markov chain on $\{1,\ldots,n\}$ with $p(1,1)=1$ and $p(i,j)=0$ for $j\ge i\ge2$. Let $T_1$ be the first hitting time of state 1. For each nonempty $A\subset\{2,\ldots,n\}$ define
+\[
+ \kappa=\max_A\frac{|A||A^c|}{n\sum_{i\in A,j\notin A}p(i,j)}.
+\]
+Kalai asks whether $\max_i\mathbb E_i T_1$ is bounded by a polynomial in $\kappa\log n$.
+\paragraph{Theorem.} The answer is negative. For every $\kappa_0>1$ there are downward chains of unbounded size $n$ with $\kappa\le\kappa_0$ and $\max_i\mathbb E_iT_1\ge c n^\delta$ for constants $c,\delta>0$ depending only on $\kappa_0$. In particular $\kappa\le4$ permits $\Omega(\sqrt n)$ absorption time.
+\section{Construction}
+Choose a branching integer $b\ge2$, a success probability $p\in(0,1)$, an integer depth $k\ge2$ and $M=\lceil p^{-k}\rceil$. The states other than the sink are $(t,w)$ with $1\le t\le M$ and a word $w$ of length $0,\ldots,k-1$ on $b$ symbols. At every step with $t>1$, with probability $1-p$ move to $(t-1,\varnothing)$. With probability $p$, if $|w|<k-1$, append a uniform random symbol to $w$ and decrease $t$; otherwise move to the sink. At $t=1$ move to the sink; we still mark a probability-$p$ portion of the transition as a success. Label the states by increasing $t$ after the sink, so all transitions strictly decrease labels.
+\par
+Let $S$ denote the subtransition matrix of success-marked transitions. Every nonsink row of $S$ has sum $p$; each nonsink column has sum at most $p/b$, since a nonempty word has a unique prefix predecessor and the empty word has no success predecessor. Hence, for every admissible $A$,
+\[
+ \sum_{i\in A,j\notin A}p(i,j)
+ \ge\sum_{i\in A,j\notin A}S_{ij}
+ \ge p(1-1/b)|A|.
+\]
+It follows immediately that $\kappa\le[p(1-1/b)]^{-1}$.
+\par
+Start at $(M,\varnothing)$. Until the horizon $M$, absorption requires $k$ consecutive successes, independent Bernoulli trials of parameter $p$. For $m=\lfloor p^{-k}/2\rfloor<M$, a union bound gives $\mathbb P(T_1\le m)\le mp^k\le1/2$. Thus $\mathbb E T_1\ge m/2=\Omega(p^{-k})$. The state count is
+\[
+ n=1+M( b^k-1)/(b-1),
+\]
+so for fixed $p,b$ the mean is $\Omega(n^{\log(1/p)/\log(b/p)})$. Taking $p=1/2,b=2$ gives the stated square-root example. For any $\kappa_0>1$, choose $p$ close to one and $b$ sufficiently large that $p(1-1/b)>1/\kappa_0$. This proves the theorem.
+\section{Two strengthenings}
+The cut parameter may even tend to one: choose $p_k=1-k^{-1/2}$ and $b_k=\lceil\sqrt k\rceil$. The singleton lower bound $(n-1)/n$ and the upper bound above give $\kappa\to1$. Yet $\log n=O(k\log k)$ and $\mathbb ET_1\ge c\exp(\sqrt k)$, which is superpolynomial in $\log n$.
+\par
+For fixed $p,b$ with strict slack in the bound on $\kappa$, every allowed downward entry can be made positive by mixing the chain with the uniform transition over all lower labels, with weight $M^{-2}$. Cut outflow decreases by at most a factor $1-M^{-2}$; the first $m$ steps agree with the original with probability at least $1-mM^{-2}=1-o(1)$. Thus the counterexample is robust to that additional requirement, although the original question does not impose it.
+\paragraph{Scope and priority.} The proof is a complete negative answer for the downward-chain formulation, not a claim about reversible chains or general Cheeger inequalities. Primary literature and Left to Solve were checked without finding a matching solution.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the branching success-chain construction and cut comparison.
+\paragraph{AI Reviewers.} Independent root AI review checked the original formulation, all cut bounds, the consecutive-success estimate and scaling. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}

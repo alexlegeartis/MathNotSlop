@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Independent Renewal Sampling with Only a Finite First Moment}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We resolve two conjectures of Glynn and Sigman (1998). Mere stochastic boundedness, even uniform integrability, does not ensure that time averages equal independently sampled averages. For bounded processes, however, every spread-out renewal law with finite positive mean suffices. The proof uses a rate-free coupling of delayed renewals and lagged martingale averages. We also give the sharp stochastic-envelope condition for universal correctness under Poisson sampling.
+\end{abstract}
+\section{The original questions}
+Let $X$ be a jointly measurable process independent of a renewal sampler at times $T_j$. Assume $(1/t)\int_0^tX_s\,ds\to\alpha$ almost surely. Glynn and Sigman \cite[Theorem 4.1]{gs} prove
+\[
+ \frac1n\sum_{j=1}^n X_{T_j}\longrightarrow\alpha\quad\text{almost surely}
+\]
+when $X$ is bounded, the cycle law $L$ is spread-out, and $\mathbb E L^{1+\epsilon}<\infty$ for some $\epsilon>0$. In \cite[\S4.1, comments 1 and 2]{gs}, they ask whether boundedness can be replaced by stochastic boundedness, and whether $\mathbb E L<\infty$ suffices respectively. The first answer is negative, the second affirmative.
+\section{Stochastic boundedness is insufficient}
+On each $[n,n+1)$, $n\ge1$, put a pulse of height $n^2$ and length $n^{-2}$, shifted cyclically by an independent uniform random offset. Elsewhere set the process to zero. Every unit integral is exactly one, so the time average tends to one. Its one-time laws are uniformly stochastically bounded, since for $M>0$
+\[
+ \sup_t\mathbb P(X_t>M)\le\sup_{n^2>M}n^{-2}\longrightarrow0.
+\]
+On the other hand, the total Lebesgue measure of all pulses is $\sum_n n^{-2}<\infty$. An independent unit-rate Poisson sampler therefore hits only finitely many pulses almost surely, conditionally on their locations. The sampled average tends to zero. This modifies the deterministic unbounded pulse example already given by Glynn and Sigman, by enforcing uniform marginal tail control.
+\par
+Even uniform integrability is insufficient. Instead for $n\ge2$ choose height $n$ and length $1/(n\log n)$. The time average is zero and $\sup_t\mathbb E[X_t\mathbf1_{X_t>M}]\le\sup_{n>M}1/\log n\to0$. The total pulse support now has infinite measure, so independent Poisson sampling hits infinitely many pulses; a hit in $[n,n+1)$ contributes $n$ to the sampled sum. The Poisson counting law of large numbers gives sampled limsup at least one.
+\section{A finite mean suffices}
+We first fix a deterministic measurable bounded path $x$, $|x|\le C$. Let the sampler have spread-out cycle distribution with finite positive mean $m$, and $\lambda=1/m$. Successful renewal coupling to an equilibrium process $N$ after a finite random time follows from \cite[Theorem 2.3, p.146]{asm}, already invoked in the original proof. Such a coupling changes only finitely many terms. Use a stationary two-sided version $N$ and let $\mathcal F_i$ be its history through integer $i$, with age $A_i$. At deterministic integers there is almost surely no point, since the intensity measure is $\lambda\,ds$.
+\par
+Given the history through $i$, the future is a delayed renewal process with first residual distributed as $L-A_i$ conditional on $L>A_i$, followed by ordinary i.i.d. cycles. For any first-delay distribution, the count in any unit interval is dominated by one plus the ordinary renewal count in a unit interval: condition on the first point in that interval. The latter has uniformly bounded moments, since for $u>0$,
+\[
+ \mathbb P(N_{\rm ord}(1)\ge j)\le e^u(\mathbb E e^{-uL})^j.
+\]
+Let $\eta_k(a)$ be the total variation norm of the signed difference between the delayed renewal mean counting measure on $[k,k+1)$ (translated to $[0,1)$) at age $a$ and the stationary intensity measure. The function is measurable, for example by a countable rational interval algebra, and is uniformly bounded by the count bound. Applying successful coupling again to the two delayed/equilibrium processes, with finite coupling time $\tau$, yields
+\[
+ \eta_k(a)\le
+ \mathbb E[(N_a([k,k+1))+N_*([k,k+1)))\mathbf1_{\tau>k}]
+ \le C_0\sqrt{\mathbb P(\tau>k)}\to0
+\]
+for each proper residual distribution. No convergence rate is needed.
+\par
+Write $Y_i=\int_{[i,i+1)}x(s)\,dN(s)$, measurable in $\mathcal F_{i+1}$. For fixed integer $k\ge1$,
+\[
+ \left|\mathbb E[Y_i\mid\mathcal F_{i-k}]
+       -\lambda\int_i^{i+1}x(s)ds\right|\le C\eta_k(A_{i-k}).
+\]
+The differences $D_i=Y_i-\mathbb E[Y_i\mid\mathcal F_{i-k}]$ split into $k+1$ residue classes of martingale differences because the preceding index in a class is $i-k-1$. Their second moments are uniformly bounded. Convergence of each weighted martingale series, followed by Kronecker's lemma, gives $n^{-1}\sum_{i<n}D_i\to0$ almost surely. Finitely many initial indices do not matter.
+\par
+Birkhoff's theorem applied to the stationary age process shows that the limsup absolute discrepancy between $n^{-1}\sum_{i<n}Y_i$ and $\lambda n^{-1}\int_0^n x(s)ds$ is bounded by $C\mathbb E[\eta_k(A_0)\mid\mathcal I]$, where $\mathcal I$ is the integer-shift invariant field. Replace $\eta_k$ by the bounded decreasing envelopes $\sup_{j\ge k}\eta_j$; conditional dominated convergence sends the bound to zero as $k\to\infty$. All the almost-sure statements concern countably many $k$.
+\par
+Thus the scaled sampled sum and time integral differ by $o(1)$ at integer times. At general times the final unit count divided by time converges to zero by the uniform second-moment bound and Borel--Cantelli. Finally $N(t)/t\to\lambda$ by the renewal strong law. The desired result follows, first for each deterministic bounded path and then for an independent random bounded process by conditioning and Fubini.
+\par
+For ordinary renewal sampling starting at zero, spread-out is itself necessary for this universal bounded-process conclusion: if every convolution power of the cycle law is singular, a common Borel null set carrying all those laws gives a deterministic indicator with time average zero and sampled average one.
+\section{A sharp envelope condition for Poisson sampling}
+For an independent unit-rate Poisson sampler, let $Z$ be a nonnegative finite-valued random variable, and assume each $|X_s|$ is stochastically dominated by $Z$. Universal agreement for all such processes having finite almost-sure time averages is equivalent to $\mathbb E[Z\log(1+Z)]<\infty$.
+\par
+For sufficiency, condition on the independent path by enlarging the Poisson filtration. The expected number of sampled observations with $|X_s|>s$, $s\ge1$, is at most $\mathbb EZ<\infty$. Also
+\[
+ \mathbb E\int_1^\infty\!\frac{|X_s|\mathbf1_{|X_s|>s}}sds
+ \le\mathbb E[Z\log^+ Z]<\infty.
+\]
+The large observations therefore have vanishing contribution to both averages (continuous Kronecker for the time integral). For the remaining observations use the weighted compensated Poisson integral with integrand $s^{-1}X_s\mathbf1_{|X_s|\le s}$. It is bounded in $L^2$, by integrating
+\[
+ \mathbb E[X_s^2\mathbf1_{|X_s|\le s}]\le2\int_0^s u\mathbb P(Z>u)du
+\]
+against $s^{-2}ds$, obtaining at most $2\mathbb EZ$. Its almost-sure convergence and integration by parts show that the unweighted compensated integral divided by time tends to zero. The Poisson counting law of large numbers completes the proof.
+\par
+For necessity, first assume $m=\mathbb EZ<\infty$ but $\mathbb E[Z\log(1+Z)]=\infty$. Choose $h_0>0$ with $p_0=\mathbb P(Z\ge h_0)>0$, $0<b\le\min(1,h_0p_0/4)$, and $\gamma=1/[2(1+m)]$. Independently for each dyadic block $[2^j,2^{j+1})$, activate it by choosing a height $H_j$ from the subprobability law
+\[
+ \gamma h\,\mathbf1_{h\ge \max(h_0,2^{j+1})}\,dF_Z(h);
+\]
+with the remaining probability leave the block inactive. A bounded baseline $Y$ uses independent random cyclic shifts of a height-$h_0$ pulse of length $b/h_0$ per unit. On an active block instead use pulse height $H_j$ and length $b/H_j$. Each unit integral is $b$, so the time average is $b$. The high-pulse marginal is bounded by $\gamma b\,dF_Z$ restricted above the block threshold, and baseline probability is at most $p_0/4$; thus $|X_s|\le_{\rm st} Z$. The expected total length of high pulses is at most
+\[
+ \gamma b\sum_j 2^j\mathbb P(Z\ge2^{j+1})\le\gamma b\,\mathbb EZ.
+\]
+Hence only finitely many high-pulse hits occur almost surely. The activation probabilities sum to infinity because $\mathbb E[Z\log(1+Z)]=\infty$, and activations are independent. At the end of infinitely many active blocks the sampled sum is at most the baseline sampled sum before the block plus a finite total high contribution. The baseline has sampled average $b$, so the sampled averages have liminf at most $b/2$.
+\par
+If $\mathbb EZ=\infty$, one can obtain a stochastically dominated law with finite mean but infinite logarithmic moment by thinning on disjoint finite bands $[A_j,B_j)$ with $A_j\ge e^{j^3}$ and $H_j=\mathbb E[Z\mathbf1_{Z\in[A_j,B_j)}]\ge1$: retain the value on each band with probability $1/(j^2H_j)$, otherwise give zero. The resulting mean is $\sum j^{-2}$ and logarithmic moment is infinite. The preceding counterexample applies.
+\paragraph{Scope and priority.} The original deterministic pulse example and renewal coupling are credited. The envelope equivalence is for Poisson sampling; the finite-mean and spread-out statement concerns bounded paths and ordinary/equilibrium renewal sampling as specified. Related literature and Left to Solve were searched without finding an equivalent resolution of the two 1998 comments.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the randomized pulse, lagged martingale, and sharp envelope arguments.
+\paragraph{AI Reviewers.} Independent root AI review checked both exact source comments, the coupling and martingale proof and the truncation/activation estimates. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
