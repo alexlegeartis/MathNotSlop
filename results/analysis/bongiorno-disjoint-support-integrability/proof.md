@@ -1,0 +1,2 @@
+# Proof
+The full proof is in [the TeX](note.tex), Sections 2–3. Correct residual primitive mesh endpoint values with indicators of fresh compact nowhere dense supports. Insert opposite-mass terms in disjoint slots to make absolute integral infinite on every interval without changing the uniform limit. With target primitive zero, all finite interval sums vanish, but an HK primitive would be ACG_* and Baire's theorem would imply integrability on some nonempty interval.

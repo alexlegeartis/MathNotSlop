@@ -1,0 +1,3 @@
+# Proof
+
+Full formal mathematical derivation is in [the note](note.tex), Sections 2–3. The short counterexample convolves the Laplace density with a small rescaling of the real signed inverse Fourier kernel of exp(-t^4). Uniform log-Lipschitzness preserves positivity. Its log MGF differs only in the fourth cumulant. The stronger result chooses a convex superlinear potential with slowly changing slope, and obtains positivity for every signed kernel of a prescribed even leading polynomial degree by comparison with its exponential tilt. This realizes arbitrary polynomial MGF ratios with entire MGFs. See the note for uniform constants and earlier literature.
