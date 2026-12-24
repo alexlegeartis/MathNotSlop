@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Average Linear Time for the Prefix-Normal Membership Tester}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove Conjecture 6.1 of Burcsi, Fici, Lipt\'ak, Raman and Sawada (2020): their exact two-phase prefix-normal membership tester runs in expected linear time for a uniformly random binary word. In fact, the first rejection test alone suffices, and both survivor probabilities have explicit periodic leading asymptotics.
+\end{abstract}
+\section{Question and result}
+A binary word is prefix normal if no substring has more ones than the prefix of equal length. Algorithm 7 in \cite[p.~15]{burcsi} first extracts maximal alternating blocks of ones and zeros. Writing $(k,t)$ for the initial lengths, it rejects a later block with one-run length greater than $k$; it also rejects adjacent blocks whose combined one-run lengths exceed $k$ while their total with the intervening zero-run is at most $k+t$. Otherwise the standard quadratic-time membership tester runs. Conjecture 6.1 in \cite{burcsi} asks whether the algorithm runs in average $O(n)$ time over all length-$n$ words.
+
+Let $P_n$ and $Q_n$ denote the probabilities of surviving respectively both filters and the first filter. Set
+\[
+ \Phi(u)=\sum_{j\in\mathbb Z}2^{u-j}\exp(-2^{u-j}).
+\]
+We prove
+\[
+ P_n=\frac{\Phi(\log_2 n)}{n}+O\left(\frac1{n\log n}\right),
+ \qquad Q_n=\frac{2\Phi(\log_2 n)}n+O(n^{-4/3}).
+\]
+The run encoding takes linear time, and either survivor probability is $O(1/n)$, so the expected full running time is $\Theta(n)$.
+\section{Run probabilities and elementary estimate}
+Words consisting of a single initial one-run followed by zeros, including the constant words, have total probability $(n+1)2^{-n}$. Words starting with zeros and followed by a one are rejected immediately. All others have prefix $1^k0^t1$ for $k,t\ge1$, of probability $2^{-k-t-1}$. Conditional on this prefix, continue beyond the last fixed one with an infinite fair word. Complete subsequent one/zero run pairs $(S_i,T_i)$ are mutually independent, with $\Pr(S_i=j)=\Pr(T_i=j)=2^{-j}$, $j\ge1$. Each cycle has mean length four and an exponential moment. The visible suffix is its initial segment of length $n-k-t$.
+
+We use
+\[
+ \sum_{k\ge1}2^{-rk}e^{-cv2^{-k}}=O(v^{-r}),\qquad v\ge1,\quad r,c>0.
+\]
+For $2^{-k}\le1/v$ use a geometric sum. Above this threshold group terms by dyadic distance from $1/v$ and use convergence of $\sum_{j\ge0}2^{rj}e^{-c'2^j}$.
+\section{The second filter when $t\ge2$}
+Discard $k$ or $t>n/4$, at exponentially small unconditional cost. Except with exponentially small conditional probability, at least $2\lfloor n/32\rfloor$ cycles fit within the remaining length by a Chernoff bound. In each disjoint pair of cycles the event $T_{2i-1}=1$, $S_{2i-1}+S_{2i}=k+1$ has probability $k2^{-k-2}$ and triggers the second filter, because $k+2\le k+t$. These events are independent in the infinite continuation. Thus the conditional survivor probability is at most
+$e^{-cnk2^{-k}}+e^{-cn}$ by a union bound, not by assuming the run count is independent.
+
+For $k\le(\log_2n)/2$ the first term is exponentially small in $\sqrt n$. For larger $k$, replace $k$ in the exponent by $(\log_2n)/2$ and apply the dyadic estimate with $r=1$ to the prefix weights. Summing over $t$ shows the total both-filter survivor contribution from $t\ge2$ is $O(1/(n\log n))$.
+\section{First filter and the leading asymptotic}
+For $t=1$ the second rule cannot trigger, since the proposed combined one-run length is at least $k+1$ and needs an intervening zero. Therefore it suffices to analyze the first rule. Restrict $k,t\le n^{1/4}$; the discarded weight is exponentially small in $n^{1/4}$. Put $A=n/4$, $m_\pm=\lfloor A\pm n^{2/3}\rfloor$ (round the upper one up), and $p=2^{-k}$. By exponential-moment Chernoff bounds, except with probability $e^{-cn^{1/3}}$, the first $m_-$ complete cycles fit in the visible suffix whereas the first $m_+$ cover it. This pathwise statement also handles the final truncated run. The conditional first-rule survivor probability lies between $(1-p)^{m_+}-e^{-cn^{1/3}}$ and $(1-p)^{m_-}+e^{-cn^{1/3}}$. Since $p\le1/2$,
+\[
+ |(1-p)^{m_\pm}-e^{-Ap}|
+ \le C e^{-cnp}(n^{2/3}p+np^2).
+\]
+This follows by the mean-value bound for exponential and $-\log(1-p)=p+O(p^2)$. Summation against the prefix weights, with the dyadic estimate for $r=2,3$, gives an error $O(n^{-4/3})$. For the first rule the sum of weights over $t\ge1$ is $2^{-k-1}$; for $t=1$ only it is $2^{-k-2}$. Hence
+\[
+ Q_n=\tfrac12\sum_{k\ge1}2^{-k}e^{-(n/4)2^{-k}}+O(n^{-4/3}),
+\]
+and $P_n$ is one half of this leading sum plus the $O(1/(n\log n))$ error above. Extending to all integer $k$ adds exponentially small terms. The period-one function $\Phi$ gives the stated formulas because $\log_2(n/4)$ differs from $\log_2 n$ by an integer. The series converges uniformly on compact intervals, with positive geometric and superexponential tails. Unfolding the Fourier integral on a period and substituting $y=2^u$ shows the Fourier coefficient at $m\in\mathbb Z$ is $\Gamma(1-2\pi i m/\log 2)/\log 2$. Thus the mean is $1/\log 2$ and the profile is nonconstant.
+
+\paragraph{Related work.} The first and second rejection rules and numerical experiments originate in \cite{burcsi}; the increasing finite first-filter ratio in their Table 3 does not imply it is unbounded. The asymptotic number of actual prefix-normal words was determined in \cite{balister}; it does not determine the false-positive rate of the filters. No improvement to worst-case membership is claimed. Targeted literature and the Left to Solve snapshot were checked.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) derived and wrote the probability proof.
+\paragraph{AI Reviewers.} A separate root-agent mathematical audit verified the exact algorithm, conditional renewal sandwich, tail estimates and leading constants. No human or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

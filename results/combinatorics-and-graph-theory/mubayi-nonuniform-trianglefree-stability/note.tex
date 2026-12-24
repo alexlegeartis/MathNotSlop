@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Strong Stability of Nonuniform Triangle-Free Set Families}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a fixed-deficit strong stability theorem answering Mubayi's question on nonuniform triangle-free set families. For $n\ge64$, any such family of nonempty subsets of $[n]$ of size at least $0.49\,2^n$ is contained in a star together with the other singletons. Its exact distance to an extremal template is therefore its cardinality deficit. Two elementary Boolean couplings isolate a Fourier character and then force it to be a coordinate.
+\end{abstract}
+\section{Original question and result}
+Three sets form a triangle if all pairwise intersections are nonempty but their triple intersection is empty. Mubayi \cite[Section 6, p.~290]{mubayi} asks whether the nonuniform triangle-free property is stable, or $t$-stable for some $t>1$. Milner's extremal cardinality and the classification of maximal-size families by Mubayi and Verstra\"ete \cite{mv} are known: the family
+\[
+ T_i=\{A\subseteq[n]:i\in A\}\cup\{\{j\}:j\ne i\}
+\]
+has size $2^{n-1}+n-1$ and is extremal. Keevash and Mubayi \cite[Theorems 2.4, 6.11]{km} later established stability for nonuniform systems with a vanishing relative deficit $O(n^{-5/8})$, concluding a common element in the central rank band. Their proof of the exact result also yields full inclusion at size at least $2^{n-1}$. We prove a constant-deficit result with exact containment.
+
+For $n\ge64$, suppose $\mathcal F\subseteq 2^{[n]}\setminus\{\varnothing\}$ is triangle-free and $|\mathcal F|\ge0.49\,2^n$. Then $\mathcal F\subseteq T_i$ for some $i$. Conversely every subfamily of $T_i$ is triangle-free. Therefore the minimum symmetric-difference distance to an extremal template is exactly $2^{n-1}+n-1-|\mathcal F|$. In particular this is 1-stability in the fixed relative deficit sense of the original problem.
+\section{First coupling: select a parity}
+Identify subsets with $\mathbb F_2^n$. Write $f=1_{\mathcal F}$, $\mu=\mathbb E f$ under uniform measure, and Walsh coefficients
+\[
+ a_S=\mathbb E[f(X)(-1)^{\sum_{i\in S}X_i}].
+\]
+For independent uniform $X,Y$, set $Z=X+Y$ coordinatewise mod two. A coordinate triple is uniformly one of $000,011,101,110$, hence triple intersection is empty. Each pair misses intersection with probability $(3/4)^n$. If all three sets belong to $\mathcal F$ and each pair intersects, they are distinct and would make a triangle. By Walsh orthogonality,
+\[
+ \sum_S a_S^3=\mathbb E[f(X)f(Y)f(Z)]\le3(3/4)^n.
+\]
+Put $M=\max(0,\max_{S\ne\varnothing}(-a_S))$. Parseval and $a_S^3\ge-Ma_S^2$ give
+\[
+ M\ge \frac{\mu^2}{1-\mu}-\frac{3(3/4)^n}{\mu(1-\mu)}.
+\]
+Using $\mu\ge49/100$ and the known bound $\mu\le2/3$ (from the extremal cardinality), this is greater than $15/32$ for $n\ge64$. So there exists a nonempty $S$ with $a_S=-M$. For the odd parity class $H_S$ on $S$, the normalized symmetric-difference distance is
+\[
+ 2^{-n}|\mathcal F\triangle H_S|=1/2+a_S=1/2-M<1/32 .
+\]
+\section{Second coupling: identify the coordinate}
+Independently at every coordinate choose uniformly among the six triples other than $000$ and $111$. All marginals are uniform; any pair has joint $11$ probability $1/6$ at each coordinate. The triple intersection is empty, and triangle-freeness gives
+\[
+ \mathbb P(X,Y,Z\in\mathcal F)\le3(5/6)^n.
+\]
+At a coordinate the three parity signs have zero means, pair products of mean $-1/3$, and triple product of mean zero. For $s=|S|\ge1$ independence gives
+\[
+ \mathbb P(X,Y,Z\in H_S)=\frac{1+3(-1/3)^s}{8}.
+\]
+If $s\ge2$ this is at least $1/9$. Since all three marginals are uniform, the two joint-event probabilities differ by at most $3|\mathcal F\triangle H_S|/2^n<3/32$. But $1/9>3/32+3(5/6)^{64}$. Therefore $s=1$; $H_S$ is a star $H_i$.
+\section{Exact inclusion}
+Suppose $A\in\mathcal F$ lacks $i$ and has size at least two. The nonempty traces $A\cap B$ of starred members $B\in\mathcal F\cap H_i$ are an intersecting family: two disjoint nonempty traces with $A$ form a triangle because the two starred members intersect at $i$. Pairing complementary subsets of $A$ bounds the number of nonempty traces by $2^{|A|-1}$. The empty trace is one additional possibility, and the remaining $n-1-|A|$ bits are free. Thus
+\[
+ |\mathcal F\cap H_i|\le(2^{|A|-1}+1)2^{n-1-|A|}
+ \le\tfrac34\,2^{n-1}.
+\]
+This contradicts $|\mathcal F\cap H_i|>15\,2^n/32$, from the distance bound. Hence every unstarred set is a singleton. Three starred sets share $i$; a singleton meeting two sets has its element in their common intersection. So the template is triangle-free. Exact edit distance follows by containment and by the elementary size-difference lower bound for any template.
+
+\section{Prior scope}
+The extremal theorem \cite{mv} and the shrinking-deficit central-layer stability and full-size inclusion of \cite{km} are explicitly prior. The fixed absolute proportion $0.49$ with full inclusion differs from those statements; recent Frankl--Wang stability \cite{fw} is for uniform families. We claim no optimal proportion threshold. The Walsh convolution mechanism is classical; the two couplings establish the nonuniform result.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) led the derivation, literature search and manuscript.
+\paragraph{AI Reviewers.} A separate root-agent audit checked the Fourier bound, parity exclusion, trace estimate and the exact prior scope; no external or formal review.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

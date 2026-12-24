@@ -1,0 +1,57 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Boolean-Algebra Copies: A Counterexample to the Full-Cube Conjecture}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We disprove the 2010 conjecture of Bar\'at, F\H uredi, Kantor, Kim and Patk\'os that the full Boolean cube on $n$ coordinates maximizes the number of $d$-dimensional Boolean algebras among families of $2^n$ sets. For every fixed odd $d\ge3$, a union of rank layers on a larger ground set beats the cube for all sufficiently large $n$. We also determine the exact logarithmic growth exponent for all fixed dimensions by a finite-dimensional entropy variational formula.
+\end{abstract}
+\section{Original question and counterexample}
+Conjecture 5.1 of \cite[p.~7]{barat} asks whether $2^{[n]}$ maximizes the number of subfamilies that are $d$-dimensional Boolean algebras among families of size $2^n$. Their definition requires distinct $F_J$, $J\subseteq[d]$, with $F_I\cup F_J=F_{I\cup J}$ and $F_I\cap F_J=F_{I\cap J}$.
+These identities are equivalent to
+\[
+ F_J=A_0\cup\bigcup_{i\in J} A_i,
+\]
+with pairwise disjoint $A_i$ and each $A_i\ne\varnothing$ for $i\ge1$. A coordinate is outside all vertices, in the bottom $A_0$, or in one of the $d$ atoms. Put $q=d+2$. Each genuine algebra has precisely $d!$ labeled descriptions, so the full cube contains at most $q^n/d!$ copies.
+
+Fix odd $d\ge3$, let $N=qL$, and take every subset of $[N]$ with size in $\{L,2L,\ldots,(d+1)L\}$. Assigning exactly $L$ coordinates to each of the $q$ types yields an algebra whose vertices all belong to this family. The number of copies is at least
+\[
+ \frac{N!}{(L!)^q d!}=2^{N\log_2 q-O_d(\log N)}.
+\]
+For binary entropy $h$, let $h_*=h((q-1)/(2q))<1$. Since $q$ is odd, all allowed ranks have relative distance at least $1/(2q)$ from $1/2$. Hence the family has at most $(d+1)2^{Nh_*}$ members. For every large $n$, choose the largest integer $L$ with $qLh_*+\log_2(d+1)\le n$. Then $N=n/h_*+O_d(1)$. Enlarge the family to exactly $2^n$ sets without removing any copies, using more coordinates if needed. Its copy count exceeds $q^n/d!$ for all sufficiently large $n$, since $h_*<1$.
+
+For an explicit counterexample, use $d=3,L=23,N=115,n=109$. The integer inequalities
+\[
+ 2\left(\binom{115}{23}+\binom{115}{46}\right)<2^{109},
+ \qquad 115!>5^{109}(23!)^5
+\]
+are verified by the accompanying two-line integer check. The family has more copies than the full cube after padding. This answers the universal conjecture negatively.
+\section{Exact asymptotic exponent}
+Let $M_d(m)$ maximize the number of genuine unlabeled algebras in a family of $m$ sets on any finite ground set. For a probability vector $p$ on the $q$ types, let $H(p)$ be Shannon entropy in bits and let
+$h_J(p)=h(p_0+\sum_{i\in J}p_i)$, where $p_0$ denotes bottom. Define
+\[
+ \kappa_d=\sup\frac{\sum_t\lambda_t H(p^t)}
+ {\max_{J\subseteq[d]}\sum_t\lambda_t h_J(p^t)},
+\]
+over finite lists with probability weights $\lambda_t$ and positive denominator. Carath\'eodory's theorem on the vectors $(H(p),(h_J(p))_J)$ allows lists of at most $2^d+2$ items. Then $M_d(m)=m^{\kappa_d+o(1)}$.
+
+For the upper bound, choose a labeled copy uniformly from the $C$ labeled copies in an arbitrary family on $N$ coordinates. If $Z_i$ is its type at coordinate $i$ and $P_i$ is the conditional distribution of $Z_i$ given all preceding types, then $\log_2 C=\sum_i\mathbb E H(P_i)$. Since prior vertex bits are functions of prior types, each vertex $J$ satisfies
+\[
+ \sum_i\mathbb E h_J(P_i)
+ =\sum_i H(X_i^J\mid Z_1,\ldots,Z_{i-1})
+ \le H(F_J)\le\log_2 m.
+\]
+Use the finite list of conditional laws, weighted by coordinate and past probabilities, in the variational formula. Zero denominator forces all conditional types deterministic and $C=1$. Otherwise $C\le m^{\kappa_d}$.
+
+For the lower bound choose a rational list with numerator $B$ and positive denominator $D$. Form blocks of sizes $N\lambda_t$ and color each with exact type counts $N\lambda_t p_s^t$, taking $N$ a multiple of the common denominator. Add $d$ marked coordinates, one in each atom, so every copy is genuine. For each $J$ take all sets whose marked pattern is the prescribed one and whose block cardinalities are $N\lambda_t(p_0^t+\sum_{i\in J}p_i^t)$. Their union over $J$ has at most $2^d2^{ND}$ members by the binomial entropy bound. Every coloring yields a labeled copy, so multinomial Stirling estimates give at least $2^{NB-O(\log N)}/d!$ unlabeled copies. Choose the largest admissible multiple $N$ with $d+ND\le\log_2m$, pad to exactly $m$ sets and obtain the exponent $B/D$. Rational approximation and continuity yield the claimed exponent.
+
+The upper bound $\kappa_d\le\lceil\log_2q\rceil$ follows by choosing that many vertices whose type-bit patterns distinguish every type: assign all-zero and all-one patterns to outside and bottom and distinct remaining patterns to atoms. Joint entropy of the bits is at most their sum. This recovers the determining-set bound of \cite[Corollary 2.2]{barat}. The uniform type vector yields $\kappa_d\ge\log_2 q$, equality when $q$ is a power of two and strict improvement of this lower bound for odd $q$ by the balanced-layer construction. We do not claim an exact finite maximizer in even dimensions or in odd dimensions.
+\paragraph{Related work.} The authors' original counting and determining-set bounds are credited above; the copy-count problem is distinct from Boolean-algebra-free subfamily bounds, also studied in \cite{grs}. We found no direct prior solution to Conjecture 5.1 in the checked literature or Left to Solve snapshot.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) derived the construction, entropy proof and manuscript.
+\paragraph{AI Reviewers.} A separate root-agent mathematical audit checked the source definition, integer inequalities and both entropy bounds. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

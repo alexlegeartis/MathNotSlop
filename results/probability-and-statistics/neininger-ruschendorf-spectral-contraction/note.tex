@@ -1,0 +1,66 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A Spectral-Radius Contraction Method for Multivariate Recursions}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We solve Problem 3.2 of Neininger and R\"uschendorf (2006), replacing their matrix-norm condition for general multivariate random-index recursions by a weaker spectral-radius assumption on the positive covariance operator. A covariance-order coupling metric gives a strict contraction and closes the recursive convergence argument even with persistent self-indices.
+\end{abstract}
+\section{Question and theorem}
+Neininger and R\"uschendorf \cite[Problem 3.2, p.~36]{nr} ask whether the contraction requirement $\sum_r\mathbb E\|(A_r^*)^\top A_r^*\|_{\rm op}<1$ in Theorem 3.1 ($s=2$) can be weakened to $\|\sum_r\mathbb E(A_r^*)^\top A_r^*\|_{\rm op}<1$, retaining convergence in $\ell_2=W_2$. The latter is known for the limiting smoothing operator and special generation-index recursions; see also \cite{neininger} and Theorems 3.3 and 4.4 of \cite{nr}. We prove the full general recurrence with an even weaker condition.
+
+Let centered square-integrable $\mathbb R^d$-valued variables $X_n$ satisfy
+\[
+ X_n\overset d=\sum_{r=1}^K A_r^{(n)} X_{I_r^{(n)}}^{(r)}+b^{(n)},\quad n\ge n_0,
+\]
+where the $K$ copies of the sequence are independent, and independent of the joint coefficients and indices; $0\le I_r^{(n)}\le n$. Suppose the coefficients and toll converge jointly in $L^2$ to $(A_r^*,b^*)$ and, for every $r,\ell$,
+\[
+ \mathbb E[1_{I_r^{(n)}\le\ell}\|A_r^{(n)}\|_{\rm op}^2]\to0 .
+\]
+This small-index condition is weaker than the source condition including the index $n$. Define the positive linear map on real symmetric matrices
+\[
+ \mathcal L(C)=\sum_{r=1}^K\mathbb E[A_r^* C(A_r^*)^\top].
+\]
+If $\rho(\mathcal L)<1$, there is a unique centered square-integrable fixed point $X$ of the limiting smoothing operator, and $W_2(X_n,X)\to0$.
+
+Indeed, the proposed norm condition with constant $c<1$ gives
+$\operatorname{tr}\mathcal L(C)\le c\operatorname{tr}C$ for $C\succeq0$. Decomposing a symmetric matrix into positive and negative parts shows contraction in trace norm, hence $\rho(\mathcal L)\le c$. Strict improvement can occur: deterministic $A=\left(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\right)$ gives $\mathcal L^2=0$ but $\|A^\top A\|=4$.
+\section{Covariance-order coupling metric}
+Choose $\kappa\in(\rho(\mathcal L),1)$ and let
+\[
+ Q=\sum_{j\ge0}\kappa^{-j}\mathcal L^j(I)\succ0.
+\]
+The series converges by the spectral-radius bound and $\mathcal L(Q)=\kappa(Q-I)\preceq\kappa Q$. Coefficient convergence in $L^2$ implies $\mathcal L_n(Q)\preceq\kappa'Q$ for all sufficiently large $n$ and a fixed $\kappa'\in(\kappa,1)$, with $\mathcal L_n$ defined using the finite coefficients. On centered laws of finite second moment use the metric
+\[
+ \delta_Q(\mu,\nu)=\inf_{Y\sim\mu,Z\sim\nu}
+ \left\|Q^{-1/2}\mathbb E[(Y-Z)(Y-Z)^\top]Q^{-1/2}\right\|_{\rm op}^{1/2}.
+\]
+For each coupling this is the supremum of directional $L^2$ errors after multiplying by $Q^{-1/2}$. Gluing couplings and applying the directional Minkowski inequality proves the triangle inequality; symmetry and definiteness follow from equivalence to $W_2$. In detail, the operator norm of a positive matrix is between its trace divided by $d$ and its trace, and $Q\succ0$ is fixed, giving two-sided constant norm equivalence before taking infima. Thus the centered space is complete.
+
+Take independent copies of a near-optimal coupling of two centered laws and the same independent limiting coefficient vector. Cross covariance terms vanish by independence and zero means, so the output error covariance is $\mathcal L(C)$, where $C$ is input error covariance. If $C\preceq (\delta_Q+\eta)^2Q$, then $\mathcal L(C)\preceq\kappa(\delta_Q+\eta)^2Q$. Let $\eta\downarrow0$: the smoothing map contracts by $\sqrt\kappa$. The toll $b^*$ is centered by recursion and $L^2$ convergence. The fixed-point assertion follows. A spectral-radius criterion for the limiting map itself already appears in \cite{neininger}; the key here is using this order metric for varying random indices.
+\section{Convergence of the recursion}
+Let $\delta_i=\delta_Q(X_i,X)$. For each $i$ select a coupling $(Y_i,Z)$ with error covariance $C_i\preceq(\delta_i+\eta)^2Q$ for any fixed $\eta>0$. For a given $n$, condition on the full finite-and-limit coefficient vector and finite indices. For each $r$, independently sample the coupling for $i=I_r^{(n)}$. Because the second marginal always has law $X$, the second components $Z_r$ are independent of the joint coefficient vector and of each other. The first components give the recurrence. The coupled error is the sum of
+\[
+ Y_n=\sum_r A_r^{(n)}(Y_{I_r^{(n)}}^{(r)}-Z_r),
+ \qquad
+ R_n=\sum_r(A_r^{(n)}-A_r^*)Z_r+b^{(n)}-b^*.
+\]
+The second is $o(1)$ in $L^2$ by independence and coefficient convergence. Again conditional centeredness yields
+\[
+ \mathbb E Y_nY_n^\top
+ =\sum_r\mathbb E[A_r^{(n)}C_{I_r^{(n)}}(A_r^{(n)})^\top]
+ \preceq (\max_{i\le n}\delta_i+\eta)^2\kappa' Q .
+\]
+Letting $\eta\downarrow0$ and applying the metric bound to the sum gives $\delta_n\le\sqrt{\kappa'}\max_{i\le n}\delta_i+o(1)$. This bounds the sequence: if a new maximum is attained at $n$, absorb $\sqrt{\kappa'}\delta_n$ into the left side.
+
+For any fixed $\ell$ split the covariance sum at $I_r^{(n)}\le\ell$. These terms tend to zero by the small-index condition and boundedness; the rest is at most $\kappa'(\sup_{i>\ell}\delta_i+\eta)^2Q$. Taking $n\to\infty$, $\eta\downarrow0$, and then $\ell\to\infty$, we get $\limsup \delta_n\le\sqrt{\kappa'}\limsup\delta_n$. This forces $\delta_n\to0$, and norm equivalence gives $W_2$ convergence. The argument never assumes the self-index event is negligible.
+
+The spectral condition is also the sharp universal condition for convergence to zero in homogeneous generation recursions with zero toll. If $\rho(\mathcal L)\ge1$, a positive-map Perron--Frobenius eigenmatrix $C\succeq0$, $C\ne0$, has $\mathcal L(C)=\rho(\mathcal L)C$. Starting with centered covariance $C$ and using indices $n-1$, the covariance is $\rho(\mathcal L)^nC$, which cannot tend to zero. This is sharpness for that homogeneous class, not necessity for every individual recursion.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) led the derivation, literature search and manuscript.
+\paragraph{AI Reviewers.} A separate root-agent audit verified the original scope, metric, coupling and small-index convergence. No external review or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
