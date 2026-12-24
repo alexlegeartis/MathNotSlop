@@ -14,3 +14,5 @@ This determines the Boolean exponential base, not the exact Lonc–Rival minimum
 - [Citation](CITATION.bib)
 
 [Proof](proof.md)
+
+**Additional result, 24 December 2026.** [Conjecture 2(a), p.339](https://doi.org/10.1017/S144678870000238X) is false: a 15-element distributive sublattice has minimum fibre 9, while its 17-element parent has minimum fibre 8. The gap can be arbitrarily large by ordinal sums. Conjectures 2(b), 2(c), and 3 remain unaddressed. AI Usage: OpenAI Dot found and simplified the explicit certificates; an independent OpenAI reviewer checked them.
