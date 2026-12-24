@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Marginal Distributions of the Sleeping Stockbroker Process}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Kalikow and King (1994) asked which marginal distributions can occur for a countable-valued sleeping stockbroker process. We prove that every law of infinite Shannon entropy occurs. Apart from the constant process, infinite entropy is necessary and sufficient.
+\end{abstract}
+\section{Question and theorem}
+A stationary countable-valued process $(V_i)_{i\in\mathbb Z}$ is deterministic if $V_0$ is measurable with respect to its strict past. It is nonconsecutively independent if every collection with no adjacent indices is independent. Kalikow--King \cite[Section E, question (4)]{kk} ask which marginal laws are possible when both properties hold.
+\paragraph{Theorem.} A nonconstant process with these properties and marginal law $p$ exists if and only if $H(p)=\infty$. A point mass gives the trivial constant process.
+\par
+Necessity is due to Kalikow--King. If $0<H(p)<\infty$, the chain rule and stationarity express normalized block entropy as the average of $H(V_0\mid V_{-k},\ldots,V_{-1})$. Determinism and finite marginal entropy imply these conditional entropies tend to zero (martingale convergence for finite truncations and the entropy bound on the discarded tail). But the odd-indexed subvector is independent, giving block entropy at least $\lfloor N/2\rfloor H(p)$, a contradiction.
+\section{A paired construction}
+Use only positive atoms of $p$. Partition into bands $B_r=\{a:2^{-r-1}<p_a\le2^{-r}\}$, $r\ge0$, with masses $q_r=\sum_{a\in B_r}p_a$. The condition $H_2(p)=\infty$ is equivalent to $\sum_r r q_r=\infty$. For every nonempty band let
+\[
+c_r=\max\{0,\lfloor\log_2(q_r2^r)\rfloor-2\}.
+\]
+Bands with $q_r<2^{-r/2}$ contribute a finite amount to $\sum r q_r$; on the remaining bands $c_r\ge r/2-3$. Thus $\sum q_r c_r=\infty$.
+\par
+Partition the unit circle into consecutive half-open intervals $I(a)$ of lengths $p_a/q_r$ for $a\in B_r$, and write $Q_r$ for the corresponding quantile map. If $U$ is uniform on the circle and $0\le m<2^{c_r}$ is an integer, set
+\[
+ A=Q_r(U),\qquad B=Q_r(U+m/2^{c_r}).
+\]
+Both coordinates have conditional law $p_a/q_r$, regardless of $m$. If $c_r=c\ge1$, all intervals have length at most $2^{-c-2}$. The circular difference $I(B)-I(A)$ lies in an arc of length at most $2^{-c-1}<2^{-c}$ containing the true shift. It contains at most one point in the grid of spacing $2^{-c}$. Thus the pair reveals the transmitted integer, including leading binary zeros; for $c=0$ no information is required.
+\section{Independence and stationarity}
+Take iid seeds $R_j=(r_j,U_j)$, $j\in\mathbb Z$, with band law $q$ and independent uniform $U_j$. Encode each seed by unary $r_j$ with delimiter followed by canonical binary $U_j$. In the message of pair $j$, assign bit $\ell\ge1$ of seed $R_{j+k}$, $k\ge1$, to position
+\[
+ 2^{\ell-1}(2k-1).
+\]
+These positions enumerate the positive integers bijectively. Transmit the first $c_{r_j}$ bits of that message as the shift integer in the paired construction. Denote outputs by $(A_j,B_j)$.
+\par
+Conditional on all seeds strictly later than $j$, the message prefix depends only on the band through its length. The uniform variable $U_j$ remains independent, and the band law remains $q$. Hence either coordinate alone has marginal $p$ and is independent of the later seeds. By iterated conditioning starting at the earliest selected pair, any finite selection of at most one coordinate per pair is jointly independent with law $p$ in each coordinate.
+\par
+Choose an independent uniform phase $\theta\in\{0,1\}$ and set $(V_{2j+\theta},V_{2j+\theta+1})=(A_j,B_j)$. A shift by one interchanges the phases and translates the iid seed indices for one phase, proving stationarity. For either phase any nonconsecutive selection takes at most one coordinate per pair, so it has product law $p$; the product is unchanged on averaging over phase.
+\section{The remote past determines every seed}
+Bands are visible. They agree within every pair and disagree across boundaries with positive probability (there are at least two bands). Independent trials on disjoint adjacent seeds give infinitely many past disagreements, identifying the phase in any past tail.
+\par
+Fix a seed index $h$ and bit $\ell$. For $j<h$ the bit is decoded whenever
+\[
+ c_{r_j}\ge 2^{\ell-1}(2(h-j)-1).
+\]
+If $EC=\infty$ for an integer-valued $C\ge0$, then $\sum_{k\ge1}\Pr(C\ge ak)=\infty$ for every integer $a>0$, by monotone tail grouping. Since capacities at different pairs are independent, the second Borel--Cantelli lemma gives infinitely many qualifying pairs as $j\to-\infty$. Taking the countable intersection over all target indices, bits and past cutoffs, every seed bit is recovered from any strict past by selecting a qualifying fully observed pair. Consequently the entire process is measurable with respect to each past sigma-field, establishing determinism.
+\paragraph{Related work.} King's real-valued construction and the countable construction in \cite{kk} establish the original stockbroker phenomenon. Here the marginal law is arbitrary with infinite entropy. No mixing property is asserted.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the open marginal question and developed the dyadic quantile construction.
+\paragraph{AI Reviewers.} Independent root review checked the original scope, pair decoding, independence, phase, and infinite-mean reconstruction. No external or formal verification.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}
