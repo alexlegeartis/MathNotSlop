@@ -31,25 +31,25 @@ $$F(z)=\int_{\mathbb R^d}f(x)e^{-iz\cdot x}\,dx,\qquad
  G(z)=\int_{\mathbb R^d}g(x)e^{-iz\cdot x}\,dx.$$ Bounded support makes
 both entire on $\mathbb C^d$. Taking Fourier--Laplace transforms of the
 equality of covariograms gives $$F(z)^2=G(z)G(-z).
- \label{factor}$$ This convolution identity is valid for all complex $z$
+ \tag{1}$$ This convolution identity is valid for all complex $z$
 by compact support and Fubini.
 
 For real $\xi,t\in\mathbb R^d$, reality of $g$ gives
 $G(-\xi-it)=\overline{G(\xi-it)}$. Thus taking absolute values in
-[\[factor\]](#factor){reference-type="eqref" reference="factor"} at
+(1) at
 $\xi+it$ yields $$|F(\xi+it)|^2=|G(\xi+it)|\,|G(\xi-it)|.
- \label{moduli}$$ The crucial observation is that the indicators satisfy
+ \tag{2}$$ The crucial observation is that the indicators satisfy
 $f^2=f$ and $g^2=g$. Plancherel applied to $e^{t\cdot x}f(x)$ gives
 $$\int |F(\xi+it)|^2\,\frac{d\xi}{(2\pi)^d}
  =\int e^{2t\cdot x} f(x)^2\,dx=F(2it).$$ Similarly, the squared
 $L^2(d\xi/(2\pi)^d)$ norms of $G(\xi+it)$ and $G(\xi-it)$ equal $G(2it)$
 and $G(-2it)$ respectively. Integrating
-[\[moduli\]](#moduli){reference-type="eqref" reference="moduli"}, we
+(2), we
 therefore have $$\begin{aligned}
  F(2it)&=\int |G(\xi+it)|\,|G(\xi-it)|\,\frac{d\xi}{(2\pi)^d}\\
  &\le \sqrt{G(2it)G(-2it)}=F(2it).
  \end{aligned}$$ The last equality follows from
-[\[factor\]](#factor){reference-type="eqref" reference="factor"} and
+(1) and
 positivity of the transforms at imaginary arguments.
 
 Equality in Cauchy--Schwarz forces the two nonnegative $L^2$ functions
@@ -57,13 +57,13 @@ to be proportional, everywhere by continuity. Evaluating the
 proportionality at $\xi=0$ gives $$\frac{|G(\xi+it)|}{G(it)}
  =\frac{|G(\xi-it)|}{G(-it)}
  \qquad(\xi,t\in\mathbb R^d).
- \label{ratio}$$ In a complex neighborhood of zero, $G$ is nonvanishing
+ \tag{3}$$ In a complex neighborhood of zero, $G$ is nonvanishing
 since $G(0)=|B|>0$. Choose a local holomorphic logarithm and write
 $\log G(\xi)=U(\xi)+i\theta(\xi)$ for real $\xi$ near zero, with
 $\theta(0)=0$. Because the centroid of $B$ is zero,
 $$\left.\partial_{t_j}\log G(it)\right|_{t=0}=0
  \quad\text{for every }j.$$ Logarithmically differentiating
-[\[ratio\]](#ratio){reference-type="eqref" reference="ratio"} at $t=0$
+(3) at $t=0$
 consequently gives
 $$\left.\partial_{t_j}\log|G(\xi+it)|\right|_{t=0}=0.$$ By the
 Cauchy--Riemann equations in the $j$th coordinate, this is
