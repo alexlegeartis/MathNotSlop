@@ -1,0 +1,70 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{The Exact Random Affine Envelope of Set-Valued It\^o Integrals}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The first calculation question in Molchanov's Open Problem 1.23 (2005) concerns stochastic integration of set-valued processes. For the usual Brownian It\^o-admissible compact-valued inputs we calculate the random closed envelope of all selector integrals: it is an affine space whose direction is the range of an integrated positive semidefinite matrix. The theorem holds without convexity or deterministic directions. We also give the exact distance and membership in the $L^2$ set of selector integrals, before taking its random envelope. Earlier qualitative unboundedness results are credited.
+\end{abstract}
+\section{Question and theorem}
+In Open Problem 1.23 of \cite[p.~316]{molchanov}, the first task is to calculate set-valued stochastic integrals, for example the integral of $X_t=\xi_t M$ for a deterministic convex set $M$ and scalar process $\xi_t$. There is a separate question about stochastic differential inclusions. We answer the integral calculation in the ordinary It\^o selector model, not general stochastic inclusions or generalized integrals with restricted global families of selectors.
+
+Let $(W_t)_{0\le t\le T}$ be scalar Brownian motion on a usual filtered probability space, and $X_t$ a nonempty predictable compact-valued process in $\mathbb R^d$. Initially assume $\mathbb E\int_0^T\|X_t\|^2dt<\infty$ (the norm is the maximum Euclidean norm). Let $(a_j)_{j\ge1}$ be predictable measurable selections dense in each fiber, set $a=a_1$, $h_j=a_j-a$, and define
+\[
+ C=\int_0^T\sum_{j\ge1}2^{-j}h_j(t)h_j(t)^Tdt,\quad
+ V=\operatorname{range}C,\quad I_a=\int_0^T a(t)dW_t .
+\]
+The matrix is finite and positive semidefinite, and $V$ measurable since its orthogonal projection is $\lim_{\epsilon\downarrow0}C(C+\epsilon I)^{-1}$.
+
+\paragraph{Theorem.} The smallest random closed set containing every selector integral almost surely (each containment understood up to null events) equals
+\[
+ \boxed{\ I_a+V\ }.
+\]
+The same conclusion holds for local It\^o integration if the pathwise squared norm integral is finite. In particular the result depends on a single base integral and the span of the pathwise selector differences, not on enumerating their stochastic integrals.
+\section{Every selector integral lies in this space}
+For almost every fixed path, $\ker C$ consists exactly of vectors orthogonal to $h_j(t)$ for almost every $t$, for every $j$. Density implies the difference $g(t)=f(t)-a(t)$ for any selector $f$ lies in $V$ for almost every $t$. The random terminal direction $V$ is not assumed predictable. To avoid using it as an integrand, use causal moving averages
+\[
+ g_k(t)=k\int_{(t-1/k)^+}^t g(s)\,ds .
+\]
+They are adapted continuous finite-variation processes, converge in $L^2(dt\,d\mathbb P)$, and take values in $V$ on the path at all times. Integration by parts gives $\int g_k dW=g_k(T)W_T-\int Wdg_k\in V$ pathwise (its absolutely continuous derivative is also in $V$ almost everywhere). The It\^o isometry and an almost surely convergent subsequence show $\int g,dW\in V$ almost surely. The same argument applies to increments on deterministic intervals.
+\section{Every point in the affine space is in the envelope}
+Put $M_t^j=\int_0^t h_j,dW$. Along a deterministic subsequence of nested dyadic partitions, simultaneously for every $j$,
+\[
+ \sum_{i} \Delta_i M^j (\Delta_i M^j)^T\longrightarrow
+ [M^j]_T=\int_0^T h_jh_j^Tdt ,
+ \qquad \max_i\|\Delta_i M^j\|\to0
+\]
+almost surely. This follows by the standard quadratic-variation convergence in probability, a countable diagonal subsequence, and path continuity. Fix a good path on which every one of the countably many increments is in $V$. Since the increasing finite sums of the matrices have spans increasing to $V$, finite dimension gives $J$ with $\operatorname{range}\sum_{j\le J}[M^j]_T=V$. The sums of convex hulls
+\[
+ Z_n=\sum_i \operatorname{conv}\{0,\Delta_iM^2,\ldots,\Delta_iM^J\}
+\]
+are nested under refinement and contained in $V$. For any unit $u\in V$, some $j\le J$ has $u^T[M^j]_Tu>0$. Its variation sum satisfies
+\[
+ \sum_i|u\cdot\Delta_iM^j|
+ \ge \frac{\sum_i(u\cdot\Delta_iM^j)^2}
+ {\max_i|u\cdot\Delta_iM^j|}\longrightarrow\infty.
+\]
+The signed sum is $u\cdot M_T^j$, so the sum of positive parts diverges. Consequently $h_{Z_n}(u)\to\infty$. On the compact unit sphere of $V$, the nested open sets $\{u:h_{Z_n}(u)>R\}$ cover the sphere for any $R$. A finite subcover shows uniform divergence, so $Z_n$ eventually contains the entire radius-$R$ ball in $V$ by convex separation. The trivial $V=\{0\}$ case needs no sphere argument.
+
+The corresponding pure sums choose one increment (or zero) per interval, without convexification. These are differences of genuine selectors formed by deterministic piecewise choices among $a,a_2,\ldots,a_J$. Every point of $Z_n$ lies within $2d\delta_n$ of a pure sum, where $\delta_n=\max_{i,j\le J}\|\Delta_i M^j\|\to0$. Indeed choose an extreme point of the feasible coefficient polytope: the coefficients are nonnegative, row sums are one, and the vector sum is fixed. At most the number of rows plus $d$ coefficients can be positive, by linear dependence of the active columns; thus at most $d$ rows use more than one option. Rounding these rows to a single option changes the vector by at most $2d\delta_n$. This choice of pure sum is only a pathwise density argument over a countable family of already defined adapted selectors, not an anticipative stochastic control.
+
+Therefore the closure of the countable pure sums contains $V$. Since any random closed set containing every selector integral contains this countable family on a single full-probability event, it contains $I_a+V$. This completes the proof. If the squared norm integral is merely pathwise finite, stop when that integral first reaches a deterministic bound $R$, use the process with integrand zero thereafter, and extend selections of the stopped process after its stopping time by $a$ in the original process. On the events where no stopping occurs before $T$, which exhaust probability one as $R\to\infty$, the same argument applies. Upper inclusion for each arbitrary locally square-integrable selector follows by the same localization.
+
+For the example $X_t=\xi_t M$ with deterministic nonempty compact $M$ and chosen $m_0\in M$, the direction is $\operatorname{span}(M-m_0)$ if $\int\xi_t^2dt>0$, otherwise zero. Its affine offset is $m_0\int\xi_t dW_t$. This is the exact closed envelope, including random rank degeneracy.
+\section{The $L^2$ set before taking the envelope}
+Molchanov's definition also uses $L^2$ selector integrals. Return to the square-integrable norm assumption and let $\mathcal H=L^2_{\mathrm{pred}}(dt\,d\mathbb P;\mathbb R^d)$. The It\^o map $\mathcal J$ is an isometry with closed range, and the selector set $\mathcal S_X$ is closed in $\mathcal H$. For any terminal $Y\in L^2$ write its orthogonal decomposition $Y=\mathcal J\psi+Y_\perp$ (no martingale representation assumption). Then
+\[
+ \operatorname{dist}(Y,\mathcal J\mathcal S_X)^2
+ =\mathbb E\|Y_\perp\|^2+
+   \mathbb E\int_0^T\operatorname{dist}(\psi_t,X_t)^2dt .
+\]
+A predictable nearest selection attains the minimum by measurable selection and the integrable bound. This is immediate by the isometry and orthogonal decomposition. In particular, exact membership requires $Y_\perp=0$ and $\psi_t\in X_t$ almost everywhere, and in the convex case the nearest selector is unique. Thus the functional selector set and the random affine envelope have substantially different geometry.
+\paragraph{Related work.} Michta \cite{michta} and Kisielewicz \cite{kis} give qualitative boundedness/single-valuedness criteria; see Xia \cite[Theorem 3]{xia}. These are not new consequences claimed here. Ararat--Ma--Wu \cite{amw} discuss the closed decomposable hull and whole-space results in the nonempty-interior setting. The contribution is the exact path-dependent affine direction, including lower-dimensional and random singleton cases, and a direct calculation in both interpretations. Generalized integrals based on restricted global families can be bounded and are outside the theorem. The independent stochastic-inclusion clause in Open Problem 1.23 is not claimed.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) derived the random-space proof and prepared the manuscript, with standard It\^o theory and measurable selection as classical inputs.
+\paragraph{AI Reviewers.} Independent root mathematical review checked localization, random-direction safety, quadratic variation, finite-dimensional rounding and the precise original and prior scope. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

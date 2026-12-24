@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A Hexagon That Always Deflates to a Flat Limit}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Demaine et al. (2007) asked whether a polygon with at least six vertices and no straight vertices can deflate infinitely to a flat limit under every choice of legal deflations. We answer affirmatively by an exact local analysis of a near-flat subfamily of their hexagon construction. Every maximal sequence consists of pairs of commuting ear reflections and one middle-chain reflection, returning to the same family with an angle smaller by a uniform factor.
+\end{abstract}
+\section{Question and construction}
+A deflation is an inverse pocket flip: reflect a nontrivial subchain in the line of its endpoints, provided the line intersects the input polygon only at those vertices, the output remains simple, and the reflected subchain is inside its new convex hull. The question is explicitly posed in \cite[Section 6, p.~13]{short} and \cite[Section 7, p.~67]{full}. Their Fig.~6 and Theorem 4 give one chosen infinite sequence. Hubard--Taslakian \cite{hubard} prove that each infinite sequence has a limit and characterize flat limits; their p.~70 also remarks that earlier flat examples admit finite sequences. Demaine's Fall 2010 lecture \cite[p.~6]{lecture} still marks the all-choices problem open. We use a specific near-flat part of the original family, and exclude all competing legal moves.
+
+Let $a=9/25$, $b=16/25$, $L=5$, $c=\cos\theta$, $H=\sin\theta$ and $h=H-\sqrt{b^2-(c-a)^2}$. Take small $\theta>0$ and cyclic vertices indexed $0,\ldots,5$:
+\[
+ A(\theta):\quad
+ (0,0),\ (c,H),\ (a,h),\ (L-a,h),\ (L-c,H),\ (L,0).
+\]
+The radicand equals $(1-c)(2b-1+c)>0$, and $h/H\to1/5$. Reflecting vertex 1 across lid 02 gives state $B$; the mirrored right-ear lid is 35. Their endpoints do not move and their reflections commute. After both ears the state is $C$, with the ear angle
+\[
+ \theta'=2\arctan(h/a)-\theta,\qquad \theta'/\theta\longrightarrow 1/9.
+\]
+In particular $0<\theta'<\theta/2$ for a sufficiently short common interval. Then lid 14 is horizontal, reflecting vertices 2 and 3 to height $h'=2\sin\theta'-h$. We have $h'/\theta\to1/45$ and $(\sin\theta'-h')/\theta\to4/45$. The reflected side length remains $b$ and horizontal coordinate of vertex 2 is $a$, so $h'$ equals the lower branch $\sin\theta'-\sqrt{b^2-(\cos\theta'-a)^2}$. The output is exactly $A(\theta')$.
+
+\section{Exhaustion of all allowed lids}
+It suffices to show the only legal choices are the two ear reflections in $A$, the remaining ear in $B$ (or its mirror), and the middle reflection in $C$. Use the orientation-preserving change $(X,Y)=(25x,45y/\sin\theta)$. As $\theta\downarrow0$, the integer limits of the three states have common $X=(0,25,9,116,100,125)$:
+\[
+ Y_A=(0,45,9,9,45,0),\quad
+ Y_B=(0,5,9,9,45,0),\quad
+ Y_C=(0,5,9,9,5,0).
+\]
+Nonadjacent sides and consecutive triples are nondegenerate in each template. Reflection in lid $ij$ in the original coordinates has the transformed limit
+\[
+ (X_k,Y_k)\mapsto
+ \left(X_k,2Y_i+2\frac{Y_j-Y_i}{X_j-X_i}(X_k-X_i)-Y_k\right)
+\]
+on the moved arc. Indeed the original slope tends to zero, and the usual Euclidean reflection formula gives this limit. All subsequent tests are finite strict inequalities in these rational limits.
+
+For each nonadjacent lid, the signs below are the signs of
+$\det(P_j-P_i,P_k-P_i)$ on the two open arcs, in cyclic order. The arcs must each have constant sign, opposite to each other: if both arcs are on the same side, reflecting one puts an internal vertex of that arc at an exposed extreme of the new hull. Any mixed sign forces another intersection with the lid line. A pair $(s,t)$ in the following table means that the reflected arc produces a proper crossing of sides $e_s,e_t$, where $e_s$ runs from vertex $s$ to $s+1$ cyclically. Reflecting the other arc gives the global mirror and has the same crossing.
+\[
+\begin{array}{c|ccc}
+ij&A&B&C\\\hline
+02&+/---&-/---&-/---\\
+03&++/+-&++/+-&++/--\ (2,5)\\
+04&++-/-&-+-/-&+++/-\ (2,4)\\
+13&-/+--&+/+--&+/---\ (1,5)\\
+14&--/--&+-/-+&++/--\ \text{legal}\\
+15&-++/-&+++/-\ (0,2)&+++/-\ (0,2)\\
+24&-/--+&-/---&+/---\ (3,5)\\
+25&++/-+&++/--\ (2,5)&++/--\ (2,5)\\
+35&+/---&+/---\ \text{legal}&-/---
+\end{array}
+\]
+In $A$, lids 02 and 35 are legal. Their reflected single vertices lie strictly inside the triangles $(0,4,5)$ in $B$ and, by symmetry, its mirrored version. In $B$, lid 35 gives vertex 4 strictly inside $(0,3,5)$ in $C$. In $C$, after the middle reflection the limit has $Y=(0,5,1,1,5,0)$, and its reflected vertices 2 and 3 lie strictly in $(0,1,5)$ and $(0,4,5)$ respectively. Each alternative complementary arc contains a base endpoint, a unique extreme of the transformed hull, so it cannot be the interior pocket subchain. These containments and all signs are checked by integer determinants in the accompanying certificate. Simplicity of the outputs follows from simplicity of $B,C,A(\theta')$.
+
+Consequently there is a common $\delta>0$ such that every admissible choice for $0<\theta<\delta$ is exactly one of the listed moves, including the mirrored first-ear state. Every maximal sequence continues indefinitely in three-move blocks (the ears can be swapped). Each new state $A(\theta')$ has $0<\theta'<\theta/2$. All intermediate states converge in fixed coordinates to
+\[
+ (0,0),(1,0),(9/25,0),(116/25,0),(4,0),(5,0).
+\]
+Thus the polygon has no straight vertex initially and every maximal sequence has a flat limit. This is an existential answer with six vertices, not a characterization of arbitrary infinitely deflating polygons.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) derived the strict sign exhaustion and wrote the proof. The original family is from Demaine et al.
+\paragraph{AI Reviewers.} Independent root mathematical review checked all nine lids in each limiting template, crossings, containments and exact return dynamics, plus original scope and later literature. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

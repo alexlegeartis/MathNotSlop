@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Direct Postorder Statistics of Separable Permutations}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer Problem 19 of Fu, Lin and Wang by defining permutation statistics that evaluate the initial positive (and negative) nodes in postorder and right postorder of the associated di-sk tree without constructing that tree. The statistics use only consecutive-value position intervals and adjacent comparisons. A simpler ordinary-succession formula gives the first of the two positive statistics.
+\end{abstract}
+\section{Question and explicit statistics}
+Fu, Lin and Wang \cite[Problem 19, p.~21]{flw} (2020 preprint Problem 5.2) ask for explicit statistics $\mathrm{st},\mathrm{st}'$ of separable permutations $\pi$ with
+\[
+ \mathrm{st}(\pi)-1=\mathrm{pop}(\eta(\pi)),\qquad
+ \mathrm{st}'(\pi)-1=\mathrm{rpop}(\eta(\pi)),
+\]
+and similarly for negative-node statistics $\mathrm{pom},\mathrm{rpom}$. Here $\eta$ is the canonical bijection to di-sk trees, and the right postorder reads right subtree, left subtree, root instead of the usual left subtree, right subtree, root.
+
+For every adjacent gap $i$ of $\pi$, call $[l,r]$ a split interval at $i$ if $l\le i<r$, its occupied values are consecutive, and all values left of the gap are either below all values to its right or above them. The sign is determined by $\pi(i),\pi(i+1)$. Define $L_i$ to be the least left endpoint and $R_i$ the least right endpoint among the split intervals at $i$. They exist by the induction below. Sort gaps lexicographically by $(R_i,-L_i)$ for $\mathrm{st}$, and by $(-L_i,R_i)$ for $\mathrm{st}'$. In each order count initial ascents and add one. Counting initial descents instead, and adding one, gives the analogous negative statistics. Empty gap orders give one.
+
+These are intrinsic interval tests and do not construct the tree. For each gap, scan the intervals $[l,i]$, $[i+1,r]$ retaining only consecutive-value ranges, whose maximum minus minimum equals length minus one. For an ascent key a left interval by its maximum and a right interval by its minimum minus one; for a descent key by left minimum minus one and right maximum. Equal keys characterize precisely the valid splits. Indeed their ranges are adjacent. The shared key is unique: if two thresholds $t<t'$ were possible, the value $t+1$ lies between the two adjacent gap values, is in both consecutive ranges, and would be required on opposite sides of the fixed gap. Thus we can minimize the two endpoints independently. Using array keys, the scans take $O(n^2)$ total time and $O(n)$ auxiliary space; sorting takes $O(n\log n)$ additional time.
+
+\section{Proof of the traversal formulas}
+The canonical decomposition in \cite[Section 2]{flw} splits each consecutive-value subword $[a,b]$ at its greatest legal gap $j$ into a direct or skew sum. Its sign is the adjacent comparison. The right child has no proper cut of this same sign, for otherwise that cut composed with the entire left child would be a later legal cut in $[a,b]$. Any consecutive-value interval crossing $j$ contains the whole right child: its right portion is a prefix of the right child, and its values must abut the boundary between the two child value ranges. A proper prefix of this type would be a cut of the forbidden sign in the right child.
+
+At $i=j$, the parent interval is valid and any crossing interval reaches $b$, so its endpoint minima equal $a,b$. If $i<j$, any split interval crossing $j$ can be intersected with the left child; value and position intervals remain consecutive, the cut at $i$ remains admissible, its left endpoint is unchanged and its right endpoint cannot increase. Therefore both minima may be computed entirely within the left child. If $i>j$, no split interval at $i$ can cross $j$: it would contain the right child and its sign must agree with the parent because of the left-to-right child value ordering. Its restriction to the right child then gives a forbidden same-sign proper cut. Hence both minima lie within the right child. Induction shows that $(L_i,R_i)$ is exactly the span of the canonical node indexed by gap $i$.
+
+Node intervals are nested or position-disjoint. A descendant precedes its ancestor in $(R_i,-L_i)$ order, and disjoint left intervals precede disjoint right intervals. Thus this is postorder. Likewise $(-L_i,R_i)$ places every descendant before its ancestor and the right disjoint interval before the left, giving right postorder. The adjacent comparison gives exactly the sign, establishing all four interpretations.
+
+\section{An ordinary-succession formula}
+Partition the permutation into maximal runs with successive increments exactly one. A descending-adjacent pair of runs $U,V$ means $\max V=\min U-1$. If no such pair exists the separable permutation is increasing. Otherwise let $r_*$ be the earliest endpoint of a second run in such a pair. Then
+\[
+ \mathrm{st}(\pi)=1+\#\{i<r_*:\pi(i+1)=\pi(i)+1\}.
+\]
+Indeed the first negative canonical node in postorder has no negative descendants; both children are increasing consecutive-value runs with adjacent descending ranges. Each is maximal: an extension at the beginning of $U$ would need $\min U-1$ already in $V$, and extension at the end of $V$ would need $\min U$ already in $U$. Conversely a descending-adjacent pair gives a negative admissible gap whose minimum right endpoint is the end of $V$: it must reach the unique split threshold, and the two runs already form a valid split interval. Among all such pairs the earliest endpoint equals that of the first negative node. Every preceding positive node has no negative descendant, hence an increasing consecutive-value node interval and a succession gap. Conversely every succession $i<r_*$ has $R_i=i+1$ from the valid two-entry interval; it precedes the negative node, including equality of right endpoints where it is a strict descendant in $V$. This gives the formula. If there is no negative node, the permutation is increasing and the answer is $n$.
+
+For $\mathrm{st}'$ select the descending-adjacent pair with greatest $L_i$, breaking ties by least $R_i$. Its node is the first negative in right postorder by the same no-negative-descendant argument. Count the successions whose key $(-L_i,i+1)$ precedes this first negative, and add one. The left endpoint of a succession is the least start of a consecutive-value block ending at $i$ whose maximum is $\pi(i)$.
+
+\paragraph{Related work.} The canonical tree decomposition originates in the cited literature \cite{flw}. The symmetry involving top and right postorder has a later independent solution \cite{llz}; recent tree-symmetry reports also concern the separate Problem 18, not the intrinsic-statistic question. Problem 20 and permutations outside the separable class are not claimed. The exact source and Left to Solve were checked.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) derived the endpoint characterizations and drafted the note. Small permutation enumeration was used by the research agent as a sanity check only.
+\paragraph{AI Reviewers.} Independent root audit verified the original decomposition, all interval cases and both traversal orders. No external or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
