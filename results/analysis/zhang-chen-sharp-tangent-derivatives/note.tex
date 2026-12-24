@@ -1,0 +1,70 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Sharp All-Order Bounds for Derivatives of the Tangent Quotient}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove Open Problem 6.1 and Conjecture 6.1 of Zhang and Chen (2019), determining the sharp exponents and constants for every stated higher derivative of $\tan x/x$. The logarithmic derivative of a normalized power series is controlled by a strictly decreasing coefficient ratio, which also establishes the strict monotonicity underlying their numerical conjecture.
+\end{abstract}
+\section{Results}
+Let $T_j$ be the tangent numbers, with $\tan x=\sum_{n\ge0}T_{2n+1}x^{2n+1}/(2n+1)!$. For $0<x<\pi/2$, put $z=(2x/\pi)^2$, $L=T_{2n+1}/(2n+1)$. For odd derivative order $2n-1$ ($n\ge2$), define $A(z)=(\tan x/x)^{(2n-1)}/(Lx)$ and $p=2n$. For even order $2n$ ($n\ge1$), put $A(z)=(\tan x/x)^{(2n)}/L$, $p=2n+1$. In both cases
+\[
+ (1-z)^{-p}<A(z)<(1-z)^{-q},
+\]
+with optimal constants
+\[
+ q=\frac{\pi^2(2n+1)T_{2n+3}}{(2n+3)T_{2n+1}}
+ \begin{cases}1/24&\text{odd order},\\1/8&\text{even order}.\end{cases}
+\]
+This resolves Open Problem 6.1 (i)--(ii) of \cite[p.~1229]{zc}. Moreover $A(z)(1-z)^p$ increases strictly. Thus the best upper numerator in Conjecture 6.1 \cite[p.~1232]{zc}, after dividing out $(1-z)^{-p}$ and $x$ in the odd case, is
+\[
+ \frac{(2n)!}{8n}(4/\pi)^{2n+2}\quad\text{(odd)},\qquad
+ \frac{(2n)!}{2}(4/\pi)^{2n+2}\quad\text{(even)}.
+\]
+The lower numerator is $L$, also sharp. The normalized function's log is strictly concave as a function of $-\log(1-z)$.
+\section{A decreasing coefficient identity}
+The classical partial fraction
+\[
+ \frac{\tan(\pi u/2)}{\pi u/2}=\frac8{\pi^2}\sum_{r\ge1\text{ odd}}\frac1{r^2-u^2}
+\]
+gives $A(z)=\sum_{k\ge0}a_kz^k$ with $a_0=1$ and, writing $S_s=\sum_{r\ge1\text{ odd}}r^{-s}$,
+\[
+ a_k=\frac{(2k+2n)!}{(2k+e)!(2n)!}
+ \frac{S_{2k+2n+2}}{S_{2n+2}},\qquad
+ e=\begin{cases}1&\text{odd},\\0&\text{even}.\end{cases}
+\]
+This follows by differentiation of the convergent partial-fraction Taylor series and division by the leading term. Set $(c,B)=(3,(n-1)(2n-1))$ for odd order and $(1,n(2n+1))$ for even. Direct algebra yields
+\[
+ q_k=(k+1)a_{k+1}/a_k-k=p+\frac B{2k+c}
+ -M_k(1-S_{s+2}/S_s),
+\]
+where $M_k=(k+n+1)(2k+2n+1)/(2k+c)$ and $s=2k+2n+2$.
+The last deficit lies between zero and $(3/2)3^{-s}$: bound the terms $r\ge3$ by $3^{-s}+\int_0^\infty(3+2t)^{-s}dt$ and use $s\ge4$. Hence
+\[
+ q_k-q_{k+1}\ge\frac{2B}{(2k+c)(2k+c+2)}
+ -\tfrac32 M_k3^{-s}>0.
+\]
+To verify strict positivity, the ratio of the subtracted term to the first term is
+\[
+ \frac{3\,3^{-s}(k+n+1)(2k+2n+1)(2k+c+2)}{4B}.
+\]
+At $k=0$ and the least permitted $n$ it is $25/972$ (odd) and $1/18$ (even). Increasing $k$ multiplies the three polynomial factors by at most $3/2,5/3,5/3$ respectively, while the exponential decreases by a factor nine. Increasing $n$ increases the first two by at most $3/2,5/3$ and does not decrease $B$, again with the factor nine. Thus the ratio remains less than one throughout. The exponential deficit vanishes at infinity, so $q_k$ decreases strictly to $p$.
+
+By the power-series derivative,
+\[
+ (1-z)\frac{A'(z)}{A(z)}=
+ \frac{\sum_{k\ge0}q_ka_kz^k}{\sum_{k\ge0}a_kz^k}.
+\]
+The right side is a strictly decreasing weighted average as $z$ rises (differentiate with respect to $\log z$ and use the strictly negative covariance of $q_k$ and $k$). It lies strictly between $p$ and $q_0$. Integration proves the two exponent bounds. The exact coefficient $q_0=a_1$, computed from the tangent Taylor series, yields the displayed sharp upper exponent, forced by $z\downarrow0$. The lower exponent is sharp by the pole asymptotic at $x\uparrow\pi/2$.
+\section{Sharp numerator constants}
+The same identity shows $d\log[A(z)(1-z)^p]/dz>0$. Thus the endpoint values bound the normalized derivative. Near $a=\pi/2$, $\tan x/x=1/[a(a-x)]+$ an analytic term; the derivative of order $m$ is asymptotic to $m!/[a(a-x)^{m+1}]$. Also $1-z\sim2(a-x)/a$. Combining these, and dividing by $x$ for the odd derivative, gives precisely the upper numerator constants above. The lower constants follow at zero by the leading coefficient $L$. Both are sharp. This proves Conjecture 6.1 and its preceding strict-monotonicity prediction without a numerical check.
+
+The low-order reversed Becker--Stark and Papenfuss inequalities noted by the authors are excluded exactly as in their original questions. We claim no new result in those classical cases.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) led the mathematical proof, source search and writing.
+\paragraph{AI Reviewers.} A separate root-agent audit verified the coefficient formula, decreasing-ratio estimate and endpoint constants against the original questions. No external peer review or Lean.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Comparable-Pair Agreement Need Not Be Unimodal}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a seven-element counterexample to Problem 8.9 in Trotter's 1995 Handbook of Combinatorics chapter, on the distribution of numbers of comparable pairs respected by permutations of a poset. An exact subset recurrence verifies the counterexample and an exhaustive finite check proves it is minimal, with exactly two minimal isomorphism classes, dual to one another. An eight-element height-two counterexample is also given.
+\end{abstract}
+\section{Original question}
+Problem 8.9 of \cite[p.~463]{trotter} asks whether the sequence $a_0,\ldots,a_k$ is unimodal, where $a_i$ counts all permutations of the ground set of a poset respecting exactly $i$ of its $k$ comparable pairs. This is not a rank sequence of a poset, nor a distribution limited to linear extensions. The source credits Winkler for failure of log-concavity.
+\section{A seven-element witness}
+Take the standard example on three lower elements $x_0,x_1,x_2$ and three upper elements $y_0,y_1,y_2$, with $x_i<y_j$ if and only if $i\ne j$. Add $z$ above all three $x_i$ and above $y_2$ only among the upper elements. These ten strict comparisons already form a transitive relation.
+
+For a subset $S$ of the ground set, let $H_S(q)$ be the generating polynomial of permutations of $S$ by the number of disagreeing comparable pairs. Let $U(x)$ be the strict upper set of $x$. The exact recurrence is
+\[
+ H_{\varnothing}(q)=1,\qquad H_S(q)=\sum_{x\in S}
+ q^{|U(x)\cap S|} H_{S\setminus\{x\}}(q).
+\]
+Indeed appending $x$ last contributes one disagreement for every greater element of $S$. Reversing any permutation exchanges agreements and disagreements. In the natural label order $x_0,x_1,x_2,y_0,y_1,y_2,z$, the upper-set bit masks are $(112,104,88,0,0,64,0)$ (bit zero represents $x_0$). Applying the recurrence to its 128 subsets yields the sequence
+\[
+ (96,234,404,612,792,764,792,612,404,234,96).
+\]
+The strict central trough $792>764<792$ disproves unimodality. Appending isolated elements multiplies every coefficient by $n!/7!$, giving counterexamples for every $n\ge7$. The refutation itself uses only this one small exact recurrence.
+\section{Minimality and two isomorphism classes}
+The accompanying standalone integer verifier enumerates, for each $n\le7$, all subrelations of the natural order on $[n]$ and rejects nontransitive ones. Every finite poset has a natural labelling, so no isomorphism class is omitted. For every transitive relation it evaluates the recurrence above, then checks unimodality of the symmetric coefficient sequence. The exact receipts are
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3&4&5&6&7\\\hline
+ \text{relations}&1&2&7&40&357&4824&96428\\
+ \text{violations}&0&0&0&0&0&0&96
+ \end{array}
+\]
+All 96 violations have ten comparisons and precisely the same histogram. No floating-point arithmetic is involved.
+
+The displayed witness and its dual are not isomorphic: its three minima each have three successors, whereas its maxima have two, two and four predecessors. It has exactly two automorphisms, because $z$ is the unique element with four predecessors, $y_2$ is the unique element neither minimal nor maximal, and $x_2$ is the unique minimal element incomparable to $y_2$. The remaining symmetry interchanges the other two $x$ and matching $y$ labels. The constant coefficient gives 96 linear extensions, so each of the witness and its dual contributes exactly $96/2=48$ naturally labelled relations. Together they exhaust the enumeration.
+\section{Height-two example}
+For the same six-element standard example, introduce another lower element $z$ below all three $y_j$ and one additional upper element $w$ above $z$ alone. In the order $x_0,x_1,x_2,z,y_0,y_1,y_2,w$, its upper masks are $(96,80,48,240,0,0,0,0)$. The same 256-subset recurrence yields
+\[
+ (1008,1878,3348,4848,6108,5940,6108,4848,3348,1878,1008).
+\]
+This connected height-two poset has a strict central trough. Since both minimal seven-element isomorphism classes have height three, the minimum size among height-two witnesses is eight.
+\paragraph{Scope.} This resolves exactly the unrestricted Problem 8.9. It does not settle the separate Problem 8.8 or a semiorder-only variant. Targeted modern literature and Left to Solve checks found no matching prior solution; rank-unimodality results concern a different statistic.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) led the construction, exact recurrence, verifier, literature search and manuscript.
+\paragraph{AI Reviewers.} A separate root-agent audit verified the source, independently replayed all transitive-relation counts and both witnesses, and checked the isomorphism argument. Not external review or Lean formalization.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
