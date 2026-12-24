@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Symmetric $H^{-1}$ Condition Does Not Imply a Nonreversible Central Limit Theorem}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the question of Sethuraman (2012) negatively: finite symmetric $H^{-1}$ norm alone does not guarantee a central limit theorem for stationary nonreversible Markov processes. Our example is a mixing Gaussian process with a bounded smooth cylinder observable. Its normalized variance also fails to converge, as in a question of Olla (2000).
+\end{abstract}
+\section{The question}
+For a stationary Markov process with generator $L$ in the invariant $L^2$ space, let $S_L=-(L+L^*)/2$. The symmetric $H^{-1}$ norm of a centered observable is $\|S_L^{-1/2}f\|_2$. Sethuraman \cite[\S4, p.~10]{seth} asks whether finiteness of this norm implies a CLT in the general nonreversible case. Olla \cite[\S2.1]{olla} asks whether normalized variance and integrated covariance converge.
+\begin{theorem}
+There is a stationary mixing continuous Gaussian Markov process with a bounded smooth centered cylinder observable $f$ of finite symmetric $H^{-1}$ norm such that
+\[
+ t^{-1/2}\int_0^t f(X_s)\,ds
+\]
+has no weak limit and its variance does not converge.
+\end{theorem}
+\section{An oscillating resolvent}
+On $\ell^2$ let $b_n=2^{1-n^2}$, $\delta_n=2^{-n-5}$, $s_n=b_n\delta_n$, and $a_n=\sqrt{b_n b_{n+1}}$. Set $M=S+A$ with $S=\operatorname{diag}(s_n)>0$ and $A$ skew tridiagonal, $A_{n,n+1}=a_n$, $A_{n+1,n}=-a_n$. The bounded accretive operators $M,M^*$ give a contraction semigroup $T_t=e^{-tM}$. Write $M_n$ for the compression to the tail starting at $n$ and
+\[
+ r_n(\lambda)=\langle e_n,(\lambda+M_n)^{-1}e_n\rangle.
+\]
+The inverse exists for $\lambda>0$ by accretivity of the operator and its adjoint, has norm at most $1/\lambda$, and $r_n>0$ by the symmetric quadratic form. The Schur complement gives
+\[
+ r_n=\frac{1}{\lambda+s_n+a_n^2r_{n+1}},\quad
+ u_n=b_n r_n=\frac{1}{\lambda/b_n+\delta_n+u_{n+1}}.
+\]
+At $\lambda_N=\sqrt{b_N b_{N+1}}$, $u_{N+1}\le2^{-N-1/2}$ and the accumulated budget is
+\[
+ E_N=\sum_{i=1}^N(\delta_i+\lambda_N/b_i)+2^{-N-1/2}
+ \le1/32+(N+1)2^{-N-1/2}<0.1
+\]
+for large $N$. Starting at the tail, a value at most the accumulated tail budget gives a preceding value at least the reciprocal of the enlarged budget, and a value at least the reciprocal gives a preceding value at most the enlarged budget. This backward induction yields $r_1(\lambda_N)\ge10$ for odd $N$ and $r_1(\lambda_N)\le0.1$ for even $N$.
+\section{A mixing Markov realization}
+An explicit Hilbert-valued realization uses $Q=\operatorname{diag}(2^{-n})$, $B=Q^{1/2}M^TQ^{-1/2}$ and $G=(2QS)^{1/2}$. Adjacent coordinate ratios imply $B$ is bounded and $G$ is Hilbert--Schmidt. The Ornstein--Uhlenbeck equation
+\[
+ dY_t=-BY_t\,dt+G\,dW_t,\qquad Y_0\sim N(0,Q)
+\]
+has a continuous stationary solution by the Lyapunov identity $BQ+QB^*=2QS$. In normalized coordinates $X_n=Y_n/\sqrt{Q_{nn}}$, write $X(h)=\sum h_nX_n$ in $L^2$. Then
+\[
+ \mathbb E[X_s(h)X_{s+t}(g)]=\langle h,T_t g\rangle.
+\]
+The first Gaussian chaos generator is $-M$ and the full semigroup is the Gaussian second quantization of $T_t$. Mixing follows from weak $T_t\to0$: the energy derivative is $-2\langle T_t h,ST_t h\rangle$, so every coordinate is square-integrable in time and uniformly Lipschitz, hence tends to zero. Boundedness in norm gives weak convergence. Finite time-coordinate cylinder covariances thus decay under shifts; Gaussianity and density give mixing.
+ 
+For $f_0=X_1$ we have $\|f_0\|_{-1}^2=1/s_1=64$. For $V(t)=\operatorname{Var}(\int_0^t f_0(X_s)\,ds)$, stationarity yields
+\[
+ V(t)=2\int_0^t(t-s)\langle e_1,T_s e_1\rangle\,ds,
+ \quad \lambda^2\int_0^\infty e^{-\lambda t}V(t)\,dt=2r_1(\lambda).
+\]
+The latter is an average of $V(t)/t$ with probability density $\lambda^2t e^{-\lambda t}$.
+\section{Bounded observables}
+For any centered $\phi(X_1)\in L^2$ write its orthonormal Hermite expansion $\sum_{k\ge1}c_k H_k(X_1)$. Then $g=\sum_{k\ge1}c_k H_k(X_1)/(ks_1)$ belongs to both generator domains, since on chaos $k$ each generator has norm at most $k\|M\|$. It satisfies $S_Lg=\phi$, so $\|\phi\|_{-1}^2\le\|\phi\|_2^2/s_1$. The forward and time-reversed Dynkin martingales for $g$ on $[0,t]$ sum to $2\int_0^t\phi(X_s)ds$; each has variance $2t\langle g,S_Lg\rangle$. The triangle inequality gives
+\[
+ t^{-1}\mathbb E\left|\int_0^t\phi(X_s)ds\right|^2
+ \le 2\|\phi\|_2^2/s_1.
+\]
+Thus $V(t)/t\le128$. The alternating Abel averages force $\limsup V(t)/t\ge20$ and $\liminf V(t)/t\le0.2$. Along subsequences with variance at least 18 and at most 1, respectively, the Gaussian normalized integrals have characteristic functions at $z=1/2$ differing by at least $e^{-1/8}-e^{-9/4}>0.7$.
+ 
+Take $f=100\sin(X_1/100)$. It is centered, bounded and smooth, and Taylor's theorem gives $\|f-f_0\|_2\le\sqrt{15}/(6\cdot10^4)<10^{-4}$. Applying the uniform martingale bound to the difference proves that the normalized integrals are within $\sqrt{128}\,10^{-4}$ in $L^2$, uniformly in $t$. The characteristic functions remain separated by more than $0.69$, using $|e^{izx}-e^{izy}|\le |z||x-y|$. Their standard deviations remain separated as well. This proves the theorem. Convergence of the improper covariance integral would imply convergence of normalized variance by Cesaro averaging.
+\section*{Scope and priority}
+The counterexample concerns the symmetric norm alone. The reversible result \cite{kv}, additional sector hypotheses \cite{rsc,klo}, and special nonreversible random-walk theorems \cite{kt} are unaffected. Targeted literature and Left to Solve searches found no exact general counterexample.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the Gaussian resolvent construction and drafted the proof.
+\paragraph{AI Reviewers.} A separate root AI pass checked the source, resolvent parity argument, mixing, and bounded-observable limit. No human peer review or Lean verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=.75in,bottom=.75in,left=.90in,right=.90in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Unbounded antimatroid poly-dimension at local degree three},pdfauthor={Alexey Kravatskiy}}
+\title{Unbounded antimatroid poly-dimension at local degree three}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kempner and Levit conjectured that the poly-dimension of an
+antimatroid equals the largest number of additions or the largest
+number of deletions available at a feasible set, whichever is
+greater. We construct antimatroids with exactly this local degree
+three and poly-dimension \(m+2\) for every \(m\ge1\). Thus local
+degree does not even bound poly-dimension. We also give a
+counterexample on five elements and prove that this ground-set size
+is minimal.
+\end{abstract}
+
+\section{The original conjecture}
+An antimatroid is a finite union-closed family \(\mathcal F\) of
+subsets of \(E=\bigcup\mathcal F\), accessible by single deletions:
+each nonempty feasible set has an element whose deletion is
+feasible. For a feasible set \(X\), let \(d^+(X)\) and \(d^-(X)\)
+be the numbers of feasible one-element additions and deletions,
+respectively. The \emph{local degree} is the maximum of the two
+numbers over all feasible sets, not the maximum of their sum.
+Kempner and Levit call an antimatroid with local degree \(d\) a
+\(d\)-antimatroid. They ask in Conjecture~5.1
+\cite[p.~101]{kempnerlevit2012}:
+\begin{quote}
+The poly-dimension of an antimatroid equals \(d\) if and only if
+it is a \(d\)-antimatroid.
+\end{quote}
+Here poly-dimension is the least dimension of an isometric
+realization as a family of nonnegative integer vectors closed under
+componentwise maximum and accessible by unit decrements. The
+authors' metric on feasible sets is the length of a shortest
+single-element path. It equals Hamming distance: if \(X\subseteq Y\)
+are feasible, union \(X\) with each member of an accessible chain
+from \(\emptyset\) to \(Y\) and omit repetitions. The resulting
+chain joins \(X\) to \(Y\). For arbitrary \(X,Y\) pass via their
+feasible union.
+
+\section{The precedence width}
+Write \(u\preceq v\) if every feasible set containing \(v\) contains
+\(u\). This is a partial order: an accessible chain from
+\(\emptyset\) to \(E\) separates any two distinct elements.
+\begin{lemma}
+Poly-dimension equals the width of \((E,\preceq)\).
+\end{lemma}
+\begin{proof}
+Partition the order into \(w\) chains, where \(w\) is its width,
+by Dilworth's theorem. A feasible set meets each chain in a prefix,
+so mapping the set to its \(w\) prefix lengths is an \(\ell_1\)
+isometry. Unions and feasible deletions become coordinatewise
+maxima and unit decrements. An accessible, maximum-closed
+family of vectors is a poly-antimatroid: if \(X\) is not bounded
+above by \(Y\), take componentwise maxima with \(Y\) along a
+unit chain from \(0\) to \(X\), and use the first strict step.
+
+Conversely, in an isometric embedding into \(\mathbb Z^r\) every
+feasible unit addition crosses a single integer threshold of a
+coordinate. If \(X\to X+u\) and \(Y\to Y+v\) are two such
+additions, the alternating distance sum
+\[
+ d(X,Y)+d(X+u,Y+v)-d(X,Y+v)-d(X+u,Y)
+\]
+is \(-2\) for \(u=v\) and \(0\) otherwise, by the Hamming formula.
+In \(\ell_1\), express each coordinate distance as the sum of the
+binary distances across its integer thresholds. The alternating
+sum can only receive a nonzero term from a threshold crossed by
+both additions. It is \(-2\) if they cross the same threshold in
+the same direction and \(2\) if they cross it in opposite
+directions. Thus each ground element corresponds to one oriented
+threshold, distinct for distinct elements.
+
+Reflect coordinates so that the image of \(E\) lies coordinatewise
+above that of \(\emptyset\). Each feasible addition belongs to a
+full chain, and any full chain is a shortest path between the two
+images. Therefore all its coordinate steps are increasing.
+Starting from \(\emptyset\), crossing the threshold for \(u\)
+is equivalent to adding \(u\). Higher thresholds on one coordinate
+thus imply lower thresholds, and the ground elements assigned to
+one coordinate form a precedence chain. An antichain requires
+distinct coordinates, giving \(r\ge w\).
+\end{proof}
+This argument is a direct specialization of Eppstein's semicube
+matching theorem for lattice isometries \cite[Theorem~1]{eppstein2005}.
+In that theorem, the two semicubes for an element are its membership
+and nonmembership classes. Two classes can form a semicube edge here
+only if they are membership of \(u\) and nonmembership of \(v\)
+with \(u\prec v\); the matching is the usual one for Dilworth's
+chain decomposition. The general dimension method is prior work;
+the result here is the separation from local degree.
+
+\section{Two prefix chains}
+\begin{theorem}
+For every \(m\ge1\) there is an antimatroid on \(3m\) ground
+elements with maximum out-degree \(2\), maximum in-degree \(3\),
+and poly-dimension \(m+2\). In particular no bound on
+poly-dimension in terms of local degree exists at any fixed
+degree \(d\ge3\).
+\end{theorem}
+\begin{proof}
+Use distinct elements \(a_i,b_i,e_i\), \(1\le i\le m\).
+The feasible sets are unions of a prefix of each of the words
+\[
+ A=a_1e_1 a_2e_2\cdots a_me_m,\qquad
+ B=b_1e_m b_2e_{m-1}\cdots b_me_1.
+\]
+Union closure follows by taking the longer prefix of each word.
+Increasing the two prefixes from the empty pair realizes any
+feasible set by single additions after omitting repetitions, so
+the family is accessible. A feasible addition must be the first
+letter absent from the current set in at least one word: any
+generating prefix that uses the added letter contains all earlier
+letters. Thus there are at most two additions, and two at
+\(\emptyset\).
+
+Suppose a feasible set contains \(i\) of the \(a\)'s and \(j\) of
+the \(b\)'s. These controls are prefixes in their respective
+orders. The \(e\)-indices necessarily include
+\([1,i-1]\cup[m-j+2,m]\) and are contained in
+\([1,i]\cup[m-j+1,m]\); intervals with lower endpoint greater than
+upper endpoint are empty. Every \(e\)-subset between these two
+bounds is possible, by stopping each control prefix immediately
+before or after its last \(e\). Only the final \(a\)- and \(b\)-control
+can be removed on their respective sides.
+
+If \(i+j\le m\), the two possible extra \(e\)-indices are distinct
+and each belongs only to its own side, when that side is nonempty.
+On each side either this \(e\) is present and its control cannot
+be removed, or the \(e\) is absent. There are at most two deletions.
+If \(i+j=m+1\), there is one common optional \(e\). Both final
+controls can be deleted, and the common \(e\) is deletable when
+present. This gives exactly three deletions with that \(e\)
+included. If \(i+j\ge m+2\), all \(e\)'s are compelled. Only
+the two final controls can then be deleted.
+
+Any two \(e\)'s can occur in either order, using the prefixes
+of \(A\) and \(B\). Also \(a_1\) and \(b_1\) are incomparable
+with one another and with every \(e\), as witnessed by their
+singletons and the opposite word. Thus their union with all
+\(e\)'s is a precedence antichain of size \(m+2\). The two
+control chains together with the \(m\) singleton \(e\)'s cover
+the precedence order, proving equality. Finally, an independent
+Boolean factor on \(d-3\) new elements raises both directional
+maxima and the dimension by \(d-3\). The maxima add because
+different factors can be optimized independently, and the
+precedence orders of the factors are disjoint.
+\end{proof}
+The threshold three is sharp: Kempner and Levit prove equality
+at local degrees one and two \cite[Proposition~4.1 and
+Theorem~4.11]{kempnerlevit2012}.
+
+\section{The smallest witness}
+For a five-element version take the 16 subsets of
+\(\{a,b,c,d,e\}\) satisfying
+\[
+ d\in X\ \Longrightarrow\ \{a,b\}\subseteq X,
+ \qquad e\in X\ \Longrightarrow\ c\in X\ \text{or}\ d\in X.
+\]
+They are union-closed and accessible by removing \(e\), then \(d\),
+then an available element of \(\{a,b,c\}\). With neither \(d\)
+nor \(e\) present, each possible addition of \(d\) or \(e\) is
+paid for by a distinct already present element of \(\{a,b,c\}\).
+If \(e\) alone is present among \(d,e\), then \(c\) is present and
+not removable; only \(e,a,b\) can be deleted, and only \(a,b\)
+or, when both are present, \(d\) can be added. If \(d\) is
+present then only \(c,e\) can be added; deleting either \(a\)
+or \(b\) is forbidden. At most three additions or deletions are
+therefore possible, and three additions are available at the
+empty set. The only strict precedence relations are \(a\prec d\)
+and \(b\prec d\). Hence dimension is four, by the antichain
+\(\{a,b,c,e\}\) and the four-chain cover.
+
+No smaller example is possible. At most four labels and local
+degree at most two are covered by the preceding prior theorem
+(including the trivial empty-ground-set case). The
+only other way to have dimension greater than local degree
+would be width four and degree three on four labels.
+For a precedence antichain \(E\), every \(E\setminus\{x\}\)
+is feasible: union witnesses that contain \(y\) without \(x\)
+over all \(y\ne x\). Hence all four elements can be deleted
+from \(E\), a contradiction.
+
+\section*{AI Usage}
+OpenAI Dot located the conjecture, developed the precedence-order
+proof and prefix constructions, searched for prior work, and
+drafted this note. The proof is analytic and does not rely on
+computer enumeration.
+\section*{AI Reviewers}
+A separate OpenAI Dot reasoning pass checked the source scope,
+the embedding argument and the two constructions. It independently
+enumerated the prefix families for \(2\le m\le8\), confirming the
+two directional degree maxima, and verified that the five-element
+family has 16 feasible sets. A separate priority scan checked the
+exact title and DOI against the then-current Left to Solve export.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

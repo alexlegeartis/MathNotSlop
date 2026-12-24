@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=.75in,bottom=.75in,left=.90in,right=.90in}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Every positive number of minimal prolific compositions},pdfauthor={Alexey Kravatskiy}}
+\title{Every positive number of minimal prolific compositions}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Albert and Tannock asked whether every positive integer can occur
+as the number of minimal prolific compositions for a fixed pattern.
+For their proposed family \(1221^k221\), we describe the entire
+antichain of minimal prolific compositions and prove it has size
+\(k+1\) for every \(k\). The proof uses two forced singleton
+insertions to determine the possible middle words.
+\end{abstract}
+
+\section{Original conjecture}
+In a composition, the symbols denote positive parts; \(1^k\) means
+\(k\) successive parts of size one. The containment order is
+subsequence domination: parts of a pattern \(u\) can be embedded
+in increasing positions of a composition \(v\) with at least the
+required sizes. Each pattern occurrence counts the choices of the
+elements taken in each selected part
+\cite[Definition~2.2 and (1)]{atfinal}. A composition is
+\(u\)-prolific if every proper extension strictly increases the
+number of occurrences of \(u\). For a composition containing
+\(u\), the authors' singleton criterion says that it is prolific
+exactly when insertion of a singleton at every gap creates a
+copy using that singleton \cite[Theorem~3.5 and its proof]{atfinal}.
+The proof of that criterion also ensures that increasing a part,
+not just inserting a new part, increases the weighted count.
+
+Conjecture~1 \cite[p.~12]{atfirst}\cite[p.~13]{atfinal} reads:
+\begin{quote}
+Given any integer \(r\) there exists a composition \(u\) such
+that the set of minimally \(u\)-prolific compositions has exactly
+\(r\) elements.
+\end{quote}
+We interpret \(r\) in its intended domain of cardinalities.
+Their computation gave \(k+1\) minimal words for
+\(u_k=1221^k221\) for \(0\le k\le8\).
+
+\begin{theorem}
+For \(k\ge1\), the minimal \(u_k\)-prolific compositions are exactly
+\[
+ 122W_0221,\quad 122W_j221\ (1\le j\le k),
+ \qquad
+ W_0=1^k2\,1^k,\quad
+ W_j=1^{k-j}2\,1^{j-1}2\,1^{k-j}.
+\]
+For \(k=0\) there is one, \(1\,2^7\,1\), by the original
+single-run theorem. Thus every positive cardinality occurs.
+\end{theorem}
+
+\section{The two boundary insertions}
+Let \(v\) be prolific for \(u_k\). Write \(P\) for the earliest
+end of an embedding of \(122\), and \(Q\) for the latest start
+of an embedding of \(221\). Since \(v\) contains \(u_k\), the
+chosen anchors are disjoint, with \(P<Q\) and a middle word \(W\)
+of length \(L\ge k\).
+
+Insert a singleton just before \(P\). No \(122\) lies to the
+left of this gap. Therefore any copy of \(u_k\) using the
+singleton must use it as the leading part. The second \(2\) of
+that copy lies in \(W\), at an index \(c\) with at least \(k\)
+positions after it in \(W\); the copy's trailing \(221\) begins
+no later than \(Q\). Symmetrically, inserting just after \(Q\)
+forces the singleton to be the trailing part, and the first
+\(2\) of the resulting copy's last two \(2\)'s lies in \(W\),
+at an index \(d\) with at least \(k\) positions before it. Thus
+\[
+ W_c,W_d\ge2,\qquad L-c\ge k,\qquad d-1\ge k .
+ \tag{1}
+\]
+
+Conversely, suppose a word with literal anchors \(122\,W\,221\)
+satisfies (1). At a gap before \(P\), the inserted part can
+serve as the leading one: take the \(2\)'s at \(P,c\), then
+\(k\) available parts, then the final anchor. At a gap after
+\(Q\), use the trailing role with \(d,Q\) as the last two
+\(2\)'s. At a gap between \(P,Q\), take the new singleton as
+one of the middle \(k\) parts and use any other \(k-1\) middle
+positions. This covers every gap. The word contains \(u_k\)
+and hence is prolific by the singleton criterion.
+
+\section{Compressing the middle word}
+If \(d\le c\), the part at \(d\) has at least \(k\) positions
+on both sides, yielding \(W_0\). If \(c<d\), let
+\(g=d-c-1\). The margins before \(c\) and after \(d\) are
+both at least \(k-1-g\), by (1). If \(g\le k-1\), this yields
+\(W_{g+1}\). If \(g\ge k-1\), retain the two indicated parts
+and \(k-1\) positions between them to obtain \(W_k\).
+Thus every prolific word contains one of the displayed
+anchored words. Each displayed \(W_j\) satisfies (1), so every
+displayed word is itself prolific.
+
+In a displayed word, the literal anchors are the earliest
+end of \(122\) and the latest start of \(221\). Consequently
+an embedding between two such words induces an embedding of
+their middle words. \(W_0\) is longer than every \(W_j\)
+with \(j>0\), but has only one \(2\), so the two directions
+of comparison both fail. If \(i,j>0\), an embedding of \(W_i\)
+in \(W_j\) matches both \(2\)'s. The left margin requires
+\(i\ge j\) whereas the middle margin requires \(i\le j\).
+Thus the displayed words are pairwise incomparable and form
+the entire minimal antichain.
+
+For \(k=0\), \(u_0=1\,2^4\,1\) and the unique word
+\(1\,2^7\,1\) follows from \cite[Theorem~4.3]{atfinal}.
+Zero is also attained: a pattern that does not start with a
+one, such as \(2\), has no prolific compositions
+\cite[Theorem~3.1]{atfinal}. Nothing is claimed about the
+separate maximum of the number of minimal words for patterns
+with a prescribed number of parts.
+
+\section*{AI Usage}
+OpenAI Dot located the original conjecture, developed the
+two-insertion proof and explicit basis, checked the literature,
+and prepared this note. The original automaton supplied small
+diagnostic checks; the theorem does not depend on computation.
+\section*{AI Reviewers}
+A separate OpenAI Dot reasoning pass checked the primary wording,
+both boundary insertions, middle compression, and antichain
+argument. An independent priority scan found no exact title or
+identifier match in the then-current Left to Solve solved export.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

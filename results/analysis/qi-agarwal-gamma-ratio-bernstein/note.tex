@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Sharp Bernstein Exponents for Ratios of Gamma Functions}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the exact parameter range in which a positive power of a gamma-function ratio is a Bernstein function or a complete Bernstein function. This settles the question of Qi and Agarwal (2019), and corrects a claim about complete monotonicity made in 2012.
+\end{abstract}
+\section{The question}
+A nonnegative smooth function on $(0,\infty)$ is Bernstein if its derivative is completely monotonic. A complete Bernstein function is a Bernstein function with a completely monotonic L\'evy density, equivalently a positive function with a Pick extension to the upper half-plane \cite{ssv}. Qi and Agarwal \cite[\S2.1]{qa} conjectured that
+\[
+ W_{s,t}(x)=\left(\frac{\Gamma(x+s)}{\Gamma(x+t)}\right)^{1/(s-t)}
+\]
+is Bernstein for $x>-\min\{s,t\}$. Translation reduces the problem to $x>0$ and gap $h=|s-t|>0$.
+\begin{theorem}
+For $h,a>0$, let
+\[
+ R_{h,a}(x)=\left(\frac{\Gamma(x+h)}{\Gamma(x)}\right)^a.
+\]
+It is Bernstein if and only if $a\le\min(1,1/h)$, and complete Bernstein if and only if $a\le1/\lceil h\rceil$. Consequently $W_{s,t}$ is Bernstein exactly when $|s-t|\ge1$, and complete Bernstein exactly when $|s-t|$ is a positive integer.
+\end{theorem}
+\section{Proof}
+Write $\mathcal L$ for the Laplace transform. Necessity for the Bernstein property follows from the asymptotics $R_{h,a}(x)\sim\Gamma(h)^a x^a$ at zero and $R_{h,a}(x)\sim x^{ha}$ at infinity: a positive increasing concave function vanishing at zero cannot have zero initial slope, and concavity permits at most linear growth.
+ 
+Suppose first that $h\ge1$, and let $G=R_{h,1/h}$ and
+\[
+ q(u)=\frac{1-e^{-hu}}{h(1-e^{-u})},\qquad q(0)=1.
+\]
+The digamma integral gives $(\log G)'=\mathcal Lq$. Also $q\le1$ and $l=\log q$ is convex, since
+\[
+ l''(u)=\frac{1}{4\sinh^2(u/2)}-\frac{h^2}{4\sinh^2(hu/2)}\ge0.
+\]
+Integration from infinity using Stirling's formula yields
+\[
+ \log(G/x)=\mathcal L\big[(1-q(u))/u\big].
+\]
+Thus $G/x$ is completely monotonic, by expansion of the exponential into a positive sum of products of completely monotonic functions.
+ 
+Define
+\[
+ A(u)=u q(u)-(q*q)(u)
+ =u q(u)\int_0^1 \big(1-R_s(u)\big)\,ds,
+ \qquad R_s(u)=\frac{q(su)q((1-s)u)}{q(u)}.
+\]
+Convexity of $l$, with $l(0)=0$, gives $R_s\le1$. Moreover
+\[
+ (\log R_s)'=s l'(su)+(1-s)l'((1-s)u)-l'(u)\le0.
+\]
+Since $u q(u)=[u/(1-e^{-u})](1-e^{-hu})/h$ is increasing, $A$ is nonnegative and increasing, $A(0)=0$, and $A=O(u)$. Differentiating twice and integrating by parts,
+\[
+ -G''=G\mathcal L A=\frac{G}{x}\mathcal L A'.
+\]
+Both factors are completely monotonic. As $G'>0$, this proves that $G$ is Bernstein. The composition theorem for Bernstein functions gives the same property for $G^{ha}$ whenever $ha\le1$.
+ 
+For the complete Bernstein property, continue the log ratio analytically from the positive axis:
+\[
+ \log\frac{\Gamma(z+h)}{\Gamma(z)}=\int_0^h \psi(z+u)\,du.
+\]
+For $z=x+iy$, $y>0$, the imaginary part equals
+\[
+ \int_0^\infty n_h(v)\frac{y}{(x+v)^2+y^2}\,dv,
+ \qquad n_h(v)=\#\{k\ge0:v\in[k,k+h]\}.
+\]
+This follows by integrating the imaginary part of the digamma series. The integrand is nonnegative and $n_h\le\lceil h\rceil$ almost everywhere. The resulting imaginary part is strictly between $0$ and $\pi\lceil h\rceil$. Hence $R_{h,a}$ is Pick when $a\lceil h\rceil\le1$, proving the complete Bernstein sufficiency, including $0<h<1$ and $a\le1$.
+ 
+Conversely, if $a>1/\lceil h\rceil$ within the necessary Bernstein range, then $h>1$ is not an integer and $1<a\lceil h\rceil<2$. Choose $r>h$ such that neither $r$ nor $r-h$ is integral and exactly $\lceil h\rceil$ integers lie strictly between them. At $z=-r+iy$, as $y\downarrow0$, the imaginary log ratio tends to $\pi\lceil h\rceil$ by the Poisson kernel, while its real part stays finite. Its $a$-power therefore has negative imaginary part near that point. This contradicts the Pick property and completes the proof.
+ 
+\section{The earlier complete monotonicity question}
+Qi, Guo and Chen \cite[Open Problem 2, p.~434]{qgc} asked whether $P=G'$ and $Q=1/(\log G)'-G$ are completely monotonic. Chen, Mansour and Zou \cite[Theorem~1]{cmz} asserted that neither is completely monotonic for all nonzero gaps. The precise answers are
+\[
+ P\text{ is completely monotonic}\iff h\ge1,
+ \qquad Q\text{ is completely monotonic}\iff h=1.
+\]
+Indeed the first follows above. If $h>1$, strict convexity of $l$ gives $A>0$ and hence $G'$ strictly decreases to 1, implying $Q=G(1/G'-1)<0$. For $0<h<1$, $Q\sim hx$ as $x\downarrow0$, positive near zero but tending to zero; it cannot be nonnegative decreasing. The case $h=1$ gives $G=x$, $P=1$, $Q=0$. The diagonal limit $W=e^{\psi(x)}$ is not Bernstein since its derivative tends to zero at zero and is positive elsewhere.
+\section*{Scope and priority}
+The 2006 conjunction already attracted a claimed negative resolution. The 2019 question explicitly concerns the Bernstein property, and we give necessary and sufficient conditions, including arbitrary positive powers. Related gamma-ratio monotonicity work and the Left to Solve catalogue were checked without an exact matching classification.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the convolution and Pick proofs and drafted the note.
+\paragraph{AI Reviewers.} Independent root AI review checked the original Eq.~(32)--(33), the 2019 question, the Laplace argument and the boundary argument. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
