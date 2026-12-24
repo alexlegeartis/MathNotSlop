@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{A Balanced-Network Obstruction to Trapezoid Tilings}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We disprove Zverev's 2017 conjecture (published 2019) on tiling a trapezoid by homothetic copies of another. A signed taper balance converts the directed horizontal-cut network into a skew perturbation of an unweighted Laplacian. The resulting concavity inequality supplies exact algebraic counterexamples, including ones satisfying both proposed inequalities strictly.
+\end{abstract}
+\section{The question}
+Let $F=\mathbb Q(\sqrt d)$ with $d>0$ rational nonsquare and conjugation $x\mapsto\bar x$. Write $T(x)$ for the height-one isosceles trapezoid with horizontal bases $x+1,x-1$ and acute angles $45^\circ$. Put $G(x)=(x-1)/(x+1)$. Zverev \cite[Theorem 5 and Conjecture 1]{zverev} asks whether, for $1<\bar a<a$, the conditions
+\[
+1<\bar b<b,\quad\frac{\bar b}{b}\ge\frac{\bar a}{a},\quad
+\frac{\log G(b)}{\log G(\bar b)}\ge\frac{\log G(a)}{\log G(\bar a)}
+\tag{1}
+\]
+suffice to tile $T(b)$ by homotheties of $T(a)$. His theorem proves necessity for trivial dissections; the conjecture concerns arbitrary finite tilings, allowing inverted tiles.
+\paragraph{Theorem.} Every such tiling additionally satisfies
+\[
+\frac{\bar a\bar b-1}{\bar a^2-1}\ge\frac{ab-1}{a^2-1}.
+\tag{2}
+\]
+For each $t\in F$ with $0<\bar t<t<1$, setting $C(t)=(1+t)/(1-t)$, $a=C(t^2)$ and $b=C(t^3)$ satisfies (1) and violates (2). Small positive rational increases of $b$ preserve the violation and make both inequalities strict.
+\section{Taper balance in the horizontal-cut network}
+Use the horizontal-cut network from Zverev's Section 3 (following Kenyon): vertices are maximal connected components of the union of tile bases on each horizontal line. Each tile gives a directed edge from its lower to its upper cut. Let $\sigma_e=1$ for an upright tile, $-1$ for an inverted tile; a tile of height $h$ has base lengths $(a+\sigma_e)h,(a-\sigma_e)h$. Its width derivative is $-2\sigma_e$.
+\par
+At each interior cut the two families of tile bases (above and below) partition the same interval, up to endpoints. A base on one side must be paired locally with a horizontal base on the other, except at the finitely many vertices and sloping-edge crossings, since otherwise a crossing tile would overlap it. Hence the ordinary horizontal lengths balance. Every internal vertex has an upward and downward edge; following the strictly ordered heights reaches the top and bottom, so the undirected multigraph is connected.
+\par
+We need the stronger signed taper balance. Isolate an interior cut $I=[l,r]\times\{y_0\}$ in a vertical slab $l'<l<r<r'$ whose sides lie in the adjacent gaps of that row and avoid all intersections of nonhorizontal edges with the row. Clip all tiles and the host to the slab. Every clipped polygon without a base on $I$ has width affine across a neighborhood of $y_0$, since no original or clipped vertex lies on that row (empty or lower-dimensional intersections contribute zero width). Tiles with bases on $I$ are unaffected by clipping near the row, by the positive margin of the slab. Comparing the sums of the width derivatives just below and above $y_0$ gives
+\[
+\sum_{e\,\mathrm{out}}\sigma_e=\sum_{e\,\mathrm{in}}\sigma_e.
+\]
+The clipped host width is also affine at this internal row, including cuts touching a sloping side. Thus arbitrary T-junctions cause no exception. At the bottom and top the analogous sum over incident tiles is one, by the host width derivative $-2$.
+\par
+Let $P,N$ be bottom and top. Let $L$ denote the symmetric unweighted graph Laplacian counting multiplicities; for an upward edge $u\to v$ add $K_{uv}=-\sigma_e$, $K_{vu}=\sigma_e$ to the skew matrix $K$. Signed taper balance makes the divergence diagonal $D$ zero except $D_{PP}=1$, $D_{NN}=-1$. For any parameter $x>0$ define
+\[
+M_x=xL+K+D.
+\]
+Its row weight on an upward edge is $x+\sigma_e$, on a downward edge $x-\sigma_e$. For $x=a$, actual heights satisfy the Dirichlet problem $w_P=0,w_N=1$, $(M_aw)_I=0$ on internal vertices $I$, by horizontal base partition. The top current is $(M_aw)_N=b-1$.
+\section{A concavity inequality}
+The Dirichlet problem is uniquely solvable for every $x>0$, since on the interior $xL_I+K_I$ has positive definite symmetric part. Denote its solution by $w(x)$ and put $B(x)=1+(M_xw(x))_N$. These are rational functions with rational coefficients and no pole at positive $x$. Therefore $B(a)=b$ and $B(\bar a)=\bar b$. Since $K$ is skew and the boundary values are $0,1$,
+\[
+w^T M_xw=xw^TLw-1=(M_xw)_N,\qquad B(x)=xw^TLw.
+\]
+For $x>1$, all edge row weights are positive, so the maximum principle gives $0\le w_v\le1$ and nonnegative top current. Continuity yields $B(1)\ge1$.
+\par
+Take the $L$-harmonic Dirichlet potential $w^0$ with the same boundary, and set $\eta=w-w^0$. Write
+\[
+ A=L_I^{-1/2}K_I L_I^{-1/2},\quad
+ f=L_I^{-1/2}(Kw^0)_I,\quad y=L_I^{1/2}\eta_I.
+\]
+Then $(xI+A)y=-f$, and $w^TLw=E_0+\|y\|^2$ with $E_0=(w^0)^TLw^0$, by harmonicity. As $A$ is skew,
+\[
+ \|y\|^2=f^T(x^2I-A^2)^{-1}f
+ =\sum_j\frac{c_j}{x^2+\lambda_j^2}
+\]
+for eigenvalues $\lambda_j^2\ge0$ of $-A^2$ and squared projection weights $c_j\ge0$. With no internal vertices the sum is empty. Consequently
+\[
+g(s)=\sqrt s\,B(\sqrt s)=sE_0+\sum_j c_j\frac{s}{s+\lambda_j^2}
+\]
+is concave on $s>0$. Since $g(1)\ge1$ and $1<\bar a^2<a^2$, its chord inequality gives
+\[
+\bar a\bar b\ge1+\frac{\bar a^2-1}{a^2-1}(ab-1),
+\]
+equivalently (2).
+\section{Counterexamples}
+Choose $t=(3+\sqrt2)/6$ or any $0<\bar t<t<1$, and define $a=C(t^2)$, $b=C(t^3)$. Then $1<\bar b<b$ and $1<\bar a<a$. The log-ratios in (1) are equal as they are both $\log t/\log\bar t$. Also
+\[
+\frac ba=1-\frac{2t^2}{(1+t+t^2)(1+t^2)}
+\]
+strictly decreases on $(0,1)$. Indeed, for $Q=(1+t+t^2)(1+t^2)$ one has $2Q-tQ'=2(1-t^4)+t(1-t^2)>0$. Thus $b/a<\bar b/\bar a$, establishing the strict cone inequality in (1). But
+\[
+\frac{ab-1}{a^2-1}=\frac12+\frac{t}{2(1+t+t^2)}
+\]
+strictly increases there, so (2) fails.
+\par
+For strict log inequality replace $b$ by $b+\epsilon$ with sufficiently small rational $\epsilon>0$; the other strict inequalities persist. Write $J(x)=\operatorname{arccoth}x$. Because $(x^2-1)J(x)$ has derivative $2xJ(x)-1>0$ for $x>1$, the derivative of $\log[J(b+\epsilon)/J(\bar b+\epsilon)]$ is positive. The ratio is the logarithmic ratio of (1), proving the stronger assertion.
+\paragraph{Related work.} The original Section 3 already introduces horizontal-cut directed networks and rational potentials, following Kenyon. The signed taper identity, skew-resolvent concavity, and exact obstruction (2) are the additional ingredients. The result concerns this homothetic tiling conjecture, not arbitrary rotated similar tiles.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the balanced-network argument after checking the original formula visually.
+\paragraph{AI Reviewers.} Independent root audit checked the original overbars, slab balance, Dirichlet energy, spectral concavity, and exact counterexamples. No external or formal verification.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}
