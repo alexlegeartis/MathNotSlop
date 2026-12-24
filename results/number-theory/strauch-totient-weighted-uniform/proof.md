@@ -1,0 +1,2 @@
+# Proof
+See [note.pdf](note.pdf). Rankin bounds the maximal occupation weight of the largest-prime-factor sequence by O(log^-4 N). Orthogonality and Borel–Cantelli imply its parameter-scaled fractional parts are uniformly distributed for almost every parameter. Totient mass of divisors omitting the largest prime is at most n/P⁺(n), so the averages differ from the inputs by a quantity tending to zero in density. A quantile map gives arbitrary interval distributions.

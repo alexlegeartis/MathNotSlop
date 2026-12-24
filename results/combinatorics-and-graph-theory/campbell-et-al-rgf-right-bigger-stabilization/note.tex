@@ -1,0 +1,44 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=.85in,bottom=.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp Coefficient Stabilization for Nonnesting Partitions}
+\author{Alexey Kravatskiy}\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Campbell et al. conjectured that every fixed coefficient of the right-bigger statistic on $1221$-avoiding restricted growth functions stabilizes. We prove the assertion with the sharp stabilization length $k+2$ for coefficient $q^k$, $k\ge1$, and show that the final increment is exactly $k$. For each fixed number of labels we likewise determine the sharp threshold.
+\end{abstract}
+\section{The question}
+A restricted growth function (RGF) is a word $w_1\cdots w_n$ of positive integers with $w_1=1$ and $w_i\le1+\max_{j<i}w_j$. It avoids $1221$ when it contains no subsequence $i,j,j,i$ with $i<j$. Write
+\[
+ \operatorname{rb}(w)=\sum_{i=1}^n |\{w_j:j>i,\ w_j>w_i\}|,\qquad
+ R_n(q)=\sum_{w\in R_n(1221)}q^{\operatorname{rb}(w)}.
+\]
+Campbell et al. \cite[Conjecture 7.2 in v1, Conjecture 7.1 in final version]{campbell} ask whether $[q^k]R_n(q)$ becomes constant for sufficiently large $n$ for every $k$.
+\paragraph{Theorem.} For $k\ge1$, the first stabilization length is $N_k=k+2$, and
+\[
+ [q^k](R_{k+2}-R_{k+1})=k.
+\]
+The coefficients are nondecreasing in $n$. For words with exactly $m\ge2$ distinct labels, the coefficient is identically zero for $k<\binom m2$, and otherwise its first stabilization length is $m+k-\binom m2+1$. For $k=0$ the unrestricted coefficient is one.
+\section{Proof}
+By the source's Lemma 6.3, the repeated letters (occurrences after the first of their label) form a weakly increasing sequence precisely when the word avoids $1221$. Indeed, inverted repeats $j>i$ together with their first occurrences give $i,j,j,i$; conversely any occurrence of the pattern supplies inverted repeats.
+
+Replace the final constant run by a single copy of its letter, obtaining a \emph{core}. This preserves avoidance, the maximum label and $\operatorname{rb}$: no deleted occurrence contributes, nor does it change whether earlier positions have any greater label to their right. Extending the final run reverses the operation uniquely. Such extension preserves avoidance: the final label is either the last repeated letter or the largest, newly introduced label. Thus the coefficient at length $n\ge1$ counts exactly the cores of length at most $n$ with the specified statistic.
+
+If a repeated letter $j$ of a core has no larger label to its right, then no smaller label can follow either: it would already have appeared before the first $j$ and hence would invert the repeated sequence. All later letters would equal $j$, so this repeat must be the last letter of the core. The first occurrences of the $m$ labels contribute exactly $\binom m2$ to $\operatorname{rb}$. All remaining repetitions except possibly one contribute at least one. Consequently every core of statistic $k$ has length at most
+\[
+ m+k-\binom m2+1=k+2-\binom{m-1}2.
+\]
+For $k=0$ only the one-label word occurs. For $k\ge1$ equality at $k+2$ requires $m=2$ and $k-1$ positive repetitions and one final zero repetition. If the final letter is 1, no repeated 2 can precede it; the only core is $1^k21$. If the final letter is 2, it is the only repeated 2 and all $k$ occurrences of 1 precede it. The cores are exactly $1^a21^{k-a}2$ for $1\le a<k$. Thus exactly $k$ cores enter at the last length. For fixed $m\ge2$ and $k\ge\binom m2$, the core
+\[
+ 12\cdots(m-2)\,(m-1)^a m(m-1),\qquad
+ a=k-\binom m2+1,
+\]
+attains the general bound, since only the $a-1$ repeats before $m$ contribute beyond the first-occurrence baseline. This proves all sharpness statements.
+\section*{Scope and priority}
+The repeated-letter characterization belongs to Campbell et al.; the final-run core and its sharp length are the new argument. Bean, Bell and Ollson \cite{bean} study general insertion encodings, not the exact coefficient threshold proved here. Related literature and the live Left to Solve catalogue were checked for the original question without an exact match.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the terminal-core proof and drafted the note.
+\paragraph{AI Reviewers.} Independent root AI review verified the primary Conjecture 7.1, the repeated-letter characterization, the classification of maximal cores and the fixed-label extremizer. No external peer review or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

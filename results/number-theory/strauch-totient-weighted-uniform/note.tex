@@ -1,0 +1,42 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=.85in,bottom=.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Bounded Sequences with Uniformly Distributed Totient Averages}
+\author{Alexey Kravatskiy}\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Strauch asked for a sequence whose Euler-totient weighted divisor averages are uniformly distributed modulo one. A bounded one-parameter family solves the question for almost every parameter: use the fractional parts of the largest prime factors multiplied by the parameter.
+\end{abstract}
+\section{The question and answer}
+Strauch \cite[\S1.11, Open Problem 3, p.~135]{strauch} asks for a sequence $x_n$ for which
+\[
+ y_n=\frac1n\sum_{d\mid n}\varphi(d)x_d
+\]
+is uniformly distributed modulo one. Without requiring bounded $x_n$ one could invert the triangular averaging operator, so we address the stronger natural bounded question.
+\paragraph{Theorem.} Let $P^+(n)$ denote the largest prime factor of $n$ and $P^+(1)=1$. For Lebesgue-almost every $\theta\in[0,1]$, the bounded choice $x_n=\{\theta P^+(n)\}$ has both $x_n$ and $y_n$ uniformly distributed. More generally a bounded sequence and its totient averages can have any prescribed probability law on $[0,1]$ as their empirical weak limit.
+\section{Proof}
+Let $w_p(N)=N^{-1}|\{n\le N:P^+(n)=p\}|$, including the atom $p=1$. Certainly $w_p\le1/p$ for prime $p$. For $p\le Y=(\log N)^4$, the number of such $n$ is bounded by the count $\Psi(N,Y)$ of integers with all prime factors at most $Y$. Rankin's elementary bound at exponent $7/8$ gives
+\[
+ \Psi(N,Y)\le N^{7/8}\prod_{p\le Y}(1-p^{-7/8})^{-1}
+ \le N^{7/8}\exp(CY^{1/8}).
+\]
+Indeed, expand the Euler product and bound its logarithm by a constant times $\sum_{m\le Y}m^{-7/8}$. Thus $\max_p w_p(N)=O((\log N)^{-4})$. Fourier orthogonality gives, for every nonzero integer $k$,
+\[
+ \int_0^1\left|\frac1N\sum_{n\le N}e^{2\pi ik\theta P^+(n)}\right|^2d\theta
+ =\sum_p w_p(N)^2\le\max_p w_p(N).
+\]
+On the subsequence $N_j=\lceil e^{\sqrt j}\rceil$ this is summable. Chebyshev and Borel--Cantelli for all integer $k\ne0$ and rational positive thresholds give convergence to zero almost everywhere on that subsequence. Since $N_{j+1}/N_j\to1$, interpolation of the bounded averages gives convergence for every $N$. Weyl's criterion proves uniform distribution of $x_n$.
+
+For $p=P^+(n)$ and $p^a\Vert n$, every divisor containing $p$ has largest prime $p$, hence the same $x_d=x_n$. The remaining divisors have total weight $\sum_{d\mid n/p^a}\varphi(d)=n/p^a$. Because $0\le x_d<1$,
+\[
+ |y_n-x_n|\le p^{-a}\le 1/P^+(n).
+\]
+For any fixed bound $B$, integers whose prime factors are at most $B$ have density zero: their exponent vectors have at most $O_B((\log N)^{\pi(B)})$ possibilities up to $N$. Therefore $P^+(n)\to\infty$ in density, implying $N^{-1}\sum_{n\le N}|y_n-x_n|\to0$. The Lipschitz Fourier tests transfer uniform distribution to $y_n$. All $y_n$ also lie in $[0,1]$.
+
+Finally replace the fractional-part values at each prime by their image under the quantile function of any prescribed law on $[0,1]$. This function is bounded and monotone, hence continuous almost everywhere. Uniform distribution gives the chosen empirical weak limit for $x_n$, and the same divisor-weight argument transfers it to $y_n$ in the usual topology on the interval.
+\paragraph{Scope and priority.} Rankin's bound, Fourier orthogonality and Weyl's criterion are classical; the largest-prime-factor construction ensures bounded inputs and a limiting law. Related literature and Left to Solve were checked for this exact original problem.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the bounded construction and proof.
+\paragraph{AI Reviewers.} Independent root AI review checked the source, smooth-number bound, summable subsequence and totient weights. No external or formal verification.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}

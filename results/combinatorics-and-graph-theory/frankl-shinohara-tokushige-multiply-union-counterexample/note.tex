@@ -1,0 +1,200 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Five-coordinate counterexamples to the balanced-shell conjectures},pdfauthor={Alexey Kravatskiy}}
+\title{Five-coordinate counterexamples to the balanced-shell conjectures}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Frankl, Shinohara and Tokushige conjectured that balanced-shell
+families maximize the size of a multiply-union family of integer
+vectors. In five coordinates with pairwise union bound \(74\), we find
+\(2{,}276{,}723\) vectors, \(289\) more than the largest proposed
+family. A separate fixed-weight example has \(376\) vectors versus
+\(371\), refuting the uniform clause of Frankl and Tokushige's
+finite-alphabet conjecture as well. A volume perturbation shows
+nonuniform counterexamples for every sufficiently large union bound
+in dimension five.
+\end{abstract}
+
+\section{Questions and statements}
+For nonnegative integer vectors write \(x\vee y\) for their
+coordinatewise maximum and \(|x|=\sum_i x_i\).
+A family is pairwise \(s\)-union if \(|x\vee y|\le s\) for all
+its pairs. The corresponding \(r\)-wise condition applies to the
+maximum of \(r\) vectors. Frankl--Shinohara--Tokushige
+\cite[p.~2, unnumbered Conjecture]{fstpre} predict that every
+\(r\)-wise \(s\)-union family has size at most the largest
+balanced-shell template, with equality only for such templates.
+Frankl--Tokushige \cite[Conjecture~1]{ft} ask for the analogous
+formula both in the \(q\)-ary cube and in its weight-\(k\) layer
+when \(k<s<2k\). Both formulations use the same \(r=2\)
+templates before truncation to coordinates at most \(q-1\).
+
+For \(r=2,n=5\), the candidate with \(0\le d\le\lfloor s/2\rfloor\)
+is indexed by a balanced integer vector \(a\) of weight \(s-2d\)
+(any two coordinates differ by at most one). It is the downset
+of the shell generators \(a+b\mathbf1+z\), where
+\(b\ge0\) and \(z\in\mathbb N^5\) have \(|z|=d-4b\).
+Here and below \(\mathbb N\) includes zero. Let \(L_j(x)\) be the sum
+of the \(j\) largest entries of \(x\).
+
+\begin{theorem}
+\begin{enumerate}
+\item For \(s=74\), the family \(L_j(x)\le h_j\), \(1\le j\le4\),
+with \(h=(24,33,41,50)\), is pairwise \(s\)-union and has size
+\(2{,}276{,}723\), whereas the largest balanced-shell template has
+size \(2{,}276{,}434\). This also gives a finite-alphabet counterexample
+for every \(q\ge25\).
+\item For \(s=16,k=10\), the weight-\(k\) family with caps
+\(h=(6,7,9,10)\) is pairwise \(s\)-union and has size \(376\), whereas
+the largest proposed weight-\(k\) family has size \(371\).
+This is a counterexample for every \(q\ge7\).
+\item In five coordinates the nonuniform conjecture also fails for
+all sufficiently large integers \(s\).
+\end{enumerate}
+\end{theorem}
+
+\section{Two finite certificates}
+Whenever \(h_j+h_{5-j}=s\), the cap constraints imply the union
+condition. Indeed, split the coordinates into those where \(x_i\ge y_i\)
+and the others and apply the cap to each group. If one group is empty,
+any one/four split bounds the weight of the larger vector.
+
+The original polytope description \cite[Lemma~1]{fst} equivalently
+says to test \(L_4((x-a)_+)\le d\). To see this directly, each shell
+generator satisfies \(\sum_{i\in I}(x_i-a_i)\le d\) for \(|I|\le4\).
+Conversely, let \(b\) be the nonnegative part of the fourth-largest
+coordinate of \(x-a\). The cap implies \(4b\le d\) and
+\(\sum_i(x_i-a_i-b)_+\le d-4b\). Pad the latter excess to an integer
+vector of weight \(d-4b\), producing a shell generator above \(x\).
+
+For the nonuniform example, enumerating the \(30{,}237\) sorted
+five-tuples meeting the caps and weighting each by its multinomial
+orbit size gives \(2{,}276{,}723\).
+The template count at each \(d\) is
+\[
+ \sum_{J\subsetneq[5]} \binom d{|J|}\prod_{i\notin J}(a_i+1)
+ +\sum_{b=1}^{\lfloor d/4\rfloor}
+ \left[\binom{d-4b+5}{5}-\binom{d-4b}{5}\right].
+\]
+In the first sum \(J\) is exactly the set of positive excesses.
+In the second all five excesses are positive; subtract their minimum
+\(b\), after which the new excesses have a zero and sum at most \(d-4b\).
+Evaluating this formula for \(0\le d\le37\) gives the stated maximum
+at \(d=16\).
+
+For the uniform example there are twelve sorted tuples:
+\[
+\begin{array}{rrrr}
+01225&01234&01333&02224\\
+02233&11116&11125&11134\\
+11224&11233&12223&22222 .
+\end{array}
+\]
+Their multinomial weights sum to \(376\).
+The template test above on the \(\binom{14}{4}=1001\) weight-\(10\)
+vectors gives the counts
+\[
+145,\ 237,\ 306,\ 371,\ 370,\ 350,\ 210,\ 35,\ 1
+\qquad(d=0,\ldots,8).
+\]
+The accompanying \texttt{verify.py} evaluates both finite certificates
+using only integer arithmetic. In the \(q\)-ary cases the witness fits
+and restricting the templates can only reduce their sizes. For the
+uniform example at \(d=3\) the largest coordinate in a generator is
+at most \(5\), so the exact proposed maximum remains \(371\).
+
+By \(|x\vee y|+|x\wedge y|=2k\) in the weight-\(k\) layer, the
+uniform example also refutes the equivalent \(t\)-intersection
+formulation with \(t=4\) (Frankl--Tokushige Conjecture~4).
+Their Proposition~1 implies that, for sufficiently large \(q\), the
+Suppositions in Conjecture~2 force the nonuniform template formula.
+The counterexample therefore also refutes their joint assertion about
+maximum families. It does not determine which Supposition fails or
+the actual maximum in either regime.
+
+\section{Why failures persist}
+For real \(h=(h_1,\ldots,h_4)\), let \(D(h)\) be the nonnegative real
+polytope cut out by all subset-sum inequalities of size \(j\) with
+cap \(h_j\). At unit union bound the continuous balanced templates
+are \(h_j=ja+d\), \(a=(1-2d)/5\), \(0\le d\le1/2\). Their volume is
+\[
+ V(a,d)=\sum_{j=0}^4\binom5j a^{5-j}\frac{d^j}{j!}+\frac{d^5}{96}.
+\]
+The \(j\)-term comes from points having exactly \(j\) positive excesses
+over \(a\). If all five are positive and their minimum is \(b\), the
+four others after subtracting \(b\) lie in a simplex of radius
+\(d-4b\), giving \(5\int_0^{d/4}(d-4b)^4/4!\,db=d^5/96\).
+The parameter derivative along \(a=(1-2d)/5\) is positive at \(d=0\)
+and negative at \(d=1/2\) (respectively \(3a^4\) and \(-d^4/32\)).
+A best template therefore has \(a,d>0\).
+
+Let \(W_j\) be the derivative of volume with respect to the common
+cap of size \(j\) at such a template. For each individual cap, solve its
+face equation for one coordinate and take the four-dimensional slice
+in the remaining coordinates. This gives the derivative: intersections
+of strips of width \(O(\varepsilon)\) from distinct subset normals
+have volume \(O(\varepsilon^2)\), because two coordinate directions
+can be chosen on which the pair of normals is nonsingular. Slice
+volumes converge by dominated convergence away from the finitely
+many boundary hyperplanes. For \(j\le3\), on that facet the selected
+excesses are nonnegative with sum \(d\), and all other entries
+belong to \([0,a]\) by the size-\((j+1)\) caps. For \(j=4\), the
+unselected entry can range up to \(a+\min_i y_i\) for the four
+selected excesses \(y_i\); these bounds also suffice for every cap.
+The simplex mean of this minimum is \(d/16\), by its tail
+\((1-4t/d)^3\) for \(0\le t\le d/4\).
+Consequently
+\[
+ W_j=\binom5j a^{5-j}\frac{d^{j-1}}{(j-1)!}\ (j\le3),
+ \qquad W_4=\frac{5d^3}{6}(a+d/16).
+\]
+The union constraint permits opposite changes in \(h_2,h_3\) and in
+\(h_1,h_4\). If \(W_2-W_3=0\), then \(d=2a\)
+because \(W_2-W_3=5a^2d(2a-d)\); at \(d=2a\) we have
+\(W_1-W_4=-5a^4/2\ne0\).
+Thus at every best template there is a feasible cap perturbation
+giving strictly greater unit volume.
+
+For a perturbed polytope \(D\) of this volume, \(sD\cap\mathbb N^5\)
+is pairwise \(s\)-union and has size at least \(s^5\operatorname{vol}(D)\):
+take the lower integer corner of each point's unit cube, using
+downward closure. Uniformly in the integer template radius, normalized
+unit cubes based at the template points satisfy the continuous
+balanced caps enlarged by \(2j/s\). Indeed \(a_i/s\) differs from the
+common mean by at most \(1/s\), and each cube adds at most \(1/s\)
+per coordinate. Each strip adds \(O(1/s)\) volume in a fixed box,
+so the largest integer template has size at most
+\(s^5\max V+O(s^4)\). The strict unit-volume gap proves the result
+for all sufficiently large \(s\).
+
+\section{Scope and computational provenance}
+The polytope description and templates are from the original papers,
+which establish several lower-dimensional and large-dimension regimes.
+The two finite examples resolve the displayed conjectural formulas
+negatively, not the underlying general extremal-value problem. The
+analytic argument does not rely on a numerical optimization, shell
+enumeration, or any claim about the least failing threshold.
+
+\section*{AI Usage}
+OpenAI Dot derived the cap construction and volume argument, developed
+the exact integer checks, and drafted this note. It used deterministic
+replays of the shell and subset descriptions to compare the finite
+counts. No formal proof-assistant verification is claimed.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the primary-source hypotheses,
+both exact certificates, the first-variation and lattice arguments,
+and the scope of the implication through Proposition~1. It independently
+replayed all 1001 uniform rank vectors and nine template counts in Python.
+A separate priority check searched the full live Left to Solve export
+for both primary records and the corresponding conjecture wording.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

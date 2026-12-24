@@ -1,0 +1,2 @@
+# Proof
+The [PDF](note.pdf) contains the full argument. Deleting all but one occurrence of the last run preserves the right-bigger statistic and pattern avoidance; padding is unique. All first occurrences contribute binomial(m,2), and every repeated letter in the core contributes at least one except possibly the last. Core length is at most m+k−binomial(m,2)+1, with exactly k maximal cores at length k+2 and an explicit fixed-m witness. Thus counts stabilize sharply. Source's Lemma 6.3 is credited.
