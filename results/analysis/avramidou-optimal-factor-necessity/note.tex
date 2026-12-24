@@ -1,0 +1,68 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.8in,bottom=0.8in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Optimal Correct Factors without the Tail Condition}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer Avramidou's 2006 Remark 3.16 negatively. The modified correct factors for a sequence of shrinking disjoint intervals can be optimal even when the proposed sufficient tail ratio tends to zero. A multiscale interval construction proves optimality against every divergent multiplicative improvement.
+\end{abstract}
+\section{The question}
+For disjoint intervals $I_n=[v_n,v_n+\ell_n)$ with $v_n,\ell_n\to0$, define the modified correct factor
+\[
+ Q_n=\left|\bigcup_{i:\ell_i\le\ell_n}(I_n-I_i)\right|,\qquad
+ N(I,w)f(x)=w^{-1}\int_I f(x+t)\,dt.
+\]
+Avramidou \cite[Theorem 3.4]{avram} proves weak $(1,1)$ of $\sup_n|N(I_n,Q_n)f|$. Theorem 3.14 proves that $\inf_n Q_n^{-1}\sum_{i>n}\ell_i>0$ is sufficient for optimality: replacing $Q_n$ with $Q_n/c_n$ for any $c_n\to\infty$ destroys weak $(1,1)$. Remark 3.16 asks whether this condition is also necessary.
+\paragraph{Theorem.} There exist shrinking disjoint intervals with strictly decreasing starts and lengths for which
+\[
+ \frac{\sum_{i>n}\ell_i}{Q_n}\longrightarrow0,\qquad
+ \frac{Q_n}{\ell_n}\longrightarrow\infty,
+\]
+yet $Q_n$ are optimal in the above sense and the usual unweighted maximal averages fail weak $(1,1)$.
+\section{A multiscale construction}
+Fix $a_0=1$. For block $j\ge1$, let $m_j=j+2$, $d_j=4a_{j-1}$, $R_j=2m_jd_j$. Choose $L_j>0$ sufficiently small that
+\[
+ L_j<\min(d_j/4,a_{j-1}/100),\qquad
+ R_{j+1}=8m_{j+1}a_j<\min(R_j/2,a_{j-1}),
+\]
+where $a_j=L_j2^{-(m_j-1)}$. All are upper bounds on $L_j$, so the choices exist recursively. Define $I_{j,k}$ for $1\le k\le m_j$ by the starts and lengths
+\[
+ v_{j,k}=(2m_j-k)d_j,\qquad \ell_{j,k}=L_j2^{-(k-1)}.
+\]
+Each block is contained in $[R_j/2,R_j]$, the blocks are disjoint and ordered, and intervals in a block are disjoint with decreasing starts and lengths. Lexicographic enumeration gives the required shrinking sequence.
+\section{Factor estimates}
+Write $n=(j,k)$, $\ell=\ell_{j,k}$ and $r=m_j-k+1$, so $\ell=a_j2^{r-1}$. Because lengths strictly decrease, the union defining $Q_n$ uses precisely the current suffix of block $j$ and later blocks. Each difference interval from the current and next block has length at most $2\ell$; all later blocks (from $j+2$) are contained in $[0,R_{j+2}]$ with $R_{j+2}<a_j$. Their differences with $I_n$ lie in an interval of length at most $2\ell$. Thus
+\[
+ Q_n\le2(m_j+m_{j+1}+1)\ell\le 6m_j\ell.
+\]
+For a lower bound, the current suffix contributes at least $r\ell$ because the $r$ translates of $I_n$ by the negative starts are disjoint. Translates by the negative starts in block $j+1$ are equally spaced by $4a_j$, so their union has length
+\[
+ \ell+(m_{j+1}-1)\min(\ell,4a_j).
+\]
+It follows that
+\[
+ Q_n/\ell\ge
+ \max\{r,(m_{j+1}-1)\min(1,4/2^{r-1})\}.
+\]
+This tends uniformly to infinity as $j\to\infty$: either $r$ grows, or $r$ stays bounded and $m_{j+1}$ grows. The current-block tail sum is at most $\ell$, and the remaining block sums are bounded by $\sum_{h>j}2L_h\le2\ell$ by the strict scale choice. Hence $\sum_{i>n}\ell_i/Q_n\to0$.
+\section{Optimality}
+Let $c_n\to\infty$ and $f_j=\mathbf1_{[0,2L_j]}$. Its norm is $2L_j$. For each of the $m_j$ indices $n=(j,k)$ and each $x\in[-v_{j,k},-v_{j,k}+L_j]$, the translated interval $x+I_n$ lies inside the support of $f_j$. Thus
+\[
+ N(I_n,Q_n/c_n) f_j(x)=\frac{c_n\ell_n}{Q_n}\ge
+ \frac{\min_{i\text{ in block }j}c_i}{6m_j}.
+\]
+The $m_j$ sets of such $x$, each of length $L_j$, are disjoint. Choosing $\lambda$ to be half the right-hand side, the weak-type quotient is at least
+\[
+ \frac{\lambda|\{x:\sup_n N(I_n,Q_n/c_n)f_j(x)>\lambda\}|}
+ {\|f_j\|_1}\ \ge\ \frac{\min_{i\text{ in block }j}c_i}{24},
+\]
+which diverges. This proves optimality despite the vanishing tail ratio. The unweighted averages are equal to one on these same sets; with threshold $1/2$, the quotient is at least $m_j/4\to\infty$. Avramidou's sufficient weak-type theorem supplies boundedness at the proposed factors themselves. This completes the counterexample.
+\paragraph{Scope.} This resolves Remark 3.16, not the broader arbitrary-weight classification in Question 3.3. Avramidou's Theorem 3.4 provides the prior weak bound used here.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the original question and derived the multiscale counterexample.
+\paragraph{AI Reviewers.} Independent root AI review checked the source definition, scale inequalities, factor bounds and weak-type quotients. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
+

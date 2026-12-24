@@ -1,0 +1,37 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Growth of States and Simple Paths in Word-Avoidance Automata}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give estimates for two questions of Brändén and Mansour (2003) on equivalence-class and simple-path counts as alphabet size grows. Local subsequence signatures reduce the upper bounds to classical matrix and sequence results. Explicit disjoint-band tests give matching logarithmic exponents, and exact exponential order for permutations.
+\end{abstract}
+\section{The questions}
+Let $p$ be a fixed pattern of length $m\ge2$ and $k$ the alphabet size. A word avoids $p$ if its subsequences never have the same order relations, including equalities, as $p$. Brändén and Mansour \cite[Section 5.1, p.~15]{bm} ask for the number $S_p(k)$ of right-equivalence classes and the number $P_p(k)$ of simple paths in the avoidance automaton. We use their path convention: start at the initial state, no loops, finish outside the rejection sink. Let $L_p(k)$ be the maximum length.
+\paragraph{Theorem.} For every fixed pattern, $L_p(k)=k^{1+o(1)}$ and $P_p(k)=2^{k^{1+o(1)}}$. Unless $p$ is a strictly monotone permutation, $S_p(k)=2^{k^{1+o(1)}}$. For permutations, $L_p(k)=\Theta_p(k)$, $P_p(k)=2^{\Theta_p(k)}$; for nonmonotone permutations, $S_p(k)=2^{\Theta_p(k)}$. In the monotone case the original exact formula $S_p(k)=1+\binom{k}{m-1}$ holds. For $p=1^m$, $S_p(k)=m^k+1$ and $L_p(k)=(m-1)k$. The path count orders hold even when edge labels are forgotten.
+\par
+The notation $2^{k^{1+o(1)}}$ means a sharp logarithmic exponent, not a leading equivalent. For one-letter patterns there are two states and just the empty accepted path, while for an alphabet smaller than the number of distinct pattern symbols the language is universal.
+\section{Upper estimates}
+Represent a state by $B(w)=\{r:wr\text{ contains }p\}$. These sets increase by inclusion along every path. Every accepted state has a representative labelling a simple path, so $S_p\le P_p+1$.
+\par
+Within a contiguous input block on alphabet $A$, consider the set of literal subsequences of each block prefix of length at most $m$. It can increase strictly at most $\sum_{i=1}^m|A|^i$ times. Equal sets give equal residual states even for an arbitrary fixed entering prefix: any occurrence in the concatenation chooses one of those literal subsequences from the block. Thus a block on a bounded number of symbols contributes a bounded number of nonloop edges.
+\paragraph{Repeated patterns.}
+For $d\ge2$ distinct ranks, split an avoiding word greedily into shortest complete blocks containing $d$ distinct letters plus a possible incomplete block. Choose a letter per complete block, avoiding the previous $d-1$ choices. The resulting subsequence is $d$-regular and cannot contain $(1,2,\ldots,d)^m$ under arbitrary injective relabeling: each of the $m$ repeated blocks contains every rank, so it would give a match of $p$. Klazar's theorem \cite{klazar} bounds the number of complete blocks by $O_p(k2^{O_p(\alpha(k)^{dm-4})})$, with inverse Ackermann $\alpha$, since $dm\ge6$. The local signature lemma gives the same bound for length. Counting all words of such length gives the asserted exponents. If $d=1$, each multiplicity is at most $m-1$; any two different vectors are distinguished by a constant-letter continuation. This proves the exact count and length.
+\paragraph{Permutations.}
+Let $c_p$ be the Marcus--Tardos linear extremal constant \cite{mt}. Greedily split into blocks with $M>c_p$ distinct symbols. The incidence matrix of the $b$ complete blocks against letters has $Mb$ ones and avoids the permutation matrix, since a copy would use letters from distinct ordered blocks. Zero-padding to a square yields $Mb\le c_p(b+k)$, hence $b=O_p(k)$. The signature bound gives linear path length. Each word of length $\ell=O_p(k)$ yields an avoiding $\ell\times k$ binary matrix with one one per row. Marcus--Tardos Theorem 9 gives $C_p^{\ell+k}$ possible such matrices by zero-padding. Summing over $\ell$ proves the exponential upper bounds.
+\section{Lower estimates}
+\paragraph{Repeated patterns.} Write $p=UV$ before the first repeated symbol, so $U$ has $j$ distinct letters and $V$ starts with a repeat. Divide $[k]$ into $b=\lfloor k/d\rfloor$ disjoint successive $d$-element bands, and take rank-copies $U_i,V_i$ in each. Form $w$ from chosen distinct $U_i$ blocks in any order. The letters of $w$ are all distinct and it avoids $p$. Then
+\[
+ V_i\in B(w)\quad\Longleftrightarrow\quad U_i\text{ was selected}.
+\]
+Any match in $wV_i$ must use at least $j$ letters from $w$ by length and at most $j$ because the next letter repeats. It uses all of $V_i$, forcing the earlier match of its repeated letter in $U_i$. The converse is immediate. Thus the bits identify $2^b$ accepting states. Read every $U_i$ in any of the $b!$ orders and erase loop transitions: the states recover the order of bit flips, hence different vertex paths of length at least $b$. This proves the exponent claims.
+\paragraph{Nonmonotone permutations.} Complement ranks if necessary so $p$ starts with an ascent, and hence has a descent. If $p_1$ is an interior rank, choose $j=1$; otherwise $p_1$ is the minimum and choose $j$ at an adjacent descent, so $p_1<p_{j+1}<p_j$. Divide into $m$-element bands and take rank-copies $U_i,V_i$ of the length-$j$ prefix and remaining suffix. Concatenate chosen $U_i$ in decreasing band order. The same test $V_i\in B(w)$ is equivalent to selection of band $i$: when $j=1$ the word is decreasing, so a first-ascent prefix can use only one letter of $w$; the interior first rank forces this letter within band $i$. Otherwise the first rank is minimal, so any matched prefix in $w$ must lie in a single band. It uses at most $j$ letters, hence all of $V_i$ and exactly $j$ of $w$. The first suffix letter lies strictly between the matches of $p_1$ and $p_j$, forcing that band to be $i$. Both arguments also show $w$ avoids $p$. These bits yield $2^b$ states and paths, with a path of length at least $b$ using all bands.
+\paragraph{Monotone permutations.} For an increasing pattern use decreasing words from arbitrary subsets of $[k-m+1]$. Each new record minimum $x$ makes the test continuation $(x+1,\ldots,x+m-1)$ succeed where it previously failed, since only one letter from the decreasing prefix may be used. The smallest successful test recovers the current minimum, so the $2^{k-m+1}$ subsets give distinct paths. The decreasing case follows by complement. Exact monotone state and segmented-tableau formulas are prior \cite[Section 4.1]{bm}.
+\paragraph{Scope and prior work.} Both stated estimates concern fixed patterns and growing alphabet. The original class-size question is separate and not claimed here. The numbered Problem 5.1 and Conjecture 5.2 concerning square avoiding-word counts already follow by Marcus--Tardos enumeration and are credited. We do not claim a constant-factor or leading-equivalent result for arbitrary repeated patterns.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the source questions and derived the signature and band estimates.
+\paragraph{AI Reviewers.} Independent root AI review checked the source convention, Klazar and Marcus--Tardos hypotheses and the lower-bound cases. No external or formal verification.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}
+

@@ -1,0 +1,71 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
+\slopcredit{Research led by OpenAI Dot}
+\title{Hausdorff Limit Laws for Random Polytopes in Higher Dimensions}
+\author{Alexey Kravatskiy}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the higher-dimensional polytope question in Sonnleitner (2025): for random polytopes inscribed in a fixed full-dimensional polytope, the normalized Hausdorff distance converges to a maximum of independent tangent-cone Poisson distances. This holds for samples drawn either inside or on the boundary, including nonsimple polytopes. Each vertex factor has an explicit finite-family integral representation, and all positive moments converge.
+\end{abstract}
+\section{The question and result}
+Let $Q\subset\mathbb R^d$, $d\ge2$, be a full-dimensional convex polytope, and let $Q_n$ be the convex hull of $n$ iid uniform points from $Q$ or $\partial Q$. Sonnleitner \cite[Introduction, after Theorem 2]{sonn} asks for higher-dimensional analogues of the planar limit laws of Bräker--Hsing--Bingham \cite{bhb} (interior) and Prochno--Schütt--Sonnleitner--Werner \cite{pssw} (boundary).
+\par
+Write $m=d$ for interior sampling and $m=d-1$ for boundary sampling. Put $S=Q$ or $\partial Q$ respectively and $C_v=\operatorname{pos}(Q-v)$ at each vertex. Define $S_v=C_v$ or $\partial C_v$ in the respective models. Let $\Pi_v$ be independent Poisson processes with intensities $\mu_v=\mathcal H^m|_{S_v}/\mathcal H^m(S)$, and
+\[
+R_v=d(0,\overline{\operatorname{conv}}\Pi_v).
+\]
+\paragraph{Theorem.} For both sampling models,
+\[
+ \boxed{n^{1/m}\delta_H(Q,Q_n)\ \Longrightarrow\ \max_v R_v.}
+\]
+All positive moments converge. Each $R_v$ has a continuous, nondegenerate law with an explicit integral given below. The result also holds for a sampling density $h$ with a finite positive limit at each vertex, using intensity $h(v)\mathcal H^m|_{S_v}$.
+\section{Poisson limits and localization}
+Near $v$, the polytope agrees exactly with $v+C_v$ since all inactive facet constraints remain strict. Thus the point measures $\Pi_{n,v}=\sum_{i=1}^n\delta_{n^{1/m}(X_i-v)}$ converge jointly in the vague topology to the independent $\Pi_v$: the joint Laplace functional on compactly supported nonnegative continuous test functions $\varphi_v$ equals
+\[
+ \left(1-\frac1n\sum_v\int_{S_v}(1-e^{-\varphi_v(x)})
+ h(v+n^{-1/m}x)\,d\mathcal H^m(x)\right)^n
+\]
+for all sufficiently large $n$, as distinct vertex windows are disjoint. Its limit is the product Poisson functional. Use a Skorokhod coupling with almost sure vague convergence.
+\par
+Fix one cone $C$ and suppress $v$. For each extreme unit ray $e$ and each $\varepsilon>0$, its $\varepsilon$-tube within $S_v$ has infinite intensity: extrude a small disk of dimension $m-1$ orthogonal to $e$ along $\mathbb R_+e$, choosing the disk inside $C$ or inside a facet containing $e$ respectively. For $m=1$, the disk is a point. Almost surely each such tube contains a point for all rational $\varepsilon>0$ and all extreme rays. Thus for any $u\notin\operatorname{int} C^*$, where $C^*=\{u:u\cdot x\ge0\ \forall x\in C\}$, some ray has $u\cdot e\le0$, implying $\inf_{x\in\Pi_v}u\cdot x\le0$.
+\par
+The cone is pointed and full-dimensional, so any strict dual unit vector $u_0$ satisfies $u_0\cdot x\ge c\|x\|$ on $C$ for some $c>0$. Local finiteness and absence of an atom at zero give $R_v>0$ almost surely; $R_v<\infty$ since the process is nonempty. If $y$ is the nearest point to zero in $\overline{\operatorname{conv}}\Pi_v$, set $u=y/R_v$. Projection gives $u\cdot x\ge R_v$ for every point, so the tube argument puts $u$ in the strict dual. In particular there is $c_u>0$ with $u\cdot x\ge c_u\|x\|$.
+\par
+Finite combinations of limiting points approximate $y$, and corresponding sample points converge locally under the coupling. This gives $\limsup_n d(0,\operatorname{conv}\Pi_{n,v})\le R_v$. For $t<R_v$ the compact set $\{x\in C:u\cdot x\le t\}$ contains no limiting atoms and eventually no sample atoms, by vague convergence. All sample points are in $C$, even when boundary sampling does not lie on $\partial C$ globally. Hence $\liminf_n d(0,\operatorname{conv}\Pi_{n,v})\ge R_v$. Convexity of distance to $Q_n$ implies $\delta_H(Q,Q_n)=\max_v d(v,Q_n)$, proving convergence.
+\section{Explicit vertex factors}
+For $1\le k\le d$ let $\mathcal A_k$ consist of affinely independent tuples $(x_1,\ldots,x_k)$ from $S_v$ whose affine hull has nearest point $y$ to zero in the relative interior of their simplex, with $r=\|y\|>0$ and $u=y/r$ in the strict dual. The cap
+\[
+ D(u,r)=\{x\in S_v:u\cdot x<r\}
+\]
+has intensity $r^m\mu_v(D(u,1))$. Then
+\[
+ \Pr(R_v>t)=\sum_{k=1}^d\frac1{k!}
+  \int_{\mathcal A_k}\mathbf1_{r>t}
+     e^{-r^m\mu_v(D(u,1))}\,d\mu_v^{\otimes k}.
+ \tag{1}
+\]
+To see this, the projection support plane is $u\cdot x=R_v$. Its active atoms are finite, with a positive gap $\eta$ in $u\cdot x-R_v$ for nonactive atoms by strict-dual localization. A sequence of convex combinations approaching $y$ must have total nonactive weight $w\to0$ (since its excess support value is at least $w\eta$). Its nonactive vector contribution tends to zero by $\|x\|\le u\cdot x/c_u$. Thus $y$ belongs to the convex hull of the finite active atoms.
+\par
+Almost surely any finite tuple on an affine hyperplane at positive distance from zero is linearly independent. In a bounded ball, condition on the point count and spherical directions $\theta_i$. The reciprocal radii have a joint density by homogeneity. For linearly dependent directions the equations $w\cdot\theta_i=1/\|x_i\|$ lie in a proper subspace, an event of probability zero. Countably many windows suffice. Hence at most $d$ atoms lie on the active plane, and the face of their simplex containing $y$ in its relative interior determines a tuple in $\mathcal A_k$. There is almost surely no additional atom on the plane determined by such a tuple: for fixed tuple that plane has intensity zero (it cannot coincide with a facet through zero), and the multivariate Mecke formula \cite[Theorem 4.4]{lp} gives expected additional-point count zero. Conversely an admissible tuple with vacant open cap gives the unique nearest face. Applying Mecke and the Poisson void probability yields (1), with $k!$ for the order.
+\par
+Under simultaneous radial scaling of the tuple, the product intensity disintegrates as $s^{mk-1}ds\,d\nu$ and $r=s\,r(\theta)$. Consequently $R_v^m$ is a mixture of gamma distributions of shape $k\in\{1,\ldots,d\}$ and rate $\mu_v(D(u,1))$, with weights given by (1) at $t=0$. This also proves absolute continuity. Nondegeneracy follows because an empty bounded cap at level $t+\varepsilon$ has positive probability, as does a point within norm $t$ for every $t>0$.
+\par
+The cap rate is explicit: subdivide the cone (or each boundary facet) into $m$-dimensional simplicial cones with generator matrix $W=(w_1,\ldots,w_m)$. The contribution of each to $\mu_v(D(u,1))$ is
+\[
+ \frac{h(v)\sqrt{\det(W^\top W)}}{m!\prod_j(u\cdot w_j)}.
+\]
+This follows by integrating the simplex in nonnegative generator coordinates; boundary overlaps have measure zero.
+\section{Convergence of moments}
+For all small radii $s'>0$, the sampling mass in $B(v,s')$ is at least $c_v(s')^m$, by the density limit and exact cone equality. Decrease the constant to hold up to the diameter of $Q$. The nearest sample to $v$ bounds $d(v,Q_n)$ above, so
+\[
+ \Pr(n^{1/m}d(v,Q_n)>t)\le e^{-c'_v t^m}
+\]
+for all $t\ge0$, using zero probability beyond the scaled diameter. A finite union over vertices gives a uniform integrable tail bound for every positive power. This proves all moment convergence and, for example, the expectation constant is $\int_0^\infty[1-\prod_v(1-\Pr(R_v>t))]dt$.
+\paragraph{Scope and prior work.} The planar Poisson limits \cite{bhb,pssw} are prior, and \cite{pssw} gives the boundary expectation order in all dimensions. Calka--Yukich \cite{calka} study a different local scaling and other statistics of simple polytopes. We resolve the higher-dimensional polytope question, not the separate smooth-body density question in \cite{sonn}.
+\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) identified the source question and developed the strict-dual cone localization and vertex-law representation.
+\paragraph{AI Reviewers.} Independent root AI review checked the primary question, local process convergence, support separation, tuple uniqueness, cap formula, and uniform moments. No external or formal verification.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
+
