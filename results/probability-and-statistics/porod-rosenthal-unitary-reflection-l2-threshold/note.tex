@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{The exact time to \(L^2\) for random unitary reflections}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve the 1994 prize problem of Porod and Rosenthal and its companion question on the time to square-integrable density of a random walk on \(U(N)\). For angular density proportional to \(\sin^b(\theta/2)\), with integer \(0\le b\le N-1\), the exact threshold is \(k>\max\{N^2/[2(b+1)],N-\tfrac12\}\). A contour bound on divided differences handles even and odd powers uniformly, including arbitrary anisotropic highest weights. Two lower-bound families establish sharpness.
+\end{abstract}
+\section{The question}
+The prize sheet of March 24, 1994~\cite{prize} asks for convergence of a sum weighted by the Vandermonde determinant over strictly increasing integer tuples. Their companion notes~\cite{notes} ask when the random walk on the unitary group obtained by multiplying independent random conjugates of $\operatorname{diag}(e^{i\theta},1,\ldots,1)$ first has a density in $L^2$. The angular law has density proportional to $\sin^b(\theta/2)$ on $[0,2\pi]$, with integer $b\in[0,N-1]$. We use $b$ for the angular exponent; the binomial formula on the prize sheet corresponds to $b=2a$, where $a$ is its summation parameter.
+
+\begin{theorem}
+Let $\mu_b$ be this central measure and let $k$ be a positive integer. Then
+\[
+ \mu_b^{*k}\in L^2(U(N))\quad\Longleftrightarrow\quad
+ k>\max\left\{\frac{N^2}{2(b+1)},\,N-\frac12\right\}.
+\]
+Thus the smallest such integer is
+$\max\{N,\lfloor N^2/[2(b+1)]\rfloor+1\}$.
+For $N\ge2$ the same strict threshold characterizes convergence of the absolute-power Fourier sum for real $k>0$.
+\end{theorem}
+For $N=1$ the angular law is Haar and the assertion for integer $k$ is immediate. Assume $N\ge2$ thereafter.
+
+\section{Fourier coefficients as divided differences}
+Label irreducibles by strictly increasing integers $\lambda_1<\cdots<\lambda_N$ and set $V(\lambda)=\prod_{i<j}(\lambda_j-\lambda_i)$ and $c_j=\prod_{\ell\ne j}(\lambda_j-\lambda_\ell)^{-1}$. The Weyl determinant formula in the coincident-eigenvalue limit gives normalized character
+\[
+ \frac{\chi_\lambda(\operatorname{diag}(w,1,\ldots,1))}{d_\lambda}
+ =\frac{(N-1)!}{(w-1)^{N-1}}\sum_j c_jw^{\lambda_j}.
+\]
+Here $d_\lambda=V(\lambda)/\prod_{j=1}^{N-1}j!$. This specialization is classical and used in Porod's work~\cite{porod1996}. The Laurent polynomial $P(w)=\sum_jc_jw^{\lambda_j}$ is divisible by $(w-1)^{N-1}$, since divided differences annihilate polynomials of degree less than $N-1$. Centrality and Peter--Weyl imply that the $L^2$ condition is precisely
+\begin{equation}
+ \sum_{\lambda_1<\cdots<\lambda_N} V(\lambda)^2 |r_\lambda|^{2k}<\infty,
+ \label{series}
+\end{equation}
+where $r_\lambda$ is the mean normalized character. This follows in both directions from Plancherel, with uniqueness of measures by density of matrix coefficients.
+
+Put $d=N-1-b$, $x_j=\lambda_j-b/2$. Up to a fixed nonzero constant depending on $N,b$, the coefficient is
+\[
+ \int_0^{2\pi} e^{-ib\theta/2}
+ \frac{P(e^{i\theta})}{(e^{i\theta}-1)^d}\,d\theta.
+\]
+Write the finite Laurent sum in the integrand as $\sum_z h_z e^{iz\theta}$, where $z\in\mathbb Z-b/2$. For even $b=2a$, the integral selects $h_0$. Expanding $(w-1)^{-d}$ at zero for $d\ge1$ yields
+\[
+ r_\lambda\ \propto\ [x_1,\ldots,x_N]F,\qquad
+ F(x)=1_{\{x\le0\}}\binom{d-1-x}{d-1}.
+\]
+This is the literal prize sum up to a common sign. If $d=0$ the coefficient selects $F(x)=1_{\{x=0\}}$ instead.
+
+For odd $b$, all $z$ are half-integers and the integral of $e^{iz\theta}$ equals $2i/z$. When $d=0$, take $F(x)=1/x$. For $d\ge1$ put $m=d-1$, $B_m(x)=\binom{x-1}{m}$, and $F(x)=B_m(x)\psi(x)$, with $\psi$ the digamma function. The forward difference $\Delta F(x)=F(x+1)-F(x)$ satisfies, for $m\ge1$,
+\[
+ \Delta(B_m\psi)=B_{m-1}\psi+\frac1m B_{m-1}.
+\]
+Indeed $\Delta B_m=B_{m-1}$ and $B_m(x+1)/x=B_{m-1}(x)/m$; the digamma recursion holds at half-integers. Iteration gives $\Delta^m(B_m\psi)=\psi+H_m$, hence $\Delta^dF(x)=1/x$. Pairing the finite Laurent identity
+\[
+ \sum_j c_j e^{ix_j\theta}=(e^{i\theta}-1)^d\sum_z h_ze^{iz\theta}
+\]
+with $F$ gives $\sum_j c_j F(x_j)=\sum_z h_z\Delta^dF(z)$, which establishes the exact odd formula without individually integrating singular terms.
+
+\section{A uniform bound}
+Arrange $R_j=1+|x_j|$ in increasing order. For $d\ge1$ write $m=d-1$ and $p=b+1=N-m-1$. We establish
+\begin{equation}
+ |[x_1,\ldots,x_N]F|
+ \le C_{N,b}\frac{1+\log(R_{m+2}/R_{m+1})}{\prod_{j=m+2}^N R_j}.
+ \label{contourbound}
+\end{equation}
+For even $b$, the divided difference is a sum of residues of
+$\binom{m-z}{m}/\prod_j(z-x_j)$ in $\Re z<1/2$. The closing semicircle contribution vanishes since $m<N-1$. Along the vertical line $\Re z=1/2$, the numerator is $O((1+|\Im z|)^m)$ and the denominator factors have magnitude at least $c(R_j+|\Im z|)$.
+
+For odd $b$, take the separating line $\Re z=1/4$. For nodes to the right use $B_m(z)\psi(z)$; for nodes to the left use $B_m(z)\psi(1-z)$. At these half-integer nodes the latter agrees with $F$ since the reflection identity $\psi(1-z)-\psi(z)=\pi\cot\pi z$ vanishes there. Each expression is analytic in its respective half-plane, and the large closing arcs vanish by the uniform half-plane digamma asymptotics. On the common vertical line the two integrals have opposite orientations, so their combined numerator is, up to sign, $\pi B_m(z)\cot\pi z$. Cotangent is bounded on this line. The same numerator and denominator estimates apply, eliminating any need to control individual small gaps between nodes.
+
+In both cases the absolute value is bounded by
+\[
+ C\int_1^\infty \frac{u^m}{\prod_{j=1}^{N}(R_j+u)}\,du.
+\]
+On $[1,R_{m+1}]$, use the first $m$ factors $\ge u$ and all remaining factors $\ge R_j$. On $[R_{m+1},R_{m+2}]$, use the first $m+1$ factors $\ge u$. Above $R_{m+2}$, use the first $m+2$ factors $\ge u$. The three integrals respectively give the denominator in \eqref{contourbound} multiplied by at most $1$, the logarithmic ratio, and $1$. When $d=0$, the even formula is identically zero unless one node equals zero, in which case its divided difference is the reciprocal product of the other nodes up to sign. For odd $b$ the divided difference of $1/x$ is $(-1)^{N-1}/\prod_jx_j$. Thus for $d=0$ use the same product bound with $p=N$ and no logarithm.
+
+\section{Sufficiency by dyadic suffixes}
+The Vandermonde obeys $V^2\le C\prod_j R_j^{2(j-1)}$. Let $e_j=\lfloor\log_2R_j\rfloor$. For sorted $e_j$ the number of tuples is at most $C\prod_j2^{e_j}$, permitting the constant to absorb all coordinate orders and signs. By \eqref{contourbound} the contribution of the shell to \eqref{series} is at most
+\[
+ C(1+e_N)^{2k}2^{\sum_j a_j e_j},\qquad
+ a_j=2j-1-2k1_{\{j>N-p\}} .
+\]
+Write $h_i=e_i-e_{i-1}\ge0$, with $e_0=0$. The exponent is $\sum_i h_i A_i$ with
+\[
+ A_i=\sum_{j=i}^N a_j=N^2-(i-1)^2-2k\min(p,N-i+1).
+\]
+For $i\le N-p+1$ it is strictly negative when $k>N^2/(2p)$. Otherwise, with $\ell=N-i+1<p$, it is $\ell(2N-\ell-2k)$, negative whenever $k>N-1/2$. The resulting sums over all nonnegative integer $h_i$ converge geometrically, even after multiplication by the fixed polynomial factor.
+
+\section{Sharpness}
+For $d\ge1$, take a separated shell in which all $N$ absolute node positions are of order $R$. For even $b$, choose exactly one negative and the others positive, in disjoint bands. There is only one nonzero numerator, of size comparable to $R^m$, and its denominator has size comparable to $R^{N-1}$. Hence the divided difference has order $R^{-p}$.
+
+For odd $b$, choose all nodes positive in disjoint fixed scaled bands, uniformly separated. On their bounded positive scaled interval the numerator has expansion
+\[
+ F(Ry)=\frac{R^m}{m!}y^m(\log R+\log y)
+       +O(R^{m-1}\log R).
+\]
+The term proportional to $\log R$ is killed by the divided difference. The $(N-1)$st derivative of $y^m\log y$ is a nonzero constant times $y^{-p}$ with fixed sign. By the divided-difference mean value theorem, the residual gives a uniform lower bound $cR^{-p}$ after the $N-1$ denominator factors are scaled. Errors are smaller by $O(\log R/R)$ because the bands are separated. There are at least $cR^N$ tuples per shell and $V^2\ge cR^{N(N-1)}$. Taking pairwise disjoint geometrically increasing shells yields divergence when $N^2-2kp\ge0$.
+
+For the other obstruction, hold $N-1$ nodes fixed and let one positive node $x_N$ tend to infinity. In the even case choose one negative and all others positive, giving a nonzero divided difference on the fixed nodes and vanishing numerator at the far node. In the odd case choose fixed positive half-integers with nonzero divided difference on $N-1$ nodes: otherwise $F$ would agree on all positive half-integers with a polynomial of degree at most $N-3$, impossible by $x^m\log x$ growth. The far-node term is $O(x_N^{-p}\log x_N)=o(x_N^{-1})$ since $p=b+1\ge2$. The fixed-node terms are asymptotic to a nonzero constant times $x_N^{-1}$. For $d=0$ the exact product formulas give the same obstruction (in the even case include a fixed zero node). Thus the subseries is bounded below by
+\[
+ c\sum_{x_N} x_N^{2(N-1)-2k},
+\]
+which diverges for $k\le N-1/2$, including equality. In the case $d=0$ this second obstruction already dominates the first. The proof of the theorem is complete.
+
+\section{The literal prize sum and scope}
+In the prize sheet, its parameter $a$ is half the angular exponent appearing in the binomial expression: take $b=2a$. For $0\le 2a\le N-2$ the exact answer for the displayed sum is
+\[
+ k>\max\{N^2/[2(2a+1)],\,N-1/2\}.
+\]
+When $2a=N-1$, the lower binomial index is $-1$. Under the coefficient-extraction convention only the node $\lambda_j=a$ contributes, yielding the endpoint threshold; if negative lower binomial indices are all defined to vanish, the literal endpoint sum is zero. The random-walk formulation has no such ambiguity. The earlier claimed ray lower bound on the sheet uses $a+1$; direct scaling of its displayed binomial on that ray instead gives exponent $N(N-1)-2k(2a+1)$. This is a distinction between the two parameter conventions, not a claim about their other results.
+
+Porod's earlier lower bound and mixing results~\cite{porod1995,porod1996} and the classical character formula are credited. We do not claim new mixing-time estimates, noninteger angular powers, or conclusions about general regular conjugacy classes. Targeted searches did not locate the exact threshold for this family.
+\section*{AI Usage}
+OpenAI Dot developed the Fourier divided-difference analysis, contour bound, dyadic proof and lower-bound families, and reviewed the primary and related literature.
+\section*{AI Reviewers}
+Separate OpenAI Dot review checked both original formulations, all parity and endpoint cases, the residue argument and both necessary conditions. No human or formal verification claimed.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
