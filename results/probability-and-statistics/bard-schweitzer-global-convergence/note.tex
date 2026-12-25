@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Global Convergence of the Bard--Schweitzer Approximation (1988)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Global Convergence of the Bard--Schweitzer Approximation (1988)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove global geometric convergence and uniqueness for the finite-population multiclass Bard--Schweitzer approximate mean-value iteration with load-independent single-server and delay stations. The proof uses a weighted relative entropy and gives an explicit contraction factor computable from the demand matrix and population. It concerns the original approximation equations, not their accuracy relative to exact equilibrium.
+\end{abstract}
+
+\section{Original question}
+Bard and Schweitzer introduced approximate mean-value analysis for closed multiclass queueing networks in 1979 \cite{bard1979,schweitzer1979}. Bahadori's 1988 thesis explicitly identifies the convergence and uniqueness question for this approximation \cite[Sections~3.2.1 and~3.6]{bahadori1988}. Adan's course notes give the successive substitution equations and state:
+\begin{slopquestion}
+\textquotedblleft{}In theory, however, convergence and uniqueness of the solution of (14)-(16) is still an open problem.\textquotedblright
+\slopquestionsource{Adan (2003), Chapter~15, Section~15.8, p.~11 \cite{adan2003}}
+\end{slopquestion}
+Legato and Mazza repeat the question \cite[Section~2.2]{legato2017}. Finite-population existence and asymptotic uniqueness are known \cite{pattipati1990}. QD-AMVA uniqueness uses a modified class-independent interpolation \cite[p.~85]{casale2015}. The December 2026 LINE manual still reports the known existence/uniqueness result as single-class \cite[p.~65]{line2026}. We address the ordinary finite multiclass iteration.
+
+\section{Contraction}
+Let $m=1,\ldots,M$ index stations and $r=1,\ldots,R$ classes, with integer populations $N_r\geq1$ and $N=\sum_rN_r$. The demand $D_{mr}$ is nonnegative, with at least one positive entry in each class. Normalize approximate mean queue sizes by $x_{mr}=L_{mr}/N_r$, so $\sum_mx_{mr}=1$. Put $x_{mr}=0$ at zero-demand coordinates and define
+\[
+ A_{mr}(x)=
+ \begin{cases}
+ 1+\displaystyle\sum_s(N_s-\mathbf1_{s=r})x_{ms},
+       &m\text{ single server},\\
+ 1,&m\text{ delay station}.
+ \end{cases}
+ \quad
+ F_{mr}(x)=\frac{D_{mr}A_{mr}(x)}{\sum_jD_{jr}A_{jr}(x)}.
+\]
+These are the original Bard--Schweitzer successive substitutions: in Adan's notation, residence time at the single server is $A_{mr}/\mu_m$, class throughput is $N_r/\sum_jD_{jr}A_{jr}$, and the queue length is class throughput times visits times residence time. The same equations occur in \cite[Eq.~(3.2.1)]{bahadori1988} and \cite[Eqs.~(13), (15)]{legato2017}. Delay stations use constant residence demand.
+
+\begin{theorem}
+There is exactly one physical fixed point $p$ of $F$. Iteration from any nonnegative finite starting array enters the relative interior of the support-restricted product of simplexes after one step and converges geometrically to $p$. Set
+\[
+ K(p\|x)=\sum_rN_r\sum_{m:D_{mr}>0}p_{mr}
+               \log\frac{p_{mr}}{x_{mr}},\qquad
+ d=\min_{D_{mr}>0}\frac{D_{mr}}{\sum_jD_{jr}}.
+\]
+For every $x$ in this relative interior,
+\[
+ K(p\|F(x))\leq \kappa K(p\|x),\qquad
+ 0\leq\kappa\leq 1-\frac{d}{N^2}<1.
+\]
+From a feasible normalized starting array, for $k\geq1$ the relative entropy is at most $(1-d/N^2)^{k-1}N\log(N/d)$. From an arbitrary nonnegative starting array the same bound holds for $k\geq2$, with exponent $k-2$. Exponent zero denotes factor one. The derived cycle times, residence times and throughputs converge as well.
+\end{theorem}
+\begin{proof}
+The map is continuous from the support-restricted product of simplexes to its relative interior since each $A_{mr}\geq1$. Brouwer gives a fixed point $p$ there. We first prove the contraction relative to this arbitrary fixed point, without assuming uniqueness.
+
+For a positive-demand coordinate set $t_{ms}=x_{ms}/p_{ms}$ and let $f(t)=t-1-\log t$. This is a convex nonnegative function, with $f(1)=0$. Write $Q_m=\sum_sN_sp_{ms}$ and $R_{mr}=A_{mr}(x)/A_{mr}(p)$. At a single server,
+\[
+ R_{mr}=\frac{1+\sum_s(N_s-\mathbf1_{s=r})p_{ms}t_{ms}}{1+Q_m-p_{mr}},
+\]
+a convex combination of $1$ and the $t_{ms}$ (omit zero-weight terms). At a delay station $R_{mr}=1$. Using the fixed-point equation,
+\[
+ \frac{F_{mr}(x)}{p_{mr}}=
+       \frac{R_{mr}}{\mathbb E_{p_r}R_{mr}}.
+\]
+Consequently $\log u\leq u-1$ and Jensen's inequality give
+\begin{align*}
+ D_{\rm KL}(p_r\|F_r(x))
+ &=\log\mathbb E_{p_r}R_{mr}-\mathbb E_{p_r}\log R_{mr}\\
+ &\leq\mathbb E_{p_r}f(R_{mr})\\
+ &\leq\sum_{m\text{ single}}\sum_s
+ \frac{p_{mr}(N_s-\mathbf1_{s=r})p_{ms}}{1+Q_m-p_{mr}}
+ f(t_{ms}).
+\end{align*}
+Sum with weights $N_r$ and collect the coefficient of $N_sp_{ms}f(t_{ms})$. It is zero at a delay station and, at a single server, equals
+\[
+ C_{ms}=\sum_r\frac{(N_r-\mathbf1_{s=r})p_{mr}}{1+Q_m-p_{mr}}.
+\]
+Since $p_{mr}\leq1$ and $Q_m>0$ whenever $p_{ms}>0$, we have
+\[
+ 0\leq C_{ms}\leq \frac{Q_m-p_{ms}}{Q_m}<1.
+\]
+Thus $\kappa=\max_{D_{ms}>0}C_{ms}$ is less than one. Since each class normalizes, $\sum_m p_{ms}(t_{ms}-1)=0$, so $\sum_m p_{ms}f(t_{ms})=D_{\rm KL}(p_s\|x_s)$. This proves the claimed contraction.
+
+A second fixed point $q$ would have finite $K(p\|q)$ and satisfy $K(p\|q)\leq\kappa K(p\|q)$, implying $q=p$. Pinsker's inequality gives $\sum_rN_r\|x_r-p_r\|_1^2\leq2K(p\|x)$ and hence global convergence. The formulas for cycle and residence times and throughputs are continuous on the feasible product.
+
+For feasible $x$, $1\leq A_{mr}(x)\leq N$. Therefore $F_{mr}(x)\geq d/N$ at each allowed coordinate, and $p_{ms}/Q_m\geq d/N^2$ since $Q_m\leq N$. This proves the explicit bound on $\kappa$. After one iterate from feasible normalized $x$, or two from arbitrary nonnegative $x$, we have $K(p\|x)\leq N\log(N/d)$; iterating completes the estimate.
+\end{proof}
+For a constant damped update $(1-\theta)x+\theta F(x)$ with $0<\theta\leq1$, convexity in the second argument of $K$ gives contraction factor at most $1-\theta(1-\kappa)$ from every relative-interior start. The proof does not cover asynchronous updates or other AMVA interpolation rules.
+
+\paragraph{AI Usage.} OpenAI Dot developed the reverse-relative-entropy contraction, collected its exact column coefficients, and obtained the demand-dependent global rate. The proof is analytic and uses no numerical assumptions.
+
+\paragraph{AI Reviewers.} A separate OpenAI Dot review checked the exact primary equations and prior scope, the convexity and coefficient inequalities, support boundary cases, and the quantitative bound.
+
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
