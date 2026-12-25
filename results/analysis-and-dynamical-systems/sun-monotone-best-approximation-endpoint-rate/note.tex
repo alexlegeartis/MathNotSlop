@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{The endpoint rate in monotone best approximation (Sun, 1989)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sun conjectured that the rate $O(n^{-2})$ permits a strictly increasing function to have nonmonotone unrestricted best uniform polynomial approximants of infinitely many degrees. We construct such a function in $C^1[-1,1]$ with derivative bounded between $1$ and $3$. Its best approximation error is $O(n^{-2})$ at every degree, and its best approximants have strictly negative endpoint derivative along an infinite subsequence.
+\end{abstract}
+\section{The question}
+Write $E_n(f)=\inf_{p\in\mathcal P_n}\|f-p\|_\infty$ on $[-1,1]$, and write $p_n(f)$ for the unique best approximant. Sun's Theorem 2.1~\cite{sun} establishes eventual monotonicity of $p_n(f)$ under a uniform positive lower secant slope and $E_n(f)=o(n^{-2})$. In Section 3 (p.~243) Sun conjectures that replacing little-oh by big-oh permits infinitely many nonmonotone best approximants.
+\begin{theorem}
+There exists $f\in C^1[-1,1]$ with $1\le f'\le3$, $E_n(f)=O(n^{-2})$ for all $n$, and a sequence $n_j\to\infty$ for which
+\[
+ p_{n_j}(f)'(1)<-1,\qquad E_{n_j}(f)>2n_j^{-2}.
+\]
+\end{theorem}
+\section{A single perturbation}
+Fix a smooth cutoff $0\le\chi\le1$, equal to one on $[-1/2,1/2]$ and supported in $(-3/4,3/4)$. Let $F$ be any polynomial with $3/2\le F'\le5/2$. For $n\ge\max(2,\deg F)$ set
+\[
+ P=F-4n^{-2}T_n,\qquad
+ u=4n^{-2}\chi(x)\bigl(\cos(2\pi(n+2)x)-T_n(x)\bigr),
+\]
+where $T_n$ is the Chebyshev polynomial. Then
+\[
+ F+u-P=4n^{-2}\bigl((1-\chi)T_n+\chi\cos(2\pi(n+2)x)\bigr).
+\]
+The right-hand side has norm $4n^{-2}$ and at least $n+2$ alternating extrema on the central interval. Consequently the alternation theorem gives $p_n(F+u)=P$ and $E_n(F+u)=4n^{-2}$. The endpoint derivative is $P'(1)=F'(1)-4\le-3/2$. On the fixed interior support, the chain rule for $T_n(x)=\cos(n\arccos x)$ yields
+\[
+ \|u\|_\infty\le8n^{-2},\quad
+ \|u'\|_\infty\le C/n,\quad
+ \|u'''\|_\infty\le Cn
+\]
+with a constant independent of $F,n$. Thus a small $C^1$ perturbation forces a negative endpoint derivative of the best polynomial.
+\section{An infinite construction}
+For each fixed $n$ the map $f\mapsto p_n(f)$ is continuous in the uniform norm, also in the derivative norm on its finite-dimensional range: any approximating sequence has bounded best polynomials and every cluster point is the unique best polynomial of the limit. The error $E_n$ is 1-Lipschitz. Hence for the preceding construction there is $\delta>0$ such that $\|h-(F+u)\|_\infty<\delta$ implies $p_n(h)'(1)<-1$ and $E_n(h)>2n^{-2}$.
+
+Start at $F_0=2x$. Inductively choose integers $n_j>\deg F_{j-1}$, $n_j\ge2n_{j-1}$ (with $n_0=1$), large enough that
+\[
+ C/n_j\le2^{-j-2},\qquad
+ 9n_j^{-2}<2^{-(j-i+2)}\delta_i\quad(1\le i<j).
+\]
+Apply the single perturbation to $F_{j-1}$ and $n_j$, obtaining $u_j$ and a stability radius $\delta_j$. Approximate $u_j$ by a polynomial $U_j$ in $C^3$ within
+\[
+ \varepsilon_j<\min(n_j^{-2},2^{-j-2},\delta_j/4).
+\]
+This follows from uniform polynomial approximation to the third derivative and integration with matching initial jets. Put $F_j=F_{j-1}+U_j$. Then $\|U_j'\|_\infty\le2^{-j-1}$, so all $F_j$ have derivative in $[3/2,5/2]$. Also $\|U_j\|_\infty\le9n_j^{-2}$ and $\|U_j'''\|_\infty\le C' n_j$ for an absolute constant $C'$.
+
+The series $f=2x+\sum_{j\ge1}U_j$ converges in $C^1$ with $3/2\le f'\le5/2$. For every $i$,
+\[
+ \|f-(F_{i-1}+u_i)\|_\infty
+ \le \varepsilon_i+\sum_{j>i}9n_j^{-2}<\delta_i.
+\]
+Consequently the required strict derivative and error inequalities hold at all degrees $n_i$.
+
+Finally the third-order Jackson estimate (in its standard uniform derivative form) gives $E_m(U_j)\le C'' n_j/m^3$ for $m\ge3$; the trivial bound is $9/n_j^2$. Subadditivity and uniform convergence therefore yield
+\[
+ E_m(f)\le C''m^{-3}\sum_{n_j\le m}n_j
+              +9\sum_{n_j>m}n_j^{-2}=O(m^{-2}),
+\]
+by lacunarity. This controls every degree, not only the selected subsequence, and completes the proof.
+\section*{Related work and scope}
+Sun's little-oh theorem and the classical alternation and Jackson theorems are used as context or prerequisites. Earlier nonmonotone-approximation examples by Roulier and Fletcher are discussed in Sun. Wu and Zhou's later paper~\cite{wuzhou} concerns monotone approximation; subsequent citations discuss constrained approximation counterexamples, but its full text was inaccessible during this review. We consequently do not assert absolute historical priority. The theorem here concerns unrestricted best approximants, not the rate of approximation by monotone polynomials.
+\section*{AI Usage}
+OpenAI Dot developed the cutoff--alternation construction, the stability induction and the uniform Jackson envelope, and screened primary and later sources.
+\section*{AI Reviewers}
+Separate OpenAI Dot review checked the source question, the endpoint derivative, the alternation argument, the induction and the all-degree estimate. No human or formal verification is claimed.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
