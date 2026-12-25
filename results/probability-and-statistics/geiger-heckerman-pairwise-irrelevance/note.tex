@@ -1,0 +1,48 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Pairwise irrelevance implies independent blocks}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Geiger and Heckerman (1996, 1998) conjectured that probabilistic pairwise irrelevance coincides with disconnectedness in minimal Bayesian networks without binary or strict-positivity restrictions. We prove the conjecture for every finite joint law, including distributions with zeros. Conditioning on singleton and two-element value sets already suffices. The proof interpolates polynomial matrix minors and uses unique factorization to separate the variables into independent blocks. An extension to arbitrary measurable families follows by compactness.
+\end{abstract}
+\section{The historical conjecture}
+Section 4.2, p.~62 of \cite{gh96} and Section VI of \cite{gh98} ask whether their equivalence between pairwise irrelevance and graphical disconnectedness survives removal of the assumptions that all variables are binary and that the distribution is strictly positive.
+Their definition conditions on rectangular evidence: the value of each chosen variable is restricted to an arbitrary subset of its domain. Evidence of zero probability imposes no condition.
+Theorem 3 of \cite{gh96} and Theorem 4 of \cite{gh98} identify disconnectedness in minimal Bayesian networks with the existence of independent variable blocks containing the two designated variables separately. Thus it suffices to prove the following entirely probabilistic statement. The point-evidence-only examples of \cite{gh90} do not refute this conjecture: arbitrary subsets of values are essential.
+\begin{theorem}
+Let $X,Y,Z_1,\ldots,Z_m$ be finite-valued random variables with any joint law. Suppose $X$ and $Y$ are independent conditional on every positive-probability event
+\[
+ E=\bigcap_{k=1}^m\{Z_k\in S_k\},\qquad 1\le |S_k|\le2.
+\]
+There is a partition $[m]=A\sqcup B$ such that $(X,Z_A)$ and $(Y,Z_B)$ are independent. Conversely such a partition implies conditional independence given any positive-probability rectangular evidence.
+\end{theorem}
+\section{Polynomial proof}
+For each value $s$ of $Z_k$ introduce an indeterminate $x_{k,s}$. Form the polynomial matrix
+\[
+ M_{ab}(x)=\sum_z p(a,b,z)\prod_{k=1}^m x_{k,z_k}.
+\]
+Each entry is homogeneous of degree one in each variable block $x_k$. At indicator vectors of the sets $S_k$, the matrix consists of unnormalized joint masses on the specified evidence. It has rank at most one by the hypothesis (or is zero when the evidence has probability zero).
+
+Every $2\times2$ minor is homogeneous of degree two in each block. A degree-two homogeneous polynomial $q$ is determined by its values at $e_s$ and $e_s+e_t$ for $s<t$: the diagonal coefficient is $q(e_s)$ and the cross coefficient is $q(e_s+e_t)-q(e_s)-q(e_t)$. This interpolation works over the polynomial ring in the other blocks. Iterating over blocks shows every minor vanishes identically. Since $M(\boldsymbol 1)$ is a nonzero joint-probability matrix, $M$ has rank exactly one over the fraction field of the real polynomial ring $R$.
+
+Choose a nonzero column, divide by the greatest common divisor of its nonzero entries, and call the resulting primitive polynomial vector $u$. Each column is then $v_bu$ for a rational function $v_b$. If $v_b=c/d$ in lowest terms, $d$ divides every component of $u$, since it divides $cu_a$; unique factorization and primitivity imply $d$ is a unit. Thus $M_{ab}=u_av_b$ for polynomial vectors $u,v$ (zero rows and columns are allowed).
+
+For a nonzero product, the lowest and highest degrees in each block are the sums of the corresponding degrees of the factors, because the ring is an integral domain. Hence each nonzero factor of an entry of $M$ is homogeneous in each block, with degree zero or one. Fixing a nonzero $u_a$ and a nonzero $v_b$ shows that all nonzero $u$ entries have the same multidegree $d\in\{0,1\}^m$ and all nonzero $v$ entries have multidegree $\boldsymbol 1-d$. Set $A=\{k:d_k=1\}$ and $B=[m]\setminus A$. Coefficient comparison in $M=uv^\top$ gives
+\[
+ p(a,b,z)=c(a,z_A)d'(b,z_B)
+\]
+for real coefficient arrays $c,d'$. Let $C=\sum c$ and $D=\sum d'$. Normalization gives $CD=1$. Summing out the opposite block yields the two genuine marginal laws $cD$ and $d'C$, whose product is exactly $p$. This derives independence irrespective of intermediate coefficient signs. Conversely, rectangular events factor by block, so conditioning on a positive-mass such event preserves their independence. This proves the theorem and, using the cited graphical equivalence, the conjecture.
+\section{Arbitrary measurable variables}
+The independent-block conclusion also holds for arbitrary, possibly infinite, families of measurable random elements when pairwise irrelevance is tested on finite rectangular evidence with arbitrary measurable value sets. Fix separate binary labels for $X,Y$ and use the compact product space of labelings of the remaining indices. For every finite list of measurable value events, require its joint probability to equal the product of those for its two labeled groups. Each constraint depends on finitely many labels and is closed. Every finite set of constraints is satisfiable: discretize each of the finitely many involved variables (including $X,Y$) by the finite partition generated by its listed measurable events. Conditional independence is inherited by these discretizations since coarse evidence is admissible and functions of conditionally independent variables are independent conditional on that evidence. Apply the finite theorem. Compactness gives a labeling satisfying every cylinder constraint; the $\pi$--$\lambda$ theorem then yields independence of the two generated $\sigma$-fields. This extension makes no assertion about infinite Bayesian graphs.
+\section*{AI Usage}
+OpenAI Dot selected and screened the historical conjecture, derived the polynomial interpolation and rank-one factorization, and developed the measurable-family extension.
+\section*{AI Reviewers}
+A separate probability research lane and topology reviewer checked the source and priority scope; the root independently checked the original definitions, both implications, interpolation, unique factorization and compactness. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
