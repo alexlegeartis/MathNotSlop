@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Which Poisson--Dirichlet laws are invariant under binary split--merge? (2002)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The fixed size-biased binary split--merge kernel admits a two-parameter Poisson--Dirichlet invariant law precisely in the classical one-parameter, uniform-splitting case. Necessity follows from a stationary moment balance and the sampling formula.
+\end{abstract}
+\section{The question}
+Mayer-Wolf, Zeitouni and Zerner \cite[Section 6, item 7]{mw}
+ask about the two-parameter Poisson--Dirichlet family of Pitman and Yor:
+\begin{slopquestion}
+\emph{\textquotedblleft Pitman raised the question, which we have not addressed, of whether there are splitting measures $\sigma$ which would lead to invariant measures from this family.\textquotedblright}
+\slopquestionsource{\href{https://cims.nyu.edu/~zeitouni/pdf/cofra.pdf\#page=24}{Original question, 2002, p.~24}}
+\end{slopquestion}
+The kernel selects two indices independently with probabilities $p_i$
+from a ranked mass partition $p$ of total mass one.
+For distinct indices it merges the selected masses with probability
+$\beta_m$; for equal indices it splits that mass into proportions
+$U,1-U$ with probability $\beta_s$, where $U\sim\sigma$ on
+$(0,1/2]$. Otherwise it holds. We assume $0<\beta_m,\beta_s\le1$.
+\begin{theorem}
+For $0\le\alpha<1$, $\theta>-\alpha$, the law
+$\mathrm{PD}(\alpha,\theta)$ is invariant for this kernel if and
+only if $\alpha=0$, $\theta=\beta_s/\beta_m$, and $\sigma$ is
+uniform on $(0,1/2]$. No finite-mass PD law with $\alpha<0$,
+$\theta=-m\alpha$, $m\in\mathbb N$, is invariant.
+\end{theorem}
+\section{Stationarity}
+For integer $k\ge2$ the expected one-step change of $\sum_i p_i^k$
+is zero, hence
+\begin{align*}
+ &\beta_s(1-\mathbb E[U^k+(1-U)^k])\mathbb E\sum_i p_i^{k+2}\\
+ &=\beta_m\mathbb E\sum_{i\ne j}p_i p_j
+             [(p_i+p_j)^k-p_i^k-p_j^k].
+\end{align*}
+The sum on the right is over ordered pairs. Define rising factorials
+$(a)_k$ and put $a=1-\alpha$. The sampling formula
+\cite[(3.6)]{pitman} gives, for a specified partition of $N$ draws
+into blocks of sizes $n_1,\dots,n_b$,
+\[
+ \mathbb E\sum_{i_1,\dots,i_b\ \mathrm{distinct}}
+ \prod_jp_{i_j}^{n_j}=
+ \frac{\prod_{j=1}^{b-1}(\theta+j\alpha)
+              \prod_j(a)_{n_j-1}}{(\theta+1)_{N-1}} .
+\]
+Cancel the common denominator in the balance and expand the
+binomial. Using
+$\sum_{\ell=0}^k {k\choose\ell}(a)_\ell(a)_{k-\ell}=(2a)_k$
+gives the necessary identity
+\[
+ 1-\mathbb E[U^k+(1-U)^k]
+ =\frac{\beta_m}{\beta_s}(\theta+\alpha)
+   \frac{(2a)_k-2(a)_k}{(a)_{k+1}} .
+\]
+Dominated convergence makes the left side tend to one.
+If $\alpha>0$, then $0<a<1$ and
+\[
+ \frac{(2a)_k}{(a)_{k+1}}
+ =\frac{\Gamma(a)\Gamma(k+2a)}
+        {\Gamma(2a)\Gamma(k+a+1)}
+ \sim\frac{\Gamma(a)}{\Gamma(2a)} k^{-\alpha}\to0 ,
+\]
+a contradiction. For $\alpha=0$ the ratio in the balance is
+$(k-1)/(k+1)$, hence $\theta=\beta_s/\beta_m$ and
+$\mathbb E[U^k+(1-U)^k]=2/(k+1)$.
+Choose $V=U$ or $1-U$ at random with equal probability.
+All moments of $V$ are those of uniform $[0,1]$, which determine
+its law by polynomial density. As $U=\min(V,1-V)$, $\sigma$ is uniform.
+Sufficiency is the established Theorem 3(a) of \cite{mw}.
+For $\alpha<0$ there are exactly $m$ positive masses almost surely,
+but a split creates $m+1$ with probability $\ge\beta_s/m$.
+This excludes these laws, including the singleton boundary.
+
+\section{Related Work}
+The original work proves one-parameter uniform-splitting sufficiency.
+The Ewens--Pitman formula and family are classical \cite{pitman,py}.
+Bertoin \cite{bert} constructs reversible two-parameter laws with
+a different fragmentation--coalescence process admitting multiple
+mergers, not the fixed binary kernel. We prove necessity for
+invariance, not just reversibility. Searches of later literature
+and recent AI-assisted collections yielded no exact matching
+necessity theorem for the original kernel; no absolute priority
+is claimed.
+
+\section*{AI Usage}
+An OpenAI Dot research agent developed the mathematical argument and checked the original question and related literature.
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewer checked the proof and its scope, including stationary moment balance, sampling formula, Vandermonde convolution and boundary cases. No human verification or formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\clearpage
+\bibliography{refs}
+\end{document}
