@@ -1,0 +1,121 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Generic convex bodies are determined by the local covariogram (2007)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer an open question of Averkov and Bianchi (2007): in every dimension, a Baire-generic convex body is determined among all convex bodies, up to translation and point reflection, by its covariogram on any neighborhood of the origin. The higher-dimensional proof uses the second directional coefficient for a dense class of polytopes. It determines unsigned ridge weights, whose orientations are then recovered using the trace of the volume Hessian.
+\end{abstract}
+
+\section{The question}
+For a full-dimensional compact convex set \(K\subset\mathbb R^d\), its covariogram is
+\(g_K(x)=|K\cap(K+x)|\).
+Averkov and Bianchi~\cite{ab2007}, Theorem 4(ii), proved that a Baire-generic planar convex body is determined by the covariogram on a neighborhood of the origin. Immediately after that theorem (p.~617; also \href{https://arxiv.org/pdf/math/0702892v1#page=5}{arXiv version 1}, after Theorem 6(II)), they ask whether the same statement holds in higher dimensions. Their definition \(GC(X)\) refers to equality on an open neighborhood of \(X\). The original question is:
+\begin{slopquestion}
+\textquotedblleft It is an open question whether Part II of the statement can be carried over to convex bodies of higher dimensions.\textquotedblright
+\slopquestionsource{Averkov and Bianchi (2007), after Theorem~6(II) in arXiv version 1, p.~5 \cite{ab2007}.}
+\end{slopquestion}
+
+\begin{theorem}
+For each \(d\ge3\), there is a residual subset of the Hausdorff space of convex bodies in \(\mathbb R^d\) such that, for every body \(K\) in the subset and every convex body \(H\), equality \(g_K=g_H\) on a neighborhood of \(0\) implies \(H=K+a\) or \(H=-K+a\) for some \(a\in\mathbb R^d\).
+\end{theorem}
+
+This is an origin-neighborhood result, rather than a statement of whole-covariogram uniqueness, which was separately known for generic bodies~\cite{gsw1997}. The planar case is already in~\cite{ab2007}.
+
+\section{Directional coefficients}
+For any unit vector \(u\), chord integration on lines parallel to \(u\) gives
+\[
+g_K(tu)=\int_{u^\perp}(\ell_K(y)-|t|)_+\,dy,
+\]
+where \(\ell_K(y)\) is the chord length. The right derivative at zero is the negative of the hyperplane projection volume \(\operatorname{vol}_{d-1}(K|u^\perp)\). Equal origin neighborhoods therefore give equal volumes and all projection volumes. Cauchy's projection formula and injectivity of the cosine transform on even measures imply equality of the even parts of the surface area measures~\cite{gardner2006}.
+
+For a polytope \(P\), write its actual facet outer unit normals as \(v_i\), support offsets as \(h_i\), and facet areas as \(A_i\). The volume \(V(h)\) as a function of its offsets is \(C^2\) near the given offsets, including at nonsimple polytopes. Its gradient is \((A_i)_i\), and its Hessian \(M\) has off-diagonal entries
+\[
+ M_{ij}=\frac{|F_i\cap F_j|_{d-2}}{\sqrt{1-(v_i\cdot v_j)^2}}
+\]
+when the two facets are ridge-adjacent, and zero otherwise (in particular for opposite parallel normals). These are the volume Hessian formulas of Izmestiev~\cite{izmestiev2010}, Theorem 2.4 and Appendix A.3, with opposite sign to his matrix. Translation invariance gives \(M(v_i\cdot w)_i=0\) for every \(w\). Taking the scalar product of the corresponding row vector identity with \(v_i\),
+\[
+M_{ii}=-\sum_{j\ne i}M_{ij}(v_i\cdot v_j),
+\qquad \operatorname{tr}M=-2\sum_{i<j}M_{ij}(v_i\cdot v_j).
+\tag{1}
+\]
+The centered intersection \((P-tx/2)\cap(P+tx/2)\) has offsets \(h_i-t|v_i\cdot x|/2\) for \(t\ge0\). Taylor expansion yields
+\[
+g_P(tx)=|P|-\frac{t}{2}\sum_i A_i|v_i\cdot x|
++\frac{t^2}{8}\sum_{i,j}M_{ij}|v_i\cdot x||v_j\cdot x|+o(t^2).
+\tag{2}
+\]
+The second coefficient is piecewise quadratic in \(x\), not an ordinary Hessian of \(g_P\) at zero.
+
+\section{Recovery for a dense family of polytopes}
+Call a polytope good if its actual unit facet normals \(u_1,\ldots,u_m\) are pairwise nonparallel, every distinct triple is linearly independent, and
+\[
+ u_i\cdot u_j>0 \quad\text{for every ridge-adjacent facet pair }i,j.
+\tag{3}
+\]
+Let \(P\) be good. For any convex competitor \(H\) with equal origin neighborhoods, equality of even surface area measures forces the surface area measure of \(H\) to be supported on the finite set \(\{\pm u_i\}\), with total mass \(A_i>0\) at the \(i\)-th antipodal pair. By the finite surface area measure theorem and uniqueness, \(H\) is a polytope, with one or both facets at each pair. Write its actual normals as \(\sigma u_i\), \(\sigma\in\{+1,-1\}\), and use zero entries in its Hessian \(M^H\) for absent normals. Let \(M^P\) be the Hessian for \(P\), and set
+\[
+ C_{ij}=\sum_{\sigma,\tau}M^H_{(i,\sigma),(j,\tau)}.
+\]
+Opposite parallel facets are not ridge-adjacent; hence \(C_{ii}\) is the sum of the two diagonal entries, and \(\operatorname{tr}C=\operatorname{tr}M^H\).
+By (2), \(D=C-M^P\) satisfies
+\[
+\sum_{i,j}D_{ij}|u_i\cdot x||u_j\cdot x|=0\qquad(x\in\mathbb R^d).
+\tag{4}
+\]
+
+\begin{lemma}
+For the stated normal configuration, (4) implies \(D_{ij}=0\) for \(i\ne j\), and \(\operatorname{tr}D=0\).
+\end{lemma}
+\begin{proof}
+On \(u_i^\perp\), away from the other normal hyperplanes, take the jump of the directional derivative of (4) across \(u_i^\perp\) in direction \(u_i\). It equals \(4\sum_{j\ne i}D_{ij}|u_j\cdot x|\). This sum vanishes on the whole hyperplane by continuity. The projected vectors \(w_j=u_j-(u_j\cdot u_i)u_i\) for \(j\ne i\) are nonzero and have distinct zero hyperplanes within \(u_i^\perp\), because every three original normals are independent. Since \(d-1\ge2\), pick a point in the zero hyperplane of \(w_j\) avoiding all other projected zero hyperplanes. The derivative jump in direction \(w_j\) of the last vanishing sum equals \(2D_{ij}\|w_j\|^2\). Thus every off-diagonal entry is zero. Then (4) says \(\sum_i D_{ii}u_iu_i^T=0\); taking its trace proves the remaining claim.
+\end{proof}
+
+We recover orientations using precisely this trace information. Put \(c_{ij}=u_i\cdot u_j\). Because \(C_{ij}=M^P_{ij}\) for \(i\ne j\) and all actual off-diagonal ridge weights are nonnegative, any ridge of \(H\) between indices \(i,j\) has \(M^P_{ij}>0\), hence \(c_{ij}>0\) by (3). Formula (1) now gives
+\[
+\begin{split}
+0&=\operatorname{tr}M^H-\operatorname{tr}M^P\\
+ &=2\sum_{i<j}\sum_{\sigma,\tau}(1-\sigma\tau)c_{ij}
+                  M^H_{(i,\sigma),(j,\tau)}.
+\end{split}
+\tag{5}
+\]
+Every nonzero summand is positive, so opposite signs never occur at the endpoints of a ridge adjacency. The facet-adjacency graph is connected, being the vertex-edge graph of the polar after translation of an interior point to the origin. Consequently all actual facet signs of \(H\) are the same. The pair-masses then imply its surface area measure is that of \(P\) or \(-P\), and Minkowski uniqueness finishes the proof for good polytopes.
+
+This dense-polytope proof used only the volume and the first two directional right-order coefficients, not an entire neighborhood. We do not assert that these coefficients alone suffice for arbitrary generic bodies.
+
+\section{Density and the Baire argument}
+Approximate any convex body by a smooth strictly convex body \(L\). Take finite \(1/k\)-nets \(U_k\) of the unit sphere with the first two genericity conditions of (3); arbitrarily small perturbations of finer nets achieve them. The circumscribed polytopes
+\[
+ P_k=\bigcap_{u\in U_k}\{x:u\cdot x\le h_L(u)\}
+\]
+are bounded for large \(k\) and converge to \(L\). Indeed, if \(L\subset RB\), the net gives \(\|x\|\le R/(1-1/(2k^2))\) for every \(x\in P_k\); then any limit of points in \(P_k\) satisfies every supporting inequality for \(L\). Each selected direction gives an actual facet: its contact point on \(L\) has unique normal and satisfies all other selected supporting inequalities strictly. If some adjacent normals \(u_k,v_k\) had \(u_k\cdot v_k\le0\) along a subsequence, a point \(p_k\) on their common ridge would have a subsequential limit \(p\in L\) with two distinct outward normals, contrary to smoothness. Thus all sufficiently fine nets yield good polytopes. They form a dense family.
+
+For the passage to residual genericity, use the Hausdorff space \(X\) of full-dimensional convex bodies, which is Baire. Write \(\bar K=K-\operatorname{centroid}(K)\) and let \(d_H\) denote Hausdorff distance. For integers \(k,m\ge1\), let \(E_{k,m}\) consist of bodies \(K\in X\) with a centered competitor \(H\in X\) satisfying \(g_H=g_K\) on \((1/k)B\) and
+\[
+ \min\{d_H(H,\bar K),d_H(H,-\bar K)\}\ge1/m.
+\]
+Each set is closed in \(X\). To see this, suppose \(K_j\to K\in X\) and \(H_j\) are witnesses. Equality of covariograms on the fixed small ball implies equality of volumes and brightnesses. Hence the volumes of \(H_j\) are bounded above and below by positive constants, and every hyperplane projection has volume bounded above by a common \(B_0\). For a John ellipsoid of \(H_j\) with semiaxes \(a_1,\dots,a_d\), its volume is between fixed positive constants by John's inclusion (factor \(d\)), and its projections perpendicular to each principal axis have volumes \(\kappa_{d-1}\prod_{\ell\ne i}a_\ell\le B_0\). Therefore the product \(\prod_i a_i\) has positive lower bound and finite upper bound, each \(a_i\) has a positive lower bound, and then each has a finite upper bound. The diameters of the centered \(H_j\) are uniformly bounded. Blaschke compactness yields a subsequential full-dimensional Hausdorff limit \(H\), still centered. Convex body indicators converge in \(L^1\), and the elementary inequality
+\[
+\sup_x|g_A(x)-g_B(x)|\le2\|\mathbf 1_A-\mathbf 1_B\|_1
+\]
+gives uniform covariogram convergence. Thus equality on the fixed small ball and the centered-distance inequalities pass to the limit. This proves closedness.
+
+Because no good polytope belongs to any \(E_{k,m}\), density shows that these closed sets are nowhere dense. Their countable union contains every failure of the stated uniqueness, since any origin neighborhood contains a closed ball of radius \(1/k\), and any noncongruent centered competitor has strictly positive distance from both \(\bar K\) and \(-\bar K\). The theorem follows.
+
+\section{Related Work}
+The planar theorem of Averkov and Bianchi and the generic whole-covariogram theorem of Goodey, Schneider and Weil are antecedents. Origin data determine the even area measure, as reviewed in~\cite{bianchisurvey}. The volume Hessian identity used here is entirely due to Izmestiev. The new argument recovers the signs of ridge adjacencies through (4)--(5), without width information. Recent dimension-three whole-covariogram work~\cite{liu2026} concerns different data. Targeted searches of the recent literature and public problem indexes did not locate an earlier exact higher-dimensional solution; this is not a claim of absolute historical priority. This note does not assert uniqueness for every convex body or resolve a different question about near-boundary covariogram data.
+
+\section*{AI Usage}
+The mathematical argument, literature screening, and initial source draft were developed by OpenAI Dot's geometry research agent (Astra 6.2). The proof uses classical results explicitly cited above. No formal proof assistant was used.
+\section*{AI Reviewers}
+A separate review by the coordinating OpenAI Dot agent checked the source question, volume Hessian at nonsimple polytopes, unsigned ridge recovery, trace sign argument, density and the Baire compactness passage. The review returned a mathematical pass; this is not a claim of human refereeing or mechanical verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+
