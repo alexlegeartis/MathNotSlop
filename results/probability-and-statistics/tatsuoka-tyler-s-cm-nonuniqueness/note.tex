@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Nonuniqueness of smooth empirical S- and CM-estimates (2000)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tatsuoka and Tyler conjectured in 2000 that empirical S- and CM-estimates are almost surely unique when sampling from an absolutely continuous distribution. We construct a fixed smooth bounded loss for which both estimators have an interval of global minimizers on open sets of data at every even sample size. Under a single absolutely continuous law with a smooth density, such nonuniqueness occurs infinitely often almost surely.
+\end{abstract}
+
+\section{Question and answer}
+Tatsuoka and Tyler \cite[p.~1234, Section 5]{tt} conjectured that
+\begin{quote}
+the S-estimates or CM-estimates themselves are unique with probability 1 when random sampling from an absolutely continuous distribution
+\end{quote}
+including laws whose population functionals are not unique. The S-estimator part is explicitly repeated as a conjecture by Lopuha\"a, Gares and Ruiz-Gazen \cite[p.~2424]{lgr} in 2023.
+
+In dimension one put $V=s^2>0$. For observations $x_1,\ldots,x_n$, location $\mu$ and scale $s>0$, write
+\[
+ A(\mu,s)=\frac1n\sum_{j=1}^n\rho((x_j-\mu)^2/s^2).
+\]
+Under their Condition 2.1, the loss $\rho$ is nondecreasing, continuous from the right at zero, $\rho(0)=0$ and $0<\rho(\infty)<\infty$. The S-estimates minimize $s^2$ subject to $A(\mu,s)\le\varepsilon \rho(\infty)$; the CM-estimates minimize $A(\mu,s)+\log s$ under the same constraint \cite[Eqs.~(1), (4)]{tt}.
+
+\paragraph{Theorem.}
+There is a single $C^\infty$ loss $\rho$ with $\rho(0)=0$, $\rho'(0)>0$, strictly increasing until it becomes constant at one, and fixed $\varepsilon=1/4$, for which the empirical global S- and CM-minimizer sets both contain nondegenerate location intervals:
+\begin{enumerate}
+\item for every sample of two distinct observations;
+\item with positive probability for iid standard Gaussian samples of every even size;
+\item at infinitely many sample sizes almost surely under a fixed smooth compactly supported absolutely continuous law.
+\end{enumerate}
+
+\section{A smooth capped affine distance loss}
+Fix $\delta=1/20$. Take a nonnegative even smooth probability density $k$ supported on $[-\delta,\delta]$, positive on its interior and constant positive in a neighborhood of zero. Let $U$ have this density, $c=\mathbb E|U|\in(0,\delta)$, and define
+\[
+ g(r)=\mathbb E\min\{|r+U|,1+c\}-c,\qquad
+ \rho(t)=g(\sqrt t),\quad t\ge0.
+\]
+The bounded capped absolute value convolved with $k$ is smooth and even. For $0\le r\le\delta$, no cap truncation occurs, so $g(0)=0$ and $g'(r)=2\Pr(U\le r)-1$, positive for $r>0$. For $r\ge\delta$, $r+U\ge0$ and $g'(r)=\Pr(r+U<1+c)$, positive until $r=1+c+\delta$ and zero afterwards. Hence $g$ strictly increases to its plateau one. Near zero, $g''(r)=2k(r)=2k(0)$; consequently $\rho(t)=k(0)t$ there and $\rho$ is smooth on its whole domain with $\rho'(0)>0$.
+
+On the exact affine region $\delta\le r\le1+c-\delta$ we have $g(r)=r-c$. More generally, if $0\le r\le1+c-\delta$, Jensen's inequality gives $g(r)\ge r-c$; if $r\ge1+c-\delta$, monotonicity gives $g(r)\ge1-\delta$. In particular $g\ge0$, and for any nonnegative $a,b$,
+\[
+ g(a)+g(b)\ge\min\{a+b-2c,1-\delta\}.
+\]
+Indeed if either argument reaches $1+c-\delta$ its term is at least $1-\delta$, while otherwise both terms are bounded below by the affine expressions.
+
+For two observations $u<v$, the triangle inequality therefore gives, for every $\mu\in\mathbb R$ and $s>0$,
+\begin{equation}\label{pair}
+ g(|u-\mu|/s)+g(|v-\mu|/s)
+ \ge \min\{(v-u)/s-2c,1-\delta\}.
+\end{equation}
+
+\section{Balanced samples have global minimizer intervals}
+Take $n=2m$ observations relabelled as $u_i\in(-1.01,-0.99)$ and $v_i\in(0.99,1.01)$, $1\le i\le m$, with arbitrary pairing. Put $d_i=v_i-u_i$ and $D=m^{-1}\sum_i d_i$, so $d_i,D\in(1.98,2.02)$. Define
+\[
+ s_0=\frac{D}{2(\varepsilon+c)},\qquad \varepsilon=1/4.
+\]
+Then $3.3<s_0<4.04$. For every $\mu\in[-1/4,1/4]$, every absolute standardized residual lies in $(0.74/4.04,1.26/3.3)\subset(0.18,0.39)$, inside the affine region of $g$. Also $\mu$ lies between the two data clusters. Thus
+\begin{equation}\label{equal}
+ A(\mu,s_0)=\frac{D}{2s_0}-c=\varepsilon.
+\end{equation}
+For each pair $d_i/s_0-2c<2.02/3.3<1-\delta$. If $s<s_0$, every minimum on the right of \eqref{pair} is strictly greater than $d_i/s_0-2c$. Averaging over all pairs shows that $A(\mu,s)>\varepsilon$ for every $\mu$. Consequently no smaller scale is feasible and all pairs $(\mu,s_0^2)$ with $\mu\in[-1/4,1/4]$ are global S-estimates.
+
+For any $s\ge s_0$, the minimum in \eqref{pair} is its affine first argument for every pair. Hence
+\[
+ A(\mu,s)+\log s\ge D/(2s)-c+\log s .
+\]
+The right side is strictly increasing for $s\ge s_0$, since its derivative is $(1-D/(2s))/s$ and $D/(2s_0)=\varepsilon+c<0.30<1$. Equality at $s_0$ holds for every displayed $\mu$ by \eqref{equal}. Thus these are also global CM-estimates, not merely stationary points.
+
+\section{Probabilistic consequences}
+For any two distinct observations, affine equivariance (or direct affine rescaling of the pair to $(-1,1)$) maps the preceding continuum of estimates back to the original sample, proving the first assertion.
+
+For every even sample size, the balanced two-cluster event is open and has positive probability under iid standard Gaussian sampling. The observations are distinct almost surely, and the feasible scales found above are positive; there is no general-position or existence degeneracy.
+
+Finally, choose an even smooth density supported in the same union of two short intervals, assigning probability $1/2$ to each. In an infinite iid sample the difference between the two cluster counts is a simple symmetric random walk, which returns to zero infinitely often almost surely. At every such return both estimators have the full minimizer interval just constructed. This contradicts not only almost sure uniqueness at each sample size, but eventual uniqueness along samples from an absolutely continuous distribution.
+
+\paragraph{Scope.}
+The original conjecture permits all losses in Condition 2.1, including nonsmooth step losses. Our counterexample has stronger smoothness and strict increase before its plateau. It does not assert nonuniqueness for every fixed loss, for the minimum-volume ellipsoid estimator, or for specific losses with additional strict convexity properties. Population nonuniqueness was already allowed by the original wording, and neighboring consistency and population-uniqueness theorems are not contradicted.
+
+\section{Related Work}
+The conjecture was repeated in the 2023 paper cited above. Davies's uniqueness result is specific to the MVE, and the original authors' positive uniqueness results for population functionals concern different hypotheses. Searches through 25 December 2026 found no exact counterexample to the stated sample conjecture; no absolute priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot identified the sample uniqueness conjecture, devised the smooth capped affine loss, proved the global lower bound and probabilistic recurrence result, and checked the primary source and relevant prior literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source review passed on 25 December 2026, including the loss smoothness, global S and CM minimizers, and the almost-sure recurrence argument.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Increasing every redundancy need not improve likelihood-ratio order (2015)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refute Wang's 2015 likelihood-ratio conjecture for active redundancy in series systems. The failure occurs even with two groups and strictly more components in each group. More generally, for every fixed number of groups and every prescribed increase in the smallest positive group size, strictly componentwise improvements can make the old and new lifetimes incomparable in likelihood-ratio order.
+\end{abstract}
+
+\section{Question and answer}
+Consider $n$ groups connected in series, each consisting of independent components connected in parallel, with a common component lifetime CDF $F$. For a vector $c=(c_1,\ldots,c_n)$ of positive total group sizes, let $T(c)$ denote the system lifetime. Wang \cite[Eq.~(1.3), pp.~183--184 and Sections 4--5]{Wang} conjectures that $T(a)\leq_{\mathrm{lr}}T(b)$ whenever the increasing partial sums of $a$ are at most the corresponding partial sums of $b$, and $\min a<\min b$. The condition compares vectors with possibly different total redundancy. In his Section 3, the coordinates count extra components rather than total size, a shift by one that preserves all these inequalities.
+
+\begin{quote}\centering
+\emph{Paraphrase of the conjecture:} weak majorization and a strict increase in the minimum redundancy imply $T(a)\leq_{\mathrm{lr}}T(b)$.
+\end{quote}
+
+\paragraph{Theorem.}
+For each $n\geq2$ and any positive integers $r<s$, there are increasing group-size vectors $a,b$ with $\min a=r$, $\min b=s$ and $a_i<b_i$ for every coordinate, such that $T(a)$ and $T(b)$ are not comparable in likelihood-ratio order. For example, for uniform component lifetimes, the vectors $(10,20)$ and $(11,40)$ already refute the conjecture.
+
+\section{A density-ratio formula and an explicit witness}
+Write $x=F(t)$. The system survival function is
+\[
+ S_c(x)=\prod_i(1-x^{c_i}),
+ \qquad D_c(x)=-S_c'(x)>0,\qquad J_c(x)=xD_c(x).
+\]
+Its density at time $t$ is $f(t)D_c(F(t))$. For a strictly increasing CDF with positive density on its support, likelihood-ratio order $T(a)\leq_{\mathrm{lr}}T(b)$ requires $D_b(x)/D_a(x)$ to be increasing on $(0,1)$, independently of the baseline law. Thus it fails wherever
+\begin{equation}\label{log}
+ x\frac{d}{dx}\log\frac{D_b(x)}{D_a(x)}
+ =\frac{xJ_b'(x)}{J_b(x)}-\frac{xJ_a'(x)}{J_a(x)}<0 .
+\end{equation}
+For two groups
+\[
+ J_{p,q}(x)=px^p+qx^q-(p+q)x^{p+q},\qquad
+ xJ_{p,q}'(x)=p^2x^p+q^2x^q-(p+q)^2x^{p+q}.
+\]
+Take $a=(10,20)$, $b=(11,40)$ and $x=4/5$. Define
+\[
+ \begin{aligned}
+ P_{p,q}&=p4^p5^q+q4^q5^p-(p+q)4^{p+q},\\
+ Q_{p,q}&=p^24^p5^q+q^24^q5^p-(p+q)^24^{p+q}.
+ \end{aligned}
+\]
+The right side of \eqref{log} is $Q_b/P_b-Q_a/P_a$. These are exact positive denominators, and direct integer arithmetic gives
+\[
+\begin{aligned}
+ P_a&=1180160719661794590720,\\
+ Q_a&=13257337941853837721600,\\
+ P_b&=421719281737738263808942672546103296,\\
+ Q_b&=4697042384218868405580748299851268096.
+\end{aligned}
+\]
+In particular $Q_a/P_a>112/10$, while $Q_b/P_b<112/10$, proving strict negativity by integer multiplication. Thus the likelihood-ratio order fails despite the strict coordinate increases. Since strict stochastic improvement follows from the survival products, the reverse likelihood-ratio order is impossible too.
+
+\section{Failure for arbitrary minimum improvements}
+Fix $1\leq r<s$ and $n\geq2$. For integers $N>s$, consider
+\[
+ a_N=(r,N,N^3,\ldots,N^3),\quad
+ b_N=(s,N^2,N^3+1,\ldots,N^3+1),
+\]
+with $n-2$ final entries, and put $x_N=e^{-3/N}$ and $u=e^{-3}$. For the two initial old groups the preceding formula gives
+\[
+ \begin{aligned}
+ J_{r,N}(x_N)
+ &=rx_N^r(1-u)+Nu(1-x_N^r)
+ \longrightarrow r(1+2u),\\
+ \frac{x_NJ_{r,N}'(x_N)}N
+ &=\frac{r^2x_N^r(1-u)}{N}
+ +u[N(1-x_N^r)-2rx_N^r]
+ \longrightarrow ru.
+ \end{aligned}
+\]
+For the new pair $(s,N^2)$, since $x_N^{N^2}=e^{-3N}$, we obtain
+\[
+ J_{s,N^2}(x_N)\longrightarrow s,\qquad
+ \frac{x_NJ_{s,N^2}'(x_N)}N\longrightarrow0.
+\]
+If $n>2$, the extra factors in $S_{a_N}$ and $S_{b_N}$ converge to one at $x_N$. Their first two derivatives are negligible even after multiplication by any fixed power of $N$, because $x_N^{N^3}=e^{-3N^2}$; the derivatives of the first two factors grow at most polynomially. Consequently both displayed pairs of limits remain valid for the full size vectors. Equation \eqref{log} implies
+\[
+ \frac1N\left[x\frac{d}{dx}\log
+       \frac{D_{b_N}(x)}{D_{a_N}(x)}\right]_{x=x_N}
+ \longrightarrow-\frac{u}{1+2u}<0.
+\]
+The strict negative sign holds for all sufficiently large $N$, and the theorem follows.
+
+\section{The positive balanced case}
+The failure does not contradict the earlier equal-total-majorization result credited by Wang, nor Wang's hazard-rate comparison. In particular his positive result for equal old group sizes continues to hold: if every old group has size $k$ and $b_i\geq k$, the density ratio is
+\[
+ \frac{D_b(x)}{D_{(k,\ldots,k)}(x)}
+ =\frac1n\sum_i \frac{b_i}{k} x^{b_i-k}
+ \prod_{j\ne i}\frac{1-x^{b_j}}{1-x^k}.
+\]
+All factors are nonnegative increasing by his Lemma 3, proving likelihood-ratio order as in Theorems 4.2 and 5.1. The conjectured extension to unequal groups is false. We do not claim a full classification of likelihood-ratio comparable pairs.
+
+\section{Related Work}
+The positive equal-total majorization result and Wang's hazard-rate comparison address different orders or hypotheses. The balanced case above is Wang's established theorem, not a new result. Searches through 25 December 2026 found no exact resolution of the unequal-group likelihood-ratio conjecture; no absolute priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot developed the explicit counterexample and analytic family, verified the integer calculation, and checked the primary source and subsequent literature.
+
+\section*{AI Reviewers}
+Independent OpenAI Dot mathematical and source review passed on 25 December 2026, including a separate exact evaluation of the derivative sign.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

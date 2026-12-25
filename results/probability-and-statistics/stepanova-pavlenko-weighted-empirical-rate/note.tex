@@ -1,0 +1,190 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{A logarithmic obstruction to the rate of weighted empirical suprema (2014)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Stepanova and Pavlenko asked whether the null distribution functions of their weighted empirical supremum statistics converge at the ordinary Kolmogorov--Smirnov rate $O(n^{-1/2})$. For their recommended EFKP weight, we give the exact uniform first-order correction, which is of order $1/\log\log n$. Its coefficient comes from a single exceptionally early or late observation; the central empirical process has much smaller approximation error. Both the one-sided and the two-sided statistics are covered.
+\end{abstract}
+
+\section{Question and answer}
+Let $U_1,\ldots,U_n$ be independent uniforms on $(0,1)$, $N_n(u)=\#\{i:U_i\le u\}$,
+\[
+ \alpha_n(u)=\frac{N_n(u)-nu}{\sqrt n},\qquad
+ q(u)=\sqrt{u(1-u)\log\log\frac1{u(1-u)}} .
+\]
+This is the recommended EFKP weight of Stepanova and Pavlenko \cite[Eq.~(2.3)]{spv2}. For one- and two-sided suprema write
+\[
+ T_{n,1}=\sup_{0<u<1}\frac{\alpha_n(u)}{q(u)},\qquad
+ T_{n,2}=\sup_{0<u<1}\frac{|\alpha_n(u)|}{q(u)},
+\]
+and let $T_\ell$ be the corresponding statistics with a standard Brownian bridge $B$ replacing $\alpha_n$. Denote their distribution functions by $F_{n,\ell}$ and $F_\ell$. Weak convergence follows from the weighted empirical-process theory \cite{cchm,spv1}.
+
+After Eq.~(3.5) in Section 3.2 of their first preprint \cite[p.~14]{spv1}, the authors compare the numerically observed CDF convergence to the ordinary Kolmogorov--Smirnov $O(n^{-1/2})$ rate and say:
+\begin{quote}
+A theoretical justification of this claim is an open problem.
+\end{quote}
+The revised preprint \cite[p.~11]{spv2} and the 2018 journal article \cite{spfinal} retain this question. The answer for the recommended weight is negative.
+
+\paragraph{Theorem.}
+For $\ell=1,2$ define $g_\ell(x)=\ell F_\ell(x)/x^2$ for $x>\sqrt2$, and $g_\ell(x)=0$ otherwise. Then
+\begin{equation}\label{main}
+ \sup_{x\in\mathbb R}
+ \left|(\log\log n)(F_\ell(x)-F_{n,\ell}(x))-g_\ell(x)\right|
+ \longrightarrow0.
+\end{equation}
+In particular the Kolmogorov distance is asymptotic to
+\[
+ \frac{\ell}{\log\log n}\sup_{x>\sqrt2}\frac{F_\ell(x)}{x^2},
+\]
+whose constant is finite and strictly positive. All continuous null distributions reduce to the uniform case by probability integral transformation.
+
+\section{Central approximation}
+Write $L=\log\log n$, $a=n^{-1/4}$, and $b=(\log n)^4/n$. Denote each empirical supremum restricted to $[a,1-a]$ by $G_{n,\ell}$ and its Gaussian counterpart by $G_{B,n,\ell}$.
+The KMT coupling \cite{kmt} provides a standard Brownian bridge with
+\[
+ \Pr(\|\alpha_n-B\|_\infty>C\log n/\sqrt n)=O(n^{-3}).
+\]
+Since $\min_{[a,1-a]}q\ge c\sqrt a$, the normalized interior difference is $O(\log n/\sqrt{na})$ off this exceptional event.
+
+We need a uniform CDF comparison, for which a direct Gaussian anti-concentration bound suffices. Decompose
+\[
+ B(u)=h(u)Z+R(u),\qquad Z=2B(1/2),\quad h(u)=\min(u,1-u),
+\]
+where $Z$ is standard normal independent of the Gaussian process $R$. On $[a,1-a]$, $h(u)/q(u)\ge c\sqrt{a/L}=:m_n$. Conditional on $R$, the one-sided supremum as a function of $Z$ increases with every secant slope at least $m_n$. The preimage of a value interval of length $s$ consequently has length at most $s/m_n$. For the absolute supremum, take the maximum of the increasing and corresponding decreasing functions; the relevant preimage is covered by two intervals of that length. The standard normal density is bounded. Hence uniformly in the level $x$,
+\begin{equation}\label{bulk}
+ \left|\Pr(G_{n,\ell}\le x)-\Pr(G_{B,n,\ell}\le x)\right|
+ \le O\left(n^{-1/4}\log n\sqrt L\right)+O(n^{-3})
+ =o(L^{-1}).
+\end{equation}
+
+\section{Gaussian endpoints and a shrinking cutoff}
+Let $\delta=L^{-1/2}$ and $x_n=\sqrt2+\delta$. We show that Gaussian endpoint exceedances at levels at least $x_n$ have probability $o(L^{-1})$. Use $B(u)=W(u)-uW(1)$ with standard Brownian motion $W$. Write $x'_n=\sqrt2+\delta/2$, $x''_n=\sqrt2+3\delta/4$, and partition $u<a$ by intervals $[e^{-(j+1)h},e^{-jh}]$, $h=\delta/10$. On each intersecting interval,
+\[
+ q(u)^2\ge(1-2a)e^{-(j+1)h}\log(jh).
+\]
+The Brownian reflection bound gives
+\[
+ \Pr\left(\sup_{u\in[e^{-(j+1)h},e^{-jh}]\cap(0,a)}
+      \frac{|W(u)|}{q(u)}>x'_n\right)
+ \le4(jh)^{-p_n},
+ \qquad p_n=\tfrac12(x'_n)^2(1-2a)e^{-h}\ge1+c\delta .
+\]
+Indeed the linear-in-$\delta$ coefficient in $p_n-1$ is $\sqrt2/2-1/10>0$. Summing over $jh\ge\log(1/a)-h$ by integral comparison gives
+\[
+ O\left(h^{-1}\delta^{-1}
+          (\log(1/a)-h)^{-c\delta}\right)
+ =O(Le^{-c'\sqrt L})=o(L^{-1}).
+\]
+The bridge drift divided by $q$ is at most $C\sqrt a|W(1)|$ on $u<a$, and exceeds $\delta/4$ with negligible Gaussian-tail probability. Thus the absolute bridge supremum on $u<a$ exceeds $x''_n$ with probability $o(L^{-1})$; the upper endpoint follows by time reversal. In the intermediate empirical endpoint region $[b,a]$, KMT gives normalized error $O(1/\log n)=o(\delta)$, since $q(u)\ge c\sqrt b$. The same conclusions hold for the opposite intermediate region. In particular \eqref{bulk} implies
+\begin{equation}\label{bulkfull}
+ \Pr(G_{n,\ell}\le x)=F_\ell(x)+o(L^{-1})
+ \quad\text{uniformly for }x\ge x_n,
+\end{equation}
+and intermediate empirical endpoint exceedances at such levels have probability $o(L^{-1})$.
+
+\section{The single-observation endpoint mechanism}
+On the tiny lower range $u\le b$, write $y=nu$ and $Y=nb=(\log n)^4$. The counting path $N_n(y/n)$ on $[0,Y]$ has total variation distance at most $nb^2=o(L^{-1})$ from a unit-rate Poisson process $P(y)$: the total counts are binomial and Poisson, respectively, and conditional on a common count the locations have the same uniform law. The binomial--Poisson bound follows by coupling $n$ Bernoulli$(b)$ variables to independent Poisson$(b)$ variables, with individual discrepancy at most $b^2$.
+
+The probability of an observation with $y<1/n$ is at most $1/n$; absent such an observation, that range cannot produce a threshold-$x_n$ excursion. Uniformly for $1/n\le y\le Y$,
+\begin{equation}\label{denom}
+ nq(y/n)^2=y(L+O(1)).
+\end{equation}
+For $y\le L^{-3/4}$ a count of at least two has probability $O(L^{-3/2})$ by the second factorial moment, and negative exceedance is impossible since $y-N_n(y/n)\le y$.
+
+Cover the remaining range by $O(L)$ dyadic intervals $[z,2z]$ with $z\ge L^{-3/4}/2$. By \eqref{denom}, an absolute empirical exceedance at any $x\ge x_n$ on this interval, transferred to the Poisson process, requires
+\[
+ \sup_{s\le2z}|P(s)-s|\ge D,\qquad
+ D=(x_n/2)\sqrt{zL}.
+\]
+The compensated exponential Poisson martingales and Doob's inequality with $\theta=\min(1,D/(4z))$ give
+\[
+ \Pr(\sup_{s\le2z}|P(s)-s|\ge D)
+ \le2\exp[-c\min(D^2/z,D)]
+ \le2e^{-c' L^{1/8}}.
+\]
+To see this directly, the positive martingale is $\exp(\theta(P(s)-s)-s(e^\theta-1-\theta))$, and similarly with $-\theta$; for $0\le\theta\le1$ the compensating factor in the exponent is at most $s\theta^2$. The union bound and the path total variation bound are $o(L^{-1})$. Thus all tiny-endpoint fluctuations other than positive excursions with count exactly one are negligible at the lower end.
+
+For $x\ge x_n$ let $\tau_n(x)$ be the unique root in $(0,1/n)$ of
+\[
+ \frac{1-n\tau_n(x)}{\sqrt n\,q(\tau_n(x))}=x.
+\]
+For small $u$, $q(u)$ is strictly increasing, since $v\log\log(1/v)$ increases near zero and $v=u(1-u)$ increases there. The ratio decreases continuously from infinity to zero. A count-one positive excursion occurs precisely when $A_-(x)=\{U_{(1)}<\tau_n(x)\}$; the ratio is largest at the first observation. Reflection gives the corresponding negative upper excursion $A_+(x)=\{U_{(n)}>1-\tau_n(x)\}$. Changing right limits to left limits at jumps does not alter the supremum, because $q$ is continuous. Both endpoint decompositions hold up to $o(L^{-1})$ probability, uniformly for $x\ge x_n$.
+
+For any fixed $M>\sqrt2$, uniformly on $[x_n,M]$,
+\begin{equation}\label{root}
+ nL\tau_n(x)=x^{-2}+o(1),\qquad
+ L\Pr(A_\pm(x))=x^{-2}+o(1).
+\end{equation}
+Indeed the ratio at $u=c/(nL)$ converges uniformly to $c^{-1/2}$ on compact positive $c$-intervals, and uniform root bracketing gives the first identity. The second follows from $1-(1-\tau)^n$. For all $x\ge x_n$, $\tau_n(x)\le C/(nL)$; double extreme events and multiple sample points in either rare interval have probability $O(L^{-2})$ uniformly, by the second factorial moment or a union bound over two observations.
+
+\section{The CDF is negligible at the critical cutoff}
+The Brownian bridge after logistic time change is the stationary Gaussian Ornstein--Uhlenbeck process
+\[
+ Z(t)=\frac{B(u(t))}{\sqrt{u(t)(1-u(t))}},
+ \qquad u(t)=\frac{e^t}{1+e^t},
+\]
+whose covariance is $e^{-|t-s|/2}$. The normalized supremum for positive $t$ divides $Z(t)$ by $\sqrt{\log(t+2\log(1+e^{-t}))}$.
+Take grid points $t_j$ with spacing $d=8\log L$ in $[e^{\sqrt L},e^{2\sqrt L}]$. All lie in the interior interval after time change, since its upper time endpoint is asymptotic to $e^L/4$. The Gaussian Markov transitions are
+\[
+ Z(t_j)=\rho Z(t_{j-1})+\sqrt{1-\rho^2}\,\xi_j,\qquad
+ \rho=e^{-d/2}=L^{-4},
+\]
+with independent standard normal innovations. Put $K=3L^{1/4}$. There are at most $e^{2\sqrt L}$ grid points, so
+\[
+ \Pr(\exists j: Z(t_j)<-K)\le
+ e^{2\sqrt L-\frac92\sqrt L}=o(L^{-1}).
+\]
+When the previous point is at least $-K$, the conditional probability of an exceedance at the next point is bounded below by
+\[
+ p_j=\overline\Phi\left(\frac{b_j+\rho K}{\sqrt{1-\rho^2}}\right)
+ \ge \frac{c}{t_j L^{1/4}},\qquad
+ b_j=x_n\sqrt{\log(t_j+2\log(1+e^{-t_j}))}.
+\]
+For the lower bound use Gaussian Mills' inequality: $\log t_j$ lies in $[\sqrt L,2\sqrt L]$, $b_j=O(L^{1/4})$, and the added argument perturbation times $b_j$ is negligible. The exponent difference $(x_n^2/2-1)\log t_j$ is uniformly bounded. Comparing the grid sum of $1/t_j$ to its integral gives $\sum_{j\ge2}p_j\ge cL^{1/4}/\log L$. Conditioning successively and discarding the exceptional event below $-K$, the probability of no upper exceedance is bounded by
+\[
+ \Pr(G_{B,n,1}\le x_n)
+ \le \prod_{j\ge2}(1-p_j)+o(L^{-1})
+ \le e^{-cL^{1/4}/\log L}+o(L^{-1})=o(L^{-1}).
+\]
+The same bound holds for the absolute supremum. By \eqref{bulk} all four empirical and Gaussian trimmed and full CDFs are $o(L^{-1})$ at $x_n$, hence uniformly at $x\le x_n$.
+
+The local Brownian-bridge law of the iterated logarithm gives an endpoint limsup of $\sqrt2$ for each type of weighted supremum, and finiteness of both full suprema almost surely. Therefore their laws have support in $[\sqrt2,\infty)$. The preceding critical bound gives $F_\ell(\sqrt2)=0$. Any level $x>\sqrt2$ can be attained as a maximum only on some compact interval strictly inside $(0,1)$; the conditional-slope bound from Section 2 gives an atomless supremum on each such interval. A countable exhaustion proves that $F_\ell$ is continuous on all of $\mathbb R$.
+
+\section{Uniform conditioning and conclusion}
+Condition on exactly one point in $[0,\tau)$, where $0<\tau\le C/(nL)$. On the interior the other $n-1$ observations are independent uniforms on $[\tau,1]$. Write $v=(u-\tau)/(1-\tau)$ and let $\widetilde\alpha_{n-1}$ be their empirical process after rescaling. Then
+\[
+ \alpha_n(u)=\sqrt{\frac{n-1}n}\,\widetilde\alpha_{n-1}(v)
+  +\frac{1+(n-1)v-nu}{\sqrt n}.
+\]
+The bias is uniformly $O(n^{-1/2})$, and after division by $q$ it vanishes. Also $|v-u|\le2\tau$ and $q(v)/q(u)=1+o(1)$ uniformly, since $|(\log q)'|\le C'/a$ on $[a/2,1-a/2]$. The rescaled interior lies between $[2a,1-2a]$ and $[a/2,1-a/2]$. Applying KMT to the common $n-1$ uniforms gives a coupling with a single bridge for each $\tau$ whose normalized supremum differs by $o_P(1)$ uniformly in $\tau$ from the full Brownian limit: the trimmed bridge supremum converges to the full one by the interval sandwich, and the ratio error is bounded using the almost surely finite full absolute supremum. The upper extreme conditioning uses the uniforms on $[0,1-\tau]$ and $v=u/(1-\tau)$, with the same estimates. As $F_\ell$ is continuous and uniformly continuous, the conditional interior CDF converges uniformly to $F_\ell$, uniformly over $\tau$ in this range. Given $A_\pm(x)$, the conditional probability of multiple points is $O(n\tau_n(x))=O(L^{-1})$, so the same limit holds uniformly for these events.
+
+For the one-sided supremum only $A_-$ contributes and for the absolute supremum both $A_-,A_+$ contribute. By the endpoint decompositions, \eqref{bulkfull}, \eqref{root}, and the negligible double intersection, uniformly on $x\in[x_n,M]$,
+\[
+ L(F_\ell(x)-F_{n,\ell}(x))
+   = L\sum_{\text{relevant signs}}
+       \Pr(A_\pm(x),G_{n,\ell}\le x)+o(1)
+   =\frac{\ell F_\ell(x)}{x^2}+o(1).
+\]
+For $x\le x_n$ both the scaled CDF difference and $g_\ell(x)$ are uniformly $o(1)$ by the critical bound. For $x\ge M$, compare both full CDFs to their interior CDFs. The interior difference is $o(L^{-1})$ uniformly, Gaussian endpoint exceedances are negligible, and the empirical endpoint exceedances have probability no greater than at level $M$, hence at most $\ell/(M^2L)+o(L^{-1})$. The limsup of the absolute scaled difference on $[M,\infty)$ is at most $\ell/M^2$, and $g_\ell\le\ell/M^2$ there as well. Letting $M\to\infty$ completes \eqref{main}. Finiteness of the Brownian suprema and $x^2>2$ make the constant in the stated Kolmogorov asymptotic strictly positive and finite.
+
+\paragraph{Scope.}
+The weighted empirical-process weak limit and the Gaussian coupling are classical; the first-order error here is an endpoint effect of the empirical statistic, not failure of weak convergence. We address only the recommended weight and the two distribution-function rates asked for in Section 3.2, not the paper's detection-power results or all EFKP weights.
+
+\section{Related Work}
+Csorgo--Csorgo--Horvath--Mason's weak limit and the KMT coupling are classical. Searches through 25 December 2026 found related weighted approximations and applications, but no identical uniform first-order endpoint correction. We do not claim absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot identified the question, developed the single-observation endpoint correction, Gaussian anti-concentration and shrinking-critical-level estimates, and checked the primary source and prior literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source review passed on 25 December 2026, including the strengthened uniform expansion, Poisson bound, OU grid and uniform rare conditioning.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
