@@ -1,0 +1,60 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Multivariate total positivity does not guarantee monotone exact step-up critical values}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sarkar (2000) proposed establishing monotonicity of the exact step-up critical values for exchangeable multivariate totally positive of order two (MTP$_2$) test statistics. We give a counterexample for every significance level and every dimension at least three, with a smooth everywhere positive density and infinite exchangeability. The obstruction is specific to the exact equalities, not the known conservative step-up procedures.
+\end{abstract}
+\section{The question}
+In the introduction of \cite{sarkar}, after Eq.~(1.4), Sarkar proposes extending the positive equicorrelated normal result to general MTP$_2$ test statistics. The desired critical values $a_1\le\cdots\le a_n$ satisfy the equalities in Eq.~(1.1):
+\[
+ \Pr(X_{(1):k}\le a_1,\ldots,X_{(k):k}\le a_k)=1-\alpha,
+ \quad 1\le k\le n,
+\]
+where $X_{(j):k}$ are order statistics from the first $k$ components, under the corresponding intersection null. We use consistent marginals of one joint law. Fix $0<\alpha<1$. Finner and Roters \cite{finner} had already found a counterexample for general exchangeable statistics; the question here is whether the additional MTP$_2$ condition suffices.
+\begin{theorem}
+For every $\alpha\in(0,1)$, a single infinitely exchangeable sequence has MTP$_2$ finite-dimensional densities and admits no such monotone exact critical values for any $n\ge3$. The distributions may be chosen absolutely continuous with smooth everywhere positive densities.
+\end{theorem}
+\begin{proof}
+Set $q=1-\alpha$. Divide $(0,3)$ into three unit bins $L,M,H$ in increasing order. Choose $0<l<q$, $m=1-l$, and $0<c<m/(m^2+m+1)$. Choose one latent component with conditional bin probabilities
+\[
+ 0:(1,0,0),\quad A:(l,m,0),\quad B:(cl,cm,1-c).
+\]
+Conditional on the component all coordinates are iid, uniform within each selected bin. Put $r=c(1-c)/m-c^2>0$, $q_0=l(r+c)/(1+r)<q$, and take weights
+\[
+ w_B=\frac{1-q}{(1-q_0)(1+r)},\quad
+ w_A=rw_B,\qquad w_0=1-w_A-w_B.
+\]
+They are all positive. The marginal mass of $L$ is $q$, so the first threshold is uniquely $1$. Write $P(L,M)$ for the probability of the indicated ordered bin pattern. The second exact condition at $a_2=2$ has probability $P(L,L)+2P(L,M)$, differing from $q$ by $P(L,M)-P(L,H)$. By the definition of $r$ the difference is zero. Positive density in the cube makes this second root unique among $a_2\ge1$.
+ 
+For a monotone third threshold $a_3\ge2$, the three-coordinate acceptance probability is at least that at $a_3=2$, namely no $H$ and at least one $L$. Compared with the two-coordinate event, it adds $(M,M,L)$ and removes $(L,L,H),(L,M,H),(M,L,H)$. The excess over $q$ is
+\begin{align*}
+ &P(M,M,L)-P(L,L,H)-2P(L,M,H)\\
+ &=w_Blc(1-c)\big[m-c(m^2+m+1)\big]>0.
+\end{align*}
+Hence no third exact threshold can be monotone.
+ 
+For total positivity, let $f_B$ denote the one-coordinate density of component $B$. The density in any dimension is the product of $f_B$ over coordinates multiplied by
+\[
+ g(\max_i x_i),\quad
+ g(s)=w_B+w_Ac^{-n}\mathbf 1_{s<2}
+       +w_0(cl)^{-n}\mathbf 1_{s<1}.
+\]
+This factor is positive and nonincreasing. For points $x,y$ in the cube, write $s=\max_i x_i$, $t=\max_i y_i$. Then $\max(x\vee y)=\max(s,t)$ and $\max(x\wedge y)\le\min(s,t)$. Monotonicity of $g$ proves the MTP$_2$ inequality after cancellation of the product densities. Outside the cube the right-hand side is zero unless both points lie inside; endpoint density versions can be chosen consistently.
+ 
+Finally add independent centered Gaussian noise of variance $\sigma^2$ to each coordinate. The translation kernel is TP$_2$ by its exponential likelihood ratio, so multiplication and marginalization preserve MTP$_2$ \cite{karlin}. The resulting finite-dimensional densities are smooth and positive, and exchangeability persists. As $\sigma\downarrow0$, the first quantile converges to $1$ by strict crossing of the marginal distribution. The unique monotone second exact threshold converges to $2$ by strict crossing of the pair probability, continuity at thresholds, and convergence of the first quantile. Such a root exists for every $\sigma>0$ because the pair probability is strictly below $q$ when both thresholds equal the first quantile and strictly above $q$ in the limit with the second threshold infinite. The three-coordinate acceptance evaluated at the moving first and second thresholds with third equal to second converges to the strictly excessive probability already computed. Thus for small enough $\sigma>0$ the contradiction remains, and the same sequence rules out all $n\ge3$.
+\end{proof}
+\section{An exact instance}
+At $\alpha=1/20$, choose $l=1/4,c=1/4$. The weights are $(326,3,16)/345$. Exact enumeration gives first and second probabilities $19/20$ and three-coordinate acceptance at $(1,2,2)$ equal to $19/20+11/29440$. The accompanying rational check verifies these values. The general construction shows that the phenomenon does not depend on significance level. This does not contradict Sarkar's equicorrelated Gaussian theorem or conservative MTP$_2$ procedures with inequalities instead of equalities.
+\section*{AI Usage}
+OpenAI Dot developed the exchangeable mixture, total positivity proof and smoothing argument.
+\section*{AI Reviewers}
+OpenAI Dot independently checked the original Eq. (1.1) and MTP$_2$ extension question, each bin calculation, total positivity and smoothing. No human peer review or formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
