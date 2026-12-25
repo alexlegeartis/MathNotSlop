@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Automatic continuity fails in Wiener variation\\ (2011/2019)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively the question of automatic norm continuity of autonomous composition in the Wiener \(p\)-variation space. A single increasing bi-Lipschitz homeomorphism of the real line acts on every \(WBV_p\), yet for each \(p>1\) it induces a discontinuous composition operator. Failure occurs at a continuous \(1/p\)-H\"older function, along constant translates. The construction uses critical multiscale traversals whose spatial multiplicity measure is singular.
+\end{abstract}
+
+\section{The historical question}
+Write
+\[
+ V_p(x)=\sup_{0=t_0<\cdots<t_n=1}
+       \sum_{i=1}^{n}|x(t_i)-x(t_{i-1})|^p,\qquad
+ \|x\|_{WBV_p}=|x(0)|+V_p(x)^{1/p}.
+\]
+An autonomous composition operator has the form \(C_h(x)=h\circ x\).
+Appell, Guanda, Merentes and S\'anchez~\cite[Section 4, pp.~173,179]{agms2011}
+ask whether an autonomous operator that maps \(WBV_p\) into itself is automatically continuous in its norm. The question is explicit in the paragraph following Theorem 4.1 (with a missing adjective in print) and in the unfilled automatic-continuity entry in Table 7. Appell et al.~\cite[p.~58, after Theorem 3.4.1]{appell2019} repeat the question specifically for the Wiener space \(WBV_p\) with \(p>1\), after explaining the positive result for ordinary \(BV\).
+The acting condition is already known to be equivalent to local Lipschitz continuity of \(h\)~\cite{co1986,agms2011,appell2019}; we address ordinary norm continuity, not uniform continuity on bounded subsets or a characterization of all continuous composition operators.
+
+\begin{slopquestion}
+Does acting imply continuity for the composition operator on $WBV_p$, $p>1$?
+\slopquestionsource{Appell et al. (2019), p.~58 (paraphrase); question posed in 2011.}
+\end{slopquestion}
+\begin{theorem}
+There is a single increasing homeomorphism \(h:\mathbb R\to\mathbb R\) satisfying
+\[
+  y-x\le h(y)-h(x)\le 2(y-x)\qquad(x\le y)
+\]
+such that, for every \(p>1\), \(C_h\) maps \(WBV_p[0,1]\) into itself but is not continuous in its norm. More precisely, for each such \(p\) there is a continuous \(1/p\)-H\"older function \(f_p\) and a sequence of positive constants \(\delta_j\to0\) for which
+\[
+ \inf_j V_p\big(h(f_p+\delta_j)-h(f_p)\big)>0.
+\]
+\end{theorem}
+Indeed, every \(2\)-Lipschitz \(h\) satisfies \(V_p(h\circ x)\le 2^p V_p(x)\), so the acting and boundedness assertions will be automatic. The proof constructs the discontinuity.
+
+\section{Critical H\"older traversals}
+Fix an integer \(b\ge2\) and consider all \(p>1\) satisfying \(B=b^p\ge b+2\).
+Every \(p>1\) satisfies this condition for some \(b\).
+Choose two consecutive integers \(m_-,m_+\) of parity \(b\), with
+\(m_-\le B<m_+=m_-+2\). If \(B\) has parity \(b\) and is an integer, simply take \(M_n=B\) for all \(n\). Otherwise choose \(M_n\in\{m_-,m_+\}\) greedily: for
+\[
+ P_0=1,\quad P_n=\prod_{i=1}^n M_i,\quad D_n=P_n/B^n,
+\]
+use \(m_-\) if \(D_{n-1}\ge1\) and \(m_+\) otherwise.
+Then
+\begin{equation}
+ 0<c_{b,p}\le D_n\le C_{b,p}<\infty                 \label{eq:product}
+\end{equation}
+for every \(n\ge0\), by induction (take \(c_{b,p}=m_-/B\), \(C_{b,p}=m_+/B\)); in the constant case both bounds equal \(1\).
+Every \(M_n-b\) is even and at least \(2\).
+
+Start with the traversal \(w_0(t)=t\).
+At level \(n\), each time cell of the previous level is subdivided into \(M_n\) equal pieces; its endpoint values bound a spatial \(b\)-adic cell of length \(b^{-(n-1)}\).
+For an ascending traversal, first make \((M_n-b)/2\) back-and-forth loops across the lowest of the \(b\) spatial subcells, then traverse all \(b\) subcells monotonically upward. For a descending traversal, reverse this same walk on the same spatial cell. There are exactly \(M_n\) steps, each of size \(r_n=b^{-n}\), and the previous endpoints and spatial confinement are preserved.
+Define the piecewise-linear function \(w_n\) at the uniform time grid \(i/P_n\) by this rule.
+Since \(\|w_n-w_{n-1}\|_\infty\le b^{-(n-1)}\), there is a uniform limit \(w_p\), retaining every grid endpoint and the confinement to each parent spatial cell.
+
+If \(P_{n+1}^{-1}<t-s\le P_n^{-1}\), the two times are in the same or neighboring level-\(n\) cells, so
+\[
+ |w_p(t)-w_p(s)|\le 2b^{-n}
+ \le 2b C_{b,p}^{1/p}(t-s)^{1/p}.
+\]
+Thus \(w_p\) is \(1/p\)-H\"older and belongs to \(WBV_p\).
+At its level-\(n\) grid, the \(p\)-sum is \(P_n r_n^p=D_n\); it does not decay at small scales.
+
+A more precise identity will be useful. In each parent traversal the lowest spatial subcell is traversed \(M_n-b+1\) times, and every other subcell once. Reversing the traversal preserves these counts. Consequently the empirical multiplicity measure of the level-\(n\) spatial cells is a product-digit probability \(\nu_p\): if a cell \(I\) has digit word \(d_1,\ldots,d_n\), then
+\begin{equation}
+ \begin{aligned}
+\frac{\#\{\text{level-}n\text{ traversals of }I\}}{P_n}
+ &=\nu_p(I)=\prod_{k=1}^n\pi_k(d_k),\\
+\pi_k(0)&=\frac{M_k-b+1}{M_k},\qquad \pi_k(d)=\frac1{M_k}\ (d\ne0).
+\end{aligned}                       \label{eq:multiplicity}
+\end{equation}
+The corresponding measure on \([0,1]\) is nonatomic since, for fixed \(p\),
+\(\max_{k,d}\pi_k(d)<1\). Endpoints of the spatial cells therefore have zero \(\nu_p\)-mass.
+
+\section{A common compact null set}
+For the fixed \(b\), all the digit laws in \eqref{eq:multiplicity} have
+\(\pi_k(0)\ge q_b=3/(b+2)>1/b\).
+Put \(\theta_b=(q_b+1/b)/2\).
+In the compact space of infinite base-\(b\) digit sequences, let \(F_b\) be the set for which the proportion of zero digits in every initial word of length \(n\ge N_b\) is at least \(\theta_b\). It is compact, since each finite-word constraint is closed.
+By Hoeffding's inequality~\cite{hoeffding1963} and the union bound, choose \(N_b\) such that
+\[
+ \sum_{n\ge N_b}\exp\big(-2n(q_b-\theta_b)^2\big)<0.01.
+\]
+Then every digit law in \eqref{eq:multiplicity} gives \(F_b\) probability at least \(0.99\).
+The continuous base-\(b\) coding map takes \(F_b\) to a compact set \(E_b\subset[0,1]\) with \(\nu_p(E_b)\ge0.99\) for every \(p\) in the chosen range.
+This set is Lebesgue null. In fact, for each \(n\ge N_b\) it is covered by the level-\(n\) cells whose zero proportion is at least \(\theta_b\); their total length is the corresponding uniform-digit probability, tending to zero since \(\theta_b>1/b\).
+
+\section{Detecting the singular multiplicity measure}
+Fix \(b\), put \(E=E_b\), \(\eta=1/100\), and start with \(U_0=(-1,2)\).
+Choose nested bounded open neighborhoods \(U_j\) of \(E\), increasing levels \(n_j\) (start \(n_0=0\)), and numbers \(\epsilon_j>0\) inductively.
+Given \(U_{j-1}\), let
+\[
+ \epsilon_j<\min\{1/j,\tfrac14\operatorname{dist}(E,\mathbb R\setminus U_{j-1})\}.
+\]
+By compact nullness of \(E\), choose \(E\subset U_j\) with
+\[
+ \overline{U_j}\subset U_{j-1},\quad |U_j|\le\eta\epsilon_j,
+ \qquad |U_j|\le\eta b^{-n_{j-1}}\quad(j\ge2).
+\]
+Choose \(n_j>n_{j-1}\) so that \(r=b^{-n_j}\) is smaller than
+\(\epsilon_j\) and \(\tfrac12\operatorname{dist}(E,\mathbb R\setminus U_j)\).
+Writing \(\mathcal I_j\) for the closed spatial \(b\)-adic cells of length \(r\) meeting \(E\), we have
+\(I\subset U_j\) and \(I+\delta\subset U_{j-1}\) for \(I\in\mathcal I_j\), \(0\le\delta\le\epsilon_j\).
+
+Let \(a_j\) be \(j\) modulo \(2\), and set \(g_b=a_j\) on \(U_j\setminus U_{j+1}\) for \(j\ge0\), and \(g_b=0\) elsewhere. Define
+\[
+ H_b(u)=u+\int_0^u g_b(v)\,dv .
+\]
+This is an increasing homeomorphism of \(\mathbb R\) with Lipschitz bounds \(1\) and \(2\). The construction is independent of \(p\).
+
+For each \(I\in\mathcal I_j\) let
+\(s(I)=r^{-1}\int_I g_b\), \(s_\delta(I)=r^{-1}\int_{I+\delta}g_b\).
+From the choice of \(U_{j+1}\),
+\[
+ |s(I)-a_j|\le\eta,\qquad
+ |s_\delta(I)-a_{j-1}|\le r^{-1}|(I+\delta)\cap U_j|.
+\]
+Fubini's theorem gives, for every such \(I\),
+\[
+ \frac1{\epsilon_j}\int_0^{\epsilon_j}
+ \frac{|(I+\delta)\cap U_j|}{r}\,d\delta
+ \le \frac{|U_j|}{\epsilon_j}\le\eta .
+\]
+Fix a \(p\) in the chosen range and weight these inequalities by \(\nu_p(I)\).
+Their total weight \(m_j=\sum_{I\in\mathcal I_j}\nu_p(I)\) is between \(0.99\) and \(1\), since the cells cover \(E\), with endpoint overlaps of zero mass.
+There is some \(\delta_{p,j}\in(0,\epsilon_j)\) satisfying
+\[
+ \sum_{I\in\mathcal I_j}\nu_p(I)\,r^{-1}|(I+\delta_{p,j})\cap U_j|
+ \le 2\eta.
+\]
+Since \(|a_j-a_{j-1}|=1\), the triangle inequality gives
+\[
+ \sum_{I\in\mathcal I_j}\nu_p(I)|s_{\delta_{p,j}}(I)-s(I)|
+ \ge (1-\eta)m_j-2\eta>0.95.
+\]
+Weighted Jensen, using \(m_j\le1\), therefore yields
+\begin{equation}
+ \sum_{I\in\mathcal I_j}\nu_p(I)
+       |s_{\delta_{p,j}}(I)-s(I)|^p\ge 0.95^p.       \label{eq:slope}
+\end{equation}
+
+\section{Discontinuity and a single generator}
+At the level-\(n_j\) grid of \(w_p\), each increment is a traversal of one of the spatial cells \(I\) of length \(r=b^{-n_j}\).
+For \(Z_j(t)=H_b(w_p(t)+\delta_{p,j})-H_b(w_p(t))\), its increment on an ascending traversal of \(I=[x,x+r]\) equals
+\[
+ [H_b(x+r+\delta_{p,j})-H_b(x+\delta_{p,j})]
+ -[H_b(x+r)-H_b(x)]
+ =r[s_{\delta_{p,j}}(I)-s(I)] .
+\]
+Descending traversals negate this value. Hence \eqref{eq:product}, \eqref{eq:multiplicity} and \eqref{eq:slope} give
+\[
+ V_p(Z_j)\ge P_{n_j}r^p
+   \sum_{I\in\mathcal I_j}\nu_p(I)
+      |s_{\delta_{p,j}}(I)-s(I)|^p
+ \ge c_{b,p}0.95^p>0 .
+\]
+Yet \(\|w_p+\delta_{p,j}-w_p\|_{WBV_p}=|\delta_{p,j}|\to0\). This proves discontinuity for every \(p\) with \(b^p\ge b+2\).
+
+To obtain a single generator for all \(p>1\), carry out the \(g_b\) construction for every integer \(b\ge2\). Let \(W_b=(2^{-b},2^{-b+1})\) be disjoint open intervals and \(A_b:(-1,2)\to W_b\) their increasing affine parametrizations with slope \(\ell_b=2^{-b}/3\). Define \(G(x)=g_b(A_b^{-1}x)\) on \(W_b\), zero elsewhere, and
+\[
+ h(x)=x+\int_0^x G(u)\,du .
+\]
+Again \(0\le G\le1\), so this is a \(1\)--\(2\) bi-Lipschitz increasing homeomorphism.
+For any \(p>1\), choose \(b\) with \(b^p\ge b+2\) and take \(f_p=A_b\circ w_p\).
+Both \(f_p\) and \(f_p+\ell_b\delta_{p,j}\) have values in \(W_b\), because \(0\le w_p\le1\) and \(\delta_{p,j}<1\).
+For \(u,v\in(-1,2)\),
+\[
+ h(A_b(v))-h(A_b(u))=\ell_b[H_b(v)-H_b(u)] .
+\]
+The output difference variation is thus at least
+\(\ell_b^p c_{b,p}0.95^p\), whereas the input norm distance tends to zero.
+The theorem follows.
+
+\section{Relation to earlier work}
+The positive ordinary Jordan-\(BV\) statement is old, due to Morse~\cite{morse1937}, and revisited in~\cite{bgk2016,mackowiak2017,appell2019,reinwand2021}; it also implies the absolutely continuous case by restriction.
+The Riesz-\(p\) case is covered by the Sobolev composition theorem, as explained in~\cite[Theorem 3.4.2]{appell2019}. Continuity from \(BV\) into the larger Wiener space is a different result~\cite[Theorem 3]{bgk2016}. Reinwand~\cite[Section 5.1]{reinwand2021} distinguishes the prior uniform continuity criterion from the still problematic generalization of the \(BV\) norm-continuity proof to Wiener variation. A later expanded 2021 volume of the 2019 survey could not be checked in full. Targeted searches did not locate an exact earlier counterexample to the same-space autonomous norm-continuity assertion. We do not claim a full classification of generators \(h\), or results for nonautonomous superposition operators.
+
+\section*{AI Usage}
+OpenAI Dot developed the biased multiscale traversal, singular digit-set and slope-translation construction, proved the single-generator result, and checked the historical sources and related work.
+\section*{AI Reviewers}
+A separate OpenAI Dot review independently verified the original question and the mathematical proof, including the product bounds, H\"older estimate, multiplicity law, compact null set, translated slope estimates and disjoint rescaling. This is mathematical review, not a Lean formalization.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
