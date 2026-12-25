@@ -1,0 +1,154 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\title{The intrinsic-volume Loomis--Whitney conjecture (2011)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the 2011 conjecture of Campi and Gronchi: the \(m\)-th intrinsic volume of a convex body in \(\mathbb R^n\) is at most \(1/(n-m)\) times the sum of the \(m\)-th intrinsic volumes of its coordinate hyperplane projections. The key is convexity under a rank-one linear shadow system and Euler's identity for the homogeneous intrinsic volume. The inequality extends to weighted tight frames. We give all coordinate equality cases, including lower-dimensional sets, and a sharp affirmative answer to Campi--Gardner--Gronchi's Problem 7.1.
+\end{abstract}
+
+\section{The original questions}
+Campi and Gronchi~\cite{cg2011}, Eq.~(27) and p.~13 of their \href{https://www3.diism.unisi.it/~campi/LWestimates3.PDF#page=13}{author preprint}, ask of
+\[
+ V_m(K)\le \frac{1}{n-m}\sum_{i=1}^n V_m(K|e_i^\perp),\qquad 1\le m<n:
+\]
+\begin{slopquestion}
+\textquotedblleft Does it hold for every \(m\) and for every convex body \(K\)?\textquotedblright
+\slopquestionsource{Campi and Gronchi (2011), immediately after Eq.~(27) \cite{cg2011}.}
+\end{slopquestion}
+They proved it for \(m=1,n-1\), for zonoids, and for compact sets lying in an \(m\)-plane. They relate it to their projection equilibrium condition (22), and establish the existence of a matching coordinate box if that condition holds. Campi, Gardner and Gronchi~\cite{cgg2016}, Eq.~(5), explicitly restate general \(K\) as open for intermediate \(m\). Fradelizi, Manui, Meyer and Ndiaye~\cite{fmmn2026}, Sec.~3.6, Eq.~(53) of the arXiv PDF (Eq.~116 in the HTML rendering), still describe the general case as conjectural, while using the proved zonoid case.
+Campi--Gardner--Gronchi's Problem 7.1 in~\cite{cgg2016}, \href{https://arxiv.org/pdf/1311.7076v2#page=24}{2013 preprint p.~24}, asks:
+\begin{slopquestion}
+\textquotedblleft Does (50) hold when \(m\in\{2,\ldots,n-3\}\)?\textquotedblright
+\slopquestionsource{Campi, Gardner and Gronchi (2013), Problem~7.1 \cite{cgg2016}.}
+\end{slopquestion}
+Equation~(50) is a reverse Cauchy--Schwarz bound for projected intrinsic volumes. We prove a stronger sharp bound below.
+
+Write \(P_{u^\perp}=I-uu^T\) for the orthogonal projection associated to a unit vector \(u\). Intrinsic volumes are normalized by the Steiner formula
+\[
+ \vol_n(K+rB^n)=\sum_{j=0}^n \kappa_{n-j}V_j(K)r^{n-j}.
+\]
+In particular, \(V_m\) is intrinsic, continuous and homogeneous of degree \(m\), and is zero for sets of affine dimension less than \(m\).
+
+\begin{theorem}\label{main}
+Let \(K\subset\mathbb R^n\) be nonempty compact convex, \(1\le m<n\), and let \(u_1,\ldots,u_N\) be unit vectors with positive weights \(c_i\) satisfying \(\sum_i c_i u_i u_i^T=I_n\). Then
+\[
+ \sum_{i=1}^N c_i V_m(P_{u_i^\perp}K)\ge(n-m)V_m(K).
+ \tag{1}
+\]
+For \(u_i=e_i,c_i=1\), equality has exactly the following cases:
+\begin{itemize}
+\item \(\dim K<m\): every such set;
+\item \(\dim K=m\): the affine hull is a translate of a coordinate \(m\)-plane;
+\item \(\dim K>m\): \(K\) is a possibly degenerate coordinate box.
+\end{itemize}
+In particular equality for full-dimensional bodies holds exactly for coordinate boxes.
+\end{theorem}
+
+\section{Two lemmas and the proof of the inequality}
+\begin{lemma}
+For nonempty compact convex \(K\), the map \(F(A)=V_m(AK)\) is smooth on the invertible real matrices.
+\end{lemma}
+\begin{proof}
+Kubota's formula~\cite{schneider2014} writes \(F(A)\) as a positive constant times
+\[
+ \int_{G(n,m)}\vol_m(P_E AK)\,d\gamma(E),
+\]
+with \(\gamma\) invariant probability. For \(A\) invertible set \(L=A^TE\).
+The map \(P_EA\) has kernel \(L^\perp\). Its restriction \(L\to E\) has volume Jacobian
+\(J(A,E)=\sqrt{\det_E(P_EAA^T|_E)}>0\). Thus the integrand is
+\(J(A,E)\vol_m(P_LK)\). The change of variable \(E\mapsto A^TE\) is a smooth Grassmannian diffeomorphism (inverse \(L\mapsto A^{-T}L\)); its Jacobian density with respect to the smooth invariant measure depends smoothly on \(A,L\). Hence \(F(A)\) is a constant times \(\int\vol_m(P_LK)W(A,L)d\gamma(L)\) with \(W\) smooth. Projection volumes of the fixed compact \(K\) are bounded; on compact matrix neighborhoods in the invertible locus all derivatives of the weight are uniformly bounded on the Grassmannian. Differentiation under the integral proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{shadow}
+For a unit vector \(u\), put \(D_u(t)=I+(t-1)uu^T\). The function \(t\mapsto V_m(D_u(t)K)\) is convex on \(\mathbb R\).
+\end{lemma}
+\begin{proof}
+This is a linear shadow system, a classical setting of Shephard~\cite{shephard1964}. Here is a direct proof. For \(E\in G(n,m)\), projection volumes are constant if \(E\subset u^\perp\). Otherwise \(H=E\cap u^\perp\) has dimension \(m-1\); take a unit vector \(a\in E\cap H^\perp\), so \(E=H\oplus\mathbb R a\). For \(y\in P_HK\), let \(L_y=(K-y)\cap H^\perp\), the compact convex fiber. The map \(P_E D_u(t)\) preserves the \(H\)-coordinate. Along \(a\), the fiber image is an interval of length \(h_{L_y}(D_u(t)a)+h_{L_y}(-D_u(t)a)\), by symmetry of \(D_u(t)\). Fubini gives
+\[
+ \vol_m(P_ED_u(t)K)=
+ \int_{P_HK}\bigl(h_{L_y}(D_u(t)a)+h_{L_y}(-D_u(t)a)\bigr)\,dy.
+ \tag{2}
+\]
+For \(m=1\) the zero-dimensional integral is a single fiber. Both terms are convex in \(t\). This proves convexity of every projected volume; integrating by Kubota proves the lemma.
+\end{proof}
+
+Since \(D_u(0)=P_{u^\perp}\), the supporting-line inequality at \(t=1\) yields
+\[
+ V_m(P_{u^\perp}K)\ge V_m(K)-DF(I)[uu^T].
+ \tag{3}
+\]
+Sum with weights \(c_i\). Their sum is \(n\), by tracing the frame identity. Linearity of the derivative and homogeneity give
+\[
+ \begin{split}
+ \sum_i c_i V_m(P_{u_i^\perp}K)
+ &\ge nV_m(K)-DF(I)[I]\\
+ &= (n-m)V_m(K).
+ \end{split}
+\]
+Indeed \(F(sI)=s^m V_m(K)\). This proves (1).
+
+\section{Equality for coordinate projections}
+Each tangent deficit in (3) is nonnegative. Equality in the coordinate sum forces \(t\mapsto V_m(D_{e_i}(t)K)\) affine on \([0,1]\) for every \(i\). Fix \(u=e_i\). By Kubota the integral of the midpoint convexity gap for the projected volumes in (2) is zero. This gap is nonnegative and continuous in \(E\), while \(\gamma\) has full support; it vanishes for every \(E\). Thus each projected volume is affine in \(t\in[0,1]\).
+
+Let \(H\subset u^\perp\) be any \((m-1)\)-plane for which \(P_HK\) has interior relative to \(H\). Given a unit \(v\in H^\perp\cap u^\perp\) and \(c\ne0\), use \(E=H\oplus\mathbb R(v+cu)\) in (2). For each fixed \(z\in H^\perp\), \(h_{L_y}(z)\) is a finite concave function of \(y\in P_HK\), hence continuous on its interior. Each of the two support terms has a nonnegative midpoint convexity gap, and their sum integrates to zero. Consequently these gaps vanish for every interior \(y\). Convexity, and varying \(c\) over all positive and negative values, imply \(s\mapsto h_{L_y}(v+su)\) is affine on each half-line. Its slopes follow from positive homogeneity and continuity: for \(s>0\), the slope is \(h_{L_y}(u)\), and for \(s<0\), it is \(-h_{L_y}(-u)\). Thus
+\[
+ h_{L_y}(v+su)=h_{L_y}(v)+h_{L_y}(su).
+\]
+Homogeneity extends this to all horizontal \(v\in H^\perp\cap u^\perp\), including zero. The support function therefore identifies the fiber as the orthogonal product
+\[
+ L_y=P_{H^\perp\cap u^\perp}L_y+P_{\mathbb R u}L_y
+ \qquad(y\in\operatorname{int}_H P_HK).
+ \tag{4}
+\]
+
+Suppose first \(K\) is full-dimensional. Put \(B=P_{u^\perp}K\). For any two points \(x,x'\in\operatorname{int}_{u^\perp}B\), select \(H\subset u^\perp\cap(x-x')^\perp\) of dimension \(m-1\); such an \(H\) exists since \(m<n\). The common projection \(y=P_Hx=P_Hx'\) is interior in \(P_HK\). Equation (4) shows that the intervals of vertical coordinates of \(K\) above \(x,x'\) coincide. Thus every fiber above the interior of \(B\) is the same interval \(I\) along \(u\). Closure and convexity give \(K=B+I\): this product is contained in \(K\) by closure, and each point above the boundary of \(B\) is a limit of points above its interior by moving toward any interior point of \(K\). Since the argument holds for every coordinate direction, any coordinate of a point in \(K\) may be replaced by any value in its coordinate interval while remaining in \(K\). Hence \(K\) is the product of those intervals, a box. Conversely the intrinsic volumes of a box are the elementary symmetric polynomials in its side lengths, and the coordinate projection sum counts each degree-\(m\) monomial \(n-m\) times.
+
+For completeness let \(d=\dim K\ge m\) and translate the affine hull to a linear space \(U\). If a coordinate \(u\) is neither in \(U\) nor perpendicular to \(U\), select \(w\in U\) with \(u\cdot w\ne0\). The projection \(P_{u^\perp}|_U\) is injective, so select an \((m-1)\)-plane \(H\subset P_{u^\perp}U\cap w^\perp\); the latter has dimension at least \(d-1\). Then \(P_HU=H\) and \(P_HK\) has full relative dimension. At \(y=P_Hx_0\) for a relative-interior point \(x_0\) of \(K\), the fiber contains \(x_0\pm\epsilon w\) for small \(\epsilon>0\). Its product property (4) forces a nonzero segment along \(u\), contradicting \(u\notin U\). Therefore each coordinate axis is either contained in or orthogonal to \(U\), so \(U\) is a coordinate \(d\)-plane. If \(d=m\), all bodies in that plane give equality: projections perpendicular to its axes have zero \(m\)-volume; the others preserve it. If \(d>m\), remove the \(n-d\) directions perpendicular to \(U\) (each contributes \(V_m(K)\)) and apply the full-dimensional equality proof inside \(U\). The case \(d<m\) is automatic. This completes the theorem.
+
+\section{Consequences}
+A projection cannot increase \(V_m\): the compression function of Lemma~\ref{shadow} is also even by reflection, so \(f(0)\le f(1)\). Write \(q_i=V_m(K|e_i^\perp)\). Thus (1) implies
+\[
+ q_j\le V_m(K)\le \frac{\sum_i q_i}{n-m}.
+ \tag{5}
+\]
+This is the equilibrium condition (22) of~\cite{cg2011}. By their Theorems 4.1--4.2, a coordinate box \(Z\) matching all \(q_i\) exists and maximizes \(V_m\) among such sets. Their Theorem 4.5 then gives the sharp bound \(V_{m+1}(K)\le V_{m+1}(Z)\). These box conclusions are applications of the original theorems, not separate discoveries.
+
+\begin{corollary}
+The answer to Problem 7.1 of~\cite{cgg2016} is affirmative. In fact for all \(1\le m<n\),
+\[
+ \sum_i q_i^2\le\frac{1}{n-m}\left(\sum_i q_i\right)^2.
+ \tag{6}
+\]
+The coefficient is sharp.
+\end{corollary}
+\begin{proof}
+Use (5): \(\sum_i q_i^2\le(\max_iq_i)\sum_iq_i\).
+This gives (6), and is stronger than the coefficient \(1/\sqrt{n-m}\) in Eq.~(50) of the original preprint. An \(m\)-dimensional compact convex set in a coordinate \(m\)-plane has \(m\) zero \(q_i\)'s and the other \(n-m\) equal positive values, so attains equality. This also accounts for all equality cases with nonzero \(q\): equality forces exactly \(m\) zero and \(n-m\) equal positive entries. A zero projection intrinsic volume then forces \(\dim K=m\) (projection lowers dimension by at most one); its direction lies in the affine-hull direction. Thus the \(m\) zero directions span a coordinate \(m\)-plane. All zero data occur exactly when \(\dim K<m\), by (1).
+\end{proof}
+
+Finally iteration gives the coordinate subspace version
+\[
+ \sum_{|J|=r} V_m(P_JK)\ge {n-m\choose r-m} V_m(K),
+ \qquad m\le r\le n,
+\]
+where \(P_J\) projects onto the coordinate span of \(J\). Indeed, set \(S_r=\sum_{|J|=r}V_m(P_JK)\). Applying (1) inside each \(r\)-plane gives \((n-r+1)S_{r-1}\ge(r-m)S_r\) for \(r>m\); iterate from \(r=n\) downwards. Boxes again attain equality. This is the iteration already suggested conditionally by~\cite{cg2011}, p.~17.
+
+\section*{Related work and scope}
+The shadow-system convexity is classical; Campi and Gronchi themselves use it in the proof of their Theorem 4.2. The new short step is to differentiate a rank-one linear compression at the identity and then use homogeneity. The full-dimensional equality conclusion confirms the expected box case. The compact-convex-set formulation in the 2013 follow-up has overly restrictive equality wording in dimensions at most \(m\); Theorem~\ref{main} supplies the precise qualification and is consistent with the earlier \(m\)-dimensional result. Targeted searches and public problem indexes did not locate an earlier exact general solution, and a July 2026 preprint explicitly restates it as a conjecture. We do not claim absolute historical priority. This note does not prove a general reverse squared inequality or Problems 7.2--7.5.
+
+\section*{AI Usage}
+The mathematical argument, literature screening and initial source draft were developed by OpenAI Dot's geometry research agent. Classical tools are cited where used. No formal proof assistant was used.
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the original question, rank-one convexity, differentiability via invariant Grassmannian measure, Euler's identity, coordinate equality and lower-dimensional qualification. The review found no mathematical gap; no human referee or mechanical verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
