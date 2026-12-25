@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Uniqueness of cusp Pitman estimates for bounded loss}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Strasser (1982), Example 6.6, leaves open uniqueness of a Pitman estimate with maximum-probability loss in a fractional-Brownian cusp limit experiment. We establish uniqueness for every fixed bounded separating level-compact loss, and in fact under elementary conditions on its translated loss kernel. The method uses bounded Gaussian directions from a harmonizable representation, differentiation of a convex supremum, and uniqueness of the Fourier transform. In the original cusp experiment this gives the asymptotic minimax conclusion for maximum-probability estimates.
+\end{abstract}
+\section{The historical question}
+In the cusp model of Strasser \cite[Example 6.3]{strasser}, the limiting log likelihood has the form
+\[
+ X_t=\sqrt a B_H(t)-\frac a2|t|^{2H},
+\]
+where $B_H$ is two-sided fractional Brownian motion, $a>0$, and $H=\alpha+1/2$ for cusp exponent $0<\alpha<1/2$. Example 6.6, p.~246, asks whether $x\mapsto\int W(x-t)e^{X_t}dt$ has at most one minimizing $x$ almost surely for bounded losses, in particular $W(t)=1-\mathbf1_{[-b,b]}(t)$ for $b>0$. This is precisely condition (1.5) on which the stated asymptotic minimax question depends.
+\begin{theorem}
+For every $0<H<1$, $a>0$, and any fixed bounded measurable loss $W$ with supremum $M>0$, such that $W(t)\to M$ as $|t|\to\infty$ and $W\le M-\varepsilon$ on an interval of positive length for some $\varepsilon>0$, the function
+\[
+ x\longmapsto\int_\mathbb R W(x-t)e^{X_t}dt
+\]
+has a unique minimizer almost surely.
+\end{theorem}
+\begin{proof}
+A continuous fractional Brownian motion has square-integrable supremum on compact intervals (dyadic chaining gives a summable bound of order $\sqrt j2^{-Hj}$ for the $L^2$ norm of the level-$j$ maximum increment). By self-similarity, Markov's inequality and Borel--Cantelli on dyadic blocks, $B_H(t)=o(|t|^{2H})$ almost surely as $|t|\to\infty$. Consequently $F(t)=e^{X_t}$ is continuous, positive and integrable. Set $k=M-W$. The function
+\[
+ J(x)=\int k(x-t)F(t)dt
+\]
+is continuous by continuity of translations of $F$ in $L^1$, tends to zero at both infinities by bounded convergence, and has strictly positive maximum. It suffices to prove that this maximum is attained only once.
+
+Use independent real Gaussian white noises $W_1,W_2$ with Lebesgue control measure on $(0,\infty)$ and the harmonizable representation
+\[
+ B_H(t)=C_H\int_0^\infty u^{-H-1/2}
+ \big[(\cos(tu)-1)dW_1(u)+\sin(tu)dW_2(u)\big].
+\]
+The kernels are square-integrable for $0<H<1$; direct scaling of the increment variance integral $2C_H^2\int(1-\cos((t-s)u))u^{-1-2H}du$ gives the standard fBm law with an appropriate normalization $C_H$. Now fix a rational interval $I=[l,r]\subset(0,\infty)$ and $i\in\{1,2\}$. Let $Z$ be the standard normal proportional to $\int_I u^{H+1/2}dW_i(u)$. Gaussian regression gives $X_t=R(t)+h(t)Z$ with independent continuous residual $R$ and bounded deterministic $h(t)$, a positive multiple of
+\[
+ \int_I(\cos(tu)-1)du\quad(i=1),\qquad
+ \int_I\sin(tu)du\quad(i=2).
+\]
+Independence of the residual path follows from finite-dimensional Gaussian independence and continuity. Because $h$ is bounded, $e^R$ is integrable. Conditional on $R$, define
+\[
+ S(z)=\sup_x\int k(x-t)e^{R(t)+zh(t)}dt .
+\]
+It is convex and finite on the real line, since each integrand has nonnegative coefficient $k(x-t)$ and $h$ is bounded. Hence it is differentiable Lebesgue-almost everywhere, and since $Z$ is independent standard normal it is differentiable at $Z$ almost surely. Measurability follows by taking the supremum over rational $x$ and countable differences for one-sided derivatives. Each maximizing $x$ at $z=Z$ gives a differentiable function touching $S$ from below, with the same derivative. Differentiation under the integral is justified by boundedness of $h$ and integrability.
+
+Take the probability-one intersection over all rational intervals and the two types of Gaussian directions. If $x,y$ are both maximizers, the signed measure
+\[
+ d\nu(t)=[k(x-t)-k(y-t)]F(t)dt
+\]
+has total mass zero and annihilates each $h$. By Fubini, the real and imaginary parts of its Fourier transform have zero integrals on every rational interval of positive frequencies. Their continuity gives zero on all positive frequencies and, by reality and the zero mass, on all real frequencies. Fourier uniqueness implies $\nu=0$. Since $F>0$, $k(x-t)=k(y-t)$ almost everywhere. If $x\ne y$, this would be a nonzero period almost everywhere; iterating integer translations on a common full-measure set and using $k(t)\to0$ implies $k=0$ almost everywhere, a contradiction. Thus the maximizer is unique. The usual likelihood measures $P_s$ are equivalent to $P_0$ because the likelihood ratio $e^{X_s}$ is positive, and changing the base measure divides the objective by an $x$-independent factor. Uniqueness therefore holds under every $P_s$.
+\end{proof}
+The argument concerns each fixed loss, not simultaneous uniqueness for an uncountable class of losses. Gaussian perturbation techniques for uniqueness are classical; the bounded sine/cosine regression directions here separate the entire signed measure of competing translated kernels, and handle discontinuous bounded loss without requiring monotone or convex translates.
+
+\section{Maximum-probability asymptotic minimaxity}
+For $W=1-\mathbf1_{[-b,b]}$, maximizing the convolution amounts to maximizing $J_b(x)=\int_{x-b}^{x+b}F(t)dt$. Its derivative is $F(x+b)-F(x-b)$. For any fixed $x$, a maximizer there would imply $X_{x+b}-X_{x-b}=0$, which has probability zero since the increment is a nondegenerate Gaussian variable of variance $a(2b)^{2H}$. Thus the unique optimizer has an atomless law, also under each equivalent $P_s$.
+
+Strasser's Example 6.3 provides the translation-invariant cusp experiment and its regularity conditions (1.9). Proposition 1.6 then gives minimaxity of the unique limit Pitman estimator, and Proposition 1.10 gives weak convergence of the distribution of any asymptotic Pitman sequence under each fixed localized $P_{n,s}$. His Corollary 1.11 applies to the bounded continuous loss family $V_j(t)=\min(1,j(|t|-b)_+)$ with envelope $W$, proving the asymptotic minimax conclusion in the source's sense. The actual discontinuous-loss risk converges uniformly on compact localized parameter sets as well: for any sequence $s_n$ in a compact set, pass to a subsequence $s_n\to s$. Equicontinuity (1.9)(i) transfers the estimator law from $P_{n,s_n}$ to $P_{n,s}$ in total variation. Weak convergence under the latter and atomlessness at $s\pm b$ yield convergence of the moving-interval probability; translation invariance makes the limit risk constant in $s$. The continuous-loss lower bounds apply also to $W\ge V_j$. This resolves both questions in Example 6.6 without claiming uniqueness at finite sample size.
+\section*{AI Usage}
+OpenAI Dot selected and screened the historical question, developed the Gaussian-direction and Fourier uniqueness proof, and derived the inference consequence using the source's existing asymptotic theory.
+\section*{AI Reviewers}
+OpenAI Dot independently checked the original Example 6.6 and condition (1.5), the Gaussian representation, conditional convex differentiability, Fourier separation, atomlessness and source minimax conditions. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
