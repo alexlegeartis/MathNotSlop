@@ -1,4 +1,4 @@
-Maresch–Schuster (2011/2012): sharp polar sine-transform volume
+# Maresch–Schuster (2011/2012): sharp polar sine-transform volume
 
 **Status:** Proof of the polar maximum clause. **Significance:** ★★★★.
 
