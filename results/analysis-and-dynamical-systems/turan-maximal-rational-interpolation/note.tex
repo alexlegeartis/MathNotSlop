@@ -1,0 +1,48 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{The exact guaranteed number of rational interpolation conditions}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem LXXXII in Turán's 1974 list asks how many conditions can always be interpolated by a rational function of type $(p,q)$ at $p+q+1$ distinct nodes. We prove that the maximal guaranteed number is $p+\lfloor q/2\rfloor+1$, and obtain the sharp analogous formula for nonzero prescribed values.
+\end{abstract}
+\section{The historical question}
+Turán \cite[p.~69]{turan} defines rational functions $P/Q$ with $\deg P\le p$, $\deg Q\le q$, and asks for the largest integer $M(p,q)$ such that at least $M(p,q)$ of the $p+q+1$ equations $R(x_i)=y_i$ can be met for every choice of distinct $x_i$ and finite $y_i$. Ordinary rational evaluation is understood after cancellation of common factors; interpolation nodes must not be poles when counted as matches.
+\begin{theorem}
+Over any infinite field, for nonnegative integers $p,q$ and $N=p+q+1$,
+\[
+ M(p,q)=N-\lceil q/2\rceil=p+\lfloor q/2\rfloor+1 .
+\]
+If every prescribed value is nonzero, the exact guarantee improves to $N-\lceil\min(p,q)/2\rceil$.
+\end{theorem}
+\begin{proof}
+The homogeneous system $P(x_i)-y_iQ(x_i)=0$ has $N$ equations and $N+1$ unknown coefficients, hence a nonzero solution. It cannot have $Q=0$ since then $P$ has $N>p$ distinct roots. Cancel a greatest common divisor to write $P=HA$, $Q=HB$, with $A,B$ coprime (including $A=0,B=1$). Put
+\[
+ d=\min(p-\deg A,q-\deg B),\qquad \ell=p+q-d,
+\]
+using $\deg0=-\infty$. Call a node bad if $A(x_i)-y_iB(x_i)\ne0$ and write $m$ for the number of bad nodes. Every bad node is a root of $H$, so $m\le\deg H\le d\le q$. All other nodes are genuine matches: if $B$ vanished at one, coprimality would be contradicted. Thus $A/B$ already matches $N-m$ nodes.
+
+Choose $\ell$ of the good nodes (there are $N-m\ge\ell+1$). Impose the original homogeneous interpolation equations only on these chosen nodes and on all $m$ bad nodes. The resulting solution space has dimension at least $N+1-\ell-m=d+2-m$. Its subspace consisting of pairs $(UA,UB)$ has dimension exactly $d+1-m$, because $\deg U\le d$ and $U$ must vanish on the $m$ bad nodes. Choose a pair $(P',Q')$ outside this subspace.
+ 
+The nonzero polynomial $D=BP'-AQ'$ has degree at most $\max(p+\deg B,q+\deg A)=\ell$ and vanishes at all $\ell$ chosen good nodes. Hence it is a nonzero multiple of their root polynomial and does not vanish at any bad node. The linear conditions imposed on bad nodes then imply $Q'\ne0$ there. Let $U_0$ be the product of the linear root factors of the bad nodes. Add a scalar multiple of $(U_0 A,U_0 B)$ to $(P',Q')$. This preserves the imposed conditions and all bad-node denominators; at each chosen good node the new denominator is nonzero for all but one scalar. Choose a scalar outside this finite exceptional set. The resulting rational function matches at least $\ell+m=N-1-d+m$ nodes.
+ 
+Taking the larger guarantee gives at least
+\[
+ \max(N-m,N-1-d+m)\ge N-\lceil d/2\rceil\ge N-\lceil q/2\rceil.
+\]
+For sharpness prescribe value one at $\lceil q/2\rceil$ nodes and zero at the remaining nodes. The zero function matches exactly the latter group. Any nonzero rational function can have at most $p$ zero matches and at most $\lceil q/2\rceil$ one matches; this sum is no larger than $N-\lceil q/2\rceil$.
+
+When all $y_i$ are nonzero, apply the unrestricted guarantee both to the data and to their reciprocals, interchanging $p,q$. Taking the better of the two guarantees gives $N-\lceil\min(p,q)/2\rceil$. For the upper bound prescribe a fixed nonzero value at $N-\lceil\min(p,q)/2\rceil$ nodes and a different nonzero value at the others. If both $p,q$ are positive and, say, $p\ge q$, the preceding zero-one example is transformed by $R\mapsto R+1$ only when its numerator degree remains bounded by $p$. This holds because $p\ge q$; one can choose any two distinct nonzero values via a nonzero affine transformation. When $q>p$, apply the same construction to reciprocal data. The cases $\min(p,q)=0$ are ordinary polynomial or reciprocal polynomial interpolation. This proves sharpness.
+\end{proof}
+The difference between the two formulas is caused by the lack of symmetry when zero values are allowed. The argument uses the classical common-factor treatment of unattainable rational interpolation points; the extra step is the dimension comparison that recovers a second set of matches.
+\section*{AI Usage}
+OpenAI Dot selected and screened the historical question, developed the dimension argument and sharp examples.
+\section*{AI Reviewers}
+OpenAI Dot independently inspected the original printed question and checked the homogeneous constraints, cancellation, dimension bound, exchange, degree and sharpness arguments. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
