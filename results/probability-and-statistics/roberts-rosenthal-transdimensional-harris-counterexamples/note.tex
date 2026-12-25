@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Counterexamples to two trans-dimensional Harris recurrence questions}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Roberts and Rosenthal (2006) asked whether a trans-dimensional MCMC chain can fail Harris recurrence even when its model index returns indefinitely, and whether accepted coordinate-position updates suffice under coordinate-mixing, dimension-controlling moves. We answer both questions by smooth, finite-model examples of genuinely differing dimensions. In the first example a model cycle induces positive drift along a null ridge. In the second, coordinate permutations move an innocuous independent auxiliary through every coordinate position while a physical coordinate can remain frozen.
+\end{abstract}
+\section{The questions}
+Section 6 of Roberts and Rosenthal~\cite{rr} formulates two open problems. Open Problem 1 asks for a full-dimensional, $\phi$-irreducible trans-dimensional chain that returns to model $1$ infinitely often almost surely from every initial point, yet is not Harris recurrent. Open Problem 2 asks whether, for a $\phi$-irreducible, coordinate-mixing and dimension-controlling trans-dimensional chain, eventual acceptance of some update in each initial coordinate direction almost surely from every point implies Harris recurrence. These are position labels in the active representation, as the source explicitly discusses. Both examples below use its reversible-jump setting.
+
+\begin{theorem}
+There is a full-dimensional chain with model dimensions $(2,2,3)$ satisfying the hypotheses of Open Problem 1 and failing Harris recurrence. There is also a coordinate-mixing, dimension-controlling chain with dimensions $(3,3,3,4)$ which accepts updates in every coordinate position infinitely often almost surely from every initial state, but fails Harris recurrence.
+\end{theorem}
+All active target densities are positive and smooth on open Euclidean domains. The first example answers Open Problem 1 affirmatively and the second answers Open Problem 2 negatively.
+\section{Common ridge and coupling}
+Use the smooth integrable unnormalized density
+\[
+ f(x,y)=e^x\exp[-(1+e^{4x})y^2],\qquad (x,y)\in\mathbb R^2.
+\]
+Indeed $\int_{\mathbb R} f(x,y)\,dy=\sqrt\pi\, e^x/(1+e^{4x})^{1/2}$ is integrable over $x$. Its null ridge $y=0$ has density height $e^x$. This is an adaptation of the ridge mechanism in the source's Example 9, which we explicitly credit. The other coordinates introduced below carry independent normalized Gaussian or uniform densities, so normalizing constants are equal across models.
+
+We use a simple coupling. Define a reference chain by forcibly rejecting a specified class of moves, while generating all other randomness normally. Suppose its path remains on a stationary-null set and the probabilities $p_n$ that the suppressed proposals would be accepted satisfy $p_n<1$ and $\sum_n p_n<\infty$ almost surely. Generate the missing proposals and accept-uniforms independently given this reference path and schedule. The conditional probability that all of them are rejected equals $\prod_n(1-p_n)>0$ almost surely. On that event the actual path coincides with the reference path. Integrating gives positive probability of never leaving the null set. This directly proves failure of Harris recurrence for a stationary-probability-one complement, rather than incorrectly inferring a positive no-acceptance probability from summability alone.
+
+\section{Problem 1: a model cycle with drift}
+Take three models: $1,2$ have active coordinates $(x,y)$, and $3$ has $(x,y,z)\in\mathbb R^2\times(0,1)$, with an independent uniform $z$. Choose equal model weights, a fixed between-move probability $a\in(0,1)$, and proposals to each other model with probability $1/2$.
+The deterministic maps of augmented coordinates are identities on edges $1\leftrightarrow2$ and $2\leftrightarrow3$. On $3\to1$ translate $x$ by $+1$, with inverse translation on $1\to3$. When entering the three-dimensional model draw the fresh inactive uniform as its $z$; on leaving it becomes inactive. The maps are invertible with absolute Jacobian one. With equal model probabilities, symmetric model proposals and normalized independent auxiliaries, the acceptance is simply $\min(1,f(x',y)/f(x,y))$. In particular both identity edges are always accepted. Within each model, propose independent Gaussian random-walk steps in $x,y$ and in model $3$ also propose a fresh uniform $z$. These full-dimensional proposals are symmetric, with positive bounded densities on the domain.
+
+The reversible-jump and within-model Metropolis moves satisfy detailed balance. The chain is $\phi$-irreducible for counting measure on the models times the respective Lebesgue measures: enter any desired model along identity edges, after which one full-dimensional proposal reaches any positive-measure subset with positive probability and positive acceptance.
+
+From every state, within the next two iterations it has conditional probability at least $(a/2)^2$ of a new visit to model $1$ using identity edges (if already there, use $1\to2\to1$). The conditional geometric bound on failed visits gives infinitely many visits almost surely, from every start.
+
+Start on $y=0$ and suppress all within-model moves. The reference model process is finite and irreducible; the accepted transitions on identity edges have probability $a/2$ in either direction, $3\to1$ has probability $a/2$, and $1\to3$ has probability $ae^{-1}/2$. Write $q=e^{-1}$ and $p_i$ for its stationary probabilities. The balance equations give
+\[
+ p_2=(p_1+p_3)/2,\qquad 2p_3=q p_1+p_2,
+ \quad p_3-qp_1=(1-q)p_1/3>0.
+\]
+By the ergodic theorem for transition counts of a finite irreducible Markov chain,
+\[
+ \frac{x_n}{n}\longrightarrow\frac a2(p_3-qp_1)>0
+ \quad\text{almost surely}.
+\]
+Only the accepted shifted-edge moves alter $x$. At any state of the reference chain, the probability of accepting a within-model move is at most
+\[
+ C\,\frac{\int_{\mathbb R^2}f(x',y')\,dx'\,dy'}{f(x,0)}
+ \le C'e^{-x}.
+\]
+This follows from the uniform bound on the Gaussian proposal density and cancellation of the auxiliary's normalized uniform density. The acceptance probability is strictly less than one at every finite $x$ because some open sets have strictly smaller ridge density and positive proposal probability. Hence the within-model acceptance probabilities are summable along the reference path. By the coupling argument there is positive probability of never accepting a within-model move and staying on $y=0$ forever. The ridge is stationary-null in every model. This proves non-Harris recurrence and answers the first question.
+
+\section{Problem 2: repeated coordinate labels without physical mixing}
+Now introduce a physical auxiliary $u$ with independent standard normal density and a second auxiliary $v$ uniform on $(0,1)$. The four representations are
+\[
+ \begin{array}{c|c|c}
+ \text{model}&\text{displayed coordinates}&\text{dimension}\\
+ 1&(u,x,y)&3\\
+ 2&(y,u,x)&3\\
+ 3&(x,y,u)&3\\
+ 4&(x,y,u,v)&4 .
+ \end{array}
+\]
+Every model has physical density $f(x,y)\phi(u)$, with the independent uniform factor for model $4$ and equal model weights. Between-model maps simply permute the first three coordinates to preserve $(x,y,u)$ and act as the identity on the fourth augmented coordinate. Refresh inactive auxiliary coordinates according to the source convention. In particular transitions with maximum dimension three do not alter the inactive fourth coordinate through their deterministic map. All these maps are inverse-paired and dimension-controlling, and some mix coordinate positions. The absolute Jacobian is one and every between-model acceptance is one under uniform proposals among the three other models. Use the fixed between-move probability $a$.
+
+Within a model, select a coordinate position uniformly. For $x,y$ use symmetric standard normal random-walk proposals. For $u$ or $v$ use exact independent draws from their marginal densities, accepted with probability one. Invariance and reversibility follow from the standard coordinate Metropolis/Gibbs and augmented reversible-jump construction. Irreducibility follows by entering a specified model and proposing updates to all active coordinates in succession with no switches: each has positive density and acceptance, giving a positive joint transition density after that finite sequence.
+
+For each label $\ell\in\{1,2,3,4\}$ there is a model in which that coordinate is a dummy, namely model $\ell$. From any state there is conditional probability at least $a(1-a)/12$ within two iterations of entering that model if necessary, choosing coordinate label $\ell$, and accepting its dummy update. (If already in that model, one iteration suffices.) This lower bound gives infinitely many accepted updates at each label almost surely, from every start. It is stronger than the original eventual-once condition.
+
+Despite that property, start with physical $y=0$. Suppress only physical $y$ proposals in the reference process. All between-model moves preserve physical variables. Whenever $x$ is selected, its increment $Z\sim N(0,1)$ is accepted with probability $\min(1,e^Z)$, independently of its current value on the ridge. Its accepted-or-zero increments at proposal times are iid of mean
+\[
+ \int_0^\infty z\phi(z)(1-e^{-z})\,dz>0 .
+\]
+The selection times depend only on the scan and model-switching randomness. At every iteration, one can couple the uniform coordinate choice by placing physical $x$ first, so an independent event of probability $(1-a)/4$ guarantees that physical $x$ is proposed. Thus the number of such proposals grows at least linearly almost surely, and the strong law gives eventual positive linear growth of $x_n$.
+
+On this reference path the exact physical $y$-proposal acceptance probability is
+\[
+ \mathbb E\exp[-(1+e^{4x}) Z^2]
+ =(3+2e^{4x})^{-1/2}\le 2^{-1/2}e^{-2x}<\infty.
+\]
+The exact expression is strictly below one at all finite $x$. The probabilities are summable by the linear growth just proved. The coupling product gives positive probability of never accepting a physical $y$ move. Relabeling positions does not alter physical $y$, so the actual path can stay on the stationary-null ridge forever. It is not Harris recurrent, proving the negative answer to Open Problem 2.
+
+\section*{Related work and scope}
+The original Example 9 supplies the ridge concept. The first new mechanism is nontrivial translation holonomy around a finite model cycle, and the second is the deliberate relocation of an independent dummy among coordinate positions. Neither example asserts that all physical coordinates are updated indefinitely. Coordinate-preserving sufficiency (Theorem 21 of \cite{rr}) is unaffected. We do not make a claim about a distinct adaptive MCMC question. The subsequent literature has discussed coordinate-mixing recurrence as open; targeted searches did not identify these exact counterexamples.
+\section*{AI Usage}
+OpenAI Dot developed both constructions and screened sources.
+\section*{AI Reviewers}
+Separate OpenAI Dot review checked both original questions, transition laws, irreducibility, uniform return bounds and the conditional product argument. No human or formal verification claimed.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
