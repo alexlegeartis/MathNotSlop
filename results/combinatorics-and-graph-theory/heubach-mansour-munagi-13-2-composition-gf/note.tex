@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{An explicit generating function for \(13\text{-}2\)-avoiding compositions (2009)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a nonrecursive finite rational expression for the bivariate generating function of \(13\text{-}2\)-avoiding compositions over any finite alphabet. The decomposition at last occurrences yields matrix blocks of size at most the alphabet size; each denominator is an explicit path matching polynomial. This answers the open question of Heubach, Mansour and Munagi.
+\end{abstract}
+
+\section{The question and formula}
+A composition \(c=(c_1,\ldots,c_m)\) contains \(13\text{-}2\) if there are \(i+1<j\) with \(c_i<c_j<c_{i+1}\). For a finite set \(A\) of positive integers, let \(F_A(x,y)\) count its avoiding compositions, weighted by \(x^{\sum_i c_i}y^m\) and including the empty composition. Heubach, Mansour and Munagi~\cite{hmm} give a recurrence in Lemma 4.5 (p.~7) and ask for an explicit expression for \(F_{[d]}(x,y)=AC_{[d]}^{13-2}(x,y)\). The question is repeated in their conclusion and in the book~\cite{hmbook}, Research Direction 5.1(3), p.~177.
+
+\begin{slopquestion}
+\textit{Finding an explicit expression for \(AC_{[d]}^{13-2}(x,y)\) remains an open question.}
+\slopquestionsource{\href{https://www.calstatela.edu/sites/default/files/heubachetal.pdf\#page=7}{Heubach, Mansour and Munagi (2009), p.~7.}}
+\end{slopquestion}
+
+Write \(z_a=x^ay\). For every nonempty \(S=\{s_1<\cdots<s_m\}\subseteq A\) define the \(m\times m\) matrix
+\[
+ M_S(i,j)=
+ \begin{cases}
+  z_{s_j},&j\le i+1,\\
+  0,&j>i+1.
+ \end{cases}
+\]
+For \(p\notin S\), define the row vector \(u_{p,S}\) by
+\[
+ u_{p,S}(j)=
+ \begin{cases}
+ z_{s_j},& \text{there is no }c\in S\text{ with }p<c<s_j,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+For an initial sentinel \(p=\bot\), set \(u_{\bot,S}(j)=z_{s_j}\). Let \(e_a\) denote the column coordinate vector of \(a\in S\) and set
+\begin{equation}
+ B(p,S,a)=u_{p,S}(I-M_S)^{-1}e_a.
+ \label{block}
+\end{equation}
+
+\begin{theorem}
+For every finite alphabet \(A\),
+\begin{equation}
+ F_A(x,y)=1+
+ \sum_{k=1}^{|A|}
+ \sum_{\substack{a_1,\ldots,a_k\in A\\
+                   \text{pairwise distinct}}}
+ \prod_{h=1}^k B(a_{h-1},S_h,a_h),\qquad
+ S_h=\{a_h,\ldots,a_k\},\quad a_0=\bot.
+ \label{result}
+\end{equation}
+This is an explicit finite rational expression. The same formula, as a coefficientwise locally finite sum over all finite ordered distinct lists, gives \(F_{\mathbb N}(x,y)\).
+\end{theorem}
+
+\section{Proof by last occurrences}
+Each nonempty composition has a unique ordered list \((a_1,\ldots,a_k)\) of distinct letters, ordered by the positions of their last occurrences. Cut the composition immediately after each such position. The \(h\)-th nonempty block uses letters in \(S_h\) and ends with \(a_h\). Every member of \(S_h\setminus\{a_h\}\) has its last occurrence in a later block, whereas \(a_h\) has its last occurrence precisely at the end of the current block. No already removed letter can occur in the block or after it.
+
+Consider a rise \(s<t\) between two consecutive entries in block \(h\). If there is a letter \(c\in S_h\) strictly between \(s,t\), then its last occurrence lies later than the rise: this is immediate for \(c\ne a_h\), and also holds for \(c=a_h\) because the block-ending entry cannot equal \(a_h=c\) at the rise endpoint \(t\), which is strictly larger than \(c\). Thus the rise is forbidden. Conversely, if no such letter exists, nothing occurring after the rise can form the required middle value, since all subsequent entries lie in \(S_h\). Hence allowable internal transitions are precisely descents, equalities and rises to the next element of \(S_h\): the transition matrix is \(M_S\).
+
+For an ascent from the preceding block's last letter \(p=a_{h-1}\) to the current block's first entry \(t\), the same argument applies with \(S_h\). Every strictly intermediate \(c\in S_h\) must occur after \(t\), because \(c\ne t\). Along the first block there is no preceding entry. Therefore \(u_{p,S}\) records exactly the allowable starting entries, including their weights.
+
+Conversely, any choice of nonempty blocks satisfying these rules and ending in their prescribed \(a_h\)'s produces a valid avoiding composition with the specified ordered list of last occurrences. Every possible adjacent pair is covered by the rules. Thus the product of their generating functions counts those compositions with no overcounting. The generating function of a block of length \(\ell+1\) ending at \(a\) is \(u_{p,S}M_S^\ell e_a\); summing over \(\ell\ge0\) gives \eqref{block}, since all entries of \(M_S\) have vanishing constant coefficient. Sum over the ordered distinct lists and add the empty composition to obtain \eqref{result}.
+
+\section{Explicit determinants}
+No implicit recursion or coefficient enumeration is required to evaluate \eqref{result}. By the bordered determinant identity,
+\begin{equation}
+ B(p,S,a)=
+ -\frac{\det\begin{pmatrix}I-M_S&e_a\\u_{p,S}&0\end{pmatrix}}
+        {\det(I-M_S)}.
+ \label{border}
+\end{equation}
+These denominators have constant coefficient \(1\), so the identities also hold in the formal power series ring.
+
+For \(S=\{s_1<\cdots<s_m\}\), subtract the original row \(i-1\) from row \(i\) of \(I-M_S\), in descending order \(i=m,\ldots,2\). The resulting matrix is tridiagonal, with diagonal \(d_1=1-z_{s_1}\), \(d_i=1\) for \(i>1\), subdiagonal \(-1\), and superdiagonal \(-z_{s_{i+1}}\) in row \(i\). Let \(E\) range over matchings on the path with vertices \(1,\ldots,m\), and \(V(E)\) be the covered vertices. The determinant is
+\[
+ \det(I-M_S)=
+ \sum_{E\text{ matching}}(-1)^{|E|}
+ \prod_{(i,i+1)\in E}z_{s_{i+1}}\,
+ \prod_{j\notin V(E)}d_j.
+\]
+Indeed, the only nonzero permutation terms of a tridiagonal determinant arise from fixed vertices and disjoint adjacent transpositions. The numerator in \eqref{border} is an explicitly prescribed determinant of size \(m+1\); the ordinary determinant formula is a finite polynomial sum.
+
+Finally, in \eqref{result} each letter in the ordered list contributes at least once, so a summand has \(x\)-valuation at least \(\sum_h a_h\). Only finitely many ordered lists can contribute to any fixed \(x\)-degree even when \(A=\mathbb N\). This proves the claimed infinite-alphabet formal identity and allows \(y=1\).
+
+\section*{Related Work and scope}
+Lemma 4.5 of \cite{hmm} supplies the original recursive generating function, and Example 4.6 supplies the first coefficients. In September 2026 Gaur's repository~\cite{gaur} extended the values of OEIS A189077 using three independent computations, including a forbidden-mask dynamic program and exact series evaluation of the recurrence for arbitrary part sets. Its README expressly leaves the explicit generating function open. Our last-occurrence formula gives finite rational expressions using individual matrices of size at most \(|A|\), and a coefficientwise locally finite infinite-alphabet expression. It contains factorially many summands in general; no fast coefficient computation is claimed. The previously established Wilf equivalence with \(31\text{-}2\) is not another new result.
+
+Independent brute-force checks of the bivariate coefficients through total size \(13\) on four distinct alphabets, including gapped sets, agreed with the block formula. This is supplementary to the combinatorial proof. No absolute novelty claim is made.
+
+\paragraph{AI Usage.} OpenAI Dot located the original question, developed the last-occurrence decomposition and derived the determinant formula.
+\paragraph{AI Reviewers.} An independent OpenAI Dot mathematical review verified the exact original question, the block bijection, boundary transitions, determinant identities, and independent small bivariate enumeration. No human referee or Lean verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -7,4 +7,10 @@ Felten's Eq. (23) holds for every function at one fixed p and α exactly when th
 - Original year: 1996. Status: Proof (full weight classification). Significance: ★★★★.
 - Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/). See [shared citation](../../../CITATIONS.bib).
 
-The classical Chebyshev result and failure for w=1 in Felten's source, and the later general-average/K-functional work, are explicitly credited. The independent AI mathematical review passed; no human referee or Lean verification is claimed.
+The classical Chebyshev result and failure for w=1 in Felten's source, and the later general-average/K-functional work, are explicitly credited. Research led by OpenAI Dot.
+
+## AI Usage
+OpenAI Dot developed the characterization.
+
+## AI Reviewers
+An independent OpenAI Dot mathematical review checked the source, argument and scope. No human referee or Lean verification is claimed.
