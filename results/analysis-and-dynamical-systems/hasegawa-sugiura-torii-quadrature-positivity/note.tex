@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Positivity of three extended Clenshaw--Curtis and Filippi rules (Hasegawa--Sugiura--Torii, 1993)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the three positivity conjectures of Hasegawa, Sugiura and Torii (1993) for nested Clenshaw--Curtis and Filippi quadrature grids. Addition of nodes is controlled by Chebyshev aliasing and Abel summation; deletion is controlled by an exact rational interpolation remainder of the even Poisson kernel.
+\end{abstract}
+\section{The conjectures}
+Hasegawa, Sugiura and Torii~\cite[Section 4, pp.~732--733]{hst} pose three conjectures for $N=2^n$, $M=2^m$. They concern the interpolatory rules on the roots of
+\[
+ \begin{array}{ll}
+ (T_{N+1}-T_{N-1})(T_M-c_1),&c_1=\cos(3\pi M/(2N)),\\
+ (T_{N+1}-T_{N-1})/(T_M-c_2),&c_2=\cos(\pi M/N),\\
+ U_{N-1}(T_M-c_3),&c_3=\cos(\pi M/(2N)).
+ \end{array}
+\]
+Here $T_k(\cos\theta)=\cos k\theta$ and $U_{k-1}(\cos\theta)=\sin(k\theta)/\sin\theta$. The closed base grid is $x_j=\cos\theta_j$, $\theta_j=j\pi/N$, $0\le j\le N$; the open base grid omits endpoints. All rules integrate Lebesgue measure on $[-1,1]$. The first and third conjectures have $1\le m\le n-1$; the deletion conjecture has $1\le m\le n-2$. In the addition cases the paper already proved positivity for $M=N/2,N/4$. We prove the remaining ranges (also obtaining a direct proof for $M=N/4$).
+
+\begin{theorem}
+All three conjectured interpolatory rules have strictly positive weights throughout their stated dyadic ranges.
+\end{theorem}
+Write $\mu_k=\int_{-1}^1T_k(x)dx$, so $\mu_{2l}=2/(1-4l^2)$ and $\mu_{2l+1}=0$. Put $\xi=\pi M/N$ and assume $M\le N/4$ for the addition proofs. The elementary identity
+\[
+ \sum_{j=1}^r\sin((2j-1)\theta)=\frac{\sin^2(r\theta)}{\sin\theta}\ge0\quad(0<\theta<\pi)
+\]
+implies that positive decreasing coefficients of odd sine modes yield a nonnegative sum by summation by parts (strict when the first decrease is strict, or a single mode).
+
+\section{Closed-grid addition (Conjecture 1)}
+An added node $t=\cos\theta$ satisfies $T_M(t)=c_1$. Its cardinal weight has numerator
+\[
+ \int_{-1}^1 (T_{N+1}(x)-T_{N-1}(x))
+ \frac{T_M(x)-T_M(t)}{x-t}\,dx
+\]
+and denominator $(T_{N+1}(t)-T_{N-1}(t))T'_M(t)=2M|\sin M\theta|>0$, since $N\theta$ is an odd multiple of $\pi/2$ with opposite sine sign. The quotient identity
+\[
+ \frac{T_M(x)-T_M(t)}{x-t}
+ =U_{M-1}(t)+2\sum_{k=1}^{M-1}U_{M-1-k}(t)T_k(x)
+\]
+follows from the Chebyshev recurrence. The numerator becomes $2\sum_{k\ {\rm odd}}a_k U_{M-1-k}(t)$, with
+$a_k=[d(N+k)+d(N-k)]/2$, $d(x)=8/[x(x^2-4)]$ for $x>2$. This uses the moment differences $\mu_{s+1}-\mu_{s-1}=d(s)$ for odd $s$. The function $d$ is strictly decreasing and convex (expand in positive inverse powers). Hence $a_k$ increases with $k$, and the reversed odd sine coefficients decrease strictly. The numerator is positive by the preceding identity.
+
+For the old nodes let $c_j=1/2$ at endpoints and one elsewhere. Their base cardinal polynomial is
+$l_j=(2c_j/N)\sum_{k=0}^N{}''T_k(x_j)T_k(x)$, where double primes halve both endpoint terms. The new weight is the integral of $l_j(x)(T_M(x)-c_1)/(T_M(x_j)-c_1)$. The difference from the base weight is $D_j/(T_M(x_j)-c_1)$, with $D_j=\int l_j T_M-T_M(x_j)\int l_j$. In the cosine product formula only modes $N+d>N$ alias, to $N-d$, on the closed grid. Expanding $l_jT_M$, using $T_{N-l}(x_j)=(-1)^j\cos l\theta_j$, gives
+\[
+ D_j=\frac{c_j}{N}(-1)^j\sum_{\substack{0\le l\le M-2\\l\ \mathrm{even}}}' b_{M-l}\cos l\theta_j,
+ \quad b_d=\mu_{N+d}-\mu_{N-d}
+ =\frac{8Nd}{((N-d)^2-1)((N+d)^2-1)} .
+\]
+Here the single prime halves only $l=0$. Since $N\ge8$ and $d\le N/4$, the denominator is at least $0.8N^4$, so $b_d\le10d/N^3$. The primed sum of $M-l$ is $M^2/4$, yielding $|D_j|\le2.5c_jM^2/N^4$. The nearest cosine grid values to $c_1=\cos(3\xi/2)$ are $\cos\xi$, $\cos2\xi$; using the sine product and $\sin x\ge2x/\pi$ on $[0,\pi/2]$ gives $|T_M(x_j)-c_1|\ge(5/2)M^2/N^2$. The base closed-grid weights are at least $2c_j/(N^2-1)$: the largest subtraction in their cosine series occurs when every cosine is one, and the moment series telescopes. Thus the correction has magnitude at most $c_j/N^2$, strictly less than the base weight.
+\section{Open-grid addition (Conjecture 3)}
+At an added root $T_M(t)=c_3$, the numerator is the integral of $U_{N-1}$ times the same quotient as above, and the denominator is $M|\sin M\theta|/\sin^2\theta>0$. For odd $k$,
+$\int_{-1}^1 U_{N-1} T_k=1/(N+k)+1/(N-k)$ (substitute $x=\cos\theta$).
+These coefficients strictly increase, so the odd-sine argument makes the numerator positive.
+
+On the open base grid the cardinal is
+$l_j=(2\sin\theta_j/N)\sum_{k=1}^{N-1}\sin(k\theta_j)U_{k-1}(x)$.
+The identity $2T_M U_{k-1}=U_{k+M-1}+U_{k-M-1}$ uses $U_{-1}=0$, $U_{-h-1}=-U_{h-1}$. On this grid a sine mode $N+d$ aliases to minus $N-d$; integrating the discrepancy and using $\sin((N-l)\theta_j)=(-1)^{j+1}\sin(l\theta_j)$ gives
+\[
+ D_j=\frac{\sin\theta_j}{N}(-1)^{j+1}\sum_{l\ {\rm odd}\le M-1}d_l\sin(l\theta_j),
+ \quad d_l=\frac{4N}{N^2-(M-l)^2}.
+\]
+Again the correction is $D_j/(T_M(x_j)-c_3)$. The $d_l$ decrease, so $D_j$ has sign $(-1)^{j+1}$. Split $d_l=4/N+(d_l-4/N)$ and apply Abel summation, with the partial odd-sine sums between zero and $1/\sin\theta_j$. As $0\le d_l-4/N\le(64/15)M^2/N^3$,
+\[
+ |D_j|\le\frac{2(1-\cos M\theta_j)}{N^2}+\frac{64M^2}{15N^4}.
+\]
+For odd $j$, the denominator $c_3-T_M(x_j)$ is at least $\cos(\xi/2)-\cos\xi\ge3M^2/N^2$ by $\sin x\ge(2\sqrt2/\pi)x$ for $x\le\pi/4$. Therefore
+$(1-T_M)/(c_3-T_M)\le1+\pi^2/24$. A negative correction has magnitude at most $[2(1+\pi^2/24)+64/45]/N^2<4.25/N^2$. For even $j$, a negative correction occurs only if $T_M=1$ (other cosine grid values are at most $\cos\xi$), so the corresponding bound is $64/(15N^2)$, using $1-c_3\ge M^2/N^2$. The open base weight is
+$4\sin\theta_j/N$ times $\sum_{k<N,\,k\ \mathrm{odd}}\sin(k\theta_j)/k$. The infinite odd sine series equals $\pi/4$ and its tail is bounded by $1/((N+1)\sin\theta_j)$ by summation by parts. Hence the base weight is at least
+$\pi\sin\theta_j/N-4/[N(N+1)]\ge(2\sqrt2\pi-4)/N^2>4.88/N^2$. Both potential losses are strictly smaller.
+\section{Closed-grid deletion (Conjecture 2)}
+Remove the roots of $T_M-c_2$; they are odd base indices, the nearest grid points on either side of each cosine maximum. Denote the retained and removed sets by $J$ and $I$. Let $V_N=(2/N)\sum_{k=0}^N{}''\mu_kT_k$, so the original weights are $c_jV_N(x_j)$. For any polynomial $p$ of degree at most $N-M$, the DCT orthogonality identity
+$\sum_j c_j(-1)^jp(x_j)T_l(x_j)=0$ holds for $0\le l<M$. Hence, if $R$ has degree $<M$ and interpolates $V_N$ at the removed nodes, the new weights are exactly
+\[
+ w_j=c_j[V_N(x_j)+(-1)^jR(x_j)]\qquad(j\in J).
+\]
+Indeed the correction reproduces the omitted contributions for every such $p$ by orthogonality; the interpolatory weights are unique.
+
+We express $V_N$ by the even Poisson kernel. Put $z=t^2$, $P_z(x)=(1-z^2)/((1+z)^2-4zx^2)$ and $\zeta=(t+t^{-1})/2$. Integrating the finite cosine series using
+$\mu_{2l}=-\int_0^1(1-t^2)t^{2l-2}dt$, for a base point with parity $\varepsilon=(-1)^j$ one obtains
+\[
+ V^\varepsilon(x)=\frac2N\left[1-\frac12\int_0^1
+ (1-t^2)t^{-2}\big((1-\varepsilon t^N)P_{t^2}(x)-1\big)dt\right].
+\]
+In fact $V_N(x_j)=V^\varepsilon(x_j)$ because summing the geometric series with the endpoint term halved gives the factor $1-\varepsilon t^N$ at $r=t^2e^{2i\theta_j}$, where $r^{N/2}=\varepsilon t^N$. Also $V^++V^-=2\pi\sin\theta/N$ by the Fourier cosine series of $\sin\theta$ on $[0,\pi]$.
+
+Write $I_M$ for interpolation at the removed roots. Since $M$ is even and $P_z$ has poles at $\pm\zeta$, the exact rational interpolation remainder is
+\[
+ P_z-I_MP_z=P_z(x)\frac{T_M(x)-c_2}{T_M(\zeta)-c_2}.
+\]
+Indeed subtracting the right side from $P_z$ cancels both poles, leaving a polynomial of degree at most $M-2$ with the required values. Since $R=I_M V^-$, linearity now gives
+\[
+ V^- -R=-(T_M-c_2)J_0(x),\quad
+ J_0(x)=\frac1N\int_0^1\frac{(1-t^2)t^{-2}(1+t^N) P_{t^2}(x)}
+ {T_M(\zeta)-c_2}dt>0 .
+\]
+Every retained odd index has $T_M(x_j)<c_2$, hence positive weight. Even indices give weight divided by $c_j$ equal to $2\pi\sin\theta_j/N+(T_M-c_2)J_0$. This is positive when $T_M\ge c_2$, including endpoints. Otherwise, set $t=e^{-u}$, $\zeta=\cosh u$. The kernel with its measure transforms as
+$(1-t^2)t^{-2}P_{t^2}(x)dt=2\sinh^2u\cosh u/(\sinh^2u+\sin^2\theta)du$ (with reversal of limits). Using
+\[
+ c_2-\cos M\theta\le (M^2/2)\sin^2\theta,\qquad
+ \cosh Mu-c_2\ge (M^2/2)\sinh^2u
+\]
+by $M$ even and elementary sine/sinh multiple-angle bounds, we get
+\[
+ (c_2-T_M)J_0
+ <\frac{4\sin^2\theta}{N}\int_0^\infty
+ \frac{\cosh u}{\sinh^2u+\sin^2\theta}du
+ =\frac{2\pi\sin\theta}{N}.
+\]
+Strictness uses $1+e^{-Nu}<2$ for $u>0$. This proves positivity and completes all three cases.
+\section*{Related work and scope}
+The original paper proves the two special addition ratios and establishes the standard quadrature framework; the present arguments use classical cosine/sine orthogonality, Abel sums and Chebyshev algebra. We resolve all three stated dyadic conjectures. No absolute historical priority is asserted.
+\section*{AI Usage}
+OpenAI Dot developed the alias estimates, rational interpolation remainder and positivity proofs, with source and priority screening.
+\section*{AI Reviewers}
+Separate OpenAI Dot review checked the exact original grids, alias moment identities, constants, and deletion integral. No human or formal verification claimed.
+{\small\bibliographystyle{plain}\bibliography{refs}}
+\end{document}
