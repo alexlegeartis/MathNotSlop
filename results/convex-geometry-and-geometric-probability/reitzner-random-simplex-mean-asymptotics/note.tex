@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact mean-volume asymptotics for random simplices and iid determinants}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two problems posed by Reitzner in 2017 ask for the asymptotic mean volume of a random simplex inscribed in the simplex, cube and crosspolytope. We give asymptotic equivalents, including the multiplicative constants. The argument uses the classical zonoid determinant identity, Urysohn's inequality and a fourth-cumulant expansion at radial minimizers. It also gives an absolute first-moment equivalent for general real iid determinants with finite fourth moment, including lattice distributions.
+\end{abstract}
+\section{The problems and results}
+Reitzner \cite[p.~519]{reitzner} asks separately for the asymptotic expected volume of the convex hull of $d+1$ uniform points in a regular $d$-simplex and for that in the unit cube and crosspolytope. Set $N=d+1$ and
+\[
+ g_N=\mathbb E|\det G_N|=2^{N/2}\Gamma((N+1)/2)/\sqrt\pi
+\]
+for a standard real Gaussian matrix of size $N$. The product formula follows by Gram--Schmidt and the means of chi variables.
+\begin{theorem}
+For a simplex $T$ of dimension $d$, the unit cube $C=[0,1]^d$, and $B_1=\{x:\sum_i|x_i|\le1\}$, let $S_K$ denote the random simplex of $d+1$ independent uniform points in $K$. As $d\to\infty$,
+\begin{align*}
+ \mathbb E\operatorname{Vol}(S_T)/\operatorname{Vol}(T)
+ &\sim e^{-3/4}\sqrt N\,g_N/N^N,\\
+ \mathbb E\operatorname{Vol}(S_C)
+ &\sim e^{3/20}12^{-d/2}g_N/d!,\\
+ \mathbb E\operatorname{Vol}(S_{B_1})
+ &\sim e^{-3/8}2^{d/2}N^{1-N}g_N/d!.
+\end{align*}
+\end{theorem}
+\begin{theorem}
+If an iid real atom has fixed mean $\mu$, variance $\sigma^2>0$, finite fourth moment and excess kurtosis $\kappa$, then the matrix $A_N$ with iid entries satisfies
+\[
+ \mathbb E|\det A_N|\sim\sigma^Ne^{-\kappa/8}g_N
+ \begin{cases}
+ 1,&\mu=0,\\
+ (|\mu|/\sigma)\sqrt N,&\mu\ne0.
+ \end{cases}
+\]
+No absolute continuity or nonlattice condition is needed.
+\end{theorem}
+\section{Random column models}
+In the proof, matrices have independent identically distributed columns $Y$ after normalization. Let $E_i$ be independent unit exponentials, $U_i$ independent uniforms on $[-\sqrt3,\sqrt3]$, and $\varepsilon_i$ independent signs; all arrays are independent except for specified sharing. Write $e=N^{-1/2}\mathbf1$, $P=ee^\top$.
+
+For a simplex the barycentric columns are $(E_i/S)_{i=1}^N$, where $S=\sum E_i$ is independent of the normalized column and has mean $N$. The relative volume is their absolute determinant. Applying $I-P+N^{-1/2}P$ to an unnormalized exponential column gives $Y$. Consequently the mean relative volume equals $N^{-N}\sqrt N\,\mathbb E|\det[Y_1,\ldots,Y_N]|$.
+
+For the cube, subtract $1/2$ and scale by $\sqrt{12}$ in each of the $d$ coordinates, then append a last row of ones. The resulting column is $Y=(U_1,\ldots,U_d,1)$, with the original mean volume equal to $12^{-d/2}\mathbb E|\det Y|/d!$ (here and below $\det Y$ denotes the determinant of independent columns).
+
+For the crosspolytope, $(\varepsilon_i E_i/S)_{i=1}^d$ is uniform there and independent of $S$. Multiply the augmented column by $S$, divide the first $d$ entries by $\sqrt2$ and the last by $N$ to give $Y=(\varepsilon_1E_1/\sqrt2,\ldots,\varepsilon_dE_d/\sqrt2,S/N)$. Independence gives the original factor $2^{d/2}N^{1-N}/d!$.
+
+For Theorem 2 standardize the entries to mean $m=\mu/\sigma$ and variance one, writing them as $m+X_i$. When $m=0$ take $Y=X$; otherwise apply $I-P+(m\sqrt N)^{-1}P$ to the standardized column. Undoing this transformation multiplies the absolute determinant by $|m|\sqrt N$.
+
+In all models the support function $h(v)=\mathbb E|v\cdot Y|$ defines a centrally symmetric zonoid $Z$. The classical identity of Vitale \cite{vitale,zonoid} gives
+\[
+ \operatorname{Vol}(Z)=2^N\mathbb E|\det Y|/N!.
+\]
+For a discrete law this is the volume formula for a sum of segments; general integrable column laws follow by $L^1$ approximation (multilinearity and independent columns control the determinant differences). The Gaussian zonoid is $c_0B_2^N$, $c_0=\sqrt{2/\pi}$. It remains to show that the volume ratio to this ball tends to $e^{-\kappa/8}$, where $\kappa$ is $6,-6/5,3$ in the three body models and the excess kurtosis in the iid case.
+\section{Upper bound from mean support}
+Urysohn's inequality and rotational integration imply
+\[
+ \frac{\operatorname{Vol}(Z)}{\operatorname{Vol}(c_0B_2^N)}
+ \le \left(\frac{\mathbb E\|Y\|}{\mathbb E\chi_N}\right)^N.
+\]
+Indeed spherical mean support is $\mathbb E|v_1|\,\mathbb E\|Y\|$ for a uniform unit vector $v$, and the Gaussian equality fixes the normalizer. Let $Q=\|Y\|^2$. The expressions in the simplex, cube and crosspolytope cases respectively are
+\[
+ \sum_i(E_i-1)^2-N(\bar E-1)^2+\bar E^2,\quad
+ 1+\sum_{i<N}U_i^2,\quad
+ \sum_{i<N}E_i^2/2+(S/N)^2 .
+\]
+In the iid cases $Q=\sum X_i^2$ or $Q=\sum X_i^2-N\bar X^2+(1+\bar X/m)^2$. In each expression the leading sum has variance $(\kappa+2)N+O(1)$ and the correction has bounded second moment, by the fourth moment of the centered sum. Direct means give $\mathbb E Q=N+O(1/N)$. Thus $\operatorname{Var}Q=(\kappa+2)N+o(N)$ and $(Q-N)^2/N$ is uniformly integrable: the leading normalized sum satisfies the finite-variance central limit theorem with converging second moments, and the correction divided by $\sqrt N$ vanishes in $L^2$. Applying
+\[
+ \sqrt{1+y}=1+y/2-y^2/8+R(y),\quad
+ |R(y)|\le C y^2\ (y\ge-1),\quad R(y)=o(y^2)
+\]
+to $y=(Q-N)/N$ yields $\mathbb E\|Y\|/\sqrt N=1-(\kappa+2)/(8N)+o(1/N)$. The same expression for the Gaussian has $\kappa=0$. Therefore the upper limit is at most $e^{-\kappa/8}$.
+\section{A local absolute-moment expansion}
+Write $v=a+be$ with $a\perp e$ in the models with a special direction (take $e$ to be the last coordinate in the cube and crosspolytope). In the centered iid model take $a=v,b=0$. Along $v$ the column has scalar form $b+\sum W_i$ with independent centered summands. In the simplex, cube, crosspolytope and nonzero-mean iid cases these are respectively
+\begin{align*}
+ W_i&=(a_i+b/N)(E_i-1),\\
+ W_i&=a_iU_i\quad(i<N),\\
+ W_i&=a_i\varepsilon_iE_i/\sqrt2+(b/N)(E_i-1)\quad(i<N),\\
+ W_N&=(b/N)(E_N-1)\quad\text{(crosspolytope)},\\
+ W_i&=(a_i+b/(mN))X_i .
+\end{align*}
+In the centered iid case $W_i=a_iX_i$. In particular the crosspolytope summands share $E_i$ within a coordinate, not between coordinates. Put $w_i^2=\mathbb E W_i^2$, $M=\max_i w_i$, $S_4=\sum_i w_i^4$, $K_j=\sum_i\operatorname{cum}_j(W_i)$ for $j=3,4$. The variance is $s^2=\sum_i w_i^2=1-b^2+O(b^2/N)$, $|K_3|^2\le C S_4$, $|K_4|\le C S_4$, and $S_4\le C(\sum a_i^4+b^4/N^3)$. Moment constants are fixed by the law and $m$. If $|b|,M\to0$, a log characteristic expansion on $0\le t\le M^{-1/10}$ is
+\[
+ \log\prod_i\varphi_{W_i}(t)=-s^2t^2/2-iK_3t^3/6+K_4t^4/24+o(S_4)t^4 .
+\]
+The remainder is uniform from the fourth-moment Taylor expansion (the first three body models have all moments, and the scaled cross combinations have uniformly bounded fifth moments). Expanding the exponential, the quadratic errors integrate against $t^{-2}e^{-s^2t^2/2}$ to $O(K_3^2+S_4^2)$. The odd term is bounded by $C|bK_3|$ after taking the real part of $e^{ibt}$; the fourth term integrates to $-c_0K_4/(24s^3)$ with error $O(b^2S_4)$.
+ 
+In fact the scalar identity $\mathbb E|V|=(2/\pi)\int_0^\infty(1-\Re\varphi_V(t))dt/t^2$ follows by Tonelli from the identity for $|x|$. We compare with $b+sG$, whose absolute moment divided by $c_0$ equals $s+b^2/(2s)+O(b^4)=1+O(b^4+b^2/N)$. Once the difference of the characteristic tails beyond $M^{-1/10}$ is $o(S_4)+o(1/N)$ in the weighted integral, we obtain
+\begin{equation}
+ h(v)/c_0=1-K_4/24+
+ O(b^4+b^2/N+|bK_3|+K_3^2+S_4^2+b^2S_4)+o(S_4)+o(1/N).
+ \tag{1}
+\end{equation}
+For the body models, the scaled exponential and uniform characteristic functions satisfy $|\varphi_{W_i}(t)|\le\exp[-c\min(w_i^2t^2,1)]$. For the cross combinations the characteristic function up to a unit phase is the mean of $(1-i(b/N\pm a_i/\sqrt2)t)^{-1}$; one of these two frequencies has magnitude at least $w_i/\sqrt2$. This gives the same bound. The product decays Gaussianly up to $1/M$ and is at most $\exp(-cs^2/M^2)$ thereafter, proving the necessary weighted tail bound (indeed $O(M^L)$ for any fixed $L$). For general iid laws we establish the bound near typical directions below.
+ 
+We will also use a weaker qualitative approximation, requiring no tail assumption. If a subset of summands has variance $\tau^2$ bounded away from zero and maximum standard deviation $w\to0$, uniformly in deterministic $z$,
+\[
+ |\mathbb E|z+\sum W_i|-\mathbb E|z+\tau G||=o(1).
+ \tag{2}
+\]
+Use second-order characteristic expansion on $[0,w^{-1/10}]$ (error $O(wt^3)$ in the log, bounded integrated error $O(w)$), and the trivial bound two in the integrand beyond the cutoff. The normalized third moments of all summands are bounded, so the estimate is uniform. Globally $h(v)$ lies between a positive constant and $\sqrt{1+O(1/N)}$: the second moment is $1+O(1/N)$ and the fourth is bounded, so Hölder gives the lower bound.
+\section{Localization of radial minimizers}
+Let $u$ be uniform on the sphere. Define typical sets of probability tending to one on which
+\[
+ |b_u|,\ \|a_u\|_\infty=O(\log N/\sqrt N),\qquad
+ \sum a_{u,i}^4=(3+o(1))/N,\qquad
+ |\sum a_{u,i}^3|=O(\log N/N).
+ \tag{3}
+\]
+These follow from writing $u=g/\|g\|$ with iid standard normals, the law of large numbers for squares and fourths, the variance of the odd cubic sum and Gaussian maximum bound; projection off $e=N^{-1/2}\mathbf1$ subtracts the sample mean and changes none of these orders (expand the centered cube and fourth power). For the coordinate special direction one coordinate is just removed.
+
+The radial function is $r(u)=\min_{v:u\cdot v>0}h(v)/(u\cdot v)$, with minimum attained by the global positive lower bound. Let $u$ be typical and $v$ a minimizer. We prove uniformly that $b_v,\|a_v\|_\infty\to0$. Otherwise take a fixed $\delta>0$ for which at least one of these exceeds $\delta$. Choose small fixed $\epsilon>0$, and put $I=\{i:|a_{v,i}|>\epsilon\}$ and $p=b_v^2+\sum_{i\in I}a_{v,i}^2\ge\delta^2$. Split $v\cdot Y$ into the independent sum of small-coordinate summands $U$ and $Z'=b_v+\sum_{i\in I}W_i$, with the slack summand in the small group. Then $\tau^2=\operatorname{Var}U=1-p+O_\epsilon(1/N)$, $\mathbb E (Z')^2=p+O_\epsilon(1/N)$, and $\mathbb E (Z')^4\le C$. The span of the special direction and coordinates of $I$ captures squared norm at least $p$ of $v$: in the mean direction case the projected coordinate Gram matrix is $I-J/N$, inverse $I+J/(N-|I|)$, so the squared norm equals $p+(\sum_{i\in I}a_i)^2/(N-|I|)$. In the centered iid case omit the special direction. Since $|I|$ is bounded and $u$ is typical, its projection onto this span is $o_\epsilon(1)$. Hence $u\cdot v\le\tau+o_\epsilon(1)$.
+
+For sufficiently small $\tau$, the global lower bound on $h$ contradicts $r(u)\le h(u)\to c_0$, the latter by (2). For $\tau$ bounded below, strict convexity of $z\mapsto\mathbb E|\tau G+z|$ gives $\mathbb E|\tau G+Z'|\ge c_0\tau+c_\delta$ with $c_\delta>0$ uniform: the second and fourth moment bounds give a positive probability that $|Z'|\ge\delta/2$, and the strictly positive absolute-moment increment on this event is uniformly bounded below. By (2), choosing $\epsilon$ sufficiently small gives $h(v)\ge c_0\tau+c_\delta/2$, again a contradiction. Thus the desired smallness is uniform. Applying (2) to all coordinates shows $h(v)\to c_0$, and the inequality $h(v)/(u\cdot v)\le h(u)\to c_0$ then yields $D=\|v-u\|\to0$.
+\section{Arithmetic tail control for arbitrary iid atoms}
+Here the coefficient vector $q$ in $v\cdot Y=b+\sum q_i X_i$ satisfies $\delta_N=\|q-u\|=o(1)$ uniformly for the minimizing $v$, by localization (the difference from $v$ in the nonzero-mean case is $O(|b_v|)$). The same holds for $v=u$. We augment the typical sets with the following property: for any fixed $c,C>0$, with probability tending to one,
+\[
+ \operatorname{dist}(tu,(2\pi\mathbb Z)^N)\ge c'\sqrt N
+ \quad(c\sqrt N\le t\le CN^2)
+ \tag{4}
+\]
+for a constant $c'>0$. For $u=g/\|g\|$ use $\|g\|\in[\sqrt N/2,2\sqrt N]$. For every $s\ge c/2$, $\mathbb E\operatorname{dist}(s g_1,2\pi\mathbb Z)^2$ is bounded below uniformly: it is positive continuous on compact subintervals of $(0,\infty)$ and tends to the positive uniform-circle mean at infinity by Gaussian Fourier coefficients and trigonometric approximation. Hoeffding on the sum of independent bounded squared distances and a union bound over a fixed-mesh grid in $s\in[c/2,2CN^{3/2}+1]$ give (4); the vector distance is Lipschitz with constant $\|g\|$, so a sufficiently fine fixed mesh suffices. On the augmented typical set also a fixed positive fraction of coordinates of $u$ have magnitudes between $c_1/\sqrt N$ and $C_1/\sqrt N$ by the Gaussian law of large numbers. Their fraction remains positive for $q$ with relaxed bounds because $\|q-u\|=o(1)$. Call these moderate coordinates.
+
+The atom is centered and nondegenerate. For an independent copy $X'$, choose $0<d_0<d_1$ with $\Pr(X-X'\in[d_0,d_1])>0$; let $A$ have the conditional difference law. Using $1-\cos t\ge c_2\operatorname{dist}(t,2\pi\mathbb Z)^2$ gives
+\[
+ |\varphi_X(s)|\le \exp[-c_3\mathbb E\operatorname{dist}(sA,2\pi\mathbb Z)^2].
+\]
+For $t\le c_4\sqrt N$ with small fixed $c_4>0$, the moderate coordinates alone give a product bound $e^{-c_5t^2}$ by the near-zero variance expansion. For $c_4\sqrt N\le t\le T_N=\min(N^2,\sqrt N/\sqrt{\delta_N})$ (interpret zero as infinity in the second term), (4) applied with $c=c_4 d_0$, $C=d_1+1$ gives, uniformly in $s\in[d_0,d_1]$,
+\[
+ \operatorname{dist}(tsq,(2\pi\mathbb Z)^N)\ge c'\sqrt N-d_1t\delta_N\ge(c'/2)\sqrt N.
+\]
+Summing squared distances before taking the expectation over $A$ gives $|\prod_i\varphi_X(tq_i)|\le e^{-c_6N}$. Finally choose $K\ge c_7N$ moderate coordinates. For any one of their coefficients $\alpha$, on $[R,2R]$ with $R\ge T_N$, Jensen and periodic integration give
+\[
+ \int_R^{2R}|\varphi_X(t\alpha)|^Kdt
+ \le \mathbb E_A\int_R^{2R}e^{-c_3K\operatorname{dist}(t\alpha A,2\pi\mathbb Z)^2}dt
+ \le C(R+\sqrt N)/\sqrt K .
+\]
+Indeed the period is of order $\sqrt N$ and the mean of the integrand over a period is at most $C/\sqrt K$ by a one-dimensional Gaussian integral. Since $T_N/\sqrt N\to\infty$ uniformly, Hölder for the $K$ moderate factors and dyadic summation yield $\int_{T_N}^{\infty}|\prod_i\varphi_X(tq_i)|dt/t^2=O(1/(\sqrt K T_N))=o(1/N)$. The low-frequency tail beyond $M^{-1/10}$ and below $c_4\sqrt N$ is $O(M^L)=o(S_4)$ for any fixed $L>4$ by the Gaussian bound; the intermediate part is exponentially small. This justifies (1) without Cramér or smoothness.
+\section{The radial equivalent}
+For the body models and for iid atoms near the typical $u$ just considered, (1) and $|K_3|^2\le C S_4$ imply, for fixed arbitrarily small $\eta>0$,
+\[
+ |h(v)/c_0-1|\le\eta b_v^2+C_\eta(b_v^4+b_v^2/N+\sum a_{v,i}^4)+o(1/N).
+ \tag{5}
+\]
+For $u$ itself in (3), $K_4=(3\kappa+o(1))/N$ and $K_3=O(\log N/N)$ in all models: in the iid/exponential models expand the coefficient shift $b/(mN)$ or $b/N$; for uniform variables the third vanishes and the fourth is $-6/5$ times the fourth coefficient sum; in the cross model $K_3=6(b/N)\sum a_i^2+2N(b/N)^3$ and $K_4=3\sum a_i^4+O((b/N)^2\sum a_i^2+N(b/N)^4)$ by the shared exponential moments. Thus $h(u)/c_0=1-\kappa/(8N)+o(1/N)$.
+ 
+Since $h(v)\le h(u)(1-D^2/2)$ and $D=o(1)$, (5) gives
+\[
+ D^2/2\le O(1/N)+\eta b_v^2+
+ C_\eta(b_v^4+b_v^2/N+\sum a_{v,i}^4)+o(1/N).
+\]
+Use $b_v^2\le2b_u^2+2D^2$, $b_v^4\le8b_u^4+8D^4$, $\sum a_v^4\le8\sum a_u^4+8D^4$ and choose $\eta<1/16$, absorbing $O(D^4+D^2/N)$ into the left. This proves $D^2=O(\log^2N/N)$. The quartic sum changes by at most $4\sup\|a\|_\infty^2\|a\|_2D=O(\log^3N/N^{3/2})=o(1/N)$ along the segment, and the cubic by at most $3\sup\|a\|_\infty\|a\|_2D=O(\log^2N/N)$. Hence (1) at $v$ has the same fourth-order term as at $u$, and its third and remaining error terms are $o(1/N)$. Therefore
+\[
+ 1-\kappa/(8N)+o(1/N)\le r(u)/c_0\le1-\kappa/(8N)+o(1/N)
+\]
+uniformly on the typical sets. Volume is the spherical average of $r(u)^N$ times the unit ball volume. The lower limit is at least $e^{-\kappa/8}$ since the typical sets have probability tending to one. The Urysohn upper bound proves equality. Undoing the transformations yields both theorems.
+\section{A discrete companion and scope}
+In particular the symmetric sign determinant has equivalent $e^{1/4}g_N$. Multiplying its columns by their last entries converts it to a matrix with iid upper signs and bottom row ones, without changing its absolute determinant; replacing the upper signs by zero--one entries multiplies it by $2^{-d}$. The mean volume of the random simplex of $d+1$ independent uniform vertices of the discrete cube is thus asymptotic to $e^{1/4}2^{-d}g_{d+1}/d!$. This addresses the asymptotic aspect of the question in Ziegler \cite[p.~19]{ziegler}, not an exact finite-dimensional formula.
+ 
+The zonoid identity and Urysohn upper bound are classical (the latter combination also occurs in Gong \cite{gong} in a different determinant setting). Higher even moments and log-determinant limit laws concern different statistics; neither is used to infer the first absolute moment. The two Reitzner questions are answered by one proof group. Targeted searches did not locate an identical first-moment equivalent; this is not a claim of absolute priority. We do not claim a volume central limit theorem or answers to the other problems in the report.
+\section*{AI Usage}
+OpenAI Dot developed the support and radial proof, including the lattice tail argument and the random-column reductions.
+\section*{AI Reviewers}
+OpenAI Dot independently checked the original questions, column factors, cumulants, Urysohn expansion, radial localization and characteristic-function estimates. No human peer review or formal verification is claimed.
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
