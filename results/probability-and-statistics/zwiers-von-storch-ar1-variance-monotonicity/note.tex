@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{listings}
+\slopcredit{Research led by OpenAI Dot}
+\title{Variance monotonicity for the Gaussian AR(1) effective degrees of freedom}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the 1995 conjecture of Zwiers and von Storch about the normalized sample-variance fluctuation of a Gaussian AR(1) series. For every sample size $n\geq2$, it decreases strictly from one to zero as the correlation parameter increases from zero to one. The proof reduces the derivative to a coefficient sign problem and certifies the signs for every $n$ by finitely many exact Newton expansions of bounded-degree polynomials.
+\end{abstract}
+
+\section{Question and answer}
+Let $\Sigma=(r^{|i-j|})_{i,j=1}^n$ be the covariance of a standardized stationary Gaussian AR(1) sample, with $0\leq r<1$. Write
+\[
+ n_e=\frac{n^2}{\mathbf1^\top\Sigma\mathbf1},\qquad
+ D^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2,\qquad
+ R_n(r)=\frac{\operatorname{Var}((n_e-1)D^2)}{2(n_e-1)} .
+\]
+Zwiers and von Storch \cite[pp.~350--351, Appendix]{ZS} reported a decrease of $R_n$ from one to zero for four sample sizes, and concluded:
+\begin{quote}
+We conjecture that this is generally true for all sample sizes.
+\end{quote}
+Here we use their explicitly centered sample variance and the effective sample size from their equations (4)--(5); the matrix abbreviation following the sum of squares in the Appendix needs a factor of $n$ in the rank-one term. The conjecture holds in its strict form:
+\paragraph{Theorem.}
+For all integers $n\geq2$, $R_n'(r)<0$ for $0\leq r<1$, $R_n(0)=1$, and $\lim_{r\uparrow1}R_n(r)=0$. The endpoint at $r=1$ is interpreted by continuity.
+
+\section{Quadratic forms and a coefficient reduction}
+Put
+\[
+ S=\mathbf1^\top\Sigma\mathbf1,\quad
+ T=\operatorname{tr}(\Sigma^2),\quad
+ U=\|\Sigma\mathbf1\|_2^2,\quad
+ P=I-\mathbf1\mathbf1^\top/n .
+\]
+The Gaussian quadratic-form variance gives
+\[
+ \operatorname{Var}(D^2)=\frac{2\operatorname{tr}(P\Sigma P\Sigma)}{(n-1)^2}
+       =\frac{2(T-2U/n+S^2/n^2)}{(n-1)^2}.
+\]
+Thus, with $V=n^2T-2nU+S^2$ and $A=(n^2-S)V$,
+\begin{equation}\label{ratio}
+ R_n(r)=\frac{A}{n^2(n-1)^2S},\qquad
+ R_n'(r)=\frac{Q}{n^2(n-1)^2S^2},\qquad Q=A'S-AS'.
+\end{equation}
+These are polynomials except for the positive denominators. At $r=0$, $\Sigma=I$ and $R_n(0)=1$. At $r=1$, $\Sigma=\mathbf1\mathbf1^\top$ and $V=n^2\|P\Sigma P\|_{\mathrm F}^2$ has a zero of order at least two. Since $n^2-S$ also vanishes, $A$ has a zero of order at least three. In particular $R_n$ extends to zero, and
+\[
+ H=Q/(1-r)^2
+\]
+is a polynomial. Since the degrees of $S,T,U,V,A$ are at most $n-1,2n-2,2n-2,2n-2,3n-3$, respectively, $\deg H\leq4n-7$.
+
+We prove the stronger statement that each coefficient $[r^k]H$ is strictly negative for $0\leq k\leq4n-7$. Equation \eqref{ratio} will then imply the theorem.
+
+\section{Uniform coefficient formula}
+Write $d=1-r$, $e=1+r$, and $y=r^n$. Treat $r,y,n$ as independent variables in the following polynomials:
+\[
+\begin{aligned}
+ S_0&=nde-2r+2ry,\\
+ T_0&=n(1-r^4)-2r^2+2r^2y^2,\\
+ U_0&=(ne^2+2nry)de-4e^2r(1-y)+2r^2(1-y^2),\\
+ V_0&=n^2T_0d^2-2nU_0de+S_0^2e^2,\\
+ A_0&=(n^2d^2-S_0)V_0 .
+\end{aligned}
+\]
+Indeed $S=n+2\sum_{j=1}^{n-1}(n-j)r^j=S_0/d^2$, $T=S(r^2)=T_0/(d^2e^2)$ and
+\[
+ (\Sigma\mathbf1)_i=(e-r^i-r^{n+1-i})/d .
+\]
+Summing the latter squares gives $U=U_0/(d^3e)$. Consequently $V=V_0/(d^4e^2)$ and $A=A_0/(d^6e^2)$.
+
+Use the derivative $\partial_r+(ny/r)\partial_y$, denoted by a prime. Differentiating \eqref{ratio} gives
+\[
+ B=de(A_0'S_0-A_0S_0')+(2+6r)A_0S_0,\qquad
+ H=\frac{B(r,r^n,n)}{d^{11}e^3}.
+\]
+This compact polynomial $B$ has 227 nonzero monomials $b_{abc}r^ay^bn^c$, all with $0\leq a\leq10$, $0\leq b\leq4$, $0\leq c\leq6$. The exact replay in \texttt{proof.md} checks these support bounds.
+
+Let
+\[
+ g_m=[r^m](1-r)^{-8}(1-r^2)^{-3}
+  =\sum_{j=0}^{\lfloor m/2\rfloor}\binom{j+2}{2}\binom{m-2j+7}{7}
+\]
+for $m\geq0$, and $g_m=0$ otherwise. We obtain
+\begin{equation}\label{coef}
+ h(n,k)=[r^k]H=\sum_{a,b,c}b_{abc}n^c g_{k-bn-a}.
+\end{equation}
+On the nonnegative integers of either fixed parity, $g_m$ equals a polynomial in $m$ of degree at most ten: each summand has total degree at most nine in $m,j$, and summing powers of $j$ up to an affine function of $m$ raises the total degree by at most one. Hence on an affine parameter cell with fixed signs and parities of all arguments in \eqref{coef}, the function $h$ is polynomial of total degree at most sixteen.
+
+\section{Exact sign certificate for all sample sizes}
+For $n\geq16$, write $k=Jn+o$, where $J\in\{0,1,2,3\}$, $0\leq o<n$, with $o\leq n-7$ when $J=3$. Divide these pairs into finitely many cells:
+\begin{itemize}
+\item For $o\geq10$, put $o=10+2i+p$ and $n=o+\delta_J+2j+z$, where $i,j\geq0$, $p,z\in\{0,1\}$, and $\delta_J=1$ for $J<3$, $\delta_3=7$. In each of the 16 cells, the argument $(J-b)n+o-a$ is nonnegative exactly when $b\leq J$, and its parity is fixed for each monomial.
+\item For $0\leq o\leq9$, fix $J,o$ and let $n=16+2i+p$, $i\geq0$, $p\in\{0,1\}$. In each of these 80 cells, the argument is nonnegative exactly when $b<J$ or $b=J$ and $a\leq o$, again with fixed parity.
+\end{itemize}
+The first collection may also include some harmless $n<16$ points. Every required pair for $n\geq16$ is covered. On each cell $f=-h(n,k)$ is a polynomial of degree at most sixteen in each free index.
+
+For every polynomial of this bounded degree the exact Newton identity is
+\[
+ f(i,j)=\sum_{a,b=0}^{16}\Delta_i^a\Delta_j^b f(0,0)
+             \binom{i}{a}\binom{j}{b},
+\]
+with the obvious one-variable version. Thus a nonnegative difference table with strictly positive constant coefficient proves $f>0$ on the whole nonnegative integer domain.
+
+The accompanying standalone JavaScript replay evaluates \eqref{coef} using integer arithmetic only. It checks all 4624 mixed Newton coefficients in the 16 two-variable cells, and all 1360 coefficients in the 80 one-variable cells. Every coefficient is nonnegative and the smallest constant coefficient is 54240. Direct signs for $2\leq n\leq15$ are checked too. This is a finite polynomial identity certificate, not a cutoff in sample size: the Newton expansion extends the sign proof to every point of each infinite cell.
+
+It follows that $H(r)<0$ for all $0\leq r<1$. As $S>0$ there, equation \eqref{ratio} gives strict decrease, completing the proof.
+
+\paragraph{Scope.}
+The original finite-size symbolic calculations are credited to Zwiers and von Storch. This result addresses exactly the normalized variance conjecture, not the calibration of the effective-degrees-of-freedom Student test, nor any claim about dependence between its numerator and denominator.
+
+\section*{Reproducible integer certificate}
+The following self-contained JavaScript verifies the finitely many inequalities stated above.
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true]
+"use strict";
+console.log((()=>{
+
+const assert=(x,m)=>{if(!x)throw Error(m)};
+const key=(a,b,c)=>[a,b,c].join(',');
+const poly=(a,b,c,v=1n)=>new Map([[key(a,b,c),BigInt(v)]]);
+const one=poly(0,0,0),r=poly(1,0,0),y=poly(0,1,0),n=poly(0,0,1);
+function add(...ps){let z=new Map;for(let p of ps)for(let [k,v] of p)z.set(k,(z.get(k)||0n)+v);return new Map([...z].filter(([k,v])=>v!==0n))}
+function scl(p,c){return new Map([...p].map(([k,v])=>[k,v*BigInt(c)]))}
+function sub(a,b){return add(a,scl(b,-1))}
+function mul(...ps){return ps.reduce((a,b)=>{let z=new Map;for(let [u,c]of a)for(let[v,d]of b){let x=u.split(',').map(Number),w=v.split(',').map(Number),k=key(...x.map((a,i)=>a+w[i]));z.set(k,(z.get(k)||0n)+c*d)}return new Map([...z].filter(([k,v])=>v!==0n))},one)}
+function pow(p,j){return mul(...Array(j).fill(p))}
+function diff(p){let out=[];for(let [k,v]of p){let [a,b,c]=k.split(',').map(Number);if(a)out.push(poly(a-1,b,c,v*BigInt(a)));if(b)out.push(poly(a-1,b,c+1,v*BigInt(b)));}return add(...out)}
+const D=sub(one,r),E=add(one,r);
+const S0=add(mul(n,D,E),scl(r,-2),scl(mul(r,y),2));
+const T0=add(mul(n,sub(one,pow(r,4))),scl(pow(r,2),-2),scl(mul(pow(r,2),pow(y,2)),2));
+const U0=add(mul(add(mul(n,pow(E,2)),scl(mul(n,r,y),2)),D,E),scl(mul(pow(E,2),r,sub(one,y)),-4),scl(mul(pow(r,2),sub(one,pow(y,2))),2));
+const V0=add(mul(pow(n,2),T0,pow(D,2)),scl(mul(n,U0,D,E),-2),mul(pow(S0,2),pow(E,2)));
+const A0=mul(sub(mul(pow(n,2),pow(D,2)),S0),V0);
+const B=add(mul(D,E,sub(mul(diff(A0),S0),mul(A0,diff(S0)))),mul(add(scl(one,2),scl(r,6)),A0,S0));
+const terms=[...B].map(([k,v])=>[...k.split(',').map(Number),v]);
+assert(terms.length===227,'term count');
+assert(terms.every(([a,b,c])=>a>=0&&a<=10&&b>=0&&b<=4&&c>=0&&c<=6),'degree');
+const C=(a,b)=>{let x=1n;for(let j=1;j<=b;j++)x=x*BigInt(a-j+1)/BigInt(j);return x};
+let G=[1n],h=1n;
+// Coefficients of (1-r)^(-8) (1-r^2)^(-3).
+function g(m){if(m<0)return 0n;while(G.length<=m){let j=G.length,z=0n;for(let t=0;t<=j/2;t++)z+=C(t+2,2)*C(j-2*t+7,7);G.push(z)}return G[m]}
+let cache=new Map;
+function q(n,k){let key=n+','+k;if(cache.has(key))return cache.get(key);let N=BigInt(n),v=0n,pp=Array.from({length:7},(_,i)=>N**BigInt(i));for(let[a,b,c,w]of terms)v+=w*pp[c]*g(k-b*n-a);cache.set(key,v);return v}
+function delta(a){return a.slice(1).map((v,i)=>v-a[i])}
+function newton(a){let d=[];while(a.length){d.push(a[0]);a=delta(a)}return d}
+const d=16;let count1=0,count2=0,coeffs1=0,coeffs2=0,min=null;
+function minA(v){if(min===null||v<min)min=v}
+function check1(f,name){let V=newton(Array.from({length:d+1},(_,i)=>f(i)));assert(V[0]>0n,name+' zero');assert(V.every(v=>v>=0n),name+' negative coefficient');count1++;coeffs1+=V.length;minA(V[0]);}
+function check2(f,name){let V=Array.from({length:d+1},(_,i)=>newton(Array.from({length:d+1},(_,j)=>f(i,j))));let coeff=Array.from({length:d+1},(_,j)=>newton(V.map(row=>row[j])));assert(coeff[0][0]>0n,name+' zero');assert(coeff.flat().every(v=>v>=0n),name+' negative coefficient');count2++;coeffs2+=(d+1)**2;minA(coeff[0][0]);}
+
+for(let J=0;J<4;J++)for(let p=0;p<2;p++)for(let z=0;z<2;z++){
+check2((i,j)=>{let off=10+2*i+p,N=off+(J===3?7:1)+2*j+z;return -q(N,J*N+off)},'D'+[J,p,z]);
+}
+for(let J=0;J<4;J++)for(let off=0;off<10;off++)for(let p=0;p<2;p++)check1(i=>{let N=16+2*i+p;return -q(N,J*N+off)},'D boundary '+[J,off,p]);
+for(let N=2;N<16;N++){
+let V=Array.from({length:4*N-6},(_,k)=>q(N,k));
+assert(V.every(v=>v<0n),'small N='+N);
+}
+// degree <=4N-7 and compact certificate support.
+return {count1,count2,coeffs1,coeffs2,minConstant:String(min),cache:cache.size,terms:terms.length,maxG:G.length-1,smallN:14};
+})());
+
+
+\end{lstlisting}
+
+\section*{AI Usage}
+OpenAI Dot developed the quadratic-form reduction and the all-size coefficient certificate, executed the exact arithmetic verifier, and checked the primary source and relevant prior literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source review passed on 25 December 2026, including a separate exact execution of all certificate inequalities.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
