@@ -8,6 +8,8 @@ They also asked how large ordinary factor complexity can be when every finite-le
 
 
 
+**Priority correction (December 25, 2026).** The sharp exponent in the first question was already proved by [Cassaigne, Karhumäki and Saarela (2017), Theorems 6.1–6.2 and Corollary 6.3](https://amsaar.gitlab.io/articles/cakasa17ejc.pdf#page=10). In their Theorem 6.2 take N₁=…=Nₖ₋₁=0 and Nₖ=D. Since Mₖ₋₁=1, the criterion following equation (5) shows that the images of single letters under their uniform morphism h are all (k−1)-abelian equivalent. Their witness is therefore periodic in the precise Fields sense. Theorem 1 below is an alternative Euler-circuit proof, not a new resolution.
+
 **Theorem 1**. *Fix $m\ge2$, $k\ge2$, and $D=m^{k-2}(m-1)^2$. On an $m$-letter alphabet every $(k-1)$-abelian periodic word satisfies $P_k(n)=O(n^D)$, with the constant allowed to depend on the word. One such word has $P_k(n)=\Theta(n^D)$. The upper bound also holds when $P_{k-1}$ is bounded.*
 
 
@@ -34,7 +36,7 @@ Concatenate the types according to an infinite type word containing every finite
 
 # Related Work
 
-Espinoza, Popoli and Stipulanti proved that factor-balanced words can have positive entropy and asked about the possible exponential growth (Espinoza, Popoli, and Stipulanti 2026, Theorem 1.5 and Question 2.3). Bounded $P_r$ for every $r$ is equivalent to factor-balance: sliding a length-$n$ window changes any one factor count by at most one, and finitely many bounded count ranges give a bounded number of profiles. We use equal-multiplicity multilayer libraries and Stirling estimates, as in their §7.3, and select the library sizes to obtain an exact rate. A targeted search through December 2026 did not identify an earlier sharp exponent or exact entropy spectrum. This does not prescribe the entire factor-complexity function.
+Espinoza, Popoli and Stipulanti proved that factor-balanced words can have positive entropy and asked about the possible exponential growth (Espinoza, Popoli, and Stipulanti 2026, Theorem 1.5 and Question 2.3). Bounded $P_r$ for every $r$ is equivalent to factor-balance: sliding a length-$n$ window changes any one factor count by at most one, and finitely many bounded count ranges give a bounded number of profiles. We use equal-multiplicity multilayer libraries and Stirling estimates, as in their §7.3, and select the library sizes to obtain an exact rate. The first question was answered by Cassaigne–Karhumäki–Saarela (2017), cited above. [Note 826](https://mathnotslop.github.io/notes/karhumaki-saarela-zamboni-factor-balanced-entropy/) gives a different common-prefix dictionary proof of the same entropy spectrum as Theorem 2. The entropy result counts once for the second 2013 Fields question, with the 2026 growth-rate formulation noted as a restatement. This does not prescribe the entire factor-complexity function.
 
 # Library construction
 
@@ -49,7 +51,7 @@ An OpenAI research agent derived the fixed-margin upper bound, the independent E
 
 # AI Reviewers
 
-A separate OpenAI research agent independently checked both proofs and their scope.
+A separate OpenAI research agent independently checked both proofs and their scope. A further independent OpenAI Dot review verified the CKS priority, its periodic witness and the overlap with Note 826.
 
 
 
@@ -66,3 +68,6 @@ Fields Institute Workshop on Challenges in Combinatorics on Words. 2013. “Open
 
 
 
+
+
+Cassaigne, Julien, Juhani Karhumäki, and Aleksi Saarela. 2017. “On growth and fluctuation of k-abelian complexity.” European Journal of Combinatorics 65, 92–105. <https://doi.org/10.1016/j.ejc.2017.05.006>.

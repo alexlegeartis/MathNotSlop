@@ -33,7 +33,7 @@ A periodic word using all letters gives $h=0$. To exclude $\log m$, take $n$ suc
 
 # Related Work
 
-Espinoza, Popoli and Stipulanti (Espinoza, Popoli, and Stipulanti 2026, Theorem 1.5 in the PDF, Theorem 1.4 in HTML, and §7) construct a factor-balanced Toeplitz word with some positive entropy. Their nested common-prefix construction is a direct antecedent. Here a polynomial count-vector pigeonhole and a prescribed dictionary size at each stage give every rate, and the upper bound rules out the full-shift rate on a fixed alphabet. No balance constant uniform over pattern lengths is claimed. The first, distinct question in (Karhumäki, Saarela, and Zamboni 2013, sec. 15), about the jump between two adjacent $k$-abelian complexities, was previously answered by Cassaigne, Karhumäki and Saarela (Cassaigne, Karhumäki, and Saarela 2017, sec. 6).
+Espinoza, Popoli and Stipulanti (Espinoza, Popoli, and Stipulanti 2026, Theorem 1.5 in the PDF, Theorem 1.4 in HTML, and §7) construct a factor-balanced Toeplitz word with some positive entropy. Their nested common-prefix construction is a direct antecedent. Here a polynomial count-vector pigeonhole and a prescribed dictionary size at each stage give every rate, and the upper bound rules out the full-shift rate on a fixed alphabet. No balance constant uniform over pattern lengths is claimed. An earlier equal-multiplicity library/Stirling proof of this same entropy spectrum appears in [Note 442, Theorem 2](https://mathnotslop.github.io/notes/fields-abelian-complexity/). This note uses a distinct common-prefix count-vector pigeonhole argument; both concern the same second 2013 Fields question, with the 2026 formulation treated as a restatement. The first Fields question was already answered by [Cassaigne–Karhumäki–Saarela (2017), Theorems 6.1–6.2 and Corollary 6.3](https://amsaar.gitlab.io/articles/cakasa17ejc.pdf#page=10).
 
 # AI Usage
 
@@ -41,7 +41,7 @@ OpenAI Dot developed the count-vector partition and dictionary-size induction, p
 
 # AI Reviewers
 
-A separate OpenAI Dot review checked the block induction, the boundary-count identities, the exact entropy squeeze and the fixed-alphabet exclusion against the original questions.
+A separate OpenAI Dot review checked the block induction, the boundary-count identities, the exact entropy squeeze and the fixed-alphabet exclusion against the original questions. A further independent OpenAI Dot review compared Note 442 and confirmed the exact CKS priority and distinct entropy proofs.
 
 
 
