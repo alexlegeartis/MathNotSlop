@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Marginal window invariance does not imply mass-stationarity (2009)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Last and Thorisson asked whether invariance under the marginal law of a normalized random-window shift implies mass-stationarity. We give a negative answer in their original sigma-finite setting, using a smooth positive exponential density. Moreover, the positive continuous deterministic density orbits over Euclidean Haar measure satisfying the marginal condition are exactly the exponential densities.
+\end{abstract}
+\section{The question}
+Let $G$ be a locally compact Abelian group with Haar measure and let $\theta_s$ be a measurable action on $(\Omega,\mathcal F,Q)$ with $Q$ sigma-finite. Let $\xi$ be a covariant random measure, so $\xi_{\theta_s\omega}(B)=\xi_\omega(B+s)$. For an admissible relatively compact Borel set $C$ of positive Haar measure and Haar-null boundary, let $\lambda_C$ be normalized Haar measure on $C$. Following \cite[Definition~6.1]{last}, write $T_C(\omega,t,\cdot)$ for the normalized restriction of $\xi_\omega$ to $C+t$ when its mass is positive.
+Problem~7.4 of \cite{last} asks:
+\begin{slopquestion}
+Assume that
+\[
+\int Q(d\omega)\int\lambda_C(dr)\int
+T_C(\omega,-r,ds)\mathbf{1}_A(\theta_s\omega)=Q(A),
+\quad A\in\mathcal F,
+\]
+\textquotedblleft holds for all $C$ as in Definition 6.1. Is $Q$ mass-stationary for $\xi$?\textquotedblright
+\slopquestionsource{Last and Thorisson (2009), p.~811, Problem~7.4 and Eq.~(7.2) \cite{last}.}
+\end{slopquestion}
+The displayed equation transcribes their Eq.~(7.2) in integral notation. Mass-stationarity requires the joint law of $(\theta_s\omega,s+r)$ to equal $Q\otimes\lambda_C$, not merely its first marginal, and $Q(\xi(G)=0)=0$.
+\section{A counterexample on every Euclidean space}
+\begin{theorem}
+For every $d\ge1$, there is a covariant, everywhere positive smooth random density on $\mathbb R^d$, with sigma-finite $Q$, satisfying (7.2) for every admissible window but not mass-stationary.
+\end{theorem}
+\begin{proof}
+Take $G=\Omega=\mathbb R^d$, $\theta_s x=x+s$, $Q$ Lebesgue measure, and
+\[
+ \xi_x(dt)=\exp(a\cdot(x+t))\,dt,\qquad a\ne0.
+\]
+This is covariant, locally finite, and has full support. Choose $r$ uniformly in $C$ and then $s$ by normalizing $\xi_x$ on $C-r$. The variable $y=s+r$ has conditional density
+\[
+ \frac{\exp(a\cdot y)\mathbf 1_C(y)}
+ {\int_C\exp(a\cdot u)\,du},
+\]
+independent of $x$ and $r$, because the common factor $\exp(a\cdot(x-r))$ cancels. Translation invariance of Lebesgue measure and Tonelli's theorem therefore give (7.2) for all measurable $A$, for every admissible $C$.
+
+For $a=e_1$ and $C=[0,1]^d$, set $A=C$ and $D=\{y\in C:y_1>1/2\}$. The joint mass of $A\times D$ is
+\[
+ Q(A)\frac{e-e^{1/2}}{e-1}=\frac{\sqrt e}{1+\sqrt e}>\frac12,
+\]
+whereas $(Q\otimes\lambda_C)(A\times D)=1/2$. Thus the joint invariance fails. For any nonzero $a$, rotating a box to align it with $a$ gives the same strict bias, with $\|a\|$ replacing one in the exponent.
+\end{proof}
+The normalization loses a multiplicative intensity factor along the orbit, but the final window position retains a bias. This is a sigma-finite counterexample, as allowed in the original problem; we do not assert a counterexample for finite $Q$.
+\section{Rigidity of positive continuous density orbits}
+\begin{theorem}
+In the same Euclidean action with Lebesgue $Q$, let $h:\mathbb R^d\to(0,\infty)$ be continuous and $\xi_x(dt)=h(x+t)\,dt$. The marginal condition (7.2) holds for every admissible $C$ if and only if $h(x)=c\exp(a\cdot x)$ with $c>0$ and $a\in\mathbb R^d$. Within this class, mass-stationarity holds exactly when $a=0$.
+\end{theorem}
+\begin{proof}
+Sufficiency follows by the same cancellation as above. If $a=0$, the final position $y$ is uniform in $C$, independently of $x,r$, and translation invariance gives the joint law. Otherwise the preceding counterexample applies.
+For necessity fix $v\ne0$ and take $C_\varepsilon=B(0,\varepsilon)\cup B(v,\varepsilon)$ with $\varepsilon<\|v\|/3$. These are admissible windows. If $r$ lies in the first component, the two masses in the window $C_\varepsilon-r$, divided by the ball volume, tend to $h(x)$ and $h(x+v)$ by continuity, uniformly for $r$ in that component. The second component similarly yields $h(x-v)$ and $h(x)$. The limiting shift kernel at $x$ jumps to $x+v$ with probability
+\[
+ p(x)=\tfrac12\frac{h(x+v)}{h(x)+h(x+v)}
+\]
+and to $x-v$ with probability
+\[
+ q(x)=\tfrac12\frac{h(x-v)}{h(x)+h(x-v)}
+      =\tfrac12-p(x-v),
+\]
+and otherwise stays at $x$. For a compactly supported continuous test function, all shifts by $C_\varepsilon-C_\varepsilon$ have uniformly bounded length. Thus dominated convergence on a common compact set passes marginal Haar invariance to this limiting kernel.
+Changing variables in the two shifted terms gives
+\[
+ p(x-v)+q(x+v)-p(x)-q(x)=0
+\]
+almost everywhere, and hence everywhere by continuity. The expression is $2[p(x-v)-p(x)]$. Equality of the two fractions gives
+\[
+ h(x)^2=h(x-v)h(x+v).
+\]
+This holds for every $x$ and every $v$. Taking logarithms yields the midpoint Jensen equation for a continuous function, so $\log h$ is affine.
+\end{proof}
+On $\mathbb Z$ with counting measure the same cancellation works for $h(n)=cb^n$, $b>0$. Conversely, the single window $\{0,1\}$ gives the exact two-site kernel above and the same stationarity identity, so $h(n+1)/h(n)$ is constant. The joint condition holds exactly for $b=1$.
+\section{Related Work}
+The original paper \cite{last} identifies mass-stationarity with the Palm property in its sigma-finite setting. Kriebel's 2026 work \cite{kriebel} addresses the distinct Problem~7.3 about more general transport kernels; this does not establish the much weaker marginal test of Problem~7.4. Later work by Last and Thorisson \cite{later} studies additional constructions and characterizations of mass-stationary measures. A targeted search of the exact 7.4 formulation and Left to Solve through December 2026 found no equivalent prior counterexample. Priority is provisional. No claim is made for Problem~7.3, the finite-$Q$ variant, or other adjacent questions.
+\section*{AI Usage}
+OpenAI Dot selected and transcribed the question, derived the exponential counterexample and density classification, and searched for related work.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the source's sigma-finite domain, covariance, Haar invariance and failure of the joint test, and the two-ball rigidity argument. No external peer review or Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{last} G. Last and H. Thorisson, Invariant transports of stationary random measures and mass-stationarity. \emph{Ann. Probab.} 37 (2009), 790--813. \href{https://doi.org/10.1214/08-AOP420}{doi:10.1214/08-AOP420}.
+\bibitem{kriebel} A. Kriebel, Measure-only preserving Markov transports characterize mass-stationarity (2026). \href{https://doi.org/10.5281/zenodo.23180194}{doi:10.5281/zenodo.23180194}.
+\bibitem{later} G. Last and H. Thorisson, Construction and characterization of stationary and mass-stationary random measures on $\mathbb R^d$. \emph{Stochastic Process. Appl.} 125 (2015), 4473--4488. \href{https://doi.org/10.1016/j.spa.2015.07.006}{doi:10.1016/j.spa.2015.07.006}.
+\end{thebibliography}
+\end{document}
+
