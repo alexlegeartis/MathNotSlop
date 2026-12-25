@@ -1,0 +1,130 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{The maximal Kemeny constant of an $n$-vertex graph}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the first clause of Aldous and Fill's Open Problem 6.13 (1994), in the stronger form that the largest Kemeny constant of a connected simple $n$-vertex graph is $n^3/54+O(n^2)$. The same bound holds for the normalized Gutman index. We also characterize the sequences attaining the leading term: two disjoint almost-complete sets of size $n/3+o(n)$ must be separated by distance $n/3+o(n)$.
+\end{abstract}
+
+\section{Question and answer}
+For a connected simple graph $G$, let $d_v$ be the degree of $v$, $W=\sum_vd_v=2|E(G)|$, and $\pi_v=d_v/W$. Write $H_v$ for first hitting time in simple random walk, and
+\[
+ K(G)=\sum_{u,v}\pi_u\pi_vE_uH_v.
+\]
+This is the quantity denoted by $\tau_0$ in Aldous and Fill \cite[Section 4.2]{AF}. Their Open Problem 6.13 \cite[Chapter 6, p.~216]{AF} asks, in its first clause, whether $\max_{|V(G)|=n}K(G)\sim n^3/54$. The chapter is dated 31 October 1994. Its second clause on the maximal relaxation time was proved by Aksoy, Chung, Tait and Tobin \cite{ACTT}. The sharp barbell lower bound is known \cite{Breen}; the $O(n^2)$ remainder for the maximal Kemeny constant was also recorded as a conjecture in \cite[p.~12 of PDF]{Fields}.
+
+Define the normalized Gutman index
+\[
+ L(G)=\frac{1}{W}\sum_{\{u,v\}}d_ud_v\,\dist_G(u,v)
+\]
+where the sum is over unordered distinct pairs.
+
+\paragraph{Theorem.}
+Over all connected simple graphs on $n$ vertices,
+\[
+ \max_G K(G)=\frac{n^3}{54}+O(n^2),\qquad
+ \max_G L(G)=\frac{n^3}{54}+O(n^2).
+\]
+Moreover, for a sequence $G_n$, $K(G_n)/n^3\to1/54$ if and only if $G_n$ has disjoint sets $A_n,B_n$, each of size $n/3+o(n)$ and induced edge density tending to one, with $\dist(A_n,B_n)=n/3+o(n)$.
+
+\section{An initial sharp leading upper bound}
+For the electrical network with unit edge resistances, let $R_{uv}$ denote effective resistance. The commute identity and the path bound on resistance give
+\begin{equation}\label{identity}
+ K(G)=\frac1W\sum_{\{u,v\}}d_ud_vR_{uv}\leq L(G).
+\end{equation}
+We first prove $L(G)\leq n^3/54+O(n^{5/2})$ and extract its equality geometry.
+
+Put $t=\sqrt n$ and $H=\{v:d_v\geq t\}$. Pairs containing a low-degree vertex contribute at most $n\sum_{v\notin H}d_v\leq n^2t$ to $L$. Join two vertices of $H$ in an auxiliary graph when their original distance is at most two. Let $H_i$ be its components and $C_i=\bigcup_{u\in H_i}N[u]$ their closed-neighborhood unions. These are disjoint connected subsets. Write $s_i=|C_i|\geq t$, $w_i=\sum_{u\in H_i}d_u\leq s_i^2$, $S=\sum_i s_i$, and $q$ for the number of clusters; then $q\leq n/t$.
+
+The intrinsic diameter of $C_i$ is at most $4s_i/t+2$. Indeed, a shortest hub-chain in $H_i$ has pairwise disjoint closed neighborhoods at every other hub (nonconsecutive hubs cannot be adjacent in the auxiliary graph), whence it has at most $2s_i/t$ hubs. Each successive pair can be joined inside $C_i$ by at most two edges, and each endpoint lies at distance at most one from a hub. Thus the sum of the intrinsic diameters is at most $6n/t$.
+
+Contract the $C_i$ in $G$, leaving the remaining vertices as singletons, and choose a spanning tree $T$ of the resulting graph. Each tree path can be lifted to a walk in $G$ at an additive cost at most $6n/t$, also allowing paths with both endpoints in one cluster. The weighted tree-distance identity therefore gives
+\[
+ L(G)\leq n^2t+\frac1W\sum_{e\in E(T)}w_L(e)w_R(e)+3n^3/t,
+\]
+where $w_L,w_R$ are the high-degree masses on the two sides of the deleted tree edge. The error uses $W\leq n^2$. If $H$ is empty the low-degree bound alone suffices.
+
+For each cut, put $s_L,s_R$ for the respective sums of cluster sizes, so $s_L+s_R=S$. We have
+\begin{equation}\label{cut}
+ \frac{w_Lw_R}{W}
+ \leq\frac{w_Lw_R}{w_L+w_R}
+ \leq\frac{s_L^2s_R^2}{s_L^2+s_R^2}
+ \leq\frac{S^2}{8}.
+\end{equation}
+A zero mass contributes zero. The middle inequality uses the separate monotonicity of $xy/(x+y)$ and $w_L\leq s_L^2$, $w_R\leq s_R^2$. The last is obtained by maximizing $z^2/(1-2z)$ for $0\leq z=s_Ls_R/S^2\leq1/4$. The tree has $n-S+q-1$ edges, and the maximum of $(n-S)S^2/8$ occurs at $S=2n/3$. Consequently
+\begin{equation}\label{initial}
+ L(G)\leq\frac{n^3}{54}+\frac{33}{8}n^{5/2}.
+\end{equation}
+
+\section{The geometry of leading equality}
+Suppose $L(G_n)/n^3\to1/54$ (which by \eqref{identity}--\eqref{initial} holds whenever the same limit holds for $K$). The unique maximum in the preceding calculation forces $S/n\to2/3$. The sum of tree-edge contributions is $n^3/54+o(n^3)$ over $n/3+o(n)$ edges. Therefore some cut has $w_Lw_R/W=S^2/8-o(n^2)$.
+
+In \eqref{cut} the last inequality must be asymptotically saturated, so $s_L,s_R=n/3+o(n)$. The middle inequality and strict monotonicity at positive arguments force $w_L,w_R=n^2/9+o(n^2)$; this follows, for example, by passing to limits of the masses divided by $n^2$. On each side
+\[
+ w_L\leq\sum_{i\in L}s_i^2\leq s_L\max_{i\in L}s_i .
+\]
+Thus one cluster $A$ on the left has $|A|=n/3+o(n)$, and one cluster $B$ on the right has $|B|=n/3+o(n)$. All other clusters together have $o(n)$ vertices. The high-degree masses of $A$ and $B$ are each $n^2/9+o(n^2)$. Because every neighbor of each high-degree vertex is inside its own cluster, $2|E(G[A])|$ and $2|E(G[B])|$ are at least these masses, proving that the two induced densities tend to one.
+
+The total low-degree mass is $o(n^2)$, so $W=2n^2/9+o(n^2)$, with full masses $n^2/9+o(n^2)$ in each of $A,B$ and $o(n^2)$ outside. The intrinsic diameters of $A,B$ are $O(\sqrt n)$. The pair contribution to $L$ outside cross pairs is $o(n^3)$. Therefore, with $D=\dist(A,B)$,
+\[
+ L(G_n)\leq (n^2/18+o(n^2))(D+o(n))+o(n^3).
+\]
+This forces $D\geq n/3-o(n)$, while a shortest path between the sets has at most $n-|A|-|B|$ interior vertices, showing $D=n/3+o(n)$.
+
+Conversely, suppose two disjoint almost-complete sets $A,B$ with the claimed sizes and separation exist. Layer the graph by distance from $A$. Layers $1,\ldots,D-1$ are nonempty and outside $A\cup B$. As the total number of outside vertices is $D+o(n)$, all but $o(n)$ of these interior layers are singletons. Consecutive singleton layers give distinct one-edge cuts, since neighboring vertices differ by at most one in their distance from $A$. Any unit flow from $u\in A$ to $v\in B$ must cross each of these $D-o(n)$ cuts; Thomson's principle gives $R_{uv}\geq D-o(n)$ uniformly.
+
+Fix a shortest $A$--$B$ path. Its internal vertices are all but $o(n)$ of the outside vertices. They have no chords, and only the first may be adjacent to $A$ and the last to $B$; otherwise the path would shorten. Thus edges outside the two induced graphs consist of $O(n)$ path and boundary edges and at most $o(n)$ other vertices' incident edges. Hence $W=2n^2/9+o(n^2)$, with degree mass $n^2/9+o(n^2)$ in each set. Equation \eqref{identity} gives $K(G_n)\geq(n^2/18+o(n^2))(D-o(n))=n^3/54+o(n^3)$. The upper bound proves the stated characterization.
+
+\section{A quadratic remainder}
+It suffices to sharpen the upper estimate along any sequence with $L/n^3\to1/54$: a sequence violating an $O(n^2)$ upper bound would necessarily have this limit by \eqref{initial}.
+
+Start with the dense clusters $A_*,B_*$ furnished by the preceding necessity proof. In each retain only vertices of degree at least $3/4$ of the cluster size inside that cluster, forming $A_0,B_0$. The density condition removes $o(n)$ vertices. Any two retained vertices have a common retained neighbor, since they have at least half the cluster size in common neighbors and only $o(n)$ vertices were removed. The retained sets have intrinsic diameter at most two and distance $D_0=n/3+o(n)$.
+
+Let $A=N[A_0]$ and $B=N[B_0]$. They are disjoint, with intrinsic diameters at most four, and each still has size $n/3+o(n)$. Indeed, a shortest $A_0$--$B_0$ path uses all but $o(n)$ of their outside vertices, and only the first or last internal vertex can be adjacent to the respective cores. This also proves $|A\setminus A_0|+|B\setminus B_0|=o(n)$.
+
+Write $a=|A|$, $b=|B|$, and choose a shortest $A$--$B$ path of length $D=n/3+o(n)$. Its $D-1$ internal vertices form $C$. Write $E$ for the remaining outside vertices, of number $r=n-a-b-D+1=o(n)$. Each vertex of $E$ has no neighbors in $A_0\cup B_0$ and has at most three neighbors on the path (joining two path vertices more than two steps apart would shorten it). Its degree is therefore at most
+\[
+ |A\setminus A_0|+|B\setminus B_0|+r+3=o(n).
+\]
+The total degree mass $W_E=o(rn)$, taken as zero when $r=0$. The path has no chords, edges from $C$ to $A$ or $B$ meet only the first or last internal path vertex, respectively, and each vertex of $E$ contributes at most three edges to $C$. Thus $W_C\leq2D+a+b+3r=O(n)$.
+
+All pairs involving $E$ or $C$ contribute at most $n(W_E+W_C)=o(rn^2)+O(n^2)$ to $L$. Intracluster pairs contribute $O(n^2)$ by the diameter bound. The full degree masses satisfy $w_A\leq a^2+W_E$, $w_B\leq b^2+W_E$ since neither cluster touches the other and its edges to $C$ are at most its size. Cross distances are at most $D+8$. For $x,y\geq0$, $xy/(x+y)$ (zero when both vanish) is separately increasing and 1-Lipschitz. Applying \eqref{cut}'s size inequality to the cross term yields
+\[
+ \frac{w_Aw_B}{W}(D+8)
+ \leq D\frac{(a+b)^2}{8}+O(n^2)+o(rn^2).
+\]
+Combining these estimates,
+\[
+ \begin{aligned}
+ L&\leq(n-a-b-r+1)\frac{(a+b)^2}{8}+O(n^2)+o(rn^2)\\
+ &\leq\frac{n^3}{54}-r\frac{(a+b)^2}{8}+O(n^2)+o(rn^2).
+ \end{aligned}
+\]
+As $(a+b)/n\to2/3$, the negative term absorbs $o(rn^2)$. All constants in $O(n^2)$ are absolute (from the path mass, the diameter bound four, and adding one or eight to distances). This contradicts any unbounded positive excess divided by $n^2$, proving the global $O(n^2)$ upper bound.
+
+\section{The lower bound}
+Take two cliques of size $m=\lfloor n/3\rfloor$ connected by a corridor of $\ell=n-2m+1$ edges with $n-2m$ interior vertices. Each clique has degree mass $w=m(m-1)+1$ and $W=2m(m-1)+2\ell$. Every corridor edge is a bridge, so resistance between the cliques is at least $\ell$. Thus
+\[
+ K(G)\geq\frac{w^2\ell}{W}=\frac{n^3}{54}+O(n^2),
+\]
+the familiar barbell lower bound \cite{AF,Breen}. Since $L\geq K$, both lower bounds follow. This completes the proof.
+
+\paragraph{Scope.}
+The prior relaxation-time clause of Open Problem 6.13 is not claimed as new. The result establishes the sharpened asymptotic and leading extremal geometry, not an exact finite-order maximizer. Edge weights and multigraphs are outside the statement.
+
+\section*{AI Usage}
+OpenAI Dot developed the graph-cluster reduction, sharp remainder estimate and stability argument, checked the original question, and searched subsequent literature.
+
+\section*{AI Reviewers}
+Independent OpenAI Dot source and mathematical review passed on 25 December 2026, including the stability and sharpened remainder arguments.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

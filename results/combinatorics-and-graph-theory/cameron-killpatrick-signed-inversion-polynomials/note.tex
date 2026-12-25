@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Three missing signed inversion generating functions (2017)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give fully initialized recurrences for all three classes of missing
+inversion generating functions specified by Cameron and Killpatrick (2017).
+The method inserts the smallest absolute value and tracks only a terminal
+sign-run length, or initial and terminal barred-run lengths. For the
+class avoiding both mixed increasing signed patterns, we also obtain
+an explicit composition sum refining their unweighted enumeration.
+\end{abstract}
+\section{The historical questions}
+Write \(B_n\) for the signed permutations of \(1,\ldots,n\), with a bar on
+a letter denoting negative sign. A signed pattern is avoided if no subsequence
+matches both the relative absolute order and the sign pattern.
+Use Cameron and Killpatrick's ordering
+\[
+ 1<2<\cdots<n<\overline n<\cdots<\overline2<\overline1,
+\]
+and let \(\operatorname{inv}_B\) count inverted pairs in this ordering,
+not Coxeter length.
+For a set of signed patterns \(\Sigma\), define
+\(P_n(\Sigma;q)=\sum_{b\in B_n(\Sigma)}q^{\operatorname{inv}_B(b)}\).
+Cameron and Killpatrick~\cite[Sections 4--5, pp.~8,11]{cameronkillpatrick2017}
+leave precisely the following three inversion polynomials to be determined:
+\[
+ \Sigma_A=\{1\overline2\},\qquad
+ \Sigma_B=\{1\overline2,\overline1 2\},\qquad
+ \Sigma_C=\{12,2\overline1\}.
+\]
+Recurrences are themselves used to determine other polynomials in the
+original paper. We give such recurrences for all three missing classes,
+and a separate explicit composition formula for the second.
+
+\section{The insertion rule}
+Delete the smallest absolute value from a signed permutation and decrement
+the remaining absolute values; this preserves signed-pattern avoidance
+and inversions among all remaining letters.
+Conversely, from a length-\(m\) word, first increment all absolute values
+and insert a new absolute-minimum letter \(1\) or \(\overline1\) in a gap
+after \(j\) older letters, \(0\le j\le m\).
+An unbarred \(1\) is the smallest symbol in the ordering, and adds \(j\)
+inversions; a barred \(\overline1\) is the largest, and adds \(m-j\).
+The old word and gap are uniquely recovered by deletion.
+Any newly forbidden pattern of length two must contain the inserted
+letter in the role of absolute rank 1. This determines all the allowed
+insertion gaps below.
+
+\section{One mixed increasing pattern}
+For \(\Sigma_A\), let \(A_{m,s}\) be the inversion polynomial for old
+avoiders whose terminal unbarred run has length \(s\).
+Initialize \(A_{0,0}=1\), and all other states to zero.
+The following transitions are additions to the new state's polynomial:
+\[
+\begin{array}{c|c|c|c}
+\text{new sign}&\text{gaps }j&\text{new run length}&\text{weight}\\ \hline
++&m-s\le j\le m&s+1&q^j\\
+-&0\le j\le m&\min(s,m-j)&q^{m-j}.
+\end{array}
+\]
+Indeed a new positive \(1\) must appear after every older barred letter,
+and new barred \(1\) has no restriction.
+Thus \(P_n(\Sigma_A;q)=\sum_{s=0}^n A_{n,s}\).
+An equivalent compressed recurrence is
+\begin{align*}
+ A_{m+1,s}
+ &=q^s\sum_{r\ge s} A_{m,r}
+ + A_{m,s}\sum_{h=s+1}^m q^h
+ + A_{m,s-1}\sum_{j=m-s+1}^m q^j,
+\end{align*}
+where nonexistent states are zero, empty sums vanish, and the final term
+is omitted for \(s=0\). Suffix sums and geometric sums give
+\(O(n^2)\) arithmetic operations in the polynomial ring through degree
+index \(n\).
+
+\section{Both mixed increasing patterns}
+In a \(\Sigma_B\)-avoider, any pair of opposite signs has decreasing
+absolute order. As shown in Cameron and Killpatrick's Theorem 8, the
+maximal constant-sign runs have alternating signs, and if their lengths
+are \(a_1,\ldots,a_k\), every absolute value in an earlier run exceeds
+every value in a later run. Indeed the adjacent runs have opposite signs;
+transitivity gives the assertion for all earlier and later runs.
+Thus the value intervals in the runs are uniquely determined, with
+unrestricted internal permutations.
+
+Each run of size \(a\) has inversion polynomial \([a]!_q\), regardless
+of sign, because its letters are ordered by a fixed total order.
+For a pair from two different runs \(i<j\), it is an inversion exactly
+when the later run is positive: positive-positive has decreasing absolute
+order, negative-positive follows the signed alphabet, positive-negative
+does not invert, and negative-negative has the reversed absolute order.
+Therefore if \(\varepsilon\) is the starting sign and \(\varepsilon_j\)
+is the alternating sign of run \(j\),
+\[
+ \boxed{
+ P_n(\Sigma_B;q)=
+ \sum_{\substack{a_1+\cdots+a_k=n\\a_i\ge1}}
+ \left(\prod_i[a_i]!_q\right)
+ \sum_{\varepsilon\in\{+,-\}}
+ q^{\sum_{j:\varepsilon_j=+}a_j\sum_{i<j}a_i}
+ }\quad(n\ge1),
+\]
+with \(P_0=1\).
+Here \([a]!_q=\prod_{j=1}^a(1+q+\cdots+q^{j-1})\).
+This formula refines the authors' known unweighted composition enumeration.
+
+For a polynomial recurrence track the sign \(\varepsilon\) and length
+\(s\) of the terminal run. At \(m=1\) each sign has state \(s=1\)
+of weight 1. A new letter of sign \(\varepsilon\) may enter any gap
+\(m-s\le j\le m\), increasing the terminal run to \(s+1\).
+A new letter of the opposite sign must append, creating a terminal
+run of length 1. Apply the weights \(q^j\) for positive and \(q^{m-j}\)
+for negative. The sum of states at length \(n\) gives the same
+polynomial. This uses \(O(n^2)\) polynomial-ring operations by summing
+the geometric gap weights.
+
+\section{A positive increasing and mixed decreasing pattern}
+For \(\Sigma_C\), let \(E_m=[m]!_q\) count all-barred words.
+For words with a positive letter, let \(D_{m,a,b}\) count those whose
+initial barred run has length \(a\) and terminal barred run length \(b\).
+Start with \(E_0=1\) and all \(D\) states zero.
+From the all-barred state, a new barred letter in any gap \(j\)
+adds weight \(q^{m-j}\) to \(E_{m+1}\), and a new positive letter
+in any gap adds \(q^j E_m\) to \(D_{m+1,j,m-j}\).
+From each nonempty positive state use the transitions
+\[
+\begin{array}{c|c|c|c}
+\text{new sign}&\text{gaps }j&\text{new state}&\text{weight}\\ \hline
++&m-b\le j\le m&(a,m-j)&q^j\\
+-&0\le j\le a&(a+1,b)&q^{m-j}.
+\end{array}
+\]
+The positive \(1\) must follow every older positive letter, to avoid
+\(12\). The barred \(\overline1\) must precede every older positive
+letter, to avoid \(2\overline1\). These conditions are also sufficient
+by the insertion rule.
+Hence
+\[
+ P_n(\Sigma_C;q)=E_n+\sum_{a,b}D_{n,a,b}.
+\]
+There are \(O(n^2)\) states per length, so this direct recurrence
+uses \(O(n^4)\) polynomial-ring operations through length \(n\),
+and \(O(n^2)\) polynomial states of storage.
+
+Every construction is bijective by deleting the new absolute minimum.
+Thus the three recurrences determine the exact polynomials at all
+lengths, resolving the stated missing classes. As a diagnostic, at
+\(q=1\) the first six nonempty counts are
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\ \hline
+ A&2&7&34&209&1546&13327\\
+ B&2&6&22&94&462&2606\\
+ C&2&6&23&108&605&3956 .
+\end{array}
+\]
+The formulas concern the inversion statistic in the source;
+its separate major-index programme is not addressed.
+
+\section*{AI Usage}
+An OpenAI Dot research agent derived the insertion states, corrected
+the cross-run inversion exponent in the composition sum, and checked
+all coefficients against direct enumeration through length six.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original
+source definitions and missing classes, the allowed insertion gaps,
+state transitions, compressed recurrence and cross-run exponent, and
+the known unweighted Theorem 8 distinction. No human or formalized
+review is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

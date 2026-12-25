@@ -1,0 +1,281 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Cardinal B-spline recurrence coefficients (2016)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove both conjectures of Milovanovi\'c (online 2016, print 2017) about
+monic recurrence coefficients for the cardinal B-spline of order \(m\).
+The exact rational factorization follows from parity Hankel determinants
+and their Gaussian leading terms. All five conjectured asymptotic terms
+follow from a row-normalized Hermite Gram determinant; a trace-walk
+argument moreover gives a convergent expansion at each fixed index,
+whose coefficients are polynomials in that index.
+\end{abstract}
+
+\section{The historical conjectures}
+Let \(S_m\) be the sum of \(m\) independent uniform variables on \([0,1]\).
+Its density is the normalized cardinal B-spline of order \(m\).
+Let \(\beta_k^{[m]}\) be the monic recurrence coefficient of the
+orthogonal polynomials for this measure, with diagonal coefficient \(m/2\).
+Milovanovi\'c~\cite[pp.~345,347]{milovanovic2017} poses two conjectures.
+Conjecture 1 asserts that for \(k\ge3\),
+\begin{equation}\label{factor}
+ \beta_k^{[m]}=C_k\,
+ \frac{q_{s_{k-3}}(m)q_{s_k}(m)}
+ {q_{s_{k-2}}(m)q_{s_{k-1}}(m)},\qquad
+ s_j=\frac{2j^2-1+(-1)^j}{8}=\lfloor j^2/4\rfloor,
+\end{equation}
+where \(q_{s_j}\) are integer polynomials of exact degrees \(s_j\)
+and \(C_k\) are rational constants. Conjecture 2 asserts that at every
+fixed \(k\ge1\) as \(m\to\infty\),
+\begin{align}\label{asympt}
+ \beta_k^{[m]}&=\frac{km}{12}-\frac{k(k-1)}{20}
+ +\frac{4k(k-1)(k-2)}{525m}\\
+ &\quad+\frac{2k(k-1)(k-2)(5k-9)}{2625m^2}\notag\\
+ &\quad+\frac{2k(k-1)(k-2)(552k^2-1279k+255)}
+ {1010625m^3}+O_k(m^{-4}).\notag
+\end{align}
+
+\begin{theorem}
+Both \eqref{factor} and \eqref{asympt} hold. For each fixed \(k\), the
+normalized coefficient \(12\beta_k^{[m]}/m\) extends analytically in
+\(e=1/m\) around \(0\). Its coefficient of \(e^r\) is a polynomial in
+\(k\) of degree at most \(2r\) for each \(r\ge1\).
+\end{theorem}
+
+\section{Exact parity factorization}
+Put \(X_m=S_m-m/2\), and \(\mu_{2j}(m)=\mathbb E X_m^{2j}\).
+Odd moments vanish. The generating function
+\[
+ \mathbb E e^{tX_m}=
+ \left(\frac{\sinh(t/2)}{t/2}\right)^m
+ =\exp(m\{t^2/24+O(t^4)\})
+\]
+shows that \(\mu_{2j}\) for \(j\ge1\) is a rational polynomial in \(m\),
+divisible by \(m\), of degree exactly \(j\). Its leading coefficient
+is the centered Gaussian moment of variance \(1/12\).
+Define
+\[
+ E_r=\det(\mu_{2(i+j)})_{0\le i,j<r},\qquad
+ O_r=\det(\mu_{2(i+j+1)})_{0\le i,j<r},
+\]
+with empty determinants equal to \(1\).
+Each determinant term has degree at most \(r(r-1)\) for \(E_r\)
+and \(r^2\) for \(O_r\). In each case the corresponding top
+coefficient is the Gram determinant of even or odd monomials under the
+nondegenerate Gaussian law, and is strictly positive.
+Rows \(i\ge1\) of \(E_r\) are divisible by \(m\), and all rows of
+\(O_r\) are divisible by \(m\).
+Hence \(E_{r+1}/m^r\) and \(O_{r+1}/m^{r+1}\) are rational
+polynomials of exact degrees \(r^2\) and \(r(r+1)\).
+
+Define \(q_{s_{2r}}\) and \(q_{s_{2r+1}}\) as their respective primitive
+integer normalizations with positive leading coefficients.
+The two constant polynomials \(q_{s_0},q_{s_1}\) are both 1.
+For the full Hankel determinant \(\Delta_n\), reordering rows and
+columns by parity gives
+\(\Delta_{2r}=E_rO_r,\ \Delta_{2r+1}=E_{r+1}O_r\).
+All determinants are positive for positive integer \(m\), since the
+law has a density positive on the interior of its support.
+The monic recurrence formula
+\(\beta_k^{[m]}=\Delta_{k+1}\Delta_{k-1}/\Delta_k^2\)
+therefore becomes
+\[
+ \beta_{2r}^{[m]}=\frac{E_{r+1}O_{r-1}}{E_rO_r},\qquad
+ \beta_{2r+1}^{[m]}=\frac{E_rO_{r+1}}{E_{r+1}O_r}.
+\]
+For \(k\ge3\) the displayed powers of \(m\) cancel, proving
+\eqref{factor} with rational constants \(C_k>0\). No irreducibility
+or coprimality is asserted.
+
+\section{Hermite Gram determinants}
+Let \(Y_m=\sqrt{12/m}\,X_m\), \(e=1/m\), and
+\(b_k(e)=12\beta_k^{[m]}/m\). The moment-generating identity is
+\[
+ \mathbb E e^{tY_m}=
+ \left(\frac{\sinh(\sqrt{3/m}\,t)}{\sqrt{3/m}\,t}\right)^m
+ =\exp\left(t^2/2+\sum_{j\ge1}c_j e^j t^{2j+2}\right),
+\]
+where \(c_j=12^{j+1}B_{2j+2}/((2j+2)(2j+2)!)\) are rational.
+Here the first four \(c_j\) are
+\(-1/20,1/105,-3/1400,1/1925\).
+For each fixed moment, coefficient extraction yields a polynomial
+in \(e\), agreeing at \(e=0\) with the standard Gaussian value.
+
+Write \(\mathrm{He}_i\) for the probabilists' monic Hermite polynomials
+and define the row-normalized Gram matrix
+\[
+ G_N(e)_{ij}=\mathbb E[\mathrm{He}_i(Y_m)\mathrm{He}_j(Y_m)]/i!,
+ \quad 0\le i,j<N .
+\]
+Then \(G_N(0)=I\). The generating function for the entries is
+\[
+ \sum_{i,j\ge0}\frac{\mathbb E[\mathrm{He}_i(Y_m)\mathrm{He}_j(Y_m)]}
+ {i!j!}s^iu^j=e^{su}\sum_{r\ge0}F_r(s+u)e^r,\qquad
+ \sum_{r\ge0}F_r(v)e^r=\exp\left(\sum_{j\ge1}c_j e^jv^{2j+2}\right).
+\]
+Thus \(F_0=1\) and \(\deg F_r\le4r\).
+If \(F_r(v)=\sum_l f_{r,l}v^l\) and
+\(G_N=I+\sum_{r\ge1}e^r A_r\), coefficient extraction gives
+\[
+ (A_r)_{ij}=\sum_l f_{r,l}\binom{l}{a}j^{\underline b},
+ \qquad a=(l+i-j)/2,\quad b=l-a .
+\]
+Terms are zero unless \(a,b\) are nonnegative integers; the falling factorial
+vanishes when \(b>j\ge0\).
+Let \(L_N(e)=\log\det G_N(e)=\sum_{r\ge1}\ell_r(N)e^r\).
+The change from monic Hermite polynomials to the monic orthogonal basis
+is unit triangular, so \(\det G_N=\prod_{i=0}^{N-1}H_i/i!\), where \(H_i\)
+are the new squared norms. Consequently
+\begin{equation}\label{betanorm}
+ b_k(e)=k\,\exp\{L_{k+1}(e)+L_{k-1}(e)-2L_k(e)\}.
+\end{equation}
+The finite polynomial matrices have determinant 1 at zero. This proves
+analyticity near zero for every fixed \(k\); let \(L_0=0\).
+
+\section{All-orders polynomial dependence}
+We show that \(\ell_r(N)\) agrees with a polynomial in \(N\) of degree
+at most \(2r+1\) for all integers \(N\ge0\).
+Expand the logarithm by traces:
+\[
+ \ell_r(N)=[e^r]\sum_{h=1}^r\frac{(-1)^{h+1}}h
+ \operatorname{tr}\left(\sum_{j=1}^r e^j A_j\right)^h .
+\]
+A term is indexed by \(r_1+\cdots+r_h=r\), choices
+\(l_\nu\le4r_\nu\) from \(F_{r_\nu}\), and a closed index walk
+\(i_0,\ldots,i_h=i_0\).
+Fix nonnegative \(a_\nu,b_\nu\) with \(a_\nu+b_\nu=l_\nu\) and
+\(i_\nu-i_{\nu-1}=b_\nu-a_\nu\). Closure implies
+\(\sum_\nu b_\nu=\sum_\nu a_\nu\le2r\).
+Writing \(i_\nu=x+d_\nu\), \(d_0=d_h=0\), its weight is a fixed
+multiple of a polynomial in \(x\) of degree at most \(2r\), namely a
+product of falling factorials \((x+d_\nu)^{\underline{b_\nu}}\).
+The admissible starting indices run from \(-\min d_\nu\) to
+\(N-1-\max d_\nu\). Faulhaber summation gives a polynomial in \(N\)
+of degree at most \(2r+1\) over these affine integer endpoints.
+If \(N<\max d_\nu-\min d_\nu\), the polynomial convention for the empty
+sum is the negative reverse sum over \(N-\max d_\nu\le x<-\min d_\nu\).
+Every such closed walk visits a negative index and a nonnegative one.
+At a crossing edge \(i<0\le j\), \(b-a=j-i\) gives \(b>j\);
+the factor \(j^{\underline b}\) is zero.
+Thus the reverse sum vanishes, and the same polynomial is valid also
+for every small \(N\), including zero. Summing the finitely many
+walk types proves the degree assertion.
+
+The second difference in \(N\) of \(\ell_r\) is of degree at most
+\(2r-1\). On expanding the exponential in \eqref{betanorm},
+a product of \(h\) such terms of total order \(r\) has degree at most
+\(2r-h\). Multiplication by \(k\) then yields degree at most \(2r\)
+in the coefficient of \(e^r\).
+
+\section{Exact computation of the first four corrections}
+The first four trace expressions are
+\[
+\begin{gathered}
+ \operatorname{tr}A_1,\qquad
+ \operatorname{tr}A_2-\tfrac12\operatorname{tr}A_1^2,\\
+ \operatorname{tr}A_3-\operatorname{tr}A_1A_2+\tfrac13\operatorname{tr}A_1^3,\\
+ \operatorname{tr}A_4-\operatorname{tr}A_1A_3-\tfrac12\operatorname{tr}A_2^2
+ +\operatorname{tr}A_1^2A_2-\tfrac14\operatorname{tr}A_1^4.
+\end{gathered}
+\]
+The polynomial identities, verified by the finite rational certificate
+below and the proved degree bounds, are
+\begin{align*}
+ \ell_1(N)&=-N(N-1)(N-2)/10,\\
+ \ell_2(N)&=-N(N-1)(N-2)(31N+33)/4200,\\
+ \ell_3(N)&=N(N-1)(N-2)(5N^2-50N+63)/3500,\\
+ \ell_4(N)&=N(N-1)(N-2)(19874N^3-133350N^2\\
+ &\hspace{35mm}+191699N+1137)/16170000.
+\end{align*}
+Taking second differences and exponentiating gives
+\begin{align*}
+ b_k(e)&=k-\tfrac35 k(k-1)e
+ +\tfrac{16}{175}k(k-1)(k-2)e^2\\
+ &\quad +\tfrac8{875}k(k-1)(k-2)(5k-9)e^3\\
+ &\quad+\tfrac8{336875}k(k-1)(k-2)(552k^2-1279k+255)e^4
+ +O_k(e^5).
+\end{align*}
+For example, writing \(D_j\) for the second difference of \(\ell_j\),
+the exponential coefficients at orders \(1,2,3,4\) are
+\(D_1,\ D_2+D_1^2/2,\ D_3+D_1D_2+D_1^3/6,\)
+and \(D_4+D_1D_3+D_2^2/2+D_1^2D_2/2+D_1^4/24\).
+Substitute the four displayed polynomials.
+Now \(\beta_k^{[m]}=(m/12)b_k(1/m)\) proves \eqref{asympt}.
+Analyticity proves the remainder and convergence of the fixed-index
+series near zero. \(\square\)
+
+\paragraph{Finite rational certificate.}
+Because \(\deg\ell_r\le2r+1\), checking \(N=0,\ldots,2r+1\)
+proves each polynomial identity exactly. The certificate uses only
+standard Python 3 rational arithmetic and evaluates the above traces
+directly; it is not numerical extrapolation.
+\begin{verbatim}
+from fractions import Fraction as Q
+from math import comb, factorial
+from itertools import product
+F = [{}, {4:Q(-1,20)}, {6:Q(1,105),8:Q(1,800)},
+     {8:Q(-3,1400),10:Q(-1,2100),12:Q(-1,48000)},
+     {10:Q(1,1925),12:Q(269,1764000),14:Q(1,84000),16:Q(1,3840000)}]
+def mat(n,r):
+    A=[[Q(0) for j in range(n)] for i in range(n)]
+    for i,j in product(range(n),repeat=2):
+        for l,c in F[r].items():
+            if (l+i-j)%2: continue
+            a=(l+i-j)//2; b=l-a
+            if min(a,b,i-a,j-b)<0: continue
+            A[i][j]+=c*comb(l,a)*Q(factorial(j),factorial(j-b))
+    return A
+def mul(A,B):
+    n=len(A)
+    return [[sum((A[i][s]*B[s][j] for s in range(n)),Q(0))
+             for j in range(n)] for i in range(n)]
+def tr(A): return sum((A[i][i] for i in range(len(A))),Q(0))
+def trp(A,B):
+    return sum((A[i][j]*B[j][i]
+                for i,j in product(range(len(A)),repeat=2)),Q(0))
+def actual(n):
+    a,b,c,d=[mat(n,r) for r in range(1,5)]
+    aa=mul(a,a)
+    return [tr(a),tr(b)-trp(a,a)/2,tr(c)-trp(a,b)+trp(aa,a)/3,
+            tr(d)-trp(a,c)-trp(b,b)/2+trp(aa,b)-trp(aa,aa)/4]
+def expected(n):
+    v=n*(n-1)*(n-2)
+    return [Q(-v,10), Q(-v*(31*n+33),4200),
+            Q(v*(5*n*n-50*n+63),3500),
+            Q(v*(19874*n**3-133350*n*n+191699*n+1137),16170000)]
+for n in range(10):
+    a,b=actual(n),expected(n)
+    assert all(a[r]==b[r] for r in range(4) if n<=2*(r+1)+1)
+\end{verbatim}
+
+\section{Related work}
+The classical Hankel determinant and parity decompositions, and the
+Hermite polynomials, are standard ingredients. Milovanovi\'c
+computed many symbolic cases and posed the all-index statements.
+Gautschi~\cite{gautschi2017} developed numerical discretization and
+symbolic variable-precision methods for the same family. These
+computations are not the all-index factorization and asymptotic coefficient
+identities proved here. No claim of absolute priority is made.
+
+\section*{AI Usage}
+An OpenAI Dot research agent derived the parity-degree argument,
+Hermite trace-walk polynomial theorem and finite rational coefficient
+certificate, and checked the primary source and related literature.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot parent review independently checked both source
+formulas, the parity dimensions and factorization, row-normalized Gram
+identities, the closed-walk argument at small dimensions, and independently
+executed the exact rational trace certificate and symbolic second
+differences. No human or machine formalization review is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

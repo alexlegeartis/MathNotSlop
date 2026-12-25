@@ -1,0 +1,129 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{A linear bound for nonreversible Markov meeting times}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newcommand{\E}{\mathcal E}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Aldous's Conjecture 1 (1991) for every finite irreducible continuous-time Markov chain: the worst expected meeting time of two independent copies is at most $6(n-1)$ times the largest mean hitting time of one copy. The key is to control all cuts by directed hitting times, and then use the resistance diameter of the additive reversibilization to bound the stationary meeting mean and uniform pointwise mixing. The linear dependence on the number of states is necessary.
+\end{abstract}
+
+\section{Question and answer}
+Let $Q$ be the generator of an irreducible continuous-time Markov chain on $n\geq2$ states, with stationary distribution $\pi$. Write $H_j$ for the first hitting time of $j$, let $m=\max_{i,j}E_iH_j$, and let $\tau_M$ be the maximum, over the two initial states, of the expected first meeting time $M$ of independent copies. Aldous \cite[p.~187, Conjecture~1]{Aldous} asks whether
+\[
+ \tau_M\leq Kn\max_{i,j}E_iH_j
+\]
+for an absolute constant $K$. He obtained an order-$n^3$ upper bound and exhibited the directed cycle as a lower example.
+
+\paragraph{Theorem.}
+For every such chain,
+\[
+ \boxed{\tau_M\leq6(n-1)m.}
+\]
+The order of its dependence on $n$ is sharp. No reversibility or lower bound on the stationary masses is assumed.
+
+\section{Directed hitting times control the cuts}
+Let $Q^*$ be the adjoint generator in $L^2(\pi)$, and let $S=(Q+Q^*)/2$. Define
+\[
+ \E(f,f)=-\langle f,Sf\rangle_\pi,\qquad
+ R=\sup_{\E(f,f)>0}\frac{(\osc f)^2}{\E(f,f)},\qquad
+ \osc f=\max_x f(x)-\min_x f(x),
+\]
+where the supremum is over real functions. This is the resistance diameter for the symmetric conductances $c_{xy}=(\pi_xq_{xy}+\pi_yq_{yx})/2$.
+
+For a nonempty proper subset $B$ put $h(x)=E_x^QH_B$. Then $0\leq h\leq m$, $h=0$ on $B$, and $-Qh=1$ off $B$. Stationarity implies
+\[
+ \pi(B^c)=\sum_{x\in B}\pi_x(Qh)(x)
+ \leq m\sum_{x\in B,y\notin B}\pi_xq_{xy}=mC(B).
+\]
+The flow across the opposite cut is equal by stationarity; applying the same argument to $B^c$ proves $C(B)\geq\pi(B)/m$ as well. Thus every nontrivial cut has symmetric conductance at least $1/(2m)$.
+
+Order the states so that a real function $f$ is increasing, and write $\delta_j=f_{j+1}-f_j\geq0$. The inequality $(\sum_{k=i}^{j-1}\delta_k)^2\geq\sum_{k=i}^{j-1}\delta_k^2$ yields
+\[
+ \E(f,f)\geq \sum_{j=1}^{n-1}\delta_j^2 C(\{1,\ldots,j\})
+ \geq\frac{(\osc f)^2}{2(n-1)m}.
+\]
+It follows that
+\begin{equation}\label{diam}
+ R\leq2(n-1)m.
+\end{equation}
+The maximum mean hitting time $m_S$ for the symmetric chain is at most $R$. In fact, for $u(x)=E_x^SH_y$, the boundary equations give $\E(u,u)=\sum_x\pi_xu(x)\leq\max u$, and $\osc u=\max u$, proving the claim by the definition of $R$.
+
+\section{Pointwise mixing from the resistance diameter}
+For the chain started at $x$, let $g_t(z)=P_t^Q(x,z)/\pi_z$ and $V(t)=\pi[(g_t-1)^2]$. The density evolves by $Q^*$, and
+\[
+ V'(t)=-2\E(g_t,g_t).
+\]
+Since $g_t\geq0$ and $\pi(g_t)=1$,
+\[
+ V(t)=\pi(g_t^2)-1\leq\max g_t-1\leq\osc g_t.
+\]
+We consequently have $V'(t)\leq-2V(t)^2/R$, hence $V(t)\leq R/(2t)$ for $t>0$. The same estimate applies to $Q^*$ because its symmetric part is identical. By Chapman--Kolmogorov and centered Cauchy--Schwarz,
+\[
+ \frac{P^Q_{2t}(x,y)}{\pi_y}
+ =\sum_z\pi_z g_{x,t}^Q(z)g_{y,t}^{Q^*}(z)
+ \leq1+\frac{R}{2t}.
+\]
+In particular at elapsed time $R$ every initial distribution is dominated coordinatewise by $2\pi$. This estimate is independent of the smallest stationary mass.
+
+\section{Comparison of stationary meeting means}
+Let $\nu=\pi\otimes\pi$ on the product space and $\Delta=\{(x,x)\}$. Compress the negative product generators to functions vanishing on $\Delta$:
+\[
+ L_Q=-\left(Q\otimes I+I\otimes Q\right)_{\Delta^c},\qquad
+ L_S=-\left(S\otimes I+I\otimes S\right)_{\Delta^c}.
+\]
+The notation means the Dirichlet compression with zero values on the diagonal. Both chains hit the diagonal in finite mean time, and $L_S$ is positive definite. The symmetric part of $L_Q$ is $L_S$. Put $v=L_Q^{-1}\mathbf1$ and $w=L_S^{-1}\mathbf1$, the corresponding mean hitting functions on $\Delta^c$. With inner products weighted by $\nu$, write $a=\langle\mathbf1,v\rangle_\nu$. Then
+\[
+ a=\langle L_Qv,v\rangle_\nu=\langle L_Sv,v\rangle_\nu
+   =\langle L_Sw,v\rangle_\nu
+   \leq\sqrt{\langle\mathbf1,w\rangle_\nu\,a}.
+\]
+Thus $E_\nu^QM\leq E_\nu^SM$. This comparison concerns stationary initial laws, not individual starting pairs.
+
+For the symmetric chain define the normalized Green kernel
+\[
+ G(i,j)=\int_0^\infty\left(\frac{P_t^S(i,j)}{\pi_j}-1\right)\,dt .
+\]
+It is symmetric with zero $\pi$-mean in either variable. Applying $S$ in the first variable gives $1-\mathbf1_{i=j}/\pi_j$, and likewise in the second. The Poisson boundary equations imply $G(j,j)-G(i,j)=E_i^SH_j$, and averaging over $i$ gives
+\[
+ G(j,j)=E_\pi^SH_j\leq m_S\leq R .
+\]
+For two independent copies of $S$, the generator applied to $G(X_t,Y_t)$ equals two before their meeting. Stopping at $M$ gives
+\[
+ 2E_\nu^SM
+ =E_\nu^S G(X_M,X_M)-E_\nu^S G(X_0,Y_0)\leq R,
+\]
+because the initial expectation is zero. This is the stationary version of the Green martingale used by Aldous and Fill \cite[Proposition~14.5]{AF}. All functions are bounded on the finite state space and the stopping time has finite mean. We conclude that $E_\nu^QM\leq R/2$.
+
+\section{Worst initial states and sharp order}
+Starting independent copies at arbitrary states $x,y$, at elapsed time $R$ their unconditional joint law is dominated by $4\nu$. The first meeting time is pathwise no larger than $R$ plus the next meeting time seen from time $R$, whether or not a meeting has already occurred. Hence
+\[
+ E_{x,y}^QM\leq R+4E_\nu^QM\leq3R\leq6(n-1)m
+\]
+by \eqref{diam}. In fact waiting for time $3R/2$ instead gives $E_{x,y}^QM\leq 26R/9$, by the general bound $s+(1+R/s)^2R/2$.
+
+For the directed rate-one cycle from Aldous's example, $m=n-1$. The relative displacement of the two walks moves by $\pm1$ at rate one in either direction. Starting at difference $d$, its expected time to zero is $d(n-d)/2$, by the second-difference boundary equations. Therefore
+\[
+ \tau_M=\tfrac12\lfloor n^2/4\rfloor,\qquad
+ \frac{\tau_M}{m}\sim\frac n8.
+\]
+This proves that the factor of order $n$ cannot be removed.
+
+\paragraph{Scope.}
+The original directed-cycle example and the reversible Green martingale are credited. Recent singular-value formulas for discrete-time stationary meeting problems \cite{VBK} concern a different setting. The result here proves precisely Conjecture 1 for continuous-time chains, not the separate harmonic-mean conjecture or a discrete-time statement.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, checked the exact primary question and searched related literature.
+
+\section*{AI Reviewers}
+Independent OpenAI Dot primary-source and mathematical review passed on 25 December 2026.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
