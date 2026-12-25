@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Failure of radius monotonicity in nearest-neighbor searching (1996)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Conjecture 1 of Arya, Mount and Narayan (1996). In a hypercube partitioned into unit cells, condition on the radius of the $\ell_\infty$ ball whose intersection with the cube has volume one. The conditional mean number of cells it meets is strictly increasing near the largest possible radius in every dimension $d\ge3$, for every integer cube side $m\ge2$. The full finite-parameter monotonicity classification follows; the authors' separate asymptotic analysis is not addressed.
+\end{abstract}
+\section{The question}
+Let $H=[0,m]^d$ with $m\ge2$ an integer, and let $X$ be uniform on $H$. Write $u=u(X)$ for the radius of the $\ell_\infty$ ball about $X$ whose intersection with $H$ has volume one, and $N=N(X)$ for the number of grid cells meeting it in positive volume. Arya, Mount and Narayan conjecture that
+\begin{slopquestion}
+``$E[N\mid u=r]$, is a monotonically decreasing function of $r$.''
+\slopquestionsource{\cite[Conjecture 1, p.~162]{arya}}
+\end{slopquestion}
+This is the finite-dimensional conjecture, not the numerical limiting curve discussed later in their paper.
+\begin{theorem}
+For every $d\ge3$ and $m\ge2$, the conditional expectation has a continuous version strictly increasing on an interval immediately below $r=1$. For $d=2,m\ge3$ monotonicity also fails, whereas it holds in $d=1$ and in $(d,m)=(2,2)$, with the positive-volume convention.
+\end{theorem}
+\section{Exact conditional law near the upper endpoint}
+Let $a_i=\min(X_i,m-X_i)$, independent uniform on $[0,m/2]$. If $u=r\in(2^{-1/d},1)$, every $a_i<r$: otherwise one intersection side has length $2r$, all others at least $r$, and the volume exceeds one. Thus the truncated side lengths are $L_i=r+a_i$, with $\prod L_i=1$. Each meets either one or two unit intervals according as $L_i<1$ or $L_i>1$, apart from a null boundary case.
+
+Write $t=-d\log r\in(0,\log 2)$ and parametrize the level surface by simplex coordinates $y_i\ge0$, $\sum y_i=1$:
+\[
+ L_i=r e^{t y_i},\qquad a_i=r(e^{t y_i}-1).
+\]
+All points on the level surface arise uniquely this way. Set $y_d=1-\sum_{i<d}y_i$. The absolute Jacobian from $(r,y_1,\ldots,y_{d-1})$ to $(a_1,\ldots,a_d)$ is
+\[
+ r^{-1}t^{d-1}W_t(y),\qquad W_t(y)=\sum_i e^{-t y_i}.
+\]
+Indeed the $r$-column has entries $e^{ty_i}(1-dy_i)-1$ and the $y_j$-column entries $rt e^{ty_i}(\delta_{ij}-\delta_{id})$. Factor $e^{ty_i}$ from row $i$ and $rt$ from the $d-1$ simplex columns. Summing rows gives $-W_t$ in the first column and zeros in all others, leaving determinant of absolute value $W_t$. The product of factored row factors is $e^t=r^{-d}$.
+
+Since the $a_i$ have constant joint density, the conditional distribution of $y$ at radius $r$ is proportional to $W_t(y)$ relative to uniform simplex law $\nu$. The radius has positive continuous density on this interval. Let $K(y)=\#\{i:y_i>1/d\}$ and $N(y)=2^{K(y)}$, because $L_i>1$ exactly when $y_i>1/d$. Thus for $Y\sim\nu$,
+\[
+ F_d(t):=E[N\mid u=r]=\frac{E_\nu[N(Y)W_t(Y)]}{E_\nu[W_t(Y)]}.
+\]
+\section{Strict sign}
+Writing $S_2=\sum Y_i^2$, the uniform expansion $W_t=d-t+\tfrac12t^2S_2+O(t^3)$ gives
+\[
+ F_d(t)=E_\nu N+\frac{t^2}{2d}\operatorname{Cov}_\nu(N,S_2)+O(t^3).
+\]
+The quotient is analytic near $t=0$, so its derivative has leading coefficient $t\operatorname{Cov}_\nu(N,S_2)/d$.
+
+Expand $N=\prod_i(1+\mathbf1_{Y_i>1/d})$ as a sum over subsets $S$ of the indicators of the events $A_S=\{Y_i>1/d:i\in S\}$. Put $k=|S|<d$ and $q=1-k/d$. By simplex scaling, $\nu(A_S)=q^{d-1}$, and conditional on $A_S$, $Y_i=\mathbf1_{i\in S}/d+qZ_i$ for uniform simplex $Z$. Since $EZ_i=1/d$ and $EZ_i^2=2/[d(d+1)]$,
+\begin{align*}
+ E[S_2\mid A_S]-E S_2
+ &=\frac{k(1+2q)}{d^2}+\frac{2(q^2-1)}{d+1}\\
+ &=-\frac{(k/d)(d-3+2k/d)}{d(d+1)}.
+\end{align*}
+All these differences for $1\le k<d$ are strictly negative if $d\ge3$. Consequently, since the event $k=d$ has probability zero,
+\[
+ \operatorname{Cov}(N,S_2)=-\sum_{k=1}^{d-1}\binom dk q^{d-1}
+ \frac{(k/d)(d-3+2k/d)}{d(d+1)}<0 .
+\]
+Hence $F_d'(t)<0$ for all sufficiently small $t>0$. As $t=-d\log r$, the mean increases with $r$. This defeats any nonincreasing version of the conditional expectation, because the radius density is positive on the interval. For example,
+\[
+ E[N\mid u=r]=\frac83-\frac2{27}(\log r)^2+O(|\log r|^3)
+ \quad(d=3).
+\]
+\section{Low dimensions}
+For $d=2$ and $r>1/2$, at least one coordinate lies near an outer face. If both do, the two side lengths have product one and exactly one exceeds one, so $N=2$ a.s. If precisely one coordinate is interior, its length is $2r$, while the boundary length is $1/(2r)<1$. This case occurs for $1/2<r<1/\sqrt2$ and has positive conditional probability $w(r)$. The interior coordinate ranges uniformly over $[r,m-r]$; the interval overlaps three cells on $m-2$ disjoint intervals of total length $(m-2)(2r-1)$, and two otherwise. Consequently on that radius interval
+\[
+ E[N\mid u=r]=2+w(r)\frac{(m-2)(2r-1)}{m-2r}.
+\]
+The radius density is positive, as the boundary distance $a=1/(2r)-r$ varies with nonzero derivative. If $m\ge3$, the mean exceeds two but tends to two as $r\downarrow1/2$, contradicting nonincrease. If $m=2$, the mean is two throughout the continuous support; at the atom $r=1/2$, both coordinates are interior and $N=4$ a.s. Hence monotonicity holds. For $d=1$, the atom at $1/2$ has $N=2$ a.s. and $r>1/2$ yields a length-one interval attached to the boundary, meeting one cell in positive volume. Under a closed-cell convention touching the adjacent cell may count, but monotonicity still holds.
+\section{Related Work}
+The original authors \cite{arya} use a log-volume derivative in their Section 5 saddle-point calculation and explicitly do not require Conjecture 1 for their refined analysis. Their finite-dimensional statement is stronger than the numerical high-dimensional limiting evidence in Figure 6. The present conditional simplex law and covariance calculation give a counterexample to the finite statement, not a critique of that separate asymptotic calculation. Searches of the exact source and equivalent formulations, including recent work through December 2026 and Left to Solve, found no matching refutation.
+\section*{AI Usage}
+OpenAI Dot developed the conditional corner-simplex density and covariance argument.
+\section*{AI Reviewers}
+OpenAI Dot independently checked the original conjecture, the Jacobian, Dirichlet moments and signs, and the low-dimensional cases. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
