@@ -1,0 +1,343 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb}
+\slopcredit{Research led by OpenAI Dot}
+\title{All almost-avoiding Catalan permutations:
+Brignall--Ekhad--Smith--Vatter's conjecture (2009)}
+\author{Alexey Kravatskiy}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 11 of Brignall, Ekhad, Smith and Vatter
+(2009): for every nonnegative integer $t$, the ordinary generating
+functions of permutations made $231$-avoiding or $321$-avoiding
+by at most $t$ deletions both belong to
+$\mathbb Q(x,\sqrt{1-4x})$.
+For $231$, a deterministic bounded search labels a finite certificate;
+finite pattern profiles then give triangular generating-function
+equations over the Catalan field. For $321$, Greene's theorem,
+the tableau determinant, a shifted row symmetry and Vandermonde
+summation reduce the enumeration to shifted central binomial series.
+\end{abstract}
+
+\section{Original question (2009)}
+For a pattern $\beta$, let $\operatorname{Av}(\beta)^{+t}$ be
+the set of finite permutations from which deletion of at most
+$t$ entries produces a permutation avoiding $\beta$.
+The question is Conjecture 11, \cite[p.~6631]{original}
+(arXiv PDF p.~8):
+\begin{center}
+For all $t$, the generating functions for
+$\operatorname{Av}(231)^{+t}$ and $\operatorname{Av}(321)^{+t}$
+are rational in $x$ and $\sqrt{1-4x}$.
+\end{center}
+The exponent $+t$ specifies the number of deleted entries,
+not the number of forbidden pattern occurrences.
+
+\section{Proof for the pattern $231$}
+Fix $t$. Given a permutation $\pi$, search a rooted ordered tree
+of selected subsets $S$ of entries, starting with $S=\varnothing$.
+At a node, find the lexicographically first $231$ occurrence
+(list its three positions increasingly) disjoint from $S$.
+If there is none, record a success leaf. Otherwise record that
+triple and, if $|S|<t$, branch on its three entries in increasing
+position order, adjoining the chosen entry to $S$.
+If $|S|=t$, record a failure leaf instead.
+Explore the entire ordered tree, even if a success has occurred.
+
+There are at most $(3^{t+1}-1)/2$ nodes, so the union of all
+recorded triples is bounded in size as a function of $t$.
+The successful leaves are covers of all $231$ occurrences.
+Conversely, from any cover $D$ of size at most $t$, one may
+follow the search by choosing a member of $D$ in each
+recorded triple. This is possible because $D$ meets that
+triple. It reaches a successful subset of $D$.
+If $D$ is a minimum cover, this subset is $D$.
+Thus the minimum-cardinality and then lexicographically
+first successful subset is the corresponding canonical
+minimum cover among all covers. It is determined by $\pi$.
+Call it $D$ and denote by $\sigma$ the standardization of
+$\pi$ after deleting $D$. Then $\sigma$ avoids $231$.
+
+\subsection{Finite templates and marked profiles}
+Call members of $D$ red. Mark all distinct recorded witness
+vertices outside $D$ in $\sigma$.
+For every red entry mark its immediate predecessor in the
+position order of nonred entries and its immediate predecessor in
+their value order, where a missing predecessor is represented
+by a sentinel. These two types of predecessor refer only to
+nonred entries. Record their identities, allowing coincidence
+with each other and with witnesses. Record the relative
+position order and value order of the red entries.
+The insertion of the red entries in the gaps specified by
+these predecessors and ordered within each common gap is
+unique. The resulting two total orders reconstruct $\pi$.
+
+Assign witness labels by first occurrence in the deterministic
+depth-first witness traversal. Assign new predecessor labels
+in increasing red position order, examining position predecessor
+before value predecessor. Use a single vertex label when
+a predecessor coincides with an already labelled nonred entry.
+A finite template records the entire ordered search tree
+with labelled witnesses, its selected subsets, the canonical
+red set, predecessor identities/sentinels, and the red
+position/value orders. All objects recorded are bounded in
+number by a function of $t$, so there are only finitely many
+templates, up to these canonical labels.
+
+Fix one template. Let $M_*$ be its set of nonred labels,
+each to occur once, and let $L=|M_*|+3$.
+For a decorated permutation $\sigma$, its profile consists
+of all standardized tagged subpatterns of length at most $L$;
+each selected entry retains its entire label (or no label).
+Include the empty pattern. A tagged subpattern that includes
+all labelled entries and any at most three additional entries
+contains enough information to compare these entries and
+the reconstructed red entries in both orders: comparisons
+with a red entry amount to comparisons to its position
+or value predecessor and the recorded orders of reds.
+This remains true for initial sentinel gaps and equal
+predecessors. Orders specified among reds must agree with
+the order of their predecessors whenever those differ.
+
+Consequently admissibility of the template can be decided
+from the profile. At each search node, the designated
+recorded triple must occur, avoid the selected set, and
+be lexicographically first among all such triples.
+Any violation is witnessed by a triple using at most three
+additional entries beyond the labels. Whether a success
+leaf really has no disjoint triple is checked in the same
+way. All prescribed subset identities, branches, depths,
+leaf types, canonical labels, gap orders and the canonical
+successful leaf can also be checked using the template
+and the relative orders of all labelled and red entries.
+The finite profile knows the existence of every such
+comparison pattern; shorter patterns also cover the case of
+very small $\sigma$. Therefore the accepted objects are
+a finite union of exact profile states with all labels
+present. Conversely, every accepted object reconstructs
+a permutation whose deterministic search and canonical
+labelling yield exactly its template. This proves there
+is no multiplicity in the enumeration, including when
+several different covers are possible.
+
+\subsection{Enumerating finite exact profiles}
+Every $231$-avoider has a unique ordered binary-tree
+decomposition around its maximum. The values in the left
+child are all smaller than those in the right child; both
+are smaller than the root. The position order is left,
+root, right. Conversely every ordered binary tree gives
+such an avoider. The empty tree is allowed.
+
+Let $F_{M,P}(x)$ count decorated trees with exactly the
+label subset $M\subseteq M_*$ and exact profile $P$.
+There are finitely many possible states.
+The parent state is determined from the root label
+(or no label) and the two child states. Label masks of
+root and children must be disjoint.
+Indeed all parent subpatterns are precisely those
+obtained by taking subpatterns of both children, with
+optional root, restricting the total length to at most
+$L$, and assembling in the stated orders.
+Every child profile is a subset of its parent's profile.
+Therefore the equations obtained by root decomposition
+are finite: a constant for the empty state, plus $x$
+times the sum of products of the two child series over
+transitions producing the specified state.
+
+First consider unmarked trees ($M=\varnothing$).
+Let $P_{\rm full}$ be the profile containing every
+unmarked $231$-avoiding pattern of length at most $L$.
+For any realizable proper profile $P$, a transition
+with both child states equal to $P$ cannot produce $P$.
+Otherwise, choosing a tree $T$ of profile $P$ and repeatedly
+forming a new maximum root with two copies of the previous
+tree would give arbitrarily high complete binary skeletons
+still of profile $P$. Every finite ordered binary tree
+embeds by pruning one of these skeletons, and its maximum-root
+permutation is the induced pattern on the retained nodes.
+Every $231$-avoiding pattern of length at most $L$ would
+then belong to $P$, a contradiction.
+Thus the equations for proper profiles are linear in their
+own series, with other child profiles strictly smaller
+by inclusion. Induction on $|P|$ shows each such generating
+function rational in $x$: divide by $1-xA(x)$, where
+$A$ is a sum of products already computed and has finite
+constant term. Unrealizable profiles contribute zero.
+The total unmarked series is the Catalan generating
+function
+\[
+ C(x)=\frac{1-\sqrt{1-4x}}{2x}.
+\]
+Subtracting all proper-profile series gives the full-profile
+series in $\mathbb Q(x,C(x))$.
+
+For a nonempty mask, both child masks cannot equal the
+nonempty parent mask. At most one child can have exactly
+the parent state; every other child has smaller mask
+cardinality or, for equal mask, strictly smaller profile.
+Induct lexicographically on $(|M|,|P|)$.
+The equation in each unknown $F_{M,P}$ again is linear
+with coefficients in $\mathbb Q(x,C(x))$, known from the
+earlier states, and denominator $1-xA(x)$ with constant
+term one. Hence all these series lie in that field.
+
+For each template sum the finitely many admissible
+full-mask exact profiles, multiply by $x^{|D|}$ for the
+red entries, and sum over all templates. Canonical
+reconstruction gives each permutation exactly once.
+This proves the $231$ clause, also for $t=0$.
+
+\section{Proof for the pattern $321$}
+Greene's theorem \cite{greene} states that the maximum
+size of a union of two increasing subsequences of a
+permutation with Robinson--Schensted shape $\lambda$
+equals $\lambda_1+\lambda_2$. A permutation avoids
+$321$ precisely when its entries are a union of two
+increasing subsequences. Therefore, as in the original
+paper,
+\[
+ \pi\in\operatorname{Av}(321)^{+t}
+ \quad\Longleftrightarrow\quad
+ \lambda_1+\lambda_2\ge n-t.
+\]
+The number with prescribed shape $\lambda$ is $(f^\lambda)^2$.
+Thus it is enough to sum over partitions
+$\lambda=(k,l,\mu)$, with $k\ge l\ge\mu_1$ and fixed
+tail partition $\mu$ of size $m\le t$. The empty tail
+gives the Catalan series. There are finitely many
+nonempty tails, so fix one, of length $r-2$.
+
+By the determinantal form of the hook formula,
+\[
+ f^\lambda=n!\det_{1\le i,j\le r}
+ \left(\frac1{(\lambda_i-i+j)!}\right),
+\]
+with reciprocal factorial interpreted as zero at negative
+integers. For each permutation of the columns, expand the
+determinant as a signed term
+$C/((k+a)!(l+b)!)$ where
+$a=\sigma(1)-1$, $b=\sigma(2)-2$, and the signed tail
+factor $C$ is independent of $k,l,n$.
+Discard terms with zero tail factor.
+The sum of the tail factorial arguments is
+$m-(a+b)$ and each is nonnegative. Also
+$\sigma(1)+\sigma(2)\ge3$, so
+\[
+ 0\le a+b\le m.
+\]
+For a second term use shifts $c,d$ and constant $C'$.
+Set $A=n-m+a+b$, $B=n-m+c+d$. Both equal $n$ minus
+fixed nonnegative integers. With $k+l=n-m$, the
+unrestricted integer sum of the product is
+\[
+ \sum_{k\in\mathbb Z}
+ \frac1{(k+a)!(l+b)!(k+c)!(l+d)!}
+ =
+ \frac{\binom{A+B}{B+a-c}}{A!B!}.
+\]
+For sufficiently large $n$, $A,B\ge0$; this is precisely
+Vandermonde applied to $\binom{A}{k+a}\binom{B}{k+c}$,
+with both invalid binomial terms and negative reciprocal
+factorials zero. After multiplying by $n!^2 CC'$,
+the result is a polynomial in $n$ times
+\[
+ \binom{2n-H}{n-K}
+\]
+for fixed integers $H,K$, with $H\ge0$.
+This sequence has a generating function in
+$\mathbb Q(x,\sqrt{1-4x})$.
+For completeness, write $N=2n-H$ and
+$d_0=H-2K$. The binomial coefficient counts length-$N$
+walks on the integers from zero to $d_0$ with unit steps.
+For fixed $d_0$ their generating function in step
+variable $u$ is
+\[
+ W_{d_0}(u)=
+ \frac1{\sqrt{1-4u^2}}
+ \left(\frac{1-\sqrt{1-4u^2}}{2u}\right)^{|d_0|},
+\]
+as follows by the recurrence
+$W_j=\mathbf{1}_{j=0}+u(W_{j-1}+W_{j+1})$ and the
+power-series solution. Its support has the parity
+$|d_0|\equiv H\pmod2$. Thus $u^HW_{d_0}(u)$
+contains only even powers and, upon $x=u^2$, belongs
+to the desired field. The initial invalid indices
+are dealt with by finite polynomial corrections.
+Multiplication of coefficients by any polynomial in
+$n$ corresponds to a polynomial in $x\,d/dx$,
+which preserves the field.
+
+It remains to justify the extension of the sum outside
+partitions. Regard the same factorial determinant as
+a function of all integer $k,l$ with $k+l=n-m$.
+The transformation $(k,l)\mapsto(l-1,k+1)$
+swaps its first two rows, so its square is invariant.
+At its fixed line $k=l-1$ the determinant is zero.
+Every other orbit contains exactly one point with
+$k\ge l$. Therefore the sum over $k\ge l$ is one half
+the unrestricted sum.
+To impose $l\ge\mu_1$, subtract contributions with
+$l<\mu_1$. Every nonzero term requires $l+b\ge0$,
+and $b\le r-2$; hence only the finitely many
+integers $-(r-2)\le l<\mu_1$ matter.
+For such a fixed $l$ and every surviving term
+\[
+ k+a=n-m-l+a\le n
+\]
+because $m\ge a+b$ and $l+b\ge0$.
+The analogous inequality holds for the second
+determinant factor. Thus $n!/(k+a)!$ and
+$n!/(k+c)!$ are polynomials in $n$ for sufficiently
+large $n$, and all the other factors are fixed.
+The inequality $k\ge l$ holds automatically for large
+$n$. Each excluded contribution therefore has a
+rational ordinary generating function after finite
+initial corrections. Summing over the finitely many
+tails proves the $321$ clause.
+
+\section{Related Work}
+The original paper \cite{original} explicitly distinguished
+almost avoidance from bounding the number of pattern
+occurrences, gave the $231$ one-deletion formula and used
+Greene and tableau sums for $321$. Its Problem 10 asks for
+an injection and is separate; we do not address it.
+Bona \cite{bona}, Mansour--Vainshtein \cite{mansour},
+and Brignall--Huczynska--Vatter \cite{bhv} address fixed
+occurrence counts or general enumerative decompositions;
+the last provides relevant finite-property recursion
+ideas. Albert and Atkinson \cite{aa} prove rationality of
+proper subclasses of $\operatorname{Av}(132)$, equivalently $\operatorname{Av}(231)$ by symmetry, closely
+related to the unmarked proper-profile step above.
+Albert--Brignall--Ruskuc--Vatter \cite{abrv} prove
+rationality for finitely based subclasses of
+$\operatorname{Av}(321)$, rather than the deletion
+superclasses. Noonan \cite{noonan} and Fulmek \cite{fulmek}
+study fixed occurrence counts for length-three patterns.
+Griffiths--Smith--Warren \cite{gsw} treat almost avoidance
+of pairs. These are distinct from the present two all-$t$
+ordinary series. Classical tableau and Vandermonde
+identities are explicitly used, not claimed as new.
+The modern literature screen found no prior proof of
+both all-$t$ clauses. The Left to Solve and OEIS records
+A174195 and A174193 concern one deletion and do not
+establish the full statement.
+
+\section*{AI Usage}
+OpenAI Dot developed the two arguments and checked the
+primary question and related literature. No formal
+verification or computer enumeration is claimed.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical research agent
+checked the bounded witness search, marked profile
+composition and induction, tableau determinant boundary
+terms, generating-function argument and primary-source
+scope, and returned a mathematical pass.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\newpage\bibliography{refs}
+\end{document}

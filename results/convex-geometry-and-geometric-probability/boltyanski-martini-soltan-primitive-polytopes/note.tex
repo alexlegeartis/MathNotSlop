@@ -1,0 +1,76 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{No vertex bound for primitively illuminated polytopes (1999)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Boltyanski, Martini and Soltan asked whether the number of vertices of a polytope primitively illuminated from within by its vertex set is bounded in terms of its dimension. We give a negative answer in every fixed dimension $d\ge16$. For each positive integer $m$ we construct a full-dimensional $d$-polytope with $2dm$ vertices, whose graph is complete except for a perfect matching of inner diagonals. The construction combines strictly exposed pairs on the moment curve, a pair of orthonormal support codes, and stable perturbations of local cross-polytopes.
+\end{abstract}
+\section{Statement}
+A pair of distinct boundary points of a full-dimensional convex polytope $P$ illuminates one another from within when its open segment lies in the interior. An illuminating vertex set is primitive if none of its proper subsets illuminates the boundary. Boltyanski, Martini and Soltan ask whether there exists a finite integer $k(d)$, depending only on the dimension, such that
+\begin{center}\begin{minipage}{0.88\linewidth}\centering
+any convex $d$-polytope in $E^d$ primitively illuminated by its vertices has at most $k(d)$ vertices?~\cite[p.~405]{bms}
+\end{minipage}\end{center}
+Martini and Soltan restate this question, noting the answers $k(1)=2$, $k(2)=4$, $k(3)=8$~\cite[pp.~139--140]{survey}. Werner~\cite[Question~9.1.7]{werner} records the perfect-matching formulation below.
+\begin{theorem}
+For every $d\ge16$ and $m\ge1$ there is a $d$-polytope on $2dm$ vertices whose graph is the complete graph minus a perfect matching, with each missing edge an inner diagonal. In particular its vertex set primitively illuminates the entire boundary from within.
+\end{theorem}
+Consequently no dimension-only finite vertex bound exists in these dimensions. We make no assertion about the smallest dimension where the bound fails.
+
+An open chord is interior precisely when no facet contains both endpoints. A set of vertices illuminating every vertex illuminates the entire boundary: given a boundary point $x$, select a vertex $v$ with positive coefficient in a convex combination representing $x$, and a vertex $y$ illuminating $v$. Every facet containing $x$ contains $v$ and hence excludes $y$. Thus $(x,y)$ is interior. If the inner diagonals form a perfect matching, removing any vertex leaves its uniquely matched partner unilluminated. It therefore suffices to establish the asserted edge and diagonal geometry.
+
+\section{Two support codes}
+Write $k=d-8\ge8$. Choose $d=k+8$ unit directions $w_1,\dots,w_d$ in $\mathbb R^k$ consisting of its standard orthonormal basis $E$ and eight orthonormal Walsh--Hadamard directions $H$ supported on the first eight coordinates. Explicitly, the latter are indexed by $b\in\{0,1\}^3$, with coordinates indexed by $a\in\{0,1\}^3$ equal to $(-1)^{a\cdot b}/\sqrt8$. Across the two families every absolute inner product is at most $c=1/\sqrt8<1/2$.
+
+For any two distinct, nonopposite signed codewords $u,v\in\{\pm w_l\}$, the vector $u+v$ exposes precisely that pair in the signed code. If both are from one orthonormal family, their common score is $1$, while any other signed vector scores at most $2c<1$ (or $0$ or $-1$ within their family). If from different families, their score is $1+u\cdot v\ge1-c>c$. Any other vector except their negatives scores at most $c$, since it is orthogonal to the selected vector in its own family. Their negatives score strictly less.
+
+Independently choose planar unit vectors
+\[
+ v_l=\bigl(\cos((l-1)\pi/d),\sin((l-1)\pi/d)\bigr),\quad 1\le l\le d.
+\]
+The signed vectors are the vertices of a regular $2d$-gon; each uniquely maximizes its own linear functional with score $1$.
+
+\section{Exposing all nonmatched pairs}
+Work in $\mathbb R^d=\mathbb R^4\oplus\mathbb R^2\oplus\mathbb R^2\oplus\mathbb R^k$. For $t_i=i$, $1\le i\le m$, set
+\[
+ p_i=(t_i,t_i^2,t_i^3,t_i^4;0;0;0),\qquad
+ a_{il}=(0^4;v_l;t_i v_l;w_l).
+\]
+Our ideal configuration has points $X_{il\sigma}=p_i+\epsilon\sigma a_{il}$, $\sigma=\pm1$, for a small common $\epsilon>0$. Match the two signs at each $(i,l)$.
+
+For two nonmatched points in block $i$, use the functional on the first four coordinates corresponding to $-(t-t_i)^2$, omitting the constant term. Add the common-code functional $\sigma w_l+\tau w_r$ on the last $k$ coordinates and zero on the two auxiliary planes. These two selected points tie and strictly beat all others in their block by the code lemma. Every other block has a strict base-score gap, so for small $\epsilon$ its local scores cannot compete.
+
+For points in different blocks $i,j$, use the polynomial $-(t-t_i)^2(t-t_j)^2$, again omitting the constant term. It has equal maximum on the two base centers and strictly smaller values at the others. Solve for $B,C\in\mathbb R^2$:
+\[
+ B+t_i C=\sigma v_l,\qquad B+t_j C=\tau v_r.
+\]
+This is possible since $t_i\ne t_j$. Add the auxiliary-plane functional $(B,C)$ and zero on the common code. In each selected block its chosen signed vertex uniquely maximizes the local score, and the two maxima are both $\epsilon$. The remaining blocks again have strict base gaps that dominate the bounded local scores for small $\epsilon$.
+
+Only finitely many pairs occur. Choose a single sufficiently small $\epsilon>0$ so that every nonmatched pair has a nonzero exposing functional tying precisely those two points and strictly exceeding its value on all other points.
+
+\section{Making every matched midpoint interior}
+For block $i$ let $A_i$ be the square matrix with columns $a_{i1},\dots,a_{id}$. Replace these columns by $b_{il}$ from $A_i+\delta I_d$, and put $Y_{il\sigma}=p_i+\epsilon\sigma b_{il}$. The determinant of $A_i+\delta I_d$ is a monic polynomial in $\delta$; a common arbitrarily small positive $\delta$ can avoid its finitely many zeros for each block.
+
+All previous strictly exposed pairs survive sufficiently small perturbations, including exact equality of the two scores. Indeed if $L$ exposes the distinct ideal points $x,z$ and their replacements are $x',z'$, correct $L$ to
+\[
+ L'=L-\frac{\langle L,x'-z'\rangle}{\|x'-z'\|^2}(x'-z').
+\]
+Then $L'\to L$, it ties $x',z'$, and its strict inequalities against all other points persist. Finiteness lets us choose the same small $\delta$ for all edges and preserve distinctness. Thus every nonmatched pair of the $Y$ points forms an exposed edge of their convex hull $P$. Each point is a vertex, since it is an endpoint of such an edge; there are no other vertices.
+
+For each $i$, the convex hull of $p_i\pm\epsilon b_{il}$, $1\le l\le d$, is an affine image of a full-dimensional cross-polytope, so $p_i$ is interior to it and therefore interior to $P$. The whole open segment of each matched pair now lies in the interior: every point of the open half-segments is a strict convex combination of the interior midpoint and the corresponding endpoint. Thus the missing pairs are precisely the prescribed inner diagonals. The theorem follows.
+
+\section{Related Work}
+The earlier construction in Lemma 3 and Theorem 1 of~\cite{bms} uses exposed pairs on a moment curve and thin spindles to refute Gr\"unbaum's conjecture about arbitrary primitive subsets of the boundary. This does not resolve their separate all-vertices polytope question. Our support codes and full-dimensional local cross-polytopes replace the extra spindle boundary points, ensuring that the primitive system consists of the entire vertex set. The author's survey~\cite{survey} and the later dissertation~\cite{werner} explicitly pose this distinct vertex-bound problem. The original paper's question was verified through indexed primary full text and these independent primary restatements; a direct publisher PDF download was unavailable during review. We do not assert absolute historical priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the construction, checked the literature and prepared this note.
+\section*{AI Reviewers}
+An independent coordinating OpenAI Dot mathematical review checked the source scope, both support codes, all edge exposures, the common perturbation, and the inner-diagonal and illumination conclusions. No proof-assistant verification or external peer review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\newpage\bibliography{refs}
+\end{document}
