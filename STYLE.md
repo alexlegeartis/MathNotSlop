@@ -19,6 +19,20 @@ Use the [LaTeX template](templates/latex/note-template.tex) and [shared style pa
 
 Explain the original setup in a sentence or two, then put a short **verbatim** quotation in a separate centered block and cite the exact source page and label. Use a Markdown block quote online. If the original words are unavailable, label a paraphrase and cite the source you actually used. State the new result separately, with full hypotheses and scope. Use **Related Work** to compare the exact statement and the decisive proof step against both the original literature and work from 2025 onward, including relevant AI-assisted results. Describe **AI Usage**, **AI Reviewers**, and Lean status separately where applicable.
 
+## Bibliography capitalization
+
+Check names and mathematical notation against the original publication. In a BibTeX
+`title`, the outer delimiters alone do not protect capitals. Use an extra pair of
+braces around each name, acronym or case-sensitive expression, for example
+
+```bibtex
+title = {One application of {Ptolemy}'s theorem},
+```
+
+Protect the whole title with double
+braces when its exact capitalization is intentional. Check the final PDF for
+names already lowercased in imported metadata or hand-written references.
+
 ## Build and check
 
-From the repository root, run `python3 tools/build_note.py path/to/note.tex`. It compiles twice, rejects overfull boxes, checks the top imprint and footer clearance, then replaces the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.
+From the repository root, run `python3 tools/build_note.py path/to/note.tex`. For notes with `\bibliography`, the builder runs BibTeX after the first LaTeX pass and then runs LaTeX twice more. With standard `plain`, `unsrt`, `alpha` and `abbrv`, it preserves the capitalization in the database and warns about entries whose titles would change under the original style. Add protective braces so direct BibTeX builds also work. Notes with inline bibliographies still use two LaTeX passes. The builder checks unresolved references, overfull boxes, the top imprint and footer clearance before replacing the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.

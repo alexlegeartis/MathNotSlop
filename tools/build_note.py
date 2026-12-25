@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,41 @@ from check_note_layout import check
 from note_numbers import registry
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def run_bibtex(aux, directory, env):
+    """Regenerate the bibliography in the build directory, preserving title case."""
+    data = aux.read_text(encoding="utf-8")
+    if not re.search(r"^\\bibdata\{", data, re.M):
+        return False
+
+    # Use BibTeX's own parser for nested braces, accents, math and macros.
+    # Only change the title formatter, never the style's sorting or name rules.
+    style = re.search(r"^\\bibstyle\{(plain|alpha|unsrt|abbrv)\}", data, re.M)
+    if style:
+        name = style[1]
+        path = subprocess.check_output(["kpsewhich", name + ".bst"], env=env, text=True).strip()
+        bst = Path(path).read_text(encoding="utf-8")
+        original = 'title "t" change.case$'
+        if bst.count(original) != 1:
+            raise ValueError(f"Unrecognized title formatter in {path}")
+        keep_case = """title duplicate$ "t" change.case$ =
+        'skip$
+        { "Protect capitals with braces in the title of " cite$ * warning$ }
+      if$
+      title"""
+        # Standard BibTeX styles require modified versions to have distinct names.
+        local = "slop-" + name
+        (aux.parent / (local + ".bst")).write_text(
+            bst.replace(original, keep_case), encoding="utf-8")
+        data = data[:style.start(1)] + local + data[style.end(1):]
+        aux.write_text(data, encoding="utf-8")
+
+    search = env.copy()
+    for key in ("BIBINPUTS", "BSTINPUTS"):
+        search[key] = os.pathsep.join([".", str(directory), env.get(key, ""), ""])
+    subprocess.run(["bibtex", aux.name], cwd=aux.parent, env=search, check=True)
+    return True
 
 
 def build(source):
@@ -29,13 +65,21 @@ def build(source):
             input_file = rf"\def\slopnotenumber{{{number}}}\input{{{source.name}}}"
         command = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
                    "-output-directory", tmp, input_file]
-        for _ in range(2):
+
+        def latex():
             result = subprocess.run(command, env=env, cwd=source.parent,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
                 result.check_returncode()
+
+        latex()
+        if run_bibtex(Path(tmp) / (source.stem + ".aux"), source.parent, env):
+            latex()
+        latex()
         log = (Path(tmp) / (source.stem + ".log")).read_text(errors="replace")
+        if "There were undefined references" in log or "There were undefined citations" in log:
+            raise ValueError("unresolved citations or references in the final LaTeX pass")
         if "Overfull \\hbox" in log or "Overfull \\vbox" in log:
             for line in log.splitlines():
                 if line.startswith("Overfull "):

@@ -25,6 +25,8 @@ Use the README catalogue's Status cell for the precise scope and what remains op
 
 Include a dedicated Related Work section in both the PDF and the Markdown proof. Compare the exact statement and the main proof step against the original literature and work from 2025 onward through the date of publication, including AI-assisted preprints and equivalent formulations. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
 
+Follow the [bibliography capitalization guide](STYLE.md#bibliography-capitalization) when preparing references. Protect names in BibTeX titles and verify the rendered bibliography.
+
 ## Attribution
 
 Name the mathematical authors in the byline. Identify the person who posted the note separately when known. Record any AI credit below the authors and as a standalone sentence in the note README, such as **Assisted by OpenAI Dot** or **Research led by OpenAI Dot**, according to what it did. Add the actual model and reasoning level in parentheses when recorded. The [series imprint](STYLE.md#first-page) goes above the title; the shared LaTeX package and website add it. Do not list the tool as a mathematical author.
