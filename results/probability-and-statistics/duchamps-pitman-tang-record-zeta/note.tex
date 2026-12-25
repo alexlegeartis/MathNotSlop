@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{An explicit zeta polynomial for the weak-record repetition count (2017)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Duchamps, Pitman and Tang (2017) conjectured that each probability in the distribution of the number of repeated values in a particular weak-record chain is a rational linear combination of the individual Riemann zeta values. We prove their Conjecture 5.2 and give the requested explicit formula for every time and every count. The bivariate generating function has a simple digamma expression, obtained by solving the weighted transition resolvent and evaluating a beta integral. In particular all coefficients in the zeta representation are dyadic.
+\end{abstract}
+
+\section{The question and result}
+In \cite[p.~19, Conjecture 5.2]{preprint}, and in the published version \cite[p.~5749]{dpt}, Duchamps, Pitman and Tang ask for an explicit formula for the law of $C_k^{1,1}$, the number of empty intervals in a specified uniform stick-breaking experiment, and conjecture that each probability is a rational linear combination of $1,\zeta(2),\ldots,\zeta(k)$. Their Eq.~(2.11) identifies this law with the repetition count of the weak-record Markov chain starting at $Q_0=1$, whose transition probabilities, in the $\theta=1$ case of their Section 5, are
+\[
+ q(m,n)=\frac{m}{n(n+1)}\,\boldsymbol 1_{\{n\ge m\}}.
+\]
+We use this exact distributional identification. Put
+\[
+ C_k=\sum_{i=1}^k\boldsymbol 1_{\{Q_i=Q_{i-1}\}},
+ \qquad P_k(w)=\mathbb E w^{C_k},\qquad C_0=0.
+\]
+The original paper gives the first moment in Proposition 5.1, the entire distribution for $k\le4$ in Table 1, and some special outcomes for every $k$. It also relates the infinite-horizon count to independent geometric record counts. We derive the full finite-time law.
+
+\begin{center}
+\emph{Original question (paraphrase).} Are the probabilities of $C_k^{1,1}=j$ rational linear combinations of $1,\zeta(2),\ldots,\zeta(k)$, with an explicit formula?
+\end{center}
+
+\paragraph{Theorem.}
+For each $k\ge1$,
+\begin{equation}\label{polynomial}
+\boxed{\begin{split}
+ P_k(w)={}&2^{-k}(w-1)^k\\
+ &+\sum_{m=0}^{k-1}(2-2^{-m})(w-1)^m w^{k-1-m}\\
+ &+\sum_{s=2}^k(2-2^{-(k-s)})(w-1)^{k-s}(1-w^{s-1})\zeta(s).
+\end{split}}
+\end{equation}
+Thus the probability of $C_k^{1,1}=j$ is the coefficient of $w^j$ in this finite polynomial, answering Conjecture 5.2 for all $k,j$. Explicitly let $b(n,j)=(-1)^{n-j}\binom nj$ for $0\le j\le n$, and $b(n,j)=0$ otherwise. Then
+\[
+\begin{split}
+ \mathbb P(C_k^{1,1}=j)={}&2^{-k}b(k,j)
+ +\sum_{m=0}^{k-1}(2-2^{-m})b(m,j-k+1+m)\\
+ &+\sum_{s=2}^k(2-2^{-(k-s)})
+ \big[b(k-s,j)-b(k-s,j-s+1)\big]\zeta(s).
+\end{split}
+\]
+Every coefficient in this representation is an integer divided by $2^k$. This makes no assertion about linear independence of the zeta values.
+
+In generating-function form, write $a=z(w-1)$, $b=zw$ (this scalar $b$ is distinct from the binomial shorthand above), and let $\psi=\Gamma'/\Gamma$ be the digamma function. For each fixed $w$ and all $z$ sufficiently close to zero,
+\begin{equation}\label{gf}
+ F(z,w):=\sum_{k\ge0}z^kP_k(w)
+ =\frac{2}{2-a}
+ \left[1-\frac{z}{1-a}\big(\psi(1-z)-\psi(2-b)\big)\right].
+\end{equation}
+
+\section{The weighted Markov resolvent}
+Define
+\[
+ V_n(z,w)=\sum_{k\ge0}z^k\mathbb E
+ [w^{C_k}\boldsymbol 1_{\{Q_k=n\}}],\qquad n\ge1.
+\]
+For fixed complex $w$, all sums over $k,n$ converge absolutely when $|z|\max(1,|w|)<1$. Inserting a factor $w$ on a repeated-value transition yields
+\[
+ V_n=\boldsymbol1_{\{n=1\}}
+ +\frac{z}{n(n+1)}\sum_{m<n}mV_m+\frac{b}{n+1}V_n.
+\]
+Let $A_n=\sum_{m\le n}mV_m$, $A_0=0$. Then
+\[
+ A_1=\frac{2}{2-b},\qquad
+ A_n=\frac{n+1-a}{n+1-b}A_{n-1}\quad(n\ge2).
+\]
+The product telescopes into gamma functions:
+\[
+ A_n=\frac{2\Gamma(2-b)}{\Gamma(3-a)}
+ \frac{\Gamma(n+2-a)}{\Gamma(n+2-b)}.
+\]
+In particular $A_n=O(n^{\operatorname{Re}z})$ by the gamma ratio asymptotic. For $z$ near zero we have $A_n/n\to0$, and summation by parts gives
+\begin{equation}\label{sum}
+ F(z,w)=\sum_{n\ge1}\frac{A_n-A_{n-1}}n
+ =\sum_{n\ge1}\frac{A_n}{n(n+1)}.
+\end{equation}
+
+\section{Beta integral and digamma simplification}
+First take real negative $z$ sufficiently close to zero, so $\delta=a-b=-z>0$. The classical beta integral gives
+\[
+ \frac{\Gamma(n+2-a)}{\Gamma(n+2-b)}
+ =\frac1{\Gamma(\delta)}
+  \int_0^1 t^{n+1-a}(1-t)^{\delta-1}\,dt .
+\]
+The geometric and logarithmic series give the elementary identity
+\[
+ \sum_{n\ge1}\frac{t^n}{n(n+1)}
+ =1+(t^{-1}-1)\log(1-t),\qquad 0<t<1.
+\]
+Substitute into \eqref{sum} and interchange the sum with the integral, justified by integrability of $t^{1-\operatorname{Re}a}(1-t)^{\delta-1}$ times the bounded nonnegative power series. With $B(x,y)$ the beta function, the result is
+\[
+ \frac{2\Gamma(2-b)}{\Gamma(3-a)\Gamma(\delta)}
+ \left[B(2-a,\delta)
+       +\left.\frac{\partial}{\partial y}B(1-a,y)\right|_{y=\delta+1}\right].
+\]
+Since $\partial_y B(x,y)=B(x,y)(\psi(y)-\psi(x+y))$ and $1-a+\delta+1=2-b$, the first contribution is $2/(2-a)$ and the second is
+\[
+ \frac{2\delta}{(2-a)(1-a)}\big(\psi(1+\delta)-\psi(2-b)\big).
+\]
+Using $\delta=-z$ proves \eqref{gf} for negative real $z$ near zero. Both sides are analytic on a complex neighborhood of zero for fixed $w$, so the equality holds throughout that neighborhood.
+
+Finally the classical digamma expansion and recurrence \cite[\S5.7]{dlmf} read
+\[
+ \psi(1-x)=-\gamma_{\mathrm E}
+ -\sum_{r\ge1}\zeta(r+1)x^r,\qquad
+ \psi(2-b)=\psi(1-b)+(1-b)^{-1}.
+\]
+Thus \eqref{gf} becomes
+\[
+ F=\frac1{1-a/2}+
+   \frac{z}{(1-a/2)(1-a)(1-b)}
+   +\frac{z}{(1-a/2)(1-a)}
+      \sum_{r\ge1}\zeta(r+1)(1-w^r)z^r .
+\]
+Because
+\[
+ \frac1{(1-u/2)(1-u)}=\sum_{m\ge0}(2-2^{-m})u^m,
+\]
+taking the coefficient of $z^k$ proves \eqref{polynomial}. The powers $(w-1)^m$, $w^{k-1-m}$ and $1-w^{s-1}$ immediately yield the scalar binomial formula.
+
+\section{Checks and relation to known cases}
+At $w=1$ the generating function \eqref{gf} reduces to $(1-z)^{-1}$. The coefficient of $w^k$ in \eqref{polynomial} is $2^{-k}$, as is also evident from the probability of remaining at state 1 for all $k$ transitions. Differentiating \eqref{polynomial} at $w=1$ gives, for $k\ge2$,
+\[
+ \mathbb E C_k=\tfrac12+k-(k-1)\zeta(k),
+\]
+and $\mathbb E C_1=1/2$, recovering \cite[Proposition 5.1]{dpt}. For example the entire new polynomial at $k=5$ is specified by the integer coefficient table below, where row $j$ is divided by $32$ and dotted with $(1,\zeta(2),\zeta(3),\zeta(4),\zeta(5))$.
+\[
+ \begin{array}{c|rrrrr}
+ j&1&\zeta(2)&\zeta(3)&\zeta(4)&\zeta(5)\\\hline
+ 0&61&-60&56&-48&32\\
+ 1&-303&240&-112&48&0\\
+ 2&598&-360&0&0&0\\
+ 3&-578&240&112&48&0\\
+ 4&253&-60&-56&-48&-32\\
+ 5&1&0&0&0&0
+ \end{array}
+\]
+The formula also reproduces every coefficient in the authors' Table 1 for $k\le4$. The proof uses the weak-record transition already established in their work; the new step is the bivariate weighted resolvent and its beta evaluation, which removes the general finite-time restriction.
+
+\section{Related Work}
+The original first moment, special outcomes and finite-time table are credited in \cite{preprint,dpt}. This proof instead evaluates the weighted resolvent for all times. The standard digamma expansion is recorded in \cite{dlmf}. Searches of 2025--2026 literature and Left to Solve did not identify a matching complete formula; no claim of absolute priority is made.
+
+\section*{AI Usage}
+OpenAI Dot developed the generating-function argument and prepared the exposition.
+\section*{AI Reviewers}
+A separate root OpenAI Dot research thread independently checked the original definitions, recurrence, gamma product, summation by parts, beta derivative, and coefficient extraction.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

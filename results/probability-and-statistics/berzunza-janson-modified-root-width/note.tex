@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{All width moments for conditioned Galton--Watson trees with a modified root (2020)}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problems 9.3 and 9.4 of Berzunza Ojeda and Janson (2020). For a critical finite-variance Galton--Watson tree conditioned on its size, a different offspring distribution at the root does not destroy sub-Gaussian width tails if its size-biased truncated first moment is slowly varying in each feasible lattice residue. In particular a finite root mean suffices, and some infinite-mean root laws are allowed. The ordinary width limit and all positive moments converge. The condition also exactly characterizes negligibility of the conditioned root degree on the square-root scale.
+\end{abstract}
+
+\section{The problems and result}
+Berzunza Ojeda and Janson \cite[p.~22, Problems 9.3--9.4]{preprint} (journal version \cite[p.~387]{bj}) proved a width limit for conditioned modified-root Galton--Watson trees under a finite-variance assumption at the root. Problem 9.3 asks for the bound $\mathbb E W_n^r=O(n^{r/2})$ for every $r>0$ under those assumptions. Problem 9.4 asks whether the root variance condition can be discarded. Their Theorem 9.1 already yields distributional width convergence under a finite first root moment. We establish the missing uniform moment bounds and go beyond finite mean.
+
+Let $\xi$ have offspring probabilities $p$ with $\mathbb E\xi=1$ and $0<\sigma^2=\operatorname{Var}\xi<\infty$. At the root only, use offspring probabilities $p^0=(p_d^0)_{d\ge0}$. Condition the tree on having $n$ vertices, and let $D$ be its root degree and $W_n$ its maximum generation size. As usual, consider only sizes having positive probability. If $h$ is the greatest common divisor of the positive support of $p$, then $p_0>0$ and all attainable forest sizes with $d$ trees are congruent to $d$ modulo $h$. For each residue $j$ for which some $d\ge1$ has $d\equiv j\pmod h$ and $p_d^0>0$, set
+\[
+ H_j(u)=\sum_{\substack{1\le d\le u\\d\equiv j\pmod h}}d p_d^0.
+\]
+
+\begin{center}
+\emph{Original question (paraphrase).} Do all positive moments of the normalized width remain bounded under Theorem 9.2, and is the finite second moment at the root necessary?
+\end{center}
+
+\paragraph{Theorem.}
+If each such $H_j$ is slowly varying at infinity, then there are constants $C,c>0$ such that for every feasible $n$ and $x\ge0$,
+\begin{equation}\label{tails}
+ \mathbb P(W_n\ge x\sqrt n)\le Ce^{-cx^2}.
+\end{equation}
+Furthermore,
+\[
+ \frac{W_n}{\sqrt n}\Rightarrow \sigma W,\qquad
+ \lim_{n\to\infty}\mathbb E\left(\frac{W_n}{\sqrt n}\right)^r
+ =\sigma^r\mathbb E W^r\quad(r>0),
+ \qquad W=\frac12\sup_{x\ge0}L_e(x),
+\]
+where $L_e$ is the local time of a standard Brownian excursion with the same normalization as in \cite[Eq.~(9.8)]{preprint}. In addition, along the feasible residue $n-1\equiv j\pmod h$, the conditional degree satisfies $D/\sqrt n\to0$ in probability if and only if $H_j$ is slowly varying.
+
+Every root distribution with finite positive mean satisfies the hypothesis, as each nonzero $H_j$ approaches a positive constant. The infinite-mean law $p_d^0=6/(\pi^2d^2)$ for $d\ge1$ also satisfies it, with $H_j(u)\sim6\log(u)/(h\pi^2)$. Hence Problem 9.3 is affirmative and the finite root variance in Problem 9.4 is unnecessary. The criterion on $H_j$ concerns root-degree negligibility; we do not assert that it is necessary for the width limit itself.
+
+\section{Joint endpoint and range bounds}
+Write $Y_i=\xi_i-1$ for independent copies, $S_k=\sum_{i=1}^kY_i$, $S_0=0$, and $R_N=\max_{k\le N}S_k-\min_{k\le N}S_k$. The centered increments satisfy $Y_i\ge-1$ and have finite variance. The lattice local central limit theorem gives
+\[
+ \sup_z\mathbb P(S_m=z)\le C/\sqrt m,\qquad
+ \mathbb P(S_N=-d)=\frac{h}{\sigma\sqrt{2\pi N}}
+   \left(e^{-d^2/(2\sigma^2 N)}+o(1)\right)
+\]
+uniformly for accessible $d\le K\sqrt N$, for each fixed $K$. Accessibility here is $d\equiv N\pmod h$; this congruence is sufficient for all sufficiently large $N$ in this displayed central range.
+
+For $0\le\theta\le1$, we have $\mathbb E e^{-\theta Y_1}\le e^{C\theta^2}$. Indeed the Taylor remainder for nonnegative $Y_1$ is bounded by $\theta^2Y_1^2/2$, and the negative part is bounded. The exponential maximal inequality, optimized at a constant multiple of $u/N$, yields
+\[
+ \mathbb P\!\left(\min_{k\le m}S_k<-u\right)
+ \le e^{-cu^2/N}\qquad(m\le N,\ 0\le u\le N).
+\]
+For $u>N$ the event is impossible. On $S_N=-d$ with $d\ge1$, the event $R_N>u$ forces a negative prefix below $-u/2$ in either the forward or reversed increment sequence. Split that sequence into two blocks of lengths $\lfloor N/2\rfloor,\lceil N/2\rceil$. One of the blocks has a negative prefix, measured from its own start, below $-u/4$. Conditioning on that block, the exact endpoint event has probability at most $C/\sqrt N$ by the local bound for the other independent block. The maximal inequality and a union bound give
+\[
+ \mathbb P(R_N>u,S_N=-d)\le C N^{-1/2}e^{-cu^2/N}.
+\]
+This covers $u>N$ as well: on a negative total endpoint the total absolute size of negative increments is at most $N$, bounding the range by $N$. Similarly, one of the block sums is at most $-d/2$ on the endpoint event, giving $\mathbb P(S_N=-d)\le C N^{-1/2}e^{-cd^2/N}$. Taking the geometric mean of the two bounds (with constants adjusted) proves
+\begin{equation}\label{joint}
+ \mathbb P(R_N>u,S_N=-d)\le
+ C N^{-1/2}\exp[-c(u^2+d^2)/N].
+\end{equation}
+The same mechanism underlies the ordinary-root width estimate of Addario-Berry, Devroye and Janson \cite[Section 4]{abd}. The joint estimate before division by the conditioning probability is important when $d$ varies.
+
+\section{Cyclic queues and mixing}
+After a root with degree $d$, breadth-first exploration of the $d$ ordinary subtrees is described by the queue $d+S_k$. Total forest size $N=n-1$ means $S_N=-d$ and $d+S_k>0$ for $k<N$. The cycle lemma gives exactly $d$ valid cut positions among the $N$ cyclic rotations, counted with multiplicity. For completeness, reverse and negate the increment list so that its integer increments are at most $1$ and have total $d>0$. Extend its partial sums by $A_{k+N}=A_k+d$ for all integer $k$; a valid strictly-positive-prefix cut is exactly a last visit to its level. Every integer level is visited because upward jumps are at most one, and has a last visit since $A_k\to+\infty$ as $k\to+\infty$. Translation by $N$ raises the level by $d$, proving the count. Strict positivity after reversal is equivalent to the original queue remaining positive before its terminal zero.
+
+The width is bounded by the maximum queue length. For any rotated list, its prefix sum is a difference of two original partial sums, possibly minus $d$ at a wrap; thus the queue never exceeds $d+R_N\le2R_N$. Cyclic exchangeability, the exact count and \eqref{joint} imply
+\[
+ \mathbb P(\text{forest size }N,\ \text{width}>u\mid d)
+ \le C dN^{-3/2}e^{-c(u^2+d^2)/N}.
+\]
+The same cycle lemma gives exactly
+$\mathbb P(\text{forest size }N\mid d)=(d/N)\mathbb P(S_N=-d)$ (the Dwass formula).
+
+Put $w_d=d p_d^0$ and $j=N\bmod h$. The normalizing sum for the conditioned root law is
+\[
+ Z_N=\sum_{d\equiv j}w_d\,\mathbb P(S_N=-d)
+ \ge cN^{-1/2} H_j(\sqrt N)
+\]
+by the lower local central limit bound. Mixing the joint width estimate yields
+\[
+ \mathbb P(W_n>u)\le C e^{-cu^2/N}
+ \frac{\sum_{d\equiv j} w_d e^{-cd^2/N}}{H_j(\sqrt N)}.
+\]
+Slow variation and monotonicity give $H_j(2v)\le2H_j(v)$ for all sufficiently large $v$. Iterating over dyadic shells, the displayed ratio is at most $1+\sum_{k\ge0}2^{k+1}e^{-c4^k}$, a finite constant. There are finitely many residues; finitely many small sizes and the root-only tree can be absorbed into the constants. This proves \eqref{tails} and uniform bounds for every positive power of $W_n/\sqrt n$.
+
+\section{Root-degree criterion}
+The conditional probability of $D=d$ is $w_d\mathbb P(S_N=-d)/Z_N$. If $H_j$ is slowly varying, then
+$H_j(K\sqrt N)-H_j(\epsilon\sqrt N)=o(H_j(\sqrt N))$ for each fixed $0<\epsilon<K$. The local upper bound controls this part, and the same dyadic estimate with the factor $e^{-cd^2/N}$ makes the part $d>K\sqrt N$ arbitrarily small as $K\to\infty$. The lower bound for $Z_N$ gives $D/\sqrt N\to0$ in probability.
+
+Conversely, assume this negligibility along the fixed feasible residue. The conditional mass on $d\le\epsilon\sqrt N$ tends to one, so the upper local bound implies $Z_N\le C H_j(\epsilon\sqrt N)/\sqrt N$. The lower local bound on $\epsilon\sqrt N<d\le\sqrt N$ then gives
+\[
+ H_j(\sqrt N)-H_j(\epsilon\sqrt N)
+ \le C\sqrt N Z_N\,\mathbb P(\epsilon\sqrt N<D\le\sqrt N\mid n)
+ =o(H_j(\epsilon\sqrt N)).
+\]
+Hence $H_j(\epsilon\sqrt N)/H_j(\sqrt N)\to1$. Every sufficiently large $N$ in the feasible residue is attainable by the local theorem with one fixed $d$ of positive root mass. The grid $\sqrt N$ in this residue has successive ratios tending to one. Monotonicity transfers the limit to every real argument: sandwich at consecutive grid points and use any fixed smaller positive multiplier than $\epsilon$ for the lower bound. Reciprocation covers multipliers larger than one. This proves slow variation.
+
+\section{Distributional convergence and all moments}
+For finite root mean the distributional width convergence is already contained in \cite[Theorem 9.1]{bj}. We prove the extension to the stated slowly varying case. First take deterministic admissible $d=d_N=o(\sqrt N)$, $d\ge1$. Let $X$ be the size of one ordinary unconditioned tree. The cycle formula and local theorem give
+\[
+ \mathbb P(X=k)\le Ck^{-3/2},\qquad
+ \mathbb P(X=k)\sim c_0 k^{-3/2}\quad(k\equiv1\bmod h),
+ \qquad c_0=\frac{h}{\sigma\sqrt{2\pi}}.
+\]
+For $d$ independent sizes $X_i$,
+\[
+ \mathbb P\left(\sum_{i=1}^dX_i=N\right)
+ \sim c_0dN^{-3/2}.
+\]
+The total $M$ of an unconditioned forest of $d-1$ trees satisfies $M/N\to0$ in probability. Indeed a union bound for any size greater than $\epsilon N$ and a Markov bound on the sum truncated at $\epsilon N$ give probability at most $C_\epsilon d/\sqrt N$ for $M>\epsilon N$.
+
+In the $d$-forest conditioned to have total size $N$, delete the unique tree of size $>N/2$ if such a tree exists, preserving the relative order of the other components. The resulting subprobability law on the remaining forest has density, relative to the unconditioned $(d-1)$-forest,
+\[
+ L_N=\frac{d\,\mathbb P(X=N-M)}
+ {\mathbb P(X_1+\cdots+X_d=N)}\,\boldsymbol 1_{\{M<N/2\}}.
+\]
+The factor $d$ accounts for the possible positions of the giant. The residues are correct because $M\equiv d-1\pmod h$. The preceding size estimates give $L_N\to1$ in probability and a uniform bound, so $\mathbb E|L_N-1|\to0$. Consequently the giant exists with probability tending to one, has size $N-o_{\mathbb P}(N)$, and the remaining forest is asymptotically unconditioned in total variation.
+
+Its total generation sizes under the unconditioned law are a nonnegative critical martingale starting from $d-1$. Doob's inequality bounds the probability that their maximum exceeds $\delta\sqrt N$ by $(d-1)/(\delta\sqrt N)=o(1)$. The same conclusion holds for the remaining conditional forest. Conditional on the remaining forest, the giant has the ordinary Galton--Watson law conditioned on its size. The standard ordinary width limit \cite[Theorem 1.2 and Eq.~(9.7)]{preprint} therefore yields convergence of its width divided by $\sqrt N$ to $\sigma W$, because its size divided by $N$ tends to one. The total width differs from the giant width by at most the maximum generation size of the remaining forest. This proves the claimed limit for every sequence of admissible $d=o(\sqrt N)$.
+
+The root-degree criterion gives conditional $D/\sqrt N\to0$. Choose deterministic $\epsilon_N\downarrow0$ with $\mathbb P(D>\epsilon_N\sqrt N\mid n)\to0$. The deterministic-sequence convergence is uniform for $d\le\epsilon_N\sqrt N$: otherwise for a bounded continuous test function a violating subsequence would select an admissible sequence $d=o(\sqrt N)$ contradicting what was just proved. Mixing establishes the same limit for random $D$. Finally the uniform tail \eqref{tails} implies uniform integrability of every positive power and thus convergence of all those moments.
+
+\section{Related Work}
+The original finite-mean distributional limit and ordinary conditioned-tree width limit in \cite{preprint,bj} are prior. The joint random-walk bridge argument extends the ordinary-root method of \cite{abd}. Searches of later work, including 2025--2026 and the Left to Solve catalogue, did not identify an exact resolution of the two modified-root moment questions; we make no priority claim.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the exposition. 
+\section*{AI Reviewers}
+A separate root OpenAI Dot research thread independently checked the primary statements, the joint bridge estimate, cyclic count, residuewise mixing, root criterion, and giant-deletion argument.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
