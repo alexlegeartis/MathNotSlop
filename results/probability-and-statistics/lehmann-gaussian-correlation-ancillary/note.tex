@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Atomless ancillaries in algebraically constrained exponential families}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lehmann's question about a nonconstant ancillary measurable with respect to the minimal sufficient statistic for the correlation of a centered bivariate Gaussian was repeated by Lehmann and Romano (2005) and Kagan and Malinovsky (2013). We prove a stronger statement: every natural exponential family with a positive continuous base density on an open domain and parameters constrained by a nonzero polynomial admits a deterministic uniform ancillary. The construction uses compactly supported differential null functions and a dyadic probability-kernel martingale that converges to a point mass.
+\end{abstract}
+\section{The historical question}
+For a sample of centered bivariate Gaussian observations with unit marginal variances and unknown correlation $\rho$, Lehmann \cite[pp.~545--546]{lehmann} discusses the absence of a known nonconstant ancillary within the sufficient statistic
+\[
+ T=\left(\sum_i(X_i^2+Y_i^2),\sum_iX_iY_i\right).
+\]
+Lehmann explicitly leaves nonexistence unproved in a footnote and suggests the methods of Unni \cite{unni}. The question is repeated in \cite[pp.~397--398]{lr}; Kagan and Malinovsky \cite[p.~1969]{km} explicitly state that existence of an ancillary within this minimal sufficient sigma-field remains open. This is different from the classical Nile model with exponential observations, and from the known nonexistence of nonconstant UMVUEs in the Gaussian correlation model. The finite-area obstruction of Flatto and Shepp, described in \cite{km}, addresses only sets of finite planar Lebesgue measure.
+\begin{theorem}
+Let $\Omega\subset\mathbb R^d$ be open, $h:\Omega\to(0,\infty)$ continuous, and $\{P_\eta:\eta\in E\}$ a nonempty family of probability measures with densities $C_\eta h(x)e^{\eta\cdot x}$ on $\Omega$. If a nonzero real polynomial $P$ vanishes on $E$, there exists a Borel map $U:\Omega\to[0,1]$ which has uniform distribution under every $P_\eta$.
+\end{theorem}
+\begin{proof}
+Fix $\eta_0\in E$ and let $\mu=P_{\eta_0}$. Its density is continuous and positive on $\Omega$, so $\mu$ and Lebesgue measure are equivalent there. Denote the degree of $P$ by $m\ge1$ and its leading homogeneous part by $P_m$. Choose a real smooth function $\phi$ compactly supported in the unit ball with $P_m(-\partial)\phi$ not identically zero; for example prescribe a suitable monomial jet near the origin and use a cutoff.
+
+\paragraph{Local null functions.} For each relatively compact open $K\subset\Omega$ with closure in $\Omega$, and a small ball $B=B(c,r)$ with closure in $K$, let $\phi_B(x)=r^m\phi((x-c)/r)$. Then
+\[
+ P(-\partial)\phi_B(x)=P_m(-\partial)\phi((x-c)/r)+O(r)
+\]
+uniformly as $r\to0$. Its rescaled squared Lebesgue norm stays positive. Choose a constant $L_K$ sufficiently large and define $q_B=P(-\partial)\phi_B/(L_Kh)$, extended by zero off $B$. For all sufficiently small such balls,
+\[
+ |q_B|\le1,\qquad \int q_B^2\,d\mu\ge c_K|B|,
+ \qquad \int q_B\,dP_\eta=0\quad(\eta\in E).
+ \tag{1}
+\]
+Here $c_K>0$ is uniform over the centers and small radii, since $h$ and the reference density are continuous and strictly positive on $\overline K$. The last equality follows by integration by parts against $e^{\eta\cdot x}$ and $P(\eta)=0$. This is a local differential null construction already given by Unni \cite[Lemma~1.11, pp.~16--17]{unni}, who credits Wijsman's method \cite{wijsman}. The next steps turn null functions into an exact nonrandomized ancillary.
+
+\paragraph{Rounding dyadic kernels.} Let $K_j$ be a relatively compact open exhaustion of $\Omega$. Schedule each triple $(I,j,l)$ infinitely often, where $I$ ranges over dyadic subintervals of $[0,1)$, $j\ge1$ and $l\ge3$. At its step write $\varepsilon=1/l$. Construct kernels from $\Omega$ to $[0,1)$ on an auxiliary probability space of independent fair signs. Initially the kernel is uniform at every $x$. At each finite stage it has continuous nonnegative masses $p_C(x)$ on a finite dyadic partition, summing to one, with uniform conditional density within each cell. The invariant is that its marginal under each $P_\eta$ is uniform, for every realized finite history. Refine the partition when necessary so the target interval $I$ is a union of cells, dividing masses in proportion to lengths without changing the kernel.
+
+Write $p_I=\sum_{C\subset I}p_C$, and let $V=\{x\in K_j:\varepsilon<p_I(x)<1-\varepsilon\}$. If $V$ is nonempty, use the continuity of the finitely many $p_C$ to choose arbitrarily small balls centered at points $c\in V$ with closures in $V$, so (1) holds and $p_C(x)\ge p_C(c)/2$ on the ball whenever $p_C(c)>0$. The Vitali covering theorem gives finitely many disjoint such balls with total volume at least $|V|/2$. For a ball with center $c$, define two constant probability vectors on the partition by
+\[
+ v_C^+=\frac{p_C(c)\mathbf1_{C\subset I}}{p_I(c)},\qquad
+ v_C^-=\frac{p_C(c)\mathbf1_{C\cap I=\varnothing}}{1-p_I(c)}.
+\]
+With independent fair signs $e_B$, update every cell mass by
+\[
+ p'_C(x)=p_C(x)+\frac{\varepsilon}{2}\sum_B e_Bq_B(x)(v_C^+-v_C^-).
+ \tag{2}
+\]
+At each $x$ at most one ball contributes. A subtraction is at most $p_C(c)/2\le p_C(x)$, since both denominators exceed $\varepsilon$, and vanishes if $p_C(c)=0$. The updated masses are continuous, nonnegative, and sum to one. Equation (1) preserves their integrated values under every $P_\eta$, so the invariant holds. Empty $V$ requires no update. Ball choices can be fixed for every finite history: there are only countably many histories in the resulting finitely branching tree.
+
+\paragraph{Energy and the limiting statistic.} For every fixed dyadic interval $I$ and $x$, let $p_I^n(x)$ denote its mass at stage $n$, using the within-cell uniform law also for finer intervals. These masses are bounded martingales in the construction randomness by (2); refinements leave them unchanged. At a step scheduled for $(I,j,l)$, the increase in $\int(p_I^n)^2d\mu$ in conditional expectation is
+\[
+ \frac{\varepsilon^2}{4}\sum_B\int q_B^2d\mu
+ \ge\frac{\varepsilon^2c_{K_j}}8|V|.
+	ag{3}
+\]
+At any other step it is nonnegative, by the martingale property. The energy is bounded by one. Thus for each fixed triple, the expected sum of the volumes $|V|$ along the scheduled steps is finite, and those volumes tend to zero almost surely.
+
+Bounded martingale convergence, countability of dyadic intervals, and Fubini with $\mu$ allow us to fix a single realization of all signs for which the masses converge for every dyadic interval at $\mu$-almost every $x$, and the volume conclusion holds simultaneously for every triple. If for some $I$ the limiting mass were strictly between zero and one on a positive-measure set, there would be a $K_j$ and an $l$ on which a positive-measure subset has limit in $(2/l,1-2/l)$. Eventually each point of that subset lies in $V$ on the steps for $(I,j,l)$; Fatou contradicts $|V|\to0$. Thus every limiting mass is zero or one almost everywhere.
+
+Passing to limits preserves the finite partition sums and consistency of parent and child masses. At almost every $x$ the limit selects one nested dyadic path, with bits $b_k(x)$. Define the Borel map $U(x)=\sum_{k\ge1}2^{-k}b_k(x)$ there, arbitrarily elsewhere. For each $\eta$ we have absolute continuity with respect to $\mu$, so dominated convergence and the invariant give probability $2^{-k}$ for each binary prefix of length $k$. Consequently the bit law is that of fair independent bits and $U$ is uniform. Dyadic endpoint ambiguities have probability zero. The exceptional set is common to all $\eta$; there is no intersection of uncountably many construction-randomness events. After fixing the one realization, $U$ is deterministic as required.
+\end{proof}
+\section{The Gaussian correlation question}
+For each observation rotate to $(U_i,V_i)=((X_i+Y_i)/\sqrt2,(X_i-Y_i)/\sqrt2)$. The components are independent Gaussian with variances $1+\rho$ and $1-\rho$. Hence $a=\sum U_i^2$ and $b=\sum V_i^2$ are independent gammas of shape $n/2$, with joint density proportional to
+\[
+ (ab)^{n/2-1}e^{\eta_1a+\eta_2b},\qquad
+ \eta_1=-\frac1{2(1+\rho)},\quad\eta_2=-\frac1{2(1-\rho)}.
+\]
+Their natural parameters satisfy $4\eta_1\eta_2+\eta_1+\eta_2=0$. The theorem applies on $(0,\infty)^2$ for every $n\ge1$ and $|\rho|<1$. Since $T=(a+b,(a-b)/2)$ is invertibly equivalent to $(a,b)$, the constructed uniform statistic is measurable with respect to exactly the required sufficient sigma-field. In particular any probability strictly between zero and one can be realized by a nonrandomized similar region. For $n=1$, its pullback to the original plane cannot have finite area, by the obstruction reported in \cite{km}; there is no contradiction.
+
+Unni’s local differential null function is not itself a nonrandomized ancillary; the martingale rounding step is the additional argument. The theorem makes no claim of an elementary formula or of efficient evaluation. It concerns a genuine ancillary distribution, not merely a statistic with parameter-independent expectation. Polynomial-constraint methods for incomplete families and UMVUEs are prior; the new step is the measured rounding of a probability kernel to a deterministic point.
+\section*{AI Usage}
+OpenAI Dot identified and screened the historical question, developed the local-null and dyadic-kernel rounding proof, and applied it to Gaussian correlation.
+\section*{AI Reviewers}
+OpenAI Dot independently checked the original open-question formulation, positive local energy, Vitali selection, cell-mass invariance, martingale convergence, common full-measure realization and gamma parameter identity. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
