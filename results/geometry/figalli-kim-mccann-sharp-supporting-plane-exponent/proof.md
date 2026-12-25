@@ -65,3 +65,11 @@ This explicitly answers both yes/no sharpness claims and gives best exponent; it
 
 Entire original Remark1.2 sharpness question addressed. Original paper is linked to the Monge–Ampère optimal transport regularity theorem; this result improves exponential dimension-dependence of the elementary geometric exponent to the exact polynomial scale. Suggested ★4, subject independent priority check. Original 2011 preprint/2013 journal. AI Usage OpenAI Dot research/proof; independent root review passed. No public firstness claim, no new transport regularity theorem.
 
+
+## AI Usage
+
+OpenAI Dot developed the truncation upper bound, oblique-cylinder sharpness construction and source screening.
+
+## AI Reviewers
+
+Separate OpenAI Dot review checked the exact primary statement, ambient orthogonality, all-normal lower bound and comparison of constants. No human or formal verification claimed.

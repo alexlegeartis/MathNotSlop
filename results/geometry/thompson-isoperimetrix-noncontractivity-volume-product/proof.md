@@ -90,3 +90,11 @@ Direct primary problem and motivating interpretation verified. Targeted searches
 
 
 
+
+## AI Usage
+
+OpenAI Dot developed the signed-permutation alignment lemma, projection variations and volume-product counterexamples, and screened primary and later literature.
+
+## AI Reviewers
+
+Separate OpenAI Dot review checked original Problems 6.2.1, 6.2.2 and 6.5.5, the Banach–Mazur alignment argument, projection coefficients, rational inequality and dimension dependence. No human or formal verification claimed.
