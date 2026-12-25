@@ -1,3 +1,7 @@
+# Priority correction (25 December 2026)
+
+Scott Schubr, [*Growth orders of k-abelian equivalence classes*](https://research.luminaryoddities.org/LO-2026-0300/v/1), 30 November 2026 (DOI [10.5281/zenodo.24694427](https://doi.org/10.5281/zenodo.24694427)), already proved the full original Open Problem 8.1. His Theorem 1.1 and Sections 2–4 use the same maximum constant, normalized arborescence calculation, two-loop binomial band overlap and full-support interpolation; his Section 6 includes the ordinary abelian tests. His Theorems 2.1 and 5.1 go further. The note posted 23 December was an independent rediscovery, not a new solution or alternative proof. We retain the original number and exposition but exclude it from the count of new solutions.
+
 # Original problem and results
 
 Two words are $k$-abelian equivalent if the multiplicities of all factors of lengths at most $k$ agree. Karhumäki, Puzynina, Rao and Whiteland (Karhumäki et al. 2017, Open Problem 8.1) ask for which functions $f$ one can choose one word of each integer length $n$ with class size $\Theta(f(n))$. We fix the alphabet size $m$ and $k$ throughout. No monotonicity of $f$ or subsequence in $n$ is assumed.
@@ -46,7 +50,7 @@ For automatic coverage above $T_n$, use three letter counts $(n-j,v,j-v)$ with $
 
 #### Related work.
 
-The original paper’s Claim 4.1 gave selected polynomial and small-size examples. Its Proposition 4.7 is the classical last-exit formula, also related to Whittle’s transition-count formula (Whittle 1955). Our main new ingredient is the overlap of the run-composition bands and their connection to a full-support type path, not the formula for the size of a fixed class.
+The original paper’s Claim 4.1 gave selected polynomial and small-size examples. Its Proposition 4.7 is the classical last-exit formula, also related to Whittle’s transition-count formula (Whittle 1955). The same arguments already appeared in Schubr (2026), which our initial priority screen missed.
 
 #### AI Usage.
 

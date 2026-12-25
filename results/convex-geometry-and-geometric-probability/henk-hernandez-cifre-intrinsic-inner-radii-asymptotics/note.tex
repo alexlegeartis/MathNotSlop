@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\title{Sharp fixed-degree asymptotics for intrinsic volumes and successive inner radii}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Henk and Hern\'andez Cifre (2008) proposed a sharp dimension-independent lower bound on each intrinsic volume in terms of the squared successive inner radii. We refute it and determine the exact leading asymptotic of the optimal coefficient in every fixed positive degree \(i\) as the ambient dimension \(n\) grows. The coefficient is asymptotic to \((2\pi)^{i/2}/(\sqrt{i!}(\log n)^{i/2})\). The lower bound uses products of inscribed balls and mixed intrinsic volumes, and the matching upper bound uses a nested-ball construction and its Gaussian support function.
+\end{abstract}
+
+
+\section{Original conjecture and result}
+For a full-dimensional compact convex set \(K\subset\mathbb R^n\), let \(r_j(K)\) be the largest radius of a \(j\)-dimensional Euclidean ball contained in \(K\), in an arbitrary affine \(j\)-plane. This is the unbarred inner radius of Definition~1.1 in Henk--Hern\'andez Cifre~\cite{hh2008}. They suggest, on pp.~3 and~10 of their \href{https://page.math.tu-berlin.de/~henk/preprints/henk\%20hernandez\%26intrinsic\%20volumes\%20and\%20successive\%20radii.pdf\#page=10}{author preprint}, that the sharp lower bound should be
+\[
+ V_i(K)\ \ge\ \frac{2^i}{i!}
+   \sqrt{e_i(r_1(K)^2,\ldots,r_n(K)^2)},
+ \tag{1}
+\]
+where \(e_i\) is the degree-\(i\) elementary symmetric polynomial. They establish this bound in degrees \(n,n-1\) and a weaker bound in degree \(n-2\). The \(m\)-dimensional intrinsic volumes are normalized by
+\[
+ \vol_n(K+tB^n)=\sum_{m=0}^n \kappa_{n-m} V_m(K)t^{n-m}.
+\]
+
+\begin{theorem}
+For fixed positive integer \(i\), define
+\[
+ b_{n,i}=\inf_{K\subset\mathbb R^n}
+ \frac{V_i(K)}{\sqrt{e_i(r_1(K)^2,\ldots,r_n(K)^2)}},
+ \qquad n\ge i,
+\]
+where the infimum is over full-dimensional compact convex sets. Then
+\[
+ \boxed{\displaystyle
+ b_{n,i}\sim\frac{(2\pi)^{i/2}}{\sqrt{i!}(\log n)^{i/2}}
+ \quad(n\to\infty).}
+ \tag{2}
+\]
+In particular, (1) is false for every fixed positive \(i\) in sufficiently high dimensions. An origin-symmetric family achieves the asymptotic upper bound.
+\end{theorem}
+
+\section{Uniform control of products of radii}
+\begin{lemma}
+For \(1\le j_1<\cdots<j_i\le n\),
+\[
+ V_i(K)\ge\frac{2^i}{i^i i!}
+ \prod_{s=1}^i\sqrt{j_s}\,r_{j_s}(K).
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Choose an inscribed \(j_s\)-ball \(x_s+r_{j_s}B_{L_s}\), with \(L_s\) a linear subspace of dimension \(j_s\); approximating the radii and passing to a limit would also suffice. Their Minkowski average is contained in \(K\). Monotonicity, homogeneity and translation invariance imply
+\[
+ V_i(K)\ge i^{-i}V_i\left(\sum_{s=1}^i r_{j_s}B_{L_s}\right).
+\]
+For \(v\) uniform on the \(j\)-dimensional unit sphere, let \(\beta_j=\mathbb E|v_1|\le j^{-1/2}\). The unit ball of a \(j\)-plane is the Minkowski integral of the segments \([-v,v]/\beta_j\), as is seen by their support functions.
+Let \(M_i(A_1,\ldots,A_i)\) denote the mixed intrinsic volume, namely \(\binom ni/\kappa_{n-i}\) times the mixed volume with remaining \(n-i\) arguments \(B^n\); then \(M_i(A,\ldots,A)=V_i(A)\). It is nonnegative, continuous and Minkowski multilinear~\cite{schneider2014}. Expanding the last sum and retaining its mixed term gives
+\[
+ \begin{split}
+ V_i(K)&\ge i^{-i}i!M_i(r_{j_1}B_{L_1},\ldots,r_{j_i}B_{L_i})\\
+ &=\frac{2^i}{i^i}\left(\prod_s\frac{r_{j_s}}{\beta_{j_s}}\right)
+ \mathbb E\|v_1\wedge\cdots\wedge v_i\|,
+ \end{split}
+\]
+where the \(v_s\) are independent uniform unit vectors in \(L_s\).
+Indeed the coefficient of \(\prod t_s\) in \(V_i(\sum_s t_s[-v_s,v_s])\) is \(2^i\|v_1\wedge\cdots\wedge v_i\|\); this is just a parallelotope volume (zero when dependent). Continuity and multilinearity justify the segment integrals.
+Condition on \(W=\operatorname{span}(v_1,\ldots,v_{s-1})\). Then
+\[
+ \mathbb E\operatorname{dist}(v_s,W)
+ \ge \mathbb E\operatorname{dist}(v_s,W)^2
+ = 1-\frac{\tr(P_{L_s}P_W)}{j_s}
+ \ge 1-\frac{s-1}{j_s}\ge\frac1s.
+\]
+Use that a distance here is between zero and one and the covariance of the uniform unit vector in \(L_s\) is \(P_{L_s}/j_s\). Multiplying these conditional estimates in the wedge norm recurrence yields \(\mathbb E\|v_1\wedge\cdots\wedge v_i\|\ge1/i!\). This proves (3).
+\end{proof}
+
+\section{The sharp lower asymptotic}
+Put \(H_n=\sum_{j=1}^n1/j\sim\log n\), and choose \(k=\lceil\log n\rceil\) for large \(n\). At fixed \(i\),
+\[
+ e_i(1,1/2,\ldots,1/n)\sim H_n^i/i!,
+ \qquad e_i(1/k,\ldots,1/n)\sim H_n^i/i!.
+ \tag{4}
+\]
+The expansion of \(H_n^i\) counts the distinct-index terms \(i!\) times; terms with any coincident pair are \(O_i(H_n^{i-2}\sum_j j^{-2})\) when \(i\ge2\). For the second estimate, \(\sum_{j<k}1/j=o(H_n)\). The case \(i=1\) is immediate.
+
+Let \(a_i=(2\pi)^{i/2}/i!\). Since \(K\) contains a \(j\)-ball of radius \(r_j(K)\),
+\[
+ V_i(K)\ge V_i(B^j)r_j(K)^i,\qquad
+ V_i(B^j)=\binom ji\frac{\kappa_j}{\kappa_{j-i}}
+   \sim a_i j^{i/2}
+ \quad(j\to\infty).
+\]
+The last formula follows from \(\kappa_j=\pi^{j/2}/\Gamma(1+j/2)\). Uniformly for \(j\ge k\),
+\[
+ r_j(K)^2\le
+ \left(\frac{V_i(K)}{a_i(1-o(1))}\right)^{2/i}\frac1j.
+\]
+Summing products over increasing \(i\)-tuples with all indices at least \(k\) and using (4) gives an upper bound
+\((1+o(1))V_i(K)^2H_n^i/(a_i^2 i!)\) for their contribution to \(e_i(r_1^2,\ldots,r_n^2)\).
+For tuples with an index below \(k\), (3) gives individual bounds
+\[
+ \prod_s r_{j_s}^2\le
+ \left(\frac{i^i i!}{2^i}\right)^2 V_i(K)^2\prod_s j_s^{-1}.
+\]
+The sum of these weights is at most \(H_{k-1}H_n^{i-1}=o(H_n^i)\). Thus their total is \(o(V_i(K)^2H_n^i)\), uniformly in \(K\). Combining both estimates and rearranging,
+\[
+ b_{n,i}\ge (1-o(1))\,\frac{a_i\sqrt{i!}}{H_n^{i/2}}.
+ \tag{5}
+\]
+
+\section{A matching nested-ball construction}
+Let \(E_j=\operatorname{span}(e_1,\ldots,e_j)\) and
+\[
+ K_{n,k}=\operatorname{conv}\bigcup_{j=k}^n j^{-1/2}B_{E_j}.
+\]
+This centrally symmetric compact convex body is full-dimensional, since it contains \(n^{-1/2} B^n\). Since \(r_j(K_{n,k})\ge j^{-1/2}\) for \(j\ge k\), (4) shows that its squared-radius elementary symmetric polynomial is at least \((1-o(1))H_n^i/i!\).
+
+For a standard Gaussian vector \(G\),
+\[
+ h_{K_{n,k}}(G)=\max_{k\le j\le n}
+ \sqrt{(G_1^2+\cdots+G_j^2)/j}.
+\]
+Couple all dimensions by an infinite independent standard normal sequence. The strong law of large numbers makes the tail suprema converge to one almost surely as \(k\to\infty\). They are dominated by an integrable variable: for \(t\ge3\), the Gaussian-square moment generating function at \(1/4\) and a union bound give
+\[
+ \Pr\left\{\sup_{j\ge1}\sqrt{\frac{G_1^2+\cdots+G_j^2}{j}}>t\right\}
+ \le\sum_{j\ge1}e^{-jt^2/8}
+ =\frac{e^{-t^2/8}}{1-e^{-t^2/8}}.
+\]
+Indeed \(t^2/4-(\log2)/2\ge t^2/8\) in this range. Dominated convergence yields \(\mathbb E h_{K_{n,k}}(G)\to1\). The first intrinsic volume satisfies
+\[
+ V_1(K)=\sqrt{2\pi}\,\mathbb E h_K(G)
+\]
+by Kubota's formula, since the ratio of \(n\kappa_n/\kappa_{n-1}\) to \(\mathbb E\|G\|\) is \(\sqrt{2\pi}\). Thus \(V_1(K_{n,k})\to\sqrt{2\pi}\).
+
+The dimension-free Alexandrov--Fenchel consequence \(V_i(K)\le V_1(K)^i/i!\) is useful here. To see it, embed \(K\) isometrically into arbitrary dimension \(N\ge n\). Log-concavity of the mixed volumes \(W_j=V_N(K[j],B^N[N-j])\) gives \(W_i\le W_1^i/W_0^{i-1}\) (for lower-dimensional \(K\) use continuity). By the Steiner normalization,
+\[
+ V_i(K)\le \frac{\binom Ni}{N^i}
+ \frac{\kappa_{N-1}^{\,i}}{\kappa_{N-i}\kappa_N^{\,i-1}} V_1(K)^i.
+\]
+Intrinsic volumes do not depend on the embedding. For fixed \(i\), let \(N\to\infty\); the gamma-ratio estimate makes the second factor tend to one and the first tend to \(1/i!\).
+Consequently \(V_i(K_{n,k})\le(1+o(1))a_i\), and the ratio for these nested balls gives
+\[
+ b_{n,i}\le (1+o(1))\frac{a_i\sqrt{i!}}{H_n^{i/2}}.
+\]
+Combined with (5), this proves (2).
+
+\section*{Related work and scope}
+Henk--Hern\'andez Cifre~\cite{hh2008} demonstrate the sharp coefficient of (1) in the two highest degrees, and propose the dimension-independent formula generally. The counterexample here relies on nested sections rather than orthogonal cross-polytopes. The corrected asymptotic fixes \(i\) and lets \(n\) grow; it does not assert an exact finite-dimensional coefficient, nor does it address the separate conjecture on normalized intrinsic volumes of orthogonal cross-polytopes or the Perel'man--Pukhov radii quotient. Targeted searches and current public problem indexes did not locate an earlier exact refutation or this asymptotic; we do not claim absolute historical priority.
+
+\section*{AI Usage}
+The mathematical argument, literature screening and initial source draft were developed by OpenAI Dot's geometry research agent. Classical convex-geometric and probabilistic tools are cited or stated explicitly. No formal proof assistant was used.
+\section*{AI Reviewers}
+An independent review by the coordinating OpenAI Dot agent checked the exact source and radius convention, mixed intrinsic volume normalization, conditional wedge estimate, uniform small-index control, Gaussian support bound and Alexandrov--Fenchel embedding argument. The review returned a mathematical pass; no human referee or mechanical verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
