@@ -20,6 +20,7 @@ finite pattern profiles then give triangular generating-function
 equations over the Catalan field. For $321$, Greene's theorem,
 the tableau determinant, a shifted row symmetry and Vandermonde
 summation reduce the enumeration to shifted central binomial series.
+For one deletion we also determine the exact gap between the counting sequences and construct a polynomial-time rank injection answering Problem 10 in its literal enumerative sense, not a local combinatorial map.
 \end{abstract}
 
 \section{Original question (2009)}
@@ -298,12 +299,211 @@ rational ordinary generating function after finite
 initial corrections. Summing over the finitely many
 tails proves the $321$ clause.
 
+\section{Addendum: the one-deletion gap and Problem 10}
+The same 2009 source \cite[p.~6631]{original}
+states Problem 10 (arXiv PDF p.~8):
+\begin{center}
+Construct a length-preserving injection from
+$\operatorname{Av}(321)^{+1}$ to $\operatorname{Av}(231)^{+1}$.
+\end{center}
+We give an exact coefficient difference and an explicit
+polynomial-time rank injection. This is an enumerative
+answer to the literal injection problem, not a local
+combinatorial explanation of the inequality.
+
+Let
+\[
+ B_n=\binom{2n}{n},\quad C_n=\frac{B_n}{n+1},\quad
+ f_n=|\operatorname{Av}_n(231)^{+1}|,\quad
+ g_n=|\operatorname{Av}_n(321)^{+1}|.
+\]
+We prove
+\[
+ \boxed{f_n-g_n=1+\frac{n-4}{2}C_{n-1}\quad(n\ge2).}
+\]
+For $n=0,1$ the classes have equal cardinality.
+In particular the gap is strictly positive exactly for $n\ge4$.
+
+\subsection{The exact $321$ coefficients}
+The Greene--RSK reduction in the preceding section for
+$t=1$ counts the two-row shapes by $C_n$, plus shapes
+$(k,l,1)$ with $k\ge l\ge1$ and $k+l=n-1$.
+Set $N=n+2$, $a=k+2$, $b=l+1$, so $a+b=N$.
+The hook formula gives
+\[
+ f^{(k,l,1)}=\frac{n!(a-b)(a-1)(b-1)}{a!b!}.
+\]
+The square of this expression is invariant under interchanging
+$a,b$ and vanishes on $a=b$. Thus half the unrestricted
+sum over nonnegative $a,b$ with $a+b=N$ counts exactly the
+terms with $a>b$. Of those terms, $b=1$ contributes zero,
+and $b=0$ contributes exactly one since
+$n!N(N-1)/N!=1$. The remaining terms correspond exactly
+to valid shapes. Therefore
+\[
+ g_n=C_n-1+
+ \frac{\sum_{a=0}^N\binom Na^2(2a-N)^2(a-1)^2(N-a-1)^2}
+ {2N^2(N-1)^2}.
+\]
+This holds even when there are no such three-row shapes.
+
+For the sum, let $A$ have probability
+$\binom Na^2/\binom{2N}{N}$ at $a$ and set $B=N-A$.
+This is sampling $N$ objects from two groups of $N$ each,
+without replacement. With $(u)_j=u(u-1)\cdots(u-j+1)$,
+the mixed falling-factorial moments are
+\[
+ E_{ij}:=\mathbb E[(A)_i(B)_j]
+ =\frac{(N)_{i+j}(N)_i(N)_j}{(2N)_{i+j}} .
+\]
+Indeed this counts ordered selections of $i$ distinct objects
+from the first group and $j$ from the second. For $N\ge3$
+and $i+j\le6$ all denominators here are nonzero.
+Let $T=AB$. Since $A^2=(A)_2+A$ and
+$A^3=(A)_3+3(A)_2+A$ (and similarly for $B$),
+\begin{align*}
+ \mathbb ET&=E_{11},\\
+ \mathbb ET^2&=E_{22}+2E_{12}+E_{11},\\
+ \mathbb ET^3&=E_{33}+6E_{23}+9E_{22}
+                 +2E_{13}+6E_{12}+E_{11}.
+\end{align*}
+The summand polynomial is
+\[
+ (A-B)^2(A-1)^2(B-1)^2=(N^2-4T)(T-N+1)^2 .
+\]
+Expanding it as
+\[
+ -4T^3+[N^2+8(N-1)]T^2
+ -[2N^2(N-1)+4(N-1)^2]T+N^2(N-1)^2
+\]
+and substituting the displayed moments gives
+\[
+ \mathbb E[(A-B)^2(A-1)^2(B-1)^2]=
+ \frac{N^2(N-1)^3(N^3-12N^2+48N-60)}
+ {4(2N-5)(2N-3)(2N-1)}.
+\]
+For example, the first two moments simplify to
+$N^2(N-1)/(2(2N-1))$ and
+$N^3(N-1)^3/[4(2N-1)(2N-3)]$,
+respectively; the last rational identity follows by the same
+common-denominator expansion of the third moment above.
+The case $N=2$ is checked directly by its three terms.
+Inserting the expectation in the coefficient sum and using
+$N=n+2$ yields
+\[
+ g_n=C_n+B_n\frac{n^3-6n^2+12n-4}
+ {2(2n-1)(n+2)}-1\qquad(n\ge0).
+\]
+
+\subsection{Subtracting the $231$ coefficients}
+The original paper's Theorem 9 proves
+\[
+ \sum_{n\ge0}f_nx^n=
+ \frac{1+x-4x^2+x^3}{2x^2}
+ -\frac{1-5x-6x^2+45x^3-24x^4}
+ {2x^2(1-4x)^{3/2}}.
+\]
+Since $[x^j](1-4x)^{-3/2}=(2j+1)B_j$, coefficient
+extraction for $n\ge2$ gives
+\[
+ f_n=B_n\frac{2n^4-9n^3+19n^2+18n-24}
+ {4(n+1)(n+2)(2n-1)}.
+\]
+Subtract the expression for $g_n$ and use
+$B_n/(2n-1)=2C_{n-1}$, proving the boxed identity.
+The difference series itself is
+\[
+ \sum_{n\ge0}(f_n-g_n)x^n
+ =\frac{x^2}{1-x}+\frac{x}{2}
+    [xC'(x)-3(C(x)-1)],
+ \qquad C(x)=\sum_{n\ge0}C_nx^n.
+\]
+In particular subtracting it from the proved $231$ series
+also verifies the 2009 source's conjectured one-deletion
+$321$ generating function (recorded in OEIS A174193).
+
+\subsection{An explicit rank injection}
+For completeness, the cardinality argument can be made into
+a polynomial-time map rather than a brute-force search of
+the two permutation classes.
+
+For fixed length $n$, order the domain by admissible
+Robinson--Schensted shape, then by the two tableaux, each
+ordered lexicographically by the row placements of entries
+$1,\ldots,n$. A rank or unrank can be computed without
+enumerating all tableaux: a legal prefix is a Young
+subdiagram, and the number of completions to its specified
+target shape is computed by the recurrence adding the next
+entry to an allowed row. There are at most three rows, so
+the number of possible prefix shapes is polynomial in $n$.
+One can also use the skew tableau determinant. Ranking and
+unranking the pair use the individual completion counts and
+product order. The Robinson--Schensted algorithm and its
+inverse are polynomial-time.
+
+For the target, use the canonical finite templates and exact
+labelled profile states proved in the $231$ part of this note,
+with $t=1$. Fix an arbitrary deterministic order of these
+finite templates, states and root/child transitions.
+For every template and state, compute counts by exact base
+tree size, using the ordered binary-tree decomposition.
+The recurrence sums over allowed root labels and two child
+states and all splits $i+(m-1-i)$ of the remaining size.
+It is acyclic when ordered by size, even if a state has
+a same-state child. For $t=1$ there are only a fixed
+finite number of states, and construction of all count
+tables to size $n$ needs $O(n^2)$ arithmetic operations
+with a constant depending on these states.
+Order recursively by template, top profile, root/child
+transition, left subtree size, and the two child ranks.
+Use completion counts to skip whole intervals of ranks
+or to descend for unranking. The canonical certificate
+and deterministic red insertion reconstruct each target
+permutation exactly once, including ordinary avoiders
+with the empty deletion set.
+
+The map sends a domain permutation of rank $j$ in these
+orders to the target permutation of rank $j$ at the same
+length. It is well defined by $g_n\le f_n$, injective
+because the ranks are unique, and preserves length by
+construction. Both rank algorithms and count tables use
+integers with polynomial bit length; for the target,
+fixed many labels add only a polynomial-in-$n$ factor
+to Catalan tree counts, and the crude $O(n\log n)$ bit
+bound suffices. The construction is therefore polynomial-time
+for fixed $t=1$, albeit with large fixed state constants.
+It is explicitly rank-based, not a natural local map
+of permutation patterns.
+
+\subsection{Independent arithmetic and priority check}
+An independent OpenAI Dot referee verified the hook
+boundary correction, shifted hypergeometric moments,
+coefficient formulas and rank recursion.
+An exact BigInt enumeration of the finite unrestricted sum
+for $n=0,\ldots,99$ matched the rational moment and
+coefficient-gap formulas throughout. These checks are
+diagnostics, not substitutes for the algebraic proof.
+
+The original 2009 paper and OEIS A174195 already contain
+the $231$ generating function, and the original paper
+and OEIS A174193 record the conjectural $321$ one-deletion
+generating function. Mathar's subsequent recurrence for
+A174193 concerns that formal series, distinct from its
+identification with permutation counts. A later
+trureturing treatment of that recurrence explicitly
+leaves the identification and the source's injection
+question open. The Left to Solve records for A174193
+and A174195 concern those sequence statements, not this
+rank injection. The screened literature did not reveal
+a prior proof of the exact gap or a polynomial-time
+rank injection. We claim no natural local combinatorial
+injection and no general-$t$ inequality.
+
 \section{Related Work}
 The original paper \cite{original} explicitly distinguished
 almost avoidance from bounding the number of pattern
 occurrences, gave the $231$ one-deletion formula and used
-Greene and tableau sums for $321$. Its Problem 10 asks for
-an injection and is separate; we do not address it.
+Greene and tableau sums for $321$. The addendum addresses Problem 10 by an exact coefficient gap and canonical rank-based injection, not by a natural local combinatorial map.
 Bona \cite{bona}, Mansour--Vainshtein \cite{mansour},
 and Brignall--Huczynska--Vatter \cite{bhv} address fixed
 occurrence counts or general enumerative decompositions;
@@ -336,6 +536,8 @@ checked the bounded witness search, marked profile
 composition and induction, tableau determinant boundary
 terms, generating-function argument and primary-source
 scope, and returned a mathematical pass.
+
+The same independent mathematical research agent also checked the exact one-deletion gap, hypergeometric reduction and the rank/unrank injection, including the scope distinction from a local map.
 
 \nocite{kravatskiy2026slop}
 \bibliographystyle{plain}
