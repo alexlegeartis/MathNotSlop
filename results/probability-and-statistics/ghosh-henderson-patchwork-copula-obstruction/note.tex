@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact covariance obstructions and quadratic coverage of patchwork copulas}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ghosh and Henderson (2009) conjectured that bounded menus of patchwork base copulas cannot exactly match all feasible covariance matrices. We prove a stronger obstruction for every dimension at least three, even allowing arbitrary base copulas on every cell at any nontrivial resolution. Dimension two has a sharp exception: two bases suffice. We also establish the proposed quadratic covariance-region coverage rate by stochastic midpoint interpolation.
+\end{abstract}
+\section{The conjecture}
+Let $\Omega_d$ be the compact convex set of covariances of random vectors in $[0,1]^d$ with uniform marginals, identified with their $M=d(d-1)/2$ off-diagonal entries. A patchwork copula of resolution $n$ draws a joint cell index $J\in\{1,\ldots,n\}^d$ with uniform marginals, then sets
+\[
+ U_i=\frac{J_i-1+Z_i}{n},
+\]
+where conditional on the cell, $Z$ is a base copula with uniform marginals. The base can vary between cells. Ghosh and Henderson~\cite{gh}, p.~81, ask whether a fixed bounded menu of bases can match all covariances at finite resolution. Section~6 also proposes a quadratic coverage rate.
+\begin{theorem}
+For every $d\ge3$, continuum many covariances in $\Omega_d$ cannot be matched by any patchwork copula at any $n\ge2$, even with arbitrary cell bases chosen for the target. At $n=1$ a fixed universal menu must have continuum many bases, even allowing mixtures. In dimension two, exactly two fixed bases suffice at resolution two.
+\end{theorem}
+\section{An irrational kernel is a grid obstruction}
+Choose $t>0$ such that $1,t,\sqrt{1+t^2}$ are linearly independent over the rationals. This holds for all but countably many $t$: each nonzero rational relation, after squaring if necessary, yields a nonzero polynomial of degree at most two. The explicit choice $t=\sqrt2$ works.
+
+Take unit vectors $v_1=(1,0,0)$, $v_2=(0,1,0)$, $v_3=-(1,t,0)/\sqrt{1+t^2}$, and let $W$ be uniform on $S^2$. The scalar projection onto any unit vector is uniform on $[-1,1]$ by latitude areas. Hence $U_i=(1+W\cdot v_i)/2$ are uniform on $[0,1]$, with covariance $\Sigma=(v_i\cdot v_j)_{ij}/12$. The matrix has rank two and annihilates
+\[
+ a=(1,t,\sqrt{1+t^2})^{\mathsf T}.
+\]
+The classical three-dimensional covariance characterization~\cite{gh,joe} is prior.
+
+If a patchwork had the same covariance, then $a^{\mathsf T}(U-\tfrac12\mathbf1)=0$ almost surely by zero variance. Taking a conditional expectation in any positive-probability cell gives
+\[
+ a^{\mathsf T}\left(J-\tfrac{n+1}{2}\mathbf1\right)=0,
+\]
+since the conditional base means are exactly $1/2$. Rational independence forces all three centered cell indices to be zero. For even $n$ this is impossible, and for odd $n\ge3$ each index would be restricted to the central cell, contradicting its uniform marginal. Additional independent coordinates extend the obstruction to $d>3$. Varying $t$ gives continuum many distinct covariances.
+
+At $n=1$, even a mixture of base copulas matching one of these matrices must have every positively weighted component annihilating the same $a$ on its first three coordinates. The fixed diagonal $1/12$ and the three linear equations $\Sigma a=0$ uniquely determine the three off-diagonals, since their coefficient determinant is $-2a_1a_2a_3\ne0$. Thus a countable menu fails; continuum many bases trivially suffice at $n=1$.
+
+For $d=2$, at $n=2$ assign the comonotone base $(V,V)$ to both diagonal cells and the countermonotone base $(V,1-V)$ to both off-diagonal cells, with $V$ uniform. Weights $s/2$ on the two diagonal cells and $(1-s)/2$ on the other two, $0\le s\le1$, give uniform cell marginals and covariance $(2s-1)/12$. The interval is full, and one base cannot attain both endpoints (source Proposition~1).
+\section{Quadratic covariance approximation}
+For a fixed base covariance $\Sigma^b\in\Omega_d$, denote the feasible patchwork covariance region by $\Omega_{d,n}(\Sigma^b)$.
+\begin{theorem}
+For any $d\ge2$, base and target $\Sigma\in\Omega_d$, there exists $\Sigma_n\in\Omega_{d,n}(\Sigma^b)$ with
+\[
+ \max_{i\ne j}|\Sigma_{ij}-(\Sigma_n)_{ij}|\le\frac1{3n^2}.
+\]
+For a chessboard base with zero off-diagonal covariance the bound is $1/(4n^2)$. In Euclidean off-diagonal coordinates both Hausdorff distance and volume deficit of these regions are $\Theta_d(n^{-2})$. For chessboards the radial relative deficit is $\Theta_d(n^{-2})$ uniformly in direction.
+\end{theorem}
+Let $h=1/n$ and grid centers $c_j=(j-1/2)h$. Start from any uniform-marginal vector $U$ realizing $\Sigma$. Independently conditional on $U$, stochastically round each coordinate to a center: clip outside the first and last centers; between successive centers choose the two endpoints with probabilities giving mean $U_i$. Integrating the triangular hat functions against the uniform marginal shows that each center has probability $h$ (at endpoints the half-hat and clipped interval each contribute $h/2$). Thus the rounded vector $V$ determines a valid joint cell law. The conditional mean of $V_i$ is $g(U_i)$ with $g(u)=\operatorname{clip}(u,[h/2,1-h/2])$, and by symmetry $\mathbb E g(U_i)=1/2$. Coordinatewise conditional independence gives, for $i\ne j$,
+\[
+ \operatorname{Cov}(V_i,V_j)=
+ \mathbb E[(g(U_i)-1/2)(g(U_j)-1/2)].
+\]
+The expected absolute clipping error is $2\int_0^{h/2}(h/2-u)\,du=h^2/4$. The centered values, both before and after clipping, have absolute value at most $1/2$. Telescoping the product difference bounds the covariance error by $h^2/4$. Now add independent base noise $(Z_i-1/2)/n$ to $V_i$. The resulting uniform-marginal vector is the desired patchwork, with off-diagonal covariance $\operatorname{Cov}(V_i,V_j)+\Sigma^b_{ij}/n^2$. As $|\Sigma^b_{ij}|\le1/12$, the claimed estimates follow.
+
+\section{Coverage geometry and the prior lower bound}
+In off-diagonal coordinates $\Omega_d$ contains the Euclidean ball of radius $r=1/(12\sqrt M)$ centered at zero: each vector $\pm e_{ij}/12$ is feasible by making only that pair perfectly dependent and taking the other coordinates independent. Their convex hull contains the ball. The construction gives Hausdorff distance at most $\delta_n=\sqrt M/(3n^2)$, improved to $\sqrt M/(4n^2)$ for chessboards. Since the regions are compact convex and $\Omega_{d,n}(\Sigma^b)\subset\Omega_d$, support functions give
+\[
+ (1-\delta_n/r)\Omega_d\subset\Omega_{d,n}(\Sigma^b)
+\]
+for sufficiently large $n$. Thus the volume deficit is $O_d(n^{-2})$.
+
+For the matching lower estimates we use a replacement observation from the source's proof of Theorem~4(a): for any $\Sigma_n\in\Omega_{d,n}(\Sigma^b)$ and any other feasible base $\Sigma^c$,
+\[
+ \Sigma_n+n^{-2}(\Sigma^c-\Sigma^b)\in\Omega_d.
+\]
+It follows from support functions that, for a unit direction $a$, the support gap is at least $n^{-2}(h_{\Omega_d}(a)-\langle a,\Sigma^b\rangle)$. For one of $a,-a$ the term in parentheses is at least $r$, proving the Hausdorff lower bound. If $z=\Sigma_n-n^{-2}\Sigma^b$, then $z+n^{-2}\Omega_d\subset\Omega_d$, so $z\in\Omega_d$ and choosing $\Sigma^c=z$ yields $(1+n^{-2})z\in\Omega_d$. Translation and scaling bound the volume by $(1+n^{-2})^{-M}$ times the full volume. These are the known lower-order mechanisms, credited to~\cite{gh}.
+
+In the chessboard case combining both directions gives the explicit sandwich, for $n^2>3M$,
+\[
+ (1-3M/n^2)\Omega_d\subset\Omega_{d,n}(0)
+       \subset(1+n^{-2})^{-1}\Omega_d.
+\]
+The result is a uniform quadratic relative radial deficit. We do not claim a positive radial gap in every direction for general bases, or a quadratic bound on CDF error. The approximation concerns feasible covariance regions.
+\section*{AI Usage}
+OpenAI Dot selected and screened the conjecture, derived the irrational-kernel obstruction and stochastic midpoint approximation.
+\section*{AI Reviewers}
+Root independently checked the source's Section~4 question and Section~6 rate evidence, covariance normalization, dimension split, rounding and convex-body estimates. No human peer review or formal verification is claimed.
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}
