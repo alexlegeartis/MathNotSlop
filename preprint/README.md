@@ -1,6 +1,6 @@
 # SLOP mathematical appendix
 
-This builds a technical preview of the appendix. The main research article, scientific audit, final selection and submission remain separate work. The generator does not publish the book, update the website or rebuild individual PDFs.
+This builds a technical preview of the appendix. The default preview has a title page. An optional local article can take its place. Scientific review, final selection and submission remain separate work. The generator does not publish the book, update the website or rebuild individual PDFs.
 
 ## Build
 
@@ -20,6 +20,10 @@ The sample selects 50 notes from all areas, including the historical Skolem draf
 * `SLOP-validation.json` records the snapshot, source paths, individual historical overrides, page ranges, BibTeX warnings and checks. The sample writes parallel files to `preprint/out/sample/`.
 
 To test portability, unpack the source archive into an empty directory and run `pdflatex -no-shell-escape -halt-on-error main.tex` there until references stabilize. No Python, Git, BibTeX or network access is needed for this step. Successful local compilation does not establish that arXiv can process or accept the volume.
+
+## Draft with an article
+
+Run `python3 preprint/build.py --article /path/to/article.tex` to produce the draft in `preprint/out/draft/`. Use a trusted, self-contained TeX fragment without a preamble. Start the article with the `start` anchor and top-level SLOP bookmark from `sections/front.tex`, and finish with `\clearpage`. The book supplies `\BookSnapshot`, `\BookCount` and `\BookDate`. Link to notes with `\hyperlink{note.110}{Note~110}`. The article is copied into the draft source archive as `front.tex`. Keep unpublished writing outside the repository. The sample and default preview do not include it.
 
 ## Source selection
 

@@ -349,20 +349,30 @@ def compile_volume(work):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--sample', action='store_true', help='build 50 varied notes')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--article', type=Path, help='use a local TeX article instead of the preview title page')
+    mode.add_argument('--sample', action='store_true', help='build 50 varied notes')
     args = parser.parse_args()
+    if args.article and not args.article.is_file():
+        parser.error(f'Article file not found: {args.article}')
     sha = git('rev-parse', 'HEAD')
     rows = catalogue()
+    edition = 'full'
     if args.sample:
         rows = sample(rows)
-    out = HERE / 'out' / ('sample' if args.sample else 'full')
+        edition = 'sample'
+    elif args.article:
+        edition = 'draft'
+    out = HERE / 'out' / edition
     out.mkdir(parents=True, exist_ok=True)
-    name = 'SLOP-sample' if args.sample else 'SLOP'
+    name = 'SLOP' if edition == 'full' else f'SLOP-{edition}'
     with tempfile.TemporaryDirectory(dir=out) as temp:
         stage = Path(temp)
         work = stage / 'src'
         work.mkdir()
         records = generate(rows, work, stage, sha)
+        if args.article:
+            shutil.copyfile(args.article, work / 'front.tex')
         if git('rev-parse', 'HEAD') != sha:
             raise RuntimeError('HEAD changed during assembly')
         print(len(records), 'notes assembled at', sha, flush=True)
@@ -374,7 +384,7 @@ def main():
         (work / 'manifest.json').write_text(json.dumps(records, indent=2))
         passes = compile_volume(work)
         report = validate(work)
-        report.update(snapshot=sha, passes=passes, edition='technical preview',
+        report.update(snapshot=sha, passes=passes, edition='article draft' if args.article else 'technical preview',
                       bibtex_warnings=sum(len(r['bibtex_warnings']) for r in records))
         dest = out / f'{name}-validation.json'
         if report['errors']:

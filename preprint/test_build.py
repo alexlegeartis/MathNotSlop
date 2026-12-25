@@ -5,9 +5,18 @@ import unittest
 from pathlib import Path
 
 import build
+from validate import appendix_outline
 
 
 class VolumeTest(unittest.TestCase):
+    def test_article_bookmarks(self):
+        front = [[1, 'SLOP', 1], [2, 'Article', 2], [3, 'Example', 3]]
+        notes = [[1, 'Mathematical notes', 6], [2, 'A. Geometry', 6], [3, 'Note 3. Test', 6]]
+        self.assertEqual(appendix_outline(front + [[1, 'Contents', 5]] + notes), (5, notes))
+        self.assertEqual(appendix_outline(front[:1] + [[1, 'Contents', 2]] + notes), (2, notes))
+        with self.assertRaises(ValueError):
+            appendix_outline(front + notes)
+
     def test_namespace(self):
         src = (r'\label{main} \eqref{main} \ref{main} \cite[Thm.~2]{a, b} '
                r'\bibitem[A]{a} \bibitem{b} \href{https://example.org/a}{a}')

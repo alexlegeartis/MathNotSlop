@@ -8,6 +8,15 @@ import sys
 import fitz
 
 
+def appendix_outline(toc):
+    """Separate the appendix bookmarks from any nested sections of a local article."""
+    marks = [i for i, (level, title, _) in enumerate(toc) if level == 1 and title == 'Contents']
+    if len(marks) != 1:
+        raise ValueError('Expected exactly one top-level Contents bookmark')
+    pos = marks[0]
+    return toc[pos][2], toc[pos+1:]
+
+
 def validate(directory):
     records = json.loads((directory / 'manifest.json').read_text())
     log = (directory / 'main.log').read_text(errors='replace')
@@ -35,11 +44,15 @@ def validate(directory):
     with fitz.open(directory / 'main.pdf') as doc:
         toc = doc.get_toc()
         pages = len(doc)
+        contents, appendix = appendix_outline(toc)
+        first_note = min(first)
+        if not 1 < contents < first_note:
+            errors.append('Contents must precede the appendix')
         last = toc[-1][2]
-        outlines = [(int(title.split('.')[0].split()[1]), page) for level, title, page in toc if level == 3]
+        outlines = [(int(title.split('.')[0].split()[1]), page) for level, title, page in appendix if level == 3]
         if outlines != list(targets.items()):
             errors.append('Bookmark destinations differ from actual note starts')
-        if [(title[3:], page) for level, title, page in toc if level == 2] != list(expected_areas.items()):
+        if [(title[3:], page) for level, title, page in appendix if level == 2] != list(expected_areas.items()):
             errors.append('Incorrect area bookmarks')
         if toc[-1][1] != 'Numerical index':
             errors.append('Index bookmark missing')
@@ -83,6 +96,10 @@ def validate(directory):
                     errors.append(f'p{page}: unresolved link {dest} {link.get("file","")}')
                 if dest.startswith('note.'):
                     n = int(dest.split('.')[1])
+                    if page < contents:
+                        if target != targets.get(n):
+                            errors.append(f'p{page}: wrong article reference to note {n}')
+                        continue
                     index.append(n)
                     rect = link['from']
                     values = [w[4] for w in words if rect.contains(fitz.Point((w[0]+w[2])/2, (w[1]+w[3])/2))]
@@ -93,9 +110,9 @@ def validate(directory):
                         errors.append(f'p{page}: area target {dest}')
                 elif dest == 'numbers' and target != last:
                     errors.append(f'p{page}: wrong index target')
-                elif dest == 'contents' and target != 2:
+                elif dest == 'contents' and target != contents:
                     errors.append(f'p{page}: wrong contents target')
-                elif row and page < last and target in range(3,last):
+                elif row and page < last and target in range(first_note, last):
                     if not (targets[row['number']] <= target < row['end_page'] + 1):
                         errors.append(f'p{page}: link crosses notes to p{target}: {dest}')
             if page in first and 'https://mathnotslop.github.io/notes/' + row['slug'] + '/' not in uri:
@@ -103,7 +120,8 @@ def validate(directory):
         if index != sorted(ids):
             errors.append('Numerical index incomplete or unordered')
     return dict(pages=pages, notes=len(ids), areas=areas, outline_entries=len(toc),
-                index_entries=len(index), links=dict(links), minimum_footer_gap_pt=min(gaps.values()),
+                contents_page=contents, index_entries=len(index), links=dict(links),
+                minimum_footer_gap_pt=min(gaps.values()),
                 errors=errors, contents=records)
 
 
