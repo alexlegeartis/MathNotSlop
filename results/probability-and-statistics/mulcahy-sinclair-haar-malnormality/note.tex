@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Malnormality of independent Haar real and imaginary parts}
+\author{Alexey Kravatskiy}
+\date{25 December 2026}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Tr}{\operatorname{tr}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Mulcahy and Sinclair's Conjecture 1.2 (2020), with exponentially small failure probability. The main estimate bounds the measure of subspaces that almost reduce a Hermitian matrix with sufficiently spread spectrum, by covering approximately spectral orthonormal frames. Independence then gives a uniform cut inequality, which implies malnormality.
+\end{abstract}
+
+\section{Question and answer}
+Mulcahy and Sinclair \cite{MS} ask in Conjecture 1.2 whether independent Haar unitaries $U,V\in U(n)$ give a random contraction
+\[
+ J=\tfrac12(\operatorname{Re}U+i\operatorname{Im}V)
+\]
+satisfying, with probability tending to one, a dimension-independent bound
+\[
+ \|B\|_{\F}\leq\gamma'\|[J,B]\|_{\F},
+\]
+\begin{quote}
+where $B$ ranges over all self-adjoint $n\times n$ matrix of trace zero.
+\end{quote}
+Here $\operatorname{Re}U=(U+U^*)/2$, $\operatorname{Im}V=(V-V^*)/(2i)$, and $\|\cdot\|_{\F}$ denotes the Frobenius norm. The answer is affirmative.
+
+\paragraph{Theorem.}
+There exist absolute constants $a,c,C>0$ such that
+\[
+ \mathbb{P}\bigl(\|[J,B]\|_{\F}\geq a\|B-\Tr(B)I/n\|_{\F}
+   \text{ for every }B=B^*\bigr)\geq1-Ce^{-cn}.
+\]
+More generally, let $H_i=W_iD_iW_i^*$, $i=1,2$, where $W_i$ are independent Haar unitaries and $D_i$ are real diagonal with spectra in $[-1,1]$. Fix $\alpha<1/4$ and $0<\eta\leq1$. Suppose every interval of radius $2\eta$ centered at a point of a fixed finite $\eta$-net of $[-1,1]$ contains at most $\alpha n$ eigenvalues of each $D_i$, counting multiplicities. Then the same inequality holds for $J=(H_1+iH_2)/2$ with probability at least $1-ne^{-2n}$ and $a>0$ depending only on the spreading parameters.
+
+\section{Two estimates on projections}
+Fix $1\leq k\leq n/2$, put $l=n-k$, and let $P$ be a uniform rank-$k$ orthogonal projection in $\mathbb C^n$.
+
+\paragraph{Grassmann balls.}
+For a fixed rank-$k$ projection $Q$ and $t>0$,
+\begin{equation}\label{ball}
+ \mathbb P(\|P-Q\|_{\F}\leq t\sqrt{k})\leq 2(C_1t)^{2kl}
+\end{equation}
+with an absolute constant $C_1$. Indeed, let $G=YR$ be the polar decomposition of an $n\times k$ standard circular complex Gaussian matrix. The Stiefel frame $Y$ is Haar, independent of $R=(G^*G)^{1/2}$ by left-unitary invariance. Then $YY^*$ has the law of $P$ and
+\[
+ \|P-Q\|_{\F}^2=2\|(I-Q)Y\|_{\F}^2.
+\]
+Independently of $Y$, $\|G\|_{\op}=\|R\|_{\op}\leq10\sqrt n$ with probability at least $1/2$. This follows by testing $u^*Gv$ on $1/4$-nets of the two complex unit spheres (sizes at most $9^{2n}$ and $9^{2k}$) at threshold $5\sqrt n$, and using the Gaussian tail $e^{-25n}$ at each pair. Consequently half the probability on the left of \eqref{ball} is bounded by
+\[
+ \mathbb P\bigl(\|(I-Q)G\|_{\F}\leq10t\sqrt{nk/2}\bigr)
+ \leq\frac{(50nkt^2)^{kl}}{(kl)!}
+ \leq(100et^2)^{kl},
+\]
+using the complex Gaussian density bound and $l\geq n/2$.
+
+The rank-$k$ projections also have an operator-norm $\varepsilon$-net of size at most $(1+2\pi/\varepsilon)^{2kl}$. For a fixed coordinate projection $P_0$, every rank-$k$ projection has the form
+\[
+ P=e^{K_X}P_0e^{-K_X},\qquad
+ K_X=\begin{pmatrix}0&-X^*\\X&0\end{pmatrix},
+ \quad X\in\mathbb C^{l\times k},\quad\|X\|_{\op}\leq\pi/2.
+\]
+To see this, take principal vectors with angles $\theta_j\in[0,\pi/2]$ between the two subspaces and set $Xu_j=\theta_jv_j$ for their orthogonal-complement partners. Since $l\geq k$, the partners can be completed even at zero angles. Duhamel's formula gives $\|e^{K_X}-e^{K_Z}\|_{\op}\leq\|X-Z\|_{\op}$; hence the projection map is $2$-Lipschitz. Apply the usual disjoint-ball volume estimate to the radius-$\pi/2$ ball of real dimension $2kl$ with mesh $\varepsilon/2$.
+
+\paragraph{Approximately spectral frames.}
+Under the spreading hypothesis on a diagonal $D$ we claim
+\begin{equation}\label{spread}
+ \mathbb P(\|[D,P]\|_{\F}\leq r\sqrt{k})
+ \leq C_2^{nk}r^{2kl-2\alpha nk},\qquad 0<r\leq\eta,
+\end{equation}
+where $C_2$ is independent of $n,k$. Let the net centers be $\lambda_1,\ldots,\lambda_M$ and $I_s=\{j:|D_{jj}-\lambda_s|\leq2\eta\}$. Every $I_s$ has size at most $\alpha n$.
+
+For a projection in the event of \eqref{spread}, choose an orthonormal frame $Q=(q_1,\ldots,q_k)$ of its range diagonalizing the compression $Q^*DQ=\operatorname{diag}(\mu_j)$. Then
+\[
+ \sum_j\|(D-\mu_jI)q_j\|^2
+ =\|(I-P)DQ\|_{\F}^2=\tfrac12\|[D,P]\|_{\F}^2\leq r^2k/2.
+\]
+Choose $s_j$ with $|\mu_j-\lambda_{s_j}|\leq\eta$ and truncate column $q_j$ outside $I_{s_j}$. The resulting matrix $Z$ obeys
+\[
+ \|Q-Z\|_{\F}\leq r\sqrt{k}/(\sqrt2\eta),\qquad \|Z\|_{\F}\leq\sqrt k.
+\]
+For each of the $M^k$ choices of support list, the possible $Z$ lie in a complex linear space of dimension at most $\alpha nk$. Its radius-$\sqrt k$ ball has a net of mesh $r\sqrt k/\eta$ and size at most $(1+2\eta/r)^{2\alpha nk}$.
+
+At each occupied net point select an actual frame realizing its approximation. Two frames realizing the same net point differ in Frobenius norm by at most $4r\sqrt{k}/\eta$. The corresponding projections differ by at most twice that, using
+$QQ^*-SS^*=(Q-S)Q^*+S(Q^*-S^*)$.
+Applying \eqref{ball} at the selected projections bounds the event by
+\[
+ 2M^k(1+2\eta/r)^{2\alpha nk}(8 C_1 r/\eta)^{2kl}
+ \leq C_2^{nk}r^{2kl-2\alpha nk}.
+\]
+This proves \eqref{spread}; no spectral gaps between the coordinate supports are required.
+
+\section{A uniform cut inequality}
+For Hermitian $P,H_i$, the matrices $[H_1,P]$ and $i[H_2,P]$ are skew-Hermitian and Hermitian, respectively, and thus orthogonal in the real Frobenius inner product. The commutator splitting from \cite{MS} gives
+\[
+ 4\|[J,P]\|_{\F}^2=\|[H_1,P]\|_{\F}^2+\|[H_2,P]\|_{\F}^2 .
+\]
+For fixed $P$ the conjugates $W_i^*PW_i$ are independent uniform rank-$k$ projections. By \eqref{spread}, for sufficiently small $r$,
+\[
+ \mathbb P(\|[J,P]\|_{\F}\leq r\sqrt k)
+ \leq C_3^{nk}r^{4kl-4\alpha nk}.
+\]
+Since $\|J\|_{\op}\leq1$, the change in $\|[J,P]\|_{\F}$ between two rank-$k$ projections at operator distance $\varepsilon$ is at most $2\sqrt{2k}\varepsilon$. Use the operator net with $\varepsilon=r/(4\sqrt2)$. If any projection has commutator norm at most $r\sqrt k/2$, a net point has norm at most $r\sqrt k$. The union bound is therefore at most
+\[
+ C_4^{nk} r^{2kl-4\alpha nk}
+ \leq (C_4 r^{1-4\alpha})^{nk}.
+\]
+Choose fixed $r>0$ sufficiently small that $C_4 r^{1-4\alpha}\leq e^{-2}$. Summing over ranks and using $[J,I-P]=-[J,P]$ gives, except with probability at most $ne^{-2n}$,
+\begin{equation}\label{cut}
+ \|[J,P]\|_{\F}\geq a_0\sqrt{\min(\operatorname{rk}P,n-\operatorname{rk}P)}
+ \quad\text{for all orthogonal projections }P,\quad a_0=r/2.
+\end{equation}
+
+\section{From cuts to all Hermitian matrices}
+In an eigenbasis of arbitrary $B=B^*$ with eigenvalues $b_i$, define symmetric edge weights $w_{ij}=|J_{ij}|^2+|J_{ji}|^2$ for $i<j$. All weighted degrees are at most $D=2$. Inequality \eqref{cut} gives cut weight at least $h\min(|S|,n-|S|)$ for every vertex subset $S$, with $h=a_0^2$. The following weighted Cheeger argument is included for clarity (compare \cite{Hastings}). For nonnegative $f$ supported on at most half the vertices,
+\[
+ h\sum_i f_i^2\leq\sum_{i<j} w_{ij}|f_i^2-f_j^2|
+ \leq\left(\sum_{i<j} w_{ij}(f_i-f_j)^2\right)^{1/2}
+ \left(2D\sum_i f_i^2\right)^{1/2}.
+\]
+The first inequality is layer-cake, the second is Cauchy--Schwarz. Subtract a median of the $b_i$ and split into positive and negative parts, each supported on at most half the vertices. The square of each difference dominates the sum of the squares of its two parts. Thus
+\[
+ \|[J,B]\|_{\F}^2=\sum_{i<j}w_{ij}(b_i-b_j)^2
+ \geq \frac{h^2}{2D}\sum_i(b_i-\operatorname{median}(b))^2
+ \geq\frac{h^2}{4}\|B-\Tr(B)I/n\|_{\F}^2 .
+\]
+The bound holds simultaneously for every $B=B^*$, since \eqref{cut} held in every basis. This proves the orbital assertion.
+
+\section{Haar real and imaginary spectra}
+The eigenvalues of $\operatorname{Re}U$ and $\operatorname{Im}V$ are $\cos\theta$ and $\sin\phi$ of the respective CUE eigenangles. Conditional on the eigenangle lists, the unitary orbits are independent and Haar by conjugation invariance. Choose $\alpha=1/16$, and fix $\eta>0$ so small that every interval of radius $2\eta$ has probability at most $\alpha/2$ under the arcsine law on $[-1,1]$. This is possible by atomlessness and compactness. Choose finitely many net centers as above.
+
+For each spectral interval, its preimage $E$ on the angular circle under cosine or sine has normalized length $p\leq\alpha/2$. The CUE count $N_E$ has generating function
+\[
+ \mathbb E e^{tN_E}=\det(I+(e^t-1)K_E),
+ \quad (K_E)_{ij}=\int_E e^{i(j-i)\theta}\frac{d\theta}{2\pi},
+ \quad 0\leq i,j<n.
+\]
+Indeed the Weyl density is the squared Fourier determinant divided by $n!$, and expansion of the two determinants after multiplying by $\prod_\ell(1+(e^t-1)1_E(\theta_\ell))$ gives this identity (see also \cite{HKPV}). Here $0\leq K_E\leq I$ and $\Tr K_E=np$. At $t=\log2$,
+\[
+ \mathbb P(N_E>\alpha n)\leq\exp[-\alpha n(\log2-1/2)].
+\]
+The union bound over the $2M$ spectral intervals yields exponential failure probability. Conditional on the good spectra, the orbital estimate applies. This completes the proof of the theorem.
+
+The same argument also implies a uniform gap with probability tending to one for independently Haar-conjugated bounded Hermitian matrices whose empirical spectra converge in probability to fixed atomless laws: select the finite net and spreading parameters using the limiting laws, then use weak convergence at the interval boundaries. No exponential rate is asserted without a quantitative spectral-count estimate.
+
+\section{Related Work}
+The deterministic construction of \cite{MS} gives malnormal contractions in dimensions $3n$ by quantum expansion. Its final-version Lemma 3.4 and Proposition 3.5 supply the commutator splitting and an implication to quantum edge expansion. Classical random quantum expansion results for the full unitaries \cite{Hastings} do not directly give a lower bound for their real and imaginary parts. The sparse approximate-frame estimate \eqref{spread} is the additional mechanism here. The proof addresses the complex-unitary model of Conjecture 1.2, not the real-orthogonal simulations or the other limiting-distribution questions in \cite{MS}.
+
+\section*{AI Usage}
+OpenAI Dot developed the orbital covering argument, derived the probability estimates, checked the exact primary statement and investigated relevant prior work. The proof is analytic.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the source statement, Gaussian Stiefel independence and volume bound, principal-angle covering, approximate spectral frames, independence and rank-uniform union bound, weighted Cheeger step, and CUE count estimate. The review passed on 25 December 2026. No human or formal proof-assistant verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
