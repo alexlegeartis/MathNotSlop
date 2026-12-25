@@ -36,7 +36,11 @@ For example: “OpenAI Dot (Astra 6.3, Max reasoning) developed the initial argu
 
 ## Collection citation
 
-The site builds BibTeX from `overview/edition.json`: one collection title, author list, citation key, and canonical URL. For a note-level citation, the `note` field gives just the note’s title and author, without a prefix. A note-level citation identifies the whole note; give a theorem number in the text only when citing that theorem. For several contributions, use one bibliography entry and identify the individual notes in the text. Do not copy the overview's authors into a note's byline. In the note README, record `Written by ….` and `Posted by ….` separately when applicable. `Posted by` is not bibliographic authorship.
+Use [the shared entry](CITATIONS.bib) and [note locators](CITING.md). Keep the note author separate from the collection authors. In the note README, record `Written by ….` and `Posted by ….` separately when applicable.
+
+`note-numbers.json` freezes the initial assignments. Never reorder, delete or reuse them. The site and PDF tool replay subsequent first listings in the root README along the first-parent history of main, sorting simultaneous additions by their original folder names. No registration commit is needed. Use `python3 tools/note_numbers.py` to print the current mapping, or append a slug to look up one number. A new draft has no number until listed on main. Rebuild published PDFs normally from a full checkout to include the number.
+
+Keep existing slugs. If a rename is unavoidable, map all former slugs directly to the new one in `note-aliases.json` in the same commit. Never combine two numbered notes into one number. Retain withdrawn notes as archive pages at their original URLs.
 
 ## PDF layout check
 
