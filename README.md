@@ -2,7 +2,7 @@
 
 Short, self-contained results in mathematics: proofs, counterexamples, exact statements for restricted classes, and reductions between conjectures. Each entry states its scope and points to the proof. A reduction to an open hypothesis is not listed as an unconditional solution of its conclusion.
 
-Cite [the SLOP overview](https://mathnotslop.github.io/overview/) for the collection; for an individual result, give its full note title and, when applicable, theorem number.
+Cite [the SLOP overview](https://mathnotslop.github.io/overview/) for the collection; for an individual result, give the note author, linked title and permanent number. See [citation examples](CITING.md).
 
 ## Results by area
 
@@ -1497,7 +1497,7 @@ Math Not Slop is a project in automated mathematical research. OpenAI’s Dot id
 
 Alexey Kravatskiy and Ivan Oseledets. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. 2026. [Overview](https://mathnotslop.github.io/overview/)
 
-Use this bibliography entry for the online collection. When citing a particular result, put the full note title and, where useful, the theorem number in the text. [Citation examples](CITING.md) · [BibTeX](CITATIONS.bib) · [CFF](CITATION.cff)
+Use this bibliography entry for the online collection. When citing a particular result, give the author, full linked title and note number. Add a theorem number where useful. [Citation examples](CITING.md) · [BibTeX](CITATIONS.bib) · [CFF](CITATION.cff)
 
 ## Related work hosted separately
 

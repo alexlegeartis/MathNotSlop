@@ -1,30 +1,30 @@
 # Citing SLOP
 
-## Reference for the online collection
-
-Alexey Kravatskiy and Ivan Oseledets. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. 2026. [Math Not Slop research overview](https://mathnotslop.github.io/overview/).
+Use [one BibTeX entry](CITATIONS.bib) for the collection, even when citing several notes.
 
 ```bibtex
 @misc{kravatskiy2026slop,
   author = {Kravatskiy, Alexey and Oseledets, Ivan},
-  title  = {{SLOP}: AI-Led Research on Small and Large Open Problems in Mathematics at Scale},
+  title  = {{SLOP}: {AI}-Led Research on Small and Large Open Problems in Mathematics at Scale},
   year   = {2026},
-  url    = {https://mathnotslop.github.io/overview/}
+  howpublished = {\url{https://mathnotslop.github.io/overview/}}
 }
 ```
 
-Use one bibliography entry for the collection. For a particular note, identify it by title and author, and link its title to the note when possible. Give a theorem number in the text only when citing a particular theorem.
+## Citing a note
 
-> See Kravatskiy and Oseledets (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://mathnotslop.github.io/notes/noninduced-oriented-erdos-hajnal/) by Alexey Kravatskiy.
+Open the note and choose **How to cite**. **Copy BibTeX** gives the collection entry.
+**Copy LaTeX citation** gives the author, linked title and permanent note number.
+For [Note 42](https://mathnotslop.github.io/notes/goel-cap-cover-equality/), with `hyperref` loaded, use
 
-The note page's citation button inserts the title and author into the same BibTeX entry:
-
-```bibtex
-note = {``The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy'' by Alexey Kravatskiy}
+```tex
+Alexey Kravatskiy, \href{https://mathnotslop.github.io/notes/goel-cap-cover-equality/}{\emph{Equality in the sharp spherical cap-covering bound}}~\cite[Note~42]{kravatskiy2026slop}
 ```
 
-When citing several notes, use one bibliography entry without the `note` field and give the individual notes in the text. The canonical URL identifies the current overview. To specify an exact revision, use its commit-pinned source link.
+For a particular theorem, a locator such as `\cite[Note~42, Thm.~1]{kravatskiy2026slop}` can be used.
+To identify an exact revision, use the commit-pinned source link on the note page.
+Cite the underlying literature separately and preserve all stated hypotheses and limits.
+The authors of the collection and the authors of a note may differ.
 
-## Standalone and version-specific citations
-
-The collection byline does not transfer to the notes. [CITATIONS.bib](CITATIONS.bib) holds the collection entry, and [NOTE-CITATIONS.bib](NOTE-CITATIONS.bib) preserves optional standalone-note records. Cite relevant prior work separately and preserve any stated hypotheses or limits.
+Search the [catalogue](https://mathnotslop.github.io/?q=Note%2042) by number, title or question.
+The number records first listing in the collection. It does not establish priority.

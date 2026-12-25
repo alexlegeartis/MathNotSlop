@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 IMPRINT = "Part of SLOP: Solving Small and Large Open Problems"
 
 
-def check(pdf):
+def check(pdf, number=None):
     xml = subprocess.check_output(["pdftotext", "-bbox-layout", pdf, "-"])
     # Some mathematical glyphs in old font maps extract as XML control bytes.
     xml = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", xml)
@@ -23,8 +23,9 @@ def check(pdf):
             body = " ".join("".join(w.itertext()) for w in line.findall("{*}word"))
             lines.append((float(line.get("yMin")), float(line.get("yMax")),
                           (float(line.get("xMin")) + float(line.get("xMax"))) / 2, body))
-        if index == 1 and (not lines or min(lines)[3] != IMPRINT
-                           or sum(line[3] == IMPRINT for line in lines) != 1):
+        imprint = re.escape(IMPRINT) + (rf" · Note {number}" if number else r"(?: · Note [1-9][0-9]*)?")
+        if index == 1 and (not lines or not re.fullmatch(imprint, min(lines)[3])
+                           or sum(line[3].startswith(IMPRINT) for line in lines) != 1):
             raise ValueError("the first printed line must be the single SLOP imprint")
         folios = [line for line in lines if line[3] == str(index)
                   and abs(line[2] - width/2) < 4 and line[0] > height - 55]
