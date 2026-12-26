@@ -1,0 +1,3 @@
+# Proof outline
+
+Rotate a Gaussian radial variable with a radius-dependent phase proportional to the square root of the deterministic index. Truncating the amplitude near zero keeps all arrival increments and sojourns bounded strictly above zero and departures ordered. At deterministic indices the phase is uniform, so the bivariate limit is exactly standard Gaussian. At the inverse arrival index the phase instead has an explicitly tilted density; the resulting time-transferred sum has nonzero limiting mean. Uniformly bounded queue occupancy makes the real-time queue integral differ by only a bounded error. See [note.tex](note.tex) for the full proof.

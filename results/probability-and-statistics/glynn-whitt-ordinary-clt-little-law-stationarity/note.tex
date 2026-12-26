@@ -1,0 +1,247 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Stationarity in the Ordinary-CLT Little Law},pdfauthor={Alexey Kravatskiy}}
+\title{Stationarity in the Ordinary-CLT Little Law (1988)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Glynn and Whitt asked whether strict stationarity
+can be omitted from their ordinary central-limit-theorem
+version of Little's law. We show that it cannot.
+Interarrival times and sojourn times can both be uniformly
+bounded away from zero and infinity, with a nonsingular
+Gaussian joint limit at deterministic customer indices,
+yet the corresponding time-integrated queue length has
+a limiting law with nonzero mean. The construction uses
+a rotating Gaussian polar phase, whose distribution is
+tilted by inversion of the arrival clock.
+\end{abstract}
+
+\section{Original question}
+In the framework of Glynn and Whitt~\cite{gw88}, let
+$A_k,D_k$ be arrival and departure epochs, with $A_0=0$,
+$0\le A_k\le A_{k+1}$ and $A_k\le D_k$.
+Put $U_k=A_k-A_{k-1}$, $W_k=D_k-A_k$; let $N(t)$
+count arrivals up to $t$, and let $Q(t)$ be the
+number present at time $t$.
+Their Theorem 1 assumes the nonnegative vectors
+$(U_k,W_k)$ are strictly stationary and have the
+ordinary joint limit
+\begin{equation}\label{eq:given}
+ n^{-1/2}\left(A_n-\lambda^{-1}n,\ 
+ \sum_{k\le n}W_k-wn\right)\Longrightarrow(U,W).
+\end{equation}
+Among its conclusions, the arrival-indexed waiting
+sum and integrated queue length satisfy
+\begin{equation}\label{eq:claimed}
+ \frac{\sum_{k\le N(t)}W_k-\lambda wt}{\sqrt t},
+ \quad\frac{\int_0^tQ(s)\,ds-\lambda wt}{\sqrt t}
+ \ \Longrightarrow\ \sqrt\lambda(W-\lambda wU).
+\end{equation}
+The authors explicitly ask whether stationarity is
+needed, conjecturing that it cannot be dropped:
+\begin{slopquestion}
+\textquotedblleft An important open problem is whether
+the condition of stationarity in Theorem 1 is necessary.
+We conjecture that the condition cannot be simply deleted.\textquotedblright
+\slopquestionsource{\href{https://web.stanford.edu/~glynn/papers/1988/GW88a.pdf\#page=5}
+ {Glynn--Whitt (1988), p.~677}.}
+\end{slopquestion}
+Their Example 4 (p.~691) violates both stationarity
+and nonnegativity. We retain nonnegativity and all
+other hypotheses of the proposed extension.
+
+\begin{theorem}
+There are arrival and departure epochs as above,
+even with strictly increasing departures, such that
+for every $k$,
+\[
+ 13/16\le U_k,W_k\le19/16,\qquad
+ \mathbb E U_k=\mathbb E W_k=1.
+\]
+The joint limit \eqref{eq:given} holds with
+$\lambda=w=1$ and $(U,W)\sim N(0,I_2)$.
+Nevertheless the two quantities in \eqref{eq:claimed}
+converge to a common proper law of strictly negative
+mean, rather than the prescribed $N(0,2)$.
+\end{theorem}
+
+\section{A positive-data Gaussian construction}
+Let $R$ be Rayleigh with density $re^{-r^2/2}$ on
+$(0,\infty)$, and let $\Phi$ be independent uniform
+on $[0,2\pi)$.
+Then $(R\cos\Phi,R\sin\Phi)$ is standard bivariate
+normal. Set
+\[
+ \omega=\frac{1}{8(1+R)},\qquad
+ H(s)=\min(s/8,R\sqrt s),\qquad
+ \theta(s)=\omega\sqrt s+\Phi,
+\]
+and define the continuous functions
+\[
+ A(s)=s+H(s)\cos\theta(s),\qquad
+ B(s)=s+H(s)\sin\theta(s).
+\]
+Use the integer increments
+\[
+ U_k=A(k)-A(k-1),\quad W_k=B(k)-B(k-1),
+ \quad A_k=A(k),\quad D_k=A_k+W_k.
+\]
+Both functions vanish at zero, and
+$B(n)=\sum_{k\le n}W_k$.
+
+The functions are absolutely continuous on compact
+intervals. Except at the single corner and zero,
+$0\le H'(s)\le1/8$ and
+$H(s)\theta'(s)\le R\omega/2\le1/16$.
+Consequently
+\[
+ 13/16\le A'(s),B'(s)\le19/16
+\]
+almost everywhere, so the same deterministic bounds
+hold for their unit increments. In particular
+$D_{k+1}-D_k=U_{k+1}+W_{k+1}-W_k\ge7/16$.
+The construction has correctly ordered arrivals
+and departures and strictly positive sojourns.
+The random angle conditional on $R$ is uniform
+at every deterministic $s$, giving
+$\mathbb EA(s)=\mathbb EB(s)=s$.
+
+At deterministic integer $n$ we have
+\[
+ \frac{(A(n)-n,B(n)-n)}{\sqrt n}
+ =\min(\sqrt n/8,R)
+ (\cos\theta(n),\sin\theta(n)).
+\]
+Conditional on the radius, $\theta(n)$ is uniform
+modulo $2\pi$, and the clipped radius tends almost
+surely to $R$. Hence \eqref{eq:given} holds with
+a standard bivariate Gaussian limit.
+
+\section{Inverting the arrival clock}
+Write $s=s(t)$ for the continuous inverse of $A$;
+then $N(t)=\lfloor s(t)\rfloor$.
+Fix a radius $R=r$ for the moment.
+Since $|t-s|\le r\sqrt s$, we have $s/t\to1$
+uniformly in the phase for fixed $r$. For sufficiently
+large $t$ (depending on $r$) the radial clipping is
+inactive at $s(t)$, so $t=s+r\sqrt s\cos\theta(s)$.
+Therefore
+\[
+ \sqrt t-\sqrt s
+ =\frac{r\sqrt s\cos\theta(s)}{\sqrt t+\sqrt s}
+ =\frac r2\cos\theta(s)+o(1)
+\]
+uniformly in the phase. Define
+$\Theta_t=\theta(s(t))$ and
+$\Xi_t=\omega\sqrt t+\Phi$ modulo $2\pi$.
+It follows that
+\[
+ \Xi_t=F_r(\Theta_t)+o(1)\pmod{2\pi},\quad
+ F_r(u)=u+\frac{\omega(r)r}{2}\cos u.
+\]
+The derivative $F_r'(u)=1-\omega(r)r\sin u/2$
+is at least $15/16$, and
+$F_r(u+2\pi)=F_r(u)+2\pi$. Thus $F_r$ induces
+an invertible circle map with Lipschitz inverse.
+
+Conditional on $r$, $\Xi_t$ is exactly uniform,
+so $\Theta_t$ converges in law to
+$\Theta=F_r^{-1}(\Xi)$ with $\Xi$ uniform on the
+circle. In particular its conditional density is
+\begin{equation}\label{eq:tilt}
+ f_r(u)=\frac{1-(\omega(r)r/2)\sin u}{2\pi},
+ \qquad 0\le u<2\pi.
+\end{equation}
+The uniform inverse approximation also proves joint
+conditional convergence of $(\Xi_t,\Theta_t)$.
+Integration against the radius law, by bounded
+convergence for bounded continuous test functions,
+gives the joint unconditional limit. Notice that
+the angle at the inverse time is not uniform.
+
+Since $B$ has a deterministic Lipschitz bound and
+$|N(t)-s(t)|\le1$, we can replace $B(N(t))$ by
+$B(s(t))$ at $O(1)$ error. With $t=A(s)$,
+\[
+ \frac{B(s)-t}{\sqrt t}
+ =r\sqrt{s/t}\,(\sin\Theta_t-\cos\Theta_t)
+ \quad\text{for all sufficiently large $t$ given $r$}.
+\]
+It follows from \eqref{eq:tilt} that
+\[
+ \frac{\sum_{k\le N(t)}W_k-t}{\sqrt t}
+ \Longrightarrow L_\star=R(\sin\Theta-\cos\Theta),
+\]
+where $\Theta$ conditional on $R=r$ has density
+\eqref{eq:tilt}. This law is integrable, since
+$|L_\star|\le2R$, and has conditional mean
+\[
+ \mathbb E[L_\star\mid R=r]
+ =-\frac{\omega(r)r^2}{2}\frac1{2\pi}
+ \int_0^{2\pi}(\sin u-\cos u)\sin u\,du
+ =-\frac{\omega(r)r^2}{4}.
+\]
+Its unconditional mean is strictly negative. In
+contrast, the limit $W-U$ prescribed by
+\eqref{eq:claimed} is centered $N(0,2)$.
+This distinguishes two limiting laws, without
+requiring an interchange of the expectations of
+the original normalized variables.
+
+\section{The queue-time integral and scope}
+All waiting times are at most $19/16$, and successive
+arrivals are at least $13/16$ apart.
+At any time $t$ only the arrivals in
+$[t-19/16,t]$ can be present in the system, so
+$Q(t)\le2$. Thus with no initial customers,
+\[
+ \int_0^tQ(s)\,ds
+ =\sum_{k:A_k\le t}\min(W_k,t-A_k)
+ =B(N(t))+O(1)
+\]
+with a deterministic uniform remainder bound.
+The normalized queue-time integral has exactly
+the same incorrect limit $L_\star$; so does the
+completed-customer waiting sum, since departures
+remain in arrival order and at most two customers
+are present. The arrival count alone retains its
+correct normal marginal: under \eqref{eq:tilt}, the
+additional sine term integrates to zero against any
+function of $\cos u$. The joint time-change transfer
+fails, not the inverse marginal theorem.
+
+The counterexample retains all pathwise bounds,
+nonnegativity and the genuine joint Gaussian input
+limit, so it establishes the need for some
+hypothesis beyond the ordinary deterministic-index
+CLT. The earlier Example 4 of \cite{gw88} drops two
+hypotheses; its signed spikes are not required.
+We are not contradicting a functional CLT version
+of Little's law or the weak law in Theorem 3.
+We impose no claim of independent gap and service
+primitives; the example is within the abstract
+arrival/departure framework of the question.
+
+\section*{AI Usage}
+OpenAI Dot developed the rotating Gaussian phase
+construction and inverse-clock tilted law, proved
+the bounded positive-data properties and the
+queue-time integral conclusion, and checked the
+historical source and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+absolute continuity and derivative bounds, ordered
+departures, Gaussian deterministic-index limit,
+inverse phase tilt, negative limiting mean and the
+bounded queue boundary.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

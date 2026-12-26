@@ -1,0 +1,315 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Exact Maximal Redundancy of Renewal Sources},pdfauthor={Alexey Kravatskiy}}
+\title{The Exact Maximal Redundancy of Renewal Sources (2002)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two conjectured asymptotic expansions for the maximal
+minimax redundancy of nonstationary renewal sources,
+posed in 2002 and 2023, differ by half the logarithm of
+the block length. Neither is correct.
+We determine the exact asymptotic of the Shtarkov sum
+including its multiplicative constant, and hence the
+redundancy up to a bounded rounding term.
+The new step is an exact factor for the terminal censored
+renewal interval, followed by a positive-coefficient
+transfer from the established partition asymptotics.
+\end{abstract}
+
+\section{Original question}
+A renewal source has a renewal at time zero and then
+iid positive integer gaps $T_i$ of finite mean with
+distribution $p$. For the observed binary block $x$ of
+length $n$, put
+\[
+ r_n^*=\sum_{x\in\{0,1\}^n}\sup_p P_p(x),
+ \qquad \widetilde R_n^*=\log_2 r_n^*.
+\]
+The usual maximal minimax coding redundancy $R_n^*$
+satisfies $\widetilde R_n^*\le R_n^*\le
+\widetilde R_n^*+1$ by Shtarkov's classical inequalities.
+Throughout let $c=\pi^2/6-1$. Flajolet and
+Szpankowski~\cite{fs02} established the leading coefficient
+$2\sqrt c/\ln2$. They specifically conjectured that the
+upper bound in their Theorem 1 is correct to $O(1)$:
+\begin{slopquestion}
+\[
+ R_n^*=\frac{2\sqrt{cn}}{\ln2}
+ -\frac18\log_2 n+\frac12\log_2\ln n+O(1).
+\]
+\slopquestionsource{\href{https://algo.inria.fr/flajolet/Publications/FlSz02.pdf\#page=2}
+ {Flajolet--Szpankowski (2002), p.~2912, after Theorem 1}.}
+\end{slopquestion}
+Drmota and Szpankowski \cite{ds23}, Conjecture 12.2.4
+in their 2022 author draft of the 2023 monograph,
+instead conjecture the lower expression for $\widetilde
+R_n^*$, with an explicit constant $C_0$:
+\[
+ \widetilde R_n^*=\frac{2\sqrt{cn}}{\ln2}
+ -\frac58\log_2 n+\frac12\log_2\ln n+C_0+o(1).
+\]
+Both asserted expansions are false.
+
+\begin{theorem}
+For the stated nonstationary renewal class,
+\[
+ r_n^*\sim \mathcal C\,
+ \frac{e^{2\sqrt{cn}}}{n^{1/8}\sqrt{\ln n}},\qquad
+ \mathcal C=\frac{\sqrt2}{\pi^{1/4}c^{3/8}}
+ \int_0^1 e^u u(-\ln u)\,du.
+\]
+Consequently
+\[
+ \widetilde R_n^*=\frac{2\sqrt{cn}}{\ln2}
+ -\frac18\log_2 n-\frac12\log_2\ln n
+ +\log_2\mathcal C+o(1).
+\]
+For integer-length code redundancy $R_n^*$ the same
+expansion holds through the $\log_2\ln n$ term with
+$O(1)$ remainder.
+\end{theorem}
+
+\section{The exact censored likelihood}
+For the block $x$, let $r_j$ be the number of complete
+gaps of length $j$, $K=\sum_jr_j$,
+$m=\sum_jjr_j$ and $h=n-m$.
+Write $B_h=\sum_{j>h}r_j$. The likelihood is
+\[
+ P_p(x)=\prod_jp_j^{r_j}\sum_{j>h}p_j.
+\]
+For fixed $q=\sum_{j>h}p_j$, within each of the
+two groups maximize the product by making the
+probabilities proportional to counts. A group with
+zero total count may be allocated arbitrarily.
+The factor depending on $q$ is then
+$q^{B_h+1}(1-q)^{K-B_h}$, maximized at
+$q=(B_h+1)/(K+1)$. Both the boundary cases and this
+optimum can be realized using finite-support gap laws.
+It follows that
+\[
+ \sup_pP_p(x)=\prod_j(r_j/K)^{r_j}\,M(K,B_h),
+ \qquad
+ M(K,B)=\frac{K^K}{(K+1)^{K+1}}
+        \frac{(B+1)^{B+1}}{B^B},
+\]
+with empty factors interpreted as one. In particular
+$M=1$ if $h=0$ or $K=0$. This factor includes all
+complete gaps longer than the residual, not merely
+one guessed next gap.
+
+Define $\beta(z)=\sum_{r\ge0}r^re^{-r}z^r/r!$,
+$S(z)=\prod_{j\ge1}\beta(z^j)$ and
+$s_m=[z^m]S(z)$. Let $\mathbb P_m$ be the law
+on vectors $(r_j)$ with $\sum_jjr_j=m$ proportional
+to $\prod_jr_j^{r_j}e^{-r_j}/r_j!$.
+Its normalizer is $s_m$. Each vector determines
+$K!/\prod_jr_j!$ ordered complete-gap lists, and the
+residual $h$ is fixed. Thus exactly
+\begin{equation}\label{eq:sht}
+ r_n^*=\sum_{h=0}^n s_{n-h}
+ \mathbb E_{n-h}G(K,B_h),\qquad
+ G(K,B)=K!e^KK^{-K}M(K,B).
+\end{equation}
+By Stirling's formula and the ratio of
+$(1+1/B)^B$ to $(1+1/K)^K$ in $M$, uniformly for
+$0\le B\le K$,
+\begin{equation}\label{eq:G}
+ G(K,B)\le C\frac{B+1}{\sqrt{K+1}},
+ \qquad
+ G(K,B)=\sqrt{2\pi}\frac{B}{\sqrt{K+1}}
+       +O((K+1)^{-1/2}).
+\end{equation}
+Indeed each of these exponential factors equals
+$e[1+O((B+1)^{-1})]$ or its $K$ analogue, taking
+the factor to be one at zero. Also
+$K!e^KK^{-K}=\sqrt{2\pi(K+1)}[1+O((K+1)^{-1})]$.
+Their product proves both estimates, since $B\le K$.
+
+\section{Positive-coefficient transfer}
+We explicitly use the established precise partition
+estimates of Drmota and Szpankowski \cite[author draft,
+Lemma 12.2.1]{ds23}, in exactly the probability law
+$\mathbb P_m$ above:
+\begin{equation}\label{eq:prior}
+ s_m\sim A e^{2\sqrt{cm}}m^{-7/8},\quad
+ A=\frac{c^{3/8}}{2\pi^{3/4}},\quad
+ \mu_m:=\mathbb E_m K\sim\frac{\sqrt m\ln m}{4\sqrt c},
+ \quad {\rm Var}_m K=O(m).
+\end{equation}
+The 2002 lemma gives the same order of the coefficient
+and the weaker variance $O(m\ln m)$; the later
+lemma supplies the precise constant and stronger
+variance used here.
+
+The first estimate implies for all $m\ge1,\ell\ge0$,
+with $s_j=0$ for negative $j$,
+\begin{equation}\label{eq:rat}
+ \frac{s_{m-\ell}}{s_m}\le Ce^{-\kappa \ell/\sqrt m}
+\end{equation}
+for fixed $C,\kappa>0$. For $\ell\le m/2$ the polynomial
+ratio is bounded and the exponential difference is at
+least $\sqrt c\,\ell/\sqrt m$ in magnitude.
+For $m/2<\ell\le m$, the additional polynomial factor
+$(m+1)^{7/8}$ is absorbed by reducing the exponent.
+Furthermore, if $m/n\to1$ and $\ell/\sqrt n\to t$,
+\begin{equation}\label{eq:ratlimit}
+ \frac{s_{m-\ell}}{s_m}\longrightarrow
+ e^{-\sqrt c\,t}.
+\end{equation}
+
+Write $D(z)=z\beta'(z)/\beta(z)$ and
+$D_2(z)=zD'(z)$; $Z(x)=\beta(e^{-x})$.
+The tree function $T(v)=ve^{T(v)}$ gives
+$\beta(z)=(1-T(z/e))^{-1}$ and
+\[
+ D(z)=\frac{T(z/e)}{(1-T(z/e))^2}.
+\]
+Thus both $D$ and $D_2$ have nonnegative coefficients,
+with zero constant term. From
+$x=T(e^{-1-x})-1-\ln T(e^{-1-x})$ we have
+$1-T(e^{-1-x})\asymp\sqrt x$ near zero.
+Consequently $D(e^{-x})=O(x^{-1})$ for $0<x\le1$,
+and $D(e^{-x})=O(e^{-x})$ for $x\ge1$.
+For any fixed $\varepsilon>0$,
+$D_2(e^{-x})=O_\varepsilon(e^{-x})$ for
+$x\ge\varepsilon$ by analyticity and positivity.
+
+Marking only parts with $j>h$ in $S$ gives
+\[
+ \mathbb E_m B_h=\frac{[z^m]S(z)D_h(z)}{s_m},\quad
+ \mathbb E_m B_h^2=
+ \frac{[z^m]S(z)(D_h(z)^2+E_h(z))}{s_m},
+\]
+where $D_h(z)=\sum_{j>h}D(z^j)$ and
+$E_h(z)=\sum_{j>h}D_2(z^j)$.
+Using \eqref{eq:rat} and positivity, and summing the
+bounds on $D$ by a harmonic sum then a geometric
+tail, yields uniformly for $h\ge0,m\ge1$,
+\begin{equation}\label{eq:tailmom}
+ \mathbb E_m B_h\le C\sqrt m
+ (1+\ln^+(\sqrt m/(h+1))).
+\end{equation}
+If $h\ge\varepsilon\sqrt m$, the same argument
+for both positive series in the second moment yields
+$\mathbb E_m B_h^2=O_\varepsilon(m)$.
+
+Let $h/\sqrt n\to y\in(0,\infty)$ and $m=n-h$.
+With $D(z)=\sum_{l\ge1}d_lz^l$,
+\[
+ \frac{\mathbb E_mB_h}{\sqrt n}
+ =\frac1{\sqrt n}\sum_{j>h}\sum_{l\ge1}
+ d_l\frac{s_{m-jl}}{s_m}.
+\]
+For fixed $l$ and $j/\sqrt n\to x>0$,
+\eqref{eq:ratlimit} gives $e^{-\sqrt c xl}$ as
+the ratio limit. By \eqref{eq:rat}, after summing
+in $l$ an integrable majorant for the step functions
+in $x$ is $CD(e^{-\kappa'x})$ on $x\ge y/2$, for
+some $\kappa'>0$. Therefore dominated convergence gives
+\begin{equation}\label{eq:Blim}
+ \frac{\mathbb E_mB_h}{\sqrt n}\longrightarrow
+ \int_y^\infty D(e^{-\sqrt c x})\,dx
+ =\frac1{\sqrt c}\ln Z(\sqrt c y).
+\end{equation}
+
+\section{The correlated denominator}
+Here $B_h$ and $K$ are dependent.
+From \eqref{eq:prior}, Chebyshev gives
+$\mathbb P_m(K<\mu_m/2)=O((\ln m)^{-2})$.
+On $K\ge\mu_m/2$ use
+\eqref{eq:G} with denominator $\sqrt{\mu_m/2}$.
+On $K<\mu_m/2$, use $B_h\le K$ to bound $G$
+by $C\sqrt{\mu_m+1}$ and multiply by the above
+probability. Together with \eqref{eq:tailmom},
+for large $m$ this gives
+\begin{equation}\label{eq:dom}
+ \mathbb E_m G(K,B_h)\le
+ C\frac{m^{1/4}}{\sqrt{\ln m}}
+ [1+\ln^+(\sqrt m/(h+1))].
+\end{equation}
+
+For $h/\sqrt n\to y>0$ and $m=n-h$, fix
+$0<\varepsilon<1/2$ and let the bad event be
+$|K-\mu_m|>\varepsilon\mu_m$.
+Its probability is $O_\varepsilon((\ln m)^{-2})$.
+On its low-$K$ part, $B_h/\sqrt{K+1}\le\sqrt{\mu_m+1}$
+so the contribution to the mean is
+$O_\varepsilon(m^{1/4}(\ln m)^{-3/2})$.
+On its high-$K$ part the contribution is bounded by
+\[
+ \mu_m^{-1/2}(\mathbb E_m B_h^2)^{1/2}
+ \mathbb P_m({\rm bad})^{1/2}
+ =O_{\varepsilon,y}(m^{1/4}(\ln m)^{-3/2}).
+\]
+Likewise $\mathbb E_m[B_h\mathbf1_{\rm bad}]
+=O_{\varepsilon,y}(\sqrt m/\ln m)$.
+On the good event the denominator is within factors
+$(1\pm\varepsilon+o(1))^{1/2}$ of $\sqrt{\mu_m}$.
+Send $\varepsilon$ to zero after $n\to\infty$.
+By \eqref{eq:G}, \eqref{eq:prior} and \eqref{eq:Blim},
+\begin{equation}\label{eq:Glim}
+ \frac{\mathbb E_{n-h}G(K,B_h)}
+ {n^{1/4}/\sqrt{\ln n}}
+ \longrightarrow
+ 2\sqrt{2\pi}c^{-1/4}\ln Z(\sqrt c y).
+\end{equation}
+
+\section{Terminal-residual summation}
+Divide \eqref{eq:sht} by
+$s_n n^{3/4}/\sqrt{\ln n}$.
+The summands with $h\ge n/2$ are negligible by
+\eqref{eq:rat} and $G\le C\sqrt{n+1}$.
+For $h<n/2$ use \eqref{eq:dom} and \eqref{eq:rat};
+the rescaled integrand, constant on intervals
+$[h/\sqrt n,(h+1)/\sqrt n)$, has the integrable
+majorant $C e^{-\kappa x}(1+\ln^+(1/x))$.
+The logarithmic bound covers the small residuals,
+including $h=0$. Now \eqref{eq:Glim} and
+\eqref{eq:ratlimit} give
+\[
+ \frac{r_n^*}{s_n n^{3/4}/\sqrt{\ln n}}
+ \to 2\sqrt{2\pi}c^{-3/4}
+ \int_0^\infty e^{-x}\ln Z(x)\,dx.
+\]
+The substitution $t=T(e^{-1-x})$ followed by $u=1-t$
+evaluates the integral as
+\[\int_0^1 e^u u(-\ln u)\,du.\]
+Combining with the known $s_n$ constant in
+\eqref{eq:prior} proves the theorem.
+
+The 2002 upper-bound guess has the wrong sign on
+the $\log_2\ln n$ term; the 2023 lower-bound guess
+also has the wrong $\log_2 n$ coefficient. The
+earlier 1998 technical report~\cite{fs98} stated a
+precise lower-form expression in its earlier stationary
+formulation; the theorem here concerns the
+nonstationary class in the final 2002 paper and the
+2023 monograph. We do not give sharp stationary
+secondary terms.
+The average-redundancy question is a distinct
+historical question not used in this proof.
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the exact terminal-censor
+optimization, the positive-coefficient transfer and
+the final residual sum analysis, and checked the
+primary conjectures and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+published partition coefficient and variance estimates,
+both conjecture statements, maximization over tail
+mass, coefficient ratios, marked moment identities,
+correlated denominator control, and integrable
+residual summation with the exact constant.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
