@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SO}{\operatorname{SO}}
+\title{Arbitrary compact Steiner processes converge in shape (Bianchi--Burchard--Gronchi--Vol\v{c}i\v{c}, 2012)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Open Problem 6.2 of Bianchi, Burchard, Gronchi and Vol\v{c}i\v{c} affirmatively for arbitrary nonempty compact sets. For any sequence of Steiner symmetrizations, there is a common sequence of correcting rotations, with square-summable successive increments, under which every compact initial set converges in Hausdorff distance and symmetric difference. Ulivelli recently proved the convex-body case. We adapt his reflection-averaging mechanism by embedding positive parallel neighborhoods in a Hilbert space, where nonconvex Steiner symmetrization is a linear reflection average up to a summable error.
+\end{abstract}
+\begin{slopquestion}
+Bianchi, Burchard, Gronchi and Vol\v{c}i\v{c} \cite[Open Problem 6.2]{bbgv2012} ask: \emph{Do iterated Steiner symmetrals $S_{u_m}\ldots S_{u_1}K$ always converge in shape, without any assumptions on the sequence of directions?} Here the notion of convergence in shape requires a common sequence of isometries for the chosen symmetrization directions, working for every compact initial set.
+\href{https://flore.unifi.it/retrieve/e398c378-d220-179a-e053-3705fe0a4cff/shape-revision-A.pdf#page=11}{Original question}.
+\end{slopquestion}
+
+For a compact set $K\subset\R^n$, Steiner symmetrization $S_H K$ replaces each nonempty fiber perpendicular to the linear hyperplane $H$ by the closed centered interval of its one-dimensional length; a nonempty length-zero fiber becomes a point, and an empty fiber stays empty. This preserves compactness, volume and inclusion. Put $K^\delta=K+\delta B$ for the closed unit ball $B$.
+
+\begin{theorem}
+Let $H_1,H_2,\ldots$ be any sequence of linear hyperplanes in $\R^n$, $n\ge2$. There are rotations $R_m\in\SO(n)$ depending only on the sequence, such that for every nonempty compact $K$, if $K_0=K$ and $K_m=S_{H_m}K_{m-1}$, the sequence $R_m K_m$ converges in Hausdorff distance and symmetric difference to a compact set $L_K$ with $|L_K|=|K|$. The rotations may be chosen so that
+\[
+ \sum_m d(R_m,R_{m-1})^2<\infty
+\]
+for a bi-invariant Riemannian distance on $\SO(n)$.
+\end{theorem}
+
+\section{A summably perturbed linearization}
+The parallel-neighborhood inclusion
+\begin{equation}\label{incl}
+ (S_H K)^\delta\subset S_H(K^\delta)
+\end{equation}
+is \cite[Eq.~(2.2)]{bbgv2012}. Indeed, a fiber of $K^\delta$ contains the sum of the corresponding fibers of $K$ and $\delta B$, whose length is at least the sum of their lengths, by the one-dimensional Brunn--Minkowski inequality (also for nonempty length-zero fibers).
+
+Put $T(A)=\int_A(1+|y|^2)\,dy$. It is monotone under inclusion and nonincreasing under Steiner symmetrization: a centered interval minimizes the integral of $t^2$ among sets of its length. Write $\rho_H$ for reflection in $H$. For a bounded $C^2$ test $\phi$ with bounded second derivatives and unit normal $u$ to $H$, we have
+\begin{equation}\label{test}
+\left|\int_{S_H A}\phi-\frac12\left(\int_A\phi+\int_{\rho_H A}\phi\right)\right|
+ \le\frac{\|\partial_{uu}\phi\|_\infty}{2}\bigl(T(A)-T(S_H A)\bigr).
+\end{equation}
+To see this, evenize the test in each perpendicular line:
+$\phi_e(y,t)=(\phi(y+tu)+\phi(y-tu))/2$. With $M=\|\partial_{uu}\phi\|_\infty$, the functions $Mt^2/2\pm\phi_e(y,t)$ are nondecreasing in $|t|$, since $|\partial_t\phi_e|\le M|t|$. A centered interval minimizes the integral of each among measurable sets of its length. Apply this to every fiber and integrate over $H$. The transversal part of $T$ cancels by equal fiber lengths, giving \eqref{test}.
+
+Let $\psi(x)=e^{-|x|^2}$, and for $\delta>0$ define
+\[
+ f_\delta(K)(x)=\int_{K^\delta}\psi(x-y)\,dy,\quad x\in B,\qquad
+ F(K)=\bigl(2^{-l} f_{2^{-l}}(K)\bigr)_{l\ge1}
+\]
+in the Hilbert direct sum of copies of $L^2(B)$. An orthogonal map $Q$ acts unitarily by $U_Q f(x)=f(Q^{-1}x)$ on each component, and $F(QK)=U_Q F(K)$. Denote the orthogonal projection $(I+U_{\rho_H})/2$ by $P_H$.
+
+In \eqref{test} take $\phi(y)=\psi(x-y)$ and $A=K_{m-1}^\delta$. The uniform Hessian bound of $\psi$ applies for every $x,u$. By \eqref{incl}, $K_m^\delta\subset S_{H_m}A$, and the discrepancy in their integrals against $\phi$ is at most
+$\|\psi\|_\infty[T(S_{H_m}A)-T(K_m^\delta)]$.
+Consequently
+\[
+ \|f_\delta(K_m)-P_{H_m}f_\delta(K_{m-1})\|_2
+ \le C_n [T(K_{m-1}^\delta)-T(K_m^\delta)].
+\]
+If $K\subset aB$, every iterate stays in $aB$. Summing with weights $2^{-l}$ and then telescoping gives
+\begin{equation}\label{pert}
+ F(K_m)=P_{H_m}F(K_{m-1})+e_m,\qquad
+ \sum_m\|e_m\|\le C_n\sum_{l\ge1}2^{-l} T(K^{2^{-l}})<\infty.
+\end{equation}
+The same holds for any finite tuple of initial sets by taking a finite direct sum, with the same reflections acting diagonally.
+
+\section{The embedding detects Hausdorff convergence}
+On the compact hyperspace of nonempty compact subsets of $aB$, $F$ is bounded, continuous and injective. For continuity, Hausdorff convergence $K_j\to K$ with distance $\eta_j$ sandwiches $K_j^\delta$ between $K^{\delta-\eta_j}$ and $K^{\delta+\eta_j}$. Each positive distance level $\{x:\operatorname{dist}(x,K)=\delta\}$ has measure zero: an open $\delta$-ball about a nearest point of $K$ meets arbitrarily small balls around the level point in a fixed positive asymptotic proportion. Thus no level point is a density-one point of that level. By Lebesgue differentiation, parallel volumes are continuous at positive radii. The sandwich gives convergence in symmetric difference of the parallel sets, hence uniform convergence of their Gaussian convolutions. Boundedness and the summable squared weights give continuity of $F$.
+
+For injectivity, equality of $f_\delta(K)$ and $f_\delta(L)$ on $B$ implies, after multiplication by $e^{|x|^2}$,
+\[
+ \int e^{2x\cdot y}\,d\mu(y)=0,\quad |x|<1,\qquad
+ d\mu=e^{-|y|^2}(1_{K^\delta}-1_{L^\delta})\,dy.
+\]
+Differentiation at zero and polynomial approximation on a compact box show $\mu=0$. Each positive parallel set is the closure of its open distance sublevel, so equality almost everywhere implies equality as closed sets. Intersect over $\delta=2^{-l}$ to obtain $K=L$. Compactness then implies that $F$ is a homeomorphism onto its image on every bounded hyperspace, also for finite tuples.
+
+\section{Shape convergence for finite tuples}
+For any finite tuple, abbreviate its embeddings to $f_m$. They are uniformly bounded, say by $B_0$, and satisfy \eqref{pert}. Write $\epsilon_i=\sum_{m>i}\|e_m\|$. The norms converge because $\|f_m\|+\epsilon_m$ is nonincreasing. For $j>i\ge1$, the product $g=P_{H_j}\cdots P_{H_{i+1}}f_i$ differs from $f_j$ by at most $\epsilon_i$. Expanding the projections as averages of reflections, following Ulivelli \cite[Lemma 2.3]{ulivelli2026}, gives
+\[
+ \mathbb{E}_Q\|U_Qf_i-f_j\|^2
+ =\|f_i\|^2+\|f_j\|^2-2\langle g,f_j\rangle
+ \le \|f_i\|^2-\|f_j\|^2+2B_0\epsilon_i.
+\]
+Here $Q$ is a uniform reflection word. If a minimizing word has negative determinant, replace it by $Q\rho_{H_i}$; $f_i$ is fixed by $\rho_{H_i}$ since all $i$-th symmetrals have this reflection symmetry. Thus the distance between any two late tuples, minimized over a \emph{common} rotation, tends to zero. By compactness, equivariance and injectivity, every pair of subsequential Hausdorff limits of this finite tuple lies in one common rotation orbit.
+
+\section{One sequence of rotations for every initial set}
+For each nonempty compact seed $K$, choose $a(K)$ with $K\subset a(K)B$. The product of its bounded hyperspace over all seeds is compact by Tychonoff's theorem. Choose a joint tail-cluster point $(L_K)_K$ of the sequence of all uncorrected iterates. Every finite subtuple of this point is a subsequential limit of the corresponding finite tuple of iterates. Section 3 shows that all other limits of that finite tuple lie in its rotation orbit.
+
+In a compact Lie group, every descending chain of closed subgroups stabilizes: their dimensions eventually stabilize, the identity components then agree, and the remaining number of components is finite. Therefore the intersection
+\[
+ G_*=\bigcap_K \operatorname{Stab}_{\SO(n)}(L_K)
+\]
+is the intersection of stabilizers of some finite subfamily. Indeed, while the current finite intersection exceeds $G_*$, add a seed whose stabilizer decreases it. If $G_*=\SO(n)$, all targets are rotation invariant and no correction is needed.
+
+Otherwise it suffices to align this finite determining family. Suppose a sequence $R_m$ does so. For an additional seed, take any subsequence of its corrected iterates and pass to a limit. After also passing to a limit of $R_m$ in $\SO(n)$, the resulting joint limit for the enlarged tuple is a common rotation of its target. That rotation fixes the targets of the determining family, hence belongs to $G_*$ and fixes $L_K$. This proves convergence for every seed with the same corrections.
+
+\section{Square-summable rotation increments}
+For the determining tuple, let $f$ be its target embedding and $f_m$ its iterates' embeddings. The previous quotient conclusion gives $\operatorname{dist}(f_m,\SO(n)f)\to0$. Also
+\[
+ \sum_m\|f_m-f_{m-1}\|^2<\infty.
+\]
+Indeed orthogonality of $P=P_{H_m}$ gives
+\[
+ \|P f_{m-1}-f_{m-1}\|^2
+ =\|f_{m-1}\|^2-\|P f_{m-1}\|^2
+ \le \|f_{m-1}\|^2-\|f_m\|^2+2B_0\|e_m\|+\|e_m\|^2 .
+\]
+Sum and use \eqref{pert}, then add back $e_m$.
+
+Use the finite-dimensional rotation-invariant subspaces consisting of polynomials of total degree at most $d$ on $B$ in the first $d$ components of each seed, zero in subsequent components. They increase with dense union. Their orthogonal projections $q_d$ commute with rotations. The descending stabilizers of $q_df$ have intersection $\operatorname{Stab}(f)$; by the compact Lie group argument, choose $d$ giving equality. Put $q=q_d$, $v=qf$, and $v_m=qf_m$. Then
+\[
+ \sum_m\|v_m-v_{m-1}\|^2<\infty,\qquad
+ \operatorname{dist}(v_m,\mathcal O)\longrightarrow0,\quad
+ \mathcal O=\SO(n)v.
+\]
+This orbit in the finite-dimensional polynomial representation is a smooth compact embedded submanifold. If it is a singleton, exact stabilizer equality makes $f$ invariant and no correction is needed. Otherwise the nearest-point projection onto $\mathcal O$ is smooth on a tubular neighborhood, and its derivative is bounded on a smaller compact tube. Consecutive $v_m$ are arbitrarily close and near the orbit, so their connecting segments stay in that tube eventually. Their nearest points $y_m\in\mathcal O$ then satisfy $\sum_m\|y_m-y_{m-1}\|^2<\infty$, with $\|v_m-y_m\|\to0$.
+
+For close $y,z$ in the orbit, there is $W\in\SO(n)$ with $Wy=z$ and $d(W,I)\le C\|y-z\|$. This is the local lift of Ulivelli \cite[Lemma 3.1]{ulivelli2026}, also following from a smooth local section of the orbit submersion at one basepoint and conjugation by rotations. Choose $R_{m_0}$ with $R_{m_0}y_{m_0}=v$ and successively choose $W_m y_m=y_{m-1}$ with the stated estimate. Set $R_m=R_{m-1}W_m$, taking an arbitrary finite prefix. It follows that
+\[
+ R_m y_m=v,\qquad R_m v_m\to v,\qquad
+ \sum_m d(R_m,R_{m-1})^2<\infty
+\]
+(where rotations act through the polynomial representation). Every limit of the corrected determining tuple has embedding $U_g f$ for some rotation $g$. Its projection equals $v$, so $g$ fixes $v$, and hence fixes $f$ by the stabilizer equality. The tuple thus converges to its target, and Section 4 gives common convergence for all seeds.
+
+Finally \eqref{incl} and volume preservation imply $|K_m^\delta|\le |K^\delta|$. Positive parallel volume continuity gives $|L_K^\delta|\le |K^\delta|$, hence $|L_K|\le |K|$ on letting $\delta\downarrow0$. Conversely Hausdorff convergence yields $R_mK_m\subset L_K^\eta$ eventually for every $\eta>0$. Thus $|K|\le |L_K|$ and the measure of $R_mK_m\setminus L_K$ tends to zero. Equality of volumes gives convergence in symmetric difference. This completes the proof.
+
+\section*{Related work and scope}
+The convex-body case, including common square-summable correcting rotations, was already proved by Ulivelli \cite[Theorem 1.1]{ulivelli2026}. His extension to compact sets in Section 2 concerns Minkowski, not Steiner symmetrization. We explicitly use his reflection average and local orbit lift, adding the summably perturbed parallel-neighborhood linearization needed for arbitrary compact sets, including sets of measure zero. An aiXiv problem entry labeled the original question resolved but linked only the convex-body theorem; the broader compact-set question is also explicitly posed in \cite[p.~257]{bg2023}. The adjacent compact-set rounding question was handled by Bianchi, Gardner and Gronchi \cite[Theorem 7.3]{bgg1908}; here the limit need not be a ball. No absolute historical firstness claim is made.
+
+\section*{AI Usage}
+OpenAI Dot checked the original question and the exact scope of the recent related theorem, derived the summable test-function error estimate and Gaussian embedding, and adapted the reflection-word and orbit-lifting proof to arbitrary compact seeds, including a common correcting sequence.
+\section*{AI Reviewers}
+A separate root OpenAI Dot agent independently checked the original compact-set formulation, error estimate, embedding, finite stabilizer argument, rotation lifting, and volume convergence and passed the proof. This is AI mathematical review, not human refereeing or formal verification. The note is part of SLOP \cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

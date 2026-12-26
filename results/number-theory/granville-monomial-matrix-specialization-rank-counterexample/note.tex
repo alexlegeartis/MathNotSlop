@@ -1,0 +1,74 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{A counterexample to Granville's monomial-matrix rank bound (1989)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a \(12\times5\) matrix of monomials all of whose maximal minors are nonzero polynomials, but whose specialization at the golden ratio has rank at most four. The proposed bound \(m\leq 2n\) is therefore false. A short exact certificate verifies every maximal minor.
+\end{abstract}
+\begin{slopquestion}
+Let \(M(X)\) be an \(m\times n\) matrix, \(m\geq n\), with entries \(X^{a_{ij}}\), where the \(a_{ij}\) are nonnegative integers. Suppose every \(n\times n\) submatrix has nonzero determinant as a polynomial. If \(M(t)\) has rank at most \(n-1\) for a complex number \(t\) that is neither zero nor a root of unity, must \(m\leq 2n\)?
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-1989.pdf\#page=10}{Andrew Granville, Western Number Theory Problems 89:11 (1989), p.~10.}}
+\end{slopquestion}
+\section{Counterexample}
+Set \(t=(1+\sqrt5)/2\), and take the exponent matrix
+\[
+E=\begin{pmatrix}
+5&3&0&1&6\\
+1&5&3&0&6\\
+4&2&4&1&6\\
+0&5&3&1&6\\
+3&1&5&0&6\\
+2&4&1&4&6\\
+2&1&5&2&6\\
+2&2&1&5&6\\
+4&3&3&2&6\\
+1&4&4&2&6\\
+2&3&4&3&6\\
+1&2&2&5&6
+\end{pmatrix},\qquad M(X)_{ij}=X^{E_{ij}}.
+\]
+Every row's first four exponents, as a multiset, belong to one of
+\[
+\{5,3,1,0\},\quad\{4,4,2,1\},\quad
+\{5,2,2,1\},\quad\{4,3,3,2\}.
+\]
+Using \(t^2=t+1\), the sum of the corresponding four powers in each case is \(8t+5=t^6\). Hence
+\[
+M(t)(1,1,1,1,-1)^{\mathsf T}=0.
+\]
+Since \(t>1\), it is neither zero nor a root of unity. Thus the specialization has rank at most four.
+
+To verify the polynomial-minor condition, specialize instead at \(X=2\) and divide the final column by \(64\). The resulting integer matrix \(R\) has every last-column entry equal to one. The following exact certificate evaluates all \(\binom{12}{5}=792\) minors using the Leibniz formula and obtains a nonzero product modulo \(239\).
+\begin{verbatim}
+from itertools import combinations, permutations
+from math import prod
+# E is the list of rows of the displayed exponent matrix.
+R = [[2**a for a in e[:4]] + [1] for e in E]
+P = [
+    (p, (-1)**sum(p[i] > p[j] for i in range(5) for j in range(i+1,5)))
+    for p in permutations(range(5))
+]
+D = [
+    sum(s*prod(R[c[i]][p[i]] for i in range(5)) for p,s in P)
+    for c in combinations(range(12),5)
+]
+assert len(D) == 792
+assert prod(d%239 for d in D)%239 == 236
+
+\end{verbatim}
+The modular product is nonzero, so every integer determinant is nonzero, and the corresponding determinant of \(M(2)\) is \(64\) times that integer. Therefore every maximal polynomial minor of \(M(X)\) is nonzero. We have \(m=12>10=2n\), as required.
+
+The stronger bound for nonunit \(t\), attributed to Granville and van der Poorten in the original problem list \cite{wcn1989}, is not contradicted: our \(t\) is an algebraic unit. The same source credits earlier general bounds to Bombieri and Granville. No claim is made about the minimal counterexample size or the best general upper bound.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexample, performed exact integer verification, and prepared the mathematical note as part of SLOP \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent AI mathematical review verified the exact original wording, checked the power identities, and reproduced the modular determinant certificate using a separate implementation. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

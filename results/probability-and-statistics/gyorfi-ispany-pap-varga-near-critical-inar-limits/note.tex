@@ -1,0 +1,144 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{All near-critical INAR(1) limiting distributions are discrete self-decomposable (Gy\"orfi--Isp\'any--Pap--Varga, 2007)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the proper full-sequence limiting laws of an inhomogeneous nearly critical integer-valued autoregression with arbitrary independent immigration. For every fixed deterministic thinning schedule tending to one with divergent cumulative loss, the attainable laws are precisely the discrete self-decomposable distributions. A backward window of prescribed survival probability proves necessity without any moment assumption. A telescoping probability-generating-function construction gives sufficiency and a total-variation bound. This disproves the proposed universality of compound Poisson limits in the near-critical setting, since even twice a Poisson variable is unattainable. The classical characterization of the discrete self-decomposable class is credited and recalled.
+\end{abstract}
+\begin{slopquestion}
+In the near-critical context, the authors ask: \emph{We conjecture that every compound Poisson measure can appear as a limiting distribution of an inhomogeneous INAR(1) process.}
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0703754v1\#page=17}{Gy\"orfi--Isp\'any--Pap--Varga, Section 5, Open Problem, 2007}; \cite{gipv2007}.}
+\end{slopquestion}
+The context of the question is important. The title, Theorem 5(i), and the example immediately preceding it concern a nearly critical thinning schedule. The sentence itself does not restate that restriction. Without it, the literal claim is trivially true, and every probability on \(\mathbb N_0\) is attainable by taking thinning parameter zero and independent immigration of the desired law. We address the intended nearly critical formulation.
+
+\section{Exact characterization of all limits}
+For an \(\mathbb N_0\)-valued variable \(Y\), write \(T_pY\) for independent Bernoulli thinning, conditionally \(\operatorname{Binomial}(Y,p)\). A law of \(Y\) is discrete self-decomposable (DSD) if for every \(0<p<1\) there is an independent nonnegative integer remainder \(R_p\) such that \(Y\stackrel d=T_pY'+R_p\), with \(Y'\stackrel d=Y\).
+\begin{theorem}\label{main}
+Let \((\rho_n)\) be any fixed deterministic schedule satisfying
+\[
+ 0\le \rho_n<1,\quad \rho_n\to1,\qquad
+ \sum_{n\ge1}(1-\rho_n)=\infty .
+\]
+Consider
+\[
+ X_0=0,\qquad X_n=T_{\rho_n}X_{n-1}+\varepsilon_n
+\]
+with independent thinning and independent \(\mathbb N_0\)-valued immigration counts \(\varepsilon_n\). The proper full-sequence weak limits \(X_n\Rightarrow X\), over all choices of immigration laws, are exactly the DSD laws. For every DSD target with probability generating function \(G\), there are immigration laws such that, writing \(s_n=\prod_{j=1}^n\rho_j\),
+\[
+ G_{X_n}(z)=\frac{G(z)}{G(1-s_n+s_nz)},\qquad
+ d_{\rm TV}(\mathcal L(X_n),\mathcal L(X))
+ \le1-G(1-s_n)\longrightarrow0.
+\]
+No immigration or target moment assumptions are needed.
+\end{theorem}
+
+\begin{proof}[Necessity]
+Write \(p_{m,n}=\prod_{j=m+1}^n\rho_j\), with \(p_{n,n}=1\). Iterating the standard generating-function recursion
+\(G_n(z)=G_{n-1}(1-\rho_n+\rho_nz)H_n(z)\), where \(H_n\) is the immigration PGF, gives
+\[
+ G_n(z)=G_m(1-p_{m,n}+p_{m,n}z)
+ \prod_{k=m+1}^n H_k(1-p_{k,n}+p_{k,n}z).
+\]
+Thus for every \(m<n\) there is an independent splitting in law
+\[
+ X_n\stackrel d=T_{p_{m,n}}X_m+I_{m,n}.
+\]
+Suppose \(X_n\Rightarrow X\) with proper limit on \(\mathbb N_0\). Fix \(p\in(0,1)\). For every fixed \(M\),
+\[
+ p_{M,n}\le \exp\left(-\sum_{j=M+1}^n(1-\rho_j)\right)\to0.
+\]
+For sufficiently large \(n\), let \(m_n\) be the largest \(m<n\) with \(p_{m,n}\le p\). Every fixed \(M\) is eventually eligible, so \(m_n\to\infty\), and maximality gives
+\[
+ \rho_{m_n+1}p<p_{m_n,n}\le p.
+\]
+Consequently \(p_{m_n,n}\to p\).
+
+Because \(I_{m_n,n}\) is nonnegative and dominated by \(X_n\) in the splitting coupling, its laws are tight. Along a subsequence they converge weakly to a proper law \(R_p\). Also \(X_{m_n}\Rightarrow X\); thinning is jointly continuous for convergence in law and convergence of its parameter, as seen by restricting to a finite cutoff of the thinned integer variable and then using tightness. Passing to the limit of the independent convolutions gives
+\[
+ X\stackrel d=T_pX'+R_p,\qquad X'\stackrel d=X
+\]
+with independent summands. Since \(p\) was arbitrary, \(X\) is DSD. The law of \(R_p\) is unique, its PGF being \(G(z)/G(1-p+pz)\) on \(0<z\le1\); in fact the full remainder sequence converges to it.
+\end{proof}
+\begin{proof}[Sufficiency]
+For a DSD law with PGF \(G\), by definition
+\[
+ H_p(z)=\frac{G(z)}{G(1-p+pz)}
+\]
+is a PGF for each \(0<p<1\). Also \(H_0=G\), \(H_1=1\). Choose \(\varepsilon_n\) independently with PGF \(H_{\rho_n}\). Inductively the transition formula telescopes to
+\[
+ G_n(z)=\frac{G(z)}{G(1-s_n+s_nz)}.
+\]
+Since \(s_n\to0\), the denominator tends to one. More directly, this equality says \(X\stackrel d=X_n+T_{s_n}X'\) with independent summands, \(X'\stackrel d=X\). Coupling by this independent sum yields the asserted bound. If \(EX<\infty\), it is at most \(s_n EX\), but finiteness of the mean is unnecessary. The construction works for any schedule with \(s_n\to0\), even without \(\rho_n\to1\); in particular \(\rho_n=n/(n+1)\) works with \(s_n=1/(n+1)\).
+\end{proof}
+
+\section{The classical distribution class and a counterexample}
+The following representation is classical, due to Steutel and van Harn \cite{svh1979}, Theorem 2.2. We give a short proof to make the classification self-contained.
+\begin{theorem}\label{class}
+A probability on \(\mathbb N_0\) is DSD if and only if its PGF has the compound Poisson form
+\[
+ G(z)=\exp\left\{\sum_{k\ge1}\nu_k(z^k-1)\right\},
+ \qquad
+ \nu_k\ge0,\quad\sum_{k\ge1}\nu_k<\infty,
+\]
+with \(a_k=k\nu_k\) nonincreasing.
+\end{theorem}
+\begin{proof}
+First suppose the law is DSD. If its support minimum were \(m\ge1\), the thinned variable would have support minimum zero for each \(0<p<1\). Its independent remainder \(R_p\) would therefore have support minimum \(m\), giving \(H_p(z)\le z^m\) for \(0<z<1\). But the quotient formula implies \(H_p(z)\to1\) as \(p\uparrow1\), a contradiction. Thus \(G(0)>0\).
+
+Near zero write the analytic logarithm \(L(z)=\log G(0)+\sum_{k\ge1}\nu_k z^k\). For \(t>0\) set \(p=e^{-t}\), \(F_t(z)=1-e^{-t}+e^{-t}z\). Uniform Taylor expansion on a sufficiently small complex disk gives
+\[
+\begin{aligned}
+ H_{e^{-t}}(z)&=1+t B(z)+O(t^2),\quad
+ B(z)=(z-1)L'(z),\\
+ B(z)&=-\nu_1+\sum_{k\ge1} b_kz^k,\qquad
+ b_k=k\nu_k-(k+1)\nu_{k+1}.
+\end{aligned}
+\]
+Cauchy's coefficient formula justifies the corresponding expansion of every fixed PGF coefficient. Since \(H_{e^{-t}}\) is a PGF, \(b_k\ge0\), \(\nu_1\ge0\), and Fatou's lemma for the positive-degree coefficients divided by \(t\) yields \(\sum_{k\ge1}b_k\le\nu_1\). Hence
+\(a_k=\nu_1-\sum_{j<k}b_j\ge0\) is nonincreasing. In particular \(\nu_k\le\nu_1/k\) and the series for \(L\) converges throughout the open unit disk. The identity \(G=\exp L\) extends there by the analytic identity theorem. Let \(z\uparrow1\); monotone convergence and \(G(1)=1\) give \(\sum\nu_k=-\log G(0)<\infty\). This proves the claimed representation. The zero law is included.
+
+Conversely, given such coefficients, \(a_k\downarrow0\) (otherwise summability fails), so \(b_k=a_k-a_{k+1}\ge0\), \(\sum b_k=a_1\). Then \(B(z)=(z-1)L'(z)=\sum_{k\ge1}b_k(z^k-1)\). Since \(\partial_s F_s(z)=1-F_s(z)\),
+\[
+ \log\frac{G(z)}{G(F_t(z))}
+ =\int_0^t B(F_s(z))\,ds
+ =\sum_{k\ge1}b_k\int_0^t (F_s(z)^k-1)\,ds.
+\]
+Here \(F_s(z)^k\) is a binomial PGF. Expanding it and omitting zero-sized results gives a compound Poisson log PGF with total positive-jump mass at most \(t\sum b_k<\infty\). Thus the quotient is a PGF for each \(p=e^{-t}\in(0,1)\), proving DSD.
+\end{proof}
+In particular the law of \(2Z\) for \(Z\sim\operatorname{Poisson}(\lambda)\), \(\lambda>0\), is compound Poisson but not DSD: \(\nu_1=0,\nu_2=\lambda\) violates the restriction. Directly, the necessary remainder would have PGF
+\[
+ \exp\{\lambda[(1-p^2)z^2-2p(1-p)z-(1-p)^2]\},
+\]
+whose coefficient of \(z\) is strictly negative. Thus even a compound Poisson law with all moments finite is impossible as a near-critical full-sequence limit. This answers the intended 2007 conjecture negatively.
+
+\section{Scope, original sufficient conditions, and subsequences}
+The standard thinning decomposition is already implicit in the source's Lemma 1. Its Remark 2 gives the connection between limiting jump intensity at \(j\) and the immigration tail scaled by \(j(1-\rho_n)\); in particular monotonicity of \(j\nu_j\) is suggested in the cases where these tail limits exist. It does not impose the full restriction for arbitrary irregular immigration without tail or moment limits. Our backward-window argument does. The original source's heavy-tailed Example 1 has \(\nu_j=1/j^2\), for which \(j\nu_j=1/j\) is decreasing, as required. Its Theorems 4 and 5 are sufficient results and are not refuted. For finite-support feasible \(\nu\), the above construction even has the source's factorial-moment asymptotics:
+\[
+ \frac{E(\varepsilon_n)_j}{j(1-\rho_n)}
+ \longrightarrow
+ L^{(j)}(1)=\sum_k (k)_j\nu_k.
+\]
+Indeed \(B\) is a polynomial and the integral formula for \(\log H_{\rho_n}\) gives convergence of its derivatives at 1 divided by \(1-\rho_n\) to \(B^{(j)}(1)=jL^{(j)}(1)\). Nonlinear derivative products in exponentiating are of order \((1-\rho_n)^2\).
+
+Full convergence matters. With \(\rho_n=n/(n+1)\), every probability \(\pi\) on \(\mathbb N_0\) is a subsequential limit: immigrate independent \(\pi\)-distributed counts at sparse times \(n_k\) and zero otherwise. Choose \(n_k>n_{k-1}+1\) so large that
+\[
+ \sum_{i<k}\big[1-G_\pi(1-(n_i+1)/n_k)\big]\le2^{-k}.
+\]
+This is possible since the preceding finite sum tends to zero as \(n_k\to\infty\). The survival parameter from burst \(n_i\) to \(n_k-1\) is \((n_i+1)/n_k\). A union bound shows that the probability of any older descendant just before \(n_k\) is at most \(2^{-k}\); hence \(X_{n_k}\) is within that total-variation distance of the fresh immigration law \(\pi\). Also \(X_{n_k-1}\Rightarrow\delta_0\), so this is not in general a full-sequence limit.
+
+The canonical DSD characterization and its branching/pure-death interpretation are classical. Our result concerns attaining all and only such laws as ordinary limits under a slowly critical discrete schedule, with independent immigration and no moments. A stationary law for a homogeneous INAR process is required to be decomposable only for its single fixed thinning factor, unlike the all-factors condition proved here. No claim is made for arbitrary schedules without near-criticality, dependent immigration, or triangular arrays.
+
+\section*{AI Usage}
+Research led by OpenAI Dot. The assistant derived the backward-window characterization and exact telescoping construction, and checked the original question and the classical distribution-class characterization. No formal proof checker was used.
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer verified the backward survival window, tight independent remainder, thinning continuity, exact construction and total-variation bound, the classical log-PGF representation proof, and the distinction between ordinary and subsequential limits.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
