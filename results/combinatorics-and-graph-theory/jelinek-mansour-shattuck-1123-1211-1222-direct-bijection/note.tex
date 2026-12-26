@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A direct bijection for two pairs of set-partition patterns (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the direct-bijection question of Jel\'inek, Mansour and Shattuck (2013) for the pattern pairs $\{1123,1211\}$ and $\{1123,1222\}$. Our explicit inverse maps preserve size and block number. The numerical equivalence was already proved in their paper.
+\end{abstract}
+\section{Original question}
+After Theorem 4.30, Jel\'inek, Mansour and Shattuck \cite{JMS} establish that the pairs $\{1123,1211\}$ and $\{1123,1222\}$ are equivalent and ask (preprint p.~35):
+\begin{center}
+\emph{We have searched for a direct bijection demonstrating this fact and leave it to the reader as an open problem.}
+\end{center}
+\section{Solution}
+Write partitions as restricted-growth words, whose new symbols first appear in the order $1,2,\ldots,k$. Pattern containment uses order-preserving subsequences.
+\begin{theorem}
+There is an explicit bijection between the two avoidance classes, preserving the length and number of distinct symbols.
+\end{theorem}
+\begin{proof}
+Denote the classes by $\mathcal A$ and $\mathcal B$ in the order above. For a word with at least two symbols let $h$ be the length of its longest weakly decreasing suffix.
+
+\paragraph{Insertion codes.}
+An $\mathcal A$ word with $k\ge3$ starts with a single $1$ before its first $2$: two would give $1123$ using the first $2,3$. By $1211$ it contains at most one more $1$. Deleting the $1$'s and subtracting one from other symbols yields an $\mathcal A$ word on $k-1$ symbols. The inverse increments the symbols and prepends $1$. It either stops (move $S_0$, height unchanged, one letter added) or inserts one additional $1$ just before any position in the weakly decreasing suffix or at the end (move $T$, two letters added). Exactly these positions are legal, since a later ascent among other symbols would create $1123$. In the first $h$ positions the new height is the length of the suffix following the inserted $1$; at the end it is $h+1$. Thus move $T$ has exactly one choice for each transition $h\to l$, $1\le l\le h+1$. Both moves add one block. The same code applies to words avoiding $1123$ with every symbol appearing at most twice (class $\mathcal D$). This is the object-level insertion underlying Lemmas 4.26 and 4.28 of \cite{JMS}.
+
+For $\mathcal B$, each symbol other than $1$ occurs at most twice. Delete all $1$'s: after subtracting one, the result belongs to $\mathcal D$. For $k\ge3$ it is built from a two-block base by $k-3$ ordinary moves $S\in\{S_0,T\}$. Increment its symbols and prepend $1$. Additional nonterminal $1$'s are inserted in left-to-right order, each before an element of the current decreasing suffix. Their successive heights form a weakly decreasing list from $\{1,\ldots,h\}$, where $h$ is the height before these insertions. This is equivalent to a word with one $A$ for each additional nonterminal $1$ and $h-1$ $B$'s: the counts of $A$'s in the $h$ bins determine the list. Finally append an arbitrary number $s$ of terminal $1$'s. The inverse removes terminal $1$'s, then the nonterminal extra $1$'s from right to left. The suffix criterion follows from $1123$ as above; the occurrence cap guarantees avoidance of $1222$.
+
+\paragraph{A reversible square.}
+Let $P(h,j)$ be the set of binary words with $h-1$ letters $A$ and $j-1$ letters $B$. For $h,j\ge1$ there is a bijection
+\[
+\bigsqcup_{l=1}^{h+1}P(l,j)\ \longleftrightarrow\
+\bigsqcup_{r=1}^{j+1}P(h,r).
+\]
+Given $w\in P(l,j)$, append $B$ and $h-l+1$ copies of $A$. The resulting word contains $h$ $A$'s and $j$ $B$'s. Split immediately before its last $A$. The prefix $w'$ belongs to $P(h,r)$ for some $1\le r\le j+1$. Conversely append $A$ and $j-r+1$ $B$'s to $w'$, and split before the last $B$. We regard this as commuting a move $T:h\to l$ past a shuffle $P(l,j)$, producing $T:j\to r$ and $P(h,r)$. A move $S_0$ commutes unchanged. Starting with the unique all-$A$ word of $P(h_{\rm final},1)$, applying these squares to a sequence of moves in reverse order produces an opposite sequence starting at height $1$ and a final shuffle in $P(h_{\rm initial},j_{\rm final})$. All steps are invertible, preserving the count of $T$ moves.
+
+\paragraph{Splitting the two-block base.}
+An $\mathcal A$ base has the form $1^a2^b$ or $1^a2^b1\,2^c$, with $a,b\ge1$, $c\ge0$. At height $h$, type $U$ is $12^h$, length $h+1$. All other words are uniquely type $Z$: encoded by height $r$, a distinguished move $T:r\to h$, and integer slack $q\ge0$, length $r+2+q$:
+\[
+\begin{array}{c|ccc}
+\text{base}&h&r&q\\ \hline
+1^a2^b,\ a\ge2&b&a+b-2&0\\
+1^a2^b1&b+1&b&a-1\\
+1^a2^b1\,2^c,\ c\ge1&c&c+b-1&a
+\end{array}
+\]
+Indeed the inverse distinguishes $r=h-1$, $r\ge h$ with $q=0$, and $r\ge h$ with $q\ge1$. Every allowed $T$ transition and slack occurs.
+
+Decode an $\mathcal A$ word on $k\ge3$ blocks into its base and $k-2$ moves. For $U$ use initial height $h$, zero slack. For $Z$ insert its distinguished $T$ before the ordinary moves, start at $r$, and carry $q$. Commute this distinguished move to the end of the sequence: past an $S_0$ interchange their order with the identity at the appropriate height; past another $T$ keep the transitions but exchange their distinguished designations. These swaps are reversible. Apply the reverse shuffle sweep. In type $U$ the opposite sequence has one boundary $S$ followed by $k-3$ ordinary moves. In type $Z$ it has a distinguished $T$, then one boundary $S$, followed by $k-3$ ordinary moves. The final shuffle gives $h_{\rm initial}-1$ additional interior $1$'s of $\mathcal B$.
+
+\paragraph{Boundary conversion.}
+Let $b$ be the opposite height after the boundary moves, starting at height $1$. For $U$ write $U_0$ for $S_0$ and $U_1$ for $T$; for $Z$ write $Z_1$ for $T,S_0$ and $Z_2^i$ for $T,T$ with intermediate height $i\in\{1,2\}$. The following exhaustive table transforms the boundary and slack to a two-block $\mathcal D$ base and terminal slack $s$:
+\[
+\begin{array}{c|c|c|c}
+b&\text{type}&\mathcal D\text{ base}&s\\ \hline
+1&U_0&12&0\\
+1&U_1&112&0\\
+1&Z_1&12&q+1\\
+1&Z_2^1&112&q+1\\
+1&Z_2^2&1212&q\\ \hline
+2&U_1&121&0\\
+2&Z_1&122&q\\
+2&Z_2^1&121&q+1\\
+2&Z_2^2&1122&q\\ \hline
+3&Z_2^2&1221&q
+\end{array}
+\]
+Each image has height $b$, and the inverse reads off the type from the base and whether $s=0$ or positive. The seven binary bases appearing are exactly the two-block words with symbol multiplicities at most two. The table preserves the number of boundary $T$ moves plus $q$, equaling base length minus two plus $s$.
+
+Build the $\mathcal D$ word from this base and the remaining $k-3$ opposite moves. Use the final shuffle for the additional interior $1$'s and append $s$ terminal $1$'s as in the $\mathcal B$ code. Each stage has its stated inverse. Length is preserved: beyond the baseline $k$ letters, the $\mathcal A$ word contributes $h_{\rm initial}-1$ initial excess letters, one per ordinary or distinguished $T$, and slack $q$ (zero in type $U$). The shuffle contributes the initial excess as interior $1$'s; the other excess is preserved by the moves and table.
+
+For $k=2$ use $1^a2^b\mapsto1^a2\,1^{b-1}$ and $1^a2^b1\,2^c\mapsto1^a2\,1^{b-1}2\,1^c$. These two maps are invertible by the number and positions of $2$'s. The cases $k=0,1$ are unique. This completes the bijection.
+\end{proof}
+\section{Scope and related work}
+Theorem 4.27 and Theorem 4.30 of \cite{JMS} already prove the numerical equivalence. The new claim here is the direct bijection, using the insertion rules in their Lemmas 4.26 and 4.28, the local commuting square, and explicit boundary conversion. Related earlier pattern classifications are in \cite{JM}. We checked the public MathNotSlop catalogue, full Left to Solve and VibeMathed snapshots on 26 December 2026. The sole exact-topic Left to Solve record was a known enumeration, OEIS A210496; no directly matching bijection was located in targeted literature and indexed archive searches, whose coverage may be incomplete.
+\paragraph{Sanity check.} An exact forward replay on every restricted-growth word for $3\le n\le9$ on at least three blocks verified avoidance, size and block number, distinct images and equality of image and target sets. The respective class sizes are $1,6,22,65,174,441,1089$. The proof does not depend on these checks.
+\section*{AI Usage}
+OpenAI Dot developed the insertion-code bijection and its local inverse and conducted the finite and source checks. The research was AI-led under Alexey Kravatskiy's direction.
+\section*{AI Reviewers}
+A separate root OpenAI Dot mathematical review independently checked the insertion heights, local square inverse, base split, boundary table, preservation of size and block number, and reversibility; it passed. No human or formal proof-assistant verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

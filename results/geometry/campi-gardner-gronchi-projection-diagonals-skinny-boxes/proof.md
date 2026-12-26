@@ -1,0 +1,9 @@
+# Proof summary
+
+Let $a_i\ge0$. For a compact convex set $L$ of affine dimension at most $m$, the data $V_m(P_iL)$ are exactly $a_i$ if and only if $(n-m)a_i^2\le \sum_j a_j^2$ for all $i$. All-zero data are realized by a singleton. For nonzero data set $v^2=\sum_j a_j^2/(n-m)$. The Gram determinant for projection of an $m$-dimensional subspace onto $e_i^\perp$ equals $1-p_i$, where $p_i$ is the corresponding diagonal entry of its orthogonal projection matrix. Consequently $a_i^2=v^2(1-p_i)$ and the diagonal satisfies $0\le p_i\le1$, $\sum p_i=m$. Conversely those diagonal conditions suffice by the real Schur–Horn theorem; the note gives a self-contained inductive rotation proof. Choose a Euclidean $m$-ball of volume $v$ in the range. This answers Problem 7.2 as an exact iff criterion, not a universal realization assertion.
+
+For Problem 7.4, choose $K_\varepsilon=[-1/2,1/2]^m \times[-\varepsilon/2,\varepsilon/2]^{n-m}$ and $k=n-m$. The intrinsic-volume polynomial for boxes gives $V_{m+1}(K_\varepsilon)=k\varepsilon+O(\varepsilon^2)$; the first $m$ coordinate sections have $V_m=k\varepsilon+O(\varepsilon^2)$, and the other $k$ have $V_m=1+O(\varepsilon)$. Thus the quotient of the proposed left and right terms, without $c_3$, is $(k\varepsilon)^{m(n-m-1)}(1+O(\varepsilon))\to0$ for the entire range $1\le m\le n-2$. No positive constant can work, and zero cannot give the equality clause for a body.
+
+For $m=n-1$, excluded in the source, the classical Meyer inequality raised to the $n$th power gives the sharp positive constant $((n-1)!/n^{n-1})^n$. This endpoint is credited as known; we do not claim new equality restrictions there.
+
+The source is [Campi–Gardner–Gronchi (2013), §7](https://arxiv.org/pdf/1311.7076v1#page=24), with the original Theorem 6.5 at the preceding page. The full proof, including classical credit and source/priority qualifications, is in [note.tex](note.tex).

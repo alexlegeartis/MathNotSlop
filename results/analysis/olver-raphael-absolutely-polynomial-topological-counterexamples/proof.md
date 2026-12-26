@@ -1,0 +1,11 @@
+# Proof
+
+**Questions 1–2.** On an infinite discrete set \(D\) with one additional point \(p\), give \(p\) the neighborhoods \(\{p\}\cup A\) for sets \(A\) in a free ultrafilter. Each sign partition on \(D\) has precisely one ultrafilter-large side, so its sign coefficient extends continuously to \(p\). If a continuous \(f\) is defined at \(p\) and has nonzero value there, relative continuity forces the appropriate sign on a neighborhood intersected with its domain; choose that sign outside the domain. Hence every continuous \(f\) on any subset satisfies \(|f|=af\), \(a:X\to\{-1,1\}\) continuous. The point \(p\) is nonisolated, absolutely isolated, and \(X\) is absolutely closed.
+
+**Question 3.** For \(X=\beta\mathbb N\), closures of disjoint open sets are disjoint clopen sets. If \(U\) is dense, the positive and negative sign sets of a continuous function on \(U\) lift to disjoint open sets of \(X\), so again there is a continuous sign coefficient.
+
+However, writing \(Y=X\setminus\mathbb N\), a continuum-sized almost-disjoint family of subsets of \(\mathbb N\) (sets of prefixes of infinite binary strings) gives \(\mathfrak c\) pairwise disjoint nonempty clopens \(C_i\) of \(Y\). Choose \(q_i\in C_i\), and extend \(i\mapsto q_i\) to \(J:\beta I\to Y\). Since \(|\beta I|=2^{2^{\mathfrak c}}>2^{\mathfrak c}\ge |Y|\), some fiber over \(p\) is infinite. Recursively splitting clopen neighborhoods along this fiber yields countably many disjoint clopens \([I_j]\) meeting the fiber. Thus \(p\) is in the closure of \(\{q_i:i\in I_j\}\) for each \(j\).
+
+On \(S=\bigcup C_i\), label the cells \(C_i\) with \(r_j\) for \(i\in I_j\), where \(r_j\) enumerates the rationals of \([-1,1]\). Label unused cells zero. This yields a bounded continuous \(f\) with every \(r_j\) a cluster value at \(p\). If \(|f|=\sum g_k f^k\) for continuous coefficients on \(X\), continuity at \(p\) forces the polynomial \(\sum g_k(p)t^k\) to equal \(|t|\) throughout \([-1,1]\), a contradiction. So \(X\) is not absolutely closed, although every continuous function on every dense subspace is absolutely polynomial.
+
+The full cardinality proof, sign extension and fiber splitting are in note.tex. Classical topology and the original polynomial cluster obstruction are explicitly credited.

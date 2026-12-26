@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp Hausdorff length of sharply nested arcs}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Dawson (2009), Observation 4.6, on the Hausdorff length of a sharply nested arc: \emph{It is an open problem to determine optimal bounds, either for the general case or for specific endpoints.}
+\slopquestionsource{\href{https://www.impan.pl/shop/en/publication/transaction/download/product/86578\#page=10}{Observation 4.6, p.~98}~\cite{dawson2009}}
+\end{slopquestion}
+
+For the Euclidean unit ball \(B\subset\mathbb R^d\), denote by \(\sigma\) the uniform probability measure on its unit sphere and put
+\[
+ \beta_d=\int_{S^{d-1}} |u_1|\,d\sigma(u)
+ =\frac{\Gamma(d/2)}{\sqrt{\pi}\,\Gamma((d+1)/2)}.
+\]
+We use the normalization intended in the proof of Dawson's Theorem~2: for every \(s<t\), there is a smooth convex body \(D_{s,t}\) with \(0\in\operatorname{int}D_{s,t}\) and \(A_t=A_s+D_{s,t}\). Smooth means that each boundary point has a unique supporting hyperplane.
+
+\begin{theorem}
+For every such compact arc in dimension \(d\ge2\),
+\[
+ L\le \frac{2}{\beta_d}\rho_H(A_0,A_1).
+\]
+The bound is attained for any prescribed concentric ball endpoints of distinct positive radii. Its optimal constant in the plane is \(\pi\).
+\end{theorem}
+
+If \(h_K\) denotes the support function of \(K\), then \(\rho_H(K,L)=\|h_K-h_L\|_\infty\). Write \(b(D)=2\int h_D\,d\sigma\) for the mean width and \(R(D)=\max_{x\in D}|x|\) for an origin-containing body. Such a \(D\) contains a segment from \(0\) to a point of norm \(R(D)\), so \(b(D)\ge\beta_d R(D)\). The mean width is Minkowski additive. As in Dawson's upper-bound argument, every partition therefore has length at most \(b(D_{0,1})/\beta_d\), which is at most \(2R(D_{0,1})/\beta_d\). The latter equals the claimed bound. The segment mean width in \cite[p.~97]{dawson2009} is miscalculated: the angle density has exponent \(d-2\), not \(d-1\). In particular \(\beta_2=2/\pi\), not \(1/\pi\).
+
+To attain the bound, we first arrange orientations with sufficiently rich local distribution.
+
+\begin{lemma}
+There is a measurable \(v:[0,1]\to S^{d-1}\) with distribution \(\sigma\) such that every nonempty open time interval has positive preimage measure for every nonempty spherical open set.
+\end{lemma}
+\begin{proof}
+Enumerate the pairs \((I_n,U_n)\) of elements of countable bases of open time intervals and spherical open sets. In \(I_n\) choose a compact nowhere dense set \(E_n\) of positive measure \(a_n\le 2^{-n-2}\sigma(U_n)\), disjoint from the finitely many earlier sets. This is possible by placing a sufficiently small fat Cantor set in a remaining open subinterval. Map normalized Lebesgue measure on \(E_n\) to \(\sigma|_{U_n}/\sigma(U_n)\). The sum of the allocated image measures is dominated by \(\sigma/4\). Map normalized measure on the remaining set to the normalized residual measure, making the overall image measure exactly \(\sigma\). These maps exist by atomlessness of Lebesgue measure and the usual measurable representation of a probability on a compact metric space by a uniform random variable. Each basis pair now satisfies the required positive-measure property.
+\end{proof}
+
+Define the support functions
+\[
+ h_{D_{s,t}}(u)=\int_s^t (v(a)\cdot u)_+\,da .
+\]
+They are continuous sublinear functions on \(\mathbb R^d\) and thus support functions of compact convex sets. They are positive on the unit sphere whenever \(s<t\), by the lemma, so \(0\) belongs to the interior of each \(D_{s,t}\). These bodies are also smooth and strictly convex. Indeed, each great sphere has null preimage measure, and dominated convergence gives
+\[
+ \nabla h_{D_{s,t}}(u)=p(u)=\int_s^t
+      \mathbf 1_{\{v(a)\cdot u>0\}}v(a)\,da .
+\]
+For distinct unit vectors \(u,w\), the nonempty open wedge
+\(\{z:z\cdot u>0,\ z\cdot w<0\}\) has positive preimage measure in \((s,t)\). In the difference \(u\cdot(p(u)-p(w))\), each pointwise integrand is nonnegative, and it is strictly positive on that wedge. Hence \(p(u)\ne p(w)\). Differentiability of the support function gives a single support point for each normal, and this injectivity gives a single normal for each boundary point.
+
+Set \(A_t=A_0+D_{0,t}\), with \(D_{0,0}=\{0\}\). Support-function additivity gives all the prescribed increments; strict interior nesting gives injectivity and the integral gives continuity. Uniform orientation yields
+\[
+ h_{D_{0,1}}(u)=\int(v\cdot u)_+\,d\sigma(v)=\beta_d/2
+ \quad (|u|=1).
+\]
+Thus \(D_{0,1}=(\beta_d/2)B\).
+
+The arc length is exactly one. In fact, for
+\(f_a(u)=(v(a)\cdot u)_+\) on the sphere, one has
+\(\|f_a\|_\infty=1\). The continuous map \(v\mapsto f_v\) into the separable space \(C(S^{d-1})\) makes \(a\mapsto f_a\) Bochner integrable. The length of its indefinite integral is \(\int_0^1\|f_a\|_\infty\,da\): the upper bound is the triangle inequality, and for the lower bound approximate \(f\) in \(L^1\) by a Banach-valued step function \(g\) constant on finitely many intervals. The partition at its breakpoints gives
+\[
+ \sum_J\left\|\int_J f_a\,da\right\|_\infty
+ \ge \int_0^1\|g_a\|_\infty\,da-\|f-g\|_{L^1}
+ \ge 1-2\|f-g\|_{L^1}.
+\]
+As the error tends to zero this gives equality. Consequently the ratio is \(2/\beta_d\), and scaling the increments realizes any prescribed increase between concentric ball endpoints. Although each nonzero finite increment satisfies a strict width inequality, the supremum of partition lengths attains the upper bound.
+
+\paragraph{Scope.}
+The literal Definition~3.11 in \cite{dawson2009} omits the origin condition, which the subsequent proof assumes after normalization. Without it there is no finite endpoint bound: for \(r,\delta>0\) and a continuous scalar \(g\) vanishing at both endpoints, take \(A_t=(r+\delta t)B+g(t)e_1\). These are sharply nested in the literal Minkowski-summand sense, yet their length is \(\delta+\operatorname{Var}(g)\) while their endpoint distance is \(\delta\). This distinction matters because independent translations change the Hausdorff length. In the normalized setting equality in the universal bound forces the endpoint difference to be a ball, since its continuous support function must equal its maximum everywhere. The accompanying proof also gives the exact fixed-endpoint width bound for smooth zonoid differences containing the origin in their interior.
+
+\paragraph{Related work.}
+Dawson's Theorem~2 proves the mean-width upper-bound mechanism and Observation~4.5 gives a nearly degenerate ellipse example for that different bound. Observation~4.6 explicitly asks for the optimal Hausdorff-endpoint bound. The construction above proves exact attainability, rather than only approaching the previously stated upper bound. Support functions, zonoid representations and mean-width additivity are classical; see \cite{schneider2014}. We found no later exact solution of Observation~4.6 in our literature and open-problem archive checks.
+
+\section*{AI Usage}
+OpenAI Dot developed the angular-allocation construction, its length calculation and the fixed-zonoid extension, checked Dawson's primary text, and prepared this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot research review verified the exact original question, the support-integral smoothness, the length calculation, the zonoid extension and the distinction between the literal and normalized definitions.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

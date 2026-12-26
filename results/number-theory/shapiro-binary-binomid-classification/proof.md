@@ -1,0 +1,36 @@
+# Complete classification of binary binomid recurrences (2023)
+
+Exact original source Daniel B. Shapiro, Divisibility properties for integer sequences, INTEGERS 23 (2023), A57, p18 Open Questions 29(1), https://math.colgate.edu/~integers/x57/x57.pdf#page=18 (DOI 10.5281/zenodo.8214835; preprint arXiv:2302.02243). Source explicitly permits nonzero signed integer terms f(n), n≥1; f(0) integer may be zero. Recurrence (3): f(n+2)=P f(n+1)−Q f(n), P,Q integers. It asks which sequences satisfying this recurrence are binomid, and whether binomid (or binomid at every level) implies divisible. Part (2) asks vaguely about arbitrary higher order; we only claim complete part (1), with a positive order-three companion example but no general higher-order classification. This is one grouped original question.
+Definitions: binomid means every generalized binomial coefficient [n;k]_f=∏_{i=1}^k f(n−k+i)/∏_{i=1}^k f(i) integer. Equivalently, for all shifts s≥0 and lengths h≥1, ∏_{j=1}^h f(j) divides ∏_{j=1}^h f(s+j). Binomid at every level means f binomid and every column sequence g_c(n)=[n+c−1;c]_f is binomid (source Definition4 p6 and Cor10 equivalence to pyramid). Divisible means f(m)|f(n) whenever m|n.
+
+## Classification theorem
+For any recurrence as above and nonzero terms f(n) for n≥1, precisely the following are binomid.
+(A) Q=0 (geometric for n≥1); or f(0)=0 (Lucas sequence times constant); or f(n) is a pure exponential; all these are binomid at every level.
+(B) The characteristic polynomial has two distinct nonzero roots α,β with ratio a root of unity of order r∈{2,3,4,6}. In this case C=α^r=β^r is a nonzero integer, f(n+r)=C f(n). The sequence is binomid iff the finite list
+ ∏_{j=1}^h f(j) | ∏_{j=1}^h f(j+s)       (0≤s<r,1≤h<r)
+holds. It is binomid at every level iff the finite list
+ ∏_{j=1}^h∏_{i=0}^{c−1} f(j+i) | ∏_{j=1}^h∏_{i=0}^{c−1} f(j+s+i)      (1≤c<r,0≤s<r,1≤h<r)
+holds. Thus fully effective exact classifications requiring at most 3r−3≤15 terms in case B, no infinite test. The cases A,B can overlap harmlessly.
+In all other cases, f is not binomid.
+
+Proof of necessity. Suppose f binomid, f0≠0, Q≠0. Fix a prime p not dividing Q f0. Mod p, all vector states (f(n), f(n+1)) are nonzero: initial vector nonzero and companion map invertible. Their projective directions form a purely periodic orbit in P¹(F_p), of period T. A zero value f(n)=0 corresponds uniquely to the line [0:1]. If this line occurs at all, since the orbit has distinct projective points within a cycle, zeros occur at precisely one index a mod T, with 1≤a<T (f0≠0 modp). Prefix (f1,...,f_a) has p-divisible product, yet there is a consecutive block of length a without p (the nonzero gap of T−1 terms following any zero). This contradicts binomid. Therefore every prime divisor of all f(n) lies in the finite set of primes dividing Q f0.
+For distinct roots and both Binet coefficients nonzero, Ward 1954 infinite-prime-divisor theorem for nondegenerate binary integral recurrences says α/β cannot be non-root-of-unity. Reference M. Ward, Prime divisors of second order recurring sequences, Duke Math. J. 21 (1954), 607–614, cited by Shapiro Prop28; also explicit in Lagarias 1985 Pacific J Math p1 and Stewart 1982 p3. Ward theorem only used in genuinely order2 case: if a Binet coefficient vanishes, f pure exponential, root rational f2/f1 and algebraic integer hence integer, geometric divisor chain. 
+For repeated root α, α is a nonzero rational algebraic integer (α=P/2), thus nonzero integer. f(n)=(a+bn)α^n. If b≠0, α(a+bn)=α f0+(f1−α f0)n is nonconstant integer linear polynomial, hence has infinitely many prime divisors (Schur or Dirichlet after removing gcd). Multiplying by α^n or dividing by fixed α cannot remove infinitely many, contradiction. Thus b=0 pure exponential. 
+For distinct roots with root-of-unity ratio, α/β belongs to a field of degree at most two, nontrivial roots of unity there have orders 2,3,4,6. Common α^r=β^r is algebraic integer fixed by conjugation (or rational already for reducible polynomial), hence integer C≠0; f(n+r)=C f(n). For Q=0, f(n)=f1P^(n−1) for n≥1, nonzero terms force f1,P nonzero, hence divisor chain. Pure exponential likewise. f0=0 Lucas times f1 known all-level by Shapiro p17/Thm15 and Lem16. Multiplying f by constant leaves generalized coefficients unchanged. These prove case A.
+Finite criteria in B: Fix any prime p, write w(n)=v_p(f(n)) and a=v_p(C)≥0. w(n+r)=w(n)+a. The column c valuation is u_c(n)=Σ_{i=0}^{c−1}w(n+i)−Σ_{i=1}^c w(i), with u_c(n+r)=u_c(n)+c a. For any sequence u with u(n+r)=u(n)+b, b≥0, the prefix/block difference D_u(s,h)=Σ_{j=1}^h[u(j+s)−u(j)] has D_u(s+jr,h)=D_u(s,h)+j h b; D_u(s,tr+h)=t s b+D_u(s,h) for 0≤s<r,0≤h<r, because one period's sum of shift-differences equals sb, and these differences are r-periodic. Hence checking 0≤s<r,1≤h<r suffices for all shifts/lengths. Applying to w gives first finite test. Applying to u_c gives second test for all h,s smaller than r. Finally for c=tr+b', 0≤b'<r, the rectangular difference R_c(s,h)=Σ_{j=1}^hΣ_{i=0}^{c−1}(w(j+s+i)−w(j+i)) equals t h s a+R_{b'}(s,h) because sum over each r consecutive i equals sa. Thus only c=1..r−1 need checked (b'=0 automatic). Integer divisibility of listed products is exactly all p valuation inequalities. c=1 test guarantees f is binomid, so column sequences integral before applying their tests. This is necessary and sufficient for all-level, not just finite numerical evidence.
+
+## Counterexample to both implications (signed terms explicitly allowed)
+f0=−7, f1=2, f(n+2)=2f(n+1)−4f(n), giving f(1)=2,f(2)=32,f(3)=56,f(4)=−16,f(5)=−256,f(6)=−448 and f(n+3)=−8 f(n) identically (characteristic x²−2x+4 divides x³+8). Every f(n) nonzero. Not divisible since 2|4 yet 32∤−16.
+Only primes 2,7 occur. For p=2, subtract constant w1=1 from all valuations; the initial block w=(0,4,2) and drift a=3. For p=7, w=(0,0,1), drift0. In each prime, list the rectangular differences R_c(s,h) in order (s,h)=(1,1),(1,2),(2,1),(2,2):
+ p=2,c=1: (4,2,2,1)
+ p=2,c=2: (2,1,1,5)
+ p=7,c=1: (0,1,1,1)
+ p=7,c=2: (1,1,1,0).
+Zero shift gives zero. All nonnegative, so finite criterion proves f binomid at every level. Both binomid⇒divisible and all-level⇒divisible fail for genuine order2.
+Positive order3 companion: g(n)=|f(n)| (n≥1) has g(n+3)=8g(n), same valuations and hence all-level and same divisibility failure. It is of minimal order3: characteristic candidate x³−8=(x−2)(x²+2x+4). With g1=2,g2=32,g3=56, neither factor annihilates it (g2≠2g1; g3+2g2+4g1=128≠0), so minimal annihilator is full cubic. Define g0=7 to satisfy recurrence from n=0. This responds to the implication aspect in higher order but not a general higher-order classification and not an additional original count.
+
+
+## Related results and verification
+Ward's classical prime-divisor theorem and Shapiro's Lucas result are credited above. Searches did not locate an earlier answer to this exact question. Research led by OpenAI Dot; an independent AI mathematical review checked the source and proof, including all rectangular tests. No human peer review or Lean formalization is claimed.
+
+Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
