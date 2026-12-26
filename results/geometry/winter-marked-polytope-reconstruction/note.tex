@@ -1,0 +1,119 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Finite marked polytope reconstruction and ridge rigidity (Winter, 2023)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Winter's Questions 5.12 and 5.13 on reconstruction of convex polytopes from their edge lengths and distances from a marked point. First, an edge graph and these metric data admit only finitely many labelled convex realizations up to marked congruence, even without the face lattice or restrictions on the mark. Second, if the face lattice is known, the marked realization is unique whenever the mark belongs to the relative interior of a face of codimension at most two. The first proof reduces finiteness to a polygonal angle-closure identity with independent square-root singularities. The second uses a pair of exterior bisector apices and Winter's monotone interior comparison theorem, and removes the equal-dihedral-angle assumption in the previously known ridge case.
+\end{abstract}
+
+\begin{slopquestion}
+Winter \cite[Questions 5.12--5.13]{winter}, \href{https://arxiv.org/pdf/2302.14194v1#page=25}{\S5.8, pp.\ 25--26}, asks whether the edge graph, edge lengths and vertex-origin distances allow only finitely many polytopes, and whether the face lattice and these lengths determine the polytope when the origin may be in a face of codimension $0$, $1$ or $2$.
+\end{slopquestion}
+The questions were posed in the February 2023 preprint and retained in the article published online in December 2023. We use the source's labelled-face correspondence and permit non-full-dimensional ambient realizations. A marked congruence is a label-preserving isometry taking mark to mark; equivalently, one can work in the affine spans of the vertices and mark. Codimensions below are intrinsic.
+
+\section{Finiteness}
+\begin{lemma}
+Fix consecutive lengths $\ell_i>0$ and squared marked-point distances $A_i\ge0$ for the $m\ge3$ vertices of a convex polygon in cyclic order. There are finitely many marked polygon shapes up to congruence, even if the mark is outside its plane.
+\end{lemma}
+\begin{proof}
+Let $t$ be the squared distance from the mark to the polygon plane. Take the projected mark as planar origin and orient the vertex cycle counterclockwise. Its vertex coordinates satisfy
+\[
+ |x_i|^2=A_i-t,\qquad |x_{i+1}-x_i|=\ell_i.
+\]
+Put
+\[
+ s_i=\frac{A_i-A_{i+1}+\ell_i^2}{2\ell_i},\qquad H_i=A_i-s_i^2.
+\]
+The squared distance from the spatial mark to the line of edge $i$ is $H_i$. In particular $0\le t\le H_i,A_i$. Away from the finitely many endpoint values $A_i,H_i$, write $\sigma_i=\mathrm{sign}\det(x_i,x_{i+1})$. In a rotated planar chart along the oriented edge the endpoints are
+\[
+ (-s_i,-\sigma_i h_i),\quad(\ell_i-s_i,-\sigma_i h_i),\qquad h_i=\sqrt{H_i-t},
+\]
+so
+\begin{equation}\label{area}
+ \det(x_i,x_{i+1})=\sigma_i\ell_i\sqrt{H_i-t}.
+\end{equation}
+The principal signed polar increment $\theta_i\in(-\pi,\pi)$ is determined by the prescribed lengths, $t$ and $\sigma_i$. Differentiating the difference of the arguments of the two displayed endpoint vectors, using $h_i'=-1/(2h_i)$, yields
+\begin{equation}\label{der}
+ \theta_i'(t)=\frac{\sigma_i}{2\sqrt{H_i-t}}
+ \left(\frac{s_i}{A_i-t}+\frac{\ell_i-s_i}{A_{i+1}-t}\right).
+\end{equation}
+This holds also for feet outside the edge segment: $s_i$ and $\ell_i-s_i$ are signed.
+
+The feasible set of $t$ is semialgebraic, being the projection of the two length equations above and the strict inequalities
+$\det(x_{i+1}-x_i,x_j-x_i)>0$ for $j\notin\{i,i+1\}$.
+These are exactly the convex vertex polygons with the stipulated oriented cycle. If there are infinitely many feasible $t$, one of the finitely many sign patterns has a feasible open interval, avoiding all exceptional values. On this interval $\sum_i\theta_i(t)$ is a continuous multiple of $2\pi$, hence constant. Equation \eqref{der} gives
+\[
+ \sum_H \frac{R_H(t)}{\sqrt{H-t}}=0,\quad
+ R_H(t)=\sum_{H_i=H}\sigma_i
+ \left(\frac{s_i}{A_i-t}+\frac{\ell_i-s_i}{A_{i+1}-t}\right)
+\]
+over distinct $H$. These radicals are independent over the rational function field: analytically continue the identity in the complex $t$-plane, avoiding its finite set of poles and branch points, around a loop winding once around just one $H$. Exactly its radical changes sign, while every rational function is single-valued, even if a pole coincides with that branch point. Subtraction gives $R_H=0$. Taking the coefficient at infinity,
+\[
+ \lim_{t\to\infty}(-t)R_H(t)=\sum_{H_i=H}\sigma_i\ell_i=0.
+\]
+The polygon's doubled area, by \eqref{area}, is then
+$\sum_H\sqrt{H-t}\sum_{H_i=H}\sigma_i\ell_i=0$, a contradiction.
+
+Thus there are finitely many $t$, including exceptional values. At fixed $t$, every vertex has given radius $\sqrt{A_i-t}$ about the projected mark. Fix one nonzero vertex by rotation. The next vertex is obtained by intersecting its radius circle with the prescribed edge-length circle about the preceding vertex, giving at most two choices when that vertex is nonzero. If one vertex is zero, it is the only one, and deleting it leaves a path of nonzero vertices on which the same argument applies. Tangencies cause no extra choices. This counts finitely many planar marked configurations; the perpendicular distance $\sqrt t$ determines the spatial mark up to congruence.
+\end{proof}
+
+\begin{theorem}
+Given an edge graph with labelled vertices, edge lengths and vertex-origin distances, there are only finitely many labelled convex polytope realizations up to marked congruence.
+\end{theorem}
+\begin{proof}
+Each face is specified by a subset of the finite vertex set. There are consequently only finitely many candidate face lattices and intrinsic dimensions. Within a fixed lattice every two-face has finitely many possible labelled shapes by the lemma. The Cauchy--Alexandrov boundary rigidity theorem in Winter's formulation \cite[Theorem B.1]{winter} implies that a fixed collection of labelled two-face shapes determines the whole polytope up to congruence. Dimensions zero and one are immediate, and dimension two is the lemma itself.
+
+It remains to mark each of these finitely many unmarked shapes. In a representative with vertices $p_i$, the equations $|p_i-z|^2=A_i$ determine the projection of the mark $z$ onto the affine hull: subtract the equation for $i=0$ from those for an affine basis of vertices to obtain
+\[
+ 2\langle p_i-p_0,z\rangle=|p_i|^2-|p_0|^2-A_i+A_0 .
+\]
+One remaining radius equation fixes the perpendicular distance to that hull. Any perpendicular directions with that distance are congruent in the joint marked affine spans. Hence marking creates no further continuous parameter, also for non-full-dimensional ambient polytopes.
+\end{proof}
+
+\section{Uniqueness for a ridge mark}
+We invoke Winter's Theorem 4.7: for combinatorially equivalent polytopes, if the origin is interior to $Q$, every edge of $Q$ is no longer than its counterpart in $P$, and every vertex-origin distance of $Q$ is no smaller, then they are marked congruent. Theorem 4.11 extends this comparison when the mark is in a relative face interior and the corresponding tangent cones are isometric; in particular this works for a facet mark. Their conclusions respect the labelled correspondence.
+
+\begin{theorem}
+A labelled convex polytope with a mark in the relative interior of a face of codimension at most two is uniquely determined up to marked congruence by its face lattice, edge lengths and vertex-mark distances.
+\end{theorem}
+\begin{proof}
+The interior and facet cases follow from Theorems 4.7 and 4.11. If necessary project the competitor's mark to its affine hull before comparison (projected radii only decrease); the resulting equality of radii forces the original mark to lie in that hull.
+
+Suppose $Q$ has its origin in the relative interior of a ridge $\sigma_Q$, with corresponding ridge $\sigma_P$ of a metric-equivalent polytope $P$. For intrinsic dimension $d\ge3$, project $P$'s mark to the affine span of $\sigma_P$. Apply Theorem 4.7 intrinsically to the two ridges, where the projected radii of $P$ are at most the prescribed equal radii. For a one-dimensional ridge the same conclusion follows from the endpoint triangle inequality with equality: the two radii of $Q$ sum to the segment length. The resulting equality of projected radii forces by Pythagoras the mark of $P$ to belong to the relative interior of $\sigma_P$. We may now place both polytopes in their intrinsic $d$-space with marks at zero.
+
+Each ridge has exactly two incident facets $F_{1,X},F_{2,X}$ for $X=P,Q$. Since the ridge is a facet of each, the facet-mark case of Theorem 4.11 gives marked labelled isometries of corresponding incident facets, agreeing on the ridge.
+
+Let $W_X=\mathrm{lin}\,\sigma_X$. Denote the two inward unit rays perpendicular to $W_X$ in the incident facets by $u_{1,X},u_{2,X}$; their angle is $\vartheta_X\in(0,\pi)$. Every vertex $v$ of either incident facet decomposes as $w+\lambda u_{i,X}$, $w\in W_X$, $\lambda\ge0$, with $\lambda$ and $|v|$ the same for corresponding vertices. Swap $P,Q$ if necessary to ensure $\vartheta_P\le\vartheta_Q$. Choose the same sufficiently small $s>0$ in both polytopes and add an exterior apex
+\[
+ x_X=-s\,e_X,\qquad e_X=\frac{u_{1,X}+u_{2,X}}{|u_{1,X}+u_{2,X}|},\qquad X'=\mathrm{conv}(X\cup\{x_X\}).
+\]
+The apex is strictly beyond the two incident facets and strictly below all other facet planes (which already have strict slack at zero). The origin is interior to $X'$: a supporting normal at zero would vanish on $W_X$, be nonpositive on both $u_{i,X}$ and be nonnegative on their sum, hence vanish on all of $d$-space.
+
+The augmentations have matching face lattices. Indeed the nonvisible facets are unchanged. Each old vertex lies in at least $d$ facets, so with only two visible facets and $d\ge3$ it belongs to an unchanged facet and remains a vertex. The new facets are precisely the cones with apex $x_X$ over horizon ridges, those incident to one visible and one nonvisible facet. To see this, a new supporting hyperplane through $x_X$ exposes a ridge of $X$ (dimension at least $d-2$; no old facet plane contains $x_X$). Its normal is a positive combination of the two incident facet normals, and zero signed excess at $x_X$ is possible precisely when the two excesses have opposite signs. The positive combination is unique up to scaling, and $x_X$ is outside the ridge span; thus this gives a genuine new facet, with no merging. Its vertex set and those of the unchanged facets are combinatorially determined.
+
+An edge between two old vertices is already an edge of $X$, by restricting an exposing functional. An apex edge has its other endpoint in a horizon ridge, thus in an incident visible facet. For every such edge,
+\[
+ |v-x_X|^2=|v|^2+s^2+2s\lambda\cos(\vartheta_X/2).
+\]
+Consequently the edges of $Q'$ are no longer than those of $P'$: old edges have equal lengths, and the cosine is decreasing. All the labelled radii agree, including the apex radius $s$. Apply Theorem 4.7 to $P',Q'$ and restrict its labelled marked isometry to the old vertices, proving the claim.
+
+For $d=2$ the ridge is a vertex, known by its radius zero. The fan triangulation from that vertex is determined by SSS, and its successive strictly convex cyclic orientations fix the polygon up to congruence. Dimension one is immediate.
+\end{proof}
+
+\section{Relation to earlier results}
+Winter \cite[\S4.4]{winter} already obtained uniqueness for ridge marks when corresponding dihedral angles agree, using their isometric tangent cones, and showed failure at codimension three (Example 4.12). Our second result uses only the equality metric data, orders the two unknown angles, and applies the earlier comparison theorem to separately positioned apices; it does not establish a general monotone ridge comparison. The first result requires neither a known face lattice nor an interior mark; boundary rigidity is applied only after the finite planar reduction. Winter's earlier \cite{winterMO} argument excludes nonorthogonal linear deformations preserving lengths and marked radii, but it does not establish global finiteness. Our statements concern convex polytope realizations, not arbitrary graph frameworks. We make no claim of uniqueness from a graph alone, nor of solving the source's separate interior reconstruction conjectures without a face lattice.
+
+\section*{AI Usage}
+OpenAI Dot independently located the questions, developed the two mathematical arguments, checked the original source and related literature, and prepared this note. This is part of the SLOP project \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate parent-agent mathematical and source audit checked the planar length-angle formulas and their degenerate cases, radical continuation and global reconstruction, and the facet/ridge/apex comparison with all edge correspondences. No formal-proof verification or independent human verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

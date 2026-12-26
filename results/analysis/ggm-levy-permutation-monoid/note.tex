@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A weighted downcrossing monoid incomparable with the L\'evy group}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Establish
+\begin{enumerate}
+\item whether the set $S$ of permutations verifying $(*)$ is a subgroup of $G$;
+\item what is the relation between $S$ and $G$.
+\end{enumerate}
+\slopquestionsource{\href{https://perso.univ-st-etienne.fr/grekos/Open2f.pdf\#page=7}{Giuliano--Grekos--Mi\v{s}\'{i}k (2010), Open Problem 2, author version p.~7}~\cite{ggm}}
+\end{slopquestion}
+For a permutation $\pi$ of $\mathbb N=\{1,2,\ldots\}$, the source condition $(*)$ is
+\[
+ \limsup_{n\to\infty}\frac{D_\pi(n)}n<\infty,
+ \qquad D_\pi(n)=\sum_{\pi(k+1)\le n<\pi(k)} k.
+\]
+Let $S$ consist of these permutations. We use exactly the source's definition of the L\'evy group
+\[
+ G=\left\{\pi:\lim_{n\to\infty}
+       \frac1n|\{k:k\le n<\pi(k)\}|=0\right\}.
+\]
+\begin{theorem}
+$S$ is a monoid but not a group, and $S$ and $G$ are incomparable under inclusion. Moreover $S\cap G$ is a proper submonoid of both $S$ and $G$, not a group. The largest subgroup contained in $S$ is $S\cap S^{-1}$, which is also incomparable with $G$.
+\end{theorem}
+\begin{proof}
+For any finite $E\subset\mathbb N$, put $e_k=1_E(k)$ and
+\[
+ V(E)=\sum_{k\ge1} k|e_k-e_{k+1}|.
+\]
+Telescoping gives $\sum_{k\ge1}k(e_k-e_{k+1})=|E|$.
+For $E_n=\pi^{-1}([1,n])$, the negative signed differences occur exactly at the downcrossings in $D_\pi(n)$; hence
+\[
+ V(E_n)=n+2D_\pi(n).
+\]
+Thus $\pi\in S$ exactly when $V(E_n)\le C_\pi n$ for all $n$, with some finite $C_\pi$.
+
+For any finite $E$ the identity
+\[
+ 1_E=\sum_{j\ge1}(e_j-e_{j+1})1_{[1,j]}
+\]
+and the triangle inequality for weighted variation give, if $\sigma\in S$,
+\[
+ V(\sigma^{-1}E)\le
+ \sum_j |e_j-e_{j+1}| V(\sigma^{-1}[1,j])
+ \le C_\sigma V(E).
+\]
+Consequently $V((\pi\circ\sigma)^{-1}[1,n])\le C_\sigma C_\pi n$. The identity belongs to $S$, so $S$ is a monoid.
+
+Define consecutive blocks $B_j=[a_j,a_j+2j-1]$, $a_j=j(j-1)+1$. On each block let
+\[
+ \pi(a_j+r)=a_j+2r,\quad
+ \pi(a_j+j+r)=a_j+2r+1\qquad (0\le r<j).
+\]
+There is at most one descent in each block, at $k=a_j+j-1$, and no descent across blocks. For $n\in B_j$, only that descent can cross $n$, so $D_\pi(n)\le a_j+j-1\le 2n$ and $\pi\in S$. Each block is invariant and its length $2j=o(a_j)$ as $j\to\infty$. At a cutoff in $B_j$, the outcrossing counts of $\pi$ and $\pi^{-1}$ are therefore at most $2j$, proving both belong to $G$. However, the inverse lists relative images
+\[
+ 0,j,1,j+1,\ldots,j-1,2j-1.
+\]
+At $n=a_j+j-1$ its $j-1$ high-to-low transitions all cross $n$, at indices at least $a_j$. Hence $D_{\pi^{-1}}(n)\ge (j-1)a_j$, whose ratio to $n$ tends to infinity. Thus $\pi^{-1}\notin S$.
+
+In the opposite direction, fix $1$ and let $\eta$ swap the two halves of each block $[2^j,2^{j+1}-1]$, $j\ge1$, by translations $\pm2^{j-1}$. This is an involution with just one descent per block. For $n$ in the $j$th block, $D_\eta(n)\le (3/2)2^j-1\le 3n/2$, so $\eta,\eta^{-1}\in S$. But at the midpoints $n=(3/2)2^j-1$, its outcrossing count is exactly $2^{j-1}$, with normalized ratio tending to $1/3$. Thus $\eta\notin G$. These examples prove all the strict relations claimed. Finally $S\cap S^{-1}$ is closed under products and inverses, and every subgroup of the full permutation group contained in $S$ must lie in it. The elements $\eta$ and $\pi^{-1}$ prove its incomparability with $G$.
+\end{proof}
+\begin{theorem}[Ces\`aro characterization]
+$S$ consists exactly of the permutations preserving convergence of Ces\`aro means of arbitrary real sequences, with no boundedness restriction on their terms. All these permutations preserve the limiting mean itself, under the rearrangement $x'_i=x_{\pi^{-1}(i)}$.
+\end{theorem}
+\begin{proof}
+Write $y_k=k^{-1}\sum_{j\le k}x_j$, $y_0=0$. Every convergent sequence $y\in c$ arises in this way from $x_k=ky_k-(k-1)y_{k-1}$, which need not be bounded. Summation by parts gives
+\[
+ \frac1n\sum_{i\le n}x_{\pi^{-1}(i)}
+    =\frac1n\sum_{k\ge1}k(e_k-e_{k+1})y_k=:T_n(y),
+ \qquad e_k=1_{\pi^{-1}[1,n]}(k).
+\]
+These are continuous linear functionals on $c$ with supremum norm, and $\|T_n\|=V(E_n)/n$ (a finitely supported sign sequence attains the norm). Each fixed coefficient is eventually zero, and their sum is identically one. If $\pi\in S$, the norms are uniformly bounded. Subtract the constant limit of $y$ and split its remaining sequence into a finite prefix, whose contribution is eventually zero, and a uniformly small tail. Thus $T_n(y)\to\lim y$. Conversely, if the transformed Ces\`aro means converge for every $y\in c$, then the functionals are pointwise bounded; uniform boundedness gives $\sup_n\|T_n\|<\infty$, i.e. $\pi\in S$.
+\end{proof}
+\paragraph{Related work and scope.}
+Giuliano-Antonini and Pa\v{s}t\'{e}ka \cite[Corollary 5.8]{gp} already proved that condition $(*)$ preserves existing ordinary asymptotic densities. We do not claim that fact. One must distinguish the L\'evy group as defined above from the larger group preserving all existing ordinary densities or Ces\`aro means of bounded sequences: Bl\"umlinger and Obata \cite[p.~670]{bo} explicitly show the proper inclusion. The involution $\eta$ above preserves ordinary density but is not in $G$. Conversely, the first theorem shows why the new characterization genuinely requires \emph{arbitrary} real sequences, not only bounded ones. Tryba \cite{tryba} addresses other questions from the same 2010 collection, not the permutation problem. Both printed clauses of Open Problem 2 are answered by the first theorem; the second is a related characterization.
+
+\section*{AI Usage}
+OpenAI Dot developed the weighted-variation formulation, explicit permutations, and Ces\`aro characterization, checked the source and related works, and drafted the proof.
+\section*{AI Reviewers}
+A separate root-agent review independently checked the original definition and both questions, the two block permutations, prefix decomposition, uniform boundedness, and the scope of Tryba's follow-up. No human or proof-assistant verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

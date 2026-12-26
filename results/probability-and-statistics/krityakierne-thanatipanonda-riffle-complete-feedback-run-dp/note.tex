@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{An Exact Run-State Algorithm for Complete-Feedback Multi-Riffle Guessing (2021)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the constructive optimal-strategy question of Krityakierne and Thanatipanonda for repeated Gilbert--Shannon--Reeds riffles with complete feedback. Their published factorial enumeration is replaced by a polynomial-time exact conditional count using products of Eulerian polynomials. A smallest unseen label in a consecutive run is always an optimal candidate within that run. The same compressed state gives an exact recurrence for the score distribution with polynomially many states for a fixed number of shuffles. This concerns an abstract mathematical score, not wagering.
+\end{abstract}
+\section{Original question}
+After $k$ independent fair riffle shuffles of the ordered distinct labels $1,\ldots,n$, a player guesses each next label and is told its identity. The objective is expected number of correct guesses. Krityakierne and Thanatipanonda \cite[Section 3, preprint p.~18]{kt} write:
+\begin{quote}\centering
+\emph{Find the optimal strategy for guessing the next card of the $k$ riffle shuffles, $k\ge2$.}
+\end{quote}
+The preceding text also leaves a convenient recurrence for the score generating function open. Their Eq.~(14) already identifies the optimal next guess by summing the GSR multiplicities over suffix permutations. We supply the missing nonfactorial exact rule and a compressed recurrence, not a new argmax principle or a closed asymptotic formula.
+\section{Exact conditional count}
+Put $a=2^k$. For a permutation $\pi$, let $d(\pi)=\operatorname{des}(\pi^{-1})$. The number of GSR encodings is \cite{bd}
+\[
+M(\pi)=\binom{n+a-1-d(\pi)}n.
+\]
+Every encoding has probability $a^{-n}$; binomials with upper argument less than $n$ are zero.
+
+For a revealed ordered prefix $S$ let $m=n-|S|$. A pair of adjacent labels $x,x+1$ contributes a fixed inverse descent if $x+1$ has been seen and $x$ is either unseen or appears later in $S$. Write $D$ for the number of these fixed descents. The other inverse-descents can only occur inside maximal consecutive intervals of unseen labels. Denote their positive lengths by a multiset $L=(\ell_1,\ldots,\ell_r)$, $\sum\ell_i=m$. Let $E_\ell(z)=\sum_{\sigma\in S_\ell}z^{\operatorname{des}(\sigma)}$, with $E_0=1$.
+\begin{theorem}
+The count of all encodings consistent with $S$ is
+\[
+ C(D,L)=\frac{m!}{\prod_i\ell_i!}\sum_{j\ge0}
+ [z^j]\prod_i E_{\ell_i}(z)\binom{n+a-1-D-j}n .
+\]
+For a next label of offset $t$ (starting at $1$) in a run of length $\ell$, the resulting state is
+\[
+ J(\ell,t)=(D+\mathbf1_{t>1},
+ L\setminus\{\ell\}\mathbin{\uplus}\{t-1,\ell-t\}_{>0}).
+\]
+Its conditional next-label probability is $C(J(\ell,t))/C(D,L)$ on a feasible prefix. The first label of each run weakly dominates all other labels in that run. Choosing the first label of a run maximizing $C(J(\ell,1))$ is globally expectation-optimal.
+\end{theorem}
+\begin{proof}
+Temporarily consider the unseen suffix uniformly over the $m!$ orders. Orders internal to different runs are independent uniform permutations: each tuple of internal orders has precisely $m!/\prod_i\ell_i!$ interleavings. The number of undetermined inverse descents is thus a sum of independent Eulerian counts, one per run. Summing the GSR multiplicity gives the first formula.
+
+Revealing offset $t$ in a run fixes a new descent at its predecessor exactly when $t>1$; if its successor was unseen, their newly determined comparison is an ascent. Already determined comparisons cannot change. The run splits at the revealed label, proving the child formula and probability ratio.
+
+For dominance, let $X_j$ be the descent count in a uniform permutation of $j$ elements ($X_0=0$). If the first label of a run of size $\ell$ is revealed, the remaining contribution is $X_{\ell-1}$. If offset $t>1$ is revealed, it is $1+X_{t-1}+X_{\ell-t}$ with independent counts. Couple by independent continuous ranks on a string of length $\ell-1$, split into blocks of lengths $t-1,\ell-t$. The descent count of the whole string is the sum of those of the blocks plus at most one boundary descent. Hence it is at most the latter contribution samplewise. Couple all untouched runs identically. Since the GSR multiplicity is nonincreasing in total descent count, the first label has at least as large a count as offset $t$. Both counts have common factor $(m-1)!$ when written as means over uniform remaining suffixes.
+
+Finally the actual next label and all future observations are independent of the guess. Conditional expectation and backward induction show that maximizing the immediate probability at every step maximizes expected total correct guesses.
+\end{proof}
+\section{Exact score recurrence and complexity}
+Fix a tie policy: choose the smallest winning run length, then any run of that length. For this policy the future-score weighted generating polynomial $H(D,L;q)$ depends only on the state, not the actual label placements. Let $b_\ell$ be the multiplicity of length $\ell$ in $L$, and let $\ell_*$ be a maximizing length under the tie rule. Then
+\[
+ H(D,L;q)=\sum_{\ell:b_\ell>0} b_\ell\sum_{t=1}^\ell H(J(\ell,t);q)
+ +(q-1)H(J(\ell_*,1);q).
+\]
+The base is $H(D,\varnothing;q)=\binom{n+a-1-D}n$; infeasible states contribute zero. This recurrence follows by conditioning on which actual label comes next, grouping equal child states, then multiplying the one chosen-label branch by $q$. Every child reduces $m$ by one. The initial probability generating function is $a^{-n}H(0,\{n\};q)$, and its derivative at $1$ is the optimal expected score. Other expectation-optimal tie policies may have different score laws; the stated compressed law is for the prescribed tie convention.
+
+Every feasible state has $D\le a-1$. Each unseen run except possibly the one ending at label $n$ contributes a fixed descent from its upper endpoint to the next seen label. Consequently $r\le D+1\le a$. The state count is bounded by
+\[
+ \min(n,a)\sum_{m=0}^n p_{\le a}(m)\le
+ \min(n,a)\binom{n+a}{a},
+\]
+where $p_{\le a}(m)$ counts integer partitions with at most $a$ parts. In particular it is $O_a(n^a)$ for fixed $a$, and in general at most a polynomial times $\exp(O(\sqrt n))$ by the usual partition bound.
+
+Precompute Eulerian coefficients via
+$e(\ell,j)=(j+1)e(\ell-1,j)+(\ell-j)e(\ell-1,j-1)$,
+with $e(1,0)=1$ and out-of-range coefficients zero. Only degrees at most $a-1$ are needed. Naive sequential multiplication costs $O(n^2)$ coefficient operations per child because the sum of factor lengths is $O(n)$. An optimal decision needs at most $n$ candidate evaluations, so $O(n^3)$ arithmetic operations, in contrast to factorial suffix enumeration. For fixed $a$, at most $a$ factors and degree $a-1$ gives $O(a^3)$ operations per count and at most $a$ candidates. The full fixed-$a$ law costs $O_a(n^{a+2})$ coefficient operations by processing states in increasing $m$, each having at most $n$ offset branches and degree at most $n$. Storage is $O_a(n^{a+1})$ coefficients. Integer intermediates have $O(n\log(n+a))$ bits, so these are arithmetic, not unit-bit operation counts. No optimal complexity or large-$k$ practical-runtime claim is made.
+
+For the counterexample in \cite[Corollary 5]{kt}, $n=10$, $k=2$, $S=(5)$ gives $D=1,L=(4,5)$. The exact counts are $C=105336$, with next-label counts $31752$ for $1$ and $31570$ for $6$, reproducing the published gap $182/105336$. All prefixes for permutations through $n=7$ were also checked for $a=2,4,8$ as a finite diagnostic.
+\section{Related work and scope}
+Bayer and Diaconis \cite{bd} gave the shuffle multiplicity, used already in \cite{kt}; the new step is the factorization by unseen value-runs and their compressed transition law. Single-riffle complete-feedback work of Liu \cite{liu}, Kuba and Panholzer \cite{kp}, and Kuba's asymmetric single-riffle work \cite{kuba} differ from arbitrary repeated fair riffles. Peczar's 2026 thesis \cite{peczar} likewise treats a one-time riffle in its complete-feedback chapter. Recent optimal no-feedback results \cite{kt2026} concern a different information structure. A related existing SLOP note on repeated card types in a uniformly shuffled deck is not the present model. Full Left to Solve search found no exact match; some other direct archive requests timed out, so priority is provisional. The two linked source requests are counted as one research question. We do not claim new no-feedback or biased-riffle results, measured runtime, or a closed asymptotic score formula. No prize is asserted.
+\section*{AI Usage}
+OpenAI Dot independently identified and developed the run-state mechanism, mathematical proof, source comparison and exact finite diagnostic. No human or formal verification is asserted.
+\section*{AI Reviewers}
+An independent root OpenAI Dot review checked the source question, conditional count, descent update, dominance coupling, greedy optimality, recurrence and fixed-$a$ complexity, including the scope of the recent thesis; mathematical and source review passed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

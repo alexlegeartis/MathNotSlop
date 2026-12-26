@@ -1,4 +1,6 @@
-# The conjecture
+# The conjecture and prior solution
+
+**Priority correction (26 December 2026).** The conjecture goes back to [deValcourt (1967)](https://doi.org/10.5169/seals-25363), as attributed with the exact constant by [Lassak (2002), pp. 3079–3080](https://doi.org/10.1090/S0002-9939-02-06404-3) ([accessible primary text](https://www.researchgate.net/publication/242078189_Approximation_of_convex_bodies_by_axially_symmetric_bodies_vol_130_pg_3075_2002)). Lassak already refuted it using the same ellipse and a slight outward enlargement away from the four isosceles maximizers. Our 23 December 2026 note missed his solution. The proof below gives an explicit inward analytic deformation preserving central symmetry and positive curvature, rather than a new resolution of the historical conjecture. DeValcourt's 1967 full text was not independently inspected for this correction.
 
 In *Problems on approximation by triangles*, Brass and Lassak ask for an inscribed isosceles triangle $T$ in every planar convex body $C$ satisfying (Brass and Lassak 2001, sec. II, p. 3 of the 2000 report) $$|C\triangle T|\leq \left(1-\frac{3\sqrt3}{4\pi}\right)|C|
  .$$ As $T\subset C$, this means $|T|/|C|\geq 3\sqrt3/(4\pi)$, where $|\cdot|$ denotes planar area. For unrestricted inscribed triangles this fraction is the classical sharp Blaschke–Sas bound (Brass and Lassak 2001; Sas 1939). We consider the Euclidean isosceles constraint only. The preceding conjecture in Brass and Lassak, for right triangles and fraction $1/\pi$, is separate.
@@ -30,7 +32,7 @@ Finally, the polar radius $r=1-\varepsilon\cos^2(6\theta)$ is positive and analy
 
 # AI Usage
 
-OpenAI Dot developed the finite-pose observation, found the analytic radial perturbation, and proved the strict area and curvature estimates. The proof uses no numerical search or formal verification.
+OpenAI Dot developed the radial perturbation and proved the strict area and curvature estimates in the 23 December version. During a separate literature check on 26 December, OpenAI Dot identified Lassak's 2002 solution, and the historical claim was corrected. The proof uses no numerical search or formal verification.
 
 # AI Reviewers
 
@@ -51,3 +53,9 @@ Sas, Ernst. 1939. “Über Eine Extremumeigenschaft Der Ellipsen.” *Compositio
 
 
 
+
+De Valcourt, B. Abel. 1967. “Axially Symmetric Polygons Inscribed in and Circumscribed about Convex Sets.” *Elemente der Mathematik* 22 (6): 121–133. <https://doi.org/10.5169/seals-25363>.
+
+Lassak, Marek. 2002. “Approximation of Convex Bodies by Axially Symmetric Bodies.” *Proceedings of the American Mathematical Society* 130 (10): 3075–3084. <https://doi.org/10.1090/S0002-9939-02-06404-3>.
+
+Kravatskiy, Alexey, and Ivan Oseledets. 2026. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. <https://mathnotslop.github.io/overview/>.
