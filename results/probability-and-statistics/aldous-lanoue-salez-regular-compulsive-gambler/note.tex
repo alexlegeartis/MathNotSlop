@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Bipartite Blocks Refute the Compulsive Gambler Conjecture},
+  pdfauthor={Alexey Kravatskiy}}
+\title{Bipartite Blocks Refute the Compulsive Gambler Conjecture (2014)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aldous, Lanoue and Salez conjectured that the maximal limiting
+density of ultimately solvent agents on connected \(r\)-regular
+graphs is asymptotic to \(2/r\).
+We refute this by connecting complete bipartite blocks.
+An exact integer recurrence for the twenty lowest initial ranks
+gives a density strictly greater than \(2.13/r\) asymptotically.
+\end{abstract}
+
+\section{Original question}
+In the standard compulsive gambler process \cite{als2014,als2015},
+every vertex of a graph initially holds one unit of money.
+Equal-rate independent Poisson meeting processes run along edges.
+When two solvent agents meet, one wins the other's entire fortune,
+with probability proportional to one's own fortune. Broke agents
+remain broke. Write \(\rho(G)\) for the expected number of
+ultimately solvent vertices divided by \(|V(G)|\), and set
+\[
+ a^*(r)=\sup_{(G_{n,r})}\limsup_{n\to\infty}\rho(G_{n,r}),
+\]
+where the sequences consist of connected simple \(r\)-regular
+graphs on \(n\) vertices (admissible \(n\)).
+Immediately after Proposition~3.2, Aldous, Lanoue and Salez ask:
+\begin{slopquestion}
+\textquotedblleft{}We conjecture that in fact
+\(a^*(r)\sim 2/r\) as \(r\to\infty\).\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1406.1214v1\#page=14}
+ {Aldous--Lanoue--Salez, p.~14 (2014)}}
+\end{slopquestion}
+Their Proposition~3.2 establishes the lower bound
+\(a^*(r)\ge (2-o(1))/r\) using locally tree-like graphs.
+The conjecture is repeated on p.~12 of the published article.
+
+\section{Refutation}
+\begin{theorem}
+For the quantity above,
+\[
+ \liminf_{r\to\infty}r\,a^*(r)
+ \ge \frac{4468600519800}{2\cdot 2^{20}\cdot 10^6}
+ > 2.13.
+\]
+Thus the conjecture is false.
+\end{theorem}
+\begin{proof}
+\medskip\noindent\textbf{Priority elimination.}
+In the equivalent token construction of \cite[Corollary~2.5]{als2015},
+initially randomly permute distinct token ranks among the vertices,
+independently of the clocks. At a meeting of two solvent vertices,
+the owner of the smaller token wins all tokens. Each solvent
+vertex continues to hold its original token as its smallest:
+this is an immediate induction over meetings.
+Thus the status process can be viewed as an elimination process
+with fixed vertex priorities, deleting the larger rank at each
+meeting of two surviving vertices.
+
+In particular, suppose \(U\) is a set of vertices such that
+each vertex of \(U\) has smaller initial rank than every
+neighbor outside \(U\). Exterior meetings cannot delete a
+vertex of \(U\). Since other meetings affect its status only
+through surviving endpoints within \(U\), the status process
+on \(U\) agrees pathwise with elimination on the induced
+graph \(G[U]\) with its original clocks. This follows by
+induction over meetings on each bounded time interval,
+and then holds at absorption as well.
+
+\medskip\noindent\textbf{A finite rank-word calculation.}
+Given a binary word \(w=(w_0,\ldots,w_{m-1})\), take a complete
+bipartite graph between positions of different bits. Use
+the word order as increasing initial rank and independent
+equal-rate edge meetings. Let \(g(w)\) be its mean
+terminal number of survivors, conditional on this rank word.
+Write \(a,b\) for the respective numbers of zeros and ones.
+For \(ab=0\), \(g(w)=m\). Otherwise the next active edge
+is uniform among the \(ab\) surviving cross pairs, by the
+strong Markov property of the Poisson clocks.
+If it joins positions \(i<j\), position \(j\) is deleted.
+The future process on the ordered remaining vertices again
+has equal meeting rates. Consequently
+\[
+ g(w)=\frac{1}{ab}
+ \sum_{\substack{0\le i<j<m\\w_i\ne w_j}}g(w\setminus j),
+ \qquad ab>0.
+\]
+Here \(w\setminus j\) is the word with position \(j\) removed.
+
+The following exact lower certificate uses integers only.
+Set \(S=10^6\), \(q(\varnothing)=0\), \(q(w)=mS\) if
+\(ab=0\), and otherwise
+\[
+ q(w)=\left\lfloor
+ \frac{\sum_{i<j:\,w_i\ne w_j}q(w\setminus j)}{ab}
+ \right\rfloor .
+\]
+Induction on length gives \(q(w)\le Sg(w)\).
+For a fair independent binary word \(W_m\) of length \(m\),
+\[
+ \mathbb E g(W_m)\ge \frac{1}{2^mS}
+       \sum_{w\in\{0,1\}^m}q(w).
+\]
+The accompanying \texttt{verifier.py} calculates the sum
+using the recurrence, obtaining
+\[
+ \sum_{w\in\{0,1\}^{20}}q(w)=4468600519800,
+ \qquad \mathbb E g(W_{20})>4.26.
+\]
+For a compact implementation, encode words by binary integers
+with the lowest rank at the least significant bit.
+For deletion of \(j\) with \(j\) fixed, its summand is repeated
+exactly as many times as there are earlier bits opposite
+to bit \(j\). This allows \(O(m2^m)\) arithmetic and
+\(O(2^m)\) memory through length \(m\).
+The conclusion uses the exact integer inequality, not
+estimated probabilities.
+
+\medskip\noindent\textbf{Connected regular graphs.}
+For \(r\ge20\) and \(B\ge3\), take \(B\) disjoint copies of
+\(K_{r,r}\). In block \(i\), choose one distinguished edge
+\(a_ib_i\), delete it, and add \(a_ib_{i+1}\) with block indices
+read modulo \(B\). The resulting graph is connected, simple,
+and \(r\)-regular, on \(2rB\) vertices.
+
+Fix \(m=20\). Let \(U_i\) be the \(m\) vertices with lowest
+initial ranks within block \(i\). Let \(E_i\) be the event
+that neither of its distinguished endpoints is in \(U_i\).
+The local rank order is a uniform random permutation, so
+\[
+ \mathbb P(E_i)=\frac{(2r-2)_m}{(2r)_m}\longrightarrow1,
+\]
+where \((v)_j=v(v-1)\cdots(v-j+1)\).
+On \(E_i\), each vertex of \(U_i\) has no exterior-block
+neighbor and has smaller rank than every vertex of the
+block outside \(U_i\). Priority elimination on \(U_i\)
+therefore agrees with the full graph, regardless of the
+remaining priorities and clocks. Write \(W_{r}\) for its
+word of bipartite colors in increasing rank order.
+Conditional on \(E_i\), it is a sample without replacement
+from \(r-1\) vertices of each color; every fixed word \(w\)
+with color counts \(a,b\) thus has probability
+\[
+ \mathbb P(W_r=w\mid E_i)
+ =\frac{(r-1)_a(r-1)_b}{(2r-2)_m}
+ \longrightarrow 2^{-m}.
+\]
+It follows from the rank-word calculation that the expected
+terminal count in block \(i\) is bounded below by
+\(\mathbb P(E_i)\mathbb E[g(W_r)\mid E_i]\).
+This bound is uniform in \(B\) and requires no independence
+between different blocks. Summing and dividing by \(2rB\),
+then taking \(B\to\infty\), gives
+\[
+ r\,a^*(r)\ge
+ \tfrac12\mathbb P(E_i)\mathbb E[g(W_r)\mid E_i].
+\]
+The block sizes form a permissible subsequence; if a graph is
+required for every other admissible \(n\), any connected
+\(r\)-regular circulant at that size suffices for the limsup.
+Now let \(r\to\infty\), with \(m\) fixed. The finite-word
+convergence and integer certificate give the claimed bound.
+\end{proof}
+
+\section{Related Work}
+The token representation is due to the original authors,
+and their proof of Lemma~3.1 already connects complete-graph
+blocks by cyclic edge switches. We adapt this construction
+to complete bipartite blocks, where the small rank-word
+subsystem can retain more survivors than the locally
+tree-like constant allows.
+We do not determine the exact maximum of \(a^*(r)\);
+nor is the separate Galton--Watson generating-function
+question of Section~3.2 the subject of this note.
+
+\section*{AI Usage}
+OpenAI Dot developed the low-rank complete-bipartite
+construction, derived the exact word-deletion recurrence,
+and found and checked the finite integer lower certificate.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source,
+priority-autonomy and connected-block proof, and independently
+replayed the full integer recurrence.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
