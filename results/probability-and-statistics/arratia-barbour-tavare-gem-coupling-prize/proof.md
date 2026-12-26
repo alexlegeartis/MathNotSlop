@@ -5,3 +5,8 @@ Starting from the natural common-uniform coupling, operate on disjoint pairs of 
 ## Related work
 
 [Gnedin (2026)](https://doi.org/10.1007/s11083-026-09743-2) addresses a different assertion in the 2006 paper, concerning infinite size-biased order types. [Haddad and Koukoulopoulos (2025)](https://doi.org/10.5802/jep.317) settle Arratia's conjecture on the coupling of sorted prime factors of a random integer. Neither result addresses the leading cost coefficient for age-ordered permutation cycles studied here.
+
+
+## Formal verification
+
+The full refutation is checked in Lean 4.29.0, including a direct proof of the natural-cost limit (no external mathematical premise). See [ABT.lean](lean/ABT.lean) and [proof-to-Lean crosswalk](lean/README.md).

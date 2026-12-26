@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The sharp number of tests for convex stochastic separation}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer an open question of Gonz\'alez, Kotrys and Nikodem (2016): in their characterization of convex stochastic separation on an interval, the two-point inequality suffices. In affine dimension $d$, tests involving at most $d+1$ points suffice, and this number is sharp even for deterministic polynomial data. The argument decomposes the deterministic coefficient vector before intersecting the almost-sure events, avoiding an uncountable intersection.
+\end{abstract}
+
+\section*{Original question}
+Gonz\'alez, Kotrys and Nikodem \cite[p.~368, Remark~2]{GKN2016} ask:
+\begin{center}
+\emph{\textquotedblleft It is an open problem whether Theorem 1 remains true if we assume (3) only for $n=2$.\textquotedblright}
+\end{center}
+Here their Theorem 1 characterizes the existence of a convex stochastic process between given processes $X,Y$ on an interval by the inequality
+\[
+ X\Bigl(\sum_{i=1}^{n}\lambda_i t_i\Bigr)
+ \leq\sum_{i=1}^{n}\lambda_iY(t_i)\qquad\text{a.s.}
+ \tag{1}
+\]
+for each finite deterministic convex combination. The event of probability one may depend on the deterministic combination.
+
+\section*{Sharp finite-dimensional criterion}
+A stochastic process on a convex set $D$ means a family of finite real random variables indexed by $D$. It is convex if the usual two-point convexity inequality holds almost surely for each fixed pair of points and each fixed mixing coefficient.
+
+\begin{theorem}
+Let $D$ be a convex subset of a real affine space of dimension $d\geq1$ and let $X,Y$ be stochastic processes on an arbitrary probability space. There exists a convex stochastic process $Z$ such that $X(t)\leq Z(t)\leq Y(t)$ almost surely for every fixed $t\in D$ if and only if (1) holds for all deterministic convex combinations of at most $d+1$ points. This number is best possible, even for deterministic polynomial data on a compact $d$-simplex.
+\end{theorem}
+
+\begin{proof}
+Fix an arbitrary finite tuple $t_1,\ldots,t_n$ and deterministic convex coefficients $\lambda_i$. Put $t=\sum_i\lambda_i t_i$. Consider the nonempty compact coefficient polytope
+\[
+ P=\left\{a\in[0,1]^n:\sum_i a_i=1,\quad
+                       \sum_i a_i t_i=t\right\}.
+\]
+Each extreme point of $P$ has at most $d+1$ positive coordinates. Otherwise the augmented vectors $(1,t_i)$ on its positive support are linearly dependent, and a sufficiently small perturbation along this dependence in both directions contradicts extremality. As $P$ is a polytope, $\lambda$ is a convex combination of finitely many of its extreme points, say $\lambda=\sum_j\theta_j a^j$.
+
+The hypothesis implies $X(t)\leq\sum_i a_i^jY(t_i)$ almost surely for each $j$. These finitely many deterministic representations can be considered on the same event of probability one. Their convex combination gives (1) for the original $\lambda$. Thus the full finite-family hypothesis follows. In dimension one, applying the source's Theorem 1 already proves the requested result.
+
+For arbitrary finite dimension one can use the same essential-infimum construction as in that theorem. For each fixed $t$, define
+\[
+ Z(t)=\operatorname*{ess\,inf}
+ \left\{\sum_i a_iY(t_i):a_i\geq0,\ \sum_i a_i=1,\
+                                      \sum_i a_it_i=t\right\},
+\]
+over all finite deterministic representations. This essential infimum is measurable, is bounded below almost surely by $X(t)$, and is bounded above by $Y(t)$ because the singleton representation is allowed. Choose a finite measurable representative for each $t$. If $t=\theta u+(1-\theta)v$ and $0<\theta<1$, weighted combinations of an arbitrary representation at $u$ and one at $v$ give representations at $t$. Hence for each such pair $A,B$ of random variables from the defining families,
+\[
+ Z(t)\leq\theta A+(1-\theta) B\qquad\text{a.s.}
+\]
+Taking essential infima first over $A$ with $B$ fixed, then over $B$, gives the required convexity inequality. Necessity follows by the finite iteration of stochastic convexity and the sandwich inequalities.
+
+Finally, on the standard $d$-simplex with barycentric coordinates $t_0,\ldots,t_d$, take deterministic polynomials
+\[
+ X(t)=\prod_{j=0}^d t_j,\qquad
+ Y(t)=1-\sum_{j=0}^d t_j^2.
+\]
+For a mixture of at most $d$ points $u^i$, choose one maximizing coordinate of each $u^i$. Some index $\ell$ is absent from these choices. Therefore
+\[
+ Y(u^i)\geq1-\max_j u^i_j\geq u^i_\ell.
+\]
+If $t=\sum_i\lambda_i u^i$, then $\sum_i\lambda_iY(u^i)\geq t_\ell\geq X(t)$. All tests with at most $d$ points hold. But the center of the simplex is the average of all $d+1$ vertices, at which $Y=0$, whereas $X$ is positive at the center. This violates (1) and precludes a convex separator.
+\end{proof}
+
+The theorem also applies to strong convexity: for a prescribed nonnegative random modulus $C$, subtract $C\|t\|^2$ from both data, apply the theorem, and add this quadratic back to the separator. The test is then (1) with $C(\sum_i\lambda_i\|t_i\|^2-\|\sum_i\lambda_i t_i\|^2)$ subtracted from the right-hand side. The same sharpness example after adding the quadratic gives the lower bound.
+
+\section*{Related work}
+The arbitrary-combination separation theorem and its essential-infimum proof for interval-indexed processes are already in \cite{GKN2016}, as is the corresponding quadratic reduction for strong convexity. The point here is that finite-dimensional Carath\'eodory reduction is performed on deterministic coefficients and requires only finitely many almost-sure inequalities for each fixed representation. This resolves the specific measurability concern in Remark 2 and yields the sharp number of tests in all finite affine dimensions; it does not assert simultaneous comparison at every point outside a single exceptional null set.
+
+\section*{AI Usage}
+OpenAI Dot developed the deterministic coefficient-polytope reduction, the sharp simplex examples and the proof, and inspected the primary source and related literature. This is a result of the SLOP project \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source review verified the coefficient reduction, the essential-infimum construction, the finite null-set intersections and the sharpness example. No formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

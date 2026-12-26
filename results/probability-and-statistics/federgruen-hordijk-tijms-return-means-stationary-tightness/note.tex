@@ -1,0 +1,244 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Uniform Return Means Without Stationary Tightness},pdfauthor={Alexey Kravatskiy}}
+\title{Uniform Return Means Without Stationary Tightness (1979)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Federgruen, Hordijk and Tijms conjectured that
+a simultaneous bound, over all stationary policies,
+on the expected return time to a fixed finite set
+implies tightness of the stationary distributions.
+We construct a compact-action countable-state
+Markov decision process violating this implication.
+Every policy is irreducible and aperiodic, all
+the required expected return times are uniformly
+bounded for each starting state, but at least
+$8/19$ of stationary mass escapes. We also give
+the exact repair in terms of uniform integrability
+of return times under the embedded stationary law.
+\end{abstract}
+
+\section{Original question}
+For a stationary deterministic policy $f$, let
+$P(f)$ be its countable-state stochastic matrix
+and $N(K)=\inf\{k\ge1:X_k\in K\}$ the first
+positive hitting time of a fixed nonempty finite set.
+Under Assumptions 1--2, Federgruen, Hordijk and
+Tijms~\cite{fht1979} obtain finite bounds in (9):
+\[
+ E^f_i N(K)\le u^*(i)/\epsilon
+ \qquad(i\in I,\ f\in F),
+\]
+with $\epsilon>0$. Thus the bound is uniform over
+policies but may depend on the starting state.
+On p.~227 they pose:
+\begin{slopquestion}
+\textquotedblleft It is our conjecture that (9)
+implies tightness of the collection of the stationary
+probability distributions of the stochastic matrices
+$P(f)$\textquotedblright.
+\slopquestionsource{\href{https://ir.cwi.nl/pub/307/0307A.pdf\#page=5}
+{Federgruen--Hordijk--Tijms (1979), p.~227, after (9)}.}
+\end{slopquestion}
+This question appears before their additional
+Assumption 3 for the later optimality theorems.
+
+\begin{theorem}
+The conjecture is false even with unit holding
+times, zero costs, compact action sets, and
+irreducible aperiodic transitions under every
+stationary policy.
+\end{theorem}
+
+\section{Rare long excursions}
+Let
+\[
+ S=\{0\}\cup\{b_{m,j}:m\ge2,\ 1\le j\le m\},
+ \qquad B_m=\{b_{m,1},\ldots,b_{m,m}\}.
+\]
+All nonzero states have a single action: $b_{m,j}$
+moves deterministically to $b_{m,j+1}$ when $j<m$,
+and $b_{m,m}$ moves to zero. At zero take the
+compact action set $\{0\}\cup\{1/n:n\ge2\}$.
+Write
+\[
+ q_m=2^{-m-2},\qquad \sum_{m\ge2}q_m=\tfrac18,\qquad
+ M=\sum_{m\ge2}m q_m=\tfrac38.
+\]
+At action zero, launch block $m$ (move to
+$b_{m,1}$) with probability $q_m$, otherwise hold.
+At action $1/n$, replace its launch probability
+by $q_m+n^{-1}\mathbf1_{\{m=n\}}$ and decrease
+the holding probability by $1/n$. This is valid
+because the holding probability remains at least
+$3/8$. The action-zero transition row is the
+total-variation limit of the action-$1/n$ rows.
+Use cost zero and holding time one everywhere.
+
+These are precisely all the deterministic
+stationary policies, because only one state
+has a choice. Every policy is irreducible
+(the hub can reach every block) and aperiodic
+(the hub can hold). All cost, holding and
+transition functions have the prescribed
+continuity. For $K=\{0\}$, from $b_{m,j}$ the
+return time is always $m-j+1$, independent of policy.
+Starting at zero, a hold takes one step to return
+and a launch of block $m$ takes $m+1$ steps.
+Consequently
+\[
+ E_0^{(1/n)}N(K)=2+M,\qquad
+ E_0^{(0)}N(K)=1+M.
+\]
+These bounds verify Assumptions 1--2 and (9),
+with $\epsilon=1$, $u^*(0)=2+M$,
+$u^*(b_{m,j})=m-j+1$, and zero expected costs.
+Thus all policies are positive recurrent.
+
+Stationary occupation of an excursion, or the
+balance equations, gives for policy $1/n$,
+\[
+ \pi_n(0)=\frac{1}{2+M},\quad
+ \pi_n(b_{m,j})=\frac{q_m+n^{-1}\mathbf1_{\{m=n\}}}
+                      {2+M}.
+\]
+These probabilities sum to one and satisfy all
+balance equations. In particular
+\[
+ \pi_n(B_n)=\frac{nq_n+1}{2+M}\ge \frac8{19}.
+\]
+Each finite subset of $S$ misses all sufficiently
+late blocks. Hence the stationary family is not tight.
+
+The later weighted-continuity Assumption 3
+does not hold here: at the hub the difference
+between the policy-$1/n$ and policy-zero averages
+of $u^*$ is $(n-u^*(0))/n\to1$.
+This does not undermine the paper's subsequent
+theorems under that additional hypothesis.
+
+\section{What replaces the mean bound}
+Here is an exact repair, for finite $K$ under
+the assumptions of the conjecture. Write
+$T=N(K)$ and let $\theta_f$ be the invariant
+probability of the embedded return chain on $K$.
+Put $m_f=E^f_{\theta_f}T$.
+\begin{theorem}
+Let $F$ be compact, the stochastic matrices
+entrywise continuous in $f$, with unique
+stationary probabilities $\pi_f$ and no two
+disjoint closed classes. Suppose
+$\sup_f E_i^f T<\infty$ for each $i$.
+The following are equivalent:
+\begin{enumerate}
+\item the stationary family $\{\pi_f\}$ is tight;
+\item $f\mapsto m_f$ is continuous;
+\item the return times under the starting laws
+$\theta_f$ are uniformly integrable.
+\end{enumerate}
+\end{theorem}
+The finite return kernel on $K$ has a unique
+invariant law: two disjoint closed return classes
+would yield disjoint closed reachable classes
+in the original chain, since every starting
+state reaches $K$ almost surely. Its entries
+are continuous by truncation of the return time,
+using the uniform bounds for $i\in K$.
+These are the finite-return-chain results already
+used by the source. Hence $\theta_f$ is continuous.
+
+For clarity, entrywise continuity of stochastic
+rows on a countable space implies total-variation
+continuity of each fixed row, by truncation to a
+finite set with large limiting mass. For
+$f_\ell\to f$ and $\mu_\ell\to\mu$ in total
+variation, one has
+\[
+ \|\mu_\ell P(f_\ell)-\mu P(f)\|_{\rm TV}
+ \le\|\mu_\ell-\mu\|_{\rm TV}
+ +\sum_i\mu(i)\|P(f_\ell)(i,\cdot)-P(f)(i,\cdot)\|_{\rm TV}
+ \longrightarrow0.
+\]
+The same argument applied inductively to whole
+finite trajectories gives their continuity
+in total variation from initial laws $\theta_f$.
+For any fixed finite horizon, the family
+of resulting marginals is uniformly tight by
+compactness.
+
+Define the cycle occupation measure
+\[
+ h_f(A)=E_{\theta_f}^f
+        \sum_{0\le t<T}\mathbf1_{\{X_t\in A\}}.
+\]
+The Markov property gives $h_fP(f)=h_f$:
+summing the one-step expected transitions
+replaces the contribution at time zero with
+that at time $T$, both having distribution
+$\theta_f$. Consequently $\pi_f=h_f/m_f$ by
+uniqueness, and $\pi_f(K)=1/m_f$.
+
+If the stationary family is tight, every
+sequence $f_\ell\to f$ has a subsequence
+of invariant probabilities converging in total
+variation; by the row-continuity inequality its
+limit is invariant for $P(f)$. Uniqueness gives
+continuity of $\pi_f$ and hence of $m_f=1/\pi_f(K)$.
+Conversely if $m_f$ is continuous, the
+continuous functions $E_{\theta_f}^f(T\wedge L)$
+increase to $m_f$ uniformly on compact $F$ by
+Dini's theorem. Thus
+$\sup_f E_{\theta_f}^f(T-L)_+\to0$, implying
+uniform integrability by
+$T\mathbf1_{\{T>2L\}}\le2(T-L)_+$.
+
+Finally uniform integrability implies stationary
+tightness. For any $\epsilon>0$ first take $L$
+such that
+$\sup_f E^f_{\theta_f}[T\mathbf1_{\{T>L\}}]<\epsilon/2$.
+Choose a finite $K'$ so that
+$\sup_f\sum_{t<L}P^f_{\theta_f}(X_t\notin K')<\epsilon/2$
+by finite-horizon compactness. Splitting the cycle
+occupation at $L$ yields $h_f(S\setminus K')<\epsilon$,
+and $m_f\ge1$ yields $\pi_f(S\setminus K')<\epsilon$.
+
+In the counterexample, the missing uniform
+integrability is transparent: a return excursion
+of length $n+1$ occurs with probability at least
+$1/n$, giving a tail contribution at least one
+as $n\to\infty$.
+
+\section{Scope and priority}
+The earliest exact conjecture verified is the
+1979 journal version. The 1978 earlier report
+BW 92/78~\cite{fht1978report}, p.~6, already has
+the same mean-bound hypothesis, but the verified
+paragraph does not explicitly pose this conjecture.
+Tijms's later report contains a related question;
+the printed Eq.~(9) conjecture fixes the present
+scope. We credit the original authors for the
+finite embedded-chain continuity result and
+their tightness-to-continuity result; the repair
+uses these, the classical occupation identity,
+and Dini's theorem. A targeted literature and
+Left to Solve search found no exact later
+resolution of the conjecture.
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the all-policy rare-excursion
+counterexample, derived the exact invariant
+probabilities and uniform-integrability repair,
+and checked the historical source and related work.
+\section*{AI Reviewers}
+An independent OpenAI research agent checked
+the original assumptions, regeneration and escaping
+stationary mass, and both directions of the
+uniform-integrability equivalence.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
