@@ -170,11 +170,21 @@ def summarize(events, cutoff, aliases=None, overrides=None):
         "coverage_warning": "Counts reflect recorded events only; missing logs are not zero attempts or switches. Inferred screens, carry-in and explicit switch coverage are reported separately."
     }
 
+def load_events(root=ROOT):
+    """Read the legacy append-only prefix and numeric continuation shards."""
+    root = Path(root)
+    paths = [root / "events.jsonl", *sorted((root / "events.d").glob("*.jsonl"))]
+    for path in paths:
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.strip():
+                    yield json.loads(line)
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--cutoff", default=dt.datetime.now(dt.timezone.utc).isoformat())
     args = p.parse_args()
-    rows = [json.loads(line) for line in (ROOT / "events.jsonl").read_text().splitlines() if line.strip()]
+    rows = list(load_events())
     aliases = json.loads((ROOT / "question_aliases.json").read_text())
     override_path = ROOT / "event_overrides.json"
     overrides = json.loads(override_path.read_text()) if override_path.exists() else {}

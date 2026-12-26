@@ -18,7 +18,8 @@ Only a complete solution of the original question, independently checked for mat
 ## Files
 
 - `baseline.json`: immutable historical snapshot and cohort boundary.
-- `events.jsonl`: append-only, normalized prospective events; the raw working records are not published.
+- `events.jsonl`: original append-only prospective event prefix, frozen when it reached the file-transport size limit (16,196 rows). The existing records have not been rewritten.
+- `events.d/000001.jsonl` and subsequent zero-padded numbered `.jsonl` files: append-only continuation of the same normalized ledger. Read the prefix followed by these shards, in numeric filename order. No duplicate event IDs are introduced by sharding; raw working records are not published.
 - `retrospective.jsonl`: explicitly incomplete historical reconstruction.
 - `event.schema.json`: normalized event specification.
 - `summarize.py`: reproducible counts and ratios, excluding retrospective entries.

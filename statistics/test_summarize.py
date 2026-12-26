@@ -1,10 +1,27 @@
 import unittest
-from summarize import summarize
+from summarize import summarize, load_events
+from pathlib import Path
+import json
+import tempfile
 T="2026-12-24T20:00:00Z"
 def ev(i,k,s,o,**extra):
     return dict(event_id=str(i),question_key=k,timestamp_utc=T,retrospective=False,
                 stage=s,outcome=o,lane="test",cohort_origin="prospective",**extra)
 class TestLedger(unittest.TestCase):
+    def test_shard_loader(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prefix = ev(1, "a", "screen", "considered")
+            second = ev(2, "a", "attempt", "candidate", attempt_id="a1")
+            third = ev(3, "a", "publish", "published_full_new")
+            (root / "events.jsonl").write_text(json.dumps(prefix) + "\n", encoding="utf-8")
+            self.assertEqual(list(load_events(root)), [prefix])
+            (root / "events.d").mkdir()
+            (root / "events.d" / "000002.jsonl").write_text(json.dumps(third) + "\n", encoding="utf-8")
+            (root / "events.d" / "000001.jsonl").write_text(json.dumps(second) + "\n", encoding="utf-8")
+            rows = list(load_events(root))
+            self.assertEqual(rows, [prefix, second, third])
+            self.assertEqual(summarize(rows, T), summarize([prefix, second, third], T))
     def test_published_duplicate_and_retraction(self):
         events=[ev(1,"a","screen","considered"),ev(2,"a","attempt","candidate",attempt_id="a1"),
                 ev(3,"a","publish","published_full_new",publication_url="https://mathnotslop.github.io/notes/a/"),
