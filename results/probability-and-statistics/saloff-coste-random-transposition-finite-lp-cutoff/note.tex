@@ -1,0 +1,279 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Finite-Lp Cutoff Profile for Random Transpositions},
+  pdfauthor={Alexey Kravatskiy}}
+\title{Finite-\(L^p\) Cutoff Profile for Random Transpositions (2004)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Saloff-Coste conjectured that the discrete random-transposition
+shuffle of \(n\) cards has cutoff at \(\frac12 n\log n\) in
+every fixed \(L^p\), \(2<p<\infty\). We prove the conjecture
+and determine the entire order-\(n\) cutoff profile. At time
+\(\frac12n\log n+cn\), the density relative to uniform
+permutation measure is approximated in every fixed finite
+\(L^p\) by the likelihood ratio that changes the limiting
+fixed-point count from Poisson mean one to mean \(1+e^{-2c}\).
+The main ingredient is a uniform character-moment estimate from
+induction and orbit counting.
+\end{abstract}
+
+\section{Original question}
+The discrete shuffle chooses two labels independently and uniformly
+from \(\{1,\ldots,n\}\) and transposes them, doing nothing if they
+coincide. Its holding probability is \(1/n\). The 2004 AIM workshop
+notes \cite{aim2004} record Saloff-Coste's question:
+\begin{slopquestion}
+\textquotedblleft{}With respect to all \(\ell_p\) norm,
+\(2<p<\infty\), the cut-off is \(0.5n\log n\).\textquotedblright
+\slopquestionsource{\href{https://aimath.org/WWN/mixingtimes/mixingtimes.pdf\#page=2}
+ {Sharp Thresholds for Mixing Times, Open Question 4, first clause,
+ p.~2 (2004)}}
+\end{slopquestion}
+The \(L^1\) and \(L^2\) cutoff was known
+\cite{diaconisshahshahani1981}; Chen and Saloff-Coste
+\cite[Example~3.5, p.~45]{chensaloff2008} established existence
+of \(L^p\) cutoff for \(2<p<\infty\), leaving its time undetermined.
+We obtain the time and the profile.
+
+\section{The profile}
+Write \(\pi_n\) for the uniform distribution on \(S_n\), \(f_{n,t}\)
+for the density of the walk started at the identity after \(t\)
+steps, and \(F(\sigma)\) for the number of fixed points of \(\sigma\).
+For \(c\in\mathbb R\) set \(t_n=\lfloor\frac12 n\log n+cn\rfloor\)
+and \(a=e^{-2c}\).
+\begin{theorem}
+For every fixed \(1\le p<\infty\),
+\[
+ \left\|f_{n,t_n}-e^{-a}(1+a)^F\right\|_{L^p(\pi_n)}
+   \longrightarrow0.
+\]
+In particular, for \(Z\sim{\rm Poisson}(1)\),
+\[
+ \|f_{n,t_n}-1\|_{L^p(\pi_n)}
+ \longrightarrow
+ \bigl(\mathbb E|e^{-a}(1+a)^Z-1|^p\bigr)^{1/p}.
+\]
+\end{theorem}
+For \(p=1\) this gives twice the known total-variation profile
+\cite{teyssier2020}. For \(p>1\) the displayed profile tends
+to zero as \(c\to+\infty\) by dominated convergence and diverges
+as \(c\to-\infty\) since
+\[
+ \|e^{-a}(1+a)^Z\|_p
+ =\exp\!\left(-a+\frac{(1+a)^p-1}{p}\right).
+\]
+Contraction of \(L^p\) under a stationary Markov kernel therefore
+places the mixing time to each fixed positive threshold \(\varepsilon\) at
+\(\frac12n\log n+O_{p,\varepsilon}(n)\).
+
+\section{Proof}
+Fix an even integer \(q\ge\max(p,2)\); it suffices to prove
+the approximation in \(L^q\). Standard symmetric-group
+character identities are used below \cite{sagan2001}.
+
+\paragraph{Fourier expansion.}
+For a partition \(\lambda\vdash n\) write \(d_\lambda,\chi_\lambda\)
+for its dimension and character. The exact central-walk expansion is
+\[
+ f_{n,t}=\sum_{\lambda\vdash n}d_\lambda r_\lambda^t\chi_\lambda,
+ \quad
+ r_\lambda=\frac{1}{n^2}
+   \left(\sum_i\lambda_i^2-2\sum_i(i-1)\lambda_i\right).
+\]
+The term \(\lambda=(n)\) is one. Conjugate partitions satisfy
+\(r_{\lambda'}=2/n-r_\lambda\), have equal dimensions and equal
+absolute character values. If \(r_\lambda<0\), its conjugate has
+positive eigenvalue and \(|r_\lambda|/r_{\lambda'}\le1-2/n\).
+Hence the negative part of the expansion is bounded in \(L^q\)
+by \((1-2/n)^t\) times the sum of absolute \(L^q\) bounds on
+positive-eigenvalue terms, including the trivial term.
+We will show that this sum stays bounded at \(t_n\).
+Zero eigenvalues contribute nothing for positive times.
+
+\paragraph{Character moments.}
+Write \(\lambda=(n-j,\mu)\), \(\mu\vdash j\), and let \(f^\mu\)
+be the dimension for \(\mu\). By Pieri's rule \(V_\lambda\) occurs
+in
+\[
+ W=\operatorname{Ind}_{S_{n-j}\times S_j}^{S_n}
+      (\mathbf1\otimes V_\mu),
+\]
+since \(\lambda/\mu\) is a horizontal strip.
+In particular \(d_\lambda\le\binom nj f^\mu\).
+For even \(q\), a character's \(q\)-th absolute moment equals
+the invariant dimension of the tensor product of \(q/2\) copies
+of the representation and \(q/2\) copies of its conjugate.
+Subrepresentation inclusion gives
+\(\|\chi_\lambda\|_q\le\|\chi_W\|_q\).
+
+Let \(K_j\) count invariant \(j\)-subsets of a uniform permutation.
+The induced character is the sum of \(\chi_\mu(\sigma|_S)\)
+over these subsets. Pointwise H\"older, followed by averaging
+one marked invariant subset \(S\) and Cauchy--Schwarz, gives
+\[
+ \mathbb E|\chi_W|^q
+ \le
+ \bigl(\mathbb E[K_j^{2q-2}\mid \sigma S=S]\bigr)^{1/2}
+ \bigl(\mathbb E_{S_j}|\chi_\mu|^{2q}\bigr)^{1/2}.
+\]
+Here \(\mathbb P(\sigma S=S)=\binom nj^{-1}\), and conditionally
+\(\sigma|_S\) is uniform. Marking also gives
+\(\mathbb E[K_j^b\mid \sigma S=S]=\mathbb E K_j^{b+1}\).
+By Burnside's lemma \(\mathbb E K_j^R\) counts the orbits of ordered
+\(R\)-tuples of \(j\)-subsets. These orbits are specified by the
+sizes of the \(2^R\) membership-pattern classes. Every nonempty
+pattern has size at most \(j\), and the all-zero pattern size is
+determined by \(n\). Hence \(\mathbb E K_j^R\le(j+1)^{2^R-1}\).
+Also \(|\chi_\mu|\le f^\mu\) and its second moment is one. Thus
+\[
+ \|\chi_\lambda\|_q\le(j+1)^A(f^\mu)^{1-1/q},
+ \qquad A=\frac{2^{2q-1}-1}{2q}.
+\]
+Using H\"older, \(\sum_{\mu\vdash j}(f^\mu)^2=j!\), and at most
+\(2^j\) partitions of \(j\), we obtain
+\begin{equation}\label{eq:aggregate}
+ \sum_{n-\lambda_1=j}d_\lambda\|\chi_\lambda\|_q
+ \le n^j(j!)^{-1/(2q)}2^{j/(2q)}(j+1)^A .
+\end{equation}
+
+\paragraph{Small first-row deficit.}
+Let \(\delta=1/(4q)\), \(s=j/n\le\delta\), and \(r_\lambda>0\).
+The eigenvalue formula gives
+\(r_\lambda\le(1-s)^2+s^2\) and
+\(\log r_\lambda\le-2s+2s^2\). For all large \(n\),
+\[
+ r_\lambda^{t_n}\le n^{-j}
+    \exp(js\log n+2|c|j+2).
+\]
+Since \(s\log n=s\log j-s\log s\le\delta\log j+1/e\)
+and \(j!\ge(j/e)^j\), multiplying by \eqref{eq:aggregate}
+bounds the positive-eigenvalue sum for each \(1\le j\le\delta n\) by
+\[
+ (j+1)^A C_{q,c}^{\,j}j^{-j/(4q)}.
+\]
+This is summable in \(j\), for each fixed \(c\) of either sign.
+
+\paragraph{Macroscopic first-row deficit.}
+For \(j\ge\delta n\) fix a small \(\eta>0\). Call rows of
+length at least \(\eta n\) long. There are \(L\le1/\eta\)
+such rows, containing \(\alpha n\) boxes in total.
+Set \(m=(1-\alpha)n\). Assigning labels to the long rows and
+the remaining tail has at most \((L+1)^n\) possibilities.
+Each long row's increasing order is forced, and the remaining
+tableaux number at most \(\sqrt{m!}\). Hence
+\[
+ d_\lambda\le(L+1)^n\sqrt{m!},\qquad
+ \log d_\lambda^2\le(1-\alpha)n\log n+O_\eta(n).
+\]
+Also \(r_\lambda\le\sum_i\lambda_i^2/n^2\le\alpha^2+\eta\)
+and \(r_\lambda\le\lambda_1/n\le1-\delta\).
+For sufficiently small fixed \(\eta\), uniformly over
+\(0\le\alpha\le1\),
+\[
+ 1-\alpha+\tfrac12\log\min(1-\delta,\alpha^2+\eta)
+ \le-\gamma
+\]
+for some \(\gamma>0\). Indeed at \(\eta=0\) the expression is
+bounded above by \(1-\alpha+\log\alpha<0\) for \(0<\alpha<1\);
+near one the cap \(1-\delta\) keeps it negative, near zero
+the logarithm is uniformly very negative, and the intermediate
+compact interval allows a small perturbation in \(\eta\).
+The capped argument of the logarithm is bounded below by
+\(\min(\eta,1-\delta)>0\); replacing \(1/2\) by
+\(t_n/(n\log n)\) preserves a strict negative margin for large \(n\).
+Using \(\|\chi_\lambda\|_q\le d_\lambda\), each positive term
+is thus bounded by \(\exp(-\gamma n\log n/2+O_\eta(n))\).
+Summing over at most \(2^n\) partitions tends to zero.
+Together with the small-deficit bound this shows the positive
+sum stays bounded and its tail \(j>H\) vanishes in limsup as
+\(H\to\infty\). It also proves that the negative-eigenvalue part
+vanishes, by conjugation as above.
+
+\paragraph{Fixed deficits and the limiting density.}
+For fixed \(j,\mu\), the hook formula and eigenvalue formula give
+\[
+ d_{(n-j,\mu)}\sim n^j f^\mu/j!,\quad
+ r_{(n-j,\mu)}=1-2j/n+O_j(n^{-2}),\quad
+ r_{(n-j,\mu)}^{t_n}\sim n^{-j}a^j.
+\]
+Indeed the tail hooks are those of \(\mu\); the first-row hook
+product is \((n-j)!\prod_{k\le\mu_1}
+ (1+\mu'_k/(n-j-k+1))\).
+The character-moment bound is uniform for fixed \(j,\mu\).
+So the terms of deficit at most fixed \(H\) differ by \(o(1)\)
+in \(L^q\) from \(\sum_{j=0}^H a^j T_{n,j}/j!\), where
+\(T_{n,j}=\sum_{\mu\vdash j}f^\mu\chi_{(n-j,\mu)}\) and
+\(T_{n,0}=1\).
+
+For \(n\ge2j\), the permutation representation on ordered
+distinct \(j\)-tuples has character \((F)_j\), the falling
+factorial. By branching, its multiplicity for \((n-l,\nu)\)
+is \(\binom jl f^\nu\): the skew diagram outside a first row
+of length \(n-j\) is the disjoint first-row suffix of \(j-l\)
+boxes and the \(l\)-box tail \(\nu\), with no shared columns.
+Thus \((F)_j=\sum_{l=0}^j\binom jl T_{n,l}\).
+Binomial inversion gives
+\[
+ T_{n,j}=T_j(F),\qquad
+ T_j(z)=\sum_{l=0}^j(-1)^{j-l}\binom jl(z)_l.
+\]
+For a nonnegative integer \(z\),
+\[
+ \sum_{j\ge0}\frac{a^j}{j!}T_j(z)=e^{-a}(1+a)^z,\qquad
+ \sum_{j\ge0}\frac{a^j}{j!}|T_j(z)|\le e^a(1+a)^z.
+\]
+The identities follow by summing first over \(j-l\), since
+\((z)_l=0\) for \(l>z\).
+Under \(\pi_n\), \(\mathbb E(F)_l=1\) for \(l\le n\), so
+for every \(b\ge1\),
+\[
+ \mathbb E b^F=\sum_{l=0}^n(b-1)^l/l!\le e^{b-1}.
+\]
+Consequently the series tail \(j>H\) tends uniformly to zero
+in \(L^q\): on \(F\le R\) there are finitely many possible values,
+while on \(F>R\) the absolute bound above and
+\(\mathbf1_{\{F>R\}}\le 2^{F-R}\) give a \(q\)-th moment bound
+\(C_{q,a}2^{-R}\). Combining the Fourier tails and fixed terms
+proves \(L^q\) approximation to \(e^{-a}(1+a)^F\).
+Norm monotonicity gives \(L^p\). Finally \(F\) converges in law
+to Poisson mean one by the same factorial moment identities,
+and the exponential moment bound gives uniform integrability of
+\(|e^{-a}(1+a)^F-1|^p\). This proves the claimed profile.
+
+\section{Related Work and scope}
+Teyssier \cite{teyssier2020} found the total-variation profile
+by approximating the low Fourier terms with fixed-point
+polynomials; later spectral profile methods include
+\cite{nestoridiolesker2022}. The contribution here is control in
+every fixed finite \(L^p\), in particular the uniform tail estimate
+\eqref{eq:aggregate} and the macroscopic row bound. The original
+workshop's separate random-to-random clause was resolved by
+Bernstein and Nestoridi \cite{bernstein2019} using Subag's lower
+bound; it is not counted here. The theorem does not include
+\(p=\infty\), a pure-transposition periodic chain, or Poissonized
+continuous time. In the last model a no-jump mass \(e^{-t}\) at
+identity already gives the lower bound
+\((n!)^{1-1/p}e^{-t}-(n!)^{-1/p}\) on \(L^p\) distance, so
+the discrete cutoff cannot be transferred to that model for \(p>2\).
+
+\section*{AI Usage}
+OpenAI Dot developed the induced-character moment estimate using
+marked invariant subsets, the uniform partition-tail bounds, and
+the finite-\(L^p\) density approximation from the low-character
+polynomials.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source scope,
+Pieri and tensor-moment argument, Burnside bound, the small and
+macroscopic partition estimates, conjugation of negative
+eigenvalues, and the polynomial limit with uniform integrability.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
