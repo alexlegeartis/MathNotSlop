@@ -1,0 +1,271 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Better Coupling of Age-Ordered Cycles and GEM},pdfauthor={Alexey Kravatskiy}}
+\title{A Better Coupling of Age-Ordered Cycles and GEM (2006)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Arratia, Barbour and Tavar\'e conjectured that their
+common-uniform coupling of age-ordered permutation cycles
+with the GEM distribution has optimal logarithmic
+$\ell_1$ cost. We disprove this by a local, equal-probability
+relabeling of two-step blocks. It preserves the exact
+discrete and continuous marginal processes and saves a
+strictly positive amount of expected cost per logarithmic
+unit of permutation size.
+\end{abstract}
+
+\section{Original question}
+For a uniformly random permutation of $n$ objects,
+list its cycle lengths $A_i^{(n)}$ in age order:
+the first cycle contains the first object, the second
+contains the first object outside that cycle, and so on.
+Pad by zeros. Write $(A_i)_{i\ge1}$ for the
+GEM$(1)$ sequence. In \cite{abt06}, the distance
+for a coupling of these processes is
+\[
+ d_{\mathrm{GEM}}(n)=
+ \mathbb E\sum_{i\ge1}|A_i^{(n)}-nA_i|.
+\]
+Their Theorem 5.1 proves that the common-uniform
+coupling specified in (5.2)--(5.4) has cost
+$\mathbb E|Q|\log n$ asymptotically, with $Q$
+as in their (5.12). They conjectured its optimality:
+\begin{slopquestion}
+\textquotedblleft Any coupling of the age-ordered cycle lengths
+with the GEM has
+$\liminf_{n\to\infty}(\log n)^{-1}d_{\mathrm{GEM}}(n)
+\ge\mathbb E|Q|$. \textquotedblright
+\slopquestionsource{\href{https://user.math.uzh.ch/barbour/pub/Barbour/ABT_ThreeCouplings.pdf\#page=4}
+ {Arratia--Barbour--Tavar\'e, author preprint, p.~4, \S1.1};
+ a historical \$100 conjecture.}
+\end{slopquestion}
+The indexed author preprint gives the question
+and constant explicitly; the final journal article
+appeared in 2006.
+
+\begin{theorem}
+There is a coupling of age-ordered permutation cycles
+and GEM for every $n$ such that
+\[
+ \limsup_{n\to\infty}\frac{d_{\mathrm{GEM}}(n)}{\log n}
+ \le\mathbb E|Q|-\delta
+\]
+for an absolute $\delta>0$. In particular, the
+conjectured lower bound fails. One may take
+$\delta=10^{-19}/32$.
+\end{theorem}
+
+\section{An exact two-step exchange}
+Start from the authors' coupling: let $(U_i)$ be iid
+uniform on $(0,1)$, and define the integer and
+continuous residual processes
+\[
+ M_0=C_0=n,\quad M_i=\lfloor M_{i-1}U_i\rfloor,
+ \quad C_i=C_{i-1}U_i.
+\]
+Then $M_{i-1}-M_i$ and $C_{i-1}-C_i$ have the required
+discrete and continuous sequence laws. Indeed a
+uniform permutation on $m$ objects has first cycle
+length uniform on $\{1,\dots,m\}$ and uniformly
+distributed residual permutation after relabeling.
+Both sequences sum to $n$ almost surely.
+Write $e_i=C_i-M_i\ge0$. Since
+\[
+ e_i=e_{i-1}U_i+\{M_{i-1}U_i\},
+\]
+the conditional mean is at most $e_{i-1}/2+1/2$;
+the fractional part is uniform for a positive
+integer residual and zero when it is zero.
+Thus $\mathbb Ee_i\le1$.
+
+Partition the steps into pairs, starting at indices
+$i=0,2,4,\dots$. At the start of a block write
+$m=M_i$, $c=C_i=m+e$ and let $U,V$ be the next
+two continuous uniforms.
+Put
+\[
+ k=\lfloor m U\rfloor,\quad l=\lfloor k V\rfloor,
+ \quad q_1=mU-k,\quad q_2=kV-l.
+\]
+For $k>0$ and $0\le l<k<m$, the cell $(k,l)$
+has probability $1/(mk)$ conditional on the past,
+and $(q_1,q_2)$ within it is uniform on the unit
+square. This follows directly by changing variables
+$U=(k+q_1)/m$, $V=(l+q_2)/k$.
+
+When $m\ge10^4$ and $e\in[0.99,1.01]$, perform
+the following exchanges; otherwise leave the pair
+unchanged. For each even integer $k\in[0.49m,0.50m]$
+and each integer $l\in[0.49k,0.50k]$, consider:
+\[
+\begin{array}{c|c|c|c}
+ &\text{natural pair}&q_1&q_2\\ \hline
+ A&(k,l)&[0.98,0.99]&[0,0.01k/(k+1)]\\
+ B&(k+1,l)&[0,0.01]&[0.98,0.99]
+\end{array}
+\]
+where the fractional coordinates in row $B$ are
+relative to its own natural pair. Both events have
+conditional probability $10^{-4}/(m(k+1))$.
+Output the integer pair $(k+1,l)$ on $A$ and
+$(k,l)$ on $B$, and otherwise the natural pair.
+The continuous uniforms are unchanged.
+
+All exchanges are valid, disjoint (by parity and
+the pair labels), and preserve exactly the conditional
+law of the integer output pair given the full past:
+equal masses are exchanged between the two labels.
+The conditional law is the original two-step
+Markov kernel, depending only on the integer
+start $m$. In particular the entire modified
+integer process, by induction over blocks,
+has the correct law, including its intermediate
+states. All integer even endpoints remain equal
+to their natural counterparts pathwise.
+The continuous sequence is exactly unchanged.
+
+\section{A uniform cost improvement}
+Write $d_1=eU+q_1$, $d_2=d_1V+q_2$ for the
+continuous minus natural integer middle and
+final residuals in the block. The two-cycle cost is
+\[
+ |e-d_1|+|d_1-d_2|.
+\]
+On $A$ we replace $d_1$ by $d_1-1$, and on $B$
+by $d_1+1$, without changing the boundary values
+$e,d_2$. In either event $U,V\in[0.48,0.52]$.
+
+On $A$ the elementary bounds are
+\[
+ 1.4552\le d_1\le1.5152,\qquad
+ 0.698496\le d_2\le0.797904.
+\]
+In particular $d_1>e>d_2>d_1-1$. The old cost
+minus new cost is
+\[
+ 4d_1-2e-2d_2-2
+ \ge 4(1.4552)-2(1.01)-2(0.797904)-2>0.20.
+\]
+On $B$,
+\[
+ 0.4752\le d_1\le0.5352,\qquad
+ 1.208096\le d_2\le1.268304.
+\]
+Here $d_1<e<d_2<d_1+1$, and the saving is
+\[
+ 2e+2d_2-4d_1-2
+ \ge2(0.99)+2(1.208096)-4(0.5352)-2>0.25.
+\]
+Outside the exchanged events there is no change.
+The saving is consequently nonnegative on every
+path and exceeds $0.1$ on every exchanged path.
+
+For $m\ge10^4$ there are at least $0.004m$ eligible
+even $k$, and for each, at least $0.008k$ eligible $l$.
+The total conditional probability of an exchange is
+at least
+\[
+ 2\cdot10^{-4}\sum_{k\ {\rm eligible}}
+  \frac{0.008k}{m(k+1)}
+ \ge 2\cdot10^{-4}(0.004)(0.008)/2
+ =3.2\cdot10^{-9}.
+\]
+It follows that the conditional expected saving is
+at least $\gamma=10^{-10}$ at every good start
+$m\ge10^4$, $e\in[0.99,1.01]$.
+
+\section{A positive fraction of logarithmic blocks}
+Let $J=\lfloor(\log n)/4\rfloor$. Because
+\[
+ -\log(C_J/n)=\sum_{j=1}^J(-\log U_j)
+\]
+has mean and variance $J$, Chebyshev gives
+$\mathbb P(C_J<n^{1/2})=O((\log n)^{-1})$.
+Uniformly for $j\le J$, we have $C_j\ge C_J$
+and $\mathbb Ee_j\le1$. Markov's inequality yields
+\[
+ \mathbb P(M_j\ge10^7,\ e_j\le4)
+ \ge 3/4-o(1)\ge1/2
+\]
+for all sufficiently large $n$.
+
+There is a uniform positive probability to obtain
+a good endpoint after two steps from any such
+state. Indeed, suppose $m\ge10^7$ and $0\le e\le4$.
+First select the integer cell
+$k\in[0.011m,0.019m]$ and
+$q_1\in[0,0.005]$. This has probability at least
+$0.007(0.005)$; on it $U\in[0.01,0.02]$ and
+$e_1=eU+q_1\le0.085$.
+Conditional on that step, select
+\[
+ l\in[0.46k,0.54k],\qquad
+ q_2\in[1-e_1/2-0.004,1-e_1/2].
+\]
+The fractional interval is admissible and has
+length $0.004$; the conditional probability is
+at least $0.07(0.004)$, and $V\in[0.45,0.55]$.
+The final residual is $l\ge0.46(0.011)m\ge10^4$.
+Its error lies in
+\[
+ e_1V+q_2\in[0.99175,1.00425]\subset[0.99,1.01].
+\]
+Together these events have probability exceeding
+$\eta=10^{-9}$. This calculation concerns the
+natural virtual path, and the actual modified
+even endpoints coincide with it.
+
+Thus every even index $j=2,4,\dots\le J$ is
+a good start with probability at least $\eta/2$.
+There are at least $(\log n)/16$ such starts for
+large $n$. Because each block saves a nonnegative
+amount pathwise, linearity of expectation, without
+any independence requirement, proves
+\[
+ d_{\mathrm{new}}(n)\le d_{\mathrm{natural}}(n)
+ -\frac{\gamma\eta}{32}\log n .
+\]
+Both total distances are finite and bounded by $2n$
+pathwise prior to taking expectations. The credited
+Theorem 5.1 in \cite{abt06} gives
+$d_{\mathrm{natural}}(n)/\log n\to\mathbb E|Q|$.
+Setting $\delta=\gamma\eta/32$ completes the proof.
+
+\section{Related work and scope}
+The natural coupling, its cost constant, and the
+sorted Poisson--Dirichlet coupling results are due to
+Arratia, Barbour and Tavar\'e. Our exchange corrects
+only the conjectured age-ordered optimality. No
+numerical value of $Q$ is used; our explicit positive
+gain is conservative, not optimized. We make no
+claim about the exact optimal GEM constant, sorted
+PD, or random-integer prime factors. The exact
+historical wording was verified in the publicly
+indexed author preprint; the publisher's article
+metadata were accessed, but the final PDF was not
+visually inspected. A targeted search for the exact
+conjecture and subsequent solutions, including the
+Left to Solve catalogue, did not identify a later
+direct resolution.
+
+\section*{AI Usage}
+OpenAI Dot developed the two-step equal-probability
+coupling exchange, proved the exact marginal
+preservation and uniform logarithmic cost gain, and
+checked the primary source and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+conditional pair law, equal-mass exchange, strict
+cost differences, uniform probability of good block
+starts, and summation of the expected gain.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
