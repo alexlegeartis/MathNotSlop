@@ -1,0 +1,66 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Ellipsoid rigidity of first-order Euclidean magnitude (2019)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Meckes conjectured that the first derivative of magnitude of a shrinking Euclidean convex body equals half its first intrinsic volume. We show that this equality holds exactly for ellipsoids. Every nonellipsoid is a strict counterexample, in every dimension at least two. The proof uses random hyperplane cuts, signed distance energy and first and second projected moments.
+\end{abstract}
+\section{Question and result}
+Meckes~\cite{meckes}, Conjecture 5 (2019 preprint, p. 4), asks whether for a Euclidean convex body $K$
+\begin{slopquestion}
+$\displaystyle\lim_{t\to0^+}\frac{\operatorname{Mag}(tK)-1}{t}=\frac12 V_1(K).$
+\end{slopquestion}
+Here $V_1$ is the first intrinsic volume, normalized to be length on a segment. The question is reproduced in Roff and Willerton~\cite{roff}, Remark 6.4. Pendyala~\cite{pendyala}, Theorem 3.1, recently identified the derivative with maximal signed distance energy on general compact negative-type metric spaces. Equality for ellipsoids follows from known energy formulas~\cite{carando}. Our contribution is the full Euclidean rigidity and an elementary cut proof.
+\begin{theorem}
+For every nonempty compact convex set $K\subset\mathbb R^d$, the derivative
+\[
+ D(K)=\lim_{t\downarrow0}\frac{\operatorname{Mag}(tK)-1}{t}
+\]
+exists, and $D(K)\le V_1(K)/2$, with equality if and only if $K$ is an ellipsoid in its affine hull (allowing segments and points).
+\end{theorem}
+\section{Cuts and distance energy}
+Work in the affine hull, assuming positive dimension. Let $\sigma$ be spherical probability measure, $c_d=\int|u\cdot e|\,d\sigma(u)$ for any unit $e$, and $d\rho=d\sigma/c_d$. For each $u$ put $a(u)=\min_K u\cdot x$, $b(u)=\max_K u\cdot x$. Let $\mathcal A$ be the oriented cuts $(u,s)$ with $a(u)<s<b(u)$, carrying measure $dm=d\rho\,ds$. Integration in $s$ gives
+\[
+ |x-y|=\int_{\mathcal A}|\mathbf1_{u\cdot x\le s}-\mathbf1_{u\cdot y\le s}|\,dm,
+ \qquad m(\mathcal A)=V_1(K)=L.
+\]
+The latter is the mean-width formula with the chosen segment normalization.
+
+For a finite atomic signed mass-one measure $\nu$ write $F_\nu(u,s)=\nu\{x:u\cdot x\le s\}$ and $J(\nu)=\int_{\mathcal A}(F_\nu-1/2)^2\,dm$. Then its signed distance energy is
+\[
+ I(\nu)=\iint |x-y|\,d\nu(x)d\nu(y)=L/2-2J(\nu).
+\]
+Set $\delta=\inf_\nu J(\nu)$, so the maximal energy is $L/2-2\delta$.
+
+For completeness, a random Poisson process of cuts with intensity $t\,dm$ produces a partition of any finite subset of $K$. Two points lie in the same cell if no cut separates them, an event of probability $e^{-t|x-y|}$. Thus the magnitude kernel energy $E_t(\nu)$ equals the expected sum of squared cell masses. Zero cuts contributes one, one cut contributes $F_\nu^2+(1-F_\nu)^2$, and all further contributions are nonnegative even for signed measures. It follows that
+\[
+ E_t(\nu)\ge e^{-tL}[1+t(L/2+2\delta)].
+\]
+Magnitude is the reciprocal of the infimum of the mass-one kernel energy over finite signed atomic measures. Therefore the upper limit of its derivative is at most $L/2-2\delta$. For every fixed atomic $\nu$, $E_t(\nu)=1-t I(\nu)+O_\nu(t^2)$, giving the corresponding lower limit at least $I(\nu)$. Taking the supremum proves $D(K)=L/2-2\delta$, consistently with~\cite{pendyala}.
+\section{Necessity of ellipsoids}
+Suppose $D(K)=L/2$. Choose atomic signed mass-one $\nu_i$ with $J(\nu_i)\to0$. For $j=1,2$ the projection moments $p_{i,j}(u)=\int (u\cdot x)^j\,d\nu_i(x)$ are homogeneous polynomials. By Fubini, including endpoint atoms,
+\[
+ j\int_a^b s^{j-1}(F_{\nu_i}(u,s)-1/2)\,ds
+ =\frac{a(u)^j+b(u)^j}{2}-p_{i,j}(u).
+\]
+Cauchy--Schwarz and boundedness of $K$ show that the right side converges to zero in $L^2(d\rho)$. The finite-dimensional polynomial subspaces are closed, and $\rho$ has full support on the sphere. Thus each continuous endpoint-moment function is a homogeneous polynomial of degree $j$ on the sphere.
+
+For $j=1$, $(a+b)/2=u\cdot c$ for a fixed $c$. After translating by $-c$, the support function $h$ is even, so the translated body is centrally symmetric. Now $a=-h$, $b=h$, and the second moment condition gives $h(u)^2=u^TQu$ for a symmetric matrix $Q$. Interior in the affine hull implies $h>0$ on its unit sphere, so $Q$ is positive definite. This is exactly the support function of $Q^{1/2}B_2^d$. Thus any nonellipsoid has $\delta>0$ and the inequality is strict.
+\section{Sufficiency}
+For a unit ball, equality follows from the energy formula for ellipsoids~\cite{carando}; here is a direct construction. For $0<r<1$ let $T_r=\cos(r\sqrt{-\Delta})\delta_0$ be the distributional wave solution with initial displacement $\delta_0$ and zero initial velocity. Its Fourier transform is $\cos(r|\xi|)$ and finite propagation speed puts its support in $rB_2^d$. Convolve with a smooth probability mollifier supported in the radius $(1-r)/2$ ball. The resulting signed smooth mass-one measure $\nu_r$ is supported inside the unit ball.
+
+By its Fourier transform, projection onto any unit direction is the positive probability measure $(\delta_{-r}+\delta_r)/2$ convolved with the projected mollifier. Its cumulative mass is $1/2$ except in endpoint strips of total length $O(1-r)$ and lies in $[0,1]$ everywhere. Therefore $J(\nu_r)\to0$. For $K=c+AB_2^d$, push forward these measures: in each direction the endpoint strips scale by $|A^Tu|$, with the same conclusion after integration. Each fixed smooth signed measure can be approximated by atomic signed measures of the same mass and bounded total variation via small-diameter partitions. The distance energy converges by uniform continuity; the cut identity applies equally to the smooth signed measures by Fubini. Thus the infimum of $J$ over atomic measures is zero. Segments and points are covered by the one-dimensional computation and constant magnitude, respectively.
+\section{Scope and prior}
+The original Euclidean equality is false except for ellipsoids. The general first-variation theorem of Pendyala~\cite{pendyala} and prior ellipsoid energy computation~\cite{carando} are credited. Pendyala's thin simplex also refutes the broader hypermetric first-order conjecture; we do not count that as another new question. The new rigidity follows from the projected moments and does not require an explicit formula for the magnitude of arbitrary bodies.
+\section*{AI Usage}
+OpenAI Dot developed the proof and checked the original conjecture and nearest prior. No formal proof assistant was used.
+\section*{AI Reviewers}
+Independent OpenAI Dot review checked the cut normalization, Poisson energy bound, endpoint moments and wave construction.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
