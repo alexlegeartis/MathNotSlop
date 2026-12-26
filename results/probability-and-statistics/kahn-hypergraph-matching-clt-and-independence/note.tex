@@ -1,0 +1,360 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={High Minimum Degree Does Not Force Normal, Independent, or Log-Concave Hypergraph Matchings},pdfauthor={Alexey Kravatskiy}}
+\title{High Minimum Degree Does Not Force Normal, Independent, or Log-Concave Hypergraph Matchings (2000)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Kahn's Conjectures 10.3, 10.5 and 10.9 on uniform
+matchings of linear hypergraphs with diverging minimum degree.
+The counterexamples are connected and have one fixed uniformity.
+A degree-inflation construction preserves an arbitrary finite
+core matching law, its edge distances, and its matching size
+up to a deterministic translation with arbitrarily small
+mean-square error. Coupled with an elementary phase-coexistence
+example, it yields nonnormal standardized matching sizes of
+diverging variance and edge-inclusion covariances bounded away
+from zero at diverging distances. A fixed ten-vertex graph core
+also gives non-log-concave matching sizes at arbitrary minimum
+degree.
+\end{abstract}
+
+\section{Original questions}
+Kahn~\cite{kahn2000} calls a hypergraph simple if pairwise
+edge intersections have size at most one, and $k$-bounded
+if all edges have size at most $k$. We use the synonymous
+term \emph{linear}. Let $M$ be uniform over all matchings,
+including the empty matching, $\xi=|M|$, and $\delta(H)$
+the minimum vertex degree. The three questions below are
+the author's statements in mathematical notation.
+\begin{slopquestion}
+Conjecture 10.3: for a sequence of simple $k$-bounded
+hypergraphs with $\delta(H_n)\to\infty$, the probability
+mass sequence $\{p_\ell(\xi_n)\}$ is asymptotically normal
+as $\sigma_n\to\infty$.
+Here $p_\ell(\xi_n)=\mathbb P(\xi_n=\ell)$ and
+$\sigma_n^2=\operatorname{Var}(\xi_n)$.
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~jkahn/AN.pdf\#page=49}
+{Kahn, 2000, Conjecture 10.3, author manuscript p.~49}.}
+\end{slopquestion}
+The author's definition in Section~1, manuscript p.~2,
+is standardized distribution-function convergence to the
+normal law. Our counterexample excludes even this weak
+form, and therefore also a local normal limit.
+\begin{slopquestion}
+Conjecture 10.5: for edges $A,B$ of simple $k$-bounded
+hypergraphs, is
+\[
+  \mathbb P(A,B\in M)\sim\mathbb P(A\in M)\mathbb P(B\in M)
+\]
+whenever both $\delta(H)$ and the edge distance
+$\Delta(A,B)$ tend to infinity?
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~jkahn/AN.pdf\#page=50}
+{Kahn, 2000, Conjecture 10.5, author manuscript p.~50}.}
+\end{slopquestion}
+\begin{slopquestion}
+Conjecture 10.9: for each fixed $k$, is there a threshold
+$D$ such that in every simple $k$-uniform hypergraph
+with $\delta(H)>D$, the uniform matching-size distribution
+is log-concave?
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~jkahn/AN.pdf\#page=52}
+{Kahn, 2000, Conjecture 10.9, author manuscript p.~52}.}
+\end{slopquestion}
+\begin{theorem}
+All three conjectures are false. For Conjectures 10.3 and
+10.5 the counterexamples are connected linear $k$-uniform
+hypergraphs for every fixed $k\ge30046$. For Conjecture 10.9
+it suffices that $k\ge10$.
+\end{theorem}
+
+\section{Increasing minimum degree without changing a core}
+\begin{lemma}\label{lem:inflate}
+Let $H_0$ be a finite linear $k$-uniform hypergraph without
+isolated vertices, $k\ge2$. Given $D\ge1$ and $\varepsilon>0$,
+there is a finite linear $k$-uniform extension $H$ with
+$\delta(H)\ge D$, preserving all distances of old edges in
+the edge-intersection graph. If $H_0$ is connected, so is $H$.
+For uniform matchings $M$ of $H$ and $M_0$ of $H_0$,
+one can couple them such that
+\[
+ \mathbb P(M\cap E(H_0)\ne M_0)\le\varepsilon,\qquad
+ \mathbb E[(|M|-B-|M_0|)^2]\le\varepsilon
+\]
+for a deterministic integer $B$.
+\end{lemma}
+\begin{proof}
+Choose a prime $p\ge\max(D,k)$, to be made arbitrarily large.
+A filler $F$ has $D$ vertices $u_0,\dots,u_{D-1}$, and
+$k-1$ disjoint parts $R_\ell=\mathbb F_p$.
+Its edges are
+\[
+ e_{i,j}=\{u_i\}\cup
+ \{(\ell,j+\ell i):1\le\ell\le k-1\},
+ \qquad 0\le i<D,\ j\in\mathbb F_p.
+\]
+Distinct edges with the same $i$ meet only in $u_i$.
+If edges with different $i$ meet in two right coordinates,
+subtraction gives $(\ell-\ell')(i-i')=0$ in $\mathbb F_p$,
+a contradiction. The degrees at the $u_i$ and right vertices
+are $p$ and $D$ respectively. The filler is connected:
+every right vertex shares an incident edge with each $u_i$.
+Every matching has size at most $D$.
+
+If a matching leaves $u_i$ uncovered, at most
+$(k-1)(D-1)$ of the edges $e_{i,j}$ can be blocked by
+its occupied right vertices. Thus one can add at least
+$L=p-(k-1)(D-1)>0$ edges at $u_i$. Insertion of one such
+edge is injective on the pairs (matching, added edge),
+because its unique edge covering $u_i$ can be removed.
+Under a uniform filler matching,
+\begin{equation}\label{eq:filler}
+ \mathbb P(u_i\text{ uncovered})\le r=(1+L)^{-1},
+ \qquad \mathbb P(|M_F|<D)\le Dr.
+\end{equation}
+
+For each vertex $x$ of $H_0$ add $D$ connector edges.
+Each connector consists of $x$ and one distinguished
+$u_0$ from each of $k-1$ fresh private fillers, used by
+no other connector. Write $C=D|V(H_0)|$ for the connector
+count and $T=(k-1)C$ for the number of fillers.
+The resulting hypergraph is linear: connectors with
+the same $x$ meet exactly there, others are disjoint;
+their only possible intersection with an old edge is
+$x$, and they meet their own fillers only at their
+distinguished vertices. Every degree is at least $D$.
+If the core is connected, so is the extension.
+A path between old edges that enters new edges has to
+return to the core through the same attachment vertex
+$x$; its two old endpoints of that excursion already
+intersect. Removing such excursions shows that distances
+between old edges are exactly unchanged.
+
+Let $Z(K)$ be the number of matchings of a hypergraph $K$.
+For any connector $e$, deleting \emph{that edge} splits
+its private fillers from the remaining hypergraph $K$.
+The matchings containing $e$ are counted by deleting
+its $k$ vertices. Hence the inclusion odds are
+\[
+ \frac{\mathbb P(e\in M)}{\mathbb P(e\notin M)}
+ =\frac{Z(K-\{x\})}{Z(K)}
+ \prod_{\text{private }F}\frac{Z(F-\{u_0\})}{Z(F)}
+ \le r^{k-1}\le r.
+\]
+By a union bound, some connector is used with probability
+at most $Cr$. Conditional on using none, the core and
+fillers are independent uniform matchings.
+By \eqref{eq:filler}, the event $E$ that no connector
+is used and all fillers are fully saturated has
+$\mathbb P(E^c)\le(C+TD)r$. On $E$, the core has
+exactly its original uniform matching law and
+$|M|=|M\cap E(H_0)|+TD$.
+Set $B=TD$; couple $M_0$ to the core on $E$ and sample it
+independently uniformly on $E^c$. This has the correct
+uniform marginal. The error $|\,|M|-B-|M_0|\,|$ is bounded
+by $B+C+2|E(H_0)|$, independent of $p$.
+Since $r\to0$, a sufficiently large prime makes both
+errors at most $\varepsilon$.
+\end{proof}
+
+\section{A core with two size phases}
+Let $N$ grow through multiples of 75. Construct a
+connected bipartite graph $B_N$ on equal labelled sides
+$L,R$ of size $N$, invariant under the swap
+$L_i\leftrightarrow R_i$, with maximum degree at most
+2003 and no edge-free pair of subsets of respective
+sides of size $N/25$ each. For existence take 1000
+independent uniform permutation matchings. For a fixed
+pair of subsets, a matching misses all cross edges
+with probability at most $(1-1/25)^{N/25}$.
+The union bound over at most $4^N$ pairs is
+$4^N e^{-1000N/625}<1$. Add the transposes of all
+matchings and the identity and both cyclic shift
+matchings, deleting duplicates. This preserves the
+edge-free-pair exclusion and gives symmetry,
+connectedness and the degree bound.
+
+Replace each $L$ vertex by four independent vertices,
+each $R$ vertex by a 15-clique, and each macro edge
+by the complete bipartite graph between its two blocks.
+Call the resulting connected graph $Q_N$; its maximum
+degree is at most
+\[
+ \max(15\cdot2003,14+4\cdot2003)=30045.
+\]
+Choose a uniform independent set $I$ in $Q_N$.
+Both types of occupied blocks have exactly 15 nonempty
+independent subsets. Thus the set $J$ of occupied macro
+blocks has law proportional to $15^{|J|}$ on independent
+sets of $B_N$. This law is symmetric under swapping sides.
+Conditional on $J$, the nonempty choices in each occupied
+block are independent and uniform.
+
+By the edge-free-pair exclusion, at least one side of
+$J$ has fewer than $N/25$ occupied blocks. We prove that
+with probability tending to one the other has at least
+$2N/3$. Let $h(x)=-x\log x-(1-x)\log(1-x)$ and let
+$d(a\Vert b)$ denote binary relative entropy. The
+partition function is at least $16^N$ from one side alone.
+The total weight of independent sets with neither side
+having $2N/3$ occupied blocks is at most
+\[
+ 2\left(\sum_{j\le2N/3}{N\choose j}15^j\right)
+   \left(\sum_{j<N/25}{N\choose j}15^j\right).
+\]
+The binomial Chernoff bound and the entropy estimate
+\(\binom Nj\le e^{Nh(j/N)}\) bound its ratio to $16^N$
+by
+\[
+ 2(N+1)\exp\left(-N\left[
+ d(2/3\Vert15/16)-h(1/25)-\tfrac1{25}\log15\right]\right).
+\]
+Here $h(x)+x\log15$ is increasing on $[0,1/25]$.
+The entropy gap is strictly positive. Indeed, after
+multiplication by 75 and exponentiation, the required
+inequality is exactly
+\[
+ 375^3\,25^{72}\,45^{50}\,3^{25}
+ <24^{72}\,32^{50}\,16^{25},
+\]
+which follows by integer multiplication. The two phases
+therefore have probability $1/2+o(1)$ each by the exact
+side symmetry.
+
+Let $X=|I|$ and let $X_L$ count its left-block vertices.
+An occupied left block has mean size $32/15$, bounded
+by four. In the left-majority phase the conditional
+mean of $X_L$ is at least $64N/45>1.3N$, and its
+conditional variance is at most $16N$. Thus
+$X_L\ge1.3N$ with probability tending to one within
+that phase. In the right-majority phase,
+$X_L<4N/25$ and $X\le N+4N/25=1.16N$.
+In particular $X\ge1.3N$ and $X\le1.16N$ each have
+probability at least $1/2-o(1)$. The same phase separation
+holds for $X_L$. Comparing independent copies gives
+\[
+ \operatorname{Var}(X)\ge cN^2,\qquad
+ \operatorname{Var}(X_L)\ge cN^2
+\]
+for an absolute $c>0$. Also $X\le5N$, so the centered
+standardized $X$ is supported in a fixed bounded
+interval, excluding a standard Gaussian limit.
+
+\section{Conjectures 10.3 and 10.5 fail}
+Encode $Q_N$ as the edge-intersection graph of a linear
+$k$-uniform hypergraph $H_{0,N}$ with $k=30046$:
+for every graph edge $uv$ introduce a vertex belonging
+to the two hyperedges $E_u,E_v$, and then fill each
+$E_u$ to size $k$ with private vertices. The degree
+bound on $Q_N$ ensures at least one private vertex
+per edge, so all hyperedges are distinct. Their
+intersections have size at most one, and uniform
+matchings correspond exactly to uniform independent sets.
+
+Apply Lemma~\ref{lem:inflate} with $D=N$ and
+$\varepsilon=N^{-2}$ to obtain $H_N$, with matching
+size $Z_N$ and deterministic shift $B_N'$. Thus
+$\mathbb E[(Z_N-B_N'-X)^2]\le N^{-2}$, so
+$|\mathbb E Z_N-B_N'-\mathbb EX|\le N^{-1}$ and their
+standard deviations differ by at most $N^{-1}$.
+Consequently $\operatorname{Var}(Z_N)\to\infty$ and
+its centered standardized version differs from
+that of $X$ by $o(1)$ in $L^2$. The standardized $Z_N$
+cannot tend to a Gaussian, since the standardized $X$
+have uniformly bounded support. Since $\delta(H_N)\ge N$,
+this disproves Conjecture 10.3.
+
+For Conjecture 10.5, sum covariances of the $4N$
+left-vertex inclusion indicators in $Q_N$:
+their total over ordered pairs is
+$\operatorname{Var}(X_L)\ge cN^2$. Put
+$\Delta_0=30045$ and
+$r_N=\lfloor\log N/(3\log(\Delta_0+1))\rfloor$.
+At most $4N(\Delta_0+1)^{r_N+1}=O(N^{4/3})$
+ordered pairs are within distance $r_N$; their
+total covariance is $o(N^2)$ in absolute value.
+Thus some pair at distance bigger than $r_N$ has
+covariance bounded below by an absolute positive
+constant. The corresponding hyperedges in $H_N$
+preserve this distance, and the total variation
+coupling from Lemma~\ref{lem:inflate} preserves
+their marginal and joint inclusion probabilities up
+to $N^{-2}$. The covariance stays at least some
+$c'>0$. Since their marginal probabilities are
+positive and their product at most one,
+the joint-to-product ratio is at least $1+c'$,
+contrary to Conjecture 10.5. Both distances and
+minimum degrees diverge. This finishes the proof
+for both original conjectures.
+
+\section{Conjecture 10.9 fails}
+Let $Q$ be the complete join of three independent vertices
+and a seven-vertex clique. An independent set is a subset
+of the three, or a singleton in the clique; there is no
+nonempty choice from both. Thus the independent-set counts
+by size are $(1,10,3,1)$, with total 15. For the uniform
+independent set size, its probabilities satisfy
+\[
+ p_1p_3-p_2^2=\frac{10-9}{15^2}=\frac1{225}>0.
+\]
+The graph is connected and has maximum degree nine.
+Use the same incidence-plus-private-vertices encoding
+as above with $k=10$ (or any larger fixed $k$), yielding
+a linear $k$-uniform connected core $H_0$.
+
+For any integer $D$, apply Lemma~\ref{lem:inflate} with
+degree target $D+1$ and $\varepsilon=10^{-4}$. It gives
+a hypergraph $H$ and a deterministic shift $B$ such
+that the coupling satisfies
+$\mathbb E[(|M|-B-|M_0|)^2]\le\varepsilon$.
+The difference is integer-valued, so it is nonzero
+with probability at most $\varepsilon$. Thus each
+shifted mass $p'_j=\mathbb P(|M|-B=j)$ differs from
+$p_j$ by at most $\varepsilon$. Products and squares
+of probabilities are each $2$-Lipschitz in the maximum
+coordinate error, implying
+\[
+ p'_1 p'_3-(p'_2)^2\ge\tfrac1{225}-4\varepsilon>0.
+\]
+The log-concavity inequality fails at matching size
+$B+2$ while $\delta(H)>D$. Since $D$ is arbitrary,
+Conjecture 10.9 is false.
+
+\section{Scope and related work}
+Kahn~\cite{kahn2000} already discusses low-degree
+hypergraph phase examples and suggests expanders.
+The new ingredient is the minimum-degree inflation
+that keeps the core law, centered size fluctuations,
+and distances, despite the added high-degree vertices.
+Lee~\cite{lee2026}, first circulated in 2024, studies
+Kahn's separate conjecture on uncovered-vertex
+probabilities in \emph{regular} linear uniform
+hypergraphs. Its statements are different from
+Conjectures 10.3, 10.5 and 10.9. Lee's subsequent preprint
+\cite{lee2026b} obtains partition-function and vacancy
+asymptotics in regular settings, again a distinct question.
+Our hypergraphs are not
+regular, and we make no assertion about Conjecture 10.4,
+smaller fixed uniformity for the respective results,
+or optimal parameters.
+Targeted searches of the current literature and solved
+problem catalogues did not identify an exact prior
+answer to the three stated questions.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite-field filler embedding
+and the phase-coexistence counterexample, proved the
+three refutations and checked the historical sources.
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+primary conjecture statements, degree and distance
+properties, counting estimates, coupling and
+asymptotic deductions.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

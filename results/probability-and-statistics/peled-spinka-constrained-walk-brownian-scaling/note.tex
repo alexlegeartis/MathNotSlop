@@ -1,0 +1,302 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Brownian Scaling of Long-Range Constrained Walks},pdfauthor={Alexey Kravatskiy}}
+\title{Brownian Scaling of Long-Range Constrained Walks (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Peled and Spinka conjectured a Brownian scaling limit
+for uniformly sampled integer graph homomorphisms
+on a segment with odd long-range edges, throughout the
+subcritical regime. We prove it for every sequence
+$d(n)-\log_2 n\to-\infty$, with the exact diffusion
+coefficient proposed by the authors. Their jump-set
+encoding permits a uniformly bounded-density comparison
+with a delayed renewal process. Concentration of the
+squared-chain clock under that comparison, together with
+the conditional independent-sign invariance principle,
+gives the claimed finite-volume functional limit.
+\end{abstract}
+
+\section{Original question}
+For positive integers $n,d$, let $P_{n,d}$ have vertices
+$0,\dots,n$ and edges connecting vertices whose difference
+in absolute value belongs to $\{1,3,\dots,2d+1\}$.
+Let $f_{n,d}$ be uniform on integer-valued functions
+$f$ with $f(0)=0$ and $|f(i)-f(j)|=1$ along each edge.
+Peled and Spinka~\cite{peledspinka2014} established
+the localization threshold and studied the local limit
+at fixed $d$. In Section 7.2 of their October 2013
+preprint, they conjectured the following.
+\begin{slopquestion}
+Does there exist a positive function $\sigma(d)$ such
+that the polygonal interpolation defined by
+\[
+ B_{n,d}(i/n)=\frac{f_{n,d}(i)}{\sigma(d)\sqrt n}
+\]
+converges in distribution to standard Brownian motion
+on $[0,1]$ for every sequence
+$d(n)-\log_2 n\to-\infty$?
+\slopquestionsource{\href{https://arxiv.org/pdf/1310.1583v1\#page=48}
+{Peled--Spinka, 2013 preprint, Section 7.2, pp.~48--49}.}
+\end{slopquestion}
+The same section proposes the explicit coefficient below,
+based on the fixed-$d$ infinite-volume Markov chain.
+\begin{theorem}\label{thm:main}
+The conjecture holds in $C[0,1]$ with the proposed
+coefficient
+\[
+ \sigma(d)^2=\frac{(\lambda(d)-2)(\lambda(d)-1)}
+ {4+(2d+1)(\lambda(d)-2)},\qquad
+ \lambda(d)^{d-1/2}(\lambda(d)-2)=1,\quad \lambda(d)>2.
+\]
+In particular $\sigma(d)^2\sim2^{-d-3/2}$ as $d\to\infty$.
+\end{theorem}
+
+\section{The jump-set encoding}
+Use the average height $h$ from Section 4 of
+\cite{peledspinka2014}: $h(0)=0$, and $h(k)=h(k-1)$
+if $|f(k)-h(k-1)|\le1$, and $h(k)=f(k-1)$ otherwise.
+Then $|f-h|\le1$ and the jumps of $h$ are in $\{-1,1\}$.
+Write $S=\{k:h(k)\ne h(k-1)\}$ and $g=2d+1$.
+By Eq.~(13), Claim 4.3, Lemma 4.4 and Corollary 4.5 in
+the source preprint, a feasible nonempty set
+$S=(s_1,\dots,s_m)$ consists of a positive even first
+time $s_1$ and consecutive odd gaps at least $g$.
+A chain is a maximal group of jumps separated
+by gaps exactly $g$. Conditional on $S$, the signs
+of distinct chains are independent and symmetric,
+and all jumps within a chain share that sign.
+
+Moreover the number of homomorphisms with prescribed
+nonempty $S$ is exactly
+\[
+ W(S)=2^{\lceil(n-m)/2\rceil-dm+\max(0,d+1-s_1/2)},
+ \qquad W(\varnothing)=2^{\lceil n/2\rceil}.
+\]
+Thus the law of the geometry $S$ is proportional to
+$W(S)$. These exact combinatorial facts are the
+authors' results; we use them as input.
+
+\section{A uniform comparison with delayed renewals}
+Abbreviate $\lambda=\lambda(d)$, and set
+\[
+ a=2^{-d-1/2},\qquad z=\sqrt{2/\lambda},\qquad
+ q=1-z^2.
+\]
+The root equation gives $q=a z^g$. For $d\ge1$,
+$2<\lambda<3$ and $\lambda-2\le2^{1/2-d}$, whence
+$z^2>2/3$ and $z^g$ is bounded below by an absolute
+positive constant (use
+$-\log z^g\le g(\lambda-2)/4$).
+In particular $q\asymp a$ uniformly in $d$.
+
+For positive even $s$ put $b(s)=2^{\max(0,d+1-s/2)}$
+and put $c(j)=1$ or $\sqrt2$ according to whether the
+integer $j$ is even or odd. Then
+\[
+ 2^{-n/2}W(S)=a^m b(s_1)c(n-m),\qquad
+ 2^{-n/2}W(\varnothing)=c(n).
+\]
+Introduce a reference delayed renewal law $R$ with
+initial time $L$ having distribution
+\[
+ R(L=s)=a b(s)z^s/A,\quad
+ A=\sum_{s\ge2,\ s\ {\rm even}}a b(s)z^s,
+\]
+and subsequent iid independent gaps
+$G=g+2J$, with $R(J=j)=q(1-q)^j$ for $j\ge0$.
+The sum for $A$ over $s\ge2d+2$ equals $z$,
+while the earlier sum is at most $\sqrt2$;
+thus $z\le A\le z+\sqrt2$.
+The gap distribution has $R(G=s)=a z^s$ for
+odd $s\ge g$.
+
+The probability under $R$ of observing a particular
+nonempty $S$ through time $n$ is
+\[
+ R(S)=A^{-1}a^m b(s_1)z^{s_m}R(G>n-s_m).
+\]
+For every nonnegative integer $t$,
+\[
+ 1\le R(G>t)\,z^{-t}\le z^{-g}.
+\]
+For $t<g$ this is immediate; otherwise
+$R(G>t)=z^{2(\lfloor(t-g)/2\rfloor+1)}$.
+The ratio is therefore bounded above and below by
+absolute constants. Consequently
+\[
+ R(S)\asymp z^n2^{-n/2}W(S)
+\]
+uniformly over all nonempty feasible $S$.
+For $S=\varnothing$ and $n\ge2d+2$, the renewal
+probability is
+$A^{-1}a z^{2\lfloor n/2\rfloor+2}/q\asymp z^n$,
+so the same comparison holds. The subcritical
+hypothesis ensures $n\ge2d+2$ eventually.
+Summing the comparison and normalizing shows that
+the actual jump-set law $P$ satisfies
+\begin{equation}\label{eq:density}
+ c_0 R(S)\le P(S)\le C_0 R(S)
+\end{equation}
+for absolute constants $c_0,C_0>0$.
+This comparison will transfer \emph{concentration}
+of the geometry, not a nondegenerate weak limit.
+
+The mean first delay is $O(g+q^{-1})$:
+its early part has support below $2d+2$, and the
+conditional tail is distributed as $2d+2+2J$.
+Also the mean gap is $\mu=g+2z^2/q\asymp q^{-1}$.
+
+\section{The squared-chain clock}
+Break the iid gap sequence into runs of zero
+surplus ($J=0$), each terminated by a positive surplus.
+Writing $T$ for the number of jumps in a chain and
+$D$ for the time from its first jump to the next
+chain's first jump, the pairs $(T_i,D_i)$ are iid, with
+\[
+ R(T=t)=z^2q^{t-1}\quad(t\ge1),\qquad
+ D=gT+2J',
+\]
+where $J'$ is independent of $T$, distributed as
+$1+J$ by geometric memorylessness.
+Consequently
+\[
+ \mathbb ET=z^{-2},\quad
+ \mathbb ET^2=\frac{2-z^2}{z^4},\quad
+ \mathbb ED=\frac g{z^2}+\frac2q=\mu\,\mathbb ET.
+\]
+The $T_i$ have uniformly bounded fourth moments
+and a uniform exponential tail, and
+$\mathbb ED^2\le C(\mathbb ED)^2$.
+All statements hold for varying $d$.
+
+Let $v=n/\mathbb ED\asymp n2^{-d}\to\infty$ and
+$N=\lceil2v\rceil+2$. Kolmogorov's maximal inequality
+gives
+\[
+ \max_{j\le N}\frac{|\sum_{i\le j}(D_i-\mathbb ED)|}{n}
+ \xrightarrow{P}0,\qquad
+ \max_{j\le N}
+ \frac{|\sum_{i\le j}(T_i^2-\mathbb ET^2)|}
+ {v\,\mathbb ET^2}\xrightarrow{P}0 .
+\]
+Indeed both variance ratios are $O(1/v)$.
+Also $L/n\to0$ in probability by Markov's inequality,
+and $\max_{i\le N}T_i=O_P(\log(v+2))$
+by the exponential tail. Inverting the increasing
+start times $L+\sum_{i<j}D_i$, the number of starts
+up to time $nt$, divided by $v$, converges uniformly
+on $0\le t\le1$ in probability to $t$.
+(The first $N$ chains suffice with probability
+tending to one.) The two maximal inequalities
+therefore show that the full squared sizes of
+these chains, divided by $v\mathbb ET^2$, likewise
+accumulate uniformly at rate one.
+
+Chains occupy noninterleaving intervals; replacing
+their start times by last-jump times changes the
+accumulated squared sizes by at most
+$\max_{i\le N}T_i^2$. Truncation at time $n$ can
+change only the final chain, with the same bound.
+Since $\log^2(v+2)/v\to0$, we obtain for the finite
+geometry, writing $t_i$ for last-jump times and
+$T_i$ for finite chain sizes,
+\begin{align}
+ \sup_{0\le t\le1}\left|
+ \frac{\sum_{t_i\le nt}T_i^2}{n\sigma^2}-t\right|
+ &\xrightarrow{P}0,\label{eq:clock}\\
+ \max_i\frac{T_i}{\sqrt{n\sigma^2}}&\xrightarrow{P}0,
+ \label{eq:max}
+\end{align}
+where $\sigma^2=\mathbb ET^2/\mathbb ED$.
+The events in these statements depend only on the finite
+jump set. By \eqref{eq:density}, they hold under the
+actual geometry law as well as under the reference law.
+
+The coefficient simplifies:
+\[
+ \sigma^2=\frac{2-z^2}{z^2\mu}
+ =\frac{\lambda-1}{g+4/(\lambda-2)}
+ =\frac{(\lambda-2)(\lambda-1)}{4+g(\lambda-2)}.
+\]
+As $d\to\infty$, the bound on $\lambda-2$ implies
+$d(\lambda-2)\to0$ and hence
+$\lambda-2=\lambda^{1/2-d}\sim2^{1/2-d}$.
+This gives the claimed asymptotic and $n\sigma^2\to\infty$.
+
+\section{Conditional invariance principle}
+For a fixed geometry $S$ let $\epsilon_i$ be its
+independent symmetric chain signs. Consider
+\[
+ X_n(t)=\frac{1}{\sqrt{n\sigma^2}}\sum_{t_i\le nt}
+ \epsilon_i T_i .
+\]
+Conditionally on the geometry this is a martingale
+with independent increments, with deterministic
+predictable variance clock \eqref{eq:clock}.
+On any deterministic sequence of geometries satisfying
+\eqref{eq:clock} and \eqref{eq:max}, the martingale
+functional central limit theorem yields convergence
+in $D[0,1]$ to standard Brownian motion: bracket
+convergence is uniform, and the maximal increment
+condition implies Lindeberg since the increments'
+absolute sizes are deterministic. For finite-dimensional
+distributions this also follows directly by expanding
+$\log\cos x=-x^2/2+O(x^4)$.
+
+This conditional claim gives the unconditional limit:
+from any subsequence, extract a further subsequence
+where the two geometric properties hold almost surely,
+then apply the conditional theorem and bounded
+convergence of bounded continuous test functionals.
+At each discrete time $h$ differs from the collapsed
+chain sum by at most the maximum finite chain size,
+because only one chain can be in progress.
+The actual homomorphism differs from $h$ by at most
+one. Both differences after scaling converge uniformly
+to zero in probability by \eqref{eq:max} and
+$n\sigma^2\to\infty$. The polygonal interpolation
+differs from the floor-time function by at most
+$1/\sqrt{n\sigma^2}$ since consecutive vertices are
+adjacent. The continuous Brownian limit implies
+convergence of the interpolated functions in $C[0,1]$.
+This proves Theorem~\ref{thm:main}. If $d=0$ is allowed,
+take $\sigma(0)=1$ and use the ordinary simple-random-walk
+invariance principle on those indices.
+
+\section{Scope and related work}
+The localization threshold, exact jump enumeration
+and conditional signs, infinite-volume local limit,
+and proposed diffusion coefficient were all obtained or
+stated by Peled and Spinka~\cite{peledspinka2014}.
+Their Section 7.2 also states the fixed-$d$ \emph{infinite-volume}
+Brownian scaling result. The new conclusion is that
+the whole triangular sequence of \emph{finite-volume}
+homomorphisms converges to Brownian motion, even when
+$n2^{-d}$ diverges arbitrarily slowly. The proof
+uses the authors' encoding and the classical
+martingale invariance principle. It makes no claim
+about the critical regime, the torus, or the distinct
+Lipschitz-function model of Section 7.1.
+Targeted literature and solved-problem catalogue searches
+did not locate an exact later answer.
+
+\section*{AI Usage}
+OpenAI Dot developed the delayed-renewal comparison,
+proved the uniform squared-chain clock concentration
+and conditional functional limit, and checked the primary
+source and related work.
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+primary conjecture and jump enumeration, renewal weights
+and moments, finite-volume comparison, uniform clock
+estimates, and conditional martingale limit.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

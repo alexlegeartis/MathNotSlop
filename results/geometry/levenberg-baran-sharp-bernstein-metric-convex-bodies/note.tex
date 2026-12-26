@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp Bernstein inequalities on every convex body: the Markov and Baran metrics coincide}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Levenberg's 2007 Problems 4, 8 and 9 affirmatively. On every finite-dimensional convex body, the sharp Markov pseudometric equals the Baran pseudometric. The degree-$n$ extremal ratio approaches the common metric with pointwise error $O(\log n/n)$. A localized, sign-symmetrized Chebyshev polynomial proves sharpness on a simplex, and a supporting-affine map to a simplex yields the general result.
+\end{abstract}
+\begin{slopquestion}
+Is $\delta_M=\delta_B$ for all convex bodies in $\mathbb R^N$?
+\slopquestionsource{\href{https://www.renyi.hu/~revesz/OpenProblems.pdf\#page=5}{Levenberg (2007), Problem 9, p.~5.}~\cite{levenberg2007}}
+\end{slopquestion}
+Problems 4 and 8 ask, respectively, whether $\delta_M$ is upper semicontinuous on arbitrary convex bodies and whether the equality holds on a simplex.
+For a convex body $K\subset\mathbb R^d$, $x\in\operatorname{int}K$ and $v\in\mathbb R^d$, set
+\[
+ M_n(x,v)=\sup_{\substack{\deg p\le n,\;\|p\|_K\le1\\|p(x)|<1}}
+ \frac{|D_vp(x)|}{n\sqrt{1-p(x)^2}},\qquad \delta_M(x,v)=\sup_n M_n(x,v).
+\]
+Here $p$ is real and $\|\cdot\|_K$ is the uniform norm. The Baran metric is $\delta_B(x,v)=\lim_{t\downarrow0}V_K(x+itv)/t$, with $V_K$ the Siciak--Zaharjuta extremal function. Burns, Levenberg, Ma'u and R\'ev\'esz \cite[Theorem 4.1]{burns2010} proved that this limit is $1/b_*$, where $b_*$ is the greatest $b$ for an ellipse
+\[
+ x+w_0(\cos t-1)+bv\sin t\ \subseteq K.
+\]
+We use their theorem, together with the continuity of $\delta_B$ which they established.
+\begin{theorem}
+For every such $(K,x,v)$, $\delta_M=\delta_B$ and $0\le\delta_B-M_n=O_{K,x,v}(\log n/n)$ as $n\to\infty$.
+\end{theorem}
+
+\section*{Proof}
+The case $v=0$ is immediate. First consider the barycentric simplex $\Delta=\{\lambda\in\mathbb R^s:\lambda_i\ge0,\ \sum_i\lambda_i=1\}$, with $\lambda_i>0$ and tangent $v$, $\sum_i v_i=0$. Define $a_i=\sqrt{\lambda_i}$, $w_i=v_i/(2a_i)$, and $u=w/|w|$. Then $a,u$ are orthogonal unit vectors. For any admissible $p$, the restriction $p((a\cos t+u\sin t)^2)$ (coordinatewise squaring) is trigonometric of degree at most $2n$. Bernstein--Szeg\H{o} implies $M_n(\lambda,v)\le2|w|$.
+
+For a matching lower bound let $g$ range over all coordinate sign changes. Their orbit of $a$ consists of distinct points. Choose $\rho<1$ so at each point $z$ of the unit sphere all but at most one of the numbers $(1+\langle gz,a\rangle)/2$ are at most $\rho$. For odd $m$ and positive integer $r$ define
+\[
+ Q(z)=\sum_g\left(\frac{1+\langle gz,a\rangle}{2}\right)^r
+ T_m(\langle gz,u\rangle),
+\]
+where $T_m$ is Chebyshev's polynomial. On the unit sphere $|Q|\le L_r=1+(2^s-1)\rho^r$. Sign invariance gives $Q(z)=P(z_1^2,\ldots,z_s^2)$ with $\deg P\le(m+r)/2$, hence $\|P\|_\Delta\le L_r$.
+At $a$ the identity summand vanishes and its $w$-directional derivative is $\pm m|w|$. For each other summand the value is bounded by $\rho^r$ and the derivative by
+$|w|(r\rho^{r-1}/2+m^2\rho^r)$, using $\|T_m'\|_{[-1,1]}\le m^2$.
+Thus
+\[
+ Q(a)=O(\rho^r),\quad D_vP(\lambda)=D_wQ(a)=\pm m|w|+O\bigl(|w|(r\rho^{r-1}+m^2\rho^r)\bigr).
+\]
+Take $r=\lceil C\log n\rceil$ with $\rho^r\le n^{-4}$ and $m$ the largest odd integer at most $2n-r$. The polynomial $P/L_r$ is admissible and yields
+\[
+ M_n(\Delta;\lambda,v)\ge 2|w|-O(\log n/n),\qquad
+ 2|w|=\sqrt{\sum_i v_i^2/\lambda_i}.
+\]
+
+Next let $K$ be arbitrary. For unit $u$, define the supporting slack $\ell_u(z)=h_K(u)-\langle u,z\rangle$, and
+$a_u=\nabla\ell_u/\ell_u(x)$, $g_u=(a_u\cdot v)^2$. All $\ell_u(x)$ are uniformly positive. Let
+\[
+ G=\max\left\{g:(0,g)\in\operatorname{conv}\{(a_u,g_u):|u|=1\}\right\}.
+\]
+This compact slice is nonempty and $G>0$ by combining opposite normals with nonzero $u\cdot v$. A maximizing combination has positive weights $q_i$, $\sum q_i=1$, $\sum q_i a_{u_i}=0$ and $\sum q_i g_{u_i}=G$, using at most $d+1$ normals. Indeed Carath\'eodory supplies at most $d+2$ points, and if necessary a dependence among $(1,a_{u_i})$ preserves the first coordinates. It also preserves the last coordinate, since otherwise a small signed perturbation would improve $G$. Continue until one weight is zero.
+
+The ellipse condition is exactly
+\[
+ a_u\cdot w_0\le (1-b^2g_u)/2\qquad(|u|=1),
+\]
+by minimizing each supporting slack in $t$ (the squared inequality has nonnegative left side since $a_u\cdot w_0\le1/2$). Averaging with the maximizing weights gives $b^2 G\le1$. Conversely for $b^2\le1/G$, finite Farkas' lemma makes every finite subset feasible: every nonnegative dependence of the $a_u$ has nonnegative weighted right side, by the definition of $G$. Include the opposite coordinate normals in every finite subset to bound $w_0$ in a fixed compact box, and apply the finite intersection property. This proves $b_*^2=1/G$. If only nondegenerate ellipses are allowed, shrink a feasible ellipse toward the interior point $x$, then perturb $w_0$ off the span of $v$; the supremum is unchanged. The one-dimensional case is the ordinary interval.
+
+Now map $K$ affinely into a simplex by
+\[
+ \Lambda_i(z)=q_i\ell_{u_i}(z)/\ell_{u_i}(x).
+\]
+The components are nonnegative on $K$ and their sum is identically $1$ by the dependence of the $a_{u_i}$. At $x$ the point is $(q_i)$, and the tangent is $V_i=q_i(a_{u_i}\cdot v)$. The simplex ratio is therefore $\sqrt{\sum V_i^2/q_i}=\sqrt G$. Pull back the simplex polynomials by $\Lambda$: degrees and norm bounds are preserved, and values and directional derivatives at $x$ agree. This gives $M_n(K;x,v)\ge\sqrt G-O(\log n/n)$. Every inscribed ellipse gives the classical upper bound $M_n\le1/b_*$ by Bernstein--Szeg\H{o}; the theorem of \cite{burns2010} identifies this with $\delta_B$. The proof is complete.
+
+\section*{Consequences and related work}
+The simplex and upper semicontinuity questions follow at once, the latter by the known continuity of $\delta_B$. Also the closed convex hull of all normalized polynomial gradients at $x$ has support function $\delta_M(x,\cdot)$, hence equals the polar of the unit ball of $\delta_B(x,\cdot)$. Its volume gives the corresponding convex-body equilibrium-density equality of Baran (see \cite[Conjecture B]{revesz2006} and \cite[Eq.~(1.3)]{burns2010}); taking the closure does not alter volume. The exact earlier wording is taken from R\'ev\'esz's account; the full 1995 source was not available for comparison. We do not claim the broader version for arbitrary fat compact sets.
+
+The comparison of the ellipse and pluripotential upper bounds, the symmetric case, and the simplex ellipse formula are classical results \cite{baran1995,milev2005,burns2010}. The missing step is sharpness of the polynomial supremum; the localized lift and supporting-affine simplex reduction here supply it. The later R\'ev\'esz survey repeats the equality conjecture. The present theorem is an infinitesimal metric result, not a claim that the integrated distance equals the Dubiner distance. The degree-one question for the nonsymmetric simplex is also distinct; earlier ridge bounds are not claimed as new.
+
+\section*{AI Usage}
+OpenAI Dot developed the localized polynomial construction, the finite supporting-normal reduction, and the proof, and drafted this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the primary question, the simplex localization, the constraint duality, and the general pullback proof.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

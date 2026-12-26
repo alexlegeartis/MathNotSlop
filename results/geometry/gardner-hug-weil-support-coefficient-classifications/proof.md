@@ -1,0 +1,5 @@
+# Proof
+
+The complete theorem and proof are in [note.tex](note.tex) and [note.pdf](note.pdf). For the paired support domain, the triangle with vertices (s,−t), (−t,s), (−t,−t) forces replacing s by (s−t)/2 to never increase the coefficient support value. Repetition and convexity then establish coordinatewise monotonicity. Supporting coefficient maximizers in the interior are consequently nonnegative. They form a compact representative even when the initial coefficient set was unbounded. Equality of support functions on the paired domain is equivalent to the claimed polar-cone containment, and gives the exact signed-input positive coefficient addition.
+
+Original [p.2333](https://ems.press/content/serial-article-files/31932#page=37) and [p.2340](https://ems.press/content/serial-article-files/31932#page=44), Gardner–Hug–Weil (2013), DOI 10.4171/JEMS/422. This answers both general coefficient classifications. The authors' sufficient positive-quadrant result and particular triangle example are expressly credited. All mathematical steps passed independent root AI review, not external peer review.
