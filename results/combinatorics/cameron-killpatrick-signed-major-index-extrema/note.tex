@@ -1,0 +1,51 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Signed Pattern-Avoiding Major Index by Two Extrema (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give one initialized recurrence for the joint descent--major-index polynomials of signed permutations avoiding any prescribed pair of length-two signed patterns. At most two extrema are required in each state. The whole bivariate polynomial is computed in $O(n^7)$ coefficient operations and $O(n^4)$ coefficient storage.
+\end{abstract}
+\section{Original question}
+Cameron and Killpatrick \cite[Section 5]{ck2017} state:
+\begin{quote}\centering
+\emph{Our goal is to develop recurrence relations for the major index statistic on $B_n(\Sigma)$ for all sets $\Sigma$ with $|\Sigma|=2$.}
+\end{quote}
+We address this major-index programme, not their separate inversion questions. Their signed permutations have each absolute label $1,\ldots,n$ exactly once, and pattern order is absolute-value order with prescribed signs. Descents use $1<\cdots<n<-n<\cdots<-1$, with a descent at $n$ exactly when the final letter is negative. Write $d(b)$ for their number and $M(b)$ for the sum of indices.
+\section{Bounded-height encoding}
+For each absolute label choose a sign and integer height $0\le h\le m$, with $h\ge1$ for negative signs. Sort by decreasing height, ties by the displayed total order. Let $A_{n,m}(q)$ count assignments whose resulting signed permutation avoids $\Sigma$, weighted by $q^{\sum h}$. For a fixed signed permutation $b$ the position heights satisfy $m\ge g_1\ge\cdots\ge g_n\ge0$, with strict descent gaps and $g_n>0$ if the last letter is negative. The latter is equivalent to all negative heights being positive: in a zero-height tie block positives precede negatives. Adjacent strict gaps suffice to enforce the prescribed tie order.
+
+Put $g_{n+1}=0$, $D_i=\mathbf1_{\{i\text{ is a descent}\}}$, $e_i=g_i-g_{i+1}-D_i$ for $1\le i\le n$, and $e_0=m-g_1$. These variables are arbitrary nonnegative integers over all $m$, with $m=d(b)+\sum_{i=0}^n e_i$ and $\sum_i g_i=M(b)+\sum_{i=1}^n i e_i$. Summing geometric series gives
+\[
+ J_n(u,q):=\sum_{b\in B_n(\Sigma)}u^{d(b)}q^{M(b)}
+ =\prod_{i=0}^n(1-uq^i)\sum_{m\ge0}u^m A_{n,m}(q).
+\]
+Since $\deg_u J_n\le n$, only $m=0,\ldots,n$ are needed. The desired major-index polynomial is $J_n(1,q)$.
+\section{Extrema recurrence}
+Process absolute labels in increasing order. Write $12(s,t)$ for a pattern with smaller sign $s$ preceding larger sign $t$, and $21(t,s)$ for the reverse. If a previously processed smaller label has height $h$ and sign $s$, it precedes the new larger label at height $x$ iff $h>x$ or $h=x$ and $s=+$. Thus, to avoid a forbidden $12(s,t)$ when inserting sign $t$ require
+\[
+ x\ge \max_{\mathrm{old\ sign}\ s} h+\mathbf1_{\{s=+\}},
+\]
+and to avoid a forbidden $21(t,s)$ require
+\[
+ x\le \min_{\mathrm{old\ sign}\ s} h-\mathbf1_{\{s=-\}}.
+\]
+Constraints are vacuous for an absent sign. Store precisely the requested sign-conditioned extrema, merging repeated requests; a special sentinel denotes absence. For each of the two new signs, try all $x\in\{0,\ldots,m\}$ (positive) or $x\in\{1,\ldots,m\}$ (negative) satisfying its constraints. Update the stored extrema for the new sign by the corresponding min/max operation (or set to $x$ if absent), keep other coordinates, and add $q^x$ times the current polynomial to the resulting state polynomial. Initially the all-absent state has polynomial 1 and every other state has polynomial 0. Sum over terminal states after $n$ steps to obtain $A_{n,m}$. At $n=0$, $J_0=1$.
+
+Every new forbidden pair must involve the new larger absolute label; its relative order with prior labels never changes. The stated interval constraints test exactly these pairs, so induction gives a bijective weighted count.
+\section{Complexity and scope}
+With $r$ required distinct extrema the state count is at most $(m+2)^r$, coefficient degree at most $nm$, and transitions at most $2(m+1)$ per state. Thus two stage arrays require $O((m+2)^r(nm+1))$ coefficient storage and $O(n(m+2)^r(m+1)(nm+1))$ coefficient additions. Summing over $m=0,\ldots,n$ gives $O(n^{r+5})$ arithmetic, and storage including output $O(n^{r+2}+n^3)$. Multiplying the truncated series by the $n+1$ monomial binomials costs another $O(n^4)$ operations. For a pair of patterns $r\le2$. Coefficient bit lengths are $O(n\log(n+1))$, since before the multiplication all nonnegative coefficients are bounded by $(2n+2)^n$, and each factor can at most double the absolute bound. No claim of optimal complexity or closed-form expressions is made.
+
+The bounded-height geometric product is classical $P$-partition theory \cite{stanley2012}; signed variants and individual cases are already established in the literature cited by \cite{ck2017}. The contribution is the universal recurrence with at most two extrema. An independent exact enumeration diagnostic verified every two-pattern set at $n=0,\ldots,5$ (168 polynomial comparisons). The prior screen is documented in proof.md; some direct archive endpoints were incomplete, so absolute priority is not asserted.
+\section*{AI Usage}
+OpenAI Dot developed the recurrence, verified the primary source and implemented the finite exact checks.
+\section*{AI Reviewers}
+A separate root Dot independently reviewed the source, terminal descent convention, bounded-height product, recurrence and arithmetic bounds. No human referee or formal proof-assistant verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

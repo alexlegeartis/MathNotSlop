@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Exponential Mixing Time for Four-Range Stable Marriages},pdfauthor={Alexey Kravatskiy}}
+\title{Exponential Mixing Time for Four-Range Stable Marriages (2008)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bhatnagar, Greenberg and Randall left open whether the natural rotation walk on four-range stable marriage instances always mixes rapidly. We construct instances with $n=8m$ agents of each sex and $2^{m+2}-3$ stable matchings, for which a unique lattice edge separates two exponentially large sets of states. Every person's rank across all opposite-side lists varies by at most three. The original walk has mixing time $\Omega(n2^{n/8})$.
+\end{abstract}
+
+\section{Original question}
+Bhatnagar, Greenberg and Randall~\cite{bgr2008} studied complete strict preference lists in which each person's rank over all opposite-side lists lies in some interval of $k$ consecutive integers. Their Theorems 4.1 and 4.2 establish rapid mixing for $k=2$ and exponential worst-case mixing for $k\ge5$. They ask in \S6 (p.~1232): \textquotedblleft It remains open whether R is fast for the k-range model when k = 3 or 4.\textquotedblright\ We answer the $k=4$ case; the separate $k=3$ conjecture is not addressed here.
+
+The original lazy walk $R$ performs a women-improving rotation of a uniformly chosen man with probability $1/3$, a men-improving one with probability $1/3$, and holds otherwise (also holding if no corresponding rotation is exposed). A rotation involving $\ell$ couples has transition weight $\ell/(3n)$. This walk is reversible for the uniform distribution on the stable-matching lattice.
+
+\begin{theorem}
+For every $m\ge1$ there is a four-range instance with $n=8m$ agents on each side and $2^{m+2}-3$ stable matchings, with a cut whose conductance is exactly
+\[
+  \frac{2}{3n(2^{m+1}-2)}.
+\]
+In particular $t_{\mathrm{mix}}(1/4)=\Omega(n2^{n/8})$ in this family.
+\end{theorem}
+
+\section{Preference lists}
+Arrange $4m$ blocks in increasing order, each with men $A_i,B_i$ and women $a_i,b_i$. Baseline rankings list all blocks in this order, with $A_i$ before $B_i$ or $a_i$ before $b_i$.
+
+On the block indices define a directed graph, with $i\to j$ denoting a prerequisite. Write $e_\ell=2\ell$ and $o_\ell=2m+2\ell-1$ for $1\le\ell\le m$. Its edges are
+\[
+\begin{array}{ll}
+ e_\ell-1\to e_\ell,\quad o_\ell\to(o_\ell+1) & (1\le\ell\le m),\\
+ e_\ell\to e_{\ell+1},\quad o_\ell\to o_{\ell+1} & (1\le\ell<m),\\
+ e_m\to o_1.&
+\end{array}
+\]
+All arrows move forward by one or two blocks. Call a predecessor or successor \emph{near} if the difference is one and \emph{far} if it is two. We prescribe the lists using local permutations of consecutive windows, leaving all other entries in baseline order.
+
+\paragraph{Men.}
+For $B_j$ replace $(a_j,b_j)$ by $(b_j,a_j)$. For $A_j$ use the baseline if it has no predecessor. With only a near predecessor replace
+\[
+ (b_{j-1},a_j,b_j)\longmapsto(a_j,b_{j-1},b_j).
+\]
+With a far predecessor write $(p,u,q,f,g)=(b_{j-2},a_{j-1},b_{j-1},a_j,b_j)$ and use
+\[
+ (p,u,q,f,g)\longmapsto
+ \begin{cases}
+ (u,f,p,g,q),&\text{far only},\\
+ (u,f,p,q,g),&\text{both}.
+ \end{cases}
+\]
+
+\paragraph{Women.}
+Normally $a_j$ swaps $(A_j,B_j)$ to $(B_j,A_j)$. For $j=4,6,\ldots,2m$, replace
+\[
+ (B_{j-1},A_j,B_j)\longmapsto(B_j,A_j,B_{j-1}).
+\]
+These special indices are exactly the targets of far-only arrows. For $b_i$ use the baseline if no successor; with only a near successor replace
+\[
+ (A_i,B_i,A_{i+1})\longmapsto(A_i,A_{i+1},B_i).
+\]
+With a far successor write $(f,g,r,u,s)=(A_i,B_i,A_{i+1},B_{i+1},A_{i+2})$ and use
+\[
+ (f,g,r,u,s)\longmapsto
+ \begin{cases}
+ (f,s,g,r,u),&\text{far only},\\
+ (f,r,s,g,u),&\text{both}.
+ \end{cases}
+\]
+
+\paragraph{Rank ranges.}
+Directly from these permutations, female labels $a_j$ have displacement in $[-2,1]$ in men's lists: the far window moves its own $a_j$ by $-2$, an intermediate $a_{j-1}$ by $-1$, and the ordinary $B_j$ swap by $+1$. The displacements of $b_j$ lie in $[-1,2]$.
+
+For women’s lists, the displacement intervals are
+\[
+\begin{array}{c|cc}
+ & A_j & B_j\\\hline
+ \text{nonspecial }j &[-1,1]&[-1,2]\\
+ \text{special }j &[-3,0]&[-2,1].
+\end{array}
+\]
+Indeed the $-3$ movement of $A_{i+2}$ in a far-only window occurs exactly at a special index. Its own $a_j$ adjustment leaves $A_j$ fixed, and the $+1$ movement of the intermediate $A_{i+1}$ in such a window occurs only at odd indices. Its $B_j$ moves by $-2$ in the special adjustment, but cannot be the preceding $B_{i-1}$ for another special index; its own $b_j$ list has only a far or only a near successor, giving movement $+1$. Other $B$ displacements follow from the ordinary swap ($-1$), the preceding entry of the special adjustment ($+2$), and the displayed $b_i$ windows (at most $+2$). All ranges have span at most three, as required.
+
+\section{Exact matching lattice}
+Use $x_i=0$ for the local matching $A_i a_i,B_i b_i$, and $x_i=1$ for $A_i b_i,B_i a_i$. In either case the block is internally stable. Earlier-block men rank all later women below both local partners. Earlier-block women rank all later men below both local partners, except that $b_i$ ranks the designated $A_j$ strictly between $A_i$ and $B_i$ when $i\to j$. Symmetrically $A_j$ then ranks $b_i$ strictly between $a_j$ and $b_j$. This pair blocks exactly when $x_i=0$ and $x_j=1$. Thus a blockwise matching is stable if and only if $x_j\le x_i$ on every edge.
+
+In particular the all-zero and all-one matchings are stable. The man-optimal stable matching must give every man a partner at least as good as in the all-zero matching. Since his zero-state partner is his favorite within his own block and all later women rank below her, any strict improvement would move him to an earlier block. In any bijection the sum of indices of assigned women's blocks is fixed; hence no such move is possible unless some man moves later. It follows that the all-zero matching is man-optimal. The symmetric argument shows that all-one is woman-optimal. The standard extremal stable-matching theorem~\cite{gusfield1989} places each man's partner in any stable matching between these two extremes. All later women rank below both extremes, so no man can ever move later; the fixed sum argument then excludes earlier moves as well. This rules out every cross-block stable matching.
+
+Consequently the stable-matching lattice is isomorphic (up to order reversal) to the order ideals of our prerequisite graph, with inclusion of $i$ corresponding to $x_i=1$. Its covers are single permissible bit flips; any inclusion differing by two or more elements has an intermediate ideal. All original lattice transitions therefore change exactly one block, a two-couple rotation.
+
+\section{The single-edge cut}
+Let $T$ consist of ideals containing $o_1$. Outside $T$ the pre-spines form a prefix of length $\ell=0,\ldots,m$; its first $\ell$ pre-branches are forced, the other $m-\ell$ are free, and all post nodes are absent. Inside $T$ all pre-spines and branches are forced; the post-spines form a prefix of length $r=1,\ldots,m$ with $r$ free post-branches. Hence
+\[
+ |T^c|=\sum_{\ell=0}^m2^{m-\ell}=2^{m+1}-1,\qquad
+ |T|=\sum_{r=1}^m2^r=2^{m+1}-2.
+\]
+The only lattice edge between the two sides flips $o_1$ when all pre nodes are present and all other post nodes absent. Its transition weight is $2/(3n)$. For uniform $\pi$, the corresponding conductance
+\[
+ \Phi_T=\frac{Q(T,T^c)}{\pi(T)}
+       =\frac{2}{3n(2^{m+1}-2)}.
+\]
+Starting from $\pi(\cdot\mid T)$, the chance of leaving $T$ during the first $h$ steps is at most $h\Phi_T$: use stationarity to sum across-cut flows at the $h$ steps and divide by $\pi(T)$. Its total variation distance from $\pi$ is therefore at least $\pi(T^c)-h\Phi_T\ge1/2-h\Phi_T$. By convexity some deterministic start achieves at least as much. Thus the worst-start quarter mixing time is at least $1/(4\Phi_T)$, up to integer rounding. This proves the theorem.
+
+\section{Related work and scope}
+The earlier slow-mixing construction of~\cite{bgr2008} uses range five and a long central rotation. Here every rotation exchanges just two couples, with a chain of local prerequisites and a single-edge cut. Cheng and Rosenbaum~\cite{cheng2020} give a bounded-pathwidth characterization and fixed-parameter exact uniform sampling for the range model. Their different algorithm does not establish rapid mixing of the original rotation walk. The theorem concerns that walk, not the complexity of all possible sampling algorithms, and does not settle the three-range conjecture. The independent enumeration in the accompanying proof file checks the smallest instance and all blockwise configurations for $m\le4$; the argument above is uniform in $m$.
+
+\section*{AI Usage}
+The explicit preference lists, order-ideal characterization, cut and mixing lower bound were developed by OpenAI Dot's probability research agent. The note was prepared using OpenAI Dot.
+\section*{AI Reviewers}
+The root OpenAI Dot independently checked the original question, the four-position rank bounds, the extremal stable matching argument excluding cross-block matches, the lattice covers and the unique-edge conductance. No independent human or formal kernel verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

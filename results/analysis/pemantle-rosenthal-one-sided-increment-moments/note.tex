@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The sharp one-sided increment moment threshold of Pemantle--Rosenthal (1999)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a nonnegative adapted process have conditional mean increment at most \(-a\) above a fixed threshold, and conditional positive-increment \(p\)-moment at most \(B^p\), where \(p>1\) and \(B>0\). We prove that the exact universally guaranteed range of uniform moments is
+\(0<r<\min(p-1,a/B)\). Consequently, for \(p>2\), the entire conclusion of the 1999 theorem of Pemantle and Rosenthal with only positive-increment moments holds precisely when \(a\ge(p-1)B\), including equality. A stopped time-space power potential proves the bound, and parameter adaptations of the two original examples show sharpness.
+\end{abstract}
+
+\begin{slopquestion}
+Pemantle and Rosenthal ask:
+\begin{quote}
+Does Theorem 1 continues to hold for sufficiently large \(a\) if we assume \(X_n\ge0\) and replace \(|X_{n+1}-X_n|\) by \([X_{n+1}-X_n]^+\) in (C2)?
+\end{quote}
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0404093\#page=9}{Pemantle--Rosenthal, \S3, Remark after Example 3 (1999)}~\cite{pemantle1999}. Theorem 1 assumes \(p>2\), \(X_0\le J\), mean negative drift above \(J\), and conditional \(p\)-moments of absolute increments bounded by \(V\). It concludes uniform \(r\)-moments for \(0<r<p-1\). Their question keeps the mean drift unchanged.}
+\end{slopquestion}
+
+\section{Exact statement}
+Let \(p>1\), \(a>0\), \(B>0\), and \(J\ge0\). Suppose \((X_n)\) is a nonnegative adapted process with \(X_0\le J\). Write \(\Delta_n=X_{n+1}-X_n\), and assume
+\begin{align}
+ \mathbb E(\Delta_n\mid\mathcal F_n)&\le-a
+ \quad\text{on }\{X_n>J\},\label{drift}\\
+ \mathbb E((\Delta_n^+)^p\mid\mathcal F_n)&\le B^p
+ \quad\text{for all }n.\label{moment}
+\end{align}
+The natural history is enough; a larger adapted filtration with these bounds also qualifies by the tower property. Nonnegativity gives \(\Delta_n^-\le X_n\), so the conditional first moments are well defined.
+
+\begin{theorem}
+Under \eqref{drift}--\eqref{moment},
+\[
+ \sup_{n\ge0}\mathbb E X_n^r<\infty
+ \quad\text{for }0<r<\min\left(p-1,\frac a B\right).
+\]
+The bound depends only on \(a,B,J,p,r\). More precisely, for every
+\(1<q\le p\) with \(a>(q-1)B\), the uniform tail is \(O(y^{1-q})\).
+Conversely, for each fixed \(a,B,p\), there are processes satisfying these conditions with \(J=X_0=0\) for which uniform \(r\)-moments fail at every \(r\ge a/B\), and others for which they fail at every \(r\ge p-1\).
+\end{theorem}
+
+Thus, writing \(V=B^p\), for the original \(p>2\) the full range \(0<r<p-1\) is guaranteed if and only if
+\[
+ \boxed{a\ge(p-1)V^{1/p}.}
+\]
+If one asks only for uniform first moments, the exact condition is \(p>2\) and \(a>B\). The degenerate case \(B=0\) is trivial since the process is nonincreasing.
+
+\section{A time-space power potential}
+Fix \(1<q\le p\) with \(\delta=a-(q-1)B>0\), and put \(d=\delta/(2q)\). For a current state \(x=X_n>R\), where \(R\ge J\) will be chosen, let \(t\ge0\) be an elapsed step count and \(z=x+d(t+1)\).
+For \(0\le u\le x\le z\),
+\[
+ (z-u)^q-z^q\le-z^{q-1}u,
+\]
+because \((1-u/z)^q\le1-u/z\). For \(v\ge0\), integration of the derivative gives
+\[
+ (z+v)^q-z^q\le qz^{q-1}v+
+ C_q\big(v^q+\mathbf1_{\{q>2\}}z^{q-2}v^2\big).
+\]
+For \(q\le2\) this follows from H\"older continuity of the derivative; for \(q>2\) it follows by integrating the second derivative and bounding \((z+v)^{q-2}\) by a constant times \(z^{q-2}+v^{q-2}\).
+The positive increment has conditional \(q\)-moment at most \(B^q\), and conditional second moment at most \(B^2\) if \(q>2\). Write \(m=\mathbb E(\Delta_n^+\mid\mathcal F_n)\le B\) and \(\nu=\mathbb E(\Delta_n^-\mid\mathcal F_n)\ge a+m\) on the high-state event. The deterministic clock increment is at most \(qd z^{q-1}\). Combining the inequalities,
+\begin{align*}
+ &\mathbb E\big[(X_{n+1}+d(t+1))^q-(X_n+dt)^q\mid\mathcal F_n\big]\\
+ &\quad\le z^{q-1}(qd+qm-\nu)
+    +C_q\big(B^q+\mathbf1_{\{q>2\}}z^{q-2}B^2\big)\\
+ &\quad\le-\frac{\delta}{2}z^{q-1}
+    +C_q\big(B^q+\mathbf1_{\{q>2\}}z^{q-2}B^2\big)\le0
+\end{align*}
+for \(R\) sufficiently large, uniformly in \(t\), since \(z\ge x>R\).
+Nonnegativity is essential: it bounds the size of each negative increment by the current state.
+
+At a deterministic time \(s\) with \(X_s>R\), set
+\(\tau=\inf\{k\ge0:X_{s+k}\le R\}\) and stop the potential
+\[
+ W_k=\big(X_{s+(k\wedge\tau)}+d(k\wedge\tau)\big)^q.
+\]
+It is a nonnegative supermartingale on the starting event, since the drift bound applies also to the step that first enters \([0,R]\). Hence, conditional on \(\mathcal F_s\),
+\begin{equation}
+ \mathbb P(X_{s+k}>y,\ \tau>k\mid\mathcal F_s)
+ \le\frac{X_s^q}{(y+dk)^q}
+ \quad \text{on }\{X_s>R\}.\label{exc}
+\end{equation}
+
+Fix \(n\ge1\) and \(y>R\). On \(X_n>y\), there is a last time \(l<n\) with \(X_l\le R\), because \(X_0\le J\). For each deterministic candidate \(l\), the event is contained in the event of starting a high excursion at \(s=l+1\) and surviving to time \(n\). First apply \eqref{exc} at this deterministic \(s\), keeping the measurable conditions \(X_l\le R\), \(X_{l+1}>R\). Since on \(X_l\le R\) one has \(X_{l+1}\le R+\Delta_l^+\),
+\[
+ \mathbb E[X_{l+1}^q\mathbf1_{\{X_l\le R,X_{l+1}>R\}}]
+ \le 2^{q-1}(R^q+B^q)=C_0.
+\]
+Summing over the candidate last exits yields
+\begin{align*}
+ \mathbb P(X_n>y)
+ &\le C_0\sum_{k=0}^{n-1}(y+dk)^{-q}\\
+ &\le C_0\left(y^{-q}+\frac{y^{1-q}}{d(q-1)}\right).
+\end{align*}
+No conditioning on a non-stopping last-exit time is involved, and no Markov or independence hypothesis is needed.
+Integrating the tail proves uniform \(r\)-moments for \(r<q-1\).
+For \(r<\min(p-1,a/B)\), choose \(1+r<q\le p\) and \(q<1+a/B\). This proves the upper bound. In particular at the exact threshold \(a=(p-1)B\), every target \(r<p-1\) admits an admissible intermediate exponent.
+
+\section{Sharpness at the drift-ratio boundary}
+We extend the paper's Example 3, which uses unit upward increments and rare complete resets. Put \(\alpha=a/B\), choose an integer \(m>\alpha\), and set \(X_n=BZ_n\). The chain \(Z_n\) starts at zero; from zero it jumps to \(m\) with probability \(\theta=\min(1/2,1/(2m^p))\), otherwise it stays there. From each state \(j\ge m\) the transitions are
+\[
+ j\longrightarrow
+ \begin{cases}
+ j+1,&\text{with probability }1-(1+\alpha)/(j+1),\\
+ 0,&\text{with probability }(1+\alpha)/(j+1).
+ \end{cases}
+\]
+Both probabilities lie strictly between zero and one. The conditional positive \(p\)-moment from zero is at most \(\theta(mB)^p\le B^p\), and at all other states a positive increment has size \(B\). For \(j\ge m\), the mean increment is exactly
+\[
+ B\big(1-(j+1)(1+\alpha)/(j+1)\big)=-a.
+\]
+Thus \eqref{drift}--\eqref{moment} hold with \(J=0\) for every drift ratio. The rare initial jump avoids the small states at which a unit upward/reset transition with the required drift would have invalid probabilities.
+
+In a return cycle of state zero, the probability of visiting \(j\ge m\) is
+\[
+ s_j=\theta\prod_{k=m}^{j-1}
+       \left(1-\frac{1+\alpha}{k+1}\right)
+ \asymp j^{-1-\alpha}.
+\]
+Indeed, logarithms of the factors equal \(-(1+\alpha)/(k+1)+O((k+1)^{-2})\) as \(k\to\infty\). Each visited positive level occurs once per cycle, so the return length \(D\) has finite mean since \(\sum_j s_j<\infty\). The chain is aperiodic since it can return to zero in one step. The stationary mass at level \(j\ge m\) is \(s_j/\mathbb E D\), by the regenerative occupation formula. The finite-mean aperiodic renewal theorem gives convergence from zero to this probability: convolve the summable per-cycle occupation laws with the renewal probabilities tending to \(1/\mathbb E D\)~\cite{feller1971}. Thus for \(r\ge\alpha\), the stationary \(r\)-moment diverges and Fatou's lemma gives
+\[
+ \liminf_{n\to\infty}\mathbb E X_n^r
+ \ \ge\ \frac{B^r}{\mathbb E D}\sum_{j\ge m}j^r s_j=\infty.
+\]
+This covers the boundary \(r=a/B\), from the allowed deterministic initial state, and not just in stationarity.
+
+\section{Sharpness at the increment-moment boundary}
+We adapt the paper's Example 2, which synchronizes rare large jumps relative to a target time.
+Start a deterministic block of length \(L\) at zero. At each step with \(k\) steps left, including the current one, if the state is zero jump to \(2ak\) with probability \(c k^{-p}\), otherwise remain zero, where
+\[
+ c=\min\{1/2,\ B^p/(2(2a)^p)\}>0.
+\]
+At a positive state the transition deterministically subtracts \(a\). Positive states are multiples of \(a\) at least \(a\), so nonnegativity holds, and all conditional bounds are satisfied with \(J=0\).
+
+The chance that the first jump occurs with \(k\) steps remaining equals
+\[
+ c k^{-p}\prod_{j=k+1}^L(1-cj^{-p})
+ \ge cC_* k^{-p},\qquad C_*=\prod_{j\ge1}(1-cj^{-p})>0,
+\]
+since \(p>1\). On this path the terminal state is \(a(k+1)\). Hence
+\[
+ \mathbb E X_L^r\ge cC_*a^r\sum_{k=1}^L(k+1)^r k^{-p}.
+\]
+This grows without bound with \(L\) for \(r\ge p-1\), logarithmically at equality.
+A single process with unbounded moments in time is obtained by concatenating blocks of increasing integer lengths \(L_i\to\infty\), with each block followed by \(2L_i\) steps of deterministic draining (subtract \(a\) at positive states and stay at zero otherwise). The ending state of the block is at most \(a(L_i+1)\le2aL_i\); thus the next block starts exactly at zero and the bounds remain valid throughout.
+
+The two examples prove the necessary part of the theorem.
+For \(a<(p-1)B\) choose \(r=a/B<p-1\) in the reset-chain example to disprove the full original conclusion. The synchronized-jump example shows that even arbitrarily strong drift cannot guarantee the endpoint \(r=p-1\).
+
+\section*{Related work and scope}
+The exact question and the two underlying counterexample mechanisms are due to Pemantle and Rosenthal~\cite{pemantle1999}. Their Example 3 in its original unit-entrance form is limited to \(a\le V^{1/p}\); the rare entrance above the feasible reset threshold removes that restriction. Example 2 already explains the critical role of synchronized jumps; here scaling and draining cover every \(a>0\) and \(p>1\). Our argument identifies the exact frontier with the original negative-drift hypothesis unchanged. It does not concern the different truncated-drift condition in Corollary 3 of the original paper or general signed state processes. Power Lyapunov arguments and renewal theory are classical. The priority search did not identify an earlier answer at this exact threshold.
+
+\section*{AI Usage}
+OpenAI Dot developed the time-space supermartingale bound and parameter-sharp versions of the original examples, checked the exact question, literature and current proof catalogues, and drafted this note. Priority checks included the current SLOP catalogue, Left to Solve, Formal Conjectures, aiXiv, ProbXiv and EulerSolve. A targeted indexed Zenodo search was negative; direct Zenodo access was unavailable.
+
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the original formulation, the time-space supermartingale inequalities, the deterministic last-exit summation, the reset-chain sharpness and the synchronized-jump endpoint construction. No human peer review or formal verification is asserted.
+
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,57 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Unbounded Threshold Partition-to-Cover Ratio for Split Graphs (1987)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Erd\H{o}s, Ordman and Zalcstein from 1987: the ratio of threshold partition number to threshold covering number is unbounded, even among split graphs of threshold covering number exactly two. For every integer $r\ge1$ we construct such a graph with threshold partition number greater than $r$ on $O(r^3)$ vertices.
+\end{abstract}
+\section{Original question}
+For a finite simple graph $G$, let $tc(G)$ be the minimum number of threshold subgraphs whose edge union is $E(G)$, and $tp(G)$ the corresponding minimum when the edge sets must be pairwise disjoint. Subgraphs need not be induced. A threshold graph is characterized by exclusion of induced $P_4,C_4,2K_2$; equivalently, vertex weights and a strict sum threshold specify its edges.
+
+Erd\H{o}s, Ordman and Zalcstein \cite[p.~154]{eoz1987} exhibited graphs with ratio $3/2$ and asked:
+\begin{quote}\centering
+\emph{Finally, can $tp(G)/tc(G)$ ever exceed $3/2$? If so, how big can it be?}
+\end{quote} Ordman repeated the question in Bondy's collection \cite[p.~4 of the linked PDF]{bondy1989}. We answer this ratio question, not the separate extremal questions on additive differences or maximum dimensions.
+
+\section{Construction and proof}
+\begin{theorem}
+For every positive integer $r$ there is a split graph $G$ with $tc(G)=2$ and $tp(G)>r$ on $c(2r+3)$ vertices, where $c=1+r(r+1)/2$.
+\end{theorem}
+\begin{proof}
+Let $C=\{1,\ldots,c\}$ be a clique. All remaining vertices form an independent set $I$. For each $t\in\{1,\ldots,c\}$, add $M=r+1$ vertices with neighborhood $P_t=\{1,\ldots,t\}$, and another $M$ with neighborhood $Q_t=\{t,\ldots,c\}$.
+
+The subgraph containing $C$ and the prefix rows is threshold: use core weights $2c+1-i$ on $i\in C$, prefix weight $t$ on a row of type $P_t$, and strict threshold $2c$. The omitted suffix rows may be made isolated by weight zero. The suffix graph is threshold by reversing the core order. These two graphs cover $G$. On the vertices of a $P_1$ row, core $1,c$, and a $Q_c$ row, the full graph induces $P_4$, since $c\ge2$. Hence $tc(G)=2$.
+
+Suppose that $E(G)$ admits a partition into $r$ threshold graphs $H_j$ (empty parts are allowed to pad a smaller partition). Add isolated vertices to each $H_j$ if necessary. Write $N_j(x)\subseteq C$ for the neighborhood of $x\in I$ in $H_j$.
+
+For each fixed $j$, the sets $N_j(x)$ form an inclusion chain. Indeed, otherwise choose $a\in N_j(x)\setminus N_j(y)$ and $b\in N_j(y)\setminus N_j(x)$. The four vertices $x,a,b,y$ induce $2K_2$ if $ab$ is absent from $H_j$, and $P_4$ otherwise, a contradiction.
+
+Call a row $x$ bad for $j$ if $N_j(x)$ is not a clique of $H_j$. Such a row must have a unique strictly largest neighborhood in the chain: if any other row $y$ satisfies $N_j(x)\subseteq N_j(y)$, a nonadjacent pair $a,b$ in $N_j(x)$ gives an induced $C_4$ on $x,y,a,b$. Thus at most one row is bad for each $j$, and at most $r$ rows are bad for any color. Each type has $r+1$ copies, so select one row of each type good for every color.
+
+Let $S_j$ be the largest neighborhood in $H_j$ among selected rows; it exists by nesting, and is a clique in $H_j$ by goodness. All selected row neighborhoods in $H_j$ are contained in $S_j$. Since every core edge belongs to at most one part, $|S_i\cap S_j|\le1$ for $i\ne j$. The selected row of type $P_c$ has all of $C$ as its neighborhood in $G$, so $\bigcup_j S_j=C$.
+
+Put $U_j=S_j\setminus\bigcup_{i\ne j}S_i$. If $a<b$ both belong to $U_j$, the selected $P_a$ row must be adjacent to $a$ in $H_j$ (no other $S_i$ contains it), but not to $b$. The selected $Q_b$ row must be adjacent to $b$ in $H_j$, but not to $a$. Their neighborhoods are incomparable, contradiction. Hence $|U_j|\le1$.
+
+At most $r$ elements of $C$ occur in exactly one $S_j$. Assign each of the other elements to an unordered pair of indices of sets containing it; no two elements can receive the same pair because pairwise intersections have size at most one. Consequently
+\[
+ c\le r+\binom r2=\frac{r(r+1)}2,
+\]
+contradicting the choice of $c$. This proves $tp(G)>r$.
+\end{proof}
+Thus $tp(G)/tc(G)$ is unbounded. Along this explicit sequence of graphs it is at least a constant times the cube root of the vertex count; no optimal vertex-count dependence is asserted.
+
+\section{Related work and priority scope}
+The earlier ratio-$3/2$ extremizers of \cite{eoz1987} are credited; the survey chapter \cite{mahadev1995} reviews their threshold dimension results. Related clique partition/cover ratio problems do not use the same subgraph family. A current MathNotSlop catalogue and full Left to Solve archive check, direct ProbXiv and EulerSolve checks, and indexed literature searches did not locate the present result. Direct aiXiv and DataCite checks were incomplete; detailed provenance and limits are in proof.md. This is not a claim of absolute priority.
+\section*{AI Usage}
+OpenAI Dot developed the opposite-chain construction and its partition obstruction, checked the primary source and conducted the priority screen.
+\section*{AI Reviewers}
+A separate root Dot independently verified the original question, threshold representation, induced-subgraph obstructions and counting proof. No human referee or formal proof-assistant verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

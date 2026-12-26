@@ -1,0 +1,35 @@
+# Threshold partition number is unbounded even at threshold covering number two
+
+Root independent source and mathematical PASS. One full explicit ratio question from Erdős–Ordman–Zalcstein (1987), repeated by Ordman in Bondy's 1989 collection. Ordinary SLOP, no monetary prize claim. Do not claim to solve other open questions on maximum difference or maximum dimensions.
+
+## Source and exact question
+
+Paul Erdős, Edward T. Ordman and Yechezkel Zalcstein, “Bounds on Threshold Dimension and Disjoint Threshold Coverings,” SIAM Journal on Algebraic and Discrete Methods 8(2) (1987), 151–154, DOI https://doi.org/10.1137/0608012 . Primary PDF https://www.renyi.hu/~p_erdos/1987-03.pdf#page=4 . Last paragraph p154 asks whether tp(G)/tc(G) can exceed 3/2 and how large it can be. They prove examples with tc=2r, tp=3r, also planar connected and arbitrarily highly connected versions. Ordman repeats the question in J. A. Bondy's "A Collection of Open Problems" (1989), https://users.renyi.hu/~p_erdos/1989-40.pdf#page=4, subsection Threshold graph covering and embedding problems: whether the 3n versus 2n example is best possible. Use original 1987 source and year; the question on optimum additive difference among n-vertex graphs is a separate question.
+
+Threshold graphs are characterized by no induced C4, P4 or 2K2; equivalently integer vertex weights and a strict sum threshold, as source p151. tc(G) is the smallest number of threshold (not necessarily induced) subgraphs covering all edges; tp(G) requires edge-disjoint subgraphs. As usual all subgraphs may be extended to the full vertex set with isolated vertices, with no change in threshold status.
+
+## Theorem
+
+For every positive integer r there exists a finite split graph G with tc(G)=2 and tp(G)≥r+1. In particular the ratio tp(G)/tc(G) is unbounded, even among graphs of fixed threshold covering number two. One may take at most c(2r+3) vertices, where c=1+r(r+1)/2; this gives a sequence with tp(G)/tc(G)=Omega(|V(G)|^{1/3}) as a lower bound (not an optimal finite-order rate).
+
+## Proof
+
+Fix r≥1, c=1+r(r+1)/2 and M=r+1. Let C={1,…,c} induce a clique. All other vertices form independent set I. For every t=1,…,c add M prefix vertices with neighborhood P_t={1,…,t}, and M suffix vertices with neighborhood Q_t={t,…,c}. Even when two types coincide they have distinct copies. Then |V|=c+2cM.
+
+The graph consisting of C and all prefix vertices is threshold: use integer weights w(i)=2c+1−i for i in C, w(P_t)=t for each prefix vertex, and strict threshold 2c. Two distinct core weights sum to more than 2c, prefix weights never do, and a core-prefix pair exceeds 2c iff i≤t. Give every suffix vertex weight zero (isolated). The corresponding suffix graph is threshold by reversing the core order. Their edge union is G. G itself is not threshold because the two independent vertices of neighborhoods P_1={1} and Q_c={c} together with core vertices 1,c induce P4. Hence tc(G)=2 (c≥2).
+
+Suppose for contradiction there is an edge partition into at most r threshold graphs H_j, 1≤j≤r (append empty threshold graphs if needed). Extend each H_j by isolated vertices. Let N_j(x)⊆C be the neighborhood of x∈I in H_j. These neighborhoods are totally ordered by inclusion for fixed j: if N_j(x),N_j(y) incomparable, take a∈N_j(x)\N_j(y), b∈N_j(y)\N_j(x). On x,y,a,b the cross edges xa,yb exist and xb,ya,xy do not. If ab absent the induced graph is 2K2; if present it is P4. Both forbidden.
+
+Call a row x bad for color j if N_j(x) is not a clique of H_j. Such a row must have a unique strictly largest neighborhood in that inclusion chain. Indeed if N_j(x)⊆N_j(y) for another row y, a nonadjacent pair a,b in N_j(x) yields induced C4 on x,y,a,b. Thus at most one row is bad for each j; at most r rows are bad for any j. Every one of our 2c row types has M=r+1 copies, so select one row x_t of each type which is good for every color.
+
+For each j let S_j be the largest (possibly empty) neighborhood N_j(x) among selected rows; this exists by the chain condition and is a clique of H_j because selected rows are good. Every N_j(x) for a selected row lies in S_j. Since each core edge is in at most one H_j, |S_i∩S_j|≤1 for i≠j. The selected full-prefix row has original neighborhood C and its incident edges are partitioned among the H_j; hence ∪_j S_j=C.
+
+Define U_j=S_j\(∪_{i≠j}S_i). We claim |U_j|≤1. Otherwise let a<b be two core elements of U_j. In the selected prefix P_a, the edge to a must be assigned to H_j since no other S_i contains a; the edge to b is absent in G. In the selected suffix Q_b, the edge to b similarly must belong to H_j, and the edge to a is absent. Thus their N_j neighborhoods are incomparable, contradiction.
+
+At most r core elements lie in exactly one S_j. For the elements in at least two S_j, assign each to one unordered pair of indices of sets containing it; no two elements can receive the same pair because pairwise intersections have size at most one. At most binom(r,2) elements remain. Therefore c≤r+binom(r,2)=r(r+1)/2, contradicting choice of c. This proves tp(G)>r.
+
+The proof avoids the more wasteful duplicate-assignment pigeonhole (M>r^c) by observing a single potentially nonclique row per color; no finite search is necessary.
+
+## Priority and provenance
+
+The independently conceived construction is a union of opposite chains of prefix/suffix neighborhoods in a common clique. The decisive obstruction is the interplay of chain structure, unique nonclique maximum, and edge-disjointness of maximal cliques. Exact 1987 last-paragraph source and 1989 restatement checked; source's earlier 3/2 example is credited, not rediscovered. The 1995 monograph *Threshold Graphs and Related Topics* (N. V. R. Mahadev and U. N. Peled), Chapter 6, “The Threshold Dimension” pp123–138, DOI https://doi.org/10.1016/S0167-5060(06)80008-7, reviews EOZ87 and the smallest known tc=2,tp=3 example. Its full text was not accessible through the primary landing page, so no claim all questions in that chapter were audited. Related threshold dimension/conflict graphs and fuzzy threshold partitions do not by themselves establish the present ordinary graph ratio. Recent 2026 Bo Ning clique-cover/partition spread addresses clique covers, not arbitrary threshold subgraphs. Searches for the exact threshold ratio, author/topic, unbounded and prefix/suffix construction yielded no equivalent theorem. Current MathNotSlop main README blob 592bc1c9d0c1cc70a84cf06044a68dc5df5c24b1 contains no threshold graph/partition/dimension/cover, Ordman or Zalcstein entries. Full direct Left to Solve 91,605 rows screened author/topic; only unrelated 2019 multithreshold graphs known item. Direct ProbXiv search "threshold partition Ordman" returned zero; direct EulerSolve full papers HTML 688,262 chars no relevant phrase or surnames; indexed exact aiXiv/ProbXiv/EulerSolve/Hexagon/Zenodo author and topic no match. Direct aiXiv served application shell; DataCite timed out, so archive coverage incomplete. No absolute novelty claim. Independently conceived mechanistic proof after primary screen and before close post-candidate literature/archive lookup. No Git.

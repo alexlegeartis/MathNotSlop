@@ -1,0 +1,64 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sums of algebraic numbers of lower degree (2001)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bruck asked when an algebraic number can be written as a sum of two, or arbitrarily many, algebraic numbers of smaller degree, with a decision procedure and construction. We reduce both problems to fixed-subspace membership tests in the rational span of the original conjugates. The reduction also gives a general obstruction for doubly transitive Galois groups.
+\end{abstract}
+\begin{slopquestion}
+Given the minimal polynomial of an algebraic number, when can it be represented as a sum of two, or an arbitrary finite number of, algebraic numbers of strictly lower degree? Can such a representation be decided and constructed?
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2001.pdf\#page=7}{Bruck via Myerson (2001), Problem 001:10, p.~7}~\cite{bruck2001}.}
+\end{slopquestion}
+\begin{theorem}
+Let \(\alpha\) have degree \(d\ge2\), let \(K/\mathbb Q\) be its normal closure with group \(G\), and let \(W\) be the rational span of its \(d\) conjugates. For every subgroup \(H\le G\) of index less than \(d\), put \(V_H=W^H\), and write \(\mathcal H\) for the finite collection of these subgroups.
+
+For any positive integer \(r\), \(\alpha\) is a sum of \(r\) algebraic numbers of degree less than \(d\) if and only if
+\[
+ \alpha\in V_{H_1}+\cdots+V_{H_r}
+\]
+for some \(H_1,\ldots,H_r\in\mathcal H\). In particular, two-term representability is exactly membership in one of the finitely many spaces \(V_H+V_J\), and arbitrary finite representability is exactly membership in \(\sum_{H\in\mathcal H}V_H\). If a finite representation exists, one with at most \(\dim W\le d\) terms exists. All summands can be chosen from \(W\) and effectively constructed from the minimal polynomial.
+\end{theorem}
+\begin{proof}
+Suppose \(\alpha=\sum_i\beta_i\), with each \(\deg_{\mathbb Q}\beta_i<d\), and take a finite common Galois extension \(L/\mathbb Q\) containing \(K\) and every \(\beta_i\). Put \(\Gamma=\operatorname{Gal}(L/\mathbb Q)\), \(N=\operatorname{Gal}(L/K)\) and define the normalized trace
+\[
+ T(x)=\frac{1}{|N|}\sum_{\nu\in N}\nu(x).
+\]
+Since \(N\) is normal in \(\Gamma\), the map \(T:L\to K\) is rational-linear, equivariant for the action of \(\Gamma\) (factoring through \(G\) on the target), and is the identity on \(K\). Therefore \(\alpha=\sum_i T(\beta_i)\). The stabilizer of \(\beta_i\) in \(\Gamma\) has index \(\deg_{\mathbb Q}\beta_i<d\); by equivariance its image in \(G\) fixes \(T(\beta_i)\). Consequently \(T(\beta_i)\) has degree no larger than \(\beta_i\).
+
+We can restrict the summands further to \(W\). Choose any rational-linear projection \(P_0:K\to W\) fixing \(W\) pointwise. Averaging over \(G\) gives the equivariant projection
+\[
+ P(x)=\frac1{|G|}\sum_{g\in G}g^{-1}P_0(gx).
+\]
+This is a projection because \(W\) is \(G\)-invariant. Thus \(\alpha=\sum_iP(T(\beta_i))\), and each new summand has degree no larger than \(\beta_i\), again by equivariance. Taking \(H_i\) to be its stabilizer gives the asserted membership. Conversely, if \(\gamma_i\in V_{H_i}\), then its stabilizer contains \(H_i\), so its degree is at most \([G:H_i]<d\). Any expression from one of the indicated sums of spaces therefore gives the required representation.
+
+For the arbitrary-length case, choose a rational basis of the sum space from the union of bases of the spaces \(V_H\). An expression of \(\alpha\) in this basis uses at most \(\dim W\) terms; scalar multiplication by a rational preserves the corresponding fixed subspace. This proves the bound, and zero rational terms allow padding to any longer prescribed length.
+
+For effective construction, compute the splitting field of the minimal polynomial by polynomial factorization and adjoining roots over number fields. The exact action of \(G\) on its roots and a rational basis for \(W\) are then computable by finite algebraic algorithms. Enumerate the finitely many subgroups of \(G\) of index less than \(d\). If \(O\) runs through the \(H\)-orbits on the conjugates, then the orbit sums \(\sum_{\alpha_j\in O}\alpha_j\) span \(V_H\): the averaging operator over \(H\) projects onto \(V_H\) and maps each conjugate to a scalar multiple of its orbit sum. Hence every membership test above is a rational linear system in a space of dimension at most \(d\). A solution returns a combination of orbit sums in each chosen space. This constructs the summands, while an inconsistent system certifies nonexistence for the selected subgroups. The finite enumeration decides both questions. The answer is the same for every conjugate of \(\alpha\); for a specified root, exact root isolation identifies the corresponding expressions. Degree one has no nonempty sum of strictly smaller-degree numbers.
+\end{proof}
+\begin{corollary}
+If the Galois group acts doubly transitively on the \(d\) conjugates of \(\alpha\), then \(\alpha\) cannot be expressed as a sum of algebraic numbers of smaller degree, even allowing arbitrarily many summands.
+\end{corollary}
+\begin{proof}
+The rational permutation module \(\mathbb Q^d\) decomposes as the trivial line and the standard submodule \(U\) of dimension \(d-1\). Double transitivity makes \(U\) irreducible over \(\mathbb C\), since the permutation character has self-inner product two and its trivial constituent occurs once. The equivariant surjection \(\mathbb Q^d\to W\) sending the standard basis vectors to the conjugates cannot kill \(U\) because the conjugates are distinct. Hence \(W\) has a copy of \(U\) and at most one trivial constituent.
+
+If \(H\) has index \(e<d\), a nonzero \(H\)-fixed vector in \(U\) would yield, by Frobenius reciprocity, an occurrence of \(U\) in the permutation module \(\mathbb C[G/H]\). The latter has a trivial constituent, so the dimension available for nontrivial constituents is \(e-1<d-1\). This is impossible. Thus every \(V_H\) lies in the trivial constituent of \(W\). The element \(\alpha\) does not, as its conjugates are distinct.
+\end{proof}
+In particular the obstruction applies to the usual \(S_d\) action and to \(A_d\) for \(d\ge4\).
+\section*{Related work and scope}
+Isaacs~\cite{isaacs1970} treats degrees of sums under hypotheses such as coprime extension degrees. A later question by Reshetnikov~\cite{reshetnikov2016} asks for a polynomial- or quasi-polynomial-time algorithm for lower-degree additive or multiplicative decomposition, and discusses approaches through subfields. Our normalized-trace and equivariant-projection argument gives an exact terminating criterion for the additive question of Bruck without assuming that the original summands lie in a given field. It does not assert a polynomial-time complexity bound or a multiplicative counterpart. The trace and representation-theoretic averaging operations are classical; their combination removes the need to search beyond the conjugate span.
+\section*{AI Usage}
+OpenAI Dot identified the original question, developed the normalized trace and conjugate-span reduction, and derived the fixed-subspace decision and construction criteria.
+\section*{AI Reviewers}
+An independent mathematical review by the root agent of OpenAI Dot checked the original source, both equivariance arguments, the finite-subgroup tests and the doubly transitive obstruction. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
