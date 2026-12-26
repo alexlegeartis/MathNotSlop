@@ -1,4 +1,4 @@
-Recurrences of Order at Most the Dimension for Diagonal Rook Walks (2010)
+# Recurrences of Order at Most the Dimension for Diagonal Rook Walks (2010)
 
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
 
