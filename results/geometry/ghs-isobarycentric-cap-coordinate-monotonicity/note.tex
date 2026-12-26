@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{The isobarycentric cap ratio is strictly coordinatewise monotone (Gilboa--Haim-Kislev--Slomka, 2022)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the coordinatewise monotonicity conjecture in Section 5.1 of Gilboa, Haim-Kislev and Slomka's \emph{Isobarycentric Inequalities}. The maximal volume of a cube subset with prescribed barycenter, divided by the product of the square roots of its coordinate deficiencies, strictly decreases when any absolute coordinate increases. A one-coordinate tail identity and log-concavity give a strict bound on the derivative of a touching upper envelope, without differentiating the extremal cap parameters.
+\end{abstract}
+\begin{slopquestion}
+Gilboa, Haim-Kislev and Slomka \cite[\S5.1]{ghs2023} conjecture that for the maximal-volume cap $K_x$ in $[-1,1]^n$ with barycenter $x$, the ratio
+\[
+ |K_x|\Big/\prod_i\sqrt{1-x_i^2}
+\]
+increases as the absolute values of the coordinates of $x$ decrease coordinate by coordinate.
+\href{https://arxiv.org/pdf/2202.07527\#page=18}{Original question (2022 preprint)}.
+\end{slopquestion}
+Let $U$ be uniform on $C=[-1,1]^n$, and for $x$ in its interior let $V(x)$ denote the maximal probability of a measurable subset of $C$ with barycenter $x$. Such a subset is a halfspace cap by \cite[Theorem 1.1]{ghs2023}; in particular $V(0)=1$. Volume equals probability multiplied by $2^n$.
+
+\begin{theorem}
+The function
+\[
+ R(x)=\frac{V(x)}{\prod_{i=1}^n\sqrt{1-x_i^2}}
+\]
+is even in each coordinate and strictly decreases when any $|x_i|$ increases, with the others held fixed. Moreover $R$ extends continuously by zero to the boundary of $C$.
+\end{theorem}
+\begin{proof}
+Fix an interior $x$ with $x_i>0$, and write an optimal cap as $E=\{a\cdot U\ge c\}$ with unit normal $a$. Set $P=V(x)$ and $q=a\cdot x-c=\E[a\cdot U-c\mid E]>0$. Conditioning on $U_i=u$ shows that its density in the cap is proportional to a function monotone in the sign of $a_i$. A nonincreasing density on $[-1,1]$ has nonpositive mean, and a constant one has mean zero. Thus $\lambda=a_i>0$.
+
+\emph{The one-coordinate identity.}
+Let $Y=\sum_{j\ne i}a_jU_j$, independent of $U_i$, and put
+\[
+ p(t)=\Prb(Y\ge t),\quad Q(t)=\int_t^\infty p(s)\,ds,
+ \quad b=c+\lambda,\quad g(u)=p(c-\lambda u).
+\]
+Then $P=\frac12\int_{-1}^1g(u)\,du$ and $2Px_i=\int_{-1}^1ug(u)\,du$.
+Using $Q(c-\lambda u)=Q(b)+\lambda\int_{-1}^ug(v)\,dv$ gives
+\begin{align*}
+ qP&=\E[(a\cdot U-c)_+]=\frac12\int_{-1}^1Q(c-\lambda u)\,du\\
+ &=Q(b)+\frac{\lambda}{2}\int_{-1}^1(1-u)g(u)\,du .
+\end{align*}
+Consequently
+\begin{equation}\label{identity}
+ q=\lambda(1-x_i)+Q(b)/P .
+\end{equation}
+
+\emph{Strict bound.}
+We claim $(q/\lambda)x_i<1-x_i^2$. If $p(b)=0$, then $Q(b)=0$ and the claim follows from \eqref{identity}. This includes degenerate $Y=0$, since only a proper coordinate cap can have $x_i>0$. If $p(b)=1$, the cap contains the cube up to a null set, contradicting $x_i>0$.
+
+Otherwise $Y$ has a log-concave density, continuous and strictly positive on the interior of its interval support (a convolution of nonzero-scale uniform densities). Pr\'ekopa's theorem gives log-concavity of its tail $p$. At the interior point $b$ put $h=-p'(b)/p(b)>0$. The tangent bound to $\log p$ implies $Q(b)\le p(b)/h$.
+
+Write $L=\lambda h$. By concavity of $\log g$ its right derivative at $-1$ is $L$, so $g(u)e^{-Lu}$ is nonincreasing on $[-1,1]$. Thus the conditional mean $x_i$ is at most the mean $m(L)$ of the exponential tilt of the uniform law with density proportional to $e^{Lu}$. For example, weighting that tilted law by the nonincreasing function $g(u)e^{-Lu}$ lowers its mean by the sign of the covariance with $u$. Since $m(0)=0$ and $m'(s)=\operatorname{Var}_s(U_i)<1$, we have $x_i\le m(L)<L$. Also $g(u)\ge p(b)$, hence $P(1-x_i)\ge p(b)$. These inequalities give
+\[
+ x_i Q(b)/\lambda \le x_i p(b)/L<p(b)\le P(1-x_i).
+\]
+Inserting this into \eqref{identity} proves
+\begin{equation}\label{strict}
+ (q/\lambda)x_i<1-x_i^2 .
+\end{equation}
+
+\emph{Continuity and the touching envelope.}
+The function $V$ is continuous in the open cube. In fact, for $x_r\to x$ take a converging subsequence of unit cap normals and bounded thresholds. A limiting cap of zero probability would force $a\cdot x\ge h_C(a)$, impossible for an interior $x$. A positive-volume limiting cap is obtained by dominated convergence (hyperplanes have zero volume), has barycenter $x$, and is optimal. To see the last assertion directly, for a cap $E'$ of barycenter $x$ and any competitor $A$ of the same barycenter its defining affine function $\ell$ is nonnegative on $E'$ and nonpositive off $E'$, so
+\[
+ 0\le \E[\ell(U)(1_{E'}-1_A)]=\ell(x)(\Prb(E')-\Prb(A)).
+\]
+Here $\ell(x)>0$. The full cube at the origin is covered by the same reasoning. Thus every convergent parameter subsequence gives $V(x_r)\to V(x)$.
+
+At the fixed $x$, the function
+\[
+ \Psi_x(z)=\E[(1+(a/q)\cdot(U-z))_+]
+\]
+bounds $V(z)$ from above, by integrating the affine expression over any set with barycenter $z$. At $z=x$ its positive part is $(a\cdot U-c)_+/q$, so $\Psi_x(x)=V(x)$. Differentiation under the integral at $x$ is justified by bounded difference quotients and the zero-volume threshold hyperplane. This yields $\partial_i\Psi_x(x)=-(a_i/q)V(x)$. Hence the upper right Dini derivative obeys, by \eqref{strict},
+\[
+ D_i^+\log R(x)\le -a_i/q+\frac{x_i}{1-x_i^2}<0 .
+\]
+This holds at every point with positive $i$-th coordinate. A continuous real function with nonpositive upper right Dini derivative is nonincreasing: subtract $\varepsilon t$, and if the result increased over a closed interval, a minimum would occur before its right endpoint, contradicting strictly negative upper derivative. Let $\varepsilon\downarrow0$. Strict derivative excludes constant subintervals. Continuity extends strict monotonicity to intervals starting at coordinate zero, and coordinate reflection gives evenness. The boundary assertion follows from the estimate below.
+\end{proof}
+
+\section{A stronger volume-only bound}
+For completeness, we show
+\begin{equation}\label{volume}
+ V(x)\le\prod_i(1-x_i^2),
+\end{equation}
+strictly for $x\ne0$. Let $M(s)=\sinh(s)/s$ be the moment-generating function of a uniform variable on $[-1,1]$, with $M(0)=1$. For $s>0$ its tilted mean $m(s)=(\log M)'(s)=\coth(s)-1/s$ satisfies
+\[
+ m'(s)=1-m(s)^2-2m(s)/s>0.
+\]
+Thus $2m(s)/(1-m(s)^2)<s$. Put $J(t)=-\log(1-t^2)$ for $|t|<1$. The inverse $\delta(s)$ of $J'(t)=2t/(1-t^2)$ exceeds $m(s)$ for $s>0$. Since $\delta$ is the derivative of the Legendre transform $J^*$ and $J^*(0)=\log M(0)=0$, integration and evenness give $\log M(s)\le J^*(s)$, strictly at nonzero $s$.
+
+For any positive-probability subset $A$ of $C$ of barycenter $x$, Jensen's inequality implies
+\[
+ \Prb(A)e^{s\cdot x}\le \E[e^{s\cdot U}1_A]\le \prod_i M(s_i).
+\]
+Choose $s_i=J'(x_i)$; the bound on $\log M$ gives \eqref{volume}, with strictness if any coordinate is nonzero. Therefore
+$R(x)\le \prod_i\sqrt{1-x_i^2}\to0$ at the boundary, as required.
+
+\section*{Related work and scope}
+The maximal-cap theorem and the diagonal inequality are due to Gilboa, Haim-Kislev and Slomka \cite[Theorems 1.1 and 1.3]{ghs2023}. The authors' earlier volume-only question (Problem 1.2) is related to the centered parallelotope log-Minkowski inequality; the recent general centered log-Minkowski preprint of Liu, Sun and Xiong \cite{liu2026} claims a result that implies that older question. The stronger bound \eqref{volume} is an elementary companion, not claimed as a separate new resolution of Problem 1.2. The coordinatewise monotonicity proved here is the distinct Section 5.1 question; the global log-Minkowski inequality does not directly give it. We do not settle the separate generalized truncated-mean conjectures. No absolute historical firstness claim is made.
+
+\section*{AI Usage}
+OpenAI Dot checked the original formulation, developed the tail identity, the hazard bound, the touching-envelope argument and the volume-only estimate, and checked related literature. This note is part of SLOP \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root OpenAI Dot agent independently checked the original question, tail and endpoint arguments, envelope and strict monotonicity, continuity, and volume-bound calculation, and passed them. This is AI mathematical review, not human refereeing or formal verification.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Bounded variation does not suffice for gluing absolutely continuous functions}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 7.11 of Doust and Stoneham (2023) negatively. Two compact plane sets carry restrictions of linear or constant polynomials which agree on the intersection. Their joined continuous BV function is at distance at least \(1/2\) from the absolutely continuous algebra.
+\end{abstract}
+\begin{slopquestion}
+If \(f_1\in AC(\sigma_1)\) and \(f_2\in AC(\sigma_2)\) and \(f\in BV(\sigma)\), must we have \(f\in AC(\sigma)\)?
+\slopquestionsource{\href{https://arxiv.org/pdf/2308.04628v1\#page=24}{Doust--Stoneham, Question 7.11, p.~24 (2023)}~\cite{douststoneham2023}}
+\end{slopquestion}
+Here \(\sigma=\sigma_1\cup\sigma_2\), and \(f\) is the glued function. The variation is the supremum of list variation divided by its maximal line-crossing count. The algebra \(AC(\sigma)\) is the closure of complex polynomials in the two real coordinates for the norm \(\|f\|_\infty+\operatorname{var}(f;\sigma)\).
+\begin{theorem}
+There exist compact \(\sigma_1,\sigma_2\subset[0,1]^2\) and a continuous function \(f\) on their union, with \(f|_{\sigma_1}=0\) and \(f|_{\sigma_2}(x,y)=y\), such that
+\[
+\operatorname{var}(f;\sigma_1\cup\sigma_2)\le3,\qquad
+\operatorname{dist}_{BV}(f,AC(\sigma_1\cup\sigma_2))\ge\tfrac12.
+\]
+\end{theorem}
+\begin{proof}
+Let \(C\) be the standard Cantor staircase. In the \(i\)-th of the \(2^j\) basic Cantor intervals at stage \(j\), choose the left endpoint \(a_{ji}\) and the left endpoint \(b_{ji}\) of its removed middle third, indexed \(0\le i<2^j\). Thus \(C(a_{ji})=i/2^j\), \(C(b_{ji})=(i+1/2)/2^j\), and \(0<b_{ji}-a_{ji}\le3^{-j}\).
+
+Put \(y_j=2^{-j-1}\), \(L=[0,1]\times\{0\}\), and
+\[
+\sigma_1=L\cup\bigcup_{j\ge1}\{(a_{ji},y_j):0\le i<2^j\},\qquad
+\sigma_2=L\cup\bigcup_{j\ge1}\{(b_{ji},y_j):0\le i<2^j\}.
+\]
+They are compact and intersect exactly in \(L\). Define \(f=0\) on \(\sigma_1\) and \(f(x,y)=y\) on \(\sigma_2\). The restrictions are polynomials, agree on \(L\), and the joined function is continuous.
+
+For any \(z=(x,y)\), \(w=(x',y')\) in \(\sigma=\sigma_1\cup\sigma_2\),
+\[
+|f(z)-f(w)|\le|C(x)-C(x')|+2|y-y'|.
+\]
+At a fixed positive level \(j\), a cross-color pair has function difference \(y_j\), and its Cantor coordinates are separated by at least \(y_j\). Within one color the difference is zero. At distinct levels the difference is at most \(\max(y,y')\le2|y-y'|\). On \(L\) both values are zero. Monotone ridge functions of range length one have Ashton--Doust variation at most one: integrate the strict crossing counts of parallel level lines against the one-dimensional Stieltjes measure, or use the norm-decreasing ridge projection from the one-dimensional variation algebra. Consequently \(\operatorname{var}(f;\sigma)\le3\), so \(f\in BV(\sigma)\).
+
+For any polynomial \(p\) in two real variables let \(M\) bound its Lipschitz constant on the unit square. At height \(y_j\) follow the increasing horizontal list
+\[
+(a_{j0},y_j),(b_{j0},y_j),\ldots,(a_{j,2^j-1},y_j),(b_{j,2^j-1},y_j).
+\]
+Its variation factor is exactly one, since its polygonal path is a segment traversed monotonically. The contributions of just the successive within-pair differences give
+\[
+\begin{aligned}
+\operatorname{var}(f-p;\sigma)
+&\ge\sum_{i=0}^{2^j-1}\bigl|y_j-p(b_{ji},y_j)+p(a_{ji},y_j)\bigr|\\
+&\ge2^j y_j-M\sum_i(b_{ji}-a_{ji})\\
+&\ge\tfrac12-M(2/3)^j .
+\end{aligned}
+\]
+Taking \(j\to\infty\) shows that the BV distance from \(f\) to every polynomial is at least \(1/2\). Since \(AC(\sigma)\) is their closure in the BV norm, \(f\notin AC(\sigma)\) and its distance to \(AC(\sigma)\) is at least \(1/2\).
+\end{proof}
+\paragraph{Related work.}
+Ashton and Doust introduced this variation~\cite{ashtondoust2005}. Earlier gluing counterexamples lack bounded variation~\cite{doustleinertstoneham2022}; ours retains it. The journal version appeared in 2025~\cite{douststoneham2025}. We do not address the separate Tietze extension problem.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the construction, proof and exposition.
+\paragraph{AI Reviewers.}
+Independent OpenAI Dot review checked the source and proof. No Lean formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

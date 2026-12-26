@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{An exact finite formula for planar variation and the half-perimeter identity}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Doust, Leinert and Stoneham (2022): on every convex polygon's vertex set, the Ashton--Doust variation of a complex-valued function is one half of the cyclic perimeter of its values. We also obtain an exact finite linear program for the variation on an arbitrary finite planar set.
+\end{abstract}
+\begin{slopquestion}
+\emph{Whether \(\operatorname{var}(f,\sigma)\) is always equal to the lower bound in (2.1) if \(\sigma\) has more than 3 points.}
+\slopquestionsource{\href{https://arxiv.org/pdf/2206.00986v1\#page=16}{Doust--Leinert--Stoneham, p.~16, after Theorem 2.25 (2022)}~\cite{dls2022}}
+\end{slopquestion}
+The context of (2.1) is the vertex set of a convex polygon and the lower bound is half the cyclic perimeter of the complex function values. On p.~14 the authors also ask for a finitely computable formula for arbitrary finite planar sets. We address both.
+
+For a finite ordered list \(S=(x_0,\ldots,x_n)\) in \(\sigma\), write \(\operatorname{cvar}(f,S)=\sum_{j=1}^n|f(x_j)-f(x_{j-1})|\). The variation factor \(\operatorname{vf}(S)\) is the maximal line-crossing count of its polygonal path with initial and entry-on-line components counted as in the Ashton--Doust definition. Then \(V(f;\sigma)=\sup_S\operatorname{cvar}(f,S)/\operatorname{vf}(S)\).
+\section{Convex vertices}
+Let \(z_1,\ldots,z_m\) be the vertices of a convex polygon in cyclic order, put \(z_{m+1}=z_1\), and let \(f:\sigma\to\mathbb C\). The lower bound
+\[
+V(f;\sigma)\ge \tfrac12\sum_{j=1}^m|f(z_{j+1})-f(z_j)|
+\]
+is Theorem 2.24 of \cite{dls2022}: repeat the polygonal cycle and let the number of repetitions tend to infinity.
+
+For the other direction use the elementary Euclidean projection identity
+\[
+|a-b|=\frac14\int_0^{2\pi}\int_{\mathbb R}
+  |\mathbf 1_{\operatorname{Re}(e^{-it}a)>s}
+  -\mathbf 1_{\operatorname{Re}(e^{-it}b)>s}|\,ds\,dt.
+\]
+For fixed \(t,s\), let \(A\) be the set of source vertices whose \(f\)-values lie in the indicated target half-plane. If \(A\) is neither all nor empty, it is the disjoint union of \(r\) nonempty cyclic runs, where
+\[
+r=\tfrac12\sum_{j=1}^m|\mathbf 1_A(z_{j+1})-\mathbf 1_A(z_j)|.
+\]
+For the constant cases set \(r=0\). Each run can be strictly separated from the other vertices by a line through the interiors of its two bounding polygon edges. Each such cut indicator has variation at most one. For every list \(S\) of source vertices, therefore,
+\[
+\operatorname{cvar}(\mathbf 1_A,S)\le r\operatorname{vf}(S).
+\]
+Integrating and using the projection identity yields
+\[
+\frac{\operatorname{cvar}(f,S)}{\operatorname{vf}(S)}
+\le \frac14\int_0^{2\pi}\int_{\mathbb R}r\,ds\,dt
+=\tfrac12\sum_{j=1}^m|f(z_{j+1})-f(z_j)|.
+\]
+This proves equality for all complex-valued \(f\), and answers the original question affirmatively. Taking the supremum over finite subsets also gives \(V(f;\Gamma)=\tfrac12\) times the ordinary cyclic variation along any strictly convex closed plane curve \(\Gamma\), with infinite values allowed.
+
+\section{Arbitrary finite sets}
+Now let \(\sigma=\{z_1,\ldots,z_m\}\) be any nonempty finite planar set. A strict affine cut \(C\subset\sigma\) is the intersection with an open half-plane whose boundary avoids all points of \(\sigma\). Set
+\[
+d_C(i,j)=|\mathbf 1_C(z_i)-\mathbf 1_C(z_j)|,
+\qquad d_{ij}=|f(z_i)-f(z_j)|.
+\]
+Empty and full cuts may be omitted. For a singleton the variation is zero. Otherwise the exact finite linear program is
+\[
+V(f;\sigma)=\min_{\lambda_C\ge0}
+\left\{\sum_C\lambda_C:
+\sum_C\lambda_C d_C(i,j)\ge d_{ij}\quad(i<j)\right\}.
+\]
+It is feasible since each distinct pair can be strictly separated. Each cut indicator has variation at most one, so the displayed constraints applied to each successive pair of an arbitrary list give the upper bound by every feasible objective.
+
+For the converse take arbitrary nonnegative integer multiplicities \(n_{ij}\), not all zero. Regard them as \(N=\sum n_{ij}\) pairs, with repetition, say \((p_l,q_l)\). Let \(k=\max_C\sum n_{ij}d_C(i,j)\) be the largest strict crossing count over cuts. Alternate \(p_l,q_l\) for \(2M\) steps in block \(l\), beginning and ending at \(p_l\), and connect successive blocks by a single segment. This list has curve variation at least \(2M\sum n_{ij}d_{ij}\).
+
+Fix a line \(\ell\). Each block contributes at most \(2M\) components of the inverse image of \(\ell\) if its endpoints lie on opposite sides, at most \(M+1\) if exactly one endpoint lies on \(\ell\), at most one if both lie on it, and zero otherwise. Take two sufficiently small opposite parallel offsets to \(\ell\), avoiding every vertex. The average strict separation indicator of the two offsets for a given pair is \(1,1/2,0,0\) in these four cases respectively. Each offset has count at most \(k\). Hence the block components total at most \(2Mk+N\); the connectors add at most \(N\) more, including segments lying on \(\ell\). The crossing definition of variation factor gives
+\[
+\operatorname{vf}(S)\le 2Mk+2N.
+\]
+Letting \(M\to\infty\), we obtain
+\[
+ \sum n_{ij}d_{ij}\le V(f;\sigma)\max_C\sum n_{ij}d_C(i,j).
+\]
+Clearing denominators and passing to a limit proves the same inequality for arbitrary nonnegative real weights. In particular every feasible vector in the dual linear program
+\[
+\max_{w_{ij}\ge0}\left\{\sum_{i<j} w_{ij}d_{ij}:
+\sum_{i<j}w_{ij}d_C(i,j)\le1\quad(C)\right\}
+\]
+has objective at most \(V(f;\sigma)\). Finite linear programming duality proves equality.
+
+All cuts can be enumerated effectively: partition the normal directions at the pairwise projection-equality angles, use one generic direction per interval, and consider its projection-order gaps. Any strict cut survives a small perturbation to such a generic direction. There are \(O(m^2)\) angles and \(O(m)\) thresholds each, so this gives an explicit \(O(m^3)\) enumeration including collinear input. With algebraic inputs the finite linear program has an exact algebraic optimum; in general it is a finite real-arithmetic formula.
+
+\paragraph{Related work.}
+The variation is due to Ashton and Doust~\cite{ashtondoust2005}. The authors' Theorem 2.24 established the cyclic lower bound, and Theorem 2.25 established equality for three non-collinear points. Those precedents are used and credited here. The exact question and finite-formula discussion are from their public 2022 preprint; the work appeared in Results in Mathematics~\cite{dlsjournal}. The geometric projection identity and finite LP duality are classical ingredients.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the cyclic-run projection argument and the strict-cut linear program with alternating-list dual bound, and prepared the exposition.
+\paragraph{AI Reviewers.}
+An independent OpenAI Dot review checked the source scope, projection identity, crossing counts, endpoint degeneracies, and duality argument. No Lean formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

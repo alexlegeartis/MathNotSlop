@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Absolute continuity extends from every compact convex planar set}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+It would of course be of interest to know whether one can always extend an absolutely continuous function on a disk to larger sets.
+\slopquestionsource{\href{https://arxiv.org/pdf/2308.04628v1\#page=31}{Doust and Stoneham (2023), \S10, p.~31}~\cite{ds2023}}
+\end{slopquestion}
+
+The answer is affirmative. More generally, a bounded linear algebra extension exists from every compact convex planar set. We use the definitions of planar variation and absolute continuity in~\cite{ds2023,ad2005}: $\operatorname{var}(f;K)$ is the supremum of the polygonal-list curve variation divided by its line-crossing variation factor, and $AC(K)$ is the closure of the coordinate polynomials in the norm $\|f\|_\infty+\operatorname{var}(f;K)$.
+
+\begin{theorem}
+If $K\subset\mathbb R^2$ is nonempty, compact and convex and $\tau\supset K$ is compact, there is a unital linear algebra homomorphism
+\[
+E:AC(K)\longrightarrow AC(\tau),\qquad (Ef)|_K=f,
+\]
+preserving the supremum norm and satisfying $\|E\|\le7$ in the $BV$ norm.
+\end{theorem}
+\begin{proof}
+First suppose $K$ has interior and translate it so that $0\in\operatorname{int}K$. Let $p=h_{K^\circ}$ be the gauge of $K$, and define the radial retraction
+\[
+r(z)=\frac{z}{\max(1,p(z))}.
+\]
+It fixes $K$. We prove a uniform variation estimate for composition with $r$, then show its coordinates are absolutely continuous.
+
+For any unit vector $n$ and $c>0$ the two equivalent conditions
+\[
+n\cdot r(z)>c
+\quad\Longleftrightarrow\quad
+n\cdot z>c,\qquad n\cdot z>cp(z)
+\]
+also hold with weak inequalities. Since $p$ is convex and $p(z)\ge a|z|$ for some $a>0$, the second condition defines a convex cone of angular aperture less than $\pi$. The strict cone, if nonempty, is a wedge described by two open homogeneous halfplanes. The weak cone is closed and pointed, and is likewise a wedge if it has interior. A ray is described by equality to its supporting line, because the sign is already forced by $n\cdot z\ge c>0$; the zero cone contributes the empty preimage. Thus each preimage is an intersection of at most three halfplanes, or empty. For $c=0$ the sign of the linear functional is unchanged, and $c<0$ reduces to $c>0$ by complements and reversal of the normal.
+
+With the line-crossing convention of~\cite{ds2023}, the indicator of an open or closed halfplane has variation at most $1$. The product inequality for indicators implies that both closed-halfplane indicators pulled back by $r$ have variation at most $3$. For a list $S=(z_0,\dots,z_N)$ in $\tau$ and a line $\ell$ write $U=r(S)$ and $H_\pm$ for the two closed halfplanes of $\ell$. By counting crossings, including a possible initial point on $\ell$,
+\[
+\operatorname{vf}(U,\ell)\le1+
+ \operatorname{cvar}(\mathbf1_{H_+},U)+
+ \operatorname{cvar}(\mathbf1_{H_-},U)
+ \le1+6\operatorname{vf}(S).
+\]
+Since $\operatorname{vf}(S)\ge1$, taking the supremum over lines gives $\operatorname{vf}(U)\le7\operatorname{vf}(S)$. Therefore
+\[
+\operatorname{var}(f\circ r;\tau)\le7\operatorname{var}(f;K).
+\]
+The supremum norm is preserved because $r$ maps onto $K$.
+
+To show that $p\in AC(\tau)$, put $L=K^\circ$. Take inscribed polygons $L_j$ whose vertices sample the boundary of $L$ in cyclic order with successive boundary arc lengths at most $\epsilon_j\to0$. Their support functions $p_j=h_{L_j}$ are finite maxima of linear functions, hence continuous piecewise affine and in $AC(\tau)$ (the standard planar piecewise-polynomial approximation property~\cite{ad2011}). For almost every nonzero $z$, the linear functional $z\cdot u$ has unique maximum and minimum on $L$, and a unique maximizing vertex on $L_j$. Along each boundary arc from the maximizing point $q$ to the minimizing point, the functional is nonincreasing: each intermediate level line meets the boundary exactly twice, once on each arc, by convexity and uniqueness of the extremes. Thus the maximizing sampled vertex $v$ is among the first sampled points on those two arcs, and $|q-v|\le\epsilon_j$. At points of differentiability this gives
+\[
+|\nabla p(z)-\nabla p_j(z)|\le\epsilon_j .
+\]
+Since the support functions are globally Lipschitz, their difference has Lipschitz constant at most $\epsilon_j$ (mollify to pass from the almost-everywhere gradient estimate to the global one). Both vanish at zero. The elementary Lipschitz-to-variation bound from~\cite{ad2005} yields
+\[
+\|p-p_j\|_{BV(\tau)}
+\le \epsilon_j\bigl(\sup_{z\in\tau}|z|+\operatorname{var}(\operatorname{id};\tau)\bigr).
+\]
+In particular $p\in AC(\tau)$. The real $AC$ algebra is closed under maxima~\cite{ad2011}, and $AC(\tau)$ is closed under reciprocals of functions bounded away from zero~\cite{ad2005}. Consequently both coordinates of $r$ are in $AC(\tau)$. The composition $P\circ r$ is in $AC(\tau)$ for every coordinate polynomial $P$. The established $BV$ bound extends this fact to the closure $AC(K)$. The map $E(f)=f\circ r$ has all claimed properties.
+
+Finally a singleton has the constant extension. For a line segment write its affine coordinate interval as $[a,b]$. Let $x(z)$ be the orthogonal coordinate and $s(x)=\max(a,\min(b,x))$. The map $r(z)$ with segment coordinate $s(x(z))$ fixes the segment. For a classical one-dimensional continuous $BV$ function $f$ on $[a,b]$, its Stieltjes variation measure bounds the list variation of $f\circ s\circ x$ by $\operatorname{var}(f;[a,b])\operatorname{vf}(S)$: crossing each intermediate coordinate level contributes at most $\operatorname{vf}(S)$ for every level except the finite list coordinates, which have zero measure because $f$ is continuous. Thus composition has norm at most one. For polynomials on the segment the composition is continuous piecewise polynomial and hence in $AC(\tau)$. Closure proves the segment case.
+\end{proof}
+
+\section*{Related Work}
+Doust and Stoneham~\cite{ds2023} establish numerous extension results for specific polygonal and curve domains, then pose the disk question explicitly. We use their planar variation convention together with the established $AC$ algebra and piecewise-polynomial machinery of Ashton and Doust~\cite{ad2005,ad2011}; the additional ingredients are the wedge description of radial preimages and the convergent polygonal approximation of the convex gauge in the variation norm. The theorem is not a solution of the general $AC$ extension question for arbitrary compact planar sets, and no claim is made for optimal norm constants. The final journal version of~\cite{ds2023} was not available in full text for the literature check; the quoted question is from the public 2023 preprint.
+
+\section*{AI Usage}
+OpenAI Dot developed the radial retraction argument, the convex support-function approximation, and the proof, and prepared this note and its literature checks.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical and source review independently checked the halfplane preimages, crossing bound, support-function gradient estimate, and the $AC$ algebra argument.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
