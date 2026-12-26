@@ -10,4 +10,8 @@ Presutti and Stromquist conjectured that their two-bubble measure maximizes the 
 
 Independent mathematical and primary-source checks passed, including exact rational recomputation.
 
-[Proof](proof.md)
+## Lean verification
+
+OpenAI Codex formalized the [refutation](https://github.com/alexlegeartis/MathNotSlop/blob/455c02adb7ecfbaaea40541e6b8fd23b32ae315e/results/combinatorics-and-graph-theory/presutti-stromquist-packing-2413-two-bubbles/lean/PS.lean#L33-L71) in Lean 4.29.0. The proof gives a strict gap between the supremum of the §10 family and the limit for finite permutations. It uses no external mathematical hypotheses.
+
+[Proof](proof.md) · [Lean replay](https://github.com/alexlegeartis/MathNotSlop/blob/455c02adb7ecfbaaea40541e6b8fd23b32ae315e/results/combinatorics-and-graph-theory/presutti-stromquist-packing-2413-two-bubbles/lean/README.md) · [Proof crosswalk](https://github.com/alexlegeartis/MathNotSlop/blob/455c02adb7ecfbaaea40541e6b8fd23b32ae315e/results/combinatorics-and-graph-theory/presutti-stromquist-packing-2413-two-bubbles/lean/CROSSWALK.md)
