@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Coating a cube by fewer cubes (Bezdek--Hausel, 1994)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute a 1994 conjecture on the minimum number of cubes coating a cube. Splitting the coordinate space in two gives an upper bound of order $2^{d/2}$, strictly less than the conjectured $2^{d-1}+2$ for every $d\ge5$. In dimension five we give explicit coordinates for fourteen cubes.
+\end{abstract}
+\begin{slopquestion}
+Bezdek and Hausel \cite[Problem 2, p.~120]{bezdek1994} ask to prove or disprove that the minimum number of $d$-cubes coating a $d$-cube is $2^{d-1}+2$ for $d\ge2$.
+\href{https://emis.de/ft/11421\#page=2}{Original question}.
+\end{slopquestion}
+Write $C_m=[0,1]^m$. A coating of $C_d$ is a finite family of $d$-cubes whose interiors, including that of $C_d$, are pairwise disjoint, and whose union with $C_d$ contains an open neighborhood of $C_d$. Their edge lengths need not be equal.
+
+\begin{theorem}
+If $c_d$ is the least number of cubes in a coating of $C_d$, then for $1\le k<d$,
+\[
+c_d\le 2^k+2^{d-k+1}-2.
+\]
+For $d\ge5$ this implies $c_d<2^{d-1}+2$, and $c_5\le14<18$.
+\end{theorem}
+\begin{proof}
+Put $\ell=d-k$. Use the two preceding results of Bezdek and Hausel \cite[Theorem (1)--(2), p.~119]{bezdek1994}: for any fixed $L>1$, there is a coating of $C_k$ by $2^k$ axis-parallel cubes $Q_i$ of side $L$ (by scaling their smaller central cube result), and a coating of $C_\ell$ by $2^{\ell+1}-2$ axis-parallel unit cubes $R_j$.
+
+Take the following $d$-cubes, of lengths $L$ and $1$, respectively:
+\[
+ Q_i\times[(1-L)/2,(1+L)/2]^\ell,\qquad
+ C_k\times R_j.
+\]
+Within the first family, interiors are disjoint by the first factor; within the second, by the second factor. Between the two families, they are disjoint by the first factor. They are likewise interior-disjoint from $C_d$.
+
+Take $\epsilon>0$ small enough that the two original coatings contain $[-\epsilon,1+\epsilon]^k$ and $[-\epsilon,1+\epsilon]^\ell$ respectively, and that the second factor of the first family contains the latter box. Every point in $[-\epsilon,1+\epsilon]^d$ whose first factor belongs to some $Q_i$ is covered by the first family. The remaining points have first factor in $C_k$ and are covered by $C_d$ or the second family. The entire closed product neighborhood is covered, as required.
+
+For $d\ge5$ put $k=\lfloor(d+1)/2\rfloor$. Then $k\ge3$, $\ell\ge2$, and both powers of two in the bound are at most $2^{d-2}$. The strict estimate follows. For $d=5$ the displayed bound is $8+8-2=14$.
+\end{proof}
+\section*{Coordinates in dimension five}
+The following elementary construction also proves the five-dimensional counterexample without relying on the coating theorem.
+
+For an anchor $v\in\{0,1\}^3$ and direction $s\in\{+,-\}^3$, let $Q(v,s)$ be the side-2 cube obtained by extending length 2 from $v_i$ in direction $s_i$ in each coordinate. Use the eight cubes $Q(v,s)\times[-1/2,3/2]^2$ for these rows:
+\[
+\begin{array}{c|c|c@{\qquad}c|c|c}
+v&s&\#&v&s&\#\\\hline
+010&+++&4&100&-+-&4\\
+011&+-+&4&110&++-&1\\
+111&+--&4&000&-++&4\\
+101&---&4&001&--+&1
+\end{array}
+\]
+To verify, first replace each $Q$ by its infinite orthant. The three open coordinate intervals separated by $0$ and $1$ are numbered $0,1,2$. An orthant with anchor bit $v_i$ covers digit $r_i\ge v_i+1$ for sign $+$, and $r_i\le v_i$ for sign $-$. Thus the eight rows specify disjoint sets of ternary words not containing $111$, with sizes in the last columns summing to 26. Their closures and $C_3$ therefore cover the whole space with disjoint interiors. Truncating each ray at length 2 preserves coverage of $[-1/2,3/2]^3$, since no point in this box has any coordinate more than $3/2$ from the anchor.
+
+For the other six cubes use $C_3\times R$ for each of the following unit squares:
+\[
+\begin{array}{ll}
+{}[-1/2,1/2]\times[-1,0],&[1/2,3/2]\times[-1,0],\\
+{}[-1/2,1/2]\times[1,2],&[1/2,3/2]\times[1,2],\\
+{}[-1,0]\times[0,1],&[1,2]\times[0,1].
+\end{array}
+\]
+The six squares and $C_2$ have disjoint interiors and cover $[-1/2,3/2]^2$. The same product argument verifies that all fourteen cubes and $C_5$ have pairwise disjoint interiors and cover $[-1/2,3/2]^5$.
+
+\paragraph{Related work.} The individual coatings are due to \cite{bezdek1994}; our contribution is the two-block combination. The exact minimum and the separate simplex question remain undetermined.
+
+\paragraph{AI Usage.} OpenAI Dot derived the block proof and exact ternary certificate.
+\paragraph{AI Reviewers.} A separate OpenAI Dot review checked the source and proofs. No Lean formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,11 @@
+# Proof map
+
+Time reversal reduces the original fractional telegraph displacement to \(a_n\int_0^L t^{n-1}S(t)dt\) for stationary sign process with flip rate 1/2. For \(0<n<1/2\), the covariance double integral is finite: the squared Hilbert–Schmidt norm \(J=\Gamma(2n)B(n,1-2n)\) of the triangular weighted kernel \(V(t,s)=\sqrt{w(t)w(s)}e^{-(t-s)/2}\mathbf1_{s<t}\), \(w(t)=t^{n-1}\). This yields an L2 limit.
+
+The ordered even telegraph correlations are products of a factor \(e^{-(v_j-u_j)}\) for each adjacent pair. The Fredholm coefficients of \(V^*V\) are squared exterior Hilbert–Schmidt norms. After independently ordering both time tuples, the indicator determinant is nonzero precisely for interlacing \(s_1<t_1<\cdots<s_m<t_m\), with value 1. Thus the series match exactly: the characteristic function equals \(\det(I-\xi^2V^*V)\). HS and trace-norm continuity pass the finite-time identity to stationarity. Its MGF and exact cumulant traces also follow; the variance was known in the source.
+
+To invert, represent signs by independent fair Poisson redraws at rate one. Complete reset intervals inside disjoint unit blocks yield bounded cosine factors with independently positive probability \(p=e^{-1}/64\). Keeping only blocks from \(M=\max(1,\lceil|\xi|^{1/(1-n)}\rceil)\) onwards yields \(|\Phi(\xi)|\le\exp[-p\xi^2M^{-(1-2n)}/(64(1-2n))]\). This gives integrable Fourier tails decaying as an exponential of \(|\xi|^{1/(1-n)}\), hence entire density and explicit Fourier truncation error. HS finite-rank approximation and ordinary trace-norm determinant perturbation give uniform certified density error, with the half-line cutoff explicitly bounded in the note.
+
+At \(n\uparrow1/2\), normalize by \(\sqrt{(1-2n)/2}\). Then \((1-2n)J\to1\) and the uniform operator norm bound \(\|V\|\le8\) makes the quadratic determinant log remainder vanish. The same reset-block estimate gives uniform Fourier domination by \(\exp[-p\min(t^2,|t|^{4/3})/256]\). Uniform \(C^k\) density convergence for every fixed \(k\) follows. Strict Gaussian concavity near zero and a positive Gaussian height gap outside give unique strict global maximum at zero eventually. No full classification of local extrema is claimed.
+
+Independent root mathematical review passed.

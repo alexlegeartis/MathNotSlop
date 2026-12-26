@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A Fredholm formula for the localized run-and-tumble density (Dean--Majumdar--Schawe, 2020/21)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain an exact spectral determinant formula for the stationary density of the fractionally integrated telegraph process at every localized order \(0<n<1/2\). The formula follows from interlacing minors of a weighted Volterra operator. Independent Poisson reset blocks give an explicit Fourier tail and hence a certified finite-dimensional approximation. Near the localization transition, the appropriately normalized density and every fixed-order derivative converge uniformly to the corresponding Gaussian quantities. In particular zero is the unique strict global maximum for all \(n\) sufficiently close to \(1/2\) from below.
+\end{abstract}
+\begin{slopquestion}
+\emph{Computing the full stationary distribution \(p_n(x,\infty)\) for all \(x\) for \(n<1/2\), in particular an analytical description of the double-humped structure, remains a challenging open problem.}
+\slopquestionsource{\href{https://arxiv.org/pdf/2009.01487v1\#page=19}{Dean, Majumdar and Schawe, Section VII, p.19, 2020}; \cite{dean2021}.}
+\end{slopquestion}
+
+\section{Setup and exact formula}
+Following \cite{dean2021}, let \(\sigma\) be stationary symmetric telegraph noise flipping at rate \(\gamma>0\). The process there is
+\[
+ X_n(T)=\frac{v_0}{\Gamma(n)}\int_0^T(T-s)^{n-1}\sigma(s)\,ds,
+ \qquad v_0>0.
+\]
+By the source's reversibility argument this has law \(a_nY_{n,L}\), where
+\[
+ a_n=\frac{v_0}{\Gamma(n)(2\gamma)^n},\quad
+ L=2\gamma T,\quad Y_{n,L}=\int_0^L t^{n-1}S(t)\,dt,
+\]
+and \(S\) has flip rate \(1/2\), symmetric initial sign, and covariance \(e^{-|t-s|}\). Write \(w(t)=t^{n-1}\). The triangular integral operator with kernel
+\[
+ V(t,s)=\sqrt{w(t)w(s)}e^{-(t-s)/2}\mathbf1_{\{0<s<t\}}
+\]
+is Hilbert--Schmidt on every finite interval for \(n>0\). For \(0<n<1/2\) put \(\delta=1-2n\). On the half-line it has squared Hilbert--Schmidt norm
+\[
+ J_n=\int_{0<s<t}w(t)w(s)e^{-(t-s)}\,ds\,dt
+     =\Gamma(2n) B(n,1-2n).                              \tag{1}
+\]
+Indeed set \(t=s+r,\ s=ru\) and separate gamma and beta integrals. The covariance identity then shows that \(Y_{n,L}\) converges in \(L^2\) to \(Y_n\) as \(L\to\infty\), with variance \(2J_n\). This is convergence of the one-time distribution of \(X_n(T)\), not a claim about its pathwise limit.
+
+\begin{theorem}
+For finite \(L\) and any \(n>0\), writing \(V_L\) for the restriction of \(V\) and \(K_L=V_L^*V_L\), one has
+\[
+ E e^{i\xi Y_{n,L}}=\det(I-\xi^2K_L).
+\]
+For \(0<n<1/2\), \(K_n=V^*V\) on the half-line is positive trace class, and the full stationary density is
+\[
+ \boxed{p_n(x,\infty)=\frac{1}{2\pi a_n}
+   \int_{\mathbb R}e^{-i\xi x/a_n}\det(I-\xi^2 K_n)\,d\xi.}    \tag{2}
+\]
+The integral converges absolutely and defines an entire function of \(x\). It admits a certified approximation by finite matrix determinants.
+\end{theorem}
+
+\paragraph{Determinant identity.}
+At ordered times \(u_1<v_1<\cdots<u_m<v_m\), independent Poisson flip parities give
+\[
+ E\prod_{j=1}^m S(u_j)S(v_j)=e^{-\sum_j(v_j-u_j)}.
+\]
+Odd correlations vanish by overall sign symmetry. Since \(Y_{n,L}\) is bounded, its characteristic power series has coefficient of \((-\xi^2)^m\)
+\[
+ \int_{0<u_1<v_1<\cdots<u_m<v_m<L}
+   \prod_jw(u_j)w(v_j)e^{-(v_j-u_j)}\,d\mathbf u\,d\mathbf v.   \tag{3}
+\]
+The Fredholm expansion has coefficient \(e_m(K_L)\), the elementary symmetric polynomial of the eigenvalues. By the exterior Hilbert--Schmidt identity,
+\[
+ e_m(K_L)=\frac{1}{(m!)^2}
+   \int_{(0,L)^{2m}}|\det[V(t_i,s_j)]_{i,j=1}^m|^2
+       \,d\mathbf t\,d\mathbf s.
+\]
+For finite rank this is singular value decomposition and orthonormal determinant integration; the general case follows by approximation in Hilbert--Schmidt norm, since tensor powers converge in that norm and antisymmetrization is a bounded projection. Restrict both time vectors to increasing order and cancel the factorials. Factor row and column weights and exponential factors out of the determinant. The remaining matrix is \(\mathbf1_{\{s_j<t_i\}}\). Its rows have nondecreasing numbers of initial ones, so its determinant is 1 exactly when \(s_1<t_1<s_2<t_2<\cdots<s_m<t_m\), and zero otherwise up to null sets: nonzero requires distinct nonzero row counts from 1 to \(m\). Thus the coefficient is precisely (3), proving the identity.
+
+With zero padding, \(V_L\to V\) in Hilbert--Schmidt norm and
+\[
+ \|V_L^*V_L-V^*V\|_1
+ \le(\|V_L\|_{\rm HS}+\|V\|_{\rm HS})\|V_L-V\|_{\rm HS}.
+\]
+Fredholm determinant continuity and \(L^2\) convergence prove
+\(\Phi_n(\xi):=Ee^{i\xi Y_n}=\det(I-\xi^2K_n)\).
+Replacing \(i\xi\) by a real \(a\) gives the finite-time moment generating function \(\det(I+a^2K_L)\le e^{a^2J_n}\). Uniform integrability from the bound at \(2a\) gives the stationary version. Taking its logarithm near zero yields
+\[
+ \kappa_{2m}=(-1)^{m-1}(2m)!\operatorname{tr}(K_n^m)/m
+\]
+for the even cumulants, odd ones being zero. In physical units the variance \(2a_n^2J_n=v_0^2(2\gamma)^{-2n}\sec(\pi n)\) is exactly the source's known result (by gamma duplication and reflection), not a new moment calculation.
+
+\section{Fourier tail and certified inversion}
+Realize \(S\) instead by rate-one Poisson resets with independent fair signs at each reset: actual flips have rate \(1/2\). Conditionally on the Poisson partition intervals \(I_j\), \(Y_n\) is an independent-sign sum with weights \(b_j=\int_{I_j}w\). Indeed
+\[
+ E\sum_jb_j^2
+ =\int_0^\infty\int_0^\infty w(s)w(t)e^{-|t-s|}\,ds\,dt=2J_n<\infty.
+\]
+Thus the sign series converges conditionally in \(L^2\), and equals the preceding limit by convergence of the finite integrals in unconditional \(L^2\). More explicitly the conditional squared differences from a truncation tend to zero and are dominated by \(\sum_jb_j^2\). Its conditional Fourier modulus is bounded by the product of \(|\cos(\xi b_j)|\) over any finite set of complete intervals.
+
+For each integer \(k\ge1\) consider the event that exactly two resets occur in \([k,k+1]\), one in \([k+1/8,k+1/4]\), the other in \([k+3/4,k+7/8]\). These events are independent with probability \(p=e^{-1}/64\). The complete interval between them has weight \(b\in[k^{n-1}/4,k^{n-1}]\). Write \(M=\max(1,\lceil|\xi|^{1/(1-n)}\rceil)\). For \(k\ge M\), \(|\xi|b\le1\) and \(|\cos u|\le e^{-u^2/2}\) in that range. The expected factor from a block is at most
+\[
+ 1-p+p e^{-\xi^2 k^{2n-2}/32}
+ \le e^{-p\xi^2k^{2n-2}/64},
+\]
+using \(1-e^{-x}\ge x/2\) for \(0\le x\le1\). Discard other factors. Independence of the blocks, then increasing their finite number to infinity and comparing the sum with an integral, give
+\[
+ \boxed{|\Phi_n(\xi)|\le
+    \exp\left(-\frac{p\xi^2M^{-\delta}}{64\delta}\right).}     \tag{4}
+\]
+For \(|\xi|\ge1\), \(M\le2|\xi|^{1/(1-n)}\), so this is bounded by
+\(\exp[-c_n|\xi|^{1/(1-n)}]\), where \(c_n=p2^{-\delta}/(64\delta)>0\).
+Because \(1/(1-n)>1\), Fourier inversion proves (2), and multiplying the integrand by arbitrary fixed complex exponential or polynomial factors remains integrable. This proves entire regularity.
+
+For a finite computation, truncate the Fourier integral at \(R\ge1\), with uniform absolute physical-density error at most
+\[
+ \frac1{\pi a_n}\int_R^\infty e^{-c_n\xi^{1/(1-n)}}\,d\xi .
+\]
+For the remaining integral approximate \(V\) by a finite-rank step kernel \(W\). The usual trace-norm perturbation bound for Fredholm determinants gives, on \(|\xi|\le R\),
+\[
+ \begin{split}
+ &|\det(I-\xi^2 V^*V)-\det(I-\xi^2W^*W)|\\
+ &\quad\le R^2(\|V\|_{\rm HS}+\|W\|_{\rm HS})\|V-W\|_{\rm HS}
+       \exp\big[1+R^2(\|V\|_{\rm HS}^2+\|W\|_{\rm HS}^2)\big].
+ \end{split}
+\]
+Multiplying by \(R/(\pi a_n)\) bounds its uniform density contribution. The half-line truncation has explicit bound, for \(L\ge1\),
+\[
+ \|V-V_L\|_{\rm HS}^2\le
+ \frac{2^{1-n}L^{-\delta}}{\delta}
+ +\frac{2^{-n}}{n}\int_L^\infty t^{2n-1}e^{-t/2}\,dt.
+\]
+For \(t>L\), split the inner integration at \(s=t/2\): above it \(w(s)\le2^{1-n}w(t)\), below it the exponential is at most \(e^{-t/2}\). On \((0,L)\), first remove \(s<\varepsilon\), whose squared error tends to zero by integrability. Away from this boundary approximate the bounded kernel by grid steps; those touching the diagonal have vanishing total area and the remaining kernel is uniformly continuous. The squared error is directly integrable. The finite determinant is ordinary finite-dimensional linear algebra; on the compact Fourier interval the resulting integrand is continuous with explicit finite-degree polynomial determinant, allowing arbitrarily accurate quadrature. This is a certified analytic representation, not an elementary closed-form expression or a complexity claim.
+
+\section{Local limit and a unique global mode}
+\begin{theorem}
+Let \(Z_n=\sqrt{(1-2n)/2}\,Y_n\). As \(n\uparrow1/2\), its density and every fixed-order derivative converge uniformly on \(\mathbb R\) to the standard Gaussian density and corresponding derivatives. In particular \(p_n(\cdot,\infty)\) has a unique strict global maximum at zero for every \(n<1/2\) sufficiently close to \(1/2\).
+\end{theorem}
+By (1), \(\delta J_n\to1\). For \(1/4\le n<1/2\) split \((0,\infty)\) at 1. The small-small block of \(V\) has Hilbert--Schmidt norm at most \(\int_0^1 w\le4\), the large-large block has operator norm at most 2 by the \(L^1\) norm of \(e^{-t/2}\mathbf1_{t>0}\) and multiplier norms at most 1. The small-input large-output block has squared Hilbert--Schmidt norm at most
+\((\int_0^1 w(s)e^s ds)(\int_1^\infty w(t)e^{-t}dt)\le4\).
+The remaining block is zero. Hence \(\|V\|\le8\), \(\|K_n\|\le64\), and \(\operatorname{tr}K_n^2\le64J_n\). For fixed real \(t\), put \(z=\delta t^2/2\). Eventually \(z\|K_n\|<1\), and the real log product satisfies
+\[
+ \log Ee^{itZ_n}=-zJ_n+
+ O\left(\frac{z^2\operatorname{tr}K_n^2}{1-z\|K_n\|}\right)\longrightarrow-t^2/2.
+\]
+Apply (4) with \(\xi=t\sqrt{\delta/2}\). As \(|\xi|\le|t|\) and \(\delta/(1-n)\le2/3\), \(M^{-\delta}\ge\frac12\min(1,|t|^{-2/3})\). Thus
+\[
+ |Ee^{it Z_n}|\le\exp[-p\min(t^2,|t|^{4/3})/256]
+\]
+uniformly for \(1/4\le n<1/2\). Dominated Fourier inversion after multiplication by \((it)^k\) for any fixed \(k\) proves the uniform derivative convergence. Choose \(a>0\) so the second derivative of the Gaussian density \(\varphi\) is strictly negative on \([-a,a]\). Uniform \(C^2\) convergence and evenness give zero as the unique maximum on this interval. Uniform \(C^0\) convergence and the positive gap \(\varphi(0)-\varphi(a)\) force strictly smaller values outside it. Physical rescaling preserves that conclusion.
+
+\section*{Scope and prior work}
+The original paper derived the variance, time reversal, and a finite-time characteristic differential equation. These are credited to \cite{dean2021}. Classical Volterra and semiseparable Fredholm determinant theory, including \cite{gesztesy2003}, precedes this work. Our argument gives the explicit interlacing spectral formula for this stationary density and a constructive inversion error, together with a near-critical smooth local limit and a global-mode theorem. It does not locate the exact transition between modal shapes, rule out smaller secondary local extrema, or characterize every local mode at every order. The small-order two-peak observation remains compatible with these conclusions.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent verified the exterior Hilbert--Schmidt expansion, reset-block bounds, determinant perturbation and uniform near-critical local limit. This is AI review, not human or formal verification.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

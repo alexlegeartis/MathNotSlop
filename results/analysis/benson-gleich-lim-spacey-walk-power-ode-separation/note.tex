@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Globally convergent tensor power iteration with a periodic spacey-walk flow (Benson--Gleich--Lim, 2017)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A three-state, finite-order stochastic tensor with strictly positive rational entries has a globally convergent ordinary power iteration, but its spacey random walk differential equation is periodic from the uniform initial state. Its stochastic occupation vector also fails to converge with positive probability. The construction uses a polynomial radial map of the simplex realized exactly by positive degree-elevated Bernstein coefficients.
+\end{abstract}
+\begin{slopquestion}
+\emph{We suspect that convergence of the power method is a sufficient condition for the convergence of the dynamical system.}
+\slopquestionsource{\href{https://www.cs.purdue.edu/homes/dgleich/publications/Benson\%202017\%20-\%20spacey.pdf\#page=23}{Benson, Gleich and Lim, Section 7, p.343, 2017}; \cite{benson2017}.}
+\end{slopquestion}
+The statement also appears in the 2016 preprint, Section 7, p.18. We use its literal convergence scope, not the stronger condition of a unique common limit for every power initialization.
+
+\begin{theorem}
+There is a finite-order stochastic tensor on three states with strictly positive rational entries satisfying Property B of \cite{benson2017}, whose ordinary power iteration converges to a fixed point from every point of the simplex. Its spacey-walk ODE has a hyperbolic attracting periodic orbit through the uniform initial state. Its stochastic occupation process with one initial pseudocount per state fails to converge with positive probability.
+\end{theorem}
+
+\section{Polynomial construction}
+Write \(c=(17/60,1/3,23/60)\), \(z=10[(x_1-c_1)+i(x_2-c_2)]\), and \(s=|z|^2\) for \(x\) in the simplex \(\Delta\). Then \(s<100\), since the maximum squared distance is at a vertex. The disk \(|z|\le2\) lies strictly inside \(\Delta\): its inverse coordinates have lower bounds \(17/60-1/5\), \(1/3-1/5\), \(23/60-\sqrt{2}/5\), all positive. Uniform \(x\) corresponds to \(z=1/2\).
+
+Let \(D(s)=(s-1/4)(s-1/2)\). We construct positive rational-coefficient polynomials \(p,q\) on \([0,100]\) with
+\[
+ A=1+(1-s)Dp,\quad B=(1-s)q,\quad
+ U=2Dp+(1-s)(D^2p^2+q^2)
+\]
+satisfying
+\[
+ A>0,\quad U>0,\quad 1-sU>0,\qquad
+ s[1+(1-s)U]<4.                                      \tag{1}
+\]
+As \(A^2+B^2=1+(1-s)U\), \(T_z(z)=z(A+iB)\) then maps the whole simplex into its interior.
+
+For existence, first take continuous target \(p=1/10,q=1/2\) on \([0,1]\). Here \(-1/64\le D\le3/8\) and
+\[
+ U=D/5+(1-s)(D^2/100+1/4)>0.
+\]
+If \(D<0\), its lower bound is \(-1/320+1/8>0\); otherwise positivity is immediate (at \(s=1\), \(U=3/40\)). Also \(U<1/3\), \(A>0\), and \(s[1+(1-s)U]\le1\), so (1) holds.
+
+For \(1\le s\le100\), take \(r=\sqrt{s}\), \(\gamma=37/40\),
+\[
+ g(r)=1+\gamma(1-1/r),\quad m(s)=g(\sqrt{s})/\sqrt{s},\quad
+ B_1=\frac{1-s}{2(1+(s-1)^2)},\quad A_1=\sqrt{m^2-B_1^2}.
+\]
+The root is positive: on \(1\le s\le16\), \(|B_1|\le1/4<m\); for \(s>16\), \(|B_1|<1/[2(s-1)]<1/\sqrt{s}\le m\). At \(s=1\), \(A_1=1\), \(B_1=0\), \(A'_1=-3/80\), matching the left target. Define
+\[
+ p_*=(A_1-1)/[(1-s)D],\qquad q_*=[2(1+(s-1)^2)]^{-1}
+\]
+for \(s>1\), and use the preceding constants for \(s\le1\). These functions are continuous at 1 and positive: \(A_1\le m<1\) for \(s>1\). As \(1<g(r)<r\) and \(g(r)<2\) for \(r>1\),
+\[
+ U=\frac{m^2-1}{1-s}>0,\qquad
+ 1-sU=\frac{g(r)^2-1}{s-1}>0.
+\]
+Their limiting values at 1 are \(3/40,37/40\), and the last bound of (1) holds since \(sm^2=g(r)^2<4\). All six strict inequalities (including positivity of \(p_*,q_*\)) hold uniformly with positive margins on the compact interval. Approximate the two continuous functions uniformly by polynomials using Weierstrass, then rationalize the finitely many coefficients. Sufficiently small uniform errors preserve every strict inequality by continuity of the displayed formulas. The exact factors preserve every stated zero. Fix any such rational polynomial pair \(p,q\).
+
+\section{Discrete and continuous dynamics}
+The squared radial update for the discrete iteration is
+\[
+ s'=s+s(1-s)U,\qquad 1-s'=(1-s)(1-sU).
+\]
+Thus nonzero radii move monotonically to \(s=1\) without crossing it. The limit follows by continuity and \(U>0\), and the final geometric rate follows from \(U(1)>0\) and (1). The angular changes \(\arg(A+iB)=O(|1-s|)\) are absolutely summable because \(A>0\); hence every nonzero orbit converges to a point on the fixed circle \(s=1\). Zero is fixed.
+
+The ODE \(\dot x=T(x)-x\), equivalently \(\dot z=z(A-1+iB)\), has
+\[
+ \dot s=2s(A-1),\qquad \dot\theta=B(s).
+\]
+At \(s_0=1/4\), \(A(s_0)=1\), \(B(s_0)>0\) and
+\(A'(s_0)=(1-s_0)(s_0-1/2)p(s_0)<0\).
+Thus the circle \(s=s_0\) is a hyperbolic attracting periodic orbit, and uniform \(x\) lies exactly on it. In particular the power and ODE conclusions differ at the same starting point.
+
+\section{A positive stochastic tensor}
+The inverse coordinate map defines rational polynomials \(T_i(x)\) with \(\sum_iT_i=1\) identically and \(T_i\ge\eta>0\) on \(\Delta\). For any multi-index \(\beta\) and \(N\ge|\beta|\), the multinomial falling-factorial identity yields
+\[
+ x^\beta=\sum_{|\alpha|=N}\frac{(\alpha)_\beta}{(N)_{|\beta|}}
+        \binom N\alpha x^\alpha .
+\]
+Here \((\alpha)_\beta=\prod_i(\alpha_i)_{\beta_i}\) and \((a)_b\) denotes the falling factorial. For each fixed \(\beta\) the coefficients differ from \((\alpha/N)^\beta\) by \(O_\beta(N^{-1})\), uniformly in \(\alpha\), by expansion of the finite products. Consequently the Bernstein coefficients \(t_{i,\alpha}\) of each \(T_i\) differ uniformly from \(T_i(\alpha/N)\) by a quantity tending to zero. They are rational and their sum in \(i\) is exactly 1 by the linear formula. Fix a sufficiently large finite \(N\) that every coefficient is at least \(\eta/2\).
+
+Define the order-\((N+2)\) tensor
+\[
+ P_{i,j,k_1,\ldots,k_N}=t_{i,\alpha(k_1,\ldots,k_N)},
+\]
+where \(\alpha\) is the histogram of the \(N\) remembered states, and \(j\) is the current state. Independently drawing the remembered states from \(x\) yields an occupation-conditioned transition matrix with every column equal to \(T(x)\). Its unique stationary vector is \(T(x)\), giving Property B. Contraction of the full tensor with \(x^{\otimes(N+1)}\) gives the same \(T(x)\), since the current slot contributes \(\sum_jx_j=1\). The source ODE is therefore exactly the one constructed above, not an arbitrary unimplemented polynomial vector field.
+
+\section{Positive-probability stochastic nonconvergence}
+With the source's pseudocount convention, \(x_n=(\mathbf1+\sum_{j=1}^n e_{J_j})/(n+3)\). The tensor gives conditional next-state law \(T(x_n)\). Write
+\[
+ x_{n+1}=x_n+a_{n+1}(T(x_n)-x_n+\xi_{n+1}),\qquad
+ a_{n+1}=(n+4)^{-1},
+\]
+where the bounded \(\xi_{n+1}\) is a martingale difference. Hence \(\sum a_{n+1}\xi_{n+1}\) converges almost surely by square summability.
+
+Fix an annulus \(K=\{a\le s\le b\}\), \(0<a<s_0<b<1/2\). For \(V=(s-s_0)^2\),
+\[
+ \nabla V\cdot(T-x)=4s(1-s)(s-s_0)^2(s-1/2)p(s)\le-c_0V
+\]
+on \(K\), for some \(c_0>0\). Bounded increments and Taylor's formula on the compact simplex therefore give, whenever \(x_n\in K\),
+\[
+ E[V(x_{n+1})\mid{\cal F}_n]\le V(x_n)-c_0 a_{n+1} V(x_n)+C a_{n+1}^2.
+\]
+Choose a sufficiently large multiple of three \(n_0\). A prescribed sequence with \(n_0/3\) visits to each state has positive probability (each transition has probability at least \(\eta/2\)); condition on it so \(x_{n_0}\) is uniform and \(V=0\). If \(\tau\) is the first subsequent exit from \(K\), summing the stopped conditional inequality yields
+\[
+ E[V(x_{t\wedge\tau})\mid{\cal F}_{n_0}]
+  \le C\sum_{n\ge n_0}a_{n+1}^2.
+\]
+At exit \(V\ge v_*=\min((s_0-a)^2,(b-s_0)^2)>0\). Choose \(n_0\) so the displayed bound is below \(v_*/2\). By Markov's inequality and \(t\to\infty\), the conditional probability of ever exiting is below \(1/2\).
+
+On the positive-probability event of no exit, convergence of \(x_n\) would force \(T(x_\infty)-x_\infty=0\): if any limiting drift coordinate were nonzero, summing its increments with \(\sum a_n=\infty\) and almost surely convergent martingale noise would contradict boundedness. Yet \(K\) has no fixed points since \(z\ne0\) and \(B>0\). This proves stochastic nonconvergence. Furthermore the standard almost-supermartingale convergence theorem \cite{robbins1971}, applied to the stopped inequality, gives convergence of \(V\) and finiteness of \(\sum_{n<\tau}a_{n+1}V(x_n)\). On no exit this implies \(V\to0\): the radii approach the periodic radius.
+
+\section*{Scope and prior work}
+The original paper exhibited the reverse separation (ODE convergence need not imply power convergence), and proved convergence in a restricted contraction regime; see also \cite{gleich2015}. Neither conclusion is contradicted. Stochastic approximation for vertex-reinforced walks follows classical work such as \cite{benaim1997}; the direct stopping argument above is adapted to the constructed tensor. Bernstein degree elevation is classical. Our example is positive, finite-order (not necessarily cubic), and has globally convergent power iterates but not a single common power-limit for all starts. It resolves the literal implication, not an additional uniqueness hypothesis or the separate decidability question.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent checked the strict radial construction, exact Bernstein tensor realization and stochastic stopping argument, and found no mathematical gap. This is AI review, not human or formal verification.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

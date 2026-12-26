@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Gaussian prime marks and the failure of Lindeberg necessity (1956)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct strongly additive real arithmetic functions with a standard Gaussian limiting distribution under the classical Erd\H{o}s--Kac normalization, for which the Lindeberg condition fails at every positive threshold. This answers Shapiro's 1956 necessity question negatively. The construction uses independent Gaussian marks on primes with variances \(\log p\); concentration converts an averaged Gaussian law into an almost-sure statement for a single deterministic arithmetic function.
+\end{abstract}
+\begin{slopquestion}
+For a strongly additive real function \(f\), put \(A_N=\sum_{p\le N}f(p)/p\) and \(B_N^2=\sum_{p\le N}f(p)^2/p\), and assume \(B_N\to\infty\). If the usual normalized empirical distribution of \((f(n)-A_N)/B_N\), \(1\le n\le N\), tends to the standard Gaussian law, must
+\[
+ L_N(\varepsilon)=B_N^{-2}\sum_{\substack{p\le N\\|f(p)|>\varepsilon B_N}}\frac{f(p)^2}{p}
+ \longrightarrow0
+ \qquad(\varepsilon>0)?
+\]
+\slopquestionsource{\href{https://www.pnas.org/doi/pdf/10.1073/pnas.42.7.426\#page=2}{H.~N.~Shapiro (1956), p.~427, equations (3)--(7).}}
+\end{slopquestion}
+\section{Construction}
+Let \(G_p\), indexed by the primes, be independent standard real Gaussian variables. Define
+\[
+ f(n)=\sum_{p\mid n}\sqrt{\log p}\,G_p.
+\]
+We show that almost every fixed choice of these marks gives a counterexample. In particular, the resulting arithmetic function need not be randomized when it is evaluated.
+Write \(\gamma\) for the standard Gaussian law and \(\Phi\) for its cumulative distribution function.
+
+\section{The Gaussian limit}
+For a fixed \(n\), the variable \(X_{n,N}=f(n)/\sqrt{\log N}\), considered over the marks, has centered Gaussian law with variance
+\[
+ v_{n,N}=\frac{\log\operatorname{rad}(n)}{\log N},
+ \qquad \operatorname{rad}(n)=\prod_{p\mid n}p.
+\]
+For \(n\) uniform on \(\{1,\ldots,N\}\), \(\log n/\log N\to1\) in probability, and
+\[
+ \frac1N\sum_{n\le N}\bigl(\log n-\log\operatorname{rad}(n)\bigr)
+ \le \sum_p\sum_{a\ge2}\frac{\log p}{p^a}<\infty.
+\]
+Indeed, \(\log n-\log\operatorname{rad}(n)=\sum_p\sum_{a\ge2:p^a\mid n}\log p\). Thus \(v_{n,N}\to1\) in probability, while \(0\le v_{n,N}\le1\). For any bounded continuous \(h:\mathbb R\to\mathbb R\),
+\[
+ \mathbb E_G F_{N,h}\longrightarrow\int h\,d\gamma,
+ \qquad F_{N,h}=\frac1N\sum_{n\le N}h(X_{n,N}).
+\]
+Here the expectation is over the marks: the expected test value conditional on \(n\) is a bounded continuous function of \(v_{n,N}\).
+
+Suppose now that \(h\) is \(L\)-Lipschitz. For two vectors \(G,G'\) of marks, the triangle and Cauchy--Schwarz inequalities give
+\begin{align*}
+ |F_{N,h}(G)-F_{N,h}(G')|
+ &\le \frac{L}{N\sqrt{\log N}}\sum_{p\le N}
+    \left\lfloor\frac Np\right\rfloor\sqrt{\log p}\,|G_p-G_p'|\\
+ &\le L\sqrt{\frac{C}{\log N}}\|G-G'\|_2,
+ \qquad C=\sum_p\frac{\log p}{p^2}<\infty.
+\end{align*}
+Dimension-free Gaussian concentration \cite{ledoux2001} therefore yields
+\[
+ \mathbb P\bigl(|F_{N,h}-\mathbb E F_{N,h}|>\eta\bigr)
+ \le 2\exp\left(-\frac{\eta^2\log N}{2L^2C}\right)
+ \qquad(\eta>0).
+\]
+Let \(N_j=\lfloor\exp(\sqrt j)\rfloor\). For each fixed bounded Lipschitz \(h\) and \(\eta>0\), these probabilities are summable along \(N_j\). Apply Borel--Cantelli to the countable family of piecewise-linear lower and upper approximations to \(1_{(-\infty,t]}\), with rational \(t\), rational transition widths tending to zero, and rational \(\eta>0\). On a probability-one event, every corresponding test average converges to its Gaussian integral. Squeezing and continuity of \(\Phi\) first at rational thresholds, then at all thresholds by monotonicity, prove
+\[
+ C_{N_j}(t):=\frac1{N_j}\#\{n\le N_j:X_{n,N_j}\le t\}\longrightarrow\Phi(t).
+\]
+The convergence extends to the full sequence. If \(N_j\le N<N_{j+1}\), put \(t_j=t\sqrt{\log N/\log N_j}\). The definitions give
+\[
+ \frac{N_j}{N}C_{N_j}(t_j)\le C_N(t)
+ \le\frac{N_j}{N}C_{N_j}(t_j)+\frac{N-N_j}N.
+\]
+Since \(N_{j+1}/N_j\to1\) and \(t_j\to t\), monotonicity and continuity of \(\Phi\) imply \(C_N(t)\to\Phi(t)\) for every \(t\).
+
+\section{Classical centering and scale}
+The independent centered series
+\[
+ \sum_p\frac{\sqrt{\log p}}pG_p,\qquad
+ \sum_p\frac{\log p}p(G_p^2-1)
+\]
+converge almost surely by the square-summable variance criterion: the variance sums are respectively \(\sum_p\log p/p^2\) and \(2\sum_p(\log p)^2/p^2\). The classical Mertens estimate \(\sum_{p\le N}\log p/p=\log N+O(1)\) now gives
+\[
+ A_N\longrightarrow A_\infty\in\mathbb R,\qquad
+ B_N^2=\log N+O(1)
+\]
+almost surely. Consequently \(A_N/B_N\to0\) and \(B_N/\sqrt{\log N}\to1\); the full-sequence Gaussian law just proved is also valid under Shapiro's normalization.
+
+\section{The Lindeberg sum does not vanish}
+Fix \(\varepsilon>0\). The independent centered series
+\[
+ \sum_p\frac{\log p}p
+ \left(G_p^2\,1_{\{|G_p|\ge2\varepsilon\}}-
+             \mathbb E[G^2\,1_{\{|G|\ge2\varepsilon\}}]\right)
+\]
+converges almost surely by the same variance-summability argument. For \(p>N^{1/2}\) with \(|G_p|\ge2\varepsilon\) one has \(|f(p)|\ge\sqrt2\,\varepsilon\sqrt{\log N}>\varepsilon B_N\) eventually. Hence
+\[
+ \liminf_{N\to\infty}L_N(\varepsilon)
+ \ \ge\ \frac{1}{2}\mathbb E[G^2\,1_{\{|G|\ge2\varepsilon\}}]\ >0.
+\]
+A countable intersection over rational \(\varepsilon>0\), followed by monotonicity, makes this true for all real \(\varepsilon>0\) on the same probability-one event. Taking any fixed realization in the intersection establishes the claimed deterministic counterexample.
+
+In fact the exact limiting Lindeberg sum is
+\[
+ \lim_{N\to\infty}L_N(\varepsilon)
+ =\int_0^1\mathbb E\bigl[G^2\,1_{\{|G|\sqrt u>\varepsilon\}}\bigr]\,du
+ =\mathbb E[(G^2-\varepsilon^2)_+].
+\]
+To see this, the finite measures
+\[
+ \nu_N=\frac1{\log N}\sum_{p\le N}\frac{\log p}pG_p^2
+       \delta_{(\log p/\log N,G_p)}
+\]
+converge weakly almost surely to \(du\otimes g^2\gamma(dg)\) on \([0,1]\times\mathbb R\). For rational endpoints \(a,b,c,d\), apply the independent centered series argument to \(G_p^2\,1_{\{c<G_p\le d\}}\) and subtract its sums at \(N^a,N^b\); Mertens' estimate gives the correct rectangle mass \((b-a)\int_c^d g^2\,d\gamma(g)\). The total masses tend to one, and rational rectangles together with marginal cutoffs establish tightness and weak convergence. The set \(\{|g|\sqrt u>\varepsilon\}\) has boundary of measure zero under the limit; sandwiching its moving threshold \(\varepsilon B_N/\sqrt{\log N}\) proves the stated formula. The final identity follows by integrating the indicator in \(u\).
+
+\section{Scope}
+Shapiro \cite{shapiro1956} proved sufficiency of the condition, and its conjectural necessity was reiterated by Delange and Halberstam \cite{delangehalberstam1957} and Hildebrand \cite{hildebrand1987}. The familiar necessity theorem within Kubilius's class \(H\) \cite[Theorem 12.2]{elliott1980} is not contradicted: our scale has \(B_{\lfloor N^c\rfloor}^2/B_N^2\to c\) for \(0<c<1\), so the small-prime truncation criterion defining that class fails. The variant normalization with sums over prime powers rather than primes also gives the counterexample, because the extra absolute mean and second-moment sums have finite expectations:
+\[
+ \sum_p\sum_{a\ge2}\frac{\sqrt{\log p}\,\mathbb E|G|}{p^a}<\infty,\qquad
+ \sum_p\sum_{a\ge2}\frac{\log p}{p^a}<\infty.
+\]
+The strict cutoff \(p<N,n<N\) in the original paper has identical limits by replacing \(N\) throughout by \(N-1\).
+\section*{AI Usage}
+OpenAI Dot developed the probabilistic construction and proof and prepared the note as part of SLOP \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent AI mathematical review verified the exact original formulation, the Gaussian concentration estimate, almost-sure normalization, full-sequence convergence, and the nonvanishing Lindeberg sum. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

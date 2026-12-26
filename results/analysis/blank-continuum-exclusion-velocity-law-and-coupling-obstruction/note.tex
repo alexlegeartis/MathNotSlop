@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Velocity laws and a coupling obstruction for continuum exclusion (Blank, 2009/10)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For parallel weak-normalization continuum exclusion with arbitrary bounded nonnegative iid attempted speeds, we prove the deterministic velocity law for every fixed-density configuration, including its sharp saturated-flow region. The proof uses a min-plus path expansion, subadditivity of expected cost, and concentration over independent time rows. A separate pair of periodic equal-density configurations obstructs nearly successful coupling, even for a nondegenerate continuous speed law: uniform bounded-distance matching leaves a strictly positive defect density at every time. Without defined density the velocity limit itself can fail.
+\end{abstract}
+\begin{slopquestion}
+Section 7.6 asks for a law of large numbers for the time-average velocity in the random setting, and conjectures nearly successful coupling of equal-density weak-normalization processes for every nontrivial iid speed law.
+\slopquestionsource{\href{https://arxiv.org/pdf/0904.4585v2\#page=26}{Blank, Section 7.6, p.26, 2009}; \cite{blank2010}.}
+\end{slopquestion}
+We address the first clause for the nonnegative iid weak-normalization model and well-defined density used in the paper's random velocity theorem. We do not assert this for strong normalization or arbitrary bidirectional dynamics. If one omits the density assumption even in the weak model, an explicit counterexample is given below.
+
+\section{Min-plus velocity law}
+In the point-particle version, weak normalization is
+\[
+ x_i(t+1)=\min\{x_i(t)+V_i(t),x_{i+1}(t)\},
+ \qquad i\in\mathbb Z,
+\]
+with admissible nondecreasing initial coordinates and iid \(V_i(t)\in[0,v]\). This recurrence preserves order and nonnegative displacements. In the radius-\(r\) model, use \(y_i(t)=x_i(t)-2ri\) to obtain the point recurrence with unchanged displacements. A well-defined finite positive density \(\rho\) implies a right-hand spacing slope \(a=1/\rho\) (or \(1/\rho-2r\) after the shift), by inversion of the counting function. The following theorem only needs the spacing slope.
+\begin{theorem}
+There is a deterministic \(c(a)\) depending only on the attempted-speed law, such that for every initial profile satisfying
+\[
+ \lim_{k\to\infty}\frac{x_{i+k}(0)-x_i(0)}{k}=a\in[0,\infty],
+\]
+almost surely \((x_i(t)-x_i(0))/t\to c(a)\). One probability-one event works simultaneously for every \(i\) and every such profile with any finite or infinite slope. Writing \(m=\mathop{\rm ess\,inf}V\) and \(\mu=EV\), \(c\) is nondecreasing, concave and 1-Lipschitz for finite \(a\), with \(c(a)=a\) for \(a\le m\), and \(c(\infty)=\mu\). For any nonconstant \(V\) and finite \(a>m\),
+\[
+ m<c(a)<\min(a,\mu).
+\]
+For constant attempted speeds \(c(a)=\min(a,\mu)\).
+\end{theorem}
+\begin{proof}
+Expand the recurrence backward from \((i,t)\). Each of the \(t\) steps decreases time by one and either stays at label \(j\) with cost \(V_j(s)\), or increments its label by one with zero cost. If the total number of increments is \(k\), add terminal cost \(x_{i+k}(0)\). For an affine initial profile \(x_{i+k}(0)=x_i(0)+ak\), this is equivalent to taking cost \(a\) on every increment; denote the minimum path cost by \(F^-_{i,t}(a)\). In general, comparing every path gives
+\[
+ |x_i(t)-x_i(0)-F^-_{i,t}(a)|
+ \le\max_{0\le k\le t}|x_{i+k}(0)-x_i(0)-ak|=o(t),        \tag{1}
+\]
+where the final estimate follows by separating a fixed finite set of indices from those with error at most \(\varepsilon k\).
+
+By row reversal, \(F^-_{i,t}(a)\) has the distribution of \(F_t(a)\), the analogous minimum cost over forward paths of length \(t\) starting from a fixed label and time zero. Set \(b_t(a)=E F_t(a)\). Append an optimal path of length \(s\) to an optimal length-\(t\) path, using a fixed tie-breaking rule. The endpoint after the first \(t\) steps is determined by the first \(t\) independent time rows. Conditional on it, the optimal remaining cost has law \(F_s(a)\) by independence and spatial stationarity. Hence \(b_{t+s}\le b_t+b_s\), and Fekete's lemma gives \(c(a)=\inf_t b_t(a)/t=\lim_t b_t(a)/t\).
+
+Changing a whole time row changes every path cost by at most \(v\), hence also the minimum by at most \(v\). The \(t\) rows are independent, and only finitely many labels occur in the paths. Bounded-difference concentration \cite{mcdiarmid1989} yields, for \(v>0\),
+\[
+ P(|F^-_{i,t}(a)-b_t(a)|>\varepsilon t)
+ \le2\exp(-2\varepsilon^2t/v^2).
+\]
+Borel--Cantelli gives almost sure convergence to \(c(a)\). Intersect over integer \(i\) and rational \(a\ge0\), then extend to all real \(a\) using \(0\le F^-_{i,t}(a')-F^-_{i,t}(a)\le t(a'-a)\) for \(a'\ge a\), also valid for expectations. Equation (1) gives the desired simultaneous event. The \(v=0\) case is trivial.
+
+Each \(F_t(a)/t\) is the minimum of affine functions of \(a\) with slopes in \([0,1]\). This proves the asserted concavity, monotonicity and Lipschitz bound after expectation and limit. All-increment and all-stay paths give \(c(a)\le a,\mu\), while each edge costs at least \(\min(a,m)\), proving saturation and the constant-law case.
+
+For nonconstant \(V\) and \(a>m\), \(c(a)\le EF_1(a)=E\min(a,V)<a\). Choose \(\ell<h\) with both \(P(V\le\ell)>0\) and \(P(V\ge h)>0\). Compare two paths of length \(L\): all stays at label zero, and one increment followed by all stays at label one. On an event of positive probability, the first costs at least \(Lh\) and the second at most \(a+(L-1)\ell\), since the respective stay samples are disjoint. Choose \(L\) large so the latter is strictly smaller. Taking the minimum proves \(b_L<L\mu\), hence \(c(a)<\mu\).
+
+For the lower strict bound, fix \(\theta>0\) and \(q=Ee^{-\theta(V-m)}<1\). Any path with cost at most \((m+\delta)t\) has at most \(\eta t=\delta t/(a-m)\) increments. For a fixed path with \(k\le\eta t\) increments, its independent stay excesses above \(m\) sum to at most \(\delta t\), an event of probability at most \(e^{\theta\delta t}q^{t-k}\). Union over the binary path choices; for small \(\eta\le1/2\), writing \(H(\eta)=-\eta\log\eta-(1-\eta)\log(1-\eta)\), their count is at most \((t+1)e^{t H(\eta)}\). Thus
+\[
+ P(F_t(a)\le(m+\delta)t)\le(t+1)
+ \exp(t[H(\eta)+\theta\delta+(1-\eta)\log q]).
+\]
+For sufficiently small positive \(\delta\) the exponent coefficient is negative, so the marginal equality for backward paths and Borel--Cantelli give \(c(a)\ge m+\delta\).
+
+Finally \(c(a)\to\mu\) as \(a\to\infty\). A minimizing path costs at most \(vt\), so has at most \(\eta t=(v/a)t\) increments. For large \(a\), take \(\eta\le1/2\) and \(\eta\mu\le\varepsilon/2\). Cost at most \((\mu-\varepsilon)t\) requires the stay costs to fall at least \(\varepsilon t/2\) below their mean, since the increments have nonnegative cost. Hoeffding's inequality and the same path count bound this probability by \((t+1)\exp(t[H(\eta)-\varepsilon^2/(2v^2)])\), exponentially small for sufficiently large \(a\). This gives \(c(a)\ge\mu-\varepsilon\), as desired. For an infinite-slope profile, each finite \(A\) admits a finite \(C_A\) with \(x_{i+k}(0)-x_i(0)\ge Ak-C_A\) for all \(k\ge0\). The path lower bound is \(F^-_{i,t}(A)-C_A\), whereas the all-stay upper bound has asymptotic mean \(\mu\) by the strong law at label \(i\). Intersect the earlier universal event with these strong laws over countably many \(i\). The claimed \(c(\infty)\) follows.
+\end{proof}
+The proof uses classical subadditivity and directed path-cost ideas, not a new subadditive theorem. Blank's later \cite{blank2012} computes the exact two-point law \(V\in\{0,w\}\). For \(V=m+wB\), \(B\) Bernoulli with parameter \(p\), shifting \(x_i(t)\) by \(-m(i+t)\) reduces the case \(a\ge m\) to this prior formula:
+\[
+ c(a)=m+\tfrac12\left(a-m+w-\sqrt{(a-m+w)^2-4pw(a-m)}\right),
+\]
+with \(c(a)=a\) below \(m\). This is only an affine shift of known integrable law. We do not claim firstness for a general path-law theorem: two other related 2012 articles \cite{blank2012mprf,blank2012dok} were not available in full in our priority screen.
+
+\section{Failure of nearly successful coupling}
+Take iid \(V\sim{\rm Uniform}[1,2]\), \(v=2\), and point particles. Whenever every gap is at most 1, each actual step moves to the next particle's former position. This persists, so the unlabeled position set stays fixed, irrespective of how attempted speeds are coupled.
+
+Consider the following configurations of common density \(5/2\):
+\[
+\begin{split}
+ X={}&\{40k+j/4:k\in\mathbb Z,\ 0\le j<80\}\\
+    &{}\cup\{40k+20+j:k\in\mathbb Z,\ 0\le j<20\},\\
+ Y={}&\{2j/5:j\in\mathbb Z\}.
+\end{split}
+\]
+Each period of length 40 contains 100 points and every gap is at most 1. Thus the position sets remain fixed at all times. By the source's Lemma 4.1, its dynamical pairing pairs particles only at distances at most \(v=2\). But the 80 particles of \(X\) in \([40k,40k+20)\) have at most 61 possible partners from \(Y\) in the enlarged interval \([40k-2,40k+22]\), since its length is 24 and \(Y\) has spacing \(2/5\). At least 19 particles in each such group must remain unpaired under any one-to-one partial pairing with the required distance bound. Over long intervals the defect density is at least \(19/40\), uniformly in time and all attempted-speed couplings. This refutes the universal nearly successful coupling conjecture even for a continuous nonconstant speed distribution.
+
+\paragraph{Stationary-law companion (prior mechanism).}
+Randomize each periodic position set by a uniform phase on \([0,40)\). The resulting indistinguishable-point-process laws are translation invariant and spatially ergodic, since translations act transitively on their compact phase orbit, and stationary because every realization is dynamically fixed. They have the same density but distinct gap patterns. Blank \cite{blank2014} already gives this saturated-gap nonuniqueness mechanism on the finite circle, so the periodic-line instance is a prior-credited companion, not counted as another original solution. This does not claim temporal ergodicity of the fixed configurations, nor contradict his later ergodicity theorem requiring positive probability of arbitrarily small jumps.
+
+\section{Why density matters}
+With the same uniform speed law, choose initial gaps in \((0,1]\) on the positive half-line, alternating between \(1/4\) and \(3/4\) in successive blocks of lengths \(2^{2^j}\); take any fixed positive gap at most 1 on the negative side. The successive block lengths dominate the sum of all earlier blocks. Again \(x_i(t)=x_{i+t}(0)\), so the average speed of particle zero has subsequential limits \(1/4\) and \(3/4\) at block endpoints. The configuration has no defined density. Thus the LLN clause, if interpreted to omit density, is literally false even in weak normalization; the preceding theorem gives its density-conditioned form.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent verified the min-plus law, strict shape bounds, exact coupling defect and scope. This is AI review, not human or formal verification.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

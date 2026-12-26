@@ -1,0 +1,7 @@
+# Proof map
+
+**OP7.1.** Positive solutions eventually increase with increments at least one. The ratios tend to one and concavity bounds the increments. Taylor expansion gives a stable increment recurrence \(d_{n+1}=1+rd_n+C_2d_n^2/x_{n-1}+C_3d_n^3/x_{n-1}^2+O(n^{-3})\). Stable geometric convolution successively establishes \(d_n=A+O(1/n)\), \(d_n=A+B/n+O(\log n/n^2)\), and \(d_n=A+B/n+(D\log n+E)/n^2+O(\log^2 n/n^3)\), where the coefficients are explicitly stated in the note. Summability yields the constant \(C=\lim(x_n-An-B\log n)\), and harmonic/integral tails give the full actual five-term expansion with \(O(\log^2 n/n^2)\) remainder. Time shifting makes every coefficient positive. The original ratio convergence and formal leading coefficients are credited.
+
+**Conjecture 8.2.** In either literal or intended base-index convention the fraction is affine-over-affine in the oldest effective lag. Its determinant \(N_1Q_0-N_0Q_1\) is a nonzero polynomial, verified by pair structure in each case. Thus the rational state shift has a rational inverse on the locus of algebraically independent coordinates. The generated field and full transcendence degree are preserved, so almost every positive initialization remains algebraically independent at every future step, excludes 1, and is nontrivial forever. The earlier theorem for narrower Eq. (8.1) and Yang's convergence theorem are credited.
+
+Independent root mathematical review passed. No OP4.6 or all-orders claim.

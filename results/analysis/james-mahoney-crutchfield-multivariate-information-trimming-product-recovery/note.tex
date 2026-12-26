@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Multivariate sufficient statistics and exact local recovery (James--Mahoney--Crutchfield, 2017)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two conjectures on multivariate information trimming ask whether simultaneous replacement by local sufficient statistics preserves all correlation atoms and the usual common-information quantities. One elementary conditional product identity establishes both statements for any number of discrete variables, and shows that every functional monotone under independent local stochastic maps is preserved. For approximate local summaries the total-correlation loss is precisely the KL error of optimal product reconstruction, with sharp bounds by the individual sufficiency defects.
+\end{abstract}
+\begin{slopquestion}
+Section IV conjectures that local sufficient-statistic trimming preserves the multivariate information interactions for any number of variables, and separately that it preserves the common informations (including G\'acs--K\"orner, Wyner and exact common information).
+\slopquestionsource{\href{https://arxiv.org/pdf/1702.01831v1\#page=5}{James, Mahoney and Crutchfield, Section IV, 2017}; \cite{james2017}.}
+\end{slopquestion}
+The source proves the two- and three-variable Shannon cases by eliminating atoms of information diagrams. Tyagi \cite{tyagi2013} already proves pairwise sufficient-statistic invariance for mutual information and G\'acs--K\"orner and Wyner information. The argument below generalizes these facts simultaneously rather than claiming new pairwise invariance or a new data-processing principle.
+
+\section{Exact local product recovery}
+Let \(X=(X_1,\ldots,X_n)\) be discrete with \(n\ge2\), and \(T_i=f_i(X_i)\) be sufficient for \(X_{-i}\) as a statistic of \(X_i\), i.e. \(I(X_i;X_{-i}\mid T_i)=0\). Minimality is unnecessary. Put \(T=(T_i)\) and \(K_i(dx_i\mid t_i)=P(X_i\in dx_i\mid T_i=t_i)\), with arbitrary definition at zero-probability values.
+\begin{theorem}
+The exact law factors as
+\[
+ P_{X,T}(dx,dt)=P_T(dt)\prod_i K_i(dx_i\mid t_i).             \tag{1}
+\]
+Thus \(P_T\) and \(P_X\) are convertible in both directions by independent local stochastic maps.
+\end{theorem}
+\begin{proof}
+Because \(T_{-i}\) is a function of \(X_{-i}\), sufficiency gives for every bounded measurable \(\phi_i\)
+\[
+ E[\phi_i(X_i)\mid T,X_{-i}]=E[\phi_i(X_i)\mid T_i].
+\]
+Condition on \(T\) and iteratively take out each factor in \(E[\prod_i\phi_i(X_i)\mid T]\) by the tower property. Previously removed factors are functions of \(T\); remaining factors other than \(i\) are measurable in \(X_{-i}\). The product of conditional expectations establishes (1), by rectangle indicator uniqueness. The deterministic local encoders act in one direction; the independent conditional kernels in (1) reconstruct the original joint law in the other.
+\end{proof}
+This is recovery in distribution, not samplewise recovery of discarded values. The same proof holds on standard Borel spaces by regular conditional probabilities and a monotone class argument. It also holds for independent local stochastic encoders \(P(T\mid X)=\prod_iP(T_i\mid X_i)\) with the same sufficiency property: given \((T_i,X_{-i})\), conditioning additionally on \(T_{-i}\) cannot change the conditional law of \(X_i\).
+
+\section{Every multivariate Shannon interaction}
+For deterministic summaries and finite Shannon entropy, write \(h_i=H(X_i\mid T_i)\). For arbitrary subsets \(A,B\subseteq[n]\), including empty ones, the entropy of \((X_A,T_B)\) is
+\[
+ H(X_A,T_B)=H(T_{A\cup B})+\sum_{i\in A}h_i.              \tag{2}
+\]
+Indeed \(T_{A\cup B}\) is a deterministic function of \((X_A,T_B)\), and applying (1), then conditioning only on \(T_{A\cup B}\), leaves each discarded coordinate independently distributed by its own \(K_i\).
+
+By uniqueness of the signed atom representation of the entropy set function (equivalently, M\"obius inversion), the full \(2n\)-variable information diagram thus consists of the \(T\)-diagram with each \(X_i\) enclosing \(T_i\), and one private atom of size \(h_i\) belonging to \(X_i\) alone. There are no other new atoms. This answers the interaction conjecture directly, without eliminating the exponentially many atoms individually.
+
+More algebraically, any finite balanced entropy combination \(F(X)=\sum_{A\subseteq[n]}c_A H(X_A)\), with \(\sum_{A\ni i}c_A=0\) for each \(i\), is preserved by (2). Examples include total correlation, dual total correlation, all co-information of distinct indices, mixed conditional mutual informations, and each numerator \(\sum_{C\in\mathcal P}H(X_C)-H(X)\) in the multivariate partition-information minimum of \cite{chan2015}; their minimum after division by \(|\mathcal P|-1\) is likewise invariant. Unbalanced expressions such as a single-coordinate entropy are not generally preserved.
+
+For stochastic encoders meeting exact sufficiency, the balanced (not full diagram) conclusion follows from
+\[
+ H(X_A,T_A)=H(T_A)+\sum_{i\in A}H(X_i\mid T_i)
+ =H(X_A)+\sum_{i\in A}H(T_i\mid X_i).
+\]
+The entropy corrections are still coordinatewise.
+
+\section{Common informations}
+Bidirectional local stochastic conversion implies equality of every functional monotone under such maps, by applying monotonicity in both directions. For example, R\'enyi total correlation \(D_\alpha(P_X\|\prod_iP_{X_i})\) has this property, since local product maps send the product of marginals to the corresponding product of marginals. The general local-processing perspective is classical; here are direct proofs for every common information explicitly named in the source.
+
+\paragraph{G\'acs--K\"orner.}
+A common deterministic function \(W\) of each \(X_i\) is in particular a function of \(X_{-i}\) for each \(i\). Sufficiency implies \(I(W;X_i\mid T_i)=0\), hence \(H(W\mid T_i)=H(W\mid X_i,T_i)=0\). Thus every common function of all \(X_i\) is a common function of all \(T_i\), and the reverse is immediate. The maximum entropy of such a function is unchanged. This generalizes the pairwise argument of \cite{tyagi2013}.
+
+\paragraph{Wyner.}
+For a joint extension \(W\) making all \(X_i\) conditionally independent, the local functions \(T_i\) are likewise independent given \(W\), and \(I(W;T)\le I(W;X)\). Conversely take any extension making all \(T_i\) conditionally independent, and reconstruct from these by (1). The resulting \(X_i\) are conditionally independent given \(W\) and the original marginal is exact; \(W\to T\to X\) and \(T\) is a deterministic function of \(X\), so \(I(W;X)=I(W;T)\). The infima agree.
+
+\paragraph{Exact common information.}
+Both conversions used for Wyner preserve the law of \(W\) itself, thus the admissible distributions of a conditionally-independent latent simulation variable coincide. In particular the one-shot common entropy \(\inf H(W)\) is identical. Finite-block exact distributed simulation protocols for independent copies convert in both directions by these same coordinatewise local maps without changing the common message or its codelength. Therefore the exact common information rate of \cite{kumar2014} is unchanged as well. This also covers other conditional-product latent costs depending only on the common variable's law, such as support size or its R\'enyi entropy.
+
+No arbitrary private-noise-sensitive functional is asserted invariant. The conclusion covers the source's named measures and, more generally, the local stochastic processing monotones.
+
+\section{Sharp approximate reconstruction}
+For arbitrary deterministic local summaries, without sufficiency, define \(\epsilon_i=I(X_i;X_{-i}\mid T_i)\) and let \(Q_X\) be the marginal reconstructed by \(P_T\prod_iK_i\). For finite alphabets (or finite relevant entropies),
+\begin{theorem}
+Writing \(\operatorname{TC}(X)=\sum_i H(X_i)-H(X)\), one has
+\[
+ \delta:=D(P_X\|Q_X)=\operatorname{TC}(X)-\operatorname{TC}(T),
+ \qquad \max_i\epsilon_i\le\delta\le\sum_i\epsilon_i.      \tag{3}
+\]
+Both bounds are sharp. Moreover \(Q_X\) minimizes the forward KL divergence among all fiber-supported product local reconstructions with fixed law \(P_T\).
+\end{theorem}
+\begin{proof}
+Each \(K_i\) is concentrated on its summary fiber, so the joint law of \((X,T)\) is obtained from the \(X\)-marginal by adding its deterministic summary. Take the expected conditional log likelihood ratio
+\(\log P(X\mid T)-\sum_i\log P(X_i\mid T_i)\) to obtain the exact entropy expression \(\sum_iH(X_i\mid T_i)-H(X\mid T)\), which equals the stated total-correlation difference.
+
+Replace coordinates by their summaries one at a time in any chosen order. Replacing coordinate \(i\) reduces total correlation by \(I(X_i;Z_{-i}\mid T_i)\), with \(Z_{-i}\) the other current coordinates (some replaced, some original). This is in \([0,\epsilon_i]\) by conditional data processing. Summing proves the upper bound; put any specified \(i\) first to prove the lower bound. For sharp lower and upper constants, take \(X_1=X_2\) a fair bit, \(T_1\) constant and \(T_2=X_2\), so \(\delta=\epsilon_1\), \(\epsilon_2=0\). For equality of the upper bound with both defects nonzero, let \(X_1=X_2=(A,B)\) consist of two independent fair bits and \(T_1=A,\ T_2=B\): then \(\delta=2\) bits and \(\epsilon_1=\epsilon_2=1\) bit. Independent dummy indices extend these examples if desired.
+
+For any other fiber-supported independent kernels \(L_i\), the same log likelihood ratio calculation gives
+\[
+ D(P_X\|P_T\textstyle\prod_iL_i)
+ =\delta+\sum_i E\,D(K_i(\cdot\mid T_i)\|L_i(\cdot\mid T_i)),
+\]
+where the left side means the reconstructed marginal. The identity extends to an infinite divergence, and proves optimality.
+\end{proof}
+In particular the total-correlation loss vanishes exactly under simultaneous sufficiency. With natural logs, Pinsker gives \(\|P_X-Q_X\|_{\rm TV}\le\sqrt{\delta/2}\). These quantitative facts concern reconstruction, not continuity of every common information under approximate sufficiency.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent verified the simultaneous factorization, augmented entropy identity, named common-information equalities and sharp KL reconstruction bounds. This is AI review, not human or formal verification.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

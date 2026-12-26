@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Two difference-equation questions of Stevi\'c (2007): asymptotic increments and generic nontriviality}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a critical nonlinear recurrence we prove a five-term asymptotic expansion for every positive solution, resolving a question of Stevi\'c. A stable recurrence for successive increments controls the actual error, rather than only a formal expansion. We also prove his conjecture on nontrivial solutions of a generalized Putnam equation: almost every positive initialization is nontrivial forever, by a birational state transition.
+\end{abstract}
+\begin{slopquestion}
+Open Problem 7.1 asks to find asymptotics of unbounded positive solutions of equation (7.2). Conjecture 8.2 asks whether equation (8.4) has a solution which is not eventually equal to unity.
+\slopquestionsource{\href{https://doi.org/10.1155/2007/56813}{Stevi\'c, pp.16--18, 2007}; \cite{stevic2007}.}
+\end{slopquestion}
+
+\section{A five-term expansion (Open Problem 7.1)}
+Consider
+\[
+ x_{n+1}=1+x_n^{1+r}/x_{n-1}^r,\qquad
+ x_{-1},x_0>0,\quad 0<r<1.
+\]
+Define \(A=1/(1-r)\), \(C_2=r(1+r)/2\), \(C_3=r(1+r)(r-1)/6\), and \(B=C_2 A^2\).
+\begin{theorem}
+Every such solution is eventually increasing, diverges, and for some real constant \(C\) has the expansion
+\[
+ x_n=An+B\log n+C+
+ \frac{(B^2/A)\log n+B/2-D-E}{n}
+ +O(\log^2n/n^2),
+\]
+where \(D=-B^2/A\) and \(E=A[B+C_2(2B-C+A)+C_3 A]\).
+For \(r=1/2\) it becomes
+\[
+ x_n=2n+\tfrac32\log n+C+
+ \frac{\tfrac98\log n+\tfrac34C-\tfrac{37}{8}}{n}
+ +O(\log^2n/n^2).
+\]
+A sufficiently large fixed time shift produces a solution with all five coefficients strictly positive, as envisaged in the source.
+\end{theorem}
+\begin{proof}
+Put \(d_n=x_n-x_{n-1}\). If all increments stayed negative eventually, the sequence would decrease to \(L\ge1\) (all \(x_n>1\) for \(n\ge1\)). The limit equation is impossible, \(L=1+L\). Once \(d_n\ge0\), the next increment
+\[
+ d_{n+1}=1+x_n[(x_n/x_{n-1})^r-1]\ge1.
+\]
+Thus the sequence is eventually increasing, \(x_n\ge n-O(1)\). On this tail \(u_n=x_n/x_{n-1}\ge1\) and \(u_{n+1}=1/x_n+u_n^r\); a large constant \(M\) with \(M^r+1\le M\) bounds all \(u_n\). The limit superior satisfies \(L'\le(L')^r\), so \(u_n\to1\), in line with \cite{stevicratio2007}. Concavity of \(u^r\) on \([1,\infty)\) yields \(d_{n+1}\le1+ru_n d_n\). Since \(ru_n\) is eventually bounded above by a constant strictly less than 1, the increments are bounded.
+
+Expanding \(x_{n-1}[(1+d_n/x_{n-1})^{1+r}-(1+d_n/x_{n-1})]\) gives
+\[
+ d_{n+1}=1+rd_n+C_2d_n^2/x_{n-1}+C_3d_n^3/x_{n-1}^2+O(n^{-3}). \tag{1}
+\]
+We repeatedly use the elementary fact that \(e_{n+1}=re_n+O(\log^p n/n^q)\), \(p\ge0,q>0\), implies \(e_n=O(\log^p n/n^q)\). Iterate, split the sum at \(n/2\), and bound the earlier part by \(O(nr^{n/2})\) and the later part by the geometric series times \(O(\log^p n/n^q)\).
+
+Subtract \(A=1+rA\) in (1). The forcing is \(O(1/n)\), so \(d_n=A+O(1/n)\) and \(x_n=An+O(\log n)\). Substituting these into (1) gives forcing \(C_2A/n+O(\log n/n^2)\). The comparison sequence \(A+B/n\) has the same forcing to this accuracy because \((1-r)B=C_2A\). Thus
+\[
+ d_n=A+B/n+O(\log n/n^2).
+\]
+Summing yields existence of \(C=\lim_n(x_n-An-B\log n)\) and \(x_n=An+B\log n+C+O(\log n/n)\). Expanding the rational expressions now gives
+\[
+\begin{aligned}
+ d_n^2/x_{n-1}
+  &=A/n+[-B\log n+2B-C+A]/n^2+O(\log^2n/n^3),\\
+ d_n^3/x_{n-1}^2&=A/n^2+O(\log n/n^3).
+\end{aligned}
+\]
+Compare (1) with \(w_n=A+B/n+(D\log n+E)/n^2\), for which
+\[
+ w_{n+1}-1-rw_n=(1-r)B/n+
+ [(1-r)D\log n+(1-r)E-B]/n^2+O(\log n/n^3).
+\]
+Matching coefficients gives the displayed \(D,E\), and the elementary stable recurrence estimate gives \(d_n-w_n=O(\log^2 n/n^3)\).
+
+Finally, since \(\sum_j|d_j-A-B/j|<\infty\), use \(H_n=\log n+\gamma+1/(2n)+O(n^{-2})\) and sum the increment tails. Integral comparison gives \(\sum_{j>n}\log(j)/j^2=(\log n+1)/n+O(\log n/n^2)\), \(\sum_{j>n}1/j^2=1/n+O(n^{-2})\), and the remainder tail \(O(\log^2 n/n^2)\). This yields the five stated terms. The \(r=1/2\) expression is substitution. Under a fixed shift \(n\mapsto n+m\), the constant \(C\) increases by \(Am\) and the constant coefficient in the numerator of the \(1/n\) term increases by \(Bm\). Since \(A,B,B^2/A>0\), a sufficiently large shift has all five positive coefficients.
+\end{proof}
+The source's Remark 7.2 states that its formal coefficient approach did not establish the actual asymptotic. The displayed \(r=1/2\) leading coefficients and earlier ratio-convergence theorem \cite{stevicratio2007} are prior results. The actual five-term formula with controlled remainder holds for every positive initialization, for fixed \(r\); no all-orders or \(r\uparrow1\) uniformity is asserted.
+
+\section{Generic nontriviality (Conjecture 8.2)}
+For \(k\ge0\), \(j<l\), \(s<t\) in \(\{0,\ldots,k+1\}\), \(s+t<j+l\), and \(A_0\ge0\), consider the generalized Putnam recurrence
+\[
+ x_{n+1}
+ =\frac{\sum_{i\in H\setminus\{j,l\}}x_{n-i}+x_{n-j}x_{n-l}+A_0}
+        {\sum_{i\in H\setminus\{s,t\}}x_{n-i}+x_{n-s}x_{n-t}+A_0}.
+ \tag{2}
+\]
+We allow both the printed base index \(H=\{0,\ldots,k\}\) and the natural intended \(H=\{0,\ldots,k+1\}\). The parameter order ensures distinct product pairs.
+\begin{theorem}
+For either base index convention, Lebesgue-almost every positive initial vector, in a dense \(G_\delta\) set, produces a positive solution with no term equal to 1.
+\end{theorem}
+\begin{proof}
+Write the right side as \(F(u)=N(u)/Q(u)\), in lag variables \(u_i=x_{n-i}\). Both polynomials are positive on the positive orthant. Let \(h=k+1\), or \(h=k\) if the literal smaller base is used and neither pair contains \(k+1\). Thus \(h\) is the oldest effective lag. Both polynomials are affine in \(u_h\):
+\[
+ N=N_1u_h+N_0,\qquad Q=Q_1u_h+Q_0.
+\]
+We show \(\Delta=N_1Q_0-N_0Q_1\) is a nonzero polynomial in the younger variables.
+
+If \(h\in H\), then the base includes all effective lags and
+\[
+ N-Q=(u_j-1)(u_l-1)-(u_s-1)(u_t-1)\ne0
+\]
+as a polynomial. If neither pair contains \(h\), \(N_1=Q_1=1\), giving \(\Delta=-(N-Q)\ne0\). Otherwise choose one pair with \(h\), put its partner unequal to 1 and positive, and set all other younger lags to 1. The other pair is distinct, so its deviation product is zero. At \(u_h=1\) the fraction is 1, whereas at positive \(u_h\ne1\) it is not 1. Hence it genuinely depends on \(u_h\), proving \(\Delta\ne0\).
+
+If \(h\notin H\), it must appear in at least one pair. If it appears in exactly one, one of \(N_1,Q_1\) is a nonzero younger variable and the other zero; the remaining independent numerator or denominator is nonzero, proving the claim. If it appears in both with distinct partners \(i,i'\), write \(S_0=A_0+\sum_{q=0}^{k}u_q\) and obtain \(N=u_i u_h+S_0-u_i\), \(Q=u_{i'}u_h+S_0-u_{i'}\). Then \(\Delta=(u_i-u_{i'})S_0\ne0\).
+
+The state transition \(u\mapsto(F(u),u_0,\ldots,u_{h-1})\) has the rational inverse
+\[
+ u_h=\frac{N_0-FQ_0}{FQ_1-N_1},\qquad FQ_1-N_1=-\Delta/Q.
+\]
+Take the coordinates initially algebraically independent over the countable field \(\mathbb Q(A_0)\). The nonzero polynomial \(\Delta\) cannot vanish, and the successor coordinates generate the same field over \(\mathbb Q(A_0)\) by the forward and inverse rational formulas. Its transcendence degree is \(h+1\), so all successor coordinates remain algebraically independent. Induction excludes every term equal to 1. The algebraically independent vectors form a dense \(G_\delta\) set of full Lebesgue measure, as only countably many nonzero polynomial zero sets over a countable field are excluded. This remains true if an unused oldest coordinate is appended. The argument in fact needs only distinct pairs.
+\end{proof}
+Yang's known convergence result \cite{yang2006} for the intended equation is compatible with generic solutions approaching but never attaining unity. The source's narrower equation (8.1) already has nontrivial solutions, with stronger asymptotics in \cite{stevic2008}; we do not claim these as new. We make no convergence claim for the possibly misprinted smaller base convention, and no new rate assertion.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent verified the stable increment expansion and error, and the rational inverse for both base-index conventions. This is AI review, not human or formal verification.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
