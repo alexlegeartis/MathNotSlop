@@ -1,0 +1,273 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Critical Singleton CLT for Regenerative Compositions},pdfauthor={Alexey Kravatskiy}}
+\title{The Critical Singleton CLT for Regenerative Compositions (2011)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gnedin and Iksanov conjectured a central limit theorem for the
+number of singleton blocks in the critical logarithmic regime
+of regenerative compositions. We prove their conjecture under
+the surrounding theorem's monotonicity hypothesis.
+A marked-jump martingale argument also establishes the
+asymptotic independence of the two sources of Gaussian
+fluctuations.
+\end{abstract}
+
+\section{Original question}
+Let \(S=(S_s)_{s\ge0}\) be a drift-free, unkilled subordinator
+with L\'evy measure \(\nu\),
+\[
+ m=\int_0^\infty x\,\nu(dx)\in(0,\infty),\qquad
+ \sigma^2=\int_0^\infty x^2\,\nu(dx)<\infty.
+\]
+Partition \(n\) independent standard exponential sample points
+according to the gaps of the range of \(S\).
+Write \(K_{n,1}\) for the number of singleton blocks,
+and \(K(t,1)\) for its Poissonized analogue with mean sample size \(t\).
+The transformed exponent is
+\[
+ \Phi(t)=\int_0^\infty
+ [1-\exp\{-t(1-e^{-x})\}]\,\nu(dx).
+\]
+Gnedin and Iksanov \cite{gnediniksanov2012} treat the slow-variation
+regime and explicitly assume in their Theorem 3.5
+that \(t\Phi'(t)\) is nondecreasing. Their Remark 3.6
+identifies the missing case \(\Phi(t)\sim c\log t\), \(c>0\),
+with finite \(\sigma^2\):
+\begin{slopquestion}
+\textquotedblleft{}We conjecture that
+\[
+ \frac{K_{n,1}-m^{-1}\Phi(n)}{c\sqrt{\log n}}
+ \xrightarrow{d}(\sigma^2m^{-3})^{1/2} V_1
+             +(mc)^{-1/2}V_2,\qquad n\to\infty,
+\]
+where \(V_1\) and \(V_2\) are independent random variables
+with the standard normal distribution.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1109.5985v1\#page=10}
+ {Gnedin--Iksanov, arXiv v1, Remark 3.5 (2011)};
+ \href{https://doi.org/10.1214/EJP.v17-2002}
+ {final Remark 3.6, p.~10 (2012)}}
+\end{slopquestion}
+They already identify the environmental term and the variance
+of the compensated count. We prove the conjecture, including
+the requisite joint independence, without additional moment or
+density regularity assumptions. We retain the monotonicity of
+\(t\Phi'(t)\) from Theorem 3.5.
+
+\section{Joint limit}
+Put
+\[
+ h(y)=e^y\Phi'(e^y),\qquad
+ A_L(r)=\int_0^r h(L-S_{s-})\,ds,\qquad A_L=A_L(\infty).
+\]
+The original singleton compensator \(A^{(1)}(t)\) equals \(A_L\)
+with \(L=\log t\).
+
+\begin{theorem}
+Under the preceding assumptions, as \(L\to\infty\),
+\[
+ \left(\frac{A_L-\Phi(e^L)/m}{c\sqrt L},
+       \frac{K(e^L,1)-A_L}{c\sqrt L}\right)
+ \xrightarrow{d}
+ \left(\sigma m^{-3/2}V_1,(mc)^{-1/2}V_2\right),
+\]
+where \(V_1,V_2\) are independent standard normals.
+Consequently the fixed-size conjecture holds.
+\end{theorem}
+
+\begin{proof}
+\emph{Marked jumps.}
+Let \(N(ds,dx,dv)\) be a Poisson random measure with intensity
+\(ds\,\nu(dx)\,dv\), \(0<v<1\). Its unmarked jumps generate
+\(S_s\). A jump \((s,x)\) gives a gap of exponential-sample
+probability \(p=e^{-S_{s-}}(1-e^{-x})\).
+Conditional on \(S\), the Poissonized gap counts are independent
+Poisson random variables of means \(e^Lp\). Hence for each fixed
+\(L\), the joint law of \(S\) and the singleton count is realized
+by marking precisely the jumps with \(v\le q(e^Lp)\),
+where \(q(z)=ze^{-z}\).
+Define the compensated marked count
+\[
+ M_L(r)=\int_{s\le r}\mathbf 1_{\{v\le q(e^{L-S_{s-}}
+                       (1-e^{-x}))\}}(N-ds\,\nu(dx)\,dv).
+\]
+Its predictable bracket is \(A_L(r)\).
+The terminal value is \(M_L(\infty)=K(e^L,1)-A_L\);
+square integrability follows below.
+
+\emph{Compensator fluctuations.}
+Since \(h\) is nondecreasing and \(\Phi(e^y)\sim cy\),
+convex secant bounds give \(h(y)\uparrow c\). Also
+\(h(y)\le C e^y\) for \(y\le0\), where
+\(C=\int(1-e^{-x})\,\nu(dx)\in(0,\infty)\).
+Let \(T(z)=\inf\{s:S_s>z\}\).
+The infinite L\'evy measure (because \(\Phi\) is unbounded)
+makes \(S\) strictly increasing and \(T\) continuous.
+Occupation of levels yields
+\[
+ A_L=\int_0^\infty h(L-z)\,dT(z).
+\]
+By the strong Markov property at \(T(L)\), using
+\(S_{T(L)}\ge L\), the contribution from times beyond \(T(L)\)
+has expectation at most
+\(C\int_0^\infty \mathbb E e^{-S_u}\,du=1\).
+Also \(\mathbb E T(L)=O(1+L)\) by comparison to the time of
+\(\lfloor L/b\rfloor+1\) jumps bigger than a fixed \(b>0\)
+with \(0<\nu((b,\infty))<\infty\).
+Thus \(\mathbb E A_L=O(1+L)\), proving the terminal \(L^2\) claim.
+
+Write \(U(z)=T(z)-z/m\).
+Since \(\int_0^L h(L-z)\,dz=\Phi(e^L)-\Phi(1)\),
+integration by parts gives
+\[
+ A_L-\frac{\Phi(e^L)}m
+ =h(0)U(L)+\int_0^L U(L-y)\,dh(y)+O_{\mathbb P}(1).
+\]
+The finite-variance inverse-process functional CLT used in
+\cite{gnediniksanov2012} gives tightness of
+\[
+\sup_{z\le L}|U(z)|/\sqrt L
+\]
+and, for each fixed \(B\), convergence
+\[
+\sup_{y\le B}|U(L-y)-U(L)|/\sqrt L\to0
+\]
+in probability.
+Split the integral at \(B\) and use
+\(\int_B^\infty dh=c-h(B)\to0\).
+It follows that
+\[
+ A_L-\frac{\Phi(e^L)}m=cU(L)+o_{\mathbb P}(\sqrt L),
+ \qquad A_L/L\to c/m.
+ \tag{1}
+\]
+Put \(D(s)=S_s-ms\). We also have
+\[
+ U(L)=-D(L/m)/m+o_{\mathbb P}(\sqrt L).
+ \tag{2}
+\]
+Indeed \(T(L)/L\to1/m\) by the law of large numbers.
+On \(T(L)\le2L/m\), the overshoot is bounded by the largest
+jump through time \(2L/m\), and
+\((2L/m)\nu((\delta\sqrt L,\infty))\to0\)
+for every \(\delta>0\) by the second-moment hypothesis.
+The continuous-limit functional CLT for \(D\) gives
+\(D(T(L))-D(L/m)=o_{\mathbb P}(\sqrt L)\).
+Now use \(S_{T(L)}-L=mU(L)+D(T(L))\).
+The same argument uniformly over \(z\le L\), using
+the uniform inverse law of large numbers, also gives
+the two inverse-process tightness facts used above.
+
+\emph{Asymptotic independence.}
+Let \(r_L=L/m\).
+The normalized predictable bracket matrix for the vector
+\((D,M_L)/\sqrt L\) at \(r_L\) has entries
+\[
+ \sigma^2/m,\qquad A_L(r_L)/L,\qquad
+ L^{-1}\int_0^{r_L} g(L-S_{s-})\,ds ,
+\]
+where the last entry is the mixed bracket and
+\[
+ g(y)=\int_0^\infty xq(e^y(1-e^{-x}))\,\nu(dx).
+\]
+The key observation is \(g(y)\to0\) as \(y\to\infty\),
+by dominated convergence using \(q\le1/e\) and \(\int x\nu=m\).
+For every \(0<\epsilon<1\), the law of large numbers and
+monotonicity of \(S\) give, with probability tending to one,
+\(S_s\le(1-\epsilon/2)L\) for \(s\le(1-\epsilon)L/m\).
+On this initial interval the integrands in the second and
+mixed brackets converge uniformly to \(c\) and zero respectively.
+The remaining interval has length \(\epsilon L/m\) and bounded
+integrands. Letting \(\epsilon\downarrow0\) gives the diagonal
+limiting matrix with entries \(\sigma^2/m,c/m\).
+
+The martingale jump Lindeberg condition holds:
+a jump before normalization has coordinates
+\((x,\mathbf 1_{\{\text{marked}\}})\), so a normalized jump
+of norm \(>\delta\) contributes at most
+\[
+ m^{-1}\int_{x>\delta\sqrt L/2}(x^2+1)\,\nu(dx)\to0
+\]
+to the scaled compensator of the sum of squared such jumps.
+The martingale CLT \cite{rebolledo1980}
+therefore gives convergence at \(r_L\) to independent centered
+normals with the stated diagonal variances.
+By (1) and the second bracket convergence,
+\( (A_L-A_L(r_L))/L\to0\) in probability.
+Stop the residual martingale when its continuous bracket
+increases by \(\eta L\); the \(L^2\) maximal inequality
+bounds the probability that the stopped residual exceeds
+\(\delta\sqrt L\) by \(C_1\eta/\delta^2\).
+The probability the bracket crosses \(\eta L\) tends to zero.
+Letting \(\eta\downarrow0\) proves
+\(M_L(\infty)-M_L(r_L)=o_{\mathbb P}(\sqrt L)\).
+Combining the joint CLT with (1)--(2) gives the claimed
+independent environmental and counting fluctuations.
+
+\emph{De-Poissonization.}
+In an independent unit-rate Poisson timeline of exponential
+sample locations the fixed-size count equals the count at
+arrival time \(\tau_n\). Conditional on gap probabilities
+\((p_i)\), the expected rate of singleton-count changes at time
+\(s\) is \(\sum_i p_i e^{-sp_i}(1+sp_i)\).
+For \(s\in[n-n^{3/4},n+n^{3/4}]\) this is at most
+\(C_2\sum_i p_i e^{-np_i/4}\). Unconditionally the latter has
+expectation
+\[
+ \frac{4C_2}n\mathbb E K(n/4,1)=O(\log n/n).
+\]
+Thus the expected total number of changes on this entire
+window tends to zero. Since \(\mathbb E\tau_n=n\) and
+\(\operatorname{var}\tau_n=n\), the window contains
+\(\tau_n\) with probability tending to one. The coupling
+gives \(K_{n,1}=K(n,1)\) with probability tending to one.
+Taking \(L=\log n\) in the joint limit and summing its
+coordinates proves the original formula.
+\end{proof}
+
+\section{Relation to the gamma-type theorem}
+Gnedin, Pitman and Yor \cite{gnedinpitmanyor2006}
+proved the small-part CLTs under stronger gamma-type assumptions,
+including a logarithmic expansion with a constant remainder
+up to a power-decaying error at zero, an exponentially decaying
+right tail, and a continuous L\'evy density. Their variance
+coefficient agrees with ours on that subclass.
+The present assumptions allow, for instance, the transformed
+measure
+\[
+ \widetilde\nu(dw)=\frac{f(w)}w\,dw,\quad
+ f(w)=c\left(1-\frac1{1+\log(1/w)}\right),\quad 0<w<1,
+\]
+where \(w=1-e^{-x}\). The original first and second moments
+are finite. Because \(f\) decreases,
+\(t\Phi'(t)=\int_0^t e^{-u}f(u/t)\,du\)
+increases to \(c\), which implies \(\Phi(t)\sim c\log t\).
+Restricting to \(1\le u\le2\) gives
+\(c-t\Phi'(t)\ge C_3/\log t\) eventually with \(C_3>0\).
+Consequently \(\Phi(t)-c\log t\to-\infty\), outside their
+condition (L), even after a constant time rescaling.
+The theorem here addresses exactly the critical singleton
+case of Remark 3.6; it does not assert a corresponding theorem
+after dropping the monotonicity condition.
+
+\section*{AI Usage}
+OpenAI Dot developed the marked-jump joint martingale argument,
+the compensator approximation, and the singleton-change
+de-Poissonization, and checked the primary and related sources.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the original
+scope, all bracket and Lindeberg calculations, the inverse
+renewal approximation, the terminal martingale and
+de-Poissonization steps, and the example separating prior
+hypotheses.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

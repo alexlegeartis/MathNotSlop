@@ -1,0 +1,258 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Counterexamples to a Hierarchical Strong Law},
+ pdfauthor={Alexey Kravatskiy}}
+\title{Counterexamples to a Hierarchical Strong Law (1999)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Li and Rogers conjectured almost-sure convergence of
+hierarchically iterated functions under exponential contraction
+of the squared weights and a finite positive-part first moment.
+We give two counterexamples with fixed binary arity and
+strictly positive weights: one with bounded initial variables
+and continuous maps, and one using only linear maps.
+Their weak law of large numbers is unaffected.
+\end{abstract}
+
+\section{Original conjecture}
+Li and Rogers \cite{lirogers1999} consider a closed domain
+\(\mathcal D\subseteq\mathbb R\), an initially stationary
+\(m\)-dependent sequence, and measurable functions
+\(f_n:\mathcal D^{k_n}\to\mathcal D\).
+Their hierarchy is
+\[
+ X_i^{(n)}=f_n(X_{(i-1)k_n+1}^{(n-1)},\ldots,
+                    X_{ik_n}^{(n-1)}),\qquad k_n\ge2.
+\]
+Assume the subadditive bound (2.2)
+\(f_n(x)\le\sum_l\alpha_{n,l}x_l\)
+where \(\alpha_{n,l}\ge0\), \(\sum_l\alpha_{n,l}=1\).
+The conditions numbered (2.4) and (2.6) are, respectively,
+\[
+ \mathbb E(X_1^{(0)}\vee0)<\infty,\qquad
+ \prod_{h=1}^n\sum_{l=1}^{k_h}\alpha_{h,l}^2\le C b^{-n}
+ \quad(C>0,\ b>1).
+\]
+Theorem~2.1(i) already proves (2.5):
+\(\mathbb E X_1^{(n)}\downarrow\lambda\) and
+\(X_1^{(n)}\to\lambda\) in probability, since (2.6)
+implies the vanishing maximal-weight product condition.
+In Section~4.4 they conjecture:
+\begin{slopquestion}
+\textquotedblleft{}under conditions (2.4) and (2.6),
+both (2.5) and
+\(\lim_{n\to\infty}X_1^{(n)}=\lambda\ \mathrm{a.s.}\)
+hold.\textquotedblright
+\slopquestionsource{\href{https://projecteuclid.org/journals/annals-of-applied-probability/volume-9/issue-4/Asymptotic-behavior-for-iterated-functions-of-random-variables/10.1214/aoap/1029962869.pdf\#page=26}
+ {Li--Rogers, Section~4.4, p.~1200 (1999)}}
+\end{slopquestion}
+Jordan \cite[p.~995]{jordan2002} subsequently discussed this
+conjecture while proving strong laws for more restricted
+iterations. In particular his fixed-function and common-weight
+results do not cover the constructions below.
+
+\section{A bounded continuous counterexample}
+\begin{theorem}
+There exist continuous functions \(f_n:[0,2]^2\to[0,2]\),
+strictly positive weights \(\alpha_{n,1},\alpha_{n,2}\)
+satisfying the original hypotheses with \(C=1,b=\sqrt2\),
+and iid initial variables uniform on \([1,2]\), such that
+for some \(\lambda\ge5/4\),
+\[
+ X_1^{(n)}\xrightarrow{\mathrm P}\lambda,\qquad
+ \limsup_n X_1^{(n)}=\lambda,\quad
+ \liminf_n X_1^{(n)}=0\qquad\text{a.s.}
+\]
+\end{theorem}
+\begin{proof}
+For phases \(j=1,2,\ldots\), set
+\[
+ m_j=4^j,\qquad q_j=2^{-j-4},\qquad
+ \epsilon_j=m_j^{-2}.
+\]
+Each phase has \(m_j\) contraction levels followed by
+\(m_j\) near-copy levels. The contraction weights are
+\((1/2,1/2)\). The first \(m_j-1\) contractions are ordinary
+averages. At the final contraction set
+\[
+ f_j^*(x,y)=\tfrac12(x+y)(1-\psi_j(x)),
+\]
+where \(\psi_j\) is a continuous piecewise-linear bump
+equal to one on a closed interval \(I_j\subset(0,2)\),
+zero outside a larger closed interval \(J_j\subset(0,2)\),
+and linear on the two intervening shoulders.
+For the input law at this level, choose
+\[
+ \mathbb P(X\in I_j)=q_j,\qquad
+ \mathbb P(X\in J_j)\le2q_j .
+\]
+The choice is deterministic from the input distribution,
+not from any realized sample. Every near-copy level
+uses \(f(x,y)=\epsilon_j x+(1-\epsilon_j)y\).
+All maps are continuous, map \([0,2]^2\) into \([0,2]\),
+and satisfy the required upper linear bound with positive weights.
+
+We verify that the bump intervals can always be chosen.
+At every level the row is iid, by the use of
+deterministic maps on disjoint blocks of the preceding iid row.
+Inductively, the row law has no positive atoms.
+This is initially true. Positive weighted sums preserve
+this property, by independence and conditioning on an input
+with an atomless positive part. For a bump level, condition
+on the first input \(x\) when the second input \(y>0\):
+the output is either zero or an affine positive-slope function
+of the atomless variable \(y\). When \(y=0\) the output
+is \(x(1-\psi_j(x))/2\), piecewise polynomial and
+nonconstant on every piece except the zero plateau.
+Each positive value has only finitely many preimages,
+so has probability zero. The initial zero atom, if any,
+also maps to zero when both inputs vanish.
+This proves the induction.
+
+Mean is preserved by the linear levels.
+The reduction of mean at a bump level relative to averaging
+is at most \(2\mathbb P(X\in J_j)\le4q_j\).
+Hence at every level the mean is at least
+\[
+ \frac32-4\sum_{j\ge1}q_j=\frac54.
+\]
+In making the next bump choice, the previous choices alone
+already give this lower bound, so the positive, atomless
+part of the next input law has mass at least \(5/8\).
+Its continuous CDF on \((0,2)\) permits a compact interval
+of mass \(q_j\), and then a slightly wider interval of mass
+at most \(2q_j\).
+This closes the induction and proves existence of each
+deterministic bump. The final contraction of phase \(j\)
+produces a zero atom of mass at least \(q_j\).
+
+The number \(A(n)\) of equal-weight levels before or at
+time \(n\) is at least \(n/2\), because the contraction and
+near-copy portions have equal lengths and the former
+always comes first. The squared-weight sum is \(1/2\)
+at contraction levels and at most one otherwise.
+Thus the product is at most \(2^{-A(n)}\le2^{-n/2}\).
+All original hypotheses hold, as does the stronger logarithmic
+moment condition (2.7). The already-proved parts (i) and
+(ii) of Theorem~2.1 in \cite{lirogers1999} give
+the expectation limit, convergence in probability and
+\(\limsup X_1^{(n)}=\lambda\) a.s. Here \(\lambda\ge5/4\).
+
+Let \(s_j\) be the time just after the last contraction
+of phase \(j\), and write \(Y_i=X_i^{(s_j)}\).
+For \(1\le t\le m_j\) the all-right path through the
+near-copy levels gives the leaf \(Y_{2^t}\) coefficient
+\((1-\epsilon_j)^t\).
+Since all other inputs also lie in \([0,2]\),
+\[
+ |X_1^{(s_j+t)}-Y_{2^t}|
+ \le 2[1-(1-\epsilon_j)^t]
+ \le 2t\epsilon_j\le2/m_j .
+\]
+The actual root variables need not be independent;
+the tested leaves \(Y_{2^t}\), however, belong to distinct
+positions of the iid boundary row. Therefore the probability
+that none of these \(m_j\) tests is zero is bounded by
+\[
+ (1-q_j)^{m_j}\le e^{-m_jq_j}=\exp(-2^{j-4}),
+\]
+which is summable in \(j\).
+The first Borel--Cantelli lemma, requiring no independence
+between phases, ensures that eventually every phase has
+a root value at most \(2/m_j\).
+As all roots are nonnegative, their liminf is zero a.s.,
+completing the counterexample.
+\end{proof}
+
+\section{A purely linear counterexample}
+\begin{theorem}
+The conjecture also fails when the maps are all linear,
+the arity is fixed at two, the weights are positive,
+and the iid initial nonnegative variables have finite mean.
+\end{theorem}
+\begin{proof}
+Use the same phase lengths, averaging and near-copy weights
+as above, but replace every bump by an ordinary average.
+Let
+\[
+ N_j=2^{\sum_{i\le j}m_i}.
+\]
+Take the iid initial distribution on \([0,\infty)\) with
+\[
+ \mathbb P(X_1^{(0)}=4N_j)=q_j/N_j
+ \quad(j\ge1)
+\]
+and all remaining probability at zero. This is a probability
+law with mean \(4\sum_j q_j=1/4\).
+The original weak law applies as above, with constant
+mean \(\lambda=1/4\).
+
+At the boundary \(s_j\) after the last average of phase \(j\),
+each row value is a linear combination of initial leaves
+from its own disjoint block. Consider the leaves reached
+by retaining both branches at every contraction level
+and only the right branch at every previous near-copy level.
+For each boundary row value this gives exactly \(N_j\)
+distinct designated leaves.
+In the root at \(s_j+t\), \(1\le t\le m_j\), use the all-right
+path through the current near-copy levels, hence boundary
+row value with index \(2^t\).
+Each designated initial leaf of that value has coefficient
+\[
+ \frac{1}{N_j}\prod_{i<j}(1-\epsilon_i)^{m_i}
+                   (1-\epsilon_j)^t
+ \ge \frac1{N_j}\left(1-\sum_{i\ge1}m_i\epsilon_i\right)
+ =\frac{2}{3N_j}.
+\]
+If any of these \(N_j\) leaves has initial value \(4N_j\),
+the root value is at least \(8/3\), since all terms are
+nonnegative. The probability of no such leaf in a single
+test is at most
+\[
+ (1-q_j/N_j)^{N_j}\le e^{-q_j}.
+\]
+Over distinct \(t\), the designated leaves lie in
+disjoint boundary blocks, so are independent.
+The probability that no test in phase \(j\) produces a
+root value at least \(8/3\) is at most \(e^{-m_jq_j}\),
+again summable. Hence almost surely
+\(\limsup_n X_1^{(n)}\ge8/3\), incompatible with
+almost-sure convergence to the probability limit \(1/4\).
+\end{proof}
+
+\section{Scope and related work}
+Both constructions satisfy the original exponential product
+condition, but the near-copy weights are not uniformly
+bounded away from zero. The initial variables are iid,
+so the original stationary \(m\)-dependent condition holds
+with \(m=0\). The first example satisfies even (2.7), and
+agrees exactly with Li and Rogers' proved limsup assertion.
+The second is a different, purely linear witness under
+the original first-moment condition; its logarithmic
+moment may be infinite. Neither counterexample concerns
+the authors' positive theorem for symmetric maps, nor
+Jordan's later theorem for fixed functions with common
+dominating weights. We address only the displayed
+almost-sure convergence conjecture in Section~4.4.
+
+\section*{AI Usage}
+OpenAI Dot developed the alternating contraction and near-copy
+construction, the deterministic rare-zero bumps and the
+linear sparse-heavy-tail example, and checked the primary
+and subsequent sources.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the original
+hypotheses, the no-positive-atoms induction, the expected
+mean bounds, the independence of tested leaves, and both
+Borel--Cantelli proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
