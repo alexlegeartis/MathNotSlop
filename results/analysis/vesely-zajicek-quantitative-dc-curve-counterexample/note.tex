@@ -1,0 +1,87 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\slopcredit{Research led by OpenAI Dot}
+\title{A quantitative curve counterexample to delta-convexity: a question of Vesel\'y and Zaj\'i\v cek (1989)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic map from $\ell^4$ to $\ell^2$, restricted to the open unit ball, satisfies Vesel\'y and Zaj\'i\v cek's 1989 quantitative bounded-convexity estimate along every Lipschitz curve, but it is nowhere locally delta-convex. The key is a general estimate of the squared speeds of a polygonal curve by its diameter and the total variation of its velocities. Consequently every $C^{1,1}$ mapping on a bounded open convex set satisfies the proposed quantitative estimate, and scalar counterexamples also follow from previous non-delta-convex constructions.
+\end{abstract}
+\begin{slopquestion}
+Problem~7 in \cite{veselyzajicek1989}, reproduced in \cite[(1.1)]{dudaveselyzajicek2003} and \cite[p.~333, (11)]{veselyzajicek2008}, asks whether a Lipschitz map $F:A\to Y$, with $A$ open and convex in a Banach space $X$, must be delta-convex provided
+\[
+ K_0^1(F\circ\varphi)\le\alpha K_0^1\varphi+\beta\operatorname{Lip}\varphi
+\]
+for fixed $\alpha,\beta\ge0$ and every Lipschitz $\varphi:[0,1]\to A$. See the \href{https://emis.de/ft/45748\#page=13}{2008 author restatement}. The answer is negative even for a quadratic map between reflexive spaces. The 1989 monograph is cited via its authors' exact later restatements.
+\end{slopquestion}
+
+For a partition $0=t_0<\cdots<t_n=1$, write $h_i=t_{i+1}-t_i$ and $v_i=(\varphi(t_{i+1})-\varphi(t_i))/h_i$, $0\le i<n$. In the notation of \cite[Definition~2.1]{veselyzajicek2008}, $K_0^1\varphi$ is the supremum of $\sum_{i=1}^{n-1}\|v_i-v_{i-1}\|$ over all partitions.
+
+\begin{lemma}
+For points $x_0,\dots,x_n$ in a set of diameter $D$, put $v_i=(x_{i+1}-x_i)/h_i$ for positive $h_i$, $L=\max_i\|v_i\|$, and $V=\sum_{i=1}^{n-1}\|v_i-v_{i-1}\|$. Then
+\[
+ \sum_{i=0}^{n-1}h_i\|v_i\|^2
+ \le 9DV+\frac92DL .
+\]
+\end{lemma}
+\begin{proof}
+Split the velocity indices into consecutive blocks. At the first unused index $a$ with $s=\|v_a\|>0$, let $b>a$ be the first index at which the variation from $a$ to $b$ is at least $s/2$, or $b=n$ if there is no such index. The block consists of $a,\ldots,b-1$. Each velocity in it has distance less than $s/2$ from $v_a$, and hence norm at most $3s/2$. Choose a norm-one functional $g$ with $g(v_a)=s$ and put $T=\sum_{j=a}^{b-1}h_j$. Then
+\[
+ D\ge g(x_b-x_a)=\sum_{j=a}^{b-1}h_jg(v_j)
+ \ge sT/2.
+\]
+The block energy is at most $(9/4)s^2T\le(9/2)Ds$. For a nonfinal block this is at most $9D$ times the variation from $a$ through its exit jump at $b$. Such sums are disjoint between successive blocks. The last block contributes at most $(9/2)DL$. If a block begins at a zero velocity, skip that one interval with zero energy. Adding all contributions proves the claim.
+\end{proof}
+
+\begin{theorem}
+Let $A$ be a bounded open convex set of diameter $D$ in a Banach space, and $F:A\to Y$ be continuously Fr\'echet differentiable, with $\sup_A\|DF\|\le H$ and $\operatorname{Lip}(DF)\le M$. Then every Lipschitz $\varphi:[0,1]\to A$ satisfies
+\[
+ K_0^1(F\circ\varphi)
+ \le (H+9MD)K_0^1\varphi+\frac92MD\operatorname{Lip}\varphi .
+\]
+\end{theorem}
+\begin{proof}
+For a partition as above put $x_i=\varphi(t_i)$ and $w_i=(F(x_{i+1})-F(x_i))/h_i$. Expand consecutive forward and backward secants at their common point $x_i$. The integral Taylor remainder on a segment bounds their difference by
+\[
+ \|w_i-w_{i-1}\|\le H\|v_i-v_{i-1}\|
+ +\frac M2\bigl(h_i\|v_i\|^2+h_{i-1}\|v_{i-1}\|^2\bigr).
+\]
+Summing uses the lemma with $L\le\operatorname{Lip}\varphi$ and $V\le K_0^1\varphi$. Take the supremum over partitions; the infinite-convexity case is automatic for a positive coefficient and the constant-map case is trivial.
+\end{proof}
+
+\begin{theorem}
+The map $F:\ell^4\to\ell^2$, $F(x)=(x_j^2)_{j\ge1}$, restricted to the open unit ball, satisfies the requested estimate with $\alpha=38$, $\beta=18$, but is nowhere locally delta-convex.
+\end{theorem}
+\begin{proof}
+Coordinatewise multiplication is a bounded bilinear map $\ell^4\times\ell^4\to\ell^2$ by H\"older's inequality. Thus $F$ is quadratic, its derivative is $DF(x)h=(2x_jh_j)_j$, and on the unit ball $H=M=D=2$ are valid bounds.
+
+A delta-convex mapping admits a continuous convex scalar control function $g$ such that $g+y^*\circ F$ is convex for each unit functional $y^*$ on the target. In particular
+\[
+ \left\|\frac{F(x)+F(y)}2-F\left(\frac{x+y}2\right)\right\|
+ \le\frac{g(x)+g(y)}2-g\left(\frac{x+y}2\right).
+\]
+Suppose such $g$ exists near zero. Choose $r>0$ with $g$ bounded above on the ball of radius $r$. Fix $N$, set $a=r/(2N^{1/4})$, and let $x_k=a\sum_{j=1}^k\sigma_j e_j$, $0\le k\le N$, for independent symmetric signs $\sigma_j$. All these points have $\ell^4$ norm at most $r/2$. The midpoint defect of $F$ at $x_{k-1}\pm ae_k$ equals $a^2e_k$ and has $\ell^2$ norm $a^2$. Therefore conditional averaging gives
+\[
+ \mathbb E g(x_k)\ge\mathbb E g(x_{k-1})+a^2.
+\]
+But $\mathbb E g(x_N)-g(0)\ge Na^2=(r^2/4)\sqrt N$, contradicting the boundedness of $g$. Subtracting affine terms from $F(x+h)=F(x)+2x\odot h+F(h)$ gives the same impossibility near every point. The argument also works for $F:\ell^p\to\ell^{p/2}$ for every $p>2$.
+\end{proof}
+
+\paragraph{Scalar counterexamples and prior work.}
+Duda, Vesel\'y and Zaj\'i\v cek \cite{dudaveselyzajicek2003} already refuted the qualitative curve criterion (Problem~6) with quadratic vector-valued mappings, and Kalton, Konyagin and Vesel\'y \cite[Proposition~2.15, Example~3.6]{kaltonkonyaginvesely2008} obtained scalar counterexamples using non-delta-convex quadratic forms on $\ell^1$ and Zelen\'y's \cite{zeleny2002} $C^{1,1}$ functions on $\ell^p$ for $p>2$. The latter are not delta-convex on any neighborhood of zero. Restrict any of these scalar examples to a bounded ball; our second theorem proves the stronger quantitative curve estimate for it. The original authors' 2008 paper explicitly still posed the quantitative problem despite those qualitative counterexamples. We address that single original question, not the already solved qualitative one. We do not settle the finite-dimensional scalar curve characterization.
+
+\paragraph{AI Usage.}
+OpenAI Dot identified the source, developed the polygonal estimate and explicit example, researched prior work, and drafted the proof.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot root agent independently checked the original-author 2008 question and definitions, the block estimate, Taylor bounds, and the coordinate midpoint-control contradiction. No formal verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

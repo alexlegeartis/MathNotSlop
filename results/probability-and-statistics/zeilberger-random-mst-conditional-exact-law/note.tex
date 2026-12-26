@@ -1,0 +1,192 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact distributions for randomly weighted connected Erd\H{o}s--R\'enyi minimum spanning trees}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A 2025 problem of Zeilberger asks for the expected minimum spanning tree weight in a randomly weighted graph, conditioned on connectivity. We give an exact finite expression and a triangular component inversion requiring \(O(n^2)\) arithmetic operations per weight threshold. For integer weights uniform on \(1,\ldots,K\), polynomial interpolation and Bernoulli summation evaluate the mean in \(O(n^4)\) arithmetic operations independent of \(K\). The same component mechanism gives the entire conditional probability generating function, and yields an explicit finite rounding correction to the continuous-weight mean. Classical fixed-graph expectation formulas are credited; the distinction here is efficient exact aggregation over the random connected topology.
+\end{abstract}
+
+\begin{slopquestion}
+Zeilberger's April 3, 2025 homework, question 3, asks:
+\begin{quote}
+Find a closed-form expression, in terms of n, p, and K to the expected cost of a minimal spanning tree
+\end{quote}
+for his model \(\mathrm{RWG}(n,p,K)\): each pair is independently an edge with probability \(p\), and each present edge receives an independent uniform integer weight between \(1\) and \(K\).
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~zeilberg/math640_25.html}{Zeilberger, Rutgers Math 640, Spring 2025, homework 19, question 3}~\cite{zeilberger2025}.}
+\end{slopquestion}
+
+The preceding question specifies averaging only over connected graphs, consistent with the course code's treatment of disconnected graphs as failures~\cite{zeilbergercode}. The class challenge originally offered fifty dollars for an independent solution or twenty dollars for a reference, with a homework deadline of April 6, 2025. The page records references supplied by Lucy Martinez on that date. We make no claim of current award availability, outside-class or AI eligibility, firstness, or payment.
+
+\section{Exact mean by component inversion}
+Let \(n,K\ge1\) be integers, \(0<p\le1\), and let \(W_e\) be independent labels for the unordered pairs of vertices, with
+\[
+ \Pr(W_e=j)=p/K \quad(1\le j\le K),\qquad \Pr(W_e=\infty)=1-p.
+\]
+Write \(G_j=\{e:W_e\le j\}\) for the threshold graph on all \(n\) vertices, \(C_j\) for its number of connected components, \(E_n=\{G_K\text{ is connected}\}\), and \(M_K\) for the weight of an MST on \(E_n\). The case \(n=1\) gives \(M_K=0\) even if \(p=0\). For \(p=0,n>1\) the conditioning has probability zero.
+
+More generally, all the following recurrences apply to independent identical labels with cumulative probabilities \(0=q_0\le q_1\le\cdots\le q_K=p\), including repeated clocks. Uniform integer weights correspond to \(q_j=jp/K\). The classical threshold-rank identity, following immediately from Kruskal's algorithm~\cite{kruskal}, is
+\begin{equation}\label{eq:threshold}
+ M_K=\sum_{j=0}^{K-1}(C_j-1).
+\end{equation}
+Indeed, after processing all edges of weight at most \(j\), a maximal forest of \(G_j\) has \(n-C_j\) edges, independently of tie breaking. Thus \(C_j-1\) MST edges have weight greater than \(j\).
+
+Let \(r_s(x)\) be the connectivity probability of \(G(s,x)\). Gilbert's classical recurrence~\cite{gilbert} is
+\begin{equation}\label{eq:r}
+ r_1(x)=1,\qquad
+ r_s(x)=1-\sum_{k=1}^{s-1}{s-1\choose k-1}
+ r_k(x)(1-x)^{k(s-k)} .
+\end{equation}
+This follows by decomposing the graph according to the component containing one specified vertex. The unconditioned expected component count is likewise
+\begin{equation}\label{eq:a}
+ a_s(q)=\sum_{k=1}^s {s\choose k}r_k(q)(1-q)^{k(s-k)}.
+\end{equation}
+For a chosen \(k\)-set, the probability of being a component is the product of its internal connectivity probability and the probability that all crossing edges are absent.
+
+\begin{theorem}\label{thm:mean}
+Couple \(G(s,q)\subseteq G(s,p)\), \(0\le q\le p\), through shared uniform random edge clocks. Put
+\[
+ J_s(q,p)=\mathbb E[C(G(s,q))\,1_{\{G(s,p)\ \mathrm{connected}\}}].
+\]
+Then the following triangular inversion gives \(J_s\) for all \(s\le n\):
+\begin{equation}\label{eq:J}
+ J_s(q,p)=a_s(q)-\sum_{k=1}^{s-1}{s\choose k}
+ (1-p)^{k(s-k)}J_k(q,p).
+\end{equation}
+In particular the exact answer to the question is
+\begin{equation}\label{eq:mean}
+ \boxed{\mathbb E[M_K\mid E_n]
+ =\frac{1}{r_n(p)}\sum_{j=0}^{K-1}J_n(jp/K,p)-K.}
+\end{equation}
+Each threshold requires \(O(n^2)\) exact scalar arithmetic operations, including computation of all \(r_s(q),a_s(q),J_s(q,p)\).
+\end{theorem}
+\begin{proof}
+Every early component is contained in a final component, so the total early component count is the sum of the internal early counts over the final components. A given \(k\)-set \(S\) is a final component if its internal \(p\)-graph is connected and all crossing pairs are absent. Its internal early component count multiplied by its internal final connectivity indicator has expectation \(J_k(q,p)\). Independent crossing absences contribute \((1-p)^{k(s-k)}\), and the complement is unrestricted. Summing the contributions of all nonempty \(S\) gives
+\[
+ a_s(q)=\sum_{k=1}^s {s\choose k}(1-p)^{k(s-k)}J_k(q,p).
+\]
+The term \(k=s\) has coefficient one, proving \eqref{eq:J}. In particular \(J_s(0,p)=s r_s(p)\), \(J_s(p,p)=r_s(p)\), and \(J_s(q,1)=a_s(q)\). The connectivity probability \(r_n(p)>0\) for \(p>0\), since a fixed spanning tree is present with positive probability. Conditional expectation in \eqref{eq:threshold} gives \eqref{eq:mean}. The three triangular sums require \(O(n^2)\) scalar operations after precomputing the binomial coefficients and powers up to exponent \(\binom n2\), which also costs \(O(n^2)\).
+\end{proof}
+
+For a finite coefficient form, let \(N_s=\binom{s}{2}\), \(T_x(w)=\sum_{s=0}^n(1-x)^{-N_s}w^s/s!\) for \(x<1\). Work formally modulo \(w^{n+1}\). The classical exponential formula for labelled connected components gives
+\[
+ r_s(x)=(1-x)^{N_s}s![w^s]\log T_x(w).
+\]
+Since \(N_s=N_k+N_{s-k}+k(s-k)\), the component convolution in the proof gives, for \(p<1\),
+\begin{equation}\label{eq:coefficient}
+ J_s(q,p)=(1-p)^{N_s}s![w^s]\,
+ \frac{\sum_{h=1}^n a_h(q)(1-p)^{-N_h}w^h/h!}{T_p(w)} .
+\end{equation}
+This and \eqref{eq:a} give a finite expression without recursively defined unknown functions. The nonsingular recurrences handle \(p=1\).
+
+\section{Eliminating the weight-range loop}
+For fixed \(p,n\), \(J_n(q,p)\) is a polynomial in \(q\) of degree at most \(N_n\): each edge has three possible states, early with probability \(q\), late with probability \(p-q\), and absent with probability \(1-p\). The weighted sum over configurations therefore has degree at most \(N_n\). Write \(J_n(q,p)=\sum_{h=0}^{N_n}b_h(p)q^h\).
+By the Bernoulli polynomial power-sum identity, \eqref{eq:mean} is equivalent to
+\begin{equation}\label{eq:bernoulli}
+ \boxed{
+ \mathbb E[M_K\mid E_n]=
+ \frac{1}{r_n(p)}
+ \sum_{h=0}^{N_n} b_h(p)\left(\frac{p}{K}\right)^h
+ \frac{B_{h+1}(K)-B_{h+1}(0)}{h+1}-K .}
+\end{equation}
+Here \(B_1(x)=x-\frac12\), and the \(h=0\) term uses the ordinary constant polynomial \(q^0=1\). Evaluate \(J_n\) at \(N_n+1\) distinct values \(q\in[0,p]\) via Theorem~\ref{thm:mean}. Exact interpolation gives the coefficients in \(O(N_n^2)\) additional operations; Bernoulli polynomial coefficients and values also require at most \(O(N_n^2)\) arithmetic. Thus the mean has an \(O(n^4)\) arithmetic algorithm independent of \(K\), or \(O(n^2K)\) by direct summation. Taking the smaller bound is permitted. These are counts of exact field operations, not bit complexity or a numerical-conditioning claim near rare connectivity.
+
+\section{The complete discrete law}
+The same mechanism computes all moments and the full distribution. For \(j=0,\ldots,K\) and a process on \(s\ge1\) vertices define
+\[
+ A_{j,s}(z)=\mathbb E\big[z^{\sum_{t<j}C_t}\big],
+ \qquad
+ L_{j,s}(z)=\mathbb E\big[z^{\sum_{t<j}C_t}
+                  1_{\{G_j\ \mathrm{connected}\}}\big].
+\]
+Initialize \(A_{0,s}=A_{j,0}=1\).
+
+\begin{theorem}\label{thm:pgf}
+At stage \(j\), first compute \(L_{j,s}\) for increasing \(s=1,\ldots,n\):
+\begin{equation}\label{eq:L}
+ L_{j,s}=A_{j,s}-\sum_{k=1}^{s-1}{s-1\choose k-1}
+ (1-q_j)^{k(s-k)}L_{j,k}A_{j,s-k}.
+\end{equation}
+If \(j<K\), then compute the next stage for increasing \(s\):
+\begin{equation}\label{eq:A}
+ A_{j+1,s}=\sum_{k=1}^s {s-1\choose k-1}
+ (1-q_j)^{k(s-k)}zL_{j,k}A_{j+1,s-k}.
+\end{equation}
+At \(j=K\) output
+\begin{equation}\label{eq:pgf}
+ \boxed{\mathbb E[z^{M_K}\mid E_n]=z^{-K}L_{K,n}(z)/r_n(p).}
+\end{equation}
+The right side is a polynomial of degree at most \(K(n-1)\).
+\end{theorem}
+\begin{proof}
+Partition the \(s\)-vertex graph according to the component containing vertex 1 at stage \(j\). There are \({s-1\choose k-1}\) possible sets of size \(k\); the crossing pairs must all be absent up to that stage. Every earlier component lies wholly inside a stage-\(j\) component, so the exponent \(\sum_{t<j}C_t\) is additive across the chosen component and its complement. The chosen part contributes \(L_{j,k}\), the unrestricted complement contributes \(A_{j,s-k}\), and independence supplies the crossing factor. Summing and isolating the \(k=s\) contribution establishes \eqref{eq:L}.
+
+Including \(C_j\) multiplies the chosen component's contribution by \(z\), while the complement now contributes \(A_{j+1,s-k}\). This yields \eqref{eq:A}. For \(q_j=1\), only \(k=s\) survives, yielding \(L_{j,s}=A_{j,s}\) and \(A_{j+1,s}=zA_{j,s}\), so there are no singular endpoint assumptions. Formula \eqref{eq:pgf} follows from \eqref{eq:threshold}. Since each \(C_t\ge1\) for \(s=n\ge1\), the numerator is divisible by \(z^K\); and an MST has \(n-1\) edges of weights at most \(K\). At \(z=1\) the polynomial is normalized, while \(n=1\) gives the constant one.
+\end{proof}
+
+This requires \(O(Kn^2)\) operations in the polynomial ring. Alternatively, evaluate the scalar recursion at \(K(n-1)+1\) distinct positive rational \(z\)'s and interpolate the final polynomial, using \(O(n^3K^2)\) scalar arithmetic operations. This is not a weight-range-independent algorithm for the full coefficient list, whose size itself can grow linearly in \(K\).
+
+\section{Continuous weights and the rounding correction}
+For present-edge iid nonnegative weights of common CDF \(H\) and finite mean, the continuous version of the threshold identity is the integral of the number of MST edges above the threshold. Tonelli and the same two-time inversion give
+\[
+ \mathbb E[M_H\mid E_n]=\int_0^\infty
+ \left(\frac{J_n(pH(t),p)}{r_n(p)}-1\right)\,dt .
+\]
+This is finite since the weight of any chosen spanning tree of the final topology has finite conditional mean. For \(H\) uniform on \([0,1]\), denote the MST weight by \(M_\infty\), and set
+\[
+ f(u)=J_n(pu,p)/r_n(p)-1 \qquad (0\le u\le1).
+\]
+Then \(f(0)=n-1,f(1)=0\), \(\mathbb E[M_\infty\mid E_n]=\int_0^1f\), and the exact uniform continuous mean is
+\(\sum_h b_h(p)p^h/((h+1)r_n(p))-1\).
+This also applies to the connected Erd\H{o}s--R\'enyi ensemble studied by Sarikhani--Hartmann~\cite{sarikhani}, without asserting their continuous large-deviation law.
+
+\begin{proposition}\label{prop:rounding}
+Let \(m\) and \(b\) be the numbers of edges and bridges of \(G_K\) on connectivity. For fixed \(n,p\),
+\begin{align}
+ \mathbb E[M_K\mid E_n]&=K\mathbb E[M_\infty\mid E_n]
+       +\frac{n-1}{2}+\frac{\mathbb E[m-b\mid E_n]}{12K}
+       +O_{n,p}(K^{-3}), \label{eq:em}\\
+ \mathbb E[m-b\mid E_n]&=N_np-p^2\frac{r_n'(p)}{r_n(p)}.\label{eq:bridge}
+\end{align}
+For every \(K\ge1\) there is the signed error bound
+\begin{equation}\label{eq:bound}
+ 0\le \mathbb E[M_K\mid E_n]-K\mathbb E[M_\infty\mid E_n]
+      -\frac{n-1}{2}\le\frac{\mathbb E[m-b\mid E_n]}{8K}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The conditional mean of \(M_K\) is exactly the left sum \(\sum_{j<K}f(j/K)\). Finite Euler--Maclaurin for polynomial \(f\) gives the integral term, boundary term and corrections
+\[
+ \sum_{\ell\ge1}\frac{B_{2\ell}}{(2\ell)!}
+ K^{1-2\ell}(f^{(2\ell-1)}(1)-f^{(2\ell-1)}(0)),
+\]
+with only finitely many nonzero terms. Given a fixed connected final graph, retain its edges independently with probability \(u\). At \(u=0\), the derivative of the mean component count is minus its edge count \(m\), since retaining exactly one edge reduces the count by one. At \(u=1\), it is minus the bridge count \(b\), since removing a single edge changes the count only for bridges. Thus \(f'(1)-f'(0)=\mathbb E[m-b\mid E_n]\), giving \eqref{eq:em}.
+
+For \(0<p<1\), differentiating the finite graph probability sum yields
+\(\mathbb E[m\mid E_n]=N_np+p(1-p)r_n'(p)/r_n(p)\).
+Differentiating the connectivity probability in each Bernoulli parameter is the sum of pivotal-edge probabilities. A bridge of a connected graph is exactly a pivotal edge that is present, and pivotality is independent of the edge's own indicator. Hence \(\mathbb E[b\mid E_n]=p r_n'(p)/r_n(p)\). Subtracting proves \eqref{eq:bridge}, including \(p=1\) by continuity.
+
+For any fixed connected final graph, the graphic rank \(n-C\) is submodular: adding an edge increases rank precisely when its endpoints are disconnected, which only becomes less likely as a deterministic edge set grows. Consequently every mixed discrete second derivative of \(C\) for two distinct edges is nonnegative. Differentiating the multilinear independent-retention expectation twice in \(u\) sums these nonnegative mixed derivatives. Averaging over the connected final graph gives \(f''\ge0\). On a subinterval \([a,d]\) of length \(h=1/K\), the trapezoid error is
+\(\frac12\int_a^d(x-a)(d-x)f''(x)\,dx\), by integration by parts. It lies between zero and \((h^2/8)\int_a^d f''\). Summing, multiplying by \(K\), and adding the exact left-sum endpoint correction establishes \eqref{eq:bound}.
+\end{proof}
+
+\section{Priority and scope}
+The Kruskal threshold identity, Gilbert connectivity recurrence and exponential formula are standard. Frieze~\cite{frieze} gives the classical asymptotic complete-graph result, and Steele~\cite{steele}, Fill--Steele~\cite{fillsteele}, and Zhang--Li~\cite{zhangli} give exact fixed-connected-graph MST expectations using threshold integrals and Tutte polynomials, including nonidentical independent weights. Averaging those formulas over all connected graphs therefore already gives general exact expectation expressions in a broad sense. The contribution here is the homogeneous finite two-threshold component deconvolution, avoiding graph enumeration, its weight-range-independent evaluation, and the exact entire conditional discrete law. The direct expected value and the probability generating recurrence were also checked by small exact integer enumeration, independently of the proof. No asymptotic complexity in bit operations, numerical conditioning, heterogeneous/dependent model, or measured runtime is asserted. Targeted searches and current archive checks found no exact match for this mechanism; this is not absolute firstness.
+
+\section*{AI Usage}
+OpenAI Dot developed the component inversion, formulas and proof, checked the primary source and literature, performed small exact finite arithmetic diagnostics, and prepared this note. No human peer review or formal kernel verification is asserted.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review verified the exact course question and conditioning, threshold identity, triangular convolution, coefficient form, full generating-function recurrence including endpoints, Bernoulli summation, and continuous rounding bounds. The reviewer also checked current MathNotSlop, Left to Solve and VibeMath for exact prior matches.
+
+\section*{Citation}
+Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

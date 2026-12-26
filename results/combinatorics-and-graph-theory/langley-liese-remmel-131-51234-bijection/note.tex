@@ -1,0 +1,43 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{A direct bijection between the unique factor 131 and the unique pattern 51234}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Langley, Liese and Remmel (2011) by an explicit size-preserving bijection between positive integer words with unique generalized-factor occurrence of 131 at their suffix and 132-avoiding two-stack-sortable permutations containing exactly one occurrence of 51234. The known enumeration and the underlying permutation decomposition are due to earlier work; the direct correspondence is our contribution.
+\end{abstract}
+\section{Original question}
+After comparing the sequence A014162, Langley, Liese and Remmel \cite[p.~16]{LLR} ask:
+\begin{center}
+\emph{A bijective proof of this connection is an interesting open problem.}
+\end{center}
+The two objects are words in $S(131)$ of weight $k+4$ and 132-avoiding two-stack-sortable permutations of size $k+4$ containing exactly one classical 51234 pattern. Here $S(131)$ means that the sole generalized contiguous factor embedding is the suffix. The offset is the sequence index, not a difference of sizes.
+\section{The map}
+Write $\mathcal P=\operatorname{Av}(132,2341,3241)$, the required 132-avoiding two-stack-sortable class \cite{EM}. Its known decomposition \cite[Proposition~2.1]{EM} says that, for size $N\ge3$, the maximum is first, second or last. Indeed, all entries before $N$ exceed all after it by 132-avoidance. If two precede and one follows, they produce 2341 or 3241. If the maximum is second, the first is $N-1$. The inverse operations on smaller permutations are $L$: prepend the new maximum; $D$: prepend the two new maxima in increasing order; and $R$: append the new maximum. Each preserves $\mathcal P$, since none of the forbidden patterns can use the added entries. Their size costs are $1,2,1$.
+
+Given $\pi$ containing exactly one 51234, repeatedly remove a last maximum, recording the number $a\ge0$. This preserves the occurrence count. A maximum in second position is impossible: any occurrence requires an increasing 4-subsequence in the remaining tail, and either of the two larger leading entries would then produce an occurrence. Hence the maximum is first. Removing it leaves exactly one 1234. In fact its new maximum must be last: if first or second, the unique increasing 4-subsequence lies wholly in the tail, producing two 51234's with the original maximum and this new maximum. Remove this last maximum too. The remainder $\tau$ has exactly one 123, because the number of 1234 patterns before removal is the sum of the numbers of 1234 and 123 patterns afterwards, and a 1234 creates four 123 patterns. Conversely, from any such $\tau$, append a maximum and then prepend a maximum; this creates exactly one 51234. Reapply $R$ exactly $a$ times.
+
+Now repeatedly peel $L$ or $D$ from $\tau$, recording their costs $1$ or $2$ in a binary word $w$. These operations do not change the number of 123 patterns. Eventually the maximum is last, since a 123 remains at every stage; remove this maximum, obtaining $\rho$ with exactly one increasing pair (any 123 would contain three increasing pairs). Conversely appending a maximum to $\rho$ produces exactly one 123, and any sequence of $L,D$ operations preserves that property. Every permutation with precisely one increasing pair consists of $r$ larger entries in decreasing order, an ascending pair of consecutive values, and $s$ smaller entries in decreasing order. Indeed, an intervening position or intermediate value would create a second increasing pair. All other pairs are decreasing. Such permutations lie in $\mathcal P$ because each forbidden pattern contains more than one increasing pair. This defines a unique tuple $(a,w,r,s)$, with $a,r,s\ge0$, $w\in\{1,2\}^{*}$ and length
+\[
+n=a+\sum w+r+s+5.
+\]
+Every such tuple reconstructs precisely one admissible permutation. This uses the recursive mechanism underlying \cite[Theorem~3.10]{EM}, without using the generating function to build a rank bijection.
+
+On the word side, each internal letter at least 3 is the middle of one embedding of 131. Hence the unique suffix condition is equivalent to the penultimate letter being at least 3 and every other internal letter being 1 or 2. Thus the required reversible map is
+\[
+\boxed{(a,w,r,s)\longmapsto (a+1)\,w\,(r+3)\,(s+1).}
+\]
+The word sum is exactly $n$; conversely its first, penultimate and final letters determine $a,r,s$, and its intervening binary word determines the peeling operations. Both sets are empty for $n<5$. For example, take $(a,w,r,s)=(1,(2,1),1,0)$. Starting with 312, apply $R,L,D,R,L,R$ in that order to obtain $(9,6,7,5,3,1,2,4,8,10)$, paired with $(2,2,1,4,1)$, both of size/weight 10. Stripping in reverse recovers the tuple.
+
+\section{Related work and scope}
+Egge and Mansour \cite{EM} previously established the maximum-position recursion and numerical generating function, and Langley et al.\ \cite{LLR} identified the equality with the generalized-factor count. The contribution here is only the requested direct structural correspondence. The September 2026 OEIS entry A014162 lists both numerical sources. Current project catalogue, full Left to Solve and VibeMathed snapshots, and targeted searches of later publications and indexed AI research archives did not surface a same-scope explicit map; this does not certify absolute priority. No general Wilf equivalence, pattern enumeration theorem or award is claimed.
+\section*{AI Usage}
+OpenAI Dot developed this explicit structural map from the credited prior decomposition, audited the original statement and related literature, and prepared the exposition.
+\section*{AI Reviewers}
+A separate root OpenAI Dot mathematical and source audit passed, checking the primary page, maximum placement, occurrence peeling, inverse and size preservation.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
