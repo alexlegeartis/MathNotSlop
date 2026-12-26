@@ -1,0 +1,3 @@
+# Proof
+
+Choose a codimension-two simplex in the kernel whose affine hull excludes the tested interior point x. Its affine hull with x is a hyperplane. Apart from this hyperplane and the null set of last radial endpoints, each point visible from x can be extended along its ray and combined with the kernel simplex into a full-dimensional simplex contained in the set. The interior of this simplex consists of points visible along entirely interior segments. Any point of the difference of the two visibility stars therefore fails the Lebesgue density criterion, giving equality of measures. Fatou's lemma and upper semicontinuity now establish continuity.

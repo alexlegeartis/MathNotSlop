@@ -1,0 +1,49 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Sparse Concentration of Prime Multiples in Intervals (1981)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute an Erd\H{o}s conjecture concerning the number of integers in a translated interval of length \(n\) divisible by a prime between \(n/3\) and \(n/2\). A congruence construction concentrates all such multiples in only \(O(\sqrt n)\) positions, thereby determining the sharp polynomial growth exponent of the minimum as \(1/2\).
+\end{abstract}
+\section{Original question}
+Erd\H{o}s~\cite{erdos1981}, Section~I.6, p.~10, considers the number \(f(x;n)\) of distinct integers \(x<m<x+n\) having a prime divisor \(p\) with \(n/3<p<n/2\). He conjectures a uniform lower bound \(c n/\log n\) and is unable to show even a bound \(n^{1-\varepsilon}\) for every fixed positive \(\varepsilon\). He notes a lower bound of order \(\sqrt{n/\log n}\). The question is repeated in 1985~\cite{erdos1985}, with the right endpoint included.
+\section{The sharp polynomial exponent}
+\begin{theorem}
+For every sufficiently large integer \(n\), there are infinitely many nonnegative integers \(x\) such that \(f(x;n)\le4\sqrt n+5\). In either endpoint convention,
+\[
+ c\sqrt{n/\log n}\le \min_{x\in\mathbb Z_{\ge0}} f(x;n)\le4\sqrt n+5
+\]
+for an absolute \(c>0\). In particular the minimum is \(n^{1/2+o(1)}\).
+\end{theorem}
+\begin{proof}
+For each prime \(p\in(n/3,n/2)\), the \(n-1\) consecutive positions \(1,\ldots,n-1\) contain at least two multiples of \(p\) after translation by \(x\), since \(n-1\ge2p\). Choose a pair of consecutive such multiples. Its difference is \(p\), so different primes give distinct unordered pairs of hit positions. Consequently \(\binom{f(x;n)}2\) is at least the number of primes in that interval, giving the lower bound by the prime number theorem. This agrees with the lower bound noted by Erd\H{o}s.
+
+For the upper bound put \(h=\lceil\sqrt n\rceil\) and \(v=\lfloor n/3\rfloor\). For each prime \(p\in(n/3+h,n/2)\), choose the unique integer \(a_p\) in
+\[
+ \{v-h+1,\ldots,v\}\quad\text{with}\quad a_p+p\equiv0\pmod h.
+\]
+For sufficiently large \(n\) we have \(0<a_p<p\), \(a_p+p<n\), and \(a_p+2p>n\): the last follows from \(a_p\ge v-h+1\) and \(p>n/3+h\). Thus the residue class \(a_p\) modulo \(p\) has exactly two representatives in \(\{1,\ldots,n\}\), namely \(a_p\) and \(a_p+p\). The first lies in a fixed interval of \(h\) positions, while the second lies in the fixed set of multiples of \(h\), of size at most \(n/h\).
+
+For each remaining prime \(n/3<p\le n/3+h\) in the prescribed open prime interval, select \(a_p=p\). Its residue class has just the representatives \(p,2p\) in our range, since \(3p>n\). There are at most \(h+1\) such primes.
+
+The Chinese remainder theorem now supplies infinitely many nonnegative integers \(x\) with \(x\equiv-a_p\pmod p\) simultaneously for every prime under consideration. All hit positions belong to the three sets just described, of total size at most
+\[
+ h+\frac nh+2(h+1)\le4\sqrt n+5.
+\]
+In this construction all hits are strictly below the right endpoint. The bounds therefore hold for both conventions, completing the proof.
+\end{proof}
+\section{Scope and related work}
+The prime number theorem and Chinese remainder theorem are classical. The new ingredient is the simultaneous concentration of first multiples in a short interval and second multiples on a common arithmetic grid. Erd\H{o}s explicitly suggested investigating concentration constructions with Selfridge, and reported much weaker upper bounds. The result refutes both the stated stronger growth and the near-linear exponent expectation. It does not settle the logarithmic factor in the minimum. The primary statements, current project catalogue and Left to Solve snapshots were checked; targeted searches found no equivalent earlier result. Absolute priority is not asserted.
+\section*{AI Usage}
+OpenAI Dot selected and traced the historical question, developed the two-position congruence construction and drafted the note.
+\section*{AI Reviewers}
+An independent OpenAI Dot root-agent review checked the source formulations, distinct-pair lower bound, residue representatives, endpoint conventions and CRT. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
