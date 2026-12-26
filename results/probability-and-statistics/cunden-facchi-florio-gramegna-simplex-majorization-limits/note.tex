@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Two random-simplex majorization limits: conversion and occupation (2020)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle two asymptotic assertions of Cunden, Facchi, Florio and Gramegna (2020). The proposed limit law for pure-state incoherent conversion is true, with an almost-sure coupling and an atomless limiting distribution. The proposed arcsine law for the occupation time of the majorization process is false: the correct limit is a Gaussian occupation law, whose variance is strictly above $1/8$. The latter inequality has an exact integer certificate.
+\end{abstract}
+\section{Questions and model}
+Cunden et al.~\cite{cffg}, Eqs. 29--30 (2020 preprint, p. 6), conjecture that the maximal probability $\Pi_n$ of pure-state incoherent conversion between two independent uniform points in the probability simplex converges in distribution to the infimum of ratios of integrated independent Poisson arrival times. Their Eq. 25 (p. 5) asserts from numerical evidence that the positive occupation fraction of the difference of decreasing partial sums converges to the arcsine law. We prove the first and refute the second.
+
+Let $E_i,E_i'$ be two independent sequences of iid exponential(1) variables. By memorylessness the ascending ordered exponential sample of size $n$ has the distribution of
+\[
+ x_{n,(j)}=\sum_{i=1}^j\frac{E_i}{n-i+1}.
+\]
+Its total is $T_n=\sum_{i=1}^nE_i$; division by this total gives the sorted uniform simplex law. Set
+\[
+ H_{n,k}=\sum_{i=1}^k a_i E_i,\qquad
+ a_i=\frac{k-i+1}{n-i+1},\qquad h_{n,k}=\sum_{i=1}^k a_i,
+\]
+and use primed quantities for the second sequence. From Eq. 11 of~\cite{cffg},
+\[\Pi_n=\frac{T'_n}{T_n}\min_{1\le k\le n}\frac{H_{n,k}}{H'_{n,k}}.\] The same infinite sequences furnish a coupling across all $n$.
+\section{Conversion probability}
+\begin{theorem}
+Let $V_j=\sum_{i=1}^j E_i$, $V'_j=\sum_{i=1}^j E'_i$ be independent rate-one Poisson arrival times. Under the coupling above,
+\[
+ \Pi_n\longrightarrow
+ \Pi_\infty=\inf_{k\ge1}\frac{\sum_{j=1}^kV_j}{\sum_{j=1}^k V'_j}
+ \quad\text{almost surely}.
+\]
+The limit lies strictly between zero and one almost surely, is atomless, and its distribution function is the pointwise limit of the distribution functions of $\Pi_n$.
+\end{theorem}
+For each fixed $k$, $nH_{n,k}\to A_k=\sum_{i=1}^k(k-i+1)E_i=\sum_{j=1}^kV_j$. This finite-block limit is already in the source. The missing step is uniform control of all the remaining indices. The weights $a_i$ are nonincreasing and satisfy $a_1=k/n$ and $h_{n,k}\ge k(k+1)/(2n)$. Put $Z_j=\sum_{i=1}^j(E_i-1)$. The strong law implies that for every $\varepsilon>0$ there is a finite random $C$ with $|Z_j|\le\varepsilon j+C$ for all $j$. Abel summation, putting $a_{k+1}=0$, gives
+\[
+ |H_{n,k}-h_{n,k}|\le\sum_{j=1}^k(a_j-a_{j+1})|Z_j|
+ \le\varepsilon h_{n,k}+Ca_1.
+\]
+Consequently
+\[
+ \sup_{n\ge k\ge K}|H_{n,k}/h_{n,k}-1|\to0
+ \quad\text{almost surely as } K\to\infty,
+\]
+and the same holds for the primed sequence. Also $T'_n/T_n\to1$ and $A_k/(k(k+1)/2)\to1$ by the strong law and summation by parts. Splitting into a fixed block $k\le K$ and the uniformly controlled tail proves the asserted convergence: the tail ratios tend uniformly to one, while every finite block converges.
+
+Each ratio $A_k/A'_k$ is positive and atomless, and the sequence of ratios tends to one. The infimum is therefore positive. By~\cite{cffg}, Eq. 21, the probability that the integrated symmetric Laplace random walk $A_k-A'_k$ stays nonnegative forever is zero. Hence the infimum is strictly below one almost surely, and is attained at a finite index. A countable union bound on the atomless ratios gives atomlessness. The limit is nondegenerate already because $\Pi_\infty\le E_1/E'_1$ can be arbitrarily small. This proves Eqs. 29--30.
+\section{Occupation time}
+\begin{theorem}
+For the occupation fraction $N_n/n$ in Eq. 25 of~\cite{cffg},
+\[
+ \frac{N_n}{n}\xrightarrow{d} U=\int_0^1\mathbf1_{\{Z(t)>0\}}\,dt,
+\]
+where $Z(t)$ is a centered Gaussian process given by
+\[
+ Z(t)=\int_0^1(w_t(x)-h(t))\,dW(x),\qquad
+ w_t(x)=\frac{(t-x)_+}{1-x},\qquad
+ h(t)=t+(1-t)\log(1-t).
+\]
+Here $W$ is standard Brownian motion. Its occupation law is not arcsine; specifically $EU=1/2$ and $\operatorname{Var}U>1/8$.
+\end{theorem}
+For fixed $0<t<1$ and $k=\lfloor nt\rfloor$, the weights in $H_{n,k}$ are $w_{k/n}((i-1)/n)$. They lie between zero and one and their products have Riemann-sum limits. Thus the multivariate Lindeberg--Feller central limit theorem gives joint convergence, for any finite set of times, of $((H_{n,k}-h_{n,k})/\sqrt n,(T_n-n)/\sqrt n)$ to $\big(\int w_t\,dW,W(1)\big)$. Exactly
+\[
+ \sqrt n\left(\frac{H_{n,k}}{T_n}-\frac{h_{n,k}}n\right)
+ =\frac{(H_{n,k}-h_{n,k})/\sqrt n-(h_{n,k}/n)(T_n-n)/\sqrt n}{T_n/n}.
+\]
+Since $h_{n,k}/n\to h(t)\equiv\int_0^1w_t(x)dx$ and $T_n/n\to1$, the difference of normalized independent bottom sums converges in finite-dimensional distributions to $\sqrt2 Z(t)$. The original top-sum process differs by time reversal and sign, which does not change the law of the occupation fraction (exchange the independent samples). Endpoint contributions are at most $O(1/n)$.
+
+Every interior $Z(t)$ has positive variance. For each positive integer $m$, write the $m$th moment of the occupation fraction as an integral over $[0,1]^m$ of joint sign-event probabilities, up to vanishing endpoint error. Finite-dimensional convergence and the absence of zero atoms give convergence of these probabilities and dominated convergence of the integrals. Compact moment determinacy proves the asserted distributional convergence. Symmetry gives $EU=1/2$.
+
+\paragraph{Exact correlation.}
+Integration by parts with the Brownian bridge $B(x)=W(x)-xW(1)$ gives
+\[
+ Z(t)=(1-t)\int_0^t \frac{B(x)}{(1-x)^2}\,dx.
+\]
+In law $B(x)=(1-x)W_0(x/(1-x))$. With $u=t/(1-t)$, after stochastic Fubini, $Z(t)/(1-t)$ has the law of
+\[
+ \int_0^u\frac{W_0(r)}{1+r}\,dr
+ =\int_0^u\log\frac{1+u}{1+r}\,dW_0(r).
+\]
+Put $L_u=\log(1+u)$, $A_u=u-L_u$, $B_u=2u-2L_u-L_u^2$. Then $A_u,B_u$ are respectively the first and second integrals of the logarithmic kernel on $[0,u]$. For $u\le v$ the correlation equals
+\[
+ R(u,v)=\frac{B_u+(L_v-L_u)A_u}{\sqrt{B_uB_v}}.
+\tag{1}
+\]
+The sign covariance formula for a Gaussian pair gives
+\[
+ \operatorname{Var}U=\frac1\pi\int_{0<b<a<1}
+ \arcsin R((1-a)/a,(1-b)/b)\,da\,db.
+\tag{2}
+\]
+An arcsine variable on $[0,1]$ has variance $1/8$. We certify a strict lower bound using a monotone quadrature and rational interval arithmetic.
+\paragraph{Monotonicity.}
+For fixed $v$, differentiating (1) in $L_u$ shows the sign of the derivative is the sign of $(L_v-L_u)(uB_u-A_u^2)$, positive for $u<v$ by strict Cauchy--Schwarz. For fixed $u$, the derivative in $L_v$ has sign given by
+\[
+ (L_u-B_u/A_u)-(L_v-B_v/A_v).
+\]
+The function $L_u-B_u/A_u$ has derivative $uB_u/A_u^2-1>0$ in $L_u$, again by Cauchy--Schwarz. Thus $R$ decreases with $v$. The integrand in (2) is therefore decreasing in $a$ and increasing in $b$ throughout the triangle.
+\section{Exact certificate of the variance gap}
+Take $n=10000$, $M=100000$. At every grid corner $(a,b)=(i/n,j/n)$ with $1\le j<i\le n-1$, use an integer $0\le k_{ij}\le M$ satisfying
+\[
+ R((n-i)/i,(n-j)/j)\ge\sin(k_{ij}\pi/(2M)).
+\]
+The corner gives a lower bound on the entire adjacent cell with this upper edge in $a$ and lower edge in $b$. For $j=i-1$ the cell is half a square, otherwise a full square. Cells touching $b=0$ or $a=1$ are omitted (nonnegative integrand). If $W$ is the sum of the $k_{ij}$ with weights one for half-cells and two otherwise, then (2) yields the exact inequality
+\[
+ \operatorname{Var}U\ge\frac{W}{4Mn^2}.
+\]
+The accompanying verifier computes $W=5001694166291$ by the following integer comparisons, exceeding $Mn^2/2=5000000000000$. Thus
+\[
+ \operatorname{Var}U\ge
+ \frac{5001694166291}{40000000000000}>\frac18.
+\]
+The certificate can be reproduced with the standalone \texttt{verify.js}; its integer proof is as follows.
+
+With fixed-point scale $Q=10^{30}$, normalize each log ratio $n/j$ by powers of two to lie in $[1,2)$. The logarithm expansion in $z=(x-1)/(x+1)\in[0,1/3]$ uses 48 individually downward-rounded terms of $2\sum z^{2l+1}/(2l+1)$. The error is less than 97 units at scale $Q$ (96 from rounding and less than one from the remaining geometric tail). The same bound handles $\log2$. These intervals and exact rational floor/ceiling for $u$ give positive lower and upper bounds on $A_u,B_u$. The lower bound for the numerator of (1) at scale $Q^2$ is $C_-=B_{u,-}Q+(L_{v,-}-L_{u,+})A_{u,-}$. The difference of the log bounds and the lower values are checked nonnegative.
+
+For $k<M$, the sine at $k\pi/(2M)$ is bounded above by the order-13 alternating Taylor polynomial evaluated at $k\pi_+/(2M)$, rounded upward at scale $Q$, where $\pi_+=3.141592653589794$. This rational upper bound on $\pi$ is itself checked by Machin's identity with alternating arctangent interval sums. The argument is less than $\pi/2$, so monotonicity is applicable. For $k=M$ use exactly one. Let $s_+$ be the scaled sine upper bound. The exact BigInt test
+\[
+ C_-^2\ge B_{u,+}B_{v,+}s_+^2
+\]
+proves the required angular inequality. The floating-point arcsine only proposes a candidate integer $k$; it is reduced until this exact test passes. No floating-point angle estimate is used in the certification. The final integer sum is below $2^{53}$, so its additions and comparison are exact. Independent replay completed with the same integer sum; no random sampling is involved.
+\section{Scope and prior}
+The 2025 work~\cite{ccgo} proves a different semigroup-majorization conversion probability tends to one, using largest-coordinate sums and a convex mixture with an auxiliary simplex point. Our first theorem uses smallest-coordinate sums, the pure-state conversion of~\cite{cffg}. The fixed-block Poisson law and vanishing integrated-walk persistence are already in that source. We add uniform tail control and prove the exact limiting occupation law and certified non-arcsine variance; no claim is made for Wishart measures or the persistence exponent conjecture.
+\section*{AI Usage}
+OpenAI Dot developed the proofs and the integer certificate and checked the original source and related literature. No proof assistant was used.
+\section*{AI Reviewers}
+Independent OpenAI Dot review verified the limit arguments, correlation monotonicity and rational certificate, and reran the standalone verifier.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
