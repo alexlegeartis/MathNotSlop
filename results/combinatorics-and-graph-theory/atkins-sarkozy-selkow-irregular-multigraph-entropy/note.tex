@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Irregular-Multigraph Growth Conjecture Is False (1999)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f_n$ count loopless multigraphs with degree sequence $1,2,\ldots,n$. Atkins, Sarkozy and Selkow conjectured in 1999 that $f_n^{1/n^2}$ converges to $\sqrt2$ along the admissible parity classes. We prove that the limit exists, characterize its logarithm by a continuum entropy supremum, and show analytically that it strictly exceeds $\sqrt2$. Our elementary lower bound uses independent geometric multiplicities followed by a degree repair whose counting loss vanishes on the $n^2$ scale.
+\end{abstract}
+\section{Original question}
+Atkins, Sarkozy and Selkow \cite[p.\ 237]{ass1999} wrote:
+\begin{quote}\centering
+\emph{We conjecture that if $n\equiv0$ or $3$ (mod $4$), then}
+\[
+ \lim_{n\to\infty}(f_n)^{1/n^2}=\sqrt2.
+\]
+\end{quote}
+Here an irregular multigraph is loopless, with degree sequence $n,n-1,\ldots,1$. Each degree uniquely labels its vertex, so the count of isomorphism classes equals the count of labeled nonnegative symmetric integer arrays with zero diagonal and row sums $i$, $1\le i\le n$. The total degree is even exactly in the stated residue classes. The original paper gives lower and upper exponential bases $1.19$ and $1.65$, mentioning an unproved-in-detail lower improvement of roughly $1.3$.
+\section{Exact growth rate}
+All logarithms are natural. Define
+\[
+ h(z)=(1+z)\log(1+z)-z\log z,\qquad h(0)=0.
+\]
+\begin{theorem}
+Let $\mathcal W$ consist of symmetric nonnegative measurable kernels $W$ on $[0,1]^2$ satisfying $\int_0^1 W(x,y)\,dy=x$ for almost every $x$. Then
+\[
+ \lim_{\substack{n\to\infty\\n\equiv0,3\pmod4}}\frac{\log f_n}{n^2}
+ =L:=\frac12\sup_{W\in\mathcal W}\int_{[0,1]^2}h(W).
+\]
+Moreover,
+\[
+ \frac{41}{72}-\frac{\log2}{4}\le L\le \frac{h(1/2)}2,
+\]
+and the lower bound is strictly greater than $\log(\sqrt2)$. In particular, the conjecture is false.
+\end{theorem}
+The function $h$ is increasing, concave and continuous; it is the entropy of a geometric random variable on nonnegative integers of mean $z$. This distribution maximizes entropy at its given mean by Gibbs' inequality. The variational supremum is finite by Jensen's inequality, since every feasible kernel has integral $1/2$.
+
+We may equivalently allow row integrals \emph{at most} $x$. For such a symmetric kernel $U$, let $a(x)=x-\int U(x,y)\,dy\ge0$. If $A=\int a>0$, then $U+a(x)a(y)/A$ is feasible and has no smaller entropy. If $A=0$, $U$ is already feasible.
+\paragraph{Upper bound.}
+Choose a uniform admissible array $X_{ij}$ for $i<j$, and extend symmetrically with diagonal zero. Write $\mu_{ij}=\mathbb E X_{ij}$. By entropy subadditivity,
+\[
+ \log f_n\le \sum_{i<j}h(\mu_{ij}).
+\]
+Use $n+1$ equal intervals indexed $0,\ldots,n$ and let $U$ have value $\mu_{ij}$ on cells with $i,j\ge1$, zero elsewhere. For $x$ in cell $i$, its row integral is $i/(n+1)\le x$. Consequently
+\[
+ \frac1{(n+1)^2}\sum_{i<j}h(\mu_{ij})
+ =\frac12\int h(U)\le L.
+\]
+This gives the desired upper limit.
+\paragraph{Lower bound.}
+Fix $W\in\mathcal W$, $M>0$ and $0<\epsilon<1$. Set
+\[
+ V=(1-\epsilon)\min(W,M),\qquad v=\int V,\qquad
+ \Delta=1/2-v\ge\epsilon/2.
+\]
+Divide $[0,1]$ into $n$ equal cells $J_i=((i-1)/n,i/n]$. For $i<j$ set $\mu_{ij}=n^2\int_{J_i\times J_j}V$, except set it to zero if either index is at most $m_n=\lceil n^{2/3}\rceil$. Also omit the diagonal. Choose independent geometric random variables $X_{ij}$ with means $\mu_{ij}$ (constant zero when $\mu_{ij}=0$), and extend symmetrically. Write
+\[
+ D_i=\sum_{j\ne i}X_{ij},\quad T=\sum_{i<j}X_{ij},\quad
+ H_n=\sum_{i<j}h(\mu_{ij}).
+\]
+We have $\mathbb E D_i\le(1-\epsilon)i$, and $D_i=0$ for $i\le m_n$. The total number of omitted cells is $O(n^{5/3})$, all with bounded means, so
+\[
+ \mathbb ET=n^2v/2+o(n^2),\qquad
+ H_n\ge(n^2/2)\int h(V)-O_M(n^{5/3}),
+\]
+the second inequality by cellwise Jensen.
+
+For a geometric variable of mean $\mu\le M$, its moment generating function is $1/(1-\mu(e^t-1))$. Uniformly for sufficiently small $t\ge0$, its logarithm is at most $\mu t+C_M\mu t^2$, from the expansions of $-\log(1-z)$ and $e^t$. Choose fixed $t>0$ with $C_Mt\le\epsilon/2$. Markov's inequality then yields
+\[
+ \Pr(D_i>i)\le\exp(-t\epsilon i/2).
+\]
+The union bound over $i>m_n$ is $o(1)$.
+
+The variance of $T$ is $O_M(n^2)$, because the variance of a geometric variable is $\mu(1+\mu)$. The information random variable $Z=-\log\Pr(X)$ has mean $H_n$ and variance $O_M(n^2)$ as well: its individual variance terms are
+\[
+ \mu(1+\mu)\bigl(\log(1+1/\mu)\bigr)^2,
+\]
+bounded on $0\le\mu\le M$ by continuous extension at zero. Chebyshev's inequality gives $|T-\mathbb ET|\le n^{3/2}$ and $Z\ge H_n-n^{3/2}$ simultaneously with probability tending to one. Together with the degree bound, these define a typical set of probability at least $1/2$ for all large $n$. Every typical array has probability at most $\exp(-H_n+n^{3/2})$, so there are at least
+\[
+ \tfrac12\exp(H_n-n^{3/2})
+\]
+such arrays.
+
+For each typical array put $d_i=i-D_i\ge0$. The deficit sum is even on the admissible residue classes and equals
+\[
+ \sum_i d_i=n(n+1)/2-2T=\Delta n^2+o(n^2)
+\]
+uniformly on the typical set. In particular $\max_i d_i\le n\le\frac12\sum_i d_i$ for large $n$. These are sufficient conditions for a loopless multigraph with degrees $d_i$: repeatedly subtract one unit from two largest positive entries, adding an edge between their labels. The inequality for the maximum remains true after each subtraction. Indeed, any old entry equaling half the old sum must be among the at most two selected maxima, and every other entry is an integer at most half the old sum minus one. Continue to sum zero.
+
+Add this repair graph to the array, with ties resolved deterministically. Each output then has the required degrees. A fixed output has at most $\binom{N+r}{r}$ preimages, where $N=\binom n2$ and $r=(\Delta/2+o(1))n^2$ is an integer upper bound on the number of added edges. This is the stars-and-bars count of all nonnegative arrays of total at most $r$; subtracting the repair determines the preimage. Thus
+\[
+ \limsup n^{-2}\log\binom{N+r}{r}\le \tfrac12 h(\Delta),
+\]
+using $\binom{N+r}{r}\le \exp(Nh(r/N))$. The counting lower bound becomes
+\[
+ \liminf n^{-2}\log f_n
+ \ge \tfrac12\int h(V)-\tfrac12 h(\Delta).
+\]
+Let $M\to\infty$ and $\epsilon\to0$. Then $v\to1/2$, $\Delta\to0$, and $\int h(V)\to\int h(W)$ by monotone convergence along a monotone choice, or domination by the integrable function $h(W)\le1+W$. Taking the supremum over $W$ concludes the variational formula.
+\paragraph{Strict analytic refutation.}
+The kernel $W(x,y)=2xy$ is feasible. For $z\ge0$, Taylor's theorem with positive fourth derivative gives
+\[
+ (1+z)\log(1+z)\ge z+z^2/2-z^3/6.
+\]
+For $z=2xy$ the four integrals over the unit square are
+\[
+ \int z=\tfrac12,\quad \int z^2=\tfrac49,\quad
+ \int z^3=\tfrac12,\quad \int z\log z=\tfrac{\log2-1}{2}.
+\]
+Therefore
+\[
+ L\ge \tfrac12\int h(2xy)\ge \frac{41}{72}-\frac{\log2}{4}.
+\]
+This exceeds $\log2/2$: it suffices to use $\log2<7/10<41/54$, the first inequality following from the first four terms of the exponential series at $7/10$. The upper bound is Jensen's inequality. This proves the theorem.
+\section{Related work and scope}
+The maximum-entropy method for counting constrained arrays is classical. Barvinok \cite{barvinok2009} treats nonnegative rectangular contingency tables and network integer flows, and Barvinok and Hartigan \cite{bh2013} treat tame degree sequences of simple graphs. McKay and McLeod \cite{mm2012} treat symmetric integer arrays with uniform margins; Greenhill and McKay \cite{gm2013} treat sparse multigraphs under a maximum-degree restriction not met here. Our proof gives a direct continuum argument for the specific nonuniform margins $1,\ldots,n$, including their boundary near zero, by a small-deficit completion rather than a local limit theorem. The entropy principle is not itself claimed as new.
+
+Exact indexed searches, the current MathNotSlop catalogue and the full Left to Solve list found no equivalent result. The exact DataCite title query returned zero. Direct Hexagon and ProbXiv returned access errors, and direct aiXiv and TrueTuring were unavailable; no absolute priority claim is made. We resolve one original 1999 growth conjecture and give a variational constant, not an elementary evaluation of that constant or subleading asymptotics. No prize is claimed.
+\section*{AI Usage}
+OpenAI Dot developed the entropy-kernel argument, constructed the exact degree repair and proved the analytic lower bound, checked the primary paper and searched related literature.
+\section*{AI Reviewers}
+A separate root OpenAI Dot reviewer independently checked the original definition and parity, the upper embedding, residual row kernel, lower concentration and entropy count, deterministic repair, collision penalty and strict analytic inequality. This is mathematical/source review, not Lean verification or human peer review.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

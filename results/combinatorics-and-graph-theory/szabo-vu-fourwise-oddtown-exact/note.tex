@@ -1,0 +1,95 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Exact Size of 4-Wise Oddtown Families (2005)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle the first unknown case highlighted by Szabó and Vu in 2005: a family of distinct odd subsets of an $n$-element set whose every four distinct members have even common intersection has at most $3n-12$ members for $n\ge10$. Their construction attains the bound. The key is an affine-core obstruction in binary incidence rank five.
+\end{abstract}
+\section{Original question}
+Szabó and Vu \cite[Section 5, p.\ 259]{sv2005} conjectured that their Construction A is optimal for each fixed $k\ge3$ once the ground set is sufficiently large, and highlighted the first unknown case:
+\begin{quote}\centering
+\emph{The first unknown case is that of the 4-wise oddtown families, where the size of the extremal family is between $3n-12$ and $3n-9$.}
+\end{quote}
+We resolve this highlighted $k=4$ case for all $n\ge10$. We do not settle the general $k$ conjecture or classify $n<10$. The 2006 project description by Szabó repeats the same case, not a second question.
+\section{Proof}
+Identify sets with incidence vectors over $\mathbb F_2$, and write
+\[
+T_j(v_1,\ldots,v_j)=\sum_{a=1}^n\prod_{i=1}^j(v_i)_a.
+\]
+These forms are symmetric multilinear, and repeated operands collapse. Our family $F$ has $T_1(x)=1$ for every $x\in F$ and $T_4=0$ on distinct quadruples. Set $V=\operatorname{span}F$, $d=\dim V$. For $d\ge1$ there are just $2^{d-1}$ odd vectors in $V$, so $d\le3$ gives at most four members.
+\paragraph{Peeling (Szabó--Vu).}
+Choose the largest $t\in\{1,2,3\}$ with an odd intersection of distinct $A_1,\ldots,A_t\in F$. For any nonempty family this exists. The linear form $\ell(x)=T_{t+1}(x,A_1,\ldots,A_t)$ is one on these $t$ members and zero on all other members by maximality or the four-wise hypothesis. Deleting the $t$ members decreases rank by at least one, preserving the four-wise property. This is the source's Lemma 2.1 mechanism.
+\begin{lemma}
+A rank-four family has at most seven members.
+\end{lemma}
+\begin{proof}
+Otherwise it is the full odd affine three-space $Q$. For distinct $x,y,z\in Q$, the point $x+y+z$ is a fourth distinct point. Thus
+\[
+0=T_4(x,y,z,x+y+z)=T_3(x,y,z).
+\]
+For distinct $x,y$, take an affine plane through $y$ avoiding $x$, whose other points $a,b,c$ sum to $y$. Then $T_2(x,y)=T_3(x,y,y)=\sum_{q\in\{a,b,c\}}T_3(x,y,q)=0$. Taking any affine plane through $x$ and replacing one operand $x$ by the sum of its three other points yields $T_1(x)=T_2(x,x)=0$, a contradiction.
+\end{proof}
+\begin{lemma}
+Suppose $U$ is a rank-four incidence subspace, $Q=\{x\in U:T_1(x)=1\}$, and $C=Q\setminus\{w\}$ has the four-wise property. Then the subspace
+\[
+D=\{u\in U:T_1(u)=0,\ T_4(u,x,y,z)=0
+\text{ for distinct }x,y,z\in C\}
+\]
+has dimension at most one.
+\end{lemma}
+\begin{proof}
+Suppose $u,v\in D$ are independent. If a distinct triple $x,y,z\in C$ has $T_3(x,y,z)=1$, then $x+u$ must belong to $\{y,z,w\}$: otherwise it is a fourth distinct member and
+\[
+0=T_4(u,x,y,z)=T_4(x+u,x,y,z)+T_3(x,y,z)=1.
+\]
+The same conclusion holds for $y,z$. Translation by $u$ pairs the eight points of $Q$, leaving just $w+u$ unmatched in $C$. Thus every odd-intersection triple consists of $w+u$ and one $u$-pair. Applying the same argument to $v$ shows that the only possible odd triple is
+\[
+\{w+u,w+v,w+u+v\}.
+\]
+Choose $x\in C$ outside this triple. For every $y\in C\setminus\{x\}$ there is an affine plane through $y$ avoiding $x,w$: among the seven two-dimensional direction spaces in a binary three-space, each prescribed nonzero direction lies in three, so at most six are forbidden. Its other points $a,b,c\in C$ sum to $y$. Every distinct triple involving $x$ has even intersection, so
+\[
+T_2(x,y)=T_3(x,y,a)+T_3(x,y,b)+T_3(x,y,c)=0.
+\]
+An affine plane through $x$ avoiding $w$ then gives $T_1(x)=T_2(x,x)=0$ by pairing $x$ with the sum of its other three points. This is impossible.
+\end{proof}
+\begin{theorem}
+If $d\ge5$, then $|F|\le3d-6$. This rank bound is sharp for every $d\ge5$.
+\end{theorem}
+\begin{proof}
+For $d=5$, peeling and Lemma 1 give at most ten members. Equality requires deletion of an odd triple $A_1,A_2,A_3$, leaving seven members $C$ of rank four. Their span $U$ is exactly the kernel of the peeling form on $V$. Consequently $u=A_1+A_2$ and $v=A_1+A_3$ belong to $U$, are even and are independent. For distinct $x,y,z\in C$, each $T_4(A_i,x,y,z)=0$, so $u,v$ lie in the subspace of Lemma 2. Contradiction. Hence $|F|\le9$ for rank five.
+
+Induct for $d\ge6$. After peeling at most three members, the remaining rank is $d'\le d-1$. For $d'\ge5$, induction gives $|F|\le3+3d'-6\le3d-6$. Otherwise the remaining family has at most seven members, giving $|F|\le10\le3d-6$. Sharpness is supplied by the construction below.
+\end{proof}
+\begin{theorem}
+For every $n\ge10$, the maximum size of a 4-wise oddtown on $n$ points is exactly $3(n-4)$.
+\end{theorem}
+\begin{proof}
+Let $W$ be the span of incidence vectors of nonempty even intersections of three distinct members of $F$, and put $b=\dim W$. Each such intersection is orthogonal to every member of $F$: for its three defining members this is even cardinality, and for all others it is a four-wise intersection. Thus $W\subseteq V^\perp$ and $d\le n-b$.
+
+If $b\ge2$ and $d\ge5$, Theorem 1 gives $|F|\le3d-6\le3n-12$. If $d\le4$ the small rank bounds are stronger. If $b\le1$, we use the exact published bound of Szabó and Vu \cite[Theorem 3.1, p.\ 253]{sv2005} for a $k$-wise oddtown $l$-multisystem with $b\le k-2$:
+\[
+ |F|\le\max_{0\le i\le b}\frac{(2^{i+1}l+k-1)(n-2i)}3.
+\]
+Here $k=4,l=1$, so $|F|\le\max\{5n/3,7(n-2)/3\}$. Both terms are at most $3n-12$ for $n\ge11$. At $n=10$ the maximum is $56/3<19$, so integrality gives $|F|\le18$.
+
+For equality use the source's Construction A specialized to two disjoint pairs $P,Q$. For each of the $n-4$ remaining points $i$, take
+\[
+ \{i\},\qquad \{i\}\cup P,\qquad \{i\}\cup Q.
+\]
+Each is odd, and every four distinct sets intersect only within $P\cup Q$, in a union of whole pairs. The family has $3(n-4)$ members. Its rank is $n-2$, since the private singleton vectors and the two pair vectors form an independent spanning set. Taking $n=d+2$ proves sharpness of the rank bound for all $d\ge5$, without asserting the small-$n$ ground-set optimum.
+\end{proof}
+\section{Related work and scope}
+The lower construction, rank peeling and small-basis estimate are due to Szabó and Vu. The new ingredient is the punctured affine core, which excludes rank-five equality and closes the highlighted four-wise gap. Cao--Hwang--West (2007) give a more general bound of order $3n$ at $k=4$, not this constant term. Later work on stronger prescribed intermediate parities, including Dong--Ouyang--Wei \cite{dow2026}, does not impose precisely the original hypotheses. Existing corpus and exact-source searches in the current literature, Left to Solve, aiXiv, EulerSolve, Hexagon, ProbXiv and DataCite found no equivalent result. The TrueTuring endpoint was unavailable, and two 2013 French popular expositions could not be inspected in full; these checks are not a guarantee of absolute priority. No prize is claimed.
+\section*{AI Usage}
+OpenAI Dot developed the affine obstruction and the proof, checked the primary paper and related literature, and performed small preliminary parity-system explorations not required in the proof.
+\section*{AI Reviewers}
+A separate root OpenAI Dot reviewer independently checked the original source, the rank-four and punctured-core arguments, the rank-five obstruction, induction, and the rank-to-ground conversion including the $n=10$ endpoint. This is a mathematical/source review, not Lean formalization or human peer review.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

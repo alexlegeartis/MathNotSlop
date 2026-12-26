@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Compound-Poisson ordering of the high-phase queue with fluctuating load (Gupta et al., 2006)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the stochastic-monotonicity conjecture of Gupta, Harchol-Balter, Scheller-Wolf and Yechiali for the high-load phase of a stable single-server queue with two Markovian environmental phases. When both switching rates are increased proportionally while arrivals and service rates remain fixed, the slower-switching high-phase conditional queue length equals the faster-switching law convolved with an independent nonnegative compound-Poisson law. The proof combines the known rational stationary generating function with coordinatewise monotonicity of its logarithmic coefficients. It includes interrupted arrivals, interrupted service and equal or inactive phases, and removes the sufficient-inequality restriction in the 2022 partial answer.
+\end{abstract}
+\begin{slopquestion}
+Section 7 of Gupta et al.~\cite{gupta2006} conjectures that \emph{the random variable \(N^H\) is stochastically monotonic in \(\alpha\).} Here \(\alpha=\alpha_L+\alpha_H\) is the common switching-speed scale, with fixed ratio \(\alpha_L/\alpha_H\) and fixed arrival and service rates; the conjectured direction is decreasing, as for the mean.
+\slopquestionsource{\href{https://www.varungupta.info/papers/SIGM06.pdf\#page=13}{Gupta et al., Section 7, p.~13 of the author PDF (2006)}; parameter convention in Section 4, p.~6. We use the ordinary single-arrival queue considered there.}
+\end{slopquestion}
+
+\section{Model and result}
+Consider a continuous-time queue with one server and exogenous environment \(S\in\{L,H\}\). Conditional on phase \(s\), arrivals of one job occur at rate \(\lambda_s\ge0\), and potential service completions at rate \(\mu_s\ge0\), suppressed when the queue is empty. The phase switches from \(s\) to the other at rate \(\alpha_s=t c_s\) with \(c_s>0\) fixed and \(t>0\) varying. The stationary phase fractions are \(p_L=\alpha_H/(\alpha_L+\alpha_H)\) and \(p_H=1-p_L\). Assume strict stable average, \(\sum_s p_s\lambda_s<\sum_s p_s\mu_s\). With positive service rates, designate \(H\) as the phase of greater or equal load \(\lambda_s/\mu_s\). A positive-arrival phase with zero service is the high phase; a phase with no events is treated separately. Let \(N_H(t)\) denote the stationary number conditional on \(S=H\) (the law \(N^H\) in the source).
+
+\begin{theorem}
+For every \(0<t_1<t_2\) there is a nonnegative integer compound-Poisson random variable \(Z\), independent of a variable with law \(N_H(t_2)\), such that
+\[
+ N_H(t_1)\overset{d}=N_H(t_2)+Z.
+\]
+In particular, \(N_H(t)\) decreases in the usual stochastic order. In the unequal-load case with positive service rates, every positive integer tail decreases strictly. The same holds for the stable interrupted-service high phase. Equal-load and inactive-phase cases are constant.
+\end{theorem}
+
+\section{Generating function}
+Write \(H(z)=\mathbb E[z^N\mid S=H]\), \(L(z)=\mathbb E[z^N\mid S=L]\), and \(e_H=H(0),e_L=L(0)\). For \(0<z<1\), stationarity of the bounded test \(z^N{\bf1}_{S=H}\), multiplication by \(z\), and phase balance give
+\[
+0=(1-z)(\mu_H-\lambda_Hz)H-\mu_H(1-z)e_H+\alpha_Hz(L-H).
+\]
+There is a symmetric equation for \(L\). Set
+\[
+\begin{aligned}
+D&=\alpha_L\mu_H+\alpha_H\mu_L,\qquad E=\alpha_L\lambda_H+\alpha_H\lambda_L,\\
+F_{\rm ph}(z)&=z(D-Ez)-(1-z)(\mu_L-\lambda_Lz)(\mu_H-\lambda_Hz).
+\end{aligned}
+\]
+Eliminating \(L\) gives
+\[
+ F_{\rm ph}(z)H(z)=z(\alpha_L\mu_He_H+\alpha_H\mu_Le_L)
+ -(1-z)(\mu_L-\lambda_Lz)\mu_H e_H.
+\]
+Strict stability is \(E<D\). Sending \(z\uparrow1\) gives
+\(\alpha_L\mu_He_H+\alpha_H\mu_Le_L=D-E\), so
+\begin{equation}
+H(z)=\frac{z(D-E)-(1-z)(\mu_L-\lambda_Lz)\mu_He_H}{F_{\rm ph}(z)}.\label{eq:physical}
+\end{equation}
+These equations are the classical two-phase balance identities~\cite{yechialinaor1971,gupta2006}; the generating function appears in Gupta et al., Eqs.~(14), (16), and Vesilo et al., Eqs.~(12), (13)~\cite{vesilo2022}.
+
+When both service rates are positive and phase loads differ, put
+\[
+ a=\lambda_L/\mu_L,\quad b=\lambda_H/\mu_H,\quad c=E/D,\quad
+ \Delta=\alpha_L/\mu_L+\alpha_H/\mu_H .
+\]
+Then \(0\le a<c<\min\{1,b\}\); \(a,b,c\) are fixed and \(\Delta\) increases proportionally to \(t\). Dividing \eqref{eq:physical} by the common dimensional factor yields
+\begin{equation}
+H(z)=\frac{z\Delta(1-c)-(1-z)(1-az)e_H}{F(z)},\qquad
+ F(z)=z\Delta(1-cz)-(1-z)(1-az)(1-bz).\label{eq:gf}
+\end{equation}
+
+\section{Monotone compound-Poisson coefficients}
+First suppose \(a>0\). The reciprocal polynomial
+\[
+P(r)=-r^3 F(1/r)=(r-1)(r-a)(r-b)-\Delta r(r-c)
+\]
+has simple positive roots \(u,v,w\) in the intervals
+\[
+ 0<u<a<c<v<\min\{1,b\},\qquad w>\max\{1,b\}.
+\]
+Indeed \(P(0)<0,P(a)>0,P(c)>0,P(\min\{1,b\})<0\), and
+\(P(\max\{1,b\})<0\), \(P(+\infty)=+\infty\). The three disjoint intervals therefore each contain one simple root (the case \(b=1\) has the same signs). Vieta gives \(uvw=ab\). Implicit differentiation gives
+\[
+ \frac{dr}{d\Delta}=\frac{r(r-c)}{P'(r)}.
+\]
+Since \(P'(u)>0\) and \(P'(v)<0\), both \(u\) and \(v\) strictly decrease with \(\Delta\). Their root ranges and monotonicity also follow from Vesilo et al., Section 3 and Lemma 5.1~\cite{vesilo2022}.
+
+The numerator of \eqref{eq:gf} must vanish at \(z=1/w\in(0,1)\) since \(H\) is a proper PGF. In particular \(e_H>0\), since otherwise this numerator is \(z\Delta(1-c)>0\) at that root. Its constant and quadratic terms give the factorization
+\[
+ -e_H(1-wz)(1-(a/w)z).
+\]
+Cancel the identical factor of the denominator
+\(F(z)=-(1-uz)(1-vz)(1-wz)\), use \(a/w=uv/b\), and normalize at \(z=1\). This yields
+\begin{equation}
+ H(z)=\frac{(1-u)(1-v)}{1-uv/b}
+ \frac{1-(uv/b)z}{(1-uz)(1-vz)}.\label{eq:rat}
+\end{equation}
+All series below converge absolutely because \(0\le uv/b<u,v<1\). Expanding the logarithm of \eqref{eq:rat},
+\begin{equation}
+ \log H(z)=\sum_{k\ge1}\theta_k(u,v)(z^k-1),\qquad
+ \theta_k(u,v)=\frac{u^k+v^k-(uv/b)^k}{k}.\label{eq:levy}
+\end{equation}
+These are nonnegative coefficients with finite sum. Moreover
+\[
+ \partial_u\theta_k=u^{k-1}(1-(v/b)^k)>0,\qquad
+ \partial_v\theta_k=v^{k-1}(1-(u/b)^k)>0.
+\]
+Since both roots decrease, every coefficient strictly decreases as \(\Delta\) increases.
+
+If \(\theta_k\ge0\) and \(\sum_k\theta_k<\infty\), independent \(C_k\sim\operatorname{Poisson}(\theta_k)\) give a compound-Poisson variable \(\sum_{k\ge1} k C_k\), finite almost surely and with PGF \(\exp(\sum_k\theta_k(z^k-1))\). For \(t_1<t_2\), the difference
+\(\eta_k=\theta_k(t_1)-\theta_k(t_2)\ge0\)
+defines the claimed independent increment \(Z\), since
+\[
+ H_{t_1}(z)/H_{t_2}(z)=\exp\!\left(\sum_{k\ge1}\eta_k(z^k-1)\right).
+\]
+Uniqueness of PGFs proves the theorem in this case. Each \(\eta_k>0\), and the faster law has positive mass at zero by \eqref{eq:rat}. Therefore
+\(\mathbb P(N_H(t_1)\ge m)>\mathbb P(N_H(t_2)\ge m)\) for every integer \(m\ge1\).
+
+\section{Boundary cases}
+If \(a=0<b\) and both service rates are positive, the reciprocal polynomial is \(rQ(r)\), with \(Q(r)=(r-1)(r-b)-\Delta(r-c)\). Its two simple roots satisfy \(c<v<\min\{b,1\}\) and \(w>\max\{b,1\}\), by the same sign evaluation at the interval endpoints. The derivative \(v'=(v-c)/(v-w)<0\). The numerator in \eqref{eq:gf} is linear, vanishes at \(1/w\), and cancels this factor. Thus \(H(z)=(1-v)/(1-vz)\) and \eqref{eq:levy} remains true with \(u=0\). Its coefficients strictly decrease.
+
+If \(\mu_H=0<\lambda_H\), strict stability ensures \(\mu_L>0\). Put \(a=\lambda_L/\mu_L\), \(c=E/D=a+\alpha_L\lambda_H/(\alpha_H\mu_L)\in(a,1)\), and \(\delta=\alpha_H/\lambda_H>0\), proportional to \(t\). Equation \eqref{eq:physical} becomes
+\[
+ H(z)=\frac{\delta(1-c)}{\delta(1-cz)+(1-z)(1-az)}.
+\]
+Its reciprocal denominator is proportional to \(Q_0(r)=\delta r(r-c)+(r-1)(r-a)\). If \(a>0\), evaluate at \(0,a,c,1\) to obtain the signs \(+,-,-,+\); hence two simple roots \(0<u<a<c<v<1\). They both strictly decrease in \(\delta\), since \(r'=-r(r-c)/Q_0'(r)\), \(Q_0'(u)<0<Q_0'(v)\). If \(a=0\), \(u=0\) and \(v=(1+\delta c)/(1+\delta)\) decreases strictly. In either case
+\[
+ H(z)=\frac{(1-u)(1-v)}{(1-uz)(1-vz)},
+ \qquad \theta_k=\frac{u^k+v^k}{k}.
+\]
+The same compound-Poisson argument applies.
+
+For equal finite loads \(a=b<1\) the geometric law with PGF \((1-a)/(1-az)\) is invariant for either phase birth--death generator. Its product with the stationary environmental law is thus invariant for the joint chain, and is the stationary law by irreducibility when there are arrivals. The same product argument applies when one phase merely pauses the queue (\(\lambda_s=\mu_s=0\)) and the other is strictly stable. With no arrivals the stationary queue is zero. In these constant cases the compound-Poisson increment is zero. Strict stability excludes the case of no service in either phase. This finishes the proof.
+
+\section*{Related work and exact scope}
+Yechiali and Naor~\cite{yechialinaor1971} studied heterogeneous arrival and service rates in this model; Gupta et al.~\cite{gupta2006} give the corresponding stationary PGF and mean monotonicity. The three reciprocal poles, their ranges and the decrease of \(u,v\) in the positive-service case are already established by Vesilo et al.~\cite{vesilo2022}. Their Section 6, Theorem 6.1 and Appendix D give a local sufficient inequality for stochastic decrease under exactly the same fixed-ratio scaling. For \(a=1/5,b=3/10,c=1/4\), the limiting sufficient inequality near zero speed compares
+\((1-c/b)(1/a-1)=2/3\) to \((1-a/b)(1/b-1)=7/9\); its required strict inequality fails. Nevertheless, \eqref{eq:levy} proves strict stochastic decrease for all positive speeds also in this case. Failure of that sufficient condition does not imply failure of stochastic monotonicity itself. Although the introductory summary of Vesilo et al. uses wording suggesting that monotonicity is not universal, the cited theorem and appendix establish the conditional implication, not a counterexample to the order. The proof here is consistent with their proved partial result and removes its restriction. We do not claim new root-location or stationary-generating-function results.
+
+The theorem relates stationary laws conditional on the high-load phase. It does not assert pathwise trajectory domination, monotonicity of the low-phase or total law, or a corresponding result for batches, more than two phases, state-dependent switch rates, or nonexponential service. The ordinary Poisson high-phase arrival law and end-of-phase law agree with the phase-time conditional distribution under the source convention. There is no empirical performance claim.
+
+\section*{AI Usage}
+OpenAI Dot independently identified the 2006 conjecture, derived the logarithmic coefficient ordering and the degenerate cases, and prepared this note. Primary sources and available modern literature and archive results were screened before release.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the original question and fixed-ratio convention, generating-function cancellation, cubic and quadratic root signs, compound-Poisson intensities and strict monotonicity, all stated boundary cases, and the precise scope of the 2022 sufficient result. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
