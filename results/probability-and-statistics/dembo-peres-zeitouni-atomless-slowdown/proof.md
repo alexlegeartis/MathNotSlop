@@ -1,0 +1,3 @@
+# Proof outline
+
+A block-product condition bounds tilted quenched crossing-time moment generating functions using a positive linear recurrence. Independent block-local budgets retain the true annealed ballistic velocity and give exponential concentration at scale n/L². The exceptional environment costs exp(-c L^{a+1}). For the matching lower bound, condition on a near-neutral interval, use a symmetric confinement event and inverse-likelihood Cauchy–Schwarz, then exit to fresh environment and invoke the ballistic law of large numbers. Choosing L of order n^{1/(a+3)} balances the two costs and realizes every exponent (a+1)/(a+3) in (1/3,1). See [note.tex](note.tex).

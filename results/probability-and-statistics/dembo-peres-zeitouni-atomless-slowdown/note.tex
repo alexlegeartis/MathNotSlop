@@ -1,0 +1,376 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Every Intermediate Slowdown Exponent in a Random Environment},pdfauthor={Alexey Kravatskiy}}
+\title{Every Intermediate Slowdown Exponent in a Random Environment (1996)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dembo, Peres and Zeitouni conjectured that
+one-dimensional walks in nonnegative-drift random
+environments without a neutral atom can exhibit
+every annealed slowdown exponent between $1/3$
+and $1$. We prove this, with general two-sided
+tail conditions on the local drift. The key
+upper-bound mechanism is a recursion for quenched
+crossing-time moment generating functions, with
+a concentrated budget of tilted mean crossing times.
+For the lower bound a likelihood comparison works
+uniformly on any nearly neutral interval.
+\end{abstract}
+
+\section{Original question and theorem}
+Let $(p_x)_{x\in\mathbb Z}$ be independent with
+common distribution supported in $[1/2,1-\kappa]$
+for some $\kappa>0$. Given the environment, a
+nearest-neighbor walk at $x$ jumps right with
+probability $p_x$ and left otherwise.
+Let $P_\omega$ denote this quenched law starting at
+zero and $P$ its average.
+For $\rho_x=(1-p_x)/p_x$ and $r=E\rho_0<1$,
+Solomon's theorem~\cite{solomon1975} gives
+\[
+ X_n/n\longrightarrow v=(1-r)/(1+r)>0
+ \qquad P\text{-almost surely}.
+\]
+Dembo, Peres and Zeitouni~\cite{dpz1996} showed
+that when the neutral environment value has
+positive mass, the slowdown probabilities have
+stretched-exponential order $\exp(-\Theta(n^{1/3}))$.
+Their first concluding remark asks what happens
+when $1/2$ is the essential infimum of $p_x$,
+but has no atom:
+\begin{slopquestion}
+\textquotedblleft the large deviation probabilities
+can decay like $\exp(-Cn^\beta)$ for any
+$\beta\in(1/3,1)$\textquotedblright
+\slopquestionsource{\href{https://sites.math.northwestern.edu/~auffing/papers/DPZ.pdf\#page=15}
+ {Dembo--Peres--Zeitouni (1996), p.~681, \S6, Remark 1}.}
+\end{slopquestion}
+In the context of their preceding theorem this
+asks for the order of the stretched-exponential
+decay. We establish that order, not an exact
+leading rate coefficient.
+
+\begin{theorem}
+Suppose for some $a>0$, $c_1,c_2>0$ and all
+sufficiently small $u>0$,
+\begin{equation}\label{eq:tail}
+ e^{-c_2u^{-a}}\le
+ \Pr(p_0-1/2\le u)\le e^{-c_1u^{-a}}.
+\end{equation}
+Set $\beta=(a+1)/(a+3)$. For every nonempty open
+$G\subset(0,v)$ with $\sup G<v$, there exist
+constants $c,C>0$ such that
+\begin{equation}\label{eq:main}
+ e^{-Cn^\beta}\le P(X_n/n\in G)\le e^{-cn^\beta}
+\end{equation}
+for all sufficiently large $n$.
+\end{theorem}
+Every $\beta\in(1/3,1)$ is realized by
+$a=(3\beta-1)/(1-\beta)$: for example give
+$p_0-1/2$ distribution function $e^{-u^{-a}}$
+on $0<u<1/4$, with the remaining mass at $1/4$.
+This has essential infimum zero and no atom there.
+
+\section{Backtrack and environment estimates}
+Let $T_y$ be the first hit of $y$.
+The nearest-neighbor scale function, followed
+by averaging the independent environment, yields
+for $x>y$
+\begin{equation}\label{eq:back}
+ P^x(T_y<\infty)\le
+ E\sum_{j=x}^\infty\prod_{\ell=y+1}^j\rho_\ell
+ =\frac{r^{x-y}}{1-r}.
+\end{equation}
+The same bound applies after the walk first hits
+$x$: use the quenched strong Markov property,
+bound the conditional probability of hitting $x$
+by one, and then average.
+
+Put $L=\lfloor n^{1/(a+3)}\rfloor$,
+$J=\lceil 2n/L\rceil$, and
+$I_j=\{jL,\ldots,(j+1)L-1\}$ for
+$-J\le j<J$. Let $E$ be the environment event that
+$\prod_{i\in I_j}\rho_i\le e^{-1}$ in every block.
+Since $-\log\rho_i\ge4(p_i-1/2)$,
+failure in a block forces at least half the sites
+to have $p_i-1/2\le1/L$.
+By \eqref{eq:tail} and a union bound,
+\begin{equation}\label{eq:bad}
+ \Pr(E^c)\le O(n/L)2^Le^{-(c_1/2)L^{a+1}}
+ \le e^{-cL^{a+1}}.
+\end{equation}
+Reflect the walk at $h=-JL$ by making the jump
+from $h$ always go right. The original and
+reflected walks agree until hitting $h$, whose
+annealed probability is $O(r^{JL})$
+by \eqref{eq:back}.
+
+\section{A tilted crossing recursion}
+Fix $b=1/4$, put $c_L=1+b/L$,
+$R_i=c_L\rho_i$, $H_i=1/p_i$, and define
+\begin{equation}\label{eq:Y}
+ Y_{h-1}=0,\qquad Y_i=H_i+R_iY_{i-1}.
+\end{equation}
+These variables use the \emph{unmodified}
+environment even at $h$. On $E$, a whole block
+product of the $R_i$ is at most
+$q=e^{b-1}<1$, and a partial block product
+is at most $e^b$. Expanding \eqref{eq:Y} into
+a sum over preceding sites and grouping them
+by blocks gives $\sup_iY_i\le A_0L$ for a fixed
+$A_0$, since each group has at most $L$ terms
+bounded by $2e^{2b}$ times a geometric power of $q$.
+
+For the reflected walk let
+$M_i(\theta)=E_\omega^i e^{\theta T_{i+1}}$.
+Successive left excursions from $i$ and back
+are independent by strong Markov, so
+\begin{equation}\label{eq:M}
+ M_i=\frac{e^\theta p_i}{1-e^\theta(1-p_i)M_{i-1}},
+ \qquad M_h=e^\theta,
+\end{equation}
+whenever the denominator is positive.
+This formula follows by summing a geometric
+series and proves finiteness at each such step.
+
+Choose a fixed small $\eta>0$,
+$\theta=\eta/L^2$, and $A=2A_0+2$.
+We show on $E$ that
+\begin{equation}\label{eq:MGF}
+ 0\le x_i:=M_i-1\le c_L\theta Y_i\le A\eta/L.
+\end{equation}
+It holds at $h$ for large $L$.
+Assuming the claim at $i-1$, put
+$d=(e^\theta-1)+e^\theta A\eta/L$.
+The denominator in \eqref{eq:M} is at least
+$p_i(1-d)$ since $1-p_i\le p_i$.
+By choosing $\eta$ sufficiently small,
+both $e^\theta/(1-d)$ and
+$(e^\theta-1)/[\theta(1-d)]$ are at most $c_L$.
+The denominator is positive, and subtraction of
+one in \eqref{eq:M} now gives
+\[
+ x_i\le c_L\theta H_i+c_L\rho_i x_{i-1}
+ \le c_L\theta(H_i+R_iY_{i-1})
+ =c_L\theta Y_i.
+\]
+Thus \eqref{eq:MGF} holds throughout.
+The successive crossing times under the quenched
+reflected law are independent. In particular for
+$1\le m\le n$,
+\begin{equation}\label{eq:sum}
+ \log E_\omega^0e^{\theta T_m}
+ \le c_L\theta\sum_{i=0}^{m-1}Y_i .
+\end{equation}
+
+\section{Independent block budget}
+For a block $I_j=[s_j,e_j]$ define
+\[
+ \begin{split}
+ V_i&=\sum_{\ell=s_j}^i H_\ell
+             \prod_{t=\ell+1}^i R_t,\quad
+ A_j=\sum_{i=s_j}^{e_j}V_i,\\
+ B_j&=\sum_{i=s_j}^{e_j}\prod_{t=s_j}^iR_t,\quad
+ C_j=V_{e_j},\qquad Q_j=\prod_{t=s_j}^{e_j}R_t .
+ \end{split}
+\]
+The block vectors are independent without
+conditioning on $E$. Deterministically
+$A_j\le 2e^bL^2$, $B_j\le e^bL$,
+$C_j\le2e^bL$, and
+\[
+ EA_j\le L\mu_L,\quad
+ \mu_L=\frac{EH_0}{1-c_Lr}=
+ \frac{1+r}{1-c_Lr}\longrightarrow\mu=1/v .
+\]
+Moreover $E B_j^2+E C_j^2=O(1)$ uniformly:
+a product of $d$ independent $R_i$ has
+$L^2$ norm $(ER_0^2)^{d/2}$, bounded by
+$\gamma^d$ for fixed $\gamma<1$ and large $L$,
+because $E\rho_0^2<1$. Apply Minkowski
+and $H_i\le2$ to the defining sums.
+
+For $i\in I_j$,
+$Y_i=V_i+(\prod_{t=s_j}^iR_t)Y_{s_j-1}$.
+On $E$,
+\[
+ Y_{s_j-1}=\sum_{\ell<j}C_\ell
+       \prod_{\ell<u<j}Q_u
+ \le \sum_{\ell<j}q^{j-\ell-1}C_\ell,
+\]
+with sums over existing blocks and initial value zero.
+Hence, with $\mathcal J=\{0,\ldots,\lceil m/L\rceil-1\}$,
+\[
+ \sum_{i=0}^{m-1}Y_i
+ \le \sum_{j\in\mathcal J}A_j+
+ \sum_{j\in\mathcal J,\ell<j}q^{j-\ell-1}B_jC_\ell
+ \le \sum_{j\in\mathcal J}A_j+
+ \frac{\sum_{j=-J}^{J-1}(B_j^2+C_j^2)}{2(1-q)}.
+\]
+The last inequality uses $2BC\le B^2+C^2$
+and sums the geometric factors.
+
+Both sums on the right consist of independent
+nonnegative block variables bounded by $M=O(L^2)$.
+The expected first sum is at most
+$(m+L)\mu_L=m\mu+o(n)$ and the expected second
+sum is $O(n/L)=o(n)$. To establish their
+concentration, for $0\le W\le M$ use
+\[
+ E e^{uW/M}\le1+(e^u-1)EW/M.
+\]
+For independent $W_j$ with total mean $O(n)$,
+exponential Markov with $u>0$ sufficiently small
+gives
+\[
+ P\left(\sum W_j>\sum EW_j+\epsilon n\right)
+ \le\exp(-c_\epsilon n/L^2).
+\]
+Indeed the logarithmic bound is
+$[(e^u-1-u)\sum EW_j-u\epsilon n]/M$.
+Thus for deterministic $m\le n$,
+\begin{equation}\label{eq:budget}
+ \Pr\left(E\cap\left\{
+   \sum_{i=0}^{m-1}Y_i>m\mu+\epsilon n
+     \right\}\right)\le 2e^{-c_\epsilon n/L^2}.
+\end{equation}
+Independence is used in the original environment,
+not after conditioning on $E$.
+
+\section{Upper slowdown probability}
+Choose $\sup G<w<v$ and set $m=\lceil wn\rceil$.
+Take $\epsilon>0$ small enough that
+$w\mu+3\epsilon<1$.
+On $E$ and the budget event, \eqref{eq:sum}
+gives $\log E_\omega^0e^{\theta T_m}\le
+(1-\epsilon)\theta n$ for large $n$, hence
+$P_\omega(T_m>n)\le e^{-\epsilon\theta n}$.
+By \eqref{eq:bad}, \eqref{eq:budget}, and the
+left-boundary coupling,
+\[
+ P(T_m>n)\le C e^{-cn/L^2}+e^{-cL^{a+1}}
+             +O(r^{JL}).
+\]
+If $T_m\le n$ but $X_n/n\in G$, the walk must
+backtrack from $m$ to $\lfloor n\sup G\rfloor$,
+an event exponentially small in $n$ by
+\eqref{eq:back}. As $n/L^2\asymp L^{a+1}
+\asymp n^\beta$, this proves the upper bound.
+
+\section{Uniform lower slowdown probability}
+Choose $w\in G$ and $\epsilon>0$ with
+$(w-\epsilon,w+\epsilon)\subset G$.
+Let $t=\lfloor(1-w/v)n\rfloor$.
+Condition all sites of $[-L,L]$ on
+$p_x-1/2\le1/L$. The environment probability
+of this trap is at least $e^{-CL^{a+1}}$.
+
+Let $D$ be the event of staying inside this
+interval for $t$ steps. For the symmetric walk,
+the killed transition matrix on $[-L,L]$ has
+positive eigenfunction
+$f(x)=\cos(\pi x/(2L+2))$, with $f(0)=1$
+and eigenvalue $\lambda=\cos(\pi/(2L+2))$.
+Since $f\le1$, its confinement probability is
+$P_0(D)\ge\lambda^t\ge e^{-Ct/L^2}$.
+
+For any fixed trap environment, extend the
+transition probabilities outside the interval
+to the symmetric ones, which does not affect $D$.
+Relative to the symmetric walk, the likelihood
+of a path of length $t$ is
+\[
+ R=\prod_{s=0}^{t-1}
+ \bigl(1+2(p_{X_s}-1/2)(X_{s+1}-X_s)\bigr).
+\]
+At each step the conditional mean of the inverse
+factor under $P_0$ is
+$[1-4(p_{X_s}-1/2)^2]^{-1}\le(1-4/L^2)^{-1}$.
+Iteration gives $E_0 R^{-1}\le e^{Ct/L^2}$,
+and Cauchy--Schwarz yields uniformly
+\[
+ P_\omega(D)=E_0[R\,1_D]
+ \ge P_0(D)^2/(E_0R^{-1})\ge e^{-Ct/L^2}.
+\]
+
+Next force the walk to move right for
+$d=L+1-X_t\in[1,2L+1]$ steps, reaching $L+1$.
+This has conditional probability at least
+$2^{-(2L+1)}$ and uses only sites inside the trap.
+The environment to the right, including site
+$L+1$, remains independent with the original law.
+Complete it by a fresh independent environment
+to the left, and start an auxiliary walk there.
+In an original iid environment the probability
+$\zeta$ that a walk from zero never hits $-1$
+is positive by the nearest-neighbor scale formula
+(and $r<1$). The ballistic law of large numbers
+holds on this event as well. In particular,
+with probability at least $\zeta/2$ for all large
+$n$, the auxiliary walk $S_s$ never hits $-1$
+and $(L+1+S_s)/n\in G$ simultaneously for
+all $s\in[n-t-(2L+1),n-t-1]$:
+this follows from $S_s/s\to v$ and the fact
+that all such $s/n$ tend uniformly to $w/v$.
+On this event the auxiliary and true future
+can be coupled identically, since they never
+use the artificial left environment.
+The required success probability is therefore
+uniform over the preceding trap path and $d$.
+
+Multiplying gives
+\[
+ P(X_n/n\in G)
+ \ge e^{-CL^{a+1}-Ct/L^2}\,
+       2^{-(2L+1)}\zeta/2
+ \ge e^{-C'n^\beta}.
+\]
+Together with the upper bound this proves
+Theorem~1 and the full stretched-exponent range.
+
+\section{Scope and prior work}
+The neutral-atom order and trapping idea are due
+to Dembo--Peres--Zeitouni~\cite{dpz1996}.
+Pisztora--Povel--Zeitouni~\cite{ppz1999}
+proved their \emph{second} concluding conjecture,
+which asks for an exact leading coefficient when
+there is a positive neutral atom. Our theorem
+answers the first remark instead. Subsequent
+holding-time and quenched models are distinct.
+The exact rate coefficient in the atomless case
+and quenched slowdown laws are not claimed.
+A targeted literature and Left to Solve search
+found no exact later resolution of this question.
+
+If only
+$\log[-\log\Pr(p_0-1/2\le u)]/\log(1/u)\to a>0$,
+apply the two sides of the proof separately with
+tail exponents $a-\epsilon$ and $a+\epsilon$,
+then let $\epsilon\downarrow0$. This gives the
+same logarithmic exponent $\beta$ without necessarily
+the constant-scale bounds \eqref{eq:main}.
+
+\section*{AI Usage}
+OpenAI Dot developed the tilted crossing-time
+recursion and independent block budget, the
+uniform likelihood lower bound, and the proof
+of the range of exponents, and checked the
+historical source and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked
+the original question, backtrack scale estimate,
+block event and moment generating function
+induction, concentration of the crossing budget,
+uniform likelihood comparison, and terminal
+fresh-environment argument.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
