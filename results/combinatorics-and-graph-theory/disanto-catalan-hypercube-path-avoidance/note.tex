@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Counting paths avoiding a prescribed path in Catalan hypercubes}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Disanto's 2015 path-intersection question for arbitrary prescribed paths and both constrained hypercubes associated with $123$- and $132$-avoiding permutations. Permanent unfilled positions separate intervals into independent chunks or force a descending record sequence. This gives a recurrence taking $O(n^3)$ integer arithmetic operations and $O(n^3)$ integer storage, without traversing the exponentially large hypercube.
+\end{abstract}
+\section{Original question}
+Disanto asks, for a given increasing path $p$ of $Q_n$, ``how many paths of $Q_n(\sigma)$ intersect $p$ only in the extreme points $0^n$ and $1^n$?''~\cite[p.~18, Section~5, (37)]{Disanto} Here $\sigma=123,132$. Proposition~9 of that paper treats two particular $p$. We count the desired paths for every $p$, including ones not contained in the constrained hypercube.
+\section{A universal prefix table}
+Represent a vertex by its filled positions $X\subseteq[n]$. By the source's Proposition~1, a legal move fills any position before $\min X$, or the first remaining position after $\min X$ for $132$, respectively the last remaining position for $123$. Set $\min\emptyset=n+1$.
+For $0\le d,k\le z$, let $P(z,d,k)$ count $k$-step prefixes in an unrestricted local instance with $z$ unfilled positions, $d$ before the current minimum. All other positions are filled. Then $P(z,d,0)=1$ and for $k\ge1$,
+\[
+P(z,d,k)=\sum_{r=0}^{d-1}P(z-1,r,k-1)
++\mathbf1_{\{z>d\}}P(z-1,d,k-1).
+\]
+The second term is absent if $z=d$. Every new-record choice gives exactly one successor with each $r<d$; the unique suffix choice exists exactly when $z>d$ and retains $d$. This table works for either pattern. Prefix sums in $d$ compute all entries for $z\le n$ using $O(n^3)$ arithmetic and storage.
+\section{Interval counts}
+Let $I_\sigma(U,V)$ count paths from $U$ to $V$, zero if $U\not\subseteq V$. Assume $U\subseteq V$ and write $M=V\setminus U$, $B=[n]\setminus V$, $\mu=\min U$.
+\paragraph{The pattern $132$.}
+If there are $b\in B$, $j\in M$ with $\mu<b<j$, the count is zero: $\mu$ is filled, $b$ remains unfilled and blocks the move to $j$.
+Otherwise split $M$ into chunks $C$ in the consecutive intervals cut by $B$. Every position of a higher chunk must precede every position of a lower chunk. Indeed, if $i<b<j$ with $i,j\in M$ and $b\in B$, filling $i$ first would make $j$ illegal. Chunks are consequently processed in descending positional order.
+Within a chunk, the local rule is unrestricted after deleting irrelevant positions. For a suffix move $j$, the only possible obstruction from a permanently unfilled position outside the chunk would be a $b<j$ to the left of the chunk, with the current minimum below $b$. Such a minimum cannot be in an earlier (higher) chunk or the current chunk, and if in $U$ it would violate the initial zero criterion. An unfilled selected position in a lower chunk is likewise no obstruction: the current minimum can lie below it only in $U$, which would again violate the criterion using the separating $b$. All higher chunks are already filled. Thus suffix moves are determined precisely by the unfilled positions in this chunk; new-record moves are unaffected. At the start of a chunk, the minimum is either $\mu$ or in a higher chunk, so the count of its positions below that minimum is $d_C=|\{j\in C:j<\mu\}|$. Hence
+\[
+I_{132}(U,V)=\prod_C P(|C|,d_C,|C|).
+\]
+Empty chunks contribute one.
+\paragraph{The pattern $123$.}
+Let $b=\max B$ (zero when $B$ is empty), $L=\{j\in M:j<b\}$, $H=\{j\in M:j>b\}$, $\ell=|L|$, $h=|H|$, $d=|\{j\in H:j<\mu\}|$. Every low move must be a new record because $b$ remains unfilled to its right. Thus the count is zero if any low position exceeds $\mu$. Otherwise low positions must be filled in strict descending order. Before the first low move, high moves follow the unrestricted rule on $H$: all permanent zeros and low positions lie below every high position, so cannot interfere with the rightmost suffix choice.
+If $\ell=0$, the count is $P(h,d,h)$. If $\ell>0$, condition on the number $k$ of high moves preceding the first low move. There are $P(h,d,k)$ prefixes, each followed legally by the largest of $L$. Thereafter high positions must be filled in descending order, and the remaining low positions must be filled in descending record order. These two fixed sequences can interleave arbitrarily: the next high is the greatest unfilled position, and the next low a new minimum. Therefore
+\[
+I_{123}(U,V)=\sum_{k=0}^h P(h,d,k)
+\binom{h-k+\ell-1}{\ell-1}.
+\]
+These cases include empty $M$, $U$, or $B$.
+\section{First-hit subtraction}
+For the prescribed path with vertices $U_0=\emptyset,U_1,\ldots,U_n=[n]$, let $f_0=1$, and set
+\[
+f_j=I_\sigma(U_0,U_j)-\sum_{i=1}^{j-1} f_i I_\sigma(U_i,U_j)
+\qquad (1\le j\le n).
+\]
+Every subtracted class is characterized by its first earlier intersection $U_i$. Its prefix avoids the earlier interior vertices and its suffix is unrestricted. The factorization and disjointness follow from increasing rank. Thus $f_j$ counts paths to $U_j$ avoiding the earlier interior vertices, and $f_n$ gives the requested answer. With the precomputed table and binomial coefficients, every interval calculation takes $O(n)$ arithmetic, and there are $O(n^2)$ pairs. The stated arithmetic and storage bounds follow; no optimality or bit-complexity claim is made.
+\section{Related work and checks}
+The local edge rule and shared prefix structure follow the source's Proposition~1 and Remark~2; its single-vertex formulas and special-path counts are not new here. First-hit subtraction is a classical path-counting argument. The new ingredient is the interval decomposition for arbitrary endpoint pairs and its use for the exact original count. The formulas were additionally checked against direct edge recursion on every nested pair $U\subseteq V$ for both patterns through $n=7$. Current literature and archive searches did not locate an exact equivalent solution; this is not an absolute priority claim.
+\section*{AI Usage}
+OpenAI Dot independently developed the interval decomposition, recurrence, proof, and small exact diagnostic, and prepared this note. Alexey Kravatskiy directed the broader research programme.
+\section*{AI Reviewers}
+A separate root OpenAI Dot review checked the exact primary question, local edge rule, both interval decompositions, first-hit recurrence and arithmetic bound, and passed the proof. No Lean formalization or human referee review is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Nonregular zero positions of the inverse period-doubling sequence (2018)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rampersad and Stipulanti left open whether the increasing sequence of zero positions of the formal inverse of the period-doubling sequence is regular in any integer base. We give a negative answer for every base by studying compressed gaps in a regular language.
+\end{abstract}
+\begin{slopquestion}
+Let $d_n=\nu_2(n+1)\bmod2$ and let $U(X)=\sum_{n\ge0}u_nX^n$ be the compositional inverse of $\sum_{n\ge0}d_nX^n$ in $\mathbb F_2[[X]]$. Write $b_0<b_1<\cdots$ for the indices with $u_{b_n}=0$. Is $(b_n)$ $k$-regular for some integer $k\ge2$?
+\slopquestionsource{\href{https://cs.uwaterloo.ca/journals/JIS/VOL21/Stipulanti/stip8.pdf\#page=20}{N. Rampersad and M. Stipulanti, The Formal Inverse of the Period-Doubling Sequence (2018), Problem 27, p.~20 (Problem 29 in the first preprint).}}
+\end{slopquestion}
+
+\paragraph{Lemma (largest words).}
+Let $\mathcal L$ be a regular binary language containing a word of length $m$ for all sufficiently large $m$. Let $M_m$ be the value of its lexicographically largest length-$m$ word. If $M_m/2^m\to x$, then $M_m-2^mx$ is bounded.
+
+\paragraph{Proof.}
+For a deterministic finite automaton recognizing $\mathcal L$, let $Q_\ell$ be the set of states admitting a path of length $\ell$ to a final state. The sets $Q_\ell$ are eventually periodic, since $Q_{\ell+1}$ is determined by $Q_\ell$ and there are finitely many subsets of states. Choose an onset $N$ and period $p$. The lexicographically largest word is constructed greedily, choosing $1$ whenever the remaining length permits a completion and $0$ otherwise. For lengths in any fixed residue class modulo $p$, the greedy choices coincide whenever the remaining length is at least $N$. Thus for each residue there is an infinite binary word $w$ whose first $m-N$ digits agree with those of the maximal length-$m$ word. If $x_w=\sum_{i\ge1}w_i2^{-i}$, then $|M_m/2^m-x_w|\le2^{-(m-N)}$ on that residue. Necessarily $x_w=x$, proving the lemma. \hfill$\square$
+
+\paragraph{Theorem.} The sequence $(b_n)$ is not $k$-regular for any integer $k\ge2$.
+
+\paragraph{Proof.}
+Let $a_i$ be the increasing one positions of $u$. By the language description in \cite[p.~13]{RS2018},
+\[
+ \mathcal L_a=\{11\}^{*}1\ \cup\ 1\{1,00\}^{*}0\{11\}^{*}1
+\]
+is the set of their canonical binary representations. By Proposition 16 there are $\Theta(\varphi^m)$ one positions below $2^m$, where $\varphi=(1+\sqrt5)/2$. Hence
+\[
+ A(T):=\#\{i:a_i\le T\}=\Theta(T^\beta),\qquad
+ \beta=\log_2\varphi\in(0,1).
+\]
+In particular $u$ is not ultimately periodic: its ones are infinite but have density zero.
+
+All $a_i$ are odd. Thus the gaps $g_n=b_{n+1}-b_n$ lie in $\{1,2\}$. If $b$ were $k$-regular, its first difference would be $k$-regular, and hence $k$-automatic by its finite range. The morphism $1\mapsto0,\ 2\mapsto01$ reconstructs $u$ from $g$, since $b_0=0$ and each gap is either a zero alone or a zero followed by a one. By the uniform substitution characterization of automatic sequences, $u$ is a nonerasing morphic image of a $k$-uniform fixed point. It is also $2$-automatic by Corollary 12 of \cite{RS2018}. Cobham--Durand in its nonerasing morphic-image form \cite[Theorem 1]{RS2018} forces $k$ and $2$ to be multiplicatively dependent; otherwise $u$ would be ultimately periodic. Thus $k$ is a power of $2$, and $g$ is $2$-automatic. It follows that
+\[
+ J=\{n:g_n=2\}
+\]
+is $2$-recognizable.
+
+The zero immediately preceding the one at $a_i$ has index $j_i=a_i-i-1$, because there are $a_i-i$ zeros in $\{0,\ldots,a_i-1\}$. Consequently
+\[
+ J=\{j_i:i\ge0\},\qquad j_i=a_i-O(a_i^\beta).
+\]
+The $j_i$ are strictly increasing.
+
+For $m\ge5$ put
+\[
+ B_m=5\cdot2^{m-3},\qquad C_m=11\cdot2^{m-4}.
+\]
+The length-$m$ words beginning with $1010$ correspond to numbers in $[B_m,C_m)$. None belongs to $\mathcal L_a$: the initial isolated zero could not occur in a block $00$, so it would have to be the displayed zero in the second branch, after which only ones are allowed. On the other hand $B_m-3$ has representation $100\,1^{m-5}01$, which belongs to that second branch. Therefore
+\[
+ B_m-3\le z_m:=\max\{a_i:a_i<B_m\}<B_m.
+\]
+Write $z_m=a_{i_m}$. The count estimate gives $i_m=\Theta(\varphi^m)$.
+
+Let $\theta=21/32$, strictly between $5/8$ and $11/16$. For all sufficiently large $m$, every $a_i<B_m$ gives $j_i<\theta2^m$, and every $a_i\ge C_m$ gives $j_i>\theta2^m$, since $j_i/a_i\to1$ and $C_m/\left(\theta2^m\right)=22/21$. There are no $a_i$ in between. Hence the largest element of $J$ less than $\theta2^m$ is
+\[
+ M_m=z_m-i_m-1=B_m-\Theta(\varphi^m).
+\]
+It has canonical binary length $m$ for all sufficiently large $m$.
+
+If $J$ were $2$-recognizable, intersect its canonical representations with the regular language of words of length at least five whose first five digits are lexicographically less than $10101$. This is precisely the bound $j<\theta2^m$ for length-$m$ words. The resulting regular language has maximum of value $M_m$ for each sufficiently large $m$. We have $M_m/2^m\to5/8$, so the lemma implies that $M_m-(5/8)2^m$ is bounded. But the displayed estimate says its absolute value grows like $\varphi^m$. This contradiction finishes the proof. \hfill$\square$
+
+\paragraph{Scope.}
+The original paper's language and counting result are essential inputs; its nonregularity theorem for the \emph{one} positions is also prior. The present theorem answers exactly the separate open question for zero positions.
+
+\nocite{Durand2011,kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\paragraph{AI Usage.}
+OpenAI Dot's number-theory agent derived the proof through the compressed one-position gap indices and the regular-language maximum lemma.
+\paragraph{AI Reviewers.}
+OpenAI Dot's coordinating agent independently checked the original question, Cobham--Durand reduction, binary interval and rank estimates, and largest-word lemma. No human peer review or Lean formalization is claimed.
+\end{document}
