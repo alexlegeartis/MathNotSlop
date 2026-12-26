@@ -1,0 +1,239 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Positive lower density of integers of the form \(n+\sigma(n)\) (1974)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the range of \(n+\sigma(n)\), where \(\sigma\) is the sum-of-divisors function, has positive lower natural density, answering a question of Erd\H{o}s from 1974. More strongly, the even values obtained from even inputs have positive lower density. The argument adapts Luca and Pomerance's collision method for \(\sigma(n)-n\), using a new cofactor estimate and bounds for quadratic congruences with repeated prime-power roots.
+\end{abstract}
+\begin{slopquestion}
+Does the set of numbers of the form \(n+\sigma(n)\) have positive density?
+\slopquestionsource{\href{https://www.renyi.hu/~p_erdos/1974-27.pdf\#page=5}{Erd\H{o}s (1974), Section III, p.~201}~\cite{erdos1974}. The companion question for \(n+\varphi(n)\) was answered in~\cite{gabdullin2024}.}
+\end{slopquestion}
+\begin{theorem}
+There is an absolute constant \(c>0\) such that, for every sufficiently large \(x\),
+\[
+ \#\{v\le x:v=n+\sigma(n),\quad n\in2\mathbb N,\quad v\in2\mathbb N\}
+ \ge cx.
+\]
+\end{theorem}
+
+\section{Standard inputs and a dense set of inputs}
+Write \(T(t)=t+\sigma(t)\), put \(\log_2 X=\log\log X\) and \(\log_3 X=\log\log\log X\), and set
+\[
+ y=\frac{\log_2 X}{2\log_3 X},\qquad L=(\log_2 X)^2.
+\]
+For \(z\ge2\) let \(d_z(t)\) be the largest divisor of \(t\) supported on primes at most \(z\). Put \(Y(t)=\log_2 t/\log_3 t\).
+Luca and Pomerance~\cite[Lemma~2.1(2),(3)]{lucapomerance2015} prove that outside a set of asymptotic density zero, every prime divisor of \(\gcd(t,\sigma(t))\) is at most \(Y(t)\), and \(\sigma(t)/\gcd(t,\sigma(t))\) is divisible by every prime at most \(Y(t)\). In particular,
+\[
+ \gcd(t,\sigma(t))=d_{Y(t)}(t),\qquad
+ v_p(T(t))=v_p(t)\quad(p\le Y(t)).
+\]
+The latter property follows from \(v_p(\sigma(t))>v_p(t)\).
+Their Lemma~2.5 additionally gives, outside a set of density zero,
+\[
+ \sum_{\substack{\pi\mid\sigma(t)\\\pi>(\log_2 t)^2}}\frac1\pi\le1,
+\]
+where \(\pi\) denotes a prime. We use the prime number theorem, Mertens' estimates, Brun--Titchmarsh, and the two-linear-form upper-bound sieve~\cite[Theorem~2.2]{halberstamrichert1974}, in the form used in~\cite[(3.7)]{lucapomerance2015}. In particular, if \(H\le X^{a-\varepsilon}\) and \(\gcd(c,H)=1\), partial summation of Brun--Titchmarsh gives
+\begin{equation}
+ \sum_{\substack{X^a<q\le X^b\\q\equiv c\pmod H\\q\ {\rm prime}}}\frac1q
+ \ll_{a,b,\varepsilon}\frac1{\varphi(H)}.
+ \label{bt}
+\end{equation}
+
+Following the decomposition of~\cite{lucapomerance2015}, consider
+\[
+ n=pm=pq\ell=pqrk,
+ \quad X^{1/120}<k\le X^{1/60},\quad 2\mid k,
+\]
+where \(p,q,r\) are primes in the ranges
+\[
+ X^{7/20}<q\le X^{11/30},\quad
+ X^{1/15}<r\le X^{1/12},\quad
+ X/(2m)<p\le X/m.
+\]
+They are uniquely determined by the separated ranges; \(\ell\le X^{1/10}\), \(m\le X^{7/15}\), \(p\gg X^{8/15}\), and \(X/2<n\le X\). The number of choices of \(p\) is comparable to \(X/(m\log X)\) uniformly. The reciprocal-prime sums over \(q,r\) are bounded above and below by positive constants, and the harmonic sum over the allowed even \(k\) is comparable to \(\log X\). Thus these inputs number \(\gg X\).
+
+Keep only the tuples for which the density-one assertions above hold for all \(t\in\{n,m,\ell,k\}\). A set of density zero has harmonic weight \(o(\log X)\) up to \(X\), by partial summation. A bad \(m\) therefore costs at most \(O(X/\log X)\sum_{\rm bad\ m}1/m=o(X)\) inputs. For bad \(\ell\) or \(k\), the additional prime harmonic weights are \(O(1)\); bad \(n\) directly cost \(o(X)\). Require also that \(k\) have no prime factor in \((y,2y]\); their reciprocal sum is \(o(1)\), so again only \(o(X)\) inputs are lost. For all four \(t\), we have \(y<Y(t)\le 2y\) for large \(X\), and their common \(y\)-smooth divisor \(d=d_y(k)\) is also their \(Y(t)\)-smooth divisor. Consequently,
+\begin{equation}
+ \gcd(t,\sigma(t))=d,\qquad d_y(T(t))=d,\qquad \gcd(t^2,T(t))=d.
+ \label{smooth}
+\end{equation}
+The last equality follows primewise from the valuation identities for small primes and coprimality for the others.
+
+We may restrict \(d\le y^C\) for a sufficiently large fixed \(C\), because
+\[
+ \sum_{k\le X^{1/60}}\frac{\log d_y(k)}k
+ \le (1+\log X)\sum_{p\le y}\frac{\log p}{p-1}
+ \ll \log X\,\log y .
+\]
+The removed harmonic weight is \(O(\log X/C)\), hence the removed input count is \(O(X/C)\). Similarly we may require \(\sigma(n)/n\le B\) for a sufficiently large fixed \(B\), since \(\sum_{n\le X}\sigma(n)/n\le X\zeta(2)\). The ratio \(\sigma(t)/t\) is nondecreasing under divisibility, so \(2t\le T(t)\le (B+1)t\) for each retained \(t\).
+
+We impose a further bound, replacing the deficiency restriction used for the minus sign in~\cite{lucapomerance2015}:
+\begin{equation}
+ \frac{T(m)/d}{\varphi(T(m)/d)}\ll1.
+ \label{totient}
+\end{equation}
+To see that the restriction costs only \(o(X)\) inputs, for fixed \(\ell\) and prime \(\pi>y\) use
+\[
+ T(q\ell)=qT(\ell)+\sigma(\ell).
+\]
+Since \(\gcd(T(\ell),\sigma(\ell))=d\), if \(\pi\mid T(\ell)\) then \(\pi\nmid\sigma(\ell)\), and there is no solution to \(T(q\ell)\equiv0\pmod\pi\). Otherwise the congruence determines one class of \(q\) modulo \(\pi\). If the class is zero there is no feasible \(q>\pi\). For \(y<\pi\le\log X\),~\eqref{bt} bounds the harmonic weight of feasible \(q\) by \(O(1/\varphi(\pi))\). Thus
+\[
+ \sum_{q,\ell}\frac1{q\ell}
+    \sum_{\substack{y<\pi\le\log X\\\pi\mid T(q\ell)/d}}\frac1\pi
+ \ll \sum_\ell\frac1\ell
+          \sum_{\pi>y}\frac1{\pi\varphi(\pi)}
+ \ll \frac{\log X}{y}.
+\]
+We may require the inner reciprocal sum to be at most one by Markov's inequality and the count of choices of \(p\). The remaining primes \(\pi>\log X\) dividing \(T(m)/d\) contribute \(O(1/\log_2 X)\), since there are at most \(O(\log X/\log_2 X)\) of them. As \(T(m)/d\) has no prime divisor at most \(y\), this proves~\eqref{totient}.
+
+Call the remaining input set \(A\). We have \(|A|\gg X\) by choosing \(C,B\) sufficiently large. Each \(n\) is even and is neither a square nor twice a square, since its distinct large prime factors occur to exponent one. Hence \(\sigma(n)\) and \(T(n)\) are even, and \(T(n)\le(B+1)X\).
+Let \(A_d=\{n\in A:d_y(n)=d\}\), and let \(M_d\) denote their cofactors \(m\). The inequalities
+\begin{equation}
+ K_d:=\sum_{\substack{k\le X^{1/60}\\d_y(k)=d}}\frac1k
+ \ll\frac{\log X}{d\log y},\qquad
+ \sum_{m\in M_d}\frac1m\ll K_d
+ \label{weight}
+\end{equation}
+follow by writing \(k=dj\) and bounding the harmonic sum over \(j\) by
+\(\prod_{y<p\le X}(1-p^{-1})^{-1}\ll\log X/\log y\); the \(q,r\) sums are \(O(1)\).
+
+\section{Collision count}
+Let \(E_d\) count ordered pairs in \(A_d^2\) with equal \(T\)-values. We will prove
+\begin{equation}
+ E_d\ll X/(d\log y).
+ \label{energy}
+\end{equation}
+Then Mertens' product gives \(\sum_d E_d\ll X\). Distinct \(d\)'s have disjoint image sets by~\eqref{smooth}. The Cauchy--Schwarz inequality gives \(|T(A)|\ge |A|^2/\sum_d E_d\gg X\), which suffices after scaling \(x=(B+1)X\).
+
+A collision \(n=pm,\ n'=p'm'\) satisfies
+\begin{equation}
+ pT(m)+\sigma(m)=p'T(m')+\sigma(m').
+ \label{collision}
+\end{equation}
+If \(m=m'\), then \(p=p'\), giving \(O(X/(d\log y))\) diagonal pairs by~\eqref{weight}. Otherwise \(\sigma(m)\ne\sigma(m')\), since equality would give \(pT(m)=p'T(m')\), and \(p,p'\) exceed both coefficients \(T(m),T(m')\); this forces \(p=p'\), then \(m=m'\).
+
+Write \(\gcd(T(m),T(m'))=dh\), where all prime factors of \(h\) exceed \(y\). Necessarily \(dh\mid \sigma(m)-\sigma(m')\). Put
+\[
+ a_1=T(m)/(dh),\quad a_2=T(m')/(dh),\quad
+ a_3=|\sigma(m)-\sigma(m')|/(dh)>0 .
+\]
+After division by \(dh\), the primitive integer line~\eqref{collision} parametrizes \(p,p'\) by two linear forms of slopes \(a_2,a_1\) and nonzero determinant of absolute value \(a_3\). The parameter interval has length \(O(Xdh/(mm'))\), and this upper scale is at least \(X^{1/15}\). A fixed prime divisor of either form rules out feasible pairs, since the divisor is at most its slope and \(p,p'\) exceed the coefficients. Otherwise the two-linear-form sieve~\cite[Theorem~2.2]{halberstamrichert1974} as in~\cite[(3.7)]{lucapomerance2015} bounds the number of pairs by
+\begin{equation}
+ \ll \frac{Xdh}{mm'(\log X)^2}
+       \prod_{i=1}^{3}\frac{a_i}{\varphi(a_i)}.
+ \label{sieve}
+\end{equation}
+A shorter actual interval can be enlarged to the displayed upper scale; prime candidates exceed the sieve range. By~\eqref{totient} the first two totient factors are bounded. The third is always \(O(\log_2 X)\).
+
+\section{Large common divisors}
+Suppose \(h>X^{1/3}\), and write \(m=q\ell,\ m'=q'\ell'\).
+As \(h\mid qT(\ell)+\sigma(\ell)\), every prime dividing both \(h\) and \(T(\ell)\) would also divide \(\sigma(\ell)\), contrary to \(\gcd(T(\ell),\sigma(\ell))=d\). Thus \(T(\ell)\) is invertible modulo \(h\) and the congruence determines \(q\). If a prime dividing \(h\) also divided \(q\), it would divide \(m\) and \(\sigma(m)\), contradicting~\eqref{smooth}. The class is therefore a unit; the same holds for \(\ell'\) and \(q'\). From~\eqref{collision} we obtain \(m\equiv m'\pmod h\) and
+\[
+ \frac{\ell\sigma(\ell)}{T(\ell)}
+ \equiv \frac{\ell'\sigma(\ell')}{T(\ell')}\pmod h.
+\]
+After cross-multiplication the difference is an integer multiple of \(h\) of absolute size \(O(\max(\ell,\ell')^3)=O(X^{3/10})<h\). Hence
+\[
+ \ell-\ell^2/T(\ell)=\ell'-\ell'^2/T(\ell').
+\]
+By~\eqref{smooth}, the reduced denominators of the fractional terms are \(T(\ell)/d,T(\ell')/d\); equality up to an integer forces the denominators equal. Thus \(T(\ell)=T(\ell')=T_0\). Since both \(\ell,\ell'\le T_0/2\), the strict increase of \(u-u^2/T_0\) on this interval implies \(\ell=\ell'\).
+
+Then \(q\ne q'\) with \(q\equiv q'\pmod h\). By symmetry assume \(q>q'\); summing \(1/q\) over integers in this class gives \(O((\log X)/h)\). Summing~\eqref{sieve}, with \(a_3/\varphi(a_3)\ll\log_2 X\), bounds the contribution by
+\[
+ \ll\frac{Xd\log_2 X}{\log X}
+       \sum_{q',\ell}\frac{\tau(T(q'\ell))}{q'\ell^2}.
+\]
+Uniformly \(\tau(T(q'\ell))=X^{o(1)}\); the \(q'\) reciprocal sum is \(O(1)\) and \(\sum_{\ell>X^{1/15}}\ell^{-2}\ll X^{-1/15}\). Since \(d\le y^C\), this contribution is \(X^{1-1/15+o(1)}\), which satisfies~\eqref{energy}.
+
+\section{Quadratic congruence classes}
+Fix \(m'\in M_d\) and \(h\mid T(m')/d\), with \(h\le X^{1/3}\). A feasible \(m=qrk\) satisfies
+\[
+ qrk\equiv m',\qquad
+ (q+1)(r+1)\sigma(k)\equiv-m'\pmod h.
+\]
+The two right-hand sides are units, because a large prime dividing \(m'\) and \(T(m')\) would divide \(\sigma(m')\), violating~\eqref{smooth}. Thus \(k,\sigma(k),q,r\) are units. For fixed \(k\) the congruences determine \(qr\equiv U\) and \(q+r\equiv V\pmod h\). Each feasible \(r\) is a root of a fixed monic quadratic and determines \(q\) modulo \(h\).
+
+We allow arbitrary prime powers in \(h\). As \(h\) is odd, completing the square gives \(z^2\equiv D\pmod h\). At \(p^e\Vert h\), if \(p^e\mid D\), the roots form one class modulo \(p^{\lceil e/2\rceil}\). Otherwise there are no roots if \(v_p(D)\) is odd; if \(v_p(D)=2a<e\), dividing the square relation by \(p^{2a}\) leaves a unit square congruence modulo \(p^{e-2a}\), with at most two roots by Hensel lifting. The original roots therefore lie in at most two classes modulo \(p^{e-a}\). By the Chinese remainder theorem the roots of the quadratic are covered by at most \(2^{\omega(h)}\) classes modulo one \(M\mid h\) with \(M\ge\sqrt h\).
+
+For each feasible \(r\),~\eqref{bt} bounds the harmonic sum over \(q\) by \(O(1/\varphi(h))=O(1/h)\), using~\eqref{totient} and \(h\le X^{1/3}<X^{7/20}\). For each \(r\) class modulo \(M\), when \(h\le X^{1/20}\),~\eqref{bt} similarly gives \(O(1/\varphi(M))=O(h^{-1/2})\). For larger \(h\), a direct sum over integers in the class with \(r>X^{1/15}\) gives \(O((\log X)/M+X^{-1/15})\). Including the trivial \(h=1\) case, the total feasible \(m\)-weight \(W\) thus satisfies
+\begin{equation}
+ W=\sum_m\frac1m\ll \frac{K_d2^{\omega(h)}}h R(h),\qquad
+ R(h)=
+ \begin{cases}
+ h^{-1/2},&h\le X^{1/20},\\
+ (\log X)h^{-1/2}+X^{-1/15},&X^{1/20}<h\le X^{1/3}.
+ \end{cases}
+ \label{rootweight}
+\end{equation}
+
+\section{The determinant factor}
+For fixed \(m',h\), define
+\[
+ e(m)=\sum_{\substack{L<\pi\le\log X\\
+        \pi\mid\sigma(m)-\sigma(m')\\\pi\nmid h\sigma(m)}}\frac1\pi .
+\]
+Then
+\begin{equation}
+ a_3/\varphi(a_3)\ll \log y+(\log_2 X)e(m).
+ \label{det}
+\end{equation}
+Indeed, primes at most \(L\) give a totient product \(O(\log L)=O(\log y)\), while primes above \(\log X\) give a bounded factor. Among the others, primes dividing \(\sigma(m)\) give a bounded factor by Lemma~2.5 of~\cite{lucapomerance2015}, and primes dividing \(h\) give a bounded factor by~\eqref{totient}. The remaining product is \(O(1)\) if \(e(m)\le1\); if \(e(m)>1\), its upper bound is \(O(\log_2 X/\log L)\) by Mertens' estimates, giving~\eqref{det}.
+
+We also have
+\begin{equation}
+ \sum_m\frac{e(m)}m
+ \ll \frac{K_d2^{\omega(h)}}{hL}R(h).
+ \label{detweight}
+\end{equation}
+For fixed \(k,r,\pi\) in the reciprocal sum, \(\pi\nmid\sigma(m)\) ensures \(\sigma(rk)\) is invertible modulo \(\pi\). Thus \((q+1)\sigma(rk)\equiv\sigma(m')\pmod\pi\) determines one \(q\)-class, which combines with the class modulo \(h\), since \(\pi\nmid h\). A feasible class is coprime to \(h\pi\) because \(q>h\pi\) for large \(X\). The bound~\eqref{bt} applies since \(h\pi\le X^{1/3}\log X<X^{7/20-\varepsilon}\) for some fixed \(\varepsilon>0\). It supplies an extra factor \(1/\pi\) in the harmonic weight as compared to~\eqref{rootweight}. Summing the additional weight \(1/\pi\) uses \(\sum_{\pi>L}1/\pi^2\ll1/L\); the \(r,k\) estimates are unchanged, proving~\eqref{detweight}.
+
+Combining~\eqref{sieve}, \eqref{rootweight}, \eqref{det}, \eqref{detweight} and \eqref{weight}, the contribution of \(h\le X^{1/3}\) is
+\begin{align}
+ &\ll \frac{Xd\log y}{(\log X)^2}K_d
+       \sum_{m'\in M_d}\frac1{m'}
+       \sum_{\substack{h\mid T(m')/d\\h\le X^{1/3}}}2^{\omega(h)}R(h)
+ \notag\\
+ &\ll\frac X{\log X}
+       \sum_{m'\in M_d}\frac1{m'}
+       \sum_{\substack{h\mid T(m')/d\\h\le X^{1/3}}}2^{\omega(h)}R(h).
+ \label{last}
+\end{align}
+
+\section{Averaging over the second cofactor}
+For \(X^{1/20}<h\le X^{1/3}\), we have
+\(R(h)\ll(\log X)X^{-1/40}+X^{-1/15}\), and
+\(\sum_{h\mid T(m')/d}2^{\omega(h)}\le\tau(T(m'))^2=X^{o(1)}\).
+Thus the medium range in~\eqref{last} contributes \(O(X^{1-1/40+o(1)}/(d\log y))\).
+
+In the remaining range \(h\le X^{1/20}\), average over \(m'\) rather than bounding each divisor sum separately. If \(h\mid T(m')/d\), then \(m'=q'\ell'\) satisfies \(q'T(\ell')+\sigma(\ell')\equiv0\pmod h\). Feasibility implies \(T(\ell')\) is invertible modulo \(h\): otherwise a prime dividing both must divide \(\sigma(\ell')\), contradicting~\eqref{smooth}. As in Section~3, the determined class of \(q'\) is a unit. Applying~\eqref{bt}, then summing over \(r',k'\), gives
+\[
+ \sum_{\substack{m'\in M_d\\h\mid T(m')/d}}\frac1{m'}
+ \ll K_d/\varphi(h).
+\]
+Therefore the small-divisor double sum in~\eqref{last} is at most
+\[
+ \ll K_d\sum_{h\ge1}\frac{2^{\omega(h)}}{\sqrt h\,\varphi(h)}
+ \ll K_d .
+\]
+The series converges by its Euler product, since its local prime contribution is \(O(p^{-3/2})\).
+The resulting contribution is \(O(XK_d/\log X)=O(X/(d\log y))\). Together with the diagonal and large-divisor estimates this proves~\eqref{energy} and hence the theorem. \(\square\)
+
+\section*{Related work and scope}
+Luca and Pomerance~\cite{lucapomerance2015} establish positive lower density for the even values of \(\sigma(n)-n\), using the three-prime decomposition and density-one lemmas that we also use. For the plus sign we replace their deficiency restriction with~\eqref{totient} and use the monotonicity of \(u-u^2/T_0\) in the large common-divisor case. The residue-class estimates in Section~4 and averaging in Section~6 allow arbitrary rough prime powers without the separate squarefreeness restriction of their published Lemma~2.2. Gabdullin, Iudelevich and Luca~\cite{gabdullin2024} cover \(n+\varphi(n)\), \(n+\tau(n)\) and \(n+\omega(n)\), not \(n+\sigma(n)\). Our theorem addresses positive \emph{lower} natural density, in the same sense as the totient result. It does not assert existence of the natural density or estimate its exact value. Priority searches included the SLOP catalogue, the full public checked-proof feed of Left to Solve, and current mathematical literature and online preprint catalogues; no earlier exact plus-sign result was identified.
+
+\section*{AI Usage}
+OpenAI Dot located the historical question, adapted the collision-counting argument to the plus sign, derived the cofactor and prime-power estimates, checked the cited results against their primary sources, and prepared this note.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the historical statement, the source density-one lemmas and sieve estimate, the cofactor pruning, the large-divisor rigidity argument, the quadratic residue classes, the determinant factor and the final averaged divisor sum. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

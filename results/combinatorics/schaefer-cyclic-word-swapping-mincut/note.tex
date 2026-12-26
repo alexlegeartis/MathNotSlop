@@ -1,0 +1,190 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial-Time Cyclic Word Swapping with Repeated Letters (2009)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve Schaefer's 2009 conjecture on cyclic word swapping, including
+arbitrary repeated letters. The exact distance is a single integer
+minimum cut in a graph with \(O(n^2)\) vertices and \(O(n^3)\) arcs.
+A polynomial-time exact optimal swap sequence is recovered.
+The argument uses free rotations; it does not solve fixed-index
+colored-token swapping.
+\end{abstract}
+\section{Original question}
+Schaefer \cite[Conjecture~2.1, p.~2]{schaefer2009} asks:
+\begin{quote}\centering
+\emph{The swapping distance of cyclic words can be computed in polynomial time.}
+\end{quote}
+The earlier formulation of Pelsmajer, Schaefer and \v{S}tefankovi\v{c}
+\cite[\S5.2]{pss} treats first and last positions as adjacent
+and permits cyclic rotations for free. Their distinct-letter
+case was solved; arbitrary repeated letters were left open.
+\begin{theorem}
+For words of length \(n\), the exact cyclic adjacent-swap distance,
+with rotations free, is one minimum cut in a graph of \(O(n^2)\)
+vertices and \(O(n^3)\) arcs. An \(O(n^5)\) arithmetic-time
+integer augmenting-path scheme suffices, with polynomial bit complexity.
+An optimal swap sequence and rotation can be recovered.
+\end{theorem}
+\section{Periodic occurrence matching}
+Unequal histograms or lengths give infinite distance; lengths
+zero or one are immediate. For equal histograms, let \(m_c\)
+be the multiplicity of color \(c\), and fix an order on colors.
+View both words as periodic on \(\mathbb Z\), with increasing
+occurrence positions \(A_c(i), B_c(i)\), indexed so that
+indices \(0,\ldots,m_c-1\) lie in \([0,n-1]\).
+Then \(A_c(i+m_c)=A_c(i)+n\), and likewise \(B_c\).
+Any periodic bijection matching colors and preserving the order
+of each color's occurrences is
+\[
+ w(A_c(i))=B_c(i+k_c),\qquad k_c\in\mathbb Z,
+\]
+because increasing bijections on the occurrence index set
+\(\mathbb Z\) are translations.
+For a periodic bijection \(w\), count inversion pairs
+\(p<q,\ w(p)>w(q)\) modulo simultaneous translation by multiples
+of \(n\), denoted \(I(w)\). This count is finite by bounded
+periodic displacement \(w(p)-p\).
+Put \(F_d(x)=\max\{j:A_d(j)<x\}\) and
+\(G_d(x)=\max\{j:B_d(j)<x\}\).
+For fixed \(c<d\), \(0\le i<m_c\), the preceding \(d\)-indices
+before and after matching are respectively the two initial
+segments of \(\mathbb Z\) ending at \(F_d(A_c(i))\) and
+\(G_d(B_c(i+k_c))-k_d\). Their symmetric difference counts
+the corresponding inversion orbits exactly once. There are no
+same-color inversions. Hence
+\[
+ I(w)=E(k)=\sum_{c<d}\sum_{i=0}^{m_c-1}|k_d-Q_{cdi}(k_c)|,\quad
+ Q_{cdi}(h)=G_d(B_c(i+h))-F_d(A_c(i)).
+\]
+Each \(Q\) is nondecreasing and
+\(Q(h+m_c)=Q(h)+m_d\).
+\section{Cyclic distance equals the minimum}
+Exchanging \(w(p+rn)\) and \(w(p+1+rn)\) for all integers \(r\)
+changes the inversion-orbit count by exactly one, decreasing it
+when \(w(p)>w(p+1)\). Indeed the simultaneous disjoint adjacent
+position exchanges preserve pair order unless the pair itself
+is exchanged. On the other pairs the exchanges induce an equivariant
+bijection of the pair orbits, with correspondingly permuted
+comparison values. Only the orbit of exchanged pairs toggles.
+This includes the cyclic wrap edge. Repeated adjacent descent
+exchanges reduce the count to zero in exactly \(I(w)\) swaps.
+The resulting increasing bijection of \(\mathbb Z\) is a translation,
+so the word is a rotation of the target. Thus distance is at most
+every \(E(k)\).
+Conversely, an optimal swap path can omit swaps of identical
+letters and move free rotations to the end by reindexing edges.
+Lift each paid swap periodically. The resulting particle
+bijection \(w'\) preserves order of occurrences of each color;
+an integer target translation correcting the final rotation
+gives \(w\) of the stated form. The inverse particle map starts
+at the identity and each swap changes its inversion count by
+one, so \(I((w')^{-1})\) is at most the path length.
+Inversion counts are invariant under inverse, by the equivariant
+pair map \((p,q)\mapsto(w(q),w(p))\), and under target translation.
+Therefore the path length is at least some \(E(k)\), proving
+\[
+ d^\circ(u,v)=\min_{k\in\mathbb Z^C}E(k).
+\]
+\section{Polynomial shift intervals}
+The ordinary linear adjacent-swap distance is at most
+\(M=n(n-1)/2\) by choosing an arbitrary occurrence matching
+and sorting its inversion pairs. An optimal lifted cyclic path
+therefore moves each particle by absolute distance at most \(M\).
+The translation correcting its rotation can be taken between
+zero and \(n-1\). For each start position \(p\in[0,n-1]\),
+the resulting target lies in \([-M,2n-2+M]\).
+Its target period index has absolute value at most
+\(\lceil M/n\rceil+2\), and its within-period occurrence index
+differs from that of the start by at most \(m_c-1\).
+Consequently some optimum has
+\[
+ |k_c|\le(\lceil M/n\rceil+3)m_c \le R_c,\qquad
+ R_c=(n+3)m_c.
+\]
+No balance constraint is needed because rotations are free.
+\section{One exact threshold cut}
+Introduce a vertex \(X(c,\ell)\) for each
+\(-R_c<\ell\le R_c\), with source-side membership meaning
+\(k_c\ge\ell\). Define \(X(c,\ell)=s\) for
+\(\ell\le-R_c\), and \(=t\) for \(\ell>R_c\).
+For each chain put arcs \(X(c,\ell)\to X(c,\ell-1)\) of
+capacity \(M+1\). Every valid shift gives a cut crossing no
+such arc; conversely such cuts give precisely the initial
+segments representing valid shifts.
+For one term \(|k_d-Q(k_c)|\), let
+\(L=\min(-R_d,Q(-R_c))\), \(U=\max(R_d,Q(R_c))\).
+Use the exact identity
+\[
+ |k_d-Q(k_c)|=\sum_{\ell=L+1}^{U}
+ |\mathbf1_{\{k_d\ge\ell\}}-\mathbf1_{\{Q(k_c)\ge\ell\}}|.
+\]
+As \(Q\) is nondecreasing, the second indicator is
+\(\mathbf1_{\{k_c\ge j_\ell\}}\), where \(j_\ell\) is the
+first shift in the box with \(Q(j_\ell)\ge\ell\), or
+\(R_c+1\) if absent. Add opposite unit arcs between
+\(X(d,\ell)\) and \(X(c,j_\ell)\). They contribute exactly
+the corresponding absolute indicator difference, including
+the constant-terminal cases. Summing gives cut capacity
+\(E(k)\) on valid chains. Since a valid optimum has cost at
+most \(M\), no mincut crosses a high-capacity chain arc.
+This proves exact equivalence to one cut.
+
+There are \(2(n+3)n=O(n^2)\) threshold vertices.
+Writing \(H=n+3\), \(i+h=q m_c+j\) with \(0\le j<m_c\)
+and \(-H\le q\le H\), periodicity gives
+\[
+ Q(h)=q m_d+G_d(B_c(j))-F_d(A_c(i)),\quad
+ |Q(h)|\le(H+1)m_d.
+\]
+The two predecessor indices in this difference lie in
+\([-1,m_d-1]\). Thus each of the \(m_c\) terms
+for a pair \(c,d\) contributes \(O(nm_d)\) arcs;
+the sum is \(O(n^3)\). Thresholds can be found by two nested
+binary searches in \(O(n^3\log^2n)\) operations using
+periodic occurrence arrays. Capacities have \(O(\log n)\)
+bits. Every successful integer flow augmentation increases
+flow by at least one, so at most \(M\) augmentations suffice;
+a BFS costs \(O(n^3)\). This gives \(O(n^5)\) arithmetic
+operations plus preprocessing and polynomial bit complexity.
+Read the shifts from a minimum cut, then make the at most
+\(M\) adjacent descent swaps of the corresponding lift,
+scanning the \(n\) possible positions each time. This recovers
+an optimal sequence followed by a free rotation.
+\section{Related work and scope}
+Cyclic adjacent-transposition theory and affine permutation
+inversions are classical \cite{jerrum,bb}; ordered-label
+threshold cuts are also classical \cite{ishikawa}.
+The new step here is reducing arbitrary repeated-letter cyclic
+matching to a sum of monotone absolute costs. Prior binary
+cyclic swap algorithms and the source's distinct-letter case
+do not cover this arbitrary-alphabet result. Fixed-index
+colored-token swapping has a different constraint and is not
+claimed. Neither weighted costs nor empirical scalability
+are claimed. Exhaustive small necklace BFS and independent
+mincut diagnostics agreed in the tested cases; the proof
+does not depend on them.
+
+The priority screen checked current MathNotSlop main, full
+Left to Solve, DataCite, direct ProbXiv and EulerSolve's complete
+paper index on 26 December 2026 without identifying a matching
+prior. Direct aiXiv and Hexagon searches were access-blocked;
+indexed searches were negative. Priority remains subject to
+further search.
+\section*{AI Usage}
+OpenAI Dot independently developed the proof, checked the
+primary sources and screened prior work.
+\section*{AI Reviewers}
+A separate root Dot independently reviewed the original
+question, occurrence matching, inversion-orbit lemma, shift bounds,
+cut representation and polynomial size/runtime and passed.
+No human or Lean verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

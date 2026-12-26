@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Alternating sums for abelian-group counts and exponential divisors (2017)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the alternating asymptotics asked for by Tóth for the reciprocal of the number of abelian groups of a given order, the exponential divisor function, and its reciprocal. The estimates follow by direct convolution with classical divisor and Selberg--Delange estimates.
+\end{abstract}
+\begin{slopquestion}
+Estimate the alternating sum of reciprocal abelian-group counts, and investigate the alternating sums of the exponential divisor function and its reciprocal.
+\slopquestionsource{\href{https://cs.uwaterloo.ca/journals/JIS/VOL20/Toth/toth25.pdf\#page=28}{Tóth (2017), Open Problem 38, p.~28} and \href{https://cs.uwaterloo.ca/journals/JIS/VOL20/Toth/toth25.pdf\#page=36}{Open Problem 55, p.~36}~\cite{toth2017}.}
+\end{slopquestion}
+
+\section{Reciprocal sums}
+Let \(P(j)\) be the number of partitions of \(j\), and \(\tau(j)\) its divisor count. The number \(a(n)\) of isomorphism classes of finite abelian groups of order \(n\), and the exponential divisor function \(\tau^{(e)}(n)\), are multiplicative, with
+\[
+ a(p^j)=P(j),\qquad \tau^{(e)}(p^j)=\tau(j)\quad(j\ge1).
+\]
+For a fixed finite set \(Q\) of primes, write \(t_Q(n)=2\mathbf1_{\gcd(n,\prod_{q\in Q}q)=1}-1\), so alternating signs correspond to \(Q=\{2\}\).
+\begin{theorem}
+For either \(f=1/a\) or \(f=1/\tau^{(e)}\), let
+\[
+ F_p(s)=1+\sum_{j\ge1} f(p^j)p^{-js},\qquad
+ D_f=\prod_p(1-p^{-1})F_p(1).
+\]
+Then
+\[
+ \sum_{n\le x}t_Q(n)f(n)
+ =D_f\left(2\prod_{q\in Q}F_q(1)^{-1}-1\right)x
+ +O_Q\left(\frac{\sqrt x}{\sqrt{\log(2x)}}\right).
+\]
+\end{theorem}
+\begin{proof}
+Put \(h=f*\mu\). For both functions,
+\[
+ h(p)=0,\qquad h(p^2)=-\tfrac12,\qquad |h(p^j)|\le1\quad(j\ge3).
+\]
+The Dirichlet series of \(|h|\) factors as
+\[
+ \sum_{n\ge1}\frac{|h(n)|}{n^s}=\zeta(2s)^{1/2}G(s),
+\]
+\[
+ G(s)=\prod_p(1-p^{-2s})^{1/2}
+ \left(1+\tfrac12p^{-2s}+\sum_{j\ge3}|h(p^j)|p^{-js}\right).
+\]
+The quadratic coefficients cancel, so the coefficients \(g(d)\) of \(G(s)\) satisfy \(\sum_d |g(d)|d^{-\sigma}<\infty\) for every \(\sigma>1/3\). Indeed the absolute coefficient mass of each local factor, other than its constant term, is \(O_\sigma(p^{-3\sigma})\).
+
+Let \(d_{1/2}(m)\) denote the nonnegative coefficients of \(\zeta(s)^{1/2}\). The classical Selberg--Delange estimate~\cite[II.5]{tenenbaum2015} gives
+\[
+ \sum_{m\le y}d_{1/2}(m)\ll y/\sqrt{\log(2y)}.
+\]
+Convolution implies
+\[
+ \sum_{n\le x}|h(n)|
+ \le\sum_{d\le x}|g(d)|
+ \sum_{m\le\sqrt{x/d}}d_{1/2}(m).
+\]
+For \(d\le\sqrt x\) this is bounded by
+\[
+ O\left(\frac{\sqrt x}{\sqrt{\log(2x)}}\right)
+ \sum_d\frac{|g(d)|}{\sqrt d}.
+\]
+The last series converges. For \(d>\sqrt x\), use the trivial relaxed bound \(O(\sqrt{x/d})\) and a fixed \(\sigma\in(1/3,1/2)\):
+\[
+ \sum_{d>\sqrt x}\frac{|g(d)|}{\sqrt d}
+ \le x^{-(1/2-\sigma)/2}\sum_d |g(d)|d^{-\sigma}.
+\]
+Together these give
+\[
+ \sum_{n\le x}|h(n)|\ll\frac{\sqrt x}{\sqrt{\log(2x)}},
+ \qquad
+ \sum_{n>x}\frac{|h(n)|}n\ll\frac{x^{-1/2}}{\sqrt{\log(2x)}},
+\]
+the latter by partial summation.
+
+For \(P_Q=\prod_{q\in Q}q\), inclusion-exclusion gives
+\[
+ \#\{m\le y:\gcd(m,P_Q)=1\}
+ =c_Qy+O_Q(1),\qquad c_Q=\prod_{q\in Q}(1-1/q).
+\]
+Using \(f=1*h\) and the two bounds above, we get
+\[
+ \sum_{\substack{n\le x\\(n,P_Q)=1}}f(n)
+ =c_Qx\sum_{(d,P_Q)=1}\frac{h(d)}d
+ +O_Q\left(\frac{\sqrt x}{\sqrt{\log(2x)}}\right).
+\]
+The coefficient sum is absolutely convergent. Its Euler factors satisfy
+\[
+ \sum_{j\ge0}h(p^j)p^{-j}=(1-p^{-1})F_p(1).
+\]
+Hence the main coefficient is \(D_f\prod_{q\in Q}F_q(1)^{-1}\). Twice the coprime sum minus the unrestricted sum proves the theorem.
+\end{proof}
+This gives the alternating estimates for Open Problem 38 and the reciprocal part of Open Problem 55.
+
+\section{The direct exponential divisor sum}
+\begin{theorem}
+Let
+\[
+ F_p(s)=1+\sum_{j\ge1}\tau(j)p^{-js},\quad
+ H(s)=\prod_p(1-p^{-s})(1-p^{-2s})F_p(s),
+\]
+and \(A_1=\zeta(2)H(1)\), \(A_2=\zeta(1/2)H(1/2)\). For every \(\epsilon>0\),
+\[
+ \begin{split}
+ \sum_{n\le x}t_Q(n)\tau^{(e)}(n)
+ =&\, A_1\left(2\prod_{q\in Q}F_q(1)^{-1}-1\right)x\\
+ &+A_2\left(2\prod_{q\in Q}F_q(1/2)^{-1}-1\right)\sqrt x
+ +O_{Q,\epsilon}(x^{\theta+\epsilon}),
+ \end{split}
+\]
+where \(\theta=1057/4785\).
+\end{theorem}
+\begin{proof}
+The coefficients at \(p^j\) in the asymmetric divisor function \(d(1,2;n)=\#\{(u,v)\in\mathbb N^2:uv^2=n\}\) equal \(\lfloor j/2\rfloor+1\), matching \(\tau(j)\) for \(j=1,2,3,4\). Thus the Euler factor of \(H\) cancels through degree four and its absolute coefficient series converges for \(\operatorname{Re}s>1/5\). For the coprime restriction, set
+\[
+ H_Q(s)=\prod_{p\notin Q}(1-p^{-s})(1-p^{-2s})F_p(s)
+ \prod_{q\in Q}(1-q^{-s})(1-q^{-2s}),
+\]
+also absolutely convergent in that range. The Dirichlet series of the coprime restriction is \(\zeta(s)\zeta(2s)H_Q(s)\).
+
+We use the classical asymmetric divisor estimate quoted in the source~\cite{toth2017}, with exponent due to Graham and Kolesnik~\cite{graham1988}:
+\[
+ \sum_{n\le y}d(1,2;n)
+ =\zeta(2)y+\zeta(1/2)\sqrt y+O_\epsilon(y^{\theta+\epsilon}).
+\]
+Let \(h_Q(d)\) be the coefficients of \(H_Q(s)\). Convolution with this estimate gives
+\[
+ \sum_{\substack{n\le x\\(n,P_Q)=1}}\tau^{(e)}(n)
+ =\zeta(2)H_Q(1)x+\zeta(1/2)H_Q(1/2)\sqrt x
+ +O_{Q,\epsilon}(x^{\theta+\epsilon}).
+\]
+The error series converges because \(\theta>1/5\). Extending the sums in the two main coefficients to infinity costs \(O(x^u)\) for any \(1/5<u<\theta\), by absolute convergence at \(u\). At \(s=1,1/2\), we have \(H_Q(s)=H(s)\prod_{q\in Q}F_q(s)^{-1}\). Twice the coprime sum minus the unrestricted sum gives the result.
+\end{proof}
+This completes both requested exponential-divisor sums.
+
+\section*{Related work and scope}
+The ordinary estimates cited by Tóth~\cite{toth2017}, including the exponential divisor result due to Wu~\cite{wu1995}, are prior work. Zurita~\cite{zurita2020} develops generalized alternating sums for several arithmetic functions. The present note applies classical convolution and Selberg--Delange estimates to the specific alternating reciprocal abelian-group sum and both exponential-divisor sums asked for in Open Problems 38 and 55. No new asymmetric divisor exponent or earlier ordinary result is claimed.
+
+\section*{AI Usage}
+OpenAI Dot independently located the specific questions and derived the convolution estimates using the credited classical tools.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the primary questions, absolute Euler-factor estimates, Selberg--Delange bound, convolution tails and degree-four cancellation. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Positive density of sums of equal-length palindromes (2017)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the least number of equal-length palindromes needed to obtain a sumset of positive Schnirelmann density. In base \(b\ge2\) it is exactly \(b+2\), answering the binary question posed by Rajasekaran, Shallit and Smith. A local collision among four pairs of mirrored digits gives the lower bound. For the upper bound, an explicit carry construction permits freely chosen interior output digit pairs.
+\end{abstract}
+\begin{slopquestion}
+Determine the least \(k\) for which the set of numbers expressible as a sum of at most \(k\) binary palindromes of the same length has nonzero Schnirelmann density.
+\slopquestionsource{\href{https://arxiv.org/pdf/1706.10206v1\#page=16}{Rajasekaran, Shallit and Smith (2017), Open Problem 28, p.~16 of the first preprint version}~\cite{rss2017}.}
+\end{slopquestion}
+
+\section{Statement}
+For integers \(b\ge2,\ k\ge1\), let \(S_{b,k}\) be the set of positive integers that are sums of at most \(k\) positive base-\(b\) palindromes, with all summands having the same length and no leading zeros. Its Schnirelmann density is
+\[
+ \sigma(S_{b,k})=\inf_{x\in\mathbb N,\ x\ge1}\frac{|S_{b,k}\cap[1,x]|}{x}.
+\]
+\begin{theorem}
+For every base \(b\ge2\), the least \(k\) such that \(\sigma(S_{b,k})>0\) is \(b+2\). More precisely,
+\[
+ |S_{b,b+1}\cap[1,x]|=O_b\bigl(x^{\log_b(b^8-1)/8}\bigr),
+ \qquad \sigma(S_{b,b+2})\ge b^{-8}.
+\]
+In particular, the answer in base two is four.
+\end{theorem}
+
+\section{The lower bound}
+For a length \(N\), write \(m=\lfloor N/2\rfloor\) and define mirrored digit weights
+\[
+ w_i=b^i+b^{N-1-i}\qquad(0\le i<m).
+\]
+The sum of at most \(b+1\) palindromes of this length can be written as
+\[
+ \sum_{i=0}^{m-1}t_iw_i+
+ \mathbf 1_{N\ {\rm odd}}\, t_m b^m,
+ \qquad t_i\in\{0,\dots,b^2-1\}.
+\]
+For an upper bound we allow all digits in the indicated alphabet, disregarding the outer-digit restriction.
+
+The polynomial
+\[
+ (X+1)(bX-1)(X-b)
+ =bX^3-(b^2-b+1)X^2-(b^2-b+1)X+b
+\]
+vanishes at \(b\) and \(1/b\). It follows that
+\[
+ bw_i-(b^2-b+1)w_{i+1}-(b^2-b+1)w_{i+2}+bw_{i+3}=0
+\]
+whenever the four weights are defined. Thus two distinct coefficient blocks,
+\[
+ (b,0,0,b),\qquad (0,b^2-b+1,b^2-b+1,0),
+\]
+give the same value, and each block of four consecutive weights gives at most \(b^8-1\) distinct contributions. Taking disjoint blocks and absorbing the bounded remainder and optional central digit, the total number of sums at fixed length \(N\) is \(O_b((b^8-1)^{N/8})\). Every positive summand of a number at most \(x\) has length at most \(\lfloor\log_b x\rfloor+1\). Summing the geometric estimates over these lengths proves
+\[
+ |S_{b,b+1}\cap[1,x]|=O_b(x^{\log_b(b^8-1)/8})=o(x).
+\]
+This implies zero Schnirelmann density for all \(k\le b+1\).
+
+\section{The upper bound}
+Take \(k=b+2\) and \(K=k(b-1)=b^2+b-2\). We construct sums of \(k\) genuine palindromes of length \(2m\), \(m\ge2\). At each mirrored pair of positions \(i,2m-1-i\), use one common column sum \(t_i\in\{0,\dots,K\}\). Any such sum can be obtained from \(k\) digits in \(\{0,\dots,b-1\}\), assigned identically at the two mirrored positions. At the outer pair require \(t_0=K\); all summands then have outer digits \(b-1\) and genuine length \(2m\).
+
+Process output digits from the outside inward. At a mirrored pair, denote by \(c\) the carry entering its low position and \(d\) the carry leaving its high position. If the output digits at these positions are \(a,e\), the inner carries \(c',d'\) satisfy
+\begin{equation}\label{transition}
+ t+c=a+bc',\qquad t+d'=e+bd.
+\end{equation}
+Start with \(c=0,d=b+1\) (the two-digit prefix \(11\) in base \(b\)). With \(t_0=K,a_0=b-2,e_0=0\), the first inner state is \(c'=b,d'=2\).
+
+\paragraph{Free interior digits.}
+Maintain integer carries
+\[
+ 0\le c\le b+1,\qquad 1\le d\le b.
+\]
+At every one of the \(m-2\) pairs between the outer and central pairs, prescribe \(a,e\in\{0,\ldots,b-1\}\) arbitrarily. Choose \(t\) from the \(b\) consecutive integers
+\[
+ bd+e-b,\ldots,bd+e-1
+\]
+so that \(t+c\equiv a\pmod b\). Each candidate lies in \([0,K]\). Equations~\eqref{transition} give \(d'=bd+e-t\in[1,b]\), and \(c'=(t+c-a)/b\in[0,b+1]\), because \(0\le t+c\le b^2+2b-1\). The invariant therefore persists.
+
+\paragraph{Closing the central pair.}
+At the last pair we need \(c'=d'\), since the carries meet between positions \(m-1,m\). Put \(u=c+bd\), so \(b\le u\le b^2+b+1\). Choose \(s\in\{1,\ldots,b\}\) nearest to \(u/(b+1)\). Then
+\[
+ |(b+1)s-u|\le b-1.
+\]
+Indeed the intergrid distance is at most \(\lfloor(b+1)/2\rfloor\le b-1\), and at the two boundaries the distance is at most one. Choose output digits \(a,e\) with \(e-a=(b+1)s-u\), and put \(t=bs+a-c\).
+
+We verify \(0\le t\le K\). If \(s=1\), then \(c\le b\): otherwise \(u\ge2b+1\), for which the nearest grid point cannot be \(s=1\). If \(s=b\), then \(c\ge1\): otherwise \(u\le b^2\), for which the nearest grid point cannot be \(s=b\). In each of these endpoint cases the bounds on \(a,c\) give the claimed interval for \(t\). If \(2\le s\le b-1\), the bounds follow directly from the invariant and \(0\le a\le b-1\). Substituting into~\eqref{transition} gives \(c'=d'=s\), as required.
+
+The digitwise addition is now consistent, so it constructs a genuine sum of \(b+2\) equal-length palindromes for every choice of the \(m-2\) interior output digit pairs. These choices give distinct integers, since the free digits occupy distinct fixed output positions. Hence
+\[
+ |S_{b,b+2}\cap[1,b^{2m+2}]|\ge b^{2m-4}
+ \qquad(m\ge2).
+\]
+For \(x\ge b^6\), choose \(m\ge2\) with \(b^{2m+2}\le x<b^{2m+4}\). Then the relative count is at least \(b^{-8}\). For smaller \(x\), use \(1\in S_{b,b+2}\), which gives relative count greater than \(b^{-6}>b^{-8}\). The theorem follows. \(\square\)
+
+\section*{Related work and scope}
+The original first-version question asks only for the binary threshold; it was omitted from subsequent versions without an explicit resolution found. Rajasekaran, Shallit and Smith~\cite{rss2018} establish the representation of every integer as a sum of at most four binary palindromes of possibly different lengths. Their folded carry method motivates our construction, but their theorem does not impose equal lengths. Their exact count for two generalized equal-length binary palindromes is also distinct from the present threshold. Zakharov~\cite{zakharov2024} proves zero density for sums of two palindromes of unrestricted lengths in every base. Our result shows the exact equal-length threshold in all bases, not the precise nonzero density or the minimum number of equal-length summands representing every individual integer.
+
+\section*{AI Usage}
+OpenAI Dot independently located the first-version question, derived the four-digit collision and carry construction, and checked the all-base extension.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the question scope, block-counting estimate, carry ranges including the terminal pair, and density extrapolation. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

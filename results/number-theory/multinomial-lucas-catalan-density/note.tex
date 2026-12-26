@@ -1,0 +1,143 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Almost-all integrality of multinomial Lucas--Catalan numbers (2023)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the almost-all integrality conjecture of Cera Da Concei\c{c}\~ao for multinomial Lucas--Catalan numbers, for every fixed positive integer parameter and every nondegenerate regular Lucas sequence of nonzero discriminant. The exceptional set has a power-saving counting bound. The proof reduces the denominator obstructions to finitely many prime ranks and bounds the scarcity of sufficient base-prime digits.
+\end{abstract}
+
+\begin{slopquestion}
+Cera Da Concei\c{c}\~ao conjectures that, for every integer \(l\ge1\) and every \(\Delta\)-regular Lucas sequence \(U\), the numbers \(C_{U,l}(n)\) are integers for almost all positive integers \(n\).
+\slopquestionsource{\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Cera/cera4.pdf\#page=25}{Cera Da Concei\c{c}\~ao (2023), Conjecture 28, p.~25}~\cite{cera2023}.}
+\end{slopquestion}
+
+\section{Statement}
+Let \(P,Q\) be nonzero coprime integers and
+\[
+ U_0=0,\quad U_1=1,\quad U_{n+2}=P U_{n+1}-Q U_n.
+\]
+Assume that \(\Delta=P^2-4Q\ne0\) and \(U_n\ne0\) for every \(n\ge1\). These are the \(\Delta\)-regular Lucas sequences of~\cite[\S4]{cera2023}.
+Write \(n!_U=\prod_{i=1}^{n}U_i\), and for \(l\ge1\) define
+\[
+ C_{U,l}(n)=\frac{((l+1)n)!_U}{(n!_U)^{l+1}U_{n+1}^{\,l}} .
+\]
+\begin{theorem}
+For every such sequence \(U\) and fixed integer \(l\ge1\), there exists \(\eta=\eta(U,l)>0\) such that
+\[
+ \#\{1\le n\le x:C_{U,l}(n)\notin\mathbb Z\}
+ =O_{U,l}(x^{1-\eta}).
+\]
+In particular, Conjecture~28 of~\cite{cera2023} holds.
+\end{theorem}
+
+\section{Proof}
+We use the valuation formula in Proposition~13 of~\cite[pp.~12--13]{cera2023}.
+A prime dividing \(Q\) divides no positive-index term of the sequence. Every prime \(p\nmid Q\) has a rank of appearance \(\rho=\rho_U(p)\ge2\), with \(p\mid U_m\) if and only if \(\rho\mid m\). Put \(A=v_p(U_\rho)\). There is a nonnegative constant \(\delta\) such that
+\[
+ v_p(U_{\rho t})=A+v_p(t)+\delta\,\mathbf 1_{p\mid t}
+ \qquad(t\ge1).
+\]
+Here \(\delta=0\) except possibly for \(p=2\) and \(P\) odd, when it is \(v_2((P^2-3Q)/2)\). In that case \(Q\) is odd, and the argument of the valuation is a nonzero integer.
+
+For \(r\ge1\) define
+\[
+ F_r(n)=\left\lfloor\frac{(l+1)n}{r}\right\rfloor
+       -(l+1)\left\lfloor\frac n r\right\rfloor
+       =\left\lfloor (l+1)\left\{\frac n r\right\}\right\rfloor\ge0.
+\]
+Summing the rank valuation over the factorials gives
+\begin{equation}\label{valuation}
+ v_p\!\left(\frac{((l+1)n)!_U}{(n!_U)^{l+1}}\right)
+ = A F_\rho(n)+\sum_{j\ge1}F_{\rho p^j}(n)+\delta F_{\rho p}(n).
+\end{equation}
+Only finitely many terms are nonzero.
+
+\paragraph{Finite set of possible bad primes.}
+If \(\rho\nmid n+1\), the factor \(U_{n+1}\) is prime to \(p\), so the nonnegative right side of~\eqref{valuation} suffices.
+Otherwise write \(n+1=\rho t\), \(j_0=v_p(t)\).
+If \(\rho>l\), then for every \(0\le j\le j_0\) we have \(r=\rho p^j\ge l+1\), \(r\mid n+1\), and
+\[
+ F_r(n)=\left\lfloor(l+1)\frac{r-1}{r}\right\rfloor=l .
+\]
+Thus~\eqref{valuation} is at least \(l(A+j_0+\delta\mathbf 1_{j_0\ge1})=l v_p(U_{n+1})\).
+This is also Theorem~19 of~\cite{cera2023}.
+Therefore all possibly negative valuations of \(C_{U,l}(n)\) are at primes in the fixed finite set
+\[
+ S=\{p:p\nmid Q,\ \rho_U(p)\le l\},
+\]
+contained in the prime divisors of the nonzero integer \(\prod_{r=1}^l U_r\). If \(S\) is empty, integrality holds for every \(n\).
+
+\paragraph{A digit lower bound.}
+Fix \(p\in S\), retain its rank \(\rho\), and write \(q=\lfloor n/\rho\rfloor\).
+If the \((j-1)\)-th base-\(p\) digit of \(q\) is at least \(\lceil p/2\rceil\), then
+\[
+ \left\{\frac{n}{\rho p^j}\right\}
+ =\frac{(q\bmod p^j)+\{n/\rho\}}{p^j}
+ \ge\frac{\lceil p/2\rceil}{p}\ge\frac12.
+\]
+It follows that \(F_{\rho p^j}(n)\ge1\).
+Let \(H_M(q)\) count such digits among the \(M\) least significant base-\(p\) digits.
+Equation~\eqref{valuation} gives
+\begin{equation}\label{digit}
+ v_p\!\left(\frac{((l+1)n)!_U}{(n!_U)^{l+1}}\right)
+ \ge H_M(q).
+\end{equation}
+For a uniformly selected residue \(q\bmod p^M\), its digits are independent and uniform, so \(H_M(q)\) has binomial law with parameter \(\theta=\lfloor p/2\rfloor/p\ge1/3\).
+Exponential Markov inequality gives
+\[
+ \Pr(H_M\le M/6)\le e^{M/6}\mathbb E[e^{-H_M}]
+ \le \left[e^{1/6}\!\left(1-\frac{1-e^{-1}}3\right)\right]^M.
+\]
+Denote the constant in brackets by \(h<1\).
+In each complete block of \(\rho p^M\) consecutive values of \(n\), each residue of \(\lfloor n/\rho\rfloor\bmod p^M\) appears exactly \(\rho\) times. Decomposing \(1\le n\le x\) into such blocks and a remainder yields
+\begin{equation}\label{tail}
+ \#\{1\le n\le x:H_M(\lfloor n/\rho\rfloor)\le M/6\}
+ \le xh^M+\rho p^M.
+\end{equation}
+
+\paragraph{Quantitative exceptional bound.}
+For large \(x\), take
+\[
+ M=\left\lfloor\frac{\log_p x}{2}\right\rfloor,\qquad
+ J=\left\lfloor\frac{\log_p x}{32l}\right\rfloor .
+\]
+Outside the integers satisfying \(\rho p^J\mid n+1\), the rank valuation formula implies \(v_p(U_{n+1})\le A+\delta+J\).
+The excluded integers number \(O_{U,l,p}(x^{1-1/(32l)})\).
+For sufficiently large \(x\),
+\[
+ l(A+\delta+J)\le M/6,
+\]
+because \(lJ\le(\log_p x)/32\) while \(M/6=(\log_p x)/12+O(1)\).
+Therefore~\eqref{digit} guarantees \(v_p(C_{U,l}(n))\ge0\) outside these excluded integers and those counted in~\eqref{tail}.
+Using \(p^M\le\sqrt x\) and \(h<1\), the number of exceptions at this prime is at most
+\[
+ O_{U,l,p}\!\left(
+ x^{1-1/(32l)}
+ +x^{1+\log h/(2\log p)}
+ +x^{1/2}\right).
+\]
+Set
+\[
+ \eta_p=\min\left(\frac1{32l},\frac{-\log h}{2\log p},\frac12\right)>0.
+\]
+Summing over the finite set \(S\) and taking the smallest \(\eta_p\) proves the stated power saving. Every prime valuation is nonnegative outside the exceptional set, so the rational number \(C_{U,l}(n)\) is an integer.
+\hfill\(\square\)
+
+\section*{Related work and scope}
+Cera Da Concei\c{c}\~ao~\cite{cera2023} characterizes the pairs \((U,l)\) for which at most finitely many terms fail integrality. The source establishes the rank cutoff (Theorem~19) and leaves general almost-all integrality as Conjecture~28. The present argument uses the rank cutoff together with a digit-count bound to resolve the latter conjecture for every pair, with a quantitative exceptional estimate. It is not a claim that every term is integral or that the exceptional set is always finite.
+
+\section*{AI Usage}
+OpenAI Dot independently located Conjecture~28, derived the valuation and base-prime digit argument, checked the exact source assumptions, and prepared this note.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the primary proposition and theorem, the finite-prime reduction, the digit inequality, the exponential Markov bound, and the power-saving estimate including the exceptional prime~2. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
