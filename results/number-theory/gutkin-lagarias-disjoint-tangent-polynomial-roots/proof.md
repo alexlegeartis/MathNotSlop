@@ -1,0 +1,3 @@
+# Proof
+
+Any common nontrivial root is algebraic, all conjugates are on the unit circle, and it is not a root of unity by Cyr's theorem. Hence some finite place has negative valuation −s. The two highest-degree terms of each polynomial must tie in valuation, giving s=v(k−1)−v(k+1), a positive integer. The polynomial relation gives exponentially close p-adic approximations to (k+1)/(k−1); comparing k=n and k=m shows m−n≥2^n. On the other hand, the same relation as a linear-fractional transformation gives (m−1)h(z)≤log(2m), while h(z)≥log 2/(n−2). These inequalities contradict m≥n+2^n for all n≥3. The trivial n=2 case is immediate. No irreducibility assumption is needed.

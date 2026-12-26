@@ -1,0 +1,3 @@
+# Proof
+
+The classical augmented-monomial basis describes the power-sum ring by factorial divisibility of coefficients. For a prime p, specialize the first p variables to a single variable t in characteristic p. Power sums then do not depend on t, and any integral element must also have this property. Cyclic orbits cancel except the fixed monomials, proving necessary radical divisibility. Conversely radical divisibility permits simultaneous (prime by prime) congruence to elements of the original ring modulo p. Iterating the binomial congruence for p-th powers lifts to the required valuations of n!, so the common power M=n!/rad(n!) lies in the ring. This proves the exact integral closure. Factorials are squarefree for n≤3; for n≥4, (n!/2)e_n is a counterexample.
