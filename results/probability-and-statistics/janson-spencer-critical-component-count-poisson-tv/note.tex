@@ -1,0 +1,115 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Poisson approximation for the number of critical random graph components (2005)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+The limiting point process of critical Erd\H{o}s--R\'enyi component sizes has strong mass constraints. Nevertheless, the number of points above a decreasing threshold is asymptotically Poisson in total variation. This answers Remark 1.3 of Janson and Spencer (2005).
+\end{abstract}
+\section{Question and statement}
+Let $\Xi$ be the limiting point process of the rescaled component sizes of $G(n,n^{-1}+\lambda n^{-4/3})$ for fixed $\lambda\in\mathbb R$. Janson and Spencer~\cite{js} prove that $W_\varepsilon=\Xi[\varepsilon,\infty)$ has asymptotically equal mean and variance, and ask in Remark 1.3 whether a Poisson approximation in total variation holds. We prove their full count-law conjecture.
+\begin{theorem}
+As $\varepsilon\downarrow0$,
+\[
+ d_{\rm TV}(\mathcal L(W_\varepsilon),{\rm Pois}(\mathbb EW_\varepsilon))\longrightarrow0.
+\]
+In particular the standardized count has a standard normal limit.
+\end{theorem}
+\section{Poisson assembly with a cap}
+Set $b=n^{2/3}$, $p=n^{-1}+\lambda n^{-4/3}$, $q=p/(1-p)$, and fix a sufficiently large $B$ such that $\Pr(\xi_1\le B)>0$, where $\xi_1$ is the largest limiting point. Let $K=\lfloor Bb\rfloor$. Write $C(k,\ell)$ for the number of connected labeled simple graphs on $k$ vertices with $k+\ell-1$ edges, and let
+\[
+ a_k=\frac{k^{k-2}e^{-k}}{k!},\quad
+ A_{n,k}=\sum_{\ell\ge0}\frac{C(k,\ell)}{k^{k-2}}q^\ell,\quad
+ r_{n,k}=q^{-1}a_k A_{n,k}.
+\]
+At $k=1$ the single vertex follows Cayley's convention. Let $Z_k$ be independent Poisson variables of means $r_{n,k}$ for $1\le k\le K$, and $T=\sum_{k\le K}kZ_k$. The component counts of $G(n,p)$ conditioned on largest size at most $K$ have the distribution of $(Z_k)$ given $T=n$. Indeed the graph weight for counts $(z_k)$ is proportional to
+\[
+ \prod_k\frac{\big[\sum_\ell C(k,\ell)q^{k+\ell-1}/k!\big]^{z_k}}{z_k!}.
+\]
+Multiplying each base by $(eq)^{-k}$ makes it $r_{n,k}$ and contributes a common factor because $\sum kz_k=n$.
+
+Put $c=(2\pi)^{-1/2}$ and let $\Psi$ be the Brownian excursion area moment generating function from~\cite{js}, Eq.~(3.3). Define
+\[
+ \nu_0(x)=cx^{-5/2},\qquad \nu(x)=\nu_0(x)\Psi(x^{3/2}).
+\]
+The connected-graph estimates and power series in~\cite{js}, Eqs.~(3.1), (3.7)--(3.10), give
+\[
+ 1\le A_{n,k}\le C_B,\qquad
+ 0\le A_{n,k}-1\le C_B k^{3/2}/n .
+\]
+For clarity, the coefficient bound for $\ell\ge1$ is $(C/\ell)^{\ell/2}k^{3\ell/2}$ after division by $k^{k-2}$; since $qk^{3/2}$ is bounded on the cap, summation gives both estimates. Wright's fixed-$\ell$ asymptotics give $A_{n,k}\to\Psi(x^{3/2})$ when $k/b\to x>0$. Stirling thus yields $br_{n,k}\to\nu(x)$ locally uniformly on $(0,B]$ and $r_{n,k}\asymp_B nk^{-5/2}$.
+
+Let $\mu_n=\mathbb ET$. The critical Borel identity $\sum_{k\ge1}ka_k=1$ and $q^{-1}=n-\lambda b+o(b)$ imply
+\[
+ \frac{\mu_n-q^{-1}}b\longrightarrow
+ d_B=\int_0^B x(\nu-\nu_0)(x)\,dx-\int_B^\infty x\nu_0(x)\,dx,
+ \quad\frac{n-\mu_n}b\to s_B=\lambda-d_B.
+\]
+The first integral follows by the above estimate, which bounds the contribution of $k\le \delta b$ by $O_B(\delta)$; the tail follows from Stirling.
+\section{A lattice local limit}
+The centered scaled mass $(T-\mu_n)/b$ has characteristic function converging to
+\[
+ \phi_B(u)=\exp\left\{\int_0^B(e^{iux}-1-iux)\nu(x)\,dx\right\}.
+\]
+This is the law of the compensated Poisson integral on $(0,B]$, well defined in $L^2$. Riemann-sum convergence holds since the small-size quadratic term is $O_u(\sqrt\delta)$ below $\delta b$. For lattice inversion the modulus is
+$\exp[-\sum_k r_{n,k}(1-\cos(uk/b))]$ on $|u|\le\pi b$.
+For sufficiently large fixed $|u|\le b/4$, use all integers $b/|u|\le k\le2b/|u|$; they contribute at least $c_B|u|^{3/2}$. For $b/4\le |u|\le\pi b$, the term $k=1$ alone contributes at least $c_Bn\ge c'_B|u|^{3/2}$. Thus the characteristic functions, extended by zero off the inversion interval, have a common integrable majorant. Fourier inversion gives a bounded continuous density $g_B$ of the limiting mass and the uniform local limit
+\[
+ \sup_{z\in\mathbb Z}\left|b\Pr(T=z)-
+ g_B((z-\mu_n)/b)\right|\to0.
+\]
+In particular $b\Pr(T=n)\to g_B(s_B)>0$. To verify positivity, the compensated law with half the L\'evy measure has a continuous density by the same bound and full support: split at $\delta$, make the small compensated part arbitrarily small with positive probability by its vanishing variance, and condition the remaining compound Poisson part on a suitable finite jump count. Its compensator tends to infinity as $\delta\downarrow0$, so any target after adding the compensator lies inside some interval $(m\delta,mB)$; the jump law has positive density there. The sum of two independent such half-laws has density strictly positive everywhere (one density is positive on an interval and the other law has full support).
+\section{A count-law density tilt}
+Fix $0<\varepsilon<B$. The Poisson count above $\varepsilon b$ before conditioning has mean tending to
+$M_\varepsilon=\int_\varepsilon^B\nu(x)\,dx$. Given count $m$, its $m$ jump sizes, divided by $b$, are iid and converge to $X_\varepsilon$ of density $\nu/M_\varepsilon$ on $[\varepsilon,B]$. Let $D_\varepsilon=\int_\varepsilon^B x\nu(x)\,dx$ and $\chi_\varepsilon(u)=\mathbb E e^{iuX_\varepsilon}$. The limiting conditioned-on-count mass characteristic function is
+\[
+ \phi_{\varepsilon,m}(u)=
+ \exp\!\left\{\int_0^\varepsilon(e^{iux}-1-iux)\nu(x)\,dx-iuD_\varepsilon\right\}
+ \chi_\varepsilon(u)^m .
+\]
+For fixed $\varepsilon,m$, the preceding local limit proof applies using just the small jumps, since all other factors have modulus at most one. Denote the resulting density by $g_{\varepsilon,m}$. Bayes' formula and convergence of the ordered component sizes~\cite{aldous,js} give
+\[
+ \Pr(W_\varepsilon=m\mid\xi_1\le B)=
+ e^{-M_\varepsilon}\frac{M_\varepsilon^m}{m!}
+ \frac{g_{\varepsilon,m}(s_B)}{g_B(s_B)}.                 \tag{1}
+\]
+There are no atoms at the threshold or cap by the absolutely continuous intensity~\cite{js}, Theorem 4.1. Thus the finite-graph joint count/cap limits give (1) for every integer $m$.
+\section{The tilt becomes invisible}
+As $\varepsilon\downarrow0$, $M_\varepsilon\sim (2c/3)\varepsilon^{-3/2}$, $D_\varepsilon=O(\varepsilon^{-1/2})$ and $\mathbb EX_\varepsilon=O(\varepsilon)$. Let $I_\varepsilon$ consist of the integers satisfying $|m-M_\varepsilon|\le \sqrt{M_\varepsilon}\varepsilon^{-1/8}$. This window has Poisson probability tending to one. For fixed $u$, $\chi_\varepsilon(u)-1=O_u(\varepsilon)$; the logarithm of the ratio $\phi_{\varepsilon,m}/\phi_B$ is
+\[
+ (m-M_\varepsilon)(\chi_\varepsilon-1)+
+ O(m|\chi_\varepsilon-1|^2)=O_u(\varepsilon^{1/8}+\varepsilon^{1/2})
+\]
+uniformly in this window.
+
+We need convergence of the densities, not merely distributional convergence. For $|u|\ge1/(4\varepsilon)$ the small-jump factor is bounded by $\exp(-c_1|u|^{3/2})$, by integration on $[1/(8|u|),1/(4|u|)]$. For $2/B\le |u|\le1/(4\varepsilon)$ use
+$1-|\chi_\varepsilon(u)|^2=\mathbb E[1-\cos(u(X_\varepsilon-X'_\varepsilon))]$ with independent copies. Restrict $X'_\varepsilon$ to $[\varepsilon,2\varepsilon]$, of probability bounded below, and $X_\varepsilon$ to $[1/|u|,2/|u|]$, of probability at least $c_2|u|^{3/2}/M_\varepsilon$. The phase difference has absolute value between $1/2$ and $2$. Since $m\ge M_\varepsilon/2$ in the window, $|\chi_\varepsilon|^m\le\exp(-c_3|u|^{3/2})$. The constants may depend on fixed $B$ but not on $\varepsilon,m$. Together these estimates give a common integrable majorant for Fourier inversion. Hence
+\[
+ \sup_{m\in I_\varepsilon,\,s\in\mathbb R}
+ |g_{\varepsilon,m}(s)-g_B(s)|\to0.
+\]
+The ratio in (1) tends uniformly to one on $I_\varepsilon$. Both the Poisson law and the tilted law put asymptotically all probability there (for the latter, sum (1) on the window). Their total variation distance tends to zero.
+\section{Removing the cap}
+By~\cite{js}, Theorem 4.1, the actual intensity is
+$\Lambda_\lambda(x)=\nu(x)e^{-F(x,\lambda)}$, where
+$F(x,\lambda)=((x-\lambda)^3+\lambda^3)/6$.
+Writing $m_\varepsilon=\mathbb EW_\varepsilon$, we have
+\[
+ |m_\varepsilon-M_\varepsilon|
+ \le\int_\varepsilon^B\nu(x)|e^{-F(x,\lambda)}-1|\,dx+
+ \int_B^\infty\Lambda_\lambda(x)\,dx
+ =O_{B,\lambda}(\varepsilon^{-1/2}+1).
+\]
+This is $o(\sqrt{m_\varepsilon})$, so Poisson laws with these two means have total variation distance tending to zero (their Hellinger affinity is $\exp[-(\sqrt{m_\varepsilon}-\sqrt{M_\varepsilon})^2/2]$).
+The distance between the unconditional count and its cap-conditioned law is at most $\Pr(\xi_1>B)$. First let $\varepsilon\downarrow0$ at fixed $B$ and then let $B\to\infty$. This proves the theorem. The normal limit uses the Poisson central limit theorem and the variance asymptotic in~\cite{js}. No approximation of the entire point process or simultaneous finite-$n$ threshold regime is asserted.
+\section*{AI Usage}
+OpenAI Dot developed the proof and checked the original question and related literature. No computational search or formal proof assistant was used.
+\section*{AI Reviewers}
+Independent OpenAI Dot review verified the conditional assembly, local limit and removal of the cap.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

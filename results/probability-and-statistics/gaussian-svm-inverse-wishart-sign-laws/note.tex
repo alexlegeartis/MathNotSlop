@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Gaussian SVM multiplier signs and the exact support-vector proliferation window}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact inverse-Wishart direction law resolves two questions about Gaussian support vector machines: Wen and Edelman's sign conjecture (2000) and Ardeshir, Sanford and Hsu's transition-width question (2021). We give the sign law, the exact Gumbel transition centered at $d/n=2\log n-\log\log n-\log(4\pi)+1$, and the limiting Poisson count of negative hypothetical interpolation multipliers.
+\end{abstract}
+\section{Questions}
+Wen and Edelman~\cite{we}, Conjecture 1, consider $n$ independent Gaussian points in $\mathbb R^n$, with $m$ positive points and with the origin added as a negative point. They conjecture that the positive-point equality-multiplier sign probability decreases with $m$, is independent of $n$, and exceeds the ordinary negative-point probability $1/2$ when $m<n$.
+Ardeshir, Sanford and Hsu~\cite{ash}, Remark 3, ask for the sharp transition width and a nondegenerate limiting support-vector proliferation probability for the no-intercept Gaussian hard-margin model. Their known first-order cutoff is $d\sim2n\log n$. We answer both complete questions in their own setups.
+\section{The common direction law}
+\begin{theorem}
+Let $X$ be a $d\times n$ iid standard Gaussian matrix, $d\ge n$, $W=X^TX$, and $u$ a fixed unit vector. With $D\sim\chi^2_{d-n+1}$, $V\sim\chi^2_{d-n+2}$ and $Z\sim N(0,I_n)$ mutually independent,
+\[
+ W^{-1}u\ \overset{\rm law}=\ \frac{u+(I-uu^T)Z/\sqrt V}{D}.          \tag{1}
+\]
+\end{theorem}
+Rotate columns to put $u=e_1$ and write $X=[a,B]$. Set $\beta=(B^TB)^{-1}B^Ta$. The Schur complement gives $W^{-1}e_1=(1,-\beta)^T/D$, where $D=a^T(I-P_B)a$ is the squared residual. Given $B$, orthogonal Gaussian projections are independent, and the law of $D$ is the stated chi-square, independent of $B$. Thus $D$ and $\beta$ are independent unconditionally. Right rotations of $B$ show $\beta$ is spherical. Each coordinate is an ordinary partial regression coefficient, with law $N/\sqrt V$: project that column off the remaining $n-2$ columns, whose residual squared length has $d-n+2$ degrees of freedom, and use its independent standardized Gaussian inner product with $a$. By spherical symmetry and Cram\'er--Wold, $\beta$ has the multivariate Gaussian scale mixture in (1). The case $n=1$ is immediate.
+
+For any measurable cone $\mathcal C$, setting $\nu=d-n+2$ and $G\sim N(0,1)$, the same formula gives
+\[
+ \Pr(W^{-1}u\in\mathcal C)=
+ \frac{\mathbb E[(u^TZ)_+^{\nu-1}\mathbf1_{\{Z\in\mathcal C\}}]}
+      {\mathbb E[G_+^{\nu-1}]}.                       \tag{2}
+\]
+Indeed the vector $\sqrt V u+(I-uu^T)Z$ has chi-distributed $u$ coordinate and independent standard Gaussian perpendicular coordinates. The tilt in (2) is exactly that distribution relative to the usual Gaussian.
+\section{Wen--Edelman's sign conjecture}
+Let $v=(1_m,0_{n-m})$, $u=v/\sqrt m$ and $y_i=1$ for $i\le m$, $-1$ otherwise. The negative point at the origin fixes the affine intercept at $-1$ in the equality problem. Thus $X^Tw=2v$ and the nonorigin equality multipliers are $2\operatorname{diag}(y)W^{-1}v$ (cf.~\cite{we}, Eq.~4.15). Positive multiplier signs are the signs of
+\[
+ m^{-1/2}+(Z_i-\bar Z_+)/\sqrt V,\qquad i\le m,
+\]
+where $\bar Z_+$ is the mean over the first $m$ entries. Negative nonorigin multiplier signs are those of $-Z_i$ for $i>m$. Consequently for $m>1$
+\[
+ p_+(m;d,n)=F_{t_\nu}\!\left(\sqrt{\nu/(m-1)}\right),\qquad
+ p_-(m;d,n)=1/2.
+\]
+For the original square case $\nu=2$, the Student CDF is
+$F_{t_2}(z)=1/2+z/(2\sqrt{2+z^2})$, giving the exact expression
+\[
+ \boxed{p_+(m;n,n)=\tfrac12(1+m^{-1/2}).}
+\]
+The $m=1$ case also follows from (1). This proves monotonicity, independence of $n$, and the conjectured strict comparison. The origin multiplier is separate.
+
+More generally the ordinary negative signs are iid fair and independent of the positive signs. For a prescribed positive-class sign pattern $s\in\{-1,1\}^m$, (2) yields
+\[
+ \Pr(s)=2^{-m}\sqrt{\frac{2\pi}{m}}\,
+          \mathbb E\left[\left(\sum_i s_i|Z_i|\right)_+\right] .
+\]
+In particular the probability that every positive-class multiplier is nonnegative is $2^{1-m}\sqrt m$. For the equality separator to be the inequality-constrained optimizer, the origin multiplier must also be checked. By affine stationarity it has sign of $\sum_i(W^{-1}v)_i$. Thus the probability that the equality separator is optimal is
+\[
+ 2^{-n}\sqrt{\frac{2\pi}{m}}\,\mathbb E[A_m
+                      \mathbf1_{\{A_m\ge B_{n-m}\}}],
+\]
+where $A_m,B_{n-m}$ are independent sums of the indicated numbers of absolute standard normals ($B_0=0$). This follows by applying (2) to the cone with the required signs and nonnegative sum. This is an equality-multiplier calculation, not a claim that the optimized inequality multipliers can be negative.
+\section{The proliferation window without an intercept}
+For the model in~\cite{ash} let $A$ be the $n\times d$ feature matrix after multiplying rows by fixed labels. It is again iid standard Gaussian. Write $W=AA^T$. The minimum-norm interpolator is $A^TW^{-1}\mathbf1$. By the KKT characterization in~\cite{ash}, Proposition 1, it is the hard-margin SVM exactly when $W^{-1}\mathbf1\ge0$. All constraints then have equality. Applying (1) with $u=\mathbf1/\sqrt n$ gives the finite identity
+\[
+ p_{n,d}=\Pr(\text{all constraints have equality})
+      =\Pr\left(\max_i(Z_i-\bar Z)\le\sqrt{V/n}\right),              \tag{3}
+\]
+with $V\sim\chi^2_{d-n+2}$ independent of $Z$. The probability is nondecreasing in integer $d\ge n$ by chi-square coupling.
+
+Let $a_n=2\log n-\log\log n-\log(4\pi)$. We claim that for any fixed real $x$ and any integer sequence with $d/n=a_n+1+2x+o(1)$,
+\[
+ \boxed{p_{n,d}\longrightarrow e^{-e^{-x}}.}                       \tag{4}
+\]
+For $M_n=\max_i Z_i$, the Gaussian Mills ratio gives
+$n\Pr(G>\sqrt{a_n+2x})\to e^{-x}$, hence $(M_n^2-a_n)/2$ tends to the standard Gumbel law (the event $M_n<0$ has probability $2^{-n}$). Centering by $\bar Z=O_{\mathbb P}(n^{-1/2})$ changes the squared maximum by $o_{\mathbb P}(1)$ since $M_n=O_{\mathbb P}(\sqrt{\log n})$. The centered maximum is nonnegative. On the other side, chi-square variance yields
+$V/n=(d-n+2)/n+o_{\mathbb P}(1)=a_n+2x+o_{\mathbb P}(1)$.
+Now (3), Slutsky's theorem and continuity prove (4).
+
+Define $d_p(n)=\min\{d\ge n:p_{n,d}\ge p\}$ for fixed $0<p<1$. Monotonicity and (4), bracketing the Gumbel quantile by any fixed positive error and then shrinking that error, give
+\[
+ d_p(n)=n[a_n+1-2\log(-\log p)]+o(n).
+\]
+For $0<p<q<1$ the sharp width is therefore
+\[
+ d_q(n)-d_p(n)=2n\{\log(-\log p)-\log(-\log q)\}+o(n).
+\]
+In particular the $0.1$--$0.9$ window has width of order $n$, strictly narrower than the earlier $O(n\sqrt{\log n})$ estimate. Formula (4) explicitly gives the nondegenerate sequence asked for in Remark 3.
+
+Finally let $B_n$ count negative entries of the hypothetical multiplier vector $W^{-1}\mathbf1$. By (1) it has the law of the number of $Z_i$ exceeding $T_n=\bar Z+\sqrt{V/n}$, and $T_n^2=a_n+2x+o_{\mathbb P}(1)$. For fixed $\delta>0$, with probability tending to one $T_n$ is bracketed by $\sqrt{a_n+2(x\pm\delta)}$. The two deterministic exceedance counts converge to Poisson laws with means $e^{-x\mp\delta}$. The expected number between the deterministic thresholds tends to their mean difference, which tends to zero as $\delta\downarrow0$. This proves
+$B_n\Rightarrow\operatorname{Pois}(e^{-x})$. It is not the count of nonsupport vectors in the reoptimized inequality problem.
+
+The inverse-Wishart regression identity and Gaussian extreme value limit are classical. The prior first-order cutoff and interpolation equivalences~\cite{hmu,ash} are credited. Our contribution is their exact direction-law application to the two stated questions, not a claim about non-Gaussian or affine-intercept proliferation or test error.
+\section*{AI Usage}
+OpenAI Dot derived the probability formulas and checked both original sources and neighboring literature. No experiments or formal proof assistant were used.
+\section*{AI Reviewers}
+Independent OpenAI Dot review checked the degrees of freedom, origin multiplier, exact Gaussian limiting probability and quantile width.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
