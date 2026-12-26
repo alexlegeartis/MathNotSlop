@@ -1,0 +1,3 @@
+# Proof
+
+Lacunary norm equivalence in the first variable converts the problem to Lp of the ℓ² norm of the coefficient-row functions. Conjugate to cosine in the second variable and apply the positive Fejér kernel: the average at zero bounds r times the ℓ² norm of column r from below. A dyadic kernel estimate bounds this average by the Hardy–Littlewood maximal operator on [1/r,2/r]. Summing disjoint dyadic intervals gives the necessary weighted ℓ²-column criterion. For sufficiency, Abel summation in the second variable bounds each row by a partial sum of its coefficients, followed by Minkowski, the lacunary equivalence, and a geometric dyadic convolution. The two coefficient criteria are equivalent by monotonicity and a direct Hardy inequality.

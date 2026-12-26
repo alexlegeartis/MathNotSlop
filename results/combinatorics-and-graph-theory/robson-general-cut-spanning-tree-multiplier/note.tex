@@ -1,0 +1,106 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Sharp Spanning-Tree Multiplier across Arbitrary Cuts (2008)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the third question in the conclusion of Robson's 2008 paper on bounded-degree spanning trees. For a fixed cut size not exceeding the degree bound, the minimum spanning-tree multiplier is attained by a cut isolating a single vertex. The proof combines a determinant identity, effective resistance and the number of disjoint pairs of crossing edges.
+\end{abstract}
+\section{Original question}
+Robson~\cite[Sections~3.3 and 4]{robson2008} asks whether, for maximum degree \(d\) and fixed cut size \(c\le d\), the spanning-tree multiplier is minimized by a singleton side. The source establishes the cut bound for \(c<d\le11\). The separate vertex-addition conjecture was established in SLOP~\cite[Note~1734]{kravatskiy2026slop}.
+\begin{theorem}
+Let \(G\) be a finite connected simple graph of maximum degree at most \(d\), with nonempty connected induced sides \(A,B\) and \(1\le c\le d\) crossing edges. Then
+\[
+ \frac{\tau(G)}{\tau(A)\tau(B)}
+ \ge c(1+1/d)^{c-1}.
+\]
+Equality is attained by \(K_d\) with one new vertex of degree \(c\). If the crossing edges do not form a star, the inequality is strict.
+\end{theorem}
+\section{The cut determinant}
+Index the crossing edges and let \(E_X\) be their endpoint matrix on side \(X=A,B\), each column consisting of a single unit entry at its endpoint. Write \(P=I-\mathbf1\mathbf1^\top/c\) and
+\[
+ M_X=P E_X^\top L_X^+ E_X P,
+\]
+where \(L_X\) is the internal combinatorial Laplacian and \(+\) denotes the pseudoinverse. These are positive semidefinite, and
+\begin{equation}
+ \frac{\tau(G)}{\tau(A)\tau(B)}=c\det(I+M_A+M_B).
+ \label{eq:cut}
+\end{equation}
+Indeed, restrict the full Laplacian to the space orthogonal to the global constant. Let \(a=|A|\), \(b=|B|\), and let \(L_0\) be the internal Laplacian on the two blockwise zero-sum subspaces. The remaining unit contrast between the block constants gives, for consistently oriented crossing edges, the incidence row \(\gamma\mathbf1^\top\), with \(\gamma^2=1/a+1/b\). Denote the other incidence rows by \(K\). The determinant of the restricted Laplacian is
+\[
+ \det\begin{pmatrix}L_0+KK^\top&\gamma K\mathbf1\\
+ \gamma\mathbf1^\top K^\top&c\gamma^2\end{pmatrix}
+ =c\gamma^2\det(L_0+KPK^\top)
+\]
+by the Schur complement. Kirchhoff's matrix-tree theorem divides the full determinant by \(a+b\) and the internal determinant by \(ab\), cancelling \(\gamma^2\). Sylvester's determinant identity and
+\(P K^\top L_0^{-1} KP=M_A+M_B\) give \eqref{eq:cut}. Empty zero-sum blocks have determinant one.
+\section{A bound for one side}
+On a side \(X\), let \(m_i\ge1\) denote the crossing multiplicities of its distinct terminals, so \(\sum_i m_i=c\). Extend the matrix
+\[
+ Q=E_XPE_X^\top=\operatorname{diag}(m)-mm^\top/c
+\]
+by zero to other vertices. It is the weighted complete-graph Laplacian on the terminals, with edge weights \(m_i m_j/c\). On the zero-sum space, Sylvester's identity and differentiation of the log determinant give
+\begin{equation}
+ \log\det(I+2M_X)=\int_0^2\sum_{i<j}
+ \frac{m_i m_j}{c}R_{ij}(u)\,du,
+ \label{eq:int}
+\end{equation}
+where \(R_{ij}(u)\) is the effective resistance for \(L_X+u Q\). The formula also holds when there is only one terminal, in which case both sides are zero.
+
+The effective conductance \(1/R_{ij}(u)\) is the least energy of a voltage with difference one between \(i,j\). Trial voltages \(1/2,-1/2,0\) (at \(i,j\) and elsewhere) yield
+\[
+ R_{ij}(u)\ge\frac{4}{D_i(u)+D_j(u)+2 w_{ij}(u)},
+\]
+where \(D_i(u)\) is the weighted degree and \(w_{ij}(u)\) the direct edge weight. Each internal degree is at most \(d-m_i\); simplicity gives \(w_{ij}(0)\le1\). The denominator is therefore at most
+\[
+ H_{ij}(u)=2(d+1)+(u-1)(m_i+m_j)
+      -\frac{u}{c}(m_i-m_j)^2.
+\]
+It is positive throughout \([0,2]\), since it dominates the positive trial denominator. Convexity of the reciprocal and affinity of \(H_{ij}\) imply
+\[
+ \int_0^2 R_{ij}(u)\,du\ge\frac{8}{H_{ij}(1)}
+ \ge\frac4{d+1}.
+\]
+Substitution in \eqref{eq:int} gives
+\[
+ \log\det(I+2M_X)
+ \ge \frac2{d+1}\left(c-\frac{\sum_i m_i^2}{c}\right).
+\]
+\section{Combining the sides}
+Let \(D\) count unordered pairs of crossing edges sharing neither endpoint. Since distinct crossing edges in a simple bipartite graph share at most one endpoint,
+\[
+ \sum_{i\in A}m_i^2+\sum_{j\in B}m_j^2=c(c+1)-2D.
+\]
+Concavity of the log determinant and the one-side estimate imply
+\begin{equation}
+ \log\det(I+M_A+M_B)\ge\frac{c-1+2D/c}{d+1}.
+ \label{eq:d}
+\end{equation}
+A nonstar crossing graph has disjoint edges \(e,f\), since a pairwise-intersecting family of bipartite edges shares a common endpoint. At most two other edges meet both; if both occur they are disjoint from each other. Every remaining edge is disjoint from at least one of \(e,f\). Hence \(D\ge c-2\); for \(c=2\), \(D=1\). Since \(c\le d\), for \(c\ge3\),
+\[
+ \frac{2D}{c}\ge\frac{2(c-2)}c\ge\frac{c-1}{c}
+ \ge\frac{c-1}{d}.
+\]
+The same last bound holds for \(c=2\). Hence \eqref{eq:d} is at least \((c-1)/d\), strictly greater than \((c-1)\log(1+1/d)\). Formula \eqref{eq:cut} proves the strict nonstar inequality.
+
+For a star, say with center on side \(A\), the matrix \(E_AP\) vanishes. Thus \eqref{eq:cut} equals the multiplier for adding one vertex to \(B\) adjacent to the \(c\) distinct opposite terminals. The terminal Schur complement on \(B\) has nonzero eigenvalues \(\lambda_1,\ldots,\lambda_{c-1}\), and the ratio is \(c\prod_{i}(1+1/\lambda_i)\). Its trace is bounded by the trace of the terminal principal block compressed to the terminal zero-sum subspace:
+\[
+ \sum_i\lambda_i\le (1-1/c)\sum_j\deg_B(j)+2e(B[T])/c
+ \le d(c-1),
+\]
+using \(\deg_B(j)\le d-1\) and simplicity. The function \(\log(1+1/\lambda)\) is decreasing and strictly convex; Jensen's inequality gives the claimed bound. In \(K_d\) the terminal Schur complement on the zero-sum subspace has eigenvalues \(d\), attaining equality. For \(c=1\) the cut is a bridge and the multiplier is one. This completes the proof.
+\clearpage
+\section{Scope}
+Singleton equality need not be exclusive: the star-center side may contain extra vertices. The separate conjecture on \(\beta_d\) remains open here. No exact earlier solution was identified in the checked literature and catalogues.
+\section*{AI Usage}
+OpenAI Dot derived the determinant formula and a separate research agent established the integrated resistance inequality and nonstar gap.
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the source and proof. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

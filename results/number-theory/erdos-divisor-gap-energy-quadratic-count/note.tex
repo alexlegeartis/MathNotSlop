@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Bounded Divisor-Gap Energy with Quadratically Many Divisors (1985)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute an expectation of Erd\H{o}s from 1985 about the divisor count compatible with bounded squared relative gaps. There is a sequence with uniformly bounded gap energy and divisor count asymptotic to the square of the base-two logarithm. The construction uses random subset sums, prime approximation, and dense divisor meshes.
+\end{abstract}
+\section{Original question}
+For the divisors \(1=d_1<\cdots<d_{\tau(n)}=n\), define
+\[
+ L_2(n)=\sum_{j<\tau(n)}(d_{j+1}/d_j-1)^2.
+\]
+Erd\H{o}s~\cite[p.~68, after Eqs.~(28)--(29)]{erdos1985} observed that bounded \(L_2\) implies \(\tau(n)\gg(\log n)^2\) and expected that the quotient by \((\log n)^2\) tends to infinity. Existence of bounded energy was established by earlier work; we address only the stronger growth assertion.
+\begin{theorem}
+There is a sequence \(n\to\infty\) such that
+\[
+ L_2(n)=O(1),\qquad \frac{\tau(n)}{(\log n)^2}\longrightarrow
+ \frac1{(\log 2)^2}.
+\]
+\end{theorem}
+\section{Random circle gaps}
+For a finite nonempty subset \(Z\) of \(\mathbb T=\mathbb R/\mathbb Z\), let \(E(Z)=\sum g^2\), summed over cyclic gaps. Let \(C\) be \(M\) distinct points with minimum cyclic distance at least \(2\delta_0\), and choose \(r\) independent uniform phases \(U_i\). Put
+\[
+ Z=C+\{\textstyle\sum_i v_iU_i:v\in\{0,1\}^r\},\qquad N=2^r-1.
+\]
+For an interval \(I\) of length \(0<t\le\delta_0\), the disjoint translates \(I-C\) have measure \(\rho=Mt\). Let \(X\) count the nonzero binary rows \(v\) whose subset sum lies in \(I-C\). Linearly independent rows give independent uniform phases because the corresponding integer map of tori is surjective.
+\begin{lemma}
+For an absolute constant \(C_0\),
+\[
+ \mathbb E(X-N\rho)^4\le C_0\big(N\rho+(N\rho)^2+
+ 3^r\rho^2+6^r\rho^3\big).
+\]
+\end{lemma}
+\begin{proof}
+Expand the fourth moment of the centered indicators. All-equal terms contribute \(O(N\rho)\); two pairs contribute \(O(N^2\rho^2)\); a triple and singleton vanish by pairwise independence. With three distinct rows of rank three, independence also gives zero. Otherwise the relation among them has three nonzero coefficients. Complementing the binary column coordinates corresponding to negative coefficients makes the possible columns an antichain, of size at most three by Sperner's theorem. There are finitely many possible relation lines, determined by two independent binary columns in \(\mathbb R^3\). Thus there are \(O(3^r)\) dependent triples. Their centered products, one factor repeated, have expectation of absolute value \(O(\rho^2)\) by pairwise independence and boundedness.
+
+Four distinct nonzero rows have rank at least three, since projection onto two pivot coordinates of a rank-two row space is injective and yields at most three nonzero binary vectors. Rank four gives zero. In rank three, if the sole relation omits one row, that phase is independent of the other three (joint Haar Fourier characters factor because every integer relation omits it). Otherwise all four relation coefficients are nonzero. The antichain bound is now six, with finitely many relation lines determined by triples of binary columns. This gives \(O(6^r)\) quadruples. Every three rows are independent, and expansion of the centered product gives expectation \(O(\rho^3)\). Summing establishes the estimate.
+\end{proof}
+If \(NMt\ge1\), Markov's inequality and \(X=0\) give
+\[
+ \Pr(Z\cap I=\varnothing)\le C_1\big((NMt)^{-2}
+ +(3/4)^r(NMt)^{-1}\big).
+\]
+For \(t\ge\delta_0\) use the bound at \(\delta_0\); for \(t<(NM)^{-1}\) use one. The gap identity
+\[
+ E(Z)=2\int_0^1\int_{\mathbb T}1_{Z\cap(x,x+t)=\varnothing}\,dx\,dt
+\]
+follows by integrating \((g-t)_+\) in each gap. Consequently, if \(NM\delta_0\ge1\),
+\[
+ \mathbb E E(Z)\le\frac{C_2}{NM}\left(1+(3/4)^r\log(NM\delta_0)
+ +\frac1{NM\delta_0^2}+\frac{(3/4)^r}{\delta_0}\right).
+\]
+In particular, when \(r=k^2\), \(M\le2^k\), and \(\delta_0\ge e^{-O(k)}\), there exist phases with \(E(Z)=O(1/(M2^r))\).
+\section{Prime realization}
+Let \(m=\prod_{3\le p\le k}p\) be the odd primorial, \(M=\tau(m)\), and \(C=\{\log_2 d\pmod1:d\mid m\}\). Oddness gives distinct residues. A divisor ratio close to a power of two has numerator and scaled denominator distinct integers at most \(2m\); by the mean-value theorem, their logarithmic distance is at least \(1/(2m\log2)\). Thus \(\delta_0=1/(10m)\) is allowable, and \(\log m=O(k)\) by the prime number theorem.
+
+Choose phases as above and let \(\eta=2^{-4r}\). For \(B_i=\lceil Kr^2\rceil+2i\), choose a prime \(p_i\) in
+\[
+ [2^{B_i+U_i},\,2^{B_i+U_i+\eta}].
+\]
+The classical effective prime number theorem with error \(O(xe^{-c\sqrt{\log x}})\) for \(\pi(x)-\operatorname{li}(x)\) ensures existence uniformly for sufficiently large fixed \(K\). The intervals are disjoint. Let \(b=m\prod_i p_i\), \(H=M2^r=\tau(b)\), \(B=\log_2 b=O(k+r^3)\), and \(n=2^A b\) with \(A=H\).
+
+The circle residues \(Z'\) of divisors of \(b\) are within \(r\eta\) of their paired old phases. For any \(x\), the clockwise distance to the next new point is at most that from \(x+r\eta\) to the next old point plus \(2r\eta\). Integrating gives \(E(Z')\le E(Z)+4r\eta=O(1/H)\). Moreover \(\tau(n)=(A+1)H\), and \(\log n=(A+B)\log2\). Since \(B=o(A)\), the desired divisor-count asymptotic follows.
+\section{End meshes}
+It remains to bound squared gaps of logarithms \(\log_2 d\), \(d\mid n\). Tenenbaum~\cite{tenenbaum1987,tenenbaum2000}, Theorem~1, supplies bounded squared relative-gap energy on full primorials. His Theorem~3, with proof corrected in 2000, supplies a uniform local divisor-count asymptotic for type-W integers near their central logarithm, for logarithmic widths at least \(\exp[-(\log P^+(m))^\beta]\), \(0<\beta<3/2\).
+
+The odd primorials satisfy W1--W4: their number of prime factors is \(\asymp k/\log k\), the maximum prime-power logarithm is \(O(\log k)\), the variance of the uniform logarithmic divisor is \(S(m)^2=\frac14\sum_{p\mid m}(\log p)^2\asymp k\log k\), and all prime exponents equal one. In particular W1 holds with \(c_1=2\) in the corrected lemma. Take \(\beta=5/4\) and \(\delta(m)=S(m)^{-1/2}\). The asymptotic main term (width times \(M/S(m)\) up to constants) tends to infinity throughout any fixed-width window around \(\log\sqrt m\). Let \(h=\tfrac12\log_2m\). Consequently the divisor logarithms in \([h-1,h+1]\) have cyclic residues with mesh at most \(2e_k\), where
+\[
+ e_k=C\exp[-(\log P^+(m))^{5/4}]=o(k^{-D})
+ \quad\text{for every fixed }D.
+\]
+Choose an actual divisor logarithm \(t_0\in[h+2,h+3]\). Set \(B_0=\lceil B\rceil<A/2\).
+
+On \([0,t_0]\) the full primorial \(2m\) supplies a submesh of bounded squared logarithmic energy by Theorem~1. Adding points only decreases squared-gap energy. On \([t_0,B_0]\) the integer translates of the central mesh all occur as divisor logarithms of \(n\), with translating exponents between zero and \(A\). Thus squared-gap energy is at most \(2e_k(B_0-t_0)=o(1)\). Both endpoints are actual divisor logarithms.
+
+On each unit interval \([j,j+1]\) with \(B_0\le j<A\), all residues of \(Z'\) are available: a divisor of \(b\) has logarithm in \([0,B]\) and can be translated by an integer between zero and \(A\) to the desired interval. The integer endpoints are divisor logarithms. Energy over \([B_0,A]\) is at most \((A-B_0)E(Z')=O(1)\). By divisor reciprocity, energy on \([A+B-B_0,A+B]\) equals that on \([0,B_0]\); its left endpoint is a divisor logarithm in \([B_0,A]\), so these bounds cover the whole logarithmic range.
+
+All squared logarithmic gaps thus sum to \(O(1)\), and the gaps are uniformly bounded. On a bounded nonnegative interval \((2^g-1)^2\le Cg^2\). This proves \(L_2(n)=O(1)\) and completes the theorem.
+\section{Scope and related work}
+The random circle construction controls the count as well as the gap energy. Existence of bounded energy and the central prime-divisor mesh are prior work. The proposed growth beyond quadratic is refuted; no optimal constant in the necessary lower bound is claimed. No exact earlier solution was identified in the checked literature and catalogues.
+\section*{AI Usage}
+OpenAI Dot selected and traced the question, devised the fourth-moment subset-sum construction and prime transfer, and drafted the note.
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the source, moment bound, prime transfer and edge mesh, including the 2000 corrigendum. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
