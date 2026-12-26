@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Iterated duals need not lie in iterated Lipman semigroups of a telescopic semigroup (2007)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Matthews and Robinson asked whether the iterated dual of a symmetric or telescopic numerical semigroup is always contained in its corresponding iterated Lipman semigroup. We give a telescopic counterexample, answering both questions negatively. The proof uses a short exact finite certificate.
+\end{abstract}
+\begin{slopquestion}
+Does \(B_i(S)\subseteq L_i(S)\) hold for all \(i\ge0\) whenever the numerical semigroup \(S\) is symmetric, or whenever it is telescopic?
+\slopquestionsource{\href{https://math.colgate.edu/~integers/a26int2005/a26int2005.pdf\#page=2}{G.~L.~Matthews and R.~S.~Robinson (2007), Eq.~(1), p.~2.}}
+\end{slopquestion}
+For a numerical semigroup \(T=\langle a_1,\ldots,a_k\rangle\), with its minimal generators in increasing order, put
+\[
+B(T)=\{n\in\mathbb N_0:n+(T\setminus\{0\})\subseteq T\},
+\qquad
+L(T)=\langle a_1,a_2-a_1,\ldots,a_k-a_1\rangle.
+\]
+Let \(B_i(T)\) and \(L_i(T)\) be their respective iterates starting at \(B_0(T)=L_0(T)=T\).
+
+\paragraph{Counterexample.}
+Take \(S=\langle77,80,140,245\rangle\). The listed generators are minimal: the first three are below twice the multiplicity \(77\), while \(245\) cannot be written as a sum of the others (with one \(140\), the remainder is \(105\); without \(140\), at most three summands, which have total at most \(240\)). In the telescopic order
+\[
+(140,245,77,80)
+\]
+the successive gcds are \(140,35,7,1\). Definition 1 of \cite{matthewsrobinson} applies because
+\[
+7\in\langle1\rangle,\qquad
+11=4+7\in\langle4,7\rangle,\qquad
+80=4\cdot20\in\langle20,35,11\rangle.
+\]
+Thus \(S\) is telescopic. By Lemma 3 of \cite{matthewsrobinson}, it is symmetric, and its Frobenius number is
+\[
+F=-140+3\cdot245+4\cdot77+6\cdot80=1383.
+\]
+We have \(L_1(S)=\langle77,3,63,168\rangle=\langle3,77\rangle\). Since applying \(L\) to \(\langle3,b\rangle\) with \(b>3\) and \(3\nmid b\) gives \(\langle3,b-3\rangle\), induction yields
+\[
+L_i(S)=\langle3,80-3i\rangle\quad(1\le i\le17).
+\]
+In particular, \(49\notin L_{17}(S)=\langle3,29\rangle\): using no \(29\) leaves \(49\), and using one leaves \(20\); neither is a multiple of \(3\).
+
+For every semigroup \(T\supseteq S\), all integers greater than \(F\) automatically lie in \(T\). If its set of minimal generators is \(G\), then
+\[
+n\in B(T)\quad\Longleftrightarrow\quad n+g\in T\text{ for every }g\in G.
+\]
+Indeed every positive element of \(T\) is one generator plus another element of \(T\).
+The following code, involving only bounded integer and Boolean operations, computes \(B_i(S)\) exactly on \(\{0,\ldots,F\}\). The routine \texttt{minimal} considers generators in increasing order: if an element has a nontrivial expression in smaller positive generators, it is not minimal, and if it is not detected by such a test it must be minimal. This list suffices for the dual test; any generator greater than \(F\) automatically passes it. The resulting membership assertion is \(49\in B_{17}(S)\).
+\begin{verbatim}
+F = 1383
+T = [True] + [False] * F
+for n in range(1, F+1):
+    T[n] = any(n >= g and T[n-g]
+               for g in (77,80,140,245))
+assert not T[F]
+assert all(T[n] != T[F-n] for n in range(F+1))
+def minimal(T):
+    G = []
+    for n in range(1, F+1):
+        if T[n] and not any(n >= g and T[n-g] for g in G):
+            G.append(n)
+    return G
+gaps = []
+for i in range(18):
+    gaps.append(sum(not a for a in T))
+    if i == 17:
+        break
+    G = minimal(T)
+    T = [all(n+g > F or T[n+g] for g in G)
+         for n in range(F+1)]
+assert gaps == [692,691,687,678,662,639,609,572,528,
+                479,426,396,348,289,222,180,132,61]
+assert T[49]
+\end{verbatim}
+Thus \(B_{17}(S)\not\subseteq L_{17}(S)\). This answers both class questions negatively but does not settle the separate three-generator question or the general characterization asked in the same paragraph. No minimality assertion about the size of the counterexample is made.
+
+\section*{AI Usage}
+OpenAI Dot's research agent discovered and checked the finite certificate. The calculations use exact integer and Boolean arithmetic.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer independently checked the original question, telescopic conditions, and reproduced the finite certificate. This is not a claim of human refereeing or Lean formalization.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

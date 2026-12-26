@@ -1,0 +1,9 @@
+# Proof summary
+
+For the m facet normals forming the matrix U, each independent n-subset I gives a candidate vertex U_I^{-1}h_I of the polytope with support heights h. The linear forms h_j−u_j U_I^{-1}h_I cut height space into finitely many chambers. Within each chamber, the admissible I are exactly the vertices with those n active facets. The chamber is all-facet if these bases cover every row index.
+
+The exact maximum generation number is the maximum, over all-facet chambers, of the minimal number of admissible bases covering the m row indices. Necessity follows by realizing a small homothet of any generic all-facet polytope as an intersection of translates of C: for each facet use one translate tangent there and strict at every other plane. A generator set must meet that facet or the respective translate could be moved inward to exclude it. Any facet-contact point can be replaced by a vertex of its incident face.
+
+For sufficiency, any bounded C-ball convex set K has representation Ux≤h_K(U). Relax each height by εh_C(u_i); the resulting polytope contains K+εC and has all m facets because the supporting face in each u_i direction contains an entire translated scaled facet of C. Perturb generically while preserving all facets and interior. The criterion supplies k vertices covering the facets. Along a convergent subsequence their limits lie in K and attain every directional support h_K(u_i). Every translate containing these points therefore contains K, proving that they generate K. Empty and full-space hull conventions are handled by zero or two points, respectively.
+
+Full proof and source context: [note.tex](note.tex), [note.pdf](note.pdf). The criterion is finite and explicit, with no computational-efficiency claim. The particular k=2 spindle case is included. This does not claim a complete answer to neighboring Problem 6.6.

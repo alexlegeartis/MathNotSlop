@@ -1,0 +1,11 @@
+# Proof summary
+
+All three arc-distance problems of Lángi–Naszódi–Talata are answered affirmatively.
+
+1. For a fixed displacement, align its chord horizontally. If it fits in the top support face, arc distance is straight norm length. Otherwise the shorter arc is the cap above the largest nonnegative root of the concave even chord-width function. Under outer Euclidean parallel addition the top face is preserved, and the chord-width root converges to the largest original root, even at a maximal-width plateau. Hausdorff convergence of caps and continuity of norm perimeters give arc-distance continuity. A previously excluding translate remains excluding for small parallel additions, which are smooth. Apply the established smooth exterior comparison and pass to the limit.
+
+2. For strictly convex C, the chord-width function is strictly decreasing on positive heights, and arc-distance disks have boundary curve D_r(t)=Γ(t+r)−Γ(t), where Γ is the C-arc-length parametrization. A flat face forces a linear functional to have equal values on the two unit tangent vectors Γ'(t+r),Γ'(t) almost everywhere in a nonempty parameter interval. They are distinct and traverse the two opposite monotone branches of the unit boundary for this functional with the same orientation of the convex curve. Equal projected values cannot persist because the branches change in opposite senses. Hence every positive-radius arc-distance disk is strictly convex.
+
+3. The upper and lower boundaries of the spindle are equal-length cap arcs (this follows by convex/concave horizontal-section increment monotonicity over all containing translates). Split both at the same arc length from x. Every interior point lies in one open split-chord, so strict disk convexity gives the strict interior inequality. If an exterior point were at equality in the weak comparison, it and a spindle boundary split point would belong to both relevant disk boundaries. Points on the open segment between them have both distances strictly smaller; sufficiently near the exterior point they remain exterior, contradicting the weak comparison.
+
+The source's ordinary arc-disk convexity, smooth weak exterior theorem and boundary equality are credited. The earlier Euclidean strict theorem is distinct. Full proof: [note.tex](note.tex), [note.pdf](note.pdf).

@@ -1,0 +1,76 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsthm}
+\slopcredit{Research led by OpenAI Dot}
+\title{A priority-record bijection for reverse \(P\)-partitions}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 5.5 of Alexandersson and Sulzgruber (2018), renumbered Problem 5.7 in the published paper, by a cancellation-free bijection for every finite poset and composition. The construction groups elements according to priority maxima in their downsets. The known quasisymmetric power-sum expansion is recovered by taking cardinalities.
+\end{abstract}
+\section{Original question}
+Alexandersson and Sulzgruber \cite{AS}, preprint v2, p.~19, ask for a bijection for every \(n\)-element poset \(P\) and composition \(\beta\) of \(n\):
+\begin{center}
+\emph{Find a bijection}
+\[
+ \mathfrak S_n\times\mathcal O_\beta(P)
+ \longrightarrow
+ \bigsqcup_{\alpha\le\beta}
+ \operatorname{Cons}(\alpha,\beta)\times\mathcal O_\alpha^*(P).
+\]
+\end{center}
+This is Problem 5.7 on published p.~10873. Remark 5.8 asks specifically for an independent, preferably cancellation-free proof of their expansion theorems.
+\section{Solution}
+Write \(\alpha\le\beta\) if consecutive parts of \(\alpha\) can be merged to produce \(\beta\). The set \(\mathcal O_\beta(P)\) consists of weakly order-preserving surjections \(f:P\to[\ell(\beta)]\) with fiber sizes \(\beta\). The starred set additionally requires a unique minimal element in each fiber; on a finite poset such an element is its least element. A permutation in \(\operatorname{Cons}(\alpha,\beta)\) is split into consecutive \(\alpha\)-blocks, grouped according to \(\beta\), so that each small block ends in its maximum and these maxima increase within each large block.
+
+\begin{theorem}
+The requested bijection exists for every finite poset and composition, and preserves the coarse \(\beta\)-surjection under coarsening.
+\end{theorem}
+\begin{proof}
+Fix any ordering \(p_1,\ldots,p_n\) of \(P\). Interpret an input permutation \(\sigma\) as distinct priorities \(a(p_i)=\sigma_i\). Given \(f\in\mathcal O_\beta(P)\), and \(x\) in its fiber \(F\), define
+\[
+ r(x)=\arg\max\{a(y):y\in F,\ y\le_P x\}.
+\]
+The candidate set contains \(x\). If \(x\le_P z\) in \(F\), then \(a(r(x))\le a(r(z))\) by inclusion of the candidate sets. Also \(r(r(x))=r(x)\): every element below \(r(x)\) in \(F\) is below \(x\). Consequently the groups of equal roots each contain their root, which lies below every member.
+
+Within each \(F\), order these groups by increasing root priority. Concatenate the groups in the order of the \(f\)-fibers, and let \(g\) assign successive indices to the groups. The preceding monotonicity and order preservation of \(f\) show that \(g\) is order-preserving. If \(\alpha\) records its fiber sizes, then \(\alpha\le\beta\) and \(g\in\mathcal O_\alpha^*(P)\). In each group list the priorities of nonroots in the fixed ground-set order, followed by the root priority. Concatenate these lists to form \(\tau\). Each root priority is the maximum of its group since every member participated in its own maximization. Moreover, root priorities increase within coarse groups. Thus \(\tau\in\operatorname{Cons}(\alpha,\beta)\).
+
+Conversely, given \((\tau,g)\) in an \(\alpha\)-summand, merge consecutive fibers of \(g\) according to \(\beta\), recovering \(f\). In each \(g\)-fiber assign the last entry of its \(\tau\)-block to its least element, and the remaining entries to the nonroots in their fixed order. This recovers priorities \(a\). Let \(r_x\) denote the least element of the \(g\)-fiber of \(x\). For any \(y\le_P x\) in the same \(f\)-fiber, \(g(y)\le g(x)\). Consistency of \(\tau\) implies
+\[
+ a(y)\le a(r_y)\le a(r_x).
+\]
+Since \(r_x\le_P x\) and \(r_x\) is in the same coarse fiber, it is the unique maximizer of the priorities in the coarse-fiber downset of \(x\). The forward rule therefore recovers precisely these groups, their order, and \(\tau\). The inverse also recovers the original priorities and coarse surjection from any forward output. This proves bijectivity.
+\end{proof}
+
+For example, consider the diamond with covers \(a<b,a<c,b<d,c<d\), fixed ground order \(a,b,c,d\), \(\beta=(4)\), and priorities \((2,4,1,3)\). The root groups are \(\{a,c\}\) and \(\{b,d\}\). The output is \(\alpha=(2,2)\) with priority word \((1,2,3,4)\). The inverse reads these into the nonroot and root positions in each group.
+
+\section{Coefficient consequence and prior work}
+Taking cardinalities gives
+\[
+ n!|\mathcal O_\beta(P)|
+ =\sum_{\alpha\le\beta}|\operatorname{Cons}(\alpha,\beta)|
+ |\mathcal O_\alpha^*(P)|.
+\]
+The source's Proposition 3.2 and equation (11) express the coefficient of \(M_\beta\) in \(\Psi_\alpha/z_\alpha\) as \(|\operatorname{Cons}(\alpha,\beta)|/n!\) when \(\alpha\le\beta\), and zero otherwise. The monomial expansion of \(K_P\) is obtained directly by replacing the distinct value levels of a weakly order-preserving positive-integer map with successive indices. Thus the bijection proves equality of all monomial coefficients in
+\[
+ K_P=\sum_{\alpha\vDash n}
+ |\mathcal O_\alpha^*(P)|\frac{\Psi_\alpha}{z_\alpha}.
+\]
+The source's Proposition 5.2 identifies the starred surjections with the corresponding naturally labeled linear extensions, giving the companion formulation. The expansion and the special chain-case bijection were established by the original authors; the contribution here is the direct general-poset bijection and consequent independent proof, not a new positivity theorem.
+
+\section{Priority and scope}
+The exact question appears in the August 2018 preprint v2 and the final article. Searches of current MathNotSlop, the full Left to Solve and VibeMathed datasets, recent literature and indexed research archives found no matching general-poset bijection. The searches do not establish exhaustive coverage of every archive or absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the priority-downset construction, inverse and coefficient argument, and checked the primary problem and related literature.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot root agent independently checked the original definition, both inverse directions, and the coefficient consequence; its mathematical review passed. No external human review or formal proof-assistant verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
