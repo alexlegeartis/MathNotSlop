@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Even and Odd Seidel Columns from Dumont Permutations},pdfauthor={Alexey Kravatskiy}}
+\title{The Even and Odd Seidel Columns from Dumont Permutations (2007--2010)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two marked transfer identities prove the refined endpoint enumeration conjectured by Burstein, Josuat-Vergès and Stromquist for Dumont permutations. A cyclic relabeling of even columns proves the complementary odd-column statistic. We also identify the missing boundary conventions in the printed conjectures.
+\end{abstract}
+
+\begin{slopquestion}
+\textit{Equivalent formulation of the original conjectures.}\par
+Let $\mathcal D_3(2n)$ be the set of permutations of $[2n]$ in which every descent has two even entries. Let $\mathcal D_4(2n)$ consist of permutations $\pi$ for which $\pi(i)<i$ implies that both $i$ and $\pi(i)$ are even. Define the Seidel triangle by
+\[
+ g_{1,1}=1,\quad g_{2i+1,j}=g_{2i+1,j-1}+g_{2i,j},\qquad
+ g_{2i,j}=g_{2i,j+1}+g_{2i-1,j},
+\]
+with zero entries outside the triangle. In the first recurrence $1\le j\le i+1$ and in the second $1\le j\le i$.
+
+Conjectures 4.7--4.8 of Burstein and Stromquist~\cite{burstein2007} were repeated in Burstein, Josuat-Vergès and Stromquist~\cite{burstein2010}, as Conjectures 5.6--5.7. They ask whether the number of fourth-kind permutations ending at $2k$ is $g_{2n,k}$; equivalently the number with value 2 in position $2k$ is $g_{2n,n-k+1}$. These correspond to the successor of $2n$ and predecessor of 2 in third-kind permutations. The final version correctly specifies the fourth kind in the position formulation; the 2007 wording specified the third kind.
+
+Their distinct Conjecture 5.8 asks for the distribution of the least $m<n$ at which $\pi(2m+1)=2m+2$ among fourth-kind permutations ending in 2, including the case of no such $m$. See the \href{https://www.academia.edu/64677199/New_Dumont_Permutations}{2010 author manuscript, p.~12} and the \href{https://fpsac-archive.github.io/FPSAC07/SITE07/PDF-Proceedings/Posters/85.pdf\#page=10}{2007 extended abstract, p.~10}.
+
+\end{slopquestion}
+
+\begin{theorem}
+For $1\le k\le n$, put
+\[
+ F_n(k)=\#\{\pi\in{\cal D}_4(2n):\pi(2n)=2k\}.
+\]
+Then $F_n(k)=g_{2n,k}$. Consequently the successor and predecessor statistics in the third kind give the same numbers whenever the specified neighbor exists: the omitted terminal-singleton convention is necessary at their extreme indices. Furthermore for $1\le m<n$,
+\[
+ \#\{\pi\in{\cal D}_4(2n):\pi(2n)=2,\
+ m=\min\{j<n:\pi(2j+1)=2j+2\}\}=g_{2n-1,m}.
+\]
+The corresponding no-event count is $g_{2n-1,n-1}$ for $n\ge2$ and is $1$ at $n=1$ (where the printed expression $g_{1,0}$ is zero).
+\end{theorem}
+
+\section{Insertion histories and even columns}
+Use sentinels $0$ and $+\infty$ and insert values in ascending order into holes representing as-yet-uninserted runs. A valley replaces a hole by $\square x\square$, a double ascent by $x\square$, a double descent by $\square x$, and a peak by $x$. Keep one terminal hole (immediately before $+\infty$), possibly empty at completion. Valleys and double ascents may use any hole; double descents and peaks may only use nonterminal holes. Start with one terminal hole, and finish with just that hole. This Françon--Viennot-type encoding~\cite{francon1979} is bijective: restricting the final word to already inserted entries recovers every step, and every nonterminal hole of a valid history must eventually be filled. In the third kind every odd entry is a double ascent, and conversely this condition implies that every descent joins two even labels.
+
+Let $h\ge0$ be the number of nonterminal holes. The right endpoint of each such hole is an even label. Inserting a valley creates a new left hole with right endpoint $x$ and retains the old endpoint on the right; a double descent replaces the chosen endpoint by $x$; a double ascent retains it; a peak deletes it. A pair of successive odd and even insertions therefore has transfer matrix $T$ indexed by $h,h'\ge0$, with nonzero entries
+\[
+ T_{h,h+1}=(h+1)^2,\quad T_{h,h}=(h+1)(2h+1),\quad T_{h,h-1}=h(h+1).
+\]
+Here and below nonexistent indices are omitted, and rows represent the initial state.
+
+To track a particular even endpoint that must survive, use a transfer $S$ on positive states. One cannot replace or delete the marked endpoint, but otherwise the same choices are allowed. Hence
+\[
+ S_{h,h+1}=(h+1)^2,\quad S_{h,h}=2h(h+1),\quad
+ S_{h,h-1}=(h-1)(h+1).
+\]
+The mark-creation matrix $E$ maps from nonnegative to positive states, with $E_{h,h+1}=(h+1)^2$, $E_{h,h}=h(h+1)$ for $h\ge1$. Let $N$ be the rectangular diagonal matrix $N_{h,h}=h$ for $h\ge1$, mapping nonnegative to positive states. Two locally finite identities are
+\[
+ TN-NS=E,\qquad ES-TE=TN. \tag{1}
+\]
+The first follows by counting the choice of an endpoint after a pair: an old marked endpoint survives or one new mark is created. Algebraically the differences on the three diagonals are $(h+1)^2,h(h+1),0$. For the second, direct multiplication gives respectively $(h+1)^3,h(h+1)(2h+1),h(h+1)(h-1)$ in columns $h+1,h,h-1$ and zero elsewhere, with absent indices omitted. These are exactly the entries of $TN$.
+
+The Foata transformation used in~\cite[Prop.~1.10]{burstein2007} writes cycles of a fourth-kind permutation in increasing order of their maxima, with maximum first, and erases parentheses. It gives a third-kind word, bijectively: its left-to-right record values start the cycles. Thus the image of the last row $2n$ is the successor of $2n$ in that word, except a final singleton corresponding to the value $2n$ itself.
+
+Write $e_h$ for the unit basis vector at state $h$ in the appropriate state space. For $k<n$, the final even insertion $2n$ must be a peak whose chosen hole is the sole nonterminal hole, with endpoint $2k$. This end label is created at pair $k$ and retained to the final pair. There are exactly two choices for the last odd insertion and one for the closing peak, so
+\[
+ F_n(k)=2e_0^TT^{k-1}E S^{n-k-1}e_1,\qquad
+ F_n(n)=e_0^TT^{n-1}e_0.
+\]
+The second equation counts a terminal $2n$, inserted as a double ascent with zero nonterminal holes in the last pair. In particular $F_1(1)=1$ and for $n>1$,
+\[
+ F_n(n)=\sum_{j=1}^{n-1}F_{n-1}(j),
+\]
+since all complete third-kind histories of size $2n-2$ return to zero. For $k\le n-2$, the second identity of (1) gives
+\[
+ F_n(k)-F_n(k+1)=2e_0^TT^k N S^{n-k-2}e_1.
+\]
+Telescoping the first identity in (1),
+\[
+ T^kN-NS^k=\sum_{j=1}^k T^{j-1}E S^{k-j}.
+\]
+Since $e_0^TN=0$, the preceding difference equals $\sum_{j=1}^k F_{n-1}(j)$. For $k=n-1$, note that $Ee_1=Te_0$ (entries $1,2$ at states $0,1$). The same difference then equals $e_0^TT^{n-1}e_0=F_n(n)$, which is the sum of the previous row. These are exactly the even-column Seidel recurrences, proving $F_n(k)=g_{2n,k}$.
+
+Reflection of the permutation diagram in the antidiagonal after deleting the fixed first label 1 preserves the fourth-kind class~\cite{burstein2007}. It transforms the final value $2k$ into the position $2(n-k+1)$ of value 2. Reverse complement of the third-kind word after deleting its fixed first label 1 gives the stated predecessor statistic. Literal successors of $2n$ equal to $2n$ itself and predecessors of 2 equal to 2 itself are impossible; the singleton and missing boundary cases are the positive counts corresponding to those formal entries.
+
+\section{Odd columns by a cyclic relabeling}
+For $k<n$, write $L_k=\{\pi\in{\cal D}_4(2n):\pi(2n)=2k\}$. Swap column labels $2k$ and $2k+2$. This gives an injection from $L_{k+1}$ into $L_k$: the last row is even and the other moved label increases. The inverse can violate the fourth-kind condition only by lowering the value at odd row $2k+1$ from $2k+2$ to $2k$. Hence its complement in $L_k$ is
+\[
+ E_k=\{\pi\in L_k:\pi(2k+1)=2k+2\},\qquad
+ |E_k|=F_n(k)-F_n(k+1)=g_{2n-1,k}.
+\]
+Now send $2k$ to 2 and $2j$ to $2j+2$ for $1\le j<k$, leaving all other labels unchanged. Applied to $E_k$ it moves the last label to 2 and only increases the other moved labels. The event at row $2k+1$ remains. For $j<k$, an event at row $2j+1$ after relabeling would require the original value at that odd row to be $2j$, forbidden. Thus the least event is $k$. Conversely in a permutation ending in 2 with least event $k$, undo the cycle. The only possible illegality on an odd row would come from lowering $2j+2$ to $2j$ at row $2j+1$ with $j<k$, ruled out by the least-event property. This is the desired bijection. The no-event class bijects with $L_n$ by the analogous full cycle of even labels and its inverse, where every earlier event is forbidden. Therefore its size is $F_n(n)=g_{2n-1,n-1}$ for $n\ge2$. For $n=1$ the sole permutation is $12$, so the no-event count is one.
+
+\section*{Related Work}
+The authors~\cite{burstein2010} prove the first-even and second-entry Seidel distributions (Theorem 5.3) and paired permutation-pattern equidistribution, including a Françon--Viennot history argument in Section 6. These are prior results, not claimed here. The present transfers use marked hole endpoints to answer their distinct endpoint and complementary-count conjectures. The final author manuscript explicitly reposes both. Targeted searches of the recent literature, Left to Solve, ProbXiv and modern problem archives did not locate an exact later answer. The 2007 typo in the position condition is corrected in the 2010 statement; we state the remaining two printed boundary omissions explicitly.
+
+\section*{AI Usage}
+OpenAI Dot developed the marked-endpoint transfer, its two matrix identities and the even-column relabeling bijection. Independent exhaustive enumeration through size $12$ was used as a diagnostic, not as the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI research agent checked the historical primary statements and the proof, including both transfer identities, endpoints and the least-event and no-event inverse bijections.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

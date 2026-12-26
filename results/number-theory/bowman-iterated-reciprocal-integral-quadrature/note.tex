@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Error-controlled quadrature for iterated reciprocal integrals (1995)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bowman asked for efficient numerical evaluation of recursively defined reciprocal integrals. We give a dynamic quadrature algorithm with an explicit relative error bound and polynomial dependence on depth. For the requested example we certify \(185302<f_{1000}(10^{10})<185325\).
+\end{abstract}
+\begin{slopquestion}
+\textit{Equivalent formulation of the original question.}\par
+Define \(f_0(x)=x\) and \(f_{j+1}(x)=\int_{j+1}^x dt/f_j(t)\) for \(x\ge j+1\). Find an efficient method of computing these functions, in particular \(f_{1000}(10^{10})\).
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-1995.pdf\#page=10}{Bowman (1995), Problem 95:15, p.~10}~\cite{bowman1995}.}
+\end{slopquestion}
+
+\begin{theorem}
+For \(N\ge1\), \(X>N\), and \(0<\varepsilon\le1/4\), one can approximate \(f_N(X)\) within multiplicative factors \(e^{\pm\varepsilon}\) in
+\[
+ O\bigl(N^{3/2}\varepsilon^{-1/2}(1+\log(X+1))\bigr)
+\]
+exact-real operations and \(O(\sqrt{N/\varepsilon}(1+\log(X+1)))\) storage. At \(X=N\) the exact result is zero, and \(f_0(X)=X\).
+\end{theorem}
+
+\begin{proof}
+Each \(f_j\) is increasing and concave on \([j,\infty)\), with \(f_j(j)=0\), and positive on its interior. Indeed, \(f_j'=1/f_{j-1}\), \(f_j''=-f_{j-1}'/f_{j-1}^2\) for \(j\ge1\), while \(f_0(x)=x\). The denominators are positive even at the left endpoint. Concavity gives
+\[
+ 0< f'_j(x)/f_j(x)\le (x-j)^{-1}.
+\]
+It follows that, for \(j\ge1\),
+\[
+ \frac{|f''_j(x)|}{f_j(x)}
+ \le \frac{1}{(x-j)(x-j+1)}.
+\]
+Also \(|f_j''|\) decreases, since the nonnegative numerator \(f'_{j-1}\) decreases and the positive denominator \(f_{j-1}^2\) increases.
+
+Choose a power of two \(M\ge4\), put \(\delta=1/M\), and at stage \(j\) use the grid
+\[
+ x=j-1+2^k(1+i/M),\quad k\ge0,\quad 0\le i<M,
+\]
+retaining points \(x\le X\) and appending \(X\) if necessary. Adjacent nodes \(a,b\) satisfy \(h=b-a\le\delta(a-j+1)\), and the number of nodes is at most \(M(1+\lfloor\log_2(X+1)\rfloor)+1\). At each stage linearly interpolate the previous stage's stored function on the new nodes, take reciprocals, then compute cumulative trapezoidal integrals. Use \(f_0\) exactly. No extrapolation or division by a zero node is needed, because current nodes are at least \(j\), one unit beyond the preceding endpoint.
+
+For interpolation at a current point \(u\ge j\), let \(a,b\) bracket \(u\) on the preceding grid, and set \(y=a-j+2\), \(F=f_{j-1}\). If \(j\ge2\), then \(h\le\delta y\), while \(b\ge u\) gives \(y\ge2/(1+\delta)\). By concavity and the linear interpolation remainder, its exact interpolant \(L\) obeys
+\[
+ 0\le\frac{F(u)-L(u)}{F(u)}
+ \le\frac{h^2|F''(a)|}{8F(a)}
+ \le\frac{\delta^2 y}{8(y-1)}
+ \le\frac{\delta^2}{3}.
+\]
+When \(j=1\) there is no interpolation error.
+
+For quadrature put \(r=1/f_{j-1}\). This is decreasing and convex, and differentiation with the preceding bounds gives
+\[
+ 0\le r''/r\le 3/(x-j+1)^2
+\]
+(the case \(j=1\) follows directly from \(r=1/x\)). On a current interval \([a,b]\), writing \(I=\int_a^b r\) and \(T=h(r(a)+r(b))/2\), we have
+\[
+ 0\le T-I\le \frac{h^3r(a)}{4(a-j+1)^2}.
+\]
+Since \(I\ge h r(b)\) and concavity gives \(r(a)/r(b)\le(b-j+1)/(a-j+1)\le1+\delta\), this implies \(T\le(1+\delta^2/3)I\). Summing the positive contributions preserves the same relative bound.
+
+If the preceding stored values lie within factors \(e^{\pm E_{j-1}}\) of the exact values, positivity of the interpolation weights preserves those factors relative to \(L\), and inversion reverses them. Thus with \(\eta=\delta^2/3\), the current implicit approximations satisfy
+\[
+ e^{-E_{j-1}}f_j\le\widehat f_j\le
+ e^{E_{j-1}}\frac{1+\eta}{1-\eta}f_j.
+\]
+For \(\delta\le1/4\), \(\log((1+\eta)/(1-\eta))\le2\eta/(1-\eta)\le\delta^2\). Hence \(E_N\le N/M^2\). Take the first power of two at least \(\max(4,\sqrt{N/\varepsilon})\). Consecutive grids can be merged in linear time by a monotone two-pointer traversal. Only two consecutive grids need to be retained. This proves both operation and storage bounds.
+\end{proof}
+
+\section*{Numerical evaluation}
+Normalize each approximate function by its value at \(X\): write \(\widehat f_{j-1}=A_{j-1}h_{j-1}\) with \(h_{j-1}(X)=1\) (start with \(A_0=1\), \(h_0(x)=x\)). After interpolation of \(h_{j-1}\), compute cumulative trapezoids \(H_j\) of its reciprocal, set \(A_j=H_j(X)/A_{j-1}\) and \(h_j=H_j/H_j(X)\). Use binary mantissa and integer exponent for the scale \(A_j\). This is the same unnormalized algorithm in exact arithmetic.
+
+For \(N=1000,\ X=10^{10},\ M=4096\), all dyadic grid nodes and their differences are exactly representable in binary64, including clipping at the integer endpoint. Interpolation uses two separately computed positive distance ratios. Under IEEE round-to-nearest, every normal finite positive arithmetic operation incurs a factor \(1\pm u\), \(u=2^{-53}\). Interpolation uses at most three such factors on any additive contribution; reciprocal and trapezoid add at most three, a cumulative sum at most \(K\) for \(K\) grid points, and normalization and the mantissa division at most two more. Inversion reverses accumulated factors as before. Thus a conservative per-stage logarithmic rounding error bound is \(4(K+20)u\), using \(|\log(1\pm u)|\le2u\).
+
+There is no underflow or overflow: inductively the total error is less than one, and normalized exact preceding functions satisfy \(f_{j-1}(x)/f_{j-1}(X)\ge(x-j+1)/(X-j+1)\) by concavity. Every current interpolation point has \(x\ge j\), hence its normalized value is at least \(10^{-10}\) before the bounded relative errors. Every positive grid interval is at least \(1/M\), and all coordinates are at most \(X\). These bounds imply that positive interpolation terms, quadrature sums, normalized values and mantissa operations lie between \(10^{-30}\) and \(10^{30}\); zero terms are exact. Mantissa extraction is exact, with the final exponent safely in range. This induction establishes validity of the rounding model without assuming normality in advance.
+
+The following reproducible Python code computes the requested value. Its binary search implementation uses \(O(NK\log K)\) time; the theorem uses the linear merge instead.
+\begin{verbatim}
+import numpy as np
+from math import frexp, ldexp
+from fractions import Fraction
+N, X, M = 1000, 10**10, 4096
+Y = np.concatenate([2.0**k*(1+np.arange(M,dtype=np.float64)/M)
+                    for k in range(34)])
+A, E, K = 1.0, 0, 0
+for n in range(1,N+1):
+    y = np.append(Y[Y<X-n+1], X-n+1.)
+    g = y+n-1
+    K = max(K,len(y))
+    if n==1:
+        f=g
+    else:
+        p = np.minimum(np.searchsorted(pg,g,side='right')-1,len(pg)-2)
+        lo,hi = pg[p],pg[p+1]
+        f = last[p]*((hi-g)/(hi-lo)) + last[p+1]*((g-lo)/(hi-lo))
+    r=1/f
+    H=np.append(0.,np.cumsum(np.diff(g)*(r[:-1]+r[1:])/2))
+    fac=H[-1]
+    A,e=frexp(fac/A)
+    E=e-E
+    last=H/fac
+    pg=g
+value=ldexp(A,E)
+bound=Fraction(N,M*M)+Fraction(4*N*(K+20),2**53)
+v=Fraction(value)
+L,U=v*(1-bound),v/(1-bound)
+print(value,K,float(bound),L,U)
+assert 185302<L<U<185325
+\end{verbatim}
+The computed binary64 value is \(v=185313.43595798098\), with \(K=135842\). The total logarithmic error bound is
+\[
+ b=N/M^2+4N(K+20)2^{-53}<0.000059665.
+\]
+Since \(1-b\le e^{-b}\) and \(e^b\le1/(1-b)\), exact rational computation with the binary64 value \(v\) gives
+\[
+ 185302<v(1-b)\le f_{1000}(10^{10})\le v/(1-b)<185325.
+\]
+The two enclosure endpoints are approximately \(185302.38\) and \(185324.49\).
+
+\section*{Related work and scope}
+Linear interpolation and trapezoidal error estimates are classical. The essential improvement over nested quadrature is to cache each complete stage on a shifted geometric grid rather than reevaluating nested integrals at every quadrature node. The bounds above concern exact-real operation complexity and a separately certified finite-precision example; they are not claims of optimality or arbitrary-input bit complexity. We did not locate an earlier scope-matched treatment of Bowman's question in the contemporary archives and literature reviewed.
+
+\section*{AI Usage}
+OpenAI Dot identified the source question, derived the interpolation and quadrature error bounds and implemented the numerical example.
+\section*{AI Reviewers}
+An independent mathematical review by the root agent of OpenAI Dot checked the precise original question, derivation and arithmetic model, and independently replayed the numerical example. No human peer review or formal verification is asserted.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
