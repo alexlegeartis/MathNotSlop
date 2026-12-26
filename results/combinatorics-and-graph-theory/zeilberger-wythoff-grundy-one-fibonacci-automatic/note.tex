@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{A Fibonacci-automatic characterization of the Grundy-one positions of Wythoff's game (2012)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an unconditional logarithmic-arithmetic characterization of the positions of Sprague--Grundy value one in classical Wythoff's game. It uses a 164-state finite automaton reading the Fibonacci representation of an index and returning two bounded integer corrections to Wythoff's classical zero-value formula. A complete integer-only finite-state certificate checks the mex identity on all nonnegative integer pairs, rather than a finite portion of the game board. This answers the first of Zeilberger's April 2012 Wythoff challenges.
+\end{abstract}
+\begin{slopquestion}
+\emph{Find an analogous characterization (that should be much faster than using the recurrence) for the positions where the Grundy function evaluates to 1.}
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~zeilberg/math640_12.html}{Zeilberger, Math 640, Spring 2012, optional challenges for 30 April, challenge 1}~\cite{zeilberger2012}.}
+\end{slopquestion}
+The primary page records a \$25 prize and specifies that these challenges have no fixed deadline and remain open until claimed. Present eligibility, firstness and payment are not established. We make no award claim. The separate challenges for Grundy values two, three and arbitrary values are not addressed.
+
+\section{Statement}
+A Wythoff position \((x,y)\in\mathbb N_0^2\) can move to \((u,y)\) for \(u<x\), to \((x,v)\) for \(v<y\), or to \((x-t,y-t)\) for \(1\le t\le\min(x,y)\). Let \(G(x,y)\) be the mex of the values at these options. Put \(\phi=(1+\sqrt5)/2\). The classical zero positions are precisely \((\lfloor n\phi\rfloor,\lfloor n\phi\rfloor+n)\) and their transposes, \(n\ge0\)~\cite{wythoff1907}.
+
+Use \(F_0=0,F_1=1,F_2=1,F_3=2\), with \(F_{j+2}=F_{j+1}+F_j\). Write \(n=\sum_{j\ge2}e_jF_j\) in its Zeckendorf representation, with \(e_j\in\{0,1\}\) and no adjacent ones. For \(n>0\), read the digits from most significant to least significant, beginning in state \(0\) of the appendix table immediately after reading the initial one. The two transition columns specify the next state for each subsequent digit. If the final state's integer output is \(o\), define
+\[
+ A(n)=\operatorname{round}(o/100),\qquad D(n)=o-100 A(n).
+\]
+For \(n=0\) use \((A(0),D(0))=(0,1)\). Define
+\[
+ a(n)=\lfloor n\phi\rfloor+A(n),\qquad
+ b(n)=a(n)+n+D(n).
+\]
+
+\begin{theorem}\label{thm:main}
+For every \(x,y\in\mathbb N_0\),
+\[
+ G(x,y)=1
+ \quad\Longleftrightarrow\quad
+ (x,y)\in\{(a(n),b(n)),(b(n),a(n)):n\in\mathbb N_0\}.
+\]
+Moreover \(a(n)\) is strictly increasing, \(a(n)\le b(n)\), and
+\[
+ -1\le A(n)\le2,\qquad -4\le D(n)\le2.
+\]
+The two coordinates of the \(n\)-th unreflected one-position can therefore be obtained in \(O(\log(n+1))\) arithmetic operations. A separate two-track finite automaton with 825 states recognizes \(G(x,y)=1\) in \(O(\log(\max(x,y)+1))\) digit transitions.
+\end{theorem}
+The first pairs are \((0,1),(2,2),(3,6),(4,8),(5,7)\). The finite table gives a constant-memory digit computation. Conversion to Fibonacci digits and exact evaluation of \(\lfloor n\phi\rfloor\) use \(O(\log(n+1))\) additions/comparisons on \(O(\log(n+1))\)-bit integers; this is an arithmetic-operation estimate, not a linear bit-complexity claim.
+
+\section{Arithmetic of digit tracks}
+Set \(\psi=(1-\sqrt5)/2=-1/\phi\) and \(S(n)=\sum e_jF_{j+1}\). Binet's identity gives
+\[
+ \phi F_j=F_{j+1}-\psi^j,\qquad \phi n=S(n)-\sum e_j\psi^j.
+\]
+If \(i\) is the smallest nonzero digit index, the absolute contribution of all higher nonzero terms is at most \(|\psi|^{i+2}/(1-|\psi|^2)=|\psi|^{i+1}<|\psi|^i\), since the indices are nonadjacent. Also the total absolute sum is less than one. Hence
+\begin{equation}\label{eq:shift}
+ \lfloor\phi n\rfloor=S(n)-\epsilon(n),
+\end{equation}
+where \(\epsilon(n)=1\) precisely if \(n>0\) and its smallest nonzero digit index is even. This is decided by parity of the number of trailing zeros in the word; \(\epsilon(0)=0\).
+
+For parallel digit tracks, consider the linear expression
+\(L=\sum_{j\ge2}(c_jF_j+d_jF_{j+1})\), with digits \(c_j,d_j\) drawn from fixed finite sets. Starting with \((U,V)=(0,0)\), update on a digit by
+\begin{equation}\label{eq:carry}
+ (U,V)\leftarrow(V+c_j,U+V+d_j).
+\end{equation}
+Thus \(z=U+V\phi\) satisfies \(z\leftarrow\phi z+c_j+d_j\phi\). After the last digit, \(L=U+2V\).
+
+\begin{lemma}\label{lem:carry}
+For all expressions used in the verification, the update~\eqref{eq:carry} may be pruned unless \(|U+V\psi|\le6\) and \(|U+V\phi|\le R\), without losing any accepted word. The target absolute bound \(K\) and corresponding \(R\) are
+\[
+ (K,R)=(3,5),(8,8),(0,4).
+\]
+\end{lemma}
+\begin{proof}
+All step increments satisfy \(|c_j+d_j\psi|\le2\). Contraction therefore gives \(|U+V\psi|\le2/(1-|\psi|)<6\) at every prefix. At termination, Binet's identity expresses \(L=(\phi^2 z-\psi^2 z')/\sqrt5\), where \(z'=U+V\psi\). Hence any accepted terminal state satisfies
+\[
+ |z|\le(\sqrt5 K+6\psi^2)/\phi^2.
+\]
+Going backward through \(z_{\rm next}=\phi z+c_j+d_j\phi\) bounds every prefix by the maximum of this terminal bound and \(M/(\phi-1)\), where \(M\) bounds \(|c_j+d_j\phi|\). For \(K=3\) one has \(M<3\), and for the other cases \(M\le2\). The three asserted \(R\)'s strictly exceed these maxima. All comparisons are carried out by integer signs and squaring: to test \(c+d\sqrt5\le t\), compare \(5d^2\) and \((t-c)^2\) after resolving signs. Thus no floating-point evaluation of \(\phi\) or \(\psi\) is needed in the verifier.
+\end{proof}
+Equal-length valid Fibonacci digit words are ordered numerically by lexicographic order: at the largest differing index \(j\), a nonadjacent collection of smaller digits sums to at most \(F_j-1\). This last inequality follows by induction from the Fibonacci recurrence, separating the choices at index \(j-1\).
+
+\section{A finite-state certificate}
+Let \(P_0(x,y)\) be the known zero-position predicate and \(P_1(x,y)\) the predicate defined by our table formula (including transposes). The entire mathematical verification is the identity
+\begin{equation}\label{eq:mex}
+ P_1(x,y)\ \Longleftrightarrow\
+ \neg P_0(x,y)\ \wedge\
+ \neg\exists (u,v)\text{ a legal option of }(x,y): P_1(u,v).
+\end{equation}
+Indeed, by induction on \(x+y\), a position already known to be nonzero has a zero option by the mex definition and has value one exactly when no option has value one. Therefore~\eqref{eq:mex} proves the main equality at every position; no information on values two or greater is needed.
+
+We use deterministic finite automata for predicates on synchronous, leading-zero-padded Fibonacci words. Valid words (with no consecutive ones on any track) are maintained explicitly. The exact standalone JavaScript verifier accompanying this note, \texttt{check.js}, has no external dependencies. Its constructions are as follows.
+\begin{enumerate}
+\item For \(g=0,1\) build a three-track machine reading \(x,y,n\). For \(g=0\) set \(A=D=0\). For \(g=1\) use the appendix table. The output state and trailing-zero parity determine the targets for the two exact carries
+\[
+ x-S(n)=A(n)-\epsilon(n),\qquad y-x-n=D(n).
+\]
+Their target bounds are \(3,8\), respectively. Project away the \(n\) track existentially and take the union with the transpose. Such an \(n\) fits in the same padded word: \(a(n)\ge n\) follows from \(A(n)\ge-1\) and \(\lfloor n\phi\rfloor\ge n+1\) for \(n\ge2\), and the cases \(n=0,1\) are explicit.
+\item Build \(R(x,y)\) for the earlier row relation \(\exists v<y:P_1(x,v)\). Guess the \(v\) digits using a finite nondeterministic machine, compare by lexicographic order, and determinize by reachable subsets. The column relation is \(R(y,x)\).
+\item Build \(J(x,y)\) for \(\exists u<x,\ v:P_1(u,v),\ x-y=u-v\). Guess the two digits and use the exact carry with \(K=0\). Equality implies \(v<y\), so this is precisely an earlier diagonal option. The guessed integers in steps 2 and 3 fit in the padded word.
+\item Traverse the reachable product of the five deterministic machines \(P_0\), \(P_1\), \(R(x,y)\), \(R(y,x)\), and \(J(x,y)\), together with the preceding two input bits to enforce digit validity. At every reachable state, test the acceptance bits for
+\[
+ P_1=\neg P_0\wedge\neg R(x,y)\wedge\neg R(y,x)\wedge\neg J.
+\]
+There are 40,497 reachable product states and no mismatch.
+\end{enumerate}
+These steps are complete finite-language operations, not a board-size cutoff. Each valid finite word leads to a reachable state; subset construction records exactly the possible nondeterministic paths. The verifier removes only states with no path to acceptance and refines state classes by successor classes and acceptance until stable, preserving the accepted language. An absent transition is a rejecting sink. All state-count caps are error assertions, not a truncation in the successful replay. The 164-state table is checked to have every legal transition, and its output bounds are checked directly. The arithmetic state-pruning completeness is Lemma~\ref{lem:carry}.
+
+For strict ordering, use a separate two-track machine on \(n,m\) which tests \(m-n=1\) and the carry \(S(m)-S(n)\), between zero and three for adjacent indices by~\eqref{eq:shift}. It accepts a bad witness if
+\[
+ S(m)-S(n)+A(m)-\epsilon(m)-A(n)+\epsilon(n)\le0.
+\]
+The machine has 2,104 reachable states and no bad accepting state. This proves \(a(n+1)>a(n)\). As \(D(n)\ge-4\), \(b(n)\ge a(n)\) for \(n\ge4\), and the initial four pairs verify the remaining cases. This completes the enumeration claim.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Machine or check & Number of states\\\hline
+Raw three-track zero / one & 1,046 / 38,725\\
+Minimized three-track zero / one & 8 / 493\\
+Symmetric pair zero / one & 7 / 825\\
+Earlier row / diagonal & 1,615 / 1,999\\
+Universal product (no violation) & 40,497\\
+Adjacent-index ordering (no violation) & 2,104\\\hline
+\end{tabular}
+\end{center}
+The complete exact verifier can be run with an ordinary JavaScript runtime (e.g.\ \texttt{node check.js}). the appendix table supplies the finite witness; the code constructs and verifies the auxiliary machines independently from that witness.
+
+\section{Related work and scope}
+Blass--Fraenkel~\cite{blass1990} gave structural bounds and an exact recursive algorithm for one-positions. Nivasch~\cite{nivasch2009}, p.~382, explicitly notes that constant work per level of the recursive algorithm was conjectural, and gives a general bounded-displacement theorem and a conditional logarithmic algorithm under Conjecture 3.10. Our proof gives unconditional logarithmic arithmetic computation for fixed value one by a different method. It neither proves that particular convergence conjecture nor settles higher Grundy values. Renard--Rigo~\cite{renard2026} use Fibonacci-automata techniques for modified Wythoff games; their work is important methodological prior, not an earlier solution of this classical one-value problem. The original source's faster characterization is satisfied in the form of a finite-state correction to the golden-ratio formula, not a scalar elementary closed form.
+
+As a consequence of Miyadera--Manabe--Fukui's Corollary 2~\cite{miyadera2025}, strict Wythoff-with-a-pass winning/losing status outside \([0,8]^2\) reduces to ordinary Grundy value one with the pass available. Thus the same machine, with their known finite exceptional set, gives a logarithmic test there. This is a prior-implied companion, rather than a separately counted question.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite-state characterization, generated candidate offset data with the known sparse algorithm, constructed the integer-only language verifier, screened previous literature, and prepared the mathematical note. The discovery sample is not a proof assumption. The result is a reproducible computer-assisted proof, not a theorem formally verified in Lean or a claim of human refereeing.
+\section*{AI Reviewers}
+A separate OpenAI Dot review independently replayed the standalone integer verifier, checked the original prize wording, digit/carry bounds, existential projections, mex induction, ordering argument and current priority records. No human peer review is asserted.
+
+\section*{Citation}
+Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{The complete 164-state table}
+The four columns in each block are the state \(q\), output \(o=100A+D\), transition on zero, transition on one. State zero is reached after the first one; \(-1\) denotes an illegal or unused transition. The all-zero index is handled separately.
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrr|rrrr|rrrr|rrrr}
+\hline
+$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$\\
+\hline
+0 & 99 & 1 & -1 & 41 & -103 & 58 & 57 & 82 & -1 & 109 & 20 & 123 & 96 & 28 & 105 \\
+1 & 1 & 3 & 2 & 42 & 1 & 59 & -1 & 83 & 1 & 110 & -1 & 124 & -99 & 148 & 133 \\
+2 & -102 & 4 & -1 & 43 & -99 & 61 & 60 & 84 & -99 & 111 & -1 & 125 & 1 & 149 & 84 \\
+3 & 1 & 6 & 5 & 44 & -3 & 62 & -1 & 85 & 1 & 112 & 107 & 126 & 100 & 150 & -1 \\
+4 & 1 & 8 & 7 & 45 & -4 & 63 & 15 & 86 & 1 & 114 & 113 & 127 & 198 & 104 & 151 \\
+5 & 100 & 9 & -1 & 46 & 101 & 64 & -1 & 87 & -103 & 17 & -1 & 128 & -99 & 148 & 152 \\
+6 & 100 & 11 & 10 & 47 & 1 & 66 & 65 & 88 & 1 & 115 & 92 & 129 & 100 & 114 & 102 \\
+7 & -99 & 12 & -1 & 48 & 100 & 67 & 10 & 89 & -99 & 95 & 116 & 130 & 1 & 53 & 7 \\
+8 & 1 & 14 & 13 & 49 & -100 & 68 & -1 & 90 & 1 & 117 & -1 & 131 & 99 & 73 & -1 \\
+9 & -100 & 16 & 15 & 50 & -3 & 70 & 69 & 91 & 99 & 96 & 118 & 132 & 1 & 128 & 13 \\
+10 & -102 & 17 & -1 & 51 & -99 & 72 & 71 & 92 & 100 & 119 & -1 & 133 & -3 & 70 & -1 \\
+11 & 1 & 19 & 18 & 52 & -99 & 73 & -1 & 93 & 98 & 58 & 57 & 134 & -4 & 16 & 15 \\
+12 & -3 & 21 & 20 & 53 & 1 & 74 & 13 & 94 & -99 & 120 & -1 & 135 & 101 & 17 & -1 \\
+13 & 1 & 6 & -1 & 54 & -3 & 76 & 75 & 95 & 1 & 122 & 121 & 136 & 1 & 122 & 153 \\
+14 & -99 & 23 & 22 & 55 & 1 & 77 & -1 & 96 & -2 & 123 & 78 & 137 & 1 & 154 & -1 \\
+15 & 1 & 24 & -1 & 56 & -99 & 79 & 78 & 97 & 1 & 124 & 107 & 138 & 100 & 89 & 155 \\
+16 & 99 & 25 & 13 & 57 & 1 & 80 & -1 & 98 & -102 & 125 & -1 & 139 & -1 & 62 & -1 \\
+17 & 1 & 27 & 26 & 58 & 100 & 28 & 81 & 99 & -99 & 127 & 126 & 140 & 1 & 132 & 7 \\
+18 & 100 & 28 & -1 & 59 & 96 & 30 & 29 & 100 & -3 & 4 & -1 & 141 & 100 & 35 & 156 \\
+19 & 98 & 30 & 29 & 60 & 101 & 82 & -1 & 101 & 1 & 128 & -1 & 142 & 1 & 146 & 105 \\
+20 & 1 & 31 & -1 & 61 & 1 & 66 & 83 & 102 & -102 & 70 & -1 & 143 & 1 & 157 & 13 \\
+21 & 100 & 9 & 32 & 62 & 1 & 85 & 84 & 103 & 1 & 129 & 71 & 144 & 1 & 158 & -1 \\
+22 & -1 & 4 & -1 & 63 & 99 & 86 & 13 & 104 & 1 & 11 & 10 & 145 & 98 & 130 & 159 \\
+23 & 1 & 34 & 33 & 64 & 1 & 88 & 87 & 105 & 98 & 130 & -1 & 146 & -99 & 53 & 131 \\
+24 & -102 & 21 & 20 & 65 & 100 & 89 & -1 & 106 & -99 & 132 & 131 & 147 & 1 & 160 & -1 \\
+25 & 1 & 35 & 2 & 66 & -100 & 91 & 90 & 107 & 1 & 66 & -1 & 148 & 1 & 77 & 71 \\
+26 & -103 & 36 & -1 & 67 & 1 & 93 & 92 & 108 & 100 & 51 & 133 & 149 & 1 & 31 & 107 \\
+27 & 1 & 38 & 37 & 68 & 1 & 95 & 94 & 109 & 98 & 134 & 32 & 150 & -102 & 76 & 75 \\
+28 & -99 & 40 & 39 & 69 & 99 & 96 & -1 & 110 & -99 & 136 & 135 & 151 & 1 & 129 & -1 \\
+29 & 1 & 41 & -1 & 70 & 1 & 97 & 84 & 111 & 102 & 138 & 137 & 152 & -3 & 140 & -1 \\
+30 & 100 & 43 & 42 & 71 & 100 & 66 & -1 & 112 & -99 & 23 & 139 & 153 & 100 & 146 & -1 \\
+31 & -99 & 3 & 44 & 72 & 200 & 99 & 98 & 113 & -102 & 140 & -1 & 154 & -103 & 161 & 57 \\
+32 & 1 & 14 & -1 & 73 & -3 & 21 & 75 & 114 & 1 & 141 & 71 & 155 & 1 & 115 & -1 \\
+33 & 98 & 45 & -1 & 74 & -99 & 3 & 100 & 115 & 96 & 58 & 57 & 156 & -102 & 62 & -1 \\
+34 & -99 & 47 & 46 & 75 & 1 & 74 & -1 & 116 & 101 & 120 & -1 & 157 & -99 & 162 & 22 \\
+35 & 1 & 48 & 5 & 76 & 100 & 66 & 101 & 117 & -99 & 142 & 78 & 158 & -102 & 58 & 57 \\
+36 & 1 & 50 & 49 & 77 & 100 & 103 & 102 & 118 & 1 & 122 & -1 & 159 & 1 & 19 & -1 \\
+37 & 100 & 51 & -1 & 78 & -1 & 104 & -1 & 119 & -99 & 143 & 131 & 160 & -102 & 21 & 75 \\
+38 & 100 & 53 & 52 & 79 & 1 & 106 & 105 & 120 & -1 & 145 & 144 & 161 & 100 & 119 & 81 \\
+39 & 99 & 54 & -1 & 80 & -103 & 108 & 107 & 121 & 1 & 146 & -1 & 162 & 1 & 110 & 163 \\
+40 & 1 & 56 & 55 & 81 & 1 & 38 & -1 & 122 & -100 & 63 & 147 & 163 & 98 & 134 & -1 \\
+\hline
+\end{tabular}
+\label{tab:dfa}
+\end{center}
+\end{document}
