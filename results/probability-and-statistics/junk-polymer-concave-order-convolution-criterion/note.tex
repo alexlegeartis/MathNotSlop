@@ -1,0 +1,134 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Convolution order is necessary for universal polymer comparison (2018)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Junk conjectured that ordinary majorization characterizes the comparison in concave order of random-polymer partition functions for symmetric unimodal jump distributions, uniformly over the admissible environments. We give a strict symmetric unimodal counterexample, including a positive spatially geometrically mixing environment. More generally, universal comparison holds exactly under convolution order, without symmetry or support restrictions. Cyclically shifted environment rows realize all separating linear tests for the convex hull of cyclic translates; a tightness argument then lifts this finite-quotient criterion to the integers. This proves necessity and complements the original sufficiency theorem.
+\end{abstract}
+\begin{slopquestion}
+Junk's Conjecture 5.2 asserts that for symmetric unimodal compactly supported jump distributions \(p,q\), ordinary majorization \(p\preceq_M q\) is equivalent to \(Z_t^q\preceq_{\rm cv}Z_t^p\) for every environment satisfying (A1) and (A2). The preceding question asks for the conditions characterizing this universal comparison.
+\slopquestionsource{\href{https://arxiv.org/pdf/1811.03684\#page=20}{Junk, arXiv:1811.03684v1, \S5.2, pp.~18--20, Conjecture 5.2 (2018)}~\cite{junk}. The two formulations concern the same criterion and are counted together.}
+\end{slopquestion}
+
+\section{Setting and a counterexample}
+For a probability mass function \(p\) on \(\mathbb Z\), let \(X\) be the random walk started at zero with independent increments of law \(p\). Write \(W_s(i)=1+\omega(s,i)\ge0\), and define the partition function
+\[
+ Z_t^p(\omega)=\mathbb E_p\!\left[\prod_{s=1}^t W_s(X_s)\right],
+ \qquad t\ge1.
+\]
+These are the paper's weights from equation (4.2), including zero weight at a hard obstacle. Assumption (A1) is invariance of the environment law under every deterministic pathwise spatial shift, i.e. replacing \(W_s(i)\) by \(W_s(i+h_s)\) for any deterministic integer sequence \(h\). Assumption (A2) is finite expectation of the product along the zero path. In particular, bounded fields having a stationary first row and all later rows identically one are admissible. Spatial independence is \emph{not} required by (A1); indeed the first-row periodic construction in the proof of the paper's Proposition 5.1 uses this freedom.
+
+We use the source's ordering \(A\preceq_{\rm cv} B\) when \(\mathbb E f(A)\le\mathbb E f(B)\) for all concave tests for which these expectations exist. For equal-mean integrable variables this is \(B\preceq_{\rm cx}A\), the reversed convex order. We use \(p\preceq_M q\) for ordinary majorization, meaning that the sorted leading cumulative sums of \(p\) are no larger than those of \(q\).
+
+Take the two strictly symmetric unimodal probabilities on \(\{-1,0,1\}\)
+\[
+ p=(3/10,2/5,3/10),\qquad q=(1/4,1/2,1/4).
+\]
+Their two nontrivial sorted leading sums are \(2/5\le1/2\) and \(7/10\le3/4\), so \(p\preceq_M q\). Let \(S\) be a uniform random sign and put
+\[
+ W_1(i)=1+cS(-1)^i,\qquad W_s(i)=1\quad(s\ge2),\qquad 0<c<1 .
+\]
+This is a bounded strictly positive environment satisfying both assumptions: every translation of the first row either preserves \(S\) or changes its sign. For any fixed \(t\ge1\),
+\[
+ Z_t^p=1-cS/5,\qquad Z_t^q=1.
+\]
+Thus both means are one but \(\mathbb E[(Z_t^p)^2]=1+c^2/25>1=\mathbb E[(Z_t^q)^2]\). The concave test \(f(z)=-z^2\) disproves \(Z_t^q\preceq_{\rm cv}Z_t^p\). This refutes the proposed universal equivalence with strictly unimodal positive jump coefficients.
+
+The counterexample does not require indefinitely persistent periodic spatial dependence. Let \((S_i)_{i\in\mathbb Z}\) be the two-sided stationary symmetric binary Markov chain that stays with probability \(\delta\) and flips with probability \(1-\delta\), where \(0<\delta<1\). Its nontrivial eigenvalue is \(\rho=2\delta-1\); it is spatially geometrically mixing and \(\mathbb E[S_iS_j]=\rho^{|i-j|}\). Define \(W_1(i)=1+cS_i\) and all later weights one. Directly,
+\begin{align*}
+ c^{-2}\operatorname{Var}(Z_t^p)&=17/50+(12/25)\rho+(9/50)\rho^2,\\
+ c^{-2}\operatorname{Var}(Z_t^q)&=3/8+(1/2)\rho+(1/8)\rho^2 .
+\end{align*}
+The difference is
+\[
+ \frac{(\rho-1)(11\rho+7)}{200}>0 \qquad \text{when }0<\delta<2/11.
+\]
+This again contradicts the conjectured comparison. The environment is strictly positive and the spatial row has exponentially decaying correlations. Neither example asserts a counterexample under independent spatial sites.
+
+\section{The exact universal criterion}
+\begin{theorem}
+Let \(p,q\) be \emph{arbitrary} probability distributions on \(\mathbb Z\). Fix any integer horizon \(t\ge1\). The following are equivalent.
+\begin{enumerate}
+\item \(Z_t^q\preceq_{\rm cv}Z_t^p\) for every environment satisfying (A1)--(A2) at that horizon.
+\item \(p=q*r\) for some probability distribution \(r\) on \(\mathbb Z\).
+\item The comparison holds for all strictly positive bounded environments in which the first row is a uniformly randomly shifted deterministic periodic sequence and all later rows are identically one.
+\end{enumerate}
+If \(p,q\) are supported in \([-K,K]\cap\mathbb Z\) with integer \(K\ge1\), in item 3 it suffices to test a single fixed period \(N\ge6K+1\).
+\end{theorem}
+
+\paragraph{Sufficiency (the original mechanism).}
+If \(p=q*r\), write a \(p\)-walk as the sum of an independent \(q\)-walk \(Y\) and an \(r\)-walk \(H\), each starting at zero. Then, for fixed \(\omega\),
+\[
+ Z_t^p(\omega)=\mathbb E_H Z_t^q(\theta^H\omega),
+ \qquad (\theta^h W)_s(i)=W_s(i+h_s).
+\]
+Jensen's inequality for concave \(f\), followed by expectation over the environment and invariance under each fixed \(h\), gives
+\[
+ \mathbb E f(Z_t^p)\ge
+ \mathbb E_{\omega,H} f(Z_t^q(\theta^H\omega))
+ =\mathbb E f(Z_t^q).
+\]
+One may use the negatives of positive-part affine tests, which characterize scalar convex order for integrable equal-mean variables; the common mean and integrability follow from (A1)--(A2). This proves \(2\Rightarrow1\) and is precisely the path-convolution idea of Junk's Theorem 3.1 and Corollary 3.2. The implication \(1\Rightarrow3\) is immediate.
+
+\paragraph{Necessity on a finite cyclic quotient.}
+For positive integer \(N\), write \(G_N=\mathbb Z/N\mathbb Z\) and let \(p_N,q_N\) be the pushforwards of \(p,q\). Let \(\tau_u q_N(j)=q_N(j-u)\) for \(u,j\in G_N\), and \(C_N=\operatorname{conv}\{\tau_u q_N:u\in G_N\}\).
+
+Suppose \(p_N\notin C_N\). Strict finite-dimensional separation gives a real function \(f\) on \(G_N\) such that
+\[
+ \langle p_N,f\rangle>B,\qquad
+ B=\max_{u\in G_N}\langle\tau_u q_N,f\rangle.
+\]
+Add a sufficiently large constant to \(f\) and the same constant to \(B\); the strict inequality persists because the probabilities have total mass one, and now \(f>0\).
+
+With \(U\) uniform on \(G_N\), set \(W_1(i)=f(i+U\bmod N)\) and \(W_s\equiv1\) for \(s\ge2\). This first row is a uniformly shifted positive deterministic periodic sequence. Each pathwise spatial shift preserves its law, as required in (A1), and the environment is bounded. Its partition functions at any horizon \(t\ge1\) are
+\[
+ Z_t^p=\sum_{j\in G_N}p_N(j)f(j+U),\qquad
+ Z_t^q=\langle\tau_U q_N,f\rangle.
+\]
+At \(U=0\) the first exceeds \(B\), while the second never exceeds \(B\). Hence
+\[
+ \mathbb E[(Z_t^p-B)_+]>0=\mathbb E[(Z_t^q-B)_+].
+\]
+This is forbidden by item 3. Consequently \(p_N\in C_N\), in other words
+\begin{equation}
+ p_N=q_N*r_N \quad\text{for a probability }r_N\text{ on }G_N .
+ \label{eq:finite}
+\end{equation}
+The separating tests belong exactly to the source's environment class.
+
+\paragraph{Lifting the finite-support case.}
+Suppose both supports lie in \([-K,K]\) and take \(N>6K\). Choose \(q_0\in\operatorname{supp}q\). If \(r_N(u)>0\), nonnegativity in \eqref{eq:finite} forces \(q_0+u\pmod N\) to belong to the support of \(p_N\). Thus every such \(u\) has a representative \(x-q_0\in[-2K,2K]\) for some \(x\in\operatorname{supp}p\). Lift \(r_N\) using these representatives to a probability \(r\) on \(\mathbb Z\). All sums of supports of \(q,r\) belong to \([-3K,3K]\), a set injected by reduction modulo \(N\). Both \(q*r\) and \(p\) are supported inside this interval, and their pushforwards agree by \eqref{eq:finite}. Hence \(p=q*r\) on \(\mathbb Z\). This proves the claimed finite test period.
+
+Equal finite support diameters force \(r\) to be a point mass, so centered symmetric \(p,q\) must coincide.
+
+\paragraph{Lifting arbitrary supports.}
+For any \(N\) let \(d_N(j,0)\) be the cyclic distance, i.e. the smallest absolute value of an integer representative. Lift \(r_N\) to \(\widetilde r_N\) by choosing representatives of minimal absolute value (with either tie convention). If \(Q_N,R_N\) are independent with laws \(q_N,r_N\), their sum has law \(p_N\) by \eqref{eq:finite}. The triangle inequality implies
+\[
+ \begin{split}
+ \mathbb P(d_N(R_N,0)>2L)
+ &\le\mathbb P(d_N(Q_N,0)>L)+
+       \mathbb P(d_N(Q_N+R_N,0)>L)\\
+ &\le q\{|k|>L\}+p\{|k|>L\}.
+ \end{split}
+\]
+As \(L\to\infty\), the last bound tends to zero uniformly in \(N\). Thus the lifted probabilities \(\widetilde r_N\) are uniformly tight on \(\mathbb Z\). Along a sequence \(N_j\to\infty\) they converge weakly to a probability \(r\).
+
+Let \(Q\sim q\) and \(\widetilde R_N\sim\widetilde r_N\) be independent. Its modulo-\(N\) sum with \(Q\) has law \(p_N\), so the centered representative \(c_N(Q+\widetilde R_N)\) has the centered lift of \(p_N\) as law. This latter law converges to \(p\): if \(P\sim p\), then \(c_N(P)=P\) whenever \(|P|<N/2\). Moreover \(Q,\widetilde R_N\) are uniformly tight, and on \(\{|Q|,|\widetilde R_N|\le L\}\) there is no wrap for \(N>4L\). For any bounded finitely supported test function \(g\) on \(\mathbb Z\), the expectations of \(g(c_N(Q+\widetilde R_N))\) and \(g(Q+\widetilde R_N)\) therefore differ by \(o(1)\): first choose \(L\) large using tightness, then \(N>4L\). The ordinary convolution law of \(Q+\widetilde R_N\) converges along the subsequence to \(q*r\), by weak convergence and conditioning on \(Q\). Equality of limits for all such \(g\) gives \(p=q*r\). This completes the proof.
+
+\section{Relation to the original question}
+Junk's Proposition 5.1 gives ordinary majorization as necessary; Theorem 3.1 gives convolution as sufficient. Our converse realizes cyclic group-orbit separating tests \cite{giovagnoliwynn} by admissible polymer environments. The result is for the full source spatially correlated class and any fixed horizon, not iid spatial sites or time stationarity at larger horizons. The tree theorem is unaffected. No earlier exact answer was located in our searches.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the counterexample and converse, checked sources and prepared the exposition.
+\paragraph{AI Reviewers.}
+A separate Dot review checked the source order, environment quantifier, separation and lifting arguments. No Lean verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

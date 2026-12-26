@@ -1,0 +1,119 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Convexity forces positive spherical Asplund kernels (Hofst\"atter, 2021)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively Hofst\"atter's question on extending the spherical convolution underlying Asplund endomorphisms to signed measures on finite convex functions. Convexity preservation is equivalent to positivity of the measure, even if tested only on smooth Lipschitz convex functions. We also give three radial tests characterizing the spherical class among monotone Asplund endomorphisms without assuming dilation equivariance.
+\end{abstract}
+\begin{slopquestion}
+Hofst\"atter \cite[p.~42, \S4.2]{hofstaetter2021} asks whether Theorem 4.0.1 extends to measures nonnegative modulo a linear measure upon restricting the domain to finite convex functions: \emph{it remains to prove that convoluting with $\mu$ preserves convexity.}
+\href{https://repositum.tuwien.at/bitstream/20.500.12708/18658/1/Hofstaetter%20Georg%20C%20-%202021%20-%20Isoperimetric%20problems%20for%20Minkowski%20valuations.pdf\#page=47}{Original question}.
+\end{slopquestion}
+
+\section{Positivity is necessary}
+Let $n\ge3$, $e\in S^{n-1}$, and $\mu$ be a finite signed Borel measure invariant under the rotations fixing $e$. For a finite convex function $\varphi:\mathbb R^n\to\mathbb R$, define
+\[
+  C_\mu\varphi(ru)=\int_{S^{n-1}}\varphi(rR_uv)\,d\mu(v),\qquad
+  r>0,\quad R_ue=u,
+\]
+and $C_\mu\varphi(0)=\mu(S^{n-1})\varphi(0)$. The value is independent of the rotation $R_u$ by invariance of $\mu$. This extends the spherical convolution in \cite[(4.6)]{hofstaetter2021} to signed measures on finite functions.
+
+\begin{theorem}
+The operator $C_\mu$ takes every finite convex function to a convex function if and only if $\mu\ge0$. Necessity holds even if one tests only smooth globally Lipschitz convex functions.
+\end{theorem}
+\begin{proof}
+Sufficiency is the convexity assertion of \cite[Proposition 3.3]{hofstaetter-schuster2023}, equivalently \cite[Proposition 4.1.2]{hofstaetter2021}. We prove necessity.
+
+For $0<\varepsilon<1/2$, let $b_\varepsilon$ be a nonnegative smooth function supported in $(1-\varepsilon,1+\varepsilon)$ with $b_\varepsilon(1)>0$. Set
+\[
+ g_\varepsilon(s)=\int_{-\infty}^s(s-t)b_\varepsilon(t)\,dt .
+\]
+Then $g_\varepsilon''=b_\varepsilon$ and $g_\varepsilon$ is convex, smooth and globally Lipschitz. For $a\in S^{n-1}$ test $\varphi(y)=g_\varepsilon(a\cdot y)$. Convexity of $C_\mu\varphi$ along the ray through $e$ implies
+\[
+  0\le \left.\frac{d^2}{dr^2}C_\mu\varphi(re)\right|_{r=1}
+  =\int_{S^{n-1}}(a\cdot v)^2 b_\varepsilon(a\cdot v)\,d\mu(v).
+\]
+Differentiation under the finite signed measure is justified by bounded derivatives on compact sets.
+
+Let $\sigma$ be spherical probability measure. By rotation invariance,
+\[
+ Z_\varepsilon=\int_{S^{n-1}}(a\cdot v)^2b_\varepsilon(a\cdot v)\,d\sigma(a)>0
+\]
+is independent of $v$. The symmetric kernel $K_\varepsilon(a,v)=(a\cdot v)^2b_\varepsilon(a\cdot v)/Z_\varepsilon$ has integral one in either variable and vanishes unless $|a-v|<\sqrt{2\varepsilon}$. For any nonnegative continuous $\psi$ on the sphere, Fubini gives
+\[
+ 0\le\int\psi(a)\int K_\varepsilon(a,v)\,d\mu(v)\,d\sigma(a)
+ =\int\left(\int\psi(a)K_\varepsilon(a,v)\,d\sigma(a)\right)d\mu(v).
+\]
+The inner expression tends uniformly to $\psi(v)$ by uniform continuity, so $\int\psi\,d\mu\ge0$. Thus $\mu$ is a nonnegative measure.
+\end{proof}
+
+\paragraph{A centered counterexample.}
+Take $\mu=\delta_e-n(e\cdot v)\,d\sigma(v)$. It is zonal and centered, since $\int v(e\cdot v)\,d\sigma(v)=e/n$. Adding the linear measure $n(e\cdot v)\,d\sigma(v)$ makes it nonnegative, exactly the proposed condition. Let $b\ge0$ be a nonzero smooth bump supported in $(1/4,3/4)$ and take $\varphi(y)=g(e\cdot y)$, where $g''=b$ as above. Then
+\[
+ \left.\frac{d^2}{dr^2}C_\mu\varphi(re)\right|_{r=1}
+    =-n\int(e\cdot v)^3b(e\cdot v)\,d\sigma(v)<0.
+\]
+Adding a sufficiently small positive multiple of $|y|^2$ to the input preserves this strict inequality and makes the input uniformly strictly convex. Thus the obstruction is not an issue of infinite values or lack of smoothness.
+
+The centered signed representative matters: adding a linear density leaves its action on support functions unchanged only in the appropriate weak-monotonicity comparison, not on all finite convex functions. Here the actual centered representative fails convexity.
+
+\section{A finite test for the spherical class}
+The next result is a companion to the preceding answer, refining the characterization of Hofst\"atter and Kn\"orr \cite[Corollary 5.3]{hofstaetter-knoerr2023}, which assumes radial equivariance and a common scalar action on all radial functions.
+
+Write $\mathcal F=\operatorname{Conv}_{(0)}(\mathbb R^n)$ for the proper lower-semicontinuous convex functions finite in a neighborhood of $0$. Via the support function $(-\log f)^*$ of a proper coercive log-concave function $f$, a monotone Asplund endomorphism corresponds to an epi-continuous, additive, monotone, rotation-equivariant map $T:\mathcal F\to\mathcal F$ invariant under addition of linear functions.
+
+\begin{theorem}
+Such a map $T$ is spherical convolution with a nonnegative centered zonal measure if and only if, for some $c\ge0$,
+\[
+ T1=c,\qquad T|\cdot|=c|\cdot|,\qquad T|\cdot|^2=c|\cdot|^2.
+\]
+Moreover, independently of these three tests, $T$ preserves compact convex support functions if and only if $T|\cdot|=b|\cdot|$ for some $b\ge0$.
+\end{theorem}
+\begin{proof}
+In either hypothesis, at least one test function has globally finite image, so additivity forces $T0=0$. Every finite convex $\varphi$ then has finite image: since $\varphi/k$ tends locally uniformly to $0$, epi-continuity and additivity give $T(\varphi/k)=T\varphi/k$ epi-converging to $0$. Any point outside $\overline{\operatorname{dom}T\varphi}$ would lack a recovery sequence. Thus the domain is dense, and a dense convex subset of $\mathbb R^n$ is all of $\mathbb R^n$.
+
+The restriction to finite functions is continuous for local uniform convergence. By \cite[Lemma 3.5]{hofstaetter-knoerr2023}, for each $x$ there is a compactly supported nonnegative measure $\mu_x$ such that
+\[
+ T\varphi(x)=\int\varphi(y)\,d\mu_x(y).
+\]
+The measures are unique because smooth compactly supported functions are differences of finite convex functions. Equivariance yields $\mu_{Rx}=R_\#\mu_x$ for rotations $R$, and invariance under adding linear functions gives $\int y\,d\mu_x(y)=0$. Also, $T1=-T(-1)$ is convex and concave, hence affine, and rotation invariance makes it a constant $c\ge0$.
+
+Under the three tests, $\mu_x$ has mass $c$, first radial moment $c|x|$, and second radial moment $c|x|^2$. Therefore
+\[
+ \int (|y|-|x|)^2\,d\mu_x(y)=0.
+\]
+If $c=0$, all the measures are zero. Otherwise $\mu_x$ is supported on the sphere of radius $|x|$. In particular $\mu_0=c\delta_0$. For $r>0$ let $\nu_r$ be the image of $\mu_{re}$ under $y\mapsto y/r$. It is a nonnegative centered zonal measure on the sphere.
+
+For any compact convex set $K$ with support function $h_K$, convexity of $T h_K$ and $T h_K(0)=0$ show that
+\[
+ F_r(u)=\frac{T h_K(ru)}r
+\]
+is nondecreasing in $r$ for each $u$. Its rotational mean is independent of $r$, because $\nu_r$ has mass $c$:
+\[
+ \int F_r\,d\sigma=c\int h_K\,d\sigma .
+\]
+Indeed the rotational average of $h_K(Rv)$ over Haar probability on the rotation group is $\int h_K\,d\sigma$ for each unit $v$. Thus the continuous nonnegative difference $F_s-F_r$ for $s>r$ has zero integral and vanishes everywhere. At $u=e$ it follows that $\int h_K\,d\nu_r=\int h_K\,d\nu_s$ for all $K$. Every smooth function on the sphere is the difference of two support functions (add a sufficiently large constant); by uniform density this separates finite measures. Consequently $\nu_r=\nu_s=\nu$, and $T=C_\nu$ on finite functions. Finite convex functions are epi-dense in $\mathcal F$; continuity of both endomorphisms extends equality to $\mathcal F$. The converse is immediate.
+
+Finally, if compact convex support functions are preserved, rotation symmetry of the image of the ball gives $T|\cdot|=b|\cdot|$, $b\ge0$. Conversely assume this ball test only, without the other radial tests. The above finite-image argument and measure representation apply; $\int |y|\,d\mu_x=b|x|$, so $\mu_0$ is supported at $0$. For each $K$ the same quotient $F_r$ is nondecreasing and its rotational average is now
+\[
+ r^{-1}\int|y|\,d\mu_{re}(y)\int h_K\,d\sigma=b\int h_K\,d\sigma.
+\]
+It is therefore constant along each ray. Thus $T h_K$ is finite, convex and positively homogeneous, i.e., a compact convex support function.
+\end{proof}
+
+\section*{Related work and scope}
+Hofst\"atter and Schuster \cite{hofstaetter-schuster2023} construct the positive spherical class and ask about additional monotone endomorphisms and indicator preservation. Hofst\"atter and Kn\"orr \cite[Theorem C and Corollary 5.3]{hofstaetter-knoerr2023} already answer the existence question and characterize the spherical subclass within the radially equivariant class. For example, averaging over a probability measure split equally between the uniform measures on spheres of radii $1/2$ and $3/2$ fixes $1$ and $|\cdot|$, acts on support functions just like spherical uniform averaging, but sends $|\cdot|^2$ to $\tfrac54|\cdot|^2$. It preserves indicators without being a spherical convolution. The novelty of the companion result is the removal of the dilation-equivariance assumption and reduction to three tests. We count only the distinct signed-measure question in the thesis as an original resolved question.
+
+\section*{AI Usage}
+OpenAI Dot identified the source question, derived the radial cap-kernel proof and the finite-test refinement, searched the related literature, and prepared this note. This note is part of the SLOP project \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root OpenAI Dot review checked the exact primary question, signed representative, positivity argument, finite-image reduction, measure moments and rotational averaging. No human peer review or formal verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
