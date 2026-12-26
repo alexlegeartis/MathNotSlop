@@ -1,0 +1,156 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Complex Eigenvalues for a Building Walk},
+  pdfauthor={Alexey Kravatskiy}}
+\title{Complex Eigenvalues for a Building Walk (1998)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Diaconis asked in his 1998 ICM lecture whether a random walk on
+the chambers of a spherical building can have nonreal eigenvalues.
+We give an example on the full flags of \(\mathbb F_2^4\), using
+equal weights on four vertices. An exact five-dimensional invariant
+subspace has a companion polynomial with three real roots and
+two nonreal roots.
+\end{abstract}
+
+\section{Original question}
+For a face \(F\) of a spherical building and a chamber \(C\),
+the projection of \(C\) onto \(F\) is the unique nearest chamber
+containing \(F\), in gallery distance. Choose faces at random
+according to assigned nonnegative weights and apply this projection
+at each step. After describing this walk, Diaconis \cite{diaconis1998}
+posed the question:
+\begin{slopquestion}
+\textquotedblleft{}It is an open problem to find examples of
+random walks on buildings where the eigenvalues are
+complex.\textquotedblright
+\slopquestionsource{\href{https://ems.press/content/book-chapter-files/27104\#page=10}
+ {Diaconis, ICM, Section~4, p.~196 (1998)}}
+\end{slopquestion}
+
+\section{An explicit example}
+\begin{theorem}
+The face-projection walk on the full flags of \(\mathbb F_2^4\)
+with equal probability on the four vertices specified below
+has nonreal eigenvalues. Such examples also exist with strictly
+positive weights on every face.
+\end{theorem}
+Use the usual binary encoding of vectors by integers \(0,\ldots,15\),
+with addition given by bitwise XOR. A vertex is a proper nonzero
+subspace and a chamber is a full flag \((L,P,H)\) with dimensions
+\(1,2,3\) and \(L\subset P\subset H\). Adjacent flags differ
+in exactly one coordinate. This is the standard spherical
+building of type \(A_3\) over \(\mathbb F_2\).
+
+Choose the following four vertices, each with probability \(1/4\):
+\[
+ \operatorname{span}(1,10),\quad
+ \operatorname{span}(1,6,10),\quad
+ \operatorname{span}(2,4),\quad
+ \operatorname{span}(3,12).
+\]
+For explicit integer certificates, encode a subspace \(U\) by
+the mask \(m(U)=\sum_{u\in U}2^u\). The selected masks are
+\(3075,15555,85,36873\), respectively.
+Among the 315 full flags, exactly 45 contain a selected vertex;
+write \(E\) for this set, ordered lexicographically by mask triples.
+Every transition lands in \(E\). Thus the restricted matrix on
+\(E\) contributes its eigenvalues to the full transition matrix.
+Let \(M\) be four times this restricted transition matrix,
+acting on column functions, so \(Mv\) sums \(v\) at the four
+projections of each chamber.
+
+\section{Exact spectral certificate}
+Define a column function \(v\) on \(E\) as follows; it vanishes
+except at the mask triples listed:
+\[
+\begin{array}{c|l}
+ v=+1 &
+ (3,195,15555),\ (3,3075,3855),\\
+ & (3,3075,15555),\ (3,3075,52275),\\
+ & (3,12291,15555),\ (65,195,15555),\\
+ & (129,195,15555),\ (4097,12291,15555),\\
+ & (8193,12291,15555)\\[2pt]
+ v=-1 &
+ (5,85,255),\ (9,36873,61455),\\
+ & (17,85,255),\ (65,85,255),\\
+ & (4097,36873,61455),\ (32769,36873,61455).
+\end{array}
+\]
+Direct integer multiplication gives
+\[
+ M^5v-6M^4v+8M^3v+4M^2v-7Mv+2v=0.
+\]
+At rows \(0,1,5,6,17\) in the zero-indexed ordering of \(E\),
+the minor of columns \(v,Mv,\ldots,M^4v\) is
+\[
+ \begin{pmatrix}
+ 1&0&2&6&22\\
+ 1&0&0&4&18\\
+ -1&0&1&4&17\\
+ 0&-1&0&-1&2\\
+ 1&1&2&5&16
+ \end{pmatrix},\qquad \det=76.
+\]
+The accompanying \texttt{verifier.js} enumerates the subspaces
+and flags, computes gallery distances by breadth-first search,
+chooses the unique nearest flag for each projection, and checks
+the relation and determinant with exact integers. This finite
+certificate uses no floating-point eigenvalue calculation.
+
+The five columns are therefore independent and their span is
+\(M\)-invariant. The characteristic polynomial of its restriction
+is the companion polynomial
+\[
+ P(x)=x^5-6x^4+8x^3+4x^2-7x+2.
+\]
+A Sturm sequence, normalized by positive constants after
+each negative remainder, is
+\[
+\begin{gathered}
+ P,\quad 5x^4-24x^3+24x^2+8x-7,\quad
+ 16x^3-51x^2+23x-2,\\
+ 91x^2-207x+82,\quad797x-361,\quad -1.
+\end{gathered}
+\]
+At \(-\infty\) the sign sequence is \( -,+,-,+,-,-\)
+(four variations). At \(+\infty\) it is \(+,+,+,+,+,-\)
+(one variation). Hence \(P\) has
+exactly three real roots, all simple, and a nonreal conjugate
+pair. The original transition matrix has this pair divided
+by four. Finally, roots of the characteristic polynomial
+of the full matrix depend continuously, as a multiset, on the
+face probabilities. Adding a sufficiently small positive weight
+to every face and renormalizing preserves a root strictly
+off the real axis. This proves both assertions.
+
+\section{Related Work}
+Diaconis describes the real algebraic spectra in an \(A_2\)
+example and contrasts them with the positive sums of weights
+for hyperplane walks. The real-spectrum results for left-regular
+bands \cite{brown2000} concern a different associative semigroup
+model and do not enforce real spectra for general building
+projections. We assert neither a minimal-rank example nor
+a minimal number of selected vertices.
+
+\section*{AI Usage}
+OpenAI Dot constructed the flag projection matrices and searched
+for an exact nonreal-spectrum witness, reduced it to the four
+equal-weight vertices and a small integer invariant-subspace
+certificate, and verified the quintic by Sturm's theorem.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source definition,
+replayed the exact flag and determinant verifier, and independently
+verified the Sturm sequence, invariant subspace, and perturbation
+argument.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
