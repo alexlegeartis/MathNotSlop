@@ -1,0 +1,224 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The First Hitting-Time Tail of a Critical Cauchy Random Walk},pdfauthor={Alexey Kravatskiy}}
+\title{The First Hitting-Time Tail of a Critical Cauchy Random Walk (2019)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kortchemski asked whether the exact first hitting-time tail
+of a centered downward skip-free walk in the Cauchy domain
+of attraction continues to hold without local regularity
+of its increment probabilities. We prove that it does.
+The proof differentiates the branching-process generating
+function twice and then applies a positive-measure
+Tauberian theorem.
+\end{abstract}
+
+\section{Original question}
+Let \(X_1,X_2,\ldots\) be independent copies of an integer-valued
+\(X\ge-1\) with \(\mathbb EX=0\) and
+\[
+ \mathbb P(X\ge n)\sim \frac{L(n)}n,
+\]
+where \(L\) is positive and slowly varying.
+Let \(\zeta=\inf\{k\ge1:\sum_{j=1}^kX_j=-1\}\).
+Choose any sequence \(a_n\) satisfying
+\(n\mathbb P(X\ge a_n)\to1\), and set
+\(b_n=n\mathbb E[X\mathbf1_{\{|X|\le a_n\}}]\).
+In his CIRM summer-school lecture notes, dated July 3, 2019,
+Kortchemski \cite{kortchemski2019} poses Exercise 6, headed
+\textquotedblleft{}Open problem: first hitting time for Cauchy random walks\textquotedblright:
+\begin{slopquestion}
+\textquotedblleft{}Do we have
+\[
+ \mathbb P(\zeta\ge n)\underset{n\to\infty}{\sim}
+ \frac{nL(|b_n|)}{b_n^2}\,?
+\]\textquotedblright
+\slopquestionsource{\href{https://igor-kortchemski.perso.math.cnrs.fr/graal.pdf\#page=22}
+ {Kortchemski, Exercise 6, p.~22 (2019)}}
+\end{slopquestion}
+Kortchemski and Richier \cite{kortchemskirichier2019}
+proved this under the stronger local assumption
+\(\mathbb P(X=j)\sim L(j)/j^2\), using local large deviations.
+Their Proposition 12 under the tail-only assumption
+contains an unidentified slowly varying factor.
+Here the omitted local hypothesis is not needed.
+
+\section{The hitting-time tail}
+\begin{theorem}
+Under the assumptions of the question, as \(n\to\infty\),
+\[
+ \boxed{\mathbb P(\zeta\ge n)\sim
+        \frac{nL(|b_n|)}{b_n^2}.}
+\]
+No aperiodicity or individual point-mass assumption is required.
+\end{theorem}
+
+\begin{proof}
+\emph{The offspring transform.}
+Let \(\xi=X+1\), a nondegenerate critical offspring law,
+and let \(G(z)=\mathbb E z^\xi\).
+Exploring a Galton--Watson tree with this offspring law gives
+one initial unprocessed individual and changes the queue by
+\(X_j\) on each visit. Its total progeny is therefore distributed
+as \(\zeta\), finite almost surely by critical extinction.
+Consequently \(F(s)=\mathbb E s^\zeta\) satisfies \(F=sG(F)\).
+
+Set
+\[
+ \ell(x)=\int_x^\infty L(v)\frac{dv}{v}.
+\]
+It is finite by integrability of \(X\), tends to zero, and is
+slowly varying with \(L(x)=o(\ell(x))\).
+Indeed \(\int_x^{Ax}L(v)\,dv/v\sim L(x)\log A\)
+for every fixed \(A>1\), by uniform convergence;
+letting \(A\) grow proves \(L=o(\ell)\), and comparison
+for fixed \(A\) proves slow variation of \(\ell\).
+
+The offspring tail is \(\mathbb P(\xi>x)\sim L(x)/x\).
+By tail integration and Karamata's integral theorem,
+\[
+ \mathbb E[\xi^2\mathbf1_{\{\xi\le x\}}]
+ =2\int_0^x t\mathbb P(\xi>t)\,dt-x^2\mathbb P(\xi>x)
+ \sim xL(x).
+\]
+Since \(xL(x)\to\infty\), the same asymptotic holds for
+\[
+ B_\xi(x)=\mathbb E[\xi(\xi-1)\mathbf1_{\{\xi\le x\}}].
+\]
+The Laplace--Stieltjes version of Karamata's theorem
+\cite{binghamgoldieteugels1987}, with index one, gives
+\[
+ \int e^{-w y}\,dB_\xi(y)\sim w^{-1}L(1/w)
+ \qquad(w\downarrow0).
+\]
+Substitute \(w=-\log(1-u)\sim u\) and integrate twice:
+\begin{align}
+ G''(1-u)&\sim L(1/u)/u, \label{eq:g2}\\
+ 1-G'(1-u)&\sim\ell(1/u), \label{eq:g1}\\
+ G(1-u)-(1-u)&\sim u\ell(1/u). \label{eq:g0}
+\end{align}
+The first integration uses \(G'(1)=1\) and the identity
+\(\int_0^u L(1/v)\,dv/v=\ell(1/u)\);
+the second uses the integral theorem for a slowly varying
+integrand. The multiplicative errors are uniform on shrinking
+intervals at zero by the definitions of the equivalences.
+
+\emph{The inverse scale.}
+Write \(h_n=|b_n|\). Centering and tail integration give
+\[
+ h_n\sim n\ell(a_n),\qquad a_n\sim nL(a_n),
+ \qquad \frac{h_n}{a_n}\sim\frac{\ell(a_n)}{L(a_n)}\to\infty.
+\]
+For \(0<\delta<1\), Potter's bound gives
+\[
+ 0\le\frac{\ell(a_n)-\ell(h_n)}{\ell(a_n)}
+ \le C\frac{L(a_n)}{\ell(a_n)}
+       \left(\frac{h_n}{a_n}\right)^\delta\longrightarrow0.
+\]
+Thus \(h_n/\ell(h_n)\sim n\). The increasing function
+\(R(x)=x/\ell(x)\) is regularly varying with index one.
+Its inverse is regularly varying of the same index and
+\(h_n\sim R^{-1}(n)\).
+
+Put \(x=1/(1-F(s))\) and \(t=1-s\).
+By the exact pgf equation and \eqref{eq:g0},
+\[
+ tG(F(s))=G(F(s))-F(s)\sim\ell(x)/x.
+\]
+As \(F(s)\uparrow1\), inversion gives
+\(x\sim h_{\lfloor1/t\rfloor}\).
+
+\emph{A second derivative at the endpoint.}
+Put \(D(s)=1-sG'(F(s))>0\).
+By \eqref{eq:g1} and \(t\sim\ell(x)/x\),
+\(D(s)\sim\ell(x)\).
+Differentiate the exact identity \(F=sG(F)\):
+\[
+ F'(s)=\frac{G(F(s))}{D(s)}\sim\frac1{\ell(x)},
+\]
+\[
+ F''(s)=\frac{2G'(F(s))F'(s)
+             +sG''(F(s))F'(s)^2}{D(s)}
+ \sim\frac{xL(x)}{\ell(x)^3}.
+\]
+The second numerator term dominates since
+\(xL(x)/\ell(x)\to\infty\) by regular variation.
+Define the slowly varying function
+\[
+ D_0(v)=\frac{L(h_{\lfloor v\rfloor})}
+               {\ell(h_{\lfloor v\rfloor})^2}.
+\]
+Using \(x\sim h_{\lfloor1/t\rfloor}\) and \(t\sim\ell(x)/x\),
+we obtain the positive-transform asymptotic
+\[
+ F''(s)\sim (1-s)^{-1}D_0(1/(1-s)).
+\]
+
+\emph{Recover the exact tail.}
+Write \(p_j=\mathbb P(\zeta=j)\) and
+\(B(y)=\sum_{j\le y}j(j-1)p_j\).
+The Laplace--Stieltjes transform of \(B\) equals
+\(e^{-2w}F''(e^{-w})\), hence is asymptotic to
+\(w^{-1}D_0(1/w)\).
+The Tauberian half of Karamata's theorem at index one
+applies because \(B\) is nondecreasing. It gives
+\(B(y)\sim yD_0(y)\).
+For \(n\to\infty\) replace \(1/[j(j-1)]\) by \(j^{-2}\)
+with uniform relative error \(O(1/n)\) for \(j\ge n\).
+Partial summation yields
+\begin{align*}
+ \mathbb P(\zeta\ge n)
+ &\sim\int_{[n,\infty)}y^{-2}\,dB(y)\\
+ &=-n^{-2}B(n-)+2\int_n^\infty y^{-3}B(y)\,dy\\
+ &\sim \frac{D_0(n)}n .
+\end{align*}
+In the last line the two terms, divided by \(D_0(n)/n\),
+tend respectively to \(-1\) and \(2\), using
+\(B(n-)=B(n-1)\sim nD_0(n)\) and Karamata's integral tail
+theorem. Finally \(h_n\sim n\ell(h_n)\), so
+\(D_0(n)/n\sim nL(h_n)/h_n^2\).
+\end{proof}
+
+\section{Scope and earlier results}
+The local regularity assumed in \cite[Lemma 17]{kortchemskirichier2019}
+is genuinely stronger. For example, take
+\[
+ \mathbb P(X=2j)=\frac{c}{j^2\log^2(j+1)},\quad j\ge1,
+\]
+put probability \(\sum_{j\ge1}2j\mathbb P(X=2j)\) at \(-1\),
+and the remaining probability at zero, with \(c>0\)
+sufficiently small. Its tail is asymptotic to
+\(2c/(n\log^2n)\), but every positive odd point mass vanishes.
+Our theorem gives the exact cumulative hitting-time tail
+for this law as well. It asserts no universal point-mass
+asymptotics.
+Together with Proposition 12 and Corollary 14 of
+\cite{kortchemskirichier2019}, it also identifies their
+slowly varying \(\Lambda(n)\sim1/\ell(a_n)\) and yields
+the first weak ascending ladder-time tail asymptotic
+\(\ell(a_n)\).
+Kevei and Kubatovics \cite[Lemma 5 and following remark]{keveikubatovics2025}
+explain why the first-order total-progeny generating-function
+equivalence alone does not determine the exact tail at the
+index-zero endpoint in their more general pgf-based formulation.
+The second derivative above obtains the extra information
+directly from the regular offspring tail.
+
+\section*{AI Usage}
+OpenAI Dot developed the generating-function second-derivative
+proof, the Tauberian recovery, and the prior-scope comparison.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the primary question,
+the truncated factorial-moment asymptotic, the inverse scaling,
+the exact differentiation, and the tail integration.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,7 @@
+# Proof: Haar-null joint spectrum and strong stability
+
+The exact initial question and full proof are in [note.tex](note.tex) and [note.pdf](note.pdf).
+
+For distinct real parameters a_j in the disk (a_1=0), let T_j multiply by the Blaschke factor b_j(z)=(z−a_j)/(1−a_j z) on H². Each multiplier is a pure isometry, and every nonidentity product is pure because it vanishes at one of the a_j. The representation is faithful by the distinct zero orders. Its exact source spectrum is the rational graph (z,b_2(z),...,b_m(z)) over the closed disk: evaluation proves inclusion, and the operator identity (I−a_jT_1)T_j=T_1−a_jI proves the reverse. The peripheral graph is a smooth circle of dimension one. It is Haar-null in torus dimension m≥2, although every T(n) preserves norms.
+
+For the corrected criterion, C=∏T_j^{q_j} is c.n.u. for any strictly positive integer vector q. On its maximal unitary subspace K, every factor and every adjoint preserves norms. For x∈K take y=C^{-n}x in K. Then C^n T_j y=T_j x preserves the norm, which forces C*^n T_j x=T_j y, proving two-sided norm equality and T_j x∈K. Doing the same with adjoints gives a common reducing unitary part for all T_j. Hence K=0. Spectral mapping puts the peripheral spectrum of C inside the corresponding monomial image of E. The classical scalar Sz.-Nagy–Foiaş theorem implies C^k→0 strongly when that image is arc-null. Contractivity gives directed stability for n_j≥kq_j. The monomial map is Lipschitz; H¹(E)=0 therefore suffices, and the counterexample shows dimension one is sharp.

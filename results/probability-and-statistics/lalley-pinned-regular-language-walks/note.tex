@@ -1,0 +1,527 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Pinned Regular-Language Walks Converge to Brownian Excursions or Reflected Bridges},pdfauthor={Alexey Kravatskiy}}
+\title{Pinned Regular-Language Walks Converge to Brownian Excursions or Reflected Bridges (2001)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lalley conjectured that the two branch-point asymptotic regimes
+for return probabilities of random walks on regular languages
+correspond to Brownian bridge and excursion limits of their
+pinned wordlength paths. We prove the reflected-bridge and
+excursion dichotomy, with a positive model-dependent diffusion
+constant, for all fixed endpoints under his hypotheses.
+The argument combines an ordered tree representation, a
+conditioned stack limit, and a marked renewal bridge.
+\end{abstract}
+
+\section{Original question}
+We work throughout with Lalley's random walks on regular
+languages (RWRLs) \cite{lalley2001}, equations (2.1) and
+Assumptions 2.1--2.4: a finite alphabet, transitions involving
+only the terminal two letters and increasing or decreasing length
+by at most one, the positive holding assumption, accessibility
+from and return to the empty word, and the two further
+irreducibility assumptions B and C of his definition.
+Write \(\mathcal L\) for the accessible words.
+Lalley's Theorems 2.5--2.6 give the local-limit alternatives:
+in the two branch-point regimes, for every fixed \(x,y\in\mathcal L\),
+\[
+ p^{(n)}(x,y)\sim C_{xy}R^{-n}n^{-\beta},
+ \qquad \beta=1/2\ \text{or}\ 3/2,\quad C_{xy}>0.
+\]
+For the null recurrent case \(R=1\) and \(\beta=1/2\).
+The transient case also admits a simple-pole regime, which is not
+the present question. On p.~204 (author PDF p.~4), he asks about
+the pinned process \(W_n(t)=|X_{\lfloor nt\rfloor}|/\sqrt n\):
+\begin{slopquestion}
+\begin{gather*}
+ W_n(t)\xrightarrow{D}\text{ Brownian bridge},\qquad (2.9)\\
+ W_n(t)\xrightarrow{D}\text{ Brownian excursion}.\qquad (2.10)
+\end{gather*}
+\slopquestionsource{\href{https://www.stat.uchicago.edu/~lalley/Papers/RWRL.pdf\#page=4}
+ {Lalley (2001), Eqs.~(2.8)--(2.10), p.~204}}
+\end{slopquestion}
+He refers immediately to reflected walks as the motivating examples.
+Wordlength is nonnegative, so a literal signed bridge cannot
+be its limit. A model-dependent scale is also necessary
+(e.g.\ varying holding probabilities changes the diffusivity).
+We state and prove the substantive conjecture in its natural
+reflected, diffusion-scaled form.
+
+\begin{theorem}
+Under the above hypotheses, a constant \(d>0\) depending only on
+the model exists such that, for every fixed \(x,y\in\mathcal L\),
+the pinned wordlength path under conditioning
+\(\{X_0=x,X_n=y\}\), linearly interpolated and divided by
+\(\sqrt n\), converges in \(C[0,1]\) to
+\[
+ \begin{cases}
+  d\,|B^{\rm br}|,&\beta=1/2,\\
+  d\,\mathbf e,&\beta=3/2,
+ \end{cases}
+\]
+where \(B^{\rm br}\) is a standard Brownian bridge and
+\(\mathbf e\) a standard normalized Brownian excursion.
+The step paths have the same limits in the Skorokhod topology.
+\end{theorem}
+
+\section{An exact tilted tree representation}
+For an active type \(i=(ab,c)\), let \(H_i(z)\) be the generating
+function of passages from \(ab\) to \(c\), stopping at the first
+length decrease. Lalley's equations (5.8)--(5.10) give suffix
+invariance and the system \(H=zQ(H)\).
+Decompose at the first move: a pop \(ab\to c\) is a leaf;
+a same-length move \(ab\to de\) is a unary vertex followed by
+type \((de,c)\); a push \(ab\to def\) is a binary vertex with
+ordered children \((ef,g),(dg,c)\), where \(g\) specifies the
+intermediate suffix at the next pop. Discard zero types and
+zero rules. This gives a bijection between finite paths and
+ordered, rule-marked derivation trees, one vertex for each step.
+In depth-first preorder the pending-stack size
+\[
+ S(j)=1+\sum_{v\text{ processed before }j}
+            (\#\text{children}(v)-1)
+\]
+is the original wordlength minus its terminal level: leaves,
+unary and binary vertices decrease, preserve and increase it
+respectively. Before visiting a vertex, \(S\) is one plus the
+number of first-child edges at binary ancestors.
+
+The source's singularity results (Lemmas 7.2, 7.12--7.13, 7.16,
+Propositions 7.11 and 7.17, and the simple-pole alternative)
+imply that in either branch-point regime \(h_i=H_i(R)\) is
+finite positive, the active system is primitive, its derivative
+matrix \(RDQ(h)\) has Perron root one, and each \(H_i\) has a
+unique dominant square-root singularity
+\(H_i(R)-H_i(z)\sim b_i\sqrt{1-z/R}\), \(b_i>0\), with a
+Puiseux expansion. We use these established results, not
+reprove them.
+
+For a rule \(r\) at type \(i\) of original probability \(p_i(r)\)
+define its offspring probability by
+\[
+ q_i(r)=Rp_i(r)\prod_{\text{children }j}h_j/h_i .
+\]
+They sum to one by \(h=RQ(h)\), and the mean offspring
+matrix is similar to \(RDQ(h)\) through \(\operatorname{diag}(h)\).
+It is a primitive critical multitype Galton--Watson law with
+at most two children, including a binary rule (otherwise
+the system is linear and cannot have a square-root singularity).
+The probability of any finite rule-marked tree is its original
+path weight times \(R^{|T|}/h_i\); summing gives one.
+Conditioning on size \(n\) thus gives the original length-\(n\)
+first-passage law exactly. Algebraic coefficient transfer gives
+\begin{equation}
+ \mathbb P_i(|T|=n)\sim a_i n^{-3/2},\qquad a_i>0,
+ \label{eq:size}
+\end{equation}
+for each type, with uniform upper bound \(C(n+1)^{-3/2}\)
+over all types and \(n\). The source's holding assumption
+excludes periodic obstructions to this equivalence.
+
+\section{The chronological stack limit}
+We prove the conditioned stack limit, not merely a limit for
+the metric tree. Fix a distinguished type \(o\). Stop the
+descendant branches of an \(o\)-vertex before the next
+occurrences of type \(o\). Its blob has size \(A\ge1\)
+(counting its root and all non-frontier vertices) and \(K\)
+ordered frontier \(o\)-vertices. Blobs are iid at the vertices
+of the reduced monotype tree, as in multitype reductions
+\cite{miermont2008}. Both \(A,K\) have exponential moments:
+the mean submatrix with \(o\) removed has Perron root less
+than one, so the subcritical finite-offspring total-size pgf
+is finite near one by the implicit function theorem at the
+all-ones fixed point (derivative \(I-M_{\ne o}\) invertible;
+iteration from zero is bounded by the positive solution).
+Adding the \(o\)-root leaves these exponential moments finite,
+and \(K\le A+1\).
+
+The reduced offspring mean is one: expand the blob while
+freezing frontier \(o\)-vertices, preserving the expected mass
+given by the positive right Perron eigenvector. The active
+non-\(o\) mass decays geometrically, and each frontier has
+the same weight as the root. Thus \(\mathbb EK=1\).
+A finite original tree of minimum possible size starting at
+\(o\) has no proper descendant of type \(o\), so
+\(\mathbb P(K=0)>0\). Set \(v=\operatorname{var}K>0\),
+\(a=\mathbb EA\).
+
+\emph{The reduced excursion.}
+If the original size is \(n\) and the reduced size \(m\), the
+depth-first blob word is the unique cyclically admissible
+rotation of \(m\) iid blobs conditioned on
+\(\sum(K_j-1)=-1,\ \sum A_j=n\).
+The cyclic lemma applies since \(K_j-1\ge-1\); the sum
+\(-1\) also prevents a word of shorter period.
+In particular
+\[
+ \mathbb P_o(|T|=n,|T^{\rm red}|=m)
+ =m^{-1}\mathbb P\!\left(\sum_{j=1}^m(K_j-1)=-1,\
+                          \sum_{j=1}^m A_j=n\right).
+\]
+Since \(A\ge1\), \(m\le n\). Chernoff's inequality for the
+sum of \(A\)'s gives exponentially small total probability
+for \(|m-n/a|>\delta n\), uniformly \(m\le n\):
+use the appropriate sign of a sufficiently small fixed tilt,
+so the centered log-mgf term \(O(m\theta^2)\) is absorbed
+by \(\theta|n-am|\). Dividing by \eqref{eq:size} gives
+\(m/n\to1/a\) in probability.
+
+For any admissible deterministic \(m/n\to1/a\), the conditioned
+iid two-coordinate bridge of \((K-1,A)\), centered at its
+linear endpoint and divided by \(\sqrt m\), converges to a
+Gaussian bridge of the original covariance.
+Here is the centering and lattice justification. In full
+affine rank two the Hessian of the log-mgf is positive
+definite; the inverse function theorem supplies exponential
+tilts tending to zero with mean exactly \((-1/m,n/m)\).
+They do not change the conditioned law.
+The ordinary Fourier lattice LLT on the maximal affine
+lattice is uniform for these tilts: near the dual points use
+the quadratic expansion and convergent positive covariances,
+and away from them use a uniform strict modulus bound.
+Uniform exponential moments give the unconditioned triangular
+array FCLT. On each initial fraction of the bridge, the
+Radon--Nikodym factor is the endpoint LLT ratio for the
+remaining independent increments, bounded uniformly there
+and converging on compact normalized endpoint positions
+to the Gaussian density ratio. This gives the bridge FCLT
+away from time one; reversing the conditioned iid sequence
+gives tightness there too. In affine rank one, \(A\) is affine
+in \(K-1\) because \(v>0\); the total constraints reduce
+to the one-dimensional conditioned bridge (with fixed
+admissible \(m\)), including constant \(A\).
+No assumption on bivariate lattice span beyond admissibility
+is needed for this conditional statement.
+
+Cyclic rotation at the first minimum is continuous in the
+Brownian bridge limit (unique minimum almost surely).
+Hence the reduced pending stack satisfies
+\[
+ S_{\rm red}(\lfloor mt\rfloor)/\sqrt m
+ \ \Rightarrow\ \sqrt v\,\mathbf e(t).
+\]
+The second coordinate bridge and the same rotation give
+\(\max_{j\le m}|\sum_{i\le j}A_i-jn/m|=O_{\mathbb P}(\sqrt m)\).
+These assertions hold after mixing over \(m\) since they
+hold along every admissible deterministic sequence with
+\(m/n\to1/a\).
+
+\emph{Compare stacks and clocks.}
+In a tagged blob, choose its frontier child \(r\in[1,K]\)
+with the measure assigning each pair (blob,\(r\)) the blob
+probability (total mass \(\mathbb EK=1\)).
+Let \(P\) be the number of binary first-child edges on the
+path to that child in the original blob, and \(Q=K-r\).
+These have exponential moments and means
+\(p=\mathbb E_{\rm tag}P>0\), \(q=\mathbb E_{\rm tag}Q=v/2>0\).
+For \(p>0\), reach an allowed binary rule along a type path from
+\(o\) with no intermediate \(o\), then take its first child
+and follow an allowed route to the next \(o\); complete other
+branches with finite positive-probability rules.
+If the rule is at \(o\), omit the first type path.
+Primitivity ensures these routes and finite completions exist.
+
+The expected number of reduced vertices at any depth \(j\)
+with a given ancestral event equals its probability under
+\(j\) iid tagged blobs, by iterated sums over children.
+Chernoff bounds therefore show for \(\epsilon>0\)
+\[
+ \mathbb P_{\rm tag}\bigl(
+ |\textstyle\sum P-pj|>\epsilon(j+\sqrt n)
+ \text{ or }|\textstyle\sum Q-qj|>\epsilon(j+\sqrt n)\bigr)
+ \le C_\epsilon e^{-c_\epsilon(j+\sqrt n)}.
+\]
+Sum over \(j\ge0\), then divide by \eqref{eq:size}. With
+conditional probability tending to one these inequalities hold
+on every reduced root-to-node path simultaneously.
+At an \(o\)-vertex the reduced stack is \(1+\sum Q\)
+and the original stack is \(1+\sum P\).
+The reduced stack maximum is \(O_{\mathbb P}(\sqrt n)\)
+by its FCLT, so taking \(\epsilon<q/2\) bounds the reduced
+height by \(O_{\mathbb P}(\sqrt n)\). Letting \(\epsilon\downarrow0\)
+gives the uniform error
+\(S_{\rm original}-(p/q)S_{\rm red}=o_{\mathbb P}(\sqrt n)\)
+at all \(o\)-vertices.
+
+The maximum blob size and frontier count together are
+\(O_{\mathbb P}(\log n)\): the unconditional expected count
+at each depth with \(A+K>L\) is \(\mathbb P(A+K>L)\).
+Sum over depths at most \(n\) and divide by \eqref{eq:size}.
+At a non-\(o\) vertex in the blob rooted at \(u\),
+let \(j\) be the number of reduced vertices already processed.
+The original outside stack at \(u\) is unchanged, and the
+internal path adds at most \(A_u+1\).
+At reduced index \(j\) the outside stack at \(u\) is also
+unchanged and at most \(K_u\) frontier children remain;
+any earlier frontier subtree is finished before this non-frontier
+visit. Thus the same uniform stack comparison holds at all
+original times indexed by \(j\), with an extra \(O_{\mathbb P}(\log n)\)
+error. At original time \(k\), the sum of sizes of the processed
+\(j\) blobs exceeds \(k\) by only the still-unprocessed
+vertices of blobs rooted on the current ancestry chain.
+There are \(O_{\mathbb P}(\sqrt n)\) of these, so the
+difference is \(O_{\mathbb P}(\sqrt n\log n)=o_{\mathbb P}(n)\)
+uniformly. The bridge estimate for \(A\) then yields
+\(\sup_k|j/m-k/n|\to0\) in probability. Therefore
+\begin{equation}
+ S_{\rm original}(\lfloor nt\rfloor)/\sqrt n
+ \Rightarrow d\,\mathbf e(t),\qquad d=\frac pq\sqrt{v/a}>0 .
+ \label{eq:stacklimit}
+\end{equation}
+
+For an initial type different from \(o\), the initial blob
+before reaching \(o\) again has exponential size \(A_0\)
+and frontier count \(K_0\). Its frontier trees are independent
+copies of the \(o\)-tree. Given \(A_0\le n/2\), \(K_0=k\ge1\),
+the mass that their total is \(n-A_0\) is at most
+\(C k^{5/2}n^{-3/2}\): one size is at least \(n/(2k)\);
+sum over its identity and condition on all others, using
+\eqref{eq:size}. The event \(A_0>n/2\) is exponentially small.
+Dividing by \eqref{eq:size} and using the exponential blob
+tails makes \(A_0,K_0\) tight. For bounded \(A_0,k\), the event
+another component of size \(>L\) besides the largest has
+mass at most \(C_k n^{-3/2}\mathbb P_o(|T|>L)\),
+by the same conditioning. Let \(L\to\infty\).
+Thus there is one giant \(o\)-tree of size \(n-O_{\mathbb P}(1)\)
+and tight remainder; the DFS time and stack shift due to the
+remainder is bounded by its size. This proves \eqref{eq:stacklimit}
+with the same \(d\) for every initial type.
+
+We will also use the subGaussian height bound for critical
+finite-exponential-moment multitype trees of
+Addario-Berry--Beltran--Stufler--Th\'evenin
+\cite[Theorem 1.4, Eq.~(1.5)]{abbst2025},
+applied with unit weights on all types, to obtain uniformly
+\begin{equation}
+ \mathbb P_i(\max S>z\mid |T|=l)\le C e^{-c z^2/l}.
+ \label{eq:small}
+\end{equation}
+Indeed, for our binary/unary tree \(S\le1+\)height.
+Adjust the constants for the finite type set and additive one.
+This recent height theorem is a cited ingredient.
+
+\section{Boundary compression and the excursion regime}
+Choose \(b=\max(1,|x|,|y|)\) and put
+\(\mathcal B=\{w\in\mathcal L:|w|\le b\}\), a finite set.
+Compress the path between successive visits to \(\mathcal B\).
+Each macro is an original one-step move in \(\mathcal B\),
+or a push to length \(b+1\) followed by a first-passage tree
+of an active type \(i\). Suffix invariance gives its exact
+weight \(z pH_i(z)\); one-step macros have weight \(zp\).
+Let \(A(z)\) be the finite matrix of their weights,
+summing over the finitely many labels.
+It is irreducible by accessibility/return to the empty word.
+The restricted Green matrix is \(G_{\mathcal B}(z)=(I-A(z))^{-1}\).
+By convergence for \(0<z<R\), \(\rho(A(R))\le1\).
+It is strictly below one when the Green matrix is finite
+at \(R\) (\(\beta=3/2\)), and equals one when \(G_{xx}(R)=\infty\)
+(\(\beta=1/2\)). Deleting any one row and column, in particular
+\(x\), gives a subcritical principal matrix at \(R\).
+
+At \(z=R\) each macro is weighted by \(R^{\rm duration}\).
+Given a labeled boundary sequence, the normalized durations
+are independent, either deterministic one or one plus an
+independent tilted first-passage tree size. The tree law and
+\eqref{eq:size} give the common local upper bound
+\(C(l+1)^{-3/2}\) on their masses.
+For a sequence of \(k\) macros the mass at total length \(n\)
+is thus at most \(C k^{5/2}(n+1)^{-3/2}\), by picking a duration
+at least \(n/k\) and conditioning on the others.
+For bounded \(k\), the mass when another duration besides the
+largest exceeds \(L\) is \(O_k(n^{-3/2})\) times the largest
+single-macro tail probability at \(L\), tending to zero
+relative to \(n^{-3/2}\).
+Whenever the weighted skeleton mass at \(R\) decays exponentially
+in \(k\), these bounds and a total coefficient of order
+\(n^{-3/2}\) show that, conditioned on length \(n\), the number
+of labels is tight and one macro has duration
+\(n-O_{\mathbb P}(1)\). This argument uses a finite number
+of labels and their uniform local upper bounds.
+
+In the \(\beta=3/2\) case all boundary skeletons from \(x\) to \(y\)
+have exponentially decaying total mass \((A(R)^k)_{xy}\).
+The normalizing tilted length-\(n\) mass is
+\(R^n p^{(n)}(x,y)\sim C_{xy}n^{-3/2}\).
+The preceding argument leaves one giant first-passage tree
+whose shape is \eqref{eq:stacklimit}. Finite boundary offsets
+and tight remainder disappear in the normalized path.
+This proves the excursion case.
+
+\section{First returns in the bridge regime}
+Suppose \(\rho(A(R))=1\). Fix \(x\), let
+\(D=\mathcal B\setminus\{x\}\), and denote its principal
+submatrix by \(A_D\). The first-return generating function is
+\[
+ F_x(z)=A_{xx}(z)+A_{xD}(z)(I-A_D(z))^{-1}A_{Dx}(z).
+\]
+The subcriticality of \(A_D(R)\) implies exponential decay
+in the number of first-return macros and no inverse-matrix
+poles on \(|z|\le R\) (use \(|A_D(z)|\le A_D(R)\)).
+Since \(G_{xx}(R)=\infty\), \(F_x(R)=1\).
+The source's square-root expansions of the \(H_i\)'s give
+\(F_x(z)=1-\gamma\sqrt{1-z/R}+O(1-z/R)\),
+\(\gamma>0\), at its unique dominant singularity.
+Positivity follows because some first return uses a push
+above \(b\): an accessible path visiting above \(b\) and
+returning can be split at \(x\); at least one segment uses
+a tree macro. Such heights are accessible since the two
+branch-point regimes are impossible for a finite-state chain.
+The nonnegative derivative of the subcritical macro sum at
+\(R\) thus makes the square-root coefficient strictly positive.
+Let \(f_l=R^l\mathbb P_x(\tau_x^+=l)\) be the resulting
+probability distribution, and \(u_l=R^l p^{(l)}(x,x)\),
+\(u_0=1\), its renewal mass. Since \(G_{xx}=1/(1-F_x)\),
+algebraic transfer gives
+\begin{equation}
+ f_l\sim c_0 l^{-3/2},\qquad u_l\sim b_0 l^{-1/2},\qquad
+ c_0 b_0=1/(2\pi)
+ \label{eq:renewal}
+\end{equation}
+with \(c_0=\gamma/(2\sqrt\pi)\), \(b_0=1/(\gamma\sqrt\pi)\).
+Global bounds with \(l+1\) in place of \(l\) follow.
+
+The first-return skeleton is subcritical after excluding \(x\),
+so the same one-giant-macro argument proves convergence of
+its length-\(l\) conditioned wordlength path, after subtracting
+\(|x|\) and dividing by \(\sqrt l\), to \(d\mathbf e\).
+We also need the uniform bound
+\begin{equation}
+ \mathbb P_x\bigl(\max_{j\le l}\big||X_j|-|x|\big|>z
+      \mid \tau_x^+=l\bigr)\le C e^{-c z^2/l}.
+ \label{eq:retbound}
+\end{equation}
+Given the skeleton and durations, \eqref{eq:small} applies
+to each tree macro of duration at most \(l\), so a union
+bound gives \(Ck e^{-c z^2/l}\) for \(k\) macros,
+absorbing the bounded boundary height in the constants.
+The conditional expected \(k\) is uniformly bounded:
+use exponential skeleton mass times the bound
+\(C k^{5/2}(l+1)^{-3/2}\) and divide by \(f_l\),
+with \eqref{eq:renewal} and finitely many small admissible
+\(l\) absorbed. This proves \eqref{eq:retbound}.
+
+\section{Marked renewal bridges at every scale}
+For a path from \(x\) to \(x\) of length \(n\), split at all
+visits to \(x\). The tilted excursion lengths form an iid
+renewal process with law \(f_l\), conditioned to renew at
+\(n\), with normalizer \(u_n\). Conditional shapes are independent.
+(The tilt product is \(R^n\) on every path.)
+For \(q\) specified ordered distinct excursion intervals,
+write their positive lengths as \(l_1,\ldots,l_q\) and their
+\(q+1\) intervening gaps (including endpoints) as \(g_0,\ldots,g_q\).
+The joint probability that these intervals occur is exactly
+\begin{equation}
+ \frac{\prod_{i=1}^q f_{l_i}\prod_{i=0}^q u_{g_i}}{u_n},
+ \qquad \sum l_i+\sum g_i=n .
+ \label{eq:factorial}
+\end{equation}
+Fix \(\epsilon>0\), retaining intervals of length at least
+\(\epsilon n\), at most \(\lfloor1/\epsilon\rfloor\) in number.
+By \eqref{eq:renewal}, their ordered factorial moment
+measures on the normalized interval coordinates converge
+to the density
+\[
+ (c_0b_0)^q\prod_i l_i^{-3/2}\prod_i g_i^{-1/2}
+\]
+on the normalized domain, with \(2q\) free coordinates.
+On gaps \(\ge\delta n\) this is directly Riemann-sum convergence
+from \eqref{eq:factorial}, each grid weight being \(n^{-2q}\)
+times its limiting density. To control any \(g_i\le\delta n\),
+bound the retained \(f\)'s by \(C_\epsilon n^{-3q/2}\),
+choose \(q-1\) lengths freely and fix the other via the sum
+constraint. Sum all \(q+1\) gaps independently with
+\(u_g\le C(g+1)^{-1/2}\); one small gap has total
+\(O(\sqrt{\delta n+1})\) and the others \(O(\sqrt n)\).
+Division by \(u_n\) bounds the discarded weight by
+\(C_{q,\epsilon}(\sqrt\delta+n^{-1/2})\).
+This controls the integrable singular boundaries including
+adjacent intervals and touching endpoints.
+The bounded number of retained intervals implies that the
+factorial moment measures determine the limit law, by finite
+expansion of the generating functional.
+Conditional first-return shape convergence is uniform for
+\(l\ge\epsilon n\) as \(n\to\infty\), so the analogous marked
+factorial moments converge with independent \(d\mathbf e\) marks.
+
+Compare this to the absolute simple symmetric random-walk
+bridge of length \(2n\), measuring return intervals in units
+of two steps. The first-return probabilities are
+\(f_l^{\rm ref}=(-1)^{l-1}\binom{1/2}{l}\), and the renewal
+masses are \(u_l^{\rm ref}=4^{-l}\binom{2l}l\).
+Their asymptotic prefactors have the same product
+\(1/(2\pi)\). The absolute first-return shapes, normalized
+by their square-root physical durations, converge to
+\(\mathbf e\) by the classical conditioned walk invariance
+principle. Hence the marked factorial limits of the retained
+intervals are the same in the two models after multiplying
+the reference shapes by \(d\).
+Gluing the marks, each multiplied by the square root of
+its normalized duration, with zero outside the retained
+intervals, is continuous at finite ordered positive-length
+intervals and continuous marks vanishing at endpoints.
+
+Omitted intervals have negligible normalized height.
+Indeed by \eqref{eq:factorial} for \(q=1\) and
+\eqref{eq:retbound}, the expected number of intervals of
+length \(l\le\epsilon n\) whose baseline-relative height
+exceeds \(\delta\sqrt n\) is at most (summed over \(l\))
+\[
+ C\sqrt n\sum_{l\le\epsilon n}(l+1)^{-3/2}
+                    e^{-c\delta^2 n/l}.
+\]
+Here \(\sum_{s=0}^{n-l}u_su_{n-l-s}\le C\) by convolution
+of inverse square-root bounds. By integral comparison
+with \(\int_0^\epsilon x^{-3/2}e^{-c\delta^2/x}\,dx\),
+this tends to zero as \(\epsilon\downarrow0\) uniformly
+in \(\limsup_n\).
+The absolute reference bridge converges to \(|B^{\rm br}|\)
+by the usual bridge FCLT, and its own omitted intervals
+have small height by the tight modulus of continuity
+on intervals of normalized length at most \(\epsilon\).
+Thus first taking \(n\to\infty\) for retained paths and
+then \(\epsilon\downarrow0\) proves the limit
+\(d|B^{\rm br}|\) for \(x\)-to-\(x\) paths.
+Adding back the bounded baseline \(|x|\) vanishes after scaling.
+
+Finally for \(x\ne y\), split at the last visit to \(x\).
+The terminal \(x\)-avoiding segment to \(y\) has tilted
+length masses \(b_l\) from the subcritical skeleton on
+\(D\); these are summable and satisfy
+\(b_l\le C(l+1)^{-3/2}\) by the macro-sum bound.
+Their sum is positive by accessibility.
+The pinned length distribution factors as \(u_{n-l}b_l\)
+up to normalization, whose denominator is bounded below
+by a constant times \(u_n\) by selecting any fixed
+admissible \(l\).
+For \(l\le n/2\), \(u_{n-l}/u_n\le C\), so summability
+bounds the tail; for \(l>n/2\) the summed numerator is at
+most \(Cn^{-3/2}\sum_{j\le n/2}u_j=O(n^{-1})=o(u_n)\).
+Thus the terminal length is tight; the preceding path
+is an \(x\)-to-\(x\) bridge of length \(n-O_{\mathbb P}(1)\).
+The terminal path and time change vanish after scaling.
+This completes the proof for all fixed endpoints.
+The original jumps in wordlength have size at most one,
+so linear interpolation and step paths have the same
+continuous limiting laws.
+
+\section*{AI Usage}
+OpenAI Dot developed the chronological grammar and blob-stack
+comparison, the macro compression and marked-renewal bridge
+proof, and checked the exact primary and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source,
+critical tilt, lattice bridge, chronological stack and clock,
+local one-giant-component argument, renewal prefactors,
+marked factorial measures and small-excursion control.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
