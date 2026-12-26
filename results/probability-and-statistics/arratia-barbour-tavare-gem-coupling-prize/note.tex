@@ -10,280 +10,291 @@
 \maketitle
 
 \begin{abstract}
-Arratia, Barbour and Tavar\'e conjectured that their
-common-uniform coupling of age-ordered permutation cycles
-with the GEM distribution has optimal logarithmic
-$\ell_1$ cost. We disprove this by a local, equal-probability
-relabeling of two-step blocks. It preserves the exact
-discrete and continuous marginal processes and saves a
-strictly positive amount of expected cost per logarithmic
-unit of permutation size.
+Arratia, Barbour and Tavar\'e conjectured that their coupling of
+age-ordered permutation cycles with GEM has the smallest possible
+logarithmic cost. We disprove this by exchanging two equal-probability
+events within each pair of steps. A harmonic-number identity counts the
+opportunities for improvement. The same identity gives a direct proof of
+the authors' Theorem~5.1 on the cost of their coupling.
 \end{abstract}
 
 \section{Original question}
-For a uniformly random permutation of $n$ objects,
-list its cycle lengths $A_i^{(n)}$ in age order:
-the first cycle contains the first object, the second
-contains the first object outside that cycle, and so on.
-Pad by zeros. Write $(A_i)_{i\ge1}$ for the
-GEM$(1)$ sequence. In \cite{abt06}, the distance
-for a coupling of these processes is
+List the cycle lengths $A_i^{(n)}$ of a uniform permutation of $n$ objects
+by repeatedly taking the cycle containing the least unused label.
+Pad the list with zeros. Let $(A_i)$ have the GEM$(1)$ law obtained by
+successively breaking off independent uniform fractions of a unit stick.
+For a coupling of these lists, write
 \[
- d_{\mathrm{GEM}}(n)=
- \mathbb E\sum_{i\ge1}|A_i^{(n)}-nA_i|.
+ d_{\mathrm{GEM}}(n)=\mathbb E\sum_{i\ge1}|A_i^{(n)}-nA_i|.
 \]
-Their Theorem 5.1 proves that the common-uniform
-coupling specified in (5.2)--(5.4) has cost
-$\mathbb E|Q|\log n$ asymptotically, with $Q$
-as in their (5.12). They conjectured its optimality:
+For independent uniform variables $V_0,V_1,\ldots,W_1,W_2,\ldots$, set
+\[
+ Q=-V_0+\sum_{j\ge1}V_j\prod_{i=1}^{j}W_i,\qquad
+ q=\mathbb E|Q|.
+\]
+Arratia, Barbour and Tavar\'e (ABT) proved that their common-uniform
+coupling has limiting cost $q$ per unit of $\log n$
+\cite[Theorem~5.1 and (5.12)]{abt06}. They asked whether it is optimal.
 \begin{slopquestion}
 \textquotedblleft Any coupling of the age-ordered cycle lengths
 with the GEM has
 $\liminf_{n\to\infty}(\log n)^{-1}d_{\mathrm{GEM}}(n)
-\ge\mathbb E|Q|$. \textquotedblright
-\slopquestionsource{\href{https://user.math.uzh.ch/barbour/pub/Barbour/ABT_ThreeCouplings.pdf\#page=4}
- {Arratia--Barbour--Tavar\'e, author preprint, p.~4, \S1.1};
- a historical \$100 conjecture.}
+\ge\mathbb E|Q|$, where $Q$ is specified by (5.12).\textquotedblright
+\slopquestionsource{\href{https://user.math.uzh.ch/barbour/pub/Barbour/ABT_ThreeCouplings.pdf\#page=4}{ABT, author preprint, p.~4, \S1.1, \$100 conjecture}}
 \end{slopquestion}
-The indexed author preprint gives the question
-and constant explicitly; the final journal article
-appeared in 2006.
 
 \begin{theorem}
-There is a coupling of age-ordered permutation cycles
-and GEM for every $n$ such that
+There is a family of couplings, using the same GEM sample for all $n$, with
 \[
  \limsup_{n\to\infty}\frac{d_{\mathrm{GEM}}(n)}{\log n}
- \le\mathbb E|Q|-\delta
+ \le q-\frac{10^{-19}}{32}.
 \]
-for an absolute $\delta>0$. In particular, the
-conjectured lower bound fails. One may take
-$\delta=10^{-19}/32$.
 \end{theorem}
 
+The exchange and the estimate of its gain occupy Sections~2--4.
+Section~5 proves the natural-cost limit directly, so the argument is
+self-contained.
+
 \section{An exact two-step exchange}
-Start from the authors' coupling: let $(U_i)$ be iid
-uniform on $(0,1)$, and define the integer and
-continuous residual processes
+In ABT's coupling \cite[(5.2)--(5.4)]{abt06}, use independent uniforms
+$U_i$ on $[0,1)$ to define two remaining lengths
 \[
- M_0=C_0=n,\quad M_i=\lfloor M_{i-1}U_i\rfloor,
- \quad C_i=C_{i-1}U_i.
+ M_0=C_0=n,\qquad
+ M_i=\lfloor M_{i-1}U_i\rfloor,\qquad C_i=C_{i-1}U_i.
 \]
-Then $M_{i-1}-M_i$ and $C_{i-1}-C_i$ have the required
-discrete and continuous sequence laws. Indeed a
-uniform permutation on $m$ objects has first cycle
-length uniform on $\{1,\dots,m\}$ and uniformly
-distributed residual permutation after relabeling.
-Both sequences sum to $n$ almost surely.
-Write $e_i=C_i-M_i\ge0$. Since
-\[
- e_i=e_{i-1}U_i+\{M_{i-1}U_i\},
-\]
-the conditional mean is at most $e_{i-1}/2+1/2$;
-the fractional part is uniform for a positive
-integer residual and zero when it is zero.
-Thus $\mathbb Ee_i\le1$.
+The decrements of $C$ are the scaled GEM pieces. The decrements of $M$
+have the cycle law. Indeed, the first cycle of a permutation of $m>0$
+objects has length $a$ in
+$\binom{m-1}{a-1}(a-1)!(m-a)!=(m-1)!$ permutations for each $1\le a\le m$.
+After relabeling, the remaining permutation is uniform. Both residuals
+decrease to zero almost surely, since $M$ decreases strictly while positive
+and $\mathbb E C_i=n2^{-i}$.
 
-Partition the steps into pairs, starting at indices
-$i=0,2,4,\dots$. At the start of a block write
-$m=M_i$, $c=C_i=m+e$ and let $U,V$ be the next
-two continuous uniforms.
-Put
+Group successive steps in pairs. A block starts with $M=m$ and
+$C=m+e$, where $e\ge0$. For fresh uniforms $U,V$, put
 \[
- k=\lfloor m U\rfloor,\quad l=\lfloor k V\rfloor,
- \quad q_1=mU-k,\quad q_2=kV-l.
+ k=\lfloor mU\rfloor,\quad l=\lfloor kV\rfloor,\quad
+ q_1=mU-k,\quad q_2=kV-l.
 \]
-For $k>0$ and $0\le l<k<m$, the cell $(k,l)$
-has probability $1/(mk)$ conditional on the past,
-and $(q_1,q_2)$ within it is uniform on the unit
-square. This follows directly by changing variables
-$U=(k+q_1)/m$, $V=(l+q_2)/k$.
+Given the past, each cell $0\le l<k<m$ has mass $1/(mk)$.
+Within it $(q_1,q_2)$ is uniform on the unit square by the change of
+variables $U=(k+q_1)/m$, $V=(l+q_2)/k$.
 
-When $m\ge10^4$ and $e\in[0.99,1.01]$, perform
-the following exchanges; otherwise leave the pair
-unchanged. For each even integer $k\in[0.49m,0.50m]$
-and each integer $l\in[0.49k,0.50k]$, consider:
+Call a start good if $m\ge10^4$ and $0.99\le e\le1.01$.
+At such a start take every even $k\in[0.49m,0.50m]$ and every integer
+$l\in[0.49k,0.50k]$. Exchange the two labels in the following table.
+Each row uses the fractional parts of its own natural cell.
 \[
-\begin{array}{c|c|c|c}
- &\text{natural pair}&q_1&q_2\\ \hline
- A&(k,l)&[0.98,0.99]&[0,0.01k/(k+1)]\\
- B&(k+1,l)&[0,0.01]&[0.98,0.99]
+\begin{array}{c|c|c|c|c}
+ &\text{cell}&q_1&q_2&\text{output}\\ \hline
+ A&(k,l)&[0.98,0.99)&[0,0.01k/(k+1))&(k+1,l)\\
+ B&(k+1,l)&[0,0.01)&[0.98,0.99)&(k,l)
 \end{array}
 \]
-where the fractional coordinates in row $B$ are
-relative to its own natural pair. Both events have
-conditional probability $10^{-4}/(m(k+1))$.
-Output the integer pair $(k+1,l)$ on $A$ and
-$(k,l)$ on $B$, and otherwise the natural pair.
-The continuous uniforms are unchanged.
+Leave all other labels and all continuous uniforms unchanged. The two
+rectangles each have conditional mass $10^{-4}/(m(k+1))$. They are
+disjoint across exchanges by parity and the cell labels, and
+$l<k<k+1<m$. Thus every bounded test of the two integer residuals has
+unchanged conditional expectation. Their conditional law depends only on
+$m$. Induction over blocks proves equality of the entire discrete laws,
+including the intermediate states. On each path the even endpoints agree.
 
-All exchanges are valid, disjoint (by parity and
-the pair labels), and preserve exactly the conditional
-law of the integer output pair given the full past:
-equal masses are exchanged between the two labels.
-The conditional law is the original two-step
-Markov kernel, depending only on the integer
-start $m$. In particular the entire modified
-integer process, by induction over blocks,
-has the correct law, including its intermediate
-states. All integer even endpoints remain equal
-to their natural counterparts pathwise.
-The continuous sequence is exactly unchanged.
+\section{A gain on both rectangles}
+The natural errors after the first and second steps are
+$d_1=eU+q_1$ and $d_2=d_1V+q_2$. With endpoints fixed, the block cost
+as a function of its middle error $d$ is
+\[
+ L(d)=|e-d|+|d-d_2|.
+\]
+The exchange changes $d_1$ to $d_1-1$ on $A$ and to $d_1+1$ on $B$.
+In both cells $0.48\le U,V\le0.52$, by the bounds on $k,l$ and
+$m\ge10^4$. Substitution gives
+\[
+ \begin{array}{c|cc}
+     & d_1 & d_2\\ \hline
+ A &[1.4552,1.5152]&[0.698496,0.797904]\\
+ B &[0.4752,0.5352]&[1.208096,1.268304]
+ \end{array}
+\]
+On $A$ we have $d_1>e>d_2>d_1-1$, and on $B$ we have
+$d_1<e<d_2<d_1+1$. Hence the respective savings satisfy
+\[
+ \begin{aligned}
+ L(d_1)-L(d_1-1)&=4d_1-2e-2d_2-2>0.20,\\
+ L(d_1)-L(d_1+1)&=2e+2d_2-4d_1-2>0.25.
+ \end{aligned}
+\]
+There are at least $0.004m$ eligible even $k$ and at least $0.008k$
+eligible $l$ for each, since $k\ge4900$. The $A$ rectangles alone have
+conditional probability at least
+\[
+ \sum_{k\ \mathrm{eligible}}\frac{10^{-4}(0.008k)}{m(k+1)}
+ \ge 1.6\cdot10^{-9}.
+\]
+Thus every path saves a nonnegative amount and each good start gives
+conditional expected saving at least $\gamma=10^{-10}$.
 
-\section{A uniform cost improvement}
-Write $d_1=eU+q_1$, $d_2=d_1V+q_2$ for the
-continuous minus natural integer middle and
-final residuals in the block. The two-cycle cost is
+\section{Counting good starts}
+Write $H_m=\sum_{i=1}^m1/i$, with $H_0=0$. A single step from $m>0$
+lowers the expected harmonic number by exactly one, since
 \[
- |e-d_1|+|d_1-d_2|.
+ \mathbb E H_k=\frac1m\sum_{k=0}^{m-1} H_k
+ =\frac1m\sum_{i=1}^m\frac{m-i}{i}=H_m-1.
 \]
-On $A$ we replace $d_1$ by $d_1-1$, and on $B$
-by $d_1+1$, without changing the boundary values
-$e,d_2$. In either event $U,V\in[0.48,0.52]$.
+The new error has mean at most $(e+1)/2$, since $q_1$ is uniform when
+$m>0$ and zero otherwise. For a block, including at $m=0$, this gives
+\[
+ \mathbb E H_l\ge H_m-2,\qquad \mathbb E d_2\le e/4+3/4.
+\]
 
-On $A$ the elementary bounds are
+\paragraph{Reaching a good start.}
+Suppose $m\ge R=10^8$ and $0\le e\le4$. Select an even
+$k\in[m/1000,m/500]$, an integer $l\in[k/4,k/2]$, and
 \[
- 1.4552\le d_1\le1.5152,\qquad
- 0.698496\le d_2\le0.797904.
+ q_1\in[0,0.008),\qquad q_2\in[0.99,0.999).
 \]
-In particular $d_1>e>d_2>d_1-1$. The old cost
-minus new cost is
-\[
- 4d_1-2e-2d_2-2
- \ge 4(1.4552)-2(1.01)-2(0.797904)-2>0.20.
-\]
-On $B$,
-\[
- 0.4752\le d_1\le0.5352,\qquad
- 1.208096\le d_2\le1.268304.
-\]
-Here $d_1<e<d_2<d_1+1$, and the saving is
-\[
- 2e+2d_2-4d_1-2
- \ge2(0.99)+2(1.208096)-4(0.5352)-2>0.25.
-\]
-Outside the exchanged events there is no change.
-The saving is consequently nonnegative on every
-path and exceeds $0.1$ on every exchanged path.
+There are at least $0.0004m$ such $k$ and $k/4$ such $l$ for each.
+The probability is at least
+$0.0004(0.008)(0.009)/4>10^{-9}=:\eta$.
+Here $k\ge10^5$, $l\ge10^4$, $U\le0.00225$ and $V\le0.51$.
+So $d_1\le0.017$ and $0.99\le d_2\le0.999+0.51(0.017)<1.01$.
+The next start is good.
 
-For $m\ge10^4$ there are at least $0.004m$ eligible
-even $k$, and for each, at least $0.008k$ eligible $l$.
-The total conditional probability of an exchange is
-at least
+\paragraph{Counting all opportunities.}
+Let $g(m,e)$ indicate a good start and let $N(m,e)$ be the expected
+number of good starts from this state, including the present one.
+Only finitely many can occur because the integer residual decreases.
+We claim
 \[
- 2\cdot10^{-4}\sum_{k\ {\rm eligible}}
-  \frac{0.008k}{m(k+1)}
- \ge 2\cdot10^{-4}(0.004)(0.008)/2
- =3.2\cdot10^{-9}.
+ N(m,e)\ge g(m,e)+\frac{\eta}{4}(H_m-H_R-2e).
 \]
-It follows that the conditional expected saving is
-at least $\gamma=10^{-10}$ at every good start
-$m\ge10^4$, $e\in[0.99,1.01]$.
+For $m\le R$ the correction is nonpositive. Otherwise use induction on
+$m$ in $N(m,e)=g(m,e)+\mathbb E N(l,d_2)$. The expected change in
+$H_m-2e$ over a block is at least $3e/2-7/2$. For $e>4$ this is positive.
+For $e\le4$ the term $\mathbb E g(l,d_2)\ge\eta$ covers the possible
+loss of at most $7\eta/8$. This proves the claim.
 
-\section{A positive fraction of logarithmic blocks}
-Let $J=\lfloor(\log n)/4\rfloor$. Because
-\[
- -\log(C_J/n)=\sum_{j=1}^J(-\log U_j)
-\]
-has mean and variance $J$, Chebyshev gives
-$\mathbb P(C_J<n^{1/2})=O((\log n)^{-1})$.
-Uniformly for $j\le J$, we have $C_j\ge C_J$
-and $\mathbb Ee_j\le1$. Markov's inequality yields
-\[
- \mathbb P(M_j\ge10^7,\ e_j\le4)
- \ge 3/4-o(1)\ge1/2
-\]
-for all sufficiently large $n$.
-
-There is a uniform positive probability to obtain
-a good endpoint after two steps from any such
-state. Indeed, suppose $m\ge10^7$ and $0\le e\le4$.
-First select the integer cell
-$k\in[0.011m,0.019m]$ and
-$q_1\in[0,0.005]$. This has probability at least
-$0.007(0.005)$; on it $U\in[0.01,0.02]$ and
-$e_1=eU+q_1\le0.085$.
-Conditional on that step, select
-\[
- l\in[0.46k,0.54k],\qquad
- q_2\in[1-e_1/2-0.004,1-e_1/2].
-\]
-The fractional interval is admissible and has
-length $0.004$; the conditional probability is
-at least $0.07(0.004)$, and $V\in[0.45,0.55]$.
-The final residual is $l\ge0.46(0.011)m\ge10^4$.
-Its error lies in
-\[
- e_1V+q_2\in[0.99175,1.00425]\subset[0.99,1.01].
-\]
-Together these events have probability exceeding
-$\eta=10^{-9}$. This calculation concerns the
-natural virtual path, and the actual modified
-even endpoints coincide with it.
-
-Thus every even index $j=2,4,\dots\le J$ is
-a good start with probability at least $\eta/2$.
-There are at least $(\log n)/16$ such starts for
-large $n$. Because each block saves a nonnegative
-amount pathwise, linearity of expectation, without
-any independence requirement, proves
+Since $H_n\ge\log n$, we have $N(n,0)\ge(\eta/32)\log n$ for all
+sufficiently large $n$. The sum of either list of decrements is at most
+$n$ on every path, so each total cost is bounded by $2n$. Summing the
+conditional gains, with no independence assumption on the savings, gives
 \[
  d_{\mathrm{new}}(n)\le d_{\mathrm{natural}}(n)
- -\frac{\gamma\eta}{32}\log n .
+       -\frac{\gamma\eta}{32}\log n .
 \]
-Both total distances are finite and bounded by $2n$
-pathwise prior to taking expectations. The credited
-Theorem 5.1 in \cite{abt06} gives
-$d_{\mathrm{natural}}(n)/\log n\to\mathbb E|Q|$.
-Setting $\delta=\gamma\eta/32$ completes the proof.
 
-\section{Related work and scope}
-The natural coupling, its cost constant, and the
-sorted Poisson--Dirichlet coupling results are due to
-Arratia, Barbour and Tavar\'e. Our exchange corrects
-only the conjectured age-ordered optimality. No
-numerical value of $Q$ is used; our explicit positive
-gain is conservative, not optimized. We make no
-claim about the exact optimal GEM constant, sorted
-PD, or random-integer prime factors. Gnedin~\cite{gnedin26} refutes a different assertion in
-\cite{abt06} about the order type of infinite size-biased
-orders. Haddad and Koukoulopoulos~\cite{hk25} establish the
-optimal order of the coupling for the sorted prime factors
-of a random integer. Neither addresses the leading cost
-coefficient for age-ordered permutation cycles. The exact
-historical wording was verified in the publicly
-indexed author preprint; the publisher's article
-metadata were accessed, but the final PDF was not
-visually inspected. A targeted search for the exact
-conjecture and subsequent solutions, including the
-Left to Solve catalogue, did not identify a later
-direct resolution.
+\section{A direct proof of ABT Theorem 5.1}
+We prove $d_{\mathrm{natural}}(n)/\log n\to q$.
+Let $D(m,x)$ be the natural expected cost from residuals $m$ and
+$m+x$, for $x\ge0$. The total masses give
+$x\le D(m,x)\le 2m+x$, including $D(0,x)=x$.
+If $(k,x')$ is the state after one step, then
+\[
+ D(m,x)=\mathbb E\big[|x-x'|+D(k,x')\big].
+\]
+The term $qH_m$ pays $q$ per step in expectation while $m>0$.
+We construct a correction depending on $x$ to account for the difference
+between that constant and the actual cost.
 
-\clearpage
-\section*{Formal verification}
-The complete refutation has been formalized in Lean 4.29.0.
-The formal development proves the exact permutation and GEM marginals,
-the two-step exchange and its logarithmic improvement, and also the
-natural-cost limit from Theorem~5.1 of \cite{abt06} by a separate
-argument. In particular, it does not take that limit as a hypothesis.
-The final declaration \texttt{ABT.refutation} depends only on
-Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
-and \texttt{Quot.sound}).
-The \href{https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/ABT.lean}{formal theorem}
-and \href{https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/README.md}{proof-to-Lean crosswalk and reproduction instructions}
-are available in the repository.
+\paragraph{The stationary error.}
+Let $Y=V_1+W_2V_2+W_2W_3V_3+\cdots$. Its terms have means
+$2^{-1},2^{-2},\ldots$, so the sum is finite almost surely with mean
+one. For fresh independent uniforms $W,V$, put $Z_x=Wx+V$.
+Then $Z_Y$ has the law of $Y$. By uniformity of $1-W$,
+\[
+ \mathbb E|Y-Z_Y|=\mathbb E|(1-W)Y-V|=\mathbb E|W_1Y-V_0|=q.
+\]
+
+\paragraph{A finite correction.}
+For an integer $t\ge0$, define
+\[
+ B_0(x)=x,\qquad
+ B_{t+1}(x)=\mathbb E\big[|x-Z_x|+B_t(Z_x)\big].
+\]
+The terminal charge $B_0(x)=x$ gives $x\le B_t(x)\le x+2t$
+by induction, since $x\le|x-Z_x|+Z_x\le x+2$.
+Each $B_t$ is 1-Lipschitz. Indeed, using the same $W,V$ at $x,y$
+bounds the changes of the two terms by $(1-W)|x-y|$ and $W|x-y|$.
+
+Set $b_t=B_{t+1}-B_t$. The first difference $b_0$ is 2-Lipschitz.
+Each subsequent difference satisfies
+$b_{t+1}(x)=\mathbb E b_t(Z_x)$, so its Lipschitz constant is at most
+half the previous one. Stationarity gives $\mathbb E b_t(Y)=q$.
+Consequently, with $r_t=2(1/2)^t$,
+\[
+ |b_t(x)-q|\le r_t\mathbb E|x-Y|\le r_t(x+1).
+\]
+
+\paragraph{Rounding within a cell.}
+For $m>0$ use the same $W,V$ to set $k=\lfloor mW\rfloor$ and
+$U=(k+V)/m$. Then $U$ is uniform, $\lfloor mU\rfloor=k$ and the
+natural next error is $x'=Ux+V$. This is the cell construction of
+ABT \cite[(5.14)--(5.15)]{abt06}. Since $|U-W|\le1/m$,
+replacing $Z_x$ by $x'$ changes $|x-Z_x|+B_t(Z_x)$ by at most $2x/m$.
+For $F(m,x)=B_t(x)+qH_m$, the harmonic identity therefore gives
+\[
+ \left|\mathbb E\big[|x-x'|+F(k,x')\big]-F(m,x)\right|
+ \le 2x/m+r_t(x+1).
+\]
+
+\paragraph{Summing the errors.}
+Fix $t$ and an integer $M>2/r_t$. We claim that
+\[
+ |D(m,x)-F(m,x)|\le C+4r_t(H_m+x),\qquad C=2M+2t+qH_M.
+\]
+For $m\le M$ this follows from the mass bounds on $D$ and the bounds
+on $B_t$. For $m>M$, the one-step error above is at most $2r_t(x+1)$.
+On the other hand,
+\[
+ \mathbb E(H_k+x')\le H_m-1+(x+1)/2
+                  =H_m+x-(x+1)/2 .
+\]
+Thus the expected decrease of $4r_t(H_m+x)$ covers the entire one-step
+error. Apply the recursion for $D$, the triangle inequality and the
+induction hypothesis at $k<m$ to prove the claim.
+
+Set $m=n$ and $x=0$. Since $\log n\le H_n\le1+\log n$, division by
+$\log n$ gives
+\[
+ \limsup_{n\to\infty}
+ \left|\frac{D(n,0)}{\log n}-q\right|\le 4r_t .
+\]
+Letting $t$ tend to infinity proves ABT Theorem~5.1. Combining this
+limit with Section~4 and $\gamma\eta=10^{-19}$ proves Theorem~1.
+In particular, the new limsup is strictly below the proposed lower
+bound on the liminf.
+
+\section{Related Work}
+ABT \cite{abt06} introduced the common-uniform coupling and proved
+its cost asymptotic. Their proof of Theorem~5.1 compares errors up
+to a time near $\log n$ and estimates the remaining terms.
+Section~5 uses their within-cell construction but sums the errors
+by induction on the integer residual. The exchange addresses the
+age-ordered conjecture alone. The optimal coefficient remains unknown.
+
+Gnedin \cite{gnedin26} treats the order type of infinite size-biased
+orders. Haddad and Koukoulopoulos \cite{hk25} settle the optimal
+order for the coupling of sorted prime factors of a random integer.
+Those questions are distinct from the present one.
+
+\section*{Lean verification}
+The \href{https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/ABT.lean\#L31-L43}{counterexample and refutation}
+and the \href{https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/ABT/Limit.lean\#L25-L43}{direct proof of the natural-cost limit}
+are fully verified in Lean 4.29.0 with Mathlib. The final declaration
+\texttt{ABT.refutation} depends only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/README.md}{proof guide} records the declarations,
+dependencies and build commands. No external mathematical theorem is assumed.
 
 \section*{AI Usage}
-OpenAI Dot developed the two-step equal-probability
-coupling exchange, proved the exact marginal
-preservation and uniform logarithmic cost gain, and
-checked the primary source and related literature. OpenAI Codex (Astra 6.3 Max) developed and verified the complete Lean proof, including alternative frequency and natural-limit arguments.
+OpenAI Dot developed the exchange and the original proof of the gain,
+and checked the primary source and related literature. OpenAI Codex
+(Astra 6.3 Max) formalized the result and developed the harmonic-number
+argument and the direct proof of the natural-cost limit.
 
 \section*{AI Reviewers}
-An independent OpenAI research agent checked the
-conditional pair law, equal-mass exchange, strict
-cost differences, uniform probability of good block
-starts, and summation of the expected gain.
+An independent OpenAI research agent checked the original exchange,
+conditional laws, cost bounds and summation of the gain.
 
 \bibliographystyle{plain}
 \bibliography{refs}

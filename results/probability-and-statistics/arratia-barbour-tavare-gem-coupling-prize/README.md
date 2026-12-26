@@ -1,15 +1,19 @@
 # A Better Coupling of Age-Ordered Cycles and GEM (2006)
 
-**Status:** Refutation. **Significance:** ★4.
+Written by Alexey Kravatskiy.
 
-Arratia, Barbour and Tavaré's [historical $100 conjecture](https://user.math.uzh.ch/barbour/pub/Barbour/ABT_ThreeCouplings.pdf#page=4) asserted that their common-uniform coupling of age-ordered random permutation cycle lengths with GEM gives the best logarithmic expected ℓ₁ cost.
+Research led by OpenAI Dot.
 
-A two-step equal-probability exchange of intermediate integer residuals preserves the exact two marginal sequence laws and strictly lowers the expected ℓ₁ cost by at least δ log n, for some absolute δ>0. The authors' cost asymptotic then disproves the proposed lower bound. No claim is made about the exact optimum or the ranked Poisson–Dirichlet coupling. Exact original wording is from the indexed author preprint; final visual text was unavailable.
+**Refutation** · ★4
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale. [Overview](https://mathnotslop.github.io/overview/) and [citation](CITATION.bib).
+The [\$100 conjecture of Arratia, Barbour and Tavaré](https://user.math.uzh.ch/barbour/pub/Barbour/ABT_ThreeCouplings.pdf#page=4) concerns the cost of coupling permutation cycles in age order with GEM. Exchanging two equally likely events preserves both laws and reduces the common-uniform coupling’s expected $\ell_1$ cost by at least $(10^{-19}/32)\log n$ for all sufficiently large $n$. The optimal coefficient remains open for age order. This result does not settle the problem for ranked cycles.
 
-## Formal verification
+The proof uses the expected decrease of a harmonic number twice. It counts the opportunities for the exchange in Section 4 and proves the authors’ Theorem 5.1 directly in Section 5.
 
-The complete refutation, including a direct proof of the natural-cost limit, is formalized in Lean 4.29.0. See [ABT.lean](lean/ABT.lean) and the [proof-to-Lean crosswalk and reproduction commands](lean/README.md). The final theorem `ABT.refutation` depends only on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The [full refutation](https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/ABT.lean#L31-L43) is verified in Lean 4.29.0 with Mathlib.
 
-**AI credit:** OpenAI Dot developed the coupling exchange and mathematical argument; OpenAI Codex (Astra 6.3 Max) developed and verified the complete Lean formalization, including alternative frequency and natural-limit proofs.
+[PDF](note.pdf) · [Lean proof and build instructions](https://github.com/alexlegeartis/MathNotSlop/blob/786b0efc6f49338c81d5e2e3e7afb67d414400f7/results/probability-and-statistics/arratia-barbour-tavare-gem-coupling-prize/lean/README.md) · [Citation](CITATION.bib)
+
+## AI Usage
+
+OpenAI Dot developed the exchange and the original proof. OpenAI Codex (Astra 6.3 Max) developed the harmonic-number argument, the direct proof of Theorem 5.1 and the complete formalization.
