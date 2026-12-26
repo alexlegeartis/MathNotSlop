@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Normality of digit concatenations for multiplicative divisor functions (2013)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pollack and Vandehey proved that concatenating the values of a multiplicative function \(f:\mathbb N\to\mathbb N\), with \(f(n)\mid n\), gives a normal number when \(\sum_{p:\,f(p)=p}\log p/p\) diverges. They left open the case of convergence over an infinite set of primes. We prove that in this case the concatenation is not normal in any integer base. The proof uses periodic truncation of prime-power data and a bound on the number of short words obtainable from periodic words by few insertions and deletions.
+\end{abstract}
+\begin{slopquestion}
+Does the digit concatenation remain normal when \(G=\{p:f(p)=p\}\) is infinite but \(\sum_{p\in G}\log p/p<\infty\), for multiplicative \(f\) with \(f(n)\mid n\)?
+\slopquestionsource{\href{https://www.pollack-math.net/phinormal4.pdf\#page=12}{Pollack and Vandehey (2013 preprint, 2015 publication), Section 5.1.1, p.~172 of the published version.}}
+\end{slopquestion}
+For an integer base \(g\ge2\), write \(W_g(f)\) for the infinite word obtained by concatenating, in order, the ordinary representations of \(f(1)\), \(f(2)\), and so on.
+
+\paragraph{Theorem.}
+If \(f:\mathbb N\to\mathbb N\) is multiplicative and \(f(n)\mid n\), then \(W_g(f)\) is normal if and only if
+\[
+  \sum_{p:\,f(p)=p}\frac{\log p}{p}=\infty.
+\]
+The divergent direction is the theorem in Section 5.1 of \cite{pollackvandehey}. We prove the converse in the stronger form that any positive-integer-valued multiplicative \(f\) with
+\[
+ S:=\sum_p\sum_{k\ge1}\frac{\log f(p^k)}{p^k}<\infty
+\]
+has a nonnormal concatenation in every base.
+
+\paragraph{Periodic approximation.}
+Set \(a_{p,k}=\log f(p^k)\ge0\). Under \(f(n)\mid n\), the \(k=1\) contribution to \(S\) is exactly the sum over \(G\). For \(k\ge2\), \(a_{p,k}\le k\log p\), and hence
+\[
+ \sum_p\sum_{k\ge2}\frac{a_{p,k}}{p^k}
+ \ll\sum_p\frac{\log p}{p^2}<\infty .
+\]
+Thus convergence of the sum over \(G\) implies \(S<\infty\), even if some \(f(p^k)>1\) for \(p\notin G\).
+
+By multiplicativity,
+\[
+ \log f(n)=\sum_{p,k}a_{p,k}\mathbf1_{\{p^k\parallel n\}} .
+\]
+For a finite rectangle \(R=\{(p,k):p\le M,\ 1\le k\le K\}\), define
+\[
+ F_R(n)=\prod_{\substack{(p,k)\in R\\p^k\parallel n}}f(p^k).
+\]
+It divides \(f(n)\) and is periodic of period \(Q=\prod_{p\le M}p^{K+1}\), since the retained exact valuations are determined modulo \(Q\). In particular \(U=W_g(F_R)\) is periodic, with digit period \(T=\sum_{n=1}^{Q}\ell_g(F_R(n))\), where \(\ell_g(t)=1+\lfloor\log_g t\rfloor\).
+
+Call \(n\) exceptional if there is some \((p,k)\notin R\) with \(a_{p,k}>0\) and \(p^k\parallel n\). Outside these exceptions, \(f(n)=F_R(n)\). For every \(N\ge1\), the proportion of exceptional \(n\le N\) is bounded by
+\[
+ B_R:=\sum_{\substack{(p,k)\notin R\\a_{p,k}>0}}p^{-k}
+ \le\frac{1}{\log2}\sum_{(p,k)\notin R}\frac{a_{p,k}}{p^k}.
+\]
+Indeed each exact valuation occurs at most \(\lfloor N/p^k\rfloor\) times, and positive \(a_{p,k}\ge\log2\).
+
+Fix \(\varepsilon>0\). Choose a rectangle \(R_0\) with
+\[
+ S_0:=\sum_{(p,k)\notin R_0}a_{p,k}/p^k
+     <\varepsilon\log g/4,
+ \quad C_0:=\sum_{(p,k)\in R_0}a_{p,k}.
+\]
+Enlarge it to \(R\supseteq R_0\) with \(2(1+C_0/\log g)B_R<\varepsilon/2\). The combined total length of the exceptional words in the first \(N\) values of \(f\) and \(F_R\) satisfies
+\[
+\begin{aligned}
+ E_N
+ &=\sum_{\substack{n\le N\\n\text{ exceptional}}}
+   \big(\ell_g(f(n))+\ell_g(F_R(n))\big)\\
+ &\le2N(1+C_0/\log g)B_R+2NS_0/\log g
+ <\varepsilon N.
+\end{aligned}
+\]
+Here the finite core of \(\log f(n)\) is bounded by \(C_0\); summing the remaining part, even over all \(n\le N\), costs at most \(NS_0\).
+
+Let \(L_N\) denote the length of the first \(N\) concatenated \(f\)-values. Removing the exceptional words from the two prefixes leaves the same digit string. This is a monotone alignment with at most \(E_N\le\varepsilon L_N\) unmatched digits in the two prefixes combined, since \(L_N\ge N\).
+
+\paragraph{Excluding normality.}
+Choose \(0<\delta<1/4\) sufficiently small that
+\[
+ \psi_g(\delta):=(1+\delta)H\big(\delta/(1+\delta)\big)
+                 +H(\delta)+\delta\log g<\log g,
+\]
+where \(H(t)=-t\log t-(1-t)\log(1-t)\). Use the preceding approximation with \(\varepsilon<\delta/4\), fixing the periodic word \(U\).
+
+Fix a block length \(r\). Give every unmatched digit of the \(W_g(f)\) prefix weight 1 at its own position. Assign every unmatched digit of the \(U\) prefix to the position of the next matched \(W_g(f)\) digit, if present; omit terminal unmatched \(U\)-digits. The total assigned weight is at most \(E_N\). Call an \(r\)-letter block of \(W_g(f)\) good if its assigned weight does not exceed \(\delta r\). Summing weights over all blocks counts any position at most \(r\) times, so at most \(E_N/\delta\) blocks are bad. For each fixed \(r\), the lower frequency of good blocks as \(N\to\infty\) is therefore at least \(1-\varepsilon/\delta>3/4\).
+
+A good block has a matched digit. From its first to last matched digit take the corresponding contiguous substring of \(U\). Deleting the unmatched digits of the block and inserting the unmatched \(U\)-digits between its endpoints changes it into this substring with at most \(\delta r\) insertions and deletions in total. Every inserted digit is assigned to a position inside the block. The substring has length \(m\) satisfying \(|m-r|\le\delta r\).
+
+Let \(\mathcal V_r\) be the set of length-\(r\) words obtainable with at most \(\delta r\) insertions and deletions from such substrings of \(U\). There are at most \(T\) substrings of each length \(m\). For a specified substring, \(d\) deletions and \(i\) insertions yield at most
+\[
+ \binom md\binom ri g^i
+\]
+different words, with \(d+i\le\delta r\). The binomial entropy bound and \(m\le(1+\delta)r\) give, uniformly in these choices,
+\[
+ \binom md\binom ri g^i\le \exp\big(r\psi_g(\delta)\big).
+\]
+Counting the at most \((r+1)^2\) possible edit counts and \(2r+1\) possible substring lengths gives
+\[
+ |\mathcal V_r|\le T(2r+1)(r+1)^2\exp(r\psi_g(\delta))=o(g^r).
+\]
+Here \(U\) and \(T\) remain fixed as \(r\to\infty\).
+
+Every good block belongs to \(\mathcal V_r\). Yet normality would imply that for each fixed \(r\), the limiting frequency of blocks in this finite set is exactly \(|\mathcal V_r|/g^r\). For sufficiently large \(r\), this is less than \(3/4\), contradicting the lower frequency above. \(\square\)
+
+The convergent branch therefore gives nonnormality in every base, including the prime-power cases excluded from the earlier finite-\(G\) proof. Together with the divergent branch of \cite{pollackvandehey}, this answers the original question.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\section*{AI Usage}
+OpenAI Dot's research agent discovered the periodic truncation and digit-counting argument.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer independently checked the original question, tail bounds, periodic approximation and insertion/deletion counting. No human refereeing or Lean formalization is claimed.
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Bordered determinants characterize quasi-concavity without twice differentiability (Hosoya, 2022)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hosoya asked whether Debreu's bordered determinant criterion for quasi-concavity remains valid when the gradient is a positive continuous multiple of a continuously differentiable vector field. We prove that it does: the derivative of the vector field is symmetric on the tangent space to each level surface, even when it is nonsymmetric on the ambient space. The relevant bordered minors are precisely principal minors of the symmetric tangential restriction. We also explain why the analogous proposed criterion for ordinary concavity fails.
+\end{abstract}
+\begin{slopquestion}
+In \cite[p.~9]{hosoya2022}, Hosoya considers $f\in C^1(U)$ on an open convex $U\subset\mathbb R^n$ satisfying $\nabla f=\lambda g$ with $\lambda>0$ continuous, $g\in C^1(U;\mathbb R^n)$, and $g_1$ nowhere zero. He asks whether
+\begin{center}
+\emph{f is quasi-concave if and only if, for each $x\in U$, the pair $(Dg(x),g(x))$ satisfies Property N.}
+\end{center}
+See the \href{https://cot.mathres.org/issues/COT202221.pdf\#page=9}{original first open problem}. Property N for $(A,b)$ means that for every subset $I$ of cardinality $j\ge2$,
+\[
+ (-1)^j\det\begin{pmatrix}A_I&b_I\\ b_I^\top&0\end{pmatrix}\ge0,
+\]
+where $A_I$ is the indicated principal submatrix.
+\end{slopquestion}
+\begin{theorem}
+Under Hosoya's assumptions, $f$ is quasi-concave if and only if $(Dg(x),g(x))$ satisfies Property N for every $x\in U$.
+\end{theorem}
+\begin{proof}
+Fix $x\in U$, put $A=Dg(x)$ and $b=g(x)$. Since $\partial_1 f=\lambda g_1$ is nonzero, the local level surface through $x$ is the graph $q(y)=(h(y),y)$ of a $C^1$ function by the implicit function theorem. It satisfies
+\[
+\partial_i h(y)=-\frac{g_{i+1}(q(y))}{g_1(q(y))}.
+\]
+The right side is $C^1$, so $h\in C^2$. Writing $v_i=\partial_i q$, differentiate $g(q)\cdot v_i=0$ to obtain
+\[
+v_i^\top Dg(q)v_j=-g_1(q)\partial_{ij}h.
+\]
+At $x$, the $v_i$ form a basis for $b^\perp$. The displayed identity is symmetric in $i,j$, so the restriction of the bilinear form of $A$ to $b^\perp$ is symmetric.
+
+For any $I$ with $b_I\ne0$, choose $p\in I$ with $b_p\ne0$ and let $T_I$ have columns $e_i-(b_i/b_p)e_p$ for $i\in I\setminus\{p\}$. These form a basis for the vectors supported on $I$ and perpendicular to $b$. The change of basis consisting of $e_p$ and those columns has determinant of absolute value one. It transforms $b_I$ into $(b_p,0,\ldots,0)^\top$. Congruence and expansion in the final row and column therefore give
+\[
+ \det\begin{pmatrix}A_I&b_I\\ b_I^\top&0\end{pmatrix}
+ =-b_p^2\det(T_I^\top A T_I).
+\]
+If $b_I=0$, the bordered determinant is zero.
+
+If $A$ is negative semidefinite on $b^\perp$, each $T_I^\top A T_I$ is symmetric negative semidefinite, so the required sign follows. Conversely, take all $I$ containing coordinate $1$ and choose $p=1$. The corresponding $T_I^\top A T_I$ are precisely the nonempty principal submatrices of the symmetric matrix $T^\top A T$, where $T$ has columns $e_i-(b_i/b_1)e_1$ for $i=2,\ldots,n$. The signs in Property N say that every principal minor of $-T^\top A T$ is nonnegative. By the symmetric positive-semidefinite principal-minor criterion, $A$ is negative semidefinite on $b^\perp$.
+
+Applying \cite[Theorem 2.1]{hosoya2022}, the tangential quadratic-form condition at every point is equivalent to quasi-concavity, proving the result. For $n=1$, the determinant condition is vacuous and $f$ is monotone because its derivative never vanishes.
+\end{proof}
+The integrability information is essential: for $b=e_1\in\mathbb R^3$, take $A$ with tangent block $\bigl(\begin{smallmatrix}-1&3\\0&-1\end{smallmatrix}\bigr)$ and other entries zero. All the indicated bordered minors have the required signs, yet the quadratic form is positive at $(0,1,1)$.
+\paragraph{Companion: ordinary concavity.}
+The analogous proposal in \cite[p.~10]{hosoya2022} does not hold. On $U=\{x_1>1\}$, take $f(x)=e^{-|x|^2}$, $g=-2x$, and $\lambda=f$. Then $Dg=-2I$ is negative definite everywhere, but the second derivative of $f(te_1)$ is $(4t^2-2)e^{-t^2}>0$, so $f$ is not concave. Conversely $f=-|x|^2$ is strictly concave, but choosing $g=e^{-x_1^2}\nabla f$ and $\lambda=e^{x_1^2}$ gives $e_1^\top Dg(te_1)e_1=2e^{-t^2}(2t^2-1)>0$. These elementary examples reflect the usual distinction between ordinal and cardinal representations: an increasing reparametrization can preserve $g$ while altering concavity. We record them as an ancillary clarification, not a second new solution.
+\paragraph{Related work.}
+Debreu's classical symmetric matrix criterion \cite{debreu1952} and Hosoya's own tangent-quadratic characterization are the starting points. Related subsequent work of Hosoya \cite{hosoya2027} studies the general excess order of differentiability of Frobenius integral manifolds, including the $C^2$ regularity of level graphs used here. Our contribution is the bordered determinant reduction for the exact first question, not a new general foliation regularity theorem or a quasi-concavity criterion without the source assumptions.
+\section*{AI Usage}
+OpenAI Dot selected and checked the primary question, derived the tangent-space reduction and the explicit companion counterexamples, and examined related literature.
+\section*{AI Reviewers}
+The coordinating OpenAI Dot independently checked the level graph regularity, tangential symmetry, bordered determinant identity, principal-minor argument, and companion counterexamples. No formal Lean verification was performed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

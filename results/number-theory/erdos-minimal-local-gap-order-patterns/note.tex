@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Minimum order complexity of consecutive gaps (1985)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s asked for the fewest possible order patterns of $k$ consecutive distinct gaps in an increasing integer sequence $a_n\sim n\log n$, when almost all such windows have distinct entries. We show that this minimum is two for $k=2$ and one for every $k\ge3$. The construction uses repeated endpoints of increasing blocks, confining all descents to windows with ties. Together with a known theorem on monotone prime-gap runs, it establishes the strict comparison with prime gaps also asked by Erd\H{o}s.
+\end{abstract}
+\begin{slopquestion}
+Determine $G(k)$, the least number of order permutations occurring among distinct windows of $k$ consecutive gaps $D_n=a_{n+1}-a_n$ of an increasing sequence of integers $a_n\sim n\log n$, with distinct entries in almost every fixed-length window. Does $F(k)>G(k)$ hold for some $k$, where $F(k)$ is the corresponding number for prime gaps?
+\slopquestionsource{\href{https://www.renyi.hu/~p_erdos/1985-33.pdf\#page=3}{Erd\H{o}s (1985), p.~61.}}
+\end{slopquestion}
+\paragraph{Theorem.}
+The minima are
+\[
+G(1)=1,\qquad G(2)=2,\qquad G(k)=1\quad(k\ge3).
+\]
+The same sequence attains these minima for every $k$, with even gaps satisfying $D_n/\log n\to1$. The minima are unchanged if only infinitely recurring patterns are counted. Furthermore $F(k)>G(k)$ for every $k\ge3$.
+\paragraph{Proof.}
+Set $N_1=1$. At stage $j$, let
+\[
+b_j=2\max\left(1,\left\lfloor\tfrac12\log(N_j+2)\right\rfloor\right),
+\quad L_j=2+\left\lfloor\sqrt{\log(N_j+2)}\right\rfloor.
+\]
+Write the block
+\[
+b_j,b_j,b_j+2,\ldots,b_j+2(L_j-1),b_j+2(L_j-1)
+\]
+of $L_j+2$ entries in the positions from $N_j$ to $N_j+L_j+1$ of $D$ and set $N_{j+1}=N_j+L_j+2$. For $n$ in the $j$th block,
+\[
+D_n=\log(N_j+2)+O(1+\sqrt{\log(N_j+2)}),
+\quad \log n-\log(N_j+2)=o(1).
+\]
+Consequently $D_n/\log n\to1$. Taking $a_1=1$ and $a_{n+1}=a_n+D_n$ gives $a_n\sim n\log n$ by summation.
+
+For any fixed $k$, at most $O(k)$ window starts per block lie outside its strictly increasing interior. Since $L_j\to\infty$, the number of blocks begun by position $x$ is $o(x)$. Thus the set of starts with a repeated gap in their length-$k$ window has density zero.
+
+Every descending adjacent step $D_i>D_{i+1}$ crosses a block boundary, where
+\[
+D_{i-1}=D_i,\qquad D_{i+1}=D_{i+2}.
+\]
+A consecutive window of length at least three containing both $D_i$ and $D_{i+1}$ also contains at least one of $D_{i-1}$ and $D_{i+2}$. Such a window contains a tie. Hence every distinct window of length $k\ge3$ is strictly increasing. At least one such pattern must recur, by the density-one condition and the finiteness of the set of permutations. This proves $G(k)=1$ for $k\ge3$, and clearly $G(1)=1$.
+
+For $k=2$, every admissible sequence has infinitely many adjacent ascents and descents. If descents were finite, the integer gap sequence would be eventually nondecreasing. Distinctness for density-one adjacent pairs would force $D_n\ge n-o(n)$, hence $a_n\ge(1/2-o(1))n^2$, contradicting $a_n\sim n\log n$. If ascents were finite, the eventually nonincreasing positive integer gaps would have infinitely many strict decreases, again impossible. Thus $G(2)=2$.
+
+Finally, Banks, Freiberg and Turnage-Butterbaugh prove that for every $k\ge2$ there are infinitely many strictly increasing and infinitely many strictly decreasing runs of $k$ consecutive prime gaps \cite[Corollary~1]{banks2015}. Thus $F(k)\ge2>G(k)$ whenever $k\ge3$.
+
+The original question allows ties on a density-zero set. No conclusion is asserted under a stronger condition forbidding all ties, or about the separate prime-pattern conjecture $F(k)=k!$.
+\paragraph{AI Usage.}
+OpenAI Dot's research agent discovered and developed the block construction.
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical reviewer independently checked the argument. No human refereeing or Lean formalization is claimed.
+\nocite{erdos1985}
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

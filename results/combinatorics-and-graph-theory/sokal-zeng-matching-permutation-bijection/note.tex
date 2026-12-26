@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{A parity-label bijection for weighted matchings and permutations}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Sokal and Zeng (2020) by an explicit weight-preserving bijection for their matching--permutation polynomial identity (4.27), including its specialization (4.5). Pairing Dyck steps and splitting nesting labels by parity yields the decorations of Foata--Zeilberger histories. This is a combinatorial realization of an existing identity.
+\end{abstract}
+\section{Original question}
+After Eq.~(4.27), Sokal and Zeng \cite[p.~86]{SZ} state:
+\begin{center}
+\emph{We leave it as an open problem to find a bijective proof of (4.27).}
+\end{center}
+The displayed identity is
+\[
+\begin{aligned}
+&M_n(x,y,u,v,p_+,p_-,q_+,q_-)\\
+&=P_n\bigl(x,p_+y+q_+v,(p_-+q_-)u/q_-,
+ (p_++q_+)v,p_+^2,p_-^2,q_+^2,q_-^2\bigr).
+\end{aligned}
+\]
+They also ask after (4.5) for its specialized bijection. The indicated sum substitutions on the right define decorated permutations, choosing one summand whenever that variable occurs. We use interpretation (4.22b) of matchings and (2.58) of permutations, as in the source.
+
+\section{From matchings to paired paths}
+For a perfect matching of \([2n]\), let its Dyck word have up-step \(U\) at each opener and down-step \(D\) at each closer. Label each up-step at initial height \(m\) by the number \(r\in[0,m]\) of earlier openers whose closer lies strictly beyond its own closer. These are precisely nestings counted at that opener, and \(m-r\) counts crossings. This is reversible: scan backwards and at an opener choose the \((r+1)\)-st largest of the \(m+1\) available closers, pairing it with the opener. The other available closers are paired with earlier openers. An opener is a record iff \(r=0\), by the source's section 4.1.
+
+At opener position \(i\), \(m\equiv i-1\pmod2\). Thus (4.22b) and (4.25) assign the weight
+\[
+ \begin{cases}
+ xp_-^m&r=0,\ m\text{ even},\\
+ up_-^{m-r}q_-^r&r>0,\ m\text{ even},\\
+ yp_+^m&r=0,\ m\text{ odd},\\
+ vp_+^{m-r}q_+^r&r>0,\ m\text{ odd}.
+ \end{cases}
+\]
+Call an even-\(m\) label minus and an odd-\(m\) label plus.
+
+Read consecutive pairs of Dyck steps. Replace \(UU,DD,UD,DU\) by Motzkin rises, falls, minus levels, plus levels, respectively. Divide heights at pair boundaries by two. A plus level is allowed only at positive height. A rise starting at height \(h\) initially carries a minus label in \([0,2h]\) and a plus label in \([0,2h+1]\). Transfer its minus label to its matching fall under the usual rise/fall matching, ignoring level steps. Consequently a fall starting at height \(h\) has a minus label in \([0,2h-2]\). A minus level at height \(h\) has one label in \([0,2h]\); a plus level at height \(h\ge1\) has one label in \([0,2h-1]\). All these choices are independent within their ranges. Expansion into pairs and reversing the transferred labels reconstruct the original labeled Dyck path.
+
+\section{Decoding into decorated permutations}
+Use the Foata--Zeilberger variant of \cite[Section 6.1]{SZ}. A permutation gives a Motzkin path whose rises and falls are cycle valleys and peaks, and whose levels have three types: cycle double rises, cycle double falls and fixed points. A nonfixed label \(r'=\xi-1\) is the corresponding nesting count. Its allowable range is \(0,\ldots,h\) for rises starting at height \(h\), and \(0,\ldots,h-1\) for falls or nonfixed levels starting at height \(h\). Fixed points have no label. The inverse uses the two inversion tables described in Section 6.1, Step 3.
+
+By (2.88a--d) and (6.6--9), the original step weights are: rises \(y\) or \(v\) times \(p_+^{h-r'}q_+^{r'}\), with \(y\) iff \(r'=0\); double rises have \(h-1\) instead of \(h\). Falls \(x\) or \(u\) times \(p_-^{h-1-r'}q_-^{r'}\), with \(x\) iff \(r'=0\); double falls have one extra factor \(p_-\). Fixed points have weight \(x\) at height zero and \(u q_-^h\) at height \(h>0\).
+
+For each plus label with \(m=2k+1\) (where \(k=h\) for rises and \(k=h-1\) for plus levels), set \(r'=\lfloor r/2\rfloor\). Interpret the step as a cycle valley or double rise, respectively. Choose the decoration as follows:
+\[
+\begin{array}{c|c}
+r&\text{chosen monomial}\\\hline
+0&p_+y\\
+1&q_+v\\
+2r'>0&p_+v\\
+2r'+1,\ r'>0&q_+v
+\end{array}
+\]
+The remaining squared crossing/nesting contribution \(p_+^{2(k-r')}q_+^{2r'}\) makes the resulting weight precisely \(yp_+^m\) at \(r=0\) and \(vp_+^{m-r}q_+^r\) otherwise. Every allowable decorated plus label identifies \(r\) uniquely.
+
+For each minus label at a fall of height \(h\ge1\), put \(k=h-1\), so \(m=2k\). Set \(r'=\lceil r/2\rceil\). At \(r=0\) the step contributes \(x\), without decoration. For \(r'>0\), choose \(p_-u/q_-\) at \(r=2r'-1\), or \(u\) at \(r=2r'\). Multiplying by the squared crossing/nesting factors \(p_-^{2(k-r')}q_-^{2r'}\) gives precisely \(xp_-^m\) or \(up_-^{m-r}q_-^r\), as appropriate.
+
+For a minus level at height \(h\ge1\), \(m=2h\). For \(0\le r\le2h-2\), use the same decoding with \(k=h-1\), interpret as a double fall, and include the extra squared factor \(p_-^2\); the weight is again correct. The remaining labels \(r=2h-1,2h\) are interpreted as fixed points, selecting respectively \(p_-u/q_-\) or \(u\). Their substituted weights are \(up_-q_-^{2h-1}\) and \(uq_-^{2h}\), exactly those remaining. At height zero the sole minus level label \(r=0\) becomes a fixed point of weight \(x\).
+
+All steps and choices invert: a fixed point at positive height reads the final two values of \(r\), a nonfixed minus level reads its smaller range, each decorated plus label reads its parity, and a fall recovers its parity or zero status. No negative \(q_-\) power remains, as every decorated denominator is accompanied by a factor \(q_-^{2r'}\) with \(r'>0\) or \(q_-^{2h}\) with \(h>0\). Thus we have a bijection of labeled paths, preserving the product of individual weights. Applying the source's inverse Foata--Zeilberger history map and the inverse paired path map gives a bijection between the actual decorated permutations and perfect matchings. The empty matching and permutation correspond naturally.
+
+At \(p_\pm=q_\pm=1\) we obtain the decorated bijection for (4.5), using (4.4b) and (2.4), which the source expressly permits. The square powers in (4.27) arise from halving the nesting label with its parity retained, rather than pairing each crossing of the matching with an upper and lower crossing.
+
+\section{Related Work}
+The polynomial identities, continued fractions and source variant of the Foata--Zeilberger history correspondence are already established by Sokal and Zeng \cite{SZ}. The Dyck--Motzkin pairing is the classical combinatorial contraction underlying continued fractions \cite{Flaj,FZ}; the new contribution asserted here is only the explicit parity-label lift and inverse for these particular source weights, answering the requested bijective proof. The specialized identity is included as one grouped question, not another novelty claim. Targeted searches of current MathNotSlop, Left to Solve, VibeMathed, modern literature and archive-domain indices found no equivalent bijection; not all external archives were directly fetched, so absolute priority is not asserted.
+
+\section*{AI Usage}
+OpenAI Dot developed this mathematical proof autonomously within the SLOP workflow directed by Alexey Kravatskiy. No human referee or Lean verification is asserted.
+\section*{AI Reviewers}
+A separate Dot research lane independently reviewed the primary definitions, equations, parity ranges, transferred labels, fixed-point boundaries and inverse, and returned a mathematical pass.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
