@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp short-difference growth for generalized Sidon sets (1991)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A\subseteq\mathbb Z_{\geq0}\) be a \(B_h\)-set, with repetitions allowed in its defining sums, and put \(r=\lfloor h/2\rfloor\), \(h\geq2\). The positive difference set of \(A\) meets every interval of length \(x\) in \(O_h((x+1)^{1/r})\) points. For infinite \(A\) and odd \(h\) this bound improves to \(o_A(x^{1/r})\), uniformly over interval position. The exponent is sharp: the even-order bound is attained up to a constant on infinitely many scales, while for odd order the little-oh factor can tend to zero arbitrarily slowly. This refutes Jia's 1991 proposed \(O(x^{2/3})\) short-difference bound for \(B_3\) sequences and determines the natural all-orders analogue.
+\end{abstract}
+\begin{slopquestion}
+If \(a_1<a_2<\cdots\) is a sequence of nonnegative integers for which all sums \(a_i+a_j+a_k\) (\(i\le j\le k\)) are distinct, is
+\[
+\#\{a_i-a_j:i>j,\ a_i-a_j\le x\}=O(x^{2/3})?
+\]
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-1991.pdf\#page=14}{Xingde Jia, Western Number Theory Problems 91:12 (1991), p.\ 14.}}
+\end{slopquestion}
+The source also asks about more summands without stipulating a particular exponent. We answer the specific question and give a sharp parity-dependent generalization.
+\section{Main result}
+A nonempty set \(A\) is a \(B_h\)-set if distinct unordered multisets of \(h\) of its elements have distinct sums. This implies uniqueness of sums of every fixed length at most \(h\), by padding with copies of a fixed element. For \(h\ge2\) let
+\[
+r=\lfloor h/2\rfloor,\quad D=(A-A)\cap\mathbb Z_{>0},\quad
+F_A(x)=\sup_{R\in\mathbb R}|D\cap[R,R+x]|,\quad
+G_A(x)=|D\cap[1,x]|.
+\]
+\begin{theorem}
+For every \(B_h\)-set, \(F_A(x)=O_h((x+1)^{1/r})\), with a constant depending only on \(h\). If \(h\) is odd and \(A\) is infinite, then \(F_A(x)=o_A(x^{1/r})\). These estimates are sharp:
+\begin{enumerate}
+\item For even \(h\) there is one infinite \(B_h\)-set \(A\) with \(\limsup_{x\to\infty}G_A(x)/x^{1/r}>0\).
+\item For odd \(h\), given any positive function \(w(x)\to\infty\), there is one infinite \(B_h\)-set \(A\) with
+\[
+\limsup_{x\to\infty}\frac{w(x)G_A(x)}{x^{1/r}}=\infty,
+\qquad \limsup_{x\to\infty}\frac{\log G_A(x)}{\log x}=\frac1r.
+\]
+\end{enumerate}
+In particular the answer to Jia's question is negative.
+\end{theorem}
+\section{Upper estimates by disjoint edges}
+An interval of length \(x\) containing \(N\) elements of \(A\) yields \(\binom{N+h-1}h\) distinct \(h\)-term multiset sums in an interval of length \(hx\). Thus
+\[
+|A\cap I|\le C_h(x+1)^{1/h}
+\]
+uniformly over intervals \(I\) of length \(x\) and all \(B_h\)-sets.
+Every \(d\in D\) corresponds to a unique directed edge \((u,v)\), where \(u,v\in A\), \(u>v\), \(d=u-v\); this follows from the \(B_2\) property. Fix an interval \(I\) of length \(x\) and let \(E=|D\cap I|\). Each endpoint is incident to at most \(2C_h(x+1)^{1/h}\) of the corresponding edges, because the other endpoints lie in two intervals of length \(x\).
+
+If \(E\le8rC_h(x+1)^{1/h}\), the desired bound follows at once. Otherwise select \(r\) edges greedily with no common endpoints: previously selected edges forbid at most \(4(r-1)C_h(x+1)^{1/h}\) further edges. There are at least \((E/2)^r/r!\) unordered such tuples. Let \(S\) be the set of their sums of positive differences, contained in the interval \(rI\) of length \(rx\).
+
+If two tuples have equal sums, transposition of lower endpoints yields an equality of \(2r\)-term multisets. By the \(B_{2r}\) property, the signed endpoint multisets coincide. Since all endpoints in either tuple are distinct, their upper-endpoint sets coincide and their lower-endpoint sets coincide. There are at most \(r!\) possible matchings between these fixed sets, so
+\[
+\frac{(E/2)^r}{(r!)^2}\le |S|\le rx+1.
+\]
+This proves the universal upper bound.
+
+For odd \(h=2r+1\), choose any fixed \(m\) distinct points \(a_1,\ldots,a_m\in A\). Discard all edges incident to one of them, losing at most \(2mC_h(x+1)^{1/h}\) edges. If \(E\le (4m+16r)C_h(x+1)^{1/h}\), then \(E/x^{1/r}\to0\) uniformly as \(x\to\infty\). Otherwise the remaining edge set has at least \(E/2\) edges and the same greedy argument gives \(|S|\ge(E/4)^r/(r!)^2\). The translates \(S+a_i\) are pairwise disjoint: an equality \(s+a_i=s'+a_j\) for \(i\ne j\) contradicts the \(B_{2r+1}\) property, since the corresponding equality of \((2r+1)\)-term multisets has \(a_i\) on exactly one side. All tuples avoid the chosen points. Therefore
+\[
+m\frac{(E/4)^r}{(r!)^2}
+\le rx+\max_i a_i-\min_i a_i+1.
+\]
+Dividing by \(x\), taking the limsup uniformly in \(I\), and then taking \(m\to\infty\), proves \(F_A(x)=o_A(x^{1/r})\).
+\section{A finite-field construction}
+Fix a prime \(p>h\) and let \(B=(2h+1)p\). For \(t\in\{0,\ldots,p-1\}\) put
+\[
+b_t=\sum_{j=1}^r [t^j]_p B^{r-j},
+\]
+where \([z]_p\) denotes the least nonnegative residue modulo \(p\). These are \(p\) distinct integers in \([0,B^r)\), since their leading digit is \(t\). They form a \(B_r\)-set. In fact equality between sums of the same length \(\ell\le r\) has no base-\(B\) carries and gives equality modulo \(p\) of all power sums \(1,\ldots,r\). Newton's identities determine the elementary symmetric polynomials from the first \(\ell\) power sums because \(p>\ell\). Thus the corresponding monic polynomials over \(\mathbb F_p\) coincide, implying equality of the multisets of \(t\)'s.
+
+We also need a separation property for shorter sums. Given \(T\ge0\), take \(p>hT+h+2\). If two sums of the same length \(\ell\le r-1\) differ by at most \(hT\), write \(b_t=BH_t+L_t\), with \(0\le L_t<p\). A nonzero difference of the \(H_t\)-sums would give a difference of the original sums of magnitude at least \(B-\ell(p-1)>hT\). Thus the \(H_t\)-sums coincide; by absence of carries, the first \(r-1\) power sums coincide modulo \(p\). Again Newton's identities give identical multisets. In other words, unequal shorter sums differ by more than \(hT\). For \(r=1\) this assertion is vacuous.
+\section{Extension by widely separated pairs}
+Let \(A_0\subseteq[0,T]\) be a finite nonempty \(B_h\)-set. Choose \(p>hT+h+2\) prime arbitrarily large, with \(B,b_t\) as above. If \(h\) is even set \(M=1\); if \(h\) is odd choose an integer \(M>hT+1\). Define
+\[
+d_t=M((h+1)B^r+b_t),\quad X=M(h+2)B^r .
+\]
+These are \(p\) distinct positive integers smaller than \(X\). Choose integer centers \(C_t\) such that
+\[
+C_0>4h(X+T+1),\qquad C_{t+1}>4h(C_t+X+T+1)
+\]
+and adjoin the pairs \(\{C_t,C_t+d_t\}\) to \(A_0\).
+
+We claim the enlarged set remains \(B_h\). The pairs are mutually disjoint and lie above \(T\). Suppose two \(h\)-multiset sums are equal. If the multiplicities of any centers differ, let \(j\) be the largest such index. The uncancelled contribution from center \(C_j\) has magnitude at least \(C_j\); the total difference of the smaller center contributions has magnitude at most \(h C_{j-1}\), taking \(C_{-1}=0\). The total difference of offsets and old elements has magnitude at most \(h(X+T)\). This contradicts the chosen growth of \(C_j\). Hence every center multiplicity is the same on both sides.
+
+Let \(s\) be the number of new elements, counting multiplicity, used on each side. After canceling centers, equality becomes
+\[
+\sum_t c_t d_t+\delta=0,\qquad
+\sum_t|c_t|\le s\le h,\quad |\delta|\le hT,
+\]
+where \(c_t\) is the difference of the two upper-endpoint counts and \(\delta\) is the difference of old-element sums. If \(\sum_t c_t\ne0\), the common baseline in \(d_t\) forces
+\[
+\left|\sum_t c_t d_t\right|
+\ge M((h+1)B^r-hB^r)>hT,
+\]
+impossible. Thus the positive and negative coefficient sums coincide at some \(\ell\le\lfloor s/2\rfloor\le r\).
+
+If \(h\) is even and \(s=h\), then \(\delta=0\) and \(B_r\) uniqueness gives \(c_t=0\) for all \(t\). If \(h\) is even and \(s<h\), then \(\ell\le r-1\); the shorter-sum separation property excludes distinct multisets whose sums differ by at most \(hT\). Thus once more \(c_t=0\). If \(h\) is odd, divisibility of \(d_t\) by \(M>hT\) forces \(\delta=0\), and \(B_r\) uniqueness applies. In all cases the upper endpoint counts agree, and the lower endpoint counts also agree because the center multiplicities agree. Finally, the old sums have the same length and their multisets match by the \(B_h\) property of \(A_0\). This proves the claim. The extension realizes at least \(p\) distinct positive differences below \(X\).
+\section{Infinite construction}
+Starting from \(\{0\}\), iterate the finite extension, choosing \(p\) arbitrarily large at each stage. The union is \(B_h\), since every equality of finite multisets occurs in some one stage.
+
+For even \(h\), \(M=1\) at every stage, so \(X=(h+2)(2h+1)^r p^r\) and \(G_A(X)\ge p\). Hence the claimed positive limsup holds with constant
+\[
+c_h=\big((h+2)(2h+1)^r\big)^{-1/r}.
+\]
+
+For odd \(h\), choose \(M>hT+1\) at stage \(j\), then take \(p\) so large that \(X\) strictly increases, \(p^r\ge M^j\), and \(w(X)\ge jM^{1/r}\). This is possible since \(w(x)\to\infty\). Since \(G_A(X)\ge p=c_h X^{1/r}/M^{1/r}\), the weighted ratio is at least \(c_hj\). Moreover \(\log M/\log X\le1/(j+1)\), yielding logarithmic limsup at least \(1/r\); the upper bound gives equality.
+
+For \(h=3\), the uniform little-oh bound says the positive difference set has zero upper Banach density. However the convergence can be arbitrarily slow, so no universal \(O(x^{2/3})\) bound is possible, even with a constant depending on \(A\).
+\section{Related work and scope}
+Sum and difference counting for generalized Sidon sets and finite-field power-sum constructions are classical. Gir\~ao et al.~\cite{girao2024} use a related triangle property of \(B_3\) differences (their Section 4.1, Claim 1). The argument here combines disjoint-edge multiset matching with a finite extension whose shorter sums remain separated. It resolves Jia's explicit 1991 question~\cite{wcn1991} and gives the natural sharp all-orders extension. Searches of contemporary literature and public problem archives did not locate an earlier matching full result; this is not a guarantee of absolute priority.
+\section*{AI Usage}
+OpenAI Dot developed the argument, identified the sources, checked the exact question, and prepared this note. Alexey Kravatskiy directs the research program SLOP~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source audit checked the general proof and historical scope. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
