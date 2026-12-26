@@ -1,0 +1,212 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The global Simpson reversal frequency in Farey sequences (2006)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the global-proportion conjecture of \v{S}le\v{z}evi\v{c}ien\.{e}-Steuding and Steuding. The precise quantity displayed in their 2006 paper converges to \(5/4-(16/9)\log 2\). The alternative convention of choosing upper target fractions uniformly before drawing their lower fractions gives a different limit, \(4\pi^2/9+(8/3)(\log 2)^2-(14/3)\log 2-517/216\), which is close to the original numerical estimate.
+\end{abstract}
+\begin{slopquestion}
+Does the global proportion \(\lambda(n)\) of Simpson reversals in the Farey sequence of order \(n\), conditioned on the two component inequalities, converge to a positive limit?
+\slopquestionsource{\href{https://emis.de/ft/19373\#page=9}{\v{S}le\v{z}evi\v{c}ien\.{e}-Steuding and Steuding (2006), Section~3, pp.~8--9}~\cite{steuding2006}. The conjecture is also discussed in Guthery~\cite[Section~1.12, p.~34]{guthery2011}.}
+\end{slopquestion}
+
+Let \(F_n\) denote the Farey sequence in \([0,1]\), with fractions in lowest terms and denominators at most \(n\). The original paper defines
+\[
+ E_n=\{(a/b,A/B,c/d,C/D)\in F_n^4:a/b<A/B,\ c/d<C/D\},
+\]
+\[
+ R_n=\left\{e\in E_n:\frac{a+c}{b+d}>\frac{A+C}{B+D}\right\},
+ \qquad \lambda(n)=\frac{\#R_n}{\#E_n}.
+\]
+We distinguish this conditional probability from the unweighted target-average sampling rule: independently draw two upper target fractions uniformly from \(F_n\setminus\{0\}\), then draw each lower fraction uniformly among fractions less than its respective target. Write \(\Lambda(n)\) for the latter reversal probability.
+
+\begin{theorem}
+The two limits are
+\[
+ \boxed{\lim_{n\to\infty}\lambda(n)=\frac54-\frac{16}{9}\log 2
+   =0.01773834567\ldots}
+\]
+and
+\[
+ \boxed{\lim_{n\to\infty}\Lambda(n)=
+ \frac{4\pi^2}{9}+\frac83(\log 2)^2-\frac{14}{3}\log 2-\frac{517}{216}
+ =0.03949352091\ldots .}
+\]
+\end{theorem}
+
+\section{The limiting Farey law}
+For a uniformly selected fraction \(a/b\in F_n\), the vector \((a/n,b/n)\) converges in law to the uniform probability measure on the triangle \(0\le a\le b\le1\). To see this, intersect any axis-aligned rectangle with that triangle, giving a polygon \(D\). By M\"obius inversion and the elementary lattice-point estimate,
+\[
+ \#\{(a,b)\in nD\cap\mathbb Z^2:\gcd(a,b)=1\}
+ =\frac{\operatorname{area}(D)n^2}{\zeta(2)}+O(n\log n).
+\]
+Indeed the count with \(e\mid a,b\) is \(\operatorname{area}(D)(n/e)^2+O(n/e+1)\), and summing the errors for \(e\le n\) gives the bound; the origin is omitted. Such rectangles determine the weak limit, and the endpoints are negligible. Changing variables to \(x=a/b,t=b/n\) gives joint density \(2t\) on the unit square. Thus the fraction value converges to a uniform random variable independent of the normalized denominator, which has density \(2t\) on \([0,1]\).
+
+For four independent draws, all strict comparisons in the definition of \(\lambda\) have boundaries of limiting measure zero: equality of mediants is, for fixed positive denominators, one affine hyperplane in the four values, and equality of a pair of fractions also has probability zero. The denominator event has probability \(1/4>0\). Therefore the count ratio converges to its conditional probability in this limiting model.
+
+Let \(u=b/(b+d)\) and \(v=B/(B+D)\) denote the two denominator weights. They are independent of one another and of the four fraction values, and each has density
+\begin{equation}
+ f(u)=\frac{u(1-u)}{\max(u,1-u)^4},\qquad 0<u<1.
+ \label{weight}
+\end{equation}
+Indeed, writing two independent denominator variables as \(ut,(1-u)t\) gives transformed density \(4u(1-u)t^3\) for \(0<t<1/\max(u,1-u)\); integration yields~\eqref{weight}.
+
+\section{The displayed proportion}
+Write \(x_1=a/b,x_2=A/B,x_3=c/d,x_4=C/D\) in the limiting model. Conditional on \(x_1<x_2,x_3<x_4\), the six strict total orders consistent with these inequalities are equally likely. A reversal requires the maximum of the two lower values to exceed the minimum of the two upper values, because each mediant is a convex combination. Hence only the two orders
+\[
+ x_3<x_4<x_1<x_2,\qquad x_1<x_2<x_3<x_4
+\]
+can reverse. They give equal contributions by exchange of the pairs.
+
+For the first order set \(g_1=x_4-x_3,\ g_2=x_1-x_4,\ g_3=x_2-x_1\).
+The reversal inequality becomes
+\[
+ (u-v)g_2>(1-u)g_1+v g_3,
+\]
+which requires \(u>v\). The five spacings of four independent uniform order statistics, including the two endpoint spacings, are jointly Dirichlet with all parameters one, by their constant density on the increasing simplex. They can be represented as five independent unit exponentials divided by their sum. The inequality is homogeneous, so integration of the independent exponential tail of the middle gap shows that its probability, conditional on \(u>v\) and this order, is
+\[
+ \mathbb E\exp\left(-\frac{(1-u)E_1+vE_3}{u-v}\right)
+ =\frac{(u-v)^2}{u(1-v)}.
+\]
+Here \(E_1,E_3\) are independent unit exponentials. Combining the two orders, each of weight \(1/6\), gives
+\begin{equation}
+ \lim_{n\to\infty}\lambda(n)
+ =\frac13\int_{0<v<u<1}
+ \frac{(u-v)^2(1-u)v}{\max(u,1-u)^4\max(v,1-v)^4}\,du\,dv.
+ \label{literal}
+\end{equation}
+In particular the limit is positive.
+
+The transformation \((u,v)\mapsto(1-v,1-u)\) leaves the integrand in~\eqref{literal} invariant. Thus the regions where both \(u,v\) are below, or both above, \(1/2\) give the same integral \(A_0\); the remaining rectangle gives \(B_0\). Explicitly,
+\begin{align*}
+ A_0&=\int_0^{1/2}\int_0^u
+    \frac{(u-v)^2v}{(1-u)^3(1-v)^4}\,dv\,du,\\
+ B_0&=\int_{1/2}^1\int_0^{1/2}
+    \frac{(u-v)^2(1-u)v}{u^4(1-v)^4}\,dv\,du.
+\end{align*}
+The inner integrals, by substituting \(s=1-v\) and expanding, are respectively
+\[
+ \frac{-u^3/6-u^2/2+u+(1-u)\log(1-u)}{(1-u)^4},
+ \quad
+ \frac{-5u^3+9u^2-9u+5+6(u-1)\log 2}{6u^4}.
+\]
+Elementary integration gives
+\[
+ A_0=\frac{23}{18}-\frac{11}{6}\log2,\qquad
+ B_0=\frac{43}{36}-\frac53\log2.
+\]
+Hence~\eqref{literal} equals \((2A_0+B_0)/3=5/4-(16/9)\log2\), as claimed.
+
+\section{The unweighted target average}
+The preceding prose in~\cite{steuding2006} also suggests drawing upper targets randomly first. In this rule, conditional on each upper fraction, the lower one is sampled uniformly below it. The joint limiting law follows from the same visible-lattice argument: away from upper target values below \(\varepsilon>0\), the lower-uniform law truncated below the upper value converges to a uniform value on that interval, independent of the denominator. The convergence holds uniformly for the upper value in \([\varepsilon,1]\), by uniform convergence on rectangular thresholds to a continuous limiting distribution function. Step-function approximation of bounded continuous test functions then yields joint weak convergence. Upper target values below \(\varepsilon\) cost limiting probability \(O(\varepsilon)\); letting \(\varepsilon\downarrow0\) completes the argument. As before the equality boundary for mediants has probability zero.
+
+By symmetry order the upper target values \(a<c\) (here lowercase \(a,c\) denote real fraction values in \([0,1]\)). Their ratio \(x=a/c\) is uniform on \([0,1]\), as follows from the constant joint density \(2\) on the ordered value triangle and the Jacobian \(c\). It is independent of the denominator weights and the relative lower values. Write the two lower values as \(a(1-r),c(1-s)\), where \(r,s\) are independent uniforms, also independent of \(x,u,v\). With \(u,v\) now the respective weights of the lower target \(a\), the reversal is
+\[
+ (v-u)(1-x)>uxr+(1-u)s.
+\]
+It requires \(v>u\). Put \(z=v-u\) and \(x_0=z/v\). For fixed \(x,r\), the admissible length of the \(s\)-interval is \([z(1-x)-uxr]_+/(1-u)\), never greater than one. Integrating over \(r\) gives
+\[
+ \frac1{1-u}
+ \begin{cases}
+ z(1-x)-ux/2,&0\le x\le x_0,\\[2pt]
+ z^2(1-x)^2/(2ux),&x_0<x\le1 .
+ \end{cases}
+\]
+Integrating \(x\) and simplifying gives
+\[
+ \frac{(v-u)^2}{2u(1-u)}\log\frac{v}{v-u}.
+\]
+Thus the unweighted limiting probability is
+\begin{equation}
+ \lim_{n\to\infty}\Lambda(n)=
+ \frac12\int_{0<u<v<1}
+ \frac{(v-u)^2\log(v/(v-u))\,v(1-v)}
+ {\max(u,1-u)^4\max(v,1-v)^4}\,du\,dv .
+ \label{alternate}
+\end{equation}
+It is positive and finite by its probability representation.
+
+\section{Evaluation of the unweighted average}
+Set \(w=v-u\) in the inner integral in~\eqref{alternate}. For \(a=1-v>0\), integration by parts using
+\[
+ \frac{d}{dw}\frac{w^3}{3a(w+a)^3}
+ =\frac{w^2}{(w+a)^4}
+\]
+gives the primitive
+\[
+ \frac1{3a}\left\{
+   \frac{w^3}{(w+a)^3}\log\frac vw
+   +\log(w+a)+\frac{2a}{w+a}
+   -\frac{a^2}{2(w+a)^2}\right\}.
+\]
+If \(0<v<1/2\), all \(u<v\) have \(u<1/2\). The inner integral is
+\[
+ \frac{-\log a+2a-a^2/2-3/2}{3a}.
+\]
+Including the outer factor \(v/(2a^3)\) and substituting \(a=1-v\) gives the part
+\[
+ A_1=\int_{1/2}^1\frac{1-a}{6a^4}
+  \left(-\log a+2a-\frac{a^2}{2}-\frac32\right)\,da
+ =-\frac7{54}+\frac7{36}\log2.
+\]
+
+For \(1/2<v<1\), put \(a=1-v\) and \(L_v=\log(v/(v-1/2))\). The inner \(u<1/2\) integral runs from \(w=v-1/2\) to \(w=v\), giving
+\[
+ \frac{-8(v-1/2)^3L_v+\log 2-2a+3a^2/2}{3a}.
+\]
+For \(1/2<u<v\), use \(0<w<v-1/2\) and the analogous primitive with denominator \((v-w)^4\); integration by parts gives
+\[
+ \frac{8(v-1/2)^3L_v+3/2+2v^2-4v+\log(2v)}{3v}.
+\]
+Multiplying by the outer factor \(a/(2v^3)\) and adding both contributions, the terms not involving \(L_v\) integrate to
+\begin{align*}
+ B_1&=\int_{1/2}^1
+ \left\{\frac{\log2-2(1-v)+3(1-v)^2/2}{6v^3}\right.\\
+ &\hspace{35mm}\left.{}+\frac{1-v}{6v^4}
+  \bigl(3/2+2v^2-4v+\log(2v)\bigr)\right\}\,dv\\
+ &=-\frac{17}{216}+\frac7{36}\log2 .
+\end{align*}
+The remaining logarithmic term is
+\[
+ -\frac16\int_{1/2}^1\frac{(2v-1)^4}{v^4}L_v\,dv
+ =-\frac16J,
+ \qquad
+ J=\int_0^1\frac{t^4}{(2-t)^2}\log(2/t)\,dt,
+\]
+by \(t=2-1/v\). The rational decomposition
+\[
+ \frac{t^4}{(2-t)^2}=t^2+4t+12-\frac{32}{2-t}+\frac{16}{(2-t)^2}
+\]
+allows each integral to be evaluated directly. The polynomial part gives
+\(43\log2/3+118/9\); expanding in geometric series gives
+\begin{align*}
+ \int_0^1\frac{\log(2/t)}{2-t}\,dt
+ &= (\log2)^2+\operatorname{Li}_2(1/2),\\
+ \int_0^1\frac{\log(2/t)}{(2-t)^2}\,dt &= \log2.
+\end{align*}
+The dilogarithm \(\operatorname{Li}_2(x)=\sum_{j\ge1}x^j/j^2\) satisfies \(\operatorname{Li}_2(1/2)=\pi^2/12-(\log2)^2/2\), obtained by differentiating the reflection identity
+\(\operatorname{Li}_2(x)+\operatorname{Li}_2(1-x)=\pi^2/6-\log x\log(1-x)\) and evaluating its constant at \(x=0\). Hence
+\[
+ J=\frac{91}{3}\log2+\frac{118}{9}
+      -16(\log2)^2-\frac{8\pi^2}{3}.
+\]
+Finally \eqref{alternate} equals \(A_1+B_1-J/6\), giving the second boxed expression in the theorem. \(\square\)
+
+\section*{Related work and scope}
+The theorem of~\cite{steuding2006} treats fixed upper target fractions. Their final section proposes the global-proportion question, which is repeated in~\cite[Section~1.12]{guthery2011}. We resolve the displayed proportion \(\lambda(n)\) and distinguish it from the alternative unweighted sampling of the upper targets. The latter limit is consistent with the authors' approximate numerical conjecture, while the literal displayed ratio has a different limit. We do not infer which algorithm was used for their numerical table. Both formulas follow from a common limiting-law argument and are independent of numerical computation. The search for prior resolutions included the SLOP catalogue, the complete public checked-proof feed of Left to Solve, current mathematical literature and online preprint catalogues; no exact earlier resolution was identified.
+
+\section*{AI Usage}
+OpenAI Dot located the original conjecture, derived the Farey sampling law, reduced reversals to two order regions, evaluated both limiting probabilities, and prepared the note.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the exact historical definition, order-region reduction, Dirichlet spacings, integral evaluations for the displayed ratio and the alternative sampling law. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Two counterexamples to Dwyer's random convex hull conjectures (1990)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Conjectures 1 and 3 of Dwyer (1990). A fixed planar convex body's Cartesian square has expected random-hull vertex count exceeding that of the factor by every fixed power of the logarithm along a subsequence. In every dimension \(d\) and for each intermediate corner dimension \(2\le k<d\), there is also a convex body having a \(k\)-dimensional normal cone at a boundary point but the optimal smooth-body order \(n^{-2/(d+1)}\) of expected mean-width deficit.
+\end{abstract}
+\begin{slopquestion}
+Conjecture 1 proposes the estimate
+\[
+ O((f_1(n)+\cdots+f_\ell(n))(\log n)^{d-1})
+\]
+for the expected vertex count in a \(d\)-dimensional Cartesian product, when the expected vertex count in factor \(i\) is \(O(f_i(n))\).
+Conjecture 3 proposes an expected mean-width deficit \(\Omega(n^{-2/(d+k)})\) when the body has \(k\) independent supporting hyperplanes at a boundary point.
+\slopquestionsource{\href{https://link.springer.com/content/pdf/10.1007/BF01198169.pdf\#page=9}{Dwyer, 1990, \S4, Conjecture 1, p.~465} and \href{https://link.springer.com/content/pdf/10.1007/BF01198169.pdf\#page=10}{Conjecture 3, p.~466}~\cite{dwyer1990}. The statements are paraphrases with the original exponents. Sampling is independent and uniform.}
+\end{slopquestion}
+\section{Product vertex growth}
+For a full-dimensional compact convex set \(L\), let \(F_L(n)\) be the expected number of extreme points of the convex hull of \(n\) independent uniform points in \(L\).
+\begin{theorem}
+There is a fixed planar convex body \(K\) such that, for every fixed \(A\ge0\),
+\[
+ \limsup_{n\to\infty}
+ \frac{F_{K\times K}(n)}{F_K(n)(\log n)^A}=\infty.
+\]
+Thus Dwyer's Conjecture 1 is false already in dimension four.
+\end{theorem}
+\begin{proof}
+Set \(a_1=1/8\). For each \(j\), choose an integer \(m_j\ge2\) satisfying
+\[
+ m_j\ge1+\sum_{i<j}(m_i+1),\qquad
+ m_j\ge j[\log(2+n_j)]^{j+5},
+ \quad \delta_j=a_j/m_j,\quad n_j=\lceil\delta_j^{-6}\rceil.
+\]
+This is possible since \(a_j\) is fixed when \(m_j\) is chosen, and \(\log(2+n_j)=O(\log m_j)\). Set \(a_{j+1}=\min(a_j/8,1/(2n_j^3))\).
+Let \(g\) be the piecewise-linear interpolation of \(x^2\) on the closed knot set
+\[
+ \{0,1\}\cup\bigcup_{j\ge1}\{a_j+i\delta_j:0\le i\le m_j\}.
+\]
+It is continuous and convex: slopes on successive knot intervals \([x,x']\) are \(x+x'\), tending to zero at the sole accumulation point \(0\). Also \(x^2\le g(x)\le x\). Define
+\[
+ K=\{(x,y):0\le x\le1,\ g(x)\le y\le2\}.
+\]
+Write \(g_j,K_j\) for the corresponding interpolation and polygon using only the first \(j\) blocks. Inserting knots lowers chords, so \(K_j\subset K\); both areas lie between one and two. The polygon has at most \(4+\sum_{i\le j}(m_i+1)\le2m_j+4\) vertices. For \(b=2a_{j+1}\) the graphs agree on \([a_j,1]\), differ by \(b(a_j-x)\) on \([b,a_j]\), and have difference at most \(a_j x\) on \([0,b]\). Consequently
+\[
+ |K\setminus K_j|
+ \le \frac b2(a_j-b)^2+\frac{a_j}2b^2
+ \le a_j^2 b\le n_j^{-3}.
+\]
+We use a uniform bound \(F_P(n)\le C v\log(2+n)\) for any planar polygon \(P\) of \(v\) vertices. Triangulate \(P\) into at most \(v\) triangles. Every exposed sample point is exposed in its own triangle's subsample. Conditional on the counts, these subsamples are uniform in the triangles. By affine invariance, consider a standard triangle with barycentric coordinates \((s,t,1-s-t)\). Any exposed sample point must be Pareto-minimal for at least one of the three coordinate pairs: take a maximizing triangle vertex for the exposing functional and express the functional as a constant minus a nonnegative linear combination of the other two coordinates. For a sample point with given pair \((s,t)\), the lower rectangle has probability \(2st\). For \(N\ge2\), the expected number of such minima is at most
+\[
+ 2N\int_0^1\int_0^1 e^{-2(N-1)st}\,dt\,ds
+ \le 2N\int_0^1\min\{1,[2(N-1)s]^{-1}\}\,ds
+ =O(\log(2+N)).
+\]
+The three pairs and the cases \(N\le1\) prove the bound uniformly in shape. With probability at least \(1-n_j|K\setminus K_j|/|K|\), the whole sample in \(K\) lies in \(K_j\); conditioned on this event it is uniform in \(K_j\). Bounding the count by \(n_j\) otherwise gives
+\[
+ F_K(n_j)\le C' m_j\log(2+n_j).
+\]
+Fix block \(j\) and its interior nodes \(x_i=a_j+i\delta_j\), \(1\le i<m_j\). For \(z=(x,y)\in K\) put \(D_i(z)=y-2x_ix+x_i^2\ge(x-x_i)^2\); the gap vanishes at the node. On both adjacent chord intervals, the gap at the lower graph is exactly \(\delta_j|x-x_i|\). Thus for \(0<h\le\eta_j=\delta_j^2/4\), the cap \(C_i(h)=\{z\in K:D_i(z)\le h\}\) lies within those adjacent intervals, has area \(h^2/\delta_j\) by vertical integration, and the caps \(C_i(\eta_j)\) are disjoint.
+
+For each ordered pair of interior nodes define a product cap
+\[
+ A_{i\ell}=\{(z,z')\in K^2:D_i(z)+D_\ell(z')\le\eta_j\}.
+\]
+It contains \(C_i(\eta_j/2)\times C_\ell(\eta_j/2)\) and is contained in \(C_i(\eta_j)\times C_\ell(\eta_j)\). The product caps are disjoint and their uniform probabilities satisfy
+\[
+ \frac{\delta_j^6}{16384}\le p_{i\ell}\le\frac{\delta_j^6}{256}.
+\]
+Since \(1\le n_j\delta_j^6\le2\), the probability of exactly one point in a cap among \(n_j\) samples is at least
+\[
+ n_jp_{i\ell}(1-p_{i\ell})^{n_j-1}
+ \ge \frac1{16384}\left(1-\frac2{256}\right)
+ \ge \frac1{32768}.
+\]
+That point is uniquely exposed by minimizing \(D_i+D_\ell\), since all other samples are outside the cap. Disjoint caps therefore yield distinct vertices, and
+\[
+ F_{K\times K}(n_j)\ge(m_j-1)^2/32768.
+\]
+The ratio in the theorem is bounded below by \(c m_j/[\log(2+n_j)]^{A+1}\), which tends to infinity by construction.
+\end{proof}
+\section{Mean-width deficit at an intermediate corner}
+Use normalized spherical measure \(\sigma\), so \(W(K)=2\int h_K\,d\sigma\). Write \(K_n\) for the uniform \(n\)-point hull.
+\begin{theorem}
+For every \(d\ge3\) and \(2\le k<d\), there is a convex body \(K\subset\mathbb R^d\) with a \(k\)-dimensional normal cone at the origin and
+\[
+ \mathbb E[W(K)-W(K_n)]=\Theta(n^{-2/(d+1)}).
+\]
+In particular, Conjecture 3 fails for every intermediate \(k\).
+\end{theorem}
+\begin{proof}
+Split \(\mathbb R^d=E\oplus F\) orthogonally with \(\dim E=k\). Fix a unit \(e\in E\) and put \(p=d\). With \(B^d\) the closed unit ball define
+\[
+ K=\operatorname{conv}\bigcup_{\substack{t\in F\\ |t|\le1}}
+ \big(t-2|t|^p e+|t|^pB^d\big).
+\]
+The union is compact and contains a unit-radius ball. For a unit normal \(u\), put \(q=|P_Fu|\) and \(b=2\langle u,e\rangle-1\le1\). Maximization on generating balls gives
+\[
+ h_K(u)=\max_{0\le s\le1}(qs-bs^p).
+\]
+It follows that \(N_K(0)\cap S^{d-1}=\{u\in E\cap S^{d-1}:\langle u,e\rangle\ge1/2\}\). This spherical cap spans \(E\). In particular there are \(k\) independent supporting normals at \(0\). If \(q>0\), the maximizing radius parameter is \(s=1\) for \(b\le0\), and \(s=\min(1,(q/(pb))^{1/(p-1)})\) otherwise. Thus \(K\) has an internal ball supporting in direction \(u\), of radius
+\[
+ r(u)=s^p\ge(q/p)^{p/(p-1)}.
+\]
+For \(D=\operatorname{diam} K\), let \(M(u,z)\) be the normalized volume of the cap in direction \(u\) of depth \(z\), \(0<z\le D\). For \(z\le r=r(u)\), the cap of the internal ball gives
+\[
+ |K|M(u,z)\ge\kappa_{d-1}
+ \int_0^z(2r\tau-\tau^2)^{(d-1)/2}\,d\tau
+ \ge\frac{2\kappa_{d-1}}{d+1}r^{(d-1)/2}z^{(d+1)/2}.
+\]
+For \(r<z\le D\), a support point \(x\) gives the homothetic copy \(x+(z/D)(K-x)\), contained in the cap. Hence \(M(u,z)\ge(z/D)^d\ge D^{-d}r^{(d-1)/2}z^{(d+1)/2}\). These cases give a positive constant \(c\), independent of \(u,z\), with
+\[
+ M(u,z)\ge c\,r(u)^{(d-1)/2}z^{(d+1)/2}.
+\]
+For the support deficit \(Z_n(u)=h_K(u)-h_{K_n}(u)\), independence yields
+\[
+ \mathbb E Z_n(u)=\int_0^D (1-M(u,z))^n\,dz
+ \le C n^{-2/(d+1)}r(u)^{-(d-1)/(d+1)}
+ \le C' n^{-2/(d+1)}q^{-d/(d+1)}.
+\]
+The factor \(q^{-d/(d+1)}\) is spherical-integrable: \(q^2\) has the beta distribution with parameters \((d-k)/2,k/2\), and \(d/(d+1)<1\le d-k\). Tonelli gives the required upper bound \(O(n^{-2/(d+1)})\). The matching lower bound holds for every convex body by Schneider's theorem~\cite{schneider1987,bfrv2009}. For \(k>1\) this order is \(o(n^{-2/(d+k)})\).
+\end{proof}
+The endpoint \(k=1\) is Schneider's universal lower bound. If \(k=d\), the positive cone of \(d\) independent supporting normals has an interior spherical patch. On a smaller compact positive-measure patch, a cap at the common support point has volume \(O(z^d)\): positive combinations with coefficients uniformly bounded below pair with every feasible displacement with magnitude at least a constant times its norm. Integrating the absence probability over \(0<z<c n^{-1/d}\) gives \(\Omega(n^{-1/d})\), the conjectured endpoint already noted in the source.
+
+\section*{Related work and scope}
+Dwyer's product-of-balls estimates and cap methods~\cite{dwyer1990} are the starting point. The irregular individual-body rates of B\'ar\'any and Larman~\cite{baranylarman1988} and polygon rates of Dwyer~\cite{dwyer1988} precede the product construction; we give a shape-uniform polygon bound and separate the product and factor along the same subsequence. B\"or\"oczky et al.~\cite{bfrv2009} derive mean-width asymptotics under an inner rolling-ball condition and cite Schneider's general lower bound. Our corner construction has no uniform positive rolling radius but admits an integrable direction-dependent estimate. We make no claim about Conjecture 2. Targeted searches of the recent literature and public problem indexes found no exact prior for these two counterexamples; this is not an exhaustive historical firstness claim.
+\section*{AI Usage}
+OpenAI Dot identified the conjectures, developed the two constructions, checked the primary source and searched related work, and drafted the proofs.
+\section*{AI Reviewers}
+A separate root OpenAI Dot review checked the exact primary statements, polygon coupling, Pareto bound, disjoint product caps, shrinking tangent balls, cap tails and beta integrability, and endpoint distinction. Both proofs passed this internal mathematical review; this is not human peer review or formal verification.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

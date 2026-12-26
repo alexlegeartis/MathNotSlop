@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Two logarithmic conjugate-series conjectures recorded by Mohanty and Ray (1969)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two conjectures recorded by Mohanty and Ray in 1969 on logarithmically weighted conjugate Fourier series. Under their local smallness condition, ordinary convergence is equivalent to convergence of the associated improper integral, and logarithmic Riesz summability of every positive order implies ordinary convergence. A bounded counterexample shows that replacing the little-o condition by a big-O bound does not suffice.
+\end{abstract}
+\begin{slopquestion}
+Two conjectures of the unnamed referee recorded by Mohanty and Ray \cite{mohantyray} ask whether
+\[
+ \sum_{n\ge1}\frac{B_n(x)}{\log(n+1)}
+\]
+converges if $\int_0^\pi\psi(t)/(t\log(k/t))\,dt$ \textquotedblleft exists as a Cauchy integral at the origin and is finite\textquotedblright\ under condition (1) (p.~537), and whether summability $(R,\log\omega,r)$ \textquotedblleft for any unspecified $r$\textquotedblright\ implies ordinary convergence under the same condition (p.~551).
+\slopquestionsource{\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/91AE8D76A4F7442B1EB4F4CE6ED9632E/S0008414X00041894a.pdf/div-class-title-on-the-behaviour-of-a-series-associated-with-the-conjugate-series-of-a-fourier-series-div.pdf\#page=3}{Mohanty--Ray (1969), p.~537} and \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/91AE8D76A4F7442B1EB4F4CE6ED9632E/S0008414X00041894a.pdf/div-class-title-on-the-behaviour-of-a-series-associated-with-the-conjugate-series-of-a-fourier-series-div.pdf\#page=17}{p.~551}.}
+\end{slopquestion}
+Both answers are affirmative. The first is an equivalence with an explicit finite correction, and the second holds for every fixed positive Riesz order (order zero is immediate).
+
+Fix $x$, let $f\in L^1(\mathbb T)$, and use the source's notation
+\[
+ \psi(t)=\frac{f(x+t)-f(x-t)}2,\qquad
+ B_n(x)=\frac2\pi\int_0^\pi\psi(t)\sin(nt)\,dt .
+\]
+Put $w_n=1/\log(n+1)$, fix $k>\pi$, and assume
+\[
+ G(t)=\int_t^\pi\frac{|\psi(u)|}{u}\,du=o(\log(1/t)).
+ \tag{1}
+\]
+All logarithms are natural.
+
+\begin{theorem}
+Under (1), with $K(t)=\sum_{n\ge1}w_n\sin(nt)$,
+\[
+ \begin{aligned}\sum_{n\le N}w_n B_n(x)&=
+ \frac2\pi\int_{1/N}^\pi \frac{\psi(t)}{t\log(k/t)}\,dt+C_\psi+o(1),\\
+  C_\psi&=\frac2\pi\int_0^\pi\psi(t)
+ \left(K(t)-\frac1{t\log(k/t)}\right)\,dt.\end{aligned}
+\]
+The correction is absolutely integrable. In particular the ordinary series converges if and only if the stated improper integral exists.
+\end{theorem}
+\begin{proof}
+Write $d_n=w_n-w_{n+1}$, a decreasing positive sequence with
+$d_n=O(1/(n\log^2(n+1)))$. Dirichlet convergence and telescoping give
+\[
+ 2\sin(t/2)K(t)
+ =w_1(\cos(t/2)-1)+\sum_{n\ge1}d_n(1-\cos((n+1/2)t)).
+\]
+For $m=\lfloor1/t\rfloor$ the part $n\le m$ is
+$O(t^2\sum_{n\le m}n^2d_n)=O(\log^{-2}m)$, splitting the sum at $\sqrt m$.
+The remaining nonoscillating mass is $w_{m+1}$, and the oscillating tail is $O(d_{m+1}/t)$ by Abel summation. Thus as $t\downarrow0$,
+\[
+ K(t)=\frac1{t\log(k/t)}+O\!\left(\frac1{t\log^2(k/t)}\right).
+\]
+The error is absolutely integrable against $\psi$: for $L(t)=\log(k/t)$, integration by parts gives
+\[
+ \int_\epsilon^\pi\frac{|\psi(t)|}{t L(t)^2}\,dt
+ =\frac{G(\epsilon)}{L(\epsilon)^2}
+   +2\int_\epsilon^\pi\frac{G(t)}{t L(t)^3}\,dt.
+\]
+The boundary term vanishes and the integral converges by (1).
+
+Set $K_N=\sum_{n\le N}w_n\sin(nt)$. On $t\ge1/N$ the Dirichlet remainder satisfies $|K_N-K|\le C/(t\log(N+1))$, so the integrated error is $o(1)$ by (1). On $t\le1/N$,
+$|K_N(t)|\le C tN^2/\log N$. Another integration by parts gives
+\[
+ \int_0^\delta t|\psi(t)|\,dt
+ \le 2\int_0^\delta tG(t)\,dt=o(\delta^2\log(1/\delta)).
+\]
+Thus this small-$t$ contribution is also $o(1)$. Combining the estimates proves the formula. Finally, the discrepancy between the integral cut off at $1/N$ and at any $t\in[1/(N+1),1/N]$ is bounded by $G(1/(N+1))/\log(kN)=o(1)$, proving the equivalence.
+\end{proof}
+
+\begin{theorem}
+Under (1), for each fixed $r>0$, logarithmic Riesz summability $(R,\log\omega,r)$ to a finite sum implies ordinary convergence to that sum.
+\end{theorem}
+\begin{proof}
+Let $A_n=\sum_{j\le n}B_j(x)$. The estimate $A_n=o(\log n)$ is Misra's result \cite{misra}, reproduced in \cite[p.~550, Lemma 6]{mohantyray}. Directly, the unweighted sine sum is bounded by $Cn^2t$ below $1/n$ and by $C/t$ above; the preceding small-$t$ estimate and (1) prove the assertion. Abel summation shows
+\[
+ S_n=\sum_{j\le n}w_jB_j(x)=w_n A_n+H_n,\qquad
+ H_n=\sum_{j<n}d_jA_j.
+\]
+The first term tends to zero and the increments of $H_n$ are $o(1)/(n\log(n+1))$. Writing $S(u)=S_{\lfloor e^u\rfloor}$, for fixed $0<v<1$ we get $S(u)-S(vu)\to0$.
+Moreover, for $u\ge1$, integral comparison gives uniformly
+\[
+ |S(u)-S(vu)|\le C(1+|\log v|).
+\]
+Indeed the sum of $1/(j\log(j+1))$ between the two indices is bounded by $C(1+\log(1/v))$ when $vu\ge1$, and by $C(1+\log u)\le C(1+\log(1/v))$ when $vu<1$.
+
+For $u=\log\omega$, the normalized Riesz mean in the source is
+\[
+ R_r(u)=\sum_{\log n\le u}(1-\log n/u)^r w_nB_n(x)
+ =r\int_0^1(1-v)^{r-1}S(vu)\,dv .
+\]
+The identity follows by integrating the indicator $\log n\le vu$.
+The difference $S(u)-R_r(u)$ tends to zero by dominated convergence, since $(1+|\log v|)(1-v)^{r-1}$ is integrable for every $r>0$.
+\end{proof}
+
+\paragraph{Sharpness of smallness.}
+The little-$o$ in (1) cannot be replaced by $O(\log(1/t))$, even for bounded $f$. Fix $0<a<b<1$. Choose sufficiently lacunary integers $N_j$ and let $\psi(t)=\cos((N_j+1/2)t)$ on the disjoint annuli $I_j=[N_j^{-b},N_j^{-a}]$, and zero elsewhere. Extend $f$ oddly with $x=0$. Integration by parts on any subinterval of $I_j$ bounds the integral against $1/(t\log(k/t))$ by $O(N_j^{b-1}/\log N_j)$, summable by lacunarity. The correction against $K$ converges absolutely by boundedness of $\psi$, so the improper $K$-integral exists. On $I_j$ the exact remainder is
+\[
+ K_{N_j}-K=
+ -\frac{w_{N_j}\cos((N_j+1/2)t)}{2\sin(t/2)}
+ +O(d_{N_j}/t^2).
+\]
+The error integrated there is $o(1)$, while the leading term integrated against $\psi$ tends to $-(b-a)/2$; use $\cos^2=(1+\cos(2\,\cdot))/2$ and integration by parts. Choose $N_j$ large enough that the Dirichlet tail on earlier annuli is $o(1)$, then an intermediate $M_j>N_j$ for which that tail on the first $j$ annuli is $o(1)$. Choose the next $N_{j+1}$ with $M_jN_{j+1}^{-a}\to0$, ensuring the later support contributes $o(1)$ to either finite kernel by $|K_N|\le CN$. The partial sums along $N_j$ and $M_j$ therefore differ in their limits by $-(b-a)/\pi$. This is a companion sharpness statement, not an additional posed conjecture.
+
+\section*{Related work and scope}
+The original paper's Theorem VI covers absolute integrability of its stronger Dini-type expression, and p.~550 proves the Riesz order $r=1$ using earlier estimates including Misra (1947). We use classical Abel summation and a numerical slow-oscillation argument; the result concerns the two remaining printed conjectures, not new claims for those known cases. Jena and Abid's 1993 paper \cite{jenaabid} describes a generalization of a theorem of Mohanty and Ray and identifies absolute Ces\`aro summability among its topics; their 2000 sequel concerns absolute generalized Ces\`aro summability. Ram and Lal \cite{ramlal} treat associated allied series. The full texts of the 1993 and 1972 papers were not accessible in this investigation. No direct resolution of either exact conjecture was identified in the other literature and current open-problem archives checked.
+
+\section*{AI Usage}
+OpenAI Dot developed the logarithmic sine-kernel estimates, Tauberian reduction and sharpness construction, and prepared the exposition.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical review checked the two primary statements and the proof, including the kernel remainder, integrability, Riesz identity and sharpness construction. No human peer review or formal verification is asserted.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
