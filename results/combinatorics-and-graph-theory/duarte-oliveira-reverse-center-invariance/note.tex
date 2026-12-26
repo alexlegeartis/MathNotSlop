@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Invariance of the Reverse-Center Distribution Between Shi and Ish (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture~4.4 of Duarte and Guedes de Oliveira, previously verified up to dimension eight. More generally, the reverse-center distribution of parking functions on a directed multigraph is invariant under arbitrary redistribution of its downward arcs, provided the upward arcs and downward outdegrees are preserved. The proof contracts a specified reverse center and uses adjacent-index cancellation in a sum of Laplacian minors.
+\end{abstract}
+\section{Original question}
+Duarte and Guedes de Oliveira~\cite{duarte2018} interpolate between Shi and Ish parking functions on \([n]\) using graphs \(\mathcal G^X\), \(X\subseteq\{2,\ldots,n-1\}\). Their Conjecture~4.4 (p.~12 of the 2017 preprint) predicts that the number with each given reverse-center length does not depend on \(X\). The endpoint equality was proved by the authors and the general conjecture checked through \(n=8\).
+
+Let \(A\) be the arc multiplicity matrix. Every \(i<j\) has an arc \(i\to j\) with multiplicity one, and vertex \(i\) has \(i-1\) downward arcs. In \(\mathcal G^X\), selected downward arcs targeting a vertex other than one are redirected to vertex one. A parking function is \(a:[n]\to\mathbb N_0\) such that each nonempty \(I\subseteq[n]\) contains \(i\) satisfying \(a_i\le\sum_{j\notin I}A_{ij}\). Its reverse center is the largest subset \(c_1>\cdots>c_k\) with \(a_{c_\ell}<\ell\).
+\section{The invariance theorem}
+\begin{theorem}
+Assume \(A_{ii}=0\), \(A_{ij}=1\) for \(i<j\), and the nonnegative integer multiplicities \(A_{ij}\) for \(i>j\) sum to \(i-1\) in each row. Then the number of parking functions with reverse center of size \(k\) is independent of every downward multiplicity. For \(n\ge2\) it is zero at \(k=0\), and for \(1\le k\le n\) equals
+\[
+ k\sum_{r=0}^{k-1}(-1)^r\binom{k-1}{r}(n-1-r)^{n-1}.
+\]
+\end{theorem}
+\begin{proof}
+Greedily scan vertices in decreasing order, including \(j\) exactly when \(a_j\) is no larger than the number of previously included vertices. Induction shows this contains any admissible subset, hence gives the reverse center. Fix a center \(C\) of size \(k\), put \(R=[n]\setminus C\), and define \(t_j=|\{c\in C:c>j\}|\). Exactly the center choices satisfy \(0\le a_j\le t_j\) on \(C\) and \(a_j\ge t_j+1\) on \(R\). There are \(k!\) independent choices on \(C\).
+
+The parking condition is equivalent to being able to burn all vertices in a suitable order, with \(a_j\) no larger than the arcs from \(j\) to already burnt vertices. Iterative use of the subset condition proves necessity; the earliest member of any subset proves sufficiency. We can burn \(C\) first in decreasing order, since upward arcs all have multiplicity one. If the function is parking, the subset condition for any remaining set guarantees completion regardless of this initial admissible burn.
+
+For \(j\in R\), let \(b_j=a_j-t_j-1\ge0\), and let \(\ell_j=\sum_{c\in C,c<j}A_{jc}\). The new burning condition is
+\[
+ b_j<\ell_j+\sum_{i\in R\text{ already burnt}}A_{ji}.
+\]
+It is the standard rooted graphical parking condition with a sink connected by \(\ell_j\) outgoing arcs from \(j\). By the multigraph burning bijection and directed matrix-tree theorem (Section~3 of~\cite{duarte2018}), its count is \(\det M_R\), where
+\[
+ M_R=\operatorname{diag}(n-1-t_j:j\in R)-A[R,R].
+\]
+The empty determinant is one; if some vertices cannot reach the sink, both counts vanish. Hence
+\[
+ N_k(A)=k!\sum_{|R|=n-k}\det M_R.
+\]
+The diagonal at \(j\in R\) is \(j-1+|\{i\in R:i>j\}|\).
+
+Starting with the complete digraph, redistribute downward arcs of one row at a time in decreasing order \(j=n,\ldots,2\). At step \(j\), all rows with index less than \(j\) are still complete. Group the minors by \(S=R\cap\{j,\ldots,n\}\), and let \(p=n-k-|S|\). Groups with \(j\notin S\) or \(p=0\) are unchanged. Otherwise write \(R=P\cup S\) with \(P\subseteq[j-1]\), \(|P|=p\), and \(s=|S|\ge1\). In increasing order within each block,
+\[
+ M_R=\begin{pmatrix}B&-\mathbf1_p\mathbf1_s^T\\ L&E\end{pmatrix},
+ \quad B=\operatorname{diag}(D_i:i\in P)-\mathbf1_p\mathbf1_p^T,
+\]
+where \(D_i=i+p-\operatorname{rank}_P(i)+s\). The block \(E\) is independent of \(P\); \(L_{i,a}=-A_{ia}\) for \(i\in S,a\in P\). Since \(D_i\ge p+s\), we have \(\sum 1/D_i<1\) and \(B\) is positive definite. The Schur complement and rank-one determinant formula give
+\[
+ \det M_R=\det B\det E+\det B\,
+ \mathbf1_s^T\operatorname{adj}(E)L B^{-1}\mathbf1_p.
+\]
+This identity also holds if \(E\) is singular. Solving \(Bx=\mathbf1_p\) yields
+\[
+ \det B\,(B^{-1}\mathbf1_p)_a=\prod_{i\in P\setminus\{a\}}D_i.
+\]
+If row \(j\) changes by \(\delta_a\) for each \(a<j\), each group of minors therefore changes by a factor independent of \(P\) times
+\[
+ \sum_{a<j}\delta_a W_a,\qquad
+ W_a=\sum_{\substack{P\subseteq[j-1],\ |P|=p,\ a\in P}}
+ \prod_{i\in P\setminus\{a\}}D_i .
+\]
+Specifically the common factor is minus \(\mathbf1_s^T\operatorname{adj}(E)e_{j,S}\), with \(e_{j,S}\) the coordinate vector of \(j\) in \(S\).
+
+The weights \(W_a\) are equal for adjacent indices \(a,a+1\). In sets containing both, these two indices have consecutive ranks and equal \(D\), so the omitted-factor products agree. Sets containing only one of them are paired by interchanging membership; all other ranks stay fixed, and the changed index is omitted from the product. Sets containing neither contribute nothing. Thus all \(W_a\) are equal. Since \(\sum_{a<j}\delta_a=0\), every group sum is unchanged. Descending induction proves invariance.
+
+At the complete digraph the functions are classical parking functions. The center distribution is the reverse-center distribution by reversal of the word; Equation~(4.1) of~\cite{duarte2018} gives the stated explicit count. A nonempty parking function has a zero entry, so its reverse center is nonempty. This proves the theorem.
+\end{proof}
+\section{Related work and scope}
+The endpoint count and graph-parking-function bijection are prior work. The adjacent-index cancellation establishes invariance of the sum of the minors, not of individual center-subset frequencies. The later paper~\cite{duarte2019} treats partial parking functions for a restricted interpolation using a sorted suffix; it does not assert invariance of the raw reverse-center length for arbitrary downward redistributions. The original source, project catalogue and Left to Solve snapshots were checked. Targeted searches found no same-scope proof; absolute priority is not asserted.
+\section*{AI Usage}
+OpenAI Dot selected and traced the conjecture, developed the center-contraction and determinant-cancellation proof, and drafted the note. Finite tests were diagnostic only.
+\section*{AI Reviewers}
+An independent OpenAI Dot root-agent review checked the source original, zero-based burning inequalities, determinant diagonal, Schur complement, adjacent comparison and endpoint count. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Farthest Vertex from a Polygonal Diagonal (2000)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cyclic convex-polygon question of Brass has different answers for distance to a diagonal segment and to its supporting line. An explicit centrally symmetric integer hexagon refutes the former even with unique farthest vertices. For perpendicular distance to the line a cyclic determinant identity proves the conjectured midpoint conclusion under uniqueness, and describes the possible ties.
+\end{abstract}
+\section{Original question}
+Brass~\cite{brass2000}, Problem~7 (p.~22), asks whether the offsets \(a,b\), with \(1\le b<a<n\), must satisfy \(2b=a\) whenever, for every \(i\), the vertex \(x_{i+b}\) is farthest from the order-\(a\) diagonal \(\overline{x_ix_{i+a}}\) among the intervening vertices of a cyclic convex polygon. The printed overline denotes a segment, although perpendicular distance to its line is a natural alternative convention. We answer both.
+\section{Distance to the segment}
+\begin{theorem}
+The assertion is false for distance to the diagonal segment, even when the maximizer is unique for every diagonal and the polygon is strictly convex.
+\end{theorem}
+\begin{proof}
+Take the cyclic hexagon
+\[
+ (6,1),\ (-2,2),\ (-7,1),\ (-6,-1),\ (2,-2),\ (7,-1).
+\]
+For the first three directed edges, the determinants with all four other vertices relative to the starting vertex are respectively
+\[
+ (13,28,28,15),\quad(13,11,24,24),\quad(26,11,15,26).
+\]
+They are all positive, and central symmetry establishes the other three edges; hence all six edges are strictly exposed in cyclic order.
+
+Set \(a=3,b=1\). With \(v=B-A\), \(z=Z-A\), \(M=|v|^2\), and \(t=v\cdot z\), minimizing \(|z-sv|^2\) over \(0\le s\le1\) yields
+\[
+ d(Z,[A,B])^2=\begin{cases}
+ |z|^2,&t\le0,\\
+ \det(v,z)^2/M,&0\le t\le M,\\
+ |z-v|^2,&t\ge M.
+ \end{cases}
+\]
+Central symmetry reduces the six diagonals to the following three exact computations:
+\[
+\begin{array}{c|rrr|rr}
+ i&M&t_{i+1}&t_{i+2}&d_{i+1}^2&d_{i+2}^2\\\hline
+ 1&148&94&156&196/37&5\\
+ 2&32&-16&-4&26&25\\
+ 3&200&18&132&169/50&72/25
+\end{array}
+\]
+Here each distance is from the indicated intervening vertex to the current diagonal segment. The first is strictly greater than the second in all rows. Thus the unique farthest vertex is always \(x_{i+1}\), yet \(2b=2\ne3=a\).
+\end{proof}
+\section{Perpendicular distance to the line}
+\begin{theorem}
+If distance means perpendicular distance to the supporting line, the proposed conclusion holds whenever at least one of the specified maxima is unique. In strictly convex position, without uniqueness the only possible offsets are \(b=\lfloor a/2\rfloor\) or \(b=\lceil a/2\rceil\).
+\end{theorem}
+\begin{proof}
+Index counterclockwise, modulo \(n\). All intervening vertices are on the same side of the diagonal line. Put
+\[
+ H_{i,j}=-\det(x_{i+a}-x_i,x_{i+j}-x_i),\qquad 1\le j<a.
+\]
+These nonnegative signed heights are the relevant distances multiplied by the length of the diagonal. By the assumed maximizing property, \(H_{i,b}\ge H_{i,a-b}\) for all \(i\). For any cyclic sequence, with \(S_k=\sum_i\det(x_i,x_{i+k})\), one has \(S_{-k}=-S_k\). Consequently
+\[
+ \sum_i(H_{i,b}-H_{i,a-b})
+ =S_{-b}-S_{b-a}-S_{a-b}+S_b=0.
+\]
+Every summand is nonnegative, so each vanishes. A single unique maximizer forces \(b=a-b\).
+
+Without uniqueness the reflected index also maximizes height. If the two vertices are distinct, in strictly convex position their common maximum-height line is an exposed edge of the polygon: all vertices on the other arc are on the other side of the diagonal, and the maximum height is positive. Hence the vertices are consecutive, which gives \(|2b-a|\le1\). The odd case can genuinely tie: in a regular hexagon, \(a=3,b=1\) gives two tied farthest intervening vertices on every diameter. The height-equality identity itself needs no strict convexity.
+\end{proof}
+\section{Scope}
+Both natural distance conventions are covered, without depending on a tie to refute the segment statement. The literal original source and its notation were checked; targeted searches of later work and Left to Solve snapshots found no exact prior answer. Absolute priority is not asserted.
+\section*{AI Usage}
+OpenAI Dot developed the cyclic determinant argument and found the exact integer hexagon after testing the distance conventions.
+\section*{AI Reviewers}
+An independent OpenAI Dot root-agent review checked the source scope, exact determinants, squared distances and tie argument. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
