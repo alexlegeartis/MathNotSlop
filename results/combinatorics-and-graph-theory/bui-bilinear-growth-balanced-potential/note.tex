@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Balanced-Tree Growth Rate of Bui's Third Bilinear System (2021)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the growth rate of an explicit bilinear system left open by Bui in 2021. A convex logarithmic escape-rate potential bounds all binary parenthesizations by the balanced binary orbit. The exact rate is a rapidly convergent series, approximately \(1.663458397\), and a uniform constant-factor lower bound holds for every number of leaves. The same potential gives an exact single-orbit formula for a broader class of diagonal-product systems, using Bui's general existence theorem.
+\end{abstract}
+\section{Original question}
+Bui \cite[p.~12 of arXiv v2]{bui2021} considers \(s=(1,1)\) with the operation
+\[
+x*y=(x_1y_1+x_2y_2,x_1y_1).
+\]
+For \(n\ge1\), let \(g(n)\) be the largest coordinate obtainable by a binary parenthesization of \(n\) copies of \(s\). The source states:
+\begin{quote}\centering
+\emph{Actually we have not been able to calculate the growth rate of this system}
+\end{quote}
+The example first appears in the April 2021 revision. Existence of the limit is already Bui's Theorem~1.
+\section{A convex potential}
+\begin{lemma}
+Let \(C\) be a nonnegative \(d\times d\) matrix with no zero row or column, \(s>0\), \(x*y=C(x\odot y)\), and \(T(x)=C(x\odot x)\), with \(\odot\) the coordinatewise product. Set \(M=\|\cdot\|_\infty\). Then
+\[
+\Phi(x)=\lim_{k\to\infty}2^{-k}\log M(T^k(x))
+\]
+exists for positive \(x\), satisfies \(\Phi(T(x))=2\Phi(x)\), and \(u\mapsto\Phi(e^u)\) is convex. In particular \(\Phi(x*y)\le\Phi(x)+\Phi(y)\).
+\end{lemma}
+\begin{proof}
+Put \(c=\min_j\max_i C_{ij}>0\), \(R=\max_i\sum_j C_{ij}>0\). Then \(cM(x)^2\le M(T(x))\le RM(x)^2\). Thus consecutive terms in the displayed limit differ in absolute value by at most \(2^{-k-1}K\), \(K=\max(|\log c|,|\log R|)\), and \(|\Phi(x)-\log M(x)|\le K\). The functional equation follows by shifting the index. Each coordinate of \(T^k(e^u)\) is a positive-coefficient polynomial in the \(e^{u_i}\); its log is a convex log-sum-exp of linear forms. The maximum over coordinates, normalized by \(2^k\), remains convex, as does its finite pointwise limit. For \(z=(x\odot y)^{1/2}\), we have \(x*y=T(z)\), and midpoint convexity gives the last inequality.
+\end{proof}
+By induction, every \(n\)-leaf output \(x\) satisfies \(\log M(x)\le K+n\Phi(s)\). A perfect binary tree of \(2^k\) leaves realizes \(T^k(s)\). Therefore the limsup growth rate is \(\exp\Phi(s)\); the actual limit equals this by Bui's general existence theorem. No such claim is made for bilinear maps with cross-coordinate terms.
+\section{The explicit system}
+\begin{theorem}
+Define
+\[
+a_0=b_0=1,\quad a_{j+1}=a_j^2+b_j^2,\quad b_{j+1}=a_j^2,\quad r_j=b_j/a_j.
+\]
+Then the growth rate of Bui's third system is
+\[
+\lambda=\exp\left(\sum_{j\ge0}2^{-j-1}\log(1+r_j^2)\right),\qquad
+r_{j+1}=(1+r_j^2)^{-1}.
+\]
+For every \(k\ge0\), \(a_k^{1/2^k}\le\lambda\le(2a_k)^{1/2^k}\), and for every \(n\ge1\),
+\[
+2^{-53/3}\lambda^n\le g(n)\le\lambda^n.
+\]
+\end{theorem}
+\begin{proof}
+Write \(u=\log(b/a)\) for an input \((a,b)\). Homogeneity gives \(\Phi(a,b)=\log a+F(u)\), where \(F(u)=\Phi(1,e^u)\). Its series is obtained from the recurrence in the theorem, with \(r_0=e^u\); after one step the first coordinate is maximal. The reachable interval is \(I=[-\log2,0]\), on which \(0\le F\le\log2\). Thus \(\Phi(s)=F(0)=\log\lambda\), and the previous lemma gives \(\log g(n)\le n\log\lambda\). The bracket follows by bounding the omitted series tail by \(2^{-k}\log2\).
+
+Moreover, \(F\) is 1-Lipschitz: the first coordinate of \(T^k(1,e^u)\) is a polynomial in \(e^u\) with nonnegative coefficients and degree at most \(2^k\), so for \(u\ge v\) its ratio lies between \(1\) and \(e^{2^k(u-v)}\). Take normalized logs and limits.
+
+On merging ratios \(u,v\in I\), the new ratio and exact potential loss are
+\[
+h(u,v)=-\log(1+e^{u+v}),\qquad
+D(u,v)=F(u)+F(v)-2F((u+v)/2)\in[0,|u-v|].
+\]
+The latter follows by convexity and the Lipschitz bound, and the identity follows from \(x*y=ac\,T(1,e^{(u+v)/2})\) for \(x=(a,ae^u),y=(c,ce^v)\).
+Let \(\eta=\log r_*\), where \(r_*^3+r_*=1\) and \(1/2<r_*<4/5\). Each partial derivative of \(h\) has absolute value at most \(1/2\) on \(I^2\), so
+\[
+|h(u,v)-\eta|\le (|u-\eta|+|v-\eta|)/2.
+\]
+For the perfect depth-\(j\) tree, set \(u_j=\log r_j\). After \(j=1\) these lie in the invariant interval \(I_1=[-\log2,\log(4/5)]\). The map \(u\mapsto h(u,u)\) contracts there with derivative at most \(32/41\) in absolute value. Since both initial distances are at most \(\log2\),
+\[
+B:=\sum_{j\ge0}|u_j-\eta|\le(1+41/9)\log2=(50/9)\log2.
+\]
+Write \(n\) in binary, using one perfect tree per nonzero bit and merge these blocks successively. Every block has potential exactly \(2^j\log\lambda\). If its ratio distance is \(b_i=|u_{j_i}-\eta|\), and the accumulated tree's distance after the \(i\)-th merge is \(e_i\), then \(e_1=b_1\), \(e_i\le(e_{i-1}+b_i)/2\). Summing yields \(\sum_{i<t}e_i\le2B\) for \(t\) blocks. The total loss is bounded by \(\sum_{i=2}^t(e_{i-1}+b_i)\le3B\). Finally converting potential to log first coordinate costs at most \(\log2\). Thus this explicit tree has first coordinate at least \(2^{-53/3}\lambda^n\), as claimed. This also proves limit existence for this example directly.
+\end{proof}
+
+\section{Related work and scope}
+Bui's Theorem~2 addresses a different system \((ac+bd,bd)\), for which the balanced series already appears in work of de Mier and Noy \cite{demier2012}; doubly exponential recurrences also have a classical treatment \cite{aho1973}. Here the new step is the convex potential controlling arbitrary parenthesizations for diagonal-product systems. Bui's sequel \cite{bui2024} gives general bounds and prefactors, not the displayed special constant in the passages checked. Tree-shift entropy \cite{petersen} concerns regular trees rather than optimization over all parenthesizations. We do not assert absolute priority: searches of the current SLOP main, the full Left to Solve list, indexed archives and DataCite found no exact solution; some direct archive endpoints and the full 2024 thesis were inaccessible. The result gives no algebraicity claim, no claim of finite-\(n\) optimality of perfect trees, no solution to unrelated source Question 1, and no prize claim.
+\section{AI Usage}
+OpenAI Dot's independent research agent identified the question, developed the convex potential and the uniform binary-block proof, and prepared this note. A short numerical recurrence check was used only as illustration.
+\section{AI Reviewers}
+A separate root OpenAI Dot review checked the source example and year, logarithmic convexity and subadditivity, ratio recurrence, Lipschitz and contraction bounds, and the uniform all-\(n\) lower estimate. No human peer review or formal verification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Nonnegative unbiased mean transforms on a half-line: a complete factory classification (Jacob--Thiery, 2014)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the conjecture of Jacob and Thiery that nonnegative unbiased mean transforms on a lower-bounded half-line are exactly the power series with nonnegative coefficients. An explicit example is \(x/(1+x)\) on \([0,\infty)\). More generally, a finite nonzero function admits a nonnegative unbiased factory in their sense if and only if it is nondecreasing, lower semicontinuous, and bounded below by \(c\min(x^m,1)\) for some \(c>0\) and nonnegative integer \(m\). Sufficiency follows from a positive decomposition of increments along capped expectations. The input sample count may be selected before sampling and have all exponential moments; the output need not have finite variance.
+\end{abstract}
+\begin{slopquestion}
+For input support \([a,\infty)\), let \(\mathcal F\) be the class of finite-valued functions expressible as \(\sum_{k\geq0}c_k(x-a)^k\), \(c_k\geq0\), and \(\mathcal C\) the functions admitting a nonnegative unbiased \(f\)-factory. Jacob and Thiery establish \(\mathcal F\subseteq\mathcal C\) and write \emph{we conjecture \(\mathcal F=\mathcal C\)}.
+\slopquestionsource{\href{https://arxiv.org/pdf/1309.6473v2\#page=10}{arXiv:1309.6473v2, Section 3.1, p.~10, May 2014}; retained in \href{https://arxiv.org/pdf/1309.6473v4\#page=11}{v4, Section 3.1, p.~11, April 2015}; journal paper~\cite{jacobthiery2015}.}
+\end{slopquestion}
+\section{Setting and classification}
+By shifting inputs, take \(a=0\). A factory is a randomized family of measurable maps that reads i.i.d.\ samples \(X_1,X_2,\ldots\) from any law on \([0,\infty)\) with finite mean \(\mu\), stops after an almost surely finite positive number \(T\) of inputs, and returns a finite nonnegative random variable \(Y\) with \(\mathbb EY=f(\mu)\). All maps and auxiliary randomness may depend on \(f\), but not on the unknown law. This is the model in Definitions 2.1--2.2 of \cite{jacobthiery2015}; it does not demand bounded output, computational effectiveness for arbitrary \(f\), or a variance bound.
+\begin{theorem}\label{thm:class}
+A finite function \(f:[0,\infty)\to[0,\infty)\) admits such a factory if and only if either \(f\equiv0\), or all the following hold:
+\begin{enumerate}
+\item \(f\) is nondecreasing;
+\item \(f\) is lower semicontinuous;
+\item for some \(c>0\) and \(m\in\mathbb Z_{\geq0}\),
+\[
+ f(x)\geq c\min\{x^m,1\}\quad(x\geq0).
+\]
+Here \(x^0=1\) also at zero.
+\end{enumerate}
+Moreover, a factory can choose its entire input sample count \(T\) before reading any inputs, independently of their law, with \(\mathbb E e^{sT}<\infty\) for every \(s>0\).
+\end{theorem}
+In particular \(f(x)=x/(1+x)\) is admissible and bounded nonconstant, whereas every nonconstant member of \(\mathcal F\) is unbounded on the half-line. Thus the original inclusion is strict.
+\section{An explicit counterexample factory}
+Write \(a_j=\mathbb E(X\wedge j)\), \(a_0=0\). Then \(a_j\uparrow\mu\) and, for \(f(x)=x/(1+x)\),
+\[
+ f(a_j)-f(a_{j-1})=\frac{a_j-a_{j-1}}{(1+a_j)(1+a_{j-1})}.
+\]
+All three factors admit nonnegative unbiased estimators from independent finite blocks. Use \(D_j=(X\wedge j)-(X\wedge(j-1))\) for the numerator. For \(k=j,j-1\), put \(L=j+1\), let \(N\geq0\) have probabilities \(p_n=2^{-n-1}\), and define
+\[
+ R_k=\frac{1}{Lp_N}\prod_{\ell=1}^{N}
+ \left(1-\frac{1+X_\ell\wedge k}{L}\right).
+\]
+An empty product equals one. The factors lie in \([0,1]\), and summing the geometric series gives
+\[
+ \mathbb ER_k=\frac1L\sum_{n\geq0}
+ (1-(1+a_k)/L)^n=\frac1{1+a_k}.
+\]
+Choose \(J=j\) with probability \(\pi_j=2^{-j}\), \(j\geq1\), and independently generate the three blocks at that index. Return \(Y=D_JR_JR_{J-1}/\pi_J\). By nonnegativity and telescoping,
+\(\mathbb EY=\sum_j(f(a_j)-f(a_{j-1}))=f(\mu)\).
+The count and output are finite almost surely. The bounded-support reciprocal construction and randomized positive sums already appear in \cite{jacobthiery2015}; the key is to telescope in the capped means rather than expand \(f\) in powers of the unknown unbounded-support mean.
+\section{Necessary conditions}
+Assume a factory exists. Monotonicity is Lemma 3.1 of \cite{jacobthiery2015}. Briefly, for \(0\leq x<y\), change the constant input \(x\) to \(x+(y-x)/\delta\) with probability \(\delta\), otherwise keep \(x\). The new mean is \(y\). With common auxiliary randomness, on the event that the constant-input factory stops by \(N\) and its first \(N\) draws are unchanged, the output agrees. Nonnegativity gives
+\[
+ f(y)\geq (1-\delta)^N\mathbb E[Y_x\mathbf1_{\{T_x\leq N\}}].
+\]
+First \(\delta\downarrow0\), then \(N\to\infty\), yield \(f(y)\geq f(x)\).
+
+Fix \(M>0\) and restrict input to \(X=M B\), \(B\sim\operatorname{Bern}(p)\), \(p\in[0,1]\). For each finite binary word \(w\) of length \(n\geq1\), let \(r(w)\) be its number of ones, and let \(b_w\) be the integral over auxiliary randomness of the output on that word multiplied by the indicator that the factory stops at \(n\). At \(p=1/2\) every finite word has positive probability; nonnegativity and finite expected output imply that each \(b_w\) is finite and nonnegative (up to auxiliary null sets). Summing over the stopping cylinders,
+\[
+ f(Mp)=\sum_{n\geq1}\sum_{w\in\{0,1\}^n}
+ b_w p^{r(w)}(1-p)^{n-r(w)}.                         \tag{1}
+\]
+Use \(0^0=1\). The identity at every \(p\), including endpoints, follows from almost sure termination and Tonelli. The finite partial sums are continuous and increase, so \(f\) is lower semicontinuous on \([0,M]\). Vary \(M\).
+
+If \(f(0)>0\), monotonicity gives the required floor with \(m=0\). Otherwise, for a nonzero \(f\), choose \(0<x_*<M\) with \(f(x_*)>0\). Some word in (1) has \(b_w>0\). Such a word must have \(r(w)\geq1\), since \(f(0)=0\). For \(0\leq p\leq1/2\), that term alone bounds \(f(Mp)\) below by \(b_w 2^{-(n-r(w))}p^{r(w)}\). Consequently \(f(x)\geq C x^m\) for \(0\leq x\leq M/2\), \(m=r(w)\). Monotonicity extends this to \(f(x)\geq c\min(x^m,1)\) for a suitably smaller \(c>0\). The cylinder expansion is already used in the proof of Theorem 3.1 of \cite{jacobthiery2015}; the relevant regularity for arbitrary nonnegative output is lower semicontinuity.
+\section{A positive Bernstein decomposition}
+\begin{lemma}\label{lem:bern}
+Let \(R:[0,1]^2\to(0,\infty)\) be finite, lower semicontinuous, and \(R\geq c_0>0\). Then \(R\) is a pointwise sum of countably many polynomials each of the form
+\[
+ P(p,q)=\sum_{u,v=0}^{d} b_{uv}\binom du p^u(1-p)^{d-u}
+                          \binom dv q^v(1-q)^{d-v},
+ \qquad b_{uv}\geq0.
+\]
+\end{lemma}
+\begin{proof}
+Put \(R_n(z)=\inf_{w\in[0,1]^2}(R(w)+n\|z-w\|)\). These functions are finite, \(n\)-Lipschitz, nondecreasing in \(n\), and bounded below by \(c_0\). They increase to \(R\): near minimizers satisfy \(\|z-w_n\|\to0\) since \(R_n(z)\leq R(z)\) and \(R(w_n)\geq c_0\); lower semicontinuity gives the reverse limiting inequality. The continuous positive differences
+\[
+ D_n=(1-2^{-n})R_n-(1-2^{-(n-1)})R_{n-1}
+\]
+with the second term zero for \(n=1\), satisfy \(D_n\geq2^{-n}c_0\) and sum to \(R\).
+For any strictly positive continuous \(D\) on the cube, let \(V_0=D\). Given \(V_k>0\), choose degree \(d\) with
+\(\|B_dV_k-V_k\|_\infty\leq\frac14\min V_k\), using uniform multivariate Bernstein approximation. Indeed \(B_d\) takes the expectation at two independent binomial empirical proportions; uniform continuity, boundedness and their uniformly vanishing variances prove uniform convergence. Set \(P_k=\tfrac12 B_dV_k\), \(V_{k+1}=V_k-P_k\). Then
+\[
+ \tfrac38V_k\leq P_k\leq\tfrac58V_k,\qquad
+ 0<V_{k+1}\leq\tfrac58V_k.
+\]
+Each \(P_k\) has nonnegative Bernstein coefficients. The remainder tends uniformly to zero, so \(\sum_kP_k=D\). Apply this to each \(D_n\) and enumerate all terms. No boundedness of \(R\) itself is needed.
+\end{proof}
+A polynomial in Lemma \ref{lem:bern} is the expectation of the table entry \(b_{U,V}\) for independent \(U\sim\operatorname{Bin}(d,p)\), \(V\sim\operatorname{Bin}(d,q)\).
+\section{Sufficient conditions and sample count}
+Assume the three conditions of Theorem \ref{thm:class}. If \(f(0)>0\) choose \(m=0\); otherwise choose \(m\geq1\). Set \(h(t)=c\min(t^m,1)\). Define
+\[
+ C_j(t)=\inf_{s\geq0}(f(s)+j|t-s|),\qquad
+ H_j=\max(h,C_j),\qquad G_j=(1-2^{-j})H_j,\quad G_0=0.
+\]
+The continuous \(C_j\) increase to \(f\) by the same near-minimizer argument as above. They are nondecreasing in \(t\): candidates \(s>t\) cannot improve on \(s=t\); as \(t\) increases from \(t_1\) to \(t_2\), candidates \(s\leq t_1\) have increasing costs, while candidates \(t_1<s\leq t_2\) have cost at least \(f(t_1)\). Thus \(H_j,G_j\) are continuous and nondecreasing in \(t\) and in \(j\), \(G_j\uparrow f\), and \(G_j-G_{j-1}\geq2^{-j}h\).
+For \(a_j=\mathbb E(X\wedge j)\), \(a_0=0\), we have \(G_j(a_j)\uparrow f(\mu)\): it is bounded above by \(f(\mu)\), and for each fixed \(k\), \(\liminf_{j\to\infty}G_j(a_j)\geq G_k(\mu)\) by continuity. Hence
+\[
+ f(\mu)=\sum_{j\geq1}\bigl[G_j(a_j)-G_{j-1}(a_{j-1})\bigr].  \tag{2}
+\]
+All terms are nonnegative.
+
+For fixed \(j\geq1\), use \(p=a_j/j\) and \(q=a_{j-1}/j\), biases of independent Bernoulli coins produced by comparing fresh \(U\sim\operatorname{Unif}[0,1]\) with \((X\wedge j)/j\) or \((X\wedge(j-1))/j\). True \(p\geq q\); extend the increment to the whole square by
+\[
+ g_j(p,q)=G_j(j\max(p,q))-G_{j-1}(j\min(p,q)).
+\]
+It is continuous and at least \(2^{-j}h(j\max(p,q))\). If \(m=0\), it has positive lower bound \(2^{-j}c\). If \(m\geq1\), then \(g_j(0,0)=0\), and since \(j\geq1\),
+\[
+ g_j(p,q)\geq 2^{-j}c\,2^{-m}(p+q)^m .
+\]
+In the latter case set \(R_j=g_j/(p+q)^m\) off the origin and give \(R_j(0,0)\) the positive lower bound \(2^{-j}c\,2^{-m}\). This defines a finite lower semicontinuous function, uniformly bounded below. For \(m=0\) set \(R_j=g_j\). Lemma \ref{lem:bern} yields
+\[
+ g_j(p,q)=(p+q)^m\sum_iP_{ji}(p,q)
+\]
+everywhere, with the origin agreeing because both sides vanish when \(m\geq1\).
+
+For one term, generate independent binomial counts for its Bernstein table, with separate input samples per coin, to get a nonnegative output \(Z\) of mean \(P_{ji}(p,q)\). Independently generate \(m\) pairs of \(p\)- and \(q\)-coins and multiply the sums within the pairs. This product has expectation \((p+q)^m\). Multiplying by \(Z\) produces an unbiased estimator of the entire term, using a fixed finite number of input draws.
+
+Enumerate the pairs \((j,i)\) by \(k\geq1\), with outputs \(Z_k\geq0\) and sample counts \(N_k\geq1\) (take and ignore a dummy input if necessary). Choose \(K=k\) in advance, independently of the inputs, with positive probabilities \(\pi_k\) summing to one. Output \(Y=Z_K/\pi_K\). By Tonelli and (2),
+\[
+ \mathbb EY=\sum_k\mathbb EZ_k
+ =\sum_j g_j(a_j/j,a_{j-1}/j)=f(\mu).
+\]
+The sampling maps use fixed constants (Bernstein degrees and tables) and measurable operations; all auxiliary coins and the index are available from the source's independent uniform by splitting binary digits. It is an existential factory in the precise measurable sense of the original definition. Finally choose
+\[
+ \pi_k=Z_0^{-1}2^{-k}e^{-N_k^2},\qquad
+ Z_0=\sum_{k\geq1}2^{-k}e^{-N_k^2}>0 .
+\]
+Then \(T=N_K\) is fixed independently of inputs and
+\[
+ \mathbb Ee^{sT}=Z_0^{-1}\sum_k2^{-k}e^{sN_k-N_k^2}
+ \leq Z_0^{-1}e^{s^2/4}\quad(s>0).
+\]
+The zero function uses a trivial one-input zero-output factory. This completes the proof.
+\section*{Related work and limitations}
+The necessity and the bounded-support reciprocal ingredient come from \cite{jacobthiery2015}; the sufficiency mechanism represents increasing increments of capped expectations through positive lower envelopes and elementary Bernstein expansion. Classical Bernoulli factories \cite{keaneobrien1994,paeslemeschneider2022} characterize continuous, polynomially bounded transformations with Bernoulli output (including multiple biases in \cite{paeslemeschneider2022}); their bounded-output continuity obstruction does not apply to the unbounded nonnegative output permitted here. For instance \(f(x)=1+\mathbf1_{\{x>1\}}\) meets Theorem \ref{thm:class} and gives a discontinuous \(f\)-factory even on restriction to \([0,2]\). This corrects the more general informal continuity-necessity wording in Section 3.2 of \cite{jacobthiery2015}, not their stated Theorem 3.1, which explicitly assumes a continuous function.
+
+No deterministic sample cap, variance bound, practical running-time bound, or effective computation of the tables for arbitrary pathological \(f\) is asserted. The prescribed count can be exceptionally small with high probability only at the expense of potentially large output weights. All claimed properties concern the exact source model and arbitrary finite-mean nonnegative input. The impossibility on all of \(\mathbb R\), or for decreasing functions on a lower-bounded support, is unaffected.
+\section*{AI Usage}
+OpenAI Dot independently identified the 2014 conjecture, constructed the capped-mean counterexample and general positive factory, and prepared this note. The original source and closest prior literature were checked, including the distinction between unbounded nonnegative output and a Bernoulli coin.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot verified the original conjecture and definitions, the positive reciprocal estimators, stopping-cylinder necessity, continuous-approximation and Bernstein expansion, the positive two-coin factor and origin extension, and the predetermined count with all exponential moments. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
