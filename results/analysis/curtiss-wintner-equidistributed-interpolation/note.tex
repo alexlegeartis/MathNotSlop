@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Analyticity forced by equidistributed polynomial interpolation}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{slopquestion}
+Curtiss asks whether analyticity on the closed unit disk is necessary for Wintner's proposed convergence extension
+\emph{for all strongly equidistributed interpolation sets}.
+\slopquestionsource{\href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p09-p.pdf\#page=14}{Curtiss (1962), p.~875, first clause}~\cite{curtiss1962}}
+\end{slopquestion}
+
+Write $\mathbb D=\{|z|<1\}$, $\mathbb T=\partial\mathbb D$ and $A(\mathbb D)=C(\overline{\mathbb D})\cap H(\mathbb D)$.
+For $n$ distinct points $S_n\subset\mathbb T$, let $L_n(f;z)$ be the degree-at-most-$n-1$ interpolant. Strong equidistribution in Curtiss's (3.3) means the fraction of points in $[0,\theta]$ tends to $\theta/(2\pi)$ for every $\theta$. There is no separation or nesting requirement.
+
+\begin{theorem}
+For $f\in A(\mathbb D)$ the following are equivalent:
+\begin{enumerate}
+\item $f$ extends holomorphically to a neighborhood of $\overline{\mathbb D}$.
+\item $L_n(f;0)\to f(0)$ for every strongly equidistributed array.
+\item The assertion in 2 restricted to nested arrays of distinct points.
+\end{enumerate}
+If 1 fails, a nested array can be chosen with $\limsup_n |L_n(f;0)|=\infty$. If 1 holds, convergence is uniform on the closed disk for every strongly equidistributed array.
+\end{theorem}
+
+\section*{Proof of the original question}
+Assume the Taylor series $f(z)=\sum_{k\ge0}a_kz^k$ has radius one. There is a subsequence $k\to\infty$ with $a_k\ne0$ and $r_k=\max(0,-\log|a_k|)=o(k)$. Put
+\[
+ n=\lfloor 2k/3\rfloor,\quad j=k-n,\quad
+ m=\lceil\sqrt{n(r_k+\log n)}\rceil,\quad N=n-m.
+\]
+Thus $m\to\infty$, $m/n\to0$, $r_k/m\to0$ and $0\le j<N$ eventually.
+For distinct $\lambda_1,\dots,\lambda_n\in\mathbb T$, put $\omega(w)=\prod_i(w-\lambda_i)$ and let $h_j$ denote the complete homogeneous symmetric polynomial. Partial fractions at infinity give
+\[
+ L_n(z^{n+j};0)=-\omega(0)\sum_i\frac{\lambda_i^{n+j-1}}{\omega'(\lambda_i)}
+ =-\omega(0)h_j(\lambda),
+ \qquad
+ \sum_{j\ge0}h_j(\lambda)t^j=\prod_i(1-\lambda_it)^{-1}.
+\]
+In particular, $|L_n(z^{n+j};0)|=|h_j(\lambda)|$.
+
+Consider the $N$th roots of unity and $m$ copies of a point $\xi\in\mathbb T$. For this multiset the generating function of $h_j$ is
+$(1-t^N)^{-1}(1-\xi t)^{-m}$, hence
+\[
+ h_j=\xi^j\binom{j+m-1}{m-1}.
+\]
+The polynomial $h_j$ is continuous at coincident nodes, so we may perturb the $m$ extra nodes on the circle, keeping the regular polygon fixed, until all nodes are distinct and $|h_j|$ remains at least half the binomial. The product formula gives $\binom{j+m-1}{m-1}\ge (j/(m-1))^{m-1}$, so
+$|a_k||h_j|\to\infty$.
+
+Rotate this perturbed row by $e^{i\theta}$. Its Lagrange weights $c_i$ for evaluation at zero are rotation-invariant. Consequently the $k$th Fourier coefficient of
+\[
+ I(\theta)=\sum_{i=1}^n c_i f(e^{i\theta}\lambda_i)
+\]
+is exactly $a_k\sum_i c_i\lambda_i^k=a_k L_n(z^k;0)$. This uses the boundary Fourier identity obtained from Cauchy's formula by radial dominated convergence, not absolute convergence of the Taylor series on $\mathbb T$. Therefore some rotation has $|I(\theta)|\ge |a_k||h_j|$. Every resulting row has angular interval discrepancy at most $2+m=o(n)$, uniformly in its rotation. Take a subsequence of increasing row sizes and use regular polygons at every other size. This is a strongly equidistributed array with unbounded interpolation values at zero, proving 2 implies 1.
+
+The converse is Fej\'er's classical direction \cite{fejer1918}. For completeness, on each circle $|w|=r>1$ strong equidistribution yields
+$n^{-1}\log|\omega_n(w)|\to\log r$ uniformly, by the continuity of the logarithmic kernel and its angular mean. If $f$ is analytic on $|z|\le R$ for $R>1$, choose $1<r<R$. Maximum modulus gives $\sup_{|z|\le1}|\omega_n(z)|\le(r+\varepsilon)^n$; also $\inf_{|w|=R}|\omega_n(w)|\ge(R-\varepsilon)^n$ for large $n$. The Cauchy interpolation-error formula
+\[
+ f(z)-L_n(f;z)=\frac{1}{2\pi i}
+ \oint_{|w|=R}\frac{\omega_n(z) f(w)}{\omega_n(w)(w-z)}\,dw
+\]
+proves uniform convergence for small $\varepsilon>0$.
+
+\section*{Nested distinct-node strengthening}
+Suppose $f$ does not extend. At a finite stage let $P$ consist of the $M$ old nodes, $p$ their interpolant and $W=\prod_{\zeta\in P}(z-\zeta)$ (use $p=0$, $W=1$ if $P=\varnothing$). The function $g=(f-p)/W$ is analytic inside, continuous up to the boundary except possibly at $P$, and has Taylor radius one. For any new disjoint row $S$ of size $n$, uniqueness of interpolation gives
+\[
+ L_{M+n}(f;z;P\cup S)=p(z)+W(z)L_n(g;z;S),
+ \qquad |W(0)|=1.
+\]
+If $g$ is bounded on $\mathbb T\setminus P$ by $B$, it is bounded throughout $\mathbb D$: replace each $(z-\zeta)$ in $W$ by $(z-R\zeta)$, $R>1$. The modulus of the new denominator is at least that of $W$ on $\mathbb T$; the numerator vanishes at $P$. Maximum modulus followed by $R\downarrow1$ gives the bound. The preceding row construction applies to $g$, since its boundary Fourier coefficient identity holds by bounded radial dominated convergence except at the finite exceptional set. Exclude the finitely many rotations where a new node meets $P$, and choose a rotation attaining more than half the lower bound for the essential supremum.
+
+If $g$ is unbounded on $\mathbb T\setminus P$, it is unbounded along points tending to some $\zeta\in P$. Fix an arbitrarily large regular $N$-gon disjoint from $P$ and add $t$ tending to $\zeta$ along such points. The weight of $t$ at zero has a nonzero finite limit; the other weights stay bounded. Thus $|L_{N+1}(g;0)|$ is arbitrarily large. This is the same row structure with $m=1$.
+
+At stage $s$ choose the new row with $n=N+m\ge s(M+1)$, $m/N\le1/s$ and $|L_n(g;0)|>s+|p(0)|$. The new endpoint has $|L_{M+n}(f;0)|>s$.
+
+To ensure strong equidistribution of \emph{every} prefix, order each regular polygon as follows. Let $Q$ be the smallest power of two at least $N$. The bit-reversal ordering of $0,\dots,Q-1$, divided by $Q$, has prefix interval discrepancy $O(\log(q+2))$ for prefix size $q$: partition a prefix into aligned dyadic blocks, each giving an equally spaced grid. Delete entries with index at least $N$ and divide retained indices by $N$. A retained prefix of length $k$ comes from an original prefix $q$ with $k=qN/Q+O(\log(q+2))$, hence $q=O(k+1)$. Counts in retained intervals are original counts in intervals scaled by $N/Q$; subtracting their expected counts gives discrepancy $O(\log(k+2))$. Rotation only splits intervals at the seam. Append the $m$ extra nodes last.
+
+With $D_M$ the discrepancy of old prefix, a stage endpoint has discrepancy at most $D_M+C\log(N+2)+m$, whose ratio to $M+n$ tends to zero since $D_M\le M$. During the regular-polygon segment the ratio is at most
+$[D_M+C\log(k+2)]/(M+k)$, uniformly tending to zero since $D_M/M\to0$. During the last segment a bound is $[D_M+C\log(N+2)+m]/(M+N)\to0$. The entire infinite distinct sequence is strongly equidistributed, and its stage endpoints diverge in magnitude. This proves 3 implies 1.
+
+\section*{Related work and scope}
+Curtiss's 1961 symposium paper explicitly attributes the broader convergence question to Wintner \cite[p.~82]{curtiss1961}; its reference 13 cites an earlier same-title AFOSR technical note (TN 60-1424), whose text was not recovered. The precise characterization question treated here is from the 1962 paper. Fej\'er's sufficiency is classical, and the Kalm\'ar converse studied by Curtiss \cite{curtiss1941} has different quantifiers: a fixed node array and all analytic functions. Boche's disk-algebra interpolation papers \cite{boche2001,boche2002} likewise concern convergence criteria for all functions on a given interpolation matrix; we checked available abstracts/reviews, not their complete texts. Here the function is fixed and one chooses a divergent array whenever it is nonanalytic on the closed disk. We do not settle Curtiss's alternative restriction to successive powers of a single irrational circle point, or the adjacent questions on p.~876. The nested result is a strengthening of the same broad question.
+
+\section*{AI Usage}
+OpenAI Dot developed the complete homogeneous-polynomial and rotation construction, the nested continuation argument, and the proof and literature checks in this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot root review checked the source's exact quantifiers, the coefficient extraction and distinct-node perturbation, and the all-prefix discrepancy and nested interpolation arguments. The mathematical review passed. No machine-checked formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

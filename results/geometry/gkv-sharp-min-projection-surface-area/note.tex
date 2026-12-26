@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp dimension dependence for the smallest projected surface area (Giannopoulos--Koldobsky--Valettas, 2016)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the order $\sqrt n$ in the general upper bound for the smallest surface area of a hyperplane projection of a convex body is sharp. The examples can be chosen as symmetric polytopes in minimal surface area position. We refine Ball's large-shadow construction by arranging a uniform separation of its facet normals; this bounds the offsets of all facets of every hyperplane projection.
+\end{abstract}
+\begin{slopquestion}
+Giannopoulos, Koldobsky and Valettas \cite[Question 4.3, (4.10)]{gkv2016}, ask:
+\begin{center}
+\emph{It would be interesting to decide whether there exist convex bodies $K$ such that}
+\[
+ |K|^{1/n}\min_{\xi\in S^{n-1}} S(P_{\xi^\perp}(K))
+ \ge c\sqrt n\,S(K).
+\]
+\end{center}
+Here $c>0$ is an absolute constant, $S$ denotes surface area in the dimension of its argument, and $P_{\xi^\perp}$ is orthogonal projection. The same question appears as Question 4.1 on p.~815 of the \href{https://doi.org/10.4153/CJM-2016-051-x}{published version}. See the \href{https://arxiv.org/pdf/1601.05600v1\#page=10}{original preprint}.
+\end{slopquestion}
+\begin{theorem}
+There is an absolute $c>0$ such that for every $n\ge3$ an origin-symmetric full-dimensional polytope $K\subset\mathbb R^n$ in minimal surface area position satisfies
+\[
+ |K|^{1/n}\min_{|u|=1} S(P_{u^\perp}K)\ge c\sqrt n\,S(K).
+\]
+Together with \cite[Theorem 4.1]{gkv2016} (\cite[Theorem 1.1]{gkv2018}), this determines the optimal dimension order.
+\end{theorem}
+
+\begin{lemma}
+For $n\ge512$, there exist $k=256$ orthonormal bases whose union $v_1,\ldots,v_m$, $m=kn$, satisfies
+\[
+ \sum_{i=1}^m|\langle v_i,x\rangle|\ge\frac{m}{64\sqrt n}|x|,
+ \qquad
+ |\langle v_i,v_j\rangle|\le \frac12\quad (i\ne j).
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Choose the bases independently according to Haar probability on the orthogonal group. For fixed unit $x$ its coordinates in one basis have the law of $G/|G|$, where $G$ is standard Gaussian in $\mathbb R^n$. Since $\mathbb P(|G_j|\ge1/2)>1/2$, Chernoff's bound gives at least $n/4$ such coordinates except with probability $e^{-n/16}$. Hence $\|G\|_1\ge n/8$ on that event. The chi-square exponential moment at $1/4$ gives
+\[
+ \mathbb P(|G|>2\sqrt n)\le 2^{n/2}e^{-n}\le e^{-n/16}.
+\]
+Thus one basis has coordinate $\ell_1$ norm at least $\sqrt n/16$ except with probability $p\le 2e^{-n/16}$. The probability that fewer than half the bases are good for fixed $x$ is at most $2^kp^{k/2}\le 2^{3k/2}e^{-nk/32}$. On success the sum is at least $k\sqrt n/32$.
+
+Take a $1/128$-net on the unit sphere of size at most $257^n$ and use a union bound. The sum of coordinate $\ell_1$ norms is $k\sqrt n$-Lipschitz by Cauchy--Schwarz in each basis. Thus, except with probability $257^n2^{3k/2}e^{-nk/32}$, the sum is at least $3k\sqrt n/128\ge k\sqrt n/64$ for all unit $x$.
+
+Within one basis different vectors are orthogonal. Between different bases the inner product has the law of $G_1/|G|$. If its absolute value exceeds $1/2$, then either $\sum_{j=2}^n G_j^2<(n-1)/2$ or $|G_1|>\sqrt{(n-1)/6}$. The chi-square exponential moment at $-1/2$ bounds the former probability by $e^{(n-1)/4}2^{-(n-1)/2}\le e^{-(n-1)/12}$, and the Gaussian tail bounds the latter by $2e^{-(n-1)/12}$. The union bound over all pairs is at most $3(kn)^2e^{-(n-1)/12}/2$. For the stated $k$ and $n\ge512$, the sum of the two failure probabilities is less than one, as seen at $n=512$ and by monotonic decrease thereafter. This proves (1).
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Apply Ball's \cite[Lemma 6]{ball1991} to the vectors in (1), with equal weights $1/m$. In the family
+\[
+ K(t)=\{z:|\langle z,v_i\rangle|\le t_i,\ 1\le i\le m\},
+ \qquad t_i>0,\quad\sum_i t_i=m,
+\]
+there is a volume maximizer $K$ with
+\[
+ |P_{u^\perp}K|=\frac{nV}{2m}\sum_i|\langle v_i,u\rangle|,
+ \qquad V=|K|.
+\tag{2}
+\]
+Here and below the bars on a projection denote its $(n-1)$-volume.
+All $2m$ facets have common area $a=nV/(2m)$. Indeed Cauchy's projection formula is $\sum_i A_i|\langle v_i,u\rangle|$, where $A_i$ is the facet area or zero for an absent facet. Extend (2) homogeneously. For each $i$, take a point in $v_i^\perp$ off all other normal hyperplanes and cross it in direction $v_i$. Every other term is affine locally, while the jump of derivative of the $i$th term isolates $2A_i=2a$. Thus every strip supplies two genuine facets, and
+\[
+ S(K)=2ma=nV.
+\tag{3}
+\]
+Comparison with the member $t_i=1$ and Vaaler's cube-section estimate \cite{vaaler1979} in the form of \cite[Lemma 8]{ball1991} give
+\[
+ V^{1/n}\ge 2\sqrt{n/m}=2/\sqrt k.
+\tag{4}
+\]
+From (1)--(2), $|P_{u^\perp}K|\ge V\sqrt n/128$ for every $u$.
+
+Every supporting offset $t_i$ is at most $k$. The two corresponding opposite facets have equal area $a$, and each intermediate parallel slice has area at least $a$ by Brunn--Minkowski in the slice hyperplane. Therefore $V\ge2t_i a$, which gives $t_i\le V/(2a)=k$.
+
+Fix $u$ and let $P=P_{u^\perp}K$. Every facet $F$ of $P$ has unit normal $w\in u^\perp$. The $w$-exposed face of $K$ projects onto $F$, so its dimension is at least $n-2$; as a proper face it is either a facet or a ridge. In the first case $h_P(w)=h_K(w)\le k$. In the second case the two-dimensional normal cone of the ridge has precisely two generating rays, namely the incident facet normals $a_1,a_2$. They are not antipodes (opposite strip planes are disjoint), so $\langle a_1,a_2\rangle\ge-1/2$ by (1). For $\alpha,\beta\ge0$, not both zero,
+\[
+ w=\frac{\alpha a_1+\beta a_2}{|\alpha a_1+\beta a_2|},\qquad
+ h_P(w)=\frac{\alpha h_K(a_1)+\beta h_K(a_2)}
+ {|\alpha a_1+\beta a_2|}
+ \le k\,\frac{\alpha+\beta}{\sqrt{\alpha^2+\beta^2-\alpha\beta}}
+ \le 2k.
+\]
+There are no exceptional directions to exclude. The polytope $P$ is full-dimensional in $u^\perp$ and contains the origin in its relative interior. Summing volumes of pyramids with apex 0 and bases the facets of $P$ gives $(n-1)|P|\le2kS(P)$. It follows that
+\[
+ S(P_{u^\perp}K)\ge\frac{(n-1)V\sqrt n}{256k}.
+\]
+Equations (3)--(4) now give
+\[
+ \frac{V^{1/n}\min_u S(P_{u^\perp}K)}{S(K)}
+ \ge\frac{\sqrt n}{256k\sqrt k}.
+\tag{5}
+\]
+Finally, the union of orthonormal bases gives $\sum_i v_i\otimes v_i=kI$. The surface area measure has second moment $2akI=VI$, hence is isotropic. The classical criterion of Petty \cite{petty1961,gp1999} implies minimal surface area position. Directly, for a volume-preserving linear transform $T$, $S(TK)=\int |T^{-T}v|\,dS_K(v)$. In a right-singular-vector basis for $T^{-T}$ with singular values $\lambda_j>0$, $|T^{-T}v|\ge\sum_j\lambda_j v_j^2$ by Cauchy--Schwarz. Isotropy and arithmetic--geometric mean give $S(TK)\ge V\sum_j\lambda_j\ge nV=S(K)$. For the finitely many $3\le n<512$, use cubes and decrease the absolute constant. Their surface area measures are isotropic and each projection contains a unit ball of its hyperplane, ensuring positive minimum surface area.
+\end{proof}
+
+\section*{Related work and scope}
+Ball's large-shadow theorem \cite[Theorem 5]{ball1991} concerns \emph{volumes} of hyperplane projections and gives their minimum order $\sqrt n\,|K|^{(n-1)/n}$. We use his equal-area construction with separated normals, and the additional facet/ridge argument controls the surface area of every projection. The exact numerical optimum or all extremizers are not claimed. The result is stronger than the question in that it is realized in minimal surface area position; this is not an additional original-question count.
+\section*{AI Usage}
+OpenAI Dot identified the exact historical question, searched its primary source and nearby literature, derived the separated-frame and projected-facet arguments and prepared the proof using Ball's and Vaaler's earlier results. No formalization is claimed.
+\section*{AI Reviewers}
+A separate root Dot mathematical review independently verified the separated-sign-frame geometric proof, Ball's formulas, the individual facet areas, all projected-face cases and final normalization. It also checked the upgraded Haar-bases probability estimates, deterministic net bound, and isotropic area-transform argument, accepting the stronger theorem in minimal surface area position.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

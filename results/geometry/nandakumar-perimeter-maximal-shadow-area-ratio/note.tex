@@ -1,0 +1,79 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Arbitrarily small area of the maximum-perimeter shadow (Nandakumar, 2021)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Nandakumar's question on the relative areas of a maximum-perimeter planar shadow and a maximum-area shadow. The sharp lower bound is zero, never attained by a full-dimensional convex body. An explicit centrally symmetric six-vertex polytope has an exactly computable ratio and a unique perimeter-maximizing projection plane. The infimum is unchanged for smooth bodies of positive curvature.
+\end{abstract}
+\begin{slopquestion}
+Nandakumar \cite{nandakumar2021} asks the following Basic Question:
+\begin{center}
+\emph{What is the lower bound for the ratio}
+\[
+\frac{\text{area of shadow of greatest perimeter}}
+     {\text{area of shadow of greatest area}}\ ?
+\]
+\emph{And which convex solid gives it?}
+\end{center}
+Here shadows are orthogonal two-dimensional projections of a convex solid in $\mathbb R^3$. See the \href{https://mathoverflow.net/questions/402758/shadows-and-planar-sections-of-polyhedra-2}{original question}. The later generalizations in the post are not addressed.
+\end{slopquestion}
+For a plane $H$ through the origin let $P_H$ denote its orthogonal projector. Write $a(H)$ and $p(H)$ for area and perimeter of $P_H K$.
+\begin{theorem}
+Over full-dimensional convex bodies in $\mathbb R^3$,
+\[
+\inf_K\frac{a(H_p)}{\max_H a(H)}=0,
+\qquad H_p\in\operatorname*{argmax}_H p(H).
+\]
+The lower bound is not attained. It is also sharp among centrally symmetric polytopes with a unique $H_p$, and among smooth centrally symmetric bodies of positive curvature.
+\end{theorem}
+\begin{proof}
+For $L>1$ and $\delta>1/L$ set
+\[
+ K=\operatorname{conv}\bigl(\{(\pm L,0,\pm\delta)\}\cup\{(0,\pm1,0)\}\bigr).
+\]
+Its $xz$ shadow is the rectangle $[-L,L]\times[-\delta,\delta]$. Let $u=(u_1,u_2,u_3)$ be a unit normal to $H$. The projected body is contained in the Minkowski sum
+\[
+D+[-\delta P_H e_3,\delta P_H e_3],\qquad
+D=\operatorname{conv}\{\pm LP_H e_1,\pm P_H e_2\}.
+\]
+This follows by checking its six vertices. Planar perimeter, defined as twice the length for a segment, is monotone and Minkowski additive by the Cauchy width formula \cite{schneider2014}. For planar vectors $a,b$, the perimeter of $\operatorname{conv}\{\pm a,\pm b\}$ is $2(|a+b|+|a-b|)\le4\sqrt{|a|^2+|b|^2}$, also valid in the collinear case. It follows that
+\begin{align*}
+p(H)&\le4\sqrt{L^2-(L^2-1)u_1^2+u_3^2}
+       +4\delta\sqrt{1-u_3^2}\\
+&\le4L+4\delta-\frac{2(L^2-1)}L u_1^2-2(\delta-1/L)u_3^2.
+\end{align*}
+The second estimate is the tangent-line upper bound for the square root. Both subtracted coefficients are positive. Thus $H_p$ is uniquely the $xz$ plane, with $p(H_p)=4L+4\delta$ and $a(H_p)=4L\delta$.
+
+In fact the maximum area is explicit as well. The eight triangular faces of $K$ have oriented outward area vectors
+\[
+\delta(s_1,Ls_2,0),\qquad L(0,\delta s_2,s_3),
+\]
+with independent signs in each group of four, as is verified by taking cross products of edge vectors. Cauchy's projection formula gives
+\[
+a(u^\perp)=2\delta\max\{|u_1|,L|u_2|\}
+           +2L\max\{\delta|u_2|,|u_3|\}.
+\]
+It is the maximum of four expressions whose individual maxima on the sphere are $2\sqrt{L^2+\delta^2}$, $2\delta\sqrt{1+L^2}$, $4L\delta$, and $2L\sqrt{1+\delta^2}$. If $\delta<1/\sqrt3$, the last is strictly largest, and is attained for $u=(0,\pm\delta,\pm1)/\sqrt{1+\delta^2}$. Therefore the ratio is exactly
+\[
+\frac{2\delta}{\sqrt{1+\delta^2}}.
+\]
+Letting $\delta=2/L$ and $L\to\infty$ makes this ratio tend to zero. A full-dimensional convex body contains a ball of positive radius, every planar projection of which has positive area. Projection areas are uniformly bounded above by the area of a circumball; hence zero is not attained.
+
+Finally approximate each fixed $K$ in Hausdorff distance by smooth centrally symmetric bodies of positive curvature, using support-function smoothing and addition of a small ball. Projected perimeters and areas converge uniformly on the compact Grassmannian. By uniqueness, any maximizing-perimeter plane of the approximants converges to the $xz$ plane. The approximant ratios thus converge to the ratio for $K$. A diagonal choice as $L\to\infty$ completes the smooth assertion.
+\end{proof}
+\paragraph{Related work and sections.}
+In an earlier question on planar sections \cite{nandakumarSections}, Kohonen suggested a different elongated axe-head family with arbitrarily small sectional ratio; a later comment reports a computer verification. The construction above also gives a rigorous alternative for this \emph{section} analogue. A translated planar section lies in the corresponding shadow, so its perimeter cannot exceed the shadow's perimeter. The central $xz$ section coincides with the maximizing shadow, while the central $xy$ section has area $2L$. Hence the ratio for maximum-perimeter sections tends to zero as well. We credit the earlier answer and do not claim a new original question here. The present result concerns the later, distinct \emph{shadow} question.
+\section*{AI Usage}
+OpenAI Dot developed the six-vertex construction, proved the global perimeter and exact area comparisons, and checked the primary source and adjacent literature. This is a mathematical proof rather than a numerical search or a formal Lean verification.
+\section*{AI Reviewers}
+An independent review by the coordinating OpenAI Dot checked the exact primary statement, global perimeter inequality, strict maximizer, all eight area vectors, maximum of the four expressions, nonattainment and smooth approximation, and confirmed the distinction from the earlier sectional question.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

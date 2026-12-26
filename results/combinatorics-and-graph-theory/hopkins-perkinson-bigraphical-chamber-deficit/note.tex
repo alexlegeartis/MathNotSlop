@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{An exact weighted deficit for bigraphical arrangements}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Hopkins and Perkinson (2012) by expressing the difference between generic and actual region counts as a sum over almost-admissible partial orientations. Each summand is an explicit power of two obtained from a lexicographic perturbation. An example demonstrates that more almost-admissible orientations need not imply fewer regions. We also obtain a finite positive integer search bound for a minimum-region parameter list.
+\end{abstract}
+\section{Original question}
+Hopkins and Perkinson \cite{HP}, preprint v2, p.~18 (journal version p.~16), state:
+\begin{center}
+\emph{the exact relationship between almost-admissible orientations and the number of regions remains unclear.}
+\end{center}
+They also ask about finding parameters minimizing the region number for an arbitrary graph. We give an exact weighted relation and a finite optimizer certificate, not a closed graph-theoretic minimum formula.
+
+\section{Exact deficit}
+Let \(G=(V,E)\) be finite and simple, \(m=|E|\), \(d=2m\), and let \(A=(a_{ij})\) be a parameter list for which the central region of the arrangement \(x_i-x_j=a_{ij}\), for all ordered edges, is nonempty. Translating an interior point \(p\) to zero replaces \(a_{ij}\) by \(a_{ij}-p_i+p_j>0\). This changes each compatible arc score by \(-p_i+p_j\), which cancels on cycles. We may assume all parameters positive.
+
+For a partial orientation \(O\), an arc \(i\to j\) is compatible if its edge is blank or directed \(i\to j\). Its score is \(b_{ij}=a_{ij}\) for a blank edge and \(b_{ij}=-a_{ji}\) for a directed edge. A potential cycle is a directed cycle of compatible arcs; its score is the sum of its arc scores. Simple directed cycles suffice, by decomposition of closed walks. Blank backtracking cycles are positive. Theorem 8 of \cite{HP} identifies the regions with partial orientations for which all potential cycle scores are positive. Let \(\mathcal A_0\) consist of those with all scores nonnegative and at least one zero.
+
+Fix any ordering of the \(d\) parameters. For a zero-score simple cycle, call its first occurring coordinate in this order its leading coordinate. Put \(h(O)\) equal to the number of distinct leading coordinates of the zero-score simple cycles.
+Then
+\[
+ R_{\rm gen}(G)-R_G(A)=\sum_{O\in\mathcal A_0}2^{-h(O)},
+ \qquad
+ R_{\rm gen}(G)=\sum_{F\subseteq E:\,F\text{ forest}}2^{|F|}.
+\]
+The case \(m=0\) is immediate. Otherwise perturb coordinate \(j\) by \(\epsilon 3^{-j}\sigma_j\), where the \(\sigma_j\) are independent uniform signs. Choose \(\epsilon>0\) so small that parameters stay positive and every originally nonzero simple cycle score (over every partial orientation) retains its sign. This is possible by finiteness. For an originally zero cycle with leading coordinate \(j\), the leading perturbation dominates all later contributions, of total magnitude at most \(\epsilon3^{-j}/2\). Its new sign is the coefficient sign times \(\sigma_j\).
+
+All resulting arrangements are generic. Indeed, the two hyperplanes belonging to one edge are disjoint by positivity. A selected hyperplane for each edge of any simple cycle has inconsistent equations, since the consistency sum is a potential cycle score (choose blank for the positive direction of traversal, oriented for the negative), and every such score is nonzero. Thus intersecting subfamilies have forest underlying edges, and each such forest gives \(2^{|F|}\) choices of independent hyperplanes. By the characteristic polynomial and Zaslavsky's theorem \cite{Z75}, the region number is the displayed generic count (also Theorem 22 of \cite{HP}).
+
+Originally admissible orientations remain admissible, and those having any negative score remain inadmissible. An almost-admissible orientation survives precisely when each of its leading coordinates has one prescribed sign. In a fixed compatible digraph a parameter occurs on at most one arc and has a fixed coefficient sign: a blank edge uses both parameters on opposite arcs, and a directed edge uses only the reverse parameter, with minus sign. Hence prescriptions never conflict. Its exact survival probability is \(2^{-h(O)}\). Averaging the generic region count over all sign vectors proves the identity.
+
+The same proof counts relatively bounded regions when restricted to orientations in which every oriented step lies on some potential cycle, the parameter-independent condition of \cite[Theorem 10]{HP}. If \(z(O)\) is a maximum number of disjoint zero cycles and \(w(O)\) the number of steps on zero cycles, then \(z(O)\le h(O)\le w(O)\), recovering Proposition 25 of \cite{HP}.
+
+\section{Computing the summands}
+Give the compatible digraph weights \(b_{ij}\). Introduce a new source with zero arcs to every vertex. Standard shortest paths either detect a negative cycle, excluding the orientation, or produce distances \(p_j\le p_i+b_{ij}\). Put \(w_{ij}=b_{ij}+p_i-p_j\ge0\). Cycle sums are unchanged. The zero cycles are exactly the directed cycles of the tight digraph, consisting of arcs with \(w_{ij}=0\). A tight arc \(i\to j\) with parameter index \(q\) is leading on a zero cycle if and only if \(j\) can reach \(i\) using only tight arcs of index greater than \(q\). A directed return path may be chosen simple, proving sufficiency; the rest of the cycle proves necessity. Count these arcs to obtain \(h\) without listing cycles. After shortest paths, at most \(2m\) reachability tests suffice, costing \(O(m(|V|+m))\) operations per orientation. The total computation still may enumerate \(3^m\) orientations.
+
+\section{Raw count cannot rank parameter lists}
+Take a graph consisting of three \(4\)-cycles with one common vertex and otherwise disjoint vertices. Every simple cycle is confined to a block. For one block choose clockwise parameters \(a_i^+=T/4\) and reverse parameters \(a_i^-=w_i-T/4\), all positive. A clockwise compatible zero-score cycle orients a subset \(S\) clockwise, leaving the rest blank; its score is \(T-\sum_{i\in S}w_i\). A reverse zero cycle corresponds to a subset of complementary weight. Each of these orientations has a nonblank edge, so does not permit the other traversal and has no negative cycle. If \(D\) is the multiplicity of the subset sum \(T\), there are \(2D\) almost-admissible orientations, each with \(h=1\). The block has generic count \(g=3^4-2^4=65\), actual count \(g-D\), and weakly admissible count \(g+D\).
+
+The choices \((w,T)=((1,1,1,1),2/5),((1,1,2,4),1),((1,1,1,1),2)\) give \(D=0,2,6\), respectively. With three blocks, the region count is \(\prod_i(g-D_i)\), and the almost-admissible count is \(\prod_i(g+D_i)-\prod_i(g-D_i)\). Compare parameters \(X\) with defects \((6,0,0)\) and \(Y\) with \((2,2,2)\). The almost counts are \(12g^2=50700\) and \(12g^2+16=50716\), while the deficits from \(g^3\) are \(6g^2=25350\) and \(6g^2-12g+8=24578\). Thus \(Y\) has more almost-admissible orientations yet \(772\) more regions. This disproves monotonic ranking by raw count, not a statement about global maximizers.
+
+\section{Finite minimum certificate}
+For \(m>0\), some region-minimizing parameter list exists, because the attainable counts are a nonempty finite subset of \(\{1,\ldots,3^m\}\). Translate it to positive parameters, scale so each coordinate is at least one, and call the result \(A\). Let \(L\) range over all simple compatible-cycle score linear forms for all partial orientations. Use the polyhedron with inequalities \(a_j\ge1\), weak sign constraints \(L(a)\ge0\) or \(L(a)\le0\) according to the original strict sign at \(A\), and equalities \(L(a)=0\) for the original zeros. Minimizing \(\sum a_j\) over this nonempty polyhedron gives a compact nonempty minimizer face, since positive lower coordinate bounds make sublevels compact. Choose an extreme point \(x\) of this face, also extreme in the polyhedron. No previously nonpositive cycle score is positive at \(x\); hence all \(x\)-admissible orientations were \(A\)-admissible. Consequently \(x\) is also a region minimizer.
+
+Choose \(d\) independent active normals: otherwise a common null direction allows a sufficiently small move both ways, contradicting extremality. Their equations are \(Mx=b\) with entries of \(M\) in \(\{-1,0,1\}\) and entries of \(b\) in \(\{0,1\}\). Cramer's rule and Hadamard's inequality show that scaling \(x\) by \(|\det M|\) yields a positive integer minimizer with every coordinate at most \(d^{d/2}=(2m)^m\). Scaling preserves signs and region counts. One can therefore enumerate this finite box, or instead the independent \(d\)-tuples of coordinate and cycle hyperplanes, retaining solutions with coordinates at least one and evaluating their region counts. This furnishes an exact finite search, not an efficient algorithm or a structural minimum characterization.
+
+\section{Related Work}
+The perturbation method and disjoint-cycle estimates are due to Hopkins and Perkinson \cite{HP}. The novelty asserted here is limited to evaluating survival probabilities by the leading-coordinate set, the ranking obstruction, and the explicit finite optimizer certificate. Backman and Hopkins \cite{BH} also use exponentially separated generic parameters in their fourientation theory. Characteristic polynomial region counting and gain graph arrangements are classical \cite{Z75,Z03,FCZ}. The additional binary-parameter question in the conference version of \cite{HP} is not answered. Targeted searches of current MathNotSlop, Left to Solve, VibeMathed, related literature and archive-domain indices found no exact match, but individual archives were not comprehensively fetched; no absolute priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot developed this mathematical proof autonomously within the SLOP research workflow directed by Alexey Kravatskiy. No Lean formalization, external human referee, or experimental performance result is asserted.
+\section*{AI Reviewers}
+A separate root Dot independently reviewed the primary source and proof, including the perturbation, tight-arc test, disconnected cases, explicit ranking example, and Cramer certificate, and returned a mathematical pass.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

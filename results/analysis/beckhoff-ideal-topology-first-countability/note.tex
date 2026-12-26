@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Failure of first countability for the ideal-space topology}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Beckhoff asks whether $\tau_\infty$ and/or $\tau_c$
+\emph{satisfy the first (or even better the second) countability axiom if the Banach algebra is separable}.
+\slopquestionsource{\href{https://matwbn.icm.edu.pl/ksiazki/sm/sm115/sm11527.pdf\#page=9}{Beckhoff (1995), p.~205, following Theorem 25}~\cite{beckhoff1995}}
+\end{slopquestion}
+We answer the $\tau_\infty$ clause negatively, even for a separable uniform algebra. The $\tau_c$ clause has a negative answer implicit in Beckhoff's later work; we include a common explicit counterexample and describe its local topology.
+
+\section*{Definitions}
+Write $\operatorname{Id}(A)$ for the closed two-sided ideals, and $S_k$ for the submultiplicative seminorms satisfying $p(a)\le k\|a\|$, with the topology of pointwise convergence. Each map $\kappa_k:S_k\to\operatorname{Id}(A)$, $p\mapsto\ker p$, is onto by quotient seminorms. Beckhoff defines $\tau_k$ as its quotient topology and $\tau_\infty=\bigcap_{k\ge1}\tau_k$. Thus pointwise convergence of seminorms in a single common $S_k$ implies convergence of their kernels for $\tau_\infty$.
+The topology $\tau_c$ has basic sets
+\[
+ U(C)=\{I:I\cap C=\varnothing\},\qquad C\subset A\ \text{norm compact}.
+\]
+It is weaker than $\tau_\infty$: the inverse image under $\kappa_k$ of $U(C)$ is the set $\min_C p>0$, open because the seminorms in $S_k$ are uniformly $k$-Lipschitz and hence their pointwise convergence is uniform on compact sets.
+
+\begin{theorem}
+There is a separable unital commutative Banach algebra for which neither $\tau_\infty$ nor $\tau_c$ is first countable. The same holds for a separable uniform algebra.
+\end{theorem}
+\begin{proof}
+Let $H$ be a separable infinite-dimensional complex Hilbert space, and take $A=\mathbb C\oplus_1 H$, with product
+\[
+ (\lambda,x)(\mu,y)=(\lambda\mu,\lambda y+\mu x).
+\]
+Its norm is $|\lambda|+\|x\|$, and for each unit vector $v\in H$ the line $I_v=0\oplus\mathbb Cv$ is a closed two-sided ideal.
+
+For any $\tau_\infty$-open neighborhood $U$ of zero we claim that the set $E(U)=\{v\in S(H):I_v\notin U\}$ is norm compact. If not relatively compact, it has a separated sequence $v_n$ which, after a subsequence, converges weakly to $v$. Necessarily $\|v\|<1$, since weak convergence to a unit vector of unit vectors is strong convergence. Put $w_n=v_n-v$. Using the inner product linear in the first argument, define
+\[
+ \phi_n(y)=\frac{\langle y,w_n\rangle}{\langle v_n,w_n\rangle},
+ \qquad T_n y=y-\phi_n(y)v_n .
+\]
+The denominators tend to $1-\|v\|^2>0$. Thus, discarding finitely many terms, $\phi_n$ are uniformly bounded, $\phi_n(v_n)=1$, and $\phi_n(y)\to0$ for each fixed $y$. Consequently $T_n\to I$ strongly, they are uniformly bounded, and $\ker T_n=\mathbb Cv_n$.
+
+The seminorms $p_n(\lambda,y)=|\lambda|+\|T_n y\|$ are submultiplicative, since
+\[
+ p_n((\lambda,x)(\mu,y))
+ \le |\lambda\mu|+|\lambda|\|T_n y\|+|\mu|\|T_n x\|
+ \le p_n(\lambda,x)p_n(\mu,y).
+\]
+They belong to one common $S_k$ and converge pointwise to the original norm. Therefore $I_{v_n}=\ker p_n\to0$ for $\tau_\infty$, contradicting $I_{v_n}\notin U$.
+
+To prove closedness of $E(U)$, observe that
+\[
+ q_{I_v}(\lambda,x)=|\lambda|+
+       \sqrt{\|x\|^2-|\langle x,v\rangle|^2}
+\]
+is pointwise continuous in $v$ and belongs to $S_1$. Thus $v\mapsto I_v=\kappa_1(q_{I_v})$ is continuous into $\tau_\infty$. The set $E(U)$ is closed in the norm unit sphere, hence compact.
+
+Conversely every compact phase-invariant $E\subset S(H)$ is such an excluded set, even for $\tau_c$: take $C=\{0\}\times E$. Then $I_v\cap C\ne\varnothing$ exactly when $v\in E$. This describes the local trace at zero of either topology on the family of lines.
+
+If $(U_n)$ were a countable open neighborhood base at zero for either topology, then $S(H)=\bigcup_n E(U_n)$: for every $v$, the neighborhood $U(\{(0,v)\})$ contains zero but not $I_v$. Each $E(U_n)$ is compact, and compact sets have empty interior in the infinite-dimensional Hilbert sphere. Indeed any neighborhood of $v$ contains an infinite separated sequence $\sqrt{1-\delta^2}v+\delta e_j$, with $e_j$ orthonormal in $v^\perp$ and sufficiently small $\delta>0$. The sphere is complete, so Baire's theorem forbids this countable compact cover. Neither topology is first countable.
+\end{proof}
+
+\section*{A separable uniform algebra}
+The preceding argument also applies to a Banach algebra $B$ with a bounded surjective homomorphism $\pi:B\to A$. Replace zero by $J=\ker\pi$ and $I_v$ by $I'_v=\pi^{-1}I_v$. Pulling $p_n$ and $q_{I_v}$ back by $\pi$ gives the same compact-exclusion conclusion at $J$ (each family is bounded by a fixed multiple of the norm). For each $v$ choose a preimage $b$ of $(0,v)$; the neighborhood $U(\{b\})$ separates $J$ from $I'_v$. Hence the Baire argument is unchanged.
+
+For an explicit separable uniform algebra, let $K$ be the weakly compact metrizable unit ball of a separable infinite-dimensional complex Hilbert space $H$. Let $B$ be the uniform closure in $C(K)$ of holomorphic polynomials in finitely many coordinates of a fixed orthonormal basis. It is separable, contains constants, separates points, and is semisimple by point evaluations.
+
+For each polynomial $f$, the constant and linear components are
+\[
+ f_0=f(0),\qquad
+ f_1(x)=\frac1{2\pi}\int_0^{2\pi} f(e^{it}x)e^{-it}\,dt .
+\]
+Each projection has norm at most one for the supremum norm. They extend by uniform limits to $B$; the linear part remains in $H^*$ since uniform convergence on $K$ is operator-norm convergence of linear functionals. Multiplication of polynomials gives $(fg)_0=f_0g_0$ and $(fg)_1=f_0g_1+g_0f_1$, which pass to the limits. Thus $\pi(f)=(f_0,f_1)$ is a bounded algebra homomorphism onto $\mathbb C\oplus_1 H^*$: every affine function belongs to $B$ by finite-coordinate approximation. Since $H^*$ is infinite-dimensional Hilbert, the quotient argument proves the asserted uniform-algebra example.
+
+\section*{Related work and scope}
+The $\tau_c$ clause is prior-implied: Beckhoff's 1996 Theorem 6 \cite{beckhoff1996}, quoted in \cite[p.~2860]{beckhoff1997}, equates first countability of the relevant compact families with normality; Example 1 (p.~2865) of the latter paper gives a separable counterexample. It is not counted as new. First-countability results of Somerset \cite{somerset1999} and Feinstein--Somerset \cite{feinstein1998} concern the separate topology $\tau_r$, distinguished from $\tau_\infty$ in \cite{fks2002}. The full texts of Beckhoff's 1996 and 1997 weak-topology papers \cite{beckhoff1997d} and Somerset's 1998 synthesis paper \cite{somerset1998} were inaccessible; we make no absolute priority claim. Our result concerns all of $\operatorname{Id}(A)$.
+
+\section*{AI Usage}
+OpenAI Dot developed the weak-limit seminorm and uniform-algebra quotient constructions, the compact-exclusion argument, and source and literature checks.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical review checked the quotient topology, seminorm bounds, compact-exclusion proof and uniform-algebra quotient. No formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
