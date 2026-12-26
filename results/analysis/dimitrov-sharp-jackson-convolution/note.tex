@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The sharp Jackson constant for positive convolutions}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Problem 2 of Dimitrov \cite{dimitrov} asks to determine the infimum
+\[
+ \inf_{\{k_n\}\in\mathcal K}\sup_{f\in\widetilde C}
+ \sup_{n\ge1}\frac{\|f-k_n*f\|_\infty}{\omega(f,1/n)}
+\]
+\textquotedblleft and the positive summability kernel for which the infimum is attained.\textquotedblright\
+\slopquestionsource{\href{https://www.dcce.ibilce.unesp.br/~dimitrov/papers/main.pdf\#page=13}{Dimitrov (2002), Problem 2, p.~13}.}
+\end{slopquestion}
+The answer is \(3/2\) for the interval modulus stated in the source, and \(1\) if the usual periodic modulus is used instead. The source defines \(\mathcal K\) on p.~2 by continuous even nonnegative \(2\pi\)-periodic kernels of integral \(2\pi\), tending uniformly to zero away from zero. It imposes no degree cap. We also give an effective spectral characterization of the natural degree-capped version.
+
+\section{Exact fixed-kernel constants}
+Let \(L=2\pi\). Translate the interval to \([0,L]\) with its endpoints identified. Write \(\omega_I(f,\delta)\) for the supremum of \(|f(a)-f(b)|\) over \(a,b\) in this interval with \(|a-b|\le\delta\); write \(\omega_P\) for the modulus using circular distance. For a normalized even kernel \(k\), let \(T\) have density \(k(t)/(2\pi)\) on \([-\pi,\pi]\). Put
+\[
+ w_n(t)=\lceil n|t|\rceil,\quad
+ \chi_n(t)=\mathbf1_{\{\lceil n(L-|t|)\rceil>\lceil n|t|\rceil\}}.
+\]
+\begin{theorem}
+For every such fixed kernel,
+\[
+ C^I_n(k):=\sup_{f\in\widetilde C}\frac{\|f-k*f\|_\infty}{\omega_I(f,1/n)}
+ =\mathbb E w_n(T)+\tfrac12\mathbb E\chi_n(T),\qquad
+ C^P_n(k)=\mathbb E w_n(T).
+\]
+\end{theorem}
+\begin{proof}
+Normalize the interval modulus to \(1\). Chaining inside \([0,L]\) bounds differences by \(\lceil n|a-b|\rceil\); chaining through the identified seam gives the alternative sum of ceilings of distances to the two endpoints. For \(a\in[0,L/2]\), \(0<t\le L/2\), the nonwrapped shifts have cost at most \(w_n(t)\). If \(t>a\), the wrapped shift \(a-t+L\) has cost at most
+\[
+ \min\{\lceil n(L-t)\rceil,\lceil na\rceil+\lceil n(t-a)\rceil\}
+ \le w_n(t)+\chi_n(t).
+\]
+Only one of the two opposite shifts wraps. Reflection covers the other half interval. Integration against the even kernel gives the upper bound. The periodic upper bound follows by chaining along a shorter arc.
+
+For sharpness let
+\[
+ h_\epsilon(u)=\lfloor nu\rfloor+
+ \min(1,\{nu\}/\epsilon),\quad u\ge0,\quad 0<\epsilon<1/2.
+\]
+This is continuous, nondecreasing, subadditive, equals \(1\) at \(1/n\), and tends to \(\lceil nu\rceil\). For subadditivity, when the fractional parts sum to less than \(1\) use the truncated linear term; otherwise at least one is at least \(\epsilon\), and the residual fractional part is at most the smaller one. The metric \(h_\epsilon(|a-b|)\) on the interval, after identifying the endpoints, becomes
+\[
+ D_\epsilon(a,b)=\min\{h_\epsilon(|a-b|),\
+ h_\epsilon(a)+h_\epsilon(L-b),\
+ h_\epsilon(L-a)+h_\epsilon(b)\}.
+\]
+This follows by removing repeated seam crossings from a path and using subadditivity. The continuous test \(f(b)=D_\epsilon(a,b)\) has equal endpoint values, \(f(a)=0\), and modulus at most \(1\). Nonwrapped shifts have cost exactly \(h_\epsilon(t)\), as the alternative paths have total length at least \(t\). For a wrapped shift use the minimum of the two relevant costs in the displayed formula. First send \(\epsilon\downarrow0\), then \(a\downarrow0\) through positive interior points. For almost every \(t\in(0,\pi)\) the wrapped cost tends to \(w_n(t)+\chi_n(t)\), because eventually \(\lceil na\rceil=1\) and \(\lceil n(t-a)\rceil=\lceil nt\rceil\). The bounded interval costs allow dominated convergence. This gives the matching lower bound. On the circle use instead \(f(b)=h_\epsilon(d_{\mathbb T}(a,b))\).
+\end{proof}
+For \(0<|t|\le1/n\) the two weights are \(w_n=1,\chi_n=1\); elsewhere \(w_n\ge2\). Thus the exact minima are \(3/2\) and \(1\). In either case equality for an even kernel is equivalent to support in \([-1/n,1/n]\). In particular
+\[
+ k_n(t)=2\pi n(1-n|t|)_+,\qquad |t|\le\pi,
+\]
+extended periodically, is an admissible summability sequence attaining both minima. If non-even kernels are allowed, the interval formula replaces \(\frac12\mathbb E\chi_n\) by the larger of its positive and negative half-line integrals, by the same upper and endpoint lower arguments. Attainment requires balanced half-line masses and the same support.
+
+\section{A degree-capped version}
+If a degree bound \(\lfloor cn\rfloor\) with fixed \(c>0\) is imposed additionally, the fixed-\(n\) optima \(\lambda_n^P,\lambda_n^I\) are the least eigenvalues of the real symmetric Toeplitz matrices with symbols \(w_n,w_n+\chi_n/2\), respectively. Indeed Fej\'er--Riesz factorization expresses each admissible kernel as \(|\sum_{j=0}^{\lfloor cn\rfloor}u_je^{ijt}|^2\), \(\|u\|_2=1\), and Rayleigh's principle applies. Real eigenvectors give even attaining kernels.
+
+Define
+\[
+ L_c=\min_\rho\int_{\mathbb R}\lceil|s|\rceil\rho(s)\,ds,
+\]
+where the minimum is over even probability densities with Fourier transform (frequency convention \(e^{-i\xi s}\)) supported on \([-c,c]\). Then the global degree-capped constants are \(L_c\) and \(L_c+1/2\), respectively. Both are attained, and
+\[
+ 0\le L_c-\lambda_n^P=O_c(n^{-1/3}),\qquad
+ 0\le L_c+\tfrac12-\lambda_n^I=O_c(n^{-1/3}).
+\]
+This is an effective spectral determination, not a closed elementary form. We give details in the accompanying proof file; the main argument is as follows.
+
+The feasible normalized density proportional to \(\operatorname{sinc}^4(cs/4)\) has finite first moment. Minimizing densities are tight by their uniformly bounded first moments and equicontinuous by Fourier inversion. A locally uniform limit has mass one, is bandlimited by distributional convergence, and minimizes the objective by Fatou. Periodizing an optimizer by \(k_n(t)=2\pi n\sum_{j\in\mathbb Z}\rho(n(t+2\pi j))\) produces an admissible polynomial (its Fourier coefficients are \(\widehat\rho(j/n)\)). Wrapping decreases \(|nT|\), giving the upper bounds. The kernel condition follows from \(\rho=\phi*\rho\) for a Schwartz function with Fourier transform one on \([-c,c]\): periodize this convolution, split at \(|u|=n\delta/2\), and use uniform rapid decay off zero and the tail \(o(1/n)\) of the first-moment density.
+
+Conversely, set \(p_n(s)=k_n(s/n)/(2\pi n)\) for a finite optimizer. On its principal period it has mass one and bounded first moment, and it has a uniform global bound and derivative bound from its finite Fourier coefficients. Local uniform subsequential convergence and tightness give an admissible real-line density. Fatou, and \(\chi_n(s/n)\to1\), show convergence of the two finite optima to the asserted global constants.
+
+For the effective estimate multiply \(p_n\) by \(\operatorname{sinc}^4(s/(2n))\). This raises the bandwidth by \(2/n\). Group the integrals into periods of length \(2\pi n\), writing \(u=|x|\le\pi n\), \(S_j=|x+2\pi nj|\), \(W_j=\operatorname{sinc}^2(x/(2n)+\pi j)\). Then \(\sum_j W_j=1\), \(S_jW_j\le u\), and \(\sum_jW_j^2\ge 1-O(u/n)\). The mass is \(1-O_c(1/n)\), first moment is bounded, and the ceiling cost increases by \(O_c(n^{-1/2})\): for \(u\le\sqrt n\) every \(\lceil S_j\rceil W_j\le\lceil u\rceil\), while for larger \(u\) the sum of \(\lceil S_j\rceil W_j^2\) is at most \(u+1\). Normalize and dilate by \(1+2/(cn)\) to restore the bandwidth. The cost of the dilation is \(O_c(n^{-1/3})\), since below \(n^{1/3}\) the total length of the intervals crossing an integer is \(O_c(n^{-1/3})\) and the density is uniformly bounded, and above \(n^{1/3}\) the first moment controls the tail. For the interval cost also note \(\chi_n(x/n)=1\) except within \(1/2\) of the ends of the principal period, a set of probability \(O_c(1/n)\). This proves the claimed rate.
+
+\section*{Related work}
+Korneichuk studied best trigonometric approximation at a different scale. Positive linear convolution with an arbitrary modulus is a different objective from nonlinear best approximation or the Lipschitz cost studied by Shah--Urschel--West \cite{shah}.
+
+\section*{AI Usage}
+OpenAI Dot developed the sharp quotient-metric argument, its degree-capped spectral extension, and the literature comparison, and wrote this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the source conventions, both sharpness arguments, the Toeplitz reduction, periodization, and effective convergence estimate.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

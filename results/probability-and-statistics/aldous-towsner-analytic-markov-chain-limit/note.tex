@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Analytic Compactification of Bounded Reversible Markov Chains},pdfauthor={Alexey Kravatskiy}}
+\title{Analytic Compactification of Bounded Reversible Markov Chains (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aldous asked for a standard proof of Towsner's measure-theoretic compactification of reversible Markov chains. We show that its printed trace normalization can fail, even for growing uniformly weighted symmetric networks. A spectral-coordinate extraction gives the corrected theorem directly on a standard probability space, including diagonal Chapman--Kolmogorov identities. Exact preservation of the normalization is equivalent to uniform integrability of the sampled diagonal. The spectral deficit consists of whole multiplicities of limiting rates.
+\end{abstract}
+
+\section{Original question}
+In his 2018 slides on limits of processes on networks, Aldous~\cite{aldous2018limits} commented on Towsner's logical compactification proof: \textquotedblleft It would be nice to have a \emph{standard} proof.\textquotedblright The question was specifically repeated by Zhang~\cite{zhang2026topological}, \S8.2, Question 2. We answer the bounded-sequence compactification question of Towsner~\cite{towsner2015limits}, Definition 2.5 and Theorem 3.4, not the general cutoff dichotomy or Aldous's separate topological realization question on slide 5.
+
+Write $\pi_n$ for the stationary law of an irreducible reversible finite continuous-time chain with transition matrix $P_{n,t}$, $p_{n,t}(x,y)=P_{n,t}(x,y)/\pi_n(y)$, and $G_n(t)=\operatorname{tr}P_{n,t}$. Towsner's boundedness condition is
+\[
+ G_n(1)=2,\qquad B_t:=\sup_n G_n(t)<\infty\quad(t>0).
+\]
+The object of convergence is the array of functions $t\mapsto p_{n,t}(V_i,V_j)$ for iid $\pi_n$-distributed $V_i$, including $i=j$. The intended limit is a family of symmetric stochastic kernels on a standard probability space with positive-time Chapman--Kolmogorov identities (including the diagonal), finite integrated diagonal, $L^2$ continuity and $G(1)=2$. The last condition is not secured by boundedness.
+
+\section{The trace obstruction}
+For $n\ge4$ with uniform stationary measure, partition the states into blocks of sizes $1,1,n-2$. Let $R$ be global averaging, $S$ blockwise averaging. These are commuting orthogonal projections with $RS=R$. Set
+\[
+ a_n=e^{-\lambda_n}=\frac1{2+(n-3)e^{-n}},\qquad
+ Q_n=\lambda_n(R-I)+n(S-I).
+\]
+This is a symmetric irreducible Markov generator, with
+\[
+ P_{n,t}=R+a_n^t(S-R)+a_n^t e^{-nt}(I-S).
+\]
+Consequently $G_n(t)=1+2a_n^t+(n-3)a_n^t e^{-nt}$, so $G_n(1)=2$ exactly and $B_t<\infty$ for every $t>0$. On the large block,
+\[
+ nP_{n,t}(x,y)=1+a_n^t\Big(\frac n{n-2}-1\Big)
+ +a_n^t e^{-nt}\Big(n{\bf1}_{x=y}-\frac n{n-2}\Big).
+\]
+This tends uniformly to 1, including $x=y$ and locally uniformly in positive time. Any fixed finite iid sample lies in that block with probability tending to one. The sampled arrays therefore converge to the constant array 1, whose diagonal integral at time 1 is 1, not 2. Thus the literal normalized assertion of Theorem 3.4 in~\cite{towsner2015limits} is false. Bounded second moments of finite-chain eigenfunctions do not prevent square mass escaping on sets of vanishing stationary measure. In particular the unqualified passage to unit $L^2$ norms in that proof cannot hold.
+
+\section{The corrected theorem}
+\begin{theorem}
+Assume only $B_t<\infty$ for every $t>0$. Every sequence admits a subsequence on which the sampled density arrays converge, jointly for each finite list of indices in the compact-open topology on positive time. Every such limiting array is represented on a standard Borel probability space by symmetric stochastic kernels satisfying Chapman--Kolmogorov, including the diagonal, with finite diagonal integrals and $L^2$ continuity. The kernels can be pulled back to $([0,1],\mathcal B,\mathrm{Leb})$. On the canonical coordinate factor they form a strongly continuous Markov semigroup with identity at zero.
+
+If $G_n(1)=2$, the limit has $1\le G(1)\le2$. Along any convergent array sequence, $G(1)=2$ if and only if $p_{n,1}(V,V)$ is uniformly integrable. Along an extracted spectral subsequence, preservation of the limiting finite trace at one positive time is equivalent to preservation (and diagonal uniform integrability) at every positive time.
+\end{theorem}
+
+\subsection{Spectral-coordinate extraction}
+Use orthonormal eigenfunctions $\phi_{ni}$ in $L^2(\pi_n)$ and nonnegative rates $\alpha_{ni}$:
+\[
+ p_{n,t}(x,y)=\sum_{i\ge0}e^{-\alpha_{ni}t}\phi_{ni}(x)\phi_{ni}(y),
+ \quad \alpha_{n0}=0,\quad\phi_{n0}=1 .
+\]
+The rates are ordered; pad with $+\infty$ and zero functions. Extract simultaneously $\alpha_{ni}\to\alpha_i\in[0,\infty]$. For any $t>0$ the spectral tail satisfies
+\[
+ \sum_{i\ge r}e^{-\alpha_{ni}t}
+ \le e^{-\alpha_{nr}t/2}B_{t/2}
+ \le B_{t/2}^2/(r+1).
+\]
+Indeed the first $r+1$ summands at $t/2$ each dominate $e^{-\alpha_{nr}t/2}$. Put $I_f=\{i:\alpha_i<\infty\}$. Every finite rate has finite multiplicity, $\sum_{i\in I_f}e^{-\alpha_i t}<\infty$, and $G_n(t)$ converges to this sum along the extraction.
+
+The laws of the coordinate vector $V_n=(\phi_{ni}(V))_{i\in I_f}$ are tight on $\mathbb R^{I_f}$: choose bounds $M_i$ with $\sum_i M_i^{-2}$ small and apply Markov's inequality and product compactness. Extract $\mu_n\Rightarrow\mu$; write $v_i$ for the coordinate functions. The constant coordinate is 1 and the other coordinates have zero mean, by $L^1$ uniform integrability. For finite $c$, Portmanteau gives
+\[
+ \left\|\sum_i c_i v_i\right\|_{L^2(\mu)}^2\le\sum_i|c_i|^2.
+\]
+Thus $A:\ell^2(I_f)\to L^2(\mu)$, $Ae_i=v_i$, is a contraction. Let $C=A^*A$, $0\le C\le I$, and $D_t=\operatorname{diag}(e^{-\alpha_i t})$.
+
+Define
+\[
+ k_t(v,w)=\sum_{i\in I_f}e^{-\alpha_i t}v_iw_i.
+\]
+On a common full-measure set $\sum_i e^{-\alpha_i a}v_i^2<\infty$ for all rational $a>0$, so the expansion converges absolutely and locally uniformly in $t$, including $v=w$. For each finite sample the expected supremum of the absolute tail past $r$ on any $[a,b]\subset(0,\infty)$ is at most $\sum_{i\ge r}e^{-\alpha_{ni}a}$, by Cauchy--Schwarz, for both repeated and distinct indices. The limiting tail enjoys the same bound. Finite retained terms converge jointly by weak convergence of iid coordinate samples; finitely many discarded ($\alpha_i=\infty$) terms vanish in expected supremum. The spectral tail estimate then proves joint array convergence on compact positive-time intervals. In particular $k_t\ge0$ for almost every pair for all rational $t$, hence for all $t$ by continuity; diagonal values are already nonnegative. Replace negative values on this common pair-null set by zero and restrict to the common full-measure set of points whose rows of the exceptional set are null. This does not change any sampled array.
+
+The integral operator is $T_t=A D_t A^*$ on $L^2(\mu)$. The finite sums converge in Hilbert--Schmidt norm because $A$ is a contraction and $D_t$ is Hilbert--Schmidt, identifying their kernel with the pointwise expansion. As $A^*1=e_0$ and $Ae_0=1$, $T_t1=1$. The row integral identity holds for all positive times off one null set, by a countable dense set of times and local domination of the series. These are symmetric stochastic contractions. Continuity in $L^2(\mu\otimes\mu)$ at positive times follows from the same Hilbert--Schmidt estimate applied to $D_t-D_s$.
+
+\subsection{Semigroup and diagonal identities}
+For a bounded continuous cylinder function $f$ of the coordinates, set $f_n=f(V_n)$. For every retained $i$,
+\[
+ a_{ni}(f):=\mathbb E[f_n\phi_{ni}(V)]\longrightarrow
+ a_i(f):=\int f(v)v_i\,d\mu(v)
+\]
+by weak convergence and $L^1$ uniform integrability. The finite output $P_{n,t}f_n(V)$ has spectral coefficients $e^{-\alpha_{ni}t}a_{ni}(f)$; the squared $L^2$ tail past $r$ is at most $\|f\|_\infty^2 e^{-2\alpha_{nr}t}$. The limiting output $T_t f(v)$ has the analogous bound by the contraction of $A$ and $A^*$. Hence outputs converge jointly in law with coordinates, and with one another, by truncation. They are bounded by $\|f\|_\infty$, including in the limit. For bounded cylinder $f,g$, pass the finite reversible identity in bounded expectations:
+\[
+ \langle g,T_{s+t}f\rangle=\langle T_sg,T_tf\rangle.
+\]
+Cylinder functions are dense in $L^2(\mu)$; the equality implies $T_{s+t}=T_sT_t$ for all $s,t>0$.
+
+The operator equality alone need not control a diagonal version of a kernel. Here $T_{2t}=T_t^2$ gives
+\[
+ A D_t(I-C)D_t A^*=0,\qquad (I-C)^{1/2}D_t A^*=0.
+\]
+Let $H_1=\ker(I-C)$ and $u_t(v)=D_t v\in\ell^2(I_f)$. This vector is square integrable in $v$, and $\int u_t(v)f(v)\,d\mu=D_t A^*f\in H_1$ for every $f\in L^2$. Testing components in $H_1^\perp$ yields $u_t(v)\in H_1$ a.e.; a common set works for all positive times by norm continuity from rational times. Thus for good points $v,w$, including $v=w$,
+\[
+ \begin{split}
+ \int k_s(v,y)k_t(y,w)\,d\mu(y)
+ &=\langle Au_s(v),Au_t(w)\rangle\\
+ &=\langle u_s(v),C u_t(w)\rangle
+ =\langle u_s(v),u_t(w)\rangle
+ =k_{s+t}(v,w).
+ \end{split}
+\]
+The null-pair nonnegativity change leaves every such row unchanged in $L^2$ for a.e.\ $v$, so this proves both the required diagonal and almost-everywhere off-diagonal identities.
+
+\subsection{The canonical factor and trace loss}
+The strong limit $T_0=AA^*$ is a selfadjoint Markov projection, idempotent by $T_{2t}=T_t^2$ and strong limits. Its closed range is $\overline{\operatorname{ran}A}$, so every coordinate $v_i$ is fixed. For a real fixed $f\in L^2$, positivity yields $|f|\le T_0|f|$ with equal integrals, giving equality. Hence clippings of fixed functions are fixed. Jensen's inequality for bounded fixed $f$ gives $f^2\le T_0 f^2$, again with equality of integrals; polarization shows that bounded fixed functions are closed under products. Jensen here follows directly by applying positivity to $(f-r)^2$ for rational $r$. Bounded continuous functions of clipped coordinates are fixed by polynomial approximation on boxes, and a monotone class argument yields all bounded cylinder functions. Their density gives $T_0=I$ on $L^2(\mu)$.
+
+Consequently $C=A^*A$ is the orthogonal projection onto $\operatorname{ran}A^*$, and $(I-C)D_t A^*=0$ shows that this subspace is invariant under the selfadjoint diagonal $D_t$. Thus $C$ commutes with $D_t$, and has no matrix entries between distinct limiting rates. It splits into projections on the finite-dimensional rate groups. Restriction of $D_t$ to $\operatorname{ran}A^*$ and transport by $A$ gives an orthonormal spectral representation. Denote the multiplicities before and after projection by $m_\alpha$ and $r_\alpha$ respectively; $0\le r_\alpha\le m_\alpha$ are integers. Tonelli and the common diagonal version give
+\[
+ \begin{split}
+ G(t)&=\int k_t(v,v)\,d\mu(v)
+ =\sum_{i\in I_f}e^{-\alpha_i t}\|v_i\|_2^2
+ =\operatorname{tr}(D_tC),\\
+ \lim_n G_n(t)-G(t)&=\sum_\alpha e^{-\alpha t}(m_\alpha-r_\alpha)\ge0.
+ \end{split}
+\]
+The constant survives. The last nonnegative sum vanishes at one positive time if and only if it vanishes at every positive time.
+
+For a convergent sequence with $G_n(1)=2$, its nonnegative sampled diagonals $Y_n=p_{n,1}(V,V)$ converge in law to $Y=k_1(v,v)$. By truncation, $\mathbb EY_n=2$ and $\mathbb E(Y_n\wedge L)\to\mathbb E(Y\wedge L)$ imply $\mathbb E Y=2$ exactly when the $Y_n$ are uniformly integrable. The same argument applies at any positive time along the spectral extraction, using convergence of $G_n(t)$. This proves all trace assertions. 
+
+Finally the countable coordinate product with its Borel law is a standard Borel probability space; a measurable random variable on $([0,1],\mathcal B,\mathrm{Leb})$ can realize it with law $\mu$. Pull back $k_t$ in both coordinates, including the diagonal. The operator at zero on this atomless carrier can be a conditional projection, not the identity on the carrier's entire $L^2$; the identity statement refers precisely to the coordinate factor. All positive-time kernel identities persist. This finishes the proof.
+
+\section{Related work and scope}
+Towsner's original finite-chain spectral expansion is the starting point of the construction. His printed Theorem 3.4 includes exact normality; the finite-block example invalidates only that unprotected conclusion, and the proof above supplies a standard replacement with the exact additional condition. Zhang's recent work treats topological realizations of given pseudofinite chains and separately poses the analytic extraction question. The present theorem does not establish a general noncutoff dichotomy, a Feller topology, Gromov--Hausdorff--Prokhorov convergence, or inverse finite approximation. The exchangeable-array approach is not needed for this extraction.
+
+\section*{AI Usage}
+The counterexample, spectral-coordinate proof, diagonal identity and trace criterion were developed by OpenAI Dot's probability research agent. The note was prepared using OpenAI Dot.
+\section*{AI Reviewers}
+The root OpenAI Dot independently checked the original slide and definitions, the counterexample, the spectral tail estimate, semigroup passage, diagonal proof, projection argument and uniform-integrability criterion. No independent human or formal kernel verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

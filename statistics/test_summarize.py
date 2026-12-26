@@ -49,4 +49,17 @@ class TestLedger(unittest.TestCase):
         self.assertEqual(out["questions_per_linked_note_histogram"],{2:1})
         self.assertEqual(out["logged_distinct_switch_receipts"],2)
         self.assertEqual(out["invalid_or_same_question_switch_receipts"],1)
+    def test_prior_chronology_no_double_count(self):
+        a = ev(1,"a","screen","considered")
+        a["timestamp_utc"]="2026-12-24T19:57:00Z"
+        b = ev(2,"a","attempt","candidate",attempt_id="a1")
+        b["timestamp_utc"]="2026-12-24T19:58:00Z"
+        c = ev(3,"a","correction","prior_solved",attempt_id="a1",duplicate_kind="external_prior_solution",prior_art_found_stage="after_candidate")
+        c["timestamp_utc"]="2026-12-24T19:59:00Z"
+        d = ev(4,"a","correction","candidate",attempt_id="a1",chronology_annotation_only=True,prior_art_found_stage="after_candidate")
+        out=summarize([a,b,c,d],T)
+        self.assertEqual(out["all_logged_prior_stage_relation_counts"]["after_candidate:external_prior_solution"],{"events":1,"distinct_question_keys":1,"distinct_keys_with_separately_timestamped_candidate_same_attempt":1})
+        self.assertEqual(out["prior_chronology_annotation_counts_separate"],{"after_candidate":1})
+        self.assertEqual(out["latest_outcome_counts"],{"prior_solved":1})
+        self.assertEqual(out["prior_art_discovery_stage_event_counts"],{"after_candidate":1})
 if __name__=="__main__":unittest.main()

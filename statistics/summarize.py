@@ -80,6 +80,8 @@ def summarize(events, cutoff, aliases=None, overrides=None):
     for k in screened:
         es = by_question[k]
         for e in es:
+            if e.get("chronology_annotation_only"):
+                continue
             o = e["outcome"]
             if o in {"verified_full_new", "published_full_new"}:
                 verified.add(k)
@@ -112,12 +114,12 @@ def summarize(events, cutoff, aliases=None, overrides=None):
     prior_art_stages = collections.Counter()
     for key in screened:
         es = by_question[key]
-        statuses = [e["open_status"] for e in es if e.get("open_status") and e["outcome"] != "duplicate"]
+        statuses = [e["open_status"] for e in es if e.get("open_status") and e["outcome"] != "duplicate" and not e.get("chronology_annotation_only")]
         state = statuses[-1] if statuses else "unverified"
         for e in es:
             if e.get("duplicate_kind") not in (None, "none", "unknown"):
                 duplicate_kinds[e["duplicate_kind"]] += 1
-            if e.get("prior_art_found_stage") not in (None, "not_found", "unknown"):
+            if not e.get("chronology_annotation_only") and e.get("prior_art_found_stage") not in (None, "not_found", "unknown"):
                 prior_art_stages[e["prior_art_found_stage"]] += 1
         if key in verified or terminal.get(key) in {"prior_solved", "verified_known"} or state == "known_solved":
             continue
@@ -131,6 +133,40 @@ def summarize(events, cutoff, aliases=None, overrides=None):
             remaining["attempted_but_unresolved"] += 1
         else:
             remaining["not_attempted"] += 1
+    # Report actual logged chronology separately from later metadata-only receipts.
+    # The complete ledger includes historical carry-ins; the strict screened cohort
+    # above is retained for comparable discovery-yield statistics.
+    stage_relation = collections.defaultdict(lambda: {"events": 0, "keys": set(),
+                                                      "earlier_candidate_keys": set()})
+    annotation_counts = collections.Counter()
+    valid_stages = {"before_attempt", "during_attempt", "after_candidate", "after_publication", "unknown"}
+    for key, es in by_question.items():
+        for e in es:
+            stage = e.get("prior_art_found_stage")
+            if e.get("chronology_annotation_only"):
+                annotation_counts[stage if stage in valid_stages else "unknown"] += 1
+                continue
+            relation = e.get("duplicate_kind")
+            if stage not in valid_stages and relation not in {"external_prior_solution", "internal_same_question"}:
+                continue
+            stage = stage if stage in valid_stages else "unknown"
+            relation = relation if relation in {"external_prior_solution", "internal_same_question"} else "untyped"
+            bucket = stage_relation[(stage, relation)]
+            bucket["events"] += 1
+            bucket["keys"].add(key)
+            aid = e.get("attempt_id")
+            if stage == "after_candidate" and aid and any(
+                x.get("attempt_id") == aid and x.get("outcome") in {"candidate", "verified_full_new", "published_full_new"}
+                and x["stage"] in {"attempt", "correction", "review", "publish"}
+                and not x.get("chronology_annotation_only")
+                and not x.get("timestamp_is_interval_upper_bound")
+                and instant(x["timestamp_utc"]) < instant(e["timestamp_utc"])
+                for x in es):
+                bucket["earlier_candidate_keys"].add(key)
+    chronology = {stage + ":" + relation: {
+        "events": v["events"], "distinct_question_keys": len(v["keys"]),
+        "distinct_keys_with_separately_timestamped_candidate_same_attempt": len(v["earlier_candidate_keys"])
+        } for (stage, relation), v in sorted(stage_relation.items())}
     resolved = {"verified_full_new", "published_full_new", "published_other", "prior_solved", "duplicate", "rejected", "verified_known", "abandoned", "retracted"}
     return {
         "cohort_start_utc": BOUNDARY, "cutoff_utc": cutoff,
@@ -167,6 +203,9 @@ def summarize(events, cutoff, aliases=None, overrides=None):
         "remaining_question_breakdown": dict(sorted(remaining.items())),
         "duplicate_kind_event_counts": dict(sorted(duplicate_kinds.items())),
         "prior_art_discovery_stage_event_counts": dict(sorted(prior_art_stages.items())),
+        "all_logged_prior_stage_relation_counts": chronology,
+        "prior_chronology_annotation_counts_separate": dict(sorted(annotation_counts.items())),
+        "prior_chronology_warning": "Raw reported stage, not inferred order; metadata-only chronological clarifications are separate and do not inflate prior events. Earlier candidate evidence requires a separate earlier timestamp for the same attempt. Historical missing entries remain unknown; these counts do not measure published duplicates.",
         "coverage_warning": "Counts reflect recorded events only; missing logs are not zero attempts or switches. Inferred screens, carry-in and explicit switch coverage are reported separately."
     }
 
