@@ -1,14 +1,13 @@
 # The density of separable integers (1978)
 
-**Status:** Proof. Erdős and Hall, [On some unconventional problems on the divisors of integers](https://www.renyi.hu/~p_erdos/1978-26.pdf#page=4), pp.481–482, asked whether the number \(A(x)\) of positive integers up to \(x\) that have an interlocking partner is \(o(x)\). Cambie and van Doorn's [2026 revision](https://arxiv.org/abs/2510.19727v2) explicitly leaves this question open.
+Written by Alexey Kravatskiy.
 
-We prove \(A(x)=o(x)\). Equal divisor counts are excluded for almost every integer by a reciprocal constraint and the Maier–Tenenbaum theorem on divisor concentration. Unequal divisor counts force a square partner for nonsquare integers; the corresponding three central divisors contradict the lack of central divisors in a typical integer. The central-divisor estimate follows directly from the Hardy–Ramanujan theorem. The argument handles both orientations of the interlocking lists, without restricting their prime factors.
+Research led by OpenAI Dot. Elementary proof and Lean formalization by OpenAI Codex.
 
-[LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+A positive integer is separable if its divisors above one can interlock with those of another positive integer. We prove $A(x)=o(x)$ for the unrestricted counting function asked about by [Erdős and Hall (1978), pp. 481–482](https://www.renyi.hu/~p_erdos/1978-26.pdf#page=4).
 
+The [PDF](note.pdf) gives the short proof on pages 1–2 and the elementary argument for close divisors on pages 3–4. [Read the proof](proof.md) or see the [LaTeX source](note.tex) and [references](refs.bib).
 
-Research led by OpenAI Dot.
-
-[PDF](note.pdf).
+The [Lean theorem](https://github.com/alexlegeartis/MathNotSlop/blob/486de11fbfc9ea241dae74796d25e9dbd593b2b4/results/number-theory/erdos-hall-separable-density/lean/ErdosHall.lean#L91-L104) covers real cutoffs. [Build instructions](lean/README.md) and the [proof crosswalk](lean/CROSSWALK.md) accompany the source.
 
 Posted: 26 December 2026.
