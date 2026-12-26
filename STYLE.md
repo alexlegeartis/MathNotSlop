@@ -33,6 +33,19 @@ Protect the whole title with double
 braces when its exact capitalization is intentional. Check the final PDF for
 names already lowercased in imported metadata or hand-written references.
 
+## Bibliography content
+
+References identify publications; they do not narrate the research. Keep author
+names, titles, venues, publication dates, editions, article/page ranges,
+identifiers and source links. Put the particular page, theorem or problem
+cited in the corresponding sentence or original-question source block.
+A numbered problem or chapter that is itself the cited bibliographic item
+may be identified in its entry. Prize details, proof roles, prior-art
+comparisons and access limitations belong in the text, not in the reference
+entry. Preserve a source's genuine publication status, language and version.
+Use `tools/check_bibliography.py` to screen BibTeX entries for contextual
+commentary; warnings require editorial review rather than blind deletion.
+
 ## Build and check
 
 From the repository root, run `python3 tools/build_note.py path/to/note.tex`. For notes with `\bibliography`, the builder runs BibTeX after the first LaTeX pass and then runs LaTeX twice more. With standard `plain`, `unsrt`, `alpha` and `abbrv`, it preserves the capitalization in the database and warns about entries whose titles would change under the original style. Add protective braces so direct BibTeX builds also work. Notes with inline bibliographies still use two LaTeX passes. The builder checks unresolved references, overfull boxes, the top imprint and footer clearance before replacing the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.

@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 from check_note_layout import check
+from check_bibliography import inspect as inspect_bibliography
 from note_numbers import registry
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,13 @@ def run_bibtex(aux, directory, env):
     data = aux.read_text(encoding="utf-8")
     if not re.search(r"^\\bibdata\{", data, re.M):
         return False
+
+    for database in re.findall(r"^\\bibdata\{([^}]*)\}", data, re.M):
+        for name in database.split(","):
+            candidate = directory / (name.strip() + ".bib")
+            if candidate.exists():
+                for line, key, field, reason, _ in inspect_bibliography(candidate):
+                    print(f"{candidate}:{line}: {key} {field}: {reason}; review in running text", file=sys.stderr)
 
     # Use BibTeX's own parser for nested braces, accents, math and macros.
     # Only change the title formatter, never the style's sorting or name rules.
