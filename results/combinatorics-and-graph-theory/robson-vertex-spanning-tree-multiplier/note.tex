@@ -1,0 +1,74 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Sharp Spanning-Tree Multiplier for Adding a Vertex (2008)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Robson's conjectured sharp lower bound for the factor by which the spanning-tree count increases on adjoining a vertex of degree \(c\) to a connected simple graph of resulting maximum degree at most \(d\). The minimum is \(c(1+1/d)^{c-1}\), previously established by finite computation for \(c\le d\le11\). A Schur-complement trace estimate and scalar Jensen inequality yield the result for all degrees, and characterize equality.
+\end{abstract}
+\section{Original question}
+Robson~\cite{robson2008,robson2009} considers a connected graph \(G\), a set of \(c\) distinguished vertices, and the graph formed by adjoining a new vertex adjacent exactly to them. He denotes the least resulting ratio of spanning-tree counts, subject to maximum degree at most \(d\), by \(f_{c,d}\). His Conjecture~2 in Section~3.2, p.~3, states:
+\begin{quote}\centering
+\emph{Conjecture 2: \(f_{c,d}\) is achieved when \(G\) is \(K_d\).}
+\end{quote}
+The author computes this candidate value and verifies the conjecture for all \(c\le d\le11\) by finite enumeration. The unrestricted proof is requested again in Section~4.
+\section{The exact multiplier}
+\begin{theorem}
+Let \(1\le c\le d\), and let \(H\) be a connected finite simple graph containing a set \(U\) of \(c\) vertices. Write \(H^+\) for the graph obtained by adjoining a vertex adjacent exactly to \(U\). If its maximum degree is at most \(d\), then
+\[
+  \frac{\tau(H^+)}{\tau(H)}\ge c(1+1/d)^{c-1}.
+\]
+The bound is attained by \(H=K_d\). For \(c\ge2\) equality holds exactly when \(U\) is a clique, its vertices have degree \(d-1\) in \(H\), and all vertices of \(U\) have identical outside-neighbor sets. For \(c=1\) there is always equality.
+\end{theorem}
+\begin{proof}
+Write \(N=V(H)\setminus U\), \(L\) for the combinatorial Laplacian, and \(P=I_c-J_c/c\). If \(N\ne\varnothing\), the principal block \(L_{NN}\) is positive definite: its energy is a sum of squares along edges within \(N\) and to \(U\), and every component of \(N\) touches \(U\). Define the Schur complement
+\[
+ S=L_{UU}-L_{UN}L_{NN}^{-1}L_{NU}
+\]
+and use \(S=L_{UU}\) for empty \(N\). Minimizing full edge energy over internal vertex potentials proves that \(S\) is positive semidefinite with kernel exactly the constants. Hence \(S=PSP\). Denote its positive eigenvalues by \(\lambda_1,\ldots,\lambda_{c-1}\).
+
+Choose a root \(u_0\in U\). Kirchhoff's matrix-tree theorem and block determinant elimination give
+\(\tau(H)=\det(L_{NN})\det(S^{\widehat u_0})\), with the empty determinant equal to one. In \(H^+\), eliminating the new center (diagonal entry \(c\)) contributes a determinant factor \(c\) and increases the terminal matrix by \(P\), since the added terminal diagonal is \(I_c\) and the center column is minus the all-ones vector. Thus
+\[
+ \frac{\tau(H^+)}{\tau(H)}
+ =c\,\frac{\det((S+P)^{\widehat u_0})}{\det(S^{\widehat u_0})}
+ =c\prod_{i=1}^{c-1}(1+1/\lambda_i).
+\]
+Here each cofactor of a symmetric positive semidefinite matrix with kernel the all-ones vector is the product of its nonzero eigenvalues divided by \(c\). If \(c=1\), the product is empty and the ratio is one.
+
+Since \(S\preceq L_{UU}\), for \(c\ge2\) we obtain
+\begin{align*}
+ \sum_i\lambda_i
+ &\le\operatorname{tr}(PL_{UU}P)\\
+ &= (1-1/c)\sum_{u\in U}\deg_H(u)+2e_H(U)/c\\
+ &\le(c-1)(d-1)+(c-1)=d(c-1).
+\end{align*}
+The last step uses \(\deg_H(u)\le d-1\) and simplicity. The function \(\phi(t)=\log(1+1/t)\) is strictly decreasing and strictly convex for \(t>0\), since
+\(\phi'(t)=-1/[t(t+1)]\) and
+\(\phi''(t)=(2t+1)/[t^2(t+1)^2]\).
+Consequently Jensen's inequality implies
+\[
+ \sum_i\phi(\lambda_i)
+ \ge(c-1)\phi\!\left(\frac{\sum_i\lambda_i}{c-1}\right)
+ \ge(c-1)\phi(d).
+\]
+Exponentiating proves the bound.
+
+For equality, strict decrease of \(\phi\) forces equality in the trace bound: each distinguished vertex has degree \(d-1\), and \(U\) is a clique. Equality in the Schur trace term is equivalent to \(L_{NU}P=0\) by positive definiteness of \(L_{NN}^{-1}\). Since each such row is binary up to sign, an outside vertex must be adjacent to every distinguished vertex or to none. Conversely those three conditions give \(L_{UU}=dI_c-J_c\) and \(L_{NU}P=0\), hence \(S=dP\), attaining equality. In particular \(K_d\) satisfies them. The case \(c=1\) is the forced pendant edge.
+\end{proof}
+\section{Related work and scope}
+Robson's finite computation and shared-neighbor equality examples are prior work. Kirchhoff's matrix-tree theorem, the Schur complement (Kron reduction; see D\"orfler and Bullo~\cite{dorflerbullo2013}), and Jensen's inequality are classical. The key is to bound the projected trace, not every eigenvalue separately. This establishes Conjecture~2 for all degrees. It does not settle the separate cyclomatic-number conjecture or the general edge-cut multiplier conjecture when both sides have repeated cut endpoints. This is one original question, not a prize claim.
+
+The original source, current MathNotSlop catalogue and full Left to Solve snapshot were checked before the proof. Searches of modern literature and indexed research archives found no same-scope proof; direct archive API access was incomplete, so no absolute priority assertion is made.
+\section*{AI Usage}
+OpenAI Dot selected and checked the historical question, developed the determinant and trace argument, and drafted the note.
+\section*{AI Reviewers}
+An independent OpenAI Dot root-agent review verified the exact source, all parameter boundaries, the cofactor identity, projected trace inequality, Jensen step and equality classification. No human or Lean review is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp logarithmic counts of cyclic integers constrained by the largest prime factor (2022)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a counting question of Andrew Shallue for cyclic integers whose product with the square of their largest prime factor is less than a given threshold. Write \(p(n)\) for the largest prime divisor. For any fixed \(a>0\), put \(T=\sqrt{\log x\log\log x}\). The logarithm of the count under the constraint \(np(n)^a<x\) is
+\[\log x-\sqrt{2a}\,T+O_a\left(T\frac{\log\log\log x}{\log\log x}\right).\]
+The proof uses an Euler-product upper bound and a matching lower bound from products of primes in logarithmic intervals with restrictions on divisibility.
+\end{abstract}
+\begin{slopquestion}
+What is the count up to \(x\) of cyclic numbers \(P\) such that \(Pp^2<x\), where \(p\) is the largest prime factor of \(P\)?
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2023/12/wcnt-problems-2022.pdf\#page=5}{Andrew Shallue, WCN022:11, pp.~5--6, December 2022}~\cite{wcn2022}.}
+\end{slopquestion}
+Kim's upper bound in the problem record, also given as Theorem~9 of Shallue and Webster~\cite{shalluewebster2024}, has constant \(2/\sqrt6\) in the negative exponential term at scale \(\sqrt{\log x\log\log x}\). We show the sharp logarithmic constant is \(2\). The general fixed exponent below is a companion result. All logarithms are natural.
+\begin{theorem}
+For fixed \(a>0\), let
+\[
+ A_a(x)=\#\{n\ge2:\gcd(n,\varphi(n))=1,\ n p(n)^a<x\}.
+\]
+Putting \(L=\log x\) and \(T=\sqrt{L\log L}\), as \(x\to\infty\),
+\[
+ \log A_a(x)=L-\sqrt{2a}\,T+
+ O_a\left(\frac{T\log\log L}{\log L}\right).
+\]
+\end{theorem}
+\section{Upper bound}
+Write \(\Psi(X,y)\) for the number of positive integers at most \(X\) whose prime divisors are at most \(y\). For \(X\ge1\) and \(s>0\),
+\[
+ \Psi(X,e^h)\le X^s\prod_{p\le e^h}(1-p^{-s})^{-1}.
+\]
+This follows by summing the majorant \((X/n)^s\) over all such integers, including those greater than \(X\).
+Fix constants \(0<\varepsilon<M\) with \(1/(2\varepsilon)>\sqrt{2a}\) and \(aM>\sqrt{2a}\). Uniformly for \(\varepsilon T\le h\le(M+2)T\), put \(u=L/h\), \(\delta=(\log u)/h\), and \(s=1-\delta>3/4\) for large \(L\). The logarithm of the Euler product is
+\[
+ \sum_{p\le e^h}p^{-s}+O(1)\ll\log h+u.
+\]
+The higher prime powers contribute \(O(\sum_{m\ge2}m^{-3/2})\). Chebyshev's bound \(\pi(t)\ll t/\log t\) and summation by parts bound the first sum by a constant times
+\[
+ \frac{e^{\delta h}}{h}+\int_{\log2}^{h}\frac{e^{\delta v}}{v}\,dv.
+\]
+The portion with \(v\le 1/\delta\) is \(O(\log h)\). On the remainder change to \(w=\delta v\); it is at most \(\int_1^{\log u} e^w\,dw/w\le u\). This proves the claimed bound.
+
+For \(p(n)\le e^{\varepsilon T}\) use \(\Psi(x,e^{\varepsilon T})\); its logarithm is at most
+\(L-T/(2\varepsilon)+O_a(T\log\log L/\log L)\).
+For \(p(n)\ge e^{MT}\) simply use \(n< xe^{-aMT}\). Both contributions are smaller than the required upper bound.
+
+For the central range put \(p(n)\in(e^j,e^{j+1}]\) with integer \(j\) and use \(\Psi(xe^{-aj},e^h)\), \(h=j+1\). Here \(\varepsilon T\le h\le (M+2)T\). The logarithm of the bound is at most
+\[
+ L-aj-\frac{L}{h}\log\frac{L}{h}
+ +O_a(\log h+u+\log L).
+\]
+The term \(aj\delta\) is \(O_a(\log L)\). Uniformly in the central range,
+\(\log(L/h)=\tfrac12\log L+O_a(\log\log L)\). Hence
+\[
+ aj+\frac Lh\log\frac Lh
+ = ah+\frac{T^2}{2h}
+   +O_a\left(\frac{T\log\log L}{\log L}\right)
+ \ge \sqrt{2a}\,T-
+ O_a\left(\frac{T\log\log L}{\log L}\right).
+\]
+There are \(O_a(T)\) bins and summing adds only \(O(\log T)\) to the logarithm. This proves the upper bound even without cyclicity.
+\section{Lower bound}
+Set \(k=\lceil\sqrt{2aL/\log L}\rceil\) and \(W=\lfloor\sqrt{L/\log L}\rfloor\). For large \(L\), both are positive. Some sum \(S\) occurs for at least \((W+1)^k/(kW+1)\) ordered vectors \((w_1,\ldots,w_k)\in\{0,\ldots,W\}^k\). Fix that sum and let
+\[
+ b=\left\lfloor
+ \frac{L-S-k-a(W+1)-1}{k+a}
+ \right\rfloor.
+\]
+Since \(0\le S\le kW\) and \(L/k^2=O_a(\log L)\),
+\(b=L/k+O_a(W)\sim T/\sqrt{2a}\); in particular \(W/b=O_a(1/\log L)\).
+Each of the selected vectors determines \(j_i=b+w_i\), with total \(J=kb+S\). Choose primes \(q_i\in(e^{j_i},e^{j_i+1}]\) successively, requiring them distinct and such that neither of any pair divides the other minus one. The resulting integer \(n=\prod_i q_i\) is squarefree with \(\varphi(n)=\prod_i(q_i-1)\), so \(\gcd(n,\varphi(n))=1\). Moreover
+\[
+ \log(n p(n)^a)\le J+k+a(b+W+1)\le L-1.
+\]
+By the definition of the floor, the gap between \(L-1\) and the displayed upper bound is less than \(k+a\), so
+\[
+ J=L-aL/k+O_a(W+k).
+\]
+
+By the prime number theorem the number of primes in any bin is at least \(c e^j/(b+W+1)\) for an absolute \(c>0\) and all large \(x\), uniformly for \(b\le j\le b+W\), since the minimum \(j\) tends to infinity. For an earlier chosen prime \(r>e^b\), the number of integers in the bin satisfying \(r\mid q-1\) is at most \(1+e^{j+1}/r\). The number of primes \(q>e^b\) dividing \(r-1\) is at most \(\log r/b\le(b+W+1)/b<2\). Exclude also the earlier prime itself. Thus all earlier choices exclude \(O(k(1+e^{j+1-b}))\) integers. Relative to the prime count this is \(O_a(k(b+W+1)e^{-b})=o(1)\), uniformly. At every selection there remain at least \(c'e^{j_i}/(b+W+1)\) admissible primes for some absolute \(c'>0\).
+
+Each offset vector therefore yields at least \((c')^k e^J/(b+W+1)^k\) ordered tuples. Distinct offset vectors yield disjoint ordered tuples because the bins are disjoint. Unique factorization implies each resulting integer occurs in at most \(k!\) orders. Consequently,
+\[
+ A_a(x)\ge \frac{(W+1)^k}{kW+1}
+ \frac{(c')^k e^J}{(b+W+1)^k k!}.
+\]
+Since \((b+W+1)/(W+1)=O_a(\log L)\), taking logarithms gives
+\[
+ \log A_a(x)\ge J-k\log k-O_a(k\log\log L+\log(kW+1)).
+\]
+Finally \(aL/k=\sqrt{a/2}\,T+O_a(\log L)\) and
+\[
+ k\log k=\sqrt{a/2}\,T+
+ O_a\left(\frac{T\log\log L}{\log L}\right).
+\]
+Substitution proves the matching lower bound and completes the proof.
+\section{Scope and related work}
+The original question concerns \(a=2\). The resulting count is
+\[
+ A_2(x)=x\exp\left[-(2+o(1))\sqrt{\log x\log\log x}\right].
+\]
+This is a sharp logarithmic asymptotic, not a multiplicative asymptotic equivalent. The lower bound addresses cyclic integers themselves, rather than only smooth integers. The known upper bound of Kim~\cite{wcn2022,shalluewebster2024} is credited. No algorithmic or runtime claim is made. Searches of the contemporary literature and public problem archives did not locate an earlier matching result; this is not a guarantee of absolute priority.
+\section*{AI Usage}
+OpenAI Dot developed the argument, identified the sources, checked the exact question, and prepared this note. Alexey Kravatskiy directs the research program SLOP~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source audit checked the proof and the scope of the historical question. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
