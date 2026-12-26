@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Exact Depth Planes of Simplex Prisms and Triangular Bipyramids},pdfauthor={Alexey Kravatskiy}}
+\title{The Exact Depth Planes of Simplex Prisms and Triangular Bipyramids (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle two explicit conjectures of Patáková, Tancer and Wagner. The product of a centered $d$-simplex and an origin-symmetric convex body has a unique deepest point, with halfspace depth $(d/(d+1))^d$ and precisely $d+1$ realizing hyperplanes for $d\ge2$. The regular triangular bipyramid has exactly four barycentric planes through its center: its base plane and the three vertical planes parallel to sides of the base. The latter three realize depth $4/9$. The prism proof uses one-constraint localization and strict smoothing; the bipyramid proof computes exact first moments of all tilted sections.
+\end{abstract}
+
+\section{The questions}
+Write $D_K(x)=\inf_{u\ne0}\mathbb P[u\cdot(X-x)\ge0]$ for the halfspace depth of $x$ under uniform volume on $K$. A hyperplane through $x$ is barycentric if its section has centroid $x$. In \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol164-socg2020/LIPIcs.SoCG.2020.62/LIPIcs.SoCG.2020.62.pdf\#page=3}{Remark 6, p.~62:3}, of their 2020 paper \cite{ptw2020a,ptw2020b,ptw2022}, Patáková, Tancer and Wagner conjecture \emph{only $n$ depth-realizing hyperplanes} for a regular $(n-1)$-simplex times an interval, through its deepest point. They proved $n=3$. The intended generalization is $n\ge3$; a two-dimensional rectangle has every central line depth-realizing. In their triangular bipyramid discussion, \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol164-socg2020/LIPIcs.SoCG.2020.62/LIPIcs.SoCG.2020.62.pdf\#page=7}{p.~62:7}, they conjecture \emph{exactly four barycentric hyperplanes}, namely the equatorial plane and three vertical depth cuts.
+
+\section{Simplex prisms}
+\begin{theorem}
+Let $A\subset\mathbb R^d$ be a full-dimensional convex body with centroid zero, $d\ge2$, and $B\subset\mathbb R^k$ an origin-symmetric full-dimensional convex body, $k\ge1$. At zero the uniform law on $A\times B$ has depth at least $\tau_d=(d/(d+1))^d$. Every oriented cut with a nonzero component of its normal in $\mathbb R^k$ has mass strictly greater than $\tau_d$. If $A$ is a simplex, zero is the unique deepest point and exactly $d+1$ unoriented hyperplanes realize its depth $\tau_d$.
+\end{theorem}
+
+\begin{lemma}
+If $Z$ is a compactly supported $1/d$-concave real probability random variable of nonnegative mean, and $U_t$ is independent and uniform on $[-t,t]$, $t>0$, then $\mathbb P(Z+U_t\ge0)>\tau_d$.
+\end{lemma}
+\begin{proof}
+Fix a compact interval containing the support. Apply the one-constraint localization theorem of Fradelizi--Guédon \cite[Theorems 1--2]{fg2004} to the constraint $\mathbb E Z\ge0$ and the continuous affine objective $-\mathbb E \psi_t(Z)$, where
+\[
+ \psi_t(z)=\tfrac12(1+\max\{-1,\min\{1,z/t\}\})
+          =\mathbb P(z+U_t\ge0).
+\]
+Here the probability concavity parameter $s=1/d$ lies in $(0,1/2]$. An optimizing measure is either a Dirac mass at a nonnegative point or an $s$-affine law on a segment with zero mean. The Dirac case gives at least $1/2>\tau_d$. In the second case the density $f$ is a nonnegative affine function to power $d-1$, supported on $[-a,b]$ with $a,b>0$. Thus $f$ is monotone, possibly constant.
+
+Put $H(x)=\mathbb P(Z\ge x)+\mathbb P(Z\ge-x)$ for $x\ge0$. Then
+\[
+ \int_0^\infty(H(x)-1)\,dx=0,\qquad
+ \mathbb P(Z+U_t\ge0)=\frac{1}{2t}\int_0^t H(x)\,dx .
+\]
+Constant density is symmetric. If $f$ is strictly decreasing, its mean is at most the midpoint of its support (pair points at equal distance from the midpoint); hence $a\le b$. On $(0,a)$, $H'(x)=f(-x)-f(x)>0$; after $a$ we have $H(x)\ge1$. By Grünbaum's inequality \cite{grunbaum1960}, $H(0)\ge2\tau_d$. To apply that inequality, realize this power-affine law as the first-coordinate marginal of a $d$-dimensional body with centered ball cross sections of radii proportional to the affine function. Its centroid is zero. Therefore $H\ge 2\tau_d$ everywhere and strictly so just to the right of zero. The integral divided by $2t$ is strictly larger than $\tau_d$.
+
+If $f$ is strictly increasing, $a\ge b$, $H$ decreases on $[0,b]$, and $H\le1$ thereafter. Thus $H-1$ changes sign at most once from positive to negative. Its zero total integral implies all prefix integrals are nonnegative: before the sign change this is immediate, and after it they equal minus the nonpositive tail integrals. The smoothed mass is at least $1/2$. The minimizing extreme law exists on the fixed compact interval, so strictness for each possible optimizer proves the strict inequality without a uniform gap assumption.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+For independent uniforms $X$ on $A$ and $Y$ on $B$, the linear marginal $Z=u\cdot X$ for $u\ne0$ has a $1/d$-concave probability law of mean zero by Brunn--Minkowski. For $v\ne0$, the marginal of $v\cdot Y$ has an even density nonincreasing on $[0,\infty)$ by convexity and symmetry (uniform if $k=1$). The layer-cake representation is a probability mixture of uniforms on intervals $[-t,t]$, $t>0$: each superlevel set of the density is such an interval, and its length weights the mixture. The lemma gives $\mathbb P(u\cdot X+v\cdot Y\ge0)>\tau_d$. If $u=0,v\ne0$, the mass is $1/2$. For $v=0$ the ordinary Grünbaum inequality supplies the lower bound. Applying the same to the opposite orientation proves both sides.
+
+For a centered $d$-simplex, equality in Grünbaum's inequality occurs precisely for the apex caps parallel to its facets. Each has fraction $\tau_d$ by homothety of linear ratio $d/(d+1)$. Their smaller-cap normals $u_i$ positively span $\mathbb R^d$, and no two of the oriented equality cuts are antipodal since $\tau_d<1/2$. Strict smoothing excludes all other product cuts. 
+
+If $(x,y)$ is an interior point with $x\ne0$, some $u_i\cdot x>0$, so the cut parallel to the corresponding equality plane through $(x,y)$ has strictly smaller cap mass (the marginal density is positive inside its support). If $x=0$ and $y\ne0$, choose $v$ with $v\cdot y>0$ and perturb one equality normal to $(u_i,\epsilon v)$. The cap probability at $(0,y)$ is
+\[
+ \mathbb E\big[\mathbb P(Z\ge-\epsilon v\cdot(Y-y)\mid Y)\big],
+ \qquad Z=u_i\cdot X.
+\]
+Its derivative at $\epsilon=0$ is $-f_Z(0)v\cdot y<0$, using boundedness and continuity of the positive marginal density at zero. Boundary points have depth zero. This proves uniqueness and all claimed counts.
+\end{proof}
+
+\section{Triangular bipyramids}
+\begin{theorem}
+For a triangle $T$ of centroid zero with vertices $v_1,v_2,v_3$ in $\mathbb R^2$, write $g_T$ for its gauge. The bipyramid
+\[
+ K=\{(x,z):g_T(x)+|z|\le1\}
+\]
+has exactly four barycentric planes through zero: $z=0$ and the three vertical planes over lines through zero parallel to the sides of $T$. The vertical cuts realize depth $4/9$, and zero is the unique deepest point.
+\end{theorem}
+\begin{proof}
+Height scalings preserve centroids and relative volume, so it suffices to use this normalization. A vertical section over line $\mathbb Rw$ has bounds $|z|\le1-s/\ell_+$ for $0\le s\le\ell_+$ and $|z|\le1+s/\ell_-$ for $-\ell_-\le s\le0$, where $\ell_\pm$ are the radial lengths of $T$. Its vertical moment is zero and its horizontal moment is proportional to $\ell_+^2-\ell_-^2$. The affine barycentric coordinates of $tw$ are $1/3+tb_i$, where $\sum b_i=0$. Thus $\ell_+=-1/(3\min b_i)$ and $\ell_-=1/(3\max b_i)$ agree if and only if one $b_i=0$. There are exactly three such unoriented lines, parallel to the sides. The smaller side of each cut has volume fraction $4/9$ because its intersections with all horizontal triangle layers have that fraction. The horizontal plane is barycentric and bisects volume.
+
+Every nonvertical plane through zero is $z=a\cdot x$. Its section has centroid zero precisely when
+\[
+ D=\{x:g_T(x)+|a\cdot x|\le1\}
+\]
+has centroid zero, since the parametrization has constant area Jacobian. If $a\ne0$, reverse sign and relabel vertices if necessary, writing
+\[
+ a\cdot v_1=p,\quad a\cdot v_2=q,\quad a\cdot v_3=-r,\qquad
+ 0\le p\le q,\quad r=p+q>0.
+\]
+Partition $D$ into the cones between consecutive vertices. In the cone $x=sv_i+tv_j$ with $s,t\ge0$, the gauge is $s+t$. Since $v_1+v_2+v_3=0$, all absolute determinants $\Delta=|\det(v_i,v_j)|$ coincide. After dividing the vector moment $\int_D x\,dx$ by $\Delta/6$, its coefficient on $v_i$ from a same-sign cone $(p,q)$ is $1/((1+p)^2(1+q))$ (interchange $p,q$ for $v_j$).
+
+For an opposite-sign cone $(p,-r)$, split it into triangles with vertices $0,v_i/(1+p),m$ and $0,m,v_j/(1+r)$, where $m=(rv_i+pv_j)/(p+r)$. This includes the degenerate first triangle when $p=0$. Using triangle area times vertex average yields coefficients on the positive and negative vertices respectively $F(p,r)$ and $F(r,p)$, where
+\[
+ F(p,r)=\frac{p}{(p+r)(1+p)^2}
+       +\frac{pr}{(p+r)^2(1+p)}
+       +\frac{r^2}{(p+r)^2(1+r)}.
+\]
+Consequently the three total coefficients are
+\[
+ \begin{split}
+ C_p&=\frac{1}{(1+p)^2(1+q)}+F(p,r),\\
+ C_q&=\frac{1}{(1+q)^2(1+p)}+F(q,r),\\
+ C_r&=F(r,p)+F(r,q).
+ \end{split}
+\]
+The only linear dependence among $v_1,v_2,v_3$ is their sum, so these must all coincide for centroid zero.
+
+If $q=p+h>p$, let $A=1+p,B=1+q,R=1+r,S=p+r,U=q+r$ and
+\[
+ N(p,r)=p(1+r)(p+r)+pr(1+p)(1+r)+r^2(1+p)^2 .
+\]
+Then multiplying $C_p-C_q$ by the positive denominator $A^2B^2RS^2U^2$ gives
+\[
+ hRS^2U^2+N(p,r)B^2U^2-N(q,r)A^2S^2.
+\]
+After the substitution $q=p+h,r=2p+h$, exact polynomial expansion gives $h$ times the polynomial $\sum_{j=0}^5 b_j(p)h^j$, with
+\[
+\begin{array}{c|l}
+ j&b_j(p)\\ \hline
+0&147p^4+396p^5+216p^6+48p^7\\
+1&294p^3+990p^4+648p^5+168p^6\\
+2&207p^2+936p^3+750p^4+228p^5\\
+3&60p+414p^2+420p^3+150p^4\\
+4&6+84p+114p^2+48p^3\\
+5&6+12p+6p^2 .
+\end{array}
+\]
+All coefficients are nonnegative and this expression is positive for $h>0,p\ge0$. Hence $C_p>C_q$. If $p=q>0$ then $r=2p$ and direct substitution gives
+\[
+ C_p-C_r=\frac{p(5+8p)}{3(1+p)^3(1+2p)^2}>0 .
+\]
+The only remaining case is $a=0$. The horizontal plane has already been counted.
+
+Dupin's theorem, as stated and strengthened in \cite[Theorem 3 and Proposition 11]{ptw2020b}, ensures every depth-minimizing cut through zero is barycentric. Thus the three identified vertical planes realize the minimum $4/9$. Their oriented smaller-cap normals positively span the horizontal plane. For an interior point with nonzero horizontal projection, some such cut through the point has a strictly smaller cap mass. For a point $(0,y)$ with $y\ne0$, tilt one of these cuts infinitesimally toward $y$. For the cut through zero the orientation derivative is zero by barycentricity and Proposition 11. Moving the tilted cut to $(0,y)$ has positive first-order offset and strictly decreases cap mass to first order, since the section area at zero is positive and continuous. Hence zero uniquely maximizes depth. Boundary points have depth zero.
+\end{proof}
+
+\section{Related work and scope}
+The earlier preprint posed both conjectures. Its prism proposition already treats $n=3$, and Remark 6 credits Kynčl--Valtr with a distinct existence result of only three depth cuts in higher dimensions. Neither is claimed here. The classical Grünbaum inequality and Fradelizi--Guédon localization are essential known inputs. The bipyramid proof uses only exact cone integrals and polynomial arithmetic. This note addresses the specified families, not the general Grünbaum--Loewner question about arbitrary bodies, nor the general question of whether an arbitrary body has a possibly different point with $n+1$ barycentric cuts. Later work on the separate centroid-specific problem is distinct. A focused literature search and expanded solved-problem archive check did not locate an exact prior solution of either family conjecture; this does not assert absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot identified the source questions, developed the strict smoothing and exact section-moment proofs, checked the polynomial identity by integer arithmetic, and drafted this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer checked the source statements, localization hypotheses and strict sign argument, and independently recomputed the two polynomial comparisons in SymPy. Another OpenAI Dot researcher performed the expanded priority check. No human expert verification or Lean formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

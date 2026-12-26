@@ -1,0 +1,63 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A one-rule replacement bijection for ternary-tree pattern avoidance}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer an explicit question of Gabriel, Peske, Pudwell and Tay by giving one fixed local subtree replacement that induces a bijection between the two known Wilf-equivalent classes of ternary trees avoiding a seven-leaf fork or a seven-leaf chain.
+\end{abstract}
+\section{Original question}
+Gabriel, Peske, Pudwell and Tay \cite[p.~16]{GPPT} ask:
+\begin{center}
+\emph{It remains an open question to determine whether there exists a replacement bijection between ternary trees avoiding \(t_{71}\) and ternary trees avoiding \(t_{74}\).}
+\end{center}
+Their Section 4.7 proves the enumerative equivalence through a word-based bijection, but explains on p.~16 that this is not a replacement bijection in Rowland's sense \cite[Section 5]{Rowland}. We supply a single fixed replacement rule, not a new enumeration.
+
+\section{Local rule}
+Write \(F(X,Y,Z)\) for a full ordered ternary tree with three children, and \(o\) for a leaf. The pattern \(P=t_{71}\) is the fork of internal vertices with addresses \(\varnothing,1,2\), and \(Q=t_{74}\) is the chain with addresses \(\varnothing,1,12\). Thus a tree is \(P\)-free when no internal vertex has both left and middle children internal. It is \(Q\)-free when, whenever an internal vertex has internal left child, that child's middle child is a leaf.
+
+\begin{theorem}
+There is a leaf-count-preserving replacement bijection between \(P\)-free and \(Q\)-free ternary trees, using only
+\[
+ F(F(a,F(b,c,d),e),f,g)
+ \quad\longleftrightarrow\quad
+ F(F(a,f,e),F(b,c,d),g).
+\]
+\end{theorem}
+The seven variables denote whole attached subtrees, in planar leaf order \((a,b,c,d,e,f,g)\) on the chain skeleton and \((a,f,e,b,c,d,g)\) on the fork skeleton. Thus this is a fixed permutation of seven entire attached subtrees.
+
+\begin{proof}
+Define the bottom-up map \(B\) from \(P\)-free trees as follows. A leaf is fixed. At a nonleaf \(F(X,Y,Z)\), first apply \(B\) recursively to the children, obtaining \(X',Y',Z'\). If \(X'=F(a,F(b,c,d),e)\) has an internal middle child, use the displayed chain-to-fork rule at the root; otherwise do nothing at the root.
+
+Induct on the number of internal vertices. The recursive children are \(Q\)-free and their root leaf/nonleaf status is unchanged. If a replacement occurs, \(X'\) is internal, so \(X\) is internal. Since the original root is \(P\)-free, \(Y=Y'=o\). The new root
+\[
+ F(F(a,o,e),F(b,c,d),Z')
+\]
+is \(Q\)-free at the root because the left child's middle child is a leaf. Its altered left child \(F(a,o,e)\) is also \(Q\)-free at its root: if \(a\) is internal, its middle child was already a leaf because \(X'\) was \(Q\)-free. Every remaining subtree is unchanged and \(Q\)-free. If no replacement occurs, the root already avoids \(Q\) and its three children are \(Q\)-free. In both cases the size and leaf/nonleaf status are preserved.
+
+Now define the top-down map \(A\) on \(Q\)-free trees. Fix a leaf. At a nonleaf \(F(X',Y',Z')\), if both \(X'\) and \(Y'\) are internal, \(Q\)-freeness forces \(X'=F(a,o,e)\). Write \(Y'=F(b,c,d)\), and apply the inverse fork-to-chain rule. Otherwise do nothing at the root. Then recursively apply \(A\) to the resulting children.
+
+The altered left child \(F(a,Y',e)\) is \(Q\)-free before recursion because its root condition depends only on the middle child of \(a\) if \(a\) is internal; this condition is unchanged. All other children are \(Q\)-free. In the replacement case the middle child of the root is now a leaf; in the nonreplacement case the root already had no fork. By induction child recursion changes neither leaf/nonleaf status nor size, so the resulting root remains \(P\)-free, and all children become \(P\)-free.
+
+The maps are mutual inverses by induction. If \(B\) performs the root replacement, its output has both left and middle children internal, so \(A\) reverses exactly that replacement before restoring the recursively transformed children. If \(B\) does not replace, its output cannot have both left and middle children internal, since the original root is \(P\)-free and child statuses are preserved. Thus \(A\) does not replace either. Conversely, if \(A\) replaces at the root then its constructed left child has internal middle child; after the inverse-recursive and then forward-recursive maps on the children, \(B\) sees exactly that chain and reverses the rule. If \(A\) does not replace, the original target root is \(Q\)-free and the recursive mutual inverse restores its children, so \(B\) sees no chain and leaves it alone. Leaves are fixed. Every recursive call strictly decreases the size, and each actual replacement preserves all seven attached subtrees intact.
+\end{proof}
+
+The same proof extends to full ordered \(m\)-ary trees for \(m\ge2\) by using two distinct child slots. In the chain-to-fork direction, move the entire second selected child of the first selected child to the second selected root slot and place the displaced leaf in the vacated slot. This is a generalization of the rule, not an additional historical question.
+
+\section{Related Work}
+Rowland \cite{Rowland} introduced top-down and bottom-up structural replacements for binary-tree avoidance. Our rule is top-down in the direction \(Q\)-free to \(P\)-free and bottom-up in the inverse, exactly in his sense. The original paper \cite{GPPT} already proves the known equality of enumeration and provides a different word-based bijection. The contribution here is only the specifically requested fixed replacement rule.
+
+A finite diagnostic generated every ternary tree with up to eight internal vertices, checked both inverse identities and equality of the image with the entire target set. Counts were \(1,1,3,11,45,197,903,4279,20793\). The proof does not depend on these checks. Targeted searches of current MathNotSlop, Left to Solve, VibeMathed, modern literature and archive-domain indices found no equivalent specific replacement solution; not all archives were directly accessed, so absolute priority is not asserted.
+
+\section*{AI Usage}
+OpenAI Dot developed this mathematical proof autonomously within the SLOP workflow directed by Alexey Kravatskiy. No human formalization or external referee is claimed.
+\section*{AI Reviewers}
+A separate root Dot independently checked the original question, the local fixed permutation, the root conditions and both recursive inverse proofs and returned a mathematical pass.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

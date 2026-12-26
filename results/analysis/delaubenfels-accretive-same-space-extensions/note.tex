@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Accretive operators without same-space semigroup extensions}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Questions 1--3 ask whether an accretive-equivalent operator must admit an m.e.-accretive extension on its original space, including when a larger-space contraction-generator extension exists, or when the original operator is accretive with complemented resolvent range. The third question reads: \emph{If \(A\) is accretive, and the range of \((1+A)\) is complemented, does \(A\) have an m.e.-accretive extension?}
+\slopquestionsource{\href{https://msp.org/pjm/1983/107-1/pjm-v107-n1-p08-p.pdf\#page=12}{de Laubenfels (1983), p.\ 105, Open Questions 1--3}~\cite{delaubenfels1983}}
+\end{slopquestion}
+Following the source, accretivity means \(\|(\lambda+A)x\|\geq\lambda\|x\|\) for \(x\in D(A)\), \(\lambda>0\). An m-accretive operator has negative generating a contraction \(C_0\)-semigroup; m.e.-accretive means the semigroup is uniformly bounded, and accretive-equivalent allows an equivalent norm.
+
+\begin{theorem}
+There is a closed densely defined accretive operator \(A\) on a separable Banach space \(X\) which has an m-accretive extension on an isometrically enlarged space and for which \(\operatorname{Ran}(\lambda I+A)\) is complemented in \(X\) for every \(\lambda>0\), but which has no extension \(B\) on \(X\) with \(-B\) generating a \(C_0\)-semigroup, bounded or otherwise.
+\end{theorem}
+\begin{proof}
+\emph{Projection obstruction.}
+Let \(E_n=C(\{-1,1\}^n;\mathbb C)\) with the supremum norm, and \(M_n\) the span of the \(n\) coordinate characters. Averaging any projection \(E_n\to M_n\) over the sign-flip translations gives a projection of no larger norm commuting with every translation. Distinct Walsh characters have distinct joint eigenvalue tuples, so the averaged projection must be
+\[
+Pf(\omega)=\sum_{i=1}^n \omega_i\,\mathbb E_\varepsilon[f(\varepsilon)\varepsilon_i].
+\]
+Its norm is \(\mathbb E|\sum_i\varepsilon_i|\), by evaluating at \(\omega=(1,\ldots,1)\) with \(f(\varepsilon)=\operatorname{sgn}(\sum_i\varepsilon_i)\) and using the triangle inequality for the reverse bound. Writing \(S=\sum_i\varepsilon_i\), H\"older gives
+\[
+n=\mathbb E S^2\leq(\mathbb E|S|)^{2/3}(\mathbb E S^4)^{1/3},
+\qquad \mathbb E S^4\leq 3n^2.
+\]
+Thus every projection \(E_n\to M_n\) has norm at least \(\sqrt{n/3}\).
+Write \(Z_n=E_n/M_n\), with quotient map \(\pi_n\), and choose any linear right inverse \(L_n:Z_n\to E_n\). Set
+\[
+\delta_n=\min\{1/n,1/\max(1,\|L_n\|)\}.
+\]
+
+\emph{Ambient semigroup.}
+Let \(F_n=\{f\in C([0,\delta_n],E_n):f(\delta_n)=0\}\), with supremum norm. The left translations killed at the right endpoint form a contraction semigroup \(S_n(t)\) on \(F_n\), identically zero for \(t\geq\delta_n\); their generator is \(f'\) on the \(C^1\) functions satisfying \(f'(\delta_n)=0\).
+Put \(\phi_n(x)=1-x/\delta_n\) and define on \(Y_n=F_n\oplus_\infty Z_n\)
+\[
+T_n(t)(f,z)=\left(S_n(t)f+
+ \int_0^t S_n(t-s)(\phi_n L_nz)e^{-s}\,ds,\ e^{-t}z\right).
+\]
+The semigroup law follows by splitting the integral. The difference quotient of the forcing term tends to \(\phi_nL_nz\), so the generator is \(G_n(f,z)=(f'+\phi_n L_nz,-z)\) on the translation-generator domain times \(Z_n\). The integral contributes at most \(\delta_n\|L_n\|\|z\|\leq\|z\|\), because its integrand is zero for \(t-s\geq\delta_n\). Hence \(\|T_n(t)\|\leq2\).
+
+Let \(Y=(\bigoplus_nY_n)_{c_0}\) with original norm \(\|\cdot\|_0\), and \(T(t)=\bigoplus_nT_n(t)\). Uniform boundedness and density of finite supports establish strong continuity; write \(G\) for its generator. Coordinate projections commute with the semigroup, so \(G\) acts coordinatewise and contains all finite-support vectors in the coordinate domains. Give \(Y\) the equivalent norm
+\[
+\|y\|_*=\sup_{t\geq0}\|T(t)y\|_0.
+\]
+It lies between \(\|y\|_0\) and \(2\|y\|_0\), and \(T(t)\) becomes contractive.
+
+\emph{Boundary restriction.}
+In \(Y\) take the closed subspace
+\[
+X=\{((f_n,z_n))_n:f_n(0)\in M_n\ \text{for all }n\}
+\]
+with the inherited norm \(\|\cdot\|_*\). Set \(Au=-Gu\) on
+\(D(A)=\{u\in X\cap D(G):Gu\in X\}\).
+It is closed and accretive, and \(-G\) is an m-accretive extension on \(Y\). It is densely defined: finite supports suffice, and on each coordinate a continuous function \(f\) with the prescribed endpoint values can be approximated uniformly by \(C^1\) functions flattened near both endpoints. A correction \(x\) times a smooth cutoff of arbitrarily small support at zero then gives the desired derivative \(f'(0)=-L_nz\), without altering the endpoint value or right derivative. This makes the first component of \(G_n(f,z)\) zero at zero.
+
+For data \((g,w)\in X\), solve the ambient resolvent equations:
+\[
+z_n=\frac{w_n}{\lambda+1},\qquad
+f_n(x)=\int_x^{\delta_n} e^{-\lambda(s-x)}
+ \left(g_n(s)+\phi_n(s)L_n\frac{w_n}{\lambda+1}\right)\,ds.
+\]
+This ambient resolvent belongs to \(D(A)\) exactly when its output lies in \(X\), since then \(Gu=\lambda u-(g,w)\in X\). Consequently \(\operatorname{Ran}(\lambda I+A)\) is the graph in \(X\) given by
+\[
+w_n=-\frac{\lambda+1}{c_n(\lambda)}
+ \pi_n\int_0^{\delta_n}e^{-\lambda s}g_n(s)\,ds,
+\qquad
+c_n(\lambda)=\int_0^{\delta_n}e^{-\lambda s}\phi_n(s)\,ds.
+\]
+Since \(c_n(\lambda)\geq e^{-\lambda}\delta_n/2\), the graph map has norm bounded by \(2(\lambda+1)e^\lambda\) independently of \(n\), so it preserves the \(c_0\)-sum. Replacing \(w_n\) by this graph value and leaving \(g_n\) unchanged gives a bounded projection onto the resolvent range, for every fixed \(\lambda>0\).
+
+\emph{Impossibility of a same-space extension.}
+If \(B\supset A\) on \(X\) and \(-B\) generates a \(C_0\)-semigroup, its exponential growth bound and the Laplace resolvent formula give
+\(\sup_{\lambda\geq\lambda_0}\lambda\|(\lambda+B)^{-1}\|_0<\infty\)
+for some \(\lambda_0>0\).
+
+Set \(\lambda_n=1/\delta_n\to\infty\), \(\psi(u)=u(1-u)\), and \(c=\int_0^1e^{-u}\psi(u)\,du>0\). Embed \(E_n\) into \(X\) by \(J_ne\) supported only in coordinate \(n\), as data
+\[
+g_n(s)=c^{-1}\psi(s/\delta_n)e,\qquad w_n=0.
+\]
+This is allowed because \(g_n(0)=g_n(\delta_n)=0\); the norms of \(J_n\) in the original norm are uniformly bounded. For \(e\in M_n\), the ambient resolvent at \(\lambda_n\) has \(f_n(0)=\lambda_n^{-1}e\), and thus lies in \(X\) and in \(D(A)\). The resolvent of \(B\) must agree with it on these data for sufficiently large \(n\). Hence the map
+\[
+P_ne=\lambda_n\big[(\lambda_n+B)^{-1}J_ne\big]_{n,\mathrm{first}}(0)
+\]
+takes values in \(M_n\) and fixes every \(e\in M_n\). It is a projection with norm uniformly bounded by the scaled resolvent estimate and the uniform bound on \(J_n\). This contradicts \(\|P_n\|\geq\sqrt{n/3}\).
+\end{proof}
+All three numbered questions are therefore answered negatively by one operator; even allowing an unbounded same-space \(C_0\)-semigroup does not suffice.
+
+\section*{Related work}
+The classical Lumer--Phillips example~\cite{lumer1961} has no same-norm m-accretive extension, but de Laubenfels constructed bounded semigroup extensions in equivalent norms for that particular model~\cite{delaubenfels1983}. Our obstruction also excludes extensions generating any \(C_0\)-semigroup and works despite complemented positive resolvent ranges. The larger-space affirmative assertion is a different question: Perelmuter~\cite{perelmuter2025}, Theorem 1 in the December 2026 revision, proves general isometric larger-space contraction-generator extensions. Our example is consistent with that theorem and directly addresses the same-space condition. No assertion of absolute priority is made.
+\section*{AI Usage}
+OpenAI Dot developed the uncomplemented boundary-trace obstruction and its strengthening using finite Walsh projections, shrinking translation intervals and quotient coupling, checked the historical source and related literature, and prepared this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked all three primary questions and the projection, semigroup, renorming, density, resolvent-range and no-extension arguments.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

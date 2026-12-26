@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp exceptional-set dimension at polynomial growth (2009)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Baker asked for a polynomially growing integer sequence whose dilates omit an interval for uncountably many real parameters. For every $p>1$ we construct a strictly increasing sequence $a_n=O(n^p)$ and a fixed open interval omitted on a set of exact Hausdorff dimension $1-1/p$, attaining the classical upper bound. The construction uses a growth-controlled modification of the binary IP-set method.
+\end{abstract}
+\begin{slopquestion}
+Construct a sequence of positive integers $a_n=O(n^p)$ for some $p>1$ for which the set $E_S(I)=\{x:\{a_nx\}\notin I\text{ for all }n\}$ is uncountable for some interval $I$.
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2009.pdf\#page=5}{Roger Baker, West Coast Number Theory (2009), Problem 009:12(2), p.~5.}}
+\end{slopquestion}
+\paragraph{Theorem.}
+Let $p>1$ and let $I$ be a nondegenerate open interval in $[0,1]$. For every sequence of distinct positive integers with $a_n=O(n^p)$,
+\[
+ \dim_H E_S(I)\le 1-\frac1p.
+\]
+For each $p>1$ there is an explicitly constructed strictly increasing sequence with this growth bound for which equality holds for $I=(1/3,2/3)$.
+
+\paragraph{Upper bound.}
+This bound is a classical consequence of the stronger uniform-distribution exceptional-set bound \cite{salem,erdostaylor,baker,bbkk}. Here is a short direct argument. Choose a continuous nonnegative periodic function supported in $I$ with mean $\eta>0$. Approximate it uniformly within $\eta/4$ by a real trigonometric polynomial $T$ of degree $D$, with mean $c_0>3\eta/4$. For $x\in E_S(I)$,
+\[
+ \left|S_N(x)\right|>\eta N/2,\qquad
+ S_N(x)=\sum_{n\le N}(T(a_n x)-c_0).
+\]
+Each nonzero Fourier frequency occurs in at most $2D$ pairs $(n,k)$ with $0<|k|\le D$ and $ka_n$ equal to that frequency, since the $a_n$ are distinct. Parseval and Cauchy--Schwarz give $\int_0^1|S_N|^2=O_T(N)$. Set $A_N=\max_{n\le N}a_n=O(N^p)$. Since $\sup |S_N'|\le N A_N\sup |T'|$, partitioning $[0,1]$ into $M_N=\lceil C_T A_N\rceil$ equal cells, with $C_T$ sufficiently large, ensures that every cell intersecting $E_S(I)$ has $|S_N|\ge\eta N/4$ throughout. Their total length is $O_T(N^{-1})$, and hence their number is $O_T(M_N/N)$. For $1-1/p<s<1$, their $s$-dimensional covering cost is $O_T(M_N^{1-s}/N)=o(1)$. Periodicity extends the result to all real $x$.
+
+\paragraph{Construction.}
+Put $\theta=1/p$ and partition the binary exponents $j\ge0$ into blocks of lengths $L_k=k^2+L_0$, $k\ge1$, with endpoints $B_0=0$ and $B_k=\sum_{i\le k}L_i$. Let $G$ contain the first $s_k=\lceil\theta L_k\rceil$ exponents of block $k$. Let $(a_n)$ enumerate, in increasing order, all nonempty finite sums of distinct $2^j$ with $j\in G$. For every integer $m\ge1$,
+\[
+ |G\cap[0,m)|\ge\theta m,
+\]
+because in any block the number of selected exponents among its first $l$ positions is $\min(l,s_k)\ge\theta l$. There are exactly $2^{|G\cap[0,m)|}$ subset sums below $2^m$, including zero. Taking $m=\lceil p\log_2(n+1)\rceil$ yields
+\[
+ a_n<2^m\le 2(n+1)^p.
+\]
+Binary expansions guarantee uniqueness and strict increase.
+
+\paragraph{An omitted interval.}
+Let $b_k=\lceil2\log_2(k+1)\rceil+4$, and choose $L_0$ large enough that $s_k+b_k\le L_k$ for all $k$. Such a choice exists since $1-\theta>0$ and $b_k$ grows only logarithmically. Consider the compact set $K$ of numbers $x\in[0,1]$ given by binary expansions whose digits indexed by $j+1$ are zero in the first $s_k+b_k$ positions of every block; every remaining digit is free. If $j\in G$ belongs to block $k$, put $e_k=B_{k-1}+s_k$. The zero digits imply
+\[
+ \{2^jx\}\le 2^{-(e_k+b_k-j)}.
+\]
+Summing over the selected exponents of block $k$ gives a quantity less than $2^{-b_k}$. Thus for every $x\in K$,
+\[
+ \sum_{j\in G}\{2^jx\}\le\sum_{k\ge1}2^{-b_k}<1/4.
+\]
+All the fractional parts are nonnegative, so any finite sum of these generator multiples also has fractional part less than $1/4$, without wrapping around $1$. Hence $K\subseteq E_S((1/3,2/3))$.
+
+\paragraph{Dimension.}
+The free-digit set has ordinary density $1-\theta$. At block endpoints the number of constrained digits is $\theta B_k+O(k\log k)$, while $B_k\asymp k^3$. Between endpoints the error changes by at most $O(L_k)=o(B_k)$. If $F(m)$ is the number of free positions among the first $m$ digits, then $F(m)/m\to1-\theta$. Put independent fair bits on the free positions and zeros elsewhere. Every half-open dyadic interval of length $2^{-m}$ has measure at most $2^{-F(m)}$ under the resulting probability measure on $K$. For each $s<1-\theta$, an arbitrary sufficiently small interval is covered by at most two dyadic intervals at a comparable scale, so its measure is $O_s(|J|^s)$. The mass distribution principle gives $\dim_H K\ge1-\theta$. The upper bound already proved implies $\dim_H E_S((1/3,2/3))=1-1/p$. In particular the exceptional set is uncountable for every $p>1$. \hfill$\square$
+
+\paragraph{Relation to prior work.}
+The upper bound follows from earlier work on the larger exceptional set for uniform distribution. Ruzsa's 1983 sharpness result for that larger set is reported in \cite[p.~2]{bbkk}; the original Ruzsa text was not directly available for this note. Baker's 2011 result \cite{baker2011} concerns the different hypothesis $a_{n+1}/a_n\to1$ (in dimension one due to Boshernitzan). Berend, Boshernitzan, Kolesnik and Kumar \cite[Theorem 2.1, \S6]{bbkk} use binary IP-sets to realize all exceptional-set dimensions without the polynomial-growth restriction; their construction specifically uses block endpoint ratios tending to infinity. The lower construction here adapts their method through balanced polynomial-size blocks, obtaining the sharp exponent at the prescribed growth bound. The original source's first question is already implied by the classical upper bound if the terms are distinct and the growth condition is read for every $p>1$; without distinctness it is false for the constant sequence. Only the second question is addressed as a contribution here.
+
+\nocite{wcn,kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\section*{AI Usage}
+Research led by OpenAI Dot.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer independently checked the construction, dimension argument and original question. No human or Lean verification is claimed.
+\end{document}

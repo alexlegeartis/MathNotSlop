@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Goldbach representations and thin sequences in the Hawkins random sieve (2000--2008)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Almost surely the number of unordered representations of every sufficiently large integer $N$ as a sum of two distinct Hawkins random primes is asymptotic to $N/(2\log^2 N)$. We also obtain exact asymptotics along deterministic thin sequences, including polynomial values and exponential sequences.
+\end{abstract}
+\begin{slopquestion}
+Does almost every realization of the Hawkins random sieve represent every sufficiently large even integer as a sum of two random primes? Broader questions ask which integers are represented, the distribution of random primes among polynomial values of degree at least two, and among $a^n+b$ for fixed integers $a\ge2$ and $b$.
+\slopquestionsource{\href{https://chance.dartmouth.edu/chance_news/recent_news/chance_news_9.08.html}{Chance News 9.08 (2000)}; \href{https://numdam.org/item/10.5802/jtnb.651.pdf\#page=11}{Rivoal (2008), \S4, p.~808.}}
+\end{slopquestion}
+\paragraph{The column filtration.}
+Introduce independent Bernoulli variables $U_{h,j}$ for $2\le h<j$ with $\mathbb P(U_{h,j}=1)=1-1/h$. Put $I_2=1$ and let $I_j=1$ if and only if $U_{h,j}=1$ for every $h<j$ with $I_h=1$. The unused coins are irrelevant, so this is precisely the Hawkins sieve. Set 
+\[
+ {\cal F}_j=\sigma(U_{h,k}:2\le h<k\le j),\qquad Q_j=\prod_{2\le h\le j:I_h=1}(1-1/h).
+\]
+Then $\mathbb E(I_j\mid{\cal F}_{j-1})=Q_{j-1}$. Write $\Pi(x)=\sum_{j\le x}I_j$, $p_n$ for the $n$th surviving integer and $m_n=\prod_{k\le n}(1-1/p_k)^{-1}$. The established almost-sure asymptotics $p_n\sim n\log n$ and $m_n\sim\log n$ \cite{neudeckerWilliams,rivoal} give
+\begin{equation}
+ \Pi(x)\sim\frac{x}{\log x},\qquad Q_j=m_{\Pi(j)}^{-1}\sim\frac1{\log j}.
+ \label{eq:mertens}
+\end{equation}
+\paragraph{Theorem 1 (Goldbach count).}
+Almost surely the number $R_N$ of unordered distinct pairs of Hawkins random primes whose sum equals $N$ satisfies $R_N\sim N/(2\log^2 N)$ along all integers $N\to\infty$.
+\paragraph{Proof.}
+For each fixed $N$, define
+\[
+ R_N=\sum_{N/2<j\le N-2}I_{N-j}I_j,\qquad
+ S_N=\sum_{N/2<j\le N-2}I_{N-j}Q_{j-1}.
+\]
+Because $N-j<j$, the coefficient $I_{N-j}$ is $\mathcal F_{j-1}$-measurable. Thus $R_N-S_N$ is the terminal value of a martingale with at most $N$ differences bounded by one in absolute value. Azuma--Hoeffding gives
+\[
+ \mathbb P(|R_N-S_N|>N^{2/3})\le2e^{-N^{1/3}/2}.
+\]
+Summing over every integer $N$ and applying Borel--Cantelli gives $R_N-S_N=O(N^{2/3})$ almost surely. By \eqref{eq:mertens}, $Q_{j-1}=(1+o(1))/\log N$ uniformly over $N/2<j\le N-2$. Therefore
+\[
+ S_N=(1+o(1))\frac{\Pi(\lfloor(N-1)/2\rfloor)}{\log N}
+ \sim\frac{N}{2\log^2 N}.
+\]
+The error $O(N^{2/3})$ is negligible. Equal summands add at most one representation. In particular every sufficiently large integer is represented. \hfill$\square$
+\paragraph{Theorem 2 (deterministic subsequences).}
+Fix any strictly increasing deterministic integers $t_n\ge3$ and put $c_n=1/\log t_n$, $A_n=\sum_{k\le n}c_k$. If $A_n\to\infty$, then almost surely $\sum_{k\le n} I_{t_k}\sim A_n$. If $\sup_n A_n<\infty$, then almost surely only finitely many $t_n$ survive.
+\paragraph{Proof.}
+In the full column filtration use increments $(I_{t_n}-Q_{t_n-1})/A_n$ at $j=t_n$ and zero at other indices $j$. Their conditional means vanish and the sum of conditional variances is bounded by
+\[
+ \sum_n Q_{t_n-1}/A_n^2<\infty
+\]
+almost surely. Indeed, $Q_{t_n-1}\sim c_n$, and for $n\ge2$,
+\[
+ c_n/A_n^2\le 1/A_{n-1}-1/A_n.
+\]
+Retain each increment only while the cumulative predictable variance through its index is at most an integer $K$. This is a predictable rule; the resulting martingale has bounded second moments $K$ and converges almost surely. On the event that the total predictable variance is at most $K$, the resulting and original series coincide. Taking the union over $K$ proves almost-sure convergence of the original weighted series. Kronecker's lemma gives $\sum_{k\le n}(I_{t_k}-Q_{t_k-1})=o(A_n)$. The sum of the $Q_{t_k-1}$ is asymptotic to $A_n$ since the terms are asymptotic and $A_n$ diverges. In the convergent case $\sum_n Q_{t_n-1}<\infty$ almost surely, and conditional Borel--Cantelli yields only finitely many hits. \hfill$\square$
+\paragraph{Corollary 3 (polynomials and exponentials).}
+For any integral polynomial $P$ of degree $d\ge2$ and leading coefficient $a>0$, its values on positive integers are eventually positive and strictly increasing. Almost surely
+\[
+ \#\{1\le n\le X:I_{P(n)}=1\}\sim X/(d\log X).
+\]
+Indeed $\log P(n)\sim d\log n$. The number of distinct positive values $P(n)\le x$ that survive is asymptotic to $a^{-1/d}x^{1/d}/\log x$. Finite initial repetitions do not change the result. Negative leading coefficient gives only finitely many positive values at positive arguments. The proof also covers integer-valued rational polynomials; each eventually growing branch may be treated separately.
+For fixed integers $a\ge2,b$, the sequence $t_n=a^n+b$ is eventually at least three, and $\log t_n\sim n\log a$. Hence almost surely
+\[
+ \#\{1\le n\le X:I_{a^n+b}=1\}\sim\log X/\log a.
+\]
+The count of such surviving integers at most $x$ is asymptotic to $\log\log x/\log a$. All these polynomial and exponential assertions hold simultaneously by countability. Indices with values below two are discarded.
+\paragraph{Scope.}
+The additive conclusion settles the 2000 eventual Goldbach question and its 2008 restatement. The thin-sequence theorem answers the other two questions in Rivoal's final section. These are statements about the Hawkins process, not ordinary prime numbers or the independent Cramér model. Chance News offered a small monetary reward in 2000; current availability and eligibility are not established. Prior work on the Hawkins PNT, Mertens law, twin-prime and residue-class analogues is credited; no absolute priority or prize payment is claimed.
+\nocite{chanceNews2000,kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\section*{AI Usage}
+Research led by OpenAI Dot.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer independently checked the additive and deterministic-subsequence arguments, including polynomial and exponential sequences. No human or Lean verification is claimed.
+\end{document}
