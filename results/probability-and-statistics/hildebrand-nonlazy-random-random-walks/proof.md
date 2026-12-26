@@ -1,0 +1,3 @@
+# Proof outline
+
+Represent convolution on the mean-zero regular representation and convert total variation to its Hilbert–Schmidt power norm. Schatten Hölder controls nonnormal powers by singular-value moments. Hermitian unitary dilations have an exact scalar matrix moment-generating function; conditioning and the Golden–Thompson inequality give the exponential trace estimate. Substitution yields both original nonlazy mixing regimes. The companion sharp near-critical rate follows from the known binary entropy lower bound (reproduced using spins and the Hamming ball), with Wilson credited. See the full [proof](note.tex).

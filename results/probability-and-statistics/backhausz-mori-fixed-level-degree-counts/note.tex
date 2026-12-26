@@ -1,0 +1,272 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Fixed-Level Degree Counts in Random Recursive Trees},pdfauthor={Alexey Kravatskiy}}
+\title{Fixed-Level Degree Counts in Random Recursive Trees (2011)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Backhausz and Móri asked how many vertices of the uniform
+random recursive tree at a fixed level have a prescribed
+small degree, or degree exceeding \(\log n\).
+We prove exact almost-sure count asymptotics for both.
+The low-degree count at level \(k\ge2\) is asymptotic to
+the size of level \(k-1\); the high-degree count at
+threshold \(\log n+x\sqrt{\log n}\) is asymptotic to
+\((\log n)^{k/2}\mathbb E[(Z-x)_+^k]/k!\), with \(Z\)
+standard normal. The proof uses a marked conditional
+Poisson process under the Yule embedding.
+\end{abstract}
+
+\section{Original questions}
+
+Start a rooted tree with vertex 0, and at step \(n\)
+attach vertex \(n\) to a uniformly chosen existing vertex.
+Let \(L_n(k)\) denote the vertices at level \(k\)
+(distance \(k\) from the root) and \(\deg_n(v)\) their
+ordinary degree. Backhausz and Móri \cite{bm2012},
+Theorem~2.1, showed that for \(0<t<1\), the proportion of
+level-\(k\) vertices of degree greater than \(t\log n\)
+tends almost surely to \((1-t)^k\).
+They also obtained the joint Poisson limit of prescribed
+fixed-degree counts at level 1.
+The final two paragraphs before the references in the
+2011 preprint, p.~7, and 2012 journal article, p.~61,
+predict that the number of degree-\(d\) vertices
+at level \(k\ge2\) is asymptotic to \(|L_n(k-1)|\),
+and ask:
+\begin{slopquestion}
+\textquotedblleft Another interesting problem worth of dealing
+with is the number of nodes with unusually high degree.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1112.1250v1\#page=7}
+ {Backhausz--Móri (2011), end of \S3, p.~7};
+ \href{https://ac.inf.elte.hu/Vol_036_2012/053_36.pdf\#page=9}
+ {Final article (2012), p.~61}.}
+\end{slopquestion}
+In the next sentences they ask how many vertices of degree
+greater than \(\log n\) there are at each fixed level,
+a regime not quantified by the \(t<1\) theorem.
+
+The source's printed fixed-degree proportion
+\(1/(k\log n)\) is an arithmetic error:
+its own preceding profile asymptotic
+\(|L_n(k)|\sim(\log n)^k/k!\) implies that the
+predicted count \(|L_n(k-1)|\) corresponds to
+\(k/\log n\). We prove the count, with that corrected
+proportion. The established profile and extreme-degree
+results \cite{fhn2006,devroyelu1995} are distinct;
+later high-degree/depth results \cite{eslava2022,lodewijks2022}
+concern a different depth scale of order \(\log n\).
+
+\begin{theorem}
+Let \(Z\) be standard normal and \(A_k(x)=
+\mathbb E[(Z-x)_+^k]/k!\).
+Almost surely, simultaneously for every fixed \(k\ge1\)
+and \(x\in\mathbb R\),
+\[
+ \#\{v\in L_n(k):\deg_n(v)>\log n+x\sqrt{\log n}\}
+ \sim A_k(x)(\log n)^{k/2}.
+\]
+In particular the count for the original threshold
+\(\log n\) has constant
+\[
+ A_k(0)=\frac{2^{k/2-1}\Gamma((k+1)/2)}{k!\sqrt\pi}.
+\]
+For every fixed \(k\ge2,d\ge1\), simultaneously almost surely,
+\[
+ \#\{v\in L_n(k):\deg_n(v)=d\}
+ \sim\frac{(\log n)^{k-1}}{(k-1)!}
+ \sim |L_n(k-1)|.
+\]
+\end{theorem}
+
+\section{A conditional marked Poisson process}
+
+Use the standard continuous-time Yule embedding:
+each vertex lives forever, giving birth at the times of
+an independent rate-one Poisson process measured from
+its own birth. With \(m\) vertices the parent of the
+next birth is uniform and the waiting time is exponential
+of rate \(m\). Thus the process at its \(n\)-th birth
+is exactly the recursively growing tree.
+The birth time \(\tau_n\) satisfies
+\[
+ \tau_n=\sum_{m=1}^n E_m/m,\qquad
+ \tau_n-\log n\longrightarrow W\in\mathbb R\quad\text{a.s.},
+\]
+where the \(E_m\) are independent mean-one exponentials;
+the centered series converges by square-summability of
+variances. This also establishes nonexplosion.
+
+Let \(B_k(t)\) count depth-\(k\) births up to time \(t\),
+with \(B_0(t)=1\).
+Condition on the entire birth history of generations
+through \(k-1\), namely their birth times and identities,
+not their reproduction clocks generating level \(k\).
+Given this history, the depth-\(k\) births are an
+inhomogeneous Poisson process of intensity \(B_{k-1}(s)\)
+at time \(s\): superpose the independent rate-one
+Poisson processes of the depth-\((k-1)\) vertices,
+each started at its birth time.
+The newborn vertices' own independent reproduction
+processes are independent marks of these points.
+A vertex born at \(s\le t\), at level \(k\ge1\),
+has degree \(1+\operatorname{Pois}(t-s)\) at \(t\).
+Consequently its degree events can be counted by thinning
+this conditional Poisson point process.
+We do not condition on total population.
+
+Induction gives \(B_k(t)\sim t^k/k!\) almost surely:
+given the lower history, the cumulative intensity for
+\(B_k\) is
+\(\int_0^t B_{k-1}(s)ds\sim t^k/k!\),
+and the Poisson strong law gives the result.
+Local finiteness also gives a finite path-dependent
+\(C_k\) such that \(B_k(t)\le C_k(1+t)^k\) for all \(t\ge0\).
+
+\section{The high-degree Gaussian window}
+
+Fix \(k\ge1,x\in\mathbb R\).
+Let \(H_k(t,x)\) count level-\(k\) vertices with degree
+greater than \(t+x\sqrt t\).
+By thinning, given the lower history it is Poisson
+with mean
+\[
+ m_k(t,x)=\int_0^t B_{k-1}(s)
+   \mathbb P(1+\operatorname{Pois}(t-s)>t+x\sqrt t)\,ds.
+\]
+Substitute \(s=y\sqrt t\) and divide by \(t^{k/2}\).
+For fixed \(y>0\), the profile factor
+\(t^{-(k-1)/2}B_{k-1}(y\sqrt t)\)
+tends to \(y^{k-1}/(k-1)!\).
+The Poisson mean is \(t-y\sqrt t\), so the probability
+tends to \(\mathbb P(Z>x+y)\) by the normal approximation.
+
+For domination, the profile factor is bounded by the
+random finite \(C_k(1+y)^{k-1}\) for \(t\ge1\).
+For \(2|x|+4\le y\le\sqrt t\), the threshold excess
+over the Poisson mean is at least \(y\sqrt t/2\).
+A Poisson Chernoff bound
+\(\mathbb P(\operatorname{Pois}(\lambda)\ge\lambda+r)
+ \le e^{-r^2/(2(\lambda+r))}\)
+with \(\lambda=t-y\sqrt t,\ r=y\sqrt t/2\)
+bounds the probability by \(e^{-y^2/8}\).
+Extend the integrand by zero for \(y>\sqrt t\).
+Dominated convergence on almost every lower-history path
+therefore gives
+\[
+ \frac{m_k(t,x)}{t^{k/2}}\longrightarrow
+ \frac1{(k-1)!}\int_0^\infty y^{k-1}\mathbb P(Z>x+y)\,dy
+ =A_k(x)>0.
+\]
+This is the positive-part moment identity.
+
+For integer \(t=m\), conditional Poisson concentration
+bounds the probability of relative error exceeding
+\(\epsilon\in(0,1)\) by
+\(2e^{-c_\epsilon m_k(m,x)}\).
+The series over integer \(m\) converges for almost
+every lower history since \(m_k(m,x)\asymp m^{k/2}\).
+Conditional Borel--Cantelli gives
+\(H_k(m,x)/m^{k/2}\to A_k(x)\) almost surely.
+A countable intersection over rational \(x\), all \(k\)
+and rational \(\epsilon>0\), followed by monotonicity
+and continuity of \(A_k\), proves this on one event for
+every real \(x\).
+
+For \(m\le t\le m+1\) and fixed \(\epsilon>0\), eventually
+\[
+ m+(x+\epsilon)\sqrt m\ge t+x\sqrt t
+ \ge (m+1)+(x-\epsilon)\sqrt{m+1}.
+\]
+At a fixed threshold the high-degree count is
+nondecreasing in observation time. Hence
+\[
+ H_k(m,x+\epsilon)\le H_k(t,x)\le H_k(m+1,x-\epsilon).
+\]
+Normalize by \(t^{k/2}\) and let \(\epsilon\downarrow0\).
+The limit holds for all real \(t\to\infty\) simultaneously
+for every \(x\). Now set \(t=\tau_n\).
+Since \(\tau_n-\log n\) stays bounded almost surely,
+the target threshold \(\log n+x\sqrt{\log n}\)
+lies eventually between
+\(\tau_n+(x\pm\epsilon)\sqrt{\tau_n}\).
+Squeeze once more and use \(\tau_n/\log n\to1\).
+This gives the high-degree assertion including the
+original threshold \(x=0\).
+
+\section{Fixed small degrees}
+
+For fixed \(d\ge1\) let \(C_{k,d}(t)\) count
+level-\(k\) degrees at most \(d\).
+Set \(F_{d-1}(v)=e^{-v}\sum_{j=0}^{d-1}v^j/j!\).
+Given the lower history, this count is Poisson with mean
+\[
+ M_{k,d}(t)=\int_0^t B_{k-1}(s)F_{d-1}(t-s)\,ds.
+\]
+Change \(v=t-s\) and use the profile bound:
+\(B_{k-1}(t-v)/t^{k-1}\to1/(k-1)!\)
+for each fixed \(v\), and it is bounded by a random
+finite constant. The kernel \(F_{d-1}\) is integrable with
+integral \(d\). Dominated convergence gives
+\(M_{k,d}(t)/t^{k-1}\to d/(k-1)!\).
+For \(k\ge2\), conditional Poisson concentration and
+Borel--Cantelli give the same limit for the count
+along integer times.
+
+Unlike the high-degree count at a fixed threshold,
+\(C_{k,d}(t)\) is not monotone in time: arrivals add
+vertices and degree increments remove them.
+To interpolate, fix a mesh \(\delta>0\) and \(u=m\delta\).
+Let \(C^-(u,\delta)\) count level-\(k\) births by \(u\)
+whose degrees at \(u+\delta\) are still at most \(d\).
+Let \(C^+(u,\delta)\) be \(C_{k,d}(u)\) plus all level-\(k\)
+births in \((u,u+\delta]\).
+For every \(t\in[u,u+\delta]\),
+\[
+ C^-(u,\delta)\le C_{k,d}(t)\le C^+(u,\delta).
+\]
+Both bounding counts are conditionally Poisson:
+the lower by thinning, the upper by adding independent
+counts on disjoint birth subsets. Their means are
+\[
+ \int_0^u B_{k-1}(s)F_{d-1}(u+\delta-s)\,ds,\qquad
+ M_{k,d}(u)+\int_u^{u+\delta} B_{k-1}(s)\,ds .
+\]
+Dividing by \(u^{k-1}\), their respective limits are
+\(\int_\delta^\infty F_{d-1}(v)dv/(k-1)!\)
+and \((d+\delta)/(k-1)!\).
+These are positive, so conditional Poisson concentration
+and Borel--Cantelli along \(u=m\delta\) give the same
+two limits for the counts a.s. Since \(u/t\to1\), intersect
+the probability-one events over meshes
+\(\delta=1,1/2,1/3,\ldots\) and let \(\delta\downarrow0\).
+We obtain \(C_{k,d}(t)/t^{k-1}\to d/(k-1)!\)
+almost surely for all real \(t\to\infty\).
+Subtract the corresponding \(d-1\) result
+(with \(C_{k,0}=0\)) and evaluate at \(\tau_n\).
+The asserted degree-\(d\) count follows.
+This confirms the source count heuristic and gives the
+corrected proportional constant \(k/\log n\).
+Its distinct first-level Poisson theorem is not recounted.
+
+\section*{AI Usage}
+OpenAI Dot developed the fixed-generation conditional
+Poisson representation, the Gaussian-window count
+asymptotics and the low-degree mesh argument,
+and checked the original source statements and related
+literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the lower
+generation conditioning, marking, Gaussian tail domination,
+conditional concentration, both interpolation arguments,
+and the random-time transfer.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

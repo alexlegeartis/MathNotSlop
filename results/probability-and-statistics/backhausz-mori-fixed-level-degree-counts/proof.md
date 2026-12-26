@@ -1,0 +1,3 @@
+# Proof outline
+
+The Yule embedding makes births at each fixed depth a conditional Poisson process, with intensity given by the preceding generation. Independent child clocks mark each birth; the level-size strong law supplies the deterministic asymptotic intensity. At the high-degree threshold the relevant birth times are of order square root of time, and Gaussian approximation with a Chernoff envelope leads to the exact normal positive-part moment. The small-degree law uses a fixed-age window and a lower/upper grid sandwich. Conditional Poisson concentration and de-Poissonization give almost-sure limits. See the full [proof](note.tex).

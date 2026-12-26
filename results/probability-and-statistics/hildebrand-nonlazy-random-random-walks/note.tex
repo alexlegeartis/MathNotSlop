@@ -1,0 +1,246 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Nonlazy Random Random Walks on Finite Groups},pdfauthor={Alexey Kravatskiy}}
+\title{Nonlazy Random Random Walks on Finite Groups (2004)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hildebrand asked whether his two uniform mixing results
+for lazy random walks driven by logarithmically many
+random group elements remain valid without holding.
+We prove a stronger finite-size bound for every finite
+group, including the directed, nonnormal case.
+If \(k=\log_2 n+f\), where \(f\to\infty\) and
+\(f=o(k)\), the bound gives a mixing time at most
+\((1+o(1))(k/4)\log(k/f)\) in the worst case over groups of
+order \(n\). This leading term is sharp at orders \(2^d\),
+as seen from the classical binary-group walk.
+The proof combines Hermitian dilation, the
+Golden--Thompson inequality and Schatten H\"older.
+\end{abstract}
+
+\section{Original question}
+Let \(G\) be a finite group of order \(n\),
+let \(J=(a_1,\ldots,a_k)\) consist of independent uniform
+elements of \(G\), and define the random probability law
+\[
+ P_{J,b}=\frac{1-b}{k}\sum_{i=1}^{k}\delta_{a_i}
+              +b\delta_e .
+\]
+Write \(U\) for the uniform law and
+\(\|\mu-\nu\|_{\rm TV}=\frac12\sum_g|\mu(g)-\nu(g)|\).
+Hildebrand \cite{h2005}, Theorems 12--13, proved for \(b=1/2\)
+that \(\mathbb E_J\|P_{J,b}^{*m}-U\|_{\rm TV}\to0\)
+uniformly over groups of order \(n\) in the following
+two regimes, with \(\varepsilon>0\) fixed:
+\begin{align}
+ k&=\lceil A\log_2 n\rceil,\quad A>1,\nonumber\\
+ m&>(1+\varepsilon) A\log\frac{A}{A-1}\,\log_2 n;
+ \label{eq:regimea}\\
+ k&=\log_2 n+f(n),\quad f(n)\to\infty,\quad
+ f(n)=o(\log_2 n),\nonumber\\
+ m&>(1+\varepsilon)(\log_2 n)\log(\log_2 n).
+ \label{eq:regimeb}
+\end{align}
+All unadorned logarithms are natural.
+The final problem in Section~4.5, after discussing
+extensions to holding probabilities \(0<b<1\), asks
+(the source uses \(a\) for our \(b\)):
+\begin{slopquestion}
+\textquotedblleft Can these theorems be extended to
+the case where \(a=0\) for these values of \(k\)?\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0401189\#page=34}
+ {Hildebrand (2004), \S4.5, p.~34};
+ \href{https://projecteuclid.org/journals/probability-surveys/volume-2/issue-none/A-survey-of-results-on-random-random-walks-on-finite/10.1214/154957805100000087.pdf\#page=34}
+ {Final article (2005), p.~60}.}
+\end{slopquestion}
+We answer both parts affirmatively, with the displayed
+times unchanged and without conditioning \(J\) to generate \(G\).
+
+\begin{theorem}
+For every finite group \(G\) of order \(n\ge2\) and integers
+\(k,m\ge1\), let \(Q_J=P_{J,0}\). Then
+\begin{equation}\label{eq:bound}
+ \mathbb E_J\|Q_J^{*m}-U\|_{\rm TV}^2
+ \le \frac{n-1}{2}
+       \left(\frac{1+e^{-4m/k}}{2}\right)^k.
+\end{equation}
+In particular the nonlazy walk satisfies both original
+conclusions \eqref{eq:regimea}--\eqref{eq:regimeb}.
+Moreover, if \(k=\log_2 n+f\) with \(f\to\infty\)
+and \(f=o(k)\), put
+\[
+ t_*=\frac{k}{4}\log(k/f).
+\]
+For every fixed \(\varepsilon>0\), the left side of
+\eqref{eq:bound} tends uniformly to zero at \(m\ge
+(1+\varepsilon)t_*\).
+For \(G=\mathbb F_2^d\), \(n=2^d\), the total variation
+at \(m\le(1-\varepsilon)t_*\) tends to one uniformly
+over every deterministic generator \(k\)-tuple, for
+\(0<\varepsilon<1\).
+\end{theorem}
+
+\section{An aggregate singular-value bound}
+On the complex Hilbert space \(\ell^2(G)\) with counting
+measure, \(L_a\delta_g=\delta_{ag}\) is unitary.
+Let \(\Pi\) be the orthogonal projection onto constants
+and \(\mathcal H=\operatorname{ran}(I-\Pi)\),
+of dimension \(n-1\).
+The restrictions \(V_i=L_{a_i}|_{\mathcal H}\)
+are independent unitaries with mean zero:
+\(n^{-1}\sum_aL_a=\Pi\).
+Let \(P=k^{-1}\sum_iV_i\). The full convolution matrix
+is \(I\oplus P\). Since its \(m\)-step columns, minus
+uniform, are permutations of the same vector,
+\[
+ \|P^m\|_{\rm HS}^2=n\sum_g(Q_J^{*m}(g)-1/n)^2
+ \ge 4\|Q_J^{*m}-U\|_{\rm TV}^2.
+\]
+Let \(s_j(P)\) be the singular values of \(P\).
+The matrix is a contraction. By Schatten H\"older,
+\begin{equation}\label{eq:holder}
+ \|P^m\|_{\rm HS}^2\le
+ \|P\|_{S_{2m}}^{2m}=\sum_j s_j(P)^{2m}.
+\end{equation}
+No normality of \(P\) is assumed.
+
+Define independent Hermitian involutions
+\[
+ H_i=\begin{pmatrix}0&V_i\\V_i^*&0\end{pmatrix},
+ \qquad S_j=\sum_{i=1}^jH_i .
+\]
+Since \(H_i^2=I\) and \(\mathbb E H_i=0\),
+\(\mathbb E e^{uH_i}=(\cosh u)I\)
+for every \(u\in\mathbb R\).
+The Golden--Thompson trace inequality
+\cite{golden1965,thompson1965} and conditional
+expectation yield
+\[
+ \mathbb E[\operatorname{Tr}e^{uS_j}\mid S_{j-1}]
+ \le \operatorname{Tr}(e^{uS_{j-1}}\mathbb E e^{uH_j})
+ =(\cosh u)\operatorname{Tr}e^{uS_{j-1}} .
+\]
+Induction starting from \(S_0=0\) gives
+\[
+ \mathbb E\operatorname{Tr}e^{uS_k}
+ \le2(n-1)(\cosh u)^k.
+\]
+The eigenvalues of \(S_k/k\) are the pairs
+\(\pm s_j(P)\). For \(0\le s\le1\),
+\(s^{2m}\le e^{-2m(1-s)}\). Thus
+\begin{align*}
+ \mathbb E\|P^m\|_{\rm HS}^2
+ &\le e^{-2m}\mathbb E\operatorname{Tr}e^{(2m/k)S_k}\\
+ &\le 2(n-1)e^{-2m}(\cosh(2m/k))^k\\
+ &=2(n-1)\left(\frac{1+e^{-4m/k}}2\right)^k .
+\end{align*}
+This and \eqref{eq:holder} prove \eqref{eq:bound}.
+
+\section{The two mixing regimes}
+For \eqref{eq:regimea}, set \(r=(A-1)/A\).
+Eventually \(m/k>(1+\varepsilon/2)\log(1/r)\), hence
+\(e^{-4m/k}<r^4\).
+The strictly convex function \(g(r)=\log(1+r^4)\)
+satisfies \(g(r)<r\log 2\) for \(0<r<1\), by the chord
+from \(g(0)=0\) to \(g(1)=\log2\).
+Consequently the log of the right side of
+\eqref{eq:bound} divided by \(k\) has strictly negative
+limsup:
+\[
+ \frac{\log 2}{A}-\log2+\log(1+r^4)<0.
+\]
+Expectation of TV itself tends to zero by Jensen.
+More generally, any fixed margin above
+\[
+ \frac{m}{k}>\frac14\log\frac1{2^{1-1/A}-1}
+\]
+suffices for this regime.
+
+In \eqref{eq:regimeb}, if \(m\ge(1+\varepsilon)t_*\)
+then the log of the right side of \eqref{eq:bound}
+is at most
+\[
+ -f\log2+k(f/k)^{1+\varepsilon}
+ =-f(\log2-o(1))\longrightarrow-\infty.
+\]
+This covers the original times because \(k\sim\log_2 n\)
+and \(t_*\le(k/4)\log k\) eventually.
+Both conclusions hold for the unconditioned generator
+tuple and uniformly for all finite groups; Markov's
+inequality also gives mixing in probability over \(J\).
+
+\section{Sharpness of the universal near-critical time}
+The binary-case cutoff is a classical theorem of Wilson
+\cite{wilson1997}; we give its elementary near-critical
+lower-bound argument for comparison.
+Let \(n=2^d\), \(k=d+f\), and fix any list
+\(a_1,\ldots,a_k\in\mathbb F_2^d\).
+Let \(Y_i\) be the parity of the number of times generator
+\(i\) is picked among \(m\) steps. The position is
+\(X_m=\sum_i Y_i a_i\), the linear image of \(Y\).
+For \(Z_i=(-1)^{Y_i}\), let
+\(\gamma=(1-2/k)^m\).
+Then \(\mathbb EZ_i=\gamma\), and for \(i\ne j\),
+\(\mathbb E Z_iZ_j=(1-4/k)^m\le\gamma^2\) whenever
+\(k\ge4\). It follows that
+\(\operatorname{Var}(\sum_i Z_i)\le k\), so
+\[
+ \mathbb P\!\left(\sum_i Z_i\ge k\gamma/2\right)
+ \ge1-\frac4{k\gamma^2}.
+\]
+On that event the Hamming weight of \(Y\) is at most
+\(k/2-k\gamma/4\). Let \(B\) be the image of this
+Hamming ball in \(G\). A binomial Chernoff bound gives
+\[
+ |B|\le2^k\exp(-k\gamma^2/8),\qquad
+ \|Q_J^{*m}-U\|_{\rm TV}
+ \ge 1-\frac4{k\gamma^2}-2^f e^{-k\gamma^2/8}.
+\]
+For \(m\le(1-\varepsilon)t_*\), Taylor expansion
+\(\log(1-2/k)=-2/k+O(k^{-2})\) shows
+\[
+ \frac{k\gamma^2}{f}\ \ge
+ (k/f)^\varepsilon \exp(-O(\log k/k))\to\infty .
+\]
+The lower bound tends to one, uniformly over all lists.
+Together with the new all-group upper bound, this gives
+the sharp first-order worst-case mixing time over groups of
+order \(2^d\) for \(f\to\infty,\ f=o(k)\).
+
+The result concerns the discrete-time, nonlazy walk,
+including its potential period obstruction.
+Alon--Roichman \cite{alonroichman1994} established
+expansion for sufficiently large multiples of
+\(\log n\) random generators, and Pak \cite{pak1999}
+and Hildebrand \cite{h2001,h2002} obtained the earlier
+lazy bounds. Wilson's exact binary cutoff is prior;
+its threshold is \( (k/2)\log[1/(1-2H^{-1}(d/k))]\)
+with \(H\) binary entropy, of order \(t_*\) here.
+Hermon--Olesker-Taylor \cite{hot2026}, Sections 1.3.2 and
+7.2, compare earlier bounds, establish abelian cutoff,
+and give an all-group large-\(k\) upper bound for
+\(k\gg\log n\). Our near-critical result neither asserts
+cutoff for every individual group nor proves Wilson's
+broader extremality conjecture in every regime.
+
+\section*{AI Usage}
+OpenAI Dot developed the Hermitian-dilation moment bound,
+the proof of the two historical mixing estimates and their
+comparison with the classical binary-group threshold,
+and checked the original source and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the convolution
+Hilbert--Schmidt identity, Schatten H\"older step, scalar-mgf
+Golden--Thompson iteration, both historical time comparisons,
+and the binary Hamming-ball lower bound and prior scope.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
