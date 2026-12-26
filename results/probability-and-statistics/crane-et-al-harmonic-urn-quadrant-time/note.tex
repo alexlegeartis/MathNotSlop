@@ -1,0 +1,393 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Quadrant Traversal Time of the Simple Harmonic Urn},pdfauthor={Alexey Kravatskiy}}
+\title{The Quadrant Traversal Time of the Simple Harmonic Urn (2009)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Crane, Georgiou, Volkov, Wade and Waters conjectured that
+the mean fast-embedding quadrant traversal time of the simple
+harmonic urn approaches \(\pi/2\) with a specified exponential
+rate and a factor \(n^{-1/2}\).
+We prove the entire conjectured bound. An incomplete-gamma
+representation of their exact finite formula yields a
+convolution of inverse branches of \(x-1-\log x\).
+The convolution is analytic at its first critical point, while
+the other critical points yield square-root coefficient bounds.
+\end{abstract}
+
+\section{Original question}
+Start the fast embedding of the simple harmonic urn at
+\((n,0)\), and let \(\tau_f\) be the time to reach the vertical
+axis. Before that time the process jumps from \((a,b)\) to
+\((a-1,b)\) at rate \(b\) and to \((a,b+1)\) at rate \(a\).
+Write \(t_n=\mathbb E_{n,0}[\tau_f]\).
+In November 2009, Crane et al.\ \cite{cgvww2011},
+Conjecture~2.14 of the first preprint (renumbered 2.13
+in the electronic journal reprint), asked whether
+\begin{slopquestion}
+\[
+ t_n=\frac{\pi}{2}
+        +O\left(\frac{\exp(\alpha_1 n)}{\sqrt n}\right),
+\]
+\slopquestionsource{\href{https://arxiv.org/pdf/0911.0321v1\#page=11}
+ {Crane et al.\ (2009), Conjecture 2.14, p.~10};
+ \href{https://arxiv.org/pdf/0911.0321v6\#page=13}
+ {Electronic reprint, Conjecture 2.13}.}
+\end{slopquestion}
+Here \(\alpha_1\approx-2.0888\) is the largest real part
+of a nonzero root \(\gamma\) of
+\(\gamma-1+e^{-\gamma}=0\).
+Their Lemma~4.5 identifies the ordered conjugate pairs
+\(\alpha_j\pm i\beta_j\), with
+\(\alpha_1>\alpha_2>\cdots\).
+The source established only a polynomial error in \(t_n\).
+The later result of Hryniv, Menshikov and Wade
+\cite{hmw2013}, Theorem~3.4, instead answers the
+noisy-urn recurrence conjecture after Corollary~2.7
+in the original article.
+
+\section{The generating function}
+We use the exact finite mean formula in
+\cite[Eq.~(62) and p.~49 of the reprint]{cgvww2011}:
+\[
+ t_n=\sum_{j=1}^n F(j)Q(j)
+          \frac{(-1)^{n-j}j^{n-j-1}}{(n-j)!},
+ \quad F(j)=\sum_{r=1}^j\frac{j!}{(j-r)!j^r},
+ \quad Q(j)=e^j-\sum_{r=0}^{j-1}\frac{j^r}{r!}.
+\]
+Thus for sufficiently small \(z\),
+\[
+ H(z):=\sum_{n\ge1}t_nz^n
+    =\sum_{j\ge1}\frac{F(j)Q(j)}{j}(ze^{-z})^j.
+\]
+The interchange is absolutely convergent since
+\(F(j)\le j,\ Q(j)\le e^j\).
+
+Let \(p(x)=x-1-\log x\). For real \(u>0\) let
+\(x_+(u)>1\) and \(0<x_-(u)<1\) be its inverse branches.
+Put
+\[
+ a(u)=\frac{1}{x_+(u)-1},\qquad
+ b(u)=\frac{1}{1-x_-(u)},\qquad
+ C(u)=\int_0^u a(v)b(u-v)\,dv.
+\]
+With the upper and lower incomplete gamma functions,
+\[
+ F(j)=j^{1-j}e^j\Gamma(j,j),\qquad
+ Q(j)=e^j\gamma(j,j)/(j-1)! .
+\]
+In each gamma integral substitute \(s=jx\), then
+\(u=x-1-\log x\), using \(|dx/x|=|du/(x-1)|\).
+Multiplying the two integrals and convolving gives
+\[
+ \frac{F(j)Q(j)}{j}
+       =\frac{j^j}{(j-1)!}\int_0^\infty e^{-ju}C(u)\,du.
+\]
+The tree function \(T(w)=\sum_{j\ge1}j^{j-1}w^j/j!\)
+satisfies \(T=we^T\) by Lagrange inversion
+\cite{flajoletsedgewick2009}. For \(D=w\,d/dw\),
+\(DT=T/(1-T)\) and \(D^2T=T/(1-T)^3\).
+Hence for small positive \(z\), by Tonelli,
+\[
+ H(z)=\int_0^\infty C(u)D^2T(ze^{-z-u})\,du.
+\]
+Let \(\psi(z)=z-1-\log z\). Then
+\(T(ze^{-z-u})=x_-(\psi(z)+u)\),
+\(DT=b(\psi(z)+u)-1\), and its derivative in \(u\)
+is \(-D^2T\).
+
+We first check \(C\) at zero. Put \(w=\sqrt{2u}\);
+the two inverse branches satisfy
+\(x_\pm(u)-1=\chi(\pm w)\) for an analytic
+\(\chi(w)=w+O(w^2)\).
+The series of \(a,b\) in \(w\) are
+\(\sum_{k\ge-1}c_k w^k\) and
+\(\sum_{k\ge-1}(-1)^{k+1}c_k w^k\), respectively.
+Termwise convolution gives beta integrals times
+\(u^{1+(k+l)/2}\).
+By symmetry of the beta integral, the terms with
+\(k+l\) odd cancel in pairs.
+Absolute convergence follows after factoring the
+integrable endpoint singularities. Therefore \(C\)
+has a convergent ordinary power series at zero, with
+\(C(0)=\frac12\int_0^1[v(1-v)]^{-1/2}dv=\pi/2\).
+
+As \(u\to+\infty\), \(x_+(u)\ge 1+u\)
+and \(x_-(u)=O(e^{-u})\).
+The functions \(a,b\) and their first derivatives are
+bounded on \(u\ge1\). Splitting the convolution at \(u/2\)
+and differentiating the nonsingular factor on each half
+shows \(C,C'=O(1+u)\).
+Integration by parts is permitted by the exponential
+decay of \(DT\) at infinity, and yields
+\[
+ \tag{1}
+ H(z)=\frac{\pi}{2}\frac{z}{1-z}+R(\psi(z)),
+ \qquad
+ R(s)=\int_0^\infty C'(u)\,[b(s+u)-1]\,du .
+\]
+
+\section{Continuation and local bounds}
+
+Let \(\mathcal S=2\pi i\mathbb Z\).
+The inverse equation is \(xe^{-x}=e^{-1-u}\);
+its finite critical points correspond to \(x=1,\ u\in\mathcal S\).
+There are no other finite singularities of inverse
+continuation. Indeed, along a compact path of \(u\)'s
+avoiding \(\mathcal S\), an inverse can only fail by escaping
+to infinity (zero cannot be a limit).
+But
+\(\operatorname{Re}x=\log|x|+1+\operatorname{Re}u\).
+Above a sufficiently large fixed modulus, \(x\) remains
+in the right half-plane, so
+\(\log x-x=-1-u+2\pi i k\) for the principal logarithm
+and a fixed integer \(k\) on each excursion above that
+modulus. Each \(k\) is bounded by the value at entry, and
+then the imaginary part of \(x\) remains bounded as well.
+Hence the excursions cannot be unbounded.
+On any fixed continuation branch in a closed sector at
+\(s_0\in\mathcal S\) the same boundedness argument applies.
+Isolate the finitely many possible inverse roots in a
+bounded disk. The branch either extends regularly or
+has the ordinary double-root expansion at \(x=1\).
+Consequently on such a branch
+\[
+ \tag{2}
+ a(u),b(u)=O(|u-s_0|^{-1/2}),\qquad
+ a'(u),b'(u)=O(|u-s_0|^{-3/2}).
+\]
+
+\begin{lemma}
+The germ of \(C\) continues along every path outside
+\(\mathcal S\), and on each fixed continued branch in
+a closed sector at \(s_0\in\mathcal S\),
+\[
+ \tag{3} C'(u)=O(|u-s_0|^{-1}).
+\]
+The germ of \(R\) likewise continues along every path
+outside \(\mathcal S\), and there
+\[
+ \tag{4} R(s)=O(|s-s_0|^{-1/2})
+\]
+on each fixed continued branch in a closed sector.
+\end{lemma}
+
+\begin{proof}
+For \(C\), the integrand's singular sets in the
+\(v\)-plane are the fixed \(\mathcal S\) and the moving
+\(u-\mathcal S\); they are disjoint for \(u\notin\mathcal S\).
+The integration contour joins their endpoints \(0,u\),
+avoiding other singularities. Along a compact piecewise
+smooth path \(u(t)\) avoiding \(\mathcal S\), transport the
+contour concretely by a time-dependent smooth vector field:
+around each moving puncture use \(u'(t)\) times a bump
+supported in a disk of radius less than one quarter of
+the minimum separation of both sets. These disks remain
+disjoint and avoid the fixed set. The locally finite sum
+has bounded spatial Lipschitz norm and finite integrated
+speed; its flow fixes all fixed punctures and translates
+the moving punctures. It carries the contour with them.
+The endpoint integrals remain convergent by (2).
+Continuation of the factors along the paths is justified
+by the inverse continuation just proved.
+The integral is holomorphic locally: for small variations
+keep a short first section fixed in \(v\), a short final
+section fixed in \(w=u-v\), and the rest fixed except for a
+short connecting end segment. The integrable endpoint
+singularities lie in the unchanged factor; all other
+integrands are jointly holomorphic. Cauchy's theorem
+away from the endpoints and integrability of the
+endpoint sections justify such deformations.
+
+For the local bound set \(u=s_0+\delta\).
+The pairs of moving and fixed punctures are exactly
+\(\{q,q+\delta\}\), \(q\in\mathcal S\).
+Only finitely many pairs occur near a bounded
+representative of the continued contour.
+Choose disjoint disks of fixed small radius around
+these pairs. Within each, any prescribed path homotopy
+class is represented by finitely many radial approaches,
+departures and finite words of loops about the two
+punctures. In the inner disk of radius \(K|\delta|\)
+one can scale the finite words avoiding \(0,1\) by
+\(\delta\); connect them to the fixed disk boundary with
+radial approaches and arcs. The words are fixed for the
+given continuation branch: choose a reference \(\delta\),
+then continuously scale and rotate within a sector of
+aperture less than \(2\pi\), without crossing punctures.
+Thus the contour has length \(O(r)\) in each dyadic
+annulus of radius \(r\ge K|\delta|\) and is separated
+from both punctures there by a multiple of \(r\).
+In the inner region its length is \(O(|\delta|)\) and
+both distances are bounded below by \(c|\delta|\), except
+at the actual contour endpoints. Reach each actual
+endpoint by a straight segment of length \(c|\delta|\)
+separated from the other puncture.
+All constants depend on the given branch/sector, not
+\(\delta\). Away from these disks the contour is bounded
+and uniformly separated. The finite-word construction
+also ensures only finitely many local inverse branches
+are used in these estimates.
+
+Differentiate using the first and final sections
+described above, choosing their lengths comparable to
+\(|\delta|\) at the point of differentiation and then
+fixing them for local differentiation.
+At the first section the derivative integrand is
+\(a(v)b'(u-v)\), bounded by
+\(O(|v|^{-1/2}|\delta|^{-3/2})\); its integral is
+\(O(|\delta|^{-1})\).
+At the final section use \(w=u-v\) instead, with
+the symmetric bound.
+On each central annulus (2) bounds the derivative
+integrand by \(O(r^{-2})\), hence its integral by
+\(O(r^{-1})\). The inner pieces away from actual endpoints
+give \(O(|\delta|^{-1})\) as well.
+The moving junction contributes the boundary evaluation
+\(a(u-w_0)b(w_0)=O(|\delta|^{-1})\), with \(w_0\)
+the fixed starting point of the final section; the other
+junction is fixed. The sum over dyadic annuli is
+\(O(|\delta|^{-1})\). This proves (3) directly for the
+derivative, without an extra logarithmic factor.
+
+For \(R\), the singular sets of its two factors are
+\(\mathcal S\) and \(\mathcal S-s\).
+Transport the contour in exactly the same way, with
+velocity \(-s'(t)\), fixing its initial endpoint at zero
+and its original ray for sufficiently large real \(u\).
+The latter ray is unchanged because the real parts of
+all moving punctures remain bounded on compact
+parameter paths. There
+\(b(s+u)-1=O(e^{-u})\) uniformly for bounded \(s\)
+by the small inverse branch, so the improper tail
+integral is holomorphic by dominated convergence.
+For \(s=s_0+\delta\) the punctures form pairs
+\(\{q,q-\delta\}\). Use the same finite-word contour
+normal form. On annuli of radius \(r\) the integrand
+is \(O(r^{-3/2})\) by (2),(3), hence absolute integral
+\(O(r^{-1/2})\). The inner pieces contribute
+\(O(|\delta|^{-1/2})\) as well; the initial endpoint
+has analytic \(C'\) and causes no stronger contribution.
+The branches of \(C'\) used on these contours are fixed
+up to the finite words of bounded angular variation
+just described, so their sector bounds apply uniformly
+on each piece. Summing annuli proves (4).
+\end{proof}
+
+\section{The critical point with removable remainder}
+
+On the initial branch, \(R\) has a convergent series in
+\(\sqrt{s}\) at zero, with no negative powers.
+Indeed split its original integral at a small
+\(\eta>0\). The tail is holomorphic near zero.
+For the first part substitute \(v=u+s\).
+The function \(C'(v-s)\) is ordinary analytic jointly
+in \(v,s\) for small arguments, while
+\(b(v)-1\) has a convergent Puiseux expansion beginning
+at \(v^{-1/2}\). Termwise integration from \(s\) to
+\(\eta+s\) gives a power series in \(\sqrt{s}\)
+with no negative powers or logarithms: all exponents
+of the integrand are at least \(-1/2\).
+Uniform convergence after factoring \(v^{-1/2}\)
+justifies the expansion for initial positive \(s\).
+The upper endpoint is holomorphic near zero.
+Since \(\psi(z)=(z-1)^2/2+O((z-1)^3)\), its local
+analytic square root (positive for \(z<1\)) shows
+that \(R(\psi(z))\) is holomorphic at \(z=1\).
+
+\section{The exact exponential error}
+
+For \(z\ne0\), \(\psi(z)\in\mathcal S\) is equivalent to
+\(ze^{-z}=e^{-1}\), hence to \(z=1-\gamma\) for
+\(\gamma-1+e^{-\gamma}=0\).
+By the root ordering in \cite[Lemma~4.5]{cgvww2011},
+the two nearest nontrivial such points
+\(\zeta_\pm=1-(\alpha_1\pm i\beta_1)\)
+have common modulus \(\rho=e^{-\alpha_1}\):
+indeed \(|1-\gamma|=|e^{-\gamma}|\).
+All other nontrivial roots have strictly larger modulus.
+Choose \(\rho_2\) between this and the next modulus,
+and cut the disk \(|z|<\rho_2\) by the two outward
+radial slits from \(\zeta_\pm\).
+
+By the lemma, the germ
+\(J(z)=R(\psi(z))=H(z)-\frac\pi2 z/(1-z)\)
+continues along all paths in this slit disk excluding
+0 and 1, choosing a continuous logarithm along each
+path. At zero its original power series is holomorphic.
+At one the branch reached along \((0,1)\) extends
+holomorphically as just proved. The underlying radial-slit
+disk is simply connected, and after deleting 0 and 1
+the two small loops about those points generate its
+fundamental group. These loops have trivial monodromy
+by the two holomorphic extensions. The monodromy
+theorem therefore gives a single-valued \(J\)
+holomorphic throughout the full slit disk.
+Near each \(\zeta_\pm\), the derivative
+\(\psi'(\zeta_\pm)=1-1/\zeta_\pm\ne0\).
+Using (4) on closed sectors avoiding the outward slits,
+\[
+ J(z)=O(|z-\zeta_\pm|^{-1/2}).
+\]
+
+For completeness, extract coefficients by an indented
+Cauchy contour \cite[Chapter~VI]{flajoletsedgewick2009}.
+Around each excluded point \(\zeta\) use the two
+rays \(z=\zeta(1+t e^{\pm i\theta})\)
+with fixed \(0<\theta<\pi/2\) and \(1/n\le t\le\eta\),
+joined around the inner side by an arc of radius
+\(\rho/n\). Here \(|z|\ge\rho(1+ct)\) on the rays.
+Each ray contributes at most
+\[
+ O\left(\rho^{-n}\int_{1/n}^{\eta}
+                 e^{-c'nt}t^{-1/2}\,dt\right)
+ =O(\rho^{-n}n^{-1/2}).
+\]
+The small arcs have length \(O(\rho/n)\),
+\(J=O(\sqrt n)\), and modulus at least
+\(\rho(1-1/n)\), giving the same estimate.
+The rest is a fixed contour of modulus uniformly
+larger than \(\rho\), contributing exponentially less.
+Hence \([z^n]J(z)=O(\rho^{-n}/\sqrt n)\).
+Equation (1) proves the stated conjecture exactly:
+\[
+ \boxed{\displaystyle
+ t_n=\frac{\pi}{2}
+       +O\left(\frac{e^{\alpha_1 n}}{\sqrt n}\right).}
+\]
+We do not claim a nonzero leading singular coefficient
+or that no faster rate is possible.
+
+As a direct companion, the source's exact area formula
+\(\mathbb E[\mathrm{Area}_n]=\sum_{m\le n} m t_m\)
+gives its suspected sharper bound
+\[
+ \mathbb E[\mathrm{Area}_n]=\frac{\pi n(n+1)}4
+       +c+O(\sqrt n\,e^{\alpha_1 n}),\qquad
+ c=\sum_{m\ge1} m(t_m-\pi/2).
+\]
+The series is absolutely convergent.
+
+\section*{AI Usage}
+OpenAI Dot developed the incomplete-gamma generating
+function, inverse-branch convolution, analytic continuation
+and local contour estimates, and checked the primary
+source versions and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source
+formula, gamma rearrangement, parity cancellation,
+inverse continuation, moving-puncture and endpoint
+estimates, monodromy, and the sharp Cauchy coefficient
+bound.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
