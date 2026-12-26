@@ -1,0 +1,59 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Quadratically many frequent neighbors in geometric permutations\\(Aronov--Smorodinsky, 2005)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed integer $k\ge2$ and dimension $d\ge3$, we construct $n$ disjoint balls with $\Theta_k(n^2)$ pairs that are consecutive in at least $k$ distinct geometric permutations. All witness transversals pass through a common point. This refutes both the Strong and Weak $k$-Buddies Conjectures of Aronov and Smorodinsky (2005).
+\end{abstract}
+\begin{slopquestion}
+Aronov and Smorodinsky \cite[p.~293]{aronov2005geometric} posed (paraphrased here) the \emph{Weak $k$-Buddies Conjecture}: for some fixed $k\ge2$ and every dimension $d$, the maximum number $q_{k,d}(n)$ of buddy pairs is $o(n^2)$. Their Strong conjecture replaces $o(n^2)$ by $O(n)$. See the \href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/3a574c74-cb6c-421f-bc2d-e1311d5a70bd/content\#page=10}{published original}.
+\end{slopquestion}
+A geometric permutation of a finite family of disjoint convex sets is the order in which a line transversal meets its members, with an order identified with its reverse. Two members are $k$-buddies if they are consecutive in at least $k$ distinct geometric permutations.
+
+\begin{theorem}
+For every $d\ge3$, integer $k\ge2$, and $n\ge k+2$,
+\[
+q_{k,d}(n)\ge\left\lfloor\frac{n-1}{k+1}\right\rfloor^2.
+\]
+The bound is attained as a lower bound by disjoint Euclidean balls, using only transversals through the origin. Consequently $q_{k,d}(n)=\Theta_k(n^2)$ for fixed $k,d$.
+\end{theorem}
+\begin{proof}
+We first record a realization device already underlying \cite[Theorems 1--2]{aronov2005geometric}. Given finitely many unit directions $v$ and unit normals $u$ with all $\langle u,v\rangle\ne0$, choose $r<1$ so close to one that every line $\mathbb R v$ meets every ball $B(u,r)$ in its interior. Such a choice exists since its distance from $u$ is $\sqrt{1-\langle u,v\rangle^2}<1$. Every contact is on the half-line with sign $\operatorname{sgn}\langle u,v\rangle$. Indeed, the origin is outside the ball and the intersection interval has midpoint $\langle u,v\rangle$.
+
+For any desired ordering of the normals, place the corresponding balls in successively larger radial shells by replacing the $i$th ball with $B(R^iu,R^ir)$, where $R>(1+r)/(1-r)$. The shells are disjoint, and the order along any ray is increasing shell index. Insert one further ball $D$ centered at the origin and small enough to miss the other shells. Thus on each oriented sample line the negative labels occur in decreasing shell index, followed by $D$ and the positive labels in increasing shell index.
+
+We now amplify the frequency of the original construction with additional inner thresholds. Work in $\mathbb R^3$. Choose increasing real thresholds $t_0<\cdots<t_m$ and $s_1<\cdots<s_{m+1}$. In each interval $(t_i,t_{i+1})$, $0\le i<m$, choose $k$ increasing samples $a_{i,1},\ldots,a_{i,k}$, and choose a threshold $c_{i,h}$ between successive samples $a_{i,h},a_{i,h+1}$, $1\le h<k$. For each $1\le j\le m$, choose $b_j\in(s_j,s_{j+1})$. The sample line directions are the normalized vectors $(1,a_{i,h},b_j)$.
+
+Apply the realization device to the following normals, each normalized to unit length:
+\[
+ A_\ell:\ (-t_\ell,1,0),\qquad
+ B_\ell:\ (s_\ell,0,-1),\qquad
+ C_{i,h}:\ (-c_{i,h},1,0).
+\]
+Here $1\le\ell\le m$ and $0\le i<m$, $1\le h<k$ for the third group. Dot products never vanish on the chosen directions. The radial ordering, from inside to outside, is all $C$-balls (in any order), then $B_1,\ldots,B_m$, then $A_1,\ldots,A_m$. There are $(k+1)m+1$ balls including $D$.
+
+For sample $(i,j,h)$ the negative $A$-labels are $A_{i+1},\ldots,A_m$ and the negative $B$-labels are $B_1,\ldots,B_j$. Its directed order begins
+\[
+ A_m,\ldots,A_{i+1},\ B_j,\ldots,B_1,\ \ldots .
+\]
+Thus $\{A_{i+1},B_j\}$ are consecutive for every $h$. Holding $i,j$ fixed and varying $h$ yields $k$ distinct geometric permutations: for $h<h'$, the label $C_{i,h}$ changes sign relative to the central ball $D$. Reversal cannot identify any two orders because $A_m$ always precedes $D$ in the selected orientation. We obtain $m^2$ different $k$-buddy pairs.
+
+Set $m=\lfloor(n-1)/(k+1)\rfloor$. Any remaining balls can be inserted interior to all $B$-shells but outside $D$, with normal $(1,0,0)$ and positive sign on every sample line. Their presence does not alter the distinguished adjacencies or the relative positions distinguishing permutations. Finally, embed the centers and sample lines in a three-dimensional subspace of $\mathbb R^d$, retaining the radii. All disjointness and contact properties persist. The upper bound $\binom{n}{2}$ is immediate.
+\end{proof}
+\paragraph{Related work and scope.}
+Sharir and Smorodinsky \cite{sharir2003neighbors} proved a linear bound on pairs of neighbors in the plane and conjectured it in every dimension. Aronov and Smorodinsky \cite[Theorem~2]{aronov2005geometric} refuted this for $k=1$ already using balls; they explicitly noted that each of their cross-group pairs appears consecutively in only one permutation. Their subsequent frequency conjectures are the subject here. We use their tangent-ball and shell construction, adding innermost threshold subdivisions that change the permutation without breaking the outer adjacency. For $d=2$, the known bound is linear for all $k$ since $q_{k,2}\le q_{1,2}$. The theorem settles the two stated frequency conjectures, not the general maximum number of geometric permutations, nor the case of congruent balls.
+\paragraph{AI Usage.}
+OpenAI Dot selected and checked the original question, developed the threshold-subdivision proof, and prepared the note. The targeted literature, catalogue, and solved-problem checks found no exact prior refutation of the two frequency conjectures; this is not a certification of absolute priority.
+\paragraph{AI Reviewers.}
+An independent review in the parent Dot thread verified the primary source, shell construction, directed order computation, distinction from reversals, padding, and dimension extension.
+\paragraph{SLOP.}
+This note belongs to the collection \cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,3 +1,7 @@
+# Priority correction (26 December 2026)
+
+This note was first posted on 22 December 2026. [Fang, Zhang, Xu and Liu, arXiv:2611.34164v1](https://arxiv.org/html/2611.34164v1), submitted on 25 November 2026, already answered Rodríguez's Problem 1.3 affirmatively and explicitly. Their Corollary 6 proves the stronger result that every closed subspace of L^r(μ), for arbitrary measures μ and r≥2, is Hilbert generated. Their general theorem uses transfinite induction on smoothness and projections. We retain the Maharam–Walsh argument below as an alternative constructive proof, not a new resolution of the original question. No new solved-question credit is claimed.
+
 # The question
 
 Problem 1.3 in (Rodríguez 2017, 3 of the preprint) asks whether $L^p(\mu)$ is Hilbert generated for every finite measure $\mu$ and $2<p<\infty$. Hilbert generated means there is a bounded linear operator from a Hilbert space with dense range in the space itself. Being isomorphic to a subspace of a Hilbert-generated space, known for superreflexive spaces, is weaker.
@@ -23,7 +27,7 @@ For $1\le p<2$, the same decomposition is Hilbert generated exactly when the fam
 
 # Related work
 
-The proof uses the classical measure-algebra decomposition and noise estimate. Rodríguez reports the separable and density-$\omega_1$ cases already known. Targeted searches of the later literature and Left to Solve did not locate an earlier answer to the unrestricted finite-measure question.
+The proof uses the classical measure-algebra decomposition and noise estimate. Rodríguez reports the separable and density-$\omega_1$ cases already known. Fang, Zhang, Xu and Liu (2026), Corollary 6, previously settle the unrestricted original and Proposition 7 gives the related separable-range obstruction. This note gives an alternative constructive proof and direct companion argument; it does not claim priority.
 
 # AI Usage
 
@@ -66,3 +70,5 @@ Rodríguez, José. 2017. “Open Problems in Banach Spaces and Measure Theory.�
 
 
 
+
+Fang, Zhiyao, Wenwen Zhang, Ying Xu, and Qi Liu. 2026. “The Modulus of Smoothness and ℓ_p-Generation.” [arXiv:2611.34164](https://arxiv.org/abs/2611.34164), submitted November 25, 2026.
