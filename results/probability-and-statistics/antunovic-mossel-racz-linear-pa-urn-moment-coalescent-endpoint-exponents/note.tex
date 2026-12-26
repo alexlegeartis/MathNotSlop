@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{An explicit ancestry law and sharp endpoint tails for linear preferential attachment (Antunovi\'c--Mossel--R\'acz, 2013/16)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The limiting type fraction in linear preferential attachment with multiple neighbors is identified by an explicit backward merger law. Finite positive stochastic matrices give every moment and certified approximations to the full cumulative distribution, with a truncation error uniform in the initial type proportions. An auxiliary branching-process Laplace identity further yields exact endpoint negative-moment thresholds and logarithmic tail exponents. The second moment has a closed gamma-product formula.
+\end{abstract}
+\begin{slopquestion}
+After identifying the beta law for one neighbor, the authors state: \emph{However, for \(m>1\) we do not know what the limiting distribution is.}
+\slopquestionsource{\href{https://arxiv.org/pdf/1307.2893v2\#page=16}{Antunovi\'c, Mossel and R\'acz, Section 4, 2013/16}; \cite{amr2016}.}
+\end{slopquestion}
+Theorem 1.1 of \cite{amr2016} established almost sure convergence, full support and nonatomicity for this linear model. Lemma 2.1 equates limiting degree-color and vertex-type fractions. We use these facts and identify the law by explicit formulas, not by an elementary density.
+
+\section{An independent-parent urn}
+Let \(X_n,Y_n\) denote total degrees of the two colors, with positive initial integers \(X_0,Y_0\). Put \(T_n=X_n+Y_n=T_0+2mn\) and \(x_n=X_n/T_n\). The source independently chooses \(m\) preferential neighbors from the graph before the update and assigns the new node a type with probability \(k/m\) when \(k\) neighbors have that type. Equivalently select one uniformly random neighbor index as the new type. Exchangeability permits the chosen slot to be slot 1, so conditionally on the past the total red degree evolves as
+\[
+ X_{n+1}=X_n+\sum_{j=1}^m w_j B_{n,j},\qquad
+ w_1=m+1,\quad w_2=\cdots=w_m=1,
+ \qquad B_{n,j}\ {\buildrel{\rm iid}\over\sim}\ {\rm Ber}(x_n).
+ \tag{1}
+\]
+The chosen slot receives its own degree increment plus the \(m\) new incident degrees. Set \(W=\sum_jw_j=2m\), \(S_2=\sum_jw_j^2=m(m+3)\). Then \(x_n\) is a bounded martingale with limit \(x_\infty\).
+
+\section{The limiting law by positive matrices}
+For a positive integer \(k\) define a stochastic matrix \(P_n\) on block counts \(b\in\{1,\ldots,k\}\), for each \(n\ge1\). Assign each of \(b\) blocks an independent category \(j=0,\ldots,m\) with probabilities
+\[
+ q_0=T_{n-1}/T_n,\qquad q_j=w_j/T_n\quad(j\ge1).
+\]
+All blocks in each nonzero category merge into one; category-zero blocks remain separate. The transition from \(b\) to \(d\) blocks is explicitly
+\[
+ P_n(b,d)=\sum_{c_0+\cdots+c_m=b}
+ \frac{b!}{\prod_{j=0}^m c_j!}\prod_{j=0}^m q_j^{c_j}
+ \mathbf1_{\{d=c_0+\sum_{j=1}^m\mathbf1_{\{c_j>0\}}\}}.
+ \tag{2}
+\]
+\begin{theorem}
+The full limiting law is specified by the moments
+\[
+ \boxed{E[x_\infty^k]=(P_\infty^{(k)}v)_k,\quad
+    P_\infty^{(k)}=\lim_{N\to\infty}P_N\cdots P_1,\quad
+    v=(x_0,x_0^2,\ldots,x_0^k)^\top.}
+\]
+The maximum rowwise total variation error from stopping at \(N\) is at most \(\binom{k}{2}S_2/(WT_N)\). A finite labeled partition version of (2) also yields certified cumulative distribution approximations as described below.
+\end{theorem}
+\begin{proof}
+Expand conditional moments using (1) and \(B_{n-1,j}^a=B_{n-1,j}\) for positive integers \(a\). This gives \(E[x_n^b\mid x_{n-1}=x]=\sum_dP_n(b,d)x^d\), by the multinomial identity. Iterating yields the product formula at finite \(N\), then bounded martingale convergence gives the limiting moments.
+
+A merger requires two blocks to select the same nonzero category, hence the probability of any merger at a step with at most \(k\) blocks is at most \(\binom{k}{2}S_2/T_n^2\) by the union bound. Telescoping the stochastic matrices and using contraction of total variation shows convergence of the product and error at most
+\[
+ \binom{k}{2}S_2\sum_{n>N}T_n^{-2}\le\frac{\binom{k}{2}S_2}{WT_N}.
+\]
+The last comparison is integration of the decreasing inverse square. Since polynomials are dense in \(C[0,1]\), all moments uniquely determine the law.
+\end{proof}
+This gives fixed-dimensional moment matrices, rather than a growing degree-total state space.
+
+For a certified CDF formula, retain the partition of \(k\) labeled samples in the same recursion, starting from singletons at \(N\), applying the merger steps \(N,N-1,\ldots,1\), and at the base independently coloring each remaining block red with probability \(x_0\). This yields exactly the law of \(k\) conditional iid Bernoulli samples given \(x_N\), averaged over \(x_N\). Indeed, at each step a sample belongs either to the old urn or to one of the \(m\) clone slots. Each sample from the old urn has an independent Bernoulli parent conditional on \(x_{n-1}\), and occupied clone slots each have one independent such parent. Thus exactly the blocks in a common nonzero category are forced to share a parent color. Induction proves the claim for labeled samples. This is a joint color law, not recovery of a particular realization of the graph ancestry.
+
+Let \(C_{k,N}\) be the fraction of labeled samples colored red by this finite algorithm. Its law differs in total variation from that obtained by mixing \(k\) iid Bernoulli draws with parameter \(x_\infty\) by at most
+\[
+ r_{k,N}=\min\{1,\binom{k}{2}S_2/(WT_N)\},
+\]
+using the no-merger coupling for steps after \(N\) and continuity of the mixed finite Bernoulli law in the parameter. For \(F(t)=P(x_\infty\le t)\), conditional Hoeffding bounds now give, for any \(\eta>0\),
+\[
+ \begin{split}
+ P(C_{k,N}\le t-\eta)-r_{k,N}-e^{-2k\eta^2}
+ &\le F(t)\\
+ &\le P(C_{k,N}\le t+\eta)+r_{k,N}+e^{-2k\eta^2}.
+ \end{split}                                                    \tag{3}
+\]
+Every finite probability is computable by the explicit finite partition transitions and base colorings. By the source's nonatomicity theorem the brackets converge at every \(t\), when \(k\to\infty,\ N/k^2\to\infty,\ \eta\to0,\ k\eta^2\to\infty\). Thus (3) identifies the full CDF with certified truncation, not merely an unquantified asymptotically correct simulation. We make no efficiency assertion in \(k\).
+
+\paragraph{Exact second moment.}
+Equation (1) gives conditional variance \(S_2 x_n(1-x_n)/T_{n+1}^2\). Hence
+\[
+ E[x_n(1-x_n)]=x_0(1-x_0)\prod_{j=1}^n(1-S_2/T_j^2).
+\]
+Putting \(\alpha=T_0/W,\ q=\sqrt{S_2}/W\), finite gamma-product identities and the gamma ratio asymptotic yield
+\[
+ \operatorname{Var}(x_\infty)=x_0(1-x_0)
+ \left[1-\frac{\Gamma(\alpha+1)^2}
+ {\Gamma(\alpha+1-q)\Gamma(\alpha+1+q)}\right].              \tag{4}
+\]
+For \(m=1\) this agrees with the known beta variance.
+
+\section{Sharp endpoint thresholds}
+\begin{theorem}
+For (1) and all \(s\ge0\),
+\[
+ E[x_\infty^{-s}]<\infty\ \Longleftrightarrow\ s<X_0/2,
+ \qquad
+ E[(1-x_\infty)^{-s}]<\infty\ \Longleftrightarrow\ s<Y_0/2.
+\]
+In particular
+\[
+ \lim_{\epsilon\downarrow0}\frac{\log P(x_\infty\le\epsilon)}{\log\epsilon}=X_0/2,
+ \qquad
+ \lim_{\epsilon\downarrow0}\frac{\log P(1-x_\infty\le\epsilon)}{\log\epsilon}=Y_0/2.
+\]
+More generally, for any \(m\) positive integer weights \(w_j\) in (1), the corresponding thresholds are \(mX_0/W,mY_0/W\).
+\end{theorem}
+\begin{proof}
+First, the event \(A_n\) of no red parent in the first \(n\) steps has probability
+\[
+ P(A_n)=\prod_{\ell=0}^{n-1}(1-X_0/T_\ell)^m
+       \asymp n^{-mX_0/W},
+\]
+by taking logs, using the harmonic leading sum and summable quadratic remainder. Since \(E[x_\infty\mid{\cal F}_n]=x_n\), on \(A_n\) the conditional probability of \(x_\infty\le2X_0/T_n\) is at least \(1/2\) by Markov's inequality. Choosing the first \(n\) with \(2X_0/T_n\le\epsilon\) gives \(P(x_\infty\le\epsilon)\ge c\epsilon^{mX_0/W}\) for all sufficiently small \(\epsilon\). Negative-moment tail integration proves divergence for \(s\ge mX_0/W\), including equality.
+
+For the converse, introduce an auxiliary continuous-time pure-birth branching process \(Q(t)\) starting from one individual. Each individual independently, at rate one for each \(j\), gives birth to \(w_j\) additional individuals. The process is nonexplosive, by comparison with the linear-rate chain with constant maximal jump size; the first moment is \(EQ(t)=e^{Wt}\). The normalized process \(e^{-Wt}Q(t)\) is a martingale of mean one. Its expected quadratic variation is bounded by \(S_2\int_0^\infty e^{-Wu}du=S_2/W\), as follows by the jump compensator (or localization by population size). Thus it has an \(L^2\) limit \(Z\) of mean one. Positivity holds almost surely: branching at the first event \(\tau\) of type \(J\), with uniform type and rate \(m\), gives \(Z\stackrel d=e^{-W\tau}\sum_{l=1}^{1+w_J}Z_l\) for independent copies \(Z_l\). Then \(p=P(Z=0)\) satisfies \(p=m^{-1}\sum_jp^{1+w_j}\), so \(p=0\) or \(1\), and \(EZ=1\) excludes \(1\).
+
+Write \(\phi(u)=Ee^{-uZ}\), so \(\phi\downarrow0\) and \(\phi(u)=1-u+O(u^2)\) near zero by the finite second moment. The branching relation
+\(\phi(u)=E[\phi(ue^{-Wh})^{Q(h)}]\) gives, as \(h\downarrow0\),
+\[
+ Wu\phi'(u)=\sum_{j=1}^m(\phi(u)^{1+w_j}-\phi(u)).
+ \tag{5}
+\]
+Indeed zero and each single type-\(j\) event have probabilities \(1-mh+O(h^2)\) and \(h+O(h^2)\), respectively, with two or more events \(O(h^2)\) due to bounded jump sizes before the second event. From (5) the log derivative of \(\phi\) with respect to \(\log u\) tends to \(-m/W\); eventually it is at most \(-m/(2W)\). Consequently \(\phi(u)\le C u^{-m/(2W)}\) for large \(u\). Also
+\[
+ \frac{d}{d\log u}\big(\log\phi(u)+(m/W)\log u\big)
+  =W^{-1}\sum_j\phi(u)^{w_j}
+\]
+is integrable at infinity in \(d\log u\). Thus \(\phi(u)\sim C_*u^{-m/W}\) with \(0<C_*<\infty\).
+
+Fix \(0<s<mX_0/W\). For real \(x>Ws/m\) define
+\[
+ f_s(x)=\Gamma(s)^{-1}\int_0^\infty u^{s-1}\phi(u)^x\,du.
+\]
+It is finite by the preceding asymptotic. For integer \(x\) it is the negative moment of a sum of \(x\) independent copies of \(Z\); Jensen yields \(f_s(x)\ge x^{-s}\). Multiplying (5) by \(\phi^{x-1}\) and integrating by parts, with \(u^s\phi(u)^x\to0\) at both ends, gives the exact identity
+\[
+ x\sum_j(f_s(x+w_j)-f_s(x))=-Ws f_s(x).                    \tag{6}
+\]
+Further \(f_s(x)\sim x^{-s}\) as \(x\to\infty\): on \(0<u<u_0\), \(\phi(u)\le e^{-cu}\) and substitution \(v=xu\) gives dominated convergence to \(\Gamma(s)\). On \(u\ge u_0\), the integral is bounded by \(\phi(u_0)^{x-x_*}\Gamma(s) f_s(x_*)\) for fixed \(x_*>Ws/m\), exponentially small.
+
+Define \(g_s(x)=\Gamma(s)^{-1}\int u^{s-1}\phi(u)^x(1-\phi(u))^2du\). For all integers \(x\ge X_0\),
+\[
+ g_s(x)\le C x^{-2}f_s(x).                                \tag{7}
+\]
+For large \(x\), \(z^{x/2}(1-z)^2\le Cx^{-2}\) for \(0\le z\le1\), by maximizing \(r^2e^{-xr/2}\), \(r=1-z\). Integrate to bound \(g_s(x)\le Cx^{-2}f_s(x/2)\), whose ratio to \(f_s(x)\) is bounded by the asymptotic. The finitely many remaining integers are covered by \(g_s\le f_s\).
+
+Now return to the discrete urn. Given \(X_n=x,T_n=T\), equation (1) gives
+\[
+ E[f_s(X_{n+1})\mid{\cal F}_n]
+ =\Gamma(s)^{-1}\int u^{s-1}\phi(u)^x
+ \prod_j[1-(x/T)(1-\phi(u)^{w_j})]\,du.
+\]
+For a product \(\prod(1-a_j)\) with \(0\le a_j\le1\), Bonferroni bounds it by \(1-\sum a_j+\sum_{i<j}a_i a_j\). Hence the first-order term integrates to \((1-Ws/T)f_s(x)\) by (6). Since \(1-z^{w_j}\le w_j(1-z)\), the second-order term is bounded by \((x/T)^2\sum_{i<j}w_iw_j\,g_s(x)\), at most \(C T^{-2} f_s(x)\) by (7). We conclude
+\[
+ E[f_s(X_{n+1})\mid{\cal F}_n]
+ \le(1-Ws/T_n+C/T_n^2) f_s(X_n).
+\]
+Multiply by \(T_{n+1}^s=(T_n+W)^s\); the first-order terms cancel, so for all sufficiently large \(n\),
+\[
+ E[T_{n+1}^s f_s(X_{n+1})\mid{\cal F}_n]
+ \le(1+C'/T_n^2)T_n^s f_s(X_n).
+\]
+Since \(\sum T_n^{-2}<\infty\) and the finite initial segment has finite expectations, iteration bounds \(\sup_n E[T_n^s f_s(X_n)]\). By Jensen this bounds \(E[x_n^{-s}]\); Fatou yields \(E[x_\infty^{-s}]<\infty\). This uses the auxiliary branching process as a test function, not an exact continuous-time embedding of the urn. Symmetry gives the blue threshold. The \(s=0\) case is trivial. Applying Markov's inequality with any \(s<mX_0/W\) bounds the lower CDF by \(P(x_\infty\le\epsilon)\le C_s\epsilon^s\). Combine with the earlier opposite bound and send \(s\) to the threshold to prove the logarithmic exponent, and likewise at 1.
+\end{proof}
+These endpoint exponents would fix the two parameters of any beta candidate to \(X_0/2,Y_0/2\). But at fixed \(m>1\) and \(T_0\to\infty\), (4) gives variance divided by \(x_0(1-x_0)\) asymptotic to \(S_2/(WT_0)=(m+3)/(2T_0)\), using \(\sum_{j\ge1}T_j^{-2}\sim(WT_0)^{-1}\) and the log product. The required beta variance ratio is asymptotic to \(2/T_0\). Hence at each fixed \(m>1\) for sufficiently large \(T_0\) the limiting law is not beta. We do not claim this for every initial total or classify all modes.
+
+\section*{Scope and prior work}
+The source's qualitative convergence and \(m=1\) beta law are known. Polynomial moment recursions for multiple-drawing urn models are classical; in particular \cite{kuba2017} treats balanced affine urns with deterministic replacements conditional on color counts. Here the source's replacement is itself randomized, represented exactly by weighted independent parent draws. We give positive explicit merger kernels with certified CDF reconstruction, and sharp endpoint thresholds via an auxiliary branching identity. General branching and Laplace methods, Hausdorff moments, and conditional Hoeffding are classical ingredients. No elementary density, global mode classification, or algorithmic complexity bound is asserted. The separate nonlinear multi-type convergence conjecture already has a counterexample \cite{yarrow2018} and is not addressed here.
+
+\section*{AI Usage}
+Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
+\section*{AI Reviewers}
+An independent coordinating Dot agent verified the clone representation, merger kernels, certified CDF bounds, gamma moments and both directions of the endpoint thresholds. This is AI review, not human or formal verification.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

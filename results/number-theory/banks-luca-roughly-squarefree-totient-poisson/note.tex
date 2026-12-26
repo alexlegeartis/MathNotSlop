@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Poisson laws for large repeated prime divisors of Euler's totient (2005)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the critical window for the absence of large repeated prime factors of Euler's totient. In particular, if \(n\) is uniform up to \(x\), then the number of primes \(q>t(\log\log x)^2/\log\log\log x\) for which \(q^2\mid\phi(n)\) converges to a Poisson random variable of mean \(1/(4t)\). This answers the 2005 distribution and density question of Banks and Luca. We prove the analogous law for every fixed power \(q^k\), and give a companion law for Carmichael's function.
+\end{abstract}
+\begin{slopquestion}
+Call an integer \(m\) \(y\)-squarefree if \(q^2\nmid m\) for every prime \(q>y\).
+Is there a threshold or limiting distribution for the event that \(\phi(n)\) is \(y\)-squarefree? In particular, can a function \(y=y(n)\) be chosen so that the set of such \(n\) has asymptotic density \(1/2\), or any constant strictly between zero and one?
+\slopquestionsource{\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82016\#page=20}{W.~D.~Banks and F.~Luca (2005), \S4, pp.~229--230.}}
+\end{slopquestion}
+\begin{theorem}
+Fix an integer \(k\ge2\) and a real \(t>0\). Write \(L=\log\log x\) and
+\[
+Y=t\frac{L^{k/(k-1)}}{(\log L)^{1/(k-1)}}.
+\]
+For \(n\) uniform on the positive integers up to \(x\), the random variable
+\[
+Z_k(n,Y)=\#\{q>Y:q\text{ prime},\ q^k\mid\phi(n)\}
+\]
+converges in distribution to a Poisson variable of mean
+\[
+\Lambda_k(t)=\frac{1}{k\,k!\,t^{k-1}}.
+\]
+At \(k=2\), set
+\[y(n)=t(\log\log n)^2/\log\log\log n.\]
+The density is \(\exp(-1/(4t))\); choosing \(t=1/(4\log 2)\) gives density \(1/2\).
+\end{theorem}
+
+\section{Harmonic sums over shifted primes}
+The following estimates use only the classical prime number theorem, Brun--Titchmarsh and Siegel--Walfisz \cite{montgomeryvaughan}. For an integer \(d\ge2\), set
+\[
+H_d(u)=\sum_{\substack{p\le u\\p\equiv1\pmod d}}\frac1p.
+\]
+Uniformly for \(u\le x\),
+\begin{equation}\label{eq:upper}
+H_d(u)\ll \frac{L+\log(2d)}{\phi(d)}.
+\end{equation}
+Indeed, for \(p\le d^2\) ignore primality and sum over integers \(p=1+jd\), obtaining \(O((1+\log d)/d)\). Above \(d^2\), partial summation and Brun--Titchmarsh, \(\pi(v;d,1)\ll v/(\phi(d)\log(v/d))\), give \(O(L/\phi(d))\). There is nothing to sum if \(d>x\).
+
+Let \(z=x^{1/\sqrt L}\). For every fixed \(C>0\), uniformly for \(2\le d\le L^C\), we have
+\begin{equation}\label{eq:asymp}
+H_d(z)=(1+o(1))\frac{L}{\phi(d)},\qquad
+H_d(x)-H_d(z)\ll_C\frac{\log L}{\phi(d)}.
+\end{equation}
+For a proof take \(P_0=\exp(L^2)\). By \eqref{eq:upper} at \(P_0\), the initial part is \(O_C(\log L/\phi(d))\). Above \(P_0\), Siegel--Walfisz applies since \(d\le(\log v)^B\) for a sufficiently large fixed \(B\). Partial summation gives
+\[
+\sum_{\substack{P_0<p\le u\\p\equiv1\pmod d}}\frac1p
+=\frac{\log\log u-\log\log P_0}{\phi(d)}
++O_{A,B}((\log P_0)^{1-A})
+\]
+for \(u=z,x\) and arbitrarily large fixed \(A\). Since \(\phi(d)\le L^C\) and \(\log\log z=L-\tfrac12\log L\), this proves \eqref{eq:asymp}. We will also use
+\begin{equation}\label{eq:prime-tail}
+\sum_{q>u}q^{-j}\sim\frac{1}{(j-1)u^{j-1}\log u}\quad(j>1),
+\end{equation}
+from the prime number theorem and partial summation, and its log-weighted upper-bound analogues.
+
+\section{Reduction to finite sets of prime divisors}
+All expectations below refer to uniform \(n\le x\). The chance that some \(q>Y\) satisfies \(q^2\mid n\), or that some \(p\mid n\) has \(p\equiv1\pmod{q^2}\), is at most
+\[
+\sum_{q>Y}(q^{-2}+H_{q^2}(x))
+\ll L\sum_{q>Y}q^{-2}+\sum_{q>Y}\frac{1+\log q}{q^2}=o(1).
+\]
+Here and throughout, a variable denoting a prime is summed only over primes. Outside this exceptional set, the factorization of \(\phi(n)\) shows that for all \(q>Y\) simultaneously
+\[
+v_q(\phi(n))=N_q(n):=\#\{p\mid n:p\equiv1\pmod q\}.
+\]
+Fix \(A_0>1\) and put \(\mathcal Q=\{q:Y<q\le A_0Y,\ q\text{ prime}\}\).
+For \(q>A_0Y\), the probability of \(N_q\ge k\), summed over such \(q\), is bounded by
+\[
+\frac1{k!}\sum_{q>A_0Y}H_q(x)^k
+\ll_{k,t} A_0^{-(k-1)}+o(1)
+\]
+using \eqref{eq:upper} and \eqref{eq:prime-tail}. Indeed the two resulting sums are bounded by a constant times \(L^k\sum q^{-k}\) and \(\sum (\log q)^kq^{-k}\); the latter tends to zero. The implicit constant in the displayed bound is independent of \(A_0\). For primes in \(\mathcal Q\), successful \(k\)-subsets involving \(p>z\) occur with probability at most
+\[
+\sum_{q\in\mathcal Q}
+\frac{(H_q(x)-H_q(z))H_q(x)^{k-1}}{(k-1)!}
+\ll L^{k-1}\log L\sum_{q\in\mathcal Q}q^{-k}=o(1).
+\]
+Also the probability of any \(q\in\mathcal Q\) having \(N_q\ge k+1\) is bounded by
+\[
+\frac1{(k+1)!}\sum_{q\in\mathcal Q}H_q(x)^{k+1}=o(1),
+\]
+since \(L/Y\to0\) while \(L^k/(Y^{k-1}\log Y)\) stays bounded. These bounds use \eqref{eq:asymp} and the fact that simultaneous divisibility by distinct primes costs at most their reciprocal product.
+
+For \(q\in\mathcal Q\) let \(\mathcal C_q\) consist of all \(k\)-element sets of primes \(p\le z\) congruent to \(1\) modulo \(q\). Define
+\[
+W=\sum_{q\in\mathcal Q}\sum_{P\in\mathcal C_q}
+\boldsymbol1_{\prod_{p\in P}p\mid n}.
+\]
+The preceding bounds show that
+\begin{equation}\label{eq:compare}
+\mathbb P(Z_k(n,Y)\ne W)\ll_{k,t} A_0^{-(k-1)}+o(1)
+\end{equation}
+for fixed \(A_0\).
+
+\section{Overlaps in the factorial moments}
+Fix a moment order \(r\ge1\). The falling factorial \((W)_r\) is a sum over ordered distinct occurrences \((q_i,P_i)\). Represent any such configuration by a bipartite graph whose left vertices are distinct \(q\)-labels and right vertices are distinct selected primes \(p\); join \(q\) to \(p\) when the incidence occurs in an occurrence. Write \(d,v,I\) for the respective numbers of labels, right vertices and distinct incidences. Necessarily
+\[
+ I\ge kd,\qquad I\ge v.
+\]
+Equality in both holds exactly for disjoint \(k\)-stars, one per occurrence: a label with just \(k\) neighbors has only one possible selected subset, and the occurrences in a falling factorial are distinct.
+
+The probability that all the distinct selected primes divide \(n\) equals their reciprocal product plus \(O(1/x)\). The aggregate error is \(O_{k,r}((A_0Y)^r z^{kr}/x)=o(1)\). We can thus weigh each configuration by the reciprocal product. For any one of the finitely many incidence patterns at fixed \(k,r\), assign the distinctly labeled \(q\)'s. A right vertex with distinct incident labels \(q\) must lie in the residue class \(1\) modulo their product, which is at most \((A_0Y)^r\). By \eqref{eq:asymp} its unrestricted reciprocal sum is
+\[
+\ll_r L/Y^{\deg(p)}.
+\]
+Dropping distinctness conditions on the right vertices only enlarges the bound. There are \(O_{A_0}(Y/\log Y)\) choices per left label. Hence the total weight of the pattern is
+\begin{equation}\label{eq:pattern}
+\ll_{k,r,A_0,t} L^vY^{d-I}(\log Y)^{-d}.
+\end{equation}
+The exponent of \(L\) in \eqref{eq:pattern} is
+\[
+v+\frac{k}{k-1}(d-I)=(v-I)+\frac{kd-I}{k-1}.
+\]
+It is strictly negative unless the pattern consists of disjoint \(k\)-stars. All other factors are fixed powers of \(\log L\), so the total weight of non-main patterns is \(o(1)\).
+
+\section{The Poisson parameter}
+For disjoint \(k\)-stars the unrestricted product expression is
+\[
+\sum_{\substack{q_1,\ldots,q_r\in\mathcal Q\\q_i\ {\rm distinct}}}
+\prod_{i=1}^{r}\frac{H_{q_i}(z)^k}{k!}.
+\]
+The restrictions on the selected primes change this expression by \(o(1)\). A repeat within a \(k\)-tuple costs relative \(O(L^{-2})\), since \(\sum_{p\equiv1\pmod q}p^{-2}\ll q^{-2}\) and \(H_q(z)\sim L/(q-1)\). Repeats between different sets (with no repeats within a set) have independent product weights at most their reciprocal mass for distinct primes; they are therefore bounded by the vanishing non-main patterns in \eqref{eq:pattern}. Dividing by \(k!\) per set accounts for unordered choices. Finally, repeated \(q\)-labels can be included at an additional \(o(1)\) cost: each individual weight is \(O((L/Y)^k)=o(1)\) and the total weight has the following finite limit:
+\begin{align*}
+\sum_{q\in\mathcal Q}\frac{H_q(z)^k}{k!}
+&\sim\frac{L^k}{k!}\sum_{Y<q\le A_0Y}q^{-k}\\
+&\sim\frac{L^k(1-A_0^{-(k-1)})}{k!(k-1)Y^{k-1}\log Y}\\
+&\longrightarrow\Lambda_{k,A_0}(t)
+=\frac{1-A_0^{-(k-1)}}{k\,k!\,t^{k-1}}.
+\end{align*}
+Here \(\log Y\sim \tfrac{k}{k-1}\log L\). We conclude that every factorial moment of \(W\) tends to \(\Lambda_{k,A_0}(t)^r\), so \(W\) tends in law to a Poisson variable with that mean. This follows also from the ordinary method of moments, since ordinary moments are finite linear combinations of factorial moments and the Poisson law is moment-determinate.
+
+Letting \(x\to\infty\) first, then \(A_0\to\infty\) in \eqref{eq:compare}, yields the asserted law for \(Z_k\). In particular its zero probability tends to \(\exp(-\Lambda_k(t))\).
+For \(n\ge\sqrt x\), the threshold with \(n\) in place of \(x\) has ratio \(1+o(1)\) to the original threshold uniformly. The remaining \(n\) are negligible. Sandwiching against the thresholds with \(t-\epsilon\) and \(t+\epsilon\) and using continuity of the limiting zero probability proves the same statement for natural densities. This completes the proof of Theorem~1.
+
+\section{A companion law for Carmichael's function}
+Let \(\lambda(n)\) denote Carmichael's function, and now set
+\[
+Y'=t\left(\frac{L}{\log L}\right)^{1/(k-1)}.
+\]
+Then \(\#\{q>Y':q\text{ prime},\ q^k\mid\lambda(n)\}\) converges in law to Poisson with mean \(t^{-(k-1)}\).
+Indeed the probability of any \(q>Y'\) with \(q^2\mid n\) is \(o(1)\); on its complement (all such \(q\) are eventually odd), the prime-power formula and least common multiple definition of \(\lambda\) reduce \(q^k\mid\lambda(n)\) precisely to the existence of \(p\mid n\) with \(p\equiv1\pmod{q^k}\).
+Use \(\mathcal Q'=(Y',A_0Y']\cap\mathbb P\) and count incidences \((q,p)\) with \(p\le z\). The previous harmonic estimates with \(d=q^k\) show that the using of \(p>z\), and repeated incidences with the same \(q\), have probabilities \(o(1)\) on \(\mathcal Q'\). The remote tail is \(O_{k,t}(A_0^{-(k-1)})+o(1)\). In the factorial moments a graph pattern with \(d,v,I\) as before has weight
+\[
+\ll L^v(Y')^{d-kI}(\log Y')^{-d}.
+\]
+Its exponent of \(L\) is \((v-I)+(d-I)/(k-1)\le0\), with equality only at disjoint edges. All other patterns vanish. The main mean is
+\[
+\sum_{q\in\mathcal Q'}H_{q^k}(z)
+\sim L\sum_{Y'<q\le A_0Y'}q^{-k}
+\longrightarrow(1-A_0^{-(k-1)})t^{-(k-1)}.
+\]
+The argument of the preceding section applies unchanged, including the passage \(A_0\to\infty\). This is a companion to, not a separate historical question from, the totient result.
+
+\section{Relation to earlier work}
+Banks and Luca \cite{banksluca2005} study roughly squarefree values of both functions, but explicitly leave the critical distribution for \(\phi(n)\) open in their final section. Pollack and Pomerance \cite{pollackpomerance2020} give Poisson laws for the distinct statistic of small primes missing from the totient, leading to primorial divisibility on a different scale. The positive-incidence graph in this note instead controls the rare coincidences of several prime divisors in a shifted prime progression.
+A search of the later literature and public proof catalogues did not locate an earlier answer to the same distribution question; this is not an assertion of exhaustive priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the exposition as part of SLOP.
+\section*{AI Reviewers}
+An independent AI mathematical review checked the source question, harmonic-sum bounds, exceptional events, overlap exponents, main moments and density transfer. No human peer review or Lean formalization is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Simultaneous approximate additivity and multiplicativity can be unstable}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+Consider approximately additive and approximately multiplicative maps between normed algebras:
+\[
+\begin{aligned}
+\|f(x+y)-f(x)-f(y)\|&\leq\delta_1(\|x\|+\|y\|),\\
+\|f(xy)-f(x)f(y)\|&\leq\delta_2\|x\|\|y\|.
+\end{aligned}
+\]
+Does this system imply stability? Ebanks's explicit formulation asks whether there is an additive multiplicative $h$ with $\|f(x)-h(x)\|\le M\|x\|$ for some finite $M$.
+\slopquestionsource{\href{https://gdz.sub.uni-goettingen.de/fulltext/PPN356261603_0050/00000188?\_format=xml}{Forti (1995), \S7, p.~184}~\cite{forti1995}; \href{https://www.researchgate.net/publication/265654511_On_the_stability_of_multiplicative_additive_mappings}{Ebanks (1996), p.~169, (1)--(3)}~\cite{ebanks1996}}
+\end{slopquestion}
+
+\begin{theorem}
+For every $\delta_1>0$ and $\delta_2\geq0$, there is a continuous unital, exactly multiplicative map $f:\mathbb C\to M_2(\mathbb C)$ satisfying the displayed system, but no additive map $h$ with finite relative error $\sup_{x\ne0}\|f(x)-h(x)\|/|x|$.
+More generally, every unital complex normed algebra containing a nonzero square-zero element admits such a counterexample.
+\end{theorem}
+\begin{proof}
+For $N\ne0$, $N^2=0$, put
+\[
+ f(z)=z[1+\epsilon(\log|z|)N]\quad(z\ne0),\qquad f(0)=0.
+\]
+Exact multiplicativity follows from the additive logarithm of the modulus and $N^2=0$. The formula is continuous at zero since $r\log r\to0$, and $f(1)=1$.
+
+Write $L(z)=z\log|z|$ for $z\ne0$ and $L(0)=0$. Given $R=|x|+|y|>0$, the additive defect of $L$ scales by $R$ when $x,y$ are replaced by $x/R,y/R$, because the terms involving $\log R$ cancel. As $|w\log|w||\leq1/e$ for $|w|\leq1$, this gives
+\[
+ |L(x+y)-L(x)-L(y)|\leq3R/e.
+\]
+Taking $0<\epsilon\leq e\delta_1/(3\|N\|)$ yields the required additive bound. On the other hand, any additive $h$ has $h(n)=nh(1)$ for positive integers. Therefore
+\[
+ \frac{\|f(n)-h(n)\|}{n}\geq
+ \epsilon\|N\|\log n-\|1-h(1)\|\longrightarrow\infty.
+\]
+Taking $N=E_{12}$ in $M_2(\mathbb C)$ gives the asserted example, with its usual operator norm.
+\end{proof}
+
+\paragraph{Exact finite-dimensional target classification.}
+For a finite-dimensional unital associative complex normed algebra $B$, the weak stability property in the question holds for every complex normed domain algebra $A$ if and only if $B$ is a finite direct product of copies of $\mathbb C$.
+
+To prove sufficiency recall the scalar dichotomy, related to the multiplicative-norm result of \cite{ebanks1996} and available for general normed domains in \cite[Theorem 2.7]{ansari2015}. Here is a direct proof. If $f:A\to\mathbb C$ satisfies the system, put $M=\sup_{z\ne0}|f(z)|/\|z\|$. If $M<\infty$, then
+\[
+ |f(z)|^2\le |f(z^2)|+\delta_2\|z\|^2
+ \le (M+\delta_2)\|z\|^2
+\]
+since $f(0)=0$. Consequently $M\le c_{\delta_2}=(1+\sqrt{1+4\delta_2})/2$, and the zero map is an approximation. If $M=\infty$, write $D(x,y)=f(xy)-f(x)f(y)$. Associativity gives
+\[
+ D(x,y)f(z)=-D(xy,z)+D(x,yz)+f(x)D(y,z).
+\]
+Its right side has modulus at most
+$\delta_2(2\|x\|+|f(x)|)\|y\|\|z\|$. Dividing by $\|z\|$ along a sequence on which $|f(z)|/\|z\|\to\infty$ yields $D(x,y)=0$. Now
+\[
+ [f(x+y)-f(x)-f(y)]f(z)
+ =f(xz+yz)-f(xz)-f(yz).
+\]
+The right side has modulus at most $\delta_1(\|x\|+\|y\|)\|z\|$. The same argument proves additivity, so in this case choose $h=f$.
+
+For $B\cong\mathbb C^m$, apply this dichotomy to every coordinate. Norm equivalence in finite dimension gives a finite relative bound for the resulting coordinatewise additive multiplicative map.
+Conversely, if the Jacobson radical of $B$ is nonzero, its nilpotence gives a nonzero square-zero element by taking the last nonzero power of the radical. If the radical vanishes, Wedderburn--Artin writes $B$ as a finite product of full complex matrix algebras. A nonscalar matrix factor supplies a nonzero square-zero matrix unit. The theorem applies in either case.
+
+\paragraph{Sharp scalar weak bound.}
+For any fixed $\delta_1>0$, $\delta_2\ge0$, the scalar bound $c=c_{\delta_2}$ above is optimal among all such maps. To see the lower bound take $f(z)=cz\exp(i\theta\log|z|)$ for $z\ne0$, with $f(0)=0$ and $\theta>0$ sufficiently small. The multiplicative defect has modulus $(c^2-c)|xy|=\delta_2|xy|$. The same scaling argument, now using $|e^{i\theta\log r}-1|\leq\theta|\log r|$, bounds the additive defect by $3c\theta(|x|+|y|)/e$. For positive integers $n$, $f(n)/n=c e^{i\theta\log n}$ is dense on the circle of radius $c$: approximate $\exp((\alpha+2\pi j)/\theta)$ by integers. Since $h(n)/n=h(1)$ for any additive $h$, its supremum relative error is at least $c$. The zero map attains this bound. This concerns the weak finite-relative-error notion, not a stability constant tending to zero with the defects.
+
+\paragraph{Related work and scope.}
+Ebanks \cite{ebanks1996} explicitly formulates Forti's question and proves an affirmative result under multiplicative norms; that hypothesis is not imposed in Forti's two inequalities. The scalar dichotomy used here is an instance of the later result \cite{ansari2015}. Šemrl \cite{semrl1999,semrl2002} investigates related nonlinear perturbations; the 2015 survey \cite{brzdek2015} records an affirmative stronger result for real continuous-function algebras. The full texts of the two Šemrl papers were not available in our searches. The general counterexample and finite-dimensional target classification are distinct from those positive special cases. We make no priority assertion about the classical logarithmic endpoint mechanism or the scalar dichotomy, and no classification claim for arbitrary infinite-dimensional targets.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the square-zero logarithmic counterexample and finite-dimensional classification, checked Forti's question and Ebanks's formulation, and wrote the proof.
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical review independently checked the logarithmic estimates, scalar dichotomy, finite-dimensional classification, and sharp scalar companion.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Perturbative kernel and cokernel classes need not be semigroups}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{slopquestion}
+\textquotedblleft Are $\mathcal A_k$ and $\mathcal A_c$ operator semigroups?\textquotedblright
+\slopquestionsource{\href{https://www.bdim.eu/item?fmt=pdf&id=BUMI_2001_8_4B_1_157_0\#page=18}{Aiena, Gonz\'alez and Mart\'inez-Abej\'on (2001), Question 4, p.~172}~\cite{aiena2001}}
+\end{slopquestion}
+
+For an operator ideal $\mathcal A$, write
+$\operatorname{Sp}(\mathcal A)=\{X:I_X\in\mathcal A(X,X)\}$, and let $\mathcal K$ denote the compact operators. The two classes in the question consist of the bounded operators $T:X\to Y$ satisfying, respectively,
+\[
+\begin{split}
+T\in\mathcal A_k&\iff \ker(T+K)\in\operatorname{Sp}(\mathcal A)
+\quad(K\in\mathcal K(X,Y)),\\
+T\in\mathcal A_c&\iff Y/\overline{(T+K)(X)}\in\operatorname{Sp}(\mathcal A)
+\quad(K\in\mathcal K(X,Y)).
+\end{split}
+\]
+In particular, an operator semigroup must be closed under composition of compatible arrows.
+
+\begin{theorem}
+There is a single norm-closed operator ideal $\mathcal A$ for which neither of these two classes is an operator semigroup.
+\end{theorem}
+\begin{proof}
+Put $E=\ell^\infty$, and take $\mathcal A$ to be the componentwise norm closure of the class of operators that factor through $E$. This is an operator ideal: the factoring class contains the finite-rank operators, is stable under two-sided composition, and is linear because $E\oplus_\infty E\cong E$.
+
+Its space ideal is exactly the class of spaces isomorphic to complemented subspaces of $E$. Indeed, if $I_X\in\mathcal A(X,X)$, choose $F=VU$ factoring through $E$ with $\|I_X-F\|<1$. Then
+$I_X=F^{-1}VU$, and $UF^{-1}V$ is a bounded projection onto $U(X)$.
+The converse follows immediately by a split factorization of $I_X$.
+
+Consequently $E$ and all finite-dimensional spaces lie in $\operatorname{Sp}(\mathcal A)$. No infinite-dimensional Hilbert space lies in $\operatorname{Sp}(\mathcal A)$: $E=C(\beta\mathbb N)$ has the Dunford--Pettis property \cite{grothendieck1953}, which passes to complemented subspaces, whereas the identity on an infinite-dimensional Hilbert space is weakly compact but not completely continuous.
+
+Write $H=\ell^2$. The original paper itself uses both an isomorphic embedding $J:H\to E$ and a bounded surjection $Q:E\to H$ (the choices of $M,N$ in Proposition~3.6, p.~180 of \cite{aiena2001}).
+
+\emph{Kernel class.} For every compact $K:H\to E$, the kernel of $J+K$ is finite-dimensional: on that closed subspace the bounded-below operator $J$ equals $-K$, so its unit ball is compact. Thus $J\in\mathcal A_k(H,E)$.
+For any nonzero bounded functional $s:E\to\mathbb C$, every compact perturbation of $s$ has a finite-codimensional, hence complemented, kernel in $E$. Thus $s\in\mathcal A_k(E,\mathbb C)$.
+But $sJ$ has an infinite-dimensional Hilbert kernel, so $sJ\notin\mathcal A_k(H,\mathbb C)$ already with $K=0$.
+
+\emph{Cokernel class.} Choose any nonzero bounded map $t:\mathbb C\to E$. Every compact perturbation of $t$ has finite-dimensional range; the quotient of $E$ by that range is isomorphic to a complemented subspace of $E$. Hence $t\in\mathcal A_c(\mathbb C,E)$.
+For every compact $K:E\to H$, the adjoint $Q^*$ is bounded below and $K^*$ is compact. The preceding bounded-below argument shows that $\ker(Q^*+K^*)$ is finite-dimensional. This space is the dual of $H/\overline{(Q+K)(E)}$, so the latter quotient is also finite-dimensional. Hence $Q\in\mathcal A_c(E,H)$.
+On the other hand, $Qt$ has rank at most one, so its cokernel is infinite-dimensional Hilbert, and $Qt\notin\mathcal A_c(\mathbb C,H)$.
+\end{proof}
+
+\paragraph{Necessary space-ideal conditions.}
+For a general operator ideal $\mathcal A$, if $\mathcal A_k$ is an operator semigroup then $\operatorname{Sp}(\mathcal A)$ is hereditary under closed subspaces. Indeed, given $X\subset E\in\operatorname{Sp}(\mathcal A)$, the embedding $X\to E$ belongs to $\mathcal A_k$ by the same compactness argument. The zero map $E\to\mathbb C$ belongs to $\mathcal A_k$ because every compact perturbation has a complemented kernel in $E$. Their composition is the zero map $X\to\mathbb C$, whose kernel at zero perturbation is $X$. Similarly, if $\mathcal A_c$ is an operator semigroup then its space ideal is closed under Banach quotients: compose the zero map $\mathbb C\to E$ with the quotient map $E\to X$ and use the adjoint argument. We do not assert sufficiency of these conditions.
+
+\paragraph{Related work.} Proposition~2.21 treats particular ideals, not automatic composition. The authors also study invertibility modulo an ideal~\cite{aiena2001b}. We found no exact prior answer; the 2010 monograph~\cite{gonzalez2010} was not fully inspected. Classical complementability and Dunford--Pettis facts are credited.
+
+\paragraph{AI Usage.} OpenAI Dot derived the counterexample, found the source and prepared the proof.
+\paragraph{AI Reviewers.} A separate OpenAI Dot review checked both composition failures and necessary conditions.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

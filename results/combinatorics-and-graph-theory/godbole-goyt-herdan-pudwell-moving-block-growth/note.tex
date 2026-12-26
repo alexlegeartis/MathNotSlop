@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Moving-block growth of three-pattern-avoiding ordered set partitions}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+For ordered set partitions avoiding a permutation pattern of length three, we determine the exponential rate when the number of blocks is proportional to the ground-set size. In particular, we characterize all sequences of block counts having growth rate three, as requested by Godbole, Goyt, Herdan and Pudwell in 2012. A bounded-content Fourier estimate controls cancellation in a central coefficient difference. We also obtain the asymptotic location of every maximizing block count.
+\end{abstract}
+\section{Question and scope}
+Let \(a(n,k)\) be the number of ordered partitions of \([n]\) into \(k\) nonempty blocks avoiding the pattern \(123\) in the sense of \cite{godbole2012}. Thus no three increasing block indices admit three increasing chosen elements. All six length-three patterns have the same count. The authors asked in \cite[Section 8(ii), p.~17]{godbole2012}:
+\begin{quote}
+For which \(k\) does, e.g., \(\lim \operatorname{op}_{n,k}^{1/n}(123)=3\)?
+\end{quote}
+The question concerns moving \(k=k_n\); the same item asks about the supremum of limiting rates. Their separate item (iv) also asks about unimodality and maximum locations. We solve the moving-growth-three question and obtain the limiting maximizing block fraction for length-three patterns, without claiming general unimodality or an exact finite maximizing index.
+\begin{theorem}
+Let \(k_n/n\to\alpha\in(0,1)\). Define
+\[
+B(u)=\frac{u(2-u)}{(1-u)^2},\qquad
+u=\frac{3-\sqrt{1+8\alpha}}2.
+\]
+Then
+\[
+\lim_{n\to\infty}a(n,k_n)^{1/n}=G(\alpha)=\frac{2B(u)^\alpha}{u}.
+\]
+At \(\alpha=1\) the limit is \(4\); at \(\alpha=0\) it is \(2\) if \(k_n\ge2\) eventually, whereas \(k_n=1\) gives count \(1\).
+\end{theorem}
+\section{Proof}
+For a fixed ordered block-size list \(d=(d_1,\ldots,d_k)\), of positive entries summing to \(n\), let \(T(d)\) denote the avoidance count. Encoding each integer by the index of its block is a bijection to words of prescribed content. A \(321\) occurrence in the partition is equivalent to a strictly decreasing triple in that word. Using the established length-three equinumerosity, it suffices to count \(321\)-avoiding words \cite{savage2006,chen2014,kasraoui2014}.
+
+Put \(P_d(z)=\prod_i(1+z+\cdots+z^{d_i})\) and \(R_d(z)=(1+z)^nP_d(z)\). Row RSK gives a pair of semistandard and standard tableaux of common shape \((n-r,r)\), \(0\le r\le\lfloor n/2\rfloor\). The standard tableau count is \(\binom nr-\binom n{r-1}\); by two-row Jacobi--Trudi the semistandard count is \([z^r](1-z)P_d(z)\). Indeed the coefficient of content \(d\) in \(h_{n-r}h_r\) counts allocations of \(r\) exponents to the second factor, exactly \([z^r]P_d\); the other determinant term gives \([z^{r-1}]P_d\). Both \((1-z)(1+z)^n\) and \((1-z)P_d\) are anti-palindromic of degree \(n+1\). Pairing their coefficient products at indices \(j\) and \(n+1-j\) yields half the full sum, so
+\[
+T(d)=-\tfrac12[z^{n+1}](1-z)^2R_d(z)
+=[z^n]R_d(z)-[z^{n-1}]R_d(z).
+\tag{1}
+\]
+The last equality uses palindromicity of \(R_d\) of degree \(2n\).
+
+\paragraph{Uniform bounded-content estimate.}
+For each fixed positive integer \(L\), there exists \(c_L>0\) such that, uniformly over \(d_i\le L\) for sufficiently large \(n\),
+\[
+c_Ln^{-3/2}2^n\prod_i(d_i+1)\le T(d)\le 2^n\prod_i(d_i+1).
+\tag{2}
+\]
+The upper bound follows from total coefficient mass. Let \(X\) be the sum of \(n\) independent fair Bernoulli variables and independent uniforms \(U_i\) on \(\{0,\ldots,d_i\}\). Its probability generating function is \(R_d(z)/R_d(1)\), symmetric about \(n\). The centered characteristic function is real and even:
+\[
+\phi(\theta)=\cos(\theta/2)^n\prod_i\mathbb E\cos(\theta(U_i-d_i/2)).
+\]
+By Fourier inversion, (1) divided by \(R_d(1)\) equals
+\[
+\frac1{2\pi}\int_{-\pi}^{\pi}(1-\cos\theta)\phi(\theta)\,d\theta.
+\]
+Choose fixed \(\delta>0\) with \(\delta\le1\) and \(\delta L/2\le1/2\). On \(|\theta|\le\delta\), all factors are positive and, using \(1-\cos t\le t^2/2\), \(k\le n\), and \(\log(1-v)\ge-2v\) for \(0\le v\le1/2\), their product is at least \(\exp(-C_Ln\theta^2)\). The interval \([n^{-1/2},2n^{-1/2}]\) therefore contributes at least a positive constant times \(n^{-3/2}\). All remaining integrands for \(|\theta|\le\delta\) are nonnegative. Outside that interval of angles, \(|\phi(\theta)|\le \cos(\delta/2)^n\); the possible negative contribution is exponentially small. This proves (2).
+
+\paragraph{Exponential upper and lower bounds.}
+Summing over ordered positive compositions gives
+\[
+a(n,k)\le 2^n[x^n]B(x)^k\le 2^nB(x)^kx^{-n},\qquad 0<x<1,
+\]
+where \(B(x)=\sum_{j\ge1}(j+1)x^j\). For \(k/n\to\alpha\) the minimizing positive \(x=u\) solves \(uB'(u)/B(u)=1/\alpha=2/((1-u)(2-u))\), giving the stated upper bound.
+
+For the matching lower bound fix integer \(L>1/\alpha\) with \(L\ge2\). Set \(B_L(x)=\sum_{j=1}^L(j+1)x^j\). The probability distribution \(p_j(x)=(j+1)x^j/B_L(x)\) has mean strictly increasing with \(\log x\), derivative its positive variance, and limiting means \(1,L\). Thus there is a unique \(u_L>0\) with mean \(1/\alpha\); similarly choose \(u_{L,n}\) with mean \(n/k_n\) for all sufficiently large \(n\). These converge to \(u_L\), and all limiting probabilities \(p_j=p_j(u_L)\) are positive. Choose integer frequencies \(m_j\) with \(\sum m_j=k_n,\sum jm_j=n\) by first flooring \(k_np_j(u_{L,n})\). If the resulting count and weighted deficits are \(D,E\), respectively, adjust the frequencies at \(1,2\) by \(2D-E,E-D\). These changes are bounded in \(n\) for fixed \(L\), so positivity holds eventually and \(m_j/k_n\to p_j\).
+
+The number of ordered lists with these frequencies is \(k_n!/\prod m_j!\). Applying (2) to all of them and Stirling's formula yields
+\[
+\begin{aligned}
+\liminf n^{-1}\log a(n,k_n)
+&\ge\log2+\alpha\left(-\sum_jp_j\log p_j+\sum_jp_j\log(j+1)\right)\\
+&=\log2+\alpha\log B_L(u_L)-\log u_L.
+\end{aligned}
+\]
+For \(x=u\) the truncated mean is below \(1/\alpha\); for \(x=u+\varepsilon<1\) the infinite mean is strictly above \(1/\alpha\), and truncated means converge. Consequently \(u_L\to u\), with \(B_L(u_L)\to B(u)\) by uniform convergence on compact subintervals of \((0,1)\). Letting \(L\to\infty\) gives equality.
+
+\paragraph{Endpoint limits.}
+For \(k_n/n\to0\), the upper bound at fixed \(x\) gives rate at most \(2/x\), hence at most \(2\) as \(x\uparrow1\). If \(k_n\ge2\), reserve the \(k_n-2\) largest elements as terminal increasing singleton blocks and arbitrarily partition the remaining \(n-k_n+2\) elements into two ordered blocks. This avoids \(321\) and gives at least \(2^{n-k_n+2}-2\) objects. At \(k_n=1\) the count is \(1\). For \(k_n/n\to1\), the upper bound gives rate at most \(2B(x)/x\to4\) as \(x\downarrow0\). Every \(321\)-avoiding permutation has no consecutive descents, so at most \(\lfloor n/2\rfloor\) descents. Cutting at descent positions and enough remaining boundaries yields a \(321\)-avoiding ordered partition with any \(k\ge\lfloor n/2\rfloor+1\). Its flattened word uniquely recovers the permutation, giving at least the Catalan number, of rate \(4\). This completes the proof.
+
+\section{Consequences}
+Extend \(G\) continuously by \(G(0)=2,G(1)=4\). Differentiating \(\psi(\alpha)=\log G(\alpha)\) gives \(\psi'(\alpha)=\log B(u(\alpha))\), strictly decreasing. The sole maximum occurs at \(B(u_*)=1\), or \(u_*=1-1/\sqrt2\), giving
+\[
+\alpha_*=\frac{1+\sqrt2}{4},\qquad G(\alpha_*)=4+2\sqrt2.
+\]
+There is a unique \(\alpha_0\in(0,\alpha_*)\) with \(G(\alpha_0)=3\), approximately \(0.0657030446\); throughout the descending branch \(G\ge4\). Compactness, the full interior limits, and endpoint bounds prove that \(a(n,k_n)^{1/n}\to3\) if and only if \(k_n/n\to\alpha_0\). Comparing arbitrary maximizing indices to \(\lfloor \alpha_*n\rfloor\) and applying the same subsequence argument shows every maximizing sequence has ratio tending to \(\alpha_*\). The supremum of limiting rates is \(4+2\sqrt2\).
+
+\section{Related Work}
+Savage and Wilf \cite{savage2006} give arbitrary-content enumeration through an explicit multivariate rational generating function and equinumerosity for the six length-three patterns. Kasraoui \cite{kasraoui2014} gives the ordered-word reduction, fixed-block-count growth rates and further enumerative formulas. Chen, Dai and Zhou \cite{chen2014} obtain the full bivariate and total generating functions, the latter already implying total exponential growth \(4+2\sqrt2\). We do not present this total growth as an independent discovery. The contribution here is the moving-block profile, including the complete growth-three characterization, proved with explicit lower bounds rather than only a total generating function. Searches of the literature, current SLOP main index, Left to Solve and VibeMathed found no exact prior for this moving-profile theorem; external archive indexing is incomplete, so no absolute firstness claim is made.
+
+\section*{AI Usage}
+Research led by OpenAI Dot. The coefficient-difference and weighted-type proof, source checks and draft were generated and reviewed using AI; no claim of formal verification or human mathematical review is made.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot root reviewer checked the primary statement, RSK and anti-palindromic identity, Fourier estimate, exact rounding, endpoint cases and maximization argument, and passed the mathematical proof on 26 December 2026.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
