@@ -1,0 +1,200 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Gaussian Hurwitz stability: strict monotonicity and a multiplicative asymptotic (Gasull, 2020)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(p_n\) denote the probability that a degree-\(n\) polynomial with independent standard real Gaussian coefficients has all roots in the open left half-plane. We show that \(p_n\le p_{n-1}/2\), strictly for \(n\ge3\), and obtain
+\(p_n\sim C\,2^{-n(n+1)/2}(\pi n)^{n/4}\)
+with an explicit finite positive constant \(C\). The first result follows from a triangular Routh reduction. The second uses the Cayley transformation, independent Schur reflection coefficients and a two-saddle Fourier expansion of a coefficient norm, including the uniform integrability needed for its growing inverse power.
+\end{abstract}
+\begin{slopquestion}
+For independent \(A_0,\ldots,A_n\sim N(0,1)\), let \(p_n\) be the probability that the zero solution of the homogeneous linear differential equation with characteristic polynomial \(\sum_{j=0}^n A_j z^j\) is globally asymptotically stable. Gasull asks: \emph{Find the asymptotic expansion of \(p_n\) at \(n=\infty\). Is it true that the sequence \(p_n\) is strictly decreasing?}
+\slopquestionsource{\href{https://arxiv.org/pdf/2012.02524v1\#page=22}{arXiv:2012.02524v1, Problem 21, Section 5.3, p.~22, December 2020}; journal article \cite{gasull2021}.}
+\end{slopquestion}
+\begin{theorem}\label{thm:main}
+With \(p_0=1\), one has \(p_n\le p_{n-1}/2\), with equality for \(n=1,2\) and strict inequality for every \(n\ge3\). Further, a finite positive constant \(C\), explicitly given in \eqref{eq:constant}, satisfies
+\[
+p_n\sim C\,2^{-n(n+1)/2}(\pi n)^{n/4}.
+\]
+In particular,
+\[
+\log p_n=-\frac{\log 2}{2}n^2+\frac14 n\log n+
+\left(\frac{\log\pi}{4}-\frac{\log 2}{2}\right)n+\log C+o(1).
+\]
+\end{theorem}
+The equivalent is multiplicative, not merely logarithmic; we do not assert an all-orders expansion. We address the differential equation, not the separate discrete-time probability discussed after Problem 21.
+
+\section{Monotonicity}
+A real Hurwitz polynomial with positive leading coefficient has positive coefficients, by factoring into negative-real-root linear factors and conjugate-pair quadratics. Write \(p_n^+\) for its probability with positive leading coefficient, so \(p_n=2p_n^+\). Split \(P=E+O\) into the parity of the leading term and the opposite parity. On \(a_n,a_{n-1}>0\), set \(c=a_n/a_{n-1}\) and \(R=O+E-czO\). The classical Routh table of \(P\) has first two rows \(E,O\), with third row \(E-czO\). The table of the degree-\((n-1)\) polynomial \(R\) begins at the second row of the first table. Thus the strict first-column criterion says that \(P\) is Hurwitz if and only if \(R\) is Hurwitz. No vanishing pivot can arise in either strictly stable case.
+
+Keep \(a_n,a_{n-1}\) and all lower opposite-parity coefficients fixed. Each lower same-parity coefficient with index \(i>0\) is replaced by \(r_i=a_i-ca_{i-1}\); the constant coefficient, if of that parity, is unchanged. This translation has Jacobian one. On the positive stable \(R\)-cone, every coefficient \(r_i\) is positive. Its inverse shift \(a_i=r_i+ca_{i-1}\) is positive and larger. Since the standard Gaussian density decreases strictly on the positive half-line, integrating over the cone gives \(p_n^+\le p_{n-1}^+/2\). For \(n\ge3\) at least one such shift is nontrivial and the stable \(R\)-cone is open and nonempty. For \(n=2\) there is no shift; \(p_1=1/2\) directly. This proves monotonicity (and the same argument works for continuous positive, strictly decreasing symmetric densities).
+
+\section{An exact integral over the Schur coefficient region}
+The involution \(u=(z+1)/(z-1)\) sends the open left half-plane to the open disk. Set \(Q(u)=(u-1)^nP((u+1)/(u-1))\). For Hurwitz \(P\), \(Q=cq\), where \(c=P(1)\ne0\) and \(q\) is monic real disk-stable. Conversely \(P=cP_0\), where
+\[
+P_0(z)=2^{-n}(z-1)^n q((z+1)/(z-1)).
+\]
+Its degree is \(n\), since \(q(1)>0\), and \(P_0(1)=1\). The coefficient map \(P\mapsto Q\) is the degree-\(n\) symmetric power of the matrix
+\(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\), whose eigenvalues are \(\pm\sqrt2\). Hence its absolute determinant is \(2^{n(n+1)/2}\). The map \((c,q)\mapsto cq\) has Jacobian \(|c|^n\). Integrating the Gaussian density over both signs of \(c\) gives
+\begin{equation}\label{eq:integral}
+p_n=2^{-n(n+1)/2}\frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}}\,V_n
+\,\mathbb E\|P_0\|^{-(n+1)}.
+\end{equation}
+Here \(V_n\) is the volume of the monic real Schur-stable coefficient region and \(q\) is uniform there. Norms of polynomials in this note are Euclidean coefficient norms. The radial integral used is \(\int_{\mathbb R}|c|^n e^{-c^2\|P_0\|^2/2}\,dc=2^{(n+1)/2}\Gamma((n+1)/2)\|P_0\|^{-n-1}\).
+
+\section{Independent Schur coordinates}
+The classical real Schur parametrization and its volume formula \cite{fammeditch1978,fam1989} have a useful probabilistic form here. For \(q_j^*(z)=z^j q_j(1/z)\), set \(q_0=q_0^*=1\) and
+\begin{equation}\label{eq:schur}
+q_j=zq_{j-1}+k_jq_{j-1}^*,\qquad
+q_j^*=q_{j-1}^*+k_j zq_{j-1},\qquad -1<k_j<1.
+\end{equation}
+This parametrizes monic disk-stable polynomials: if \(q_j\) is such a polynomial, \(k_j=q_j(0)\) lies in \((-1,1)\) and
+\((q_j-k_jq_j^*)/[z(1-k_j^2)]\)
+is monic disk-stable of degree \(j-1\), by Rouch\'e's theorem on the unit circle. The converse follows by the same theorem applied to \eqref{eq:schur}.
+
+For fixed \(k_j\), the map of nonleading coefficients of \(q_{j-1}\) is \(I+k_j R\), with \(R\) reversal on \(\mathbb R^{j-1}\). The last new coefficient is \(k_j\), so the Jacobian is
+\((1+k_j)^{\lceil(j-1)/2\rceil}(1-k_j)^{\lfloor(j-1)/2\rfloor}\).
+Consequently uniform \(q_n\) is generated by \emph{independent} \(k_j\) with these normalized densities, and \(V_n=\prod_{j=1}^n I_j\), where
+\[
+I_{2r+1}=I_{2r+2}=\int_{-1}^1(1-k^2)^r\,dk
+=\frac{\sqrt\pi\,\Gamma(r+1)}{\Gamma(r+3/2)}.
+\]
+Write \(D_n=\Gamma((n+1)/2)V_n/\pi^{(n+1)/2}\). Its successive ratios are \(D_{2m}/D_{2m-1}=1\) and
+\[
+D_{2m+1}/D_{2m}=R_m=\frac{\Gamma(m+1)^2}
+{\Gamma(m+1/2)\Gamma(m+3/2)}.
+\]
+Here \(D_0=1\), \(R_0=2/\pi\), and Stirling's formula gives \(\log R_m=-1/(4m)+O(m^{-2})\). Multiplying these ratios and telescoping the correction \(\prod(1+1/m)^{1/4}\) shows
+\begin{equation}\label{eq:volume}
+D_n\sim C_D n^{-1/4},\qquad
+C_D=2^{1/4}\frac2\pi\prod_{m\ge1}R_m(1+1/m)^{1/4}\in(0,\infty).
+\end{equation}
+The infinite product converges absolutely in logarithms.
+
+Use a single infinite sequence of independent \(k_j\). With \(m_j=\lfloor(j-1)/2\rfloor\), their densities are proportional to \((1-k^2)^{m_j}\) for odd \(j\), and \((1+k)(1-k^2)^{m_j}\) for even \(j\). Beta integrals yield
+\[
+\mathbb E k_j^2=(2m_j+3)^{-1}\le j^{-1},\qquad
+\mathbb E k_j=\begin{cases}0&j\ {\rm odd},\\(j+1)^{-1}&j\ {\rm even}.\end{cases}
+\]
+Thus \(\sum_{j\le n}k_j^2=O_{\mathbb P}(\log n)\). Also \(\sqrt n\,k_n\Rightarrow Z\sim N(0,1)\): the rescaled unnormalized densities converge pointwise to \(e^{-x^2/2}\), and are dominated by \(2e^{-c_0x^2}\) for some \(c_0>0\) and all sufficiently large \(n\), so their normalizers converge too.
+
+\section{Convergent root-power correction}
+Let \(S_j=\sum_{q_j(w)=0}w^2\), with roots counted with multiplicity. These sums are real. Put \(k_0=1\), \(S_1=k_1^2\). The first two nonleading coefficients \(a_j,b_j\) of \(q_j\) satisfy
+\(a_j=a_{j-1}+k_jk_{j-1}\) and, for \(j\ge3\),
+\(b_j=b_{j-1}+k_j(k_{j-2}+k_{j-1}a_{j-2})\);
+the latter uses the coefficient of \(z\) in \(q_{j-1}\). By Newton's identity \(S_j=a_j^2-2b_j\),
+\begin{equation}\label{eq:increments}
+S_j-S_{j-1}=-2k_jk_{j-2}(1-k_{j-1}^2)+k_j^2k_{j-1}^2=:\Delta_j.
+\end{equation}
+For \(j=2\) the identity follows directly from \(q_2=z^2+k_1(1+k_2)z+k_2\). The \(\Delta_j\) are bounded, and for \(j\ge3\) the displayed moment estimates and independence give \(\mathbb E\Delta_j=O(j^{-2})\), \(\mathbb E\Delta_j^2=O(j^{-2})\). Splitting into three residue classes makes each subsequence independent. Summability of centered variances and means gives
+\[
+S_n\longrightarrow S_\infty=k_1^2+\sum_{j\ge2}\Delta_j
+\quad\text{a.s.\ and in }L^2.
+\]
+Moreover for every fixed \(t\), bounded Taylor remainders give \(\mathbb E e^{t\Delta_j}\le1+O_t(j^{-2})\). Multiplication within each residue class and H\"older's inequality across them give
+\begin{equation}\label{eq:mgf}
+\sup_n\mathbb E e^{t|S_n|}<\infty\qquad(t\ge0).
+\end{equation}
+For fixed \(m\), \(S_m\) is independent of \(k_n\) for \(n>m\). Approximation of \(S_n\) by \(S_m\) in \(L^2\), followed by \(m\to\infty\), therefore yields \((S_n,\sqrt n\,k_n)\Rightarrow(S_\infty,Z)\) with independent limits.
+
+\section{Fourier expansion of the coefficient norm}
+Factor \(P_0(z)=\prod_w[(1+w)+(1-w)z]/2\). Each real \(w\) gives a Bernoulli generating polynomial; each conjugate pair gives a generating polynomial on \(\{0,1,2\}\) with weights \((|1+w|^2,2(1-|w|^2),|1-w|^2)/4\). By computing the first two moments of these polynomials, the variances of the real-root and paired summands are \((1-w^2)/4\) and \((1-\operatorname{Re}(w^2))/2\), respectively. Thus \(P_0\) is a generating function of independent bounded summands with total variance \(V=(n-S_n)/4\). For a single summand \(X\) with probabilities \(p_a\),
+\(1-|\mathbb E e^{itX}|^2=2\sum_{a<b}p_ap_b(1-\cos((a-b)t))\ge\operatorname{Var}(X)\sin^2t\), since \(b-a\in\{1,2\}\). Hence
+\begin{equation}\label{eq:fourier}
+\|P_0\|^2=\frac1{2\pi}\int_{-\pi}^{\pi}|P_0(e^{it})|^2\,dt,\qquad
+|P_0(e^{it})|^2\le e^{-V\sin^2t}.
+\end{equation}
+We need the relative \(1/n\) corrections at both \(0\) and \(\pi\).
+
+First we record two consequences of \eqref{eq:schur}. For \(0<r<1\), unrolling \(q_{j-1}=z^{j-1}+\sum_{i<j}z^{j-1-i}k_i q_{i-1}^*\) gives
+\[
+|q_j^*-q_{j-1}^*|\le d_j(r)\max_{i<j}|q_i^*|,
+\quad d_j(r)=r^j|k_j|+r\sum_{i<j}r^{j-1-i}|k_ik_j|,
+\quad |z|\le r.
+\]
+Starting from \(q_0^*=1\), the maximum is bounded by the product of \(1+d_j\). Telescoping the same bound on differences, and using \(2|k_ik_j|\le k_i^2+k_j^2\), yields
+\begin{equation}\label{eq:small}
+\max_{j\le n}\sup_{|z|\le r}|q_j^*(z)-1|
+\le\exp\left[\frac r{1-r}\left(1+\sum_{j\le n}k_j^2\right)\right]-1.
+\end{equation}
+At \(r=1/2\), the analytic logarithm of \(q_n^*=\prod_w(1-wz)\) has constant term zero and real part bounded above by \(L=1+\sum_{j\le n}k_j^2\). Its fourth Taylor coefficient \(c_4\) satisfies \(2^{-4}|c_4|\le2L\): subtract \(L\) from the real part before taking its Fourier coefficient, and use that its mean is zero. Since \(c_4=-\sum w^4/4\), we have \(T_n:=\sum w^4=O_{\mathbb P}(\log n)\).
+
+For \(M_n=\sqrt{100\pi^2\log n}\), let \(r_n=M_n/\sqrt n\). In this shrinking disk \eqref{eq:small} gives \(q_j^*=1+o_{\mathbb P}(1)\) uniformly over all \(j\le n\). The unrolled formula for \(q_{n-1}\) there bounds its modulus by
+\(r_n^{n-1}+(|k_{n-1}|+r_n/(1-r_n))\max_{i\le n-2}|q_i^*|=O_{\mathbb P}(r_n+n^{-1/2})\).
+Using \eqref{eq:schur}, and \(r_n^2=o(n^{-1/2})\), we obtain
+\begin{equation}\label{eq:pin}
+\sup_{|z|\le r_n}|q_n(z)-k_n|=o_{\mathbb P}(n^{-1/2}).
+\end{equation}
+
+Near \(0\), put \(t=s/\sqrt n\), \(u=\tan(t/2)\). The root factorization gives \(P_0(e^{it})=e^{int/2}\cos(t/2)^n\prod_w(1-iwu)\).
+All root power sums are real. Expanding the logarithm and noting \(|w|<1\), we get, uniformly on \(|s|\le M_n\),
+\[
+\begin{split}
+\log |P_0(e^{it})|^2
+&=2n\log\cos(t/2)+S_nu^2-\tfrac12 T_nu^4+O(n|u|^6)\\
+&=-s^2/4+(S_n s^2/4-s^4/96)/n+o_{\mathbb P}(n^{-1}).
+\end{split}
+\]
+Indeed the error is \(O(nt^6+(|S_n|+|T_n|)t^4)\); the squared correction on exponentiation is also \(o_{\mathbb P}(n^{-1})\). Gaussian integration then gives the contribution near \(0\) in \eqref{eq:fourier}:
+\[
+(\pi n)^{-1/2}\{1+(S_n/2-1/8)/n+o_{\mathbb P}(n^{-1})\},
+\]
+using second and fourth moments \(2\) and \(12\) of the density proportional to \(e^{-s^2/4}\).
+
+Near \(\pi\) (combining the endpoints modulo \(2\pi\)), Cayley gives
+\[
+|P_0(e^{i(\pi+t)})|^2
+=\cos(t/2)^{2n}|q_n(i\tan(t/2))|^2.
+\]
+By \eqref{eq:pin}, on \(|t|\le r_n\) the last factor is \(k_n^2+o_{\mathbb P}(1/n)\) uniformly. Integrating \(\cos(t/2)^{2n}\) gives \((2\sqrt\pi/\sqrt n)(1+o(1))\), so this saddle contributes \((\pi n)^{-1/2}(k_n^2+o_{\mathbb P}(1/n))\). The rest of the integral is \(o_{\mathbb P}(n^{-3/2})\), by \eqref{eq:fourier} on the event \(V\ge n/8\) of probability tending to one: use \(|\sin t|\ge2\operatorname{dist}(t,\pi\mathbb Z)/\pi\) and the chosen \(M_n\). Thus
+\begin{equation}\label{eq:expansion}
+\sqrt{\pi n}\|P_0\|^2=1+\frac{S_n/2-1/8+nk_n^2}{n}
++o_{\mathbb P}(n^{-1}).
+\end{equation}
+
+\section{The growing inverse power}
+Let \(W_n=(\sqrt{\pi n}\|P_0\|^2)^{-(n+1)/2}\). By \eqref{eq:expansion} and joint convergence,
+\(W_n\Rightarrow \exp(1/16-S_\infty/4-Z^2/2)\).
+To pass to expectations, use the bounded-summand factorization again. For each variable \(X\in\{0,1,2\}\), uniformly in its law and small \(|t|\le\delta\),
+\(\log|\mathbb E e^{itX}|^2=-\operatorname{Var}(X)t^2+O(t^4)\).
+At most \(n\) factors give
+\(|P_0(e^{it})|^2\ge e^{-Vt^2-C_0nt^4}\).
+When \(V\ge n/8\), integrate on \([-\delta,\delta]\) using \(e^{-v}\ge1-v\), subtracting the Gaussian tail and bounding the fourth-moment error by the full Gaussian moment \(3/(4V^2)\). This yields
+\[
+\|P_0\|^2\ge (1-C_1/n)/(2\sqrt{\pi V}).
+\]
+When \(V<n/8\) the same lower bound holds with \(V\) replaced by \(n/8\), giving \(W_n\le1\) for sufficiently large \(n\). Otherwise,
+\[
+W_n\le(1-C_1/n)^{-(n+1)/2}(4V/n)^{(n+1)/4}
+\le C_2 e^{-S_n/4},
+\]
+by \(4V/n=1-S_n/n\), \(\log(1-x)\le-x\) and \(|S_n|\le n\).
+Equation~\eqref{eq:mgf} bounds the second moment uniformly (the finitely many smaller \(n\) are harmless since \(P_0(1)=1\)). Thus \(W_n\) is uniformly integrable. Independence of the limits gives
+\(\mathbb E W_n\to e^{1/16}\mathbb E e^{-S_\infty/4}/\sqrt2\).
+Substituting in \eqref{eq:integral} and \eqref{eq:volume} proves Theorem~\ref{thm:main}, with
+\begin{equation}\label{eq:constant}
+ C=\pi^{1/4} C_D\,\frac{e^{1/16}}{\sqrt2}\,
+\mathbb E e^{-S_\infty/4}\in(0,\infty).
+\end{equation}
+All definitions of the constant use the explicit independent reflection densities and convergent series \eqref{eq:increments}.
+
+\section*{Related work and scope}
+Cima, Gasull and Ma\~nosa \cite{cimagasull2021} already establish low-degree probabilities and an upper bound \(p_n\le2^{-n}\); these are not new here. Fam's volume formula and the Schur and Routh transformations are classical. The real Kac polynomial large-deviation results \cite{butez2015,butezzeitouni2016} give a close antecedent for the leading \(n^2\) rate. In the variational rate expression, a conjugation-symmetric root measure in the closed left half-plane has maximal unit-circle potential at \(1\) (multiply the two factors for each conjugate pair). The Cayley distance identity then reduces the energy to the disk logarithmic-energy problem, with rate minimum \((\log 2)/2\). The empirical-measure weak LDP does not directly give a lower bound for the event that \emph{every} root lies in the open half-plane, nor does it supply the lower-order terms. Here the exact coefficient integral, random power-sum correction, second saddle and uniform-integrability estimate yield the full multiplicative equivalent. No numerical evaluation of \(C\), simulation, discrete-time probability, or all-orders expansion is claimed.
+
+\section*{AI Usage}
+OpenAI Dot independently identified the 2020 problem and derived the Routh probability comparison, Gaussian cone integral and asymptotic analysis. The classical stability parametrizations, volume and large-deviation results are credited.
+
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot passed the Cayley determinant and Gaussian Jacobian, independent Schur beta law and volume product, summable mod-three increments, two saddles to relative order \(1/n\), and weighted norm lower bound and uniform integrability. No human peer review or formal verification is asserted.
+
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

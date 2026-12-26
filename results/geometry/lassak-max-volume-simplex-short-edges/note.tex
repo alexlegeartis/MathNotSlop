@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Sharp Shortest-Edge Bounds for Maximum-Volume Simplices},pdfauthor={Alexey Kravatskiy}}
+\title{Sharp Shortest-Edge Bounds for Maximum-Volume Simplices (2006, 2010)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle three questions of Lassak on the shortest relative edge of a maximum-volume simplex. In dimension at least four the known lower bound $1$ is sharp even for centrally symmetric bodies; in dimension three the sharp symmetric bound is $2/\sqrt3$. In the plane the only centrally symmetric convex bodies attaining Lassak's known lower bound $\sqrt2$ are affine-regular octagons. Barycentric determinant inequalities give all three conclusions.
+\end{abstract}
+
+\section{Questions and theorem}
+For a convex body $C$ and a segment $ab$, its $C$-length is the Euclidean length of $ab$ divided by half the length of a longest parallel chord of $C$. This is affine invariant and is the usual norm length when $C$ is a centered unit ball. Lassak~\cite[closing conjecture]{lassak2006packing} established the lower bound $1$ for every edge of any maximum-volume simplex:
+\begin{quote}
+We conjecture that the estimate 1 from Proposition cannot be improved also for every $n\ge4$.
+\end{quote}
+Later~\cite[p.~85]{lassak2010simplices}, he asked whether there are \emph{other centrally symmetric convex bodies with this property?} (equality in the planar bound $\sqrt2$), and whether one can \emph{improve the above bound 1 for $n\ge3$ under the assumption that $C$ is centrally symmetric.} We answer all three questions.
+
+\begin{theorem}
+The lower bound $1$ on $C$-lengths of maximum-volume simplex edges is attained in every dimension $n\ge4$ even with $C$ centrally symmetric. The sharp lower bound in the symmetric three-dimensional case is $2/\sqrt3$. A centrally symmetric planar body admits a maximum-area triangle with a side of $C$-length $\sqrt2$ if and only if it is an affine-regular octagon.
+\end{theorem}
+
+\section{Determinants and center averaging}
+Write $N=n+1$. Affinely normalize the maximum simplex to
+\[
+ S=\operatorname{conv}\{e_1,\ldots,e_N\},\qquad
+ H=\{x:\textstyle\sum_i x_i=1\}.
+\]
+For $v_1,\ldots,v_N\in H$, the volume ratio to $S$ is $|\det[v_1,\ldots,v_N]|$. For a polytope, multilinearity reduces testing maximality to vertex columns. Replacing just $e_i$ in $S$ gives
+\[
+ |x_i|\le1\qquad (x\in C,\ 1\le i\le N).
+\]
+Thus every chord parallel to $e_i-e_j$ has length at most twice that of the corresponding edge, giving the original bound $1$.
+
+If the center of symmetry of $C$ is $c$, the points $2c-e_i\in C$ show $0\le c_i\le1/2$. For the edge direction $d=e_1-e_2$ a longest parallel chord can be centered at $c$ (average any chord with its reflection). Write its endpoints as $c\pm h d$. The edge then has relative length $1/h$, and
+\[
+ h\le1-\max(c_1,c_2).
+\]
+All $N$-column determinants from the indexed list
+\begin{equation}
+ V(c,h)=\{e_i,2c-e_i:1\le i\le N\}\cup\{c+hd,c-hd\}
+ \label{eq:list}
+\end{equation}
+have absolute value at most $1$. Conversely these inequalities guarantee maximality of $S$ in the symmetric full-dimensional body $\operatorname{conv} V(c,h)$. For fixed $h$ each determinant is affine in $c$, as all terms with $c$ in two columns vanish. Feasible centers form a convex set invariant under permutations of indices $1,2$ and of indices $3,\dots,N$. Averaging gives a feasible center $(a,a,b,\ldots,b)$ with $b=(1-2a)/(N-2)$. This reduction is used for upper bounds on $h$.
+
+\section{Three dimensions}
+Here $N=4$. For the averaged center the determinant of $[e_1,e_3,2c-e_2,c-hd]$ has absolute value $b(2h+1)$. Consequently $(1-2a)(2h+1)\le2$. Since $a+h\le1$,
+\[
+ 4h^2-1\le2,\qquad h\le\sqrt3/2.
+\]
+To attain equality set $h=\sqrt3/2$, $a=1-h$, $b=1/2-a$ and $C=\operatorname{conv}V(c,h)$. The ten indexed columns in~\eqref{eq:list} give the following complete determinant table up to sign, by expansion over the four selected columns:
+\[
+\begin{array}{rrrr}
+0&1&2a&2a-1\\
+4a-1&a+h&a-h&a(2h+1)\\
+a(2h-1)&h(2a-1)&(2a-1)/2&(2a-1)(2h+1)/2\\
+(2a-1)(2h-1)/2&4ah&-4ah+a+h&4ah+a-h.
+\end{array}
+\]
+For reproducibility the following pseudocode checks the table by the exact Leibniz determinant polynomial (the expansions involve only rational coefficients).
+\begin{quote}\ttfamily\small
+V = [e1,e2,e3,e4,2c-e1,2c-e2,2c-e3,2c-e4,c+hd,c-hd]\\
+for I in combinations(0,...,9;4):\\
+\quad p = expand(det(V[I]))\\
+\quad assert p is in table or -p is in table.
+\end{quote}
+The accompanying proof file includes executable symbolic code. All entries have modulus at most $1$ at the chosen $a,h$. In particular $a+h=1$, $(1-2a)(2h+1)/2=1$, $0<a<1/4$, $4ah=2\sqrt3-3\in(0,1)$, $-4ah+a+h=1-4ah$ and $4ah+a-h=2h-2$. The remaining bounds follow immediately from these or $h<1$. Thus $S$ is maximal and the chord $c\pm hd$ attains the sharp bound.
+
+\section{Dimensions at least four}
+Put $m=N-2\ge3$, $u=(1/m,\ldots,1/m)$ in $\mathbb R^m$, $c=(0,0,u)$ and $h=1$. Take again $C=\operatorname{conv}V(c,1)$. The six columns with nonzero first two coordinates have projections
+\[
+ \pm(1,0),\quad\pm(0,1),\quad\pm(1,-1)
+\]
+and their bottom coordinates are multiples of $u$, with multiplier one minus the sum of their first two coordinates. All other columns have first two coordinates zero and bottom vector $E_j$ or $2u-E_j$ for standard vectors $E_j$ in $\mathbb R^m$.
+
+Select $N$ distinct columns, $p$ of them of the first type. If $p<2$, the first two rows lack rank; if $p\ge4$ the first-type columns are dependent in their three-dimensional span. For $p=2$ the determinant factors into a two-by-two top minor of modulus at most $1$ and the determinant of $m$ bottom vectors. If two indices $j$ are repeated, the two pairs have equal sum $2u$, yielding zero. If exactly one repeats, replace one column by the sum of its pair, $2u$, and remove multiples from the remaining columns to leave distinct signed basis vectors, giving modulus $2/m$. Otherwise after signs the matrix is $I-2uv^T$, where $v$ indicates the reflected columns. If $k$ of them are reflected its determinant has modulus $|1-2k/m|\le1$.
+
+For $p=3$, factor out the three-dimensional span of the top columns. The coefficient determinant is that of their two projected coordinates augmented by a row of ones, of modulus at most $3$ by its three two-by-two minors. The complementary $m$-column determinant uses the column $u$ and $m-1$ bottom vectors. Subtracting multiples of $u$ leaves signed basis vectors: its modulus is either zero (repeated index) or $1/m$. Thus it is bounded by $3/m\le1$ after multiplication by the coefficient factor.
+
+Every determinant is at most $1$, so $S$ is maximal. The points $c\pm d$ show an edge with relative length exactly $1$. This settles the 2006 arbitrary-body conjecture as well as the symmetric question for every $n\ge4$.
+
+\section{Planar equality}
+For $N=3$ the averaged center is $(a,a,1-2a)$. The determinant of $[e_1,2c-e_2,c-hd]$ has magnitude $(1-2a)(2h+1)\le1$. With $a+h\le1$ this gives $4h^2-1\le1$, recovering the known bound $h\le1/\sqrt2$. Equality implies $a=1-h$. The original, unaveraged $c_1,c_2$ both satisfy $c_j\le1-h$ and their average is $a$, so they are both equal to $a$.
+
+Center at $c$ and use affine coordinates
+\[
+ e_3-c=(0,1),\quad e_1-c=(1,-\kappa),\quad e_2-c=(-1,-\kappa),
+ \qquad \kappa=(1-2a)/(2a)=1/\sqrt2 .
+\]
+Then $hd=(\sqrt2,0)$. After rescaling the second coordinate by $\sqrt2$, $\operatorname{conv} V(c,h)$ is the regular octagon with vertices $(0,\pm\sqrt2),(\pm\sqrt2,0),(\pm1,\pm1)$. The triangle $S$ has cyclic gaps $2,3,3$ on this octagon.
+
+Label the octagon vertices $v_i$ cyclically. For every $i$, the two triangles $(v_i,v_{i+3},v_{i+6})$ and $(v_{i+1},v_{i+3},v_{i+6})$ also have gaps $2,3,3$ up to permutation, so both have maximal area in $C$. Their common signed area, fixing the last two vertices, forces all of $C$ to lie on the interior side of the line $v_i v_{i+1}$: crossing it would increase the area. The eight half-plane constraints imply $C=\operatorname{conv} V(c,h)$. Conversely the octagon example was already established by Lassak~\cite[Theorem~2]{lassak2010simplices}. Affine invariance completes the equality classification.
+
+\section*{Related Work and Scope}
+The original lower bound $1$, its unrestricted sharpness in dimension three, and the planar symmetric bound $\sqrt2$ with its octagon example are prior results of Lassak. The unrestricted planar lower bound $\sqrt5-1$ is due to Doliwka and Lassak~\cite{doliwka1995pentagons}. Our higher-dimensional construction is independent of the three-dimensional coordinate example in the available 2006 author manuscript, which appears inconsistent as printed; the published 2006 pages were not accessible, so its closing conjecture is cited from the manuscript. The published 2010 question statements were checked directly. The separate perimeter and asymptotic packing questions are not addressed. Targeted later literature and mathematical archive searches found no exact antecedent for these three answers; this does not establish absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the barycentric determinant approach, the constructions, and the complete proof; the finite polynomial table was independently checked with exact symbolic arithmetic.
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewer checked the source statements, center-averaging step, determinant table, higher-dimensional construction and octagon rigidity. A second agent independently checked the primary references and priority searches. No human peer review or formal proof-assistant verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Longest consecutive intervals in binary digit-sum sets (1992)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(S\) be a finite set of integers containing zero with greatest common divisor one. We determine the asymptotic length of the longest consecutive interval in \(\sum_{i=0}^{k-1}2^iS\): it equals \(\lambda(S)2^k+O_S(1)\), where \(\lambda(S)>0\) is an effectively computable rational number. An exact finite-state recurrence computes the longest interval length for every \(k\) using \(O_S(k)\) integer arithmetic operations. A strict carry-cardinality inequality gives the positive growth rate, and periodic finite-state recurrences give rationality of the limiting coefficient.
+\end{abstract}
+\begin{slopquestion}
+If \(0\in S\), \(\gcd(S)=1\) and
+\[
+ T_{S,N}=\left\{\sum_{i=0}^{N}a_i2^i \,\middle|\, a_i\in S\right\},
+\]
+how many consecutive integers can \(T_{S,N}\) contain?
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-1992.pdf\#page=15}{Yang Wang, WCN92:16, p.~15, December 1992}~\cite{wcn1992}.}
+\end{slopquestion}
+\begin{theorem}
+For a finite integer set \(S\) containing zero with \(\gcd(S)=1\), write \(A_k=\sum_{i=0}^{k-1}2^i S\), and let \(R_k\) be the longest consecutive interval length in \(A_k\). Then
+\[
+ R_k=\lambda(S)2^k+O_S(1)
+\]
+for a positive effectively computable rational number \(\lambda(S)\). The value \(R_k\) is determined exactly by a finite-state dynamic program using \(O_S(k)\) integer arithmetic operations and \(O_S(1)\) stored integers of \(O_S(k)\) bits.
+\end{theorem}
+\section{Carry expansion and positive growth}
+Translation of \(S\) by \(-\min S\) translates \(A_k\) without changing \(R_k\) or the greatest common divisor, as \(0\) belonged to \(S\). Thus suppose \(\min S=0\) and \(M=\max S\ge1\). If \(M=1\), \(R_k=2^k\) is immediate. Otherwise let \(C=\{0,\ldots,M-1\}\) be the carry universe and define
+\[
+ F_b(D)=\left\{(c+s-b)/2:c\in D,\ s\in S,\ c+s\equiv b\pmod2\right\},
+ \qquad b\in\{0,1\}.
+\]
+Each \(F_b\) maps subsets of \(C\) to subsets of \(C\); it preserves nonemptiness since \(S\) includes digits of both parities. Starting at \(\{0\}\) and reading the \(k\) bits of \(r\in[0,2^k-1]\) from least significant to most significant, the resulting set is exactly
+\[
+ \{q\in C:r+2^kq\in A_k\}.
+\]
+This follows by telescoping the carry identities \(c_i+s_i=b_i+2c_{i+1}\) and using \(c_0=0\).
+For a nonempty proper subset \(D\subset C\),
+\begin{equation}\label{strict}
+ |F_0(D)|+|F_1(D)|=|D+S|\ge 2|D|+1.
+\end{equation}
+Indeed, \(D\) and \(D+M\) are disjoint subsets of \(D+S\). Equality with \(2|D|\) would give \(D+s\subseteq D\cup(D+M)\) for every \(s\in S\). Reducing modulo \(M\), translation preserves cardinality, so \(D\) would be invariant under all translations by \(s\in S\), hence under all of \(\mathbb Z/M\mathbb Z\) by the greatest common divisor assumption. This contradicts the choice of \(D\).
+By \eqref{strict}, some bit strictly increases the carry-set size. Every nonempty carry set therefore reaches \(C\) within at most \(M-1\) suitably chosen bits. The full state \(C\) is absorbing since \(C+\{0,M\}=[0,2M-1]\). For uniformly random \(r\), the bits are independent and fair; conditional on any nonfull state, the probability of absorption during the next \(M-1\) bits is at least \(2^{-(M-1)}\). Consequently the proportion \(\varepsilon_k\) of residues whose final carry set is not full satisfies
+\[
+ \varepsilon_k\le (1-2^{-(M-1)})^{\lfloor k/(M-1)\rfloor}.
+\]
+In each band \([q2^k,(q+1)2^k-1]\), \(q\in C\), at most \(\varepsilon_k2^k\) integers are missing from \(A_k\). Partitioning the occupied points into runs separated by missing points shows that
+\[
+ R_k\ge \frac{(1-\varepsilon_k)2^k}{\varepsilon_k2^k+1}\longrightarrow\infty.
+\]
+If \([a,a+R_k-1]\subset A_k\), choose any odd \(d\in S\). The two progressions \(2[a,a+R_k-1]+\{0,d\}\) lie in \(A_{k+1}=2A_k+S\) and contain a consecutive interval of length at least \(2R_k-M\), whenever that bound is positive. Thus
+\begin{equation}\label{lowerrec}
+ R_{k+1}\ge 2R_k-M .
+\end{equation}
+It follows that \(R_k/2^k-M/2^k\) is nondecreasing and bounded above by \(M\). Since \(R_k>M\) for some \(k\), its limit and the limit of \(R_k/2^k\) coincide and are positive.
+\section{Exact recurrence}
+Reverse the carry automaton. Its state is a subset \(Q\subseteq C\), with transition
+\[
+ G_b(Q)=\{c\in C:F_b(\{c\})\cap Q\ne\varnothing\}.
+\]
+Starting from \(\{q\}\) for the high quotient \(q\in C\), read the lower \(k\) bits of \(r\) from most significant to least significant, including leading zero bits. Accept precisely when zero belongs to the final subset. This is path reversal of the forward carry criterion.
+Let \(W_k(Q)\) be the binary acceptance string of all length-\(k\) input words in lexicographic order, with
+\[
+ W_{k+1}(Q)=W_k(G_0(Q))W_k(G_1(Q)),
+ \qquad W_0(Q)=[\boldsymbol{1}_{0\in Q}].
+\]
+The word on the right is a concatenation. For each state store the all-ones flag \(a\), prefix and suffix lengths \(u,v\) of ones, and longest one-run length \(l\). All four equal \(\boldsymbol{1}_{0\in Q}\) at \(k=0\). Denote the two child states' values at level \(k\) by subscripts \(0,1\). The updates are
+\[
+\begin{aligned}
+ a'&=a_0a_1,\\
+ u'&=\begin{cases}u_0,&a_0=0,\\2^k+u_1,&a_0=1,\end{cases}\\
+ v'&=\begin{cases}v_1,&a_1=0,\\2^k+v_0,&a_1=1,\end{cases}\\
+ l'&=\max(l_0,l_1,v_0+u_1).
+\end{aligned}
+\]
+Finally concatenate \(W_k(\{q\})\) for \(q=0,\ldots,M-1\) using these same concatenation rules (each band has length \(2^k\)). The resulting longest-run value is \(R_k\), because \(A_k\subseteq[0,M(2^k-1)]\). There are at most \(2^M\) subset states. With transitions precomputed, the algorithm uses \(O(2^M k)\) arithmetic operations and \(O(2^M)\) stored integers of \(O(k+\log M)\) bits, or \(O_S(k^2)\) bit operations with elementary arithmetic.
+\section{Rationality and bounded error}
+The vector of the flags \(a_k\) is updated by a deterministic finite map and hence is eventually periodic, with computable period \(P\). Divide \(u_k,v_k,l_k\) by \(2^k\). Once the flags have become periodic, each normalized prefix or suffix update is either one-half of a child value or \((1+\text{child})/2\). The update over a full period is affine rational and a contraction in supremum norm with factor \(2^{-P}\). Its unique fixed point is rational by an invertible rational linear system. Thus the normalized prefix and suffix values converge along each phase to rational limits with errors \(O_S(2^{-k})\).
+
+Now replace the prefix and suffix input values in the normalized run update by their periodic limit values. This update is the maximum of one-half of a child run value and the rational cross term \((v_0+u_1)/2\), with \(v,u\) normalized. It is also a contraction of factor \(1/2\) in the run variables and hence has a unique periodic cycle. This cycle is rational: select a branch attaining the maximum in each phase and state. Every selected equation fixes a rational cross constant or is one-half of another variable at the previous phase. In the finite dependency graph, a path either reaches a constant or enters a cycle of multiplications by one-half, whose only solution is zero. Thus every value is rational. The cycle can be computed exactly by enumerating the finitely many branch choices, solving their equations, and checking the maximum conditions. With the actual prefix and suffix values, the normalized run error \(E_{k+1}\) obeys \(E_{k+1}\le\max(E_k/2,C_S2^{-k})\), hence \(E_k=O_S(2^{-k})\).
+
+In the final concatenation of the \(M\) bands, an interval either lies inside one band or crosses from band \(q\) to band \(r>q\) with all intervening bands full. Its normalized length in the latter case is the normalized suffix of band \(q\) plus the normalized prefix of band \(r\) plus \(r-q-1\). Taking the maximum over these finitely many possibilities gives, for each eventual phase, a rational limit with error \(O_S(2^{-k})\). But \eqref{lowerrec} already implies that \(R_k/2^k\) has an ordinary positive limit. All phase limits must therefore coincide with a positive rational \(\lambda(S)\), and \(R_k=\lambda(S)2^k+O_S(1)\), completing the proof.
+\section{Scope and related work}
+The answer for Wang's notation is \(R_{N+1}\). The result applies to every finite integer digit set in the stated greatest common divisor condition. If infinite sets were intended, any such set with greatest common divisor one contains a finite subset with greatest common divisor one, giving the exponential lower bound; a finite upper bound is not generally possible (e.g.\ \(S=\mathbb Z\)). The exact finite computation and finite rational coefficient concern finite sets. No efficient dependence on the maximum digit is claimed.
+
+Finite-state carry normalization is standard. Lagarias and Wang~\cite{lagariaswang1996} study geometric self-affine tiles, while Ferudun~\cite{ferudun2026} studies arithmetic progressions in initial-interval digit alphabets strictly below the base. These are different from the consecutive-interval statistic for arbitrary redundant binary digits. Searches of the contemporary literature and public problem archives did not locate an earlier matching full result; this is not a guarantee of absolute priority.
+\section*{AI Usage}
+OpenAI Dot developed the argument, identified the sources, checked the exact question, and prepared this note. Alexey Kravatskiy directs the research program SLOP~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical and source audit checked the proof and historical scope. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
