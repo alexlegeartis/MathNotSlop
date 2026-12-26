@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Permuted Random Walk Can Exit More Slowly},pdfauthor={Alexey Kravatskiy}}
+\title{A Permuted Random Walk Can Exit More Slowly (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pymar and Sousi posed a question communicated by
+Yuval Peres: does the identity permutation maximize
+the expected two-sided exit time of a permuted
+symmetric random walk? We disprove this for every
+odd interval radius. An explicit permutation traps
+the walk on the even sites until exit; a relabeling
+turns the stopped process into a reflected walk
+with exact mean exit time $n(n+1)>n^2$.
+\end{abstract}
+
+\section{Original question}
+For a permutation $\sigma$ of the integers
+$\{-n,-n+1,\ldots,n\}$, let $X^\sigma$ start at
+zero and, when $X^\sigma_t=x$ and $|x|<n$, jump
+to $\sigma(x-1)$ or $\sigma(x+1)$ equally likely.
+At the endpoints the original paper uses a
+reflecting convention, immaterial to the stopping
+time $\tau=\inf\{t\ge0:|X^\sigma_t|=n\}$.
+
+Pymar and Sousi~\cite{ps13} prove a one-sided
+maximization theorem for a related walk on
+$\{0,\ldots,n\}$. In their Section 4 they ask
+the following two-sided question, communicated
+by Yuval Peres:
+\begin{slopquestion}
+\textquotedblleft Show that the identity permutation
+maximizes $\mathbb E_0[\tau_{\{-n,n\}}]$,
+where $\tau_{\{-n,n\}}$ is the first hitting time
+of the set $\{-n,n\}$ by $X^\sigma$.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1304.6704v1\#page=9}
+ {Pymar--Sousi (2013), \S4};
+ \href{https://alea.math.cnrs.fr/articles/v11/11-05.pdf\#page=10}
+ {journal (2014), p.~194}.}
+\end{slopquestion}
+The identity gives expected exit time $n^2$,
+and the paper derives a universal upper bound
+$4n^2+6n+2$ on the two-sided exit time.
+
+\begin{theorem}
+For every odd positive integer $n$, there exists
+a permutation $\sigma$ of $\{-n,\ldots,n\}$
+for which $\mathbb E_0^\sigma\tau=n(n+1)>n^2$.
+\end{theorem}
+
+\section{Proof by relabeling a parity class}
+Let $n=2r+1$ and define
+\[
+ \sigma(x)=
+ \begin{cases}
+ -x-1,&x\text{ odd},\ x<n,\\
+ n,&x=n,\\
+ x-1,&x\text{ even}.
+ \end{cases}
+\]
+The odd inputs except $n$ map bijectively
+to all $n$ even integers in the interval.
+The input $n$ maps to itself, and the even inputs
+map bijectively to the remaining $n$ odd integers.
+Thus $\sigma$ is a permutation.
+
+From every even state both successors are even
+unless the successor is $+n$. Starting at zero,
+the walk therefore remains on the even sites until
+its first boundary hit, which is at $+n$.
+Define a bijection from these even sites and $+n$
+onto $\{0,\ldots,n\}$ by
+\[
+ f(0)=0,\quad f(-2j)=2j-1,\quad
+ f(2j)=2j\quad(1\le j\le r),\quad f(n)=n.
+\]
+At zero the successors in the new labels are
+$0$ and $1$. At an even negative state $-2j$,
+the successors $2j$ and $2j-2$ have labels
+$2j$ and $2j-2$, one above and one below the
+current label. At a positive even state $2j$,
+the successors are $-2j$ and $-2j-2$ if $j<r$,
+and $-2r$ and $n$ if $j=r$.
+Again their labels differ from the current label
+by $-1$ and $+1$.
+For $n=1$ the same assertion follows immediately
+from the transitions $0\to0,1$.
+
+Consequently $Y_t=f(X_t^\sigma)$ up to $\tau$
+is an ordinary symmetric random walk reflected
+at zero (with holding probability $1/2$) and
+absorbed at $n$.
+Its mean hitting times are
+\[
+ h_i=(n-i)(n+i+1),\qquad 0\le i\le n.
+\]
+Indeed they satisfy
+\[
+ h_n=0,\quad h_0=1+\tfrac12(h_0+h_1),\quad
+ h_i=1+\tfrac12(h_{i-1}+h_{i+1})\quad(0<i<n).
+\]
+The hitting time has finite mean since the
+probability of reaching $n$ within the next
+$n$ steps from any state is at least $2^{-n}$.
+Hence these first-step equations determine the
+mean uniquely. In particular $h_0=n(n+1)$,
+whereas for the identity the two-sided
+first-step solution is $h(x)=n^2-x^2$.
+This proves the theorem.
+
+\section{A larger small witness and scope}
+The preceding family is not intended to maximize
+the mean. For $n=3$ take
+\[
+ (\sigma(-3),\ldots,\sigma(3))
+ =(-1,-3,2,1,0,3,-2).
+\]
+The corresponding expected hitting-time vector is
+$(0,8,2,14,2,12,0)$:
+substituting it into
+$h(x)=1+\frac12(h(\sigma(x-1))+h(\sigma(x+1)))$
+at the five interior states verifies each equation.
+The underlying chain is irreducible
+by \cite{ps13}, so the mean solution is unique.
+This gives an exact value $14>9$ at zero.
+
+The original one-sided maximization theorem
+of Pymar and Sousi is not contradicted.
+Ganguly and Peres~\cite{gp14} explicitly retain
+the two-sided question on p.~3 and establish
+linear expected exit time for typical permutations,
+which is distinct from worst-case optimality.
+We refute the latter by an infinite deterministic
+family; the exact worst-case value and the
+behavior for every even $n$ are not claimed.
+Our targeted search for the historical question
+and later resolutions, including the Left to
+Solve catalogue, found no direct prior solution.
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the explicit parity-preserving
+permutation and relabeling, proved the exact
+hitting-time computation, and checked the historical
+source and related literature. A small illustrative
+example was identified by enumeration and checked
+by exact first-step equations; the infinite-family
+proof requires no computation.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent verified the
+original question, permutation bijectivity, reflected
+chain transitions, and exact exit-time formula.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
