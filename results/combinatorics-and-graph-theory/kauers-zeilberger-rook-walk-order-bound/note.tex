@@ -1,0 +1,115 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Recurrences of Order at Most the Dimension for Diagonal Rook Walks (2010)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kauers and Zeilberger observed experimentally in 2010 that the diagonal rook-walk sequence in dimension $d$ admits a recurrence of order $d$. We prove an upper bound of $d$ for every dimension, with polynomial coefficient degrees at most $d^2(d+1)/2$. An explicit $d$-dimensional transfer system obtained from Laguerre polynomials and integration by parts computes the first $N$ terms in $O(d^3N)$ rational arithmetic operations after precomputation.
+\end{abstract}
+\section{Original question}
+Let $a_d(n)$ count paths from $(0,\ldots,0)$ to $(n,\ldots,n)$ in $\mathbb Z_{\ge0}^d$, with each step an arbitrary positive integral displacement parallel to one coordinate axis. Kauers and Zeilberger \cite[Section 2]{kz2011} wrote:
+\begin{quote}\centering
+\emph{The recurrences for $d$-dimensional rook walks turn out (empirically) to have order $d$ (for $2\le d\le12$).}
+\end{quote}
+They expressly asked for a proof of this upper bound or a realistic weaker one and for realistic coefficient-degree bounds. Erickson, Fernando and Tran \cite{eft2010} had asked the related general-dimensional recurrence question in the same year. We prove the stated upper bound with an explicit degree bound, not that the minimal order is $d$ in every dimension.
+\section{The transfer system}
+\begin{theorem}
+For every $d\ge1$ there is an explicit matrix $P(n)\in\mathbb Q[n]^{d\times d}$ of degree at most $d$, and a vector sequence $v_n$ whose first coordinate is $a_d(n)$, such that $v_{n+1}=P(n)v_n/(n+1)^d$ for $n\ge1$. Consequently there is a nontrivial homogeneous scalar recurrence of order $r\le d$ and coefficient degree at most $dr(r+1)/2$, valid for every $n\ge1$.
+\end{theorem}
+\begin{proof}
+A walk is a sequence of positive axis-steps, so its multivariate generating function is
+\[
+F(x_1,\ldots,x_d)=\left(1-\sum_{i=1}^d\frac{x_i}{1-x_i}\right)^{-1}.
+\]
+Define
+\[
+y_n(t)=[z^n]\exp\left(\frac{tz}{1-z}\right)
+=\sum_{j=1}^n\binom{n-1}{j-1}\frac{t^j}{j!},\qquad y_0(t)=1,
+\]
+where the displayed sum applies for $n\ge1$. These are classical generalized Laguerre polynomials $L_n^{(-1)}(-t)$. By termwise integration against $e^{-t}$, using $\int_0^\infty e^{-t}t^j\,dt=j!$, we obtain
+\[
+a_d(n)=\int_0^\infty e^{-t}y_n(t)^d\,dt.
+\]
+Every coefficient in this formal generating-function argument is a polynomial in $t$, so the integration is legitimate.
+
+The coefficient formula or generating function gives
+\[
+ty_n''+ty_n'-ny_n=0,\quad
+(n+1)y_{n+1}=(n+t)y_n+ty_n',\quad y_{n+1}'=y_n+y_n'.
+\]
+For the differential identity, if $y_n=\sum_r b_rt^r$ then
+$(r+1)rb_{r+1}+(r-n)b_r=0$. For the second, the coefficient of $t^r$ on the right, multiplied by $r!$, is $(n+r)\binom{n-1}{r-1}+r\binom{n-1}{r-2}=(n+1)\binom n{r-1}$. The third follows by differentiating the generating function in $t$.
+
+For $0\le k\le d$, $l\ge0$, let
+\[
+I_{k,l}(n)=\int_0^\infty e^{-t}t^l y_n^{d-k}(y_n')^k\,dt.
+\]
+For $l\ge1$ integration of the derivative of the integrand has zero boundary terms at zero and infinity. Substituting the differential identity gives
+\[
+(k+1)I_{k,l}-(d-k)I_{k+1,l}
+=lI_{k,l-1}+knI_{k-1,l-1}.
+\]
+Terms with zero prefactors are omitted. For $n\ge1$, the case $k=l=0$ also has zero boundary terms because $y_n(0)=0$, giving $I_{0,0}=dI_{1,0}$.
+
+Take $v_n=(I_{0,0},I_{2,0},\ldots,I_{d,0})^\top$, with just $I_{0,0}$ when $d=1$. Express $I_{k,l}=J_{k,l}(n)v_n$. At $l=0$ the retained rows are coordinate rows and $J_{1,0}=J_{0,0}/d$. For increasing $l$ and descending $k=d,\ldots,0$, define
+\[
+J_{k,l}=\frac{lJ_{k,l-1}+knJ_{k-1,l-1}+(d-k)J_{k+1,l}}{k+1}.
+\]
+This triangular recursion gives polynomial rows of degree at most $l$.
+
+The shift identities yield
+\[
+(n+1)^d I_{k,0}(n+1)
+=(n+1)^k\int_0^\infty e^{-t}
+[ny_n+t(y_n+y_n')]^{d-k}(y_n+y_n')^k\,dt.
+\]
+For each retained $k$, the row of $P(n)$ is
+\[
+P_k(n)=\sum_{a=0}^{d-k}\sum_{b=0}^{a+k}
+\binom{d-k}{a}\binom{a+k}{b}
+n^{d-k-a}(n+1)^kJ_{b,a}(n).
+\]
+Each summand has degree at most $d$. The transfer follows, with
+$v_1=(d!, (d-2)!,\ldots,0!)^\top$ since $y_1=t$ and $y_1'=1$ (for $d=1$ the vector is $(1)$).
+
+Let $p_j(n)=e_0^\top P(n+j-1)\cdots P(n)$, where $p_0=e_0^\top$ and $e_0$ is the first coordinate vector; put $D_j(n)=\prod_{h=1}^j(n+h)^d$ with $D_0=1$. Then
+\[
+D_j(n)a_d(n+j)=p_j(n)v_n,\qquad \deg p_j\le jd.
+\]
+Let $r$ be the first index at which $p_0,\ldots,p_r$ are dependent over $\mathbb Q(n)$; $1\le r\le d$. Choose $r$ columns on which the first $r$ rows are independent. The signed minors $\lambda_j$ formed by omitting row $j$ in these columns give a nonzero row dependence with $\lambda_r\ne0$, holding in every column because the chosen columns span the column space. Their degrees are at most $d(r(r+1)/2-j)$. Therefore
+\[
+\sum_{j=0}^r\lambda_j(n)D_j(n)a_d(n+j)=0,
+\]
+with each coefficient of degree at most $dr(r+1)/2$. Clearing constant rational denominators gives the desired polynomial coefficients. This identity holds also at positive integers where a leading coefficient vanishes, and the transfer itself remains valid at every positive integer.
+\end{proof}
+\section{Examples and computation}
+The value $a_d(0)=1$ is separate. Multiplying the scalar recurrence by $n$ gives an identity at $n=0$ as well, at the price of one extra degree. The transfer can be used without scalar elimination. After constructing the polynomial matrix, Horner evaluation and matrix-vector multiplication require $O(d^3)$ rational arithmetic operations per n; $O(d^3N)$ covers the first $N$ terms, excluding polynomial precomputation and bit complexity.
+
+For $d=1$ the scalar recurrence is $2a(n)-a(n+1)=0$; for $d=2$ it is
+\[
+9na(n)-2(5n+7)a(n+1)+(n+2)a(n+2)=0.
+\]
+For $d=3$ an extracted recurrence has coefficients
+\begin{align*}
+c_0&=192n^2(n+1)(35n+88),\\
+c_1&=-(n+1)(11305n^3+59889n^2+100586n+54864),\\
+c_2&=(n+2)(4655n^3+30114n^2+63493n+43362),\\
+c_3&=-2(n+2)(n+3)^2(35n+53).
+\end{align*}
+Small exact diagnostics in dimensions 1--5 agreed with direct moment expansion; scalar recurrences in dimensions 1--4 were replayed on initial terms. The proof does not depend on these checks.
+
+\section{Related work and scope}
+Diagonal holonomicity and general constructive order bounds were known, including the methods of Apagodu and Zeilberger \cite{az2006}. The 2010 source records previous certification of dimension three by Koutschan. Jin and Nebel \cite{jn2012} proved the planar recurrence combinatorially, and Bostan, Chyzak, van Hoeij and Pech \cite{bchp2011} proved a precise minimal-order recurrence and hypergeometric generating function in dimension three. Our contribution is the uniform special transfer dimension and explicit degree bound; general Laguerre identities, integration by parts and determinant elimination are classical. We do not assert minimality for arbitrary $d$, certification of each individual guessed recurrence, asymptotic conjectures, or a bit-complexity or wall-clock bound.
+\section*{AI Usage}
+OpenAI Dot developed the proof, checked the primary source and relevant literature, and performed small exact symbolic diagnostics. No exhaustive archive-priority or human/formal verification claim is made.
+This note is part of the SLOP project~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root OpenAI Dot review verified the exact source question, Laguerre identities, boundary terms, descending triangular moment reduction, transfer degrees, and row-dependence determinant argument.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

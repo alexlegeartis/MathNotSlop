@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Universal Three-Quarter Bound for Odd Covers of Graphs (2022)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Buchanan et al.\ asked in 2022 whether every $n$-vertex graph has an odd cover by at most $(1-\epsilon)n$ bicliques for some fixed $\epsilon>0$. We prove the universal upper bound $\lfloor3n/4\rfloor$. The construction uses three bicliques to eliminate four vertices inducing a path or a clique, then colors a residual cograph.
+\end{abstract}
+\section{Original question}
+For a finite simple graph $G$, an odd cover consists of complete bipartite graphs on subsets of $V(G)$ whose edge sets have symmetric difference $E(G)$. Nonedges of $G$ can be covered, but only an even number of times. Let $b_2(G)$ be the minimum cardinality of an odd cover.
+Buchanan et al.\ \cite[Section 7, Problem 1]{bc2022} asked:
+\begin{quote}\centering
+\emph{Do there exist $\epsilon>0$ and $n_0\in\mathbb N$ with the following property: for all $n>n_0$ and every $n$-vertex graph $G$, $b_2(G)\le(1-\epsilon)n$?}
+\end{quote}
+The question was repeated in the 2024 preprint of \cite{bc2026}. We prove it with $\epsilon=1/4$.
+\section{Local construction}
+\begin{lemma}
+If $G$ contains an induced four-vertex path $P_4$ or clique $K_4$ on a set $S$, there exists a graph $H$ on $V(G)\setminus S$ such that
+\[
+ b_2(G)\le3+b_2(H).
+\]
+\end{lemma}
+\begin{proof}
+A word of length $3$ over $\{0,1,2\}$ assigned to each vertex defines three bicliques: in each coordinate, symbol $0$ means absent and symbols $1,2$ give the two disjoint parts. For words $u,v$, let $q(u,v)$ be the parity of the number of coordinates with opposite nonzero symbols. Their XOR adjacency is exactly $q(u,v)$.
+
+For the four ordered vertices of $S$, assign the following words:
+\[
+\begin{array}{c|rrrr}
+P_4 &101&112&120&211\\
+K_4 &011&102&121&212
+\end{array}
+\]
+The first row yields exactly the path edges $12,14,23$; the second yields all six edges. Moreover, every prescribed four-bit adjacency pattern to the ordered anchors is realized by a word, as the following explicit certificate shows.
+\[
+\begin{array}{c|cc@{\qquad}c|cc}
+\text{Mask}&P_4&K_4&\text{Mask}&P_4&K_4\\ \hline
+0000&000&000&1000&102&012\\
+0001&021&100&1001&002&020\\
+0010&010&010&1010&112&002\\
+0011&110&022&1011&012&102\\
+0100&001&101&1100&022&021\\
+0101&020&001&1101&122&121\\
+0110&011&111&1110&200&212\\
+0111&111&011&1111&221&220
+\end{array}
+\]
+Each entry is checked directly by applying $q$ to the corresponding four anchor words. For every other vertex, select a word realizing its actual adjacency mask to $S$. No constraints are imposed on the resulting adjacencies between the remaining vertices.
+
+Thus the symmetric difference of these three bicliques agrees with $G$ on all pairs having an endpoint in $S$. Taking its symmetric difference with $G$ makes every vertex in $S$ isolated and leaves some graph $H$ on the complement of $S$. Append an odd cover of $H$, supported outside $S$, to obtain an odd cover of $G$. Empty bicliques may be omitted and repeated bicliques cancel in pairs.
+\end{proof}
+\section{Universal bound}
+\begin{theorem}
+For every finite simple graph $G$ on $n$ vertices,
+\[
+ b_2(G)\le\lfloor3n/4\rfloor.
+\]
+\end{theorem}
+\begin{proof}
+Repeatedly apply the lemma to the current residual graph while it has an induced $P_4$ or $K_4$. If the final graph has $m$ vertices, there have been $(n-m)/4$ steps. The residual is $P_4$-free and hence a cograph; cographs are recursively formed from singleton graphs by disjoint unions and complete joins \cite{cograph1981}. Consequently $\chi=\omega$ by induction: both parameters take maxima under disjoint unions and sums under complete joins. The residual is also $K_4$-free, so its chromatic number is at most three and it has an independent set of order at least $m/3$.
+
+The standard star construction gives $b_2(H)\le m-\alpha(H)$: process the vertices outside an independent set one at a time, adding a star consisting of edges from the current vertex to its neighbors not yet processed. Every edge is covered exactly once. Thus at most $2m/3$ additional bicliques are needed, including the empty-graph case. Altogether
+\[
+ b_2(G)\le 3(n-m)/4+2m/3
+ =3n/4-m/12\le 3n/4.
+\]
+Integrality gives the claimed floor.
+\end{proof}
+\paragraph{Self-contained cograph step.}
+For a connected $P_4$-free graph, choose a vertex $v$, with neighbor set $A$ and set $B$ of other nonneighbors. If $B$ is empty then $v$ is a universal vertex. Otherwise, each connected component $C$ of $G[B]$ has a nonempty neighbor set $N(C)\subseteq A$, and any $a\in A$ either sees all of $C$ or none; partial adjacency across an edge $bb'$ of $C$ induces $v-a-b-b'$. For $a\in N(C)$ and $a'\in A\setminus N(C)$, $aa'$ must be an edge, or $b-a-v-a'$ induces a $P_4$. If two neighbor sets were incomparable, choose $a\in N(C_1)\setminus N(C_2)$ and $a'\in N(C_2)\setminus N(C_1)$. Their forced edge then gives the induced path $b_1-a-a'-b_2$ with $b_i\in C_i$. Hence neighbor sets are nested; the smallest nonempty one is completely joined to its complement (including $v$ and all of $B$). This proves the claimed recursive decomposition, splitting disconnected graphs into components, and the coloring conclusion follows.
+\section{Related work and scope}
+The ternary-word representation and the rank and star bounds are classical in this literature \cite{bc2022}. The contribution is the two four-anchor certificates that accommodate arbitrary external adjacency masks, and their repeated use with the residual cograph structure. The broader decomposition concept was discussed by de Beaudrap \cite{d2011}. Subsequent work resolves questions on odd covers of complete graphs, disjoint unions and complete hypergraphs \cite{bc2026,lt2026,hyc2026}; these are separate from the universal bound asked in Problem 1. We do not claim that $3/4$ is optimal, that the stronger suggested $n/2+1$ bound holds, or that complete graph and hypergraph conjectures are resolved by this proof.
+\section*{AI Usage}
+OpenAI Dot developed the four-anchor elimination mechanism, derived and checked the finite certificates, established the residual argument, and inspected primary sources and priority.
+This note is part of the SLOP project~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root OpenAI Dot independently verified the exact original question, all sixteen targets in each certificate and every anchor pair, the XOR elimination and residual cograph argument, and the floor bound. No human or formal-verification claim is made.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+
