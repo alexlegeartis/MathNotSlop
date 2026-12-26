@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Closed Determinant Enumeration of 321-Avoiding Comb Extensions (2016)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Defant's general closed-form question about the two families of naturally labeled comb posets by a finite subset sum of explicit binomial determinants. The formula applies to every naturally labeled poset. A canonical decomposition of a 321-avoiding permutation reduces its linear-extension constraints to monotone position bounds; the classical lattice-path determinant evaluates each contribution. We also obtain the exact exponential growth rate $27/4$ for the alpha combs with teeth of length two.
+\end{abstract}
+\section{Original question}
+Defant \cite[Sec.~4, preprint p.~17]{defant} asks:
+\begin{quote}\centering
+\emph{is there a reasonably nice closed formula for $A_{321}(K^\alpha_{s,t})$ or $A_{321}(K^\beta_{s,t})$ for general $s,t$?}
+\end{quote}
+A comb has a spine of $s$ roots, ordered left to right, with an ordered tooth of $t$ vertices including each root. The alpha labeling numbers tooth levels successively, from left to right; the beta labeling numbers whole teeth successively. These were introduced by Yakoubov \cite{yakoubov}.
+
+\section{A uniform determinant formula}
+For a naturally labeled poset $P$ on $[N]$, write $\mathop{\rm Par}(b)$ for the set of lower covers of $b$. For $W=\{w_1<\cdots<w_k\}\subseteq [N]$ set
+\[
+u_j=w_j-1-j,\quad
+b_j=\max\bigl(\{0\}\cup\{a-|W\cap[a]|:a\in\mathop{\rm Par}(w_j)\setminus W\}\bigr),
+\qquad \ell_j=\max_{h\le j}b_h.
+\]
+Define $D_P(W)=0$ if some $\ell_j>u_j$, and otherwise
+\[
+D_P(W)=\det_{1\le i,j\le k}\binom{u_i-\ell_j+1}{j-i+1}.
+\]
+The binomial coefficient is zero if its lower index is negative or exceeds the upper index; for negative upper indices the entries with positive lower index are also zero. Whenever the lower index is zero its upper index is nonnegative, by monotonicity and feasibility of the bounds. The empty determinant is one.
+\begin{theorem}
+The number of 321-avoiding linear extensions of $P$ is
+\[
+A_{321}(P)=\sum_{W\subseteq[N]}D_P(W).
+\]
+For the alpha and beta combs the sole parent of a nonroot label is given respectively by
+\[
+p_\alpha(b)=\begin{cases}b-1&2\le b\le s,\\b-s&b>s,\end{cases}
+\qquad
+p_\beta(b)=\begin{cases}b-t&b>1,\ b\equiv1\pmod t,\\b-1&\text{otherwise},\ b>1.\end{cases}
+\]
+The alpha sum may be restricted to $W\subseteq\{s+1,\ldots,st\}$.
+\end{theorem}
+\begin{proof}
+For a 321-avoiding permutation let $W$ be its values other than right-to-left minima. They occur in increasing order: any descent among them followed by the smaller later value of the second would form 321. The complement also occurs in increasing order. Every value $w\in W$ has all preceding values smaller than $w$ (otherwise they and a later smaller value form 321), and at least one smaller value lies later. Its position $i$ thus satisfies $i<w$. Conversely $i<w$ implies a smaller value occurs later by the pigeonhole principle. Hence $W$ is precisely the set of values at strict excedance positions.
+
+Choose $W$ and $i_1<\cdots<i_k$ with $i_j<w_j$. Place $w_j$ at $i_j$ and fill the other positions with the complementary values in order. This avoids 321, being the union of two increasing subsequences. Each $W$ value is not a right-to-left minimum. A complementary value cannot have a smaller later complementary value, and if it has a smaller later $W$ value then that value's own smaller later value forms 321, again impossible. Thus this is a bijection for fixed $W$.
+
+For a cover $a<_P b$, one has $a<b$. The cover holds automatically when both labels are in the same class. If $a\in W$ and $b\notin W$, it holds since $b$ cannot have the smaller $a$ later. Only $a\notin W,b=w_j\in W$ needs a constraint. There are exactly $i_j-j$ complementary values before $w_j$, namely the smallest such values. So this cover is respected exactly when
+\[
+i_j-j\ge a-|W\cap[a]|.
+\]
+Set $x_j=i_j-j$. The constraints are precisely $\ell_j\le x_j\le u_j$ with $x_1\le\cdots\le x_k$. The bounds are monotone and the positions lie in $[N]$. The classical Kreweras determinant \cite[Thm.~10.7.1, Eq.~(10.41)]{kratt} evaluates this bounded lattice-path count as $D_P(W)$. All covers suffice; summing the disjoint classes proves the formula. The comb parents follow directly from the labeling; the alpha spine cannot contain excedance values because every smaller label precedes each spine value.
+\end{proof}
+This is a nonrecursive finite subset sum, not a closed product or a polynomial-time algorithm.
+
+\section{A partial result on the separate growth question}
+For $a_s=A_{321}(K^\alpha_{s,2})$ we prove $\lim_{s\to\infty}a_s^{1/s}=27/4$. Here Defant's exact two-row characterization \cite[Thm.~3.3]{defant} says that, writing $w_j=s+v_j$, one needs
+\[
+v_j+j\le i_j\le s+v_j-1.
+\]
+Ignoring restrictions beyond equal cardinalities gives the known upper bound $\sum_k\binom{s}{k}\binom{2s}{k}=\binom{3s}{s}$, hence $\limsup a_s^{1/s}\le27/4$.
+
+For a lower bound fix $0<\epsilon<1/4$ and an integer $B>3/\epsilon$. For all sufficiently large $s$ put
+\[
+m=3B\left\lfloor\frac{(1-2\epsilon)s}{3B}\right\rfloor,\quad
+L=m/B,\quad q=\lceil\epsilon s\rceil.
+\]
+Then $L$ is divisible by three, $L<\epsilon s/3$, $q+2m\le2s$, and $m/s\to1-2\epsilon$. Split $[m]$ into $B$ consecutive blocks of length $L$, and $[2m]$ into corresponding blocks of length $2L$. In each choose independently $2L/3$ values and $2L/3$ positions, shifting the latter by $q$. For index $j$ in block $h=0,\ldots,B-1$,
+\[
+hL+1\le v_j\le(h+1)L,\quad
+q+2hL+1\le i_j\le q+2(h+1)L,\quad
+2hL/3+1\le j\le2(h+1)L/3.
+\]
+Consequently $i_j-v_j-j\ge q+(h/3-5/3)L+1>0$, and $s+v_j-1-i_j\ge s-q-(h+2)L\ge s-q-m-L>0$. Thus every pair of independent choices is admissible, giving
+\[
+a_s\ge\left[\binom L{2L/3}\binom {2L}{2L/3}\right]^B.
+\]
+Stirling's formula for fixed $B$ and $s\to\infty$ yields
+$\liminf s^{-1}\log a_s\ge(1-2\epsilon)(H(2/3)+2H(1/3))=(1-2\epsilon)\log(27/4)$, where $H$ is binary entropy in natural units. Letting $\epsilon\downarrow0$ gives the claimed equality. The separate growth question at fixed $t>2$ remains unresolved here.
+
+\section{Related work and scope}
+Defant's Theorems 3.3--3.5 give the exact two-row alpha characterization, a general sufficient condition and growth bounds, and a recursive beta enumeration. Our formula uses the exact complementary rank of every lower cover and the classical determinant; it does not claim either ingredient of permutation or path counting in isolation as new. Defant's previously solved simultaneous 231/321 avoidance question is distinct. The exact two-row OEIS sequence is A234282, and the length-three teeth alpha sequence is A234283. The main and archive priority checks located no exact general formula matching the present result; this is not a claim of exhaustive priority. The two-row growth theorem is a partial answer to a separate question, not another full solved question.
+
+\section*{AI Usage}
+OpenAI Dot developed the complementary-rank constraints and the synchronized-block lower bound, checked the primary and related literature, and performed small exact arithmetic checks. No human or Lean verification is claimed.
+This note is part of the SLOP project~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root review by OpenAI Dot independently checked the original question, the canonical two-class encoding and cover constraints, the determinant theorem and its conventions, and the entropy lower bound. The mathematical and source audit passed.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,141 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Three neutral-delay stability questions of Berezansky and Braverman (2019)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer three questions on scalar neutral differential equations posed by Berezansky and Braverman in 2019. First, their \(1/2\) bound on the neutral coefficient is optimal uniformly over admissible bounded variable delays. Second, their conjectured dominance criterion is false even with constant coefficients, strict margins and constant positive delays; the same periodic solution contradicts the cited 1985 theorem of Gopalsamy as printed. Third, a neutral equation may have a strictly positive solution and a nondecaying periodic solution simultaneously. A supplementary sharp criterion for instantaneous damping characterizes convergence uniformly over measurable retarded arguments tending to infinity.
+\end{abstract}
+
+\begin{slopquestion}
+Paraphrase of the original questions. Berezansky and Braverman~\cite{bb2019} ask in \S6, item (1), whether the strict bound \(\|a\|_\infty<1/2\) in Corollary 4.3 can be replaced by \(\|a\|_\infty<\lambda\) for any \(\lambda>1/2\). Item (3) asks if
+\[
+ x'=-a(t)x(h_0(t))+b(t)x(h(t))+c(t)x'(g(t))
+\]
+is exponentially stable when \(a(t)\ge a_0>0,\ |b(t)|\le a_0,\ |c(t)|\le c_0<1\), and \(\int_{h_0(t)}^t a(s)\,ds\le 1/e\) eventually. This extends the conjecture immediately following Proposition 2.6. Item (4) asks whether the existence of a nonoscillatory solution of \(x'-a(t)x'(g(t))+b(t)x(h(t))=0\) with bounded delays, \(|a(t)|\le a_0<1\), and \(b(t)\ge b_0>0\), implies exponential stability.
+\slopquestionsource{\href{https://arxiv.org/pdf/1904.12888\#page=25}{Berezansky--Braverman, \S6, items (1), (3), (4), arXiv pp.\ 25--26 (2019)}; see also Proposition 2.6 and the conjecture following it, pp.\ 4--5. Corollary 4.3 is on p.\ 12.}
+\end{slopquestion}
+
+\section{Counterexample to the dominance conjecture}
+Consider
+\[
+ x'(t)=-x(t)+\frac{1}{\sqrt2}x(t-7\pi/4)
+                 +\frac{1}{\sqrt2}x'(t-\pi/4).
+\]
+The function \(x(t)=\cos t\) is a solution: both delayed terms equal \((\cos t-\sin t)/2\) after multiplication by their coefficients. Consequently the right-hand side is \(-\sin t=x'(t)\).
+All coefficients are smooth, the delayed-state coefficient is strictly smaller than the damping \(1\), and the neutral coefficient has absolute value \(1/\sqrt2<1\). Both delayed arguments are translations and tend to infinity. In item (3) set \(h_0(t)=t\), so its integral restriction is satisfied with zero. The same example refutes the claim in Proposition 2.6 and the following conjecture, grouped here with item (3).
+
+This is also a counterexample to the scalar case of Gopalsamy's theorem~\cite{gopalsamy1985}, p.\ 34, equations (2.1)--(2.4), which the 2019 proposition cites. In that notation \(a_{11}=-1,\ b_{11}=c_{11}=1/\sqrt2\); condition (i) is satisfied by constant bounded coefficients, condition (ii) by \(c_1^*=1/\sqrt2\), and condition (iii) by \(\alpha=1,\ \beta=1-1/\sqrt2>0\). The smooth history on the finite lag interval has bounded integrable derivative. Thus the original printed theorem, not just its later transcription, is contradicted.
+
+For comparison, classical characteristic-root analysis~\cite{hale1993} gives the exact independent \emph{constant}-lag criterion for constant \(a>0,\ |b|<a,\ |c|<1\):
+\[
+ \begin{gathered}x'=-ax+b\,x(t-\tau)+c\,x'(t-\sigma),\\
+ \text{exponentially stable for every fixed pair }\tau,\sigma\\
+ \Longleftrightarrow (b/a)^2+c^2<1.\end{gathered}
+\]
+Indeed the strict inequality gives
+\[
+ |b e^{-z\tau}+cz e^{-z\sigma}|
+ \le |b|+|c||z|<\sqrt{a^2+|z|^2}\le |a+z|
+ \qquad(\Re z\ge0).
+\]
+There are no characteristic roots in the closed right half-plane, and the neutral difference part is stable since \(|c|<1\); the standard neutral spectral theorem gives exponential stability for each fixed pair. Conversely at or above the circle both \(b,c\ne0\), and \(|b|+|c|\omega=\sqrt{a^2+\omega^2}\) has a positive solution by continuity and Cauchy--Schwarz equality at \(\omega=a^2|c|/|b|\) for the corresponding ratio maximum. Choose the two lags separately so that both terms have the phase of \(a+i\omega\). Then \(e^{i\omega t}\) solves the complexified equation. This calculation is classical spectral context, not a new general spectral criterion.
+
+\section{Sharp robustness for variable delays}
+Write the damping as \(d>0\) to avoid confusing it with the original neutral coefficient. Consider
+\begin{equation}\label{eq:robust}
+ x'(t)=-d x(t)+b(t)x(h(t))+c(t)x'(g(t)),\qquad
+ |b(t)|\le B,\quad |c(t)|\le C<1.
+\end{equation}
+The retarded arguments \(h,g\) are measurable, satisfy \(h(t),g(t)\le t\), tend to infinity, and \(g\) is nonsingular for Lebesgue measure (inverse images of null sets are null, as in source assumption (a3)). We use bounded histories and locally absolutely continuous solutions with locally essentially bounded derivative.
+
+\begin{theorem}\label{thm:frontier}
+Every solution of \eqref{eq:robust} converges to zero for all admissible choices of coefficients and arguments if and only if
+\[
+ B/d+2C<1.
+\]
+In the strict stable region, bounded lag lengths give uniform exponential stability. In the strict unstable region, one can take constant coefficients \(b=B,\ c=C\), bounded positive lag lengths, and a nonzero analytic periodic solution. At equality the assertion fails in the class allowing unbounded lag lengths.
+\end{theorem}
+
+\begin{proof}[Sufficiency]
+Set \(u=x'+dx\). For any finite interval \([0,T]\), writing \(U=\|u\|_{\infty,[0,T]}\), variation of constants gives
+\[
+ \sup_{0\le t\le T}|x(t)|\le |x(0)|+U/d,\qquad
+ \|x'\|_{\infty,[0,T]}\le d|x(0)|+2U.
+\]
+Together with the history bounds, and using nonsingularity of \(g\), this implies \(U\le K+(B/d+2C)U\), with \(K\) independent of \(T\) and linear in the history bound. Thus \(x,x',u\) are globally bounded. Put \(L=\lim_{T\to\infty}\|u\|_{\infty,[T,\infty)}\). Variation of constants on tail intervals yields \(\limsup_{t\to\infty}|x(t)|\le L/d\) and \(\lim_{T\to\infty}\|x'\|_{\infty,[T,\infty)}\le2L\). Since both arguments tend to infinity, \(L\le (B/d+2C)L\), hence \(L=0\).
+
+If \(t-h(t)\le H_1,\ t-g(t)\le H_2\), let \(y(t)=e^{\gamma t}x(t)\) for small \(\gamma>0\). The transformed equation has instantaneous damping \(d-\gamma\), neutral coefficient bounded by \(C'=C e^{\gamma H_2}\), and two state-lag coefficients with total absolute bound \(B'=B e^{\gamma H_1}+\gamma C e^{\gamma H_2}\). For small enough \(\gamma\), \(B'/(d-\gamma)+2C'<1\). The same finite-interval estimate bounds \(y\) uniformly; translating the initial time gives constants independent of it. This proves exponential stability.
+\end{proof}
+
+\begin{proof}[Strict instability]
+Construct a periodic real-analytic input \(u\) with period \(T\), \(u(t+T/2)=-u(t)\), \(|u|\le1\), for which the periodic solution
+\[
+ x(t)=\int_0^\infty e^{-ds}u(t-s)\,ds
+\]
+of \(x'+dx=u\) has \(A:=\max x=-\min x\) arbitrarily close to \(1/d\) and \(D:=\max x'=-\min x'\) arbitrarily close to \(2\). To see this, start with a continuous anti-periodic input taking value \(+1\) for a long interval of length \(L\), dropping linearly to \(-1\) over length \(\delta\), then repeating with reversed signs. The output satisfies \(|x|\le1/d,\ |x'|\le2\). At the end of the positive plateau \(x\ge (1-2e^{-dL})/d\); at the end of the subsequent short drop \(x\ge (1-2e^{-dL})/d-2\delta\), and \(x'=-1-dx\). Let \(L\) grow and \(\delta\) decrease, then approximate the input uniformly by real trigonometric polynomials, enforce anti-periodicity by taking half the difference of the two half-period translates, and normalize to supremum at most one. Changes in \(x,x'\) are bounded respectively by \(1/d\) and \(2\) times the input error. The resulting input and output are nonconstant trigonometric polynomials.
+
+If \(B/d+2C>1\), choose the input such that \(S=BA+CD>1\). The targets \(Au(t)/S,\ Du(t)/S\) lie strictly within the ranges of \(x,x'\). For either analytic periodic function \(F=x\) or \(F=x'\), choose a Borel right inverse \(s_F\) on its range with values in \([0,T]\): divide one period at its finitely many critical points, take the first available strictly monotone inverse branch, and assign arbitrary actual preimages at the finitely many remaining endpoint or critical values. For a nonconstant analytic input, the composition with this selector is locally a diffeomorphism off finitely many points per period: exclude critical times of the input and preimages of the finitely many critical or endpoint values of \(F\). On each remaining interval one fixed inverse branch is used and its derivative is nonzero. The inverse image of a Lebesgue-null set is therefore null, by covering these open intervals by compact subintervals on which the local inverse is Lipschitz.
+
+Set
+\[
+ \begin{split}
+ h(t)&=T(\lfloor t/T\rfloor-2)+s_x(Au(t)/S),\\
+ g(t)&=T(\lfloor t/T\rfloor-2)+s_{x'}(Du(t)/S).
+ \end{split}
+\]
+Both lag lengths lie in \([T,3T]\), and both arguments tend to infinity. The neutral argument is nonsingular by the preceding branch argument, including the countable set of period boundaries. These are prescribed functions of time, independent of the evolving solution variable. By construction
+\[
+ Bx(h(t))+Cx'(g(t))=BAu(t)/S+CDu(t)/S=u(t)=x'(t)+dx(t).
+\]
+If one coefficient vanishes, its unused argument may be any fixed positive lag. The nonconstant analytic periodic solution gives the asserted counterexample.
+\end{proof}
+
+\begin{proof}[Critical boundary with possibly unbounded lags]
+If \(C=0\), equality means \(B=d\) and \(x\equiv1\) suffices. Otherwise choose \(\epsilon_n=2^{-n-5}\), \(U_0=1\), \(U_{n+1}=(1-2\epsilon_n)U_n\), so \(U_n\downarrow U_*>0\). Use consecutive finite stages of length at least one, beginning with a historical stage indexed by \(0\) ending at time zero. On stage \(n\), solve \(x'+dx=u_n\) with inherited initial value, starting from zero at the beginning of stage \(0\). The continuous piecewise-linear input \(u_n\) starts and ends at zero, has no constant pieces, satisfies \(|u_n|\le U_n\), and uses long ramps from \((1-\eta)U_n\) to \(U_n\) and from \(-(1-\eta)U_n\) to \(-U_n\), with rapid reversals of sign in between. The initial and final ramps connect to zero. Since \(|x|\le U_0/d,\ |x'|\le2U_0\) throughout, the final state on a long positive ramp of length \(L\) is at least
+\[
+ [(1-\eta)U_n-((1-\eta)U_n+U_0)e^{-dL}]/d.
+\]
+Negative ramps give the opposite bound. During a reversal of length \(\delta\), the state moves at most \(2U_0\delta\). Choosing \(\eta\) small, \(L\) large, and \(\delta\) small, we obtain signed extrema on stage \(n\)
+\[
+ A_n:=\min(\max x,-\min x)\ge (1-\epsilon_n)U_n/d,\quad
+ D_n:=\min(\max x',-\min x')\ge2(1-\epsilon_n)U_n.
+\]
+For example, take \(\eta\le\epsilon_n/4\) and each of \(((1-\eta)U_n+U_0)e^{-dL}/U_n\) and \(2dU_0\delta/U_n\) at most \(\epsilon_n/4\). The derivative bound follows at the ends of the rapid reversals. These choices do not depend on the precise inherited state.
+
+For each stage \(n\ge1\), \(S_{n-1}=BA_{n-1}+CD_{n-1}\ge(1-\epsilon_{n-1})U_{n-1}>U_n\). Choose \(h(t),g(t)\) in stage \(n-1\) using right inverses there of \(x,x'\) at targets \(A_{n-1}u_n(t)/S_{n-1},\,D_{n-1}u_n(t)/S_{n-1}\). The ranges contain these targets. On every linear-forcing piece, \(x,x'\) extend analytically across that piece's finite endpoints. The finitely many critical, endpoint and flat values may be excluded; the nonflat linear input pieces have only finitely many preimages of them. The same inverse-branch argument as above proves the neutral argument nonsingular. The two arguments lie in the preceding stage and tend to infinity. The defining equation holds because the delayed contributions sum to \(u_n\). Stage junctions have continuous \(x'\), as the inputs start and end at zero. Extend the initial history by zero before stage \(0\). Finally \(\limsup |x|\ge U_*/d>0\). This establishes failure at equality in the class allowing unbounded lags, without asserting a bounded-lag equality result.
+\end{proof}
+
+\section{Exact answer to item (1)}
+Corollary 4.3 of~\cite{bb2019} already proves the strict bound \(1/2\) for the entire class in that corollary: \(b>0\) constant, \(b\tau\le1/e\), measurable bounded retarded arguments with the stated nonsingularity restriction, and \(\|a\|_\infty<1/2\). For any proposed \(\lambda>1/2\), choose \(C\in(1/2,\min(\lambda,1))\), let \(d=b=1,B=0\) in the strict-instability construction of Theorem~\ref{thm:frontier}, and put the source state argument equal to \(t\). This has state-lag bound zero (or any positive upper bound at most \(1/e\)). The equation \(x'-C x'(g(t))+x=0\) has a nonzero periodic solution and every stipulated hypothesis with \(\|a\|_\infty=C<\lambda\). Thus the best universal strict coefficient bound is exactly \(1/2\). The result does not exclude improvements using a small bound on the neutral lag, as in~\cite{bb2018}.
+
+\section{Counterexample to item (4)}
+Take
+\[
+ x'(t)+\tfrac12x'(t-2\pi)+\tfrac32x(t-\pi/2)=0.
+\]
+Here the source neutral coefficient is \(a=-1/2\), which is expressly allowed by its absolute-value condition, \(b=3/2>0\), and both constant positive lags satisfy all assumptions. The function \(x=\cos t\) solves the equation. Another solution is \(x=e^{-rt}\) for some \(r>0\): substitution asks for
+\[
+ r(1+\tfrac12e^{2\pi r})-\tfrac32 e^{\pi r/2}=0.
+\]
+The continuous left-hand side is negative at zero and tends to positive infinity, so a positive root exists. The positive solution is nonoscillatory and indeed decays, but the periodic solution does not. Histories are smooth and bounded on the finite lag interval; if defined on the whole past, the exponential history can be smoothly boundedly extended beyond the used interval. This refutes the question as stated, not a version with an additional \(a\ge0\) restriction or positive fundamental function.
+
+\section{Related Work and Scope}
+The three counted questions are items (1), (3), and (4); the earlier variable-delay conjecture and its extension in item (3) are grouped together, and the 1985 statement is a theorem, not an additional open question. The sufficient \(1/2\) bound and classical small-gain and spectral methods predate this note. The authors' 2018 work~\cite{bb2018} uses an infinite-delay transformation and imposes bounds involving the neutral lag; this already addresses the direction in item (2), which is not counted here. Their 2020 solution-estimate paper~\cite{bb2020} repeats a question on improving the \(1/2\) bound; we do not count that repetition. Their 2021 systems paper~\cite{bb2021} develops further sufficient tests. The elementary counterexamples above directly address the literal 1985 and 2019 statements; the arbitrary measurable-delay sharpness construction does not assert analogous necessity under smooth or monotone delay restrictions. We found no equivalent specific correction in the checked literature but do not claim exhaustive historical priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the proofs, checked the cited primary statements and prepared this note. No formal Lean verification, human peer review or experiments are claimed.
+
+This note is part of the SLOP project~\cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate root OpenAI Dot mathematical review independently checked the three source questions, the original 1985 theorem hypotheses, the analytic periodic construction and nonsingularity of the delay, the small-gain and critical-boundary estimates, and the simultaneous periodic/positive exponential solutions. This review passed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

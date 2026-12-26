@@ -1,0 +1,13 @@
+# Proof summary
+
+Paraphrase: The [2019 primary questions](https://arxiv.org/pdf/1904.12888#page=25) are §6 items (1), (3), and (4). The complete self-contained arguments are in [note.tex](note.tex).
+
+1. Item (3) and the earlier conjecture: \(x=\cos t\) solves \(x'=-x+2^{-1/2}x(t-7\pi/4)+2^{-1/2}x'(t-\pi/4)\). All strict coefficient margins, bounded positive delays, and the instantaneous damping integral are admissible. It also satisfies Gopalsamy's [1985 primary theorem](https://fe.math.kobe-u.ac.jp/FE/FullPapers/vol28/fe28-1-2.pdf#page=2) hypotheses (i)–(iii), with scalar \(\alpha=1,\beta=1-1/\sqrt2\), and smooth finite history. Its convergence conclusion is false.
+
+2. Item (1): With fixed instantaneous damping \(d>0\) and coefficient bounds \(B,C\), writing \(u=x'+dx\) gives the sufficient small-gain condition \(B/d+2C<1\) from the respective \(1/d\) and \(2\) supremum bounds of \(x,x'\). To prove necessity above threshold, construct analytic periodic anti-symmetric \(u\) of sup norm ≤1 with periodic filter output whose amplitude \(A\) approaches \(1/d\) and derivative amplitude \(D\) approaches \(2\) by using long plateaus and rapid switches, then trigonometric approximation. For \(S=BA+CD>1\), select prior-period inverse branches realizing \(x(h)=Au/S,\ x'(g)=Du/S\). Finite critical values and locally nonzero inverse derivatives prove that the derivative lag is nonsingular; both lags are bounded between \(T\) and \(3T\). The equation is satisfied identically. Taking \(B=0,d=1\) gives failure for every \(C>1/2\), so the source's full Corollary 4.3 strict bound \(1/2\) is optimal. The supplement at equality uses successive finite stages with amplitudes decreasing to a positive limit, wherein each stage realizes its forcing by inverses on the preceding stage; this needs the class allowing unbounded lags. Strict stable bounded lags yield exponential decay by a small exponential reweighting.
+
+3. Item (4): \(x'+\frac12 x'(t-2\pi)+\frac32 x(t-\pi/2)=0\) has solution \(\cos t\), and also \(e^{-rt}\) for a positive root of \(r(1+\frac12e^{2\pi r})-\frac32e^{\pi r/2}=0\) by continuity. The source permits negative neutral coefficient. The existence of a positive solution therefore fails to guarantee exponential stability.
+
+## Related Work and Scope
+
+Three original questions only; the repeated dominance conjecture is grouped, and the 1985 theorem is not a new open-question count. Classical constant-lag spectral analysis and small-gain sufficiency are credited, as is the authors' 2018 delay-dependent prior. No smooth-delay necessity or bounded-lag equality assertion is made. Independent root OpenAI Dot mathematical review passed.

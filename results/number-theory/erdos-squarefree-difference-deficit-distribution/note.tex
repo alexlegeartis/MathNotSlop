@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The limiting deficit of the squarefree difference set (1986)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(V(x)\) count the distinct positive differences of squarefree integers strictly between \(1\) and \(x\). We prove that \(x-V(x)\) has a proper limiting distribution on the positive integers. Its tail is \(\exp(-\Theta(t\log t))\). This establishes Erd\H{o}s's proposed point densities, vanishing tail, and bounded deficit infinitely often.
+\end{abstract}
+\begin{slopquestion}
+Do the sets of integers \(x\) satisfying \(V(x)=x-t\) have natural densities for each \(t\), and does the density of \(V(x)<x-t\) tend to zero as \(t\to\infty\)? Is \(V(x)>x-C\) infinitely often for some constant \(C\)?
+\slopquestionsource{\href{https://users.renyi.hu/~p_erdos/1986-16.pdf\#page=5}{Erd\H{o}s (1986), p.~229}~\cite{erdos1986}; see also the parallel version~\cite[pp.~55--56]{erdos1986orsay}.}
+\end{slopquestion}
+For a set \(S\) of positive integers, let \(d(S)=\lim_{X\to\infty}X^{-1}\#(S\cap[1,X])\) when the limit exists, and let \(\overline d(S)\) denote the upper density.
+
+\begin{theorem}
+Put \(D(x)=x-V(x)\). There are \(d_t\ge 0\), \(t\ge 1\), satisfying \(\sum_{t\ge1}d_t=1\) and \(d(D=t)=d_t\). Moreover,
+\[
+ d(D>t)=\exp(-\Theta(t\log t)).
+\]
+In particular, \(V(x)>x-C\) on a set of positive density for some integer \(C\). The limiting distribution has unbounded support and all moments finite.
+\end{theorem}
+
+\section{A uniform bound for distant missing differences}
+For \(1\le h<x\), put \(y=x-h\). The difference \(h\) occurs precisely when some \(2\le a\le y-1\) has both \(a\) and \(h+a\) squarefree. Call \(y\) missing otherwise. Then
+\begin{equation}
+ D(x)=1+\sum_{y=1}^{x-1}\mathbf 1_{\{y\text{ missing at }x\}}.
+ \label{deficit}
+\end{equation}
+For \(y\ge 10^5\), each prime \(p\le\sqrt y\) excludes at most \(2(y/p^2+1)\) choices of \(a\) by the conditions \(p^2\mid a\) or \(p^2\mid h+a\). The sum of reciprocal prime squares satisfies
+\[
+ \sum_p p^{-2}\le \frac14+\sum_{\substack{m\ge3\\m\text{ odd}}}m^{-2}
+ =\frac{\pi^2}{8}-\frac34<\frac12.
+\]
+At least
+\[
+ \left(\frac52-\frac{\pi^2}{4}\right)y-2\sqrt y-2\ge y/50
+\]
+choices survive, using \(\pi<22/7\) and \(y\ge10^5\). Each surviving \(a\) is already squarefree. If \(y\) is missing, every corresponding \(h+a\) must be divisible by the square of a prime larger than \(\sqrt y\).
+
+Let \(E_Y\) denote the event that some missing \(y\) lies in \([Y,2Y]\), with \(y<x\). For \(Y\ge10^5\), each \(x\in E_Y\) therefore has at least \(Y/50\) distinct positive integers \(m\) in \((x-2Y,x)\) divisible by \(p^2\) for some prime \(p>\sqrt Y\). Among \(m\le X\) the total number of such eligible integers is at most
+\[
+ \sum_{p>\sqrt Y}\left\lfloor X/p^2\right\rfloor
+ \ll X/\sqrt Y.
+\]
+Each \(m\) occurs in at most \(2Y\) of the windows. Double counting thus gives
+\[
+ \#\{x\le X:x\in E_Y\}\ll X/\sqrt Y.
+\]
+Summing over \(Y=M,2M,4M,\ldots\) (terms with \(Y>X\) vanish) proves, uniformly in \(X\ge1\),
+\begin{equation}
+ X^{-1}\#\{x\le X:\text{some missing }y\ge M\}\ll M^{-1/2}.
+ \label{uniform}
+\end{equation}
+
+\section{Point densities and tightness}
+Fix \(M\), and for \(x>M\) define \(D_M(x)=1+\sum_{y=1}^M\mathbf 1_{\{y\text{ missing at }x\}}\). Its value depends only on finitely many squarefree statuses of \(x-r\), \(1\le r\le M-2\), because \(h+a=x-(y-a)\). If the squarefree tests are truncated to primes \(p\le P\), the resulting pattern is periodic modulo \(\prod_{p\le P}p^2\). The upper density of disagreement with the actual pattern is at most \(M\sum_{p>P}p^{-2}\); this follows by counting shifted multiples of \(p^2\) below \(X\), with the finitely many nonpositive shifts omitted. Letting \(P\to\infty\) proves existence of every finite-shift pattern density, in the classical fixed-shift form of Mirsky's theorem \cite{mirsky1947}.
+
+In particular \(d(D_M=t)\) exists for each \(t\). By \eqref{uniform}, the upper density of disagreement between \(D\) and \(D_M\) is \(O(M^{-1/2})\). Thus the upper and lower densities of \(D=t\) differ by at most \(O(M^{-1/2})\), for every \(M\). Their common limit \(d_t\) exists. Also \(D_M\le M+1\), so the mass of \(D>M+1\) is \(O(M^{-1/2})\) in upper density. This proves \(\sum_t d_t=1\), and the tail density exists as the complement of a finite union of point events.
+
+\section{The limiting tail}
+For fixed \(Y\ge10^5\), the event \(E_Y\) implies at least \(Y/50\) distinct integers in \((x-2Y,x)\) divisible by squares of primes \(p>\sqrt Y\). Each such prime square can divide at most two of these integers. Hence at least \(m_Y=\lceil Y/100\rceil\) distinct primes hit the window.
+
+For each \(p>\sqrt Y\), let \(I_p\) indicate that at least one of \(x-r\), \(1\le r\le2Y-1\), is divisible by \(p^2\). The limiting joint law for a finite collection of these indicators consists of independent Bernoulli variables by the Chinese remainder theorem. Their means are bounded by \(\min(1,2Y/p^2)\). The upper density of a hit by any \(p>P\) in the fixed window is at most \(2Y\sum_{p>P}p^{-2}\), tending to zero. Consequently the limiting law of the number \(Z\) of hits is obtained by the infinite collection, with mean
+\[
+ \lambda_Y\le2Y\sum_{p>\sqrt Y}p^{-2}\ll\sqrt Y.
+\]
+For a finite collection, independence gives \(\mathbb E\binom Z{m_Y}\le\lambda_Y^{m_Y}/m_Y!\). Markov's inequality and \(m!\ge(m/e)^m\), followed by removal of the truncation, imply
+\[
+ d(Z\ge m_Y)\le(e\lambda_Y/m_Y)^{m_Y}
+ \ll e^{-cY\log Y}.
+\]
+The event \(E_Y\) itself has a natural density by the finite-shift argument, so the same upper bound applies to \(d(E_Y)\).
+
+When \(D>t\), at least \(t\) values of \(y\) are missing, and some missing \(y\ge t\). Take the union of \(E_{2^jt}\), \(j\ge0\). For a finite union its upper density is bounded by the sum of densities, and the remaining infinite union starting at \(j=J+1\) has upper density \(O((2^{J+1}t)^{-1/2})\) by \eqref{uniform}. Letting \(J\to\infty\) gives
+\[
+ d(D>t)\ll \sum_{j\ge0}e^{-c2^jt\log(2^jt)}
+ \ll e^{-c't\log t}.
+\]
+For the lower bound choose the first \(t\) primes \(p_1,\ldots,p_t\) and impose \(x\equiv j\pmod{p_j^2}\), \(1\le j\le t\). This arithmetic progression has density \(\prod_{j=1}^t p_j^{-2}\). For every sufficiently large \(x\) in it, \(x-1,\ldots,x-t\) are non-squarefree. Every \(y\le t+2\) is therefore missing: any candidate large summand would be \(x-r\), \(1\le r\le y-2\le t\). Equation \eqref{deficit} yields \(D>t\). By the prime number theorem,
+\[
+ d(D>t)\ge \prod_{j=1}^t p_j^{-2}
+ = e^{-(2+o(1))t\log t}.
+\]
+This completes the proof. The claim that all moments exist concerns the limiting law, not convergence of empirical moments.
+
+\section*{Related work and scope}
+The original question is a statement about differences of squarefree integers, not the separate question on prime differences or gaps between consecutive squarefree integers. The finite-pattern density input is classical \cite{mirsky1947}. The additional step is uniform control of distant missing differences, which permits a proper limiting law and the tail estimate. Erd\H{o}s noted that he had not worked through the details. We found no exact prior resolution in the checked modern archives; this is not an exhaustive priority guarantee.
+
+\section*{AI usage declaration}
+The mathematical argument, literature search and manuscript preparation were carried out by OpenAI Dot.
+This note is part of the SLOP project~\cite{kravatskiy2026slop}.
+\section*{AI review}
+An independent review within OpenAI Dot checked the primary source, the squarefree screening, dyadic window estimate, limiting densities, prime-hit factorial moments and lower bound. No human peer review or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
