@@ -1,28 +1,24 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\title{Balanced assortments minimize the expected final forced stock}
+\title{Balanced assortments: an independently rediscovered Gamma proof and priority correction}
 \author{Alexey Kravatskiy}
-\slopcredit{Research led by OpenAI Dot}
 \date{26 December 2026}
+\slopcredit{Research led by OpenAI Dot}
 \newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove the 2024 conjecture of Gutiérrez and Subercaseaux that evenly splitting inventory minimizes the expected number of unhappy conference attendees in their uniform-choice model. An independent Poisson-clock representation turns the objective into the expected spacing of the largest two Gamma completion times. A one-dimensional integration-by-parts argument strengthens the objective comparison to increasing convex order upon transferring one item from a largest pile to any pile smaller by at least two. This yields exactly the balanced optimal vectors for all parameters, and settles the related fixed-total-inventory symmetric choice special case of Zhang, Ma and Topaloglu.
+\textbf{Priority correction.} The 2024 balanced-assortment conjecture was already proved independently by Zhou, Wang and Zhang and by Correa, Kiwi, Livanos, Eilon Solan and Ron Solan in 2026. A later MathOverflow answer gives essentially the unshifted Gamma integration-by-parts argument reproduced here. We independently rediscovered that argument and its shifted stop-loss form in December 2026. The prior coupling proof implies first-order stochastic dominance, stronger than the increasing convex order derived here. The proof is retained for historical comparison, not a new solution; no prize or firstness is claimed.
 \end{abstract}
 \section{Original question}
-Gutiérrez and Subercaseaux \cite[p.~3, Conjecture~1]{GS} state the following conjecture.
+Gutiérrez and Subercaseaux \cite[p.~3, Conjecture~1]{GS} ask whether, for any numbers \(N,K\), the optimal initial assortment can be chosen with spread at most one. Under their Model~1, a stock vector \((n_1,\ldots,n_K)\) has nonnegative integer entries summing to \(N\); an item is repeatedly removed from a uniformly chosen nonempty stock, until at most one stock remains. Let \(U\) be the remaining stock. This equals the number of unhappy attendees who have no choice of type. The problem was presented by Will Ma in 2022 \cite[p.~4]{GS}; the paper proves the cases \(K=2,3\) and leaves the general case open.
+
+The original paper advertised a historical USD100 first-solution offer on p.~19. Both full prior solutions appeared in 2026 before our independent derivation. This note contributes zero newly solved original questions, makes no prize claim, and the payout status is unknown.
+
 \begin{slopquestion}
 For any integers $N,K$, there is an initial assortment $n_1^\star,\ldots,n_K^\star$ that minimizes $\mathbb E[u(n_1^\star,\ldots,n_K^\star)]$ such that $\max_{i,j}|n_i^\star-n_j^\star|\le 1$.
 \slopquestionsource{\href{https://arxiv.org/pdf/2403.03330\#page=3}{Gutiérrez--Subercaseaux, Conjecture~1 (2024).}}
-\end{slopquestion} Under their Model~1, a stock vector \((n_1,\ldots,n_K)\) has nonnegative integer entries summing to \(N\); an item is repeatedly removed from a uniformly chosen nonempty stock, until at most one stock remains. Let \(U\) be the remaining stock. This equals the number of unhappy attendees who have no choice of type. The problem was presented by Will Ma in 2022 \cite[p.~4]{GS}; the paper proves the cases \(K=2,3\) and leaves the general case open.
-
-The authors state in \cite[p.~19]{GS} that they offer:
-\begin{center}
-\emph{a reward of 100 US dollars to the first person or group that proves or refutes the conjecture}.
-\end{center}
-The author publication list \cite{authorpage} still displays the offer in the abstract. No deadline is printed in the paper. Current reward eligibility, acceptance and firstness are not asserted here.
-
+\end{slopquestion}
 \section{Proof}
 \begin{theorem}
 For every \(N\ge0\), \(K\ge1\), the vectors minimizing \(\mathbb E U\) are exactly those with all pairwise stock differences at most one. More strongly, let \(U'\) be the forced residual after moving one item from a largest pile of size \(m\) to another pile of size \(b\le m-2\). For each integer \(\ell\ge0\),
@@ -131,21 +127,26 @@ Indeed the unsold inventory is the excess of failures among the remaining custom
 \[
  g(w+1)-g(w)=q\,\mathbb P(\mathrm{Bin}(d+w,q)\ge d).
 \]
-This is nonnegative and nondecreasing, so \(g\) is increasing convex, with \(g(1)-g(0)=q^{d+1}>0\). The theorem shows that balanced stocks maximize expected total sales, uniquely up to permutation, and likewise the fixed-total-stock equal-margin revenue objective. This proves their stated special even-splitting conjecture for \(K\ge2\); \(K=1\) is trivial. The increasing-convex strengthening is needed here, since monotonicity of the conditional-sales function in the number already sold is not in general sufficient to compare expectations from their means alone.
-\section{Related work and scope}
-The original paper \cite{GS} builds on Banach's matchbox problem and its extensions; its Idea~1 is the balancing transfer and its Theorems~3 and 12 establish \(K=2,3\). The Poisson embedding and Gamma completion clocks are classical probability. The new mechanism is the integration-by-parts bound \eqref{eq:ibp} using the largest donor and monotone truncated tail/density ratios. It is not a claim that arbitrary transfers from a nonlargest donor improve the objective.
+This is nonnegative and nondecreasing, so \(g\) is increasing convex, with \(g(1)-g(0)=q^{d+1}>0\). The theorem shows that balanced stocks maximize expected total sales, uniquely up to permutation, and likewise the fixed-total-stock equal-margin revenue objective. This gives the stated special even-splitting result for \(K\ge2\); \(K=1\) is trivial. The mean comparison alone does not generally imply a comparison of the expected nonlinear sales loss. However the earlier coupling implies first-order stochastic dominance, which suffices for this corollary; it is prior-implied.
+\section{Priority correction and related work}
+The original paper \cite{GS} establishes \(K=2,3\) and proposes balancing transfers. Subsequently Zhou, Wang and Zhang \cite{ZWZ} proved the full result using independent exponential clocks and Erlang completion times (SSRN posted January 2026; journal online April 7, 2026). Independently, Correa, Kiwi, Livanos, Eilon Solan and Ron Solan \cite[Theorem~1]{CKLSS} proved it using a coupling, first posted February 13, 2026 and published September 2026. The MathOverflow answer by jvvk \cite{MO} (October 4, revised October 5, 2026) acknowledges both papers, and contains essentially our unshifted Gamma-gap integration-by-parts proof, including the same tail-to-density comparison. We had missed these results in earlier searches and found them after the December 2026 derivation and source commit. No new historical-question count is warranted.
 
-The revenue corollary addresses only the special case explicitly stated in the conclusion of Zhang, Ma and Topaloglu \cite{ZMT}; it does not claim even splitting for general symmetric random-utility models, heterogeneous margins, or total stock larger than the customer horizon. The author-hosted manuscript is dated September 19, 2024; the journal article appeared in 2025.
+The argument of \cite{CKLSS} yields a stronger comparison by replacing \(f(\mathbf n)=\mathbb E X_{\mathbf n}\) with \(f_g(\mathbf n)=\mathbb E g(X_{\mathbf n})\) for any nondecreasing function \(g\) on the finite residual range. Lemma~2 uses equality in distribution under symmetry on the first event and pathwise domination on the second, so it remains valid non-strictly. Lemma~4 uses the linear recursion and \(f_g(r,1)\le g(r+1)=f_g(r+1,0)\), and its induction remains valid non-strictly. In Lemma~6 the equalities are distributional or pathwise, and item (ii) follows from the same two-bin coupling. The conditional identities (7) are likewise distributional. Lemmas~7--8 compare probabilities of paired configurations independently of the payoff. In (8), using the generalized Lemma~4 and two-bin recursion, the paired difference is bounded below by
+\[
+\tfrac12(P_+-P_-)\,[g(r)-f_g(r-1,1)]\ge0,
+\]
+where \(P_+=\mathbb P(F^{r,1}_{1,j}\setminus C_a)\) and \(P_-=\mathbb P(F^{1,r}_{1,j}\setminus C_a)\), with \(P_+\ge P_-\) by Lemma~8. The bracket is nonnegative because no terminal residual in the state \((r-1,1)\) exceeds \(r\). The single-positive-bin case is pathwise. This yields first-order stochastic dominance for the transfer, and thus the non-strict stop-loss and monotone revenue comparisons are already implied by the prior proof.
 
-The Gamma order-statistics literature compares sample maxima under shape and scale majorization \cite{gamma}, not the expected gap between the largest two completion times under these stock transfers. Targeted searches of current literature, the project catalog, the complete Left to Solve and VibeMathed snapshots, and indexed preprint archives revealed no equivalent proof in the material checked. This is not a guarantee of absolute firstness.
+The strict stop-loss inequalities are retained as an explicit Gamma-calculation verification. The prior theorem already answers the original question, and its coupling gives the stronger non-strict distributional comparison. We make no separate novelty claim for the strict version or the revenue application.
+
+The comparison applies only to largest-donor transfers and the special fixed-total, deterministic-consideration-set revenue model of Zhang, Ma and Topaloglu \cite{ZMT}; no general symmetric random-utility model claim is made. Their author manuscript dated September 19, 2024 is earlier than the 2026 prior solutions and does not establish current novelty.
 
 \section*{AI Usage}
-OpenAI Dot developed the Gamma-spacing reduction and integration-by-parts proof, checked the exact original question, the stated reward and related literature. No human derivation, formal verification or reward acceptance is claimed.
+OpenAI Dot developed the Gamma proof and initially missed the exact prior. After discovering it, Dot corrected the priority classification and compared the earlier coupling. No human derivation, formal verification or reward acceptance is claimed.
 
 \section*{AI Reviewers}
-A separate root OpenAI Dot reasoning pass independently checked the exact primary statement and offer, the pairwise probability identity, tail/density comparison, boundary terms and derivative simplification, including zero-stock cases. A second independent root pass audited the full truncated-tail proof and convex revenue reduction. Both passed the mathematical audit.
+Two separate OpenAI Dot reasoning passes checked the exact question, Gamma identities, boundary terms, zero-stock cases, strict stop-loss and revenue reduction. The audits establish mathematical correctness, not priority.
 
-\nocite{kravatskiy2026slop}
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

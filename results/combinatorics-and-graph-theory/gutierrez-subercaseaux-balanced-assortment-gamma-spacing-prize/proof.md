@@ -1,9 +1,9 @@
+# Priority correction
+
+Original solved-question count: **0**. Original 2024 conjecture already solved by Zhou–Wang–Zhang, Operations Research 74(4), 2001–2012 (2026), DOI 10.1287/opre.2025.2228 (SSRN posted Jan 2026; journal online Apr 7); Correa et al., Stochastic Systems 16(3), 307–313 (2026), DOI 10.1287/stsy.2026.0149, arXiv2602.12523 first Feb 13. Oct 4–5 2026 MathOverflow answer by jvvk has the same unshifted proof. The prior coupling applies to every increasing objective and thus proves FOSD; non-strict stop-loss and restricted revenue are prior-implied; no separate novelty claim is made for strictness. No award or payout claim. Earlier root mathematical review remains valid, not priority verification. The archived independent discovery proof below is retained explicitly as historical, not an original solve.
+
 # Proof
 
 The complete unified proof is in `note.tex`, Section 2; the original prize conjecture is the ell=0 case. Independent unit-rate Poisson clocks give expected positive-part residual as the integral of the probability exactly one stock survives and exceeds ell. Under a largest-to-smaller transfer, the modified pair CDF product increment D is positive. For the other piles, monotonic truncated Gamma tail/density gives QR_ell≤cQ′ with c=S_{m−ell}/f_m. Integration by parts (vanishing endpoint) and exact differentiation reduce the difference to the sum of three nonpositive terms, strictly negative when ell<m. Repeated balancing gives increasing convex order and the unique balanced multiset. The revenue corollary uses the convex conditional loss E[(Bin(T−N+w,1/K)−(T−N))_+] and is restricted to fixed total N≤T and symmetric consideration-set size K−1.
 
 Source and reward status, related work and two independent AI review passes are recorded in the note; no current payout or absolute priority asserted.
-
-
-## Related Work
-Gutiérrez–Subercaseaux (2024), Idea 1 and Theorems 3 and 12, previously proved K=2,3. Their exact original prize offer is p.19. Zhang–Ma–Topaloglu (Operations Research, 2025, DOI 10.1287/opre.2023.0181), discuss the special symmetric choice model with K−1 considered products, fixed total stock at most the horizon. The stop-loss theorem addresses that particular revenue case, not general symmetric choice models. Gamma-maxima majorization is a different objective.

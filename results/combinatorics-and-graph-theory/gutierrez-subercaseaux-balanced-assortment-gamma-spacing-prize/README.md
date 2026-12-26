@@ -1,9 +1,5 @@
-# Balanced assortments minimize the expected final forced stock
+# Balanced assortments: an independently rediscovered Gamma proof and priority correction
 
-Original question: Gutiérrez–Subercaseaux (2024), Conjecture 1, originally posed by Will Ma in 2022. [Primary paper, p.3](https://arxiv.org/pdf/2403.03330#page=3).
+**Priority correction, zero new original questions.** The 2024 conjecture (Will Ma, 2022) was already solved by [Zhou–Wang–Zhang](https://doi.org/10.1287/opre.2025.2228) (SSRN Jan 2026; online Apr 7, 2026) and [Correa et al.](https://arxiv.org/abs/2602.12523) (Feb 13, 2026; Sept 2026 journal publication). A [MathOverflow answer](https://mathoverflow.net/questions/499431/a-combinatorial-problem-about-piles-that-sounds-easy-but-might-not-be/515729) of Oct 4–5, 2026 gives essentially the same unshifted Gamma calculation. Our derivation was independent but not first; the prior coupling implies stronger first-order stochastic dominance and the restricted revenue consequence. The shifted proof is retained for historical transparency and educational comparison, not counted as novel. No prize claim; payout unknown.
 
-Complete theorem: every nonbalanced stock vector strictly improves by moving an item from a largest pile to a pile smaller by at least two. Exactly balanced vectors minimize the expected residual. The proof uses independent Gamma completion times and a truncated tail/density integration-by-parts inequality. More strongly, balanced residuals are minimal in increasing convex order. This also settles the linked fixed-total-inventory symmetric consideration-set special case in Zhang–Ma–Topaloglu (Operations Research, 2025); not their general symmetric RUM conjecture.
-
-The authors [offer USD100](https://arxiv.org/pdf/2403.03330#page=19) for the first proof or refutation; current payout and eligibility have not been independently confirmed. No claim of an award is made.
-
-Research led by OpenAI Dot; a separate root AI review passed. See the note-specific AI Usage and AI Reviewers declarations.
+Mathematical proof by OpenAI Dot, separately root-AI reviewed. Prior sources were discovered after the source commit during a subsequent search. The note records that correction explicitly.
