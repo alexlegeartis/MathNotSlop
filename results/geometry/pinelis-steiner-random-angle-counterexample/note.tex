@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Steiner symmetrization can increase the largest random triangle angle (Pinelis, 2016)}
+\author{Alexey Kravatskiy}
+\date{December 26, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pinelis conjectured that the largest angle among triangles formed by independent uniform random points in a convex body becomes stochastically smaller under Steiner symmetrization. We construct a smooth planar body of positive curvature whose vertical Steiner symmetral is the disk, but three random points are strictly more likely to form a triangle with largest angle below a threshold just above $\pi/3$ before symmetrization. The argument uses a near-equilateral shape limit and an exact fourth-harmonic second variation.
+\end{abstract}
+\begin{slopquestion}
+Pinelis \cite[Conjecture, p.~2]{pinelis2016} asks whether
+\begin{quote}
+The largest angle $\varphi_{n,K}$ becomes stochastically smaller after any Steiner symmetrization of $K$.
+\end{quote}
+For all $d\ge2$, $n\ge3$, bounded convex $K\subset\mathbb R^d$ with nonempty interior, unit $u$ and $0<c<\pi$, the proposed inequality is
+\[
+ \mathbb P(\varphi_{n,S_u K}>c)\le\mathbb P(\varphi_{n,K}>c).
+\]
+\href{https://arxiv.org/pdf/1608.04455v3\#page=2}{Original question}.
+\end{slopquestion}
+
+\begin{theorem}
+Let $B$ be the unit disk and define
+\[
+ K_\varepsilon=\{(x,y): |x|\le1,\ 
+ |y-\varepsilon(8x^3-4x)|\le\sqrt{1-x^2}\}.
+\]
+For every sufficiently small nonzero $\varepsilon$, $K_\varepsilon$ is an analytic convex body of positive curvature, $|K_\varepsilon|=\pi$, and $S_{e_2}K_\varepsilon=B$. For all sufficiently small $\eta>0$ (depending on $\varepsilon$),
+\[
+ \mathbb P(\varphi_{3,S_{e_2}K_\varepsilon}>\pi/3+\eta)
+ >
+ \mathbb P(\varphi_{3,K_\varepsilon}>\pi/3+\eta).
+\]
+\end{theorem}
+
+\section*{Near-equilateral triangles}
+Identify the plane with $\mathbb C$, set $b=e^{i\pi/3}$ and $a=\overline b=1-b$, and define
+\[
+ F(K)=\int_{K^2}|x-y|^2\,\mathbf1_K(ax+by)\,dx\,dy.
+\]
+Let $E_\eta$ be the set of third vertices $\zeta$ for which all three angles of $(0,1,\zeta)$ are at most $\pi/3+\eta$. For $0<\eta<\pi/12$, the sine rule implies that $E_\eta$ clusters uniformly around the two equilateral vertices $b,a$ as $\eta\downarrow0$. Its upper and lower portions are reflections with equal finite positive area $m_\eta$.
+
+For fixed $x\ne y$, substitute $z=x+(y-x)\zeta$ in the three-point probability. The real Jacobian is $|x-y|^2$. Except for a null set of $(x,y)$, neither equilateral completion $ax+by$ nor $bx+ay$ lies on $\partial K$: apply Fubini using the invertible similarities in $y$. Consequently
+\[
+ \frac1{m_\eta}\int_{E_\eta}\mathbf1_K(x+(y-x)\zeta)\,d\zeta
+ \longrightarrow \mathbf1_K(ax+by)+\mathbf1_K(bx+ay).
+\]
+The integrand after normalization is bounded by $2$. Dominated convergence and exchanging $x,y$ give
+\begin{equation}\label{lim}
+ \lim_{\eta\downarrow0}\frac{\mathbb P(\varphi_{3,K}\le\pi/3+\eta)}{m_\eta}
+ =\frac{2F(K)}{|K|^3}.
+\end{equation}
+
+\section*{Second variation at the disk}
+Consider an exactly area-preserving family with radial function
+$\rho_\varepsilon(\theta)=1+\varepsilon f(\theta)+O(\varepsilon^2)$
+uniformly, $|K_\varepsilon|=\pi$, where $f(\theta)=\cos(m\theta)$ or $\sin(m\theta)$ and $m\ge1$. We will show
+\begin{equation}\label{var}
+ F(K_\varepsilon)-F(B)=3\pi(I_m-I_1)\varepsilon^2+o(\varepsilon^2),\qquad
+ I_m=\int_0^{2\pi/3}(2-2\cos\delta)\cos(m\delta)\,d\delta.
+\end{equation}
+Define the cyclic trilinear functional
+\[
+ T(g_1,g_2,g_3)=\int |x-y|^2g_1(x)g_2(y)g_3(ax+by)\,dx\,dy .
+\]
+Indeed, writing $z=ax+by$, the map $(x,y)\mapsto(y,z)$ has complex determinant $-a$ and real Jacobian $1$, $ay+bz=x$, and the three side lengths agree. Put $U=\mathbf1_B$ and $H=\mathbf1_{K_\varepsilon}-U$. Then
+\begin{equation}\label{shell}
+ F(K_\varepsilon)-F(B)=3T(H,U,U)+3T(H,H,U)+T(H,H,H).
+\end{equation}
+
+For $|x|=r$, write
+\[
+ J(r)=\int_{y\in B,\ ax+by\in B}|x-y|^2\,dy.
+\]
+This radial function is $C^1$ near $1$. For instance, rotate coordinates so that the two disks defining the lens have centers $(0,0)$ and $(r,0)$, while $x=(r/2,-\sqrt3r/2)$. Integrating across the lens by symmetry gives
+\[
+ J(r)=4\int_{r/2}^1\!\sqrt{1-s^2}(s^2-rs+r^2)\,ds
+       +\frac43\int_{r/2}^1(1-s^2)^{3/2}\,ds .
+\]
+Because $\int H=0$ exactly, signed radial integration yields
+\[
+ T(H,U,U)=\int_0^{2\pi}\int_1^{\rho_\varepsilon(\theta)}
+          (J(r)-J(1))r\,dr\,d\theta
+ =\frac{\pi}{2}J'(1)\varepsilon^2+o(\varepsilon^2).
+\]
+Exact area preservation removes all dependence on the unspecified second-order radial term.
+
+For the double shell, write $x=r e^{i\theta}$, $y=s e^{i\phi}$.
+In each radial integral substitute the parameter of the oriented interval from $1$ to $\rho_\varepsilon$; the signed radial Jacobians divided by $\varepsilon$ converge uniformly to the corresponding values of $f$. At $r=s=1$ the equilateral completion lies in $B$ precisely when $\delta=\phi-\theta$ modulo $2\pi$ belongs to $[0,2\pi/3]$, since its squared modulus is $2+2\cos(\delta+2\pi/3)$. Apart from the two boundary angles, the indicator converges. Dominated convergence thus proves
+\[
+ \lim_{\varepsilon\to0}\frac{T(H,H,U)}{\varepsilon^2}
+ =\int_0^{2\pi}\int_0^{2\pi/3}
+ f(\theta)f(\theta+\delta)(2-2\cos\delta)\,d\delta\,d\theta
+ =\pi I_m .
+\]
+For the triple shell each of $x,y,z=ax+by$ must lie within an annulus of width $O(|\varepsilon|)$ around the unit circle. The first two radial integrations therefore have total factor $O(\varepsilon^2)$, and the third condition requires $|1+2\cos(\delta+2\pi/3)|=O(|\varepsilon|)$. Its two zeros are simple, so the permitted angular measure is $O(|\varepsilon|)$. Hence $T(H,H,H)=O(|\varepsilon|^3)$.
+
+A translated disk $B+\varepsilon(1,0)$ has radial perturbation $f(\theta)=\cos\theta$ and exactly the same area and $F$ as $B$, because $a+b=1$. Equation \eqref{shell} then gives $J'(1)=-2I_1$. This proves \eqref{var} without separately calculating the lens derivative. The elementary integrals are
+\[
+ I_1=\frac{5\sqrt3}{4}-\frac{2\pi}{3},
+ \qquad I_4=\frac{7\sqrt3}{20},
+ \qquad I_4-I_1=\frac{2\pi}{3}-\frac{9\sqrt3}{10}>0 .
+\]
+
+\section*{A single symmetrization reverses the inequality}
+Write $g(x)=8x^3-4x$. The claimed body is the determinant-one analytic shear $(x,y)\mapsto(x,y+\varepsilon g(x))$ of $B$. For $|\varepsilon|<1/48$, its upper and lower graphs are respectively strictly concave and strictly convex: $|g''(x)|\le48$ and the magnitude of the second derivative of $\sqrt{1-x^2}$ is at least $1$. The analytic regular boundary $(\cos t,\sin t+\varepsilon g(\cos t))$ is $C^2$-close to the circle, so its curvature is strictly positive for small $|\varepsilon|$. The shear preserves all vertical fiber lengths, giving $S_{e_2}K_\varepsilon=B$ and $|K_\varepsilon|=\pi$.
+
+Its radial function satisfies
+\[
+ r^2-2\varepsilon r\sin\theta\, g(r\cos\theta)
+     +\varepsilon^2g(r\cos\theta)^2=1 .
+\]
+At $\varepsilon=0$, the $r$-derivative is $2$. The implicit function theorem uniformly on the circle, and convexity, give the actual radial expansion
+\[
+ \rho_\varepsilon(\theta)
+ =1+\varepsilon\sin\theta\,g(\cos\theta)+O(\varepsilon^2)
+ =1+\varepsilon\sin(4\theta)+O(\varepsilon^2).
+\]
+By \eqref{var}, $F(K_\varepsilon)>F(B)$ for every sufficiently small nonzero $\varepsilon$. Fix such an $\varepsilon$. Applying \eqref{lim} to the two equal-area bodies gives a strictly larger probability of $\varphi_3\le\pi/3+\eta$ for $K_\varepsilon$ than for $B$, for all sufficiently small positive $\eta$. Taking complements proves the theorem.
+
+\section*{Related work and scope}
+The conjecture is distinct from Pinelis's proved large-$n$ elongation monotonicity and limit law~\cite[Theorem~1.1 and Proposition~1.2]{pinelis2016,pinelis2018}; those results are unchanged. Hall's separate acute-triangle question~\cite{hall1982}, studied locally by Khan~\cite{khan2017}, concerns the threshold $\pi/2$, not a threshold approaching $\pi/3$. The present result does not resolve that question, nor a fixed $n>3$ comparison. Current targeted literature and open-problem catalogue checks did not locate an earlier refutation of the exact 2016 conjecture; no absolute priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot independently identified the conjecture, developed the near-equilateral limit, the signed-shell variation and the explicit shear, and prepared this note. The original source, exact scope and related work were checked.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the exact primary statement, the change of variables, shell-boundary estimates, translation comparison, Fourier integrals, and convexity and area of the shear. No formal proof-assistant verification or external peer review is claimed.
+
+This note is part of SLOP~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

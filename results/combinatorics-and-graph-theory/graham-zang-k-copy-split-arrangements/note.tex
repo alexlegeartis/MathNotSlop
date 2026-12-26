@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Enumerating Split Arrangements of Arbitrary Multiplicity (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Graham and Zang's arbitrary-copy extension of split-pair arrangements. For every number of labels and copies, the count is a factorial times an elementary symmetric function of reciprocal even powers of either the odd or the positive even Fourier frequencies. Newton identities and Euler's even zeta evaluations give a finite rational formula. The key distinction from circular interlacing counts is the constant-boundary determinant integral, which selects opposite frequency pairs.
+\end{abstract}
+\begin{slopquestion}
+Graham and Zang \cite[Sec.~4, p.~301]{gz} ask about split arrangements with three copies,
+\begin{quote}\centering
+\emph{or more generally with $k$ copies of each integer.}
+\end{quote}
+\slopquestionsource{\href{https://fanchung.ucsd.edu/ron/papers/08_02_split_pairs.pdf\#page=9}{Graham--Zang (2007/08), Sec.~4, p.~301}.}
+\end{slopquestion}
+The source's alternating condition corresponds to each pair of successive labels alternating in projection. We count linear words, with positions distinguished, and label adjacencies $1$--$2$--$\cdots$--$n$; the extra cyclic adjacency between $n$ and $1$, discussed separately in the source, is not included.
+\section{Enumeration}
+\begin{theorem}
+Let $C(n,k)$ be the number of such words on $n\ge1$ labels with $k\ge1$ copies per label. Then
+\[
+C(n,2r)=(2rn)!\,2^{n-1}4^r e_r(((2j+1)\pi)^{-2n}:j\ge0),
+\quad r\ge1,
+\]
+\[
+C(n,2r+1)=((2r+1)n)!\,4^r e_r((2\pi j)^{-2n}:j\ge1),
+\quad r\ge0,
+\]
+where $e_r$ denotes the elementary symmetric function of the indicated summable sequence and $e_0=1$.
+\end{theorem}
+In particular the power sums are $\pi^{-2n\ell}(1-2^{-2n\ell})\zeta(2n\ell)$ and $(2\pi)^{-2n\ell}\zeta(2n\ell)$ respectively. The Newton recurrence
+\[
+E_0=1,\quad E_j=\frac1j\sum_{\ell=1}^j(-1)^{\ell-1}p_\ell E_{j-\ell}
+\]
+and $\zeta(2s)/\pi^{2s}=(-1)^{s+1}2^{2s}B_{2s}/(2(2s)!)$ evaluate $e_r=E_r$ by finite rational arithmetic. The case $k=1$ gives $n!$, $k=2$ recovers the source, and
+\[
+C(n,3)=(-1)^{n+1}\frac{2(3n)!B_{2n}}{(2n)!}.
+\]
+\begin{proof}
+Put $\Delta_k=\{0<x_1<\cdots<x_k<1\}$ with ordinary Lebesgue measure. Let $T$ be the symmetric integral operator with kernel $I(x,y)$ equal to one for either strictly alternating order and zero otherwise. Sorting all $nk$ coordinates partitions the product of ordered simplices, off a null set, into words with volumes $1/(nk)!$. Consequently
+\[
+C(n,k)/(nk)!=\langle 1,T^{n-1}1\rangle.
+\]
+
+For $c\ne1$, let $A_c(x,y)=1$ if $x<y$ and $c$ if $x>y$. For ordered tuples the determinant of this kernel is $(1-c)^{k-1}$ for $x_1<y_1<\cdots<x_k<y_k$, and $(-1)^{k-1}c(1-c)^{k-1}$ for the reverse alternating order. Otherwise two consecutive rows or columns are equal, since a nonalternating word has an empty internal gap. The two alternating evaluations follow by taking consecutive row differences simultaneously; in each the first $k-1$ rows have a single $1-c$ entry and the remaining entry is $1$ or $c$, respectively. Define $T_c$ by this determinant divided by $(1-c)^{k-1}$. Thus for even $k$, $T=T_{-1}$; for odd $k$, $T=\lim_{c\to1+}T_c$ in Hilbert--Schmidt norm.
+
+The exponential $f_s(x)=e^{sx}$ for $e^s=c$ is a one-particle eigenfunction with eigenvalue $(c-1)/s$, by direct integration (continuous extension at $s=0$). For $c=-1$ take $s=i(2m+1)\pi$; these give an orthonormal complete basis. For positive $c$, take $s=\log c+2\pi im$, a bounded invertible multiplication of the periodic Fourier basis by $c^x$. On $\Delta_k$, the determinants $\Phi_M(x)=\det[e^{s_a x_b}]$ for $k$ distinct frequencies form an orthonormal complete basis when $s_a$ are imaginary: determinant orthogonality on the cube is divided by $k!$, and antisymmetric extension gives completeness. For $c>0$ these functions are a bounded invertible multiplication of the periodic determinant basis. Integrating a product of the two determinants on the ordered simplex gives the determinant of one-particle integrals, since the cube integral is $k!$ times the ordered integral and determinant expansion produces the same factor. Therefore
+\[
+T_c\Phi_M=(1-c)^{1-k}\prod_{a\in M}(c-1)/s_a\,\Phi_M.
+\]
+For odd $k$ pass to $c\to1+$: each fixed determinant converges uniformly and the kernel converges in operator norm. The resulting eigenvalue is zero if frequency zero is absent, and otherwise
+$\prod_{m\in M\setminus\{0\}}(2\pi im)^{-1}$.
+For even $k$ the eigenvalue at $c=-1$ is $2^{1-k}\prod_{a\in M}[-2/(i\alpha_a)]$, where $\alpha_a=(2m_a+1)\pi$.
+
+It remains to evaluate the constant-boundary overlaps. De Bruijn's ordered determinant integral \cite{db} gives $\int_{\Delta_k}\Phi_M=\operatorname{Pf}(D)$ for even $k$, with
+\[
+D_{ab}=\int_{x<y}\big(e^{i\alpha_a x+i\alpha_b y}-e^{i\alpha_b x+i\alpha_a y}\big)\,dx\,dy.
+\]
+For odd $k$, adjoin a row and column with entries $v_a=\int_0^1e^{i\alpha_a x}dx$ in the last column. For nonzero frequencies,
+\[
+D_{ab}=(1/(i\alpha_a)-1/(i\alpha_b))v_{a+b}
+-v_b/(i\alpha_a)+v_a/(i\alpha_b),
+\]
+where $v_{a+b}$ denotes the integral for their summed frequency. For antiperiodic frequencies $v_a=-2/(i\alpha_a)$, and for periodic nonzero frequencies $v_a=0$, so the last two terms cancel. The first is zero except for opposite pairs, when $D_{ab}=2/(i\alpha_a)$. In the odd case the last column is nonzero only at frequency zero, requiring its presence and pairing it with the augmentation; thus entries involving zero in the original matrix need not be computed. In both cases the overlap is supported exactly on opposite-paired frequency sets (plus zero in the odd case), and its squared magnitude is $\prod_{j=1}^r4/\alpha_j^2$ for the positive paired frequencies.
+
+The paired eigenvalues are $2\prod_j\alpha_j^{-2}$ for even $k$ and $\prod_j\alpha_j^{-2}$ for odd $k$. Parseval in the complete determinant basis now evaluates $\langle1,T^{n-1}1\rangle$ as the sum of squared overlaps times the $(n-1)$st power of these eigenvalues. The resulting expressions are precisely the two elementary symmetric functions in the statement, with absolute convergence. The argument includes $n=1$ using the identity operator and $k=1$ using the zero frequency alone.
+\end{proof}
+For fixed $k>1$ let $\alpha_1,\ldots,\alpha_r$ be the smallest $r$ positive frequencies of the appropriate parity. The leading summand of $e_r$ uniquely selects these. Every other summand's ratio to it is at most $(\alpha_r/\alpha_{r+1})^{2(n-1)}$ times its ratio at $n=1$; the latter ratios have finite sum. This yields a relative exponentially small remainder for fixed $k$ as $n\to\infty$.
+\section{Related work and scope}
+The determinant interlacing mechanism and its Fourier structure are classical in circle interlacing \cite{mow}; Johnston \cite[Lemma 3.3]{johnston} gives the same determinant and exact toroidal bead volumes. Those volumes concern a trace with cyclic label adjacency, rather than the present constant-boundary coefficient. We make no new claim about the cyclic question. De Bruijn's ordered integration formula is also classical. Foata and Han \cite{fh} address doubloons and the original two-copy count. The distinct calculation here is the free-end overlap and the resulting arbitrary-copy formula. Indexed and direct catalogue checks found no identical result; direct aiXiv, EulerSolve and DataCite access was incomplete, so absolute priority is not asserted. The separate bijection question in the source is not addressed.
+\section*{AI Usage}
+OpenAI Dot independently developed the mathematical argument, checked the primary source and adjacent literature, and checked 22 small instances against exact finite insertion counts and rational Bernoulli evaluations. These are diagnostics, not the proof. No Lean or human verification is claimed.
+\section*{AI Reviewers}
+An independent root-agent mathematical and source review passed on December 26, 2026: it checked the original distinction between path and cyclic constraints, determinant normalization and odd limit, Fourier basis, Pfaffian overlaps and signs, and the Newton evaluations.
+\nocite{kravatskiy2026slop}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

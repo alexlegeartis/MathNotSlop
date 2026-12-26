@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Positive cumulant weights and their sharp decay criterion for birth--death absorption (2021)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle two questions about the absorption-time cumulant weights of Hathcock and Strogatz (2021/2022). Every weight is a polynomial with nonnegative coefficients in the individual birth-to-death rate ratios. Uniform exponential decay in the span of the indices holds at every order exactly when products of the ratios over intervals decay uniformly exponentially. Merely requiring each ratio to be less than one is insufficient. Under the product condition, a Gaussian standardized absorption limit is equivalent to the largest mean holding time being negligible in the Euclidean norm of all holding times.
+\end{abstract}
+\begin{slopquestion}
+Hathcock and Strogatz conjecture nonnegativity and monotonicity of the weighting factors in their equation (2), and further conjecture that their exponential off-diagonal decay for a constant bias extends to arbitrary transition probabilities.
+\slopquestionsource{\href{https://arxiv.org/pdf/2103.08522v3\#page=2}{Hathcock--Strogatz, p.~2 and Supplement \S S2B (2022)}~\cite{hathcock2022}. The first version (\href{https://arxiv.org/pdf/2103.08522v1\#page=2}{March 2021, p.~2, Eq.~(5)}) states the former properties and explicitly conjectures the latter. We group these two properties, not the repeated versions, as two questions.}
+\end{slopquestion}
+
+\section{Setup}
+Consider a finite continuous-time birth--death chain on $\{0,1,\ldots,N\}$, with absorbing state $0$, initial state $N$, rates $d_i>0$, $b_i\ge0$, and $b_N=0$. Set $t_i=(b_i+d_i)^{-1}$ and $r_i=b_i/d_i$. In particular $r_N=0$; all other ratios may initially be arbitrary. Write $\Omega$ for the transient column generator, $G=(-\Omega)^{-1}=\operatorname{diag}(t_i)V$, and $V$ for the visit matrix of the embedded jump chain. For $1\le a\le b\le N$ write
+\[
+ R_{a,b}=\prod_{l=a}^{b-1}r_l,\qquad h_i=\sum_{u=1}^{i}R_{u,i}
+\]
+with empty products one. The visit matrix (equation (S5) of \cite{hathcock2022}) is
+\begin{equation}
+ V_{ij}=(1+r_i)h_{\min(i,j)}R_{\min(i,j),i}.
+ \label{eq:green}
+\end{equation}
+Indeed, writing $g_i$ for the expected number of visits to $i$ starting at $j$, the net number of downward crossings over the cut between $i-1$ and $i$ is $1_{\{j\ge i\}}$. Taking expectations gives $g_i/(1+r_i)=1_{\{j\ge i\}}+r_{i-1}g_{i-1}/(1+r_{i-1})$, with the second term absent at $i=1$. Induction gives \eqref{eq:green}.
+
+For the absorption time $T$, define the grouped weights of the final article by
+\[
+ \kappa_k(T)=\sum_{1\le i_1\le\cdots\le i_k\le N}
+ w^{(k)}_{\mathbf i}(r)\prod_{\nu=1}^k t_{i_\nu}.
+\]
+Holding times vary independently at fixed ratios; the coefficients are unique. The symmetric ungrouped convention in the 2021 version divides these weights by the number of distinct orderings.
+
+\section{All-order positivity}
+\begin{theorem}
+Let $\Pi(\mathbf i)$ denote the distinct orderings of a tuple, and put $\sigma_{k+1}=\sigma_1$. Then
+\begin{equation}
+ w^{(k)}_{\mathbf i}=(k-1)!\sum_{\sigma\in\Pi(\mathbf i)}
+    \prod_{\nu=1}^k V_{\sigma_\nu,\sigma_{\nu+1}}.
+ \label{eq:cycle}
+\end{equation}
+Each weight is thus a polynomial in the ratios $r_j$ with nonnegative integer coefficients. It is coordinatewise nondecreasing, and strictly positive when all non-boundary birth rates are positive.
+\end{theorem}
+\begin{proof}
+Put $A=-\Omega$. The classical endpoint passage-time determinant follows directly from the absorption density $d_1[\exp(-uA)]_{1N}$. The $(1,N)$ entry of $(A+sI)^{-1}$ has numerator $\prod_{i=2}^N d_i$, by expanding the tridiagonal cofactor. Since absorption occurs almost surely, normalization at $s=0$ gives
+\[
+ \mathbb E e^{-sT}=\frac{\det A}{\det(A+sI)}=\det(I+sG)^{-1}.
+\]
+In particular $\log\mathbb E e^{zT}=\sum_{k\ge1} z^k\operatorname{tr}(G^k)/k$ near zero. The spectral cumulant formula is classical, and appears explicitly in the authors' equation (S20). Expanding the trace and grouping products of the $t_i$ gives \eqref{eq:cycle}. Every entry in \eqref{eq:green} has nonnegative polynomial coefficients.
+\end{proof}
+For instance $w^{(2)}_{ij}=2V_{ij}V_{ji}$ for $i<j$, and $w^{(k)}_{i,\ldots,i}=(k-1)!V_{ii}^k$. Strict dependence on every ratio is neither necessary nor asserted.
+
+\section{Exactly when the weights decay exponentially}
+\begin{theorem}
+For a family of finite chains, the following properties are equivalent, with bounds independent of $N$:
+\begin{enumerate}
+\item Some $A_0\ge1$ and $c>0$ satisfy $R_{a,b}\le A_0 e^{-c(b-a)}$ for every interval.
+\item The second-order weights $w^{(2)}_{ij}$ for $i<j$ decay uniformly exponentially in $j-i$.
+\item At every fixed order $k\ge2$ the weights decay uniformly exponentially in the span $b-a=i_k-i_1$.
+\end{enumerate}
+If $0\le r_i\le \rho<1$ uniformly, the sharper bounds, writing $m_j$ for the multiplicities of labels, are
+\begin{equation}
+ (k-1)!R_{a,b}\ \le\ w^{(k)}_{\mathbf i}\ \le\
+ (k-1)!\frac{k!}{\prod_j m_j!}
+ \left(\frac{1+\rho}{1-\rho}\right)^k R_{a,b}.
+ \label{eq:sharp}
+\end{equation}
+The exponent $\rho^{b-a}$ for constant interior bias $\rho\in(0,1)$ is sharp.
+\end{theorem}
+\begin{proof}
+Each ordered cyclic product in \eqref{eq:cycle} includes an upward crossing of every cut between $a$ and $b$: a transition from $j$ to $i>j$ contributes the entire interval product $R_{j,i}$ in \eqref{eq:green}. Thus every summand has the factor $R_{a,b}$. In the cyclic ordering going upward through the sorted labels and returning in a single downward jump, the factor occurs exactly once, and all other factors $(1+r_i)h_{\min(i,j)}$ are at least one. This proves the lower bound. If all $r_i\le\rho$, the additional upward products are at most one, and $h_i\le(1-\rho)^{-1}$; counting distinct orderings proves \eqref{eq:sharp}.
+
+For the general equivalence, the second-order weight satisfies
+\[
+ w^{(2)}_{ij}=2(1+r_i)(1+r_j)h_i^2 R_{i,j}\ge 2R_{i,j}.
+\]
+Thus (2) implies (1). Under (1), put $H=A_0/(1-e^{-c})$ and $B=1+A_0e^{-c}$. Then $h_i\le H$, $1+r_i\le B$, and
+\[
+ V_{ij}\le BHA_0\,e^{-c(i-j)_+}.
+\]
+The upward displacements around a cycle sum to at least its span. Hence \eqref{eq:cycle} gives $w^{(k)}_{\mathbf i}\le (k-1)!k!(BHA_0)^k e^{-c(b-a)}$. This proves (3), which implies (2). For constant $\rho$ the lower bound in \eqref{eq:sharp} gives the claimed sharp rate.
+\end{proof}
+
+In particular the uniform subcritical hypothesis used in the paper's Gaussian analysis suffices. The unrestricted conjecture cannot be interpreted as a uniform bound assuming only $r_i<1$ individually. For the fixed sequence $r_i=i/(i+1)$ on interior states (and $r_N=0$ at the reflecting endpoint), $h_1=1$, $R_{1,N}=1/N$ and
+\[
+ w^{(2)}_{1,N}=3/N .
+\]
+This is a nonexponential decay across span $N-1$. The product criterion also permits some locally upward-biased states, provided the interval products decay uniformly.
+
+\section{A sharp Gaussian criterion in terms of holding times}
+\begin{theorem}
+Under the uniform interval-product condition, for any triangular array of positive mean holding times, the standardized endpoint absorption law tends to the standard normal if and only if
+\begin{equation}
+ \frac{\max_i t_{i,N}}{\sqrt{\sum_i t_{i,N}^2}}\longrightarrow0 .
+ \label{eq:clt}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For positive interior birth rates, reversibility symmetrizes $G$ to a positive definite symmetric matrix $K$ with entries $K_{ij}=\sqrt{G_{ij}G_{ji}}$. This holds also for zero birth rates by finite-dimensional continuity; the spectra agree by continuity, and $\det G>0$. Write $K=\operatorname{diag}(\sqrt{t_i})S\operatorname{diag}(\sqrt{t_i})$, where
+\[
+ S_{ij}=\sqrt{V_{ij}V_{ji}}
+ =\sqrt{(1+r_i)(1+r_j)}h_{\min(i,j)}\sqrt{R_{\min(i,j),\max(i,j)}}.
+\]
+The uniform product condition bounds $S_{ij}$ by a fixed constant times $e^{-c|i-j|/2}$. The row-sum bound therefore gives $0\le S\le CI$ for a fixed $C$, and $S_{ii}\ge1$. Consequently, for the eigenvalues $a_j$ of $K$,
+\[
+ \max_i t_i\le\max_j a_j\le C\max_i t_i,\qquad
+ \sum_i t_i^2\le\sum_j a_j^2\le C^2\sum_i t_i^2.
+\]
+The first lower bound is the maximum diagonal Rayleigh quotient; the second lower bound follows from diagonal squares in the trace. Both upper bounds follow from $K\le C\operatorname{diag}(t_i)$ and the min--max principle.
+
+The classical endpoint determinant shows that $T$ has the distribution of $\sum_j a_j E_j$, with independent unit exponentials $E_j$. Set $u_j=a_j/(\sum_j a_j^2)^{1/2}$. The standardized sum is $\sum_j u_j(E_j-1)$. Since $\sum_j u_j^2=1$, Lyapunov's criterion gives a Gaussian limit when $\max_j u_j\to0$. Conversely its fourth moment is $3+6\sum_j u_j^4\le9$; convergence to a normal law forces convergence of third moments, by uniform integrability. Its third moment is $2\sum_j u_j^3\ge2(\max_j u_j)^3$, so the maximum must tend to zero. The displayed spectral comparison is exactly \eqref{eq:clt}.
+\end{proof}
+The source already gives the spectral cumulant criterion (S22). The additional conclusion here is the equivalence directly in terms of the waiting-time profile, without a smoothness or flatness assumption.
+
+\section{Prior work and scope}
+The passage-time determinant and exponential spectral representation are classical (Karlin--McGregor, Keilson; see Fill~\cite{fill2009}), and the spectral cumulants appear in Hathcock--Strogatz~\cite{hathcock2019,hathcock2022}. Kent's~\cite{kent1983} joint occupation-time transform and its Gaussian-square representation are also known; see Fill, \S6. The contribution is the coefficientwise cyclic formula answering the published weight questions, the exact product criterion (with a counterexample to its unconditional extension), and the holding-time characterization. It does not contradict the source's results under a uniform extinction bias, or concern arbitrary starting states in the Gaussian criterion.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the cyclic coefficient argument, the exact interval-product criterion, the counterexample, and the spectral comparison for the holding-time criterion. It checked the source versions and earlier identities.
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot research agent checked the original two conjectural questions, trace expansion, product bounds, counterexample and sharp CLT criterion. No Lean verification or experiments are claimed.
+
+\nocite{kravatskiy2026slop}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
