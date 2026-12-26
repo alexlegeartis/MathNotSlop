@@ -1,0 +1,109 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Large sets without infinite primitive subsets (2010/2011)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Martin and Pomerance asked whether an integer set with divergent reciprocal sum can have every primitive subset of relative density zero. We answer affirmatively, with every primitive subset finite. The construction permits a uniform lower envelope \(A(x)\gg x/g(x)\) for any nondecreasing unbounded \(g\) satisfying the necessary weighted-integrability condition, while the set has natural density zero and convergent sum of \(1/(a\log a)\).
+\end{abstract}
+\begin{slopquestion}
+Does there exist a set \(A\) of positive integers with \(\sum_{a\in A}1/a=\infty\) such that every primitive subset has relative density zero in \(A\)?
+\slopquestionsource{\href{https://publi.math.unideb.hu/paper/1619/download/\#page=4}{G. Martin and C. Pomerance, Primitive sets with large counting functions (2011), p.~524, question following Theorem~2.}}
+\end{slopquestion}
+Call a set primitive if no two distinct members divide one another; write \(A(x)=\#(A\cap[1,x])\).
+
+\paragraph{Theorem.}
+Let \(g:[e^e,\infty)\to[1,\infty)\) be nondecreasing, tending to infinity, and suppose
+\[
+\int_{e^e}^{\infty}\frac{dx}{x\log x\,g(x)}<\infty.
+\]
+There is a set \(A\subseteq\mathbb N_{\ge2}\), of asymptotic density zero, such that every primitive subset is finite,
+\[
+\sum_{a\in A}\frac1{a\log a}<\infty,
+\qquad A(x)\ge\frac{x}{4g(x)}
+\quad(x\text{ sufficiently large}).
+\]
+If also \(\int^\infty dx/(xg(x))=\infty\), then \(\sum_{a\in A}1/a=\infty\).
+
+\paragraph{Construction.}
+For each \(j\ge1\) set
+\[
+r_j=\max\{r\ge1:r!\le2^j\},\qquad
+m_j=r_j!\left\lceil2^j/r_j!\right\rceil.
+\]
+Then \(2^j\le m_j\le2^{j+1}\) and each fixed positive integer divides all sufficiently late \(m_j\). Write \(F(t)=g(\exp(\exp t))\) for \(t\ge1\) and define
+\[
+T_{j+1}=\max(1,\sup\{t\ge1:F(t)<2^{j+1}\}),\qquad
+Y_j=\exp(\exp T_{j+1}),
+\]
+taking \(T_{j+1}=1\) if the set is empty. Monotonicity and the change of variables give
+\[
+\begin{aligned}
+\sum_{j\ge1}2^{-j}T_{j+1}
+&=1+\int_1^\infty
+  \sum_{j:\,2^{j+1}>F(t)}2^{-j}\,dt\\
+&\le1+4\int_1^\infty\frac{dt}{F(t)}<\infty.
+\end{aligned}
+\]
+The possible threshold endpoints do not affect the integral. Let \(\mathcal S(Y)\) consist of all positive integers whose prime factors are at most \(Y\), including \(1\), and set
+\[
+A_j=m_j\mathcal S(Y_j),\qquad A=\bigcup_{j\ge1}A_j.
+\]
+
+\paragraph{Primitive subsets.}
+Each \(A_j\) has finite prime support. Divisibility is then coordinatewise comparison of finitely many nonnegative exponents. By Dickson's lemma, every set of pairwise incomparable vectors is finite. Indeed, any infinite sequence of nonnegative integers contains an infinite nondecreasing subsequence; applying this successively to each coordinate produces a comparable pair in any infinite sequence of distinct vectors.
+
+Now fix \(a\in S\) for a nonempty primitive subset \(S\subseteq A\). Eventually \(a\mid m_j\), so every member of every sufficiently late \(A_j\) is a multiple of \(a\). Thus \(S\) is contained in the union of finitely many \(A_j\) together with \(a\), and each of those intersections is finite. Therefore \(S\) is finite.
+
+\paragraph{Density and weighted sum.}
+For a fixed \(j\), counting the finitely many bounded prime exponents gives \(A_j(x)=O_j((1+\log x)^{k_j})\), with a fixed integer \(k_j\). Consequently for every fixed \(J\),
+\[
+A(x)\le\sum_{j\le J}A_j(x)+x\sum_{j>J}2^{-j}.
+\]
+Divide by \(x\), then take \(\limsup_{x\to\infty}\) followed by \(J\to\infty\); this proves natural density zero.
+
+For \(m=m_j\) and \(Y=Y_j\), split the sum over \(\mathcal S(Y)\) at \(Y\). The classical Mertens product bound \(\prod_{p\le Y}(1-1/p)^{-1}=O(\log Y)\), and a decreasing-function integral estimate, yield
+\[
+\begin{aligned}
+\sum_{a\in A_j}\frac1{a\log a}
+&=\frac1m\sum_{n\in\mathcal S(Y)}\frac1{n\log(mn)}\\
+&\le\frac1m\left[
+\frac1{\log m}+\int_1^Y\frac{du}{u\log(mu)}
++\frac1{\log Y}\prod_{p\le Y}(1-1/p)^{-1}\right]\\
+&\ll\frac{1+\log\log Y}{m}.
+\end{aligned}
+\]
+Here the integral equals \(\log(1+\log Y/\log m)\). Summing over \(j\) gives the finite weighted sum by the earlier layer-cake estimate; overlaps do not harm this upper bound.
+
+\paragraph{Uniform lower envelope.}
+For sufficiently large \(x\), choose \(j\ge1\) with \(2^j\le g(x)<2^{j+1}\). Then \(x\le Y_j\). Every positive multiple of \(m_j\) not exceeding \(x\) belongs to \(A_j\), so \(A(x)\ge\lfloor x/m_j\rfloor\). If \(x/m_j\ge2\) this is at least \(x/(2m_j)\ge x/(4g(x))\); otherwise \(x/(4g(x))\le1\), which is at most \(A(x)\) for all sufficiently large \(x\). Finally the nonnegative identity
+\[
+\sum_{a\in A}\frac1a=\int_1^\infty\frac{A(x)}{x^2}\,dx
+\]
+implies reciprocal divergence whenever the second integral hypothesis holds. For example, \(g(x)=(\log\log x)^2\) meets both hypotheses. This proves the theorem and answers the original question.
+
+The first integral hypothesis is necessary for the simultaneous lower envelope and weighted convergence, by partial summation:
+\[
+\sum_{a\in A}\frac1{a\log a}
+=\int_2^\infty A(t)\left[
+\frac1{t^2\log t}+\frac1{t^2(\log t)^2}\right]dt.
+\]
+This is a lower-envelope statement, not an exact asymptotic for \(A(x)\).
+
+\paragraph{Related Work.}
+Martin and Pomerance's Theorem~2 already constructed a density-zero set with divergent reciprocal sum and convergent weighted sum in which every primitive subset has convergent reciprocal sum. They explicitly left the relative-upper-density strengthening open. The construction here uses the classical Dickson lemma and Mertens product estimate; the layer-cake choice provides a uniform counting lower envelope. No exact earlier solution was located in the literature and current public solution collections we checked, but priority is not asserted absolutely.
+
+\paragraph{AI Usage Declaration.}
+The construction, proof, and draft were developed by OpenAI Dot and its research agent. The author is credited for the SLOP project; no human verification or Lean certification is claimed for this note.
+
+\paragraph{AI Reviewers.}
+An independent OpenAI Dot mathematical review checked the exact primary question, factorial-multiple construction, threshold integral, antichain argument, density and weighted estimates, floor rounding, and both reciprocal implications.
+
+\nocite{martinpomerance2011,mertens1874,kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

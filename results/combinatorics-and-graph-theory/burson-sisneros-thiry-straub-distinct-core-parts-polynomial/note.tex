@@ -1,0 +1,109 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{An explicit part-count polynomial for distinct $(s,s+2)$-core partitions}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer an enumeration question of Burson, Sisneros-Thiry and Straub for simultaneous distinct \((s,s+2)\)-core partitions, \(s\) odd, by a weighted abacus block decomposition. The formula determines the full part-count polynomial and proves that its coefficient of \(q^k\) is exactly a polynomial of degree \(k\) in \(s\), for odd \(s\ge k\), with leading coefficient \(1/k!\).
+\end{abstract}
+\section{Original question}
+Burson, Sisneros-Thiry and Straub \cite[p.~19]{BST} write:
+\begin{center}
+\emph{It would be interesting to determine an explicit formula for \(C_{s,1,2}(q)=\sum c_n(s)q^n\), a \(q\)-analog of (26), and thus obtain the number of such partitions into \(k\) parts.}
+\end{center}
+They also suggest that \(c_n(s)\), for \(s\ge n\), is polynomial in \(s\) of degree \(n\). Here \(s\) is odd, \(C_{s,1,2}\) counts distinct-part simultaneous \((s,s+2)\)-cores by number of parts, and the known total count is \(2^{s-1}\). We establish both the explicit formula and the suggested polynomiality.
+
+\section{Block formula}
+Use \(z\) to record the number of positive columns in an abacus and \(q\) to record their total height. Introduce three formal series \(O,B,W\) in \(z,q\).
+\begin{itemize}
+\item An ordinary block is a tuple \((h_1,\ldots,h_l)\) with \(l\ge1\), \(h_1=1\), and \(2\le h_i\le h_{i-1}+1\) for \(i>1\).
+\item A boundary block satisfies the same conditions except \(h_1=2\).
+\item A wrapped block consists of an ordinary block of length \(r\ge1\), followed by a tuple of length \(p\ge1\). Its first entry after the cut lies between \(3\) and its predecessor plus \(2\); later entries lie between \(2\) and their predecessor plus \(1\). The cut is part of the object.
+\end{itemize}
+Each tuple contributes \(z^l q^{\sum_i h_i}\) to the corresponding series.
+\begin{theorem}
+For every odd \(s\ge1\),
+\[
+ C_{s,1,2}(q)=
+ \sum_{M=0}^{(s-1)/2}\sum_{t=0}^M
+ \binom{s-2M+t}{t}[z^M]O^t(1+B+W).
+\]
+For each \(k\ge0\), on all odd \(s\ge\max(1,k)\),
+\[
+ c_k(s)=
+ \sum_{M,t=0}^{k}\binom{s-2M+t}{t}
+ [z^Mq^k]O^t(1+B+W),
+\]
+with polynomial binomial coefficients. This is a polynomial in \(s\) of degree exactly \(k\), of leading coefficient \(1/k!\).
+\end{theorem}
+\begin{proof}
+The beta-set of a partition consists of its positive first-column hook lengths. For descending entries \(b_1>\cdots>b_l>0\), the inverse partition has parts \(b_i-l+i\). Distinctness therefore means no consecutive members in the beta-set. The standard hook difference description identifies the hooks in row \(i\) as \(b_i-a\) where \(0\le a<b_i\) and \(a\) is absent from the beta-set. Consequently being a \(d\)-core is equivalent to closure under subtracting \(d\) whenever the result is nonnegative, with zero excluded. These are the standard abacus conditions used by \cite{BST}.
+
+For \(s\ge3\) odd, an \(s\)-core has beads \(i+js\), \(0\le j<a_i\), in residue column \(i\), \(1\le i\le s-1\), with no residue-zero beads. Subtraction of \(s+2\) gives the exact additional conditions
+\[
+ a_2\le1,\quad a_i\le a_{i-2}+1\ (3\le i<s),
+ \quad a_1\le a_{s-1}+2.
+\]
+Indeed the resulting residues are respectively \(0,i-2,s-1\), with row shifts \(-1,-1,-2\). Distinctness gives \(a_ia_{i+1}=0\) for \(1\le i<s-1\); consecutive beads cannot cross the empty residue zero. The number of parts is \(\sum_i a_i\).
+
+Whenever \(a_i\ge2\) and \(i\ge3\), \(a_{i-2}>0\) and \(a_{i-1}=0\). Split the positive heights into blocks along step \(2\), starting a new block at \emph{every} height \(1\), including when its predecessor at distance \(2\) is positive. Each block of \(l\) positive heights occupies an interval of span \(2l-1\), alternating them with zero columns. Distinct blocks have at least one zero between them. There are exactly three cases.
+
+\emph{Case I: \(a_1\le1\).} All blocks are ordinary. Take an ordered tuple of \(t\) blocks with \(M\) positive entries altogether. The total span is \(2M-t\), the minimum number of separating zeros is \(t-1\). There are \(s-2M\) free zeros to put into \(t+1\) slots (leading, trailing, and extra separators). The multiplicity is \(\binom{s-2M+t}{t}\) if \(s-2M\ge0\), otherwise zero. The empty tuple contributes one separately.
+
+\emph{Case II: \(a_1=2\).} The high-valued initial block is a boundary block anchored at residue \(1\). The remaining \(t\) blocks are ordinary. Total span is \(2M-(t+1)\); the minimum separators number \(t\). No leading zero is available, so again \(s-2M\) free zeros are allocated into \(t+1\) slots (extra separators and trailing zeros). The wrap inequality is automatic.
+
+\emph{Case III: \(a_1\ge3\).} Then \(a_{s-1}>0\). Following the even-residue predecessor chain from \(s-1\) backwards reaches a height \(1\) before or at residue \(2\), because \(a_2\le1\). It defines an ordinary block ending at residue \(s-1\). The high-valued prefix beginning at residue \(1\) is its continuation across residue zero, ending at a gap or the next height \(1\). They are disjoint by parity. Together they define a wrapped block, with the bridge bound \(a_1\le a_{s-1}+2\). There are \(t\) ordinary blocks between these two anchored pieces. Total span is \(2M-(t+2)\); the minimum separators number \(t+1\). Both end zero counts are fixed, leaving exactly \(s-2M\) free zeros distributed among \(t+1\) separators. Again the same binomial multiplicity holds.
+
+These constructions are reversible. The block starts, high-valued continuations, distinguished cut, and gaps are read off from the abacus. Conversely an allowed ordered tuple and gaps reconstruct its positive heights, separated by the prescribed zeros. Every internal predecessor inequality follows from the block definition, every ordinary initial height \(1\) is automatically admissible, and the only exceptional wrap relation is imposed in Cases II and III. A height at residue \(2\) is at most \(1\), since a noninitial high-valued entry requires its positive predecessor at distance \(2\). The length of the reconstructed interval is \(s-1\), with both anchored positions of Case III correct; no independent parity condition remains. Thus the placement count gives the first formula. For \(s=1\), only the empty partition contributes.
+
+For fixed \(k\), the total weight of an ordinary block of length \(l\) is at least \(2l-1\); that of a boundary block is at least \(2l\). A wrapped block also has weight at least twice its length: the ordinary initial height \(1\) is compensated by the first prefix height at least \(3\). Hence every contributing shape has \(k\ge2M-t\), and \(M,t\le k\). If \(s\ge k\), the binomial top \(s-2M+t\) is nonnegative. Extending the sum to all \(M,t\le k\) introduces only zero coefficients when \(s-2M<0\), proving the second formula. Its degree is at most \(k\). The only contribution with \(t=k\) consists of the \(k\) ordinary singleton blocks of height \(1\), with no boundary or wrapped block. It equals \(\binom{s-k}{k}\), giving leading coefficient \(1/k!\). For \(k=0\) the constant is \(1\).
+\end{proof}
+
+\section{Finite explicit evaluation}
+For a finite height bound \(K\ge2\), put
+\[
+ T_{ij}=q^j\mathbf1_{\{2\le j\le i+1\}},\qquad
+ U_{ij}=q^j\mathbf1_{\{3\le j\le i+2\}},
+ \quad 1\le i,j\le K.
+\]
+With \(R=(I-zT)^{-1}\), coordinate vector \(e_i\), and all-ones vector \(\mathbf1\), the three block series are
+\[
+ O=zq e_1^\top R\mathbf1,\quad
+ B=zq^2 e_2^\top R\mathbf1,\quad
+ W=z^2q e_1^\top RUR\mathbf1.
+\]
+These follow by multiplying the weighted transitions within a block and across its distinguished bridge. For complete \(C_{s,1,2}\) take \(K=s+1\), since a contributing height is at most \(M+2\). For \(c_k(s)\) take \(K=\max(2,k)\), since any taller height has excessive \(q\)-degree. This gives a finite inverse-matrix and coefficient-extraction formula, without a recurrence over partitions. Ordinary and boundary blocks can also be expressed using the classical area-word Catalan polynomial \(A_j(q)\), counting words \(b_1=0\), \(0\le b_i\le b_{i-1}+1\) by their sum, with \(A_0=1\):
+\[
+ [z^l]O=q^{2l-1}A_{l-1}(q),\qquad [z^l]B=q^{2l}A_l(q).
+\]
+These follow by subtracting \(2\) from the high entries.
+
+For example, on the claimed ranges,
+\[
+\begin{aligned}
+ c_0(s)&=1,\quad c_1(s)=s-1,\\
+ c_2(s)&=\binom{s-2}{2}+1,\\
+ c_3(s)&=\binom{s-3}{3}+2(s-3),\\
+ c_4(s)&=\binom{s-4}{4}+3\binom{s-4}{2}+2.
+\end{aligned}
+\]
+As a nonproof diagnostic, separate exact enumeration of admissible abacus height arrays agrees coefficientwise with the block formula for odd \(s=1,3,\ldots,17\). In particular
+\(C_{5,1,2}=1+4q+4q^2+4q^3+2q^4+q^5\).
+
+\section{Related work and scope}
+The original paper \cite{BST} credits several prior proofs of the count \(2^{s-1}\) and develops the standard abacus approach, especially its weighted formulas for \(1\le r\le d\). The distinct-part core literature includes Straub's original study \cite{Straub}. Sahin's related counting conjecture \cite{Sahin}, settled by Kravitz \cite{Kravitz}, has \(1\le r\le d\), so excludes \(r=2,d=1\). A related Left to Solve formalization, PR~64253, explicitly records that earlier result, rather than the present part-count question. Our result refines the already known unweighted count and establishes the precise polynomiality suggested on p.~19. It does not settle general distinct \((s,t)\)-core enumeration or any rational \(q\)-Catalan symmetry. Targeted searches of current literature, the project catalog, Left to Solve (94,083 records), VibeMathed (1,546 records), and indexed preprint archives revealed no equivalent weighted formula in the checked material. This is not a claim of absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the block decomposition and proof, checked the primary source and related literature, and performed the finite diagnostic. No human proof authorship or formal verification is asserted.
+
+\section*{AI Reviewers}
+A separate root OpenAI Dot reasoning pass independently checked the original p.~19 statement, abacus conditions, the three decomposition cases and placement counts, the polynomial degree argument, and the transfer matrices; it passed the mathematical audit.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

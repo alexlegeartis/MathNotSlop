@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{Balanced assortments minimize the expected final forced stock}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the 2024 conjecture of Gutiérrez and Subercaseaux that evenly splitting inventory minimizes the expected number of unhappy conference attendees in their uniform-choice model. An independent Poisson-clock representation turns the objective into the expected spacing of the largest two Gamma completion times. A one-dimensional integration-by-parts argument strengthens the objective comparison to increasing convex order upon transferring one item from a largest pile to any pile smaller by at least two. This yields exactly the balanced optimal vectors for all parameters, and settles the related fixed-total-inventory symmetric choice special case of Zhang, Ma and Topaloglu.
+\end{abstract}
+\section{Original question}
+Gutiérrez and Subercaseaux \cite[p.~3, Conjecture~1]{GS} state the following conjecture.
+\begin{slopquestion}
+For any integers $N,K$, there is an initial assortment $n_1^\star,\ldots,n_K^\star$ that minimizes $\mathbb E[u(n_1^\star,\ldots,n_K^\star)]$ such that $\max_{i,j}|n_i^\star-n_j^\star|\le 1$.
+\slopquestionsource{\href{https://arxiv.org/pdf/2403.03330\#page=3}{Gutiérrez--Subercaseaux, Conjecture~1 (2024).}}
+\end{slopquestion} Under their Model~1, a stock vector \((n_1,\ldots,n_K)\) has nonnegative integer entries summing to \(N\); an item is repeatedly removed from a uniformly chosen nonempty stock, until at most one stock remains. Let \(U\) be the remaining stock. This equals the number of unhappy attendees who have no choice of type. The problem was presented by Will Ma in 2022 \cite[p.~4]{GS}; the paper proves the cases \(K=2,3\) and leaves the general case open.
+
+The authors state in \cite[p.~19]{GS} that they offer:
+\begin{center}
+\emph{a reward of 100 US dollars to the first person or group that proves or refutes the conjecture}.
+\end{center}
+The author publication list \cite{authorpage} still displays the offer in the abstract. No deadline is printed in the paper. Current reward eligibility, acceptance and firstness are not asserted here.
+
+\section{Proof}
+\begin{theorem}
+For every \(N\ge0\), \(K\ge1\), the vectors minimizing \(\mathbb E U\) are exactly those with all pairwise stock differences at most one. More strongly, let \(U'\) be the forced residual after moving one item from a largest pile of size \(m\) to another pile of size \(b\le m-2\). For each integer \(\ell\ge0\),
+\[
+ \mathbb E[(U'-\ell)_+]\le\mathbb E[(U-\ell)_+],
+\]
+strictly when \(\ell<m\). Hence \(U'\) is smaller in increasing convex order, and balanced stocks minimize every increasing convex function of the residual in expectation.
+\end{theorem}
+\begin{proof}
+The cases \(K=1\) and \(N=0\) are immediate. For \(K\ge2\), assign each pile an independent rate-one Poisson clock, ignoring events after that pile's exhaustion. By exponential memorylessness, conditional on the present state, the next active clock to ring is uniform among the nonempty piles. Thus the embedded removal chain is precisely Model~1.
+
+Write \(T_i\) for pile \(i\)'s exhaustion time, distributed as \(\mathrm{Gamma}(n_i,1)\) if \(n_i>0\), and zero if \(n_i=0\). The \(T_i\) are independent. At the second-largest exhaustion time, there is at most one remaining pile. By the strong Markov property of the joint Poisson clocks, its conditional expected remaining duration is its residual stock \(U\). More generally, the expected time spent with exactly one positive pile of size larger than \(\ell\) equals \(\mathbb E[(U-\ell)_+]\), since after the second-largest exhaustion, there are exactly \((U-\ell)_+\) further unit-rate exponential waits in those states.
+
+For positive integer \(k\) let \(F_k\), \(S_k=1-F_k\), and \(f_k=F_k'\) be the unit-rate Gamma completion CDF, survival function, and density. For \(t>0\),
+\[
+ f_k=e^{-t}\frac{t^{k-1}}{(k-1)!},\qquad
+ S_k=e^{-t}\sum_{j=0}^{k-1}\frac{t^j}{j!},\qquad
+ F_{k-1}=F_k+f_k.
+\]
+Use \(F_0=1\), \(S_k=f_k=0\) for \(k\le0\) on \(t>0\). At time \(t\), a pile \(i\) has more than \(\ell\) items left with probability \(S_{n_i-\ell}(t)\), and the other piles have all exhausted with probability \(\prod_{j\ne i}F_{n_j}(t)\). Thus Tonelli and the occupation identity give
+\begin{equation}
+ G_\ell:=\mathbb E[(U-\ell)_+]
+ =\int_0^\infty \sum_i S_{n_i-\ell}(t)
+ \prod_{j\ne i}F_{n_j}(t)\,dt .
+ \label{eq:occupation}
+\end{equation}
+This holds also when one or no pile starts positive. Each integral is finite, bounded by \(N\). In particular \(\ell=0\) yields the expected spacing of the largest two exhaustion times.
+
+The key elementary ratios for \(k\ge1\), at fixed \(t>0\), are
+\begin{equation}
+ \frac{S_{k-\ell}}{f_k}
+ =\sum_{r=\ell}^{k-1}\frac{(k-1)_{\underline r}}{t^r},
+ \qquad
+ \frac{f_{k-\ell}}{f_k}
+ =\frac{(k-1)_{\underline\ell}}{t^\ell},
+ \label{eq:ratio}
+\end{equation}
+where the sum is zero for \(k\le\ell\), and the second ratio is zero for \(k\le\ell\). Falling factorials use the empty product \(1\). Both ratios are nondecreasing in \(k\), and the first strictly increases between two values whenever their larger value exceeds \(\ell\), by the nonnegative coefficients and the additional positive terms.
+
+Now transfer from a largest pile of size \(m\) to any other pile of size \(b\le m-2\). For \(\ell\ge m\) both objectives vanish, so fix \(0\le\ell<m\). Write \(n=b+1\), \(p=m-n\ge1\), and abbreviate
+\[
+ A=F_m,\quad u=f_m,\quad v=f_n,\quad
+ D=uF_n-vA,\quad u_\ell=f_{m-\ell},\quad v_\ell=f_{n-\ell}.
+\]
+The two CDFs before transfer are \((A,F_n+v)\); afterwards \((A+u,F_n)\). Their products change by \(D\). Since \(f_m/f_n\) is a positive constant times \(t^p\), it strictly increases on \((0,\infty)\), so
+\[
+ D(t)=f_n(t)\int_0^t f_n(x)
+ \left(\frac{f_m(t)}{f_n(t)}-\frac{f_m(x)}{f_n(x)}\right)dx>0.
+\]
+
+For all other piles let \(Q=\prod_i F_{n_i}\) and \(R_\ell=\sum_i S_{n_i-\ell}/F_{n_i}\), empty product one and empty sum zero. The contributions to \eqref{eq:occupation} from the modified pair before the transfer, apart from the factor \(Q\), are
+\(S_{m-\ell}(F_n+v)+S_{n-1-\ell}A\), and afterwards
+\(S_{m-1-\ell}F_n+S_{n-\ell}(A+u)\).
+The contributions of other piles change by \(QR_\ell D\). Using \(S_k-S_{k-1}=f_k\), the exact signed change in \(G_\ell\) is therefore
+\begin{equation}
+ \Delta_\ell=\int_0^\infty Q\bigl[
+ -u_\ell F_n-S_{m-\ell}v+v_\ell A+S_{n-\ell}u+R_\ell D
+ \bigr]\,dt .
+ \label{eq:delta}
+\end{equation}
+For \(\ell=0\) the bracket is \(u-v+(R_0-2)D\).
+
+Set \(c=S_{m-\ell}/u\). Each other positive pile has size \(k\le m\), so \eqref{eq:ratio} gives \(S_{k-\ell}\le c f_k\), also for a zero pile. Since all the CDFs are positive on \(t>0\), logarithmic differentiation yields \(QR_\ell\le cQ'\). Using \(D>0\) and integrating by parts, \eqref{eq:delta} is at most
+\begin{equation}
+ \int_0^\infty Q
+ \bigl[-u_\ell F_n-S_{m-\ell}v+v_\ell A+S_{n-\ell}u-(cD)'\bigr]\,dt.
+ \label{eq:ibp}
+\end{equation}
+For endpoint rigor first integrate over compact intervals \([\epsilon,L]\). The boundary term vanishes in the limit because
+\(0\le cD=S_{m-\ell}F_n-cvA\le S_{m-\ell}F_n\), where \(F_n=O(t^n)\) near zero and \(S_{m-\ell}\) decays exponentially at infinity. The left side of \eqref{eq:delta} is absolutely integrable as a difference of two nonnegative integrable probabilities. The final integrand below is integrable: all terms decay exponentially up to polynomial factors at infinity, while \(AS_{m-\ell}v/(tu)=O(t^{n-1})\) and \(Au_\ell v/u=O(t^{m+n-\ell-1})\) near zero, since \(A=O(t^m)\), \(v/u=O(t^{-p})\), and \(m-p=n\).
+
+The remaining derivative is elementary. Since \(S_{m-\ell}'=-u_\ell\), \(F_n'=v\), \(A'=u\), and \(v/u\) is proportional to \(t^{-p}\),
+\begin{align*}
+ (cD)'&=(S_{m-\ell} F_n-cvA)'\\
+ &=-u_\ell F_n-(cv)'A,\\
+ (cv)'&=-u_\ell v/u-\frac{pS_{m-\ell}v}{tu}.
+\end{align*}
+Substitution bounds \(\Delta_\ell\) by the integral of
+\[
+ Q\left[
+ uS_{n-\ell}-vS_{m-\ell}
+ +A\left(v_\ell-\frac{u_\ell v}{u}\right)
+ -\frac{p A S_{m-\ell}v}{tu}
+ \right].
+\]
+The sum of the first two terms inside the bracket is strictly negative by the first ratio in \eqref{eq:ratio}, because \(m>n\) and \(m>\ell\); the next term is nonpositive by the second ratio and the final term negative. Since \(Q>0\) on \(t>0\), \(\Delta_\ell<0\).
+
+For any unbalanced vector, transfer from a largest to a smallest pile. The integer potential \(\sum_i n_i^2\) decreases by \(2(m-b-1)\ge2\), so these strictly improving transfers terminate at a balanced vector. Every balanced vector is a permutation of the multiset with \(K-r\) entries \(\lfloor N/K\rfloor\) and \(r=N-K\lfloor N/K\rfloor\) entries \(\lceil N/K\rceil\). By symmetry they all have the same residual law. Taking \(\ell=0\) proves the stated uniqueness.
+
+Finally, on nonnegative integers at most \(N\), each increasing convex function \(g\) decomposes as
+\[
+ g(w)=g(0)+a_0w+\sum_{\ell=1}^{N-1}(a_\ell-a_{\ell-1})(w-\ell)_+,
+ \qquad a_j=g(j+1)-g(j).
+\]
+Here \(a_0\ge0\) and all displayed differences are nonnegative. The stop-loss inequalities therefore establish increasing convex order. In particular every extremal transfer strictly improves \(\mathbb E g(U)\) if \(a_0>0\).
+\end{proof}
+
+\section{Revenue corollary}
+Zhang, Ma and Topaloglu \cite[author manuscript, p.~18]{ZMT} explicitly ask whether even splitting is optimal in a symmetric random-utility model with deterministic consideration-set size \(K-1\), total stock \(N\le T\) customers, and give the conditional total-sales formula in this case. Their discussion cites the partial progress of Gutiérrez and Subercaseaux. When at least two stocks are nonempty, every customer buys, because only one of the \(K\) types is excluded; symmetry makes the chosen type uniform among the available types. Thus the residual stock before a lone type remains is exactly \(U\) in the removal model.
+
+Put \(d=T-N\ge0\), \(q=1/K\). Conditional on \(U=w\), there have been \(N-w\) sales, and the remaining \(d+w\) customers buy the remaining type independently with probability \(1-q\), up to that stock. The expected number sold is \(N-g(w)\), where
+\[
+ g(w)=\mathbb E[(\mathrm{Bin}(d+w,q)-d)_+].
+\]
+Indeed the unsold inventory is the excess of failures among the remaining customers over \(d\), if positive. Coupling consecutive values of \(w\) by adding an independent Bernoulli trial yields
+\[
+ g(w+1)-g(w)=q\,\mathbb P(\mathrm{Bin}(d+w,q)\ge d).
+\]
+This is nonnegative and nondecreasing, so \(g\) is increasing convex, with \(g(1)-g(0)=q^{d+1}>0\). The theorem shows that balanced stocks maximize expected total sales, uniquely up to permutation, and likewise the fixed-total-stock equal-margin revenue objective. This proves their stated special even-splitting conjecture for \(K\ge2\); \(K=1\) is trivial. The increasing-convex strengthening is needed here, since monotonicity of the conditional-sales function in the number already sold is not in general sufficient to compare expectations from their means alone.
+\section{Related work and scope}
+The original paper \cite{GS} builds on Banach's matchbox problem and its extensions; its Idea~1 is the balancing transfer and its Theorems~3 and 12 establish \(K=2,3\). The Poisson embedding and Gamma completion clocks are classical probability. The new mechanism is the integration-by-parts bound \eqref{eq:ibp} using the largest donor and monotone truncated tail/density ratios. It is not a claim that arbitrary transfers from a nonlargest donor improve the objective.
+
+The revenue corollary addresses only the special case explicitly stated in the conclusion of Zhang, Ma and Topaloglu \cite{ZMT}; it does not claim even splitting for general symmetric random-utility models, heterogeneous margins, or total stock larger than the customer horizon. The author-hosted manuscript is dated September 19, 2024; the journal article appeared in 2025.
+
+The Gamma order-statistics literature compares sample maxima under shape and scale majorization \cite{gamma}, not the expected gap between the largest two completion times under these stock transfers. Targeted searches of current literature, the project catalog, the complete Left to Solve and VibeMathed snapshots, and indexed preprint archives revealed no equivalent proof in the material checked. This is not a guarantee of absolute firstness.
+
+\section*{AI Usage}
+OpenAI Dot developed the Gamma-spacing reduction and integration-by-parts proof, checked the exact original question, the stated reward and related literature. No human derivation, formal verification or reward acceptance is claimed.
+
+\section*{AI Reviewers}
+A separate root OpenAI Dot reasoning pass independently checked the exact primary statement and offer, the pairwise probability identity, tail/density comparison, boundary terms and derivative simplification, including zero-stock cases. A second independent root pass audited the full truncated-tail proof and convex revenue reduction. Both passed the mathematical audit.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
