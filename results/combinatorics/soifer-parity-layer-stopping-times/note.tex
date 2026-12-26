@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\title{Exact Worst-Case Stopping Times for Soifer's Parity Layers (2011)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer three questions E9.1, E9.3 and E9.4 of Soifer's book on parity coloring of successively added strips or layers. The exact worst first stopping time on any finite transverse graph is a power of two times a least common multiple of explicit finite-field orders. For paths and Cartesian square grids we compute its inputs directly from roots of unity indexed by the odd part of the side length.
+\end{abstract}
+\section{Original questions}
+Soifer \cite[Chapter E9, pp.~171--172]{soifer2011} considers two parity conditions on side-adjacent squares (or face-adjacent cubes). In condition $(*)$, each site has an even number of oppositely colored neighbors. In $(**)$, this number is even for red sites and odd for green sites. Starting with an arbitrary first strip or layer, add the uniquely determined next one satisfying the condition on the preceding layer; stop when the top also satisfies it. He proves the finite-strip result $N(n,*)=n$ and asks:
+\begin{quote}\centering
+\emph{Evaluate $N(n,**)$.}\\
+\emph{Evaluate $N(n^2,*)$.}\\
+\emph{Evaluate $N(n^2,**)$.}
+\end{quote}
+Here the three expressions are from E9.1, E9.3 and E9.4, respectively; the first concerns width-$n$ strips and the other two concern $n\times n$ layers. $N$ is the maximum first stopping layer number over all initial colorings. We allow stopping at layer one if already valid, as in the source's formula $N(1,*)=1$.
+
+\section{A finite-field stopping formula}
+Let $H$ be a nonempty finite simple transverse graph. Write $L=A+\operatorname{diag}(\deg)$ over $\mathbb F_2$ for its graph Laplacian and $B=L+cI$, where $c=0$ for $(*)$ and $c=1$ for $(**)$. Let $e(v)$ be the multiplicity of the root $v$ of the minimal polynomial of $B$ over the algebraic closure, zero for absent roots. Write $e_0=e(0)$ and $e_*=\max_{v\ne0}e(v)$ (empty maximum zero). For each nonzero root $v$, let $o(v)$ be the multiplicative order of either root of $z^2+vz+1$; the two roots are reciprocal. These orders are finite and odd. Set
+\[
+ M=\operatorname{lcm}_{v\ne0,\,e(v)>0} o(v),\qquad
+ r=\min\{s\ge0:2^s\ge e_0,\ 2^{s+1}\ge e_*\},
+\]
+with empty least common multiple equal to one.
+\begin{theorem}
+The maximum first stopping layer is exactly $2^rM$. Each individual first stopping layer divides this number.
+\end{theorem}
+\begin{proof}
+Encode green by one and red by zero. The parity of opposite neighbors at a site is its degree times its own bit plus the sum of neighboring bits. In an interior layer, the two extra vertical neighbors contribute even degree; hence the vector recurrence is $x_{j+1}=Bx_j+x_{j-1}$. A missing vertical neighbor is accounted for by copying the boundary layer, so take $x_0=x_1$. The top layer is valid with no additional layer exactly when $x_{j+1}=x_j$.
+
+Let $D_0=0,D_1=t,D_{j+1}=tD_j+D_{j-1}$. The difference $y_j=x_{j+1}+x_j$ satisfies the same recurrence with $y_0=0,y_1=Bx_1$, so $y_j=D_j(B)x_1$. A vector having the full matrix minimal polynomial exists: take a cyclic vector in the largest invariant-factor summand of rational canonical form. Its first zero occurs exactly at the least $j\ge1$ for which the matrix minimal polynomial divides $D_j$; that same $j$ works for every vector. Thus this is a worst first stop, not merely a common synchronized repeat.
+
+In the Laurent polynomial ring,
+\[
+ D_j(z+z^{-1})=z^j+z^{-j}.
+\]
+This follows from the recurrence. Write $j=2^s\ell$, $\ell$ odd. Frobenius and injectivity of the substitution give $D_j=D_\ell^{2^s}$. For odd $\ell$ the Laurent expression equals $(z^\ell+1)^2/z^\ell$; the roots of $z^\ell+1$ are simple. The map $z\mapsto z+z^{-1}$ is unramified away from $z=1$, where it has a double zero, $(z+1)^2/z$. Thus $D_\ell$ has a simple zero at zero, and double zeros at nonzero $v=\zeta+\zeta^{-1}$ for $\zeta^\ell=1$. These exhaust its roots. Divisibility is equivalent to $\ell$ being a multiple of $M$ and the two exponent inequalities in the definition of $r$. The least such $j$ is $2^rM$. Repeating this argument with the initial vector's own minimal polynomial gives its first stop and the divisibility assertion.
+\end{proof}
+The distribution can also be evaluated: for $j\mid 2^rM$, the number of initial vectors first stopping at $j$ is $\sum_{d\mid j}\mu(j/d)2^{\dim\ker D_d(B)}$ by M\"obius inversion.
+
+\section{The three explicit answers}
+Write $n=2^a m$ with $m$ odd. In an algebraic closure of $\mathbb F_2$ set
+\[
+ S_m=\{\zeta+\zeta^{-1}:\zeta^m=1\},\qquad
+ w(v)=\begin{cases}2^a&v=0,\\2^{a+1}&v\ne0.\end{cases}
+\]
+For $d=1,2$ and $c=0,1$ define the root set and exponents
+\[
+ V_{d,c}=\{c+v_1+\cdots+v_d:v_i\in S_m\},\qquad
+ e(v)=\max_{\substack{v_i\in S_m\\c+\sum_i v_i=v}}\max_i w(v_i).
+\]
+Use these roots and exponents in Theorem 1 to define $N_{d,c}$.
+\begin{theorem}
+The answers to E9.1, E9.3 and E9.4 are, respectively, $N_{1,1}$, $N_{2,0}$ and $N_{2,1}$.
+\end{theorem}
+\begin{proof}
+The path Laplacian $L_n$ is tridiagonal with off-diagonal entries one and only the two endpoint diagonal entries one ($L_1=0$). The vectors $e_1,L_ne_1,\ldots,L_n^{n-1}e_1$ are independent: coordinate $k+1$ first occurs with coefficient one at step $k$. Thus its characteristic and minimal polynomials coincide. If $F_0=1,F_1=t,F_j=tF_{j-1}+F_{j-2}$ are adjacency continuants, the endpoint changes give for $n\ge2$ the determinant $F_n+2F_{n-1}+F_{n-2}=tF_{n-1}=D_n$ (characteristic two). This holds for $n=1$ as well. The preceding factorization shows that each distinct eigenvalue $v\in S_m$ has one Jordan block of size $w(v)$.
+
+For the $d$-dimensional transverse grid, the Laplacian is the sum of the $d$ commuting tensor-factor copies of $L_n$. On a tensor product of selected Jordan blocks, the shifted matrix has eigenvalue $v=c+\sum_i v_i$ and nilpotent part $Q=\sum_i Q_i$. Let $W=\max_i w(v_i)$, a power of two. Commuting Frobenius yields $Q^W=\sum_i Q_i^W=0$. Choosing a vector in a largest block on which $Q_i^{W-1}$ is nonzero and nonzero kernel vectors in the remaining factors yields a tensor on which $Q^{W-1}\ne0$ (including $W=1$). The largest Jordan size at $v$ is therefore precisely $e(v)$. Theorem 1 applies.
+\end{proof}
+This is an exact finite arithmetic evaluation: take $q=2^{\operatorname{ord}_m(2)}$ when $m>1$, and $q=2$ when $m=1$. The base roots and sums lie in $\mathbb F_q$, their quadratic roots in $\mathbb F_{q^2}$, so orders divide $q^2-1$. There are $(m+1)/2$ base values. There is no initial-coloring enumeration or stopping-depth search; integer factorization and finite-field operations may still be costly.
+
+For $n=2^a$, the answers simplify to
+\[
+ N_{1,1}=N_{2,1}=3\cdot 2^{\max(a-1,0)},\qquad N_{2,0}=n.
+\]
+Also $N_{1,0}=n$ for every $n$, recovering Soifer's known formula: a primitive $m$th root occurs among the base roots if $m>1$, so $M=m$ and $r=a$.
+
+An exact matrix-recurrence check for $n=1,\ldots,9$ gives the respective triples:
+\[\begin{gathered}
+ (3,1,3),(3,2,3),(6,6,6),(6,4,6),(15,30,30),\\
+ (12,12,12),(9,126,63),(12,8,12),(42,126,126).
+\end{gathered}\]
+These values are a check, not an ingredient of the proof. If one mandates adding a second layer even when the first is valid, only E9.3 at $n=1$ changes, to two.
+
+\section{The neighboring exercise E9.2}
+For an infinite transverse square grid, condition $(**)$ has $B=A+I$. Start with only the origin green. At displacement $j$ along one coordinate axis, the coefficient of $D_j(B)x_1$ is one: its leading monomial has exactly one length-$j$ walk reaching that displacement, and shorter monomials cannot reach it. Hence this process never stops. E9.2 is not labeled an open question and is not included in the count of three.
+
+\section{Related work and scope}
+Binary Chebyshev and Dickson polynomials in cellular automata were studied by Sutner \cite{sutner2000}, and the path Laplacian characteristic polynomial and finite-field root-order machinery occur in Zaidenberg \cite[Appendix 5]{zaidenberg2006}. These classical algebraic ingredients are fully credited. The contribution here is their application to Soifer's exact first stopping time, including the cyclic witness and tensor nilpotent exponents, yielding the explicit formulas for all three questions. A December 2026 online formalization of general characteristic-two second-order recurrence periods gives related period results; its statements do not identify the reflecting-boundary first stopping criterion of this problem. Searches of the project catalogue, Left to Solve, ProbXiv, EulerSolve, DataCite, indexed aiXiv and Hexagon did not identify an exact prior solution; access to direct aiXiv search was limited. We do not claim priority for general binary-polynomial or cellular-automata theory. No monetary prize is attached to these questions.
+
+\section*{AI Usage}
+OpenAI Dot developed the recurrence, finite-field factorization and tensor Jordan argument, screened the cited literature and performed the small exact matrix-recurrence check. The author commissioned the investigation as part of SLOP.
+\section*{AI Reviewers}
+A separate root Dot mathematical/source review checked the exact original wording and scope, boundary recurrence, cyclic worst-first-stop witness, root multiplicities, path determinant and Jordan tensor argument, and passed the proof. No human referee or formal proof assistant check is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

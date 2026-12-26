@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Non-universality of sublevel densities below the Frobenius number (2002)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cooper asked whether the proportion of representable integers below a fixed fraction of the Frobenius number has a universal limit when all generators tend to infinity. For every fixed number of generators at least three, and every interior fraction, we construct two minimal-generator families with distinct, explicit limiting profiles.
+\end{abstract}
+\begin{slopquestion}
+For distinct positive integer generators with collective greatest common divisor one, let \(S\) be the positive representable integers and \(F\) its Frobenius number. Does \(|S\cap[0,\beta F]|/F\) have a limit as all generators tend to infinity, for fixed \(0<\beta<1\)?
+\slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2002.pdf\#page=9}{Cooper (2002), Problem 002:23, p.~9}~\cite{wcncooper2002}.}
+\end{slopquestion}
+\begin{theorem}
+For every fixed integer \(n\ge3\) and every \(0<\beta<1\), the quantity
+\[
+  \frac{|S\cap[0,\beta F]|}{F}
+\]
+does not have a universal limit as all \(n\) distinct positive generators of the numerical semigroup \(S\) tend to infinity. This remains true for minimal generating sets. Two explicit families have respective limits
+\[
+ \frac{\beta^2}{2},\qquad
+ \mathbb E\left[\left(\beta-\frac{U_1+\cdots+U_{n-1}}{n-1}\right)_+\right],
+\]
+where the \(U_j\) are independent uniform random variables on \([0,1]\), and the second limit is strictly smaller than the first.
+\end{theorem}
+\begin{proof}
+Put \(d=n-1\). For the consecutive family \(m,m+1,\ldots,m+d\), the sums of exactly \(t\) generators form the full integer interval \([tm,t(m+d)]\). Put \(t_0=\lceil(m-1)/d\rceil\). For \(t\ge t_0\), adjacent intervals overlap or touch without missing an integer between them because \(td\ge m-1\). The interval for \(t=t_0-1\) ends before \(t_0m-1\), so that integer is still missing, as it is above every preceding interval. Hence \(F=t_0m-1=m^2/d+O_d(m)\).
+
+For fixed \(0<\beta<1\), let \(T=\lfloor\beta F/m\rfloor=\beta m/d+O_d(1)\). For sufficiently large \(m\), \(T<t_0\). The intervals through \(T-1\) are disjoint and lie entirely below \(\beta F\), and the last interval contributes at most \(Td+1=O_d(m)\). Ignoring zero changes the count by one. Thus
+\[
+ |S\cap[0,\beta F]|
+ =\sum_{t=1}^{T-1}(td+1)+O_d(m)
+ =\frac{\beta^2m^2}{2d}+O_d(m).
+\]
+Division by \(F\) gives the first limit.
+
+For the geometric family, take
+\[
+ a_j=m^{d-j}(m+1)^j,\qquad j=0,\ldots,d,\quad m\ge2.
+\]
+The two extreme generators are coprime. The relation \(m a_j=(m+1)a_{j-1}\) reduces any nonnegative combination to
+\[
+ x a_0+\sum_{j=1}^d y_j a_j,\qquad
+ x\ge0,\quad 0\le y_j<m.
+\tag{1}
+\]
+The bounded digit vectors \(y\) map bijectively to residues modulo \(a_0=m^d\): if two such sums agree modulo \(m^d\), reducing modulo \(m\) shows equality of their highest digits \(y_d\), since \(a_d\equiv1\pmod m\). Subtract these contributions, divide the congruence by \(m\), and repeat to get equality of every digit. There are exactly \(m^d\) vectors. Thus (1) is unique, and the least nonnegative represented integer in the residue indexed by \(y\) is \(w_y=\sum_{j=1}^dy_ja_j\). Therefore
+\[
+ F=\max_y w_y-a_0=(m-1)\sum_{j=1}^da_j-a_0
+ =d m^{d+1}+O_d(m^d).
+\]
+The number represented in this residue through \(\beta F\) is
+\(\max(0,1+\lfloor(\beta F-w_y)/a_0\rfloor)\), counting zero if present. Its difference from \((\beta F-w_y)_+/a_0\) is at most one. Summing and omitting zero gives
+\[
+ \frac{|S\cap[0,\beta F]|}{F}
+ =\frac1F\sum_{0\le y_j<m}
+ \frac{(\beta F-\sum_j y_ja_j)_+}{a_0}
+ +O_d(m^d/F).
+\]
+Here \(a_j/m^d\to1\), \(F/m^{d+1}\to d\); hence after dividing each summand by \(m\), it converges uniformly on the grid \(u=y/m\) to \((d\beta-\sum_j u_j)_+\). The Riemann sum yields
+\[
+ \lim_{m\to\infty}\frac{|S\cap[0,\beta F]|}{F}
+ =\frac1d\int_{[0,1]^d}(d\beta-\sum_j u_j)_+\,du
+ =\mathbb E[(\beta-\overline U)_+].
+\]
+The convex hinge \(f(t)=(\beta-t)_+\) satisfies \(f(\overline U)\le d^{-1}\sum_j f(U_j)\), strictly whenever some \(U_i<\beta<U_j\), an event of positive probability for \(d\ge2\) and every interior \(\beta\). Its expectation is therefore strictly below \(\mathbb E[(\beta-U_1)_+]=\beta^2/2\).
+
+Finally, both families consist of distinct generators tending to infinity with maximum less than twice the minimum for all sufficiently large \(m\). No generator can then be a nonnegative combination of the others. Both generating sets are minimal, completing the proof.
+\end{proof}
+For instance, in the three-generator case the geometric-family limit is
+\[
+ \begin{cases}
+ 2\beta^3/3,&0<\beta\le1/2,\\
+ \beta-1/2+2(1-\beta)^3/3,&1/2\le\beta<1.
+ \end{cases}
+\]
+This follows by integrating the hinge over the square, using symmetry for the second half.
+\section*{Related work and scope}
+The two-generator limit and the consecutive-generator comparison, attributed to Seva Lev, are recorded in~\cite{wcncooper2002}. The structural normal form and Frobenius formula for geometric and more general compound generating sequences are classical; see, for example,~\cite{kiers2016}. The new calculation is the normalized sublevel profile and its strict separation from the comparison profile for all \(n\ge3\). Arnold's distinct questions concern typical weak asymptotics over generator tuples; they were studied and refuted in the three-generator case by Fel~\cite{fel2005}. We make no new claim about those average questions, the two-generator case, or the more restrictive assumption of pairwise coprimality.
+\section*{AI Usage}
+OpenAI Dot identified the original question, developed the two-family comparison and derived the positive-part Riemann-sum limit and strict inequality.
+\section*{AI Reviewers}
+An independent mathematical review by the root agent of OpenAI Dot checked the original normalization, consecutive intervals, geometric Apéry normal form, Riemann-sum limit and strict Jensen argument. No human peer review or formal verification is asserted.
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

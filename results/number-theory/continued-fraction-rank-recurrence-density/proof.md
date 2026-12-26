@@ -1,0 +1,31 @@
+# Recurrent rotation ranks and density-one rank ranges for bounded-type irrationals
+
+Primary: Kevin O'Bryant, Western Number Theory problem session 2002, Problem 002:07, p.5, https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2002.pdf#page=5. For irrational α, set Bα(k)=#{1≤j<k : {jα}<{kα}} and Aα=range Bα. Question 2 asks whether some positive m occurs infinitely often for each α. Question 3 asks whether bounded partial quotients imply that Aα has a natural density strictly between 0 and 1. We answer Question 2 positively with m=1, and refute Question 3 by a bounded-type example of density one. Question 1 was answered negatively in the original problem collection itself; we do not claim it. Cooper (2005) later poses only the weaker positive-density question in his Section 4 p.15, https://people.math.sc.edu/cooper/quasinumber.pdf#page=15. Our counterexample does not refute that weaker question.
+
+## Theorem 1 (universal recurrent rank)
+
+For every irrational α, Bα(2q)=1 for every sufficiently late denominator q of a convergent from below. In particular rank 1 occurs infinitely often.
+
+Proof. Write p/q<α and s/r>α for consecutive convergents, with s/r preceding p/q. Their errors δ=qα−p and γ=s−rα satisfy 0<δ<γ, and for large q, 2δ<1. The lattice Λα={(n,nα−h): n,h∈Z} has the basis u=(q,δ), v=(r,−γ), by the determinant identity of convergents. Any lattice point in the rectangle 0<x≤2q, 0<y≤2δ has the form a u+b v with integers a,b. If b>0, positivity of y=aδ−bγ implies a>bγ/δ>b, hence a≥2 and x=aq+br>2q. If b<0, y=aδ+|b|γ≤2δ forces a<1, hence a≤0 and x<0. Both contradict the rectangle. Thus b=0 and the only points are u and 2u. Because 2δ<1, {2qα}=2δ; the lattice points in this rectangle correspond exactly to indices 1≤n≤2q with fractional part ≤{2qα}, with one representative h=floor(nα) each. Irrationality makes all fractional parts distinct. Removing the endpoint n=2q leaves exactly one, so Bα(2q)=1. There are infinitely many lower convergents.
+
+## Lemma (prefix rank embedding)
+
+Let α=[0;a1,…,aL, …], L even and at least 2, and β=[0;a_{L+1},a_{L+2},…]. Write P/Q and P'/Q' for the convergents at indices L and L−1. Put D=Q+Q'β. Then α=(P+P'β)/D and PQ'−P'Q=−1. For every integer k≥1, let l=floor(kβ) and define K=Qk+Q'l. We have Bα(K)=Bβ(k).
+
+Proof. The unimodular integer transformation (n,h)→(Qn+Q'h,Pn+P'h) maps Λβ bijectively to Λα. In the coordinates (n,y=nβ−h), it maps to (Dn−Q'y,y/D). Put y0={kβ}∈(0,1). The target (k,y0) maps to (K,y0/D), so y0/D={Kα}, since D≥1. For a point with 0<y≤y0, the transformed x-coordinate is positive iff n≥1: it is nonpositive if n≤0, and at least D−Q'y0>0 if n≥1. For n<k the transformed x-coordinate is less than K, because D(n−k)+Q'(y0−y)<0. For n>k it is greater than K. If n=k, the only possible y in (0,y0] is y0, since two such y differ by an integer. Therefore the map bijects the lattice points in the closed-upper rectangle 0<n≤k, 0<y≤y0 with those in 0<x≤K, 0<y'≤y0/D. Each count equals its strict rank plus one. This proves the embedding.
+
+## Theorem 2 (bounded type with density-one rank range)
+
+There exists an irrational α with bounded partial quotients such that Aα has natural density one. In fact, for a suitable finite alphabet of positive digits, every α in which every finite word occurs infinitely often at even offsets has this property, and a density-one set of ranks occurs infinitely many times.
+
+Proof. Bourgain and Kontorovich, On Zaremba's conjecture, Annals of Mathematics 180 (2014), 137–196, https://annals.math.princeton.edu/2014/180-1/p03, prove that for some absolute integer M the positive integers q admitting a reduced fraction p/q∈(0,1) whose finite continued fraction has all partial quotients ≤M form a density-one set D_M. Use such M (no explicit sharp digit bound required). Construct an infinite digit sequence over {1,…,M} containing every finite word infinitely often at even offsets: enumerate all finite words repeatedly and concatenate them, inserting the digit 1 where necessary to make the length before each new word even. Its continued fraction defines an irrational α with those bounded partial quotients.
+
+For q∈D_M, choose p/q and a finite expansion with all digits ≤M. It can be taken to have odd length: in the canonical expansion the final digit c≥2; if the length is even, replace c by c−1,1, preserving the bound. (If the original expansion ends in 1, use it when the length is odd or canonicalize it, increasing the digit bound at most by one; equivalently enlarge the alphabet from M to M+1 throughout.) For a clean uniform choice, use the alphabet {1,…,M+1} and canonicalize before adjusting parity.
+
+Each occurrence of this odd word at an even offset gives a tail β of α with p/q as an upper convergent. Hence ε=p/q−β∈(0,1/q²). For 1≤j<q, since p/q is reduced, the residue r_j of jp modulo q is in {1,…,q−1}; we have {jβ}=r_j/q−jε, with no wrapping because jε<1/q. Also {qβ}=1−qε. Subtracting gives {qβ}−{jβ}≥1/q−(q−j)ε>0. Thus Bβ(q)=q−1. By the prefix rank embedding, Bα(Qq+Q'floor(qβ))=q−1. At infinitely many offsets the denominators Q tend to infinity, so rank q−1 occurs at infinitely many distinct indices (even if some early offsets are zero, ignore them). The set {q−1:q∈D_M} has density one in the nonnegative integers. Since it is contained in Aα, Aα also has density exactly one.
+
+This answers the strict-density version of Question 3 in the negative. No assertion is made for all bounded-type α or for the weaker positive-density version asked by Cooper.
+
+## Provenance and priority
+
+Original collection already proves Q1 negative and specific rank nonattainment for −φ. Cooper (2005), Quasirandom arithmetic permutations, §4, p.15 and Corollary 4.29 p.17 obtains a square-root lower bound under a weaker average-digit hypothesis, not a density-one example or universal recurrent rank 1. The rank embedding and application of the density-one Zaremba theorem are the additional steps. Contemporary checks of the repository tree, full Left to Solve feed (91,408 entries), EulerSolve, aiXiv, ProbXiv and indexed exact sources did not reveal an equivalent prior result. The root agent independently verified both mathematical arguments and the exact theorem reference. No human or Lean verification is asserted. No prize.
