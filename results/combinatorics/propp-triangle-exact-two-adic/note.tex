@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{The Exact Two-Adic Valuation in Propp--Blum Problem 30 (1999)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the isosceles right triangle graph with extra edges of Propp's
+Problem~30, we prove that the number of perfect matchings has exact
+two-adic valuation \(k\) when the side has \(4k\) vertices. This is
+the remaining assertion explicitly left unresolved by Dunkelberg
+in September 2026. A symmetry reduction followed by a binary
+adjacency calculation closes the question.
+\end{abstract}
+
+\section{Original question and related work}
+Propp \cite[Fig.~14, Problem~30, p.~285]{propp1999} records Matt
+Blum's conjectures that the matching count is divisible by three
+and that, for the positive integers \(n\) congruent to \(0\) or
+\(3\) modulo \(4\), its exact power of two is respectively \(2^{n/4}\)
+or \(1\). The unresolved part of the original wording is:
+\begin{quote}\centering
+\emph{show that the exact power of 2 dividing the number of matchings
+is \(2^{n/4}\) when \(n\) is 0 modulo 4}
+\end{quote}
+Dunkelberg \cite[Thms.~2.1 and 2.4]{dunkelberg2026} proves all
+assertions except the upper bound on the two-adic valuation
+for \(n\equiv0\pmod4\). His Remark~1 explicitly states that
+the latter remains unproved, despite numerical verification up to
+\(n=100\). His Eq.~(1), based on Ciucu's symmetry lemma
+\cite{ciucu1997}, reduces this to finding a reduced subgraph with
+odd matching count. We prove exactly that assertion. The coordinate
+description and tabulated counts are consistent with OEIS A071105
+and A071106 \cite{oeis105,oeis106}. This is a historical
+question, not a prize claim.
+
+\begin{theorem}
+For every integer \(k\ge1\), if \(T_{4k}\) denotes Propp's triangular
+graph with extra edges and \(M\) denotes its perfect matching count,
+then \(v_2(M(T_{4k}))=k\).
+\end{theorem}
+
+\begin{proof}
+Put \(m=2k\), \(n=2m\). Use integer lattice coordinates \(x,y\ge0\),
+\(x+y\le n-1\), with unit horizontal and vertical edges, and
+additional diagonal edges between odd-\((x+y)\) vertices with
+coordinate differences \((\pm1,\pm1)\).
+This is Propp's Fig.~14, rotated to place the reflection axis
+at \(x=y\); it is also Dunkelberg's Fig.~3.
+
+For odd-\((x+y)\) vertices use corner coordinates
+\((u,v)=((x+y-1)/2,(x-y-1)/2)\), and for even-\((x+y)\)
+vertices use center coordinates \((u,v)=((x+y)/2,(x-y)/2)\).
+Both have \(0\le u<m\). Corner row \(u\) has columns
+\(I_u=[-u-1,u]\cap\mathbb Z\); center row \(u\) has columns
+\(J_u=[-u,u]\cap\mathbb Z\).
+The corner graph is the nearest-neighbor grid on its coordinate
+set. Each center at \((u,v)\) has as neighbors the existing
+corners in
+\[
+  \{u-1,u\}\times\{v-1,v\}.
+\]
+There are no center-center edges.
+
+The symmetry axis consists of centers \((u,0)\), ordered from
+top to bottom with \(u=m-1,\ldots,0\). Delete the right-side
+edges (to corners of column \(0\)) at each odd-\(u\) axis center;
+call the resulting graph \(R\).
+These are precisely the alternating axis vertices \(a_i\) in
+Dunkelberg's definition of a reduced subgraph.
+Ciucu's lemma, as applied in Dunkelberg's Eq.~(1), gives
+\(M(T_n)=2^k M(R)\). We show \(M(R)\) odd.
+
+Work over \(\mathbb F_2\). The adjacency matrix of \(R\) is
+\[
+ A=\begin{pmatrix} C&B\\B^{\mathsf T}&0\end{pmatrix},
+\]
+where \(C\) is the corner adjacency and \(B\) the corner-center
+incidence. The determinant of the adjacency matrix of any
+finite simple graph equals its perfect matching count modulo two:
+pair each permutation in the determinant expansion with its
+inverse; only fixed-point-free involutions contribute once.
+
+Write \(W=\ker B^{\mathsf T}\). Extend corner rows \(q_{u,v}\)
+by zero outside \(I_u\), and set \(q_{-1,v}=0\).
+Putting \(h_{u,v}=q_{u,v}+q_{u-1,v}\), the center equation is
+\(h_{u,v-1}+h_{u,v}=0\) for every center except the cut centers
+with \(u\) odd and \(v=0\), where it is \(h_{u,-1}=0\).
+Consequently the equations force
+\[
+ h_{u,v}=c_u\,\mathbf1_{\{v\in S_u\}},\qquad
+ S_u=\begin{cases}
+ [-u-1,u]\cap\mathbb Z & u\text{ even},\\
+ [0,u]\cap\mathbb Z & u\text{ odd}.
+ \end{cases}
+\]
+Conversely every choice of \(c_0,\ldots,c_{m-1}\in\mathbb F_2\)
+determines a solution by \(q_{u,v}=q_{u-1,v}+h_{u,v}\).
+Thus \(\dim W=m\), with basis \(e_i\) given by \(c_i=1\)
+and the other constants zero. Its corner support is
+\(\{(u,v): i\le u<m,\ v\in S_i\}\).
+There are \(m(m+1)\) corners and \(m^2\) centers, so
+\(B\) has full column rank.
+
+We evaluate \(e_i^{\mathsf T}Ce_j\) when at least one index
+is even. In each common row, horizontal edges internal to
+\(S_i\cap S_j\) contribute twice. For distinct indices the
+two intervals either have strict containment (with extensions
+on both sides), or the even symmetric interval straddles the
+left endpoint of the odd interval and ends before its right
+endpoint. In both cases exactly two single contributions occur,
+at the two ends of the intersection. Hence the horizontal part
+vanishes modulo two. For vertical edges, suppose \(i<j\).
+All interfaces between two common rows contribute twice; the
+interface between rows \(j-1\) and \(j\) contributes exactly
+\(|S_i\cap S_j|\). No other interface contributes.
+For even-even indices this cardinality is even. For an even index
+\(a\) and an odd index \(b\) it is odd precisely when \(a<b\),
+since the intersection is \([0,\min(a,b)]\cap\mathbb Z\).
+Diagonal terms vanish by symmetry.
+
+Order the basis of \(W\) by even indices first, then odd.
+The restricted bilinear form therefore has matrix
+\[
+ H=\begin{pmatrix}0&U\\ U^{\mathsf T}&V\end{pmatrix},
+ \qquad U_{rs}=\mathbf1_{\{r\le s\}},
+ \quad 0\le r,s<k.
+\]
+The matrix \(U\) is unit upper triangular, so \(H\) is invertible
+regardless of \(V\). Finally, if \(A(q,z)=0\), then \(q\in W\)
+and \(Cq+Bz=0\). Pairing the latter equation with \(W\) gives
+\(q=0\) by nondegeneracy of \(H\), and \(z=0\) by full column
+rank of \(B\). Thus \(\det A=1\) in \(\mathbb F_2\) and
+\(M(R)\) is odd. Together with the symmetry factor this proves
+the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem supplies the missing part of the historical problem;
+the divisibility-by-three statement and the odd-count case
+\(n\equiv3\pmod4\) are due to Dunkelberg. For the other congruence
+classes the graph has odd order and no perfect matching.
+A finite exact binary matrix replay for \(n=4,8,\ldots,40\)
+agrees with the theorem; the proof does not depend on it.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, checked the primary sources,
+and performed the exact finite adjacency-rank diagnostic.
+No formal proof assistant or human verification is claimed.
+
+\section*{AI Reviewers}
+A separate coordinating OpenAI Dot agent independently inspected
+Propp's Fig.~14 and Dunkelberg's Fig.~3, Eq.~(1), and Remark~1,
+and verified the corner-center reduction, parity arguments, and
+triangular block proof.
+
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+
