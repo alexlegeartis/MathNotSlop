@@ -1,0 +1,435 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Complete-Feedback Card Guessing Score Law},pdfauthor={Alexey Kravatskiy}}
+\title{The Complete-Feedback Card Guessing Score Law (1979)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Diaconis and Graham left the exact optimal score distribution
+for more than two card types unresolved.
+We obtain a finite factorization conditional on the sorted
+count trajectory. For any fixed number of types with increasing
+equal multiplicities, we identify the limiting centered score
+as a sum of Brownian bridge local times at pairwise ties of
+the maximum, jointly with the predictable compensator.
+All polynomial and exponential moments converge, and we give
+an explicit ordered-time Gaussian integral for every score moment.
+\end{abstract}
+
+\section{Original question}
+A uniformly shuffled deck contains \(c_i\) cards of type \(i\),
+\(1\le i\le r\). Before each card is revealed and removed, predict its
+type. A strategy maximizing the expected number of correct
+guesses chooses a most frequent remaining type at each step,
+because the state transition and future information are
+independent of the choice of guess.
+Diaconis and Graham \cite{dg1979,dg1981} established mean
+formulas, the fixed-\(r\) mean asymptotic and the two-type laws.
+Their November 1979 Stanford report, repeated in \S2 p.~6
+of the 1981 published article, states:
+\begin{slopquestion}
+\textquotedblleft When \(r>2\), we have not actively pursued
+the problem of finding the distribution of \(H\), but we have
+determined the mean of \(H\).\textquotedblright
+\slopquestionsource{\href{https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-79-775-ocr.pdf\#page=13}
+ {Diaconis--Graham (1979), report STAN-CS-79-775, PDF p.~13.}
+ \quad \href{https://mathweb.ucsd.edu/~ronspubs/81_16_feedback.pdf\#page=4}
+ {Published version (1981), p.~6.}}
+\end{slopquestion}
+Here \(H\) is the score from such an optimal strategy.
+A same-title Stanford report is listed for August 1978, but
+we could not verify its exact wording, so use the verified
+1979 date.
+
+Kuba and Panholzer \cite{kp2024} explicitly ask for the
+equal-multiplicity, fixed-number-of-types limiting score and
+higher moments beyond two types in their November 11, 2024
+preprint, p.~17; this is retained in Bosio--Kuba--Stufler
+\cite{bks2025} p.~25.
+Dey and Manthripragada \cite{dm2026}, Remark 1.2, October 12,
+2026, explicitly leave the score limit and its joint law
+with the predictable compensator open, while proving the
+compensator limit alone.
+We answer the old distribution question for all finite decks
+and the entire fixed-type balanced limit question, including
+the stronger joint law.
+This concerns full feedback, not yes/no feedback.
+
+\section{The exact finite score}
+Write \(N=\sum_i c_i\), \(M=\max_i c_i\), and read the uniform
+word in reverse. Let \(V_i(t)\) count cards of type \(i\)
+among its first \(t\) letters in reverse order.
+For \(1\le a\le M\) let
+\(\tau_a=\min\{t:\max_iV_i(t)=a\}\), and \(\tau_{M+1}=N+1\).
+Let \(\ell_a\) be the number of types that reach count \(a\)
+strictly before \(\tau_{a+1}\).
+
+\begin{theorem}
+For every finite deck, the exact score generating function is
+\[
+ \boxed{\mathbb E z^{H_c}
+   =\mathbb E\prod_{a=1}^M\frac{(z)_{\ell_a}}{\ell_a!}},
+ \qquad (z)_d=z(z+1)\cdots(z+d-1).
+\]
+Conditional on the sorted count trajectory, the score has the
+law of the sum of independent Bernoulli variables with
+success probabilities \(1/d\), one for every
+\(a=1,\ldots,M,\ d=1,\ldots,\ell_a\).
+Equivalently the summands for a fixed \(a\) count cycles in
+a uniform permutation of \(\ell_a\) elements.
+The score distribution is independent of the tie strategy.
+\end{theorem}
+
+In forward order, the sorted remaining positive counts
+\(\lambda\) form a Markov process. A transition removes one
+from a group of \(d\) equal positive counts \(b\), with
+probability \(db/|\lambda|\). Given the current labelled
+state and this particular shape transition, the removed type
+is uniform in that group. Thus success has probability \(1/d\)
+if \(b\) is maximal, and otherwise zero. Future shape
+transitions have the same probabilities for every labelling
+of the new shape. Therefore conditioning on the entire
+shape path leaves those Bernoulli probabilities unchanged
+even given past labels and guesses, proving conditional
+independence. In reverse order, level \(a\) starts with one
+maximizer and acquires further maximizers one by one up to
+\(\ell_a\) before level \(a+1\) is reached. These steps correspond
+exactly to the forward removals from maximal groups of
+respective sizes \(1,\ldots,\ell_a\). The formula follows.
+
+For explicit sampling of the \(\ell_a\), attach independent
+uniform marks to the \(c_i\) cards of each type and let
+\(U_{i,a}\) be the \(a\)-th increasing mark (infinity if
+\(a>c_i\)). Then
+\(\ell_a=\sum_i1_{\{U_{i,a}<\min_jU_{j,a+1}\}}\).
+
+There is also a finite nonrandom weighted-tableau formula.
+Sum over all partition chains deleting corners of
+\(\operatorname{sort}(c)\) to the zero partition. At a
+deletion from a group of \(d\) equal parts of size \(b>0\),
+put weight \(d-1+z\) if \(b\) is maximal and \(d\) otherwise.
+Then the generating function equals
+\[
+ \frac{\prod_i c_i!}{N!}
+       \sum_{\text{chains}}\prod_{\text{steps}}w(\lambda,b;z).
+\]
+This follows from the same conditional probabilities,
+since the product of successive removed lengths \(b\) is
+\(\prod_i c_i!\).
+For example, the score probabilities for composition
+\((3,3,3)\), on values 3 through 9, are
+\((192,518,553,307,94,15,1)/1680\).
+The mean agrees with Diaconis--Graham's value.
+
+\section{The fixed-type balanced limit}
+Fix \(r\ge2\), with \(m\) cards of each type, \(N=rm\).
+Let \(R(k)\) be the remaining count vector after \(k\)
+revealed cards, and \(g_k\) any predictable maximizer.
+Write \(I_{k+1}\) for the next type and
+\[
+ H_m=\sum_{k<N}1_{\{I_{k+1}=g_k\}},\qquad
+ S_m=\sum_{k<N}\frac{R_{g_k}(k)}{N-k}.
+\]
+Thus \(S_m\) is the predictable compensator.
+Let \(B_1,\ldots,B_r\) be independent standard Brownian
+bridges, \(D=B-\bar B\mathbf1\),
+\(\bar B=r^{-1}\sum_iB_i\). Use symmetric local time
+\(L_t^0(Y)=\lim_{\eta\downarrow0}(2\eta)^{-1}
+\int_0^t1_{\{|Y_s|<\eta\}}d\langle Y\rangle_s\).
+
+\begin{theorem}
+For each fixed \(r\ge2\),
+\[
+ \left(\frac{H_m-m}{\sqrt m},\frac{S_m-m}{\sqrt m}\right)
+   \Longrightarrow (Z_r,A_r)
+\]
+where
+\[
+ \begin{split}
+ Z_r&=\frac12\sum_{i<j}\int_0^1
+ 1_{\{B_i(t)=B_j(t)=\max_h B_h(t)\}}\,dL_t^0(B_i-B_j),\\
+ A_r&=\int_0^1\frac{\max_i D_i(t)}{1-t}\,dt .
+ \end{split}
+\]
+All joint polynomial moments and all real joint exponential
+moments converge.
+\end{theorem}
+
+For \(r=2\), the difference is \(\sqrt2\) times a standard
+bridge, and the classical bridge local time gives
+\(\Pr(Z_2\le x)=1-e^{-x^2}\), \(x\ge0\), the known
+Rayleigh-type score limit \cite{kp2024two,proschan1991}.
+For \(r=1\) both centered variates vanish.
+
+\subsection{The bridge and compensator}
+Set \(d_k=D_m(k/N)=m^{-1/2}[R(k)-(N-k)\mathbf1/r]\)
+and interpolate linearly. Then \(D_m\Rightarrow D\) in
+the uniform topology.
+Indeed attaching independent uniform marks to the \(m\)
+cards of each type, the independent empirical cdfs \(F_i\)
+have joint Donsker limits \(\sqrt m(F_i-\mathrm{id})
+\Rightarrow B_i\). The pooled cdf \(G=r^{-1}\sum F_i\)
+converges uniformly to the identity, and its pooled order
+statistic \(q_m(k/N)\) tends uniformly to \(k/N\).
+At that rank, \(G(q_m)=k/N\), so the centered seen-count
+process equals \(\sqrt m(F_i(q_m)-G(q_m))\).
+Stochastic equicontinuity gives \(B-\bar B\mathbf1\);
+remaining counts have opposite sign, with the same law.
+
+Hoeffding's sampling-without-replacement bound for a
+uniform subset of size \(N-k\) gives, for \(p\ge1\),
+\[
+ \|\max_i|d_{k,i}|\|_{L^p}
+ \le C_r \sqrt{p}\sqrt{(N-k)/N}.
+ \tag{1}
+\]
+Indeed each remaining count has mean \((N-k)/r\)
+and a tail bounded by \(2\exp[-2x^2/(N-k)]\)
+before normalization; take a union bound over the
+fixed \(r\) types and integrate the tails.
+The compensator identity is
+\[
+ \frac{S_m-m}{\sqrt m}=\sum_{k<N}\frac{\max_i d_{k,i}}{N-k}.
+ \tag{2}
+\]
+On \(0\le k/N\le1-\delta\) use uniform path convergence
+and Riemann sums. The last \(\delta N\) terms have
+\(L^p\) norm at most
+\(C_r\sqrt p\sum_{j\le\delta N+1}(j/N)^{1/2}/j
+=O_r(\sqrt p(\sqrt\delta+N^{-1/2}))\) by (1).
+The analogous Brownian tail bound follows from its Gaussian
+variance. This proves compensator convergence jointly with
+the process, recovering the known limit.
+
+\subsection{The score: smooth the maximum}
+Let \(P=I-\mathbf1\mathbf1^T/r\), \(v_i=e_i-\mathbf1/r\).
+The actual increments satisfy
+\[
+ \Delta_k=d_{k+1}-d_k=-v_{I_{k+1}}/\sqrt m,\qquad
+ \mathbb E(\Delta_k\mid\mathcal F_k)=-d_k/(N-k),
+\]
+where \(\mathcal F_k\) is the history before the next reveal.
+Also \(\sum_i v_i v_i^T=P\). The exact centered score
+representation is
+\[
+ T_m=(H_m-m)/\sqrt m=-\sum_{k<N}e_{g_k}^T\Delta_k .
+ \tag{3}
+\]
+Let \(f_\epsilon(x)=\epsilon\log\sum_i e^{x_i/\epsilon}\),
+\(h_\epsilon=\nabla f_\epsilon\), \(J_\epsilon=\nabla^2 f_\epsilon\).
+For fixed \(\epsilon>0\), these derivatives (also third order)
+are bounded. Define \(T_m^\epsilon=-\sum h_\epsilon(d_k)^T\Delta_k\).
+Taylor's formula, \(d_0=d_N=0\) and jumps \(O(m^{-1/2})\)
+give
+\[
+ T_m^\epsilon=\frac12\sum_{k<N}\Delta_k^T J_\epsilon(d_k)\Delta_k
+                +O_{r,\epsilon}(m^{-1/2}).
+\]
+Subtracting conditional means of the quadratic terms gives
+a martingale sum with \(L^2\) norm \(O_{r,\epsilon}(m^{-1/2})\),
+since each term is bounded by \(C_{r,\epsilon}/m\).
+Before time \(1-\delta\), the conditional probabilities
+\(p_i=1/r+\sqrt m\,d_{k,i}/(N-k)\) tend uniformly in
+probability to \(1/r\), by tightness of \(D_m\).
+The conditional quadratic term can thus be replaced by
+\(N^{-1}\operatorname{tr}(PJ_\epsilon(d_k))\), since
+\(\sum v_iv_i^T=P\).
+In the last \(\delta N\) terms both sums are bounded by
+\(C_{r,\epsilon}\delta\). Consequently
+\[
+ (D_m,(S_m-m)/\sqrt m,T_m^\epsilon)
+ \Longrightarrow
+ (D,A_r,\tfrac12\int_0^1\operatorname{tr}(PJ_\epsilon(D_t))dt).
+ \tag{4}
+\]
+
+To remove smoothing, put \(a_k=e_{g_k}-h_\epsilon(d_k)\).
+Writing \(G(x)\) for its largest minus second-largest
+coordinate, we have
+\(\|a_k\|_1\le2(r-1)e^{-G(d_k)/\epsilon}\)
+even at ties.
+The martingale part of \(\sum a_k^T\Delta_k\) therefore
+has second moment bounded by
+\[
+ C_r\frac1N\sum_{k<N}\mathbb E e^{-2G(d_k)/\epsilon}.
+\]
+For fixed \(\epsilon\) this converges to the corresponding
+integral of \(\mathbb E e^{-2G(D_t)/\epsilon}\), by the
+continuous bounded functional theorem. That integral tends
+to zero as \(\epsilon\downarrow0\), since the top is unique
+at each interior time almost surely.
+The predictable part is controlled by
+\[
+ 0\le a_k^Td_k=\max d_k-h_\epsilon(d_k)^Td_k
+ \le\min\{\epsilon\log r,2\max_i|d_{k,i}|\}.
+\]
+Its sum divided termwise by \(N-k\) up to \(1-\delta\) is
+bounded by \(\epsilon\log r(1+\log(1/\delta))\), and the
+last \(\delta N\) terms are \(O_r(\sqrt\delta+N^{-1/2})\)
+in expected magnitude, by (1).
+Taking \(m\to\infty\), then \(\epsilon\downarrow0\), then
+\(\delta\downarrow0\) shows the error in probability
+vanishes.
+
+Realize \(D\) by its projected bridge equation
+\(dD=P\,dW-D\,dt/(1-t)\).
+Its drift is absolutely integrable almost surely since
+\(\mathbb E\|D_t\|\le C_r\sqrt{1-t}\).
+Itô's formula and the equal endpoints show that the
+last coordinate in (4) equals
+\(-\int h_\epsilon(D_t)^T dD_t\).
+The same uniqueness-of-top and boundedness argument,
+using Itô isometry and drift domination, yields the limit
+\(-\int H(D_t)^T dD_t\), where \(H(x)\) selects the unit
+vector of the maximizing index (any convention at ties).
+This proves joint convergence to that stochastic integral
+and \(A_r\).
+
+\subsection{Identify the local time}
+At interior times almost surely no three bridges ever tie:
+two differences among any triple form a nondegenerate
+planar Brownian bridge, for which a point is polar on
+each compact interior time interval, by absolute continuity
+relative to planar Brownian motion. Hence locally either
+one bridge is strictly maximal or only two can be maximal.
+In the first case the maximum is that coordinate; in the
+second apply Tanaka to the maximum of the two, using
+\(\max(x,y)=(x+y+|x-y|)/2\).
+The local identities glue on compact interior intervals
+(the finitely many top tie strata do not intersect), giving
+\[
+ d\max_iD_i(t)= H(D_t)^TdD_t+
+ \frac12\sum_{i<j}
+ 1_{\{B_i=B_j=\max_hB_h\}}dL_t^0(B_i-B_j).
+\]
+All pair local times are continuous and finite on
+\([0,1]\), and drift and martingale integrals extend to
+the endpoints; thus there is no endpoint atom.
+Since the maximum is zero at both endpoints, integration
+identifies the limiting score exactly as \(Z_r\).
+
+Finally (1) and Minkowski give a uniform \(C_r\sqrt p\)
+bound on the \(L^p\) norm in (2), and
+\((H_m-S_m)/\sqrt m\) has the same bound by the
+Azuma--Hoeffding inequality for \(N=rm\) martingale
+increments bounded by \(1/\sqrt m\).
+These bounds yield uniform integrability of all polynomial
+and real exponential functions of the two coordinates
+(even at doubled exponential parameters).
+Hence all joint moments converge.
+In particular \(\mathbb E Z_r=\mathbb E A_r
+=(\pi/2)\mathbb E\max_i G_i\), \(G_i\) independent standard
+normals, the previously known first moment.
+
+\section{An explicit formula for every score-limit moment}
+For ordered \(0<t_1<\cdots<t_q<1\), let
+\(e_l=(i_l,j_l)\), \(i_l<j_l\), be any list of pairs, and
+let \(Y_l=B_{i_l}(t_l)-B_{j_l}(t_l)\).
+Their Gaussian covariance matrix is
+\[
+ C_{lh}=(1_{i_l=i_h}-1_{i_l=j_h}-1_{j_l=i_h}+1_{j_l=j_h})
+       (\min(t_l,t_h)-t_lt_h).
+\]
+It is positive definite because the independent bridge
+values at distinct interior times are jointly nondegenerate
+and the prescribed differences are independent linear forms.
+Let \(Q(t,e)\) denote the conditional Gaussian probability
+given \(Y_1=\cdots=Y_q=0\) that at each time \(t_l\)
+the common designated pair value is the maximum of all
+bridge values. Then
+\[
+ \boxed{\mathbb E Z_r^q=q!\sum_{e_1,\ldots,e_q}
+ \int_{0<t_1<\cdots<t_q<1}
+ \frac{Q(t,e)}{(2\pi)^{q/2}\sqrt{\det C}}\,dt_1\cdots dt_q .}
+ \tag{5}
+\]
+The conditional probability involves only explicitly
+specified finite-dimensional Gaussian linear inequalities.
+
+For the proof put
+\[
+ Z_\eta=\sum_{i<j}\frac1{2\eta}\int_0^1
+ 1_{\{|B_i-B_j|<\eta,\ \min(B_i,B_j)\ge\max_{h\ne i,j}B_h\}}dt .
+\]
+On each compact interior interval, no triple ties implies
+that on a pair's zero set the top and non-top subsets
+are separated by strict gaps from the remaining bridges.
+Thus the top indicator on the zero set extends to a continuous
+weight constant at its values in neighborhoods of those subsets.
+For sufficiently small \(\eta\) this weight agrees with
+the displayed strip indicator on the near-zero strip.
+Weighted occupation density convergence follows from joint
+continuity of local time and time partition approximations.
+Since \(d\langle B_i-B_j\rangle_t=2dt\), the strip's limit
+is half the designated local time. At the two end intervals
+of length \(\delta\) the expected omitted amount is
+\(O_r(\sqrt\delta)\), by the uniform Gaussian bound
+\(\Pr(|B_i(t)-B_j(t)|<\eta)/(2\eta)
+\le (4\pi t(1-t))^{-1/2}\).
+The same bound for local-time expectations follows from
+occupation density. Hence \(Z_\eta\to Z_r\) in probability.
+
+Expand \(\mathbb E Z_\eta^q\) and order the \(q\) integration
+times. For each fixed time list the normalized probability
+converges to the displayed integrand by continuous Gaussian
+conditioning; equality with any third bridge has conditional
+probability zero since that is an additional independent
+linear equation at the corresponding time.
+To dominate the integral, discard all the top inequalities.
+Conditional on the full bridge vectors at previous ordered
+times, \(Y_l\) has variance
+\(2(t_l-t_{l-1})(1-t_l)/(1-t_{l-1})\), \(t_0=0\).
+The Gaussian density bound, iterated backwards, dominates
+the normalized probability by
+\[
+ (4\pi)^{-q/2}(1-t_q)^{-1/2}
+ \prod_{l=1}^q(t_l-t_{l-1})^{-1/2}.
+\]
+This integrable Dirichlet kernel has integral
+\((4\pi)^{-q/2}\Gamma(1/2)^{q+1}/\Gamma((q+1)/2)\).
+The same bound at moment \(q+1\) proves uniform integrability
+of \(Z_\eta^q\), establishing (5) and
+\[
+ \mathbb E Z_r^q\le q!\binom r2^q (4\pi)^{-q/2}
+ \frac{\Gamma(1/2)^{q+1}}{\Gamma((q+1)/2)} .
+\]
+Thus these moments determine the law (indeed its MGF is
+entire). They supply the higher score moments asked for
+in the fixed-type problem, without requiring an elementary
+named distribution.
+
+\section*{Related work and scope}
+Diaconis--Graham's original tie decomposition and exact mean,
+the two-type theory, and the known compensator limit are
+credited. The 2024/25 work isolates the three-way pure-luck
+component at logarithmic scale; it is not the full score.
+The unpublished Kuba--Panholzer three-type manuscript
+cited in \cite{bks2025} as reference 34 was inaccessible
+in our priority search. We do not claim firstness for
+individual finite tie ingredients. The explicit October
+2026 source \cite{dm2026} still identifies the fixed-type
+score and joint law as open. Its growing-number-of-types
+CLT is a different regime. We count one historical score-law
+question, with the joint law a companion, not multiple
+counts for later restatements.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite conditional factorization,
+smooth maximum approximation and joint local-time limit,
+derived the Gaussian moment integrals, and checked source
+versions and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source,
+conditional independence, normalized score integral,
+hypergeometric tails, martingale smoothing, maximum Tanaka
+identity, endpoint bounds and Gaussian moment-integral domination.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
