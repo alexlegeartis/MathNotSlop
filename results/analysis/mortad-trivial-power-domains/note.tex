@@ -1,0 +1,63 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{A cyclic lift for simultaneous trivial-power domains}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mortad (2018, Conjecture 1.1) asks whether the domains of the powers of a closed densely defined operator and of its adjoint can become trivial at any prescribed finite index. A cyclic block construction reduces every nonvacuous index $n\geq2$ to the previously established case $n=2$. This gives the full intended range, including the integers not covered by the original paper's separate examples. The literal index $1$ is incompatible with dense definition on a nonzero Hilbert space.
+\end{abstract}
+
+\section*{Original question}
+Mortad \cite[Conjecture~1.1, p.~651]{mortad2018} asks:
+\begin{center}
+\emph{\textquotedblleft For each $n\in\mathbb N$, there is a closed and densely defined $T$ such that $D(T^{n-1})\ne\{0\}$ and $D(T^{*(n-1)})\ne\{0\}$ yet $D(T^n)=D(T^{*n})=\{0\}$.\textquotedblright}
+\end{center}
+Powers and adjoints here are taken on their natural operator domains. The proposed constructions begin with $n=2$; if $n=1$ is included literally, the claim fails because $D(T)$ is dense and $D(T^0)$ is the nonzero ambient space.
+
+\section*{Proof via cyclic lift}
+\begin{theorem}
+Let $S$ be a closed densely defined operator on a nonzero Hilbert space $\mathcal H$, with $D(S^2)=D((S^*)^2)=\{0\}$. For every integer $n\geq2$, there is a closed densely defined operator $T$ on $\mathcal H^n$ satisfying
+\[
+ D(T^n)=D((T^*)^n)=\{0\},\qquad
+ D(T^{n-1})\ne\{0\},\quad D((T^*)^{n-1})\ne\{0\}.
+\]
+\end{theorem}
+\begin{proof}
+Index the coordinates cyclically by $\{0,\ldots,n-1\}$. Put $B_0=B_1=S$ and $B_j=I$ for $2\leq j<n$. Define $T$ on $\bigoplus_jD(B_j)$ by
+\[
+ (Tx)_{j+1\bmod n}=B_jx_j .
+\]
+This is a closed densely defined block diagonal operator followed by a unitary permutation, hence is closed and densely defined. Its adjoint traverses the cycle in the opposite direction, with edge labels $B_j^*$.
+
+For $k\geq1$ the coordinate paths give, with natural domains of compositions,
+\[
+ D(T^k)=\bigoplus_{j=0}^{n-1}
+            D(B_{j+k-1}\cdots B_j)
+\]
+where the labels are read modulo $n$. Indeed there is exactly one coordinate path of length $k$ from each starting coordinate, so this follows by induction directly from the definition of a power. The corresponding formula for the adjoint uses reversed paths and adjoint labels.
+
+A path of length $n$ traverses every edge once. Its composition, after deleting the identity factors, is always $S^2$. The analogous adjoint composition is $(S^*)^2$. Consequently both $n$th-power domains are trivial.
+
+In contrast, choose a path of length $n-1$ that omits one of the two edges labeled $S$. Its composition is exactly $S$, with nonzero domain. A vector with a nonzero element of $D(S)$ in the starting coordinate of that path and zeros elsewhere belongs to $D(T^{n-1})$. Reversing the cycle gives the corresponding witness from $D(S^*)$ for the adjoint. The latter domain is dense since $S$ is closed and densely defined. This proves the result.
+\end{proof}
+The required seed $S$ is given explicitly by Theorem~2.2 of Dehimi and Mortad \cite{dehimi2018}, so the result applies for every $n\geq2$. All lower powers have nontrivial domains too, by nesting.
+
+\section*{Related work}
+The two-sided square-domain example \cite[Theorem~2.2]{dehimi2018} is the essential input, not a new construction here. The original paper \cite[Propositions~2.3, 2.4, 2.6, 2.7]{mortad2018} already treated $n=3,4,6$ and powers of two, and credited the earlier work of Chernoff and Schm\"udgen on trivial power domains; the cyclic lift handles every remaining exponent simultaneously with the adjoint. The contribution is an explicit reduction, rather than a new construction of the underlying incompatible domains.
+
+\section*{AI Usage}
+OpenAI Dot developed the cyclic block reduction, checked the natural product domains and the adjoint formula, and prepared this note. This proof uses a previously established square-domain example; no new result is claimed for $n=2$.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot dispatcher independently checked the original conjecture and the cited square-domain example, then verified the cyclic lift, the operator-domain argument, the reverse traversal for the adjoint, and the index-one caveat.
+
+This note is part of~\cite{kravatskiy2026slop}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,188 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{A Direct Schr\"oder Bijection for \(\{1234,1243\}\)-Avoiding Permutations (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit reversible correspondence from permutations of
+length \(n+1\) avoiding \(1234\) and \(1243\) to large Schr\"oder paths
+of semilength \(n\), answering the ordinary-permutation alternative in
+a question of Dukes and Mansour (2007). The enumeration was already
+known. The construction uses marked Dyck paths and a contraction of
+binary-tree edges. The separate symmetric-involution question was
+answered in 2009 and is not claimed here.
+\end{abstract}
+
+\section{Original question}
+After constructing a composed bijection for involutions,
+Dukes and Mansour \cite[p.~8]{dukesmansour2007} ask for a direct
+bijection, including the following alternative:
+\begin{quote}\centering
+\emph{or even between the set of permutations \(\mathfrak S_{n+1}(1234,1243)\)
+and the set \(S_n\) of Schr\"oder paths of length \(n\).}
+\end{quote}
+\section{Related Work}
+The Schr\"oder enumeration was known from generating-tree work
+\cite{kremer2000}. The later paper of Deng, Dukes, Mansour and Wu
+\cite[Theorem~2.1]{deng2009} gives a direct bijection for the separate
+symmetric-involution question. Mansour and Shattuck
+\cite[Theorem~2]{mansourshattuck2023} establish a first-entry refinement
+of the ordinary enumeration by a recurrence; their Theorem~3 treats
+a minima-preserving bijection with
+\(\mathfrak S_m(1342,1432)\), not with paths. The correspondence below
+is direct in that it does not use a bijection through another
+permutation avoidance class or rank objects by their known counts.
+The tree encodings and contractions used here are standard; the
+specific marked-path encoding and its combination with these
+operations provide the requested map.
+
+\begin{theorem}
+For every \(n\ge0\), there is an explicit reversible bijection
+\[
+  \mathfrak S_{n+1}(1234,1243)\longleftrightarrow
+  \{\text{large Schr\"oder paths of semilength }n\}.
+\]
+\end{theorem}
+
+\section{Marked Dyck paths}
+Set \(m=n+1\). A permutation avoids the two patterns if and only if
+each entry which is not a left-to-right minimum has at most one
+larger entry later. Indeed, an earlier smaller entry together with
+two later larger entries forms one of the forbidden patterns,
+according to the order of the later two.
+
+Record the positions and values of the left-to-right minima.
+All other values are called residual. Fill residual positions from
+left to right. At any such position the value is the largest or
+second-largest remaining residual value, and must exceed the current
+minimum \(r\). All future minima are below \(r\); hence these
+conditions are necessary and sufficient for avoidance given the
+record.
+
+Construct a Dyck path with \(m\) up-steps \(U=(1,1)\) and \(m\)
+down-steps \(D=(1,-1)\). Initially \(r=m+1\). On encountering a new
+minimum \(v\), first append \(r-v\) up-steps and set \(r=v\).
+Append one down-step for each permutation position. At a residual
+position mark the down-step if the second-largest residual value
+was chosen.
+
+A down-step is a residual position exactly when it is preceded by
+another down-step. Immediately before a residual at position \(j\),
+the height is
+\[
+m+1-r-(j-1)=m-r-j+2.
+\]
+There are exactly this many available residual values greater than
+\(r\): of the \(m-r\) values greater than \(r\), exactly \(j-2\)
+were used in the preceding prefix, and no future minimum can be
+greater than \(r\). Thus the mark is allowed exactly when the
+nonpeak down-step starts at height at least two. The path never
+falls below ground, since after each position the entries used are
+distinct and all at least the current minimum. The last minimum is
+one, so there are \(m\) up-steps.
+
+Conversely, take a Dyck path of semilength \(m\) with marks on an
+arbitrary subset of its nonpeak down-steps that do not end at ground.
+Recover the prescribed minima by interpreting each nonempty up-run
+as a decrease of the current minimum from its previous value, starting
+at \(m+1\). Exclude these values from the residual pool. At the
+down-step following each up-run, place the indicated new minimum.
+At each other down-step place the largest remaining residual value
+if unmarked and the second-largest if marked. The height calculation
+shows inductively that every selected residual is larger than the
+current minimum and both choices are possible exactly as indicated.
+This reconstructs the permutation and proves that the maps are
+inverse.
+
+\section{From marked Dyck paths to a Schr\"oder forest}
+Under the usual plane-tree contour representation, a Dyck path of
+semilength \(m\) is an ordered rooted tree with \(m\) edges.
+A down-step preceded by a down-step is a return from a nonleaf
+child. Ending at positive height means its parent is not the root.
+Consequently our marks correspond exactly to arbitrary marks on
+edges to nonleaf children, excluding edges incident to the root.
+
+Apply first-child/next-sibling encoding, making every null pointer a
+leaf. The resulting full ordered binary tree has \(m\) internal nodes
+and \(m+1\) leaves. Its internal nodes represent the nonroot vertices
+of the plane tree, and its right spine represents the children of
+the original root. A mark becomes a mark on the left edge from a
+binary internal node to an internal child; no node on the right
+spine has such a mark.
+
+Contract all marked left edges. Every connected chain of \(q\)
+internal nodes joined by marked edges becomes an ordered internal
+node with \(q+1\) children, preserving their order. Conversely
+a node of degree \(k\ge2\) expands uniquely into a left comb with
+\(k-1\) binary nodes and \(k-2\) marked left edges. This recovers
+the binary tree and every mark. The right spine stays binary, since
+it has no marks and no left edge enters it.
+
+Remove the binary right spine and its final rightmost leaf. The left
+subtrees attached to its successive nodes constitute a nonempty
+ordered forest of trees without unary internal nodes, with \(m\)
+leaves in total. Conversely such a forest recovers the binary right
+spine by attaching its component trees as successive left children,
+and ending with a rightmost leaf. The construction is reversible.
+
+\section{From the forest to a Schr\"oder path}
+A little Schr\"oder path is a large Schr\"oder path having no
+horizontal step \(H=(2,0)\) at ground. An ordered tree \(T\) without
+unary internal nodes, having \(l\) leaves, maps to a little path
+\(P(T)\) of semilength \(l-1\) as follows. A leaf maps to the empty
+path. For a root with \(k\ge2\) ordered child trees \(T_1,\dots,T_k\),
+put
+\[
+P(T)=U P(T_1)H P(T_2)H\cdots H P(T_{k-1})D P(T_k),
+\]
+with \(k-2\) horizontal separators in the interior at height one.
+The semilength is \(\sum_j(l_j-1)+(k-2)+1=l-1\).
+Conversely split a nonempty little path at its first return to
+ground. Lower the part between the first up-step and that return
+and split it at its ground horizontal steps. These pieces are
+the first \(k-1\) little paths; the suffix is the last one.
+Recursion gives the unique child trees, including leaves for empty
+pieces.
+
+Finally concatenate the paths of the ordered forest's \(s\)
+components with \(s-1\) horizontal separators at ground. The total
+semilength is
+\[
+\sum_{j=1}^s(l_j-1)+(s-1)=m-1=n.
+\]
+Conversely split any large Schr\"oder path at its ground horizontal
+steps to recover the little paths, and reconstruct the forest and
+all earlier objects. This finishes the proof.
+
+\section{Scope and diagnostic}
+For instance \(12\) maps to \(UD\), \(21\) to \(H\), and \(123\)
+to \(UHD\). Both directions were checked exactly on every
+permutation through size eight and independently generated paths
+through semilength seven. Counts are
+\(1,2,6,22,90,394,1806,8558\), with no duplicate image or inverse
+failure. The proof does not depend on these checks.
+The bijection is not asserted to preserve inversion/reflection;
+indeed the proposed equivariance fails on size-four examples.
+We claim only the ordinary-permutation alternative in the
+2007 question, not a new enumeration or the already solved
+symmetric problem.
+
+\section*{AI Usage}
+OpenAI Dot autonomously identified the historical question,
+developed the proof and both directions of the finite diagnostic,
+and checked the stated literature.
+
+\section*{AI Reviewers}
+A separate root OpenAI Dot review checked the source scope, height
+calculation, binary contraction inverse and little-path decomposition.
+It passed the mathematical audit. No human or formal verification
+is claimed.
+
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

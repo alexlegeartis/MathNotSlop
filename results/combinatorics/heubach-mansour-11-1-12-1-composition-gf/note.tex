@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Last-Run and Ascent-Block Generating Functions for Two Generalized Patterns (2009)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give nonrecursive weighted rational generating functions for
+compositions avoiding the generalized patterns \(11\!-\!1\)
+and \(12\!-\!1\), as requested by Heubach and Mansour in 2009.
+Run compression and a permutation of ascent initiators give,
+respectively, exact reduced multivariate denominators and
+fixed-alphabet coefficient asymptotics. The equal-letter-weight
+word enumeration and the underlying run substitution are classical.
+\end{abstract}
+
+\section{Original questions}
+In Research Direction~5.1(5),(6), p.~177, Heubach and Mansour
+\cite{hm2009} request explicit generating functions for compositions
+avoiding \(11\!-\!1\) and \(12\!-\!1\) in place of the recursions in
+Theorems~5.39 and~5.46, for the latter:
+\begin{quote}\centering
+\emph{in terms of permutations if possible.}
+\end{quote}
+\section{Related Work}
+The equal-letter-weight case of \(11\!-\!1\) was already given
+by Burstein and Mansour \cite[Thm.~3.1]{bm2003}, who also
+give Wilf equivalences and a recurrence for the related
+\(21\!-\!1\) avoidance in Thm.~3.4. Our formulas allow arbitrary
+letter weights, including composition sum and length jointly,
+and establish exact denominators and asymptotics. The Smirnov
+run substitution is a standard enumerative device.
+
+Let \(A=\{a_1<\cdots<a_d\}\) be a finite positive integer alphabet.
+Use ranks \(1,\ldots,d\) and independent weights \(w_i\).
+A dash permits separation of the last letter from the first two
+(which are adjacent). Thus the first pattern forbids two adjacent
+copies of \(i\) followed later by \(i\); the second forbids an
+adjacent ascent \(i<j\) followed later by \(i\).
+Weights multiply across letters. Substitution \(w_i=x^{a_i}y\)
+records sum and length.
+
+\section{\(11\!-\!1\): last-run compression}
+For \(S\subseteq[d]\) put
+\[
+ H_S=\frac{1}{1-\sum_{i\in S}w_i/(1+w_i)},\quad
+ D_S=\prod_{i\in S}(1+w_i)
+ -\sum_{i\in S}w_i\prod_{j\in S\setminus\{i\}}(1+w_j).
+\]
+
+\begin{theorem}
+The weighted generating function for \(11\!-\!1\) avoidance is
+\[
+ F=\sum_{S\subseteq[d]}(-1)^{d-|S|}
+ \prod_{i\notin S}w_i\prod_{i\in S}(1+w_i)\,H_S .
+\]
+Its reduced denominator is \(\prod_{S\subseteq[d],\ |S|\ge2}D_S\).
+If \(d\ge3\) and \(\gcd(a_1,\ldots,a_d)=1\), the unique positive
+solution \(\rho\in(0,1)\) of
+\(\sum_i\rho^{a_i}/(1+\rho^{a_i})=1\) gives
+\[
+ [x^n]F(x^{a_1},\ldots,x^{a_d})\sim
+ \frac{\prod_i(1+\rho^{a_i})}
+ {\sum_i a_i\rho^{a_i}/(1+\rho^{a_i})^2}\rho^{-n}.
+\]
+For \(A=[2]\) the coefficients are eventually \(6,5,5\) by residue
+class modulo three, and for \(d=1\) the function is \(1+w_1+w_1^2\).
+\end{theorem}
+
+\begin{proof}
+Every run has length one or two, and only the last run of any
+letter can have length two. Conversely this suffices. Compress the
+runs to a Smirnov word, then independently double or do not double
+the last occurrence of each used letter.
+The generating function of Smirnov words on \(S\) is \(H_S\),
+by inverting the ordinary run substitution \(w_i=t_i/(1-t_i)\)
+in \(1/(1-\sum t_i)\).
+The support-exact generating function on \(T\) is
+\(\sum_{S\subseteq T}(-1)^{|T|-|S|}H_S\).
+Multiply it by \(\prod_{i\in T}(1+w_i)\) and sum over \(T\).
+Interchanging sums proves the formula.
+
+For \(|S|\ge2\), the multiaffine polynomial
+\[
+  D_S=1-\sum_{\substack{K\subseteq S\\|K|\ge2}}
+       (|K|-1)\prod_{i\in K}w_i
+\]
+is irreducible: any nontrivial product partitions the variables
+between its factors, normalized to constant one. Both then
+have zero linear coefficients, so a cross-pair coefficient would
+be zero, whereas every pair coefficient is \(-1\).
+Distinct \(S\) give distinct irreducibles. The \(S\)-summand
+numerator over \(D_S\) is a signed product of powers of variables
+and \(1+w_i\), coprime to \(D_S\). No other summand has this
+denominator factor. Thus no cancellation is possible.
+
+After specialization, \(D_{[d]}\) is one minus a polynomial with
+positive coefficients on every pair and triple sum of exponents.
+For \(d\ge3\) its unique positive zero \(\rho<1\) is simple;
+the gcd of the pair and triple sums equals \(\gcd(a_1,\ldots,a_d)\).
+Hence the triangle inequality forces \(\rho\) to be the only
+zero on its circle, and no zeros lie inside. Proper-subset
+denominators have strictly smaller positive coefficient sum at
+\(\rho\), so they have no zeros there or inside the circle.
+Only the full-set summand contributes to the dominant pole;
+its Laurent coefficient at \(1-x/\rho\) is the displayed
+positive constant by differentiation. Partial fractions give
+the asymptotic. For \(A=[2]\) the only nonpolynomial summand is
+\((1+x)^2(1+x^2)^2/(1-x^3)\); the three residue coefficient
+sums are \(6,5,5\). The one-letter case is immediate.
+\end{proof}
+
+\section{\(12\!-\!1\): ascent initiators}
+Write \(W(S)=\prod_{j\in S}(1-w_j)^{-1}\).
+For an ordered nonempty list \(b=(b_1,\ldots,b_k)\) of distinct
+ranks in \([d-1]\), set
+\(S_i=[d]\setminus\{b_1,\ldots,b_{i-1}\}\) and
+\(U_i=S_i\cap[b_i,d]\). Define
+\[
+\begin{aligned}
+ B_1&=w_{b_1}W(U_1),\\
+ B_i&=w_{b_i}\left(W(U_i)-
+ \mathbf1_{\{b_i\le b_{i-1}\}}W(U_i\cap[1,b_{i-1}])\right)
+ &&(2\le i\le k),\\
+ R_b&=W(S_{k+1})-W(S_{k+1}\cap[1,b_k]).
+\end{aligned}
+\]
+
+\begin{theorem}
+The weighted generating function for \(12\!-\!1\) avoidance is
+\[
+ G=W([d])+\sum_b R_b\prod_{i=1}^{k}B_i ,
+\]
+where the sum is over permutations of all nonempty subsets of
+\([d-1]\). Its exact reduced denominator is
+\(\prod_{j=1}^d(1-w_j)^j\). If \(\gcd(a_1,\ldots,a_d)=1\)
+and \(D=d(d+1)/2\), then
+\[
+ [x^n]G(x^{a_1},\ldots,x^{a_d})
+ \sim \frac{n^{D-1}}{(D-1)!\prod_{j=1}^d a_j^j}.
+\]
+\end{theorem}
+
+\begin{proof}
+Split the word uniquely into maximal weakly decreasing blocks.
+Each nonfinal block ends in its ascent initiator \(b_i\), which
+cannot occur afterwards. These ranks are distinct and below \(d\).
+The \(i\)-th nonfinal block uses letters in \(U_i\) and must contain
+\(b_i\). For \(i>1\) its first letter must exceed \(b_{i-1}\);
+subtract the configurations using no such letter. This gives
+\(B_i\). The final block has an allowed letter strictly larger
+than \(b_k\), giving \(R_b\). No ascent means just \(W([d])\).
+All choices concatenate into a unique avoiding word.
+
+For each selected rank \(j\), a factor \(1-w_j\) can occur at most
+in its own block and the \(j-1\) lower initiator blocks before it.
+For an unselected rank it can occur in at most \(j-1\) initiator
+blocks and the final factor. Thus the denominator divides the
+stated product. The increasing list \(1,\ldots,d-1\) contributes
+exactly
+\[
+ \frac{\prod_{j=1}^d w_j}{\prod_{j=1}^d(1-w_j)^j}.
+\]
+All summands are nonnegative on \(0<w_j<1\); sending any one weight
+to one with the others fixed shows its full pole order is attained.
+For \(d=1\) use \(W([1])\) directly.
+
+At \(x=1\), attaining total pole order \(D\) requires order \(d\)
+for \(w_d\), so every smaller rank is selected. Attaining order
+\(j\) for each selected rank requires all lower initiators before
+it. This forces the unique increasing list, whose leading Laurent
+coefficient is \(\prod_j a_j^{-j}\). Every other list has strictly
+lower order. A nontrivial root of unity loses at least one factor
+because the exponents have gcd one, and has strictly lower pole
+order. Partial fractions give the claimed asymptotic.
+\end{proof}
+
+\paragraph{Scope.}
+The formulas apply coefficientwise to infinite positive integer
+alphabets by truncating the alphabet at the desired sum degree.
+For common gcd greater than one the asymptotics reduce by
+substitution on the supported subsequence. No unbounded-alphabet
+rationality or uniform asymptotic is claimed. Exact finite
+enumerations for alphabet sizes \(1,\ldots,6\) and total sum through
+15 agree with both formulas.
+
+\section*{AI Usage}
+OpenAI Dot developed the decompositions, rational expressions,
+denominator and asymptotic arguments, searched primary literature,
+and performed finite exact diagnostics.
+
+\section*{AI Reviewers}
+A separate coordinating OpenAI Dot agent checked the original
+source, both decompositions, the binary case, noncancellation,
+and asymptotics independently. No human or Lean verification
+is claimed.
+
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The mode of the divisor-count function (2019)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the asymptotic location of every mode of the divisor-count function on the integers up to \(x\). All modes are eventually powers of two, with exponents equal to \(\log\log x+c\) rounded down up to a vanishing uncertainty. The constant \(c\) is explicit, and the maximum frequency is asymptotic to \(C x/\sqrt{2\pi\log\log x}\) for an explicit constant \(C>1/2\). This answers the asymptotic question posed on MathOverflow in 2019, beyond the previously established divergence.
+\end{abstract}
+\begin{slopquestion}
+Let \(M(x)\) be a most frequent value of the divisor-count function \(d(n)\) for \(1\le n\le x\). The question asks, in paraphrase:
+\emph{Is an asymptotic known for \(M(x)\), and failing that, can \(M(x)\) at least be shown to diverge?}
+\slopquestionsource{\href{https://mathoverflow.net/questions/342473/}{MathOverflow 342473, 25 September 2019}~\cite{mo342473}. The author subsequently acknowledges divergence in the edited question while retaining the request for an asymptotic.}
+\end{slopquestion}
+
+\section{Statement}
+Write \(\tau(n)=d(n)\), \(\lambda=\log\log x\), and define
+\[
+ F(z)=\frac{1}{\Gamma(z)}
+ \prod_p (1-p^{-1})^z
+ \sum_{j\ge0}z^j p^{-(2^j-1)}.
+\]
+Let \(C=F(1)\) and \(c=F'(1)/F(1)\). The product converges locally uniformly in \(z\), since the first-order terms in \(p^{-1}\) cancel.
+
+\begin{theorem}
+There is a constant \(K>0\) such that, for all sufficiently large integers \(x\), every most frequent value \(M\) of \(\tau(n)\) on \(1\le n\le x\) equals \(2^k\) for an integer \(k\) satisfying
+\[
+\lambda+c-1-\frac{K}{\lambda}
+ \le k\le
+\lambda+c+\frac{K}{\lambda}.
+\]
+In particular, \(k=\lfloor\lambda+c\rfloor\) if \(\lambda+c\) has distance greater than \(K/\lambda\) from every integer, and there are at most two consecutive possible modal exponents for all sufficiently large \(x\).
+Furthermore, the maximum frequency is asymptotic to \(C x/\sqrt{2\pi\lambda}\).
+\end{theorem}
+Here 
+\[
+ c=\gamma+\sum_p\left[
+ \log(1-p^{-1})+
+ \frac{\sum_{j\ge0}j p^{-(2^j-1)}}
+      {\sum_{j\ge0}p^{-(2^j-1)}}\right],
+\]
+where \(\gamma\) is Euler's constant. This series converges absolutely. Numerical truncation of the prime products yields \(C\approx0.6878272\), \(c\approx0.1400919\); these values are not needed in the proof.
+
+\section{Generating functions}
+Define multiplicative functions
+\[
+ a_z(n)=z^{v_2(\tau(n))},\qquad
+ f_z(n)=\mathbf 1_{\{\tau(n)\text{ is a power of }2\}}
+ z^{v_2(\tau(n))},
+\]
+with \(z^0=1\). Their Dirichlet series equal \(\zeta(s)^z G_A(s,z)\) and \(\zeta(s)^z G_F(s,z)\), respectively, with local factors
+\begin{align*}
+ G_{A,p}(s,z)&=(1-p^{-s})^z\sum_{e\ge0}z^{v_2(e+1)}p^{-es},\\
+ G_{F,p}(s,z)&=(1-p^{-s})^z\sum_{j\ge0}z^jp^{-(2^j-1)s}.
+\end{align*}
+Indeed \(\tau(p^e)=e+1\), and \(\tau(n)\) is a power of two precisely when every prime exponent \(e\) of \(n\) has \(e+1\) a power of two. Both factors have canceled linear terms in \(p^{-s}\). For \(|z|\le R\) and \(\Re s\ge3/4\), the sums of the absolute coefficients of the nonconstant terms at \(s=3/4\) are \(O_R(p^{-3/2})\). This follows by expanding \((1-p^{-s})^z\) and using the polynomial bound
+\[
+ |z|^{v_2(e+1)}\le(e+1)^{\max(0,\log_2 R)}.
+\]
+Thus both residual Dirichlet series satisfy
+\(\sum_n |b_z(n)|n^{-3/4}=O_R(1)\).
+This implies the uniform weighted absolute-convergence hypothesis of Selberg's theorem~\cite{selberg1954,harris1985}, stated in Theorem B of~\cite[p.~401]{harris1985}.
+
+Set
+\[
+ A(z)=\frac{G_A(1,z)}{\Gamma(z)},\quad
+ A_x(z)=\sum_{n\le x}a_z(n),\quad F_x(z)=\sum_{n\le x}f_z(n).
+\]
+The uniform Selberg--Delange estimate gives, for \(|z|\le R\),
+\begin{align}
+ A_x(z)&=xe^{(z-1)\lambda}A(z)
+       +O_R(xe^{(\Re z-2)\lambda}),\label{sdA}\\
+ F_x(z)&=xe^{(z-1)\lambda}F(z)
+       +O_R(xe^{(\Re z-2)\lambda}).\label{sdF}
+\end{align}
+The limiting factors are holomorphic in \(z\); \(A(1)=1\) and
+\[
+ C=F(1)\ge\prod_p(1-p^{-2})
+ =1/\zeta(2)>1/2,
+\]
+by retaining only \(j=0,1\) in each local sum.
+
+\section{Excluding all odd parts larger than one}
+Set \(B_x=A_x-F_x\), \(B=A-F\). The coefficient \([z^k]B_x\) counts all integers \(n\le x\) for which \(v_2(\tau(n))=k\) and \(\tau(n)\) is not a power of two. Hence for every odd \(h>1\) the frequency of \(h2^k\) is at most \([z^k]B_x\).
+Cauchy's formula on the unit circle and \eqref{sdA}--\eqref{sdF} yield
+\[
+ [z^k]B_x\le
+ \frac{x}{2\pi}\int_{-\pi}^{\pi} e^{\lambda(\cos t-1)}
+ |B(e^{it})|\,dt+
+ O(xe^{-\lambda}/\sqrt{\lambda}).
+\]
+By Laplace's method, the right side is
+\((1-C+o(1))x/\sqrt{2\pi\lambda}\), uniformly in \(k\), whether or not \(k\) grows with \(x\).
+A power-of-two class of frequency \((C+o(1))x/\sqrt{2\pi\lambda}\) is obtained in the next section. Since \(C>1/2\), the exclusion is strict for all sufficiently large \(x\).
+
+\section{Central coefficients}
+Put \(N_k=[z^k]F_x(z)\), the frequency of \(2^k\), and \(r=k/\lambda\). Uniformly for \(1/2\le r\le3/2\), we have
+\begin{equation}\label{coefficient}
+ N_k=xe^{-\lambda}\frac{\lambda^k}{k!}
+ \left[F(r)-\frac{rF''(r)}{2\lambda}+O(\lambda^{-2})\right].
+\end{equation}
+To verify this, use the Cauchy circle \(|z|=r\). The error in \eqref{sdF} contributes
+\[O(xe^{-2\lambda}r^{-k}e^k/\sqrt{k}),\]
+which is \(O(e^{-\lambda})\) times the prefactor of \eqref{coefficient}, by Stirling's formula. For the main term, Taylor expand \(F\) at \(r\) to degree three. The normalized coefficients
+\[
+ \frac{[z^k]e^{\lambda z}(z-r)^j}{\lambda^k/k!},
+ \qquad j=0,1,2,3,
+\]
+are, respectively,
+\(1,0,-r/\lambda,2r/\lambda^2\), as follows by expanding the polynomial and using the falling factorial. The remainder on the circle is \(O(|z-r|^4)\). With \(z=re^{it}\), integration against \(e^{k(\cos t-1)}\) gives a normalized error \(O(\lambda^{-2})\), since \(|z-r|\ll|t|\) and the Gaussian fourth-moment integral is \(O(k^{-5/2})\). This proves \eqref{coefficient}.
+
+Taking \(k\) nearest to \(\lambda\), Stirling gives \(N_k=(C+o(1))x/\sqrt{2\pi\lambda}\), completing the exclusion of non-powers of two.
+
+\section{Location of the mode}
+Every modal \(k\) satisfies \(k/\lambda\to1\). For any fixed \(\varepsilon>0\), use positivity of \(F_x\) and evaluate it at a real \(s>1\) near one. Equation \eqref{sdF} gives
+\[
+ N_k\le s^{-k}F_x(s)=O(xe^{-\delta\lambda})
+\quad(k\ge(1+\varepsilon)\lambda)
+\]
+for some \(\delta>0\), since \(s-1-(1+\varepsilon)\log s<0\). The analogous bound for \(k\le(1-\varepsilon)\lambda\) follows using \(s<1\) near one. Both bounds are smaller than the central coefficient.
+
+Since \(F(r)>0\) for positive \(r\), expanding the adjacent ratio in \eqref{coefficient} now gives, uniformly near \(r=1\),
+\[
+ \frac{N_k}{N_{k-1}}=\frac{\lambda}{k}
+ \left[1+\frac{F'(r)}{\lambda F(r)}
+ +O(\lambda^{-2})\right].
+\]
+The two first-order terms involving \(F''\) differ by \(O(\lambda^{-2})\) and thus cancel to the required precision. At a mode, \(N_k\ge N_{k-1}\) and \(N_{k+1}\le N_k\). Writing \(c(r)=F'(r)/F(r)\), these give
+\[
+ k\le\lambda+c(r)+O(\lambda^{-1}),\qquad
+ k+1\ge\lambda+c((k+1)/\lambda)+O(\lambda^{-1}).
+\]
+First \(k=\lambda+O(1)\) follows from boundedness of \(c(r)\), then \(c(r)=c+O(\lambda^{-1})\) by smoothness near one. These are precisely the asserted mode bounds. Inserting \(k=\lambda+O(1)\) into \eqref{coefficient} proves the maximum-frequency equivalent.
+
+Finally \(\log M=(\log 2)\log\log x+O(1)\), but \(M/(\log x)^{\log 2}\) has no constant limit. For any fixed \(0<\alpha<1\), along integers \(x\) chosen by rounding \(\exp(\exp(m+\alpha-c))\), the fractional part of \(\lambda+c\) tends to \(\alpha\), so the ratio tends to \(2^{c-\alpha}\). Distinct \(\alpha\)'s give distinct limits.
+
+\section*{Related work and scope}
+The divergence of the mode is acknowledged in the original edited question and follows from classical fixed-factor estimates. The earlier related Stack Exchange question~\cite{mse2774937} concerns whether eight remains the most frequent divisor count. Erd\H{o}s--Mirsky~\cite{erdosmirsky1952} study the number of distinct divisor-count values and other distribution questions, rather than the modal value. Left to Solve's statement~\cite{lts342210} explicitly omits the asymptotic request; its formal proof~\cite{lts342280} establishes only divergence. The asymptotic location, power-of-two property, and modal frequency above are the additional results. Priority searches in the current SLOP catalogue and related literature found no earlier account of this precise theorem.
+
+\section*{AI Usage}
+OpenAI Dot independently located the historical question, audited its formalized prior, developed the two multiplicative generating functions and coefficient estimates, and prepared this note.
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot checked the uniform Selberg--Delange hypothesis, exclusion of every nontrivial odd part, central coefficient expansion, adjacent-ratio bounds, and treatment of ties. No human peer review or formal verification of the new theorem is asserted.
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
