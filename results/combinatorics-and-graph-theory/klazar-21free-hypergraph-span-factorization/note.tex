@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{An exponential bound and exact coefficient formulas for $21$-free hypergraphs}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $h_W$ count ordered $21$-free hypergraphs of incidence weight $W$, allowing repeated edges. We prove $h_W=o(7^W)$, giving the counterpart of Klazar's 2000 Theorem 4.4 requested in Section 6, and finite coefficient formulas for simple and nonsimple hypergraphs.
+\end{abstract}
+\section{Original question}
+Klazar \cite[p.~23, Section~6]{Klazar} asks for counterparts of Theorems 4.4--4.7 for 21-free hypergraphs. We answer only the counterpart to Theorem 4.4, which gives the eventual bound $10^W$ for $12$-free hypergraphs. The other three theorems give algebraic generating functions and evaluated sharp rates; we do not claim those counterparts in full.
+A hypergraph is a finite multiset of nonempty subsets of an ordered vertex set, every vertex used, considered up to increasing relabelling. The weight is the sum of edge cardinalities with multiplicity. Avoidance means that no distinct edge instances $X,Y$ have $a,d\in X$, $b,c\in Y$ for $a<b<c<d$.
+\section{Span factorization}
+Temporarily allow unused vertices in $[N]$. The span of a nonsingleton edge is $(l,r)=(\min E,\max E)$. Distinct spans of a $21$-free hypergraph form a chain $T$ in coordinatewise order: strict nesting would violate avoidance. For a chain of spans, avoidance is equivalent to requiring that the open interval of each edge contain at most one vertex of any other edge.
+For $F=(l,r)\in T$, set
+\begin{align*}
+p&=\max(\{l\}\cup\{b:(a,b)\in T,a<l\}),\\
+q&=\min(\{r\}\cup\{a:(a,b)\in T,b>r\}),\\
+J&=\{t:l<t<r,p\le t\le q\}.
+\end{align*}
+Write $A=\{t\in J:t<\max(\{l\}\cup\{b:(l,b)\in T,b<r\})\}$ and
+$B=\{t\in J:t>\min(\{r\}\cup\{a:(a,r)\in T,a>l\})\}$.
+Then allowable interiors are $I\subseteq J$ with $|I\cap A|,|I\cap B|\le1$.
+Indeed a span starting earlier than $l$ and ending strictly after $l$ contains the endpoint $l$ and forbids every interior point below its end; this gives $p$. A span ending after $r$ similarly gives $q$. A shorter same-start span contains neither endpoint strictly, so permits at most one interior point below its end; a same-end span similarly gives $B$. Strict nesting is already excluded, and the remaining pairs impose no constraint. This tests each edge against all other distinct spans without depending on their interiors.
+Put $m=|J|$, $a=|A\setminus B|$, $b=|B\setminus A|$, $d=|A\cap B|$, $c=|J\setminus(A\cup B)|$.
+The interior size polynomial is
+\[
+P_F(z)=(1+z)^c[(1+az)(1+bz)+dz].
+\]
+Repeated same-span instances are possible precisely when each has at most one interior point; a larger edge must occur alone at this span. With $w$ marking edge count the local nonempty factors are
+\begin{align*}
+L_F^s&=(1+wz^2)(1+wz^3)^m-1+wz^2(P_F-1-mz),\\
+L_F^m&=(1-wz^2)^{-1}(1-wz^3)^{-m}-1+wz^2(P_F-1-mz).
+\end{align*}
+Here $s,m$ indicate simple and multiset. Singletons are unrestricted and independent. Thus the series on $[N]$ allowing unused vertices are exactly
+\[
+U_N^s=(1+wz)^N\sum_T\prod_{F\in T}L_F^s,\qquad
+U_N^m=(1-wz)^{-N}\sum_T\prod_{F\in T}L_F^m,
+\]
+summing over chains including the empty chain. Compressing the support in increasing order and choosing its embedding give, for $j=s,m$,
+\[
+P_N^j=\sum_{k=0}^N(-1)^{N-k}\binom Nk U_k^j.
+\]
+The two weight generating series are $\sum_{N\ge0}P_N^j(1,z)$ and the simple order series is $\sum_{N\ge0}P_N^s(1,1)x^N$. These are explicit finite coefficient formulas, not an assertion of polynomial running time.
+\section{Exponential bound}
+The sets $J$ for distinct spans are disjoint. For comparable distinct spans $(l,r)\le(l',r')$, if $l<l'$ then the first span trims the second interior to positions at least $r$, whereas the first interior lies below $r$. If $l=l'$, then $r<r'$ and the second span trims the first interior to positions at most $l$.
+Fix real $0<z<1$. Use an idempotent marker $u_t$ for each vertex, so $u_t^2=u_t$. Coefficients are nonnegative and mark the union of used vertices. Put
+\[
+A_0=\frac{z^2}{1-z^2},\quad q_0=\frac{z^3}{1-z^3},
+\quad r_0=\frac{z}{1-z^3}.
+\]
+The small-edge contribution of one span is $(1-z^2)^{-1}\prod_{t\in J}(1+q_0u_t)-1$. Its empty-marker coefficient is $A_0$; for a specified nonempty $k$-element subset its coefficient divided by $A_0$ equals $z^{2k-2}r_0^k$. For $k\ge2$ an admissible larger single edge adds at most $(1-z^2)z^k$ after division by $A_0$. Since
+\[
+z^{2k-2}+(1-z^2)(1-z^3)^k\le1
+\quad(k\ge2),
+\]
+and the $k=1$ ratio equals $r_0$, the entire local factor is bounded coefficientwise by $A_0\prod_{t\in J}(1+r_0u_t)$.
+Singletons contribute $1+\frac z{1-z}u_t$. Disjointness of the sets $J$ therefore allows a bound providing every vertex with factor
+\[
+(1+r_0u_t)(1+\tfrac z{1-z}u_t)=1+d_0u_t,\quad
+C_0=\tfrac{1+r_0}{1-z},\quad d_0=C_0-1.
+\]
+A skeleton with $M$ spans and $k$ distinct endpoints already uses its endpoint vertices. Evaluate the endpoint markers at one, and require every remaining marker. For a fixed placement of $j$ extra vertices the bound is $A_0^M C_0^k d_0^j$. Compressing the skeleton to its endpoints, the $j$ extras fit in $k+1$ gaps in $\binom{k+j}k$ ways. Summing for $d_0<1$ gives $A_0^M C_0^k(1-d_0)^{-k-1}$. Since $k\le2M$ and $C_0/(1-d_0)>1$, we obtain
+\[
+\sum_{W\ge0}h_Wz^W
+\le \frac1{1-d_0}\sum_{M\ge0} a_M
+\left[A_0\left(\frac{C_0}{1-d_0}\right)^2\right]^M.
+\]
+Here $a_M$ counts simple $21$-free ordered graphs with $M$ edges and no isolated vertices. The exact graph series in \cite[Theorem~5.1, Eq.~(8)]{Klazar} is
+\[
+\sum_{M\ge0}a_Mx^M=\frac{1+11x-\sqrt{1-10x-7x^2}}{16x},
+\]
+of radius $1/(5+4\sqrt2)$. At $z=1/7$ we have $A_0=1/48$, $r_0=49/342$, $C_0=2737/2052$, $d_0=685/2052$ and
+\[
+A_0\left(\frac{C_0}{1-d_0}\right)^2
+=\frac{7491169}{89697072}<\frac3{32}<\frac1{5+4\sqrt2}.
+\]
+All summands are nonnegative. Hence $\sum h_W7^{-W}<\infty$ and $h_W=o(7^W)$.
+\section{Related work and scope}
+The graph generating function and the source's avoidance framework are Klazar's results. De Mier \cite{deMier} gave a bijective explanation of the graph crossing/nesting correspondence; the present factorization instead applies to arbitrary hyperedges, including parallel edges. A search of the current SLOP index, full Left to Solve and VibeMathed records and relevant literature found no exact prior for this bound, without establishing absolute priority. The exact rate and algebraicity remain unresolved here.
+\section*{AI Usage}
+OpenAI Dot independently developed the span factorization, support inversion and marked-series majorant. Small exact enumerations checked the formulas but are not part of the proof.
+\section*{AI Reviewers}
+An independent root-agent audit checked the primary statement, the local factors and the convergence bound.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

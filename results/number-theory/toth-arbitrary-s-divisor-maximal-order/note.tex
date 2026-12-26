@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{The maximal order of arbitrary $S$-divisor sums (2002)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tóth determined the maximal order of the sum of $S$-divisors when $S$ is multiplicative and asked for arbitrary $S$. We give the exact maximal constant for every set $S$, expressed by a monotone limit of finite rational optimizations. For finite sets the optimization is finite and exact.
+\end{abstract}
+\begin{slopquestion}
+What is the maximal order of $\sigma_S(n)$ for an arbitrary subset $S$?
+\slopquestionsource{\href{https://emis.de/ft/46403}{L. Tóth, On a class of arithmetic convolutions involving arbitrary sets of integers (2002), p.~262, after Theorem 5.2.}}
+\end{slopquestion}
+\section{The constant}
+For $S\subseteq\mathbb N$, define the sum of its divisors by
+\[
+\sigma_S(n)=\sum_{\substack{d\mid n\\ \gcd(d,n/d)\in S}}d .
+\]
+Let $T\subset\mathbb N$ be finite, $P(T)$ the primes dividing at least one member of $T$, and $b_p=\max_{d\in T}v_p(d)$ for $p\in P(T)$. For nonnegative integers $a,t$ put
+\[
+W_p(a,t)=
+\begin{cases}
+1,&a=t=0,\\
+0,&2t>a,\\
+(p^{-t}+p^{-(a-t)})/(1+p^{-1}),&2t<a,\\
+p^{-t}/(1+p^{-1}),&0<2t=a.
+\end{cases}
+\]
+Define
+\[
+C(T)=\max_{\substack{a_p\in\{0,2,3,\ldots,2b_p+1\}\\p\in P(T)}}
+\sum_{d\in T}\prod_{p\in P(T)}W_p(a_p,v_p(d)),
+\qquad C(\varnothing)=0.
+\]
+For arbitrary $S$, let $C(S)=\lim_{M\to\infty}C(S\cap[1,M])$. The limit exists, and the same notation agrees with the finite definition.
+\medskip
+
+\noindent\textbf{Theorem.}
+For every $S\subseteq\mathbb N$,
+\[
+\limsup_{n\to\infty}\frac{\sigma_S(n)}{n\log\log n}
+=\frac{e^\gamma}{\zeta(2)}C(S).
+\]
+Here $0\le C(S)\le\zeta(2)$, with positive constant for every nonempty $S$. Moreover,
+\[
+0\le C(S)-C(S\cap[1,M])\le
+\sum_{\substack{d\in S\\d>M}}\frac1d.
+\]
+The right side gives a tail bound when the reciprocal series converges.
+\section{Squarefull cores}
+Set $G(n)=\prod_{p\mid n}(1+1/p)$ and $F_S(n)=\sigma_S(n)/(nG(n))$. Factor $n=mr$ where $m$ is squarefull (possibly $1$) and $r$ is squarefree and coprime to $m$. No prime in $r$ can occur in $\gcd(d,n/d)$. Summing over the unrestricted divisor choices at these primes yields
+\[
+\frac{\sigma_S(n)}n=\frac{\sigma_S(m)}mG(r),\qquad F_S(n)=F_S(m).
+\]
+Also $F_S(n)\le\prod_{p\mid n}(1-p^{-2})^{-1}\le\zeta(2)$. Put $C_*=\sup_m F_S(m)$ over squarefull $m$, including $1$.
+
+For $z=\log n$, the contribution to $\log G(n)$ of primes $p>z$ is at most
+\[
+\sum_{p\mid n,\ p>z}p^{-1}\le\frac{\log n}{z\log z}=o(1).
+\]
+Mertens' product theorem gives $\prod_{p\le z}(1+p^{-1})\sim e^\gamma\log z/\zeta(2)$. Hence the asserted limsup is at most $e^\gamma C_*/\zeta(2)$.
+Conversely fix a squarefull $m$ and take $n_x=m\prod_{p\le x,\ p\nmid m}p$. For large $x$, $G(n_x)=\prod_{p\le x}(1+p^{-1})$ and $F_S(n_x)=F_S(m)$. The prime number theorem gives $\log n_x\sim x$. Therefore
+\[
+\lim_{x\to\infty}\frac{\sigma_S(n_x)}{n_x\log\log n_x}
+=\frac{e^\gamma}{\zeta(2)}F_S(m).
+\]
+Taking the supremum establishes equality with $e^\gamma C_*/\zeta(2)$.
+\section{Finite optimization}
+For finite $T$, write $a=v_p(n)$ and $j=v_p(n/d)$ for a divisor $d$ of $n$. The local weight for $\sigma_T(n)/n$ is $p^{-j}$ and the exponent of $p$ in $\gcd(d,n/d)$ is $\min(j,a-j)$. Summing $j$ having the same minimum and normalizing by $G(n)$ yields
+\[
+F_T(n)=\sum_{d\in T}\prod_p W_p(v_p(n),v_p(d)).
+\]
+For $p\notin P(T)$ every relevant exponent $t=0$ has weight at most $1$, so removing such primes cannot lower the objective. For $p\in P(T)$, if $a>2b_p+1$, every relevant $t\le b_p$ satisfies $2t<2b_p+1<a$. Decreasing $a$ to $2b_p+1$ increases every such weight. Finally $a=1$ has precisely the same weights as $a=0$. This gives the finite optimization stated above and $C(T)=\sup_m F_T(m)$.
+
+By monotonicity, $\lim_M C(S\cap[1,M])\le C_*$. Conversely for any fixed $m$ only gcds dividing $m$ occur, so $F_S(m)=F_{S\cap[1,M]}(m)$ for $M\ge m$. Taking the supremum gives the reverse inequality. The local weights satisfy $W_p(a,t)\le p^{-t}$ in every case. Thus $F_S(m)-F_{S\cap[1,M]}(m)\le\sum_{d\in S,\ d>M}d^{-1}$ uniformly in $m$, proving the tail bound.
+\section{Some explicit constants}
+For $S=\{d\}$, the weight bound gives $C(S)\le1/d$. Equality follows by choosing $m=\prod_{p\mid d}p^{2v_p(d)+1}$ (empty product for $d=1$). In particular $C(S)>0$ for every nonempty $S$ by monotonicity.
+
+For $S=d\mathbb N$, at each prime $p$ put $b=v_p(d)$. If $p\mid n$, permitted $j$ lie between $b$ and $a-b$, so their normalized sum is at most $p^{-b}/(1-p^{-2})$. If $p\mid d$ but $p\nmid n$ the objective vanishes. It follows that $C(S)\le\zeta(2)/d$. For fixed $y$ containing all prime divisors of $d$, take $n=\prod_{p\le y}p^a$ and let $a\to\infty$. The corresponding $F_S(n)$ tends to $d^{-1}\prod_{p\le y}(1-p^{-2})^{-1}$. Letting $y\to\infty$ proves $C(d\mathbb N)=\zeta(2)/d$.
+
+If $S$ is cofinite with excluded set $E$, use the same $n$, with $y$ containing every prime factor of members of $E$. The unrestricted normalized weight tends as $a\to\infty$ to $\prod_{p\le y}(1-p^{-2})^{-1}$. The normalized weight excluded for each exact gcd $d\in E$ tends to $d^{-1}\prod_{p\le y}(1+p^{-1})^{-1}$, whose sum tends to zero as $y\to\infty$ by Mertens. Thus $C(S)=\zeta(2)$ for every cofinite $S$.
+\section{Scope and related work}
+The formula treats arbitrary sets, including those not containing $1$. Tóth's multiplicative case \cite{Toth2002} is recovered by the local maximization, not claimed as new. For arbitrary infinite membership data the formula is an exact monotone limit, not a uniform finite-termination algorithm. No exact prior resolution of the arbitrary-set question was found in the literature and mathematical archives searched. The related $k$-full Möbius questions are not addressed.
+\section*{AI Usage}
+OpenAI Dot developed the squarefull-core reduction, primorial completion and the finite rational optimization proof.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical reviewer verified the exact source question, the reduction, prime product estimates, finite cap, and examples. No human peer review or Lean certification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

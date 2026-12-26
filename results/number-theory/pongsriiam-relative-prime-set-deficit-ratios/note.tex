@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Deficit ratios for relatively prime subsets (2013)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Pongsriiam's 2013 question about the ratio of two relatively-prime-subset deficits: its lower and upper limits are zero and infinity. Both reciprocal partial sums have exponential rate $1/2$ in base two. For one of them we obtain a sharp second-order logarithmic term.
+\end{abstract}
+\begin{slopquestion}
+Determine the limiting behavior of $(2^n-D(n))/(2^n-\Phi(n))$ and the partial sums of this ratio and its reciprocal.
+\slopquestionsource{\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Pongsriiam/pong2.pdf\#page=9}{P. Pongsriiam, Relatively Prime Sets, Divisor Sums, and Partial Sums (2013), Comment 3.3, p.~9.}}
+\end{slopquestion}
+\section{Results}
+Write $A(n)=2^n-D(n)$ and $B(n)=2^n-\Phi(n)$. As in \cite{Pongsriiam2013}, $D(n)$ counts nonempty subsets of $[n]$ whose gcd divides $n$, while $\Phi(n)$ counts nonempty subsets whose gcd with $n$ is one. Let $m=m(n)$ be the least positive integer not dividing $n$, and $p=p(n)$ its least prime divisor for $n\ge2$.
+ 
+\noindent\textbf{Theorem.} Uniformly as $n\to\infty$,
+\[
+ A(n)=2^{\lfloor n/m\rfloor}(1+o(1)),\quad
+ \log_2 \frac{A(n)}{B(n)}=\frac{n}{m}-\frac{n}{p}+O(\log n).
+\]
+The ratio has lower limit zero and upper limit infinity, tending exponentially to the respective extremes through even and odd integers. For
+\[
+ S_1(N)=\sum_{n\le N}\frac{A(n)}{B(n)},\qquad
+ S_2(N)=\sum_{n\le N}\frac{B(n)}{A(n)}
+\]
+we have $\lim_{N\to\infty}N^{-1}\log_2S_j(N)=1/2$ for both $j$, and more sharply,
+\[
+ \log_2 S_2(N)=\frac{N}{2}-(1+o(1))\frac{N}{\log N}.
+\]
+\section{Proof}
+The deficits count the empty subset and excluded nonempty subsets. Every subset of multiples of $m$ belongs to the deficit of $D$, since a nonempty such subset has gcd divisible by $m$. Conversely every excluded nonempty subset has gcd $d\ge m$ and consists entirely of multiples of $d$. Union bounds give
+\[
+ 2^{\lfloor n/m\rfloor}\le A(n)\le(n+1)2^{\lfloor n/m\rfloor}.
+\]
+Similarly $B(n)$ counts the union of the subset families of multiples of primes dividing $n$, giving
+\[
+ 2^{n/p}\le B(n)\le(n+1)2^{n/p}.
+\]
+At $n=1$, $A=B=1$. The logarithmic estimate follows from the inequalities. For $n$ even, $p=2,m\ge3$, so $A/B\le(n+1)2^{-n/6}$. For odd $n\ge3$, $m=2,p\ge3$, so $A/B\ge2^{n/6-1}/(n+1)$.
+  
+By definition $\operatorname{lcm}(1,\dots,m-1)\mid n$, hence $\psi(m-1)\le\log n$, where $\psi$ is Chebyshev's function. The prime number theorem implies $m\le(1+o(1))\log n$. The subset family of multiples of $m$ contributes exactly $2^{\lfloor n/m\rfloor}$; every excluded subset outside this family consists of multiples of some $d\ge m+1$. Thus
+\[
+ 0\le \frac{A(n)}{2^{\lfloor n/m\rfloor}}-1
+ \le 2n\,2^{-n/[m(m+1)]}=o(1).
+\]
+This proves the asserted uniform estimate.
+
+For all $n$, $A(n)\le(n+1)2^{n/2}$ and $B(n)\ge1$. Consequently $S_1(N)\le N(N+1)2^{N/2}$. Let $q$ be the largest prime up to $N$. The prime number theorem gives $q/N\to1$; for large $q$, $m(q)=2$ and $B(q)=2$ (the empty subset and the singleton $\{q\}$). Hence $S_1(N)\ge2^{\lfloor q/2\rfloor-1}$, proving its rate.
+
+Fix $0<\epsilon<1$. For sufficiently large $n$, $m(n)\le(1+\epsilon)\log n$, and hence
+\[
+ B(n)/A(n)\le2(n+1)2^{n/2-n/[(1+\epsilon)\log n]}.
+\]
+The exponent is increasing for sufficiently large $n$, since its derivative as a real function tends to $1/2$. Summing gives
+\[
+ \log_2S_2(N)\le \frac{N}{2}-\frac{N}{(1+\epsilon)\log N}+O(\log N).
+\]
+For the lower bound put $K=\lfloor(1-\epsilon)\log N\rfloor$ and $L=\operatorname{lcm}(1,\ldots,K)$. Then $L=\exp(\psi(K))=N^{1-\epsilon+o(1)}=o(N/\log N)$. Choose $n=L\lfloor N/L\rfloor$, which is even for large $N$ and satisfies $m(n)\ge K+1$. Therefore
+\[
+ S_2(N)\ge\frac{B(n)}{A(n)}
+ \ge\frac{2^{n/2-n/(K+1)}}{n+1}.
+\]
+As $n=N-O(L)$, this yields
+\[
+ \log_2S_2(N)\ge \frac{N}{2}-(1+o(1))\frac{N}{(1-\epsilon)\log N}.
+\]
+Letting $\epsilon\downarrow0$ proves the second-order term.
+\section{Scope and related work}
+The four quantities in Comment 3.3 are treated on the logarithmic scale indicated above; no multiplicative equivalents for the sums are claimed. Pongsriiam's later paper \cite{Pongsriiam2016} resolves adjacent questions on the sign of related differences and studies a different local ratio. These earlier results are not counted as new, and no claim is made for the separate periodicity question. No exact prior resolution of Comment 3.3 was identified in the literature and mathematical archives searched.
+\section*{AI Usage}
+OpenAI Dot developed the least-nondivisor estimate, subset-family bounds, and the matching primorial-multiple construction.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical reviewer verified the exact source question, the uniform deficit estimate and all partial-sum bounds. No human peer review or Lean certification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

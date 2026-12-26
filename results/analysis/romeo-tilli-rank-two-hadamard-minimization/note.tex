@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Rank-two counterexamples to Hadamard minimization inequalities}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Romeo and Tilli's 2001 bounded-rank question for Li's Hadamard-product inequalities remained open, with rank two highlighted again by Zhang and Li in 2026. We construct real rank-two matrices with no zero entries for which all three dimension-independent comparisons fail in the spectral norm. The construction uses a finite discrete Hilbert transform and an orthogonal completion.
+\end{abstract}
+
+\begin{slopquestion}
+\textquotedblleft whether (1.1), (1.2), and (1.3) hold under the sole assumption $\operatorname{rank}(G)=2$, without these additional structural constraints.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/html/2609.25552v1\#S5}{Zhang--Li (2026), Section 5} \cite{zhangli2026}; bounded-rank question in \href{https://doi.org/10.1016/S0024-3795(00)00284-6}{Romeo--Tilli (2001), p.~163} \cite{romeotilli2001}.}
+\end{slopquestion}
+
+For the spectral norm, define
+\[
+\begin{aligned}
+M(G)&=\min_{P\ {\rm permutation}}\|P\circ G\|_2,\\
+D_0(G)&=\inf_{W\ {\rm unitary}}\|W\circ G\|_2,\\
+D_1(G)&=\inf_{W\ {\rm invertible}}\|W^{-1}\|_2\|W\circ G\|_2,\\
+D_2(G)&=\inf_{W\ {\rm invertible}}\|W\circ G\|_2
+                         \|W^{-1}\circ G^\top\|_2 .
+\end{aligned}
+\]
+The three proposed reverse inequalities are
+$M\le c_0D_0$, $M\le c_1D_1$, $M^2\le c_2D_2$, with constants uniform over dimension and over the given class of $G$. The spectral norm is one of the normalized unitarily invariant norms allowed by the question.
+
+\begin{theorem}
+There is a sequence of real rank-two matrices $G$ of increasing odd order $n$, all entries nonzero, such that $M(G)\ge 1/2$,
+\[
+D_0(G),D_1(G)=O(1/\log n),\qquad D_2(G)=O(1/\log^2n).
+\]
+Consequently none of the three comparisons holds uniformly for the spectral norm under the sole rank-two hypothesis.
+\end{theorem}
+
+\begin{proof}
+Fix $m\ge2$ and set $n=2m-1$. On an $m\times m$ block let
+\[
+H_{ij}=\tfrac12\,4^{i-j}-1,\qquad
+X_{ij}=\begin{cases}(i-j)^{-1}&i\ne j,\\0&i=j.\end{cases}
+\]
+Then $H$ has rank two and $|H_{ij}|\ge1/2$. Indeed, it is the difference of two outer products with independent row and column factors, and $H_{ij}$ is negative for $i\le j$ and positive for $i>j$.
+
+The discrete Hilbert matrix $X$ has $\|X\|_2\le\pi$. In fact it is the compression to the first $m$ exponential basis vectors of multiplication by $i(\pi-\theta)$ on $L^2([0,2\pi],d\theta/(2\pi))$. Integration by parts gives its Fourier coefficients $1/d$ for $d\ne0$, and its constant coefficient is zero.
+
+Put $T_{ij}=X_{ij}/H_{ij}$. All entries of $T$ are nonnegative, and if $i<j$, then $T_{ij}\ge 1/(j-i)$. Testing with the normalized all-ones vector gives
+\[
+\|T\|_2\ge \frac1m\sum_{d=1}^{m-1}\frac{m-d}{d}
+=:L_m\sim\log m.
+\]
+Thus $S=T/\|T\|_2$ is a real contraction with one singular value equal to one, and $S\circ H=X/\|T\|_2$.
+
+Complete $S$ to a real orthogonal $n\times n$ matrix $W$ whose first $m\times m$ block is $S$. To see why $2m-1$ coordinates suffice, write $S=U\operatorname{diag}(1,s_2,\ldots,s_m)V^\top$. Keep coordinate one fixed and use a rotation with diagonal entries $s_i$ on the plane spanned by $e_i,e_{m+i-1}$ for $2\le i\le m$. Multiply the resulting orthogonal matrix on the left by $\operatorname{diag}(U,I)$ and on the right by $\operatorname{diag}(V^\top,I)$.
+
+Extend $H$ by defining $G=uv^\top-xy^\top$ with
+\[
+u_i=\begin{cases}4^i&i\le m\\0&i>m,\end{cases}\quad
+v_i=\begin{cases}4^{-i}/2&i\le m\\0&i>m,\end{cases}\qquad
+x_i=y_i=\begin{cases}1&i\le m\\1/m&i>m.\end{cases}
+\]
+Its top-left block is $H$; the two off-diagonal blocks are constant $-1/m$, and the bottom-right block is constant $-1/m^2$. The full matrix has rank exactly two, since it is the sum of two rank-one matrices and contains the rank-two block $H$. All its entries are nonzero.
+
+Every permutation uses an entry from the first $m$ rows and first $m$ columns, because there are only $m-1$ other columns. Since the spectral norm of a permutation-masked matrix is the largest modulus among its selected entries, $M(G)\ge1/2$.
+
+The top-left block of $W\circ G$ has norm at most $\pi/L_m$. The other three blocks are constant scalar multiples of compressions of an orthogonal matrix. Each compression has norm at most one. The triangle inequality, applied after embedding the four blocks in the full matrix, yields
+\[
+\|W\circ G\|_2\le\frac{\pi}{L_m}+\frac2m+\frac1{m^2}=:\eta_m .
+\]
+Finally, $W^{-1}=W^\top$, $\|W^{-1}\|_2=1$ and
+$W^{-1}\circ G^\top=(W\circ G)^\top$. Hence $D_0,D_1\le\eta_m$ and $D_2\le\eta_m^2$. As $\eta_m=O(1/\log n)$, the asserted estimates follow.
+\end{proof}
+
+\section*{Related work and scope}
+Li posed the three variational problems in 1998 \cite{li1998}; the second and third were formulated as two explicit conjectures. Romeo and Tilli's 2001 theorem restricts possible unitarily invariant norms for the unrestricted matrix question, using counterexamples whose ranks increase with dimension. Their rank-one results do not settle the bounded-rank case. Zhang and Li's 2026 Theorem~1.1 establishes the third comparison with equality for the Frobenius norm without any rank restriction, complementing the known Frobenius results for the other two comparisons. Thus that norm and the earlier unrestricted classification are not new here.
+
+Our example answers the bounded-rank issue with rank exactly two for the spectral norm and refutes the three-way affirmative question posed explicitly in 2026. It does not address additional structural constraints on $G$, such as additive-difference matrices or normalized relative perturbation matrices; nor does it classify every unitarily invariant norm at rank two. The discrete Hilbert transform estimate and orthogonal dilation used above are classical. A search of the relevant literature and accessible open-problem and solution catalogues did not locate an earlier rank-two counterexample of this scope. The \href{https://probxiv.com/problems/lis-hadamard-product-eigenvalue-perturbation-conjecture}{related ProbXiv record} concerns the unrestricted third comparison, not this rank-two question; its accessible detail lists no attempts or posts, while separate comment endpoints were not accessible.
+
+\section*{AI Usage}
+OpenAI Dot independently developed the construction, used online sources to verify the exact historical question and related results, and prepared this note. The proof is analytic and uses no computer-assisted numerical certification.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewing instance checked the primary 2001 and 2026 statements, the rank-two construction, Fourier compression, singular-value completion, and all three comparison bounds.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
