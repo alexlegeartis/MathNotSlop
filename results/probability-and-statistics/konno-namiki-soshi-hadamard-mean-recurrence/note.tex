@@ -1,0 +1,227 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={The Exact Mean Recurrence of the Hadamard Walk},pdfauthor={Alexey Kravatskiy}}
+\title{The Exact Mean Recurrence of the Hadamard Walk (2003)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Konno, Namiki and Soshi conjectured an exact identity between
+the two coefficients of the mean position of the one-dimensional
+Hadamard walk. We prove it by a Fourier-space trace identity
+that holds for every homogeneous two-state unitary coin.
+We also derive algebraic generating functions, exact Legendre
+polynomial sums, and next-order asymptotics of the mean.
+\end{abstract}
+
+\section{Original question}
+Start a coined quantum walk at the origin on \(\mathbb Z\)
+with normalized initial coin state \(\varphi=(\alpha,\beta)^T\).
+The Hadamard coin is \(H=2^{-1/2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}\);
+the first output coordinate shifts left, the second right.
+Konno, Namiki and Soshi \cite{kns2004} write its mean as
+\[
+ \mathbb E X_n^\varphi=-a_n(|\alpha|^2-|\beta|^2)
+  -b_n(\overline\alpha\beta+\alpha\overline\beta).
+\]
+In the third arXiv version, dated May 10, 2003 (p.~10),
+and the final 2004 article, \S4, p.~17, they ask:
+\begin{slopquestion}
+\textquotedblleft So we conjecture that \(b_{n+1}=a_n+1\)
+for any \(n\ge1\).\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/quant-ph/0205065v3\#page=10}
+ {Konno--Namiki--Soshi (2003), \S4, p.~10}}
+\qquad
+\href{https://www.jstage.jst.go.jp/article/iis/10/1/10_1_11/_pdf/-char/en\#page=7}
+ {Final article (2004), p.~17}.
+\end{slopquestion}
+The first two arXiv versions from 2002 asked a different
+existence question and the authors explicitly credited Konno's
+moment theorem \cite{konno2002} for its solution.
+That theorem gives general combinatorial formulas for the
+moments and their leading weak-limit asymptotics. Our contribution
+is the exact relation actually posed in the 2003 revision and
+simpler generating functions for the mean.
+
+\section{A trace identity}
+Let \(Z,X,Y\) be the Pauli matrices, so
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}.
+\]
+For a fixed \(2\times2\) unitary coin \(C\), put
+\(U(k)=e^{-ikZ}C\), \(V=C^* Z C\). With the Fourier convention
+\(\widehat\psi(k)=\sum_x e^{ikx}\psi_x\),
+we have \(\widehat\psi_n(k)=U(k)^n\varphi\).
+The position operator becomes \(-i\partial_k\)
+(standard Fourier analysis of homogeneous walks
+\cite{nayakvishwanath2000,gjs2004}).
+Define the Hermitian matrix
+\[
+ K_n(k)=iU(k)^{*n}(U(k)^n)',\qquad
+ \overline K_n=\frac1{2\pi}\int_{-\pi}^{\pi}K_n(k)\,dk .
+\]
+Then \(\mathbb E X_n^\varphi=-\varphi^*\overline K_n\varphi\).
+Use the normalized trace inner product
+\(\langle A,B\rangle=\tfrac12\operatorname{tr}(AB)\).
+Since \(iU^*U'=V\),
+\[
+ K_{n+1}=V+U^*K_nU,\qquad K_0=0.
+\]
+But \(UVU^*=Z\). Consequently
+\[
+ A_n=\langle Z,\overline K_n\rangle,\qquad
+ B_n=\langle V,\overline K_n\rangle
+ \quad\Longrightarrow\quad
+ \boxed{B_{n+1}=1+A_n}
+\]
+by cyclicity of trace and \(V^2=I\).
+For \(C=H\), \(V=X\). In fact
+\(U(-k)=\overline{U(k)}\) gives
+\(K_n(-k)=\overline{K_n(k)}\), so the average is real symmetric.
+It is traceless, since \(\det U(k)^n\) is constant in \(k\)
+and the trace of \(K_n\) is its logarithmic derivative times \(i\).
+Thus \(\overline K_n=A_n Z+B_n X\), yielding exactly
+\(a_n=A_n,\ b_n=B_n\) in the source normalization.
+This proves the conjecture, even for \(n=0\).
+
+\section{Explicit generating functions}
+\begin{theorem}
+For every homogeneous two-state unitary coin \(C\), put
+\(r=|C_{11}|\), \(s=\sqrt{1-r^2}\), and
+\[
+ Q(z)=1-2(2r^2-1)z+z^2.
+\]
+The projected mean coefficients defined above satisfy
+\[
+ \sum_{n\ge0}A_nz^n=\frac{z}{(1-z)^2}
+      \left(1-\frac{2s^2}{\sqrt{Q(z)}}\right),\qquad
+ \sum_{n\ge0}B_nz^n=\frac{z}{(1-z)^2}
+      \left(1-\frac{2s^2z}{\sqrt{Q(z)}}\right),
+\]
+where the square root is analytic in the open unit disk and
+equals 1 at zero. At fixed \(0<r<1\),
+\[
+ A_n=(1-s)n-\frac{s}{2}+O_r(n^{-1/2}),\qquad
+ B_n=(1-s)n+\frac{s}{2}+O_r(n^{-1/2}).
+\]
+\end{theorem}
+
+A global phase does not affect the mean matrices. For
+\(0<r<1\), after making \(\det C=-1\), there are phases
+\(\alpha_0,\beta_0\) such that
+\[
+ C=\begin{pmatrix}re^{i\alpha_0}&se^{i\beta_0}\\
+ se^{-i\beta_0}&-re^{-i\alpha_0}\end{pmatrix}
+  =e^{i\alpha_0Z}T C_r T^*,\quad
+ C_r=\begin{pmatrix}r&s\\s&-r\end{pmatrix},\quad
+ T=e^{i(\beta_0-\alpha_0)Z/2}.
+\]
+The change of Fourier variable \(k\mapsto k-\alpha_0\)
+and conjugation by \(T\) preserve \(A_n,B_n\).
+For \(C_r\), \(V=(2r^2-1)Z+2rsX\) and
+\[
+ iU(k)=r\sin k\,I+i(s\cos k\,X+s\sin k\,Y+r\cos k\,Z).
+\]
+Writing this in the form \(\cos\theta\,I+
+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma\),
+we have \(\cos\theta=r\sin k\) and
+\(\sin^2\theta=1-r^2\sin^2 k\).
+Conjugation by powers of \(U\) rotates Pauli vectors through
+angle \(\pm2j\theta\) about \(\mathbf n\), whence
+\[
+ c_j(k):=\langle V,U^{*j}VU^j\rangle=
+ \rho+(1-\rho)\cos(2j\theta),\qquad
+ \rho=\frac{r^2\cos^2 k}{1-r^2\sin^2 k}.
+\]
+Indeed \(\rho\) is the square of the component of the unit
+vector \((2rs,0,2r^2-1)\) along \(\mathbf n\).
+Set \(t=1-2r^2\sin^2 k\). Then \(\cos2\theta=-t\),
+\(1-\rho=2s^2/(1+t)\), and a geometric sum gives
+\[
+ \sum_{j\ge0}c_j(k)z^j
+ =\frac{1}{1-z}\left(1-
+ \frac{2s^2z(1+z)}{1+2zt+z^2}\right).
+\]
+For real \(0\le z<1\), the tangent substitution in each
+quadrant yields
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+ \frac{dk}{(1+z)^2-4zr^2\sin^2 k}
+ =\frac1{(1+z)\sqrt{Q(z)}}.
+\]
+Both sides are holomorphic in \(|z|<1\), so the equality
+extends to that disk. Integrating the series (which converges
+absolutely) gives
+\[
+ \sum_{j\ge0}\overline c_j z^j=
+ \frac1{1-z}\left(1-\frac{2s^2z}{\sqrt{Q(z)}}\right).
+\]
+Iterating \(K_{n+1}=V+U^*K_nU\) gives
+\(B_n=\sum_{j=0}^{n-1}\overline c_j\);
+the two formulas now follow from \(A_n=B_{n+1}-1\).
+At \(r=0\) deterministic alternating shifts give
+\(B_n=1\) for odd \(n\), 0 for even \(n\), and \(A_n=-B_n\).
+At \(r=1\) the coin is diagonal, \(A_n=B_n=n\).
+The generating functions agree at both endpoints.
+
+Using the generating function of the Legendre polynomials
+\(P_j\), we have the exact sums
+\[
+ A_n=n-2s^2\sum_{j=0}^{n-1}(n-j)P_j(2r^2-1),\qquad
+ B_n=n-2s^2\sum_{j=0}^{n-2}(n-1-j)P_j(2r^2-1)
+\]
+with empty sums zero. For \(0<r<1\), the full averaged mean
+matrix in the real-coin gauge equals
+\[
+ A_n Z+\frac{B_n-(2r^2-1)A_n}{2rs}X,
+\]
+by reality and tracelessness; conjugating by \(T\) recovers
+the complex coin. For the Hadamard coin the original
+two functions are especially simple:
+\[
+ a(z)=\frac{z}{(1-z)^2}\left(1-\frac1{\sqrt{1+z^2}}\right),\qquad
+ b(z)=\frac{z}{(1-z)^2}\left(1-\frac{z}{\sqrt{1+z^2}}\right).
+\]
+
+Finally, for fixed \(0<r<1\), the two simple roots of \(Q\)
+are on the unit circle, distinct from 1. Put
+\(f(z)=z[1-2s^2/\sqrt{Q(z)}]\), so \(f(1)=1-s\) and
+\(f'(1)=1-s/2\). The remainder
+\[
+ \sum_{n\ge0} A_nz^n-\frac{1-s}{(1-z)^2}
+     +\frac{1-s/2}{1-z}
+\]
+is analytic at 1 and has only inverse-square-root singularities
+at the other two unit-circle roots, continuing into a slightly
+larger slit disk. Standard algebraic singularity transfer
+\cite{flajoletsedgewick2009} bounds its coefficients by
+\(O_r(n^{-1/2})\). Taking coefficients and using the recurrence
+proves the asserted asymptotic formulas. In particular
+\[
+ a_n=(1-1/\sqrt2)n-\frac1{2\sqrt2}+O(n^{-1/2}),\qquad
+ b_n=(1-1/\sqrt2)n+\frac1{2\sqrt2}+O(n^{-1/2}).
+\]
+The leading coefficient is consistent with the earlier weak
+limit \cite{konno2002}. No separate conjecture is counted for
+the generating functions or asymptotic refinement.
+
+\section*{AI Usage}
+OpenAI Dot developed the Fourier trace identity and the
+algebraic mean generating functions, and checked the primary
+source versions and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the source,
+trace identity, unitary gauge, correlation resolvent, exact
+coefficient sums and fixed-coin singularity analysis.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
