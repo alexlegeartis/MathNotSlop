@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Affine Sobolev energies versus gradient determinants (2019)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the determinant-gradient comparison asked by Haddad for all \(p\ge1\), with an explicit positive constant. The optimal constant for \(p\ge2\) is obtained from the volume of the \(\ell_p\) unit ball and the second moment of a random determinant. A compact Lipschitz function attains the bound, and smooth compactly supported approximations show sharpness in that class. For \(1<p<2\) we give a nonsharp constant.
+\end{abstract}
+\begin{slopquestion}
+Problem 2 asks for the inequality
+\[\begin{aligned}
+&\left(\int_{S^{n-1}}\left(\int_{\mathbb R^n}|\langle\nabla f(x),\xi\rangle|^p\,dx\right)^{-n/p}d\xi\right)^{-1/n}\\
+&\ge c_{n,p}\left(\int_{(\mathbb R^n)^n}|\det(\nabla f(x_1),\ldots,\nabla f(x_n))|^p\,d\mathbf{x}\right)^{1/(np)}.
+\end{aligned}\]
+\slopquestionsource{\href{https://arxiv.org/pdf/1904.10427v1\#page=18}{Haddad, \emph{A convex body associated to the Busemann random simplex inequality and the Petty conjecture}, \S5, Problem 2, p.~18 (2019)}; journal version p.~27 (2021).}
+\end{slopquestion}
+The question in \cite{haddad} specifies no proposed value or equality case for the positive constant. We answer the displayed inequality, including the surrounding range \(1\le p<n\), and determine its sharp coefficient for \(p\ge2\). The source already proves the \(p=1\) endpoint using the Blaschke--Santal\'o inequality. Problem~1 is not addressed.
+
+\begin{theorem}
+Let \(n\ge2\), \(1\le p<\infty\), and \(0\ne f\in W^{1,p}(\mathbb R^n)\). Write
+\[
+v_{n,p}=|B_p^n|=\frac{2^n\Gamma(1+1/p)^n}{\Gamma(1+n/p)},\qquad \kappa_n=v_{n,2}.
+\]
+With ordinary, unnormalized spherical surface measure, Haddad's comparison holds with
+\[
+c_{n,p}=
+\begin{cases}
+(n\kappa_n^2 n!/2^n)^{-1/n}, &p=1,\\
+[nv_{n,p}\sqrt{n!}\,n^{n(1/p-1/2)}]^{-1/n}, &1<p<2,\\
+[nv_{n,p}(n!)^{1/p}]^{-1/n}, &p\ge2.
+\end{cases}
+\]
+The coefficient is sharp for \(p=1\) (known) and \(p\ge2\), even on smooth compactly supported functions. At \(p=2\) there is equality for every nonzero \(f\).
+\end{theorem}
+
+\section*{Proof}
+Let \(\mu\) be the even finite measure on the sphere obtained from the image of \(|\nabla f|^p dx\) under \(x\mapsto \nabla f(x)/|\nabla f(x)|\) where the gradient is nonzero, followed by antipodal symmetrization. Its support spans \(\mathbb R^n\): otherwise some nonzero \(a\) has \(a\cdot\nabla f=0\) a.e.; absolute continuity on almost every line parallel to \(a\) and \(f\in L^p\) would force \(f=0\).
+
+Set
+\[
+Q(x)=\int |\langle x,u\rangle|^p\,d\mu(u),\quad K=\{Q\le1\},\quad
+D=\int |\det(u_1,\ldots,u_n)|^p\,d\mu^{\otimes n}.
+\]
+Here \(Q\) is the original directional integral and \(D\) the original determinant integral, by homogeneity in each column and Fubini. The set \(K\) is an origin-symmetric convex body with interior and, by polar integration,
+\[
+\int_{S^{n-1}}Q(\xi)^{-n/p}d\xi=n|K|.
+\]
+It suffices to bound \( |K| D^{1/p}\).
+
+\paragraph{Normalize the measure.}
+For an invertible linear map \(A\), let \(\mu_A\) be the image of \(|Au|^p d\mu(u)\) under \(u\mapsto Au/|Au|\). Then \(Q_A(x)=Q(A^Tx)\),
+\[
+K_A=A^{-T}K,\qquad D_A=|\det A|^pD.
+\]
+The product \(|K|D^{1/p}\) is invariant. We may normalize the \emph{given} representing measure in Lewis position \cite{lewis}, as follows.
+
+Minimize \(\int |Au|^p d\mu(u)\) over \(\det A=1\). If \(v\) is a unit top right singular vector of \(A\), then \(|Au|\ge\|A\||\langle v,u\rangle|\). Since \(\min_{|v|=1}Q(v)>0\), the objective has compact sublevel sets on \(\det A=1\), and a minimizer \(A_0\) exists. Varying \(A_0\) to \(e^{tH}A_0\), where \(H\) is any traceless symmetric matrix, gives
+\[
+0=p\,\mathrm{tr}\left(H\int uu^T\,d\mu_{A_0}(u)\right).
+\]
+The positive matrix in the trace is a scalar \(aI\), \(a>0\). Rescale \(A_0\) by \(a^{-1/p}\). Thus we assume
+\[
+\int uu^T\,d\mu(u)=I,\qquad \mu(S^{n-1})=n.
+\]
+
+\paragraph{Volume.}
+The normalized rank-one Brascamp--Lieb inequality, used by Ball for \(L_p\) subspaces \cite{ball}, gives
+\[
+\int_{\mathbb R^n}e^{-Q(x)}dx\le
+\left(\int_{\mathbb R}e^{-|t|^p}dt\right)^n
+=(2\Gamma(1+1/p))^n.
+\]
+For a discrete measure this is the inequality with weights \(c_i\) satisfying \(\sum_i c_i u_i u_i^T=I\) and one-dimensional factor \(e^{-|t|^p}\). For a general isotropic measure, partition the sphere into cells of vanishing diameter and replace the measure in each cell by finitely many atoms in its closure, preserving its mass and averaged \(uu^T\). This is possible by Carath\'eodory's theorem in the finite-dimensional space of symmetric matrices. The resulting measures are exactly isotropic and converge weakly, so Fatou's lemma gives the stated bound. Layer-cake integration, using \(\{Q\le t\}=t^{1/p}K\), yields
+\[
+\int e^{-Q}=\Gamma(1+n/p)|K|,
+\qquad |K|\le v_{n,p}.
+\]
+
+\paragraph{Determinants.}
+Expanding the square determinant twice and using \(\int u_i u_j\,d\mu(u)=\delta_{ij}\), only the \(n!\) matching pairs of permutations survive. Hence
+\[
+\int|\det(u_1,\ldots,u_n)|^2\,d\mu^{\otimes n}=n!.
+\]
+By Hadamard, the absolute determinant is at most 1, so \(D\le n!\) for \(p\ge2\). For \(1<p<2\), H\"older on the measure space of mass \(n^n\) gives
+\[
+D^{1/p}\le\sqrt{n!}\,n^{n(1/p-1/2)}.
+\]
+Combining with the volume estimate proves the displayed constants. If \(p=2\), then \(Q(x)=|x|^2\) and both bounds are identities.
+
+\paragraph{Sharpness for \(p>2\).}
+Take \(\mu\) supported on the orthogonal coordinate axes, with each unoriented axis having total mass 1. Then \(K=B_p^n\) and \(D=n!\): choose one vector from each distinct axis, in any ordering. Conversely, in Lewis position, equality for \(p>2\) requires \(D=n!\), and hence (by continuity on the support) every \(n\)-tuple from the support has determinant of absolute value 0 or 1. Choose an independent tuple; it is orthonormal by Hadamard's equality case. Replacing each column in turn by any support vector shows that all its coordinates in this basis have absolute value 0 or 1. Thus it lies on an axis, and isotropy fixes the mass on each axis.
+
+These measures are realizable by actual scalar gradients. The compact Lipschitz function
+\[
+f_0(x)=(1-\|x\|_\infty)_+
+\]
+has a.e.\ gradient equal to the signed coordinate vector corresponding to the uniquely largest coordinate in absolute value, inside the cube, and zero outside. Permutation/reflection symmetry gives a scalar multiple of the even cross measure above, which suffices by the invariant scaling. Its convolution with smooth compactly supported mollifiers converges to \(f_0\) in \(W^{1,p}\). The directional \(L^p\) norms converge uniformly on the sphere by the reverse triangle inequality, and those of \(f_0\) are bounded away from zero. The determinant functions converge in \(L^p((\mathbb R^n)^n)\): telescope the difference one column at a time, and apply Hadamard and Fubini to bound each term's norm by the product of its column norms. Thus the original ratio converges to the equality value. No larger constant is possible even for smooth compactly supported \(f\).
+
+\paragraph{The classical \(p=1\) endpoint.}
+In this case \(Q\) is the support function of the symmetric zonoid \(Z=\int[-u,u]\,d\mu(u)\), so \(K=Z^\circ\). The zonotope volume formula, extended by approximation, gives \(|Z|=2^nD/n!\). The symmetric Blaschke--Santal\'o inequality implies \(|K|D\le(n!/2^n)\kappa_n^2\), exactly the first coefficient, already established in \cite{haddad}. A nonzero smooth compactly supported radial \(f\) has uniform direction measure, so \(Z\) is a ball and sharpness follows. \(\square\)
+
+\section*{Relation to earlier work}
+The proof combines the classical normalization of Lewis \cite{lewis}, Ball's volume inequality \cite{ball}, and the exact second determinant moment. The \(p=1\) comparison is explicitly prior work in Haddad's paper, and the sharp affine Sobolev/centroid inequalities in \cite{hjm,hjs} are different comparisons. The new conclusion here is the explicit comparison for all finite \(p\), with the exact optimal coefficient and cross-axis gradient-measure equality condition for \(p>2\). We do not determine the sharp coefficient for \(1<p<2\), nor resolve Haddad's separate Problem~1. A targeted priority search on 26 December 2026 found no exact later match for the \(p>1\) comparison; this is not an absolute firstness claim.
+
+\section*{AI Usage}
+OpenAI Dot derived the proof and prepared this note as part of the SLOP project \cite{kravatskiy2026slop}.
+\section*{AI Reviewers}
+A separate coordinating OpenAI Dot review checked the exact primary statement, transformation and normalization, isotropic approximation, volume and determinant estimates, constants, and sharpness construction. No human peer review or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

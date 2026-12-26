@@ -1,0 +1,293 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A Strict Gap Between Average and Maximal Redundancy of Renewal Sources},pdfauthor={Alexey Kravatskiy}}
+\title{A Strict Gap Between Average and Maximal Redundancy of Renewal Sources (2002)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Flajolet and Szpankowski asked in 2002 whether the
+average and maximal minimax redundancies of renewal
+sources have the same leading coefficient.
+Drmota and Szpankowski later conjectured a strict gap.
+We construct a universal code that saves an explicit
+positive multiple of the square root of the block length
+over the known maximal minimax redundancy. The code
+penalizes singleton interarrival counts, whose expected
+cost is compensated by empirical relative entropy.
+The argument applies also to stationary renewal sources.
+\end{abstract}
+
+\section{Original question}
+Let $\mathcal R_0$ be the class of binary renewal
+sources with iid strictly positive integer waiting times
+of finite mean, starting from a renewal at time zero.
+The observation $x=x_1\cdots x_n$ is the block of length
+$n$ after that renewal. For a uniquely decodable binary
+code with length function $L$, its redundancy at $x$
+under source $P$ is $L(x)+\log_2P(x)$.
+Write $\overline R_n(\mathcal R_0)$ and
+$R_n^*(\mathcal R_0)$ for the infima over codes of,
+respectively, $\sup_P\mathbb E_P[L(X)+\log_2P(X)]$
+and $\sup_{P,x:P(x)>0}[L(x)+\log_2P(x)]$.
+Csisz\'ar and Shields~\cite{cs96} established
+the square-root order of these quantities.
+Flajolet and Szpankowski~\cite{fs02} proved
+\begin{equation}\label{eq:max}
+ R_n^*(\mathcal R_0)=\frac{2\sqrt c}{\ln 2}\sqrt n
+ +O(\log n),\qquad c=\frac{\pi^2}6-1.
+\end{equation}
+They asked whether the two leading coefficients agree.
+The later monograph of Drmota and Szpankowski explicitly
+conjectures otherwise:
+\begin{slopquestion}
+\textquotedblleft This is still an open problem,
+however, we conjecture that $C_1<C_2$.\textquotedblright
+\slopquestionsource{\href{https://algo.inria.fr/flajolet/Publications/FlSz02.pdf\#page=2}
+{Flajolet--Szpankowski (2002), p.~2912};
+\href{https://www.cs.purdue.edu/homes/spa/temp/ait22.pdf\#page=379}
+{Drmota--Szpankowski, 2022 author draft of the 2023
+monograph, Section 12.2.2, p.~362}.}
+\end{slopquestion}
+Here $C_2=2\sqrt c/\ln 2$ is the known maximal
+coefficient. We prove the stronger unconditional
+limsup assertion below.
+
+\begin{theorem}\label{thm:main}
+For $\alpha=1/32$, let
+\[
+ \delta=(1-e^{-\alpha})e^{-3}(1-e^{-1})>0.
+\]
+Then
+\[
+ \overline R_n(\mathcal R_0)
+ \le\frac{2\sqrt c-\delta/\sqrt c}{\ln2}\sqrt n
+ +O(\log(n+1)),
+\]
+and in particular
+\[
+ \limsup_{n\to\infty}
+ \frac{\overline R_n(\mathcal R_0)}{R_n^*(\mathcal R_0)}
+ \le1-\frac{\delta}{2c}<1 .
+\]
+The same strict separation holds for the stationary
+renewal class with finite-mean iid positive integer gaps.
+\end{theorem}
+
+\section{A damped count code}
+For the probability distribution $p=(p_j)_{j\ge1}$
+of the iid gaps $T_i$, define
+$K=\max\{k: \sum_{i\le k}T_i\le n\}$.
+Let $r_j=\#\{i\le K:T_i=j\}$ and
+$h=n-\sum_jjr_j$.
+The block likelihood, including the final censored gap, is
+\begin{equation}\label{eq:px}
+ P_p(x)=\prod_jp_j^{r_j}\Pr_p(T_1>h)
+ \le\prod_jp_j^{r_j}.
+\end{equation}
+We use natural logarithms throughout the proof.
+Set $b=\sqrt{c/n}$ and
+$B=\{j\in\{1,\ldots,n\}:1\le bj\le2\}$.
+Define
+\[
+ Z(t)=\sum_{r\ge0}\frac{r^re^{-r}}{r!}e^{-tr},
+ \quad
+ Z'_j=Z(bj)-(1-e^{-\alpha})e^{-1-bj}
+ \mathbf1_{\{j\in B\}},
+\]
+with $0^0=1$, and the count probabilities
+\[
+ w_j(r)=\frac{r^re^{-r}}{r!Z'_j}
+ e^{-bjr-\alpha\mathbf1_{\{j\in B,\ r=1\}}}.
+\]
+The block subprobability
+\begin{equation}\label{eq:code}
+ Q_n(x)=\frac{\prod_{j=1}^nw_j(r_j)}
+ {K!/\prod_{j=1}^nr_j!}
+\end{equation}
+is positive. For any admissible vector $(r_j)$ with
+$\sum_jjr_j\le n$, its multinomial coefficient is
+exactly the number of ordered complete-gap lists.
+Each list gives one binary block, since the residual
+$h$ is uniquely determined. Thus the sum of $Q_n$ over
+a count type equals $\prod_jw_j(r_j)$. Summing over
+admissible types gives at most one by product
+normalization. In particular the $K=0$ block is
+included. Kraft's inequality permits prefix code
+lengths $\lceil-\log_2 Q_n(x)\rceil$.
+
+The tree function $T(z)=ze^{T(z)}$, analytic at zero,
+gives by Lagrange inversion and differentiation
+$1+zT'(z)=1/(1-T(z))=\sum_{r\ge0}r^rz^r/r!$.
+Consequently $Z(t)=1/(1-T(e^{-1-t}))$.
+Substituting $u=T(e^{-1-t})$ yields the
+classical tree-partition constant from \cite{fs02},
+\[
+ \int_0^\infty\ln Z(t)\,dt
+ =\int_0^1[-\ln(1-u)](1/u-1)\,du
+ =\zeta(2)-1=c.
+\]
+The integrand is positive and decreasing, so
+$\sum_{j=1}^n\ln Z(bj)\le c/b$.
+Also $r!\ge(r/e)^r$ implies
+$Z(t)\le(1-e^{-t})^{-1}$. On the band $B$ we have
+\[
+ \ln Z(bj)-\ln Z'_j
+ \ge(1-e^{-\alpha})e^{-3}(1-e^{-1})=\delta,
+\]
+by $-\ln(1-z)\ge z$. For large $n$ the band contains
+at least $b^{-1}-2$ integers. Hence
+\begin{equation}\label{eq:part}
+ \sum_{j=1}^n\ln Z'_j\le(c-\delta)/b+2\delta.
+\end{equation}
+
+\section{The cost of singleton penalties}
+For $m>0$ let $\widehat p_m(j)=r_j(m)/m$ be the
+empirical gap distribution of the first $m$ iid gaps.
+For $K=0$ set $KD(\widehat p_K\|p)=0$.
+Combining \eqref{eq:px} and \eqref{eq:code}
+and cancelling factorials gives
+\begin{align}
+ \ln\frac{P_p(x)}{Q_n(x)}
+ &\le bn+\sum_j\ln Z'_j+
+ \big[\ln K!-K\ln K+K\big]\nonumber\\
+ &\quad-KD(\widehat p_K\|p)
+ +\alpha\sum_{j\in B}\mathbf1_{\{r_j=1\}},
+ \label{eq:ratio}
+\end{align}
+where the bracket is $O(\ln(n+1))$ by Stirling,
+including its value zero at $K=0$.
+
+For $r,\lambda\ge0$ define
+$\Phi(r,\lambda)=r\ln(r/\lambda)-r+\lambda\ge0$
+with $\Phi(0,\lambda)=\lambda$ and
+$\Phi(r,0)=+\infty$ when $r>0$.
+The penalty in \eqref{eq:ratio} is bounded by $W_K$,
+where for each deterministic prefix size $m>0$,
+\[
+ W_m=\sum_{j\in B}
+ \big[\alpha\mathbf1_{\{r_j(m)=1\}}
+ -\Phi(r_j(m),mp_j)\big],\qquad W_0=0,
+\]
+since
+$mD(\widehat p_m\|p)=\sum_{j\ge1}\Phi(r_j(m),mp_j)$.
+
+If $Y$ is Poisson with mean $\lambda$, we claim
+\begin{equation}\label{eq:poisson}
+ \mathbb E e^{\alpha\mathbf1_{\{Y=1\}}-\Phi(Y,\lambda)}
+ \le1,\qquad\lambda\ge0.
+\end{equation}
+For $\lambda=0$ this is immediate; for
+$\lambda\notin[1/2,2]$, the singleton penalty is
+smaller than $\Phi(1,\lambda)$, whose minimum
+over those means is
+$\min(\ln2-1/2,1-\ln2)>1/32$.
+The integrand is then at most one pointwise.
+For $\lambda\in[1/2,2]$, the deficit in
+$\mathbb E e^{-\Phi(Y,\lambda)}$ from $Y=0$ alone
+is at least $e^{-2}(1-e^{-1/2})>1/24$.
+The increase from rewarding $Y=1$ is at most
+$e^{1/32}-1\le1/31<1/24$. This proves \eqref{eq:poisson}.
+
+Now fix $1\le m\le n$. Let $(Y_j)_{j\ge1}$ be
+independent Poisson variables of means $mp_j$.
+Their sum has Poisson law with mean $m$.
+By \eqref{eq:poisson} and independence, the
+exponential moment of the band excess for $(Y_j)$
+is at most one. Conditional on $\sum_jY_j=m$
+the vector has the multinomial law of the first
+$m$ iid gap counts. The conditioning probability
+is at least $C^{-1}m^{-1/2}$ by Stirling's formula.
+Therefore $\mathbb E e^{W_m}\le C\sqrt m$.
+A union bound on all prefixes of the actual
+gap stream, regardless of their dependence, yields
+\[
+ \Pr\!\left(\max_{0\le m\le n}W_m>t\right)
+ \le\min(1,C'n^{3/2}e^{-t}),\qquad t\ge0.
+\]
+On integration,
+$\mathbb E W_K\le\mathbb E\max_{m\le n}W_m
+=O(\ln(n+1))$ uniformly in $p$.
+This step is valid at the renewal-dependent $K$;
+in particular we did not condition on $K$ as if it
+were an independent sample size.
+
+Taking expectations in \eqref{eq:ratio}, applying
+\eqref{eq:part}, converting nats to bits and allowing
+one bit of rounding proves
+\[
+ \overline R_n(\mathcal R_0)
+ \le\frac{bn+(c-\delta)/b}{\ln2}+O(\log(n+1)).
+\]
+The chosen $b=\sqrt{c/n}$ and \eqref{eq:max}
+give the required strict gap.
+
+\section{Stationary renewals and scope}
+For a stationary process let $J$ be the first renewal
+location in the block or $n+1$ if no renewal occurs.
+Given $J\le n$, the remaining block of length $n-J$
+has fresh ordinary iid gaps. Use subprobability
+$(n+1)^{-1}Q_{n-J}$, with the singleton no-renewal
+outcome also receiving $(n+1)^{-1}$ and $Q_0=1$.
+This is a subprobability on blocks. Conditioning on
+$J$ proves the same average upper bound at cost at
+most $\log_2(n+1)$ more. Using instead the
+normalized maximum likelihood law at each remaining
+length gives the stationary maximal upper bound
+with the coefficient in \eqref{eq:max}.
+
+For its matching lower bound, restrict the stationary
+Shtarkov sum to blocks whose first symbol is one.
+In an ordinary block $y$ of length $n-1$, collapsing
+all gaps larger than $n$ onto $n$ preserves $P_p(y)$.
+The resulting mean $\mu$ is at most $n$. The
+stationary renewal law has probability $1/\mu\ge1/n$
+of first symbol one, followed by precisely the
+ordinary tail law. Thus the stationary supremum
+likelihood of $1y$ is at least $n^{-1}$ times
+the ordinary supremum likelihood of $y$.
+Summing and using Shtarkov's classical inequalities
+(logarithm of the sum is a lower bound, one bit more
+an upper bound) shows that the stationary maximal
+redundancy has the same leading coefficient.
+One may add an arbitrarily small atom at gap one
+and pass to suprema by continuity if aperiodicity is
+required. This proves the stationary assertion.
+
+The strict inequality was anticipated by
+Drmota and Szpankowski~\cite{ds04}, who bounded
+the expected log maximum-likelihood to true-likelihood
+ratio and discussed evidence for this gap; that bound
+is not an upper bound on average minimax redundancy
+with a smaller leading coefficient. They explicitly
+left the question open in \cite{ds23}. The earlier 1998
+report~\cite{fs98} treats maximal redundancy; the
+exact equality question is verified in the final 2002
+article, received in 1999. We rely on its established
+maximal leading coefficient, not its separate
+secondary-term conjecture.
+The present theorem gives a quantified strict gap,
+not the value of the smaller average coefficient or
+existence of a limiting average coefficient.
+
+\section*{AI Usage}
+OpenAI Dot developed the damped type code and
+its Poisson-deficit analysis, proved the uniform
+bound at renewal stopping and the stationary
+extension, and checked the primary source and
+related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI research agent checked the
+subprobability and Kraft step with terminal censoring,
+tree-partition integral, uniform Poisson inequality,
+all-prefix tail bound, bit conversion, and stationary
+Shtarkov comparison.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
