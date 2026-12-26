@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\title{Gaussian feedback output entropy is not concave under noise mixing (2002)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A two-coordinate Gaussian example answers Yu and Yanagi's 2002 question on joint feedback-capacity and noise-determinant concavity negatively, even at equal positive powers. It also refutes two stated special cases and a 2007 independent-noise version. The latter proof overlooks causality after mixing; we give the precise condition under which that mixing argument is legitimate.
+\end{abstract}
+
+\section{Historical question}
+Write \(C(K,P)\) for the finite-block Gaussian feedback capacity with
+positive definite noise covariance \(K\) of size \(n\), average power
+\(P\), and natural logarithms. The Cover--Pombra formula~\cite{coverpombra1989}
+is
+\[
+ 2nC(K,P)=\max_{B,V}\log\frac{\det Y}{\det K},\quad
+ Y=(I+B)K(I+B)^\top+V ,
+\]
+where \(B\) is strictly lower triangular, \(V\succeq0\), and
+\(\operatorname{tr}(BKB^\top+V)\leq nP\).
+The input is \(BZ+X\), with \(X\) a Gaussian message vector independent
+of the noise \(Z\). This is exactly the formulation in~\cite{yuyanagi2002}
+after substituting \(V=(I+B)R_X(I+B)^\top\), since \(I+B\) has determinant one.
+
+For \(\alpha,\beta\geq0\), \(\alpha+\beta=1\),
+\(\tilde K=\alpha K_1+\beta K_2\), and
+\(\tilde P=\alpha P_1+\beta P_2\), Yu and Yanagi ask whether
+\begin{slopquestion}
+\[
+ \alpha C(K_1,P_1)+\beta C(K_2,P_2)
+ \leq C(\tilde K,\tilde P)
+ +\frac1{2n}\log\frac{\det\tilde K}
+ {(\det K_1)^\alpha(\det K_2)^\beta}.
+\]
+\slopquestionsource{Yu and Yanagi (2002), Open Problem 3, p.~103;
+repeated by Yanagi (2013), Conjecture 5.2, p.~122.}
+\end{slopquestion}
+Equivalently, is the maximum output log-determinant
+\(H(K,P)=2nC(K,P)+\log\det K\) jointly concave?
+
+\section{Exact counterexample}
+Take \(n=2,\ P_1=P_2=1,\ \alpha=\beta=1/2\), and
+\[
+ K_\pm=\begin{pmatrix}1&\pm1/2\\\pm1/2&1\end{pmatrix}.
+\]
+Both covariances are positive definite and their mean is \(I\).
+For \(K=I\), every admissible pair has
+\(\operatorname{tr}Y=2+2\operatorname{tr}B+
+\operatorname{tr}(BB^\top+V)\leq4\), since \(\operatorname{tr}B=0\).
+The determinant is at most \(4\) by arithmetic--geometric mean.
+This is attained by \(B=0,V=I\), so \(H(I,1)=2\log2\).
+
+For each sign let
+\[
+ B_\pm=\begin{pmatrix}0&0\\\pm1/4&0\end{pmatrix},\qquad
+ V_\pm=\begin{pmatrix}9/8&\mp3/4\\\mp3/4&13/16\end{pmatrix}.
+\]
+The message covariance is positive definite with determinant \(45/128\).
+Direct multiplication gives
+\[
+ (I+B_\pm)K_\pm(I+B_\pm)^\top=
+ \begin{pmatrix}1&\pm3/4\\\pm3/4&21/16\end{pmatrix}.
+\]
+Hence \(Y_\pm=(17/8)I\), and the power is
+\(\operatorname{tr}V_\pm+\operatorname{tr}(B_\pm K_\pm B_\pm^\top)
+=31/16+1/16=2\). Thus
+\[
+ \tfrac12H(K_+,1)+\tfrac12H(K_-,1)
+ \ \geq 2\log(17/8)>2\log2=H(I,1).
+\]
+The proposed capacity inequality fails by at least
+\(\frac12\log(17/16)\) in its original normalization.
+
+\section{Two stated special cases and the mixing argument}
+The original paper~\cite{yuyanagi2002} immediately states
+Theorem 8 (equal powers) and Theorem 9 (one endpoint without
+feedback). The construction above refutes the former.
+For the latter use \(B_-=0,V_-=2I-K_-\succ0\) on the negative
+endpoint, giving power \(2\) and output \(2I\); retain the positive
+endpoint as before. The mean output log-determinant exceeds
+\(2\log2\) by at least \(\log(17/16)\), refuting Theorem 9
+as stated as well.
+
+Yanagi's later Theorem 13~\cite[Section 8]{yanagi2007mix}
+claims Open Problem 3 when the two noises are independent.
+The idea is to mix independent signal/noise pairs with square-root
+weights, then use concavity of log-determinant. The covariance
+and average-power calculations are correct. However the resulting
+signal need not be admissible for the mixed noise.
+Indeed realize the two noises independently; they may even be
+stationary Gaussian AR(1) processes with coefficients \(1/2,-1/2\)
+and innovation variance \(3/4\). Take the input vectors above,
+with independent Gaussian messages. For the mixtures
+\(\tilde Z=(Z^++Z^-)/\sqrt2\) and
+\(\tilde S=(S^++S^-)/\sqrt2\), one has on the first two coordinates
+\[
+ \operatorname{Cov}(\tilde S_2,\tilde Z_1)=0,\qquad
+ \operatorname{Cov}(\tilde S_2,\tilde Z_2)=1/8.
+\]
+But \(\tilde Z_2\) is independent of \(\tilde Z_1\) and of an
+independent message; a causal second input cannot have nonzero
+covariance with it. Thus the blended signal is not a valid
+feedback input, and independence of the component noises does
+not repair the inequality.
+
+In general, for independent Gaussian channel pairs with causal
+matrices \(B_i\) and positive definite noise covariances \(K_i\),
+the square-root-weighted mixture has cross-covariance
+\(\sum_i\alpha_i B_iK_i\) and noise covariance
+\(\sum_i\alpha_i K_i\). It admits a causal Gaussian representation
+if and only if
+\[
+ \left(\sum_i\alpha_i B_iK_i\right)
+ \left(\sum_i\alpha_i K_i\right)^{-1}
+\]
+is strictly lower triangular. Necessity follows by cross-covariance;
+sufficiency follows by taking the Gaussian regression residual,
+which is independent of the noise. This also preserves power.
+For example, blending works when all \(B_i\) coincide, but it does
+not work in general for separately optimized feedback rules.
+
+\section{Related work and scope}
+The original question appeared again as Conjecture 5.2 in
+Yanagi's 2013 review~\cite{yanagi2013review}. The 2002 and 2007
+papers attribute the two stated special cases to a 2004 article
+by Yanagi, Yu and Chao~\cite{yanagiyuchao2004}; its full text was
+not located, so the corrections here concern the explicitly
+published 2002 and 2007 statements. The proof of the 2007
+independent-noise theorem was inspected directly.
+The separate fixed-power convexity conjecture (without the
+determinant correction and with opposite inequality) is not
+answered here. Nor is the earlier Cover \(2P\) conjecture, which
+was refuted by Kim~\cite{kim2006counterexample}.
+Our argument concerns the exact finite-block question; not
+asymptotic Gaussian channel capacity generally.
+
+\section*{AI Usage}
+OpenAI Dot developed the explicit matrices, checked the exact
+historical formulations and independently derived the causal
+regression criterion for the blending argument.
+\section*{AI Reviewers}
+A separate review by the coordinating OpenAI Dot checked the
+primary question, determinants and power constraints, output
+upper bound, and the causality obstruction and regression repair.
+No human or formal-proof verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

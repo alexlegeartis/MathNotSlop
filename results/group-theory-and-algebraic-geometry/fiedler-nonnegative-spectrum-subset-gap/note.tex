@@ -1,0 +1,246 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Perron separation and spectral subset sums beyond stochastic matrices (1974)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Fiedler's 1974 spectral subset-sum inequality from symmetric doubly stochastic matrices to all entrywise nonnegative matrices, with a better exponent in the symmetric case. The linear shape cannot survive even in dimension nine; moreover, no positive H\"older exponent independent of dimension works, even for symmetric zero-diagonal matrices.
+\end{abstract}
+\section{Historical problem}
+For symmetric doubly stochastic matrices, Fiedler~\cite{fiedler1974some,fiedler1974compound} proved
+\[
+ \lambda_1-\lambda_2+
+ 2(1-\cos(\pi/n))\left(\sum_i\lambda_i-
+ \min_{\substack{\varnothing\ne M\subsetneq[n]\\
+ \sum_{i\in M}\lambda_i\geq0}}\sum_{i\in M}\lambda_i\right)\geq0.
+ \tag{4}
+\]
+He asks for
+\begin{slopquestion}
+a similar inequality to (4) for the case of a general nonnegative symmetric matrix or even for the case of a general nonnegative matrix.
+\slopquestionsource{Fiedler (1974), p.~26.}
+\end{slopquestion}
+For a real entrywise nonnegative \(n\times n\) matrix, \(n\geq2\),
+let \(\rho=\lambda_1\) be its spectral radius and enumerate all
+eigenvalues with algebraic multiplicities. Set \(T=\operatorname{tr}A\geq0\),
+\[
+ g=\min_{i\geq2}|\rho-\lambda_i|,\qquad
+ \delta=\left[
+ \min_{\substack{\varnothing\ne M\subsetneq[n]\\
+ \operatorname{Re}\sum_{i\in M}\lambda_i\geq0}}
+ \operatorname{Re}\sum_{i\in M}\lambda_i-T
+ \right]_+ .
+\]
+This is the positive part of the deficit in (4), with real parts
+used for nonreal spectra. The Perron singleton is admissible;
+selected indices need not be conjugation-invariant.
+For symmetric matrices \(g=\lambda_1-\lambda_2\).
+
+\begin{theorem}
+If \(\rho=0\) then \(\delta=0\). Otherwise put
+\[
+ u=\min\{1,[2^{n-2}(n-1)g/\rho]^{1/(n-1)}\},\qquad
+ H_n=n(2n-1)[(n/2)(1+\sqrt n)^{n-1}]^{1/n}.
+\]
+Then \(\delta\leq H_n\rho u^{1/n}\) for all such matrices and
+\(\delta\leq(n/2)\rho u\) for symmetric matrices.
+These give spectral-only lower bounds for \(g\) with powers
+\(n(n-1)\) and \(n-1\) of \(\delta/\rho\).
+\end{theorem}
+\begin{proof}
+For reducible \(A\), the eigenvalues of a proper nonempty diagonal
+block in Frobenius form have sum in \([0,T]\), so \(\delta=0\).
+The case \(\rho=0\) is immediate.
+Otherwise assume irreducibility, normalize \(\rho=1\), and scale by a
+positive Perron vector \(v\) to the row-stochastic matrix
+\(P=\operatorname{diag}(v)^{-1}A\operatorname{diag}(v)\).
+Put \(Q=(I+P)/2\).
+If all entries in a column of \(Q^{n-1}\) are at least \(\eta\), write
+\(Q^{n-1}=\eta{\bf1}e_r^\top+(1-\eta)R\), where \(R\) is stochastic
+(or use the constant-row case if \(\eta=1\)).
+For a complex eigenvector \(f\) of \(P\) with eigenvalue \(\lambda\)
+nearest to \(1\) other than \(1\), its diameter is positive.
+Stochastic matrices contract diameter: the difference of two row
+averages is a convex combination of pairwise differences.
+Consequently
+\[
+ \eta\leq1-\left|(1+\lambda)/2\right|^{n-1}\leq(n-1)g/2 .
+\]
+Write \(u_0=[2^{n-2}(n-1)g]^{1/(n-1)}\).
+For \(t\in(0,1]\), in the directed graph of off-diagonal entries
+\(P_{ij}>t\), a vertex reachable from all others would yield
+a column of \(Q^{n-1}\) with entries at least \((t/2)^{n-1}\):
+take simple paths and pad with lazy self-loops.
+Thus \(t\leq u_0\). If \(t>u_0\), there are at least two sink
+components; one is a proper nonempty set \(S\) whose outgoing
+entries satisfy \(P_{ij}\leq t\).
+Taking \(t\downarrow u_0\) and using finitely many sets gives such
+\(S\) at \(u=u_0\) when \(u_0<1\). If \(u_0\geq1\), any proper
+set works at \(u=1\).
+
+Write \(D\) for the outgoing block from \(S\) to \(S^c\), zero elsewhere.
+Then \(B=P-D\) is block triangular and
+\(\|D\|_2\leq\|D\|_F\leq nu/2\).
+Every eigenvalue \(z\) of \(P-sD\), \(0\leq s\leq1\), has \(|z|\leq1\)
+by row substochasticity. Its unit eigenvector bounds the smallest
+singular value of \(zI-P\) by \(\|D\|_2\).
+The others are at most \(1+\sqrt n\) since
+\(\|P\|_2\leq\sqrt{\|P\|_1\|P\|_\infty}\leq\sqrt n\).
+Hence
+\[
+ \prod_i|z-\lambda_i(P)|\leq(nu/2)(1+\sqrt n)^{n-1}.
+\]
+Put \(r=[(nu/2)(1+\sqrt n)^{n-1}]^{1/n}\).
+All roots along the path lie in the union of closed radius-\(r\)
+disks about roots of \(P\).
+Each connected component contains a constant number of roots with
+multiplicities by continuity of polynomial roots.
+Within each component match the initial and final roots arbitrarily:
+each matching error is at most \((2n-1)r\), by a chain of overlapping
+disks. The roots of the proper block \(B_{SS}\) thus match a proper
+spectral index set \(M\) of \(A\) whose real sum lies within
+\(E=n(2n-1)r\) of \(\operatorname{tr}B_{SS}\in[0,T]\).
+If its real sum is negative, use the complement, whose real sum
+then belongs to \([0,T+E]\). In either case \(\delta\leq E\).
+
+For symmetric \(A\) use the undirected graph of entries \(A_{ij}>t\).
+If connected, choose \(r\) maximizing \(v_r\). Along a path from
+\(i\) to \(r\), the product of the corresponding \(P\) entries equals
+the product of \(A\) entries times \(v_r/v_i\geq1\).
+The same lazy-column argument forces \(t\leq u_0\).
+A disconnected component gives a proper cut with every cross-entry
+at most \(u\) (the case \(u=1\) follows from \(\|A\|_2=1\)).
+By Fiedler's additive-compound estimate~\cite[Theorem 3.2]{fiedler1974compound},
+some spectral set \(M\) of size \(|S|\) satisfies
+\[
+ \left|\sum_{i\in M}\lambda_i-\operatorname{tr}A_{SS}\right|
+ \leq\left(\sum_{i\in S,j\notin S}a_{ij}^2\right)^{1/2}
+ \leq nu/2 .
+\]
+The same complement argument proves the sharper bound.
+Restore \(\rho\) by homogeneity.
+\end{proof}
+
+\section{Obstruction to a dimension-independent exponent}
+\begin{theorem}
+For each \(m\geq2\) there are irreducible symmetric nonnegative
+zero-diagonal matrices of dimension \(3(m+1)\), with
+\(\rho\to1\), \(g=O(\varepsilon^m)\) and \(\delta\geq c\varepsilon\)
+as \(\varepsilon\downarrow0\).
+Thus the linear form fails in dimension nine, and no bound
+\(\delta\leq C_n\rho(g/\rho)^r\) with fixed \(r>0\) holds in all dimensions.
+\end{theorem}
+\begin{proof}
+For \(r=s+t\), \(s,t>0\), the triangle matrix
+\[
+ T(r,s)=\begin{pmatrix}0&s&\sqrt{rt/2}\\
+ s&0&\sqrt{rt/2}\\\sqrt{rt/2}&\sqrt{rt/2}&0\end{pmatrix}
+\]
+has spectrum \(r,-s,-t\), by splitting into the antisymmetric
+first-coordinate pair and its orthogonal complement.
+All three eigenvectors have nonzero first coordinate.
+Choose \(0<a_i<1/4\) (\(1\leq i\leq m\)) with
+\(1,a_1,\ldots,a_m\) rationally independent.
+Use blocks \(T(1,a_1)\), \(T(a_j+a_{j+1},a_j)\) for \(1\leq j<m\),
+and \(T(1,a_m)\) at the end.
+Their disjoint union is \(A_0\).
+The eigenvalue \(1\) appears at the two endpoints, and each
+\(-a_i\) occurs twice in adjacent blocks.
+Couple the first coordinates of adjacent blocks by positive
+weights times \(\varepsilon\), choosing the weights so that
+the off-diagonal matrix elements between their normalized
+shared \(-a_i\) eigenvectors have absolute value \(p_i=3^i\)
+before multiplication by \(\varepsilon\).
+Let \(E\) be the coupling matrix.
+Also multiply the last triangle by \(1+\theta\).
+The resulting \(A(\varepsilon,\theta)\) has trace zero, and is
+irreducible nonnegative for \(\varepsilon>0\), \(1+\theta>0\).
+
+Decompose into \(V\), the span of both endpoint Perron vectors,
+and \(W=V^\perp\). The matrix in these coordinates is
+\[
+ \begin{pmatrix}
+ \operatorname{diag}(1,1+\theta)&\varepsilon G^\top\\
+ \varepsilon G&D_0(\theta)+\varepsilon E_W
+ \end{pmatrix}.
+\]
+Here \(D_0\) is block diagonal, with spectrum separated from \(1\);
+\(E_W\) connects only neighboring block indices, and the two
+columns of \(G\) are supported in blocks \(1\) and \(m-1\)
+(block indices run from \(0\) to \(m\)).
+For \(z\) near \(1\), set \(R=(zI-D_0(\theta)-\varepsilon E_W)^{-1}\)
+and \(K=\operatorname{diag}(1,1+\theta)+\varepsilon^2G^\top RG\).
+The equations \(z=K_{11}=K_{22}\) have analytic real solutions
+\(z=1+O(\varepsilon^2)\), \(\theta=O(\varepsilon^2)\):
+their Jacobian in \((z,\theta)\) at \((1,0,0)\) is
+\(\left(\begin{smallmatrix}1&0\\1&-1\end{smallmatrix}\right)\), and
+there are no linear terms in \(\varepsilon\).
+The off-diagonal entry \(K_{12}=O(\varepsilon^m)\), because
+the Neumann series for \(R\) needs at least \(m-2\) factors
+of \(\varepsilon E_W\) to connect those two blocks; the remaining
+series is uniformly geometric near \((1,0,0)\).
+For \(x\in V\) lift \(y=(x,\varepsilon RGx)\); then
+\((A-zI)y=((K-zI)x,0)\) has norm at most
+\(C\varepsilon^m\|y\|\).
+These vectors form a two-dimensional subspace.
+Min--max for \((A-zI)^2\) gives two eigenvalues within
+\(C\varepsilon^m\) of \(z\), necessarily the two largest by the initial
+spectral gap. Hence \(g=O(\varepsilon^m)\).
+
+Since \(\theta=O(\varepsilon^2)\), first-order eigenvalue slopes
+are the eigenvalues of \(E\) compressed to the eigenspaces of
+\(A_0\). Indeed, conjugation by an orthogonal
+\(\exp(\varepsilon J)\) with skew entries
+\(J_{ij}=-E_{ij}/(\lambda_i-\lambda_j)\) for distinct eigenvalues
+removes the off-eigenspace first-order terms; Weyl's inequality
+bounds the remainder by \(O(\varepsilon^2)\).
+The repeated top eigenvalue has both slopes zero, the repeated
+\(-a_i\)'s have slopes \(\pm p_i\), and all simple eigenvalues
+have zero slope.
+
+For any indexed subset summing to zero at \(\varepsilon=0\), let
+\(e_0,e_m\) indicate the two private negatives
+\(-1+a_1,-1+a_m\), and \(e_j\) indicate interior Perron
+\(a_j+a_{j+1}\) for \(1\leq j<m\).
+If \(x\) counts selected \(1\)'s and \(u_i\) selected \(-a_i\)'s,
+rational independence gives \(x=e_0+e_m\) and \(u_i=e_{i-1}+e_i\).
+A proper nonempty subset cannot have all bits identical;
+some neighboring bits differ, so some \(u_i=1\).
+The subset's slope is a nonempty signed sum of distinct \(3^i\),
+nonzero by dominance of the largest term.
+All initially nonzero subset sums stay separated from zero.
+There are finitely many indexed subsets, so for small \(\varepsilon\)
+every proper nonempty sum has absolute value at least \(c\varepsilon\).
+Since trace is zero, \(\delta\geq c\varepsilon\).
+This rules out exponents \(r>1/m\) in dimension \(3(m+1)\).
+\end{proof}
+
+\section{Related work and scope}
+The stochastic bound and symmetric additive-compound estimate
+are Fiedler's prior results~\cite{fiedler1974some,fiedler1974compound}.
+His earlier weighted-irreducibility inequality~\cite{fiedler1973}
+relates a matrix cut to spectral separation. The threshold argument
+above instead gives a spectral-only subset-sum inequality.
+The proofs use classical Perron scaling, stochastic diameter
+contraction, polynomial-root continuity and symmetric perturbation.
+The constants and dimension-dependent exponents are not claimed
+optimal, and no full nonnegative inverse eigenvalue theorem is claimed.
+A search of the exact source and adjacent work did not identify
+an earlier resolution of this question.
+
+\section*{AI Usage}
+OpenAI Dot developed both bounds and the counterexamples, checked the
+primary sources and searched for directly overlapping results.
+\section*{AI Reviewers}
+A separate review by the coordinating OpenAI Dot checked the
+multiplicity matching, symmetric-cut estimate, first-order eigenvalue
+slopes, subset count relations and Schur-complement argument.
+No human or formal-proof verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

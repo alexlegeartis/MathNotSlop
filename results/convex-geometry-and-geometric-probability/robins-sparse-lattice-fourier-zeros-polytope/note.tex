@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\usepackage{hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sparse lattice Fourier zeros force polytopality only in dimensions one and two (Robins, 2024)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a convex body have Fourier transform vanishing at every integer frequency outside a finite union of linear hyperplanes. We show that this hypothesis forces the body to be a polytope precisely in dimensions at most two, and that it does not force a lattice polytope even in the plane. This refutes both clauses of Robins' Conjecture 7.26. In arbitrary dimension we obtain a replacement: the surface area measure is concentrated on the corresponding great subspheres and finitely many additional normals.
+\end{abstract}
+\begin{slopquestion}
+\emph{$\mathcal P$ is a polytope.} Robins conjectures this and, furthermore, integrality and identification of the edge-orthogonal hyperplanes, from vanishing of the Fourier transform on $\mathbb Z^d\setminus\mathcal H$, where $\mathcal H$ is a finite collection of hyperplanes through the origin.
+\slopquestionsource{\href{https://bookstore.ams.org/view?ProductCode=STML/107}{Robins, 2024, Conjecture 7.26, p. 248}}
+\end{slopquestion}
+\section{Counterexamples and the corrected dimension statement}
+Write \(\widehat{1_K}(\xi)=\int_K e^{-2\pi i x\cdot\xi}\,dx\), and assume throughout that a convex body \(K\subset\mathbb R^d\) has nonempty interior. The hypothesis in \cite{robins2024fourier}, Conjecture 7.26, is
+\begin{equation}\label{assumption}
+\widehat{1_K}(m)=0\qquad (m\in\mathbb Z^d\setminus\mathcal H),\quad
+\mathcal H=\bigcup_{j=1}^N H_j,
+\end{equation}
+where the \(H_j\) are linear hyperplanes.
+For \(d\ge3\), consider the centrally symmetric cylinder
+\[
+ K=[-1/2,1/2]\times rB^{d-1},\qquad r>0.
+\]
+At every integer frequency \(m=(m_1,m')\) with \(m_1\ne0\), its Fourier transform vanishes by the factor \(\sin(\pi m_1)/(\pi m_1)\). Hence \eqref{assumption} holds with \(H_1=\{m_1=0\}\). The body is not a polytope: the rim of its top disk contains infinitely many extreme points. Moreover, \(r\) may be chosen so that the transform is nonzero at every integer frequency on \(H_1\). Indeed, for each nonzero \(m'\in\mathbb Z^{d-1}\), the entire function \(z\mapsto\widehat{1_{B^{d-1}}}(zm')\) is nonzero at \(0\) and thus has discrete real zeros. Avoid the union of these countably many sets when choosing \(r\).
+
+For \(d=2\), the rectangle
+\[
+ K=[-1/2,1/2]\times[-\sqrt2/2,\sqrt2/2]
+\]
+similarly has \(\widehat{1_K}(m)\ne0\) exactly on the integer points of \(H_1=\{m_1=0\}\). Its second side has irrational length, so no translate of this rectangle is an integer polygon. Its edge-orthogonal arrangement contains both coordinate lines, not merely \(H_1\). These examples disprove both clauses of the conjecture, even with exact nonvanishing support on the chosen hyperplane.
+
+Surprisingly, the polytopality conclusion \emph{does} hold in the plane. The following theorem explains the dimension distinction.
+\begin{theorem}\label{normal}
+Under \eqref{assumption}, the surface area measure of \(K\) is carried by
+\[
+ (S^{d-1}\cap\mathcal H)\ \cup\mathcal N,
+\]
+for some finite set \(\mathcal N\subset S^{d-1}\). In particular, if \(d=2\), then \(K\) is a polygon.
+\end{theorem}
+
+Together with the cylinders this shows that \eqref{assumption} forces polytopality in exactly dimensions one and two (the one-dimensional assertion is immediate). We do not obtain a converse description of all bodies satisfying \eqref{assumption}.
+
+\section{A periodic bounded-variation argument}
+Periodize the indicator:
+\[
+ f(x)=\sum_{t\in\mathbb Z^d}1_K(x+t).
+\]
+The sum is locally finite, so \(f\) is a bounded function of bounded variation on \(\mathbb T^d\). Its Fourier coefficients are \(\widehat{1_K}(m)\).
+
+Let \(L_j=H_j\cap\mathbb Z^d\). Denote by \(G_j\subset\mathbb T^d\) the compact subgroup annihilating the characters in \(L_j\), and let \(P_j\) be convolution with Haar probability on \(G_j\). Fourier orthogonality shows that \(P_j\) is the multiplier \(1_{L_j}\). These projections commute and preserve bounded variation, since convolution with a probability measure does not increase total variation of the derivative. For nonempty \(I\subset\{1,\dots,N\}\), put \(P_I=\prod_{j\in I}P_j\). By inclusion--exclusion on Fourier coefficients,
+\begin{equation}\label{inc}
+ f=\sum_{\varnothing\ne I\subset\{1,\dots,N\}}
+ (-1)^{|I|+1}P_I f.
+\end{equation}
+Equality holds in \(L^2(\mathbb T^d)\), because the multiplier on the right is one on the union of the \(L_j\), and \(f\) has no other Fourier coefficients.
+
+For \(i\in I\), choose a unit vector \(v_i\perp H_i\). Then \(P_I f\) is invariant under translation by every real multiple of \(v_i\), as a periodic function on \(\mathbb R^d\): all these translations belong to \(G_i\). Thus the positive measure \(|D(P_I f)|\) is invariant along \(v_i\).
+
+\begin{lemma}
+If a locally finite positive Borel measure on \(\mathbb R^d\) is invariant under all translations along a unit vector \(v\), it assigns zero mass to any Borel set meeting each line parallel to \(v\) in a set of one-dimensional Lebesgue measure zero.
+\end{lemma}
+\begin{proof}
+In coordinates \(\mathbb R^d=v^\perp\times\mathbb R\), invariance gives the product of a transverse measure and one-dimensional Lebesgue measure. Indeed, for bounded Borel transverse \(A\), the measure of \(A\times J\) is translation invariant as a measure of \(J\), hence equals the length of \(J\) times the measure of \(A\times[0,1)\). Rectangles determine the product, and the assertion follows by Fubini.
+\end{proof}
+
+Define \(A\subset\partial K\) to be the Borel set of points having a unique outer unit normal \(n_K(x)\) with \(n_K(x)\notin\mathcal H\). On any line parallel to \(v_i\), these points can occur only at the two endpoints of the line's intersection with \(K\). In fact a support normal at an interior point of a segment parallel to \(v_i\) must annihilate \(v_i\), contrary to \(n_K(x)\notin H_i\). Convexity ensures the intersection is a single segment, point, or empty. The lemma applied to every term in \eqref{inc} therefore gives
+\begin{equation}\label{zero}
+ |Df|(A)=0.
+\end{equation}
+
+\section{The only possible boundary cancellations}
+On \(\mathbb R^d\), the Gauss--Green formula gives the locally finite sum
+\begin{equation}\label{gradient}
+ Df=-\sum_{t\in\mathbb Z^d}
+ n_{K+t}\,\mathcal H^{d-1}\!\restriction_{\partial(K+t)}.
+\end{equation}
+Only finitely many translations meet \(K\), since their vectors lie in the compact set \(K-K\). The common boundary points of any pair of these convex translates have the same approximate tangent hyperplane at \(\mathcal H^{d-1}\)-almost every point of intersection. This is the usual tangent-plane agreement on intersections of rectifiable hypersurfaces: a common density point of the intersection inherits its approximate tangent plane from both. The normals at such a point coincide or are opposite.
+
+Suppose that at a common regular boundary point of \(K\) and \(K+t\), with \(t\ne0\), their normals are opposite. Then the supporting hyperplane at that point separates the two convex bodies into opposite closed halfspaces, so their intersection lies in the hyperplane. If the intersection has dimension less than \(d-1\), it is a null set for \(\mathcal H^{d-1}\). Otherwise its affine hull is the unique such hyperplane; its two unit normals give the only possibilities for such cancellation for this translation.
+
+Let \(\mathcal N\) consist of both unit normals to the affine hulls of all the \((d-1)\)-dimensional intersections of \(K\) with disjoint-interior nontrivial integer translates. This is a finite set. Remove from \(A\) the points whose normal lies in \(\mathcal N\) and the null exceptional sets just described; call the resulting set \(A'\). At almost every point of \(A'\), all translated boundary normals present in \eqref{gradient} equal \(n_K(x)\), and at least the untranslated term is present. Hence \(Df\restriction_{A'}\) has density \(-k(x)n_K(x)\) with respect to \(\mathcal H^{d-1}\restriction_{A'}\), where \(k(x)\ge1\) is an integer multiplicity. In particular
+\[
+ \mathcal H^{d-1}(A')\le |Df|(A')=0
+\]
+by \eqref{zero}. Regular boundary points have full surface measure. Pushing this statement forward by the outer normal map proves the asserted support of the surface area measure.
+
+If \(d=2\), the intersection of each \(H_j\) with \(S^1\) has only two points. Thus the surface area measure is concentrated on finitely many normals, and the usual Minkowski existence and uniqueness theorem for surface area measure implies that \(K\) is a polygon. This proves Theorem \ref{normal}.
+
+\section*{Related work and scope}
+The stronger hypothesis that all nonzero lattice Fourier coefficients vanish is the familiar Fourier criterion for multiple lattice tiling, recalled in Robins' Theorem 4.6. Classical translative tiling theory implies polytopality in that case; see \cite{mcmullen1980tiling,gravin2012multiplicity}. Our planar argument allows a nonconstant periodization and arbitrary exceptional linear hyperplanes. The higher-dimensional counterexample exploits a product, but asks a different question from the Fourier-equality-on-a-lattice conjecture for two convex non-multitilers refuted in \cite{asipchuk2026note}. We make no claim about Kobayashi's complex zero-set question, which is Question 7.27 in \cite{robins2024fourier}.
+
+\section*{AI Usage}
+OpenAI Dot identified the counterexamples, proved the dimension-dependent result and its surface-area-measure formulation, checked the exact published conjecture and related literature, and drafted this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked both Fourier examples, the Haar-projection decomposition for periodic bounded-variation functions, invariant product-measure argument, cancellation of translated boundary normals, and the planar polygon conclusion. No human or proof-assistant verification is claimed.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
