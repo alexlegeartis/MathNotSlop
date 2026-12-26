@@ -1,0 +1,70 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Local Subtree-Count Profiles Do Not Determine Trees (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem~8 of Sz\'ekely and Wang (2013) negatively by constructing two nonisomorphic trees of order sixteen with the same multiset of local subtree counts. A balanced limb-switch construction gives exponentially large collision classes. Even the multiset of local generating polynomials, which records subtree counts separately for every subtree size, does not determine the tree.
+\end{abstract}
+\section{Original question}
+For a tree \(T\), let \(F_T(v)\) count its nonempty subtrees containing \(v\). In Section~3, Problem~8, p.~8, Sz\'ekely and Wang~\cite{szekelywang2013} ask:
+\begin{quote}\centering
+\emph{Does the multiset \(\{F_T(v):v\in V(T)\}\) determine the tree \(T\)?}
+\end{quote}
+All trees here are finite and unlabelled. A subtree is a nonempty connected vertex set with its induced edges, including singleton sets.
+\section{Messages and balanced switching}
+For an oriented edge \(v\to w\), let \(p_{v\to w}(z)\) enumerate by order the subtrees containing \(v\) in the component of \(v\) after deleting \(vw\). The local polynomial at \(v\) is \(f_v(z)=\sum_{S\ni v}z^{|S|}\), summed over subtrees. Independent choices in the neighbouring branches give
+\begin{equation}\label{eq:msg}
+p_{v\to w}(z)=z\prod_{t\sim v,\ t\ne w}(1+p_{t\to v}(z)),
+\qquad f_v(z)=z\prod_{t\sim v}(1+p_{t\to v}(z)).
+\end{equation}
+In particular \(F_T(v)=f_v(1)\). We use these standard root recurrences either as polynomial identities or at \(z=1\).
+
+If two rooted limbs have equal outgoing root messages, replacing one by the other preserves all messages exterior to that socket. This follows by applying \eqref{eq:msg} along the exterior tree. Furthermore, the list of local polynomials within a fixed limb type is determined by the limb and the incoming message from its exterior parent: child-to-root messages are fixed by the limb and the reverse messages follow recursively. Thus a balanced exchange of equal-message limbs between sockets having equal incoming exterior messages preserves the entire multiset of local polynomials, or local counts when working at \(z=1\).
+
+\section{A sixteen-vertex counterexample}
+\begin{theorem}
+There exist two nonisomorphic sixteen-vertex trees with equal multisets of local subtree counts.
+\end{theorem}
+\begin{proof}
+Let \(A\) be a four-vertex path rooted at an endpoint, and \(B\) a three-vertex path rooted at its centre. Both root counts equal four. Begin with an edge \(uv\). In \(T_0\) attach two copies of \(A\) to \(u\) and two copies of \(B\) to \(v\), using one edge per limb root. In \(T_1\) attach one \(A\) and one \(B\) to each centre.
+
+At \(z=1\) both directions across \(uv\) have message \((1+4)^2=25\). Both centres have count \(650\), and every centre-to-limb message equals \((1+25)(1+4)=130\). The balanced-switch argument proves identical multisets. Explicitly, the common counts, with multiplicities in brackets, are
+\[
+\{134^{[2]},263^{[4]},266^{[2]},396^{[2]},524^{[4]},650^{[2]}\}.
+\]
+Indeed, each \(A\) limb has successive counts \(524,396,266,134\); each \(B\) limb has root count \(524\) and two leaf counts \(263\). The induced graph on degree-three vertices is a claw in \(T_0\) (centre \(v\)), but a four-vertex path in \(T_1\). These graphs are nonisomorphic, proving the result.
+\end{proof}
+\section{Exponential collision classes}
+\begin{theorem}
+For every \(n\ge20\), some local subtree-count multiset occurs on at least \(2^{\lfloor n/20\rfloor-1}\) distinct isomorphism classes of trees of order \(n\). For every \(n\ge34\), some multiset of full local polynomials occurs on at least \(2^{\lfloor n/34\rfloor-1}\) distinct isomorphism classes.
+\end{theorem}
+\begin{proof}
+Let \(A,B\) be rooted nonisomorphic limbs with identical outgoing messages \(R\), and assume their degrees after attachment are at most three. Start with a host path \(w_1,\ldots,w_m\). At each host attach three leaves and two children \(u,v\). To the children attach four limbs according to a bit: bit zero gives \(AA\) at \(u\) and \(BB\) at \(v\); bit one gives \(AB\) at each. Each child-to-host message equals \(z(1+R)^2\); hence all host-path messages and the host-to-child messages are independent of every bit. Both children of any fixed host receive equal exterior messages, so their outgoing messages toward each limb are equal. By \eqref{eq:msg} and balanced switching, the full multiset is independent of every bit.
+
+The hosts are exactly the vertices of degree at least five; they induce a path. At a host the two nonleaf off-path children are distinguished from pendant leaves. Their rooted limb-pair multisets \(\{AA,BB\}\) and \(\{AB,AB\}\) are different because \(A,B\) are rooted nonisomorphic. An isomorphism therefore induces a path isomorphism preserving bits. There are at most two bitstrings per isomorphism class, giving at least \(2^{m-1}\) classes.
+
+For the numeric case use the preceding limbs \(A,B\); each host and its gadget contain \(1+3+2+8+6=20\) vertices. For polynomial messages use two distinct seven-vertex rooted types \(A',B'\). The root of \(A'\) has a leaf and a five-vertex rooted child whose root has a leaf and an endpoint-rooted three-vertex path as its children. The root of \(B'\) has an endpoint-rooted two-vertex path and a four-vertex rooted child whose sole child is the centre of a three-vertex star. Their root-child size multisets \(\{1,5\}\), \(\{2,4\}\) distinguish them. Their root-subtree polynomials coincide:
+\[
+\begin{aligned}
+p_{A'}(z)&=z(1+z)\{1+z(1+z)(1+z+z^2+z^3)\},\\
+p_{B'}(z)&=z(1+z+z^2)\{1+z[1+z(1+z)^2]\}\\
+&=z+2z^2+3z^3+4z^4+4z^5+3z^6+z^7=p_{A'}(z).
+\end{aligned}
+\]
+All degrees after attachment are at most three. Thus the host gadget has \(1+3+2+28=34\) vertices, and the same proof applies to full polynomials. For either construction add any remainder of fewer than 20 or 34 vertices as additional pendant leaves at \(w_1\). This preserves the coupling and intrinsic identification of the hosts, giving the asserted bounds for every \(n\) in the stated ranges.
+\end{proof}
+The polynomial-valued assertion is stronger than the original question; it preserves local counts at every subtree size as a joint multiset of polynomials. It also implies equality of the global subtree-size polynomial because \(\sum_v f_v(z)=\sum_S |S|z^{|S|}\). No minimal counterexample order is claimed.
+\section{Related work and scope}
+The message recurrence and equal-root-message constructions are classical. Wagner and Wang~\cite{wagnerwang2014} study global invariants including the subtree polynomial; our switching preserves the entire local multiset. The seven-vertex rooted equality alone is not claimed new. Aliste-Prieto et al.~\cite{aliste2024} and Bartha et al.~\cite{bartha2016} study global polynomial or subtree data. We found no exact prior local-multiset result in accessible sources; some archives and the complete Wagner--Wang text were unavailable. No claim is made for Problems~9--11.
+\paragraph{AI Usage.} OpenAI Dot derived the balanced switch, checked the examples, and wrote the proof.
+\paragraph{AI Reviewers.} A separate OpenAI Dot agent checked the source, construction and polynomial identity. No human or Lean verification is asserted.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

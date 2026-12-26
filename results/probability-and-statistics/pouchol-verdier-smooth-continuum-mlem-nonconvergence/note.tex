@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A smooth continuum ML--EM iteration without a weak limit (Pouchol--Verdier, 2019)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Pouchol and Verdier's convergence conjecture for the continuum ML--EM iteration. Two strictly positive smooth detectors on a compact interval and a uniform initial measure suffice. With positive observations, the weak cluster set is exactly a segment of optimal measures. This holds outside the data cone and at a feasible boundary point. The proof transfers alternating smooth Gibbs wells to the nonlinear discrete EM iteration using a divergent clock.
+\end{abstract}
+\begin{slopquestion}
+Pouchol and Verdier explicitly postulate \emph{the convergence of the whole sequence to a single point} for their continuum ML--EM iterates. Does this hold under their standing assumptions?
+\slopquestionsource{\href{https://arxiv.org/pdf/1909.01966v1\#page=25}{arXiv:1909.01966v1, Section 7, pp.~25--26, September 2019}; retained in \href{https://arxiv.org/pdf/1909.01966v2\#page=24}{v2, Section 7, p.~24, December 2019}; journal article~\cite{poucholverdier2020}.}
+\end{slopquestion}
+\section{Setting and result}
+Let \(K\) be compact and \(a_i\geq0\) continuous detectors, normalized by \(\sum_i a_i=1\). For observations \(y_i>0\) with \(\sum_i y_i=1\), put \(w_i(\mu)=\int a_i\,d\mu\). For probability measures with positive observed moments the source's ML--EM update, Eq.~(14) of \cite{poucholverdier2020}, is
+\[
+ \mu_{k+1}=m_k\mu_k,\qquad
+ m_k(x)=\sum_i\frac{y_i a_i(x)}{w_i(\mu_k)} .
+\]
+This preserves mass one. On probability measures the negative log-likelihood, up to the source's additive mass constant, is \(L(\mu)=-\sum_i y_i\log w_i(\mu)\). The original unnormalized nonnegative-measure objective is \(\mu(K)-\sum_i y_i\log w_i(\mu)\); along each ray its minimum has mass one because \(\sum_i y_i=1\). Thus the normalization does not change its minimizers.
+
+\begin{theorem}\label{thm:main}
+There are strictly positive \(C^\infty\), linearly independent detectors \(a_1,a_2\) on \(K=[-2,2]\), with \(a_1+a_2=1\), such that, starting from the uniform probability measure, ML--EM fails to converge weakly for every observation vector
+\[
+ y=(r,1-r),\qquad \tfrac12\leq r\leq\tfrac34 .
+\]
+The complete weak cluster set is exactly
+\[
+ \{\lambda\delta_{-1}+(1-\lambda)\delta_{+1}:\ 0\leq\lambda\leq1\},
+\]
+and this is also the full set of likelihood minimizers. For \(r=1/2\) the data lie on the boundary of the moment cone, and for \(r>1/2\) they lie outside it.
+\end{theorem}
+The initialization has full support and a positive continuous density. The domain is the closure of a bounded connected open interval. Both detectors are smooth on a neighborhood of \(K\), and every observation coordinate is positive. We do not claim nonconvergence for analytic detectors or for data in the interior of the moment cone.
+
+\section{A smooth pair of alternating wells}
+The nested-well idea is classical in zero-temperature Gibbs nonconvergence \cite{vanenterruszel2007,coronelriveraletelier2015}. We choose its scales to work with the nonlinear discrete EM clock.
+
+For \(j\geq1\) set \(r_j=2^{-3^j}\). Define radii \((R_{j,+},R_{j,-})=(r_j,r_j^2)\) for even \(j\), and interchange the two for odd \(j\). Both sequences decrease strictly, since \(r_{j+1}=r_j^3<r_j^2\). Choose a smooth function \(\psi:\mathbb R\to[0,1]\) equal to zero on \((-\infty,1]\) and one on \([2,\infty)\). Choose \(0<b_1\leq\min(1/8,r_1^2)\). Once \(b_j\) is fixed, choose an integer \(N_j>N_{j-1}+2\), \(N_0=0\), with
+\[
+ N_j b_j/2\geq j+2\log(1/r_j^2).
+\]
+Then choose
+\[
+ 0<b_{j+1}\leq\min\left\{b_j/2,\frac1{2(N_j+1)^2},
+ (r_{j+1}^2)^{j+1}\right\}.
+\]
+In particular \(B=\sum_j b_j\leq1/4\) and \(B_{j+1}=\sum_{\ell>j}b_\ell\leq (N_j+1)^{-2}\).
+
+Define
+\[
+ E_\pm(s)=\sum_{j\geq1}b_j\psi(|s|/R_{j,\pm}).
+\]
+Every summand is smooth, being identically zero near \(s=0\). For any derivative order \(q\geq0\), its supremum norm is at most \(C_q b_j R_{j,\pm}^{-q}\); for \(j\geq q+1\) this is bounded by the summable sequence \(C_q(r_j^2)^{j-q}\). Hence all derivatives converge uniformly. Each \(E_\pm\) is smooth, equals \(B\) for \(|s|\geq1/4\), and vanishes exactly at \(s=0\), with every derivative zero there. Moreover,
+\[
+ E_\pm(s)\leq B_{j+1}\quad(|s|\leq R_{j,\pm}),\qquad
+ E_\pm(s)\geq b_j\quad(|s|\geq2R_{j,\pm}).                    \tag{1}
+\]
+Paste \(E(x)=E_-(x+1)\) on \([-2,0]\) and \(E(x)=E_+(x-1)\) on \([0,2]\). Both definitions are constant \(B\) near the join, and extend smoothly beyond the endpoints. Thus \(0\leq E\leq B\leq1/4<\log2\), with precisely two infinitely flat zeros at \(\pm1\).
+
+\section{The actual EM clock}
+Put \(M=1/2\) and choose \(a_1=a=M e^{-E}\), \(a_2=1-a\). Both are positive, with \(a_1\in[1/4,1/2]\) and \(a_2\in[1/2,3/4]\), and linear independence follows from nonconstancy. Start from \(\mu_0(dx)=dx/4\). Every iterate has a positive continuous density, since the multiplier is continuous and strictly positive. Consequently \(w_k=\int a\,d\mu_k<M\), as \(a=M\) only at two points. Also \(w_k\geq1/4\).
+
+For \(y=(r,1-r)\) as in the theorem the exact multiplier is
+\[
+ m_k(x)=c_k a(x)+d_k,\qquad
+ c_k=\frac{r-w_k}{w_k(1-w_k)}>0,\qquad d_k=\frac{1-r}{1-w_k}>0.
+\]
+Let \(\theta_k=c_kM/(c_kM+d_k)\in(0,1)\). Dividing by the maximum \(m_k(M)=c_kM+d_k\) gives
+\[
+ g_k(x)=\frac{m_k(x)}{m_k(M)}
+       =1-\theta_k(1-e^{-E(x)}).
+\]
+The omitted maximum is a scalar, so induction gives the exact normalized product
+\[
+ \mu_k(dx)=\frac{\rho_k(x)}{\int\rho_k\,d\mu_0}\mu_0(dx),
+ \quad \rho_k(x)=\prod_{\ell=0}^{k-1} g_\ell(x),\quad
+ \tau_k=\sum_{\ell=0}^{k-1}\theta_\ell .
+\]
+For \(0\leq E\leq\log2\) we have \(E/2\leq1-e^{-E}\leq E\); also \(z=\theta_\ell(1-e^{-E})\leq1/2\) and \(z\leq-\log(1-z)\leq2z\). Therefore
+\[
+ e^{-2\tau_k E(x)}\leq\rho_k(x)\leq e^{-\tau_k E(x)/2}.       \tag{2}
+\]
+These are bounds for the actual discrete iteration, not an externally prescribed Gibbs temperature.
+
+We claim that \(\tau_k\to\infty\), including at the boundary observation \(r=M\). Otherwise \(\tau_k\leq T\) and (2) gives \(\rho_k\geq e^{-2TB}\); also \(\int\rho_k\,d\mu_0\leq1\). Hence
+\[
+ M-w_k\geq e^{-2TB}\int(M-a)\,d\mu_0>0
+\]
+uniformly. The formula for \(\theta_k\) is a continuous strictly positive function of \(w_k\) on the resulting compact interval contained in \([1/4,M)\), because \(M\leq r\leq3/4\). It would then have a positive uniform lower bound, a contradiction. Thus \(\tau_k\) is unbounded, increasing with increments less than one.
+
+\section{Alternation at actual discrete times}
+Let \(k_j\) be the first \(k\) with \(\tau_k\geq N_j\); then \(N_j\leq\tau_{k_j}<N_j+1\). The \(k_j\) increase strictly. Let \(x_j\in\{-1,+1\}\) denote the favored center (whose \(j\)-th well radius is \(r_j\)). By (1)--(2),
+\[
+ \int_{|x-x_j|\leq r_j}\rho_{k_j}(x)\,dx
+ \geq 2r_j e^{-2(N_j+1)B_{j+1}}
+ \geq2r_j e^{-2/(N_j+1)}.
+\]
+On the opposite half interval the region within distance \(2r_j^2\) of its own center has length \(4r_j^2\) and integrand at most one. Outside that region the integrand is at most \(e^{-N_j b_j/2}\). On the favored half interval outside distance \(2r_j\) of \(x_j\), the same exponential bound applies. Since the half intervals have length two,
+\[
+ \mu_{k_j}(|x-x_j|>2r_j)
+ \leq\frac{4r_j^2+4e^{-N_j b_j/2}}
+ {2r_j e^{-2/(N_j+1)}}
+ \leq\frac{4r_j^2+4e^{-j}r_j^4}
+ {2r_j e^{-2/(N_j+1)}}\longrightarrow0.
+\]
+We used \(e^{-N_jb_j/2}\leq e^{-j}r_j^4\). The uniform base density cancels in the ratio. By uniform continuity of continuous test functions, the even and odd subsequences converge weakly to different Dirac masses. This already disproves the conjecture.
+
+\section{The entire optimal segment is the cluster set}
+For any neighborhood \(U\) of both centers, let \(\eta=\min_{K\setminus U}E>0\) if its complement is nonempty. There is a neighborhood \(V\) of a center with \(E\leq\eta/8\) and \(\mu_0(V)>0\). Equation (2) implies
+\[
+ \mu_k(K\setminus U)\leq \mu_0(V)^{-1}e^{-\tau_k\eta/4}\to0 .
+\]
+All weak cluster points are supported on the two centers, and \(w_k\to M\). Moreover, using the normalized one-step update, set \(s_k=\int(1-g_k)\,d\mu_k\). Then \(0\leq s_k\leq (M-w_k)/M\to0\), and in the convention \(\|\mu-\nu\|_{\rm TV}=\sup_A|\mu(A)-\nu(A)|\),
+\[
+ \|\mu_{k+1}-\mu_k\|_{\rm TV}
+ =\frac{\int|s_k-(1-g_k)|\,d\mu_k}{2(1-s_k)}
+ \leq\frac{s_k}{1-s_k}\to0.
+\]
+The positive-half mass \(b_k^+=\mu_k([0,2])\) therefore has successive increments tending to zero. It has subsequences tending to zero and one by the preceding section. For any \(0<\lambda<1\), choose arbitrarily late first crossings of \(\lambda\) between indices with masses below and above it. The crossing error is bounded by the corresponding single-step jump and tends to zero. Thus some subsequence has positive-half mass tending to \(\lambda\); all-time concentration then implies weak convergence to \((1-\lambda)\delta_{-1}+\lambda\delta_{+1}\). The endpoints were already obtained.
+
+Finally \(L(\mu)=-r\log w-(1-r)\log(1-w)\) with \(w=\int a\,d\mu\in[Me^{-B},M]\). Its derivative is \((w-r)/(w(1-w))<0\) for \(w<M\). Minimum requires \(w=M\), which is equivalent to support on the two centers since \(M-a\geq0\) vanishes exactly there. The normalized moment image is the segment \(\{(w,1-w):Me^{-B}\leq w\leq M\}\), by point mass mixtures, and the full moment cone is its nonnegative scaling. Thus \(y\) lies on the cone boundary at \(r=M\), and outside it for \(r>M\). This proves Theorem \ref{thm:main}.
+
+\section*{Related work and scope}
+The separate optimal-cluster-point question of \cite{poucholverdier2020} is already implied by the general alternating KL minimization theorem of Csisz\'ar and Tusn\'ady \cite{csiszartusnady1984}, using full-support approximation of optimal comparators with finite relative entropy. The two alternating convex sets are joint probability laws with observed marginal \(y\) and laws of the form \(a_i(x)\mu(dx)\); the two projections give the posterior and the EM update. Thus global objective convergence does not imply convergence of the measure sequence. The later relative-smoothness treatment \cite{aubin2022} gives related convergence guarantees. We count only the distinct whole-sequence conjecture here.
+
+Alternating nested wells and smooth low-temperature Gibbs nonconvergence are classical \cite{vanenterruszel2007,coronelriveraletelier2015}; our contribution is the exact discrete EM multiplier, the endogenous unbounded clock even at feasible boundary data, and the complete optimal cluster segment. The original source's nondegenerate-maxima convergence theorem (v1 Proposition 4.3; v2 Proposition 4.6) is not contradicted: the two maxima here are infinitely flat. No claim concerns real-analytic detectors, feasible interior observations, finite-dimensional EM convergence, or numerical behavior of any applied imaging system. The older measure-convergence paper \cite{mair1996} reports partial convergence in its accessible bibliographic record; its full text was not available in our priority pass.
+
+\section*{AI Usage}
+OpenAI Dot independently identified the 2019 question, derived the discrete nonlinear clock and constructed the smooth counterexample. Classical alternating-well mechanisms and the earlier information-geometric optimality theorem are credited explicitly.
+
+\section*{AI Reviewers}
+An independent root-agent mathematical review within OpenAI Dot passed the original v1 and v2 source scope, construction and uniform derivative convergence, clock positivity and divergence including the feasible boundary, product sandwich, alternating concentration, vanishing successive total variation, and the full optimal face. No human peer review or formal verification is asserted.
+
+\section*{SLOP citation}
+This note is part of~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

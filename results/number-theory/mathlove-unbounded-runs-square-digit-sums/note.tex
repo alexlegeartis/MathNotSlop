@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Arbitrarily long runs whose squares have square digit sums (2015)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of mathlove, repeated at the 2015 Western Number Theory meeting. For every positive integer \(L\), infinitely many runs of \(L\) consecutive integers have the property that the decimal digit sum of each square is itself a square. We construct independent adjustments of the digit sums by using prime divisors of repunits, then separate all terms of a square expansion into noninteracting decimal blocks.
+\end{abstract}
+\begin{slopquestion}
+Is there a limit to the length of a consecutive run of integers \(n\) such that the decimal digit sum \(S(n^2)\) is a square?
+\slopquestionsource{\href{https://math.stackexchange.com/questions/1093266}{mathlove, 6 January 2015}~\cite{mathlove2015}; \href{https://westcoastnumbertheory.org/wp-content/uploads/2016/08/wcnt-problems-2015.pdf\#page=5}{WCN015:11, p.~5}~\cite{wcn2015}.}
+\end{slopquestion}
+\begin{theorem}
+For every integer \(L\geq1\), infinitely many positive integers \(n\) satisfy
+\[
+  S((n+i)^2)\in\{j^2:j\in\mathbb Z\},
+  \qquad 1\leq i\leq L.
+\]
+\end{theorem}
+\section{An elementary digit-sum adjustment}
+We use \(S(u)\equiv u\pmod9\) and
+\[
+ S(10^K-u)=9K-S(u-1)\quad(1\leq u\leq10^K).
+\]
+Fix \(L\) and take \(P\) a sufficiently large integer. Choose \(2L\) distinct prime orders \(p_i,p'_i\in[P,2P]\), which is possible by the prime number theorem. For each order \(p\) choose a prime divisor \(q\) of \((10^p-1)/9\). The prime \(q\) is neither 2 nor 5 nor 3 (the repunit is \(p\) modulo 3), and the order of 10 modulo \(q\) is \(p\), since that order divides \(p\) and cannot be 1. Thus the \(2L\) primes \(q\) are distinct and \(P<q<10^{2P}\). Assign to each \(i\) its two primes \(q\), corresponding to \(p_i,p'_i\).
+
+Let \(Q\) be their product. By the Chinese remainder theorem choose \(1\leq r_0\leq Q\) such that \(r_i=r_0+i\) is divisible by both primes assigned to \(i\). No other \(r_j\) is divisible by either of these primes, because \(0<|r_i-r_j|<L<P<q\). Put \(R=\lceil\log_{10}(r_L+1)\rceil\); for large \(P\), \(R\leq4LP+2\).
+
+For each pair \(p,q\) choose the least positive multiple \(K\) of \(p\) such that \(10^K>10q(2r_L+2)\). Uniformly \(K+p\leq K_*=(4L+7)P\) for sufficiently large \(P\). Define
+\[
+ A_K=\frac{10^K-1}{q},\quad B_K=A_K+1,\quad
+ D_K(r)=S(2rA_K)-S(2rB_K).
+\]
+The following finite difference holds for \(r\in\{r_1,\ldots,r_L\}\):
+\begin{equation}
+ D_{K+p}(r)-D_K(r)=9p\,\mathbf 1_{q\mid r}.\label{eq:finite}
+\end{equation}
+Indeed, write \(h=2r=qt+e\) with \(0\leq e<q\).
+If \(e=0\), then \(hA_K=(t-1)10^K+(10^K-t)\), whose digit sum is \(9K\), whereas \(hB_K=t10^K+(h-t)\), whose digit sum is independent of \(K\). The choice of \(K\) makes these decimal blocks nonoverlapping. If \(e>0\), put \(U_K=e(10^K-1)/q\). Both \(U_K\) and \(10^K-U_K\) are at least \((10^K-1)/q\), so \(U_K>t\) and \(U_K+h-t<10^K\). Hence
+\[
+ hA_K=t10^K+U_K-t,\qquad
+ hB_K=t10^K+U_K+h-t.
+\]
+Since \(U_{K+p}=u10^K+U_K\) with integer \(u=e(10^p-1)/q\) and \(1\leq u\leq10^p-2\), both digit sums increase by exactly \(S(u)\) when \(K\) is replaced by \(K+p\). The difference stays fixed. As \(q\) is odd, \(q\mid h\) if and only if \(q\mid r\), proving \eqref{eq:finite}.
+
+The two coefficient multisets
+\[
+ \{A_{K+p},B_K\},\qquad \{B_{K+p},A_K\}
+\]
+have equal coefficient sum, and switching from the second to the first adjusts \(\sum_c S(2rc)\) by \(9p\) at the assigned coordinate and by zero at every other coordinate.
+\section{Independent adjustment of all coordinates}
+Let \(B=4P\). For each order initially take \(B\) copies of each of the two multisets. Replacing these multiplicities by \(B+a,B-a\), with integer \(|a|\leq B\), adjusts the assigned coordinate by \(9pa\), without changing the others or the coefficient sum. Moreover, every integer \(|d|\leq PB/2\) can be represented as \(p_i a+p'_i b\) with \(|a|,|b|\leq B\). Choose \(a\) to solve \(p_i a\equiv d\pmod{p'_i}\), with \(|a|\leq p'_i/2\leq P\). Then \(b=(d-p_i a)/p'_i\) satisfies \(|b|\leq B/2+2P=B\).
+
+There are \(N=8LB\) positive coefficients \(c_j<10^{K_*}\); their sum \(\Sigma=\sum_j c_j\) is unchanged by the switches. Define the baseline contribution
+\[
+ F_i=S(r_i^2)+\sum_{j=1}^N S(2r_i c_j).
+\]
+It satisfies \(F_i\leq9N(K_*+R+1)+18(R+1)=O_L(PN)\). After any switches the coefficient-only contribution
+\[
+ C=\sum_{j=1}^N S(c_j^2)+\sum_{j<k}S(2c_jc_k)
+ \leq 9(2K_*+1)N^2=:C_{\max}.
+\]
+We have \(C\equiv\Sigma^2\pmod9\) and \(F_i\equiv r_i^2+2r_i\Sigma\pmod9\).
+\section{A common offset and the target squares}
+Set \(K_{\min}=\max(K_*+2,R+2)\). We will append two coefficients of the form \(10^{K_1}-1,10^{K_2}-1\), where \(K_1\geq K_{\min}\) and \(K_2\geq K_1+2\). For \(1\leq c<10^K\), the complement identity gives \(S(c(10^K-1))=9K\).
+Therefore the first new coefficient contributes \(9K_1\) from its square, \(9K_1\) from each of its \(N\) cross terms with the initial coefficients and \(9K_1\) from its cross term with \(r_i\). It adds \(9(N+2)K_1\) at every coordinate. The second similarly adds \(9(N+3)K_2\). The bounds on \(K_1,K_2\) ensure that every relevant multiplicand \(2c_j,2r_i,2(10^{K_1}-1)\) is below the corresponding power of ten.
+
+Every integer
+\[
+ D\geq D_{\min}:=(2N+5)(K_{\min}+N+2)+2(N+3)
+\]
+has a representation \(D=(N+2)K_1+(N+3)K_2\) with the required inequalities. Choose the unique \(K_1\in[K_{\min},K_{\min}+N+2]\) satisfying \((N+2)K_1\equiv D\pmod{N+3}\). Then \(K_2=(D-(N+2)K_1)/(N+3)\geq K_1+2\).
+
+Let \(T\) be the least integer at least \(C_{\max}+9D_{\min}\) congruent to \(\Sigma^2\) modulo 9. Thus \(T=O_L(PN^2)\). For each \(i\), choose the least integer \(y_i\geq\sqrt{T+F_i}\) congruent to \(\Sigma+r_i\) modulo 9. The quantity
+\[
+ d_i=\frac{y_i^2-T-F_i}{9}
+\]
+is an integer satisfying \(0\leq d_i\leq2\sqrt{T+F_i}+9\). Because \(B=4P\) and \(N=8LB\), this upper bound is \(O_L(\sqrt P\,B)\) and hence at most \(PB/2\) for sufficiently large \(P\). The preceding independent adjustments can therefore replace the baseline contributions \(F_i\) by \(F_i+9d_i\) simultaneously.
+
+The resulting \(C\leq C_{\max}\) still satisfies \(C\equiv T\pmod9\). Apply the common offset construction to \(D=(T-C)/9\geq D_{\min}\) and append the two coefficients corresponding to the chosen \(K_1,K_2\).
+\section{Assembling the integer}
+Call the final \(N+2\) coefficients \(c_1,\ldots,c_{N+2}\). Choose an integer \(H\) exceeding the decimal lengths of all \(r_i^2,c_j^2,2c_jc_k,2r_i c_j\). Define
+\[
+ n_0=\sum_{j=1}^{N+2} c_j10^{H3^j}.
+\]
+After expanding \((n_0+r_i)^2\), the exponents are
+\(0,H3^j,2H3^j,H(3^j+3^k)\) with \(j<k\). They are all distinct, by uniqueness of base-3 representation, and separated by at least \(H\). Thus the positive blocks never overlap and their digit sums add. By construction,
+\[
+ S((n_0+r_i)^2)=C+F_i+9d_i+9D
+ =T+F_i+9d_i=y_i^2.
+\]
+The desired run is \(n_0+r_0+1,\ldots,n_0+r_0+L\). Increasing \(H\) gives infinitely many such starts. This proves the theorem.
+\section*{Related work and scope}
+The discussion of the question records a seven-term and later an eight-term run; Giovanni Resta reported a nine-term run in 2017, also recorded in OEIS A293832~\cite{oeisA293832}. The answer by Max (2017, updated 2025) suggests unboundedness and a heuristic growth scale, without proof. Our construction proves unboundedness but produces extremely large integers; it neither determines the first starts nor proves the proposed growth law. No equivalent proof was identified in the sources checked, which does not establish absolute priority.
+\section*{AI Usage}
+The mathematical argument, literature search and manuscript preparation were carried out by OpenAI Dot.
+\section*{AI Reviewers}
+An independent review within OpenAI Dot verified the original question and the complete construction, including the prime-order finite difference, bounded Bezout adjustment, common offset and carry-free square expansion. No human peer review or formal verification is claimed.
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
