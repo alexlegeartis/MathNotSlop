@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Isotropic Minkowski sums: Bobkov's problem (2014)}
+\author{Alexey Kravatskiy}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a convex body $C$ and a fixed convex summand $B$, we show that a volume-preserving linear transformation of $C$ can make $TC+B$ isotropic. More generally, the centered covariance of the sum can be prescribed up to a positive scalar, for any target positive definite matrix. The proof uses a proper homotopy on the space of trace-zero symmetric matrices.
+\end{abstract}
+\begin{slopquestion}
+\emph{Given a convex body $C$, is it always possible to find $T\in SL(n)$ such that $TC+B$ is isotropic?}
+\slopquestionsource{\href{https://lrotem.net.technion.ac.il/files/2020/12/isotropicity.pdf\#page=6}{Rotem, Problem 1 (2014)}~\cite{rotem2014}, attributed to Bobkov. Here $B$ is a fixed centered Euclidean ball of radius $r>0$; the source defines bodies to be origin symmetric and isotropy by direction-independent second moments.}
+\end{slopquestion}
+
+For a compact convex body $K$ with nonempty interior, let
+\[
+ c_K=\frac1{|K|}\int_K x\,dx,\qquad
+ \Sigma(K)=\frac1{|K|}\int_K(x-c_K)(x-c_K)^Tdx.
+\]
+The covariance is positive definite, translation invariant, and satisfies $\Sigma(AK)=A\Sigma(K)A^T$ for every invertible linear $A$. It is continuous in the Hausdorff metric at every full-dimensional compact convex body: the indicators converge almost everywhere, off the null boundary of the limit body, and all moments converge by dominated convergence on a common bounded set.
+
+\begin{theorem}
+Let $C\subset\mathbb R^n$ be any compact convex body with nonempty interior, and $B\subset\mathbb R^n$ any nonempty compact convex set. For every symmetric positive definite $D$, there exists $T\in SL(n)$ with
+\[
+ \Sigma(TC+B)=\alpha D\quad\text{for some }\alpha>0.
+\]
+\end{theorem}
+No symmetry of either summand is needed in this centered covariance formulation. For origin-symmetric summands, taking $D=I$ is precisely the isotropy requested by Bobkov.
+
+\begin{lemma}
+For a full-dimensional compact convex $K$, unit vector $u$, and width $w(K,u)$ in direction $u$, we have
+\[
+ 4^{-2n-1}w(K,u)^2\le u^T\Sigma(K)u\le w(K,u)^2.
+\]
+\end{lemma}
+\begin{proof}
+The upper estimate follows from the range of $u\cdot x$. Choose extreme points $x_-,x_+\in K$ attaining the minimum and maximum of this projection. The homothetic copies
+\[
+ K_\pm=\tfrac34 x_\pm+\tfrac14 K
+\]
+lie in $K$, have volumes $4^{-n}|K|$ and their projections are separated by at least $w(K,u)/2$. For independent uniform $X,Y\in K$, the two disjoint events in which exactly one specified sample is in $K_+$ and the other in $K_-$ each have probability $4^{-2n}$. Thus $\operatorname{Var}(u\cdot X)=\tfrac12\mathbb E[(u\cdot(X-Y))^2]$ gives the lower estimate.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Pre-isotropize $C$ by putting
+\[
+ T_0=(\det\Sigma(C))^{1/(2n)}\Sigma(C)^{-1/2},\qquad C_0=T_0C.
+\]
+Then $T_0\in SL(n)$ and $\Sigma(C_0)=cI$ for $c>0$. Dimension one is immediate; assume $n\ge2$.
+
+Let $E=\{X=X^T:\operatorname{tr}X=0\}$. For $s\in[0,1]$ set
+\[
+ K_{s,X}=e^X C_0+s B,\qquad
+ F_s(X)=\log\Sigma(K_{s,X})-
+       \frac{\operatorname{tr}\log\Sigma(K_{s,X})}{n}I.
+\]
+The principal logarithm and covariance are continuous, so this is a continuous homotopy $E\to E$. At $s=0$, covariance equivariance gives $F_0(X)=2X$.
+
+To prove uniform properness, put $\ell=\lambda_{\max}(X)\ge0$ and $m=\lambda_{\min}(X)\le0$, and choose their respective unit eigenvectors $u,v$. Let
+\[
+ a=\min_{|\theta|=1}w(C_0,\theta)>0,\quad
+ b=\max_{|\theta|=1}w(C_0,\theta),\quad
+ b_B=\max_{|\theta|=1}w(B,\theta).
+\]
+Width is additive under Minkowski addition and transforms by linear pullback. Hence, uniformly for $0\le s\le1$,
+\begin{align*}
+ w(K_{s,X},u)&=e^\ell w(C_0,u)+s w(B,u)\ge a e^\ell,\\
+ w(K_{s,X},v)&=e^m w(C_0,v)+s w(B,v)\le b+b_B .
+\end{align*}
+Using the lemma and the Rayleigh bounds,
+\[
+ \frac{\lambda_{\max}(\Sigma(K_{s,X}))}
+      {\lambda_{\min}(\Sigma(K_{s,X}))}
+ \ge \frac{4^{-2n-1}a^2 e^{2\ell}}{(b+b_B)^2}.
+\]
+The eigenvalue spread of $F_s(X)$ is exactly the logarithm of this condition number, and its Frobenius norm is at least the spread divided by $\sqrt2$. Since $\operatorname{tr}X=0$, each eigenvalue lies between $-(n-1)\ell$ and $\ell$. Thus $\ell\to\infty$ as $\|X\|\to\infty$, proving $\inf_{s\in[0,1]}\|F_s(X)\|\to\infty$.
+
+Now fix
+\[
+ Y=\log D-\frac{\operatorname{tr}\log D}{n}I.
+\]
+Choose a ball in $E$ large enough to contain $Y/2$ and have boundary on which $\|F_s(X)\|>\|Y\|$ for every $s\in[0,1]$. By homotopy invariance of Brouwer degree, the degree at zero of $F_1-Y$ equals the degree of $2X-Y$, namely $1$. Thus there exists $X_*$ with $F_1(X_*)=Y$. Equality of trace-normalized matrix logarithms is equivalent to proportionality of positive definite matrices, giving $\Sigma(e^{X_*}C_0+B)=\alpha D$ with $\alpha>0$. Finally $T=e^{X_*}T_0$ has determinant one.
+\end{proof}
+
+\section*{Related work and scope}
+The original question follows from the theorem with $D=I$ and $B$ a centered ball. In the symmetric case the centroid vanishes, and normalized covariance differs from the original unnormalized second moments by a common scalar. Rotem's paper~\cite{rotem2014} studies isotropicity with respect to a measure and attributes the separate Minkowski-sum question to Bobkov; our use of centered covariance permits arbitrary compact convex summands. We establish existence for each fixed $B$ and covariance shape, not uniqueness or a single transformation working for every $B$.
+
+\section*{AI Usage}
+OpenAI Dot developed the width estimate, matrix-logarithm homotopy and full proof, and checked the original source and targeted subsequent literature. No numerical experiment or formal proof checker was used.
+
+\section*{AI Reviewers}
+A separate root review by OpenAI Dot checked the original isotropy convention, width bound, covariance continuity, uniform properness, degree and matrix normalization. This is AI review, not human peer review.
+
+\nocite{kravatskiy2026slop}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

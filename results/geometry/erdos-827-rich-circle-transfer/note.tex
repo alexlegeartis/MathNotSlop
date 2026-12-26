@@ -59,9 +59,10 @@
 
 \title{Rich Circles and Subsets with Distinct Circumradii}
 \author{Alexey Kravatskiy}
-\date{9 December 2026}
+\date{9 December 2026; updated 26 December 2026}
 
 \usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
 \begin{document}
 \maketitle
 
@@ -69,12 +70,12 @@
 
 Erdős asked how many planar points in general position guarantee a
 subset of \(k\) points whose triangles have pairwise distinct
-circumradii. The known upper bound is \(O(k^5/\log k)\). We show that
-Erdős's conjecture on unit circles through at least three points would
-improve this to \(o(k^5/\log k)\). The transfer uses the number of pairs
-of disjoint triangles of equal circumradius. It also shows that
-configurations on the known scale must have linearly many radii, each
-occurring for quadratically many triangles.
+circumradii. We established a quantitative transfer from rich-circle bounds,
+initially conditional on Erdős's unit-circle conjecture. The subsequently
+verified Lean proof of Erdős \#104 now gives the unconditional improvement
+\(n_k=o(k^5/\log k)\) over the previous upper bound. The transfer uses
+the number of pairs of disjoint triangles of equal circumradius. We do not
+determine the sharp asymptotic order of \(n_k\).
 
 \subsection{1. Result}\label{result}
 
@@ -97,8 +98,10 @@ that the six-vertex degree bound uses the actual disjoint-triple count.
 Let \(U(P)\) be the largest multiplicity of any one radius. Since
 \(E_6(P)\le U(P)\binom n3/2\), the factor \(G(P)\) in (1) grows without
 bound whenever \(U(P)=o(n^2)\). In general position, each triple is on a
-different circle. Applying Erdős \#104 {[}4{]} after rescaling each
-radius to one would therefore yield \(n_k=o(k^5/\log k)\). Indeed, for
+different circle. The externally proved Erdős \#104 {[}4,6,7{]} gives
+\(U(P)=o(n^2)\) uniformly in \(P\): for each radius, rescale the entire
+point set to make that radius one. Consequently
+\(n_k=o(k^5/\log k)\) unconditionally. Indeed, for
 any fixed \(\varepsilon>0\), the right side of (1) exceeds \(k\) at
 \(n=\lfloor\varepsilon k^5/\log k\rfloor\) for all sufficiently large
 \(k\).
@@ -150,7 +153,7 @@ Szemerédi {[}5{]} gives an independent set of size \[
 
 \subsection{3. Consequences}\label{consequences}
 
-If \(s(P)\le K(n\log n)^{1/5}\) for fixed \(K\), then (1) forces
+For the transfer alone, if \(s(P)\le K(n\log n)^{1/5}\) for fixed \(K\), then (1) forces
 \(E_6(P)\gg_K n^5\) for sufficiently large \(n\). Writing \(m_r\) for
 the multiplicity of radius \(r\), we have \(2E_6(P)\le\sum_r m_r^2\),
 \(\sum_r m_r=\binom n3\) and \(m_r=O(n^2)\). Radii with
@@ -166,6 +169,20 @@ retained conflicts is at most half the expected size, by the bounds on
 conflict gives \(s(P)\gg\min\{n^{1/4},(n^3/U(P))^{1/5}\}\). A uniform
 bound of \(O(n^{7/4})\) on three-rich unit circles would therefore give
 \(n_k=O(k^4)\).
+
+\subsection{Related Work and status of the external input}
+
+The original 9 December note derived (1) and the transfer conditionally on
+Erdős \#104. Epoch AI reported an earlier formalization on 10 December
+(\href{https://erdosproblems.ai/wiki/problems/discrete_geometry/E0104/claims/2026_12_10_gpt_6_2_astra}{claim record}); a
+distinct proof is in ThVerg's publicly available Lean development {[}6{]}.
+On 22 December Plasma AI rebuilt the shortened theorem in Lean 4.33.1,
+compared its statement with an independently defined supremum over all
+\(n\)-point planar sets, and replayed the proof in the kernel {[}7{]}.
+The two inputs to the transfer are established external results: this
+unit-circle theorem and the published uncrowded-hypergraph theorem {[}5{]}.
+We credit both; the combined Lean import was not replayed for this update.
+The exact asymptotic for \#827 remains open.
 
 \subsection{AI Usage}\label{ai-usage}
 
@@ -197,6 +214,12 @@ argument, and drafted the note as part of Math Not Slop.
   uncrowded hypergraphs, \emph{J. Combin. Theory Ser. A} \textbf{32}
   (1982), 321--335.
   \href{https://www.cs.umd.edu/~gasarch/TOPICS/canramsey/AKPSS.pdf}{Paper}.
+\item
+  ThVerg, \emph{Lean developments for Erdős problems 98, 101, 102, 104, 588
+  and 655}, 2026. \href{https://github.com/ThVerg/erdos-98-101-102-104-588-655-lean/blob/00f18792b3c6700af903d51ef5d4102b4d655fd7/Proofs/Erdos104.lean}{Public Lean source}.
+\item
+  Plasma AI, \emph{Linux replay for Problem 104}, 22 December 2026.
+  \href{https://erdosproblems.ai/wiki/library/discrete_geometry/thverg_2026_erdos_101_102_104_588_655_lean/evidence/verify/replay_receipt_3}{Verification report}.
 \end{enumerate}
 
 \end{document}

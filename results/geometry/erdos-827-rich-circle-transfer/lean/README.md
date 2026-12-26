@@ -2,7 +2,7 @@
 
 The main declaration, `OSP.Erdos827.erdos827_main_bound` in [MainBound.lean](MainBound.lean), proves the quantitative lower bound for any planar set of n ≥ 3 points with no three collinear and no four concyclic. The gain factor uses exactly the unordered pairs of disjoint equal-radius triples, as verified in [ExactEnergy.lean](ExactEnergy.lean).
 
-- [LittleO.lean](LittleO.lean) verifies that a subquadratic bound in Erdős #104 implies a guarantee using o(k^5/log k) points for Erdős #827. It does not prove #104.
+- [LittleO.lean](LittleO.lean) verifies that a subquadratic bound in Erdős #104 implies a guarantee using o(k^5/log k) points for Erdős #827. It does not prove #104. The later external proof of #104 in [ThVerg’s pinned Lean development](https://github.com/ThVerg/erdos-98-101-102-104-588-655-lean/blob/00f18792b3c6700af903d51ef5d4102b4d655fd7/Proofs/Erdos104.lean) was [independently rebuilt and replayed by Plasma AI](https://erdosproblems.ai/wiki/library/discrete_geometry/thverg_2026_erdos_101_102_104_588_655_lean/evidence/verify/replay_receipt_3) on 22 December 2026, so the mathematical bound is unconditional. This directory has not yet been rebuilt with a combined import of that external theorem. The Lean transfer and its explicit inputs are unchanged.
 - [Consequences.lean](Consequences.lean) verifies that configurations on the known scale have linearly many radii of quadratic multiplicity. It also gives the n^(1/4) subset bound under an O(n^(7/4)) unit-circle bound, hence O(k^4) points suffice.
 - [PowerSaving.lean](PowerSaving.lean) verifies the separate polynomial-saving estimate without the hypergraph theorem input.
 
@@ -22,4 +22,3 @@ while IFS= read -r module; do
   lake env lean -j1 --root="$source" -o "$source/$module.olean" "$source/$module.lean" || exit
 done < "$source/build-order.txt"
 ```
-
