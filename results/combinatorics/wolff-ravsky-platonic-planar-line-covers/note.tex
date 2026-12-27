@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs,listings}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact planar line covers of the icosahedron and dodecahedron (2017)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum numbers of straight lines supporting crossing-free straight-line plane drawings of the icosahedral and dodecahedral graphs: respectively 15 and 9. These close both intervals left by the question of Wolff and Ravsky in the Lviv Scottish Book (2017). For the icosahedron, a finite exhaustive certificate uses signs on vertices, the order in which a line meets the triangular face complex, and pairwise compatibility of those orders. For the dodecahedron, six explicit rational lines inside a triangle and the three boundary lines give a nine-line drawing. Two standalone standard-library Python verifiers certify the missing inequalities without numerical optimization.
+\end{abstract}
+\begin{slopquestion}
+\emph{Find the minimum number of straight lines needed to cover a crossing-free straight-line drawing of the icosahedron} and likewise the dodecahedron.
+\slopquestionsource{\href{https://www.math.lviv.ua/szkocka/images/1/image78.jpg}{Wolff and Ravsky, Lviv Scottish Book, vol.~1, p.~78, 13 October 2017}~\cite{wolff2017}, with an author-linked \href{https://mathoverflow.net/questions/302928/straight-line-drawing-of-regular-polyhedra}{2018 restatement}~\cite{wolff2018}. The given intervals were 13--15 and 9--10; the historical reward was a bottle of Franconian wine. Its present availability, eligibility and payment are not established.}
+\end{slopquestion}
+
+For a planar graph \(G\), let \(L(G)\) be the least number of full affine lines whose union contains every edge of a crossing-free straight-line drawing. Vertices are distinct, and edges intersect only at their common endpoints. A line containing several disconnected segments still counts once. Any finite union of lines covering a nontrivial segment must include its supporting line, since each different line intersects that segment in at most one point. Thus \(L(G)\) counts distinct supporting lines, not maximal contiguous segments.
+
+\begin{theorem}
+For the icosahedral graph \(I\) and dodecahedral graph \(D\),
+\[
+                       L(I)=15,\qquad L(D)=9.
+\]
+\end{theorem}
+Kryven, Ravsky and Wolff~\cite{kryven2019} give the intervals \(13\le L(I)\le15\) and \(9\le L(D)\le10\) in Table~3 of the revised arXiv version~\cite{kryven2019arxiv}. Its Fig.~6(a) gives the upper bound for \(I\), and Proposition~7(d) proves the lower bound for \(D\). We prove the two missing inequalities.
+
+\section{Icosahedron: an exact finite exclusion}
+Label the opposite poles \(0,11\) and two rings \(u_i=1+i\), \(v_i=6+i\), with \(i\in\mathbb Z/5\mathbb Z\). The edges are
+\[
+ 0u_i,\quad11v_i,\quad u_iu_{i+1},\quad v_iv_{i+1},
+             \quad u_iv_i,\quad u_iv_{i-1}.
+\]
+The graph is a 3-connected planar triangulation, whose twenty triangular faces are precisely its twenty 3-cliques. By uniqueness of its planar embedding up to reflection and the face-transitivity of the regular icosahedron, the external face may be fixed as \(\{0,1,2\}\). Its three vertices form a nondegenerate triangle, with all other vertices strictly inside. Its three edges occupy three distinct boundary lines. No other edge can lie on any of these lines.
+
+We encode a possible non-boundary supporting line by signs \(t_i\in\{-1,0,1\}\) of an oriented affine equation at the twelve vertices. As the line intersects the interior of the outer triangle, up to reversing its orientation, its first three signs must belong to
+\[
+ (1,-1,-1),\ (-1,1,-1),\ (-1,-1,1),\
+ (0,1,-1),\ (1,0,-1),\ (1,-1,0).
+\]
+There are only \(6\cdot3^9\) assignments. Zero vertices include every vertex on the line, even those not incident with a covered edge. Discard assignments with no edge joining two zero vertices or with an all-zero triangle.
+
+\subsection{The line trace}
+For each remaining assignment, construct a finite graph as follows. Its possible nodes are zero vertices and the crossings of edges with opposite endpoint signs; a crossing is identified by its underlying edge, not its coordinates. Join each pair of zero vertices forming an edge. Then consider each of the nineteen internal triangles:
+\begin{itemize}
+\item Two zero vertices give the whole intervening edge, already included.
+\item One zero vertex and opposite signs at the other two vertices give a segment joining the zero vertex to the opposite-edge crossing.
+\item No zero vertices and mixed signs give a segment joining the two crossed edges.
+\item In the remaining cases the intersection is empty or a single zero vertex, so no additional edge is inserted.
+\end{itemize}
+These rules are exactly the intersection of a line with a nondegenerate geometric triangle. Consequently, in any actual straight-line drawing, the graph constructed from its signs is the subdivision of the intersection of the line with the outer triangle. That intersection is one nontrivial segment. The graph must be a connected path with exactly two degree-one nodes on the outer boundary, and it must contain every zero vertex. This remains true if part of the trace coincides with triangulation edges, which are inserted only once.
+
+Retain assignments satisfying these necessary conditions. Record the ordered list of zero vertices obtained by following the path in either direction. A \emph{support} is the set \(S\) of vertices incident with an edge joining two zeros. The edge set covered by the line is exactly the induced edge set \(E(G[S])\): its endpoints lie on the line, and every edge on the line has two zero endpoints. The verifier retains all sign-and-order variants for any one support, including variants with additional isolated zero vertices. We do not assume that every retained assignment can be realized.
+
+\subsection{Compatibility and the exact-cover search}
+Two distinct actual supporting lines can share at most one vertex. Furthermore, the affine equation of either line restricts to an affine function on the other. Along the latter's ordered zero-vertex list, its signs must therefore be weakly monotone in one direction or the other. This includes the case of parallel lines (constant signs). The condition applies in both directions. Declare two supports incompatible if they share two or more support vertices, or if \emph{no} pair of their retained variants has at most one common zero and satisfies both monotonicity tests. These are only necessary conditions, so the resulting finite relaxation still contains every actual line cover.
+
+A drawing with at most fourteen lines would give at most eleven compatible non-boundary supports covering the twenty-seven non-boundary edges exactly once. Distinct support lines cannot cover the same edge. Nine of these edges meet an outer vertex, and they must occupy nine distinct non-boundary lines: a line through one outer vertex can contain at most one inward ray along an edge, and a line through two outer vertices is a boundary line.
+
+The accompanying file \texttt{verify\_icosahedron.py} enumerates the sign assignments and uses the following recursion on uncovered edges \(U\), available supports \(B\), and remaining line budget \(k\). Write \(E_s\) for the edges of support \(s\) and \(A_s\) for the other supports compatible with \(s\). If \(U\) is empty, the search succeeds. Otherwise it rejects \(k=0\), more than \(k\) remaining outer-incident edges, or a count of remaining edges larger than the total size of the \(k\) largest available supports (also using the checked bound \(|E_s|\le5\)). It rejects an uncovered edge with no available support. Choose an uncovered edge with the fewest available supports and, for each such \(s\), recurse on
+\[
+                         (U\setminus E_s,\ B\cap A_s,\ k-1).
+\]
+The invariant is that available supports share no edge with selected supports and are pairwise compatible with each selected support. In every completing cover, the chosen edge is covered by one available support, and its branch retains all other completing supports. Each rejection criterion is necessary. Induction on \(k\) proves this search exhaustive even though compatibility itself need not imply realizability. (If the search encounters a forced edge, it may branch immediately; this does not remove any completion.)
+
+The finite computation, implemented entirely with integer sets and bit masks, gives
+\[
+\begin{array}{lr}
+\text{distinct supports}&318\\
+\text{retained sign-and-order variants}&5616\\
+\text{incompatible unordered support pairs}&25878\\
+\text{recursive calls at budget }11&112463\\
+\text{completing covers}&0 .
+\end{array}
+\]
+The code checks the support-size and outer-incident-edge bounds before applying these pruning criteria. It also checks the stated support and conflict counts. Its rejection at the initial state with all 27 non-boundary edges proves \(L(I)\ge3+12=15\). No floating-point feasibility decision is used.
+
+\section{Dodecahedron: an explicit nine-line drawing}
+Take the six lines \(y=a_ix+b_i\), indexed by \(0\le i<6\), with
+\[
+ (a_i,b_i)=(-10,-15),(3,-10),(6,-28),(7,12),(10,-12),(17,-2).
+\]
+Label their fifteen pairwise intersection points \(0,\ldots,14\), using lexicographic order on pairs of indices. All intersections lie strictly inside the triangle with vertices
+\[
+ A=(1000,5972),\quad B=(1000,9988),\quad C=(-1000,-6988).
+\]
+In increasing \(x\)-order, the five intersections on each line are
+\[
+\begin{array}{c|ccccc}
+ i&\multicolumn{5}{c}{\text{intersection labels}}\\\midrule
+ 0&2&4&0&3&1\\
+ 1&6&8&0&7&5\\
+ 2&9&10&11&1&5\\
+ 3&9&6&2&13&12\\
+ 4&10&14&3&7&12\\
+ 5&11&14&8&4&13
+\end{array}
+\]
+Join consecutive labels on each row, except omit
+\[
+ \{2,4\},\quad\{0,8\},\quad\{3,7\},\quad\{11,14\}.
+\]
+This leaves twenty interior edges. Define the five boundary vertices, in order, by
+\[
+\begin{array}{c|l}
+15&A\\
+16&B\\
+17&(-189375/2311,\ 1859085/2311)\\
+18&C\\
+19&(-12650/263,\ -215576/263).
+\end{array}
+\]
+Vertex 17 is the intersection of line 0 with \(BC\), and vertex 19 is the intersection of line 5 with \(CA\). Add the boundary cycle \(15,16,17,18,19,15\) and the five inward edges
+\[
+ \{5,15\},\quad\{12,16\},\quad\{2,17\},\quad\{9,18\},\quad\{11,19\}.
+\]
+These lie on lines 2, 4, 0, 3 and 5, respectively. All twenty vertices are distinct. All included interior edges lie between consecutive intersections of their support lines, and the inward edges continue from extreme intersections to the boundary. Since every pairwise intersection of the six lines is an interior labeled vertex, an intersection cannot lie in the interior of an included segment. The boundary edges meet inward edges only at their labeled endpoints. Alternatively, the attached exact rational verifier checks every edge pair for a proper crossing and every nonincident vertex for lying on an edge. The latter also excludes collinear overlapping edges. The edge sets use only the six named lines and the three triangle sides.
+
+The graph is the generalized Petersen graph \(G(10,2)\), i.e. the dodecahedral graph. Explicitly, taking its usual labeling with edges
+\[
+ \{i,i+1\bmod10\},\quad\{i,10+i\},\quad
+ \{10+i,10+(i+2\bmod10)\},\qquad0\le i<10,
+\]
+the isomorphism to our drawing, in order of its labels, is the permutation
+\[
+ (0,3,1,11,19,18,17,2,13,4,7,14,5,10,15,9,16,6,12,8).
+\]
+The file \texttt{verify\_dodecahedron.py} checks this equality of edge sets, all rational coordinates, the intersection orders, triangle interior inequalities, crossing-freeness and line coverage using Python's standard-library \texttt{Fraction}. Hence \(L(D)\le9\), proving the theorem.
+
+\section{Related Work}
+The prior bounds from~\cite{kryven2019} are essential: we use their 15-line construction and 9-line lower bound. The present result supplies exactly their missing two inequalities. A recently posted Lean development~\cite{lts2026}, pending review in Left to Solve at the time of our check, proves the old interval statements, including existence of minima in them; its statement and proof at the cited immutable revision do not determine their values. We credit that formalization, not as a proof of the exact minima. Our certificate is an executable finite proof of the lower bound, not a Lean formalization. No results about maximal contiguous segment counts, vertex-only covers or spatial line covers are asserted. Both exact values answer one joint original question, not two separately offered prizes.
+
+\section*{AI Usage}
+OpenAI Dot developed the sign-and-trace exclusion, the exact verifiers and rational dodecahedral drawing; it checked the original literature and current mathematical catalogues.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the original question and both proofs, and replayed both verifiers. No human peer review or formal verification of the new bounds is asserted.
+
+\section*{Reproduction}
+Both scripts use Python 3.10+ and the standard library. Run with assertions enabled:
+\begin{verbatim}
+python3 verify_icosahedron.py
+python3 verify_dodecahedron.py
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
