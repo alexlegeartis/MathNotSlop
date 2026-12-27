@@ -1,77 +1,146 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
 \usepackage{amsmath,amssymb,hyperref}
-\slopcredit{Research led by OpenAI Dot}
+\slopcredit{Research led by OpenAI Dot. Lean formalization by OpenAI Codex (GPT-6).}
 \title{Goldbach representations and thin sequences in the Hawkins random sieve (2000--2008)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{26 December 2026 \quad Revised 27 December 2026}
+\hypersetup{pdftitle={Goldbach representations and thin sequences in the Hawkins random sieve (2000--2008)},pdfauthor={Alexey Kravatskiy}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
 \begin{document}
 \maketitle
 \begin{abstract}
-Almost surely the number of unordered representations of every sufficiently large integer $N$ as a sum of two distinct Hawkins random primes is asymptotic to $N/(2\log^2 N)$. We also obtain exact asymptotics along deterministic thin sequences, including polynomial values and exponential sequences.
+Almost surely, the number of unordered representations of $N$ by two distinct Hawkins random primes is asymptotic to $N/(2\log^2 N)$ along all integers. We also count survivors on deterministic sequences. One reciprocal weight gives both the survival law and a test for arbitrarily sparse sequences.
 \end{abstract}
+
+\section*{The questions}
+Start with the integers from two onwards. Keep the least remaining integer $h$ and independently delete each larger remaining integer with probability $1/h$. Repeat above $h$. The successive integers kept are Hawkins random primes \cite{hawkins}. Reporting a remark of Andrew Odlyzko, \emph{Chance News} asked for a proof of the following assertion.
+
 \begin{slopquestion}
-Does almost every realization of the Hawkins random sieve represent every sufficiently large even integer as a sum of two random primes? Broader questions ask which integers are represented, the distribution of random primes among polynomial values of degree at least two, and among $a^n+b$ for fixed integers $a\ge2$ and $b$.
-\slopquestionsource{\href{https://chance.dartmouth.edu/chance_news/recent_news/chance_news_9.08.html}{Chance News 9.08 (2000)}; \href{https://numdam.org/item/10.5802/jtnb.651.pdf\#page=11}{Rivoal (2008), \S4, p.~808.}}
+``With probability one, for sufficiently large $n$ every even number is the sum of two random primes.''
+\slopquestionsource{\href{https://chance.dartmouth.edu/chance_news/recent_news/chance_news_9.08.html\#item16}{Chance News 9.08 (2000), item 16} \cite{chanceNews2000}}
 \end{slopquestion}
-\paragraph{The column filtration.}
-Introduce independent Bernoulli variables $U_{h,j}$ for $2\le h<j$ with $\mathbb P(U_{h,j}=1)=1-1/h$. Put $I_2=1$ and let $I_j=1$ if and only if $U_{h,j}=1$ for every $h<j$ with $I_h=1$. The unused coins are irrelevant, so this is precisely the Hawkins sieve. Set 
-\[
- {\cal F}_j=\sigma(U_{h,k}:2\le h<k\le j),\qquad Q_j=\prod_{2\le h\le j:I_h=1}(1-1/h).
-\]
-Then $\mathbb E(I_j\mid{\cal F}_{j-1})=Q_{j-1}$. Write $\Pi(x)=\sum_{j\le x}I_j$, $p_n$ for the $n$th surviving integer and $m_n=\prod_{k\le n}(1-1/p_k)^{-1}$. The established almost-sure asymptotics $p_n\sim n\log n$ and $m_n\sim\log n$ \cite{neudeckerWilliams,rivoal} give
-\begin{equation}
- \Pi(x)\sim\frac{x}{\log x},\qquad Q_j=m_{\Pi(j)}^{-1}\sim\frac1{\log j}.
- \label{eq:mertens}
-\end{equation}
+
+Rivoal also asked about polynomial values of degree at least two and integers of the form $a^n+b$. His final question was broader.
+
+\begin{slopquestion}
+``What can be said about the integers which can be written as the sum of two random primes?''
+\slopquestionsource{\href{https://www.numdam.org/item/10.5802/jtnb.651.pdf\#page=11}{Rivoal (2008), \S4, p.~808} \cite{rivoal}}
+\end{slopquestion}
+
 \paragraph{Theorem 1 (Goldbach count).}
-Almost surely the number $R_N$ of unordered distinct pairs of Hawkins random primes whose sum equals $N$ satisfies $R_N\sim N/(2\log^2 N)$ along all integers $N\to\infty$.
+Let $R_N$ count pairs $p<q$ of survivors with $p+q=N$. With probability one,
+\[
+ R_N\sim\frac{N}{2\log^2 N}\qquad(N\to\infty,\ N\in\mathbb N).
+\]
+In particular, after a random threshold every integer, even or odd, is represented.
+
+\paragraph{Reveal the larger summand last.}
+Preassign independent coins to all $2\le h<j$, with success probability $1-1/h$. Success means that row $h$ spares $j$. Let $I_j$ indicate that all coins in column $j$ from earlier survivors succeed. Thus $I_2=1$. With $\F_{j-1}$ the information in earlier columns,
+\[
+ M_j=\prod_{2\le h<j:\,I_h=1}\frac h{h-1},\qquad
+ Q_j=\E(I_j\mid\F_{j-1})=M_j^{-1}.
+\]
+Only coins from surviving rows matter. When $j>N/2$, the smaller candidate $N-j$ is already decided. This lets us count pairs without assuming independent survivals.
+
+\newpage
+\section*{Proof of Theorem 1}
+
+\paragraph{The survival law.}
+Set $Z_j=M_jI_j-1$ and write $H_m=\sum_{r=1}^m1/r$, with $H_0=0$. Since $I_j^2=I_j$, we have
+\[
+ \E(Z_j\mid\F_{j-1})=0,\qquad
+ \E(Z_j^2\mid\F_{j-1})=M_j-1,\qquad
+ M_{j+1}-M_j=\frac{1+Z_j}{j-1}.
+\]
+Hence $\E M_j=1+H_{j-2}$ and $\E Z_j^2=H_{j-2}$. In particular, for any fixed real weights $b_j$,
+\begin{equation}
+ \sum_{j\ge2} b_j^2H_{j-2}<\infty
+ \quad\Longrightarrow\quad
+ \sum_{j\ge2} b_jZ_j\ \text{converges almost surely}.
+ \label{series}
+\end{equation}
+Indeed the partial sums form a martingale bounded in $L^2$ by orthogonality, so the martingale convergence theorem applies. Take $b_j=1/(j-1)$. The variance series converges by comparison with $\sum j^{-2}\log j$. Thus $M_j-1-H_{j-2}$ converges almost surely, and $Q_j\sim1/\log j$.
+
+\paragraph{One estimate for all targets.}
+For each $N$ take weights $0\le w_j\le1$ determined by the hits before column $j$, with $2\le j\le N$. They may depend on $N$. Write $D_N=\sum_j w_j(I_j-Q_j)$. Each new increment $y$ has conditional mean zero and $|y|\le1$. If $x$ is the sum of the first $k$ increments, then $\E x^2\le k$ and
+\[
+ (x+y)^4\le x^4+4x^3y+8x^2+3.
+\]
+To see this, bound $4xy^3$ by $2x^2y^2+2y^4$ in the expansion. The linear term averages to zero conditional on the past. Adding $8k+3$ at each step gives $\E D_N^4\le4N^2$. Since $\sum_N\log^8 N/N^2<\infty$, the sum of $(D_N\log^2 N/N)^4$ has finite expectation. Consequently $D_N=o(N/\log^2 N)$ almost surely for each such array.
+
+\paragraph{Count the smaller summands.}
+Taking all weights one gives $\Pi(m)=\sum_{j=2}^m I_j\sim m/\log m$. Indeed $\sum_{j=2}^m Q_j\sim m/\log m$ follows by dividing
+\[
+ H_m\sum_{j=2}^m Q_j
+ =\sum_{j=2}^m Q_jH_{j-1}+\sum_{k=2}^m\frac1k\sum_{j=2}^k Q_j
+\]
+by $m$. The first average tends to one because $Q_jH_{j-1}\to1$. In the second, each inner average tends to zero since $Q_j\to0$, so its average tends to zero too.
+
+\paragraph{Count the pairs.}
+Use $w_j=I_{N-j}$ for $N/2<j\le N-2$ and zero elsewhere. Each pair contributes once to $\sum_j w_j I_j$. The weights sum to $\Pi(\lfloor(N-1)/2\rfloor)$. On their support $Q_N\le Q_j\le Q_{\lfloor N/2\rfloor}$, and both bounds are asymptotic to $1/\log N$. Thus
+\[
+ R_N=\sum_j w_jQ_j+D_N
+ \sim \frac{\Pi(\lfloor(N-1)/2\rfloor)}{\log N}
+ \sim\frac{N}{2\log^2 N}.\quad\square
+\]
+
+\newpage
+\section*{Deterministic sequences}
+
+\paragraph{Theorem 2.}
+Fix strictly increasing deterministic integers $t_i\ge3$, indexed by $i\ge1$. Put $c_i=1/\log t_i$ and $A_n=\sum_{i=1}^n c_i$, with $A_0=0$. Almost surely,
+\[
+ \sum_{i=1}^n I_{t_i}\sim A_n\quad\text{if } A_n\to\infty.
+\]
+If $\sup_n A_n<\infty$, almost surely only finitely many $t_i$ survive. The exceptional null set may depend on the sequence.
+
 \paragraph{Proof.}
-For each fixed $N$, define
+The factor $c_iM_{t_i}$ tends to one almost surely, so it suffices to count the weighted hits $c_iM_{t_i}I_{t_i}$. Their centered versions are exactly $c_i Z_{t_i}$. Use \eqref{series} with $b_{t_i}=c_i/(1+A_i)$ and all other weights zero. Indeed $c_iH_{t_i-2}\to1$, and
 \[
- R_N=\sum_{N/2<j\le N-2}I_{N-j}I_j,\qquad
- S_N=\sum_{N/2<j\le N-2}I_{N-j}Q_{j-1}.
+ \frac{c_i}{(1+A_i)^2}\le\frac1{1+A_{i-1}}-\frac1{1+A_i}.
 \]
-Because $N-j<j$, the coefficient $I_{N-j}$ is $\mathcal F_{j-1}$-measurable. Thus $R_N-S_N$ is the terminal value of a martingale with at most $N$ differences bounded by one in absolute value. Azuma--Hoeffding gives
+Thus $Y_n=\sum_{i=1}^n c_iZ_{t_i}/(1+A_i)$ converges almost surely. If $A_n$ stays bounded, $c_i Z_{t_i}\to0$ and $c_i\to0$, so $c_iM_{t_i}I_{t_i}\to0$. Hence $I_{t_i}=0$ eventually.
+
+If $A_n\to\infty$, summation by parts gives
 \[
- \mathbb P(|R_N-S_N|>N^{2/3})\le2e^{-N^{1/3}/2}.
+ \frac{\sum_{i=1}^n c_i Z_{t_i}}{A_n}
+ =\frac{1+A_n}{A_n}Y_n-\frac1{A_n}\sum_{i=1}^n c_iY_{i-1}\longrightarrow0,
 \]
-Summing over every integer $N$ and applying Borel--Cantelli gives $R_N-S_N=O(N^{2/3})$ almost surely. By \eqref{eq:mertens}, $Q_{j-1}=(1+o(1))/\log N$ uniformly over $N/2<j\le N-2$. Therefore
+since the second term is a weighted mean of the $Y_{i-1}$ and both terms have the same limit. The sum of the weighted hits is therefore asymptotic to $A_n$. On every sufficiently late tail their weights lie between $1-\varepsilon$ and $1+\varepsilon$. The finite prefix is negligible.\hfill$\square$
+
+\paragraph{Corollary 3 (Rivoal's two families).}
+Write $C(X)$ for hits at positive arguments up to $X$ and $V(x)$ for \emph{distinct} surviving values at most $x$. Both cutoffs are integers. Discard values below two. For an integral polynomial of degree $d\ge2$ and leading coefficient $a>0$, almost surely
 \[
- S_N=(1+o(1))\frac{\Pi(\lfloor(N-1)/2\rfloor)}{\log N}
- \sim\frac{N}{2\log^2 N}.
+ C(X)\sim\frac{X}{d\log X},\qquad V(x)\sim\frac{(x/a)^{1/d}}{\log x}.
 \]
-The error $O(N^{2/3})$ is negligible. Equal summands add at most one representation. In particular every sufficiently large integer is represented. \hfill$\square$
-\paragraph{Theorem 2 (deterministic subsequences).}
-Fix any strictly increasing deterministic integers $t_n\ge3$ and put $c_n=1/\log t_n$, $A_n=\sum_{k\le n}c_k$. If $A_n\to\infty$, then almost surely $\sum_{k\le n} I_{t_k}\sim A_n$. If $\sup_n A_n<\infty$, then almost surely only finitely many $t_n$ survive.
-\paragraph{Proof.}
-In the full column filtration use increments $(I_{t_n}-Q_{t_n-1})/A_n$ at $j=t_n$ and zero at other indices $j$. Their conditional means vanish and the sum of conditional variances is bounded by
+Indeed $P$ is eventually increasing and $\log P(n)\sim d\log n$. Apply the harmonic averaging identity above to $1/\log P(n)$ on this tail. The argument cutoff is $\sim(x/a)^{1/d}$. The same proof works for rational polynomials integral at positive integers. A negative leading coefficient leaves only finitely many positive values.
+
+For $a^n+b$ with fixed integers $a\ge2$ and $b$, the logarithm is $\sim n\log a$ and the cutoff is $\sim\log x/\log a$. Hence almost surely
 \[
- \sum_n Q_{t_n-1}/A_n^2<\infty
+ C(X)\sim\frac{\log X}{\log a},\qquad V(x)\sim\frac{\log\log x}{\log a}.
 \]
-almost surely. Indeed, $Q_{t_n-1}\sim c_n$, and for $n\ge2$,
-\[
- c_n/A_n^2\le 1/A_{n-1}-1/A_n.
-\]
-Retain each increment only while the cumulative predictable variance through its index is at most an integer $K$. This is a predictable rule; the resulting martingale has bounded second moments $K$ and converges almost surely. On the event that the total predictable variance is at most $K$, the resulting and original series coincide. Taking the union over $K$ proves almost-sure convergence of the original weighted series. Kronecker's lemma gives $\sum_{k\le n}(I_{t_k}-Q_{t_k-1})=o(A_n)$. The sum of the $Q_{t_k-1}$ is asymptotic to $A_n$ since the terms are asymptotic and $A_n$ diverges. In the convergent case $\sum_n Q_{t_n-1}<\infty$ almost surely, and conditional Borel--Cantelli yields only finitely many hits. \hfill$\square$
-\paragraph{Corollary 3 (polynomials and exponentials).}
-For any integral polynomial $P$ of degree $d\ge2$ and leading coefficient $a>0$, its values on positive integers are eventually positive and strictly increasing. Almost surely
-\[
- \#\{1\le n\le X:I_{P(n)}=1\}\sim X/(d\log X).
-\]
-Indeed $\log P(n)\sim d\log n$. The number of distinct positive values $P(n)\le x$ that survive is asymptotic to $a^{-1/d}x^{1/d}/\log x$. Finite initial repetitions do not change the result. Negative leading coefficient gives only finitely many positive values at positive arguments. The proof also covers integer-valued rational polynomials; each eventually growing branch may be treated separately.
-For fixed integers $a\ge2,b$, the sequence $t_n=a^n+b$ is eventually at least three, and $\log t_n\sim n\log a$. Hence almost surely
-\[
- \#\{1\le n\le X:I_{a^n+b}=1\}\sim\log X/\log a.
-\]
-The count of such surviving integers at most $x$ is asymptotic to $\log\log x/\log a$. All these polynomial and exponential assertions hold simultaneously by countability. Indices with values below two are discarded.
-\paragraph{Scope.}
-The additive conclusion settles the 2000 eventual Goldbach question and its 2008 restatement. The thin-sequence theorem answers the other two questions in Rivoal's final section. These are statements about the Hawkins process, not ordinary prime numbers or the independent Cramér model. Chance News offered a small monetary reward in 2000; current availability and eligibility are not established. Prior work on the Hawkins PNT, Mertens law, twin-prime and residue-class analogues is credited; no absolute priority or prize payment is claimed.
-\nocite{chanceNews2000,kravatskiy2026slop}
+In each case the cutoff follows by bracketing $x$ between successive values on the increasing tail. Early repetitions cost only $O(1)$. Countability gives simultaneity for these families.
+
+\newpage
+\section*{Related Work}
+Rivoal \cite[pp.~800--802]{rivoal} credits Wunderlich for the prime number and Mertens laws in Hawkins' sieve. Neudecker and Williams \cite[\S4, (10)--(11)]{neudeckerWilliams} track successive survivors. Here we index every candidate to compute the variance used in \eqref{series}.
+
+Rivoal's Theorems~1 and~2 treat runs and residue classes. His Proposition~1 compares adapted sums with conditional means. Each target $N$ has its own weights. Revealing the larger summand last makes them predictable, and summing fourth moments controls all targets. For thin sequences the reciprocal weight gives a deterministic variance bound.
+
+\emph{Chance News} attributed the assertion to Odlyzko \cite[item~16]{chanceNews2000}. Its historical \$5 offer concerned eventual even representations only. Eligibility and availability are unconfirmed. A search of arXiv, Hexagon and GitHub for work from 2025 through 27 December 2026 did not establish priority. These results have no implication for ordinary Goldbach.
+
+\section*{Lean verification}
+The \href{https://github.com/alexlegeartis/MathNotSlop/blob/cd8cc6527b7295a6f9e8588f4e50ab75381f3463/results/number-theory/hawkins-random-prime-goldbach-and-thin-sequences/lean/README.md}{Lean project} constructs the coins and proves both theorems and Corollary~3. In the \texttt{Hawkins} namespace, \href{https://github.com/alexlegeartis/MathNotSlop/blob/cd8cc6527b7295a6f9e8588f4e50ab75381f3463/results/number-theory/hawkins-random-prime-goldbach-and-thin-sequences/lean/Hawkins/Goldbach.lean\#L113}{\texttt{chance\_news}} gives the historical assertion and \href{https://github.com/alexlegeartis/MathNotSlop/blob/cd8cc6527b7295a6f9e8588f4e50ab75381f3463/results/number-theory/hawkins-random-prime-goldbach-and-thin-sequences/lean/Hawkins/Applications.lean\#L64}{\texttt{rivoal}} combines the three answers. The guide maps statements to declarations.
+
+\section*{AI Usage}
+OpenAI Dot led the research. OpenAI Codex (GPT-6) revised and formalized the proofs.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewer checked the earlier arguments and both applications. No human peer review is claimed.
+
+\nocite{kravatskiy2026slop}
 \bibliographystyle{plain}
 \bibliography{refs}
-\section*{AI Usage}
-Research led by OpenAI Dot.
-\section*{AI Reviewers}
-A separate OpenAI Dot mathematical reviewer independently checked the additive and deterministic-subsequence arguments, including polynomial and exponential sequences. No human or Lean verification is claimed.
 \end{document}
