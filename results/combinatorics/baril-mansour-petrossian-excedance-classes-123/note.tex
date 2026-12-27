@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{An exact enumeration of excedance classes of \(123\)-avoiding permutations (2014)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact enumeration of the classes of \(123\)-avoiding permutations under equality of their strict excedance boards. Complementation reduces the problem to recording the initial parts of two increasing chains in a \(321\)-avoiding permutation. An interval criterion eliminates all choices in the unrecorded part. A recurrence with nine integer counters and six endpoint parameters computes the number of classes in polynomially many arithmetic operations. It also provides a constructive characterization of the admissible boards.
+\end{abstract}
+\begin{slopquestion}
+Determine the cardinality of \(S_n^\sim(123)\) for every \(n\geq1\), where two permutations are equivalent if their strict excedance boards \(\{(i,\pi_i):\pi_i>i\}\) coincide.
+\slopquestionsource{Baril, Mansour and Petrossian~\cite[\S3, p.~457]{bmp}.}
+\end{slopquestion}
+
+\begin{theorem}
+The number \(A_n=|S_n^\sim(123)|\) is given by the recurrence in Section~\ref{sec:rec}. Its arithmetic cost is \(O((n+1)^{16})\) additions and comparisons of integers with \(O(n+1)\) bits. With the convention \(A_0=1\), the first fourteen values are
+\[
+1,1,2,4,8,19,41,98,221,526,1215,2883,6743,15989.
+\]
+Every admissible record also has a representative constructed by the interval criterion below.
+\end{theorem}
+\noindent This gives an all-\(n\) enumeration, rather than a closed-form generating function.
+
+\section{Two chains and the visible board}
+Replace \(\pi_i\) by \(\tau_i=n+1-\pi_i\). Then \(\tau\) avoids \(321\), and the recorded points are precisely those with \(i+\tau_i\le n\). Label a point \(U\) if \(\tau_i>i\) and \(V\) otherwise. Both chains are increasing: an inversion at two excedances \(i<j\) leaves a value at most \(j\) after \(j\), forming a decreasing triple. An inversion at two nonexcedances \(i<j\) leaves one of the first \(i\) entries greater than \(\tau_i\le i\), since the smaller value \(\tau_j\) is missing from those entries. Conversely two increasing chains preclude a decreasing triple.
+
+Let \(P(t)\) and \(Q(t)\) count the \(U\) positions and \(U\) values in \([t]\), respectively, with \(P(0)=Q(0)=0\), and suppose their totals agree. Matching positions and values increasingly within each of the two chains gives the desired strict \(U\) and weak \(V\) diagonal relations if and only if
+\begin{equation}
+ P(t-1)\ge Q(t)\qquad(1\le t\le n).
+ \label{eq:ballot}
+\end{equation}
+Indeed, for the \(j\)-th \(U\) position \(p_j\) and value \(q_j\), this is exactly \(p_j<q_j\). The complementary \(V\) condition is \(P(t)\ge Q(t)\), which follows.
+
+The visible points are an initial segment of each chain. Encode them by two words \(X,Y\in\{U,V,H\}^n\), on the position and value axes, with \(H\) denoting hidden points. The visible positions and values of each chain are paired increasingly, so a feasible pair of words is equivalent to one recorded board, not to one completion.
+
+Write \(r_U,r_V\) and \(s_U,s_V\) for the last occurrences of the visible letters in \(X,Y\), respectively, and \(p,q\) for their first hidden occurrences. Use zero for absence. The two words must have equal counts of each visible letter. Their visible pairs have coordinate sum at most \(n\) precisely when
+\begin{equation}
+ r_U+s_U\le n,\qquad r_V+s_V\le n.
+ \label{eq:ends}
+\end{equation}
+
+\section{Elimination of the hidden choices}
+Hidden members must occur after all visible members of their own chain on each axis. A hidden \(U\) value \(j\) satisfies \(2j\ge n+2\); a hidden \(V\) position \(i\) satisfies \(2i\ge n+1\). If the least hidden position \(p>0\) has \(2p\le n\), it must be \(U\), so every hidden \(U\) value is at least \(n+1-p\) by increasing order. Otherwise the strict diagonal relation alone implies the needed sum bound for hidden \(U\) points. Likewise, if \(q>0\) and \(2q\le n\), the least hidden value must be \(V\), so every hidden \(V\) position is at least \(n+1-q\). Otherwise the weak diagonal relation suffices for hidden \(V\) points.
+
+Consequently define the following local allowances:
+\begin{itemize}
+\item A hidden position \(i\) may be \(U\) if \(i>r_U\); it may be \(V\) if \(i>r_V\), \(2i\ge n+1\), and \(i+q\ge n+1\) whenever \(0<2q\le n\).
+\item A hidden value \(j\) may be \(V\) if \(j>s_V\); it may be \(U\) if \(j>s_U\), \(2j\ge n+2\), and \(j+p\ge n+1\) whenever \(0<2p\le n\).
+\end{itemize}
+A slot with neither allowance is impossible, with one it is forced, and with both it is flexible. These conditions, together with equal \(U\) totals and \eqref{eq:ballot}, suffice: the matched chains place every exposed point before every hidden point of that chain, and the preceding first-hidden-point argument ensures the latter have coordinate sum at least \(n+1\). No other points are revealed.
+
+Let \(a,b\) count the forced hidden \(U\)'s and let \(R,S\) count the flexible slots in \(X,Y\), respectively. The common number \(k\) of hidden \(U\)'s must satisfy
+\begin{equation}
+ \max(a,b)\le k\le\min(a+R,b+S).
+ \label{eq:k}
+\end{equation}
+For fixed \(k\), give \(U\) to the first \(k-a\) flexible positions and last \(k-b\) flexible values. This maximizes \(P(t-1)\) and minimizes \(Q(t)\) simultaneously for every \(t\). Hence if any allowed completion of this size satisfies \eqref{eq:ballot}, this one does.
+
+Let \(d_t\) count visible plus forced \(U\)'s in \(X\) before \(t\), minus the same count in \(Y\) through \(t\); let \(R_t\) count flexible slots in \(X\) before \(t\) and \(C_t\) flexible slots in \(Y\) through \(t\). The extreme completion has
+\[
+ P(t-1)-Q(t)=d_t+\min(R_t,k-a)-\max(0,k-b-S+C_t).
+\]
+Its nonnegativity is equivalent to the following four affine inequalities:
+\[
+\begin{split}
+ d_t+R_t&\ge0,\qquad k\ge a-d_t,\\
+ k&\le b+S+d_t+R_t-C_t,\qquad
+ a\le b+S+d_t-C_t.
+\end{split}
+\]
+Indeed the difference is the minimum over the four combinations of branches. Define
+\[
+ \begin{split}
+ D&=\min(0,\min_t d_t),\\
+ E&=\min(0,\min_t(d_t-C_t)),\\
+ F&=\min(0,\min_t(d_t+R_t-C_t)).
+ \end{split}
+\]
+The extra zero in these minima merely adds inequalities already implied by \eqref{eq:k}. Thus a word pair with equal exposed counts, \eqref{eq:ends} and valid allowances is feasible if and only if \(d_t+R_t\ge0\) for all \(t\) and
+\begin{equation}
+ a\le b+S+E,\qquad
+ \max(a,b,a-D)\le\min(a+R,b+S,b+S+F).
+ \label{eq:terminal}
+\end{equation}
+All endpoints are integers. Any integer in this interval constructs a representative via the extreme completion.
+
+\section{The counting recurrence}\label{sec:rec}
+Sum over the six endpoint parameters \((r_U,r_V,p,s_U,s_V,q)\in\{0,\dots,n\}^6\) satisfying \eqref{eq:ends}. For each tuple start with weight \(1\) at the all-zero state and zero elsewhere. A state consists of nine integers
+\[
+ (\Delta_U,\Delta_V,a',b',R',S',D,E,F).
+\]
+The first two are the differences in visible letter counts in the scanned prefixes of \(X,Y\), the next four count forced \(U\)'s and flexible slots in the two prefixes, and the last three are the running minima.
+
+At stage \(t=1,\ldots,n\), choose a letter on each axis. In \(X\), a visible \(U\) or \(V\) is allowed only up to \(r_U\) or \(r_V\), respectively; \(H\) is allowed only if \(0<p\le t\). Force the corresponding letter at each positive endpoint. Apply the analogous rules to \(Y\) with \(s_U,s_V,q\). Classify each \(H\) using the preceding allowances and reject impossible slots. Associate to a letter the four contributions \((u,v,f,z)\):
+\[
+\begin{array}{c|c}
+\text{letter or classification}&(u,v,f,z)\\\hline
+U&(1,0,0,0)\\
+V&(0,1,0,0)\\
+\text{forced hidden }U&(0,0,1,0)\\
+\text{flexible hidden}&(0,0,0,1)\\
+\text{forced hidden }V&(0,0,0,0)
+\end{array}
+\]
+Write subscripts \(X,Y\) for the two contributions. Set
+\[
+ d=\Delta_U+a'-b'-u_Y-f_Y,\qquad C=S'+z_Y.
+\]
+Discard the transition if \(d+R'<0\). Otherwise add the current weight to the next state
+\[
+\begin{aligned}
+(&\Delta_U+u_X-u_Y,\ \Delta_V+v_X-v_Y,\\
+ &a'+f_X,\ b'+f_Y,\ R'+z_X,\ C,\\
+ &\min(D,d),\ \min(E,d-C),\ \min(F,d+R'-C)).
+\end{aligned}
+\]
+Thus \(d\) uses the old \(X\) prefix and new \(Y\) prefix exactly as required in Section 2.
+
+After \(t=n\), sum the weights of states having \(\Delta_U=\Delta_V=0\) and satisfying \eqref{eq:terminal} with \((a,b,R,S)=(a',b',R',S')\). Summing those totals over the endpoint tuples gives \(A_n\). Every valid pair has one exact endpoint tuple and one history of states; the recurrence counts it once even when several hidden completions exist. This proves correctness.
+
+There are at most \((n+1)^6\) endpoint tuples; all nine counters have ranges \(O(n+1)\), and a state has at most nine transitions per stage. The cost is therefore \(O((n+1)^{16})\) arithmetic operations. The state weights and final count are bounded by \(3^{2n}\), giving the asserted bit bound.
+
+For an independent finite check, insertion of a new maximum after any decreasing prefix produces precisely the \(123\)-avoiding permutations of the next length, with no repetitions. Recording their strict excedance boards reproduces the displayed values through \(n=13\). The recurrence does not require enumeration of these permutations.
+
+\section*{Related work}
+Baril, Mansour and Petrossian~\cite{bmp} enumerate the corresponding classes for the other single patterns of length three. Their \S3 leaves the \(123\) cardinality question open. The increasing-chain structure used above is the standard description of \(321\)-avoiding permutations; the additional step is the exact elimination of the hidden choices and the polynomial-state enumeration. The sequence is recorded as OEIS A261663~\cite{oeis}. We do not claim a closed generating function. Equivalence modulo descents or pure descents is a different relation.
+
+\section*{AI Usage}
+OpenAI Dot developed the construction, proof, and exact finite checks, and prepared this note under the author's research direction.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the primary statement, the proof and priority, and reproduced the finite counts through \(n=13\). This is an independent mathematical review, not a formal verification or human referee report.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
