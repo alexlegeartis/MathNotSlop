@@ -1,100 +1,191 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{tikz}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\slopcredit{Research led by OpenAI Dot}
+\slopcredit{Research led by OpenAI Dot and OpenAI Codex (GPT-6)}
 \title{A universal seven-point threshold for Erd\H{o}s's convex-figure function (1989)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{26 December 2026, revised 27 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We establish that \(S_{1/9}(K)=7\) for every planar convex body \(K\) of area one. Here \(S_\alpha(K)\) is the smallest number of points that always forces a triangle of area at most \(\alpha\). This answers Erd\H{o}s's Problem 10.5, posed in a 1989 letter to Soifer. We combine the classical seven-point Heilbronn bound with an explicit strict area estimate for an inscribed affine-regular hexagon and a separate six-point configuration in a triangular container. In fact the same conclusion holds on a uniform nontrivial interval of thresholds.
+Seven points in any convex figure of area one force a triangle of area at most
+\(1/9\). We show that six points can always make every triangle larger
+than \(1/9+10^{-10}\). This answers Erd\H{o}s's question for a whole closed
+interval of thresholds. The key observation is that if an inscribed
+affine-regular hexagon is too small to give the six points directly, three
+alternating gaps around it contain the vertices of a large triangle.
 \end{abstract}
+
+\section{The question}
+For a bounded planar convex figure \(F\) of area one and \(0<\alpha<1\),
+let \(S_\alpha(F)\) be the least positive integer \(n\) for which any \(n\)
+points inside or on the boundary of \(F\) contain three spanning a triangle
+of area at most \(\alpha\) \cite[Definition 10.1]{soifer2009}. Collinear
+triples have area zero. In a letter of 29 December 1989, Erd\H{o}s asked
 \begin{slopquestion}
 \emph{Is there an \(\alpha\) such that for all convex figures \(F\) of area 1 the function \(S_\alpha(F)\) takes on just one value?}
-\slopquestionsource{\href{https://doi.org/10.1007/978-0-387-74652-4_10}{Erd\H{o}s, letter of 29 December 1989, reproduced as Problem 10.5 in Soifer, p.~122 (2009)}~\cite{soifer2009}.}
+\slopquestionsource{\href{https://doi.org/10.1007/978-0-387-74652-4_10}{Erd\H{o}s, Problem 10.5 in Soifer (2009), p.~122}~\cite{soifer2009}.}
 \end{slopquestion}
-The source defines \(S_\alpha(K)\) for \(0<\alpha<1\) and a planar unit-area convex figure \(K\): it is the least positive integer \(n\) such that every choice of \(n\) points of \(K\), including boundary points, contains a triple of area at most \(\alpha\). The historical source records a ten-dollar reward for the first solution and states that Soifer adopted it after Erd\H{o}s's death. Its present availability, earlier claims, and award eligibility have not been independently established; no award is claimed here.
 
-\section{Statement and known ingredients}
-For a full-dimensional compact convex set \(K\), put
-\[
-H_n(K)=\max_{x_1,\ldots,x_n\in K}
- \min_{i<j<k}\frac{|\triangle x_ix_jx_k|}{|K|},\qquad n\geq3,
-\]
-where \(|\cdot|\) is area. These quantities are invariant under invertible affine transformations. By definition, for unit-area \(K\) we have \(S_\alpha(K)=7\) if \(H_6(K)>\alpha\geq H_7(K)\). The strict first inequality matters because the threshold in the question is inclusive.
-
-\begin{theorem}
-There is a universal \(\delta>0\) such that for every planar convex body \(K\) of area one and every \(\alpha\in[1/9,1/9+\delta)\), one has \(S_\alpha(K)=7\).
+\begin{theorem}\label{main}
+For every such \(F\) and every \(1/9\le\alpha\le1/9+10^{-10}\),
+we have \(S_\alpha(F)=7\).
 \end{theorem}
-Two substantial classical facts are used. Besicovitch's inscribed-hexagon theorem~\cite{besicovitch1948} gives an invertible affine image of a regular hexagon with all six vertices on \(\partial K\); see also~\cite[Theorem 2.1]{iurchenko2012}. Yang and Zeng~\cite{yangzeng1995} proved the uniform seven-point Heilbronn bound
-\begin{equation}\label{seven}
-H_7(K)\leq\frac19
-\end{equation}
-for arbitrary planar convex bodies. The same author's later paper~\cite[(8)]{zeng2020} records precisely this inequality. The area ratio \(2/3\) for an inscribed affine-regular hexagon is also classical. We give an elementary proof with the equality condition, which is essential at the inclusive threshold.
 
-\section{A strict six-point estimate}
-\begin{lemma}
-Suppose an affine-regular hexagon \(H\subset K\) has all six vertices on \(\partial K\). Then \(|H|\geq(2/3)|K|\), and equality can occur only when \(K\) is a triangle.
-\end{lemma}
-\begin{proof}
-Normalize \(H\) by an affine map to a regular hexagon of side length one. List its vertices \(A_i\) clockwise, with indices modulo six. At each \(A_i\) choose a supporting line of \(K\). Because the adjacent vertices of \(H\) belong to \(K\), its direction is described by an angle \(\theta_i\in[0,\pi/3]\) from the outgoing edge toward the exterior, with the line orientation chosen along that edge.
+Take \(K=\overline F\). The boundary of a convex body has area zero,
+so \(K\) still has area one. Write \emph{relative area} for area divided by
+the area of the container \(K\). Relative areas are affine invariant.
+By the seven-point theorem of Yang and Zeng~\cite{yangzeng1995},
+some triple among any seven points has relative area at most \(1/9\).
+It remains to put six points in \(K\) whose twenty relative areas are
+all \emph{strictly} above the other endpoint. Any smaller selection
+then also fails to force a small triangle.
 
-Take coordinates for the edge \(A_iA_{i+1}\) in which its endpoints are \((0,0)\), \((1,0)\) and \(H\) lies below \(y=0\). The two supporting lines at its endpoints give upper bounds
+\section{Two bounds for each gap}
+Besicovitch's theorem~\cite{besicovitch1948,iurchenko2012} gives an
+affine image of a regular hexagon with all vertices on \(\partial K\).
+Normalize it to the lattice hexagon with vertices
 \[
-y\leq a_i x,\qquad y\leq b_i(1-x),\qquad
-a_i=\tan\theta_i,\quad b_i=\tan(\pi/3-\theta_{i+1})
+ v_i=R^i(1,0),\qquad R(x,y)=(-y,x+y),\qquad i\pmod 6.
 \]
-throughout \(K\). If a coefficient vanishes, no point of \(K\) is above the edge. Otherwise the portion above this edge is contained in the triangle of base one and height \(h_i=a_i b_i/(a_i+b_i)\). Put \(h_i=0\) when both coefficients vanish. Every point outside \(H\) is above at least one edge in its corresponding coordinates. Thus, using \((a_i-b_i)^2\geq0\),
-\[
-|K|-|H|\leq\frac12\sum_i h_i
-\leq\frac18\sum_i
- [\tan\theta_i+\tan(\pi/3-\theta_i)]
-\leq\frac{3\sqrt3}{4}=\frac{|H|}{2}.
-\]
-The last inequality follows from strict convexity of tangent on \([0,\pi/3]\): the sum at each angle does not exceed its endpoint value \(\sqrt3\), with equality only at an endpoint.
+We use doubled areas in these coordinates and put \(V=2|K|\).
+The hexagon has doubled area six. Every triangle on its vertices
+has doubled area at least one, since its determinant is a nonzero integer.
 
-At equality in the area bound, all six angles are endpoints and \(a_i=b_i\) for each \(i\). Monotonicity of tangent gives \(\theta_i+\theta_{i+1}=\pi/3\), so the angles alternate \(0,\pi/3\). Consequently the six supporting lines coincide in pairs: they are the three lines through alternating sides of \(H\). Their inward halfplanes intersect in an equilateral triangle \(T\). Its inradius is \(\sqrt3/2\), side length is \(3\), and area is \(9\sqrt3/4=(3/2)|H|\). Since \(K\subset T\) and \(|K|=|T|\), compactness and convexity give \(K=T\). The equality condition is preserved on undoing the affine map.
-\end{proof}
-Order any three vertices of a regular unit-side hexagon cyclically. Their gaps are a permutation of \((1,1,4)\), \((1,2,3)\), or \((2,2,2)\); the corresponding triangle areas are respectively \(\sqrt3/4,\sqrt3/2,3\sqrt3/4\). The smallest is exactly \(1/6\) of the hexagon area. By affine invariance, the six vertices in Besicovitch's hexagon therefore give
+Choose a supporting line at each \(v_i\). In the basis \(v_i,v_{i+1}\),
+the neighboring vertices are \((1,-1)\) and \((0,1)\), so the supporting
+half-plane at \((1,0)\) has the form \(x+(1-p_i)y\le1\)
+with \(0\le p_i\le1\). The next basis gives coordinates \((x+y,-x)\).
+Thus in the sector \(x,y\ge0\) the two supports say
 \[
-H_6(K)\ \geq\ \frac{|H|}{6|K|}\ >\ \frac19
+ x+y-1\le p_i y,\qquad x+y-1\le (1-p_{i+1})x.
 \]
-whenever \(K\) is not a triangle.
-
-For a triangular \(K\), normalize to the triangle with vertices \((0,0),(1,0),(0,1)\). A known six-point design (see~\cite[Table 1]{sudermann2026}) consists of the following points, with coordinates divided by eight:
+In particular \(x,y\le1\). The part of this sector in \(K\) beyond the
+edge, where \(x+y\ge1\), is the \(i\)-th cap. It lies in both triangles
+on that edge with third vertices \((p_i,1)\) and \((1,1-p_{i+1})\).
+Each basis has determinant one. Calling the doubled cap area \(m_i\), we get
 \[
-(2,0),\quad (6,0),\quad (0,3),\quad (6,2),\quad (0,8),\quad (2,4).
+ m_i\le p_i,\qquad m_i\le1-p_{i+1},\qquad
+ V\le 6+\sum_i m_i\le 9. \tag{1}
 \]
-They all lie in the triangle. Before dividing coordinates by eight, the twenty absolute twice-area determinants, in lexicographic triple order, are
+The last step adds the twelve bounds and divides by two.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[scale=1.28]
+  \fill[teal!15] (0,0) -- (1,0) -- (0,1) -- cycle;
+  \draw[gray,dashed] (0,0) -- (1,0) (0,0) -- (0,1);
+  \draw[thick] (1,0)--(0,1)--(-1,1)--(-1,0)--(0,-1)--(1,-1)--cycle;
+  \draw[teal!70!black,very thick] (1,0)--(0,1);
+  \node[below left] at (0,0) {\(0\)};
+  \node[below left] at (1,0) {\(v_i\)};
+  \node[above] at (0,1) {\(v_{i+1}\)};
+  \node[below] at (1,-1) {\(v_{i-1}\)};
+\end{scope}
+\begin{scope}[xshift=4.2cm,yshift=-1.28cm,scale=2.56]
+  \draw[gray,dashed] (0,1)--(0,0)--(1,0);
+  \fill[teal!25] (0,1)--(.80573,.69382)--(1,0)--cycle;
+  \draw[blue!70!black,thick] (0,1)--(.72,1)--(1,0);
+  \draw[orange!80!black,thick] (0,1)--(1,.62)--(1,0);
+  \draw[teal!70!black,very thick] (0,1)--(1,0);
+  \node[left] at (0,1) {\((0,1)\)};
+  \node[below] at (1,0) {\((1,0)\)};
+  \node[above,blue!70!black] at (.72,1) {\((p_i,1)\)};
+  \node[right,orange!80!black] at (1,.62) {\((1,1-p_{i+1})\)};
+\end{scope}
+\end{tikzpicture}
+
+{\small The cap lies in the shaded intersection of two triangles on one edge.}
+\end{center}
+
+\section{When the hexagon is small}
+If \(V\le9-10^{-7}\), the six vertices already give relative areas
+at least \(1/(9-10^{-7})>1/9+10^{-10}\). Otherwise (1) gives
 \[
-12,8,32,16,16,10,8,36,16,8,\quad
-12,30,12,12,8,8,30,8,10,12.
+ \sum_i\bigl((p_i-m_i)+(1-p_{i+1}-m_i)\bigr)
+ =6-2\sum_i m_i\le 2\cdot10^{-7}.
 \]
-Relative to the area of the container, their minimum after normalization is \(8/64=1/8>1/9\). This proves \(H_6(K)>1/9\) also in the triangular case. Combining with~\eqref{seven} establishes the answer at \(\alpha=1/9\).
+Every summand is nonnegative. Consequently
+\(\lvert p_i+p_{i+1}-1\rvert\le2\cdot10^{-7}\).
+Starting with \(p_0\ge1/2\) or \(p_0\le1/2\) and stepping around the
+hexagon, we find three alternating indices with \(p_i\ge0.49\).
 
-\section{A uniform interval}
-Normalize a maximum-area inscribed triangle of each \(K\) to the same fixed triangle \(T_0\); such a triangle exists by compactness. For any point of the normalized \(K\), replacing one vertex of \(T_0\) by that point shows that its barycentric coordinate at that vertex has absolute value at most one. Hence all normalized bodies satisfy
+For each such index, shrink the first bounding triangle about
+\((p_i,1)\) by a factor \(10^{-3}\). Its doubled area
+\(10^{-6}p_i\) exceeds the missing area \(p_i-m_i\), so it meets the
+cap at some \((x,y)\). Then \(x\ge p_i-0.001>0.4\) and \(y\ge0.999\).
+The second support gives \(p_{i+1}x\le1-y\le0.001\), hence
+\(p_{i+1}\le1/400\). Therefore \(p_i\ge1-1/400-2\cdot10^{-7}\)
+and both coordinates lie in \([0.99,1]\).
+
+Renumbering cyclically, the three points are \(a,R^2 b,R^4 c\) with
+\(a,b,c\in[0.99,1]^2\). Their triangle \(T\subseteq K\) satisfies
 \[
-T_0\subseteq K\subseteq
-C=\{x:|\lambda_i(x)|\leq1,\ i=1,2,3\},
+\begin{aligned}
+ 2|T|&=(a_1+b_1+b_2)(a_2+c_1+c_2)-(b_1-a_2)(c_2-a_1)\\
+ &\ge 2.97^2-0.01^2>17/2 .
+\end{aligned}
 \]
-where \(\lambda_i\) are the barycentric coordinates of \(T_0\). Here \(C\) is fixed and compact. The family of all convex bodies between \(T_0\) and \(C\) is compact in Hausdorff distance by the Blaschke selection theorem.
+In the standard triangle \(x,y\ge0,\ x+y\le1\), use the six points
+from \cite[Table~1]{sudermann2026}, here written in eighths,
+\[
+ (2,0),\ (6,0),\ (0,3),\ (6,2),\ (0,8),\ (2,4).
+\]
+The twenty absolute determinants before scaling are
+\[
+ 12,8,32,16,16,10,8,36,16,8,\quad 12,30,12,12,8,8,30,8,10,12.
+\]
+Their least relative area is \(8/64=1/8\). Map the configuration
+affinely into \(T\). Its least relative area in \(K\) is then
+\[
+ \frac{|T|}{8|K|}>\frac{17}{16\cdot9}>\frac19+10^{-10}.
+\]
+This proves Theorem~\ref{main}, including both endpoints. \hfill\(\square\)
 
-The function \(K\mapsto H_6(K)\) is continuous on this family: area is continuous under Hausdorff convergence of convex bodies, and the maximum of the minimum of the finitely many triangle areas varies continuously, since each point of an optimizing tuple can be approximated in a nearby body and triangle area is uniformly continuous on \(C^3\). The denominator stays bounded below by \(|T_0|>0\). Therefore the strictly positive difference \(H_6(K)-1/9\) has a positive minimum on this compact family. Choose any smaller positive \(\delta<1-1/9\). For all thresholds in the asserted interval, \(H_6(K)>\alpha\) and \(H_7(K)\leq\alpha\), completing the proof.
+\section{Related Work}
+The affine hexagon and its classical two-thirds area guarantee explain
+why \(1/9\) is delicate. They alone allow equality. Estimate (1) keeps
+both deficits for each cap, yielding a quantitative alternative to
+the equality classification and compactness argument in the original
+version of this note.
 
-\section{Relation to earlier work}
-Neither the universal upper bound for seven points nor the non-strict affine-hexagon area bound is new. The proof makes their connection to Problem 10.5 explicit, including the strict six-point condition and the triangular exception. In particular it uses classical results predating the 2009 reprint, and makes no claim to a first-ever proof of the constituent bounds. The known six-point triangular configuration is credited separately; its elementary determinant verification is supplied only for completeness. The argument does not determine the largest interval of universal thresholds, nor settle Problems 10.3, 10.4 or 10.6. Searches for a direct prior answer to the numbered problem found none, but historical firstness and the status of the reward remain unestablished.
+For the inscription see \cite[Theorem 2.1]{iurchenko2012}. The
+seven-point bound of Yang and Zeng also appears in
+\cite[(8)]{zeng2020}. Georgiev et al.~\cite[Problem~6.48]{georgiev2025}
+list the upper bounds \(1/6\) for six points and \(1/9\) for seven.
+For six points here we need a \emph{lower} bound in each container. Sudermann-Merx~\cite[Table~1 and
+\S4]{sudermann2026} gives the triangular design and credits Yang,
+Zhang and Zeng for its known optimal value. We use only feasibility.
+
+Soifer~\cite[p.~122]{soifer2009} records a ten-dollar first-solution offer
+and his adoption of it after Erd\H{o}s's death. We found no earlier
+answer to the numbered question. Priority and current prize eligibility
+remain unestablished. We claim no award or optimal interval.
+
+\section{Lean verification}
+The accompanying Lean development proves the two classical inputs
+as well. For the hexagon, it varies three parallel chords in the ratio
+\(1:2:1\), keeping all admissible endpoints on flat faces. For seven
+points, it chooses an exposed vertex and orders the other points about it.
+The resulting triangle areas satisfy fan area bounds and quadratic
+determinant identities. Exact algebraic certificates rule out every
+orientation pattern with all areas above \(1/9\). The file
+\texttt{Soifer.lean} combines these results for arbitrary bounded convex
+figures of area one. The replay instructions and proof map are in
+\texttt{lean/README.md}.
 
 \section*{AI Usage}
-The mathematical argument, literature screening and preparation of this note were carried out by OpenAI Dot. No human peer review or formal verification is asserted.
+OpenAI Dot developed the original argument and note. OpenAI Codex
+(GPT-6) developed the quantitative proof, searched for exact certificates,
+formalized the result in Lean and revised the note.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot review checked the exact original question and the historical offer, the geometric cap inequalities and equality case, the twenty determinants, the uniform interval argument, and the scope of the classical Heilbronn theorem. The reviewer also checked current MathNotSlop, Left to Solve and VibeMath records for an exact prior match.
+A separate OpenAI Dot review covered the original argument and historical
+source. That review predates this revision. No human peer review is claimed.
 
 \section*{Citation}
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+For the collection, see Kravatskiy and Oseledets~\cite{kravatskiy2026slop}.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}
