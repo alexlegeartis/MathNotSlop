@@ -29,6 +29,7 @@ theorem nonunique_fixed :
 #print axioms unique_scalar
 #print axioms unique_exchange
 #print axioms Solution.parity
+#print axioms Solution.exchange_iff_parity
 #print axioms Solution.initial_of_exchange
 
 end BarNatan

@@ -1,6 +1,6 @@
 import BarNatan.Exchange
 
-/-! The second pattern in the perturbative hint follows from the extra symmetry. -/
+/-! The two extra symmetries in the perturbative hint select the same solution. -/
 noncomputable section
 open Real
 namespace BarNatan
@@ -39,12 +39,9 @@ lemma selected_neg (z : Plane) : selected (-z) = selected z.swap := by
   rw [G, C_neg_swap, hs, C_neg_swap, ht]
   exact selected_eq z.swap
 
-theorem Solution.parity {a b : Fn} (h : Solution a b) (he : Exchange a b) (z : Plane) :
-    a (-z) + a z = -1/2 ∧ b (-z) + b z = 1/2 := by
-  have hr : ∀ z, weight a b z = selected z :=
-    fun w => eq_selected ((h.exchange_iff.mp he) w)
-  have hw (w : Plane) : weight a b (-w) = weight a b w.swap := by
-    rw [hr, hr, selected_neg]
+lemma Solution.neg_swap {a b : Fn} (h : Solution a b)
+    (hw : ∀ w, weight a b (-w) = weight a b w.swap) (z : Plane) :
+    a (-z) = -b z.swap ∧ b (-z) = -a z.swap := by
   have hd (w : Plane) : a (-w) - b (-w) = a w.swap - b w.swap := by
     rw [h.difference, h.difference, hw, C_neg_swap]
   have ha : (fun w => a (-w)) = (fun w => -b w.swap) := by
@@ -56,8 +53,28 @@ theorem Solution.parity {a b : Fn} (h : Solution a b) (he : Exchange a b) (z : P
     unfold s
     linear_combination -hh + w.2 * hd w
   have hc : a (-z) = -b z.swap := congrFun ha z
-  have hb : b z.swap = 1/2 + a z := he z.swap
-  constructor <;> linarith [he z, hd z]
+  exact ⟨hc, by linarith [hd z]⟩
+
+theorem Solution.parity {a b : Fn} (h : Solution a b) (he : Exchange a b) (z : Plane) :
+    a (-z) + a z = -1/2 ∧ b (-z) + b z = 1/2 := by
+  have hr : ∀ z, weight a b z = selected z :=
+    fun w => eq_selected ((h.exchange_iff.mp he) w)
+  have hw (w : Plane) : weight a b (-w) = weight a b w.swap := by
+    rw [hr, hr, selected_neg]
+  obtain ⟨ha, hb⟩ := h.neg_swap hw z
+  rw [ha, hb, he z]
+  have hh : b z.swap = 1/2 + a z := he z.swap
+  constructor <;> linarith
+
+/-- Global oddness about the given constants also suffices to force exchange. -/
+theorem Solution.exchange_iff_parity {a b : Fn} (h : Solution a b) :
+    Exchange a b ↔ ∀ z, a (-z) + a z = -1/2 ∧ b (-z) + b z = 1/2 := by
+  refine ⟨h.parity, fun hp z => ?_⟩
+  have hw (w : Plane) : weight a b (-w) = weight a b w.swap := by
+    rw [(h.reduced w).2]
+    simp only [weight, Prod.fst_neg, Prod.snd_neg, t]
+    linear_combination -w.1 * (hp w).1 - w.2 * (hp w).2
+  linarith [(h.neg_swap hw z).2, (hp z).2]
 
 lemma Solution.initial_of_exchange {a b : Fn} (h : Solution a b) (he : Exchange a b) :
     Initial a b := by
