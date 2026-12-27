@@ -1,0 +1,115 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Weiss's Abel Extension Density Conjecture (1994)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Weiss's density conjecture for observation operators. For a strongly continuous semigroup on a Banach space and an observation operator bounded on the generator domain, that domain is dense in the strong Abel extension with its supremum norm over resolvents. Ordinary Yosida approximation may fail in this norm, but averaging over the logarithmic interval $[T,T^2]$ gives convergence.
+\end{abstract}
+
+\begin{slopquestion}
+\emph{Conjecture. \(X_1\) is dense in \(D(C_\Lambda)\).}
+\slopquestionsource{\href{https://www.researchgate.net/profile/George-Weiss/publication/227127333_Regular_linear_systems_with_feedback/links/09e4150fa87f0d95fc000000/Regular-linear-systems-with-feedback.pdf\#page=21}{Weiss, \S5, p.~43 (1994)}~\cite{weiss1994}. The question uses the norm in equation (5.9), rather than the graph of the limiting observation operator.}
+\end{slopquestion}
+
+\section{Setting and result}
+Let \(A\) generate a strongly continuous semigroup on a Banach space \(X\), let \(Y\) be a Banach space, and let \(C:D(A)\to Y\) be bounded for the graph norm. Write \(R_s=(sI-A)^{-1}\). For real \(\lambda_0\) such that \([\lambda_0,\infty)\subset\rho(A)\), put
+\[
+ F_x(s)=sCR_sx,\qquad
+ D(C_\Lambda)=\{x\in X:\lim_{s\to+\infty}F_x(s)
+                              \text{ exists in }Y\},
+\]
+where the parameter is real and the limit is in norm. The limit is denoted \(C_\Lambda x\). Equip this domain with
+\[
+ \|x\|_\Lambda=\|x\|_X+\sup_{s\ge\lambda_0}\|F_x(s)\|_Y.
+\]
+Weiss's original setting uses Hilbert spaces, \(X_1=D(A)\), and a graph-bounded admissible observation operator.
+
+\begin{theorem}\label{main}
+For every \(x\in D(C_\Lambda)\) and sufficiently large \(T>1\), define
+\[
+ Q_Tx=\frac1{\log T}\int_T^{T^2} R_\mu x\,d\mu
+     =\int_T^{T^2}\mu R_\mu x\,\frac{d\mu}{\mu\log T}.
+\]
+Then \(Q_Tx\in D(A)\) and \(\|Q_Tx-x\|_\Lambda\to0\) as \(T\to\infty\). Consequently \(D(A)\) is dense in \(D(C_\Lambda)\).
+\end{theorem}
+
+\section{Proof}
+For all sufficiently large real \(s\), the standard semigroup resolvent estimate gives \(\|R_s\|\le K/s\) for some constant \(K\). Since \(AR_s=sR_s-I\), graph boundedness implies \(\|CR_s\|\le K_C\) for some \(K_C<\infty\) in the same range. On a compact subinterval of the real resolvent set, \(R_s\) depends continuously on \(s\) in operator norm into \(D(A)\) equipped with its graph norm: continuity of \(R_s\) and \(AR_s=sR_s-I\) in operator norm suffices. Thus the integral defining \(Q_Tx\) is a Bochner integral in the Banach space \(D(A)\).
+
+The standard strong convergence \(sR_sx\to x\) holds for each \(x\in X\). Indeed, for \(z\in D(A)\), \(sR_sz-z=R_sAz\to0\), and uniform boundedness of \(sR_s\) and density of \(D(A)\) give the assertion for all \(x\in X\). Since \(d\mu/(\mu\log T)\) is a probability measure supported on \([T,T^2]\),
+\[
+ \|Q_Tx-x\|_X\le \sup_{\mu\ge T}\|\mu R_\mu x-x\|_X\longrightarrow0.
+\]
+Also \(D(A)\subset D(C_\Lambda)\): for \(z\in D(A)\), \(sR_sz\to z\) in graph norm by applying the same convergence to \(Az\) and using \(AsR_sz=sR_sAz\). Hence \(F_z(s)\to Cz\). It remains to prove uniform convergence of the observations in the stronger norm.
+
+Fix \(x\in D(C_\Lambda)\), and write
+\[
+ f(s)=F_x(s),\quad \ell=C_\Lambda x,\quad
+ B=\sup_{s\ge\lambda_0}\|f(s)\|,\quad
+ \delta(S)=\sup_{s\ge S}\|f(s)-\ell\|.
+\]
+Continuity and the defining limit give \(B<\infty\) and \(\delta(S)\to0\).
+The resolvent derivative identity, valid also into the graph space, yields
+\[
+ f'(s)=CR_sx-sCR_s^2x,\qquad
+ \|f'(s)\|\le K_C(1+K)\|x\|=:D_x
+\]
+for sufficiently large real \(s\).
+For \(\mu\ne\lambda\), the resolvent identity gives
+\[
+ F_{\mu R_\mu x}(\lambda)-F_x(\lambda)
+   =\frac{\lambda}{\mu-\lambda}
+      \bigl(f(\lambda)-f(\mu)\bigr).
+\]
+Its removable value at equality is \(-\lambda f'(\lambda)\). Taking the average over \(\mu\) gives the exact identity
+\begin{equation}\label{difference}
+ F_{Q_Tx}(\lambda)-F_x(\lambda)
+  =\frac1{\log T}\int_T^{T^2}
+       \frac{\lambda\bigl(f(\lambda)-f(\mu)\bigr)}
+            {\mu(\mu-\lambda)}\,d\mu .
+\end{equation}
+The integrand is continuous at the apparent singularity.
+
+Choose \(T\ge4\) sufficiently large that \(|\lambda_0|\le\sqrt T\) and the large-parameter estimates apply for \(s\ge\sqrt T\). Set \(\delta_T=\delta(\sqrt T)\). We claim
+\begin{equation}\label{uniform}
+ \sup_{\lambda\ge\lambda_0}\|F_{Q_Tx}(\lambda)-F_x(\lambda)\|
+ \le \frac{4B}{\sqrt T}+20\delta_T+\frac{4D_x}{\log T}.
+\end{equation}
+For \(\lambda\le\sqrt T\), one has \(|\lambda|\le\sqrt T\) and
+\[
+ \left|\frac{\lambda}{\mu-\lambda}\right|
+ \le\frac{\sqrt T}{T-\sqrt T}\le\frac2{\sqrt T}.
+\]
+Since \(\|f(\lambda)-f(\mu)\|\le2B\), equation~\eqref{difference} and the probability normalization yield the first term of~\eqref{uniform}.
+
+For \(\lambda>\sqrt T\), both arguments are in the tail where their difference is at most \(2\delta_T\). On the part of the integral with \(\mu\le\lambda/2\) or \(\mu\ge2\lambda\), the absolute ratio \(\lambda/(\mu-\lambda)\) is at most 2, yielding \(4\delta_T\).
+On the remaining interval \(J=[T,T^2]\cap[\lambda/2,2\lambda]\), one has \(\lambda/\mu\le2\). The derivative estimate on the segment from \(\lambda\) to \(\mu\) now gives the bound
+\[
+ \frac2{\log T}\int_J
+       \min\left\{D_x,\frac{2\delta_T}{|\mu-\lambda|}\right\}\,d\mu .
+\]
+The points at distance at most one from \(\lambda\) comprise an interval of length at most two, contributing \(4D_x/\log T\). For the rest, \(|\mu-\lambda|\le T^2\) on \(J\). On either side of \(\lambda\), the integral of the inverse distance from one to \(T^2\) is \(2\log T\). Thus the remaining contribution is at most \(16\delta_T\). Adding the far part proves~\eqref{uniform}.
+
+Every term on the right of~\eqref{uniform} tends to zero. Together with the convergence in \(X\), this proves Theorem~\ref{main}. \(\square\)
+
+\section{Related work}
+Weiss~\cite[pp.~42--43]{weiss1994} proved density in the Ces\'aro domain and offered \$100 for the Abel-domain conjecture. Katsnelson and Weiss~\cite[Problem~2.6]{katsnelsonweiss1995} restated the question and showed that $s^2CR_s^2x$ may be unbounded even when the real Abel limit exists (Theorem~1.1 and Example~2.7). Thus ordinary Yosida approximants need not converge in the stronger norm. Staffans and Weiss~\cite[Proposition~4.2]{staffansweiss2002} reiterated the question in 2002. Our logarithmic average avoids the derivative-limit requirement and does not identify the Ces\'aro and Abel domains.
+
+Hadd and Rhandi~\cite[p.~55]{haddrhandi2008} state non-density in the same norm, citing the 1994 conjecture; the cited passage makes no such assertion. Our result identifies the closure they use with the full Abel-extension domain, without challenging their Proposition~11.
+
+\section*{AI Usage}
+OpenAI Dot located the question, derived the logarithmic resolvent average and its uniform bound, and drafted the proof.
+\section*{AI Reviewers}
+An independent AI mathematical reviewer checked the original norm and all proof steps, including the uniform estimates and contrary 2008 remark. No human or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
