@@ -63,7 +63,12 @@ def summarize(events):
         # For prospective false-accept estimates require same frozen version and independent blinding.
         eligible=[e for e in finished if e['independence'].get('different_researcher') is True and e['independence'].get('blind_to_previous_verdict') is True and (cohort!='prospective_random_pass' or e.get('source_version_same_as_reviewed') is True) and e['verdict'] in ('pass','fail') and e.get('adjudication_basis') not in (None,'unknown','not_applicable') and covers(e,{'mathematics','statement'}) and all(i['adjudication']!='unresolved' for i in e['issues'] if i['scope'] in ('mathematics','statement'))]
         math_miss=sum(any(i['scope'] in ('mathematics','statement') and i['severity'] in ('critical','major') and i['adjudication']=='confirmed' and (cohort!='prospective_random_pass' or i.get('missed_by_initial_review') is True) for i in e['issues']) for e in eligible)
-        controls[cohort]={'selected':len(selection),'completed':len(finished),'eligible_completed':len(eligible),'material_math_or_statement_defect_rate':rate(math_miss,len(eligible))}
+        control_issues=[i for e in finished for i in e['issues']]
+        objections={}
+        for label,scopes in [('math_statement',{'mathematics','statement'}),('priority',{'priority'}),('exposition',{'exposition'})]:
+            z=[i for i in control_issues if i['scope'] in scopes]
+            objections[label]={'confirmed':sum(i['adjudication']=='confirmed' for i in z),'false_alarm':sum(i['adjudication']=='false_alarm' for i in z),'unresolved':sum(i['adjudication']=='unresolved' for i in z)}
+        controls[cohort]={'selected':len(selection),'completed':len(finished),'eligible_completed':len(eligible),'material_math_or_statement_defect_rate':rate(math_miss,len(eligible)),'control_issue_dispositions':objections}
     return {'event_count':len(events),'recorded_review_episodes':len(reviews),'verdicts':dict(verdicts),'publication_ready_review_episodes':len(ready_episodes),'publication_ready_unidentified_version_episodes':sum(version_key(reviews[k]) is None for k in ready_episodes),'publication_ready_before_review':len(ready),'publication_ready_adjudicated':len(ready_adjudicated),'material_math_or_statement_effect_among_adjudicated_ready':rate(len(math_effect),len(math_adjudicated)),'priority_effect_among_adjudicated_ready':rate(len(priority_effect),len(priority_adjudicated)),'effects':dict(collections.Counter(effects_by_version.values())),'objection_precision':precision,'control_cohorts':controls,'warning':'These are observed and adjudicated episodes, not an error rate over all SLOP notes.'}
 
 if __name__=='__main__':
