@@ -12,10 +12,10 @@ namespace PorodRosenthal
 
 variable {n d m p w l R : ℕ} {u c : ℝ}
 
-private lemma blocks (j : Fin n) (hc : 0 < c)
+lemma blocks {F : Tuple n → ℝ} (j : Fin n) (hc : 0 < c)
     (h : ∀ R : ℕ, 1 ≤ R → ∃ s : Finset (Tuple n), s.card = R^l ∧
-      ∀ x ∈ s, (R : ℤ) ≤ x.val j ∧ c ≤ (R : ℝ)^l * term d u x) :
-    ¬Summable (term (n := n) d u) := by
+      ∀ x ∈ s, (R : ℤ) ≤ x.val j ∧ c ≤ (R : ℝ)^l * F x) :
+    ¬Summable F := by
   intro hs
   obtain ⟨t,ht⟩ := summable_iff_vanishing.mp hs _ (Iio_mem_nhds hc)
   let R := (∑ x ∈ t, (x.val j).natAbs) + 1
@@ -30,29 +30,29 @@ private lemma blocks (j : Fin n) (hc : 0 < c)
     dsimp only at hle
     have hn : x.val j ≤ ((x.val j).natAbs : ℤ) := Int.le_natAbs
     omega
-  have hlt : ∑ x ∈ s, term d u x < c := ht s hdis
+  have hlt : ∑ x ∈ s, F x < c := ht s hdis
   have hh := sum_le_sum (s := s) (f := fun _ => c)
-    (g := fun x => (R : ℝ)^l * term d u x) (fun x hx => (hm x hx).2)
+    (g := fun x => (R : ℝ)^l * F x) (fun x hx => (hm x hx).2)
   rw [sum_const, nsmul_eq_mul, hcard, Nat.cast_pow, ← mul_sum] at hh
   have hpos : 0 < (R : ℝ) := by exact_mod_cast (show 0 < R by omega)
   exact hlt.not_ge (le_of_mul_le_mul_left hh (pow_pos hpos _))
 
-private lemma scaled_lower {x : Tuple n} (hR : 1 ≤ R) (hu : 0 ≤ u) (hc : 0 < c)
-    (hs : c ≤ |dd x.val univ (kernel d)| * (R : ℝ)^p)
+lemma scaled_lower {x : Tuple n} {D : ℝ} (hR : 1 ≤ R) (hu : 0 ≤ u) (hc : 0 < c)
+    (hs : c ≤ |D| * (R : ℝ)^p)
     (hw : (R : ℝ)^w ≤ weight x.val) (he : (p : ℝ)*u ≤ (w : ℝ)+l) :
-    c^u ≤ (R : ℝ)^l * term d u x := by
+    c^u ≤ (R : ℝ)^l * (|D|^u * weight x.val) := by
   have h : (1 : ℝ) ≤ R := by exact_mod_cast hR
   have h' : (0 : ℝ) < R := zero_lt_one.trans_le h
   have hh := rpow_le_rpow_of_exponent_le h he
   rw [rpow_natCast_mul h'.le, rpow_add h', rpow_natCast, rpow_natCast] at hh
   calc
-    _ ≤ (|dd x.val univ (kernel d)| * (R : ℝ)^p)^u := rpow_le_rpow hc.le hs hu
-    _ = |dd x.val univ (kernel d)|^u * ((R : ℝ)^p)^u :=
+    _ ≤ (|D| * (R : ℝ)^p)^u := rpow_le_rpow hc.le hs hu
+    _ = |D|^u * ((R : ℝ)^p)^u :=
         mul_rpow (abs_nonneg _) (by positivity)
-    _ ≤ |dd x.val univ (kernel d)|^u * (weight x.val * (R : ℝ)^l) :=
+    _ ≤ |D|^u * (weight x.val * (R : ℝ)^l) :=
         mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_right hw (by positivity)))
           (rpow_nonneg (abs_nonneg _) _)
-    _ = _ := by unfold term; ring
+    _ = _ := by ring
 
 private lemma denom_lower {x : Fin n → ℤ} (i : Fin n) (r : ℝ) (hr : 0 ≤ r)
     (hg : ∀ j, j ≠ i → r ≤ |(x i : ℝ) - x j|) :
@@ -109,7 +109,7 @@ private lemma coefficient_lower {x : Tuple n} {a : Fin n} {C : ℝ}
 section Bands
 
 /-- The i-th band starts at (3i − 2)R, with zero-based indexing. -/
-private def band (R : ℕ) (f : Fin n → Fin R) (i : Fin n) : ℤ :=
+def band (R : ℕ) (f : Fin n → Fin R) (i : Fin n) : ℤ :=
   (i.val : ℤ) * (3*R) - 2*R + (f i).val
 
 private lemma band_gap (f : Fin n → Fin R) {i j : Fin n} (h : i < j) :
@@ -120,7 +120,7 @@ private lemma band_gap (f : Fin n → Fin R) {i j : Fin n} (h : i < j) :
   rw [add_mul, one_mul] at hmul
   omega
 
-private def bandMap (n R : ℕ) (hR : 1 ≤ R) : (Fin n → Fin R) ↪ Tuple n where
+def bandMap (n R : ℕ) (hR : 1 ≤ R) : (Fin n → Fin R) ↪ Tuple n where
   toFun f := ⟨band R f, fun i j h => by have := band_gap f h; omega⟩
   inj' := by
     intro f g h
@@ -129,7 +129,7 @@ private def bandMap (n R : ℕ) (hR : 1 ≤ R) : (Fin n → Fin R) ↪ Tuple n w
     unfold band at he
     exact Fin.ext (by omega)
 
-private lemma band_weight (f : Fin n → Fin R) :
+lemma band_weight (f : Fin n → Fin R) :
     (R : ℝ)^((n-1)*n) ≤ weight (band R f) := by
   rw [pow_mul, weight]
   calc
@@ -195,7 +195,7 @@ theorem bands_diverge (hn : 2 ≤ n) (hd : p + (m+1) = n)
     unfold band
     rw [Fin.val_zero, Nat.cast_zero, zero_mul]
     omega
-  apply scaled_lower (x := bandMap n R hR f) (p := p) hR hu hc _ (band_weight f)
+  apply scaled_lower (x := bandMap n R hR f) (D := dd (band R f) univ (kernel (m+1))) (p := p) hR hu hc _ (band_weight f)
   · rw [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ n), Nat.cast_one]
     linarith
   · apply coefficient_lower (x := bandMap n R hR f) (a := 0) (m := m) hR hm hp
@@ -208,10 +208,10 @@ end Bands
 section OneFar
 
 /-- Keep the nodes 0, …, n−2 fixed and move only the last node j. -/
-private def far (j : Fin n) (t : Fin R) (i : Fin n) : ℤ :=
+def far (j : Fin n) (t : Fin R) (i : Fin n) : ℤ :=
   (i.val : ℤ) + if i = j then (R : ℤ) + t.val else 0
 
-private def farMap (j : Fin n) (hj : ∀ i, i ≤ j) (R : ℕ) : Fin R ↪ Tuple n where
+def farMap (j : Fin n) (hj : ∀ i, i ≤ j) (R : ℕ) : Fin R ↪ Tuple n where
   toFun t := ⟨far j t, by
     intro a b hab
     have ha : a ≠ j := (lt_of_lt_of_le hab (hj b)).ne
@@ -224,7 +224,7 @@ private def farMap (j : Fin n) (hj : ∀ i, i ≤ j) (R : ℕ) : Fin R ↪ Tuple
     simp [far] at he
     exact Fin.ext he
 
-private lemma far_weight (j : Fin n) (hj : ∀ i, i ≤ j) (t : Fin R) :
+lemma far_weight (j : Fin n) (hj : ∀ i, i ≤ j) (t : Fin R) :
     (R : ℝ)^((n-1)+(n-1)) ≤ weight (far j t) := by
   have hg (i : Fin n) (hi : i ≠ j) : (R : ℝ) ≤ |(far j t j : ℝ) - far j t i| := by
     have h : (R : ℤ) ≤ far j t j - far j t i := by
@@ -294,7 +294,7 @@ theorem far_diverge (hn : 2 ≤ n) (d : ℕ) (hu : 0 ≤ u) (h : u ≤ 2*(n : �
     unfold far
     split <;> omega
   refine ⟨show (R : ℤ) ≤ far j t j by rw [far, if_pos rfl]; omega, ?_⟩
-  apply scaled_lower (x := farMap j hmax R t) (p := 1) hR hu hc _ (far_weight j hmax t)
+  apply scaled_lower (x := farMap j hmax R t) (D := dd (far j t) univ (kernel d)) (p := 1) hR hu hc _ (far_weight j hmax t)
   · rw [Nat.cast_add, Nat.cast_sub (by omega : 1 ≤ n), Nat.cast_one]
     linarith
   · apply coefficient_lower (x := farMap j hmax R t) (a := 0) (m := 0) hR one_pos hp _ _ hC

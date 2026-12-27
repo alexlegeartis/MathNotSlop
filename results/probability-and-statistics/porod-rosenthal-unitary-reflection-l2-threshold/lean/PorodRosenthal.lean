@@ -1,4 +1,5 @@
-import PorodRosenthal.Prize
+import PorodRosenthal.OddLower
+import PorodRosenthal.Differences
 
 /-!
 # Sharp threshold for the Porod–Rosenthal prize sum (24 March 1994)
@@ -76,6 +77,27 @@ theorem dimension_one (hk : 0 < k) : Summable (prizeTerm (n := 1) .extract 0 k) 
     simp [numerator, h i]
   rw [prizeTerm, hc, zero_pow (by omega), zero_mul]
 
+/-- The companion divided-difference series for angular exponent b.
+On the odd lattice λ − b/2 = z + 1/2, so z = λ − (⌊b/2⌋+1).
+The constants in the Fourier normalization are omitted. -/
+def angularTerm (b : ℕ) (r : ℝ) : Tuple n → ℝ :=
+  if b % 2 = 0 then absoluteTerm (b/2) r
+  else Half.oddTerm (n-1-b) (2*r) ∘ center (b/2+1)
+
+/-- Numerical series for every integer angular exponent in the companion notes.
+The identification with a density on the unitary group is outside this theorem. -/
+theorem angularSeries_iff {b : ℕ} (hn : 2 ≤ n) (hb : b < n) {r : ℝ} (hr : 0 ≤ r) :
+    Summable (angularTerm (n := n) b r) ↔
+      max ((n : ℝ)^2 / (2 * (b+1))) ((n : ℝ) - 1/2) < r := by
+  unfold angularTerm
+  split
+  · rw [absolute_iff hn (by omega) hr, show (2 : ℝ) * ((b/2 : ℕ) : ℝ) = b by
+      exact_mod_cast (show 2 * (b/2) = b by omega)]
+  · rw [Equiv.summable_iff, Half.odd_iff hn (p := b+1) (by omega) (by omega) (by positivity),
+      max_lt_iff, div_lt_iff₀ (by positivity)]
+    push_cast
+    constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
+
 #print axioms prize_iff
 #print axioms absolute_iff
 #print axioms least_steps
@@ -83,5 +105,8 @@ theorem dimension_one (hk : 0 < k) : Summable (prizeTerm (n := 1) .extract 0 k) 
 #print axioms negative_index_zero
 #print axioms negative_index_summable
 #print axioms dimension_one
+#print axioms angularSeries_iff
+#print axioms even_primitive
+#print axioms Half.odd_primitive
 
 end PorodRosenthal

@@ -99,7 +99,7 @@ lemma dd_step (hx : Function.Injective x) (m : ℕ) (hj : j ∈ s) :
   rw [← mul_div_assoc, mul_comm _ (kernel _ _), kernel_step]
   ring
 
-private lemma dd_constant (hx : Function.Injective x) {f : ℤ → ℝ} {c : ℝ}
+lemma dd_constant (hx : Function.Injective x) {f : ℤ → ℝ} {c : ℝ}
     (hc : ∀ i ∈ s, f (x i) = c) (hs : 0 < s.card) :
     dd x s f = if s.card = 1 then c else 0 := by
   induction s using Finset.strongInductionOn with
@@ -121,7 +121,7 @@ omit [DecidableEq ι] in
 lemma prod_rad_pos (x : ι → ℤ) (s : Finset ι) : 0 < ∏ i ∈ s, rad (x i) :=
   prod_pos fun _ _ => rad_pos _
 
-private lemma crossing {u v : ℤ} (h : kernel 1 u ≠ kernel 1 v) :
+lemma crossing {u v : ℤ} (h : kernel 1 u ≠ kernel 1 v) :
     rad u ≤ 2 * |(u : ℝ) - v| := by
   have hu (z : ℤ) (hz : z ≤ 0) : (z : ℝ) ≤ 0 := by exact_mod_cast hz
   have hv (z : ℤ) (hz : ¬z ≤ 0) : (1 : ℝ) ≤ z := by

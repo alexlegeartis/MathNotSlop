@@ -118,7 +118,7 @@ theorem weight_comparison {x : Fin n → ℤ} (hx : Function.Injective x)
       (fun i _ => he i))]
 
 
-private lemma product_summable (hb : 1 < b) :
+lemma product_summable (hb : 1 < b) :
     Summable (fun x : Fin n → ℤ => ∏ i, 1 / rad (x i) ^ b) := by
   let f : ℤ → ℝ := fun z => 1 / rad z ^ b
   have hf : Summable f := by
