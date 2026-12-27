@@ -48,6 +48,16 @@ Weighted Cauchy–Schwarz gives \(V\ge k^2/(1+q)\), with \(q\le R^2\Theta^2\le1\
 V\ge\frac1{1+H},\qquad E_0=H+V\ge1+\frac{H^2}{1+H}.
 \]
 
+**Sharp length bound.** Write \(L\) for total length and \(P\) for the length of the spherical projection. Then
+
+\[
+L^2\ge 1+\frac{P^4}{1+P^2}.
+\]
+
+Indeed \(H\ge P^2\) and \(x^2/(1+x)\) increases on the nonnegative half-line. Apply the energy estimate at constant speed. If the curve stops, use the integral of its speed plus \(\varepsilon>0\), normalized to end at one, as parameter. This bounds the new speed by \(L+\varepsilon\). Let \(\varepsilon\downarrow0\).
+
+Every \(P\in[0,R\Theta]\) occurs with equality. Choose \(0\le\rho\le R\) with \(P=\rho\Theta\), take \(z_j(r)=\rho e^{i\Theta r}\) in a maximal-angle plane with all other complex components zero, \(w\) constant of norm \(\sqrt{R^2-\rho^2}\), and \(\tau(r)=r\). The squared speed is \(P^2+1/(1+P^2)\). In particular, \(L=1\) forces \(p\) constant.
+
 Equality \(E_0=1\) holds precisely for vertical generators with \(Bp=0\) and \(\tau'=k=\pm1\). Such points exist in the real block. Since \(da=0\) there, constant horizontal fields are parallel along the lift. The inverse deck map returns them by \(A^{-k}\). All positive-angle planes are tangent at these points, giving the stated angles.
 
 ### The stable value
@@ -135,11 +145,11 @@ Both sides agree to first order, so \((s^2)'_+(0)=-12ke^{-2c_k}\to-\infty\). Cha
 
 ## Lean verification
 
-The [main declarations](lean/Katz.lean) verify the lifted minimum, infinite order in the product, generation on the circle, stable formula and sharp directional derivative. Lean also checks the warp derivatives, curvature expressions and [quadratic bound](lean/Quadratic.lean) under time-derivative hypotheses. The smooth quotient, identification with intrinsic systoles and Levi-Civita curvature, smooth Ricci flow existence, general index bound and Calabi argument are on paper. See the [verification guide](lean/README.md) for the precise statements, commands and dependency reports.
+The [main declarations](lean/Katz.lean) verify the lifted length and energy minima, [sharp length inequality with equality examples](lean/Latitude.lean), infinite order in the product, generation on the circle, stable formula and sharp directional derivative. Lean also checks the warp derivatives, curvature expressions and [quadratic bound](lean/Quadratic.lean) under time-derivative hypotheses. The smooth quotient, identification with intrinsic systoles and Levi-Civita curvature, smooth Ricci flow existence, general index bound and Calabi argument are on paper. See the [verification guide](lean/README.md) for the precise statements, commands and dependency reports.
 
 ## AI Usage
 
-OpenAI Dot developed the original constructions and proof. OpenAI Codex developed the uniform energy bound and helix proof, revised the exposition and formalized the lifted calculation.
+OpenAI Dot developed the original constructions and proof. OpenAI Codex developed the sharp length estimate, quadratic bound and helix proof, revised the exposition and formalized the lifted calculation.
 
 ## AI Reviewers
 

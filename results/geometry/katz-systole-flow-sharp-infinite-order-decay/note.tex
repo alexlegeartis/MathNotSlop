@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How fast can the shortest essential loop shrink if every essential loop has infinite order? On \(S^{n-1}\times S^1\) we attain the sharp initial Ricci-flow rate for every list of normal holonomy angles, even with arbitrarily small gap between ordinary and stable systoles. A single energy inequality controls all competing loops to second order in time. On a fixed torus we also give near-flat metrics whose systoles first decrease under Calabi flow and later exceed their initial values.
+How fast can the shortest essential loop shrink if every essential loop has infinite order? On \(S^{n-1}\times S^1\) we attain the sharp initial Ricci-flow rate for every list of normal holonomy angles, even with arbitrarily small gap between ordinary and stable systoles. One energy estimate gives both a sharp quartic penalty for motion on the sphere and a quadratic error bound in time. On a fixed torus we also give near-flat metrics whose systoles first decrease under Calabi flow and later exceed their initial values.
 \end{abstract}
 
 Under smooth Ricci flow on a closed manifold the stable \(1\)-systole, the least stable norm of a nontorsion integral \(1\)-class when such classes exist, is nondecreasing~\cite[Lemma 1]{ilmanenknopf}. The ordinary systole \(s\), the least length of a noncontractible loop, behaves differently. Katz's undated Poincaré prize page asks for
@@ -56,10 +56,18 @@ In fact Cauchy--Schwarz gives \(V\ge k^2/(1+q)\). Since \(q\le R^2\Theta^2\le1\)
 \]
 Summing gives \(H\ge q\), proving~\eqref{barrier}.
 
-Equality \(E_0=1\) forces \(|k|=1\), \(H=q=0\) and \(\tau'=k\). Conversely every vertical generator at \(Bp=0\) attains equality. The real block supplies such points. At each one, \(da=0\), so constant horizontal fields along the lift are parallel. The inverse deck identification acts by \(A^{-k}\). Every positive-angle plane is tangent there, giving exactly the required normal angles.
+In fact, if \(L\) is the length of the lift and \(P\) the length of its spherical projection, then
+\begin{equation}\label{length}
+ L^2\ge 1+\frac{P^4}{1+P^2}.
+\end{equation}
+Indeed \(H\ge P^2\) and \(x^2/(1+x)\) increases for \(x\ge0\). Apply~\eqref{barrier} at constant speed. If the curve stops, use the parameter \((\ell(s)+\varepsilon s)/(L+\varepsilon)\) where \(\ell(s)\) is length up to \(s\) and \(\varepsilon>0\). The new speed is at most \(L+\varepsilon\). Let \(\varepsilon\downarrow0\).
+
+Every \(P\in[0,R\Theta]\) occurs with equality. Choose \(\rho\in[0,R]\) with \(P=\rho\Theta\), set \(z_j(s)=\rho e^{i\Theta s}\) in a maximal-angle plane, all other complex coordinates zero, \(w\) constant of norm \(\sqrt{R^2-\rho^2}\) and \(\tau(s)=s\). The squared speed is \(P^2+1/(1+P^2)\).
+
+Thus \(L=1\) forces \(p\) constant. At constant speed \(E_0=1\) forces \(|k|=1\), \(H=q=0\) and \(\tau'=k\). Conversely every vertical generator at \(Bp=0\) attains equality. The real block supplies such points. At each one, \(da=0\), so constant horizontal fields along the lift are parallel. The inverse deck identification acts by \(A^{-k}\). Every positive-angle plane is tangent there, giving exactly the required normal angles.
 
 \subsection{Stable systole}
-Since \(H_1=\mathbb Z\), the stable systole is the stable norm of the generator. Its square is \(\inf_{k\ne0} E_0/k^2\) over the lifts above. Indeed an integral cycle decomposes into loops, and its length per absolute winding is bounded below by the infimum of those ratios for single loops. Conversely each loop is a cycle, and minimizing in its class gives a constant-speed geodesic.
+Since \(H_1=\mathbb Z\), the stable systole is the stable norm of the generator, the infimum of integral cycle length per absolute nonzero winding. Its square is \(\inf_{k\ne0} E_0/k^2\) over the lifts above. Indeed an integral cycle splits into loops, so the triangle inequality bounds this ratio below by its infimum for single loops. Conversely each loop is a cycle, and minimizing in its class gives a constant-speed geodesic.
 
 The vertical bound gives \(E_0/k^2\ge(1+R^2\Theta^2)^{-1}\). In a plane of maximal angle take the helix
 \[
@@ -165,17 +173,17 @@ Chang's Theorem 1.3~\cite{chang} gives a smooth global flow and a subsequence co
 Ilmanen--Knopf~\cite[Lemmas 1 and 3]{ilmanenknopf} control the comass and give a dimensional length estimate. Chow--Wan~\cite[Proposition 3.2]{chowwan} obtain the sharp three-dimensional bound, attained on round \(\mathbb{RP}^3\). Their equation (14) is the index inequality, followed by the rotation calculation. The construction here prescribes all angles with infinite-order systoles and controls the stable gap. The torus example answers the separate Calabi question. Chang~\cite[Theorem 1.3]{chang} provides the subsequential convergence used there. The Loewner defect proposal has its own solution by Horowitz, Usadi Katz and Katz~\cite{horowitz2009}. We make no assertion across surgery.
 
 \section*{Lean verification}
-The \href{https://github.com/alexlegeartis/MathNotSlop/blob/24cc280fe62cac0f05b129944de8d739a7bdc963/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/Katz.lean}{Lean 4.33.1 package} checks the lifted energy infimum, infinite order in the product, generation on the circle, stable formula, warp derivatives, curvature expressions and sharp directional derivative. It checks transfer to differentiable tensor families and the quadratic error bound from a bound on the second time derivative, given the stated initial metric and variation. The smooth quotient, identification with intrinsic systoles and Levi-Civita curvature, Ricci flow existence, general index bound and Calabi example are arguments in this paper. See the \href{https://github.com/alexlegeartis/MathNotSlop/blob/24cc280fe62cac0f05b129944de8d739a7bdc963/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/README.md}{verification guide} for the exact scope.
+The \href{https://github.com/alexlegeartis/MathNotSlop/blob/421bdd5edad74f98009d76ddcc96bf878e0ba24b/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/Katz.lean}{Lean 4.33.1 package} checks the infima of lifted lengths and energies, the sharp bound~\eqref{length} with equality examples, infinite order in the product, generation on the circle, stable formula, warp derivatives, curvature expressions and sharp directional derivative. It checks transfer to differentiable tensor families and the quadratic error bound from a bound on the second time derivative, given the stated initial metric and variation. The smooth quotient, identification with intrinsic systoles and Levi-Civita curvature, Ricci flow existence, general index bound and Calabi example are arguments in this paper. See the \href{https://github.com/alexlegeartis/MathNotSlop/blob/421bdd5edad74f98009d76ddcc96bf878e0ba24b/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/README.md}{verification guide} for the exact scope.
 
 \section*{AI Usage}
-OpenAI Dot developed the constructions and original proof. OpenAI Codex developed the uniform energy estimate and helix proof, revised the note and formalized the lifted calculation.
+OpenAI Dot developed the constructions and original proof. OpenAI Codex developed the sharp length estimate, quadratic bound and helix proof, revised the note and formalized the lifted calculation.
 
 \section*{AI Reviewers}
 A separate OpenAI Dot review examined the original constructions, index estimate, flow conventions and prior work. This was an AI review of the earlier text.
 
+\clearpage
 \section*{Citation}
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
-\clearpage
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}
