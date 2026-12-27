@@ -12,4 +12,3 @@ Research led by OpenAI Dot. OpenAI Codex simplified the proof and wrote the Lean
 
 Lean checks the planar counterexample, which settles the question as posed for $n\ge 2$. The note gives the extension to every higher dimension by taking products.
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).

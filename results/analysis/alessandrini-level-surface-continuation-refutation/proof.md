@@ -62,16 +62,14 @@ OpenAI Dot developed the construction. OpenAI Codex simplified the cutoff argume
 
 A separate OpenAI Dot review covered the original argument and source. No human peer review is claimed.
 
-# Source and citation
+# Historical offer
 
-[Alessandrini, p. 593](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=3) offered three Havana cigars. Current availability is unknown. This note belongs to the [SLOP collection](https://mathnotslop.github.io/overview/).
+[Alessandrini, p. 593](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=3) offered three Havana cigars. Current availability is unknown.
 
 # References
 
 Alessandrini, Giovanni. 2020. [A small collection of open problems](https://doi.org/10.13137/2464-8728/30921). *Rendiconti dell’Istituto di Matematica dell’Università di Trieste* 52, 591–600.
 
 Alessandrini, Giovanni, and Alberto Favaron. 2000. [Sharp stability estimates of harmonic continuation along lines](https://doi.org/10.1002/1099-1476%28200008%2923%3A12%3C1037%3A%3AAID-MMA150%3E3.0.CO%3B2-B). *Mathematical Methods in the Applied Sciences* 23 (12), 1037–1056.
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
 Terracini, Susanna, Giorgio Tortone, and Stefano Vita. 2025. [A priori regularity estimates for equations degenerating on nodal sets](https://arxiv.org/abs/2404.06980v3). arXiv:2404.06980v3.
