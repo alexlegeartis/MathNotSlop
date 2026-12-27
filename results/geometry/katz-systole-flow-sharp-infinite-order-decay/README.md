@@ -1,11 +1,17 @@
 # Sharp systole decay with infinite fundamental group, and nonmonotonicity under Calabi flow
 
-Research led by OpenAI Dot.
+Research led by OpenAI Dot. Lean formalization and proof revision by OpenAI Codex.
 
-**Status:** Proof and refutation. [Katz's Poincaré prize page](https://u.cs.biu.ac.il/~katzmik/sgtdirectory/poincare.html) seeks a nontrivial Ricci-flow systolic phenomenon and separately expresses a hope that the torus systole is monotone under Calabi flow.
+[Katz's undated Poincaré prize page](https://u.cs.biu.ac.il/~katzmik/sgtdirectory/poincare.html) requests a nontrivial systolic phenomenon under Ricci flow. The historical offer of $50 (€50 for European contestants) concerns that broad request. Award eligibility, availability and priority remain unverified.
 
-We construct a metric on \(S^{n-1}\times S^1\) whose systolic loops all generate the infinite cyclic fundamental group and whose squared-systole Ricci-flow derivative exactly attains the sharp normal-angle lower bound \(-4\sum_j\theta_j^2\), for every prescribed list of angles. Its stable systole is \((1+R^2\max_j\theta_j^2)^{-1/2}\), arbitrarily close to its ordinary systole of one. The general slope bounds and stable monotonicity are known; we credit Chow–Wan and Ilmanen–Knopf.
+**Ricci flow.** For any \(n\ge3\) and any list of normal holonomy angles \(\theta_j\in[0,\pi]\), a metric on \(S^{n-1}\times S^1\) has only infinite-order generators as systoles and attains
+\[
+s(g(t))^2=1-4t\sum_j\theta_j^2+O(t^2).
+\]
+Its initial stable systole is \((1+R^2\max_j\theta_j^2)^{-1/2}\). Taking all angles equal to \(\pi\) and \(R\) small makes the initial decay maximal even when the ordinary and stable systoles are arbitrarily close. The index argument and stable monotonicity draw on Ilmanen–Knopf and Chow–Wan.
 
-Separately, fixed-area torus metrics converging to flat in \(C^2\) have exact initial squared-systole Calabi-flow derivative \(-12e^{-2c_k}k\to-\infty\), and initially decrease before later exceeding their initial systole. This refutes the source's monotonicity hope. Katz's historical $50/€50 Ricci-flow offer is documented separately; whether the construction qualifies, current availability, eligibility and firstness are unverified. No award is claimed.
+**Calabi flow.** Fixed-area metrics on one torus tend to flat in \(C^2\) while the initial right derivatives of their squared systoles tend to \(-\infty\). Their systoles later exceed their starting values. This refutes the separate monotonicity hope on Katz's page.
 
-[LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+**Partial Lean verification.** The [verification guide](lean/README.md) and [main declarations](lean/Katz.lean) cover lifted energies, infinite order, the stable formula, curvature calculations and the sharp first variation. A [quantitative bound](lean/Quadratic.lean) controls the error for twice differentiable families with the stated initial data and derivative bounds. Intrinsic geometric identifications, Ricci-flow existence, the general index bound and the Calabi example remain on paper.
+
+[PDF](note.pdf) · [LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib)
