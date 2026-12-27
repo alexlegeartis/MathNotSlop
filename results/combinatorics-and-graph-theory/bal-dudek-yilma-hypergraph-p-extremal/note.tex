@@ -1,0 +1,57 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Constant excess for hypergraphs with a prescribed number of perfect matchings (2011/2012)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The 2012 REGS question attributed to Bal, Dudek and Yilma asks whether the maximum edge count for prescribed $p$ perfect matchings differs eventually by a fixed constant from the unique-perfect-matching count. The known forced-block extension gives monotonicity of the integer excess, and edge deletions give an upper bound. A logarithmic seed makes the existence and bounds explicit.
+\end{abstract}
+\begin{slopquestion}
+The first Problem~2 in the \href{https://dwest.web.illinois.edu/regs/pextremal.html}{REGS 2012 source} asks whether, for sufficiently large $m$, $f_k(m,p)=f_k(m,1)+g_k(p)$ for some constant $g_k(p)$, and if so for bounds on it. Here $f_k(m,p)$ is the maximum edge count in a simple $k$-uniform hypergraph on $km$ vertices with exactly $p$ perfect matchings.
+\slopquestionsource{Hypergraphs with p Perfect Matchings, 2011 question attributed to Bal–Dudek–Yilma and presented by Derrick Stolee at REGS 2012; first Problem 2. Known 2011 theorem used, not ascribing this later question to that paper.}
+\end{slopquestion}
+\section{Uniform upper bound and persistence}
+Let $F_k(m)=f_k(m,1)$. Bal, Dudek and Yilma \cite{bal2011}, Corollary~2.2, give the recurrence
+\[
+ F_k(m+1)-F_k(m)
+ =1+\binom{k(m+1)-1}{k}-\binom{km}{k}.
+\]
+It follows from their forced-block construction, which we reuse for arbitrary prescribed $p$.
+
+Given $H$ with exactly $p$ perfect matchings, fix one matching $M$. As long as another remains, delete an edge of it not in $M$. Each deletion destroys at least one other matching and none creates a matching or destroys $M$. After at most $p-1$ deletions the remaining hypergraph has a unique perfect matching, so
+\[
+ f_k(m,p)-F_k(m)\le p-1
+\]
+whenever the left side is defined.
+
+To extend $H$ on $km$ vertices, add a fresh block $D$ of size $k$, distinguish $x\in D$, add edge $D$, and all $k$-subsets meeting $D$ but avoiding $x$. Keep all old edges. The only edge containing $x$ is $D$, hence each perfect matching uses $D$ and an old perfect matching. The number of matchings remains $p$, and the added edge count is exactly the recurrence increment. Thus $a_m=f_k(m,p)-F_k(m)$ is nondecreasing once it is defined. This is the known \cite{bal2011} extension applied to a different matching count.
+
+\section{An explicit seed}
+For $p\ge2$ write $q=p-1$, $L=\lfloor\log_2q\rfloor$, $h=L+3$. Construct an acyclic directed graph on $s,t,v_0,\ldots,v_L$ with all arcs $v_i\to t$, $v_i\to v_j$ for $j<i$, and $s\to v_i$ whenever bit $i$ of $q$ is one. There are exactly $2^i$ paths $v_i\to t$, by induction, so exactly $q$ paths from $s$ to $t$. Add the back arc $t\to s$ and all loops. A directed cycle cover either consists of all loops or has a unique non-loop cycle consisting of an $s$--$t$ path followed by the back arc. There are exactly $p$ such covers. Taking the left and right copies of each vertex converts allowed directed arcs into bipartite edges and cycle covers into perfect matchings. This is the directed-cycle interpretation of the binary-expansion seed mechanism in Hartke et al.\ \cite{hartke2013}.
+
+For any $k\ge2$ replace every left vertex by its own $(k-1)$-element group, and each edge by that group and the corresponding right vertex. Perfect matchings are still in bijection with the original ones. The simple hypergraph has $kh$ vertices and at least $h+1$ edges (the diagonal edges and at least one additional edge). Consequently $a_h\ge h+1-F_k(h)$. The extension gives all larger admissible orders, while the upper bound limits this nondecreasing integer sequence. Hence it stabilizes, proving
+\[
+ f_k(m,p)=F_k(m)+g_k(p)\quad(m\text{ sufficiently large}),\qquad
+ -\binom{kh}{k}\le g_k(p)\le p-1.
+\]
+In particular the lower bound is $-O_k((\log p)^k)$. For $p=1$ the constant is zero.
+
+\section{Sharp small counts}
+On $2k$ vertices, the possible perfect matchings are the $T=\binom{2k}{k}/2$ complementary edge pairs. For $1\le p\le T$, include both edges of exactly $p$ pairs and exactly one edge of each of the others. This gives $p$ perfect matchings and $T+p$ edges, and $F_k(2)=T+1$. The forced extension preserves the excess $p-1$, proving by the upper bound that $f_k(m,p)=F_k(m)+p-1$ for all $m\ge2$ in this range.
+
+\section{Related Work}
+The unique-matching theorem and forced-block increment are due to Bal--Dudek--Yilma \cite{bal2011}; the ordinary graph case and stronger bounds for $k=2$ were already handled by Dudek--Schmitt \cite{dudek2012} and Hartke et al.\ \cite{hartke2013}. Our result answers only the first Problem~2 of the 2011/2012 question page \cite{regs2012}, via their constructions and the deletion bound. We do not resolve the second structural-classification question, determine the eventual constant in general, or improve the known ordinary-graph estimates. Exact-source checks of the contemporary literature, project catalogue and Left to Solve found no exact earlier all-uniformity stabilization answer; no absolute priority claim is made.
+\section*{AI Usage}
+OpenAI Dot derived the deletion bound, adaptation of the known unique-matching construction, binary-path seed and exact small-p range, and checked the cited primary and related literature. No human peer review or formal kernel verification is asserted.
+\section*{AI Reviewers}
+An independent root-agent mathematical and source audit passed, including the forced extension recurrence, all-uniformity seed and sharp range.
+\section*{Citation}
+Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
