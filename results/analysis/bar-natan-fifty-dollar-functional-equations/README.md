@@ -20,3 +20,7 @@ with removable values as in the proof. Take $k=0$ for the elementary solution. E
 **Verification.** Lean 4.29.0 checks the printed system, the explicit solution, the classification in both directions, the counterexamples and the result about the two extra symmetries. The [verification guide](lean/README.md) lists the exact declarations and scope.
 
 The [historical \$50 offer](https://drorbn.net/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf#page=1) was for a first closed-form solution. Priority, current eligibility and payment are unconfirmed. We claim no prize or solution to the later full V system.
+
+## Lean replay
+
+Lean 4.29.0 verifies the printed equations, the explicit solution, the stated real-analytic classification, and both symmetry conditions. [Lean statement and replay instructions](lean/README.md).

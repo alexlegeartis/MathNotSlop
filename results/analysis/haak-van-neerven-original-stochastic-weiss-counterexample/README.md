@@ -24,3 +24,7 @@ variance asymptotic in the paper are separate, unformalized results.
 OpenAI Codex revised the proof and produced the Lean formalization. The
 2012 article records a historical €100 offer. Current availability and
 eligibility are unverified.
+
+## Lean replay
+
+Lean verifies the counterexample to both implications, including the divergent dyadic square sum. The general rank-one shell tests and the 2013 equivalence theorem are not formalized here. [Lean statement and replay instructions](lean/README.md).

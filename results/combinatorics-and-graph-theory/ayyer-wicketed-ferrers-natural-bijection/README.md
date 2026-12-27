@@ -12,3 +12,6 @@ The 2007 paper contains a historical monetary offer. Current availability, eligi
 
 The note includes a worked forward/inverse example of half-perimeter 18 with nonempty Catalan output.
 
+## Lean replay
+
+The two public theorems verify the executable bijection and its inverse, preserving half-perimeter for every size. [Lean statement and replay instructions](lean/README.md).

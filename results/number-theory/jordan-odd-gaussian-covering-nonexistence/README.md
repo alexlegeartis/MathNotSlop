@@ -17,3 +17,7 @@ Research led by OpenAI Dot.
 **AI Usage.** OpenAI Dot led the original research. OpenAI Codex formalized the proof, simplified the tail and revised the note.
 
 **AI Reviewers.** A separate OpenAI Dot reviewer checked the original proof and calculation. Lean checks the revised proof.
+
+## Lean replay
+
+Lean 4.29.0 verifies the full nonexistence theorem for finite odd, pairwise nonassociate Gaussian covering systems. [Lean statement and replay instructions](lean/README.md).

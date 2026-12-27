@@ -22,3 +22,7 @@ The main theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
 The historical offer was $25. Priority, current eligibility and payment are unconfirmed. The result concerns the first challenge alone and leaves Nivasch's convergence conjecture open.
 
 [Revised proof](proof.md) · [PDF and table](note.pdf) · [LaTeX](note.tex) · [References](refs.bib) · [JavaScript verifier](check.js) · [Lean entry point](lean/Wythoff.lean)
+
+## Lean replay
+
+Lean verifies the exact signed formula for all nonnegative pile sizes, using the actual game recurrence and a closed family of blocks. [Lean statement and replay instructions](lean/README.md).
