@@ -17,13 +17,13 @@ theorem initial_minimum (G : Model m d) : least (G := G) Lift.E = 1 := by
     ⟨1, by rintro _ ⟨c,rfl⟩; exact c.unit⟩
   exact le_antisymm ((ciInf_le h (pole G)).trans_eq (pole_energy G)) (le_ciInf Lift.unit)
 
-private lemma zero_integral {f : ℝ → ℝ} (hc : Continuous f) (hn : ∀ s, 0 ≤ f s)
+lemma zero_integral {f : ℝ → ℝ} (hc : Continuous f) (hn : ∀ s, 0 ≤ f s)
     (h : (∫ s in (0 : ℝ)..1, f s) = 0) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) : f s = 0 := by
   by_contra he
   exact (integral_pos zero_lt_one hc.continuousOn (fun x _ ↦ hn x)
     ⟨s, hs, lt_of_le_of_ne (hn s) (Ne.symm he)⟩).ne' h
 
-private lemma primitive {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+lemma primitive {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {f v : ℝ → E} {a : E} (hd : ∀ s, HasDerivAt f (v s) s) (hv : Continuous v)
     (ht : ∀ s ∈ Icc (0 : ℝ) 1, v s = a) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     f s = f 0 + s • a := by

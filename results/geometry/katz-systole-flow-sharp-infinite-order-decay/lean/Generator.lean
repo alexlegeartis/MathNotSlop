@@ -35,12 +35,16 @@ private lemma shift_pow (n : ℤ) :
     rfl
   rw [h, AddSubgroup.coe_zsmul, zsmul_eq_mul, shift_class]
 
-theorem circle_generator (hc : c.E = 1) (a : FundamentalGroup Circle1 ↑(c.τ 0)) :
+theorem generator_of_unit (hk : c.k = 1 ∨ c.k = -1) (a : FundamentalGroup Circle1 ↑(c.τ 0)) :
     ∃ n : ℤ, c.circleClass ^ n = a := by
   obtain ⟨n,hn⟩ := AddSubgroup.mem_zmultiples_iff.mp (c.shift a).property
   rw [zsmul_eq_mul, mul_one] at hn
   refine ⟨n * c.k, c.shift_inj (Subtype.ext ?_)⟩
   rw [shift_pow, Int.cast_mul, ← hn, mul_assoc, ← sq]
-  rcases (c.vertical_of_min hc).1 with hk|hk <;> simp [hk]
+  rcases hk with hk|hk <;> simp [hk]
+
+theorem circle_generator (hc : c.E = 1) (a : FundamentalGroup Circle1 ↑(c.τ 0)) :
+    ∃ n : ℤ, c.circleClass ^ n = a :=
+  c.generator_of_unit (c.vertical_of_min hc).1 a
 
 end Katz.Lift

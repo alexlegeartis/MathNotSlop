@@ -1,6 +1,4 @@
-import Frame
-import Quadratic
-import Stable
+import Latitude
 import Tensor
 
 /-! Main results in the covering coordinates of Theorem 1.
@@ -31,32 +29,52 @@ theorem lifted_realization (G : Model m d) :
   · rw [funext (initial_energy G), initial_minimum]
   · exact fun c e ↦ ⟨c.circle_generator e, fun _ hs ↦ c.active_ric e hs⟩
 
+/-- The length infimum, including curves which stop or change speed. -/
+theorem length_realization (G : Model m d) :
+    sys G (stateMetric G) = 1 ∧ length (stateMetric G) (pole G) = 1 ∧
+    (∀ c : Lift G, ¬ IsOfFinOrder c.loopClass) ∧
+    (∀ c : Lift G, length (stateMetric G) c = 1 →
+      (c.k = 1 ∨ c.k = -1) ∧
+      (∀ a : FundamentalGroup Circle1 ↑(c.τ 0), ∃ n : ℤ, c.circleClass ^ n = a) ∧
+      ∀ s ∈ Icc (0 : ℝ) 1, (∀ j, c.z j s = c.z j 0) ∧ (∀ j, c.w j s = c.w j 0) ∧
+        (∀ j, G.θ j ≠ 0 → c.z j s = 0)) ∧
+    (⨅ c : Lift G, length (stateMetric G) c / |(c.k : ℝ)|) =
+      1 / √(1 + G.R^2 * (G.θ G.top)^2) ∧
+    HasDerivWithinAt (fun t ↦ sys G (tangentLine G t)^2)
+      (-4 * ∑ j, G.θ j ^ 2) (Ioi 0) 0 :=
+  ⟨initial_length G, pole_length G, Lift.infinite_order, Lift.shortest,
+    (normalized_length G).trans (stable_formula G), length_line G⟩
+
 /-- Every dimension and every permitted list is covered. -/
 theorem prescribed_angles (n : ℕ) (hn : 3 ≤ n)
     (θ : Fin ((n-1)/2) → ℝ) (hθ : ∀ j, θ j ∈ Icc (0 : ℝ) π)
     (R : ℝ) (hR : 0 < R) (hsmall : ∀ j, R * θ j ≤ 1) :
     ∃ G : Model ((n-1)/2) (n - 2*((n-1)/2)), G.θ = θ ∧ G.R = R ∧
-      least (G := G) Lift.E = 1 ∧
+      sys G (stateMetric G) = 1 ∧
       (∀ c : Lift G, ¬ IsOfFinOrder c.loopClass) ∧
-      (∀ c : Lift G, c.E = 1 ↔ c.Vertical) ∧
+      (∀ c : Lift G, length (stateMetric G) c = 1 →
+        (c.k = 1 ∨ c.k = -1) ∧
+        (∀ a : FundamentalGroup Circle1 ↑(c.τ 0), ∃ k : ℤ, c.circleClass ^ k = a) ∧
+        ∀ s ∈ Icc (0 : ℝ) 1, (∀ j, c.z j s = c.z j 0) ∧ (∀ j, c.w j s = c.w j 0) ∧
+          (∀ j, G.θ j ≠ 0 → c.z j s = 0)) ∧
       stable G = 1 / √(1 + R^2 * (θ G.top)^2) ∧
-      HasDerivWithinAt (fun t ↦ least (G := G) (energy (tangentLine G t)))
+      HasDerivWithinAt (fun t ↦ sys G (tangentLine G t)^2)
         (-4 * ∑ j, θ j ^ 2) (Ioi 0) 0 := by
   obtain ⟨i, _, hi⟩ := Finset.exists_max_image Finset.univ θ
     ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
   let G : Model ((n-1)/2) (n - 2*((n-1)/2)) :=
     ⟨θ, fun j ↦ (hθ j).1, fun j ↦ (hθ j).2, i, fun j ↦ hi j (Finset.mem_univ _),
       ⟨0, by omega⟩, R, hR, hsmall i⟩
-  exact ⟨G, rfl, rfl, initial_minimum G, Lift.infinite_order, Lift.min_iff,
-    stable_formula G, variation_derivative (tangentLine_variation G)⟩
+  exact ⟨G, rfl, rfl, initial_length G, Lift.infinite_order, Lift.shortest,
+    stable_formula G, length_line G⟩
 
 /-- Maximal angles with an arbitrarily small positive stable gap. -/
 theorem extremal_gap (n : ℕ) (hn : 3 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
     ∃ G : Model ((n-1)/2) (n - 2*((n-1)/2)), (∀ j, G.θ j = π) ∧
-      least (G := G) Lift.E = 1 ∧
+      sys G (stateMetric G) = 1 ∧
       (∀ c : Lift G, ¬ IsOfFinOrder c.loopClass) ∧
       0 < 1 - stable G ∧ 1 - stable G < δ ∧
-      HasDerivWithinAt (fun t ↦ least (G := G) (energy (tangentLine G t)))
+      HasDerivWithinAt (fun t ↦ sys G (tangentLine G t)^2)
         (-4 * π^2 * (((n-1)/2 : ℕ) : ℝ)) (Ioi 0) 0 := by
   have hi : Tendsto (fun r : ℝ ↦ r) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
   have ht := (hi.mul_const π).eventually_lt_const (show 0 * π < 1 by simp)
@@ -71,6 +89,11 @@ theorem extremal_gap (n : ℕ) (hn : 3 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
   · simpa [mul_assoc, mul_comm, mul_left_comm] using hd
 
 #print axioms Katz.lifted_realization
+#print axioms Katz.length_realization
+#print axioms Katz.length_derivative
+#print axioms Katz.length_quadratic
+#print axioms Katz.Lift.length_deficit
+#print axioms Katz.sharp_length_bound
 #print axioms Katz.prescribed_angles
 #print axioms Katz.extremal_gap
 #print axioms Katz.variation_derivative
