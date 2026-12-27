@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 ENDPOINTS = {
     "Katz.lifted_realization", "Katz.prescribed_angles", "Katz.extremal_gap",
-    "Katz.variation_derivative", "Katz.tensor_derivative",
+    "Katz.variation_derivative", "Katz.tensor_derivative", "Katz.quadratic_estimate",
     "Katz.Lift.warp_critical", "Katz.Lift.return_block", "Katz.deck_isometry",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

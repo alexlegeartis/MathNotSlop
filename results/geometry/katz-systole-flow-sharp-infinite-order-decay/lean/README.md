@@ -6,6 +6,15 @@ This package checks the variational construction in [Theorem 1](../note.tex) in 
 
 The unconditional derivative is for the explicit affine metric expression `tangentLine`. Its coefficient comes from the normal-coordinate warped Ricci formula. [`Katz.tensor_derivative`](Tensor.lean) also proves the derivative for **any** family in a normed space of tensor fields with this initial value and derivative. Its hypotheses specify evaluation by linear functionals bounded by initial squared speed, continuity along lifted paths, the initial metric and Ricci evaluations, and differentiation in norm at zero. [`Katz.variation_derivative`](Variation.lean) alternatively takes a uniform relative first-order expansion on velocities. Neither transfer theorem assumes anything about the time-dependent minimum.
 
+[`Katz.quadratic_estimate`](Quadratic.lean) gives a quantitative version. Suppose the field has two time derivatives on $[0,L]$ when evaluated on each lifted velocity, with the initial metric and derivative above. Assume the absolute value of the second time derivative is at most $C$ times the initial squared speed, with continuity of the metric evaluation along each lift. Then for all sufficiently small $t>0$ the infimum $F(t)$ satisfies
+
+$$
+\left|F(t)-\left(1-4t\sum_j\theta_j^2\right)\right|
+\le \big(C+(2K+C)^2\big)t^2,\qquad K=(n-2)/R^2+\Theta^2.
+$$
+
+Lean derives the uniform remainder by the mean-value theorem twice, integrates it, and bounds the infimum using the fixed pole and the barrier for all curves. The constant can grow as $R$ decreases.
+
 The paper supplies the smooth quotient and the identification of all essential classes via simple connectivity of the sphere, constant-speed reparametrization and stable-homology interpretation, the Levi-Civita and warped-product curvature identities, and short-time Ricci flow existence and smoothness. Lean proves infinite order in the actual product fundamental group and generation after projection to the circle. It does not compute the whole product fundamental group, solve the Ricci flow PDE, prove the general index-form theorem, formalize the Calabi example or establish prize eligibility.
 
 ## Crosswalk
@@ -22,6 +31,8 @@ The paper supplies the smooth quotient and the identification of all essential c
 | Ricci expression bounded by $KH+TV$ and equality on the pole | [`Lift.totalRic_le`, `Lift.pole_totalRic`](Curvature.lean) |
 | Positive metric, deck isometry, vanishing warp differential, inverse deck blocks and active Ricci value | [`metric_positive`, `deck_isometry`, `Lift.warp_critical`, `Lift.return_block`, `Lift.active_ric`](Frame.lean) |
 | Energy comparison and right derivative of the infimum | [`Lift.support`, `squeeze`, `least_derivative`](Slope.lean) |
+| Uniform first-order transfer from velocity or tensor data | [`variation_derivative`](Variation.lean), [`tensor_derivative`](Tensor.lean) |
+| Quadratic bound from derivatives in time | [`TimeData`, `quadratic_estimate`](Quadratic.lean) |
 | All dimensions, all angles, and maximal decay with arbitrarily small positive gap | [`lifted_realization`, `prescribed_angles`, `extremal_gap`](Katz.lean) |
 
 ## Replay
@@ -36,7 +47,7 @@ lake build
 lake env python3 verify.py
 ```
 
-The last command recompiles all 14 local modules in a temporary directory and checks all eight printed dependency lists. The shorter command `lake env lean Katz.lean` after the build prints them again. The three construction results give
+The last command recompiles all 15 local modules in a temporary directory and checks all nine printed dependency lists. The shorter command `lake env lean Katz.lean` after the build prints them again. The three construction results give
 
 ```text
 'Katz.lifted_realization' depends on axioms: [propext, Classical.choice, Quot.sound]

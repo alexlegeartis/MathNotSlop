@@ -51,6 +51,24 @@ structure InitialVariation (G : Model m d) (g : ℝ → State m d → ℝ) : Pro
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ (c : Lift G) s, s ∈ Icc (0 : ℝ) 1 →
       |g t (c.state s) - (c.speedSq s - 2*t*c.ric s)| ≤ t * |ε t| * c.speedSq s
 
+theorem energy_error {g : State m d → ℝ} {t e : ℝ} (c : Lift G)
+    (hreg : ContinuousOn (fun s ↦ g (c.state s)) (Icc 0 1))
+    (ht : ∀ s, s ∈ Icc (0 : ℝ) 1 →
+      |g (c.state s) - (c.speedSq s - 2*t*c.ric s)| ≤ t * e * c.speedSq s) :
+    |energy g c - affine t c| ≤ t * e * c.E := by
+  have hb : IntervalIntegrable (fun s ↦ t * e * c.speedSq s) MeasureTheory.volume 0 1 :=
+    (continuous_const.mul c.speed_cont).intervalIntegrable _ _
+  have ha : IntervalIntegrable (fun s ↦ c.speedSq s - 2*t*c.ric s) MeasureTheory.volume 0 1 :=
+    (c.speed_cont.sub (continuous_const.mul c.ric_cont)).intervalIntegrable _ _
+  have h := norm_integral_le_of_norm_le (f := fun s ↦
+    g (c.state s) - (c.speedSq s - 2*t*c.ric s)) zero_le_one
+    (MeasureTheory.ae_of_all _ (fun s hs ↦ by
+      rw [Real.norm_eq_abs]
+      exact ht s ⟨hs.1.le, hs.2⟩)) hb
+  rw [Real.norm_eq_abs, integral_sub (hreg.intervalIntegrable_of_Icc zero_le_one) ha,
+    integral_const_mul, c.energy_eq, c.affine_eq] at h
+  exact h
+
 theorem variation_derivative {g : ℝ → State m d → ℝ} (hg : InitialVariation G g) :
     HasDerivWithinAt (fun t ↦ least (G := G) (energy (g t)))
       (-4 * ∑ j, G.θ j ^ 2) (Ioi 0) 0 := by
@@ -64,18 +82,7 @@ theorem variation_derivative {g : ℝ → State m d → ℝ} (hg : InitialVariat
     exact fun s hs ↦ hg.initial c s hs
   · filter_upwards [hg.regular, hr] with t hreg ht
     intro c
-    have hb : IntervalIntegrable (fun s ↦ t * |ε t| * c.speedSq s) MeasureTheory.volume 0 1 :=
-      (continuous_const.mul c.speed_cont).intervalIntegrable _ _
-    have ha : IntervalIntegrable (fun s ↦ c.speedSq s - 2*t*c.ric s) MeasureTheory.volume 0 1 :=
-      (c.speed_cont.sub (continuous_const.mul c.ric_cont)).intervalIntegrable _ _
-    have h := norm_integral_le_of_norm_le (f := fun s ↦
-      g t (c.state s) - (c.speedSq s - 2*t*c.ric s)) zero_le_one
-      (MeasureTheory.ae_of_all _ (fun s hs ↦ by
-        rw [Real.norm_eq_abs]
-        exact ht c s ⟨hs.1.le, hs.2⟩)) hb
-    rw [Real.norm_eq_abs, integral_sub ((hreg c).intervalIntegrable_of_Icc zero_le_one) ha,
-      integral_const_mul, c.energy_eq, c.affine_eq] at h
-    exact h
+    exact energy_error c (hreg c) (ht c)
 
 /-- Explicit evaluation on states. The kinematic data are independent of
 the choice of path used to supply a velocity. -/

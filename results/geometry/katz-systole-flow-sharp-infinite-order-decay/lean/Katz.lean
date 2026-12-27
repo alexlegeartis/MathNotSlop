@@ -1,4 +1,5 @@
 import Frame
+import Quadratic
 import Stable
 import Tensor
 
@@ -74,6 +75,7 @@ theorem extremal_gap (n : ℕ) (hn : 3 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
 #print axioms Katz.extremal_gap
 #print axioms Katz.variation_derivative
 #print axioms Katz.tensor_derivative
+#print axioms Katz.quadratic_estimate
 #print axioms Katz.Lift.warp_critical
 #print axioms Katz.Lift.return_block
 #print axioms Katz.deck_isometry
