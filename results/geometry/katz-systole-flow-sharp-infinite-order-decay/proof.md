@@ -40,11 +40,13 @@ For \(C^1\) lifts on \([0,1]\) with \(p(1)=A^kp(0)\), \(\tau(1)-\tau(0)=k\ne0\),
 H=\int_0^1|p'|^2,\qquad V=\int_0^1\frac{\tau'^2}{1+u},\qquad q=\int_0^1 u .
 \]
 
-For any metric, the infimum of energies on a loop class is the square of the infimum of lengths. Indeed \(L^2\le E\). Conversely, with \(\ell(s)\) the length up to \(s\), use the new parameter
+We may use \(C^1\) loops throughout. Subdivide a rectifiable loop into arcs in convex normal balls. Traverse each minimizing chord with zero endpoint speeds. This preserves the homotopy class without increasing length.
+
+In any metric \(L^2\le E\), and their infima in each class agree. Indeed, if \(\ell(s)\) denotes accumulated length, in the parameter
 \[
- r=\frac{\ell(s)+\varepsilon s}{L+\varepsilon},\qquad \varepsilon>0 .
+ r=\frac{\ell(s)+\varepsilon s}{L+\varepsilon},\qquad \varepsilon>0,
 \]
-The speed is now at most \(L+\varepsilon\), even if the original curve stops. Let \(\varepsilon\downarrow0\). This argument will let us work with all competitors throughout the flow.
+the speed is at most \(L+\varepsilon\), even at a stop. Let \(\varepsilon\downarrow0\).
 
 Weighted Cauchy–Schwarz gives \(V\ge k^2/(1+q)\), with \(q\le R^2\Theta^2\le1\). Thus \(V\ge2\) if \(|k|\ge2\). If \(|k|=1\), the periodic function \(e^{-ik\theta_j r}z_j(r)\) has Fourier coefficients which acquire factors \(i(2\pi l+k\theta_j)\) for \(e^{-ik\theta_j r}z'_j(r)\), by integration by parts. The moduli of these factors are at least \(\theta_j\). Parseval gives \(\int|z_j'|^2\ge\theta_j^2\int|z_j|^2\), so \(H\ge q\). In either case
 
@@ -147,7 +149,7 @@ Both sides agree to first order, so \((s^2)'_+(0)=-12ke^{-2c_k}\to-\infty\). Cha
 
 ## Lean verification
 
-The [Lean 4.36 theorem](lean/SharpFlow.lean) takes the dimension, angles and radius as inputs. It constructs the compact quotient and proves the [intrinsic systole expansion](lean/ActualFlow.lean) using the [short-time existence theorem of Liao and coauthors](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean). Lean checks the infimum over all noncontractible \(C^1\) loops, [Levi-Civita transport](lean/Holonomy.lean) on shortest \(C^2\) loops, [stable length per winding](lean/CyclicStable.lean), and the [sharp quartic inequality](lean/Latitude.lean) in lifted coordinates. The product identification, homological interpretation of stable length, universal index bound and Calabi argument remain on paper. The [verification guide](lean/README.md) lists the precise statements, conventions and replay commands.
+The [Lean 4.36 theorem](lean/SharpFlow.lean) takes the dimension, angles and radius as inputs. It constructs the compact quotient and proves the [intrinsic systole expansion](lean/ActualFlow.lean) using the [short-time existence theorem of Liao and coauthors](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean). Lean checks the infimum over all noncontractible \(C^1\) loops, [Levi-Civita transport](lean/Holonomy.lean) on shortest \(C^2\) loops, [stable length per winding](lean/CyclicStable.lean), and the [sharp quartic inequality](lean/Latitude.lean) in lifted coordinates. The product identification, comparison with rectifiable loops, homological interpretation of stable length, universal index bound and Calabi argument remain on paper. The [verification guide](lean/README.md) lists the precise statements, conventions and replay commands.
 
 ## AI Usage
 
