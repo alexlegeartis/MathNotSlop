@@ -9,3 +9,6 @@ The answers are **15 lines for the icosahedron and 9 for the dodecahedron**. The
 The earlier [Left to Solve formal statement](https://raw.githubusercontent.com/lefttosolve2/open-math-agents/77dcfa88ea18dd1bb1318abed10b344fc08772b2/statements/mo-302928.lean) and [proof](https://raw.githubusercontent.com/lefttosolve2/open-math-agents/77dcfa88ea18dd1bb1318abed10b344fc08772b2/proofs/mo-302928.lean) establish the known intervals, rather than the two exact values. We claim an independently reviewed mathematical proof, not a new Lean formalization, human peer review or a prize receipt.
 
 [LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib) · [Icosahedral verifier](verify_icosahedron.py) · [Dodecahedral verifier](verify_dodecahedron.py).
+## Reproduction
+
+Use Python 3.10+ with only the standard library, leaving assertions enabled. Run `python3 verify_icosahedron.py` and `python3 verify_dodecahedron.py`. Expected exact output: 318 support sets, 5616 variants, 25878 incompatible pairs, 112463 recursive calls; 20 vertices, 30 edges, 9 lines, crossing-free.

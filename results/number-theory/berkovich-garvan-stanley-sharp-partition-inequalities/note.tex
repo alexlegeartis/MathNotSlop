@@ -144,9 +144,13 @@ Here \(n\ge N/2\), \(A>2.67\), \(t\le.02\). Also
 Consequently \(f_r(n)/L_r(n)>(1-.20t)(1+.47t)>1\).
 
 \section{Exact finite check}
-The accompanying Python certificate \texttt{certificate.py} uses integer arithmetic to compute coefficients through 7000: multiply by \((1-q^j)^{-1}\) once and again for residues \(r,2,4,6,8-r\) modulo 8, truncating above degree 7000.
+For each \(r\), initialize the integer array \(a_0=1\), \(a_m=0\) for \(1\le m\le7000\). For each \(j=1,\dots,7000\), perform the update
+\[
+ a_m\leftarrow a_m+a_{m-j},\qquad m=j,j+1,\dots,7000,
+\]
+once, and twice in total if \(j\bmod 8\in\{r,2,4,6,8-r\}\). This multiplies the truncated generating function by \((1-q^j)^{-1}\) with the required multiplicity. Hence the resulting array satisfies \(a_m=f_r(m)\).
 All numeric comparisons use exact outward-rounded fixed-point arithmetic on scale \(Q=10^{50}\). Square roots use integer square roots. The alternating rational series for \(\pi=16\arctan(1/5)-4\arctan(1/239)\) supplies strict bounds, truncated after 42 and 16 terms respectively. Sine and cosine follow by half-angle radicals. Exponentials use 50 terms at argument \(x/512<1\) with tail less than \(3/51!<1/Q\), then nine outward-rounded squarings. Every comparison to the benchmark is an integer inequality with the correct rounding direction.
-All 7000 upper and 6999 lower comparisons pass. The minimum relative diagnostic margins are respectively greater than .0040 and .0056. Floating point is used only to print a diagnostic after the exact comparison.
+All 7000 upper and 6999 lower comparisons pass. The minimum relative diagnostic margins are respectively greater than .0040 and .0056. The comparisons themselves are exact.
 
 Thus both original inequalities hold for all stated indices.
 

@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the minimum numbers of straight lines supporting crossing-free straight-line plane drawings of the icosahedral and dodecahedral graphs: respectively 15 and 9. These close both intervals left by the question of Wolff and Ravsky in the Lviv Scottish Book (2017). For the icosahedron, a finite exhaustive certificate uses signs on vertices, the order in which a line meets the triangular face complex, and pairwise compatibility of those orders. For the dodecahedron, six explicit rational lines inside a triangle and the three boundary lines give a nine-line drawing. Two standalone standard-library Python verifiers certify the missing inequalities without numerical optimization.
+We determine the minimum numbers of straight lines supporting crossing-free straight-line plane drawings of the icosahedral and dodecahedral graphs: respectively 15 and 9. These close both intervals left by the question of Wolff and Ravsky in the Lviv Scottish Book (2017). For the icosahedron, a finite exhaustive certificate uses signs on vertices, the order in which a line meets the triangular face complex, and pairwise compatibility of those orders. For the dodecahedron, six explicit rational lines inside a triangle and the three boundary lines give a nine-line drawing. The missing inequalities are certified by exact finite enumeration and rational arithmetic.
 \end{abstract}
 \begin{slopquestion}
 \emph{Find the minimum number of straight lines needed to cover a crossing-free straight-line drawing of the icosahedron} and likewise the dodecahedron.
@@ -51,14 +51,14 @@ For each remaining assignment, construct a finite graph as follows. Its possible
 \end{itemize}
 These rules are exactly the intersection of a line with a nondegenerate geometric triangle. Consequently, in any actual straight-line drawing, the graph constructed from its signs is the subdivision of the intersection of the line with the outer triangle. That intersection is one nontrivial segment. The graph must be a connected path with exactly two degree-one nodes on the outer boundary, and it must contain every zero vertex. This remains true if part of the trace coincides with triangulation edges, which are inserted only once.
 
-Retain assignments satisfying these necessary conditions. Record the ordered list of zero vertices obtained by following the path in either direction. A \emph{support} is the set \(S\) of vertices incident with an edge joining two zeros. The edge set covered by the line is exactly the induced edge set \(E(G[S])\): its endpoints lie on the line, and every edge on the line has two zero endpoints. The verifier retains all sign-and-order variants for any one support, including variants with additional isolated zero vertices. We do not assume that every retained assignment can be realized.
+Retain assignments satisfying these necessary conditions. Record the ordered list of zero vertices obtained by following the path in either direction. A \emph{support} is the set \(S\) of vertices incident with an edge joining two zeros. The edge set covered by the line is exactly the induced edge set \(E(G[S])\): its endpoints lie on the line, and every edge on the line has two zero endpoints. Retain all sign-and-order variants for any one support, including variants with additional isolated zero vertices. We do not assume that every retained assignment can be realized.
 
 \subsection{Compatibility and the exact-cover search}
 Two distinct actual supporting lines can share at most one vertex. Furthermore, the affine equation of either line restricts to an affine function on the other. Along the latter's ordered zero-vertex list, its signs must therefore be weakly monotone in one direction or the other. This includes the case of parallel lines (constant signs). The condition applies in both directions. Declare two supports incompatible if they share two or more support vertices, or if \emph{no} pair of their retained variants has at most one common zero and satisfies both monotonicity tests. These are only necessary conditions, so the resulting finite relaxation still contains every actual line cover.
 
 A drawing with at most fourteen lines would give at most eleven compatible non-boundary supports covering the twenty-seven non-boundary edges exactly once. Distinct support lines cannot cover the same edge. Nine of these edges meet an outer vertex, and they must occupy nine distinct non-boundary lines: a line through one outer vertex can contain at most one inward ray along an edge, and a line through two outer vertices is a boundary line.
 
-The accompanying file \texttt{verify\_icosahedron.py} enumerates the sign assignments and uses the following recursion on uncovered edges \(U\), available supports \(B\), and remaining line budget \(k\). Write \(E_s\) for the edges of support \(s\) and \(A_s\) for the other supports compatible with \(s\). If \(U\) is empty, the search succeeds. Otherwise it rejects \(k=0\), more than \(k\) remaining outer-incident edges, or a count of remaining edges larger than the total size of the \(k\) largest available supports (also using the checked bound \(|E_s|\le5\)). It rejects an uncovered edge with no available support. Choose an uncovered edge with the fewest available supports and, for each such \(s\), recurse on
+Enumerate the sign assignments and apply the following recursion on uncovered edges \(U\), available supports \(B\), and remaining line budget \(k\). Write \(E_s\) for the edges of support \(s\) and \(A_s\) for the other supports compatible with \(s\). If \(U\) is empty, the search succeeds. Otherwise it rejects \(k=0\), more than \(k\) remaining outer-incident edges, or a count of remaining edges larger than the total size of the \(k\) largest available supports (also using the checked bound \(|E_s|\le5\)). It rejects an uncovered edge with no available support. Choose an uncovered edge with the fewest available supports and, for each such \(s\), recurse on
 \[
                          (U\setminus E_s,\ B\cap A_s,\ k-1).
 \]
@@ -115,7 +115,7 @@ Vertex 17 is the intersection of line 0 with \(BC\), and vertex 19 is the inters
 \[
  \{5,15\},\quad\{12,16\},\quad\{2,17\},\quad\{9,18\},\quad\{11,19\}.
 \]
-These lie on lines 2, 4, 0, 3 and 5, respectively. All twenty vertices are distinct. All included interior edges lie between consecutive intersections of their support lines, and the inward edges continue from extreme intersections to the boundary. Since every pairwise intersection of the six lines is an interior labeled vertex, an intersection cannot lie in the interior of an included segment. The boundary edges meet inward edges only at their labeled endpoints. Alternatively, the attached exact rational verifier checks every edge pair for a proper crossing and every nonincident vertex for lying on an edge. The latter also excludes collinear overlapping edges. The edge sets use only the six named lines and the three triangle sides.
+These lie on lines 2, 4, 0, 3 and 5, respectively. All twenty vertices are distinct. All included interior edges lie between consecutive intersections of their support lines, and the inward edges continue from extreme intersections to the boundary. Since every pairwise intersection of the six lines is an interior labeled vertex, an intersection cannot lie in the interior of an included segment. The boundary edges meet inward edges only at their labeled endpoints. An exact rational check of every edge pair for a proper crossing and every nonincident vertex for lying on an edge confirms these assertions. The latter also excludes collinear overlapping edges. The edge sets use only the six named lines and the three triangle sides.
 
 The graph is the generalized Petersen graph \(G(10,2)\), i.e. the dodecahedral graph. Explicitly, taking its usual labeling with edges
 \[
@@ -126,23 +126,16 @@ the isomorphism to our drawing, in order of its labels, is the permutation
 \[
  (0,3,1,11,19,18,17,2,13,4,7,14,5,10,15,9,16,6,12,8).
 \]
-The file \texttt{verify\_dodecahedron.py} checks this equality of edge sets, all rational coordinates, the intersection orders, triangle interior inequalities, crossing-freeness and line coverage using Python's standard-library \texttt{Fraction}. Hence \(L(D)\le9\), proving the theorem.
+These claims follow by exact rational arithmetic: compare edge sets under the displayed permutation, order intersection coordinates on each line, test the triangle inequalities, and test each edge pair and nonincident vertex by determinants. Hence \(L(D)\le9\), proving the theorem.
 
 \section{Related Work}
 The prior bounds from~\cite{kryven2019} are essential: we use their 15-line construction and 9-line lower bound. The present result supplies exactly their missing two inequalities. A recently posted Lean development~\cite{lts2026}, pending review in Left to Solve at the time of our check, proves the old interval statements, including existence of minima in them; its statement and proof at the cited immutable revision do not determine their values. We credit that formalization, not as a proof of the exact minima. Our certificate is an executable finite proof of the lower bound, not a Lean formalization. No results about maximal contiguous segment counts, vertex-only covers or spatial line covers are asserted. Both exact values answer one joint original question, not two separately offered prizes.
 
 \section*{AI Usage}
-OpenAI Dot developed the sign-and-trace exclusion, the exact verifiers and rational dodecahedral drawing; it checked the original literature and current mathematical catalogues.
+OpenAI Dot developed the sign-and-trace exclusion, the exact enumeration and rational dodecahedral drawing; it checked the original literature and current mathematical catalogues.
 
 \section*{AI Reviewers}
-An independent OpenAI Dot reviewer checked the original question and both proofs, and replayed both verifiers. No human peer review or formal verification of the new bounds is asserted.
-
-\section*{Reproduction}
-Both scripts use Python 3.10+ and the standard library. Run with assertions enabled:
-\begin{verbatim}
-python3 verify_icosahedron.py
-python3 verify_dodecahedron.py
-\end{verbatim}
+An independent OpenAI Dot reviewer checked the original question and both proofs, and independently checked both exact certificates. No human peer review or formal verification of the new bounds is asserted.
 
 \bibliographystyle{plain}
 \bibliography{refs}

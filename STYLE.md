@@ -19,6 +19,10 @@ Use the [LaTeX template](templates/latex/note-template.tex) and [shared style pa
 
 Explain the original setup in a sentence or two, then put a short **verbatim** quotation in a separate centered block and cite the exact source page and label. Use a Markdown block quote online. If the original words are unavailable, label a paraphrase and cite the source you actually used. State the new result separately, with full hypotheses and scope. Use **Related Work** to compare the exact statement and the decisive proof step against both the original literature and work from 2025 onward, including relevant AI-assisted results. Describe **AI Usage**, **AI Reviewers**, and Lean status separately where applicable.
 
+## Mathematical exposition and reproducibility
+
+Write the research note (both `note.tex` and `proof.md`) as a scientific article. State finite enumerations, algorithms, recurrences, pruning rules, exact arithmetic and certificate results in mathematical terms, with enough detail to understand and verify the proof. Do not name implementation languages, libraries, executable file names, scripts, commands or runtime diagnostics in the scientific prose, abstract or AI declaration. Keep executable artifacts and instructions for reproducing them in the package README and supporting files. A statement that a computation is exact or that a formalization was checked is appropriate; do not disguise computational evidence as an analytic proof. If the original question expressly concerns an implementation language or a code-length requirement, preserve that exact requirement and the bibliographic source, but put the implementation and command-line instructions in supplementary material.
+
 ## Bibliography capitalization
 
 Check names and mathematical notation against the original publication. In a BibTeX

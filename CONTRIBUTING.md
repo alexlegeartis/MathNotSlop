@@ -23,6 +23,8 @@ Use the README catalogue's Status cell for the precise scope and what remains op
 
 ## Related Work
 
+Keep the scientific PDF and Markdown proof free of implementation-language and file-name details. Describe the mathematical algorithm and exact certificate in the note; put code and reproduction instructions in the package README and supporting artifacts. Preserve language-specific requirements only when part of the exact original problem. See [STYLE.md](STYLE.md#mathematical-exposition-and-reproducibility).
+
 Include a dedicated Related Work section in both the PDF and the Markdown proof. Compare the exact statement and the main proof step against the original literature and work from 2025 onward through the date of publication, including AI-assisted preprints and equivalent formulations. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
 
 Follow the [bibliography capitalization guide](STYLE.md#bibliography-capitalization) when preparing references. Protect names in BibTeX titles and verify the rendered bibliography.

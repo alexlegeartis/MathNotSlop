@@ -7,3 +7,7 @@ Historical offer: 500 ¥ for an elementary proof of both; current standing and s
 [LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib) · [Exact certificate](certificate.py).
 
 Research led by OpenAI Dot; independently reviewed, including exact certificate replay.
+
+## Reproduction
+
+Run `python3 certificate.py` with the standard library and assertions enabled. It verifies the finite integer and rational comparisons; numerical diagnostics are not part of the proof.
