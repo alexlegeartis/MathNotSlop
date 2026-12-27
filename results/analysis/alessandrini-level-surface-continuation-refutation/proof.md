@@ -1,36 +1,77 @@
-> Paraphrased original question: For a connected open domain in $\mathbb R^n$, a symmetric uniformly elliptic Lipschitz coefficient A, and two nonconstant solutions of $\operatorname{div}(A\nabla u)=0$, does vanishing of one solution on a connected smooth hypersurface together with vanishing of the other on a relatively open proper subset imply that both vanish on the entire hypersurface?
+Let $u,v$ be nonconstant solutions of $\operatorname{div}(A\nabla w)=0$ in a connected open set $\Omega\subset\mathbb R^n$, $n\ge2$. The symmetric matrix $A$ is uniformly elliptic and Lipschitz on all of $\mathbb R^n$. Let $S\subset\Omega$ be a connected smooth hypersurface and $\Sigma$ a proper relatively open subset of $S$.
 
-> Source: [original question](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=3).
+> “Suppose $u=0$ on $S$ and $v=0$ on $\Sigma$. Is it true that $v=0$ on all of $S$?”
+>
+> [Giovanni Alessandrini, Problem 3.1, p. 593](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=3), with equations (2)–(4) on pp. 592–593.
 
+**The answer is no.** A counterexample exists in the plane with both gradients nonzero throughout $\Omega$ and $A-I$ smooth, compactly supported and arbitrarily small in any prescribed finite $C^k$ norm.
 
-# A smooth counterexample
+# Prescribing the trace
 
-Let $\Omega=(-1,1)^2$, $\varepsilon=10^{-5}$, and define the smooth function $$f(x)=\begin{cases}\varepsilon e^{-1/x},&x>0,\\0,&x\le0.\end{cases}$$ Choose a smooth cutoff $\psi$ on $\mathbb R$ that agrees with $y$ for $|y|\le1$, has support in $[-2,2]$, and satisfies $|\psi|\le2$. On $\mathbb R^2$ put $$A(x,y)=\begin{pmatrix}1&-f''(x)/2\\
- -f''(x)/2&1+\psi(y)f'''(x)/2\end{pmatrix}.$$ All derivatives of $f$ are bounded: on $x>0$ they are finite linear combinations of terms $x^{-j}e^{-1/x}$, smoothly flat at $0$. In particular, writing $t=1/x>0$ and using $t^j e^{-t}\le j!$, we have $$|f''|\le\varepsilon(4!+2\cdot3!)=36\varepsilon,\qquad
- |f'''|\le\varepsilon(6!+6\cdot5!+6\cdot4!)=1584\varepsilon .$$ The maximum absolute row sum of $A-I$ is at most $(18+1584)\varepsilon<1/2$. Symmetry therefore yields $\tfrac12|\xi|^2\le\xi^\top A\xi\le\tfrac32|\xi|^2$ globally. Bounded first derivatives of $A$ yield a global Lipschitz constant. The perturbation can be made arbitrarily small in any prescribed finite $C^k$ norm by decreasing $\varepsilon$.
+On $\Omega=(-1,1)^2$, take $\varepsilon>0$ and set
 
-Set $$u(x,y)=y,\qquad v(x,y)=(x+2)y+f(x).$$ On $\Omega$, $\psi(y)=y$. The divergence of each column of $A$ is zero: $\partial_x A_{11}+\partial_y A_{21}=0$ and $\partial_x A_{12}+\partial_y A_{22}=-f'''/2+f'''/2=0$. Consequently $$\operatorname{div}(A\nabla u)=0,\qquad
- \operatorname{div}(A\nabla v)=A:D^2v=f''+2A_{12}=0 .$$ Both functions are nonconstant, with nonzero gradients everywhere in $\Omega$ since $u_y=1$ and $v_y=x+2>1$. Let $$S=(-1,1)\times\{0\},\qquad \Sigma=(-1,0)\times\{0\}.$$ Then $S$ is a connected smooth hypersurface, precisely the zero set of $u$ inside $\Omega$, and $\Sigma$ is a relatively open proper subset. On $S$ we have $v(x,0)=f(x)$, which vanishes for $x<0$ and is strictly positive for $x>0$. This gives the required counterexample. In higher dimensions, take the product box, append an identity block to $A$, and leave $u,v$ independent of the additional coordinates. The same calculation gives a counterexample in every dimension $n\ge2$.
+$$
+u=y,\qquad v=(x+2)y+2\varepsilon g(x),\qquad
+g(x)=\begin{cases}e^{-1/x},&x>0,\\0,&x\le0.\end{cases}
+$$
 
-Ordinary elliptic unique continuation is not contradicted: our solutions vanish on a hypersurface, not on an ambient open set, and the coefficients satisfy the usual regularity hypotheses. The original paper's separate homogeneous Laplacian assertion and other prize problems are not at issue.
+On $x>0$ each derivative of $g$ is a polynomial in $1/x$ times $e^{-1/x}$, hence tends to zero as $x\downarrow0$. Thus $g$ is smooth.
+
+The mixed derivative $v_{xy}=1$ lets us cancel $v_{xx}=2\varepsilon g''$ by choosing $A_{12}=-\varepsilon g''$ and $A_{11}=1$. We choose $A_{22}$ to make the second column divergence free. To extend this choice globally, take a smooth compactly supported cutoff $\chi$ equal to one on $[-1,1]^2$ and put
+
+$$
+B(x,y)=\chi(x,y)\begin{pmatrix}0&-g''(x)\\-g''(x)&y g'''(x)\end{pmatrix},
+\qquad A=I+\varepsilon B.
+$$
+
+In $\Omega$ the first column has zero divergence, and the second has divergence $-\varepsilon g'''+\varepsilon g'''=0$. Hence for any smooth $w$,
+
+$$
+\operatorname{div}(A\nabla w)=A_{11}w_{xx}+2A_{12}w_{xy}+A_{22}w_{yy}.
+$$
+
+For $u$ every term is zero. For $v$ the first two terms cancel and $v_{yy}=0$. Both gradients are nonzero since $u_y=1$ and $v_y=x+2>1$.
+
+The full zero set of $u$ in $\Omega$ is the connected smooth segment $S=(-1,1)\times\{0\}$. Its nonempty proper subset $\Sigma=S\cap\{x<0\}$ is relatively open. The trace $v(x,0)=2\varepsilon g(x)$ vanishes on $\Sigma$ but is positive at $(1/2,0)$.
+
+# Global bounds
+
+Since $B$ is smooth with compact support, all its derivatives are bounded. In particular $A$ is globally Lipschitz, as required by (4). For any fixed $k$, choose $\varepsilon>0$ so that $A-I$ is as small as desired in $C^k$ and each entry of $A-I$ has absolute value at most $1/4$. Then
+
+$$
+|\xi^\top(A-I)\xi|\le \tfrac14(|\xi_1|+|\xi_2|)^2\le \tfrac12|\xi|^2,
+$$
+
+so (3) holds with $K=2$. Neither solution vanishes on an ambient open set.
+
+For $n>2$ use the product box $(-1,1)^n$, append an identity block to $A$, and keep both functions independent of the new coordinates. Take products of $S$ and $\Sigma$ with $(-1,1)^{n-2}$. All hypotheses persist.
 
 # Related Work
 
-Alessandrini (Alessandrini 2020, Problem 3.1) attributes the problem to his earlier work with Favaron (Alessandrini and Favaron 2000). His nonsmooth nodal-set example for the Laplacian is distinct: our hypersurface is a straight line and both gradients are nonzero. We found no matching smooth-coefficient counterexample in targeted searches of later literature, including work from 2025 onward, or recent public AI proof catalogues; this is not a priority guarantee.
+[Alessandrini, §3](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=2) credits his 2000 paper with Favaron for the question. His Laplacian example joins two rays at a corner. Here the surface is straight and $A$ varies. [Terracini, Tortone and Vita, Theorem 1.1](https://arxiv.org/pdf/2404.06980v3#page=4) estimate $v/u$ assuming $\{u=0\}\subseteq\{v=0\}$. Agreement on a patch does not imply this inclusion.
+
+# Lean verification
+
+Lean 4.33.1 checks the [planar counterexample](https://github.com/alexlegeartis/MathNotSlop/blob/f1ef8d54189187eccc7b8a5087e904104e286765/results/analysis/alessandrini-level-surface-continuation-refutation/lean/Alessandrini.lean#L293) and the [finite-order strengthening](https://github.com/alexlegeartis/MathNotSlop/blob/f1ef8d54189187eccc7b8a5087e904104e286765/results/analysis/alessandrini-level-surface-continuation-refutation/lean/Alessandrini.lean#L279), including both equations and the global bounds. The [reproduction instructions](lean/README.md) list the declarations for each hypothesis and the axioms reported by Lean. The product extension for $n>2$ is proved here only on paper.
 
 # AI Usage {#ai-usage .unnumbered}
 
-Mathematical construction generated by OpenAI Dot; independently mathematically reviewed by the coordinating Dot. No human or Lean verification claimed. Original noncash offer is explicitly recorded in the source; no contact, recognition, or award claim. No human peer review or formal kernel verification is asserted.
+OpenAI Dot developed the construction. OpenAI Codex simplified the cutoff argument and wrote the Lean proof.
 
 # AI Reviewers {#ai-reviewers .unnumbered}
 
-Independent root mathematical/source review PASS. Exact Eqs. (2)--(4), global Lipschitz and uniform ellipticity, all smooth hypersurface conditions, global cutoff, explicit derivative and row-sum bounds verified. Fresh main README and full LTS solved corpus checked; no exact match found. Eve and Evidence Press no relevant records; ProbXiv only unrelated Alessandrini--Bassanelli and survey references. Indexed prior literature and modern archives no exact counterexample found. Original 2020 source verified; earlier 2000 formulation is attributed by the author, not independently read in full.
+A separate OpenAI Dot review covered the original argument and source. No human peer review is claimed.
 
+# Source and citation
+
+[Alessandrini, p. 593](https://rendiconti.dmi.units.it/volumi/52/031.pdf#page=3) offered three Havana cigars. Current availability is unknown. This note belongs to the [SLOP collection](https://mathnotslop.github.io/overview/).
 
 # References
 
-Alessandrini, Giovanni. 2020. "A small collection of open problems." *Rendiconti Dell'Istituto Di Matematica Dell'Università Di Trieste* 52: 591--600. <https://doi.org/10.13137/2464-8728/30921>.
+Alessandrini, Giovanni. 2020. [A small collection of open problems](https://doi.org/10.13137/2464-8728/30921). *Rendiconti dell’Istituto di Matematica dell’Università di Trieste* 52, 591–600.
 
-Alessandrini, Giovanni, and Alberto Favaron. 2000. "Sharp stability estimates of harmonic continuation along lines." *Mathematical Methods in the Applied Sciences* 23 (12): 1037--56.
+Alessandrini, Giovanni, and Alberto Favaron. 2000. [Sharp stability estimates of harmonic continuation along lines](https://doi.org/10.1002/1099-1476%28200008%2923%3A12%3C1037%3A%3AAID-MMA150%3E3.0.CO%3B2-B). *Mathematical Methods in the Applied Sciences* 23 (12), 1037–1056.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
+Kravatskiy, Alexey, and Ivan Oseledets. 2026. [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+Terracini, Susanna, Giorgio Tortone, and Stefano Vita. 2025. [A priori regularity estimates for equations degenerating on nodal sets](https://arxiv.org/abs/2404.06980v3). arXiv:2404.06980v3.
