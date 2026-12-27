@@ -69,7 +69,7 @@ Set \(H(x,y)=h(x)\). Its squared \(L^2(\rho)\) norm equals \(\int |h|^2\,d\mu>0\
 =\int h(x)x^\alpha\,dN_k
 =\nu_k\int h(x)x^\alpha\,d\mu=0.
 \]
-Cauchy–Schwarz ensures absolute integrability of the first integrand, because H and every monomial belong to \(L^2(\rho)\); thus the signed pushforward identity applies. We obtain a nonzero orthogonal element for the entire complex polynomial subspace in \(L^2(\rho)\). Since ρ was arbitrary, the theorem follows.
+Cauchy–Schwarz ensures absolute integrability of the first integrand, because H and every monomial belong to \(L^2(\rho)\); thus the signed pushforward identity applies. We obtain a nonzero orthogonal element for the entire complex polynomial subspace in \(L^2(\rho)\). For every real polynomial \(q\), put \(H_q(x,y)=h(x)q(y)\). From \(M_q=c_q\mu\) we obtain \(\|H_q\|^2_{L^2(\rho)}=c_q\|h\|^2_{L^2(\mu)}\), where \(c_q=\int q^2\,d\nu\). Expanding \(q\) and applying \(N_k=\nu_k\mu\) shows that \(H_q\) is orthogonal to all monomials. Integrability follows from Cauchy–Schwarz. Every nonzero \(q\) has \(c_q>0\), so these witnesses span an infinite-dimensional subspace for every representative. The theorem follows.
 
 ## Related Work and scope
 
