@@ -67,7 +67,9 @@ For the $n$-th forward pair choose $N=2n+C+1>a_n^g$, count the $g$-occurrences i
 
 # Related Work
 
-Nivasch's bounded offsets and reflection contraction are prior; his logarithmic algorithm assumes convergence. We instead retain the true state and exploit repeated local factors. Friedman--Landsberg (Friedman and Landsberg 2009) study strip geometry; Landman (Landman 2002) establishes fixed-coordinate periodicity. Neither gives the factor-complexity or sublinear theorem. Our two answers share one mechanism, not two independent discoveries.
+[Vincent Zhu](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-two/paper.tex) independently posted a 6,711-state Fibonacci rule for Grundy value two on 26 December 2026 at 07:05 UTC, before this note. It gives logarithmic arithmetic complexity for that value. Our uniform fixed-cutoff theorem is an alternative, weaker complexity bound for value two; the contribution addressing the third challenge is the unconditional sublinear bound for value three. We make no priority or prize claim for value two.
+
+Nivasch's bounded offsets and reflection contraction are prior; his logarithmic algorithm assumes convergence. We instead retain the true state and exploit repeated local factors. Friedman--Landsberg (Friedman and Landsberg 2009) study strip geometry; Landman (Landman 2002) establishes fixed-coordinate periodicity. Neither gives the factor-complexity or sublinear theorem. The fixed-cutoff bounds share one mechanism.
 
 The accompanying `check.py` checks four compressed scans and a $44\times44$ direct mex board. The algorithmic bound uses exact tries and comparison trees, rather than Python's hash tables. No benchmark or payout is claimed.
 

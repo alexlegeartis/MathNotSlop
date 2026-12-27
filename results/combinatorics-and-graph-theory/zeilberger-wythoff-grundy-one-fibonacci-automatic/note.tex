@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A 164-state table computes the $n$th Grundy-one pair in Wythoff's game from the Fibonacci digits of $n$. To test a position, it suffices to try seven indices. The proof reduces the game recurrence to a question about inversions in a permutation of the diagonals. Every possible obstruction is visible in eleven consecutive table states. Lean checks the reduction, the finite certificate and a separate two-track recognizer.
+A 164-state table computes the $n$th Grundy-one pair in Wythoff's game from the Fibonacci digits of $n$. To test a position, it suffices to try seven indices. The proof reduces the game recurrence to a question about inversions in a permutation of the diagonals. Every possible obstruction is visible in eleven consecutive table states. Lean checks the reduction, the finite certificate and a separate two-track recognizer. Zhu published a finite-state characterization earlier; this note gives an alternative formalized proof.
 \end{abstract}
 
 A move removes a positive number of tokens from one pile or the same positive number from both. The Grundy value $G(x,y)$ is the least nonnegative integer missing among the values of the resulting positions. Put $\phi=(1+\sqrt5)/2$ and $p_n=\lfloor\phi n\rfloor$. The zero positions are $(p_n,p_n+n)$ and their reflections, $n\ge0$~\cite{wythoff1907}. Zeilberger asked for a counterpart to this formula.
@@ -108,9 +108,11 @@ For the converse, group possible live states by first input word. A certificate 
 Lean 4.33.1 checks both algorithms and the mex induction. Run \texttt{lake build} in \texttt{lean/} and see \texttt{Wythoff.lean} for the statements. The separate \texttt{node check.js} verification checks the same mex identity by a product of 40,497 states. The Lean proof does not rely on that search.
 
 \section{Related Work}
+Vincent Zhu~\cite{zhu2026one} independently posted a finite-state rule for Grundy value one on 26 December 2026 at 07:05 UTC, before the first public version of this note. Our 164-state table and Lean-checked proof are an alternative construction and formalization, not a priority claim for the characterization. The historical prize is not claimed here.
+
 Blass and Fraenkel~\cite[Theorem 5.6 and Corollary 5.13]{blass1990} bounded the displacement of one-positions and gave a recursive algorithm. Nivasch~\cite[p.~382 and \S3.4]{nivasch2009} explains the unresolved work per level and gives a logarithmic algorithm conditional on his Conjecture~3.10. Our fixed table avoids that hypothesis and leaves the convergence question open.
 
-Mignoty et al.~\cite[\S2]{mignoty2025} use Fibonacci automata for classical zero positions and redundant moves. Renard and Rigo~\cite[\S\S2,6]{renard2026} treat games with changed terminals or blocking. The inversion test here handles value one under the original moves. By Miyadera, Manabe and Fukui~\cite[Corollary~2]{miyadera2025}, outside $[0,8]^2$ the same test detects losing positions with a pass available in their game. We address only the first 2012 challenge, with its historical \$25 offer. Priority, eligibility and payment are unconfirmed.
+Mignoty et al.~\cite[\S2]{mignoty2025} use Fibonacci automata for classical zero positions and redundant moves. Renard and Rigo~\cite[\S\S2,6]{renard2026} treat games with changed terminals or blocking. The inversion test here handles value one under the original moves. By Miyadera, Manabe and Fukui~\cite[Corollary~2]{miyadera2025}, outside $[0,8]^2$ the same test detects losing positions with a pass available in their game. We address only the first 2012 challenge, with its historical \$25 offer. Eligibility and payment are unconfirmed.
 
 \section*{AI Usage}
 OpenAI Dot developed the table and original product proof. OpenAI Codex (GPT-6) developed the block and two-track certificates, formalized the result and revised this note.

@@ -22,3 +22,5 @@ The 08:35 UTC refresh normalizes 344 further prospective observations, including
 
 
 The 09:35 UTC refresh includes logged prospective events through shard 000075, including the verified public Lean proof of Erdős–Soifer and Hawkins. The separate seed registry includes the three additional historical Zeilberger offers (two prior low-Grundy cases have one joint attempt record, not two inferred independent attempts). These tasks remain unresolved in the registry pending verified results. No awards or payment are confirmed.
+
+The 10:18 UTC priority correction separately records earlier Vincent Zhu finite-state solutions for Wythoff values one and two, posted 26 December 2026 at 07:05 UTC; neither prize is claimed. Value three and the arbitrary-value algorithm have exact published mathematical results, but sponsor eligibility and acceptance are unconfirmed.

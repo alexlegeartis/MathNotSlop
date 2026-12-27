@@ -95,6 +95,8 @@ For the converse [567 lists of live states](lean/Wythoff/Tracks.lean) group runs
 
 ## Related Work
 
+[Vincent Zhu](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.tex) independently posted a finite-state rule for Grundy value one on 26 December 2026 at 07:05 UTC, before the first public version of this note. Our 164-state table and Lean-checked proof are an alternative construction and formalization, not a priority claim for the characterization. The historical prize is not claimed here.
+
 [Blass and Fraenkel, Theorem 5.6 and Corollary 5.13](https://doi.org/10.1016/0304-3975(90)90098-3) bounded the displacement of one-positions and gave a recursive algorithm. [Nivasch, p. 382 and §3.4](https://library.slmath.org/books/Book56/files/43nivasch.pdf) explains the unresolved work per level and gives a logarithmic algorithm under his Conjecture 3.10. The fixed table here avoids that hypothesis. The convergence question remains open in this work.
 
 [Mignoty et al. (2025), §2](https://doi.org/10.1007/s00182-025-00953-3) use Fibonacci automata for classical zero positions and redundant moves. [Renard and Rigo (2026), §§2 and 6](https://cs.uwaterloo.ca/journals/JIS/VOL29/Rigo/rigo5.pdf) treat changed terminals and blocking. The inversion test here handles value one with the original moves. By [Miyadera, Manabe and Fukui (2025), Corollary 2](https://math.colgate.edu/~integers/zg4/zg4.pdf), outside $[0,8]^2$ the same test detects losing positions with a pass available in their game.
