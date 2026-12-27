@@ -5,7 +5,7 @@ Boros, Gurvich, and Meshulam introduced three models of measured difference grap
 
 # Related Work
 
-Boros, Gurvich, and Meshulam showed that every graph is realizable for some threshold in each of their three models. They obtained logarithmic lower bounds on the required threshold in the maximum and average models, but did not know a graph failing in the minimum model at threshold two (Boros, Gurvich, and Meshulam 2000, 2004). We answer precisely that question, not the fixed-label-size problem in the same REGS entry. The measured model is also distinct from the classical bipartite graphs bearing the same name.
+Boros, Gurvich, and Meshulam showed that every graph is realizable for some threshold in each of their three models. They obtained logarithmic lower bounds on the required threshold in the maximum and average models, but did not know a graph failing in the minimum model at threshold two (Boros, Gurvich, and Meshulam 2000, 2004). [Balogh and Prince (2009, published online 2010)](https://doi.org/10.1007/s00373-010-0875-3) proved that, for every fixed threshold, almost all sufficiently large graphs have minimum-difference threshold above it. [Füredi and Kantor (2018)](https://doi.org/10.1137/17M1114703) strengthened the quantitative bounds for bipartite graphs. Thus the original threshold-two question was already answered negatively. We retain a self-contained explicit Hadamard-based witness using an ordered six-vertex obstruction; no priority for explicit witnesses is claimed. The fixed-label-size problem is not addressed.
 
 
 
@@ -63,3 +63,8 @@ West, Douglas B. 2010. “Difference Graphs.” Combinatorics REGS 2010 problem 
 
 
 
+
+
+Balogh, József, and Noah Prince. 2009. Minimum difference representations of graphs. *Graphs and Combinatorics* 25(5), 647–655. https://doi.org/10.1007/s00373-010-0875-3.
+
+Füredi, Zoltán, and Ida Kantor. 2018. Kneser ranks of random graphs and minimum difference representations. *SIAM Journal on Discrete Mathematics* 32(2), 1016–1028. https://doi.org/10.1137/17M1114703.

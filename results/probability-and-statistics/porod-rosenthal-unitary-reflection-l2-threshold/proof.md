@@ -1,40 +1,182 @@
-# Porod–Rosenthal 1994 prize problem: exact time to L² for random unitary reflections
-Mathematical result independently reviewed on December 25, 2026. One historical prize question and its broader companion formulation. Sharp global theorem using a contour argument that handles highly unequal weights.
-## Primary and priority
-Ursula Porod and Jeffrey Rosenthal, March 24, 1994, OPEN PROBLEM! PRIZE: FREE DINNER!!, https://probability.ca/jeff/ftpdir/open.pdf (one page). They ask when the displayed positive sum over strictly increasing integer λ_1<...<λ_N with alternating fraction numerator binom(−λ_j−a+N−2,N−2−2a), λ_j≤a, raised to 2k and multiplied by Vandermonde squared converges, for integers 0≤a≤(N−1)/2. Companion notes “Time to L² for certain random walks on compact Lie groups” (1994), https://probability.ca/jeff/ftpdir/L2.pdf pp.1–2, ask for conditions on k as function of exponent and N giving L² density when a (their exponent notation) is any integer 0..N−1; angle density proportional to sin^a(θ/2), conjugating diag(e^(iθ),1,...,1) by Haar unitary. Exact displayed binomial and their asserted lower bound (N²−N+1)/(2(a+1)) independently visually verified companion p.2 via web screenshot, not OCR error. Their sum parameter a is HALF of the angular exponent in the displayed even-exponent formula: we use b for true angular exponent (so b=2a in prize). The stated lower bound is consistent if a there denotes angular exponent, not the half-exponent in the numerator. Indeed on their one-dimensional ray (−M,M,2M,...,(N−1)M), a single summand has exponent N(N−1)−2k(2a+1) when N−2−2a≥0. Example N=10,a=1,k=17: literal prize sum converges by our theorem, while using a+1 in the asserted bound would incorrectly predict divergence. We do not interpret this as mathematical misconduct: variable reuse in the notes.
-Prior: Porod, "L₂-lower bounds for a special class of random walks", PTRF 101 (1995), 277–289, DOI10.1007/BF01375829 (primary https://link.springer.com/content/pdf/10.1007/BF01375829.pdf), Theorem3.1 and §4 Example2(a) general subgroup-Haar lower bounds including our angular uniform b=0. Porod, "The cut-off phenomenon for random reflections II: Complex and quaternionic cases", PTRF104 (1996)181–209, DOI10.1007/BF01247837, primary full text https://www.academia.edu/5877390/The_out_off_phenomenon_for_random_reflections_II_Complex_and_quaternionic_cases, Remark1.2 documents order N² lower for b=0 and mixing at (1/2)N log N+O(N) for b=N−1, §3 gives Weyl character and dimension, credited. Neither is exact time to finite L² for all angular powers. Porod–Zelditch 1995/1998/2000 “Semi-classical Limit for Random Walks” preprint (https://citeseerx.ist.psu.edu/document?doi=703a64d1d1c285ded57ff00e3a1f07744aa46d78&repid=rep1&type=pdf) §4.4 is discrete rational Harper walk on U(q) (not this conjugation-angle law); follow-up DOI10.3233/asy-1998-306 §abstract treats positively curved hypersurfaces/regular conjugacy classes under clean convolution or along rays. Rank-one reflection manifold here codimension (N−1)², singular at identity, not regular conjugacy classes (for N≥3); follow-up full text not accessed, no exact overlap detected but cite caveat. Hough–Jiang uniform plane Kac walk SO(N) different problem. Targeted exact prize/author and newer literature searches found no exact global threshold; novelty provisional. Targeted literature and catalogue searches found no exact prior resolution. 
-## The result
-For U(N), N≥1, let μ_b be the one-step probability of random conjugate of diag(e^(iθ),1,...,1) where θ has density C_b sin^b(θ/2), true exponent integer 0≤b≤N−1. Then for positive integer k,
- μ_b^{*k}∈L²(Haar) if and only if k>max{N²/[2(b+1)], N−1/2}.
-Equivalently minimal k=max{N, floor(N²/[2(b+1)])+1}. This gives the full broader companion 1994 objective (all integer powers, both parity families), and convergence of the exact March24 prize sum for 0≤2a≤N−2 iff k>max{N²/[2(2a+1)], N−1/2}. For N≥2 and positive real k the same threshold for the sum using absolute power; only integer k are convolution powers. Boundary a=(N−1)/2 (odd N), the lower binomial index equals −1 and cannot be treated as an ordinary polynomial. Under natural coefficient-extraction convention (-1 choose -1)=1, (m choose -1)=0 for m≥0, it selects λ_j=a and yields same threshold k≥N; ordinary convention setting all negative lower indexes to zero makes literal boundary sum identically zero, unrelated to the intended walk. We treat both conventions explicitly. For N=1,b=0 Haar already after one step, consistent.
-Optional extra same-proof corollary: for N≥2 and Sobolev regularity H^s(Haar), s≥0, exact threshold is k>max{(N²+2s)/[2(b+1)], N−1/2+s}. This follows by adding Casimir weight in dyadic proof; not necessary for original and no extra count. 
-## 1. Weyl polynomial and the exact Fourier coefficients
-For strictly increasing λ∈Z^N (highest weight plus shift (0,1,...,N−1)), dimension d_λ=V(λ)/∏_{j=1}^{N−1}j!, V(λ)=∏_{i<j}(λ_j−λ_i). Weyl character formula in rank-one diagonal limit gives normalized character χ_λ(diag(w,1,...,1))/d_λ = (N−1)!/(w−1)^{N−1} Σ_j w^{λ_j}/∏_{l≠j}(λ_j−λ_l). This is directly Porod 1996 §3 or expand determinant at coincident eigenvalues and divide Weyl dimension. Let c_j=1/∏_{l≠j}(λ_j−λ_l), P(w)=Σ_j c_j w^{λ_j}. Here Σ_j c_j p(λ_j)=0 for degree p<N−1, so P(w) as Laurent polynomial vanishes to order ≥N−1 at w=1 (each derivative is falling-polynomial in λ). 
-Because μ_b central, Fourier transform on each irreducible is scalar r_λ=average of normalized character. Peter–Weyl says L² iff Σ_λ V(λ)² |r_λ|^{2k}<∞ (fixed factorial multiplier irrelevant; include trivial rep harmless). For completeness, if sum finite, Plancherel reconstructs an L² function with same matrix Fourier coefficients, equality of finite measures by Peter–Weyl density. Reverse immediate. Put d=N−1−b≥0, x_j=λ_j−b/2; ratios r_λ are a nonzero constant depending only N,b times
- I(λ)=∫_0^{2π} e^(−ibθ/2) P(e^(iθ))/(e^(iθ)−1)^d dθ.
-Indeed sin^b(θ/2)=(2i)^(−b)e^(−ibθ/2)(e^(iθ)−1)^b. Divide P by (w−1)^d as Laurent polynomial. Write the resulting finite sum after multiplying w^(−b/2) as Σ_{z∈Z−b/2} h_z e^(izθ). This holds at endpoints by cancellation. For even b=2a, angle integral selects h_0. Expand (w−1)^(-d)=(-1)^d∑_{n≥0}binom(d+n−1,d−1) w^n for |w|<1 (d≥1), multiply Laurent polynomial and take constant term. Thus r_λ equals nonzero fixed factor times the divided difference DD_x F=Σ_j c_j F(x_j), F(x)=1_{x≤0} binom(d−1−x,d−1). This is literally the displayed prize alternating sum up to global sign because c_j has sign (−1)^(N−j). When d=0 even b, F(x)=1_{x=0}, as direct coefficient extraction specifies endpoint.
-For odd b, x_j are half-integers, ∫_0^{2π}e^(izθ)dθ=2i/z for half-integer z, so ratio is fixed nonzero factor times Σ_z h_z/z. A short finite-difference primitive avoids any singular gamma continuation: if d=0 set F(x)=1/x; if d≥1 let m=d−1 and F(x)=binom(x−1,m)ψ(x), ψ=digamma. Forward difference ΔF(x)=F(x+1)−F(x). Digamma recursion ψ(x+1)−ψ(x)=1/x holds for all half-integers. Write B_m(x)=binom(x−1,m). For m≥1, Δ(B_m ψ)=B_(m−1)ψ+(1/m)B_(m−1), since ΔB_m=B_(m−1) and B_m(x+1)/x=B_(m−1)(x)/m. Therefore Δ^m(B_m ψ)=ψ+H_m (H_m harmonic sum, H_0=0) and Δ^d F(x)=1/x. The Laurent polynomial identity Σ_j c_j e^(ix_j θ)=(e^(iθ)−1)^d Σ_z h_z e^(izθ) shows by pairing coefficients with F that Σ_j c_j F(x_j)=Σ_z h_z Δ^d F(z)=Σ_z h_z/z. This proves exact odd-exponent formula, no nonintegrable individual angular integral. Digamma standard recursion/reflection/asymptotics from NIST DLMF §5.5/§5.11. Independent exact rational diagnostic: 4500 cases for N=1..9, every b, 100 generated distinct-node tuples in [−20,20], compare direct Laurent division and coefficient/inverse-half-integer pairing to divided-difference formulas (ψ(1/2) drops as polynomial); all passed using JS BigInt Fraction. Not used as proof.
-## 2. Uniform contour bound (all gap degeneracies eliminated)
-Let R_1≤...≤R_N be reordered absolute radii 1+|x_j|, m=d−1=N−b−2 if d≥1, p=b+1=N−m−1. Claim
- |DD_x F|≤C_(N,b) (1+log(R_(m+2)/R_(m+1))) / ∏_{j=m+2}^N R_j.
-For even b, polynomial P_m(z)=binom(m−z,m) degree m. Left half-plane Re z<1/2 contains exactly integer x≤0. By residues, DD_x F equals up to sign (1/(2πi)) integral along vertical line Re z=1/2 of P_m(z)/∏_j(z−x_j). The left closing semicircle integral tends to zero since m<N−1. On the line |z−x_j|≥c(1+|Im z|+|x_j|) because integer nodes distance ≥1/2; |P_m(z)|≤C(1+|Im z|)^m.
-For odd b, nodes half-integers and choose Re z=1/4. On nodes to right F(z)=B_m(z)ψ(z), analytic whole right half-plane. On nodes to left replace by B_m(z)ψ(1−z), exactly same values since ψ(1−z)−ψ(z)=π cot πz vanishes at half-integers. This function analytic in left half-plane. Apply residue formula in each half-plane; vertical lines have opposite orientations. Closing arcs vanish, as each numerator O(R^m log R) uniformly in its half-plane from digamma asymptotic, m<N−1; poles all finite and well away from line. Combined integral numerator equals up to sign B_m(z)[ψ(1−z)−ψ(z)]=π B_m(z) cot πz. Cotangent bounded on line Re z=1/4, so again |numerator|≤C(1+|Im z|)^m and denominator distances uniformly ≥c(1+|Im z|+|x_j|). 
-In both cases derive |DD F|≤C∫_1^∞ u^m/∏(R_j+u) du. Split at R_(m+1), R_(m+2). For u≤R_(m+1), use first m denominators ≥u and the rest ≥R_j, integral ≤1/∏_{j≥m+2}R_j. Middle range first m+1 denominators ≥u gives log ratio divided by same product. For last range first m+2 denominators ≥u gives u^(-2)/∏_{j≥m+3}R_j, integrates to ≤1/∏_{j≥m+2}R_j. This is uniform even for tight same-sign clusters.
-Endpoint d=0: if b even, only one x=0 contributes, its divided difference 1/∏_{j:x_j≠0}(−x_j), bounded by C/∏R_j (or zero). If odd, divided difference of 1/x equals (−1)^(N−1)/∏ x_j, also ≤C/∏R_j. So same product bound with p=N and no logarithm.
-## 3. Sufficient summability via dyadic suffixes
-Using the reordered R_j, bound V(λ)^2≤C∏_{j=1}^N R_j^{2(j−1)}: each distance of two nodes ≤2 larger radius and Δ invariant under reorder/sign. Group tuples according to e_j=floor(log2 R_j), 0≤e_1≤...≤e_N, number ≤C∏ 2^{e_j} (overcount permutations and signs by fixed constants allowed). The contour estimate shows corresponding weighted total ≤C(1+e_N)^{2k} 2^{∑_j a_j e_j}, with a_j=2j−1−2k·1_{j>N−p}, p=b+1. Let h_j=e_j−e_(j−1)≥0 (e_0=0). Then ∑ a_j e_j=∑_{i=1}^N h_i A_i, A_i=Σ_{j=i}^N a_j=N²−(i−1)²−2k min(p,N−i+1). All A_i<0 under stated strict condition: for i≤N−p+1 sufficient k>N²/(2p) (max numerator at i=1); otherwise l=N−i+1<p, A_i=l(2N−l−2k)<0 if k>N−1/2 (max at l=1). Hence sum over all h_j converges geometrically even with fixed polynomial factor (1+∑ h_j)^{2k}. Endpoint d=0 uses same bound, no log factor. This proves sufficiency.
-## 4. Necessity, including equality boundaries, by two families
-Case d≥1, all-large family: pick R=2^q growing. For even b choose x_1 negative of order R and x_2,...,x_N positive of order R in disjoint separated bands; exactly one numerator F(x_1) nonzero and order R^m (for m=0 this is 1), denominators order R^(N−1). Uniform |DD F|≥c R^(-p). For odd b choose all positive half-integer x_j in fixed disjoint bands R[c_j,d_j]⊂(0,∞), separated. F(Ry)=R^m[(y^m/m!)log R+(y^m/m!)log y+O(log R/R)] uniformly in those compact ranges, by ψ asymptotic and polynomial. The log R divided difference vanishes identically (degree m<N−1). The divided difference of y^m log y of order N−1 has a nonzero sign with magnitude bounded away from zero on any fixed positive compact range, by the mean-value theorem for divided differences: its (N−1)-th derivative equals (-1)^b m! b! y^(−b−1) (since d=m+1 and N−1−d=b). Thus uniformly |DD F|≥c R^(-p). Choose bands and scaling powers (e.g. R=4^q with compact overall bands or a larger geometric ratio) so families for successive q are disjoint. Each shell includes ≥c R^N distinct λ tuples, and V²≥c R^{N(N−1)}. Total ≥c R^{N²−2kp}; if exponent≥0 infinitely many shell totals do not tend to zero, hence divergence. This is stronger than original ray lower; equal threshold diverges. For d=0 the N²/(2p)=N/2 condition is weaker than the one-coordinate obstruction, so no all-large lower needed.
-Second family: one large positive x_N→∞, other N−1 nodes fixed. For even d≥1 pick one fixed negative, others positive, so fixed divided difference on N−1 nodes is nonzero (N=2 case single negative works), and F(x_N)=0. Thus DD F ∼ −C/x_N with C≠0 by denominators; V² grows c x_N^{2(N−1)}. For odd d≥1 choose N−1 distinct fixed positive half-integer nodes with divided difference of F on them nonzero: otherwise F on all positive half-integers would be a polynomial of degree≤N−3 by interpolation, contrary to F(x)~ x^m log x/m!, polynomial degree m≥0. The term of the far node is O(x_N^(−p)log x_N)=o(1/x_N) as p=b+1≥2; other terms again asymptotic −C/x_N. Endpoint d=0 even choose fixed x=0 and remaining N−2 fixed nonzero nodes, giving exact nonzero constant/x_N; odd exact product formula same. N=1 handled directly. Series then bounded below by constant Σ_{x_N} x_N^{2(N−1)−2k}, diverges iff k≤N−1/2, including equality. Together with first family proves necessity.
-For optional Sobolev claim, standard bi-invariant Laplace-Casimir of U(N) has 1+eigenvalue comparable to R_N² (weight shift fixed, quadratic includes center), so H^s for s≥0 inserts R_N^{2s} into Fourier sum. Every dyadic suffix exponent A_i increases by 2s. For i≤N−p+1 maximal ratio at i=1, threshold (N²+2s)/(2p); otherwise l=N−i+1<p ratio N−l/2+s/l maximal at l=1. Same two lower families include factor R^{2s}, reaching equality. Endpoint N=1 uniform Haar for b=0, all Sobolev regularity after k≥1, so this extra Sobolev statement is for N≥2 (critical exception noted). This does not claim a new optimal mixing time or cover noninteger b.
-## Audit pointers
-Check original literal a vs b, all N−1 endpoint convention, contour orientation cancellation and finite-difference identity, lower dyadic separated cone and fixed-node interpolation. No numerical convergence evidence substitutes for proof. The direct Fourier identity/replay is auxiliary only; mathematical theorem handles highly anisotropic radii, unlike prior one-ray arguments. 
+# The exact time to $L^2$ for random unitary reflections
+
+**Alexey Kravatskiy** · 25 December 2026, revised 27 December 2026
+
+Research led by OpenAI Dot. Revision and Lean proof by OpenAI Codex (GPT-6).
+
+[Paper](note.pdf) · [Lean proof and replay commands](lean/README.md)
+
+## The Porod–Rosenthal prize problem of 1994
+
+The sum ranges over all strictly increasing $N$-tuples of integers, including negative labels. Take $N\ge2$ and an integer $0\le 2a\le N-1$.
+
+> As a function of $N$ and $a$, how large does $k$ need to be so that the sum
+>
+> $$
+> \sum_{\lambda_1<\cdots<\lambda_N}
+> \left(\sum_{\substack{1\le j\le N\\\lambda_j\le a}}
+> \frac{(-1)^j\binom{-\lambda_j-a+N-2}{N-2-2a}}
+> {\prod_{r=j+1}^N(\lambda_r-\lambda_j)\prod_{r=1}^{j-1}(\lambda_j-\lambda_r)}\right)^{2k}
+> \left(\prod_{1\le r<s\le N}(\lambda_s-\lambda_r)\right)^2
+> $$
+>
+> is finite?
+>
+> [Ursula Porod and Jeffrey Rosenthal, 24 March 1994, prize sheet, p. 1](https://probability.ca/jeff/ftpdir/open.pdf#page=1)
+
+**Answer.** For $2a\le N-2$ and positive integer $k$, convergence is equivalent to
+
+$$
+k>\max\left\{\frac{N^2}{2(2a+1)},\,N-\frac12\right\}.
+$$
+
+Both inequalities are strict. The first finite integer time is $\max\{N,1+\lfloor N^2/(4a+2)\rfloor\}$. For real $k>0$ the same strict criterion holds after taking the absolute value inside the power.
+
+When $2a=N-1$ the bottom binomial index is $-1$. In the coefficient-extraction convention, $\binom{-1}{-1}=1$ and $\binom{m}{-1}=0$ for $m\ge0$. This selects just $\lambda_j=a$ and gives the same criterion. If all negative lower indices give zero, every term vanishes for $k>0$. For $N=1$, $a=0$, extraction leaves only one term.
+
+## A uniform coefficient estimate
+
+Put $p=2a+1$, $d=N-p$, $z_j=\lambda_j-a$ and $S=\{z_1,\ldots,z_N\}$. For any finite set of distinct integers write
+
+$$
+D_S f=\sum_{z\in S}\frac{f(z)}{\prod_{y\in S\setminus\{z\}}(z-y)},\qquad
+K_0(z)=\mathbf1_{\{z=0\}},\qquad
+K_{m+1}(z)=\mathbf1_{\{z\le0\}}\binom{m-z}{m}.
+$$
+
+The inner sum is $(-1)^N D_S K_d$. At $z_j$ the signed denominator has $N-j$ negative factors. For $d=m+1$, the lower index is precisely $m=N-2-2a$. Translation preserves the Vandermonde $V=\prod_{i<j}(z_j-z_i)$.
+
+Let $R_z=|2z-1|$. **For any prescribed $T\subseteq S$ of size $|S|-d$** we have
+
+$$
+|D_S K_d|\prod_{z\in T}R_z\le 4^{|S|}2^d.
+$$
+
+Here is the benefit of prescribing the product. Deleting a node outside $T$ leaves all its factors available. For $S_j=S\setminus\{j\}$, canceling one denominator factor gives
+
+$$
+(i-j)D_S f=D_{S_j}f-D_{S_i}f,\qquad
+D_S((c-z)f(z))=(c-j)D_S f-D_{S_j}f.
+$$
+
+These formulas also show that $D_S$ annihilates polynomials of degree below $|S|-1$.
+
+* For $d=0$, only the zero node can contribute, and every other radius is at most $3|z|$.
+* For $d=1$ we get the stronger bound $4^{|T|}$ by induction. A singleton is immediate. On larger sets, if the step function is constant the difference is zero. Otherwise take the omitted node $j$ and an $i\in T$ on the opposite side of $1/2$. Then $R_i\le2|i-j|$. In the first identity use $T\setminus\{i\}$ in **both** smaller differences. The cost is at most four.
+* To pass from $d\ge1$ to $d+1$, take any $j\in S\setminus T$. Since $dK_{d+1}(z)=(d-z)K_d(z)$, use the second identity with $c=d$. For the first term use $T\cup\{j\}$ and $|d-j|\le d R_j$. For the other term use $T$ on $S_j$. After dividing by $d$ we have at most twice the previous bound.
+
+## Two inequalities control the full sum
+
+For a coefficient $D$ we only need $|D|\prod_{z\in T}R_z\le C_\eta M^\eta$ for the $p$ largest radii, $M=\prod_{z\in S}R_z$, and arbitrarily small $\eta>0$. The prize estimate even permits $\eta=0$.
+
+Let $c$ be the smallest log-radius in $T$. Put $e_z=\max(0,\log R_z-c)$ and $E=\sum_z e_z$. Then $\sum_{z\in T}\log R_z=pc+E$ and $\log M\le Nc+E$. Every pair has distance at most the larger radius. Thus its contribution to $\log V$ is at most $c+e_z+e_y$. For $q>1$,
+
+$$
+\log(V^2M^q)\le [N(N-1)+qN]c+[2(N-1)+q]E.
+$$
+
+With $u=2k$, the strict conditions $up>N^2$ and $u>2N-1$ let us choose $q$ just above one so that this is at most $u(pc+E)$. Choose $\eta$ with $q-u\eta>1$. Now
+
+$$
+|D|^u V^2\le C_\eta^u\prod_{z\in S}R_z^{-(q-u\eta)}.
+$$
+
+The right side sums even over unrestricted integer tuples by the ordinary $p$-series test. No assumption on nearby spacings is needed.
+
+## Why equality diverges
+
+A summable nonnegative family has arbitrarily small total mass outside a sufficiently large finite set. Both blocks below eventually escape every such set.
+
+1. **All nodes large.** For $d=m+1\ge1$ and integer $R\ge1$, choose one integer per interval $[(3i-2)R,(3i-1)R)$, $0\le i<N$. There are $R^N$ tuples, every gap is at least $R$, and just the negative node contributes. Its numerator is at least $R^m/m!$ and the denominator is $O(R^{N-1})$. Thus $|D|\gtrsim R^{-p}$ and the block mass is at least a constant times $R^{N^2-up}$.
+2. **One node large.** Fix $0,1,\ldots,N-2$ and take the last node in $[N-1+R,N-1+2R)$. Only zero contributes, with numerator one, even for $d=0$. Now $|D|\gtrsim R^{-1}$, $V\gtrsim R^{N-1}$ and the $R$ choices give mass at least a constant times $R^{2N-1-u}$.
+
+Neither exponent can be nonnegative. For $d=0$, $p=N$ and the second condition implies the first. This proves the prize theorem.
+
+## Companion walk on the unitary group
+
+In [Porod and Rosenthal’s companion notes, pp. 1–2](https://probability.ca/jeff/ftpdir/L2.pdf#page=1), one step has law $\mu_b$ given by an independent Haar conjugate of $\operatorname{diag}(e^{i\theta},1,\ldots,1)$ with angle density proportional to $\sin^b(\theta/2)$ on $[0,2\pi]$. For integers $0\le b<N$ and $k\ge1$ we obtain
+
+$$
+\mu_b^{*k}\text{ has an }L^2\text{ density}
+\quad\Longleftrightarrow\quad k>\max\left\{\frac{N^2}{2(b+1)},N-\frac12\right\}.
+$$
+
+For $N=1$ the law is Haar. Otherwise put $p=b+1$, $d=N-p$, $z_j=\lambda_j-\lceil b/2\rceil$, $\epsilon=\lceil b/2\rceil-b/2$ and $c_j=\prod_{\ell\ne j}(z_j-z_\ell)^{-1}$. The Weyl dimension and character formulas at coincident eigenvalues give
+
+$$
+d_\lambda=\frac{V}{\prod_{j=1}^{N-1}j!},\qquad
+\frac{\chi_\lambda(w,1,\ldots,1)}{d_\lambda}
+=\frac{(N-1)!}{(w-1)^{N-1}}\sum_j c_j w^{\lambda_j}.
+$$
+
+Centrality gives scalar transforms $r_\lambda$ equal to the mean normalized character. By Peter–Weyl and Plancherel the condition is $\sum_\lambda V^2 |r_\lambda|^{2k}<\infty$. Conversely the square-summable transforms give an $L^2$ function, and density of matrix coefficients identifies its measure with the convolution.
+
+Since $D_S$ kills polynomials of degree less than $N-1$, the first $N-1$ Taylor coefficients of $\sum_j c_j w^{z_j}$ at $w=1$ vanish. There is a finite Laurent identity
+
+$$
+\sum_j c_j w^{z_j}=(w-1)^d\sum_\ell h_\ell w^\ell.
+$$
+
+Use $w=e^{i\theta}$ and $\sin(\theta/2)=e^{-i\theta/2}(w-1)/(2i)$. Up to a fixed nonzero constant, $r_\lambda$ is the integral over $[0,2\pi]$ of $\sum_\ell h_\ell e^{i(\ell+\epsilon)\theta}$. For $\epsilon=0$ it selects $h_0$. For $\epsilon=1/2$ it gives $2i\sum_\ell h_\ell/(\ell+1/2)$. Pairing Laurent coefficients with any function $f$ on the integers gives
+
+$$
+D_S f=\sum_\ell h_\ell\Delta^d f(\ell),\qquad \Delta f(z)=f(z+1)-f(z).
+$$
+
+Pascal’s rule gives $\Delta^d K_d=(-1)^d K_0$, also for $d=0$. This proves the even case $b=2a$ and explains the extraction convention.
+
+## Odd powers by simple fractions
+
+For $A_r=r+1/2$ define
+
+$$
+H(z)=\sum_{r\ge0}\left(\frac1{A_r}-\frac1{A_r+|z|}\right)
+=\sum_{0\le r<|z|}\frac1{A_r},\qquad P_m(z)=\prod_{h=0}^{m-1}(A_h-z).
+$$
+
+The telescoping formula gives $\Delta H(z)=1/(z+1/2)$ on both sides of zero. Take $F_0(z)=1/(z+1/2)$ and $F_{m+1}=P_m H$. From $P_{m+1}(z+1)=-(z+1/2)P_m(z)$ one obtains
+
+$$
+\Delta(P_{m+1}(H+C))=-(m+1)P_m(H+C+1/(m+1)).
+$$
+
+Hence $\Delta^{m+1}F_{m+1}=(-1)^m m! F_0$. Thus it suffices to bound $D=D_S F_d$.
+
+**Upper bound.** For $d=0$, the simple pole has absolute divided difference $\prod_z |z+1/2|^{-1}$ and $R_z\le6|z+1/2|$. For $d=1$ let $j$ be the omitted node. For any $0<\eta\le1$ the bound is
+
+$$
+|D_S H|\prod_{z\in S_j}R_z\le4^{|S|-1}M^\eta\sum_{r\ge0}A_r^{-1-\eta}.
+$$
+
+For a singleton the $r$th summand is at most $A_r^{-1}\min(1,|z|/A_r)\le R_z^\eta A_r^{-1-\eta}$. If the nodes straddle $1/2$, use the same deletion argument as for the step function. Otherwise, for at least two nodes, $|z|$ is linear on the nodes. The constant disappears and the remaining simple pole has absolute divided difference $\prod_z B_z^{-1}$ with $B_z=A_r+|z|$. Use $B_j\ge A_r$ and $R_z/B_z\le2$ elsewhere. At one other node use the stronger inequality $R_z/B_z\le\min(2,R_z/A_r)\le 2 M^\eta A_r^{-\eta}$. Sum over $r$. The affine recursion with $|A_m-j|\le(m+2)R_j$ handles the polynomial factors as in the even case. The preceding product comparison now applies.
+
+**Lower bound.** For $d=m+1$ on nonnegative nodes every pole contributes with the same sign.
+
+$$
+(-1)^N D_S F_{m+1}=\sum_{r\ge0}
+\frac{\prod_{h=0}^{m-1}(A_h+A_r)}{\prod_{z\in S}(A_r+z)}.
+$$
+
+Indeed $D_S$ kills $P_m$ and the polynomial quotient of $P_m(z)/(z+A_r)$. The remainder is $P_m(-A_r)$ times the simple pole. The exchange of sums is legitimate by absolute convergence at each of the finitely many nodes.
+
+Shift the first block by $2R+1$ so every node is positive. Keep the $R$ terms $R\le r<2R$, each at least a constant times $R^{m-N}$. This gives $|D|\gtrsim R^{-p}$. On the second block the term $r=0$ alone gives $|D|\gtrsim R^{-1}$. For $d=0$ the product formula gives the second bound directly. These are exactly the lower estimates required.
+
+## Related Work
+
+The 1994 [prize sheet](https://probability.ca/jeff/ftpdir/open.pdf) and [companion notes, p. 2](https://probability.ca/jeff/ftpdir/L2.pdf#page=2) print a lower bound with $a+1$. For the printed binomial, on their ray $(-L,L,2L,\ldots,(N-1)L)$ the summand has order $L^{N(N-1)-2k(2a+1)}$ in the ordinary range. The factor $a+1$ would correspond to $a$ denoting the angular exponent. For instance $N=10$, $a=1$, $k=17$ gives convergence of the printed series.
+
+[Porod (1995), Theorem 3.1 and §4, Example 2(a)](https://doi.org/10.1007/BF01375829) gives lower bounds for subgroup averages, including a uniform angle. [Porod (1996), Remark 1.2 and §3](https://doi.org/10.1007/BF01247837) discusses the uniform and $b=N-1$ laws and supplies the character formulas. The cutoff problem concerns the size of the distance to equilibrium. The present question concerns finiteness at fixed $N$. For the classical divided-difference product rule see [de Boor (2005), Corollary 28](https://arxiv.org/pdf/math/0502036v1#page=10). Here the choice of a deleted node outside a prescribed product lets the same argument handle arbitrary spacings.
+
+Searches through 27 December 2026 included 2025–26 material on arXiv, Hexagon and public repositories for random unitary reflections, convolution powers, character ratios and the prize sum. We found no other proof of this precise criterion. This does not establish priority.
+
+## Verification
+
+[The Lean project](lean/README.md) proves the prize series criterion and both endpoint conventions. It also proves both finite-difference identities and the numerical series criterion for every integer angular exponent. The Weyl specialization, angular integration, Laurent pairing and Peter–Weyl identification with the group remain paper arguments. The revision replaces the former contour and dyadic proof with elementary recurrences and products of convergent series. It also replaces the odd-power asymptotic argument by a positive pole expansion.
 
 ## AI Usage
 
-OpenAI Dot developed the proof and screened the primary and related literature.
+OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6) developed the elementary estimates, revised the proof and formalized the series.
 
 ## AI Reviewers
 
-Separate OpenAI Dot review checked the exact source statement, mathematical proof and limitations. No human or formal verification claimed.
-
+A separate OpenAI Dot review covered the original contour argument and the source conventions. That review predates this revision.

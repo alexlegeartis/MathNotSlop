@@ -1,151 +1,132 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\slopcredit{Research led by OpenAI Dot}
+
+\slopcredit{Research led by OpenAI Dot. Formalization and revised proof by OpenAI Codex.}
 \title{A Fibonacci-automatic characterization of the Grundy-one positions of Wythoff's game (2012)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{26 December 2026, revised 27 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give an unconditional logarithmic-arithmetic characterization of the positions of Sprague--Grundy value one in classical Wythoff's game. It uses a 164-state finite automaton reading the Fibonacci representation of an index and returning two bounded integer corrections to Wythoff's classical zero-value formula. A complete integer-only finite-state certificate checks the mex identity on all nonnegative integer pairs, rather than a finite portion of the game board. This answers the first of Zeilberger's April 2012 Wythoff challenges.
+A 164-state table computes the $n$th Grundy-one pair in Wythoff's game from the Fibonacci digits of $n$. To test a position, it suffices to try seven indices. The proof reduces the game recurrence to a question about inversions in a permutation of the diagonals. Every possible obstruction is visible in eleven consecutive table states. Lean checks the reduction, the finite certificate and a separate two-track recognizer.
 \end{abstract}
+
+A move removes a positive number of tokens from one pile or the same positive number from both. The Grundy value $G(x,y)$ is the least nonnegative integer missing among the values of the resulting positions. Put $\phi=(1+\sqrt5)/2$ and $p_n=\lfloor\phi n\rfloor$. The zero positions are $(p_n,p_n+n)$ and their reflections, $n\ge0$~\cite{wythoff1907}. Zeilberger asked for a counterpart to this formula.
+
 \begin{slopquestion}
 \emph{Find an analogous characterization (that should be much faster than using the recurrence) for the positions where the Grundy function evaluates to 1.}
-\slopquestionsource{\href{https://sites.math.rutgers.edu/~zeilberg/math640_12.html}{Zeilberger, Math 640, Spring 2012, optional challenges for 30 April, challenge 1}~\cite{zeilberger2012}.}
+\slopquestionsource{\href{https://sites.math.rutgers.edu/~zeilberg/math640_12.html}{Zeilberger, Math 640, 30 April 2012, optional challenge 1}~\cite{zeilberger2012}.}
 \end{slopquestion}
-The primary page records a \$25 prize and specifies that these challenges have no fixed deadline and remain open until claimed. Present eligibility, firstness and payment are not established. We make no award claim. The separate challenges for Grundy values two, three and arbitrary values are not addressed.
 
-\section{Statement}
-A Wythoff position \((x,y)\in\mathbb N_0^2\) can move to \((u,y)\) for \(u<x\), to \((x,v)\) for \(v<y\), or to \((x-t,y-t)\) for \(1\le t\le\min(x,y)\). Let \(G(x,y)\) be the mex of the values at these options. Put \(\phi=(1+\sqrt5)/2\). The classical zero positions are precisely \((\lfloor n\phi\rfloor,\lfloor n\phi\rfloor+n)\) and their transposes, \(n\ge0\)~\cite{wythoff1907}.
-
-Use \(F_0=0,F_1=1,F_2=1,F_3=2\), with \(F_{j+2}=F_{j+1}+F_j\). Write \(n=\sum_{j\ge2}e_jF_j\) in its Zeckendorf representation, with \(e_j\in\{0,1\}\) and no adjacent ones. For \(n>0\), read the digits from most significant to least significant, beginning in state \(0\) of the appendix table immediately after reading the initial one. The two transition columns specify the next state for each subsequent digit. If the final state's integer output is \(o\), define
+\section{The rule}
+Write $n$ in Fibonacci weights $1,2,3,5,\ldots$ with digits zero and one and no adjacent ones. For $n>0$, start in state 0 after the first one and follow the appendix table from left to right, most significant digit first. Write the final output as $100A_n+D_n$ with $-4\le D_n\le2$. Set $(A_0,D_0)=(0,1)$ and put
 \[
- A(n)=\operatorname{round}(o/100),\qquad D(n)=o-100 A(n).
+  a_n=p_n+A_n,\qquad d_n=n+D_n,\qquad b_n=a_n+d_n.
 \]
-For \(n=0\) use \((A(0),D(0))=(0,1)\). Define
-\[
- a(n)=\lfloor n\phi\rfloor+A(n),\qquad
- b(n)=a(n)+n+D(n).
-\]
-
 \begin{theorem}\label{thm:main}
-For every \(x,y\in\mathbb N_0\),
+For all nonnegative $x,y$,
 \[
- G(x,y)=1
- \quad\Longleftrightarrow\quad
- (x,y)\in\{(a(n),b(n)),(b(n),a(n)):n\in\mathbb N_0\}.
+ G(x,y)=1\quad\Longleftrightarrow\quad
+ (x,y)=(a_n,b_n)\ \text{or}\ (b_n,a_n)\ \text{for some }n\ge0.
 \]
-Moreover \(a(n)\) is strictly increasing, \(a(n)\le b(n)\), and
-\[
- -1\le A(n)\le2,\qquad -4\le D(n)\le2.
-\]
-The two coordinates of the \(n\)-th unreflected one-position can therefore be obtained in \(O(\log(n+1))\) arithmetic operations. A separate two-track finite automaton with 825 states recognizes \(G(x,y)=1\) in \(O(\log(\max(x,y)+1))\) digit transitions.
+The $a_n$ increase strictly, $a_n\le b_n$, and $-1\le A_n\le2$.
 \end{theorem}
-The first pairs are \((0,1),(2,2),(3,6),(4,8),(5,7)\). The finite table gives a constant-memory digit computation. Conversion to Fibonacci digits and exact evaluation of \(\lfloor n\phi\rfloor\) use \(O(\log(n+1))\) additions/comparisons on \(O(\log(n+1))\)-bit integers; this is an arithmetic-operation estimate, not a linear bit-complexity claim.
 
-\section{Arithmetic of digit tracks}
-Set \(\psi=(1-\sqrt5)/2=-1/\phi\) and \(S(n)=\sum e_jF_{j+1}\). Binet's identity gives
-\[
- \phi F_j=F_{j+1}-\psi^j,\qquad \phi n=S(n)-\sum e_j\psi^j.
-\]
-If \(i\) is the smallest nonzero digit index, the absolute contribution of all higher nonzero terms is at most \(|\psi|^{i+2}/(1-|\psi|^2)=|\psi|^{i+1}<|\psi|^i\), since the indices are nonadjacent. Also the total absolute sum is less than one. Hence
-\begin{equation}\label{eq:shift}
- \lfloor\phi n\rfloor=S(n)-\epsilon(n),
-\end{equation}
-where \(\epsilon(n)=1\) precisely if \(n>0\) and its smallest nonzero digit index is even. This is decided by parity of the number of trailing zeros in the word; \(\epsilon(0)=0\).
+The first pairs are $(0,1),(2,2),(3,6),(4,8),(5,7)$. Given $r=|x-y|$, any possible index lies between $r-2$ and $r+4$. Thus seven evaluations starting at $\max(0,r-2)$ suffice. Below $2^k$ the greedy expansion uses at most $2k$ digits since the weights at least double every two steps. The digit rule for $p_n$ below needs one pass. Both enumeration and membership therefore use logarithmically many arithmetic operations on integers of logarithmic bit length.
 
-For parallel digit tracks, consider the linear expression
-\(L=\sum_{j\ge2}(c_jF_j+d_jF_{j+1})\), with digits \(c_j,d_j\) drawn from fixed finite sets. Starting with \((U,V)=(0,0)\), update on a digit by
-\begin{equation}\label{eq:carry}
- (U,V)\leftarrow(V+c_j,U+V+d_j).
-\end{equation}
-Thus \(z=U+V\phi\) satisfies \(z\leftarrow\phi z+c_j+d_j\phi\). After the last digit, \(L=U+2V\).
-
-\begin{lemma}\label{lem:carry}
-For all expressions used in the verification, the update~\eqref{eq:carry} may be pruned unless \(|U+V\psi|\le6\) and \(|U+V\phi|\le R\), without losing any accepted word. The target absolute bound \(K\) and corresponding \(R\) are
-\[
- (K,R)=(3,5),(8,8),(0,4).
-\]
-\end{lemma}
-\begin{proof}
-All step increments satisfy \(|c_j+d_j\psi|\le2\). Contraction therefore gives \(|U+V\psi|\le2/(1-|\psi|)<6\) at every prefix. At termination, Binet's identity expresses \(L=(\phi^2 z-\psi^2 z')/\sqrt5\), where \(z'=U+V\psi\). Hence any accepted terminal state satisfies
-\[
- |z|\le(\sqrt5 K+6\psi^2)/\phi^2.
-\]
-Going backward through \(z_{\rm next}=\phi z+c_j+d_j\phi\) bounds every prefix by the maximum of this terminal bound and \(M/(\phi-1)\), where \(M\) bounds \(|c_j+d_j\phi|\). For \(K=3\) one has \(M<3\), and for the other cases \(M\le2\). The three asserted \(R\)'s strictly exceed these maxima. All comparisons are carried out by integer signs and squaring: to test \(c+d\sqrt5\le t\), compare \(5d^2\) and \((t-c)^2\) after resolving signs. Thus no floating-point evaluation of \(\phi\) or \(\psi\) is needed in the verifier.
-\end{proof}
-Equal-length valid Fibonacci digit words are ordered numerically by lexicographic order: at the largest differing index \(j\), a nonadjacent collection of smaller digits sums to at most \(F_j-1\). This last inequality follows by induction from the Fibonacci recurrence, separating the choices at index \(j-1\).
-
-\section{A finite-state certificate}
-Let \(P_0(x,y)\) be the known zero-position predicate and \(P_1(x,y)\) the predicate defined by our table formula (including transposes). The entire mathematical verification is the identity
-\begin{equation}\label{eq:mex}
- P_1(x,y)\ \Longleftrightarrow\
- \neg P_0(x,y)\ \wedge\
- \neg\exists (u,v)\text{ a legal option of }(x,y): P_1(u,v).
-\end{equation}
-Indeed, by induction on \(x+y\), a position already known to be nonzero has a zero option by the mex definition and has value one exactly when no option has value one. Therefore~\eqref{eq:mex} proves the main equality at every position; no information on values two or greater is needed.
-
-We use deterministic finite automata for predicates on synchronous, leading-zero-padded Fibonacci words. Valid words (with no consecutive ones on any track) are maintained explicitly. The exact standalone JavaScript verifier accompanying this note, \texttt{check.js}, has no external dependencies. Its constructions are as follows.
+\section{Why only inversions matter}
+Write $P_0$ for the zero family above and $P_1$ for the proposed one family, including both orientations. The following facts will be certified directly from the table.
 \begin{enumerate}
-\item For \(g=0,1\) build a three-track machine reading \(x,y,n\). For \(g=0\) set \(A=D=0\). For \(g=1\) use the appendix table. The output state and trailing-zero parity determine the targets for the two exact carries
-\[
- x-S(n)=A(n)-\epsilon(n),\qquad y-x-n=D(n).
-\]
-Their target bounds are \(3,8\), respectively. Project away the \(n\) track existentially and take the union with the transpose. Such an \(n\) fits in the same padded word: \(a(n)\ge n\) follows from \(A(n)\ge-1\) and \(\lfloor n\phi\rfloor\ge n+1\) for \(n\ge2\), and the cases \(n=0,1\) are explicit.
-\item Build \(R(x,y)\) for the earlier row relation \(\exists v<y:P_1(x,v)\). Guess the \(v\) digits using a finite nondeterministic machine, compare by lexicographic order, and determinize by reachable subsets. The column relation is \(R(y,x)\).
-\item Build \(J(x,y)\) for \(\exists u<x,\ v:P_1(u,v),\ x-y=u-v\). Guess the two digits and use the exact carry with \(K=0\). Equality implies \(v<y\), so this is precisely an earlier diagonal option. The guessed integers in steps 2 and 3 fit in the padded word.
-\item Traverse the reachable product of the five deterministic machines \(P_0\), \(P_1\), \(R(x,y)\), \(R(y,x)\), and \(J(x,y)\), together with the preceding two input bits to enforce digit validity. At every reachable state, test the acceptance bits for
-\[
- P_1=\neg P_0\wedge\neg R(x,y)\wedge\neg R(y,x)\wedge\neg J.
-\]
-There are 40,497 reachable product states and no mismatch.
+\item In either family the smaller coordinates increase strictly. Every nonnegative integer occurs in exactly one unordered pair as a coordinate, and in exactly one unordered pair as the absolute difference.
+\item We have $a_i\ne p_{d_i}$. Whenever $i<j$ but $d_i>d_j$,
+\begin{equation}\label{eq:cross}
+ a_i=p_{d_j}\quad\text{or}\quad i>0\ \text{and}\ a_i+d_j=b_{i-1}.
+\end{equation}
 \end{enumerate}
-These steps are complete finite-language operations, not a board-size cutoff. Each valid finite word leads to a reachable state; subset construction records exactly the possible nondeterministic paths. The verifier removes only states with no path to acceptance and refines state classes by successor classes and acceptance until stable, preserving the accepted language. An absent transition is a rejecting sink. All state-count caps are error assertions, not a truncation in the successful replay. The 164-state table is checked to have every legal transition, and its output bounds are checked directly. The arithmetic state-pruning completeness is Lemma~\ref{lem:carry}.
+For instance $d_4=2$ falls below both $d_2=3$ and $d_3=4$. The first crossing $(3,5)$ is a zero position. At the second, $(4,6)$ can move to $(3,6)$.
 
-For strict ordering, use a separate two-track machine on \(n,m\) which tests \(m-n=1\) and the carry \(S(m)-S(n)\), between zero and three for adjacent indices by~\eqref{eq:shift}. It accepts a bad witness if
+\begin{proof}[Proof of Theorem~\ref{thm:main} from these facts]
+In either family a legal move cannot join two members. It would preserve a coordinate or the difference, and cannot exchange two piles. The families are disjoint by $a_i\ne p_{d_i}$.
+
+Consider $x\le y$ and work first with $P_1$. Find $j$ with $d_j=y-x$. If $x=a_j$ we are done, and if $x>a_j$ there is a diagonal move to that pair. Suppose $x<a_j$. Find the pair containing $x$. If $x=b_i$, its reflection $(x,a_i)$ is either the position itself or an option. If $x=a_i$, then $i<j$. Again $(x,b_i)$ works unless $d_i>d_j$. In that case \eqref{eq:cross} says that $(x,y)$ is in $P_0$ or that $(a_{i-1},y)$ is a legal option in $P_1$. The same argument works for $P_0$ without any exceptions, since its differences are the indices themselves.
+
+By symmetry, $P_0$ is exactly the set of positions without an option in $P_0$, and
 \[
- S(m)-S(n)+A(m)-\epsilon(m)-A(n)+\epsilon(n)\le0.
+ P_1(x,y)\iff \neg P_0(x,y)\ \land\
+   \neg\exists (u,v)\text{ reachable in one move with }P_1(u,v).
 \]
-The machine has 2,104 reachable states and no bad accepting state. This proves \(a(n+1)>a(n)\). As \(D(n)\ge-4\), \(b(n)\ge a(n)\) for \(n\ge4\), and the initial four pairs verify the remaining cases. This completes the enumeration claim.
+Induct on $x+y$. The first equivalence gives $G=0$ exactly on $P_0$. A nonzero position has a zero option, so its mex is one exactly when it has no one option. This proves the second layer as well.
+\end{proof}
 
-\begin{center}
-\begin{tabular}{lr}
-\hline
-Machine or check & Number of states\\\hline
-Raw three-track zero / one & 1,046 / 38,725\\
-Minimized three-track zero / one & 8 / 493\\
-Symmetric pair zero / one & 7 / 825\\
-Earlier row / diagonal & 1,615 / 1,999\\
-Universal product (no violation) & 40,497\\
-Adjacent-index ordering (no violation) & 2,104\\\hline
-\end{tabular}
-\end{center}
-The complete exact verifier can be run with an ordinary JavaScript runtime (e.g.\ \texttt{node check.js}). the appendix table supplies the finite witness; the code constructs and verifies the auxiliary machines independently from that witness.
+\section{Eleven consecutive indices}
+Let $S(n)$ shift each Fibonacci digit up one weight and let $Q(n)$ be the final state. Use a padding state 164 at zero, with successors 164 and 0. Let $w(q)$ count the legal next digits, two after a zero and one after a one. Appending a legal bit $c$ gives
+\begin{equation}\label{eq:child}
+ n'=S(n)+c,\qquad S(n')=S(n)+n+2c,\qquad Q(n')=\delta(Q(n),c).
+\end{equation}
+In particular $Z(n):=S(S(n))=S(n)+n$. The children of consecutive indices form consecutive blocks, with
+\begin{equation}\label{eq:gap}
+ S(n+1)-S(n)=w(Q(n)).
+\end{equation}
+Indeed, induct on padded word length starting with the empty word. Given this gap, the children in \eqref{eq:child} are consecutive. Within a block the new gap is two. From its last child to the next block the new gap is $w+1-2(w-1)=3-w$, the width of that last child. Padding preserves the old values, and the initial intervals grow without bound. This proves \eqref{eq:gap} and uniqueness up to padding.
 
-\section{Related work and scope}
-Blass--Fraenkel~\cite{blass1990} gave structural bounds and an exact recursive algorithm for one-positions. Nivasch~\cite{nivasch2009}, p.~382, explicitly notes that constant work per level of the recursive algorithm was conjectural, and gives a general bounded-displacement theorem and a conditional logarithmic algorithm under Conjecture 3.10. Our proof gives unconditional logarithmic arithmetic computation for fixed value one by a different method. It neither proves that particular convergence conjecture nor settles higher Grundy values. Renard--Rigo~\cite{renard2026} use Fibonacci-automata techniques for modified Wythoff games; their work is important methodological prior, not an earlier solution of this classical one-value problem. The original source's faster characterization is satisfied in the form of a finite-state correction to the golden-ratio formula, not a scalar elementary closed form.
+\paragraph{Computing the floor.}
+Set $\epsilon=1$ when a nonzero word has an even number of trailing zeros and zero otherwise. This bit is determined by $Q$, as the table check confirms. Then $p_n=S(n)-\epsilon$. Here is an integer proof. Put $s=S(n)$ and $E(n,s)=s^2-n(n+s)$. On appending zero or one, respectively, $E$ becomes
+\[
+   -E,\qquad 3n-s+1-E.
+\]
+For $n>0$ we have $3n\le2s\le4n$, $-n<E<s$, and $E\le n$ after a zero. These inequalities follow by substitution in the two updates, starting at $(1,2)$ and using $E\le n$ before appending one. The one update gives positive sign and the zero update reverses sign. Since $E(n,s+1)-E(n,s)=2s+1-n$, we obtain $E(n,s-\epsilon)\le0<E(n,s-\epsilon+1)$. The nonnegative root is $\phi n$.
 
-As a consequence of Miyadera--Manabe--Fukui's Corollary 2~\cite{miyadera2025}, strict Wythoff-with-a-pass winning/losing status outside \([0,8]^2\) reduces to ordinary Grundy value one with the pass available. Thus the same machine, with their known finite exceptional set, gives a logarithmic test there. This is a prior-implied companion, rather than a separately counted question.
+\paragraph{The finite calculation.}
+Take the block $Q(n),\ldots,Q(n+10)$. Replace each letter by its list of children. The length-eleven subblocks starting at offsets $0\le c<w(Q(n))$ are precisely the blocks at $S(n)+c$. Begin at $n=0$ and close under these operations. The supplied list of 989 blocks contains the initial block and is closed, so induction on the digits covers every $n$. Within a block the partial sums of widths give $S(n+i)-S(n)$. Thus they give $a_{n+i}-S(n)$, $d_{n+i}-n$ and $b_{n+i}-Z(n)$ using only the letters. The same holds for the zero family with $A=D=0$.
+
+Here are the complete tests and their ranges. The table gives
+\[
+ S(i)-2\le a_i\le S(i)+2,\qquad Z(i)-5\le b_i\le Z(i)+3
+\]
+for both families. Nonnegativity of $a_i,d_i$ follows from the bounds and the first four pairs.
+\begin{enumerate}
+\item Compare the first two smaller coordinates. For difference $n+2$, exactly one of the indices $n,\ldots,n+6$ has that difference in $P_1$. The bounds on $D$ exclude all other indices.
+\item Test disjointness and \eqref{eq:cross} at $i=n+4$ against $j=i+1,\ldots,i+6$. Later inversions are impossible. The index $d_i$ and, in an inversion, $d_j$ lie in $[n,n+6]$, so the required floors occur in this block.
+\item For both families and each integer $Z(n+2)\le x<Z(n+3)$, count occurrences of $x$ among
+\[
+ a_{S(n)+t},\quad b_{n+t}\qquad(0\le t\le10).
+\]
+The count is one. These comparisons use the block and its zero child, relative to the common origin $S(S(n))=Z(n)$. Since $4\le x-Z(n)\le8$, the displayed bounds and the gaps of $S$ and $Z$ exclude every other index.
+\end{enumerate}
+The initial block also checks differences 0 and 1, the first four disjointness and inversion tests, and coordinates $0,\ldots,4$ since $Z(2)=5$. For those coordinates count coincident endpoints only once. This completes the two facts used in the proof.
+
+\section{Two-track recognition and verification}
+A second algorithm reads the two padded words together, with 825 states and an implicit rejecting sink. Its correctness has a short certificate once coordinate uniqueness is available. For each index prefix $n$, keep a list of actual two-track runs on $(x,y)$, recording their states, last digits and residuals
+\[
+ x-S(n),\quad S(x)-Z(n),\quad y-Z(n),\quad S(y)-S(Z(n)).
+\]
+There are 214 lists, each with its index state. Starting from seven runs at $n=0$, every entry in either legal child list points to a parent entry and extends it by two legal bits. Equation~\eqref{eq:child} checks the four updated residuals. Each list has an accepting entry with $x=a_n,y=b_n$. A state map checks symmetry under exchanging tracks.
+
+For the converse, group possible live states by first input word. A certificate of 567 lists starts with just the initial state. For each first digit all live successors have slots in the next list. Each such slot determines its predecessor slot and second digit, and at most one slot accepts. Thus an accepted first word determines the second uniquely. Padding both inputs by zero preserves the initial state. Since every row already has an accepted pair, there can be no extra acceptances.
+
+Lean 4.33.1 checks both algorithms and the mex induction. Run \texttt{lake build} in \texttt{lean/} and see \texttt{Wythoff.lean} for the statements. The separate \texttt{node check.js} verification checks the same mex identity by a product of 40,497 states. The Lean proof does not rely on that search.
+
+\section{Related Work}
+Blass and Fraenkel~\cite[Theorem 5.6 and Corollary 5.13]{blass1990} bounded the displacement of one-positions and gave a recursive algorithm. Nivasch~\cite[p.~382 and \S3.4]{nivasch2009} explains the unresolved work per level and gives a logarithmic algorithm conditional on his Conjecture~3.10. Our fixed table avoids that hypothesis and leaves the convergence question open.
+
+Mignoty et al.~\cite[\S2]{mignoty2025} use Fibonacci automata for classical zero positions and redundant moves. Renard and Rigo~\cite[\S\S2,6]{renard2026} treat games with changed terminals or blocking. The inversion test here handles value one under the original moves. By Miyadera, Manabe and Fukui~\cite[Corollary~2]{miyadera2025}, outside $[0,8]^2$ the same test detects losing positions with a pass available in their game. We address only the first 2012 challenge, with its historical \$25 offer. Priority, eligibility and payment are unconfirmed.
 
 \section*{AI Usage}
-OpenAI Dot developed the finite-state characterization, generated candidate offset data with the known sparse algorithm, constructed the integer-only language verifier, screened previous literature, and prepared the mathematical note. The discovery sample is not a proof assumption. The result is a reproducible computer-assisted proof, not a theorem formally verified in Lean or a claim of human refereeing.
+OpenAI Dot developed the table and original product proof. OpenAI Codex (GPT-6) developed the block and two-track certificates, formalized the result and revised this note.
 \section*{AI Reviewers}
-A separate OpenAI Dot review independently replayed the standalone integer verifier, checked the original prize wording, digit/carry bounds, existential projections, mex induction, ordering argument and current priority records. No human peer review is asserted.
-
+A separate OpenAI Dot review checked the original argument and replayed the JavaScript verifier. No human peer review is asserted.
 \section*{Citation}
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+This note belongs to the SLOP collection~\cite{kravatskiy2026slop}.
+
 \bibliographystyle{plain}
 \bibliography{refs}
-
 \clearpage
 \appendix
 \section{The complete 164-state table}
-The four columns in each block are the state \(q\), output \(o=100A+D\), transition on zero, transition on one. State zero is reached after the first one; \(-1\) denotes an illegal or unused transition. The all-zero index is handled separately.
+The four columns in each block are the state \(q\), output \(o=100A+D\), transition on zero, transition on one. The first one leads to state zero. \(-1\) denotes an illegal or unused transition. The all-zero index is handled separately.
 \begin{center}
-\scriptsize\setlength{\tabcolsep}{3pt}
+\small\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{rrrr|rrrr|rrrr|rrrr}
 \hline
 $q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$\\
@@ -193,6 +174,6 @@ $q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$&$q$&$o$&$0$&$1$\\
 40 & 1 & 56 & 55 & 81 & 1 & 38 & -1 & 122 & -100 & 63 & 147 & 163 & 98 & 134 & -1 \\
 \hline
 \end{tabular}
-\label{tab:dfa}
+
 \end{center}
 \end{document}
