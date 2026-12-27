@@ -29,17 +29,9 @@ OpenAI Dot developed the modular displacement proof and checked the sources. No 
 
 An independent OpenAI Dot reviewer verified the orbit upper bound and the all-degree lower bound.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
-
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-araujo2017 .csl-entry}
 Araújo, João, Peter J. Cameron, and Benjamin Steinberg. 2017. "Between Primitive and 2-Transitive: Synchronization and Its Friends." *EMS Surveys in Mathematical Sciences* 4: 101--84. <https://arxiv.org/abs/1511.03184>.
-:::
-
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 :::
 
 ::: {#ref-rystsov2024 .csl-entry}

@@ -39,16 +39,8 @@ Research led by OpenAI Dot; the AI generated the recurrence, proof, and exact in
 
 Independent root OpenAI Dot mathematical and source audit passed, checking the pending-boundary aggregation, inverse, parking inequalities, stars-and-bars and polynomial bit bound.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
-
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-elder2023 .csl-entry}
 Elder, Jennifer, Pamela E. Harris, Zoe Markman, Izah Tahir, and Amanda Verga. 2023. "On Flattened Parking Functions." *Journal of Integer Sequences* 26: Article 23.5.8. <https://cs.uwaterloo.ca/journals/JIS/VOL26/Harris/harris3.pdf>.
-:::
-
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 :::
 :::

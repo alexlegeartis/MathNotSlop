@@ -47,10 +47,6 @@ OpenAI Dot independently found the coloring by constrained finite search, retrie
 
 An independent root-agent mathematical/source audit replayed all 8 directed triangles, 12 quadrangles, reachability sets and the earlier rainbow quadrangle.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
-
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-devos2008 .csl-entry}
 DeVos, Matt. 2008. "Monochromatic Reachability or Rainbow Triangles." <https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles>.
@@ -58,10 +54,6 @@ DeVos, Matt. 2008. "Monochromatic Reachability or Rainbow Triangles." <https://w
 
 ::: {#ref-galeana2004 .csl-entry}
 Galeana-Sánchez, Hortensia, and Rocío Rojas-Monroy. 2004. "A Counterexample to a Conjecture on Edge-Coloured Tournaments." *Discrete Mathematics* 282: 275--76. <https://doi.org/10.1016/j.disc.2003.11.015>.
-:::
-
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 :::
 
 ::: {#ref-regs2011 .csl-entry}

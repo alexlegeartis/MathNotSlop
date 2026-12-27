@@ -51,17 +51,9 @@ OpenAI Dot developed the argument and checked the primary question and literatur
 
 An independent OpenAI Dot reviewer checked the source, convolution, uniform estimates, combined tails, and coefficient rates.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
-
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-cohen1993 .csl-entry}
 Cohen, Graeme L., and Peter Hagis Jr. 1993. "Arithmetic Functions Associated with Infinitary Divisors of an Integer." *International Journal of Mathematics and Mathematical Sciences* 16 (2): 373--84. <https://doi.org/10.1155/S0161171293000456>.
-:::
-
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 :::
 
 ::: {#ref-litsyn2007 .csl-entry}

@@ -34,10 +34,6 @@ OpenAI Dot derived the deletion bound, adaptation of the known unique-matching c
 
 An independent root-agent mathematical and source audit passed, including the forced extension recurrence, all-uniformity seed and sharp range.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
-
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-bal2011 .csl-entry}
 Bal, Deepak, Andrzej Dudek, and Zelealem B. Yilma. 2011. "On the Maximum Number of Edges in a Hypergraph with a Unique Perfect Matching." *Discrete Mathematics* 311: 2577--80. <https://arxiv.org/abs/1104.3158>.
@@ -53,9 +49,5 @@ Dudek, Andrzej, and John Schmitt. 2012. "On the Size and Structure of Graphs wit
 
 ::: {#ref-hartke2013 .csl-entry}
 Hartke, Stephen G., Derrick Stolee, Douglas B. West, and Michael Yancey. 2013. "Extremal Graphs with a Given Number of Perfect Matchings." *Journal of Graph Theory*. <https://dwest.web.illinois.edu/pubs/perfmat.pdf>.
-:::
-
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 :::
 :::
