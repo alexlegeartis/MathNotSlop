@@ -2,6 +2,8 @@
 
 Let \(g=-f'\), \(u=\log(1/g)\), \(a=\log x/u\), \(b=\log(f/g)/u\). Put \(m=\liminf a\), \(M=\limsup a\), \(\beta=\liminf b\), and \(D,U\) lower/upper box dimensions. The known comparison \(N(g(x),A)\asymp x+f(x)/g(x)\) gives \(D=\liminf\max(a,b)\) and \(U=M\).
 
+Falconer’s 1997 Proposition 3.7 already implies the first upper bound and the positive converse below dimension one. With gaps \(\ell_n=f(n)-f(n+1)\), convexity gives \(g(n+1)\le\ell_n\le g(n)\); the lower and upper logarithmic gap ratios are \(m,M\). The earlier bound gives \(m\ge D(1-M)/(1-D)\) for \(M<1\), yielding the first inequality. The direct proof is retained for completeness.
+
 For points \(x_j\) where \(a\to m\), choose earlier \(y_j\) with \(u(y_j)=(m+1-M)u(x_j)\), provided \(M<1\). Monotonicity bounds \(y_j+f(y_j)/g(y_j)\) by \(x_j+f(x_j)/g(y_j)\). The upper dimension \(M\) then yields \(D\le m/(m+1-M)\). For points where \(b\to\beta\), choose later \(y_j\) with \(u(y_j)=(M+1-\beta)u(x_j)\). Since \((y_j-x_j)g(y_j)\le f(x_j)\), one obtains \(D\le M/(M+1-\beta)\). For \(\beta=-\infty\), the same estimate with arbitrarily negative bounds yields \(D=0\).
 
 To attain both upper inequalities, fix \(0<m<M<1\), \(u_{j+1}/u_j=M/m\), \(X_j=e^{Mu_j}\) and height \(h_j=e^{-u_j}\). Let \(g\) be constant of height \(h_j\) before \(X_j\), then linearly decrease to \(h_{j+1}\) over length \(h_{j+1}/h_j\). The transition tail is comparable with \(X_{j+1}h_{j+1}\). The local dimension on a transition is the maximum of \(Mu_j/u\) and \(1-(1-M)u_{j+1}/u\), up to a vanishing error. Its minimum is \(m/(m+1-M)\), and \(\beta=1-(1-M)M/m\), proving equality in both upper bounds. The known lower bound can be strict.

@@ -1,0 +1,173 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Monotone Recursive Hermite--Hadamard Bounds (2017)},pdfauthor={Alexey Kravatskiy}}
+\title{Monotone Recursive Hermite--Hadamard Bounds (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{27 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+From's recursive Hermite--Hadamard estimates bound the integral of a smooth function whose odd derivatives of order at least three are nonnegative, but the estimates need not improve with the recursion depth. We give sufficient pointwise derivative growth conditions for both bounds to be nested. For positive mixtures of exponentials, with arbitrary quadratic additions, we also determine the sharp common upper cutoff on the nonnegative exponents. The cutoff is governed solely by the first upper-bound comparison.
+\end{abstract}
+
+\section{Original question}
+From \cite[Theorem~2.9]{from2017} introduced recursive upper and lower bounds for the integral of certain higher-convex functions. Remark~2.2 asks for sufficient conditions making the estimates improve with every recursion step. The question is about nesting, not merely validity.
+\begin{slopquestion}
+Find sufficient conditions under which both sequences of bounds in Theorem~2.9 improve as $k$ increases.
+\slopquestionsource{From, Remark~2.2, \href{https://ajmaa.org/searchroot/files/pdf/v14n1/v14i1p10.pdf\#page=12}{2017, p.~12} \cite{from2017}}
+\end{slopquestion}
+We give a derivative criterion substantially stronger than the original validity hypothesis, and a sharp exponential threshold for a specific cone. We do not claim a characterization of nesting for all smooth functions.
+
+\section{The bounds and a derivative criterion}
+For $k\ge1$ put
+\[
+ a_k=\frac{\binom{2k}{k}}{4^k},\quad b_k=1-a_k,\quad
+ q_k=\frac{a_{k+1}}{a_k}=\frac{2k+1}{2k+2},\quad
+ \beta_k=1-q_k,\quad \mu_k=\frac1{2k}.
+\]
+From \cite[Lemma~2.8 and Theorem~2.9]{from2017} sets
+\[
+ c_m=\frac{2m-3}{4(m-1)^2(2m-1)},\quad
+ D_k=2^{-k}\prod_{m=2}^{k+1}c_m,\quad
+ r_k=\frac{D_{k+1}}{D_k}=\frac{2k+1}{8(k+1)^2(2k+3)}.
+\]
+Using the fundamental theorem of calculus, the two bounds from the source become
+\begin{align*}
+ U_k&=f(1/2)+\sum_{j=1}^{k-1}D_j f^{(2j)}(b_{j+1})
+      +\frac{D_k}{a_k}\int_{b_k}^1 f^{(2k)}(t)\,dt,\\
+ L_k&=f(1/2)+\sum_{j=1}^{k-1}D_j f^{(2j)}(\mu_{j+1})
+      +D_k f^{(2k)}(0).
+\end{align*}
+The original assumption $f^{(2j+1)}\ge0$ for all $j\ge1$ guarantees
+$L_k\le\int_0^1f\le U_k$ for every $k$.
+
+\begin{theorem}
+Let $f\in C^\infty[0,1]$. If $f^{(j)}\ge0$ and $f^{(j+1)}\le2 f^{(j)}$ pointwise for every $j\ge3$, then $L_{k+1}\ge L_k$ and $U_{k+1}\le U_k$ for every $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+Cancellation of common terms gives
+\[
+ L_{k+1}-L_k=D_k[f^{(2k)}(\mu_{k+1})-f^{(2k)}(0)]
+   +D_{k+1}f^{(2k+2)}(0)\ge0.
+\]
+For the upper bounds set $g=f^{(2k)}$, which is increasing and convex. Then
+\begin{equation}
+ \frac{U_k-U_{k+1}}{D_k}
+ =\frac1{a_k}\int_{b_k}^1g-g(b_{k+1})
+ -\frac{r_k}{a_{k+1}}\int_{b_{k+1}}^1g''.
+ \label{diff}
+\end{equation}
+Writing $m_k=b_k+a_k/2$, Jensen's inequality and the tangent bound for a convex function give
+\[
+ \frac1{a_k}\int_{b_k}^1g-g(b_{k+1})
+ \ge(m_k-b_{k+1})g'(b_{k+1}).
+\]
+Here $m_k-b_{k+1}=a_k(1/2-\beta_k)>0$.
+The assumed derivative growth implies $g''\le2g'$ and
+$g'(t)\le e^{2(t-b_{k+1})}g'(b_{k+1})$ for $t\ge b_{k+1}$, by multiplying the differential inequality by $e^{-2t}$.
+Since $a_{k+1}\le3/8$, the last term subtracted in \eqref{diff} is at most
+$2e^{3/4}r_kg'(b_{k+1})$.
+By induction $a_k\ge1/(k+1)$: the base case is equality and
+$q_k/(k+1)\ge1/(k+2)$. Consequently
+\[
+ \frac{m_k-b_{k+1}}{r_k}
+ =\frac{4a_k k(k+1)(2k+3)}{2k+1}
+ \ge \frac{4k(2k+3)}{2k+1}\ge\frac{20}{3}.
+\]
+As $2e^{3/4}<6<20/3$, \eqref{diff} is nonnegative, also when the initial derivative vanishes.
+\end{proof}
+The argument also yields a direct sufficient test under the nonnegative derivatives from order three onward:
+\[
+ f^{(2k+2)}(1)\le
+ \frac{m_k-b_{k+1}}{r_k}f^{(2k+1)}(b_{k+1})\quad(k\ge1),
+\]
+since $g''$ is nondecreasing. No restrictions on the signs of $f,f',f''$ are needed in the theorem.
+
+\section{Sharp common exponent threshold}
+For $x>0$ and $0<\beta\le1/4$, let
+\[
+ T(x,\beta)=1-\frac{x-(1-e^{-\beta x})}{e^{(1-\beta)x}-1}.
+\]
+\begin{theorem}
+There is exactly one $\Lambda_*\in(0,\sqrt{40})$ satisfying
+\[
+ \frac{\Lambda_*^2}{40}=T(\Lambda_*/2,1/4).
+\]
+For every finite positive measure $\nu$ supported on $[0,\Lambda_*]$ and real polynomial $p$ of degree at most two, the function
+\[
+ f(t)=p(t)+\int_{[0,\Lambda_*]}e^{\lambda t}\,d\nu(\lambda)
+\]
+has both bound sequences nested. The common support threshold is optimal: every individual exponential $e^{\lambda t}$ with $\lambda>\Lambda_*$ violates $U_2\le U_1$.
+\end{theorem}
+
+\begin{proof}
+The estimates are linear in $f$. Quadratics contribute the exact integral at every step because $D_1=1/24$ and derivatives of higher order vanish. The lower-bound comparisons hold for all positive exponentials by the displayed difference formula. The zero exponent is constant. Thus consider $\lambda>0$ and use \eqref{diff}, with $x=\lambda a_k$, $\beta=\beta_k$ and $q=q_k$. After multiplication by a positive factor the upper comparison is equivalent to
+\[
+ e^x-1-xe^{\beta x}-\frac{r_k\lambda^2}{q}(e^x-e^{\beta x})\ge0,
+\]
+or
+\begin{equation}
+ \frac{\lambda^2}{4(k+1)(2k+3)}\le T(\lambda a_k,\beta_k).
+ \label{criterion}
+\end{equation}
+We establish that at $k=1$ the comparison has one crossing, and that all later steps hold throughout the larger interval $0<\lambda\le\sqrt{40}$.
+
+\paragraph{Single crossing.}
+For each $0<\beta\le1/4$, the quotient $T(x,\beta)/x^2$ is positive and strictly decreasing from infinity to zero on $(0,\infty)$. Indeed,
+\[
+ \frac{T(x,\beta)}x=
+ \frac{\displaystyle\sum_{n\ge0}
+       \frac{1-(n+2)\beta^{n+1}}{(n+2)!}x^n}
+      {\displaystyle\sum_{n\ge0}
+       \frac{1-\beta^{n+1}}{(n+1)!}x^n}.
+\]
+Both power series have strictly positive coefficients. Their termwise ratios are
+\[
+ R_n=\frac1{n+2}-\frac{(n+1)\beta^{n+1}}{(n+2)(1-\beta^{n+1})}.
+\]
+The bound $\beta^{n+1}\le4^{-n-1}\le(n+2)^{-2}$ implies
+$R_n\ge1/(n+3)>R_{n+1}$.
+The quotient of the series is therefore strictly decreasing: in the numerator of its derivative, group the terms with indices $i>j$, obtaining negative terms with factor $(i-j)(R_i-R_j)$. Absolute convergence justifies the grouping and differentiation. Thus $T/x$ and $T/x^2$ are positive and strictly decreasing. At zero $T/x\to R_0>0$; at infinity $T<1$, from its defining identity. This proves the claimed limits.
+For $k=1$, \eqref{criterion} is
+$\lambda^2/40\le T(\lambda/2,1/4)$, so there is a unique crossing $\Lambda_*$. It lies below $\sqrt{40}$ since $T<1$.
+
+\paragraph{Later steps.}
+For $k\ge2$ the monotonicity of $T/x^2$ reduces the required check to $\lambda=\sqrt{40}$. The usual exponential inequalities
+$1-e^{-\beta x}\ge\beta x-\beta^2x^2/2$ and
+$e^{qx}-1\ge qx+q^2x^2/2$ yield
+\[
+ T(x,\beta)\ge
+ 1-\frac{qx+\beta^2x^2/2}{qx+q^2x^2/2}
+ =\frac{(1-2\beta)x}{2q+q^2x}.
+\]
+With $x=a_k\sqrt{40}$ the comparison of this lower bound with
+$10/[(k+1)(2k+3)]$ is equivalent to
+\begin{equation}
+ [k(2k+3)-10q_k^2]\,a_k\sqrt{40}\ge20q_k.
+ \label{last}
+\end{equation}
+For $k=2$, the left side is $(127/48)\sqrt{40}$ and the right side is $50/3$. The comparison follows from $40\cdot127^2>800^2$.
+For $k\ge3$, use $q_k\le1$, $a_k\ge1/(k+1)$ and $\sqrt{40}>6$ to bound the left side from below by
+\[
+ 6\,\frac{k(2k+3)-10}{k+1}
+ =6\left(2k+1-\frac{11}{k+1}\right)>20.
+\]
+The right side is at most $20$. This proves \eqref{last} and all later comparisons throughout the stated interval.
+
+The single-exponential nesting range is therefore precisely $[0,\Lambda_*]$. For a compactly supported finite positive mixture, termwise differentiation and integration are valid by uniform domination at each derivative order. Linearity and positivity preserve the comparisons, as do arbitrary quadratic additions.
+\end{proof}
+
+\section{Scope}
+Remark~2.1 of \cite{from2017} already observes that absolute monotonicity suffices for validity of the bounds. It does not suffice for nesting: every exponential with exponent exceeding $\Lambda_*$ is a counterexample. Our results give sufficient conditions as expressly requested in Remark~2.2, with a sharp uniform support threshold for positive exponential mixtures. They do not assert that this support restriction is necessary for an individual mixture, classify nesting for every function, or prove convergence of the bounds to the integral. The separate reflected-bound comparison in Remark~2.3 is not claimed.
+
+\section*{AI Usage}
+The research and preparation of the proof were led by OpenAI Dot. No human peer review or formal verification is claimed.
+\section*{AI Reviewers}
+The mathematical argument and primary-source scope were independently reviewed by a separate OpenAI Dot researcher.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

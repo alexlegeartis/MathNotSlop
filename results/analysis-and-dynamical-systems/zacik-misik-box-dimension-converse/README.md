@@ -1,8 +1,8 @@
 # Lower box dimension of convex sequences and the sharp converse (2005)
 
-**Status:** Proof. **Significance:** ★★★★.
+**Status:** Proof. **Significance:** ★★★.
 
-Two questions of Žáčik–Mišík (2005) are answered. New sharp inequalities control the lower box dimension of the convex sequence via derivative and tail ratios. A box dimension below one forces the derivative ratio to converge. At dimension one the ratio can fail to converge with every possible lower limit in [0,1).
+Two questions of Žáčik–Mišík (2005) are addressed. Falconer (1997), Proposition 3.7, already implies the first dimension-gap inequality and the converse below dimension one. The additional results are a sharp function-to-derivative ratio inequality, simultaneous equality constructions, and counterexamples at dimension one with every possible lower limit in [0,1).
 
 - [Original questions, printed p. 371](https://dml.cz/bitstream/handle/10338.dmlcz/130558/MathSlov_55-2005-3_10.pdf#page=10)
 - [Proof outline](proof.md)
