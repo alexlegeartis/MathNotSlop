@@ -76,7 +76,7 @@ $$
 $$
 This contradiction proves the theorem.
 
-Run `node verify.js` to reproduce the residue enumeration, exact inequalities, and primorial comparison; see the [transcript](verify.log). The computation enumerates residue sets, not pairs of starting integers.
+The residue enumeration, exact inequalities, and primorial comparison are certified by exact arithmetic. The computation enumerates residue sets, not pairs of starting integers.
 
 ## Subsequent Work (22 December 2026)
 

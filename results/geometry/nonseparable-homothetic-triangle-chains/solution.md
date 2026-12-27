@@ -139,7 +139,7 @@ $$
 Its lower factor endpoint is bigger than $106330832/10^8$. Since this inequality is strict at the limiting value, finite positive families from the continuation also obey it for sufficiently large indices. The separately certified 9,003-member family remains a concrete explicit record witness (with the slightly weaker numerical factor) requiring no asymptotic existence step.
 
 
-The finite root bracket and the boundary enclosure can be reproduced with [the finite checker](verify-finite.cjs) and [the boundary checker](verify-boundary.cjs). Both use outward-rounded integer interval arithmetic, not a numerical tolerance on the endpoint equations.
+The finite root bracket and the boundary enclosure are verified using outward-rounded integer interval arithmetic, not a numerical tolerance on the endpoint equations.
 
 ## AI Usage
 

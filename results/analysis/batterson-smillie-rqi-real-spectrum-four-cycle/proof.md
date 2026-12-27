@@ -18,7 +18,7 @@ Does Rayleigh quotient iteration always succeed when all of the zeros of the cha
 
 The metric was chosen to satisfy $G_{i,i+1}=(s_{i+1}-s_i)/c_i$. Thus $r(e_i)=s_i$ and $F([e_i])=[e_{i+1}]$. Each of these four distinct lines is a noneigenvector.
 
-We calculate the return derivative in projective affine charts with coordinate $i$ fixed to $1$ near $[e_i]$. Write $B_i=A-s_iI$, $j=i+1$, and $d_i=e_i^T(B_i^TG+GB_i)$. Differentiation of the quotient gives $Dr(e_i)=d_i$. As $B_i^{-1}e_i=e_j/c_i$, the derivative before chart normalization sends $h$ to $B_i^{-1}(h+e_jd_i h/c_i)$. Normalization then gives the $3\times3$ derivative $$D_i=\left[c_i B_i^{-1}(I+e_jd_i/c_i)\right]_{\widehat j,\widehat i},$$ where the indicated row and column are deleted, retaining increasing order. The characteristic polynomial of $D_3D_2D_1D_0$ is $t^3+a t^2+b t+d$, with exact rational coefficients given by the short verifier below. In particular, $$-0.745<a<-0.744,\qquad -0.017<d<-0.016,$$ and its values at $499/500$ and $999/1000$ have signs $-$ and $+$, respectively. All displayed decimals here are exact rational bounds. There is a root $r_0\in(0.998,0.999)$. The other two roots $u,v$ satisfy $$|u+v|=|-a-r_0|<0.255,\qquad |uv|=|-d/r_0|<0.018.$$ Every zero $z$ of $(t-u)(t-v)$ therefore satisfies $|z|^2\le0.255|z|+0.018$, implying $|z|<0.4$. Thus all return multipliers have modulus strictly less than one.
+We calculate the return derivative in projective affine charts with coordinate $i$ fixed to $1$ near $[e_i]$. Write $B_i=A-s_iI$, $j=i+1$, and $d_i=e_i^T(B_i^TG+GB_i)$. Differentiation of the quotient gives $Dr(e_i)=d_i$. As $B_i^{-1}e_i=e_j/c_i$, the derivative before chart normalization sends $h$ to $B_i^{-1}(h+e_jd_i h/c_i)$. Normalization then gives the $3\times3$ derivative $$D_i=\left[c_i B_i^{-1}(I+e_jd_i/c_i)\right]_{\widehat j,\widehat i},$$ where the indicated row and column are deleted, retaining increasing order. The characteristic polynomial of $D_3D_2D_1D_0$ is $t^3+a t^2+b t+d$, with exact rational coefficients computed by the rational identities below. In particular, $$-0.745<a<-0.744,\qquad -0.017<d<-0.016,$$ and its values at $499/500$ and $999/1000$ have signs $-$ and $+$, respectively. All displayed decimals here are exact rational bounds. There is a root $r_0\in(0.998,0.999)$. The other two roots $u,v$ satisfy $$|u+v|=|-a-r_0|<0.255,\qquad |uv|=|-d/r_0|<0.018.$$ Every zero $z$ of $(t-u)(t-v)$ therefore satisfies $|z|^2\le0.255|z|+0.018$, implying $|z|<0.4$. Thus all return multipliers have modulus strictly less than one.
 
 The cycle is an attracting fixed point of the fourth iterate, with a nonempty open basin. All four stages are smooth near the cycle since the corresponding shifts are nonspectral. The implicit function theorem applied to $F^4-\mathrm{id}$ preserves the attracting cycle under sufficiently small perturbations; the four cycle points remain distinct. Simultaneously, the characteristic polynomial keeps its sign changes in four disjoint real intervals. The real-spectrum counterexample family is therefore open.
 
@@ -27,47 +27,21 @@ In higher dimension, adjoin distinct real eigenvalues $\lambda\ge3$ in an orthog
 
 # Exact certificate {#exact-certificate .unnumbered}
 
-    import sympy as S
-    Q=S.Rational
-    s=list(map(Q,["-.999","-1.001",".999","1.001"]))
-    c=[Q(1,4),Q(14,5),Q(1,4),Q(14,5)]
-    A=S.diag(*[s[(i-1)%4] for i in range(4)])
-    G=S.eye(4)
-    for i in range(4):
-        j=(i+1)%4
-        A[i,j]=c[i]
-        G[i,j]=G[j,i]=(s[j]-s[i])/c[i]
-    G[0,2]=G[2,0]=Q(101,500)
-    G[1,3]=G[3,1]=-Q(5,28)
-    assert all(sum(abs(G[i,j]) for j in range(4)
-                   if j!=i)<1 for i in range(4))
-    q=A.charpoly()
-    assert [S.sign(q.eval(t)) for t in [-2,-1,0,1,2]] == [1,-1,1,-1,1]
-    P=S.eye(3)
-    for i in range(4):
-        j=(i+1)%4
-        ei=S.eye(4)[:,i]
-        ej=S.eye(4)[:,j]
-        B=A-s[i]*S.eye(4)
-        assert B*ej==c[i]*ei
-        assert (ei.T*G*A*ei)[0]==s[i]
-        di=ei.T*(B.T*G+G*B)
-        D=c[i]*B.inv()*(S.eye(4)+ej*di/c[i])
-        D=D.extract([k for k in range(4) if k!=j],
-                    [k for k in range(4) if k!=i])
-        P=D*P
-    p=P.charpoly()
-    assert p.all_coeffs()==[1,
-        -Q(13366635060673287333637769321,
-           17951812744140625000000000000),
-        -Q(33384747157369967963102208751,
-           140742211914062500000000000000),
-        -Q(6261082129,375156250000)]
-    assert p.eval(Q(499,500))<0<p.eval(Q(999,1000))
-    _,a,b,d=p.all_coeffs()
-    assert -Q(745,1000)<a<-Q(744,1000)
-    assert -Q(17,1000)<d<-Q(16,1000)
-    print('PASS')
+Put $P_0=I_3$ and $P_{i+1}=D_iP_i$ for $0\le i<4$, with the rational matrices $D_i$ displayed above. To evaluate the three coefficients without root approximations, use
+$$
+ a=-\operatorname{tr}P_4,\qquad
+ b=\frac{(\operatorname{tr}P_4)^2-\operatorname{tr}(P_4^2)}2,\qquad
+ d=-\det P_4.
+$$
+Substitution and rational multiplication give
+$$\begin{aligned}
+a&=-\frac{13366635060673287333637769321}
+ {17951812744140625000000000000},\\
+b&=-\frac{33384747157369967963102208751}
+ {140742211914062500000000000000},\\
+d&=-\frac{6261082129}{375156250000}.
+\end{aligned}$$
+Cross multiplication gives the stated coefficient inequalities, while direct substitution into $t^3+at^2+bt+d$ gives a negative value at $499/500$ and a positive value at $999/1000$.
 
 # Related work and scope {#related-work-and-scope .unnumbered}
 

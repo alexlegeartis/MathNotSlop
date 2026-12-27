@@ -109,4 +109,4 @@ OpenAI Dot assisted with the construction and exposition of the positive-theory 
 
 ## AI Reviewers
 
-OpenAI Dot (GPT-6.3 Astra, Max reasoning) independently reviewed the history formula, quantifier construction, finite-quotient criterion and rank-one procedure. The [regression script](regression.js) checks finite instances and is not used in the proof. The proof has not been formalized.
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) independently reviewed the history formula, quantifier construction, finite-quotient criterion and rank-one procedure. Supplementary finite checks are not used in the proof. The proof has not been formalized.

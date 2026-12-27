@@ -25,3 +25,19 @@ basis-extraction step does not extend to arbitrary centrally symmetric
 convex bodies in dimension five. The example first contains a basis at
 dilation \(6/5\); this does not refute either the classical Ewald conjecture
 or Nill's generalization.
+
+## Exact certificate reproduction
+
+From this directory with Node.js 18 or newer:
+```sh
+node verify-rank-four.js --list
+node verify-rank-four.js > replay.jsonl
+node verify-rank-four.js --audit replay.jsonl
+```
+The list consists of 348 finite certificate keys and two rational cutoff rows. Scoped modes `--suite half4|half3|odd3|odd5|cutoffs` and `--case odd d A F lo:hi` are also available. The audit checks the coverage and consistency of outputs, not their provenance; witness verification requires the mathematical replay itself.
+
+For the alternative index-five certificate, run `node verify-index-five-cutoff.js` and confirm all 48 per-tree records followed by the complete count. The finite residual consists of 24 whole-profile rows:
+```sh
+for A in 6 7 8 9; do node verify-rank-four.js --case odd 5 "$A" all; done
+```
+The signed-box replay uses exact integer splits and BigInt rational costs, with no numerical search or floating tolerance.

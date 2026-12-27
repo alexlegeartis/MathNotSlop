@@ -89,4 +89,4 @@ The companion calculation bounds twice this expression strictly below \(-1/5\) f
 - V. A. Zalgaller, [*Shortest inspection curves for a sphere*](https://www.mathnet.ru/eng/znsl1034), Zap. Nauchn. Sem. POMI **299** (2003), 87–108. English translation, J. Math. Sci. **131** (2005), 5307–5321.
 - M. Ghomi, [*The length, width, and inradius of space curves*](https://ghomi.math.gatech.edu/Papers/inradius.pdf), Geom. Dedicata **196** (2018), 123–143, Theorem 1.2, for a general lower bound.
 - M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84.
-- Run \(\texttt{node verify.js}\) for the two interval certificates. All enclosures use integer arithmetic on a grid of denominator \(10^{42}\). The trigonometric evaluations use alternating Taylor bounds; \(\pi\) is enclosed by Machin's formula.
+- The two interval certificates use outward rounding. All enclosures use integer arithmetic on a grid of denominator \(10^{42}\). The trigonometric evaluations use alternating Taylor bounds; \(\pi\) is enclosed by Machin's formula.

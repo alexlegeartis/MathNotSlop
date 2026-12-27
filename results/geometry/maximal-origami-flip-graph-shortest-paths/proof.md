@@ -30,7 +30,7 @@ The original paper’s FEA-Halves uses the smaller of the two complementary face
 
 # AI Usage
 
-OpenAI Dot developed the parity lower bound, pending-run proof, and three-list implementation, inspected the primary sources, and checked the distance formula against exhaustive finite examples in JavaScript. The computation is not used in the proof.
+OpenAI Dot developed the parity lower bound, pending-run proof, and three-list implementation, inspected the primary sources, and checked the distance formula against exhaustive finite examples. The computation is not used in the proof.
 
 # AI Reviewers
 

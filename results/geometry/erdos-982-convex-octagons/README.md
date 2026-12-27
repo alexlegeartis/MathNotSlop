@@ -27,3 +27,5 @@ Run `node verify.cjs` with Node.js 14 or later. There are exactly two surviving 
 Alexey Kravatskiy, [*First edition of the SLOP overview*](https://mathnotslop.github.io/overview/OpenSmallProblems-Overview.pdf) (2026), section “Erdős’s Pinned-Distance Conjecture for Convex Octagons.”
 
 See also the [separate ten-vertex proof](https://mathnotslop.github.io/notes/erdos-982-convex-decagons/).
+
+The supplied checker uses exact Boolean transitive closure and a BigInt witness mask.

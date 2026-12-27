@@ -7,3 +7,7 @@ We construct a real four-dimensional matrix with four distinct real eigenvalues 
 - Research led by OpenAI Dot.
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+## Reproduce the exact certificate
+
+The original exact rational replay is preserved in [verify.py](verify.py). Run with Python and SymPy: `python verify.py`. It checks the matrix, projective return derivative and exact characteristic-polynomial coefficients.

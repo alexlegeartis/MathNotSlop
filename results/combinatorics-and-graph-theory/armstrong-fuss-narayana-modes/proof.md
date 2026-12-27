@@ -24,7 +24,7 @@ F_4&-170,-70,-10\\
 E_6&-210,-120,-70,-35,-10\\
 E_7&-230,-135,-90,-50,-25,-8\\
 E_8&-250,-160,-105,-70,-40,-20,-5
-\end{array}$$ For the $j$-th entry in each list, the coefficients of $(-1)^{r-j}F_{W,a}(10+u)$ are nonnegative, with a strictly positive constant. These 26 polynomial identities are checked by exact integer multiplication in the accompanying standalone `verify-armstrong.js`. Thus for all integers $k\ge10$, these interior alternating signs, together with the signs $(-1)^r$ at $-\infty$ and $+1$ at zero, give $r$ distinct negative zeros. For $k=1,\ldots,9$ the verifier checks the same sign alternation by scanning rational nodes $t=a/(100k)$ for $-2000\le a<0$; all 234 required interior signs are found by exact arithmetic. This is an infinite-parameter symbolic certificate with only the nine initial parameters checked finitely.
+\end{array}$$ For the $j$-th entry in each list, the coefficients of $(-1)^{r-j}F_{W,a}(10+u)$ are nonnegative, with a strictly positive constant. These 26 polynomial identities follow by expanding the displayed products and collecting powers of $u$ in exact integer arithmetic. Thus for all integers $k\ge10$, these interior alternating signs, together with the signs $(-1)^r$ at $-\infty$ and $+1$ at zero, give $r$ distinct negative zeros. For $k=1,\ldots,9$ the verifier checks the same sign alternation by scanning rational nodes $t=a/(100k)$ for $-2000\le a<0$; all 234 required interior signs are found by exact arithmetic. This is an infinite-parameter symbolic certificate with only the nine initial parameters checked finitely.
 
 #### Products and the mean.
 

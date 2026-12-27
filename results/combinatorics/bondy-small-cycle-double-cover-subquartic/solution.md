@@ -2,7 +2,7 @@
 
 **Theorem.** A finite simple bridgeless graph $G$ on $n\ge1$ vertices with $\Delta(G)\le4$ has a list of at most $n-1$ simple cycles in which each edge occurs exactly twice.
 
-The proof reduces a smallest counterexample to a triangle-free graph, then counts lengths in an ordinary cycle double cover. The finite component of the proof checks how a cover passes through seven small replacements; it imposes no bound on the order of $G$. See the [typeset proof](note.pdf), [LaTeX source](note.tex), and [exact verifier](verify.js).
+The proof reduces a smallest counterexample to a triangle-free graph, then counts lengths in an ordinary cycle double cover. The finite component of the proof checks how a cover passes through seven small replacements; it imposes no bound on the order of $G$. The full article contains the complete local enumeration.
 
 ## 1. Cuts and allowable replacements
 
@@ -22,7 +22,7 @@ If $a,b$ have degree four and $c$ degree three, use groups consisting of the two
 
 ## 3. The local checks and triangles sharing an edge
 
-Here are the cases in [the exact verifier](verify.js). A repeated label denotes a second port at that vertex. The wheel has hub $0$ and rim $12341$. The diamond has common edge $01$ and tips $2,3$. The $3$-sun has central triangle $0120$ and tips $3,4,5$, attached respectively to the pairs $01,02,12$. Add vertex $6$ adjacent to all three tips to obtain $S^+$.
+Here are the cases in the exact finite enumeration. A repeated label denotes a second port at that vertex. The wheel has hub $0$ and rim $12341$. The diamond has common edge $01$ and tips $2,3$. The $3$-sun has central triangle $0120$ and tips $3,4,5$, attached respectively to the pairs $01,02,12$. Add vertex $6$ adjacent to all three tips to obtain $S^+$.
 
 | Subgraph | Port groups | Patterns | Extra cycles allowed |
 |---|---|---:|---:|
@@ -59,7 +59,7 @@ If $G$ is not 4-regular, the [ordinary CDC theorem](https://arxiv.org/abs/2607.1
 
 Oum’s [§9.1 (v3)](https://arxiv.org/html/2607.16356v3#S9.SS1) applies Lai–Yu–Zhang to obtain the stronger $n/2$ bound for simple 2-connected cubic graphs other than $K_4$, whose three Hamilton cycles form a double cover. His eight-cover result (§9.2) counts Eulerian subgraphs, not individual cycles. [Counting Small Cycle Double Covers (2025), v1](https://arxiv.org/abs/2506.10604v1), Theorems 1 and 4, treats planar classes and gives a separate proof for planar cubic graphs. The new case here is mixed degree three and four without a planarity assumption, handled by local replacements.
 
-This proves Bondy’s bound for all simple bridgeless graphs of maximum degree four, not for arbitrary maximum degree. Run the exact finite verification with the command shown in [README.md](README.md). The argument is not formalized in Lean.
+This proves Bondy’s bound for all simple bridgeless graphs of maximum degree four, not for arbitrary maximum degree. The argument is not formalized in Lean.
 
 Posted by Alexey Kravatskiy. Part of [SLOP](https://mathnotslop.github.io/).
 

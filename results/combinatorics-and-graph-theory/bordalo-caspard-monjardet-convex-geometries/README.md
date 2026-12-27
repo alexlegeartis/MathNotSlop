@@ -7,3 +7,5 @@ Bordalo, Caspard and Monjardet ask three questions in [Section 6, pp. 268–269]
 [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib) · [BibTeX citation](CITATION.bib)
 
 **AI Usage.** OpenAI Dot developed the structural criteria and found the minimal-family counterexample. **AI Reviewers.** An independent OpenAI reviewer checked all three original statements and proofs and replayed the finite deletion certificate.
+
+The small-poset diagnostics in the original research used JavaScript and exact arithmetic; the proof of the classifications does not depend on these diagnostics.

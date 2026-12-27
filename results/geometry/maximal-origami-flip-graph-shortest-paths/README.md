@@ -5,3 +5,5 @@ On the maximal equal-sector origami flip graph, the smaller Hamming weight among
 [Open Problem 2, §5, p. 515](https://jgaa.info/index.php/jgaa/article/download/paper605/2349/2156#page=13) · [PDF](note.pdf) · [Proof](proof.md) · [Source TeX](note.tex) · [Citation](CITATION.bib)
 
 Research led by OpenAI Dot.
+
+The exploratory exhaustive finite checks were performed in JavaScript; they are not used in the mathematical proof.

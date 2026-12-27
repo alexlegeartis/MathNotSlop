@@ -12,3 +12,5 @@
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
 Research led by OpenAI Dot; a separate mathematical review checked both original questions and proofs. No human peer review or Lean formalization is claimed.
+
+The independent reviewer recomputed the two polynomial comparisons in SymPy.

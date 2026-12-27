@@ -83,4 +83,4 @@ Its derivative is \(g(m)-4X/(1+X^2)-2\pi X/(1+X^2)^{3/2}\), increasing for \(X\g
 
 ## Verification and sources
 
-Run \(\texttt{node verify-radial.js}\) in the note directory. The certificates use outward integer intervals, including the logarithm series with a bounded tail. The planar unfolding, spiral efficiency and angular speed identities are from M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84. The changes needed for open curves are set out in the [companion note](lower.pdf). The exact open minimum remains unknown.
+The interval certificates use outward integer intervals, including the logarithm series with a bounded tail. The planar unfolding, spiral efficiency and angular speed identities are from M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84. The changes needed for open curves are set out in the [companion note](lower.pdf). The exact open minimum remains unknown.

@@ -18,7 +18,7 @@ The [full proof](note.pdf) provides the analytic bounds, local calculations, and
 
 ## Reproducing the checks
 
-From the [source package](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/number-theory/jesmanowicz-conjecture/), run `node verify/run-all.js`. The 17 checks cover the exponent table, numerical bounds, and finite searches. See the [verification manifest](VERIFIERS.md) for the counts and pinned inputs. This is not a Lean formalization.
+The 17 exact checks cover the exponent table, numerical bounds, and finite searches. The supplementary certificate records their counts and precise mathematical inputs. This is not a Lean formalization.
 
 Feng, Cao and Wang [also claimed the full result in 2024](https://www.preprints.org/manuscript/202404.1559). The introduction of our paper identifies a step not justified in their proof and explains the different argument used here. We make no priority claim.
 

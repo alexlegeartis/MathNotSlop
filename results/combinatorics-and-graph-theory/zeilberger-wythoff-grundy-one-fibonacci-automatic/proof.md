@@ -8,7 +8,7 @@ A move removes a positive number of tokens from one pile or the same positive nu
 
 ## The answer
 
-Use Fibonacci weights $1,2,3,5,\ldots$ with binary digits and no adjacent ones. Read a positive index $n$ most significant digit first. Enter state zero on its first one, then follow the transitions in the [appendix table](note.pdf#page=6), also available as `TABLE` in [check.js](check.js). The final output is $100A_n+D_n$, where $-4\le D_n\le2$. Set $(A_0,D_0)=(0,1)$ and put
+Use Fibonacci weights $1,2,3,5,\ldots$ with binary digits and no adjacent ones. Read a positive index $n$ most significant digit first. Enter state zero on its first one, then follow the transitions in the appendix table in the article. The final output is $100A_n+D_n$, where $-4\le D_n\le2$. Set $(A_0,D_0)=(0,1)$ and put
 
 $$
 a_n=p_n+A_n,\qquad d_n=n+D_n,\qquad b_n=a_n+d_n.
@@ -72,9 +72,9 @@ $$
 
 follow by substitution beginning at $(1,2)$, using the last bound before appending one. The one update gives positive sign and the zero update reverses sign. Since $E(n,s+1)-E(n,s)=2s+1-n$, we obtain $E(n,s-\epsilon)\le0<E(n,s-\epsilon+1)$. The nonnegative root is $\phi n$, so $p_n=S(n)-\epsilon$.
 
-**The finite certificate.** Replace each letter of $Q(n),\ldots,Q(n+10)$ by its list of children. The eleven-letter subblocks beginning at offsets $0\le c<w(Q(n))$ are the blocks at $S(n)+c$. [The supplied list](lean/Wythoff/Data.lean) of 989 blocks contains the initial block and is [closed under these operations](lean/Wythoff/Blocks.lean). Induction on the digits therefore covers every index. Partial sums of widths give $S(n+t)-S(n)$ and hence $a_{n+t}-S(n)$, $d_{n+t}-n$ and $b_{n+t}-Z(n)$. Set $A=D=0$ to use the same calculation for the zero family.
+**The finite certificate.** Replace each letter of $Q(n),\ldots,Q(n+10)$ by its list of children. The eleven-letter subblocks beginning at offsets $0\le c<w(Q(n))$ are the blocks at $S(n)+c$. The supplied list of 989 blocks contains the initial block and is closed under these operations. Induction on the digits therefore covers every index. Partial sums of widths give $S(n+t)-S(n)$ and hence $a_{n+t}-S(n)$, $d_{n+t}-n$ and $b_{n+t}-Z(n)$. Set $A=D=0$ to use the same calculation for the zero family.
 
-The table gives $S(i)-2\le a_i\le S(i)+2$ and $Z(i)-5\le b_i\le Z(i)+3$ in either family. These bounds, the bound on $D$ and the first four pairs give nonnegative $a_i,d_i$. Here are [the tests](lean/Wythoff/Tests.lean) and [the proof of their scope](lean/Wythoff/Consequences.lean).
+The table gives $S(i)-2\le a_i\le S(i)+2$ and $Z(i)-5\le b_i\le Z(i)+3$ in either family. These bounds, the bound on $D$ and the first four pairs give nonnegative $a_i,d_i$. The following tests have been formally checked, including the argument that they cover all indices.
 
 * Compare the first two smaller coordinates. For $P_1$, difference $n+2$ occurs exactly once among indices $n,\ldots,n+6$. The bound on $D$ excludes every other index.
 * Test disjointness and (1) for $i=n+4$ and $i<j\le i+6$. Later inversions are impossible. The index $d_i$ and, in an inversion, $d_j$ lie in $[n,n+6]$, so their floors are available.
@@ -83,7 +83,7 @@ The table gives $S(i)-2\le a_i\le S(i)+2$ and $Z(i)-5\le b_i\le Z(i)+3$ in eithe
 
 ## The 825-state recognizer
 
-The [two-track reader](lean/Wythoff/Reader.lean) scans padded Fibonacci words synchronously. It has 825 states with an implicit rejecting sink. For the forward direction [214 lists](lean/Wythoff/Plans.lean) contain runs on nearby pairs $(x,y)$ relative to an index prefix $n$, recording states, last digits and the residuals
+The two-track reader scans padded Fibonacci words synchronously. It has 825 states with an implicit rejecting sink. For the forward direction 214 lists contain runs on nearby pairs $(x,y)$ relative to an index prefix $n$, recording states, last digits and the residuals
 
 $$
 x-S(n),\qquad S(x)-Z(n),\qquad y-Z(n),\qquad S(y)-S(Z(n)).
@@ -91,11 +91,11 @@ $$
 
 There are seven initial runs. Each child entry points to a parent entry and extends it by legal digits. The digit updates check the new residuals. Each list has an accepting entry at $(a_n,b_n)$ and a state map verifies symmetry.
 
-For the converse [567 lists of live states](lean/Wythoff/Tracks.lean) group runs by first word. They start with just the initial state. On each first digit every live successor has a slot in the next list, and that slot determines its predecessor slot and second digit. At most one slot accepts. Tracing back gives uniqueness of the accepted second word. Padding both inputs by zero leaves the initial state fixed. Each first coordinate already has an accepted partner, which rules out extra acceptances.
+For the converse 567 lists of live states group runs by first word. They start with just the initial state. On each first digit every live successor has a slot in the next list, and that slot determines its predecessor slot and second digit. At most one slot accepts. Tracing back gives uniqueness of the accepted second word. Padding both inputs by zero leaves the initial state fixed. Each first coordinate already has an accepted partner, which rules out extra acceptances.
 
 ## Related Work
 
-[Vincent Zhu](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.tex) independently posted a finite-state rule for Grundy value one on 26 December 2026 at 07:05 UTC, before the first public version of this note. Our 164-state table and Lean-checked proof are an alternative construction and formalization, not a priority claim for the characterization. The historical prize is not claimed here.
+[Vincent Zhu](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.tex) independently posted a finite-state rule for Grundy value one on 26 December 2026 at 07:05 UTC, before the first public version of this note. Our 164-state table and formally checked proof are an alternative construction and formalization, not a priority claim for the characterization. The historical prize is not claimed here.
 
 [Blass and Fraenkel, Theorem 5.6 and Corollary 5.13](https://doi.org/10.1016/0304-3975(90)90098-3) bounded the displacement of one-positions and gave a recursive algorithm. [Nivasch, p. 382 and §3.4](https://library.slmath.org/books/Book56/files/43nivasch.pdf) explains the unresolved work per level and gives a logarithmic algorithm under his Conjecture 3.10. The fixed table here avoids that hypothesis. The convergence question remains open in this work.
 
@@ -103,8 +103,8 @@ For the converse [567 lists of live states](lean/Wythoff/Tracks.lean) group runs
 
 ## Verification and attribution
 
-[Lean 4.33.1](lean/README.md) checks the two digit machines, the universal certificate and the induction for the full mex recurrence. The original [JavaScript verifier](check.js) checks the identity separately by a 40,497-state product. No sampling, priority or award assumption enters the theorem.
+The two digit machines, universal certificate and induction for the full mex recurrence have been formally verified. An independent finite verification checks the same identity by a 40,497-state product. No sampling, priority or award assumption enters the theorem.
 
 **AI Usage.** OpenAI Dot developed the table and original product proof. OpenAI Codex (GPT-6) developed the block and two-track certificates, formalized the result and revised the note.
 
-**AI Reviewers.** A separate OpenAI Dot review checked the original proof and replayed the JavaScript verifier. There is no claim of human peer review.
+**AI Reviewers.** A separate OpenAI Dot review checked the original proof and replayed the finite certificate. There is no claim of human peer review.

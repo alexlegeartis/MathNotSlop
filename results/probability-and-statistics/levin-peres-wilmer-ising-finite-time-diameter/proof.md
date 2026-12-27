@@ -21,7 +21,7 @@ With spins $s_i\in\{-1,1\}$, let $s^i$ flip spin $i$ and let $H(s,i)=s_i\sum_j K
  4&244775855574900&24498748
 \end{array}$$ The unique minimizing pair in each row is the pair of constant-spin configurations. In particular $\bar d_0(3)-\bar d_4(3)>301590\cdot10^{-12}$ and $\bar d_1(3)-\bar d_4(3)>4592598\cdot10^{-12}$.
 
-The accompanying `verify.js` starts with each row $e_s$, multiplies three times by $B$, checks row sums $D^3$, and computes the minimum overlap over all $\binom{64}{2}=2016$ pairs. It verifies both inequalities using only exact integers.
+The exact finite calculation starts with each row $e_s$, multiplies three times by $B$, checks row sums $D^3$, and computes the minimum overlap over all $\binom{64}{2}=2016$ pairs. It verifies both inequalities using only exact integers.
 
 # Related work
 

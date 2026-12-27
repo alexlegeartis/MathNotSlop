@@ -42,9 +42,9 @@ A tile $(a,b,c)$ has signed size $h=c-a-b$ and side length $|h|$. Two tiles are 
 
 Drápal and Hämäläinen (Drápal and Hämäläinen 2010, Theorem 2.6 and the paragraph following it) show that every triangular dissection of size $N$, including nonseparated ones, arises from a pointed spherical Latin bitrade of size $N$. Their enumeration uses the planar Eulerian triangulation representation. We use their [pinned public bitrade data](https://github.com/carlohamalainen/triangle_dissections/tree/66c6871d2f0a7b8380c39c26a597a23f42232beb) (Hämäläinen 2026) at orders $15,16$.
 
-For every data pair, take either half as the first and each first-half entry as the root. Fix the root variables to $0,0,1$ and solve $r_i+c_j=s_k$ for all other entries in the first half. The second half gives the tile triples. Discard any solution with a degenerate tile. The attached `verify.js` uses fraction-free integer elimination with checked back substitution; it retains the individual tiles, not just the set of all vertices.
+For every data pair, take either half as the first and each first-half entry as the root. Fix the root variables to $0,0,1$ and solve $r_i+c_j=s_k$ for all other entries in the first half. The second half gives the tile triples. Discard any solution with a degenerate tile. The exact enumeration uses fraction-free integer elimination with checked back substitution; it retains the individual tiles, not just the set of all vertices.
 
-The three coordinate minima in $x,y,D-x-y$ are $(a,b,D-c)$ for $h>0$ and $(a+h,b+h,D-c+h)$ for $h<0$. Together with $h$ they identify the tile. Remove common integer scale and take a canonical key under the six outer-triangle coordinate permutations. The code identifies the three caps by positive signed size and the three possible pairs of zero minima, tests strict cap separation, and checks signed sizes of all survivors.
+The three coordinate minima in $x,y,D-x-y$ are $(a,b,D-c)$ for $h>0$ and $(a+h,b+h,D-c+h)$ for $h<0$. Together with $h$ they identify the tile. Remove common integer scale and take a canonical key under the six outer-triangle coordinate permutations. The enumeration identifies the three caps by positive signed size and the three possible pairs of zero minima, tests strict cap separation, and checks signed sizes of all survivors.
 
 
 

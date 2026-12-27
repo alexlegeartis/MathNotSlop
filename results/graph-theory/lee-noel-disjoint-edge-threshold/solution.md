@@ -65,7 +65,7 @@ For the liminf, choose any subsequence tending to the liminf of $\ell_k/k$, with
 
 ## Exact numerical bracket
 
-Upper: choose $x=132787/10^6$, $p=(1+x)/2,q=(1-x)/2$. Put no red edges in the part of size q, all red cross-edges between the parts, and within the part of size p split it into equal halves and put red weight $2x/p\le1$ between the halves, zero elsewhere in that part. All degrees equal p, and triangles only use the small part and the two large-part subparts. Thus $A=6x(1-x^2), B=2+6x^2-A$. At the rational rate $19653/10000=1.9653$, both factors are strictly below 1. This is checked just by raising to the 10000th power and comparing the resulting positive rational integers; the exact fractions are recorded by the [exact-integer checker](verify.cjs). Openness yields a strict upper bound on $\rho$.
+Upper: choose $x=132787/10^6$, $p=(1+x)/2,q=(1-x)/2$. Put no red edges in the part of size q, all red cross-edges between the parts, and within the part of size p split it into equal halves and put red weight $2x/p\le1$ between the halves, zero elsewhere in that part. All degrees equal p, and triangles only use the small part and the two large-part subparts. Thus $A=6x(1-x^2), B=2+6x^2-A$. At the rational rate $19653/10000=1.9653$, both factors are strictly below 1. This is checked just by raising to the 10000th power and comparing the resulting positive integers. Openness yields a strict upper bound on $\rho$.
 
 Lower: Theorem 3 gives $\rho\ge5/3$. At any feasible corner the necessary Goodman constraint is
 $P^{-r}+Q^{-r}-2-6x^2\ge0$.

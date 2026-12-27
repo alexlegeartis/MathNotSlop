@@ -11,9 +11,9 @@ from pathlib import Path
 
 SCIENTIFIC_FILES = {"note.tex", "body.tex", "proof.md", "solution.md"}
 IMPLEMENTATION = re.compile(
-    r"\b(?:python(?:3)?|javascript|sympy|numpy|scipy|matlab|sagemath)\b|"
-    r"\bnode\.js\b|(?<!\w)C\+\+(?:\d+)?|(?<!\w)g\+\+|"
-    r"\.(?:py|cpp|js|jl|sh|sage)(?=$|[^\w])", re.IGNORECASE
+    r"\b(?:python(?:3)?|javascript|sympy|numpy|scipy|matlab|sagemath|bigint)\b|"
+    r"\bnode\.js\b|\blake build\b|\blake env lean\b|(?<!\w)C\+\+(?:\d+)?|(?<!\w)g\+\+|"
+    r"\.(?:py|cpp|js|cjs|mjs|jl|sh|sage|ipynb)(?=$|[^\w])", re.IGNORECASE
 )
 
 
@@ -28,7 +28,7 @@ def main():
     parser.add_argument("path", type=Path)
     parser.add_argument("--strict", action="store_true", help="fail on any candidate; use for new notes after editorial review")
     args = parser.parse_args()
-    files = ([args.path] if args.path.is_file() else sorted(p for p in args.path.rglob("*") if p.is_file() and p.name in SCIENTIFIC_FILES))
+    files = ([args.path] if args.path.is_file() else sorted(p for p in args.path.rglob("*") if p.is_file() and (p.name in SCIENTIFIC_FILES or p.suffix == ".tex")))
     hits = [(p, n, line) for p in files for n, line in inspect(p)]
     for p, n, line in hits:
         print(f"{p}:{n}: review implementation detail: {line[:160]}")

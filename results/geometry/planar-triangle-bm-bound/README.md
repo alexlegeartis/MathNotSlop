@@ -6,3 +6,6 @@ Every planar convex body can be sandwiched between two positively homothetic tri
 
 [Proof PDF](note.pdf) · [Full proof](solution.md) · [LaTeX source](note.tex) · [Exact verifier](triangle-bm-check.cjs)
 
+## Exact replay
+
+Run `node triangle-bm-check.cjs` from this directory. Determinant computations on the scaled integer and half-integer grid are exactly representable in JavaScript Number; the smallest product grid is a quarter and all intermediate integer numerators are below 2^46. Rescue tests use exact BigInt rational enclosures. Floating preliminary estimates are only filters and cannot accept a box.

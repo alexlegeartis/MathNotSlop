@@ -21,3 +21,5 @@ OpenAI Dot (Astra 6.3, Max reasoning) developed the reductions and certificates,
 ## AI Reviewers
 
 Separate OpenAI Dot reviewers (Astra 6.3, Max reasoning) checked the local height arguments and signature reductions and independently repeated the exact computations.
+
+The precise per-case data, including the Runge integer coefficient lists and triangular recurrences, are indexed in [VERIFIERS.md](VERIFIERS.md). The earlier primitive argument's [pinned companion verifier](https://github.com/alexlegeartis/MathNotSlop/blob/c18789e0823c2aecd9818e4a75ceeb79e375c78b/results/number-theory/abc-square-implies-primitive-jesmanowicz/verify.js) is preserved as the multiplier-one input.

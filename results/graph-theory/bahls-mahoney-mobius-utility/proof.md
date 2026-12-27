@@ -40,9 +40,9 @@ n & \text{rung word} & W \\ \hline
 
 For completeness, $M_2=K_4$, whose minimum-span labels $0,2,4,6$ are rigid. For $M_3=K_{3,3}$ every label is distinct because the diameter is two. The sorted label order must switch between the two parts at least once, requiring a gap. Span six is attained by $0,1,2$ and $4,5,6$ on the two parts, and every optimum has exactly one gap separating the two parts. No vertex can use this label, because one of the two gap endpoints is adjacent to it. The graph $M_4$ also has diameter two, so it needs eight distinct labels. The order $0,2,4,6,1,3,5,7$ of vertices along increasing label has consecutive vertices nonadjacent in $C_8$ with antipodal edges, and attains span seven. Since all labels are occupied, no expansion is possible.
 
-# Reproduction
+## Finite certificate
 
-Run `node verify.js`. The verifier constructs the two finite rung graphs directly, checks the reachability obstruction for span five with the rail-reversed targets, validates all integer potential inequalities, and checks the four base words and the three insertion loops. The finite comparison certifies the formula for all orders through the argument above; no search over ladder size is used.
+The finite comparison constructs the two finite rung graphs directly, checks the reachability obstruction for span five with the rail-reversed targets, validates all integer potential inequalities, and checks the four base words and the three insertion loops. It certifies the formula for all orders through the argument above; no search over ladder size is used.
 
 # AI Usage
 

@@ -60,4 +60,4 @@ The verifier exhausts \([0,5]^3\) by bisection of the longest side. It excludes 
 2. V. A. Zalgaller, [*Shortest inspection curves for a sphere*](https://www.mathnet.ru/eng/znsl1034), Zap. Nauchn. Sem. POMI **299** (2003), 87–108.
 3. M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84, §§2–7.
 
-Run \(\texttt{node verify-lower.js}\) to check the numerical exclusion. No sampling assumption is used.
+The exact interval exclusion uses no sampling assumption.

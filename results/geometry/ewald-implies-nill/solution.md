@@ -157,14 +157,7 @@ To finish Theorem 1, apply Theorem 2 to \(K=P\cap(-P)\) using the integral gener
 
 ## 5. Computational certificate and Lean scope
 
-The rank-four proof reduces the five possible quotient types to the analytic estimates of Section 4 and a finite list of candidate families. The [verifier](verify-rank-four.js) uses exact integer and rational arithmetic. From the source directory, with Node.js 18 or newer, run:
-
-~~~sh
-node verify-rank-four.js > replay.jsonl
-node verify-rank-four.js --audit replay.jsonl
-~~~
-
-The complete run checks 348 finite cases and two rational cutoff bounds. The first command checks the witnesses; the second confirms that the output covers every required case. The [alternative index-five certificate](index-five-cutoff.md) gives a shorter replay for that branch.
+The rank-four proof reduces the five possible quotient types to the analytic estimates of Section 4 and a finite list of candidate families. The exact certificate checks 348 finite cases and two rational cutoff bounds using integer and rational arithmetic. The witnesses and the completeness of the case list are checked separately. An alternative index-five certificate establishes that branch by a shorter signed-box argument.
 
 The [Lean files and replay instructions](lean/README.md) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The [index-four arithmetic check](lean/EwaldNillIndexFour.lean) separately verifies the integer cost bound for that branch of the rank-four proof, including the exceptional anchor at \(3/2\). The geometric interpretation and the other rank-four cases use the proof and verifier above.
 

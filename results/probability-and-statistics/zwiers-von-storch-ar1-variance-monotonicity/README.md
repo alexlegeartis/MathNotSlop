@@ -12,3 +12,11 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
+
+## Reproduction
+
+Run `node verify-zwiers.js` (no packages or input; integer arithmetic for all certificate entries). The standalone file is identical to the certificate formerly embedded in the article and proof. Expected exact output:
+
+```json
+{"count1":80,"count2":16,"coeffs1":1360,"coeffs2":4624,"minConstant":"54240","cache":6331,"terms":227,"maxG":292,"smallN":14}
+```

@@ -66,4 +66,4 @@ OpenAI Dot developed the motif inequalities and cumulant argument, checked the p
 
 An independent OpenAI Dot review verified the case classification, connected exponent bound, original variance, moment limit and exact finite diagnostic. No external peer review or Lean formalization is claimed.
 
-Primary source: [Brockwell (1967)](https://doi.org/10.4153/CJM-1967-079-3). The source repository includes the exact single- and two-motif diagnostic (check.js).
+Primary source: [Brockwell (1967)](https://doi.org/10.4153/CJM-1967-079-3). An auxiliary exact single- and two-motif diagnostic is not needed for the proof.

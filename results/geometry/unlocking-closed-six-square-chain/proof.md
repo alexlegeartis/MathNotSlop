@@ -27,7 +27,7 @@ Write $X_j,Y_j$ for the two side vectors in the displayed formula for $Q_j$, and
 34&-x&35&-x&45&y
 \end{array}$$ For $t>0$ all corner comparisons are strict for nonhinged pairs. For each hinged pair at least one of the squares has every vertex other than the hinge strictly separated from the separating line through the hinge. Thus the closed squares meet only at prescribed hinges for $t>0$.
 
-Here are the details of the exact check, implemented in the accompanying `verify.js`. Put $D_0=(1+t^2)(1+t^6)$, $p_N=D_0p$, $N=|p_N|^2$, and $E=8ND_0^2-(N+D_0^2)^2$. Multiplying the coordinates by $4ND_0>0$ writes them in the form $u+v\sqrt E$ for integer polynomials $u,v$. The corner-difference dot products have the same form after scaling by $(4ND_0)^2$. With $E>0$ their signs reduce to signs of $u,v,u^2-v^2E$; for example if $v>0$ and $u<0$, strict positivity is equivalent to $u^2-v^2E<0$.
+Here are the details of the exact check. Put $D_0=(1+t^2)(1+t^6)$, $p_N=D_0p$, $N=|p_N|^2$, and $E=8ND_0^2-(N+D_0^2)^2$. Multiplying the coordinates by $4ND_0>0$ writes them in the form $u+v\sqrt E$ for integer polynomials $u,v$. The corner-difference dot products have the same form after scaling by $(4ND_0)^2$. With $E>0$ their signs reduce to signs of $u,v,u^2-v^2E$; for example if $v>0$ and $u<0$, strict positivity is equivalent to $u^2-v^2E<0$.
 
 For an integer polynomial $F(t)=\sum_{j=0}^d f_jt^j$, substitute $t=5s/12$, $0\le s\le1$. Its $i$th Bernstein coefficient times $12^d d!$ is $$\sum_{j=0}^i f_j\,5^j12^{d-j}\binom ij j!(d-j)! .$$ Integer de Casteljau subdivision checks signs on the three intervals with endpoints $0,5/48,5/24,5/12$. Every Bernstein basis function is positive in the interior, so nonnegative coefficients with at least one positive coefficient certify a strictly positive sign there. The last coefficient checks each positive right endpoint. The checker certifies $E>0$, the fifteen pairwise separation statements and the six strictly clockwise turns of the hinge polygon at $t=5/12$.
 
@@ -39,7 +39,7 @@ Connelly et al. (Connelly et al. 2010) prove unfoldability for slender adornmen
 
 # AI Usage
 
-OpenAI Dot reconstructed the six-square chain, designed the continuous deformation, and implemented a BigInt Bernstein checker for all collision inequalities and the convex endpoint.
+OpenAI Dot reconstructed the six-square chain, designed the continuous deformation, and constructed an exact Bernstein-coefficient certificate for all collision inequalities and the convex endpoint.
 
 # AI Reviewers
 

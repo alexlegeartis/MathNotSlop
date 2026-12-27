@@ -112,7 +112,7 @@ There is **equality** \(\pi(E(Q))=E(P)\) of lattice point sets. Indeed the symme
 
 ## Reproduction and scope
 
-Run [verify-rank-four.js](verify-rank-four.js) with Node 18 or newer. The standalone checker embeds the separate full-half, support-three, odd cutoffs and shared exact width engines. The command node verify-rank-four.js --list gives 348 finite certificate keys and two rational cutoff rows. An uninterrupted node verify-rank-four.js > replay.jsonl runs all cases, and node verify-rank-four.js --audit replay.jsonl checks completeness; scoped --suite half4|half3|odd3|odd5|cutoffs and --case odd d A F lo:hi also work. The audit checks coverage/consistency of the outputs, not their provenance; rerunning the mathematical verifier is what checks witnesses. No approximation or outside dataset enters the finite proof.
+The exact certificate uses the full-half, support-three, odd-anchor cutoff cases and the common width calculations. There are 348 finite certificate keys and two rational cutoff rows. Witness checks and completeness checks are separate: the latter alone establishes coverage and consistency, not validity of the witnesses. No approximation or outside data enter the finite proof.
 
 
 The optional [short index-five certificate](index-five-cutoff.md) replaces the larger index-five check with a signed-box bound and 24 finite cases. The original full replay remains self-contained.

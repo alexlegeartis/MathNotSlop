@@ -177,58 +177,40 @@ The second factor is positive at $47/50$ by exact rational evaluation and increa
 It remains to consider $x\in[2.30,2.94]$, $s\in[0,.50]$. Divide this rectangle into $64\times50$ squares of side $1/100$; all bounds below use integers in units of $10^{-6}$. On one box, use
 $u_{\mathrm{lo}}=2\sqrt{1-s_{\mathrm{hi}}^2}$ rounded down and
 $u_{\mathrm{hi}}=2\sqrt{1-s_{\mathrm{lo}}^2}$ rounded up.
-The enclosure of $\sqrt3$ is $[1732050,1732051]10^{-6}$, directly checked by squaring. A lower bound $k_{\mathrm{lo}}$ is obtained from the two products in \eqref{eq:k} by using a lower bound for each nonnegative factor. In \eqref{eq:phi1} replace $u^2s$ by an upper bound, $k$ by $k_{\mathrm{lo}}$, $M(D,u)$ by $M(D_{\mathrm{lo}},u_{\mathrm{hi}})$, the cap term by $2k_{\mathrm{lo}}^2/(9u_{\mathrm{hi}})$, and $L(u)$ by $u_{\mathrm{lo}}(2+2s_{\mathrm{lo}})$. In \eqref{eq:phi2} use $u_{\mathrm{lo}}$ outside the bracket and $q_{\mathrm{lo}}=k_{\mathrm{lo}}/u_{\mathrm{hi}}$ inside. Round all nonnegative divisions down except for explicit upper bounds, rounded up. These choices give two certified lower bounds, comparable to the rounded-up value $\sqrt3_{\mathrm{hi}}x_{\mathrm{hi}}$. The following complete JavaScript certificate implements them using integer arithmetic only (also supplied as \texttt{verify.js}).
-\begin{verbatim}
-'use strict';
-function verify() {
-  const N = 1000000n;
-  const max = (...a) => a.reduce((x,y) => x>y ? x:y);
-  const min = (x,y) => x<y ? x:y;
-  const ceil = (a,b) => (a+b-1n)/b;
-  function isqrt(a) {
-    let l=0n,h=2n*N+1n;
-    while (h-l>1n) {
-      let m=(h+l)/2n;
-      if (m*m<=a) l=m; else h=m;
-    }
-    return l;
-  }
-  const Slo=1732050n, Shi=1732051n;
-  if (!(Slo*Slo<3n*N*N && Shi*Shi>3n*N*N))
-    throw Error("sqrt3 bounds");
-  let gapmin=null,arg=null,boxes=0;
-  for (let i=230;i<294;i++) {
-    for (let j=0;j<50;j++) {
-      let xl=BigInt(i)*N/100n,xh=xl+N/100n;
-      let sl=BigInt(j)*N/100n,sh=sl+N/100n;
-      let ul=2n*isqrt(N*N-sh*sh);
-      let uh=2n*(isqrt(N*N-sl*sl)+1n);
-      let k=max(xl*(4n*N-xh)*(xl-2n*N)/(2n*N*N),
-                Slo*(xl-2n*N)*ul/(2n*N*N));
-      let hm=ceil(uh*uh*sh,N*N),D=max(0n,k-hm);
-      let cor=40n*D<=7n*uh ? 2n*D*D/uh
-              : (560n*D-49n*uh)/800n;
-      cor=min(cor,2n*k*k/(9n*uh));
-      let p1=ul*(2n*N+2n*sl)/N+cor,q=k*N/uh;
-      let p2=2n*ul+ul*q**2n/N**2n
-             +ul*q**4n/(12n*N**4n)+ul*q**6n/(40n*N**6n)
-             +5n*ul*q**8n/(448n*N**8n)
-             +7n*ul*q**10n/(1152n*N**10n);
-      let pp=max(4n*N,p1,p2);
-      let gap=pp-ceil(Shi*xh,N);
-      if (gapmin===null || gap<gapmin) {
-        gapmin=gap; arg=[i,j];
-      }
-      if (gap<=0n) throw Error("failed "+i+","+j+" "+gap);
-      boxes++;
-    }
-  }
-  return {boxes,minimum_margin_units:String(gapmin),
-          arg,scale:String(N)};
-}
-console.log(JSON.stringify(verify()));
-\end{verbatim}
-The output is 3200 boxes, minimum margin 6698 in units of $10^{-6}$ (box indices $(293,34)$). Each comparison is strict. This proves \eqref{eq:c2} throughout the intermediate range. The analytic tails and $k\ge3/2$ case prove the remainder, and equality is precisely the equilateral triangle.
+The enclosure of $\sqrt3$ is $[1732050,1732051]10^{-6}$, directly checked by squaring. A lower bound $k_{\mathrm{lo}}$ is obtained from the two products in \eqref{eq:k} by using a lower bound for each nonnegative factor. In \eqref{eq:phi1} replace $u^2s$ by an upper bound, $k$ by $k_{\mathrm{lo}}$, $M(D,u)$ by $M(D_{\mathrm{lo}},u_{\mathrm{hi}})$, the cap term by $2k_{\mathrm{lo}}^2/(9u_{\mathrm{hi}})$, and $L(u)$ by $u_{\mathrm{lo}}(2+2s_{\mathrm{lo}})$. In \eqref{eq:phi2} use $u_{\mathrm{lo}}$ outside the bracket and $q_{\mathrm{lo}}=k_{\mathrm{lo}}/u_{\mathrm{hi}}$ inside. Round all nonnegative divisions down except for explicit upper bounds, rounded up. These choices give two certified lower bounds, comparable to the rounded-up value $\sqrt3_{\mathrm{hi}}x_{\mathrm{hi}}$. For clarity, the complete recurrence for these integer comparisons is given here. Put $N=10^6$, $S_-=1732050$, $S_+=1732051$, and write $\lfloor a/b\rfloor,\lceil a/b\rceil$ for integer quotient bounds. For each $230\le i<294$, $0\le j<50$, set
+\begin{align*}
+ X_-&=10^4 i,\quad X_+=X_-+10^4,\\
+ Y_-&=10^4 j,\quad Y_+=Y_-+10^4,\\
+ U_-&=2\lfloor\sqrt{N^2-Y_+^2}\rfloor,\\
+ U_+&=2(\lfloor\sqrt{N^2-Y_-^2}\rfloor+1),\\
+ K&=\max\left(\left\lfloor\frac{X_-(4N-X_+)(X_--2N)}{2N^2}\right\rfloor,
+ \left\lfloor\frac{S_-(X_--2N)U_-}{2N^2}\right\rfloor\right),\\
+ H&=\left\lceil\frac{U_+^2Y_+}{N^2}\right\rceil,\quad D=\max(0,K-H).
+\end{align*}
+Define the integer correction
+\[
+ B=\begin{cases}
+ \lfloor 2D^2/U_+\rfloor,&40D\le7U_+,\\
+ \lfloor(560D-49U_+)/800\rfloor,&40D>7U_+,
+ \end{cases}\qquad
+ C=\min(B,\lfloor 2K^2/(9U_+)\rfloor).
+\]
+With $Q=\lfloor KN/U_+\rfloor$, the two lower bounds in integer units are
+\begin{align*}
+ P_1&=\left\lfloor U_-(2N+2Y_-)/N\right\rfloor+C,\\
+ P_2&=2U_-+\left\lfloor\frac{U_-Q^2}{N^2}\right\rfloor+
+ \left\lfloor\frac{U_-Q^4}{12N^4}\right\rfloor+
+ \left\lfloor\frac{U_-Q^6}{40N^6}\right\rfloor\\
+ &\quad+\left\lfloor\frac{5U_-Q^8}{448N^8}\right\rfloor+
+ \left\lfloor\frac{7U_-Q^{10}}{1152N^{10}}\right\rfloor.
+\end{align*}
+The exact finite comparison is
+\[
+ \min_{230\le i<294,\ 0\le j<50}
+ \left(\max(4N,P_1,P_2)-\left\lceil S_+X_+/N\right\rceil\right)=6698.
+\]
+Each floor square root can be obtained through the uniquely characterized integer $v$ with $v^2\le a<(v+1)^2$.
+The minimum is attained at box indices $(293,34)$ among the 3200 boxes, with margin 6698 in units of $10^{-6}$. Each comparison is strict. This proves \eqref{eq:c2} throughout the intermediate range. The analytic tails and $k\ge3/2$ case prove the remainder, and equality is precisely the equilateral triangle.
 
 \section{Related work and scope}
 The source survey already derives its simpler three-functional inequalities, including $p\ge\pi w$, $2A\ge pr$, and $p\le\pi d$. Scott's 1979 family \cite{scott1979} includes $(w-2r)d\le2wr/\sqrt3$ and $(w-2r)p\le2w^2/\sqrt3$, different from Conjectures 4.1--4.5. The sharp $(w,R,r)$ bound in \eqref{eq:k} is also established by Hern\'andez Cifre and Segura Gomis \cite{cifregomis2000}. These classical inputs and the inball contact-triangle argument are credited. The new perimeter bounds address the stated original multi-functional conjectures directly.

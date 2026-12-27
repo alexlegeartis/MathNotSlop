@@ -19,3 +19,5 @@ The first verifier closes 297 marked nine-point cores. The second checks 196 lef
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems. Posted by Alexey Kravatskiy. Assisted by OpenAI Dot.
 
 **AI usage:** OpenAI Dot with GPT-6.3 Astra (Max). **AI reviewers:** a separate GPT-6.3 Astra (Max) run rederived the two-point-ear coverage and regenerated the atlas; OpenAI Dot reran both full certificates and checked the sharpness example.
+
+The singleton replay can be split into `--two-single` and `--one-three`; the optional `--no-prune` disables the conservative subtree certificate. Neither replay enumerates all twelve-point order types.

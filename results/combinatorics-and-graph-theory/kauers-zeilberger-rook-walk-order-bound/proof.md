@@ -55,7 +55,7 @@ For scalar elimination take \(Q_0=I_d\), \(Q_j(n)=P(n+j-1)\cdots P(n)\), \(p_j=e
 ## Consequence and diagnostic
 The transfer matrix includes only finitely many \(J_{k,l}\) with \(l\le d\). After one polynomial precomputation, Horner evaluation and multiplication give all first \(N\) terms in \(O(d^3N)\) rational arithmetic operations, excluding bit complexity/precomputation. Polynomial precomputation and scalar determinants do not depend on \(N\). The recurrence can be extracted without guessing; a proposed recurrence can also be certified by verifying its exact row identity with the above \(p_j/D_j\) when it satisfies that identity. Failure of this sufficient test alone is not a disproof.
 
-Exact SymPy tests for \(d=1,\ldots,5,n=1,\ldots,4\) agree with independent direct finite polynomial moment expansion. Rows: d1 1,2,4,8; d2 2,14,106,838; d3 6,222,9918,486924; d4 24,6384,2306904,964948464; d5 120,291720,1085674320,4927561419120. Scalar elimination for d1 yields \(2a(n)-a(n+1)=0\), for d2 \(9na(n)-2(5n+7)a(n+1)+(n+2)a(n+2)=0\), matching source. For d3 after primitive rescaling the coefficients are
+Exact polynomial-arithmetic tests for \(d=1,\ldots,5,n=1,\ldots,4\) agree with independent direct finite polynomial moment expansion. Rows: d1 1,2,4,8; d2 2,14,106,838; d3 6,222,9918,486924; d4 24,6384,2306904,964948464; d5 120,291720,1085674320,4927561419120. Scalar elimination for d1 yields \(2a(n)-a(n+1)=0\), for d2 \(9na(n)-2(5n+7)a(n+1)+(n+2)a(n+2)=0\), matching source. For d3 after primitive rescaling the coefficients are
 \[
 192n^2(n+1)(35n+88),\ 
 -(n+1)(11305n^3+59889n^2+100586n+54864),\

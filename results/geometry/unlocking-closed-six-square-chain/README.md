@@ -17,3 +17,4 @@ strictly convex. The open chain in Figure 24(a) is unlocked in the companion [op
 - [References](refs.bib)
 - [Project citation](CITATION.bib)
 
+The exact verifier implements the Bernstein-coefficient checks with BigInt arithmetic.

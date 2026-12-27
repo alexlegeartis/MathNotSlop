@@ -382,24 +382,9 @@ The five coordinates are bisected at binary64 midpoints. Each split covers its p
 \]
 Use an endpoint if it is certified to be on the monotone side of the minimum; otherwise use the arithmetic--geometric mean \(\sqrt{kd}\) or \(2\sqrt{sK}\), respectively. The branch for \(L_1\) is simply omitted when the upper endpoint of \(w\) is too large to certify \(1-5w/4\ge0\). The coefficients \(1-w-y/2\) and \(1-w\) of the other branches are nonnegative on the feasible region. For \(L_4\), the ranges \(\lambda\le11/10\) and \(\lambda\ge11/10\) are checked separately, with the lines applicable in each range. The split is made outward at \(11/10\), so there is no gap between the cases.
 
-All basic \texttt{Number} arithmetic is binary64. For additions and subtractions, the implementation pads the rounded output by \(2^{-49}\max(1,|x|)\) in the desired direction. For a finite nonnegative normal result of a multiplication or division it multiplies the rounded output by \(1\pm2^{-49}\), again in the desired direction; a relative rounding error of at most \(2^{-53}\) in each of the two operations is dominated by that padding. Exact zero is handled separately. The asserted replay checks finiteness, signs, and that all nonzero products and quotients to which a relative guard is applied are at least \(2^{-1000}\); this rules out underflow without requiring a bound on the search depth to justify relative arithmetic. Square-root proposals are tested by squaring in the opposite direction and are adjusted until enclosed. Exponential proposals have the exact checks just described. Thus an enclosure does not depend on the accuracy of the platform's transcendental functions. Search order and caps do not contribute to any lower bound. A cap, a nonempty stack, an unresolved box, or a failed arithmetic assertion is not a successful verification.
+All rounded basic arithmetic uses binary64. For additions and subtractions, pad the rounded result by \(2^{-49}\max(1,|x|)\) in the desired direction. For a finite nonnegative normal result of a multiplication or division it multiplies the rounded output by \(1\pm2^{-49}\), again in the desired direction; a relative rounding error of at most \(2^{-53}\) in each of the two operations is dominated by that padding. Exact zero is handled separately. The asserted replay checks finiteness, signs, and that all nonzero products and quotients to which a relative guard is applied are at least \(2^{-1000}\); this rules out underflow without requiring a bound on the search depth to justify relative arithmetic. Square-root proposals are tested by squaring in the opposite direction and are adjusted until enclosed. Exponential proposals have the exact checks just described. Thus an enclosure does not depend on the accuracy of the platform's transcendental functions. Search order and caps do not contribute to any lower bound. A cap, a nonempty stack, an unresolved box, or a failed arithmetic assertion is not a successful verification.
 
-\paragraph{Reproduction.}
-The accompanying JavaScript verifier is standalone and uses no external libraries. Run the normal-range asserted version with a recent Node.js:
-\begin{verbatim}
-node verify-lemmas.js
-node verify-middle.js
-node verify-middle.js --high-w
-\end{verbatim}
-The first command verifies the rational boundary table and the four Bernstein tests. The two middle runs cover \(w\in[0,1/2]\) and \(w\in[1/2,49/50]\), respectively. The SHA-256 of \texttt{verify-middle.js} is
-\begin{verbatim}
-5a2b6e3e275ee46ddb14075796c9a458e0788c138b0e064a0d61935d61ce0c58
-\end{verbatim}
-The SHA-256 of \texttt{verify-lemmas.js} is
-\begin{verbatim}
-d62a5df628b197cfad394d5d6fb0e5549515f66eed99890d462f7c3509995372
-\end{verbatim}
-The complete-tree receipts from Node.js v24.24.0 are:
+\paragraph{Finite certificate results.} The rational boundary table and the four Bernstein tests are verified first. The two middle subdivisions cover \(w\in[0,1/2]\) and \(w\in[1/2,49/50]\), respectively. Their complete-tree counts are:
 \[
 \begin{array}{l|r r r r r}
  \text{range}&\text{nodes}&\text{leaves}&\text{depth}
@@ -408,7 +393,7 @@ The complete-tree receipts from Node.js v24.24.0 are:
  w\ge1/2&25{,}959&12{,}980&30&0&64 .
 \end{array}
 \]
-In each case \texttt{failed=null} and the leaf count satisfies the full binary-tree invariant. The larger replay took 49.045 seconds and the smaller 0.230 seconds in the recorded run. The corresponding category counts are \(5{,}461{,}809/6{,}781/897{,}556/3{,}643{,}305\) for the first check and \(7{,}959/120/4{,}888/13\) for the second, in the order base, infeasible, threshold, residual. This verifies \(C\ge\sqrt2\) also in the middle range. Together with the boundary ranges and the Erd\H{o}s--Howorka upper bound it proves Theorem~\ref{thm:main}.
+Every leaf is certified, and the leaf count satisfies the full binary-tree invariant. The corresponding category counts are \(5{,}461{,}809/6{,}781/897{,}556/3{,}643{,}305\) for the first check and \(7{,}959/120/4{,}888/13\) for the second, in the order base, infeasible, threshold, residual. This verifies \(C\ge\sqrt2\) also in the middle range. Together with the boundary ranges and the Erd\H{o}s--Howorka upper bound it proves Theorem~\ref{thm:main}.
 
 \section*{AI Usage}
 OpenAI Dot developed the reciprocal missing-edge count and the vertex-cover bounds, then used interval arithmetic to certify the remaining scalar parameter ranges.

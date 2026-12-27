@@ -62,7 +62,7 @@ The exact integer comparison goes in the opposite direction. The companion verif
 
 ### Reproduce the check
 
-Run the accompanying JavaScript with `node verify.js`. It uses BigInt trial division only for primes at most 359, exact factorials and integer exponentiation. It does not search over block starts, use floating-point logarithms, or factor any hypothetical block term.
+The finite check uses integer trial division only for primes at most 359, exact factorials and integer exponentiation. It does not search over block starts, use approximate logarithms, or factor any hypothetical block term.
 
 ## Related work
 

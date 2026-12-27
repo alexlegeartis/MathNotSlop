@@ -28,3 +28,5 @@ The historical offer was $25. Current eligibility and payment are unconfirmed. T
 ## Lean replay
 
 Lean verifies the exact signed formula for all nonnegative pile sizes, using the actual game recurrence and a closed family of blocks. [Lean statement and replay instructions](lean/README.md).
+
+Mathematical certificate crosswalk: [transition table](check.js), [989 blocks](lean/Wythoff/Data.lean), [block closure](lean/Wythoff/Blocks.lean), [finite tests](lean/Wythoff/Tests.lean) and [their scope](lean/Wythoff/Consequences.lean), [two-track recognizer](lean/Wythoff/Reader.lean), [214 forward lists](lean/Wythoff/Plans.lean), [567 converse lists](lean/Wythoff/Tracks.lean).

@@ -150,7 +150,7 @@ Use the primitive parameters $2\le m\le11$, $1\le n<m$, $\gcd(m,n)=1$, $m\not\eq
 
 ## Appendix: Exact verification
 
-Every numerical inequality used above is checked by the companion script. The minima of affine functions are integrated by splitting at their rational intersections. On a subinterval $[l,r]$ with active affine function $As+B$, the integral against $ds/s^2$ is $A\log(r/l)+B(1/l-1/r)$. All quantities except logarithms and $\Gamma$ are represented by rational numbers.
+Every numerical inequality used above is checked by exact arithmetic. The minima of affine functions are integrated by splitting at their rational intersections. On a subinterval $[l,r]$ with active affine function $As+B$, the integral against $ds/s^2$ is $A\log(r/l)+B(1/l-1/r)$. All quantities except logarithms and $\Gamma$ are represented by rational numbers.
 
 Extract powers of two to reduce logarithm arguments to $1\le t\le2$. For $y=(t-1)/(t+1)$ a lower bound is $2\sum_{j=0}^{11}y^{2j+1}/(2j+1)$ and the remaining error lies in $[0,2y^{25}/(25(1-y^2))]$. For $\Gamma$ use the certified interval $(2.41509272,2.41509275)$ from the numerical fee calculation in [6, §4]. The following are strict enclosures for the local values. The slopes at infinity are computed by dividing the affine inputs by $m$ and taking the limit in the same fixed integrals.
 
@@ -161,7 +161,7 @@ Extract powers of two to reduce logarithm arguments to $1\le t\le2$. For $y=(t-1
 | $B$, $p=2$ | 18 | $(3.1377,3.1378)$ | $(.1619,.1620)$ |
 | $B$, $p=3$, including height correction | 9 | $(1.3427,1.3428)$ | $(.1619,.1620)$ |
 
-Run `node verify.js` to reproduce the rational enclosures and the integer check. The separately pinned verifier in [7] reproduces the finite checks used in its small-exponent exclusions.
+The rational enclosures and the integer comparisons can be reproduced from these bounds and finite ranges. The cited earlier argument [7] contains the finite checks used in its small-exponent exclusions.
 
 ## AI Usage
 

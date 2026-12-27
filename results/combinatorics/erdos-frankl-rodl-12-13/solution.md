@@ -39,7 +39,7 @@ Positive mean relations among the $r_e$ hold with the same coefficients among th
 
 ## 2. The exact finite exclusion
 
-The enumeration and algebra below are implemented in [verify-12.js](verify-12.js) and [verify-13.js](verify-13.js) using exact integer arithmetic.
+The enumeration and algebra below use exact integer arithmetic.
 
 **Enumeration.** For part sizes $(a,b,c)$, use an $a\times b$ row-column array. By linearity there is at most one triple per cell. The $c$ third-part labels partition the occupied cells into induced matchings: cells of a common label are in distinct rows and columns, and neither of the opposite corners can be occupied, as that would create a loose triangle. Enumerate decreasing row degree types with entries between two and four and sum $m$, and all row masks of each size, in increasing order for equal-size rows. A column is pruned only if its degree exceeds four or cannot attain two. An optional column permutation, followed by resorting the rows, discards a support if the transformed comma-separated row vector is lexicographically smaller. The least such vector in every orbit therefore survives. For each third-part degree type, partition the cells into induced matchings, choosing the matching of the lowest unused cell first. Discard if some proper subset of three to $m-1$ edges spans at most its number of edges plus three vertices.
 
@@ -57,7 +57,7 @@ For $m=13$, the remaining systems have nullity three. The verifier chooses a non
 | 13 | $(4,6,6)$ | 1932 | 5796 | 5796 | 0 | 0 |
 | 13 | $(5,5,6)$ | 2519 | 7557 | 7461 | 96 | 288 |
 
-Run `node verify-12.js` and `node verify-13.js` to reproduce the counts and coefficient bounds. The table counts labelled arrays after the proper-subset test, and branches with factor multiplicity. No configuration survives.
+The table counts labelled arrays after the proper-subset test, and branches with factor multiplicity. No configuration survives.
 
 ## 3. Every sufficiently large order
 

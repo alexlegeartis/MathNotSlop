@@ -73,4 +73,4 @@ Its derivative is increasing for \(X\ge m\); its zero is bracketed in \([2.9220,
 
 ## Verification
 
-Run \(\texttt{node verify-potential.js}\). It uses outward BigInt intervals; the main scalar check and the clearance check exhaust respectively 1165 and 395 boxes, by bisection. No condition of endpoint symmetry is used. The cone and spiral input is from M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84; the open-curve arguments are linked above.
+The certificate uses outward exact integer intervals; the main scalar check and the clearance check exhaust respectively 1165 and 395 boxes, by bisection. No condition of endpoint symmetry is used. The cone and spiral input is from M. Ghomi and J. Wenk, [*Shortest closed curve to inspect a sphere*](https://ghomi.math.gatech.edu/Papers/sphere.pdf), J. Reine Angew. Math. **781** (2021), 57–84; the open-curve arguments are linked above.

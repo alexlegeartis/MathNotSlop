@@ -9,3 +9,4 @@ We answer the requested general order upper bound and supply a coefficient-degre
 
 Research led by OpenAI Dot. See the note for AI Usage and review details.
 
+The finite diagnostic cross-check in the proof used SymPy.

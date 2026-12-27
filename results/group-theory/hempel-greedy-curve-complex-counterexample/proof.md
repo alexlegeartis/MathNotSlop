@@ -42,7 +42,7 @@ The girths $10,4,1$ are strictly below the current intersection numbers $25,10,4
 
 # Related Work
 
-Tang’s thesis (Tang 2013) uses Hempel’s greedy recipe to bound distance. The Warwick catalogue record was checked, but its full text was not available there for priority comparison. Targeted searches did not locate the same all-ties counterexample; no claim of exhaustive priority is made. The companion `verify.js` recomputes the finite tables without a curve-graph oracle or a random search.
+Tang’s thesis (Tang 2013) uses Hempel’s greedy recipe to bound distance. The Warwick catalogue record was checked, but its full text was not available there for priority comparison. Targeted searches did not locate the same all-ties counterexample; no claim of exhaustive priority is made. The finite tables are independently computed without a curve-graph oracle or a random search.
 
 # AI Usage
 

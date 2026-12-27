@@ -27,3 +27,5 @@ OpenAI Dot developed the reciprocal missing-edge count and the vertex-cover boun
 ## AI Reviewers
 
 A separate OpenAI Dot agent checked the inequalities and interval verifier, including an independent replay of the complementary high-weight range.
+
+The separately recorded runs took 49.045 and 0.230 seconds. SHA-256: `verify-middle.js` = `5a2b6e3e275ee46ddb14075796c9a458e0788c138b0e064a0d61935d61ce0c58`; `verify-lemmas.js` = `d62a5df628b197cfad394d5d6fb0e5549515f66eed99890d462f7c3509995372`.
