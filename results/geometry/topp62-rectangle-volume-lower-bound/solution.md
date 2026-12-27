@@ -42,7 +42,7 @@ This follows by the tetrahedral determinant formula and rescaling from area \(h\
 
 **Exact witness.** Put \(h=5/12,t=5/14\), and \(x\in[44084910,44084913]/10^9\). The verifier bounds every radical by directed exact rational square root intervals, checks the opposite strict signs of \(G\) at the rational bracket sides, and checks positivity and consistent oriented face determinants over the entire bracket. The verifier enumerates all eight triangular faces; each supports the hull strictly, and Euler’s formula rules out additional faces. The intermediate value theorem gives an exact Euclidean realization. Congruence of the face metrics and seam matching identify it with the Alexandrov folding. The exact volume enclosure is between \(0.06674101186\) and \(0.06674101661\). Only rational arithmetic and integer square roots are needed to replay.
 
-**Replay.** `python3 verify_rectangle.py`. The theorem only excludes the square as a solution to TOPP 62; it does not assert that this rectangle is globally optimal or even the optimal rectangle.
+The theorem only excludes the square as a solution to TOPP 62; it does not assert that this rectangle is globally optimal or even the optimal rectangle.
 
 
 **AI usage.** OpenAI Dot with GPT-6.3 Astra (Max) developed the construction. **AI review.** A separate calculation verified the seam, convex realization, and volume using exact rational interval arithmetic.

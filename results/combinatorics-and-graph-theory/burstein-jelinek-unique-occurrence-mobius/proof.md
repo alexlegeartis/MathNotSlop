@@ -15,7 +15,7 @@ For every integer $m\ge1$ there are permutations $\sigma_m\le\tau_m$, of lengths
 
 Let $\gamma=(5,8,3,10,7,1,4,9,6,2)$. A pinned pattern of $\gamma$ is the standardization of a subsequence retaining its first two positions. Order these patterns by occurrences required to retain the first two positions of the upper pattern. These positions remain the first two after standardization, so equality of patterns never changes the pins. The bottom is $12$ and the top is $\gamma$.
 
-For each pinned pattern $u$, let $D(u)$ be the set of *distinct* standardizations obtained by keeping both pins and any subset of its other positions. The lower ideal of $u$ is $D(u)$: these are precisely the pinned occurrences in $u$, and composing a pinned occurrence in $u$ with one of $u$ in $\gamma$ preserves both pins. Thus the Möbius values from $12$ are computed in increasing length by $$v(12)=1,\qquad v(u)=-\!\!\sum_{w\in D(u)\setminus\{u\}}\!\!v(w).$$ There are at most $2^8$ original masks. The table records the exact enumeration; `verify.py` implements the displayed recurrence using just standardization, subsets and integer addition. $$\begin{array}{c|rrrrr}
+For each pinned pattern $u$, let $D(u)$ be the set of *distinct* standardizations obtained by keeping both pins and any subset of its other positions. The lower ideal of $u$ is $D(u)$: these are precisely the pinned occurrences in $u$, and composing a pinned occurrence in $u$ with one of $u$ in $\gamma$ preserves both pins. Thus the Möbius values from $12$ are computed in increasing length by $$v(12)=1,\qquad v(u)=-\!\!\sum_{w\in D(u)\setminus\{u\}}\!\!v(w).$$ There are at most $2^8$ original masks. The table records the exact enumeration, obtained from the displayed recurrence using standardization, subsets and integer addition. $$\begin{array}{c|rrrrr}
  |u| & v=-1 & v=0 & v=1 & v=2 & \text{sum of values}\\ \hline
 2 &0&0&1&0&1\\
 3 &3&0&0&0&-3\\
@@ -52,4 +52,4 @@ OpenAI Dot found the pinned seed by exact enumeration, discovered the simple-blo
 
 #### AI Reviewers.
 
-A separate OpenAI Dot reviewer checked both formulations of the original question, independently recomputed the pinned interval with Python, and verified simplicity, unique occurrence and the skew-product isomorphism.
+A separate OpenAI Dot reviewer checked both formulations of the original question, independently recomputed the pinned interval by exact enumeration, and verified simplicity, unique occurrence and the skew-product isomorphism.

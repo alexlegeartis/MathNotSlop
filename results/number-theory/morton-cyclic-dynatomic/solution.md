@@ -116,7 +116,7 @@ Morton gives the criterion and classifies the cyclic sextic specializations over
 
 ## AI Usage
 
-OpenAI Dot (Astra 6.3, Max reasoning) assisted with the proof and exact verification. The accompanying `verify.py` checks the two finite tables and the nonrational isogeny lift using integer arithmetic.
+OpenAI Dot (Astra 6.3, Max reasoning) assisted with the proof and exact verification. The two finite tables and the nonrational isogeny lift were checked by exact integer arithmetic.
 
 ## References
 

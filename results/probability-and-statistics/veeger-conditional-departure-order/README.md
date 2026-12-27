@@ -9,3 +9,5 @@ Veeger, Kerner, Etman and Adan's [Conjecture 2](https://doi.org/10.1007/s11134-0
 Run `node verify.js`. The finite calculation uses only BigInt. The note bounds the contribution from paths reaching the cutoff analytically.
 
 Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+
+[verify.js](verify.js) reproduces the exact 656-sweep integer iteration and cross-multiplication.

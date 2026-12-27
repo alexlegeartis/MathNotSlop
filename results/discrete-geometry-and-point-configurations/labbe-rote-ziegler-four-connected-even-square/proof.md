@@ -88,8 +88,8 @@ The source concerns even square triangulations, not the distinct problem
 of triangular outer faces and arbitrary prescribed areas. This is an
 explicit counterexample to the suggested absence in Section 8, and not a
 claim of minimality or a general classification; Monsky's odd-parity
-theorem is not used. The companion `check.py` checks the rational
-drawing and every deletion of at most three vertices exactly.
+theorem is not used. An independent exact verification checks the rational
+drawing and every deletion of at most three vertices.
 
 #### AI Usage.
 

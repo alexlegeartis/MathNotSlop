@@ -27,7 +27,7 @@ A&(40/21,5/21)&10088/441 &(20/21,55/21)&3908/441\\
 B&(2/3,10/3)&104/9 &(-2/3,13/3)&173/9\\
 C&(-20/21,85/21)&11069/441 &(-40/21,65/21)&10949/441\\
 D&(-2/3,1)&148/9 &(2/3,0)&229/9
-\end{array}$$ For example, the two chords from $C$ end along $DA$, and the enclosing triangle $CDA$ has area $7$. Taking $10/21$ and $20/21$ of the way from $D$ to $A$ gives the two endpoints. The other entries use the same shoelace area interpolation, either before or after passing another vertex. An exact replay is supplied in `verify.js`.
+\end{array}$$ For example, the two chords from $C$ end along $DA$, and the enclosing triangle $CDA$ has area $7$. Taking $10/21$ and $20/21$ of the way from $D$ to $A$ gives the two endpoints. The other entries use the same shoelace area interpolation, either before or after passing another vertex.
 
 The unique longest first cut is $DE$, where $E=(2/3,0)$. It removes triangle $ECD$. On the remaining quadrilateral $ABED$, vertex-pinned bisectors have these exact data: $$\begin{array}{c|c|c}
 \text{start}&\text{endpoint}&\ell^2\\ \hline
@@ -42,7 +42,7 @@ The separate Conjecture 1a, a local improvement for an interior three-fan, was 
 
 # AI Usage
 
-OpenAI Dot developed the vertex-endpoint argument for fixed-area chords, found the quadrilateral witness, and prepared the exact rational area and length certificate. The proof contains the complete candidate tables; the companion script replays their arithmetic.
+OpenAI Dot developed the vertex-endpoint argument for fixed-area chords, found the quadrilateral witness, and prepared the exact rational area and length certificate. The proof contains the complete candidate tables, whose arithmetic was checked exactly.
 
 # AI Reviewers
 

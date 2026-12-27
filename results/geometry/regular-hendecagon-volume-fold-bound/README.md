@@ -14,3 +14,5 @@ With Python 3, SymPy and Node.js installed, run:
 The exact verifier covers 729 ordinary charts and a final chart with a two-layer endpoint realization. Floating-point calculations propose boxes; acceptance uses directed integer interval arithmetic.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot with GPT-6.3 Astra (Max). Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

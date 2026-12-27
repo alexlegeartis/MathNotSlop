@@ -14,6 +14,8 @@ xz -dc f67.rup.drat.xz > f67.rup.drat
 drat-trim f67.cnf f67.rup.drat -I -U -f
 ```
 
-The local check tests all 65,536 assignments to the free orientation signs and retains 268. Its digest is `595098e1afee387203ff701f6d1730539f762f0d61a4181cb5dcb53f65a37fba`. The global formula has 31,360 variables and 481,938 clauses (SHA-256 `24d5a4b5320e9d0634e29b4e1b502866d77859aa8cf7301feb9b906dcee1ef70`). Its PicoSAT 965 trace has 8,529 additions, all independently checked in RUP-only mode; uncompressed trace SHA-256 `ae92fccb88db36425c0c447896f297d387df57f39549a93ed1dd6e52f7e924fc`.
+The local check tests all 65,536 assignments to the free orientation signs and retains 268. The sorted free-mask replay writes each accepted pattern as its 35-digit binary word (lexicographic triple index 0 is the least significant bit), a colon, the pseudo-triangle bit and LF. Its SHA-256 is `595098e1afee387203ff701f6d1730539f762f0d61a4181cb5dcb53f65a37fba`. The global formula has 31,360 variables and 481,938 clauses (SHA-256 `24d5a4b5320e9d0634e29b4e1b502866d77859aa8cf7301feb9b906dcee1ef70`). Its PicoSAT 965 trace has 8,529 additions, all independently checked in RUP-only mode; uncompressed trace SHA-256 `ae92fccb88db36425c0c447896f297d387df57f39549a93ed1dd6e52f7e924fc`.
 
 Assisted by OpenAI Dot (GPT-6.3 Astra, Max). No Lean formalization is claimed.
+
+The optional `python3 verify.py solve` command repeats the SAT search. The published certificate was produced by PicoSAT; the independent RUP check above does not require that solver.

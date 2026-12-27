@@ -13,3 +13,5 @@
 - [Exact verifier](verify.py): run `python3 verify.py`. It checks the finite range independently by integer square roots and by a modular sieve.
 
 [PDF](note.pdf)
+
+[verify.py](verify.py) independently filters the finite range with square-residue tables for eleven moduli.

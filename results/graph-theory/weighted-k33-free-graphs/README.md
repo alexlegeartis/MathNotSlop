@@ -23,3 +23,5 @@ The ordinary unweighted count was already determined by [Yang, 29 November 2026]
 - [Written proof](solution.md) · [Bibliography](refs.bib)
 - [Finite-case certificate](verify.py): run `python3 verify.py`. It uses only Python's standard library and integer arithmetic.
 - [Lean check: finite matching branch](lean/README.md)
+
+The [exact verifier](verify.py) checks all 25 inequalities and the large-degree integer comparisons.

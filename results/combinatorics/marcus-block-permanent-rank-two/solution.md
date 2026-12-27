@@ -25,7 +25,7 @@ Tilt the uniform measure on $z$ by density $2|\langle u,z\rangle|^2$. Its relati
 #### Exact comparison.
 
 Cover $1/2\leq\lambda\leq1$, $0\leq b\leq1/2$ by boxes of side $1/128$. On a box $[x,X]\times[y,Y]$, put $$\overline U=(1-y)^m h_m(X,1-X),\qquad
- \underline r=x[1-(a+c)^2]_+-Y/2,$$ where $a,c$ are upper roundings of $\sqrt{1-x},\sqrt{Y}$ to multiples of $1/10000$, obtained by comparing integer squares. Here $h_m(X,1-X)$ is increasing for $X\geq1/2$ by the same symmetric convexity. Boxes with $\overline U\leq\ell_m$ are handled by the baseline. On the other boxes, exact rational arithmetic gives $\ell_m(2m\underline r+4/5-m)\geq\overline U$. The accompanying script checks 237 boxes for $m=5$ and 19 for $m=6$, out of 4096 in each case. This completes both comparisons.
+ \underline r=x[1-(a+c)^2]_+-Y/2,$$ where $a,c$ are upper roundings of $\sqrt{1-x},\sqrt{Y}$ to multiples of $1/10000$, obtained by comparing integer squares. Here $h_m(X,1-X)$ is increasing for $X\geq1/2$ by the same symmetric convexity. Boxes with $\overline U\leq\ell_m$ are handled by the baseline. On the other boxes, exact rational arithmetic gives $\ell_m(2m\underline r+4/5-m)\geq\overline U$. The exact rational comparison is needed on 237 boxes for $m=5$ and 19 for $m=6$, out of 4096 in each case. This completes both comparisons.
 
 ## AI Usage
 

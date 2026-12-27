@@ -54,4 +54,4 @@ OpenAI Dot developed the explicit counterexample, derived the stationary law, ve
 
 ## AI Reviewers
 
-A separate root agent independently checked the original hypotheses, convex-order coupling, stationarity and waiting-law derivation, and replayed the rational root and delay-probability bounds in Python. This was an AI review, not human peer review or formal verification.
+A separate root agent independently checked the original hypotheses, convex-order coupling, stationarity and waiting-law derivation, and replayed the rational root and delay-probability bounds using exact arithmetic. This was an AI review, not human peer review or formal verification.

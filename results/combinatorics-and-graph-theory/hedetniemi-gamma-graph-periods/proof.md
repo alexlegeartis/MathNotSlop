@@ -51,7 +51,7 @@ An OpenAI research agent searched for finite periodic examples via exact token-s
 
 # AI Reviewers {#ai-reviewers .unnumbered}
 
-OpenAI Dot independently checked the full decorated-cycle construction, the classification of minimum dominating sets, all token-slide adjacencies, and the isomorphism-based exact-period argument. Separate exact Python replays verified illustrative two- and three-cycles and the small transformations. No human peer review or Lean formalization claimed.
+OpenAI Dot independently checked the full decorated-cycle construction, the classification of minimum dominating sets, all token-slide adjacencies, and the isomorphism-based exact-period argument. Separate exact finite checks verified illustrative two- and three-cycles and the small transformations. No human peer review or Lean formalization claimed.
 
 # Citation {#citation .unnumbered}
 

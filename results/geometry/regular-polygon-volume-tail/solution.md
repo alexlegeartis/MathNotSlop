@@ -113,7 +113,7 @@ To enclose the integral define \(C=1+28m/75+25m^2/12+4E^2/m^2\). As \(E_0\le E\)
 \]
 since \(4-(1+r)^2=(1-r)(3+r)\). Hence \(\sqrt{A(r)}\le\sqrt{C-r^2}-(1-r)L/(2\sqrt C)\). Averaging subtracts \(L/(6\sqrt C)\) from the preceding upper bound on the mean.
 
-With the rational bounds \(333/106<\pi<355/113\), the directed rational replay [verify_cap_variance_tail.py](verify_cap_variance_tail.py) evaluates the even estimate at \(m=355/(113\cdot14)\) and the odd estimate at \(m=355/(113\cdot15)\), substituting \(\pi>333/106\) in the denominator. The exact upper estimates are less than \(0.05472\) and \(0.05215\), respectively. This proves the theorem for every \(n\ge14\).
+With the rational bounds \(333/106<\pi<355/113\), the directed rational calculation evaluates the even estimate at \(m=355/(113\cdot14)\) and the odd estimate at \(m=355/(113\cdot15)\), substituting \(\pi>333/106\) in the denominator. The exact upper estimates are less than \(0.05472\) and \(0.05215\), respectively. This proves the theorem for every \(n\ge14\).
 
 ## The 13-gon using the common boundary
 

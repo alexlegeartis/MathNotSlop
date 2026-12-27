@@ -13,3 +13,5 @@ Replay with Python 3:
 This estimate supplies the large-side-count range in [the full regular-polygon theorem](../akiyama-nakamura-volume-conjecture/).
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

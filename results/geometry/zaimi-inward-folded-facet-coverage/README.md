@@ -23,3 +23,5 @@ OpenAI Dot developed the construction, found the integer coordinates and witness
 ## AI Reviewers
 
 An independent OpenAI reviewer checked the original question and the full comment thread, and independently replayed the eight supporting-triangle and 24 inward-fold exclusion checks in Python.
+
+The independent review replayed all eight facet checks and 24 strict inward-fold exclusions in Python.

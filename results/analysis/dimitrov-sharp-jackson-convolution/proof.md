@@ -28,7 +28,7 @@ Explicit Fourier coefficients: m=floor(πn), r=πn−m, τ=π−min(r,1−r)/n. 
 w_0=1+m−m(m+1)/(2πn),
 w_j=−Σ_{l=1}^m sin(jl/n)/(π j), j≥1.
 χ_0=τ/π, χ_j=sin(jτ)/(π j).
-These follow from integer-step representation w=1+Σ_{l=1}^m 1{|t|>l/n} a.e. and elementary integration. For χ, compare x=n|t|≤πn with ceil(2πn−x)>ceil x; above floor(πn), ceil x=m+1, threshold x<2πn−m−1. This gives τ as stated. For c=1 numerical, not certified exact: SciPy finite n1 λP≈1.4879338953522, λI≈1.98785867148; n512 λP≈2.8329958294; n1024 λP≈2.83607753058, λI≈3.33607753058. No closed form asserted.
+These follow from integer-step representation w=1+Σ_{l=1}^m 1{|t|>l/n} a.e. and elementary integration. For χ, compare x=n|t|≤πn with ceil(2πn−x)>ceil x; above floor(πn), ceil x=m+1, threshold x<2πn−m−1. This gives τ as stated. For c=1 numerical, not certified exact: For finite n=1 λP≈1.4879338953522, λI≈1.98785867148; n512 λP≈2.8329958294; n1024 λP≈2.83607753058, λI≈3.33607753058. No closed form asserted.
 
 Define ℒ_c as the minimum of ∫ceil(|s|)ρ(s) ds among even nonnegative probability densities on R whose Fourier transform (convention \hatρ(ξ)=∫e^{−iξs}ρ(s)ds) is supported on [−c,c]. The global degree-capped periodic answer equals ℒ_c, literal interval answer ℒ_c+1/2, and both are attained by explicit periodization of any continuum minimizer. Moreover
 0≤ℒ_c−λ_n^P=O_c(n^{−1/3}),

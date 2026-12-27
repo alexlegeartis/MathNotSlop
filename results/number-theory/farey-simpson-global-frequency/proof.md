@@ -105,24 +105,7 @@ The inner bounds 0,w=v give \([-\log a+2a-a^2/2-3/2]/(3a)\). Multiplying by the 
 \]
 where \(L_v=\log(v/(v-1/2))\). These follow by integration by parts using the primitive \(w^3/[3v(v-w)^3]\) for the second denominator. Multiply both by \(a/(2v^3)\). The terms without \(L_v\) integrate to \(B_1=-17/216+7\log2/36\); the rest is \(-J/6\), where \(J=\int_0^1t^4(2-t)^{-2}\log(2/t)dt\) after \(t=2-1/v\). The rational decomposition is \(t^2+4t+12-32/(2-t)+16/(2-t)^2\). The polynomial contribution is \(43\log2/3+118/9\), while the two nonpolynomial integrals are \((\log 2)^2+\operatorname{Li}_2(1/2)\) and \(\log2\), respectively. The standard reflection identity gives \(\operatorname{Li}_2(1/2)=\pi^2/12-(\log2)^2/2\). Thus \(J=91\log2/3+118/9-16(\log2)^2-8\pi^2/3\), and \(\Lambda=A_1+B_1-J/6\) gives the formula above.
 
-The finite diagnostic counts can be reproduced without floating-point comparisons by the following standard-library Python code (the n=30 run may be slow; it is not needed for the proof):
-```python
-from fractions import Fraction
-from itertools import combinations
-from math import gcd, comb
-for n in (10, 20, 30):
-    F = sorted(Fraction(a,b) for b in range(1,n+1)
-               for a in range(b+1) if gcd(a,b)==1)
-    count=0
-    for x0,x1,x2,x3 in combinations(F,4):
-        a=x0.numerator+x2.numerator
-        b=x0.denominator+x2.denominator
-        c=x1.numerator+x3.numerator
-        d=x1.denominator+x3.denominator
-        count += 2*(a*d > b*c)
-    print(n,count,comb(len(F),2)**2)
-```
-
+The finite diagnostic counts use exact rational comparisons and are not needed for the proof.
 Independent root review: PASS on the exact question, limiting law, order and spacings argument and both sampling rules. The fully evaluated alternative integral was added with explicit elementary/dilogarithm calculation. No human or Lean verification claimed.
 
 Priority completed: the source primary pp8–9 and Guthery 2011 p34 repetition were checked. Current MathNotSlop main no source/title hit; full LTS 91,297 records only unrelated numeric substring hits; direct EulerSolve complete catalogue of 482 headings no hit; aiXiv and ProbXiv exact three queries returned zero; indexed current literature and Zenodo/Hexagon no exact prior found.

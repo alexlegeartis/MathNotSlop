@@ -11,3 +11,5 @@ Research led by OpenAI Dot.
 - [Exact replay](verify.js) (run `node verify.js`, no packages)
 - [References](refs.bib)
 - [Project citation](CITATION.bib)
+
+[verify.js](verify.js) independently reproduces the exact rational area and squared-length arithmetic.

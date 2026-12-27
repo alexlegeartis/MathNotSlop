@@ -15,3 +15,5 @@ The nine-square chain from [Connelly et al. (2010), §7, p. 460](https://pi.math
 - [Exact checker](verify.py) (run `python3 verify.py`, without `-O`)
 - [References](refs.bib)
 - [Project citation](CITATION.bib)
+
+The [exact verifier](verify.py) evaluates the 8,640 signs as pairs of rational numbers for Q(√2).

@@ -67,12 +67,7 @@ The endpoint's coplanar groups are the pentagon \((0,8,7,6,5)\) and three quadri
 
 The checker sums the oriented facet determinants and bounds the absolute value of the sum by \(0.654\) on every exact cell. In the chosen coordinate gauge the generator factors out \(gt\), which the checker restores. Dividing by six gives raw volume \(<0.109\). The sheet area is \(S=(9/2)\sqrt g\); it checks the exact inequality \((0.109)^4<(0.0222)^4(S^2)^3\), so the unit-area volume is \(<0.0222\). The flat endpoint has zero volume. This comparison excludes ties with the square as well as greater volumes.
 
-Replay from the two source files (Python with SymPy, and Node.js):
-```sh
-set -o pipefail
-python3 generate_nonagon_tables.py | node verify_nonagon.js
-```
-
+The two-stage exact calculation yields the stated bounds.
 - Generator SHA-256: `c9949cf602bbf75d9fb065d43844a29a03603943f915d1963190c2efeacaca2c`.
 - Checker SHA-256: `eacd0b75e18b91eafbaaef7dd4088d953ee9ef72af0655c661d94c9fe32e88b1`.
 - Exact replay: 426 ordinary closed cells, 425 bisections, maximum depth 15, and one terminal cell. The outward raw volume enclosure on accepted cells was at most 0.10876460676527165 (decimal displayed for orientation; the verifier uses an exact rational cap).

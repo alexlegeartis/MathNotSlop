@@ -139,7 +139,7 @@ linear statement, not a classification of all extremal antichains.
 -2.8ex -0.8ex -.2ex 1.45ex .2exScope and checks The primary source
 explicitly poses the four questions; the full-width formula and its Pell
 construction are prior. A limited priority search found no later answer
-to these questions. Exact checks in the accompanying script confirm the
+to these questions. Independent exact finite checks confirm the
 23-grid minimum miss count 24 over all 32 orientations, 1,536 rectangle
 identities on smaller antichains, 128 block-phase bounds and 126 strict
 exposures. These are diagnostics, not substitutes for the analytic

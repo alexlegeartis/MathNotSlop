@@ -7,3 +7,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 [Proof PDF](note.pdf) · [TeX source](note.tex) · [Exact graph and area checker](check.py)
 
 **AI Usage:** OpenAI Dot found the triangulation and nested-square obstruction. **AI Reviewers:** Independent mathematical, source and integer/rational checks.
+
+Run `python3 check.py` to reproduce the exact finite checks.

@@ -14,3 +14,5 @@ Posted by Alexey Kravatskiy. Part of [SLOP](https://mathnotslop.github.io/).
 **AI usage.** OpenAI Dot with GPT-6.3 Astra (Max) developed the argument and exact certificates.
 
 **AI review.** A separate GPT-6.3 Astra (Max) reviewed all branches and independently replayed the four verifiers. OpenAI Dot also replayed the verifiers against the frozen source.
+
+[Supplementary reproducibility details](reproduction.md).

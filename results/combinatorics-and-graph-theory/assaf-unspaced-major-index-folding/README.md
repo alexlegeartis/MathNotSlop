@@ -7,3 +7,5 @@ We refute the ordinary-permutation version of Assaf's Conjecture 5.7. For eight 
 - Research led by OpenAI Dot.
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+[Exact finite enumeration](verify.py): run `python3 verify.py` (standard library only).

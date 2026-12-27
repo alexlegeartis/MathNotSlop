@@ -11,3 +11,6 @@
 Independent AI mathematical review passed. No human peer review, Lean certification, prize, or general champion classification is claimed.
 
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale. [Overview](https://mathnotslop.github.io/overview/).
+
+
+[Supplementary reproducibility details](reproduction.md).

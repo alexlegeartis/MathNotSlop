@@ -8,3 +8,5 @@ The proof combines a parity induction through dyadic bands with exact finite sub
 
 - [Proof (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Verifier](verify.py): run `python3 verify.py`. A separate agent independently checked the proof and replayed the finite calculation; this note is not Lean-formalized.
+
+[verify.py](verify.py) performs the finite checks using integer arithmetic only, with no external packages.

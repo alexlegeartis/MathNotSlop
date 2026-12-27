@@ -21,3 +21,5 @@ For arbitrary assemblies of these blocks and strips, Theorem 3 characterizes wor
 **Alexey Kravatskiy** · 15 December 2026
 
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [Color check](check_colors.py)
+
+The accompanying Python verifier reproduces the finite color checks used in the proof.

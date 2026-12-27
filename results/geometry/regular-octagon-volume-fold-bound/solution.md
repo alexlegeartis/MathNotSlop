@@ -42,13 +42,10 @@ The exact generator verifies every flat squared length at \(\tau=0\). Upon divid
 \]
 Each \(A\) has rank 17. For the seven dependent rows, exact combinations of pivot rows eliminate \(A_eh-\ell_{e,1}\); divide by another \(\tau\). This yields a square system \(F(\tau,h)=0\) with 17 rows affine in \(\tau\) and seven independent of \(\tau\), equivalent to the full intrinsic edge data for \(\tau>0\).
 
-With Python, SymPy and Node.js installed, run:
+The following bounds use exact interval arithmetic.
 
-    { printf '['; python3 generate_octagon_tables.py 0;
-      printf ','; python3 generate_octagon_tables.py 1;
-      printf ']'; } | node verify_octagon.js
 
-The JavaScript checker uses 100-bit fixed-point directed-rounded interval arithmetic and exact quartic root bisection. Numerical Newton values and inverse Jacobians only propose candidates. On each proposed parameter interval \(T\), box \(U\), center \(h_*\), midpoint \(s\) and dyadic preconditioner \(C\), it verifies
+The interval calculation uses 100-bit fixed-point directed-rounded interval arithmetic and exact quartic root bisection. Numerical Newton values and inverse Jacobians only propose candidates. On each proposed parameter interval \(T\), box \(U\), center \(h_*\), midpoint \(s\) and dyadic preconditioner \(C\), it verifies
 \[
  E=I-CF_h(T,U),\quad \|E\|_\infty<1,\quad
  h_*-CF(s,h_*)-CF_\tau(h_*)(T-s)+E(U-h_*)\subset\operatorname{int}U.

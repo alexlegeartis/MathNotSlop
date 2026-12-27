@@ -15,3 +15,5 @@ With Python 3, SymPy and Node.js installed:
 The verifier covers 3,661 left-chart cells, the central Brouwer box, and 282 right-chart cells. It does not assume any crease changes occur simultaneously.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot with GPT-6.3 Astra (Max). Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

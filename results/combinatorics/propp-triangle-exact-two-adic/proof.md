@@ -39,32 +39,7 @@ Consequently in the ordering e_0,e_2,...,e_{m−2}, e_1,e_3,...,e_{m−1}, the r
 where V is some symmetric matrix (its exact entries unnecessary). U is upper triangular with unit diagonal over F2. If H(a,b)=0 its first block gives U b=0 so b=0, and second gives U^T a=0 so a=0. Hence H nondegenerate. This proves M(R) odd for every k≥1. Combining with M(T_n)=2^k M(R) completes the proof.
 
 ## Finite exact replay (sanity only)
-Independent graph construction and F2 rank elimination in JS, not proof:
-```javascript
-for(let k=1;k<=10;k++){
- let m=2*k,V=[];
- for(let u=0;u<m;u++){
-  for(let v=-u-1;v<=u;v++)V.push([1,u,v]);
-  for(let v=-u;v<=u;v++)V.push([0,u,v]);
- }
- let N=V.length,A=Array(N).fill(0n),map=new Map(V.map((z,i)=>[z.join(),i]));
- let add=(i,z)=>{let j=map.get(z.join());if(j!==undefined){A[i]|=1n<<BigInt(j);A[j]|=1n<<BigInt(i)}};
- V.forEach(([t,u,v],i)=>{
-  if(t){add(i,[1,u,v+1]);add(i,[1,u+1,v])}
-  else for(let w of [u-1,u])for(let x of [v-1,v])
-   if(!(v===0&&u%2===1&&x===0)) add(i,[1,w,x]);
- });
- let rank=0;
- for(let c=0;c<N;c++){
-  let j=rank;while(j<N&&!(A[j]>>BigInt(c)&1n))j++;
-  if(j===N)continue;
-  [A[rank],A[j]]=[A[j],A[rank]];
-  for(let i=rank+1;i<N;i++)if(A[i]>>BigInt(c)&1n)A[i]^=A[rank];
-  rank++;
- }
- console.log(4*k,N,rank)
-}
-```
+As a supplementary check, construct the graph and calculate its adjacency rank by elimination over $\mathbb F_2$. This is not used in the proof.
 Actual output (n, dimension, rank): (4,10,10), (8,36,36), (12,78,78), (16,136,136), (20,210,210), (24,300,300), (28,406,406), (32,528,528), (36,666,666), (40,820,820). No numerical extrapolation needed. Propp's supplied sequence starts n=4 M=6, n=8 M=6276, n=12 M=807343128, each with valuation k.
 
 ## Priority and audit
@@ -75,5 +50,5 @@ Citations:
 - Ciucu, Mihai (1997). Enumeration of perfect matchings in graphs with reflective symmetry. Journal of Combinatorial Theory, Series A 77(1), 67–97.
 - Hwang, Kyung-Won; Sheikh, Naeem N.; Hartke, Stephen G. (2009). A Note on Divisibility of the Number of Matchings of a Family of Graphs. Electronic Journal of Combinatorics 16(1), N10. Context only; separate Problem31.
 - OEIS Foundation, A071105 and A071106, https://oeis.org/A071105; https://oeis.org/A071106.
-AI Usage: research and mathematical derivation by OpenAI Dot subagent, exact JS sanity check; source-aware proof candidate; no Lean or human certification. AI Reviewers: separate coordinating OpenAI Dot independently visually checked source figures and Dunkelberg Eq(1)/Remark1, and verified all mathematical steps; PASS. No new prize, no Git or external contact.
+AI Usage: research and mathematical derivation by OpenAI Dot subagent, exact finite check; source-aware proof candidate; no Lean or human certification. AI Reviewers: separate coordinating OpenAI Dot independently visually checked source figures and Dunkelberg Eq(1)/Remark1, and verified all mathematical steps; PASS. No new prize, no Git or external contact.
 

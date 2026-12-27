@@ -11,3 +11,5 @@ Cunden–Facchi–Florio–Gramegna Eqs. 29–30 hold for pure-state IO conversi
 - [Bibliography](refs.bib)
 
 Research led by OpenAI Dot.
+
+Run `node verify.js` ([standalone exact certificate](verify.js)). Native Math.sqrt/log/asin only propose candidates; acceptance uses exact BigInt. The count fits below 2^53 and is exact. Independent local Node.js replay yielded the same total, threshold, margin and 5424 downward corrections (about twenty seconds, not a performance guarantee).

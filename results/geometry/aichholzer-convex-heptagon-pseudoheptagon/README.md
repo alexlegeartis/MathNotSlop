@@ -18,4 +18,6 @@ for case in case1 case2; do
 done
 ```
 
-Both formulas are checked independently in forward RUP-only mode. The witness replay checks all 77,520 seven-subsets for convexity and all 15,840 relevant cycles for a pseudo-triangle; no triangle contains more than four other points, excluding all larger pseudo-triangles. Assisted by OpenAI Dot (GPT-6.3 Astra, Max). No Lean formalization is claimed.
+Both formulas are checked independently in forward RUP-only mode. Formula SHA-256 digests: for `case1.cnf`, `9ef09eb7e968ac5104a246f42fd2351d74a51d03447ace41f81d65d81442e2b3`; for `case2.cnf`, `ac5fc5de66c3680950b8a65531df48f924574794d6848a259831eb7d0036168a`. The witness replay checks all 77,520 seven-subsets for convexity and all 15,840 relevant cycles for a pseudo-triangle; no triangle contains more than four other points, excluding all larger pseudo-triangles. Assisted by OpenAI Dot (GPT-6.3 Astra, Max). No Lean formalization is claimed.
+
+Optional separate SAT searches (in addition to the independent RUP trace checks above): `python3 verify.py solve 3,4,4,4 all` and `python3 verify.py solve 4,3,4,4 all`. The two traces were produced by PicoSAT.

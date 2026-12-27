@@ -20,3 +20,4 @@ A separate OpenAI Dot review checked the source, derivation and independent rati
 
 [Proof text](proof.md).
 
+The independent reviewer replayed the rational root and delay-probability bounds in Python.

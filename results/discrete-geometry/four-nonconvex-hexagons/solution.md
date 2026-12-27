@@ -76,7 +76,7 @@ $$
 
 of the dual. Each such edge is the minority edge of both triangles. All other edges have one common sign, opposite to that of these three edges.
 
-*Proof.* We give the exhaustive reduction, with files `verify.py` and `proofs.jsonl.gz` for the finite sign calculation. The computation only excludes patterns; it never asserts realizability on the basis of sign conditions.
+*Proof.* We give the exhaustive reduction, together with the finite sign calculation and its exact certificates. The computation only excludes patterns; it never asserts realizability on the basis of sign conditions.
 
 *Locality.* Work modulo two. The sum of the minority edges is the boundary of the sum of the dual triangles with negative majority sign: at any edge, its own sign cancels in the comparison of the two majorities. In particular the sum is a cycle of zero homology class. Call nonconvex faces centers. Join centers at lattice graph distance at most two. An isolated center is impossible, since its minority edges would give a nonempty collection of at most three sides of its six-cycle, disjoint in vertices from the other minority edges. Such a collection has nonzero boundary. For at most three centers, the graph is therefore connected and has a vertex adjacent to all others.
 
@@ -90,11 +90,11 @@ If there are two independent such periods, their absolute determinant is at most
 
 For the homology test decompose the mod-two cycle of minority edges into directed circuits and sum their step vectors to obtain $w_0$. Changing the traversal only changes this sum by an element of $2\Lambda$. A zero class requires $w_0\in 2\Lambda$, by lifting the circuits. There are at most nine steps, so membership of $w_0/2$, if integral, needs only periods of length at most four. This information is retained with every patch.
 
-*Enumeration.* The functions `maps` and `patches` remove repetitions under the twelve symmetries of the step hexagon and relabeling the centers. Reversing the chosen cyclic order can be realized by reflecting space. For each center choose one to three reflex corners, with at least one center having two by Lemma 3. Retain distinct mixed triangles, checking boundary parity and homology as above. Starting with sign $+$ on the first edge at the origin, propagate signs around every listed face. The sign changes between consecutive edges exactly at a mixed triangle whose reflex corner is in another face. Blanks hide no mixed triangle, since each such triangle has a center and both its other labels lie in that center's ring. Check consistency at every shared edge. The listed graph is connected, so the result is unique up to simultaneous reversal.
+*Enumeration.* The enumeration removes repetitions under the twelve symmetries of the step hexagon and relabeling the centers. Reversing the chosen cyclic order can be realized by reflecting space. For each center choose one to three reflex corners, with at least one center having two by Lemma 3. Retain distinct mixed triangles, checking boundary parity and homology as above. Starting with sign $+$ on the first edge at the origin, propagate signs around every listed face. The sign changes between consecutive edges exactly at a mixed triangle whose reflex corner is in another face. Blanks hide no mixed triangle, since each such triangle has a center and both its other labels lie in that center's ring. Check consistency at every shared edge. The listed graph is connected, so the result is unique up to simultaneous reversal.
 
-If two convex neighbors of a face are themselves neighbors, their signs against the face must agree: otherwise they lie in opposite half-spaces of its plane and their common edge lies in that plane, violating independence of the three normals. This last filter ends `patterns`. Either choice of overall sign is covered: the normal tests below use only sign products, and in the affine tests we can reverse all four-plane determinants along with all edge signs. For example, negate the constant terms in the plane equations while keeping their normal vectors.
+If two convex neighbors of a face are themselves neighbors, their signs against the face must agree: otherwise they lie in opposite half-spaces of its plane and their common edge lies in that plane, violating independence of the three normals. This is the last filter of the pattern enumeration. Either choice of overall sign is covered: the normal tests below use only sign products, and in the affine tests we can reverse all four-plane determinants along with all edge signs. For example, negate the constant terms in the plane equations while keeping their normal vectors.
 
-*Necessary sign conditions.* Use alternating signs $\chi$ for all triples of labels, and $\widehat\chi$ for determinants of four plane rows $(n_i,b_i)$, writing $f_i(x)=n_i\cdot x+b_i$. The extra row $\infty=(0,0,0,1)$ satisfies $\widehat\chi(i,j,k,\infty)=\chi(i,j,k)$. The class `Signs` imposes the following tests.
+*Necessary sign conditions.* Use alternating signs $\chi$ for all triples of labels, and $\widehat\chi$ for determinants of four plane rows $(n_i,b_i)$, writing $f_i(x)=n_i\cdot x+b_i$. The extra row $\infty=(0,0,0,1)$ satisfies $\widehat\chi(i,j,k,\infty)=\chi(i,j,k)$. The sign assignments are subject to the following tests.
 
 **1.** At all listed corners prescribe $\chi$ by Section 2. The side directions in face $i$ have pairwise determinant signs
 
@@ -123,7 +123,7 @@ cannot all agree, by the Grassmann–Plücker identity. Brackets denote the appr
 **4.** At the vertex $p$ of planes $a,b,c$ the sign of $f_h(p)$ for a fourth plane is
 $\chi(a,b,c)\widehat\chi(a,b,c,h)$ by elimination. For a convex face $i$ at $p$ this must be $-s_{ih}$ for every listed neighbor $h$ of $i$ not at $p$. For any two nonconsecutive sides of a center, exclude simultaneous strict straddling of the other side's line by the two pairs of endpoints. It would give a crossing in the face.
 
-The implementation adds these clauses in stages: normal and coverage tests, rank-three determinant identities, convex support, simplicity, and rank-four identities. It sets aside the precise pattern in the statement by `exceptional` before doing the sign tests. For that pattern the edge signs propagate to the entire surface: at every ordinary vertex they are equal, and at each mixed vertex the two majority edges are already incident with a center. Connectedness gives the assertion.
+The enumeration adds these clauses in stages: normal and coverage tests, rank-three determinant identities, convex support, simplicity, and rank-four identities. It sets aside the precise exceptional pattern in the statement before doing the sign tests. For that pattern the edge signs propagate to the entire surface: at every ordinary vertex they are equal, and at each mixed vertex the two majority edges are already incident with a center. Connectedness gives the assertion.
 
 *Certificate.* The counts are $159$ short-period types, $146$ two-center and $985$ three-center patches, and $2188$ sign patterns. Their dispositions are
 
@@ -138,7 +138,7 @@ $$
 \end{array}
 $$
 
-Each of the $2182$ exclusions has a separate reverse unit propagation certificate. Run `python3 verify.py` without optimization. The checker needs only the Python standard library. It regenerates the clauses up to the specified stage, checks each proposed extra clause by assuming its negation and deriving a contradiction by unit propagation, and finally verifies the empty clause in the same way. The optional solver used to find the certificates is not needed to check them. ∎
+Each of the $2182$ exclusions has a separate reverse unit propagation certificate. To check a certificate, regenerate the clauses up to the specified stage, check each proposed extra clause by assuming its negation and deriving a contradiction by unit propagation, and finally verify the empty clause in the same way. The solver used to find the certificates is not needed to check them. ∎
 
 ## 4. Three supporting walls
 
@@ -290,7 +290,7 @@ Q&012,\ 017,\ 028,\ 067,\ 068,\ 128,\ 178,\ 345,\ 347,\ 356,\ 367,\ 456,\ 468,\ 
 \end{array}
 $$
 
-These small tables can be checked by intersecting all triples of planes with independent normals and retaining exactly the points satisfying all inequalities of the relevant polytope. This is exhaustive since the tight normals at a vertex span three-space. Each row defines a facet, each vertex is simple, and pairs of labels sharing two indices are joined by an edge. The file `example.py` checks the tables using rational arithmetic.
+These small tables can be checked by intersecting all triples of planes with independent normals and retaining exactly the points satisfying all inequalities of the relevant polytope. This is exhaustive since the tight normals at a vertex span three-space. Each row defines a facet, each vertex is simple, and pairs of labels sharing two indices are joined by an edge. The tables were verified by exact rational arithmetic.
 
 ### 5.1 The two annuli
 

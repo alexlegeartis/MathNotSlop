@@ -16,7 +16,7 @@ The I1 parameter set contains an integer arithmetic progression. On the I2 and I
 \[
 y^2=t^4+2t^3-5t^2-2t+5,\qquad y^2=t^4-4t+4.
 \]
-Both have two rational points at infinity. At good primes 5 and 7 their numbers of points are \((9,7)\) and \((8,9)\) respectively, as checked by [exact replay](verify.py). Prime-to-\(p\) torsion injects under reduction, so both torsion groups are trivial. With one infinity chosen as identity, the other has infinite order. Each center lifts to a rational point of the corresponding cover. Translating multiples of a suitable nonzero multiple of a point of infinite order by that lift supplies infinitely many rational points within the required open neighborhoods at all the finitely many primes. The projections have finite fibers, and Proposition 2.8 of Dunaisky and Krumm identifies distinct parameters with distinct classes.
+Both have two rational points at infinity. At good primes 5 and 7 their numbers of points are \((9,7)\) and \((8,9)\) respectively, by direct finite-field counting. Prime-to-\(p\) torsion injects under reduction, so both torsion groups are trivial. With one infinity chosen as identity, the other has infinite order. Each center lifts to a rational point of the corresponding cover. Translating multiples of a suitable nonzero multiple of a point of infinite order by that lift supplies infinitely many rational points within the required open neighborhoods at all the finitely many primes. The projections have finite fibers, and Proposition 2.8 of Dunaisky and Krumm identifies distinct parameters with distinct classes.
 
 ## Related Work
 
@@ -24,4 +24,4 @@ Both have two rational points at infinity. At good primes 5 and 7 their numbers 
 
 ## AI Usage and Review
 
-OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the proof and verification script. A separate OpenAI Dot review checked the mathematical argument and independently repeated the residue-field calculations.
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the proof and exact arithmetic certificate. A separate OpenAI Dot review checked the mathematical argument and independently repeated the residue-field calculations.

@@ -144,7 +144,7 @@ Some tuple is uncovered, and its Gaussian representative avoids all the classes.
 
 ## Verification
 
-[Jordan.jordan_question_two](https://github.com/alexlegeartis/MathNotSlop/blob/67546ee6e7d8b291d2afa360e4c34d99e7b4a49d/results/number-theory/jordan-odd-gaussian-covering-nonexistence/lean/Jordan.lean#L110-L121) proves the full statement. The [Lean guide](lean/README.md) gives reproduction commands, axiom output and a crosswalk to the paper. An [optional Python check](verify.py) repeats the arithmetic independently. The previous $0.823$ estimate used an analytic prime-counting bound. Lean proves the theorem with the elementary $0.973$ estimate above. The current status of Jordan’s historical \$25 offer is unconfirmed.
+[Jordan.jordan_question_two](https://github.com/alexlegeartis/MathNotSlop/blob/67546ee6e7d8b291d2afa360e4c34d99e7b4a49d/results/number-theory/jordan-odd-gaussian-covering-nonexistence/lean/Jordan.lean#L110-L121) proves the full statement. The [Lean guide](lean/README.md) gives reproduction commands, axiom output and a crosswalk to the paper. An independent exact arithmetic check confirms the numerical estimates. The previous $0.823$ estimate used an analytic prime-counting bound. Lean proves the theorem with the elementary $0.973$ estimate above. The current status of Jordan’s historical \$25 offer is unconfirmed.
 
 ## AI Usage
 

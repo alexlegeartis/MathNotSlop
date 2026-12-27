@@ -2,7 +2,7 @@
 
 Primary: [Vesti (2013), OP6.2 and OP6.5: binary and ternary joinability obstructions, sharp minima, and universal 18-periodic extension of every 7x7 binary square.](https://arxiv.org/pdf/1312.4350v1#page=17). Full references: [refs.bib](refs.bib).
 
-Exact certificates: [verify.py](verify.py).
+The accompanying supplementary material records exact finite certificates.
 ## Joining rich words
 
 A finite word is rich if it has exactly $|w|+1$ distinct palindromic factors including the empty word. Let $\sigma(w)$ be its ordered longest palindromic prefix and suffix. Proposition 2.6 of Vesti's preprint [Vesti](https://arxiv.org/abs/1312.4350) (Proposition 2.5 in print) states the necessary condition for two rich words $u,v$ to have a common rich host: no distinct factors of $u$ and $v$ have the same $\sigma$. Open Problem 6.2 asks if this condition is sufficient.

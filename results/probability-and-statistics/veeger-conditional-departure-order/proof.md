@@ -37,13 +37,13 @@ From a given state with $n\ge2$, the expected initial work is at most $2+(n-2)m$
 
 # Integer calculation
 
-In the jump chain killed at $0$ or $B$, let $P$ be the matrix restricted to the $1191$ unabsorbed states and $b$ the conditional mean one-step reward for one of the four quantities above. The expected total reward vector $v$ satisfies $v=b+Pv$. The supplied `verify.js` uses only integers: each transition denominator is ten times the state’s total rate, and each numerator is ten times the corresponding transition rate. Starting from zero, at each state it updates the stored integer $V$ to $\lfloor S b+PV\rfloor$ in place, where $S=10^{12}$. After a sweep with no changes, $w=V/S$ has residual $0\le b+Pw-w<1/S$ entrywise. Summing residuals until killing, or iterating the Bellman equation, gives $0\le v-w\le2084/S$, without floating-point assumptions. Adding (2) leaves an error below $10^{-8}$ in each full reward at the initial phase mixture.
+In the jump chain killed at $0$ or $B$, let $P$ be the matrix restricted to the $1191$ unabsorbed states and $b$ the conditional mean one-step reward for one of the four quantities above. The expected total reward vector $v$ satisfies $v=b+Pv$. The exact computation uses only integers: each transition denominator is ten times the state’s total rate, and each numerator is ten times the corresponding transition rate. Starting from zero, at each state it updates the stored integer $V$ to $\lfloor S b+PV\rfloor$ in place, where $S=10^{12}$. After a sweep with no changes, $w=V/S$ has residual $0\le b+Pw-w<1/S$ entrywise. Summing residuals until killing, or iterating the Bellman equation, gives $0\le v-w\le2084/S$, without floating-point assumptions. Adding (2) leaves an error below $10^{-8}$ in each full reward at the initial phase mixture.
 
-On the scale $10^{13}$, the script obtains the following lower endpoints; adding $100000$ to each gives upper endpoints. $$\begin{array}{c|r|r}
+On the scale $10^{13}$, the exact iteration gives the following lower endpoints; adding $100000$ to each gives upper endpoints. $$\begin{array}{c|r|r}
  n&C_n&R_n\\ \hline
  6&273745159696&873279738896\\
  7&207938365438&664249999214
- \end{array}$$ The script checks (1) after $656$ sweeps by integer cross-multiplication.
+\end{array}$$ After 656 sweeps, integer cross-multiplication verifies (1).
 
 # Related Work
 

@@ -33,7 +33,7 @@ Starting with $T$, repeat the inverse-cover rule seven times. Since each step de
          9       1              6                      2
 :::
 
-The complete exact Python certificate is supplied as [`verify.py`](https://github.com/alexlegeartis/MathNotSlop/blob/main/results/combinatorics-and-graph-theory/csikvari-lin-kc-poset-mobius-sign-counterexample/verify.py). It enumerates 118 trees and 445 cover pairs using precisely the inverse rule and recurrence above. The top has rank difference seven, so $(-1)^7\mu(P_{12},T)=-2<0$. ◻
+Exact enumeration by the inverse rule and recurrence above gives 118 trees and 445 cover pairs. The top has rank difference seven, so $(-1)^7\mu(P_{12},T)=-2<0$. ◻
 :::
 
 Since EL-shellability implies alternating Möbius signs, $KC_{12}$ is not EL-shellable either, answering negatively the universal property suggested immediately after Conjecture 5.3. We do not claim that twelve is the minimum order of a counterexample or address the homomorphism inequalities elsewhere in the paper.

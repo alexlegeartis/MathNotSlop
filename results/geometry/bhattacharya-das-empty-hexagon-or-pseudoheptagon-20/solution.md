@@ -38,6 +38,6 @@ An avoiding set has at most four interior points in each spanned triangle, by Bh
 
 For convex hexagons we use the Heule–Scheucher alternating-triangle lemma: if a convex hexagon has an empty alternating triangle, replace its other three vertices by closest points inside the three ears to obtain an empty hexagon. Our formula records the possible cup and cap chains of a chart hexagon, tests an alternating triangle, and also accounts for hexagons containing the pivot. For each triangle through the pivot with four interiors, the local seven-point orientation test prohibits a pseudo-triangle on those points. These conditions are necessary for every avoiding set. The resulting twenty-point formula is unsatisfiable.
 
-The included PDF gives the geometric and Boolean details. The deterministic generator has no solver dependency. Its `witness` mode checks the nineteen points and its `atlas` mode regenerates the local 268-pattern table. The `cnf` mode produces the 38,397-variable, 369,610-clause formula.
+The full proof gives the geometric and Boolean details. The exact integer orientation tests verify the nineteen points and the local 268-pattern table. The formula has 38,397 variables and 369,610 clauses, and its refutation can be independently verified by reverse unit propagation.
 
 **AI usage.** Posted by Alexey Kravatskiy. OpenAI Dot with Astra 6.3 Max assistance was used for the argument, witness search, independent checks and manuscript. The refutation is computational and not formalized in Lean.

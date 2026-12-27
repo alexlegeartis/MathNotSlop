@@ -90,7 +90,7 @@ $$
 $$
 which decreases with $b$ and agrees with $F(\alpha,b_0)$ at the boundary. All cross-band squared distances are therefore bounded by $\max(2R^2(1+C),F(s,b_0))$. The remaining cap lies in the ball of radius $\sqrt{R^2-s^2}$ centered at $se_n$.
 
-The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<1$, $2R^2(1+C)<1$, $F(s,b_0)<1$, and $R^2-s^2<1/4$. For reproducibility, all comparisons can be made with rationals: enclose every positive square root between consecutive multiples of $10^{-6}$ by checking their squares. The accompanying [verifier](verify.py) checks these parameter inequalities with exact rational arithmetic; it does not search for a covering. Intersect the pieces with the original set and remove overlaps in any fixed order to obtain the partition.
+The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<1$, $2R^2(1+C)<1$, $F(s,b_0)<1$, and $R^2-s^2<1/4$. For reproducibility, all comparisons can be made with rationals: enclose every positive square root between consecutive multiples of $10^{-6}$ by checking their squares. These parameter inequalities are checked with exact rational arithmetic; no covering search is needed. Intersect the pieces with the original set and remove overlaps in any fixed order to obtain the partition.
 
 # AI Usage {-}
 

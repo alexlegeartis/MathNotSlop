@@ -18,7 +18,7 @@ Let \(q,r\) be distinct odd primes and \(b\ge0\). For an odd-cardinality spectra
 - [Proof for \(q<r\) (PDF)](quartic-cubic-small-prime.pdf) · [LaTeX](quartic-cubic-small-prime.tex)
 - [Proof for \(q>r\) (PDF)](quartic-cubic-large-prime.pdf) · [LaTeX](quartic-cubic-large-prime.tex)
 - [Expanded calculations (PDF)](appendices-standalone.pdf) · [LaTeX](appendices-standalone.tex)
-- [Exact Appendix C checker](verify_binary_example.py): binary compatibility alone does not imply ordinary spectrality.
+- The exact finite certificate in Appendix C shows that binary compatibility alone does not imply ordinary spectrality.
 
 These statements cover the finite cyclic spectral-to-tiling implication at odd cardinality, not even-sized pairs or the problem on the real line.
 

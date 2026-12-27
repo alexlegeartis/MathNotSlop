@@ -71,7 +71,7 @@ For $n=14,t=5$, use the separate starter in Appendix B on the ordinary vertices 
 
 ## Appendix A. Phase tables and the frame on 21 labels
 
-In these tables each string lists the images of $0,1,\ldots$ in a column permutation. Rows are applied from top to bottom. The checks use exact integers; [verify.py](verify.py) also develops the tables explicitly at $t=7,11,13$.
+In these tables each string lists the images of $0,1,\ldots$ in a column permutation. Rows are applied from top to bottom. The checks use exact integers; the stated development rule also verifies the tables at $t=7,11,13$.
 
 For $(a,h)=(3,2)$, use the following five phases:
 

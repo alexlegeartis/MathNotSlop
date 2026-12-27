@@ -50,12 +50,12 @@ The absence of a seven-vertex pseudo-triangle is imposed only on the twenty hull
 \]
 They are checked by the exhaustive seven-point atlas (268 necessary patterns; 174 give a simple pseudo-triangle; the other 94 satisfy all six clauses). The global proof uses only necessity and does not assume that a Boolean assignment is realizable.
 
-| Fan occupancies | Variables | Clauses | DIMACS SHA-256 |
-| --- | ---: | ---: | --- |
-| 3,4,4,4 | 50,225 | 1,083,150 | 9ef09eb7e968ac5104a246f42fd2351d74a51d03447ace41f81d65d81442e2b3 |
-| 4,3,4,4 | 50,225 | 1,029,343 | ac5fc5de66c3680950b8a65531df48f924574794d6848a259831eb7d0036168a |
+| Fan occupancies | Variables | Clauses |
+| --- | ---: | ---: |
+| 3,4,4,4 | 50,225 | 1,083,150 |
+| 4,3,4,4 | 50,225 | 1,029,343 |
 
-Both formulas are unsatisfiable. Replay with the script's `solve 3,4,4,4 all` and `solve 4,3,4,4 all` arguments, or generate DIMACS by changing `solve` to `cnf`. This excludes the two possible cases. Since emptiness is not required, the upper bound extends to larger point sets by taking any twenty-one of their points.
+Both formulas are unsatisfiable. Independent reverse unit propagation certificates contain 1,511 and 10,106 learned clauses, respectively. Every added clause is justified by unit propagation after assuming its negation; the last clause is empty. No RAT steps are used. This excludes the two possible cases. Since emptiness is not required, the upper bound extends to larger point sets by taking any twenty-one of their points.
 
 ## Related Work
 

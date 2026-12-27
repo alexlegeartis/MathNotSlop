@@ -27,7 +27,7 @@ $$
 $$
 The last inequality uses $2/3<\log 2<1$, from strict convexity of $t\mapsto 1/t$ and integration over $[1,2]$. This contradicts $c\le16^n$, so $n<1024$.
 
-For the finite range $0\le n<1024$, take the integer square root of $n!+1$ and square it back. The only equalities are $25,121,5041$, at $n=4,5,7$. The companion [verifier](verify.py) independently gives the same result by checking square residues modulo $1031,1033,1039,1049,1051,1061,1063,1069,1087,1091,1093$. It tests the three surviving indices by direct substitution. This proves the theorem. $\square$
+For the finite range $0\le n<1024$, take the integer square root of $n!+1$ and square it back. The only equalities are $25,121,5041$, at $n=4,5,7$. An independent exact check gives the same result by checking square residues modulo $1031,1033,1039,1049,1051,1061,1063,1069,1087,1091,1093$, and testing the three surviving indices by direct substitution. This proves the theorem. $\square$
 
 ## AI Usage
 

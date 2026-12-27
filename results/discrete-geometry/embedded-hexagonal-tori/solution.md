@@ -51,7 +51,7 @@ The first column uses the face order of Table 3 of [1]. The second uses McCooey'
 
 **Lemma 2.** Each column realizes its map as an embedded surface. In the slab $-1/10\le z\le0$, each horizontal slice of faces $0,1,2$ consists of the three sides of a nondegenerate triangle. No third face plane passes through any point of the three shared edges in this slab.
 
-*Proof.* Here are details of the finite verification, implemented in [`verify.py`](verify.py) using rational arithmetic. Each of the $2n$ prescribed triples has independent normals, the points are distinct, and substitution in the other $n-3$ equations gives no zeros. In each face, for every nonadjacent pair of sides, the endpoints of one lie strictly on the same side of the line of the other. These are $9n$ planar tests, using the sign of the cross product dotted with the plane normal. Thus each face is simple; independence excludes straight angles.
+*Proof.* Here are details of the finite verification by exact rational arithmetic. Each of the $2n$ prescribed triples has independent normals, the points are distinct, and substitution in the other $n-3$ equations gives no zeros. In each face, for every nonadjacent pair of sides, the endpoints of one lie strictly on the same side of the line of the other. These are $9n$ planar tests, using the sign of the cross product dotted with the plane normal. Thus each face is simple; independence excludes straight angles.
 
 For each edge $[A,B]$ and each other plane $f=0$ with $f(A)f(B)<0$, test
 

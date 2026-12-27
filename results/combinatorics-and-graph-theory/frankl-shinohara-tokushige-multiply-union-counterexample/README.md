@@ -13,3 +13,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 [PDF](note.pdf)
 
 AI Usage: OpenAI Dot (Astra 6.2) developed the counterexamples and analytic proof. Independent root AI review checked both original statements, exact counts, shell equivalence and first variation; no external peer review or formal verification.
+
+The independent finite check replayed all 1001 uniform rank vectors and nine template counts in Python.

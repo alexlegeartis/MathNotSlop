@@ -1,6 +1,6 @@
 # No quadratic five-cycles for rational quadratic polynomials (Wang–Zhang and Krumm, 2015)
 
-**Companion result.** [Krumm’s full affine trace-pair question (PDF)](trace-pair.pdf): the rational points are exactly `(1, 8, −2)` and `(−2, −1, −4/3)`. The sieve no longer assumes that the traces lift to periodic points. See the [replay instructions](trace-pair-replay.md).
+**Companion result.** [Krumm’s full affine trace-pair question (PDF)](trace-pair.pdf): the rational points are exactly `(1, 8, −2)` and `(−2, −1, −4/3)`. The sieve no longer assumes that the traces lift to periodic points.
 
 The argument below proves that no rational specialization of the period-five dynatomic polynomial Phi_5 of z²+c has an irreducible quadratic factor. Equivalently there is no exact five-cycle for rational c with points in a quadratic extension of Q. It also proves Krumm's period-five local-global assertion unconditionally via his Lemma 4.10 and the proof of Theorem 4.15. It does not claim that the genus-11 unordered trace-pair curve has only the two previously known affine rational points, since the final sieve uses the additional condition that the traces actually come from five-cycles over a quadratic field.
 
@@ -76,9 +76,6 @@ At p=367 the model of C and its c map have good reduction. Directly, away from x
 
 The standalone checker enumerates every Frobenius invariant unordered pair of two C points in one c fibre, overinclusively including every rational repeated pair, and tests this 3-primary equality. It enumerates 685 such pairs; nine distinct candidate classes survive. If c is integral at 367, monicity and good reduction make actual periodic points integral, so their reductions lie in Fp² and are formal period-five points. Their two trace values must therefore occur among actual formal period-five traces over Fp², computed directly: enumerate f^5(x)=x, and at a fixed point retain it only if 1+λ+λ²+λ³+λ⁴=0, where λ=2x. If c is nonintegral then use the c=∞ fibre, without a trace restriction. This filter leaves exactly two possibilities, both diagonals at rational C points: c=35 at (136,157), and c=274 at (355,48). Their derivatives dc/dx over Fp are 174 and 281, respectively; y is a unit at each and x is an étale coordinate. The map c is thus locally injective on the entire residue disk, also over the quadratic local extension (formal inverse with unit derivative). Two distinct points cannot both reduce there with equal c. This eliminates the last scalar class.
 
-## Replay
-
-See [the verification instructions](replay.md).
 
 ## Related Work
 

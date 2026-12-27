@@ -20,3 +20,5 @@ All 486 contiguous parameter cells are checked using exact arithmetic. The check
 SHA-256: checker `95a75dc2dc2eb84fd7cbf38e8f1bd2c6e7d8fb5d6a6ad2c96124140e074358d8`; plain certificate `7a185ad8364d29d9c688847dd53e9d3491aeb038cf7926d314990161418a324c`.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

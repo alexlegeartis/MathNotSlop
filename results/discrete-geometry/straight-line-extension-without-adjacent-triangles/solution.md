@@ -61,7 +61,7 @@ This visits every chamber. The parameter normals span three dimensions (for exam
 
 ## Replay
 
-The companion Python 3 program uses exact integer arithmetic. It confirms that the minimum absolute old triple determinant is 1 and that the arrangement has 23 triangular faces and no adjacent pair. The 105 parameter lines have 4,102 vertices. The program enumerates 4,287 distinct projective chamber words and checks that this equals \(1+\sum_p(m_p-1)\), the projective Euler count with \(m_p\) the number of parameter lines through \(p\). This equality follows also from \(E=\sum_p m_p\), since each projective line is a circle, and \(V-E+F=1\).
+The finite enumeration uses exact integer arithmetic. It confirms that the minimum absolute old triple determinant is 1 and that the arrangement has 23 triangular faces and no adjacent pair. The 105 parameter lines have 4,102 vertices. The enumeration gives 4,287 distinct projective chamber words and checks that this equals \(1+\sum_p(m_p-1)\), the projective Euler count with \(m_p\) the number of parameter lines through \(p\). This equality follows also from \(E=\sum_p m_p\), since each projective line is a circle, and \(V-E+F=1\).
 
 For \(k=1,\ldots,16\), the number of extension chambers producing \(k\) adjacent pairs is
 ```

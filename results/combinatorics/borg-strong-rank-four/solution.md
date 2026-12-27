@@ -7,7 +7,7 @@ For every finite hereditary family whose maximal members have size at least eigh
 - [Appendices and exact certificates](INDEX.md)
 - [Weak rank-four theorem, used in the proof](https://github.com/alexlegeartis/MathNotSlop/blob/f25119d9d1fb3c312b2344ef2d2b865f3cce51bb/results/combinatorics/borg-weak-rank-four/00-manuscript.md)
 
-Run `sh verify_all.sh` with Node.js; no packages are required. The proof uses exact finite checks and is not formalized in Lean.
+The proof uses exact finite checks and is not formalized in Lean.
 
 Posted by Alexey Kravatskiy. Part of [SLOP](https://mathnotslop.github.io/).
 

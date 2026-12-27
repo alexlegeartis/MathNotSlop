@@ -10,7 +10,7 @@ Orthogonality of the whole sequence forces $g_n=(x-B_n)R_{n-1}-C_nR_{n-2}-R_n=0$
 
 # Unequal parameters
 
-Suppose $a\ne b$, and put $u=a+b,\ v=ab$. The three expressions $$g_{3,0}/(a-b),\qquad g_{4,1}/(a-b),\qquad g_{4,0}+\tfrac12g_{4,1}$$ are symmetric in $a,b$, since exchanging these parameters is reflection $x\mapsto1-x$ and $g_n$ transforms by $(-1)^n$. Let $P,Q,R\in\mathbb Q[u,v]$ be their reduced numerators. The attached `verify-jacobi.py` obtains these polynomials from the moment systems above; their total degrees are $18,43,46$. The resultants of $P,Q$ and $P,R$ in $v$ have degrees $424,454$ in $u$. Their gcd is proportional to $$\begin{gathered}
+Suppose $a\ne b$, and put $u=a+b,\ v=ab$. The three expressions $$g_{3,0}/(a-b),\qquad g_{4,1}/(a-b),\qquad g_{4,0}+\tfrac12g_{4,1}$$ are symmetric in $a,b$, since exchanging these parameters is reflection $x\mapsto1-x$ and $g_n$ transforms by $(-1)^n$. Let $P,Q,R\in\mathbb Q[u,v]$ be their reduced numerators. Direct rational elimination in the moment systems above gives these polynomials; their total degrees are $18,43,46$. The resultants of $P,Q$ and $P,R$ in $v$ have degrees $424,454$ in $u$. Their gcd is proportional to $$\begin{gathered}
 u^4(u-2)f(u)^2\prod_{j=1}^8(u+j)^{e_j},\\
 f(u)=3u^3-40u^2+39u-38,\qquad
 (e_j)=(30,40,17,23,18,24,20,8).
@@ -18,11 +18,11 @@ f(u)=3u^3-40u^2+39u-38,\qquad
 
 # Equal parameters
 
-For $b=a$, the attached `verify-gegenbauer.py` computes the reduced numerators of $g_{4,0}$ and $g_{5,1}$, up to nonzero rational factors, as $$(a+1)(2a-3)(2a-1)F(a),\qquad (2a+3)(2a-3)(2a-1)G(a),$$ where $F(a)=188a^3+148a^2-1677a-342$, and $G$ has degree nine. The first reproduces the original Eq. (5.6) with $a=\lambda+1/2$. The reductions of $F,G$ modulo 13 retain both degrees and have gcd one, so $F,G$ have no common root in characteristic zero. Therefore $a=b\in\{1/2,3/2\}$. The original sufficiency proof now gives the classification.
+For $b=a$, direct rational elimination gives the reduced numerators of $g_{4,0}$ and $g_{5,1}$, up to nonzero rational factors, as $$(a+1)(2a-3)(2a-1)F(a),\qquad (2a+3)(2a-3)(2a-1)G(a),$$ where $F(a)=188a^3+148a^2-1677a-342$, and $G$ has degree nine. The first reproduces the original Eq. (5.6) with $a=\lambda+1/2$. The reductions of $F,G$ modulo 13 retain both degrees and have gcd one, so $F,G$ have no common root in characteristic zero. Therefore $a=b\in\{1/2,3/2\}$. The original sufficiency proof now gives the classification.
 
 # Related Work
 
-The 1993 paper cites a same-title October 1992 Purdue technical report. Later work on computing the induced measures, for instance (Narayan 2018), addresses a different question from orthogonality of polynomials drawn from different induced measures. This note does not treat the separate 1996 positivity conjecture for extended quadrature weights. The two attached Python scripts use only exact calculations.
+The 1993 paper cites a same-title October 1992 Purdue technical report. Later work on computing the induced measures, for instance (Narayan 2018), addresses a different question from orthogonality of polynomials drawn from different induced measures. This note does not treat the separate 1996 positivity conjecture for extended quadrature weights.
 
 # AI Usage
 
@@ -30,7 +30,7 @@ OpenAI Dot developed the finite recurrence certificate, the symmetric parameter 
 
 # AI Reviewers
 
-An independent OpenAI reviewer checked the original conjecture and the recurrence reduction, excluded poles and degree-drop exceptions, and independently replayed both exact SymPy 1.14.0 certificates. All asserted resultant and fiber identities passed.
+An independent OpenAI reviewer checked the original conjecture and the recurrence reduction, excluded poles and degree-drop exceptions, and independently verified both exact resultant certificates. All asserted resultant and fiber identities passed.
 
 
 

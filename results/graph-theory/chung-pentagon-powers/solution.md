@@ -224,7 +224,7 @@ $$
  253,\ 8\,855,\ 100\,947,\ 490\,314,\ 1\,144\,066,\ 1\,352\,078,\ 817\,190
 $$
 
-sets for increasing $H$. These are the full binomial coefficients. The supplied [check.py](check.py) verifies the edges and these inclusions using integer bitsets. Independently, [verify.cpp](verify.cpp) generates witnesses, checks the greatest deficit of each site over all prefixes and propagates each sufficient set to its supersets. Only positive witnesses are used; no completeness assumption on the search is needed.
+sets for increasing $H$. These are the full binomial coefficients. Exact finite set operations verify the edges and these inclusions. An independent enumeration generates witnesses, checks the greatest deficit of each site over all prefixes and propagates each sufficient set to its supersets. Only positive witnesses are used; no completeness assumption on the search is needed.
 
 ## Acknowledgment
 

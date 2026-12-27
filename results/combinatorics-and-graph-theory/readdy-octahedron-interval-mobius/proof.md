@@ -46,7 +46,7 @@ The positive cases are exactly $2n-5r\ge7$: substitute $n=r+3a+s+2$ and use the 
 
 #### AI Usage.
 
-OpenAI Dot selected the historical questions, developed the signed-permutation integral argument and exact comparisons, and prepared the numerical check and note. The proof is analytic; the script only checks finite cases.
+OpenAI Dot selected the historical questions, developed the signed-permutation integral argument and exact comparisons, and prepared the numerical check and note. The proof is analytic; independent finite checks serve only as diagnostics.
 
 #### AI Reviewers.
 

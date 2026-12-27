@@ -34,42 +34,10 @@ Numerical evaluation of the source's example. Normalize each computed function b
 
 For X=10^10, N=1000, M=4096, all dyadic grid coordinates and adjacent differences are exactly representable in binary64, including clipping at the integer X. Interpolation weights are computed via separate positive differences (u−a)/(b−a), (b−u)/(b−a), not via a possibly cancellation-prone subtraction from 1. Each division, positive product and sum has relative rounding error ≤u_fp=2^−53 under IEEE round-to-nearest, provided normal finite nonzero results; zeros are exact. At interpolation, both differences and denominator are exact on this grid, so each term involves at most three rounding operations (division, product, sum); reciprocal and trapezoid each add at most three further stages; a cumulative sum of K grid intervals yields at most K extra multiplicative factors (1±u_fp). Normalization and mantissa division contribute at most two further factors to the implicit unnormalized fhat_j. Thus the per-stage logarithmic rounding error is bounded by 4(K+20)u_fp, a generous bound on negative and positive logs since |log(1±u_fp)|≤2u_fp. There is no underflow or overflow: induction using the resulting total error <1 shows each normalized previous node used in interpolation is comparable within exp(2) to the true normalized function; by concavity that true value at u≥j is at least 1/(X−j+1)≥10^−10. The computed weights are nonnegative, and previous normalized nodes and scales are finite. Adjacent grid spacing is at least 1/M except the final interval, which for integer X and dyadic grid is also ≥1/M. Hence positive quadrature sums and normalized positive values remain comfortably bounded away from 2^−1022 and below 2^1024 (even the loose bounds 10^−30 and 10^30 suffice). Mantissa division uses fac/A with A∈[1/2,1) and frexp exactly extracts a binary power. The computed final exponent is small, so ldexp is exact. This certifies the stated arithmetic model; it does not depend on transcendental function evaluation.
 
-Reproducible NumPy code (searchsorted uses binary search; this implementation is O(NK log K), whereas the theorem's two-pointer implementation is O(NK)):
-```python
-import numpy as np
-from math import frexp, ldexp
-from fractions import Fraction
-N, X, M = 1000, 10**10, 4096
-Y = np.concatenate([2.0**k*(1+np.arange(M,dtype=np.float64)/M)
-                    for k in range(34)])
-A, E, K = 1.0, 0, 0
-for n in range(1,N+1):
-    y = np.append(Y[Y<X-n+1], X-n+1.)
-    g = y+n-1
-    K = max(K,len(y))
-    if n==1:
-        f=g
-    else:
-        p = np.minimum(np.searchsorted(pg,g,side='right')-1,len(pg)-2)
-        lo,hi = pg[p],pg[p+1]
-        f = last[p]*((hi-g)/(hi-lo)) + last[p+1]*((g-lo)/(hi-lo))
-    r=1/f
-    H=np.append(0.,np.cumsum(np.diff(g)*(r[:-1]+r[1:])/2))
-    fac=H[-1]
-    A,e=frexp(fac/A)
-    E=e-E
-    last=H/fac
-    pg=g
-value=ldexp(A,E)
-bound=Fraction(N,M*M)+Fraction(4*N*(K+20),2**53)
-v=Fraction(value)
-L,U=v*(1-bound),v/(1-bound)
-print(value,K,float(bound),L,U)
-assert 185302<L<U<185325
-```
+For the numerical example, locate each previous-grid interval by binary search, interpolate with its two positive distance ratios, then accumulate trapezoids of the reciprocal and update the endpoint normalization and scale. The calculation uses O(NK log K) operations, whereas the theorem's two-pointer implementation uses O(NK). The arithmetic model and all error bounds are given above.
 Executed sample: binary64 value 185313.43595798098, maximum grid 135842 nodes, logarithmic bound 5.9664979623619274e−5. The rational enclosure [v(1−bound),v/(1−bound)] contains the true value because 1−b≤e^(−b), e^b≤1/(1−b) for b∈(0,1). Its endpoints are approximately 185302.37923560056 and 185324.49334009987, yielding rigorous integer enclosure
   185302 < f_1000(10^10) < 185325
-under the stated rounding model. On current execution environment the M4096 run took about 10.5 seconds; M1024 took about 2 seconds and gave 185313.430489..., but timings are illustrative rather than a cross-platform performance guarantee. A naive nested quadrature reevaluates functions at every inner node and grows exponentially in recursion depth; caching the stage grids is the key polynomial-time improvement. Standard quadrature/interpolation themselves are classical. No claim that this is the optimal possible algorithm.
+under the stated rounding model. A naive nested quadrature reevaluates functions at every inner node and grows exponentially in recursion depth; retaining the stage grids is the key polynomial-time improvement. Standard quadrature/interpolation themselves are classical. No claim is made that this is the optimal possible algorithm.
 
 Related work: standard numerical integration and interpolation remainder estimates are classical; no exact earlier treatment of Bowman's particular reciprocal-integral recursion discovered in indexed search; the current MathNotSlop catalogue, Left to Solve, EulerSolve, aiXiv, ProbXiv and modern literature were screened without finding a scope-matched previous solution. This is not a guarantee of absolute priority.
 

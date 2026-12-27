@@ -46,7 +46,7 @@ $$
 The quotient is a torus. Labeling by $u+3v$ gives exactly the faces above. The nine offsets $u+3v$ for $-1\le u,v\le 1$ are distinct modulo $n$. Thus the four squares at each vertex have the usual incidence pattern, with no unintended identifications.
 
 ## Verification of the embedding
-Let $[i,j,k,l]$ denote the determinant of the four indicated rows, in order. Its sign agrees with the affine orientation determinant because the denominators are positive. The following finite checks are reproduced by the accompanying [`verify.py`](verify.py), which uses only integer arithmetic.
+Let $[i,j,k,l]$ denote the determinant of the four indicated rows, in order. Its sign agrees with the affine orientation determinant because the denominators are positive. The following finite checks use only exact integer arithmetic.
 
 **Lemma 2.** The faces are simple planar quadrilaterals. No two lie in the same plane.
 

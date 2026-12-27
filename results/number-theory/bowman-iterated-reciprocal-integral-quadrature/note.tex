@@ -77,39 +77,7 @@ For \(N=1000,\ X=10^{10},\ M=4096\), all dyadic grid nodes and their differences
 
 There is no underflow or overflow: inductively the total error is less than one, and normalized exact preceding functions satisfy \(f_{j-1}(x)/f_{j-1}(X)\ge(x-j+1)/(X-j+1)\) by concavity. Every current interpolation point has \(x\ge j\), hence its normalized value is at least \(10^{-10}\) before the bounded relative errors. Every positive grid interval is at least \(1/M\), and all coordinates are at most \(X\). These bounds imply that positive interpolation terms, quadrature sums, normalized values and mantissa operations lie between \(10^{-30}\) and \(10^{30}\); zero terms are exact. Mantissa extraction is exact, with the final exponent safely in range. This induction establishes validity of the rounding model without assuming normality in advance.
 
-The following reproducible Python code computes the requested value. Its binary search implementation uses \(O(NK\log K)\) time; the theorem uses the linear merge instead.
-\begin{verbatim}
-import numpy as np
-from math import frexp, ldexp
-from fractions import Fraction
-N, X, M = 1000, 10**10, 4096
-Y = np.concatenate([2.0**k*(1+np.arange(M,dtype=np.float64)/M)
-                    for k in range(34)])
-A, E, K = 1.0, 0, 0
-for n in range(1,N+1):
-    y = np.append(Y[Y<X-n+1], X-n+1.)
-    g = y+n-1
-    K = max(K,len(y))
-    if n==1:
-        f=g
-    else:
-        p = np.minimum(np.searchsorted(pg,g,side='right')-1,len(pg)-2)
-        lo,hi = pg[p],pg[p+1]
-        f = last[p]*((hi-g)/(hi-lo)) + last[p+1]*((g-lo)/(hi-lo))
-    r=1/f
-    H=np.append(0.,np.cumsum(np.diff(g)*(r[:-1]+r[1:])/2))
-    fac=H[-1]
-    A,e=frexp(fac/A)
-    E=e-E
-    last=H/fac
-    pg=g
-value=ldexp(A,E)
-bound=Fraction(N,M*M)+Fraction(4*N*(K+20),2**53)
-v=Fraction(value)
-L,U=v*(1-bound),v/(1-bound)
-print(value,K,float(bound),L,U)
-assert 185302<L<U<185325
-\end{verbatim}
+For the numerical example, locate the previous-grid interval by binary search and interpolate by its two positive distance ratios. This costs \(O(NK\log K)\) operations; the theorem uses the linear merge instead. At each stage accumulate the trapezoids of the reciprocal, divide by the endpoint value, update the normalized scale by reciprocal multiplication, and extract the binary mantissa and exponent exactly. Starting with \(A_0=1,h_0(x)=x\), these are all operations in the numerical calculation, with \(N=1000,\ X=10^{10},\ M=4096\).
 The computed binary64 value is \(v=185313.43595798098\), with \(K=135842\). The total logarithmic error bound is
 \[
  b=N/M^2+4N(K+20)2^{-53}<0.000059665.

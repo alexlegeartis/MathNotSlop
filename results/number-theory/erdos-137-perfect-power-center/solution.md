@@ -105,7 +105,7 @@ After the prior square-center theorem, a putative counterexample has nonsquare o
 \[
  \ell=e^j b^3r^2,\qquad j\ge0,\ b,r\text{ odd},\ b\text{ squarefree},\ (br,e)=1.
 \]
-Then \(2\le h\le\lfloor(H-s)^{1/e}\rfloor\), and this determines exact bounds on \(j,b,r\). The C++ program covers each \(\ell\), with the first odd \(r\) in shard \(i\) equal to \(2i-1\) and step 128.
+Then \(2\le h\le\lfloor(H-s)^{1/e}\rfloor\), and this determines exact bounds on \(j,b,r\). The finite enumeration covers each \(\ell\), with the first odd \(r\) in shard \(i\) equal to \(2i-1\) and step 128.
 
 For each enumerated row, a simple odd prime \(p\le113\) in \(N\) or the opposite endpoint suffices to reject: every odd prime divides at most one member of a length-three block. Next set \(q=\Phi_e(x)/e^{v_e(\Phi_e(x))}\). A prime dividing \(q\) has \(x\) of order exactly \(e\) mod \(p\), so \(p\equiv1\bmod e\). Trial division through \(2^{18}\) can therefore use only those primes; each tested simple prime of \(q\) is simple in \(N\). For the remaining cofactor \(q_0\), if \(q_0<(2^{18}+1)^5\), it is powerful exactly when a square or cube (including 1). Indeed, for a powerful number not a square, some prime has odd exponent at least three. If that exponent is at least five, the bound fails. If it is three, some other exponent must not be divisible by three to make the number not a cube; that gives total degree at least \(3+2\). This proves the exact combined test. Test larger residuals only to certify square/cube, and retain all other cases without assuming anything about their factors. In the scan counters the rows marked 3 are exactly those unresolved residual cases.
 
@@ -116,7 +116,7 @@ Trial division gave a simple odd prime for each of 410 rows with \(p\le2\cdot10^
 
 # Reproducing the searches
 
-The companion archives contain the exact source, per-shard logs and supporting certificates. The center archive contains its own `replay.py`. For the endpoints, extract the archive and use `python3 verify.py` to check the logs and prime certificates; use `sh replay.sh` for fresh enumeration. The enumeration uses C++17 with 128-bit integers and the GMP development library. The mathematical reduction to the stated caps and the fresh enumeration are needed for completeness; verifying only the finite list of prime witnesses would not show that no candidate was missed.
+The companion archives contain the exact source, per-shard logs and supporting certificates. The exact completeness check requires the enumeration of all rows within the stated caps, and verifies the logs and prime certificates. The mathematical reduction to the stated caps and the fresh enumeration are needed for completeness; verifying only the finite list of prime witnesses would not show that no candidate was missed.
 
 # Related work
 

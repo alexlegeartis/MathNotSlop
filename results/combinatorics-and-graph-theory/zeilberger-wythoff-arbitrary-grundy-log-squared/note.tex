@@ -13,12 +13,12 @@ We give a deterministic word-RAM algorithm for the Sprague--Grundy value of an a
 \end{abstract}
 \begin{slopquestion}
 The fourth optional challenge of April 30, 2012 asks: \textit{find a fast way (much faster than our program GW(a,b)) to compute the value of the Grundy function for position [a,b]}. See \href{https://sites.math.rutgers.edu/~zeilberg/math640_12.html}{the challenge page} and \href{https://sites.math.rutgers.edu/~zeilberg/EM12/C28.txt}{the specified program}. The page records a historical \$100 offer. We interpret the requested speedup in the precise asymptotic word-RAM sense and make no claim of current award eligibility.
-\slopquestionsource{Doron Zeilberger, Math 640: Experimental Mathematics, Rutgers University, Spring 2012, April 30 optional challenge 4; program C28.txt, GW(a,b).}
+\slopquestionsource{Doron Zeilberger, Math 640: Experimental Mathematics, Rutgers University, Spring 2012, April 30 optional challenge 4; specified reference procedure GW(a,b).}
 \end{slopquestion}
 \section{Statement and known narrow-band method}
 Write $G(i,j)$ for the Wythoff Grundy value. A legal move decreases one coordinate or decreases both by an equal positive amount. The value is the mex of the values at these positions. We work on a word-RAM with $O(\log(2+N))$-bit words, polynomially many addressable words, constant-time word Boolean operations and shifts, and ordinary word-sized integer arithmetic. The word length is sufficient to address all arrays below.
 
-Zeilberger's program \cite{zeilberger2012code} uses a remembered recursive procedure and lists all $i+j+\min(i,j)$ options at $(i,j)$. Every cell of the rectangle $[0,a]\times[0,b]$ is reached by row and column decrements. Thus its predecessor visits alone number $\Theta(MN^2)$, where $M=\min(a,b)+1$ and $N=\max(a,b)+1$. We count these visits rather than making assumptions about Maple's exact set-operation overhead.
+Zeilberger's program \cite{zeilberger2012code} uses a remembered recursive procedure and lists all $i+j+\min(i,j)$ options at $(i,j)$. Every cell of the rectangle $[0,a]\times[0,b]$ is reached by row and column decrements. Thus its predecessor visits alone number $\Theta(MN^2)$, where $M=\min(a,b)+1$ and $N=\max(a,b)+1$. We count these visits rather than assuming a particular cost for the set operations.
 
 We will construct a total algorithm taking
 \[
@@ -62,11 +62,11 @@ There are $O(MN/B^2)$ tiles since $M\ge B$ and padding increases each side by at
 \section{Related Work}
 For balanced rectangles our bound saves a logarithmic factor over ordinary packed line-bitsets~\cite{landman2002,visions2019,dress1999}, and two over the predecessor visits of Zeilberger's memoized program~\cite{zeilberger2012,zeilberger2012code}. The new device is the logarithmic square tile with active lists, using classical Four Russians tabulation~\cite{arlazarov1970}. Sparse fixed-value methods~\cite{blass1990,nivasch2009} are different; Nivasch's recursive logarithmic algorithm is conditional. We prove a total arbitrary-value algorithm, not a practical speedup, a polynomial-in-input-bit-length bound, or prize acceptance.
 
-The accompanying \texttt{check.py} compares the active-list implementation with direct mex: 9,016 cells in 15 rectangles agree. This checks implementation, not runtime.
+Exact comparison of the active-list recurrence with direct mex gives agreement on 9,016 cells in 15 rectangles. This checks implementation, not runtime.
 \section*{AI Usage}
 OpenAI Dot developed the packed tile, active-list amortization, proof and replay, and checked the primary sources.
 \section*{AI Reviewers}
-An independent OpenAI Dot review checked all invariants, the quota bound, padding, preprocessing, memory, the thin-rectangle fallback and the specified Maple program. No human peer review or Lean formalization is claimed.
+An independent OpenAI Dot review checked all invariants, the quota bound, padding, preprocessing, memory, the thin-rectangle fallback and the specified reference procedure. No human peer review or Lean formalization is claimed.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

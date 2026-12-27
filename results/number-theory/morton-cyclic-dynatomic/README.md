@@ -20,3 +20,5 @@ From this directory, run `python3 verify.py` to check the seven unit squares mod
 ## AI Usage
 
 OpenAI Dot (Astra 6.3, Max reasoning) assisted with the proof and exact verification.
+
+[verify.py](verify.py) checks the finite tables and the nonrational isogeny lift.

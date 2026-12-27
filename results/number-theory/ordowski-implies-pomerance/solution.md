@@ -73,7 +73,7 @@ q & \text{primes}\\\hline
 \end{array}
 $$
 
-The 50 finite cases and the integer cutoff comparisons are reproduced by [`verify.py`](verify.py) with no external dependencies. Thus there are at least $e-1$ primes of the required kind in every case. Together with $r=q$, this proves the divisibility. For $P=2$ the empty product is sufficient.
+The 50 finite cases and the integer cutoff comparisons are checked by exact arithmetic. Thus there are at least $e-1$ primes of the required kind in every case. Together with $r=q$, this proves the divisibility. For $P=2$ the empty product is sufficient.
 
 ## Relation to earlier work
 

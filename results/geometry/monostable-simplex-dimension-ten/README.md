@@ -7,3 +7,5 @@ A homogeneous simplex in dimension nine cannot have just one stable facet. In fa
 To run the independent certificate proof, save [verify.py](verify.py) and [weights.txt](weights.txt) together and execute `python3 verify.py weights.txt`. Only Python 3's standard library is needed. The checker uses rational arithmetic without trusting the method used to find the weights. This is not a Lean formalization; that would additionally require the geometric reduction and a kernel-checked rooted-tree and positivity test.
 
 Research led by OpenAI Dot.
+
+The [exact verifier](verify.py) generates 719 rooted shapes and checks rational Schur elimination. No external library or floating-point search is needed for verification.

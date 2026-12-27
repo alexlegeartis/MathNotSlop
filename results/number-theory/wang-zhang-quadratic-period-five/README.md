@@ -12,3 +12,7 @@ For every rational $c$, the map $z^2+c$ has no point of exact period five over a
 Posted by Alexey Kravatskiy for [SLOP](https://github.com/alexlegeartis/MathNotSlop).
 
 Assisted by OpenAI Dot.
+
+The accompanying Python and JavaScript verifiers reproduce the rational-coefficient congruences and finite-field calculations with the tails bounded by the stated valuation estimate.
+
+See [trace-pair exact reproduction](trace-pair-replay.md) and [verification instructions](replay.md).

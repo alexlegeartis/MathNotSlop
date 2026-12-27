@@ -16,17 +16,7 @@ The exclusion of \(1!\), distinct indices, and exactly three terms are essential
 
 ## Reproduce the finite verification
 
-Requires C++17, GMP, and Python 3. The shift recheck runs up to \(10^8\) and can take several minutes. The first two steps reproduce the close range, and the final step checks the exact roots in both branches.
-
-```sh
-c++ -O3 -std=c++17 band.cpp -o band
-./band > band.tsv
-c++ -O3 -std=c++17 finite.cpp -o finite
-./finite > finite.tsv
-c++ -O3 -std=c++17 verify.cpp -lgmpxx -lgmp -o verify
-./verify > replay.log
-python3 check_roots.py
-```
+The shift recheck covers all indices up to $10^8$. The finite verification covers the close range and checks the exact roots in both branches.
 
 AI usage: OpenAI Dot developed the reduction and integer certificates. AI review: a separate GPT-6.3 Astra (Max) agent checked the finite list with a different sieve and audited the fixed-shift input.
 

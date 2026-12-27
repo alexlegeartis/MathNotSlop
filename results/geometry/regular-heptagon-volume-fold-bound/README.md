@@ -13,3 +13,5 @@ With Python 3, SymPy, and Node.js installed:
 The replay checks 165 ordinary parameter intervals and the terminal reflection interval using directed-rounded arithmetic.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

@@ -12,3 +12,5 @@ A unit-area rectangle of aspect ratio 12:5 folds by perimeter halving into a con
 - [Exact Python certificate](verify_rectangle.py), no third-party dependencies
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot with GPT-6.3 Astra (Max). Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

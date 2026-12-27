@@ -29,26 +29,7 @@ Only D≤min(n−1,a−1) and L an integer partition of m of at most a parts are
 
 ## Exact sanity checks
 Exhaustively checked count identity by enumerating every permutation and all its prefixes for n=1,...,7, a=2,4,8: all passed, including impossible prefixes as zero. Source's n=10,k=2,S=(5) example: D=1,L=(4,5), C=105336, C for first label 1 (child lengths3,5) =31752, for 6 (4,4)=31570, agrees with source difference 182/105336. The inequality and recurrence are analytic; no enumerative proof dependency.
-Reproducible short Python:
-```python
-from math import comb,factorial
-from functools import lru_cache
-@lru_cache(None)
-def E(n):
-    if n<=1: return (1,)
-    p=E(n-1)
-    return tuple((j+1)*(p[j] if j<len(p) else 0)+(n-j)*(p[j-1] if j else 0) for j in range(n))
-def C(n,a,d,L):
-    m=sum(L); p=[1]; div=1
-    for t in L:
-        z=E(t); q=[0]*(len(p)+len(z)-1)
-        for i,x in enumerate(p):
-            for j,y in enumerate(z): q[i+j]+=x*y
-        p=q; div*=factorial(t)
-    return factorial(m)//div*sum(x*(comb(n+a-1-d-j,n) if d+j<a else 0) for j,x in enumerate(p))
-assert [C(10,4,1,L) for L in [(4,5),(3,5),(4,4)]]==[105336,31752,31570]
-```
-
+The displayed count identity follows exactly from the general Eulerian recurrence.
 ## Source / priority and limitations
 Bayer and Diaconis, Trailing the Dovetail Shuffle to its Lair, Ann. Appl. Probab. 2 (1992) 294–313, DOI 10.1214/aoap/1177005705, gives GSR probability; original source itself credits this and already contains the factorial enumeration argmax Eq14. McGrath's simple longest-packet strategy already refuted by source Cor5. Liu (2019/2021) arXiv:1908.07718, single-shuffle complete feedback; Kuba and Panholzer arXiv:2306.16079, single-shuffle score limit law; Kuba 2026 arXiv:2601.16607v2 asymmetric single shuffle; Krityakierne–Thanatipanonda 2026 arXiv:2611.04339 no-feedback optimal strategy (different observation model). None of these located papers establishes our exact arbitrary-a reveal-prefix run formula. Peczar 2026 thesis https://repositum.tuwien.at/bitstream/20.500.12708/232431/1/Peczar%20Manuel%20-%202026%20-%20Distributional%20Analysis%20and%20Limit%20Laws%20for%20Card%20Guessing...pdf treats one-time complete feedback; full thesis priority not yet exhaustively verified. Indexed exact searches author names, full feedback, Eulerian, riffle, 2107.11142, site-specific archive searches found no direct prior of run-state formula. Current main README cached blob c1a91ade019f1dcccef0800a29070260d10320ef (1764 lines) has Diaconis–Graham complete-feedback score law for uniformly shuffled repeated-type decks, distinct from distinct labels after GSR riffles; no Krityakierne/multi-riffle claim. Direct LTS full 91,864 rows checked by source and authors, no exact match. Direct DataCite, EulerSolve, ProbXiv and aiXiv timed out on this pass; indexed searches no exact hit but archive clearance not absolute; no priority guarantee. No payout offered or claimed here. Historical question 2021 first verified preprint (published 2023); no implication for partial/no-feedback or biased shuffles. AI independently developed this candidate; no external human review or formalization. Root review pending.
 

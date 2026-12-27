@@ -23,7 +23,7 @@ For every listed progression \(t>2\). Direct substitution gives the marked graph
 
 At each prime in the last column the reduction is good and equals that at \(t_0\). A rational point can have period \(m\) or \(m\) times the order of the nonzero reduced multiplier, where \(m\) is its reduced period (Silverman, *The Arithmetic of Dynamical Systems*, Theorems 2.21 and 2.28, applied over the unramified field \(\mathbb Q_p\), \(p\ge5\)). Direct enumeration gives \(1,2\) for R2P1 and R2P7, only \(2\) for R2P3 and R2P5, and the intersection of \(\{1,2,4\}\) and \(\{1,2,3\}\) for R2P2 and R2P6. The marked two-cycle exhausts points of exact period two by the degree of the dynatomic polynomial.
 
-For fixed points, divide \(Dz^3-Az-B\) by the marked fixed linear factors. For each marked finite nonzero vertex \(w\) with no marked parent, test \(Dwz^2-Az-B\). In each case the [exact replay](verify.py) gives a residue polynomial with no root and nonzero leading coefficient at a prime dividing \(M\), so there is no rational projective root. Vertices with two marked parents have no more by degree. The preimages of \(\infty\) and \(0\) are explicitly \(\{0\}\) and \(\{\infty,-B/A\}\), respectively. This accounts for every parent and every periodic point, so the entire rational graph is marked.
+For fixed points, divide \(Dz^3-Az-B\) by the marked fixed linear factors. For each marked finite nonzero vertex \(w\) with no marked parent, test \(Dwz^2-Az-B\). In each case exact reduction gives a residue polynomial with no root and nonzero leading coefficient at a prime dividing \(M\), so there is no rational projective root. Vertices with two marked parents have no more by degree. The preimages of \(\infty\) and \(0\) are explicitly \(\{0\}\) and \(\{\infty,-B/A\}\), respectively. This accounts for every parent and every periodic point, so the entire rational graph is marked.
 
 A rational conjugacy must preserve the unique two-cycle and its unique critical member. It is therefore a scaling, and it preserves \(A^3/(DB^2)\). This rational function of \(t\) is nonconstant for every row, so each progression gives infinitely many classes.
 
@@ -35,4 +35,4 @@ A rational conjugacy must preserve the unique two-cycle and its unique critical 
 
 ## AI Usage and Review
 
-OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the proof and verification script. A separate OpenAI Dot review checked the mathematical argument and independently repeated the residue-field calculations.
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the proof and exact arithmetic certificate. A separate OpenAI Dot review checked the mathematical argument and independently repeated the residue-field calculations.

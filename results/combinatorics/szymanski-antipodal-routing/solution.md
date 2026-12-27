@@ -53,7 +53,7 @@ $$
  1\to0,\quad 0\to2,\quad 2\to3,\quad 3\to1.
 $$
 
-The suffixes from the second list use the reverse four arcs. In the second fiber the two arc sets are exchanged. In each row the same tests apply: the middle values are distinct, the marked value is zero, and in each fiber the prefix and opposite suffix lists partition the directed arcs. The accompanying `verify.py` checks every word.
+The suffixes from the second list use the reverse four arcs. In the second fiber the two arc sets are exchanged. In each row the same tests apply: the middle values are distinct, the marked value is zero, and in each fiber the prefix and opposite suffix lists partition the directed arcs. These stated tests hold for every word in the table.
 
 Swapping the fibers and permuting bit positions cover all ordered pairs for $m=2$, and all complementary pairs for $m=3$. If two three-bit marks agree in one bit, apply the two-bit construction on the other bits, identically in both layers of the common bit. If its common value is one, flip that bit on every prefix before the two-bit construction; if zero, flip it on every suffix at the end. Both marked middle values are then zero, with no repeated arcs.
 
@@ -83,7 +83,7 @@ Set $c(P_j)=b_{P_j}$ for the internal prefixes and extend by $c(p)=c(\bar p)$. T
 
 ## A finite verification in dimension five
 
-*Proof of Theorem 2.* Theorem 1 with $k=5$ and the published results through dimension four handle up to five exceptions in every dimension. Applying it again with $k=6$ leaves exactly six exceptions in $Q_5$. We give the finite verification explicitly; `verify.py` performs the search and independently checks all the resulting routes using only integer operations and the Python standard library.
+*Proof of Theorem 2.* Theorem 1 with $k=5$ and the published results through dimension four handle up to five exceptions in every dimension. Applying it again with $k=6$ leaves exactly six exceptions in $Q_5$. We give the finite verification explicitly by enumeration of all the indicated integer cases and exact tests of the resulting routes.
 
 Identify $Q_5$ with $\{0,\ldots,31\}$. Translate a marked vertex to zero by bitwise XOR. This leaves $\binom{31}{5}=169\,911$ candidate supports. For every unprocessed support $S$, take it as a representative and mark as processed all images obtained by translating any member of $S$ to zero and permuting coordinates. These operations are cube automorphisms that commute with complementation. This gives $472$ representatives. For each representative, try all $265$ derangements $\sigma$ of its six members. Thus $125\,080$ cases suffice.
 

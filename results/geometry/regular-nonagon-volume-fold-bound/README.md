@@ -14,3 +14,5 @@ With Python 3, SymPy and Node.js installed, run:
 The exact verifier covers 426 ordinary cells and one reflection endpoint cell. Floating-point calculations propose boxes; acceptance uses directed integer interval arithmetic.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot with GPT-6.3 Astra (Max). Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

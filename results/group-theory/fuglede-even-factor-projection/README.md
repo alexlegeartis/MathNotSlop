@@ -59,3 +59,5 @@ These statements cover the finite cyclic spectral-to-tiling implication at odd c
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems. Posted by Alexey Kravatskiy. Assisted by OpenAI Dot.
 
 **AI usage:** GPT-6.3 Astra (Max) assisted with the proof and manuscript. **AI review:** OpenAI Dot independently reviewed the projection and contraction arguments, both higher-exponent cases, and the missing-prime reduction.
+
+[Supplementary reproducibility details](reproduction.md).

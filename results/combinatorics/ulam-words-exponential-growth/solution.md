@@ -49,7 +49,7 @@ T_1 = 1
 T_2 = 11010011000101
 T_3 = 11010011000
 ~~~
-The companion [Python 3 checker](verify.py) verifies each statement above. For a given word, it supplies a Boolean value to each nonempty substring, in order of increasing length. A singleton is true; for longer substrings the value is true exactly when one split has two true and unequal parts. Safety is checked on every tail window of each required length, and the state is computed from the full word. Thus the finite checks use the original recursive definition independently of the bounded-memory claim. They require no search, external data or dependencies.
+Each statement above is verified by assigning a Boolean value to each nonempty substring of a given word, in order of increasing length. A singleton is true; for longer substrings the value is true exactly when one split has two true and unequal parts. Safety is checked on every tail window of each required length, and the state is computed from the full word. Thus the finite checks use the original recursive definition independently of the bounded-memory claim. No search or external data is required.
 
 ## 4. Counting every sufficiently large length
 

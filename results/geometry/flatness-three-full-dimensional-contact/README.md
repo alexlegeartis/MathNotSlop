@@ -11,3 +11,5 @@
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX source](note.tex)
 
 [Candidate vertices](contact-shapes.json) · [Integer checker](check-stock.cjs) · [Independent checker](check-stock-independent.py) · [Section-width checker](check-layer-widths.py)
+
+Reproduce the exact stock enumeration with the integer checker above; pass `--objects` to print all 62 representative vertex sets. The independent stock and section-width checkers provide the separate comparisons.

@@ -15,3 +15,5 @@ With Python 3, SymPy and Node.js installed:
 The certificate covers 656 ordinary intervals in the first chart, 134 in the second, and the transition with two simultaneous crease changes. The arithmetic checks do not rely on numerical approximations.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

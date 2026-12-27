@@ -35,3 +35,5 @@ cmp traces.txt replay.txt
 The seven values of the source pile size $H$ cover all odd cases from 3 through 15. Even piles and piles of size at least 16 are treated analytically. Section 5 of the proof describes the encoding and explains why no exhaustive search over failed move sequences is required.
 
 OpenAI Dot developed the argument, wrote and ran the certificate checks, and assisted in drafting the note.
+
+[check.py](check.py) verifies the edges and inclusions using integer bitsets; [verify.cpp](verify.cpp) independently generates witnesses and propagates sufficient sets to supersets.

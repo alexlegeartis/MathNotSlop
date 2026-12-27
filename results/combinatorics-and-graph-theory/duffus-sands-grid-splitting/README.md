@@ -7,3 +7,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 [Proof PDF](note.pdf) · [TeX source](note.tex)
 
 **AI Usage:** OpenAI Dot developed the proofs and source checks. **AI Reviewers:** Independent mathematical and primary-source review passed.
+
+[Exact finite diagnostics](check.py): run `python3 check.py` for the orientation, rectangle, phase and exposure checks.

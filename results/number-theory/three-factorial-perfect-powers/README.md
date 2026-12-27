@@ -26,3 +26,5 @@ If \(1+m!+n!\) is powerful, with \(2\le m<n\), then \(n<25\cdot2^{4{,}000{,}000}
 - [Proof (PDF)](explicit-factorial-cutoff.pdf) · [LaTeX source](explicit-factorial-cutoff.tex)
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

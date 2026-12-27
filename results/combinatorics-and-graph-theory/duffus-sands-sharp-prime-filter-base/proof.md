@@ -64,8 +64,7 @@ unique minimum belongs to every nonempty ideal, so $N\ge12$ alone yields
 $w^{\delta_a}=w^{N-2}\ge w^{10}>n$.
 
 The remaining cases are $t=1,n\le10,N\le11$; $t=2,n\le7$; and
-$t=3,n\le5$. The accompanying `verify.py` checks these cases using
-integers. Every finite poset can be naturally labeled and built by
+$t=3,n\le5$. These remaining cases are checked by the following integer enumeration. Every finite poset can be naturally labeled and built by
 adjoining a new maximal point with any old ideal $D$ as its strict
 predecessors. The new ideal list is the old list plus all
 $I\cup\{\mathrm{new}\}$ with $D\subseteq I$. This enumerates the needed
@@ -73,7 +72,7 @@ posets, with monotone pruning by the stated bounds. At each instance the
 sign is exactly the sign of
 $$\sum_a 1271^{\,N+\delta_a}1000^{\,N-\delta_a}
      -n\,1271^{N}1000^{N}.$$ Among $30{,}244$ naturally labeled
-instances, the script finds $30{,}241$ strictly positive signs, two
+instances, the exact enumeration gives $30{,}241$ strictly positive signs, two
 antichain zeros, and one negative sign, precisely the nine-element
 example. Counts need not be counts of isomorphism classes. Strict
 positivity at $w$ transfers to $v_*$ by the power-mean inequality. Thus

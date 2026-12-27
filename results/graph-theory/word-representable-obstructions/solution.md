@@ -179,7 +179,7 @@ For each element make a separate block for each occurrence, designating just one
 
 All these assemblies are four-colorable even without feasibility. Color the blocks arbitrarily with four distinct colors each. Fill strips independently, coloring successive layers with distinct colors avoiding the preceding layer in corresponding positions. When just one layer remains, each position has at least two allowed colors, and together the three lists contain at least three colors: otherwise every forbidden pair would be the same, impossible since the preceding triple has three distinct colors. Distinct representatives therefore exist. This last coloring need not have balanced squares.
 
-The degree distinction in Theorem 4 is for this class of assemblies. General recognition was already known to be NP-complete, including on triangle-free graphs [2]. The finite color checks used in these proofs are also reproduced by the accompanying Python script.
+The degree distinction in Theorem 4 is for this class of assemblies. General recognition was already known to be NP-complete, including on triangle-free graphs [2]. The finite color checks used in these proofs were independently reproduced.
 
 ## Minimal obstructions at maximum degree five
 

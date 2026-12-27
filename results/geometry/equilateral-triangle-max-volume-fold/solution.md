@@ -70,7 +70,7 @@ The derivative has the sign of \(\alpha\sqrt G+\beta\), where
 \[
  \alpha=2(1-t)C'-4C,\qquad \beta=(CG)' .
 \]
-On \([2/3,1]\) both radical arguments are positive. The polynomial \(\alpha^2 G-\beta^2\) is the sextic displayed above times a factor having no roots anywhere on \([2/3,1]\). The sextic has exactly one root in this interval. Both facts are checked by exact Sturm counts in [verify_triangle_optimum.py](verify_triangle_optimum.py); the sign of \(\alpha\sqrt G+\beta\) is positive at \(2/3\) and negative at 1 by rational squared comparisons. Continuity therefore gives exactly one derivative change, and the unique maximum lies at that root. The checker uses the rational isolator
+On \([2/3,1]\) both radical arguments are positive. The polynomial \(\alpha^2 G-\beta^2\) is the sextic displayed above times a factor having no roots anywhere on \([2/3,1]\). The sextic has exactly one root in this interval. Both facts are certified by exact Sturm counts; the sign of \(\alpha\sqrt G+\beta\) is positive at \(2/3\) and negative at 1 by rational squared comparisons. Continuity therefore gives exactly one derivative change, and the unique maximum lies at that root. The checker uses the rational isolator
 \[
  \frac{1587105988}{1852349749}<t_*<\frac{80237673}{93647327}.
 \]

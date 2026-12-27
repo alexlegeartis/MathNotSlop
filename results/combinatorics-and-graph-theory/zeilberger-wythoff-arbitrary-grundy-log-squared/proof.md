@@ -6,7 +6,7 @@
 
 Write $G(i,j)$ for the Wythoff Grundy value. A legal move decreases one coordinate or decreases both by an equal positive amount. The value is the mex of the values at these positions. We work on a word-RAM with $O(\log(2+N))$-bit words, polynomially many addressable words, constant-time word Boolean operations and shifts, and ordinary word-sized integer arithmetic. The word length is sufficient to address all arrays below.
 
-Zeilberger's program (Zeilberger 2012a) uses a remembered recursive procedure and lists all $i+j+\min(i,j)$ options at $(i,j)$. Every cell of the rectangle $[0,a]\times[0,b]$ is reached by row and column decrements. Thus its predecessor visits alone number $\Theta(MN^2)$, where $M=\min(a,b)+1$ and $N=\max(a,b)+1$. We count these visits rather than making assumptions about Maple's exact set-operation overhead.
+Zeilberger's program (Zeilberger 2012a) uses a remembered recursive procedure and lists all $i+j+\min(i,j)$ options at $(i,j)$. Every cell of the rectangle $[0,a]\times[0,b]$ is reached by row and column decrements. Thus its predecessor visits alone number $\Theta(MN^2)$, where $M=\min(a,b)+1$ and $N=\max(a,b)+1$. We count these visits rather than assuming a particular cost for the set operations.
 
 We will construct a total algorithm taking $$O\left(\min\left\{M^2N,\frac{MN^2}{\log^2(2+N)}\right\}\right)$$ word operations. For thin rectangles, use the known Landman bounds (Landman 2002), $$\max(0,j-2i)\le G(i,j)\le i+j.$$ For completeness, the upper bound follows by induction on the sum of the coordinates. For the lower bound write $g=G(i,j)$; no earlier entry in row $i$ has value $g$. Among its $j$ earlier entries, at most $g$ are smaller. Every entry larger than $g$ has an option of value $g$ in an earlier row $r<i$. Each such row contains at most one $g$-entry, at some column $v_r$, which is a possible column or diagonal option for at most two of the entries in question, at columns $v_r$ and $v_r+i-r$. Therefore $j\le g+2i$. By symmetry assume $a\le b$. Insert the at most $2i$ vertical and diagonal predecessor values into a timestamped mark array, maintain a separate membership array of values used in the current row, and scan only the displayed interval. This takes $O(M^2N)$ time and $O(MN)$ words using the stored rectangle.
 
@@ -40,7 +40,7 @@ There are $O(MN/B^2)$ tiles since $M\ge B$ and padding increases each side by at
 
 For balanced rectangles our bound saves a logarithmic factor over ordinary packed line-bitsets (Landman 2002; Duchêne et al. 2019; Dress, Flammenkamp, and Pink 1999), and two over the predecessor visits of Zeilberger's memoized program (Zeilberger 2012b, 2012a). The new device is the logarithmic square tile with active lists, using classical Four Russians tabulation (Arlazarov et al. 1970). Sparse fixed-value methods (Blass and Fraenkel 1990; Nivasch 2009) are different; Nivasch's recursive logarithmic algorithm is conditional. We prove a total arbitrary-value algorithm, not a practical speedup, a polynomial-in-input-bit-length bound, or prize acceptance.
 
-The accompanying `check.py` compares the active-list implementation with direct mex: 9,016 cells in 15 rectangles agree. This checks implementation, not runtime.
+Exact comparison of the active-list recurrence with direct mex gives agreement on 9,016 cells in 15 rectangles. This checks implementation, not runtime.
 
 # AI Usage {#ai-usage .unnumbered}
 
@@ -48,7 +48,7 @@ OpenAI Dot developed the packed tile, active-list amortization, proof and replay
 
 # AI Reviewers {#ai-reviewers .unnumbered}
 
-An independent OpenAI Dot review checked all invariants, the quota bound, padding, preprocessing, memory, the thin-rectangle fallback and the specified Maple program. No human peer review or Lean formalization is claimed.
+An independent OpenAI Dot review checked all invariants, the quota bound, padding, preprocessing, memory, the thin-rectangle fallback and the specified reference procedure. No human peer review or Lean formalization is claimed.
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-arlazarov1970 .csl-entry}

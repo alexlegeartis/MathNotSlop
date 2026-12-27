@@ -44,10 +44,5 @@ The verifier checks the same directed-box inclusion as in §1 with the additiona
 
 For each ordinary cell the oriented volume determinant sum is bounded by \(|6V_{\rm raw}|<1.2\). In the transition box, sum the common exterior plus the two actual oriented cap triangulations: the verifier encloses the determinant sum for each of the \(5\times5\) possible pentagon triangulation pairs, with boundary orientations fixed by the common faces, and takes the maximum absolute enclosure. The whole ordinary replay accepted 3661 cells on the left (maximum depth 19) and 282 on the right (maximum depth 15). The triangulation check also handles a coplanar cap triangulated in more than one way. Together with the ordinary covers \([0,s_0-w_0]\) (left) and \([0,1/2-s_0-w_0]\) (right), it gives \(V_{\rm raw}<0.20\) everywhere. The area satisfies \(S^2=100c^2(1-c^2)\), and the verifier checks \(0.20^4<0.04^4(S^2)^3\) exactly. Hence the normalized bound is \(V_{\rm unit}<0.04\).
 
-Standalone replay (Python with SymPy, then Node):
-```sh
-{ printf '['; python3 generate_decagon_tables.py 0;
-  printf ','; python3 generate_decagon_tables.py 1;
-  printf ']'; } | node verify_decagon.js
-```
-No numerical convex-hull library is trusted. Intrinsic triangulations, field arithmetic, corrections, and every accepting volume or positivity inequality are checked by the two scripts.
+The interval and determinant calculation is exact.
+No numerical convex-hull library is trusted. Intrinsic triangulations, field arithmetic, corrections, and every accepting volume or positivity inequality are checked by the two exact calculations.

@@ -106,9 +106,9 @@ Its denominators remain positive at the right endpoint. The left implementation 
 
 ## The exact interval certificate
 
-There are 486 adjacent dyadic intervals covering \([0,1/2]\). On each, the manifest gives a point \(x_0\) and an invertible rational matrix \(M\), and the independent replay builds a box \(B_0\) about \(x_0\). For every \(t\) in that interval, \(x\mapsto x-M f(t,x)\) maps \(B_0\) strictly into itself and has a prescribed uniform contraction norm less than one: the test uses the interval matrix \(I-MD_x f([t_-,t_+],B_0)\) and a centered mean-value enclosure of \(M f(t,x_0)\). It follows that \(f=0\) has a root in the box for each \(t\); no root obtained by the proposal routine is itself trusted. Every interval operation uses 100 fractional dyadic bits with explicitly directed integer rounding, square-root enclosures using integer square root, and exact inclusions. The replay uses the Python standard library only.
+There are 486 adjacent dyadic intervals covering \([0,1/2]\). On each, the manifest gives a point \(x_0\) and an invertible rational matrix \(M\), and the independent replay builds a box \(B_0\) about \(x_0\). For every \(t\) in that interval, \(x\mapsto x-M f(t,x)\) maps \(B_0\) strictly into itself and has a prescribed uniform contraction norm less than one: the test uses the interval matrix \(I-MD_x f([t_-,t_+],B_0)\) and a centered mean-value enclosure of \(M f(t,x_0)\). It follows that \(f=0\) has a root in the box for each \(t\); no root obtained by the proposal routine is itself trusted. Every interval operation uses 100 fractional dyadic bits with explicitly directed integer rounding, square-root enclosures using integer square root, and exact inclusions. 
 
-For each of the 12 proposed triangles all five other vertices lie strictly on its inward side. The code checks the resulting 60 determinant signs using the coordinate lists in §3 and common positive factors. Generally divide the \(y\)-coordinate by \(tb\) in all vertices and hence divide the signed determinant by \(tb\). Four exceptional unordered four-vertex sets, up to the half-turn, use the following factorizations to handle endpoint coalescence (the stated order is the reference order; the code applies the permutation sign):
+For each of the 12 proposed triangles all five other vertices lie strictly on its inward side. The exact calculation checks the resulting 60 determinant signs using the coordinate lists in §3 and common positive factors. Generally divide the \(y\)-coordinate by \(tb\) in all vertices and hence divide the signed determinant by \(tb\). Four exceptional unordered four-vertex sets, up to the half-turn, use the following factorizations to handle endpoint coalescence (the stated order is the reference order; use the permutation sign):
 - \((6,0,7,3)\): replace the column differences by \(tW,Y-X,t\overline W\), factor \(t^2b\), and use \(W=(-b/2,ba,z)\) with its \(y\)-entry divided by \(b\).
 - \((5,2,1,4)\): use \(2b(P,0),tU,t\overline U\), factor \(2bt^2\).
 - \((0,1,2,5)\): use \(bD,C-A,-2b(P,0)\), factor \(b^2t\), and divide all three \(y\)-entries by \(t\).
@@ -129,11 +129,10 @@ where the superscript means the \(y\)-entry divided by \(tb\) and all coordinate
 
 ## Reproducing the certificate
 
-With Python 3 and assertions enabled, run:
+The exact rational certificate is supplied as supplementary material.
 
-    python3 verify_hexagon_optimum.py optimum-manifest.txt
 
- The checker uses the standard library, and all numerical proof tests use integers or exact rational arithmetic. The manifest supplies candidates only; the checker verifies coverage and each claim. Unpack the accompanying gzip manifest before running the checker. The repository records the file SHA-256 digests.
+ All numerical proof tests use integers or exact rational arithmetic. The manifest supplies candidates only; the checker verifies coverage and each claim.  
 
 ## References
 

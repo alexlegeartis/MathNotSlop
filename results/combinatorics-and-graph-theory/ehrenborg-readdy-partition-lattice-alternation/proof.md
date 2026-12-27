@@ -42,8 +42,7 @@ S & \beta(S)\\ \hline
 \{1,3,5,7,9,11,12\} &236953449224310\\
 \{2,4,6,8,10,12\} &238040324121600
 \end{array}$$ and the difference is $1086874897290>0$. This proves the
-theorem. The companion `check.py` evaluates exactly these two finite
-sums with the given recurrence.
+theorem. Both values are obtained by exact evaluation of the given recurrence.
 
 #### Scope.
 

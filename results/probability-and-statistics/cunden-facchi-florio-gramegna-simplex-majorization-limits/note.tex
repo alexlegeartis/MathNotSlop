@@ -112,21 +112,21 @@ The accompanying verifier computes $W=5001694166291$ by the following integer co
  \operatorname{Var}U\ge
  \frac{5001694166291}{40000000000000}>\frac18.
 \]
-The certificate can be reproduced with the standalone \texttt{verify.js}; its integer proof is as follows.
+The certificate uses the following integer comparisons.
 
 With fixed-point scale $Q=10^{30}$, normalize each log ratio $n/j$ by powers of two to lie in $[1,2)$. The logarithm expansion in $z=(x-1)/(x+1)\in[0,1/3]$ uses 48 individually downward-rounded terms of $2\sum z^{2l+1}/(2l+1)$. The error is less than 97 units at scale $Q$ (96 from rounding and less than one from the remaining geometric tail). The same bound handles $\log2$. These intervals and exact rational floor/ceiling for $u$ give positive lower and upper bounds on $A_u,B_u$. The lower bound for the numerator of (1) at scale $Q^2$ is $C_-=B_{u,-}Q+(L_{v,-}-L_{u,+})A_{u,-}$. The difference of the log bounds and the lower values are checked nonnegative.
 
-For $k<M$, the sine at $k\pi/(2M)$ is bounded above by the order-13 alternating Taylor polynomial evaluated at $k\pi_+/(2M)$, rounded upward at scale $Q$, where $\pi_+=3.141592653589794$. This rational upper bound on $\pi$ is itself checked by Machin's identity with alternating arctangent interval sums. The argument is less than $\pi/2$, so monotonicity is applicable. For $k=M$ use exactly one. Let $s_+$ be the scaled sine upper bound. The exact BigInt test
+For $k<M$, the sine at $k\pi/(2M)$ is bounded above by the order-13 alternating Taylor polynomial evaluated at $k\pi_+/(2M)$, rounded upward at scale $Q$, where $\pi_+=3.141592653589794$. This rational upper bound on $\pi$ is itself checked by Machin's identity with alternating arctangent interval sums. The argument is less than $\pi/2$, so monotonicity is applicable. For $k=M$ use exactly one. Let $s_+$ be the scaled sine upper bound. The exact integer test
 \[
  C_-^2\ge B_{u,+}B_{v,+}s_+^2
 \]
-proves the required angular inequality. The floating-point arcsine only proposes a candidate integer $k$; it is reduced until this exact test passes. No floating-point angle estimate is used in the certification. The final integer sum is below $2^{53}$, so its additions and comparison are exact. Independent replay completed with the same integer sum; no random sampling is involved.
+proves the required angular inequality. An approximate arcsine proposes a candidate integer $k$; it is reduced until this exact test passes. No approximate angle is used in the certification. The final integer sum is below $2^{53}$ and is checked by exact addition and comparison. Independent replay completed with the same integer sum; no random sampling is involved.
 \section{Scope and prior}
 The 2025 work~\cite{ccgo} proves a different semigroup-majorization conversion probability tends to one, using largest-coordinate sums and a convex mixture with an auxiliary simplex point. Our first theorem uses smallest-coordinate sums, the pure-state conversion of~\cite{cffg}. The fixed-block Poisson law and vanishing integrated-walk persistence are already in that source. We add uniform tail control and prove the exact limiting occupation law and certified non-arcsine variance; no claim is made for Wishart measures or the persistence exponent conjecture.
 \section*{AI Usage}
 OpenAI Dot developed the proofs and the integer certificate and checked the original source and related literature. No proof assistant was used.
 \section*{AI Reviewers}
-Independent OpenAI Dot review verified the limit arguments, correlation monotonicity and rational certificate, and reran the standalone verifier.
+Independent OpenAI Dot review verified the limit arguments, correlation monotonicity and rational certificate, and independently repeated the rational check.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

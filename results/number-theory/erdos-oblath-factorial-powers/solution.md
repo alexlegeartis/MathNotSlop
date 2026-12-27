@@ -10,7 +10,7 @@ Posted by Alexey Kravatskiy · Assisted by OpenAI Dot
 
 Put \(P=n!/m!\). If \(m!(P\pm1)\) is a perfect power, each prime \(\ell\in(m/2,m]\) must divide \(P\pm1\), since it occurs exactly once in \(m!\). In particular \(n<2\ell\) for each such prime. The [explicit Chebyshev estimate of Broadbent et al.](https://arxiv.org/abs/2002.11068v2), Theorem 1 and Table 15, bounds the first prime above \(m/2\) closely enough that \(\log(P+1)<m/5\) for \(m\ge1{,}000{,}002\). The same estimate shows that the product of the required primes has logarithm greater than \(2m/5\). See the [two-page proof](note.pdf) for the constants.
 
-The [exact sieve](classify.py) reduces the remaining range to seven triples. Of these, three give the stated powers. Three more are excluded by primes \(11,101,19\) of exponent one; the last is excluded by coprime valuations at \(2\) and \(5\). Run `python3 classify.py` to reproduce the finite check.
+Exact enumeration reduces the remaining range to seven triples. Of these, three give the stated powers. Three more are excluded by primes \(11,101,19\) of exponent one; the last is excluded by coprime valuations at \(2\) and \(5\).
 
 ## Prior work
 

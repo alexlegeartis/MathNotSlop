@@ -60,7 +60,7 @@ Lemmas 2 and 4 prove Theorem 1 at $k=29\,400$ by the complement formula. Adding 
 
 ## 4. Independent check
 
-The accompanying [Python program](verify.py) checks the construction directly. A biclique containing a central edge $vw$ and a private vertex has a singleton side. Indeed that vertex is adjacent to one endpoint, say $v$, and its only common neighbor with $w$ is $v$. A biclique without a central edge lies in a single group with its center, since it is connected and removing the central edges separates the groups.
+A biclique containing a central edge $vw$ and a private vertex has a singleton side. Indeed that vertex is adjacent to one endpoint, say $v$, and its only common neighbor with $w$ is $v$. A biclique without a central edge lies in a single group with its center, since it is connected and removing the central edges separates the groups.
 
 After checking degrees we enumerate all intersections of open neighborhoods in the central graph and in one group with its center. Any biclique can be enlarged on one side to such an intersection, and then enlarged on the other to the common neighborhood of the first. This gives maximum order $70$ in both graphs. Backtracking over the six blocks finds no independent transversal compatible with their center.
 

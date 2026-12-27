@@ -7,3 +7,5 @@ Three historical questions answered: the [2006 closing conjecture](https://www.r
 The published 2006 version was inaccessible; the author-uploaded manuscript supplies the exact conjecture. The 2010 published text was verified. The older lower bounds and octagon example are credited, and the separate perimeter and arbitrary-point-packing questions are not claimed.
 
 Part of [SLOP](https://mathnotslop.github.io/overview/), 26 December 2026. Research led by OpenAI Dot; separate AI mathematical and source reviews documented in the note.
+
+[Supplementary reproducibility details](reproduction.md).

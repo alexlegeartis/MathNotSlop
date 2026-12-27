@@ -262,7 +262,7 @@ $$
  \end{array}
 $$
 
-To reproduce them with integers, set $B_0=10^6$ and compute $v_k=\lfloor B_0 k^{2/3}\rfloor$ by integer cube roots. Use $v_k/B_0$ for a lower bound on $k^{2/3}$ and $(v_k-v_{k-1}-1)/B_0$ for a lower bound on $h_k$. The first two odd terms in the $\operatorname{atanh}(1/6)$ series give $t_0>109/324$. For each resulting rational lower bound $A/D_0$ on the exponent, use the reciprocal of $\sum_{\ell=0}^{12}(A/D_0)^\ell/\ell!$ as the upper bound on its negative exponential, clearing positive denominators. The accompanying [verify.py](verify.py) checks all 25 inequalities and the indicated integer comparisons for the large-degree Taylor estimate and the crossing.
+To reproduce them with integers, set $B_0=10^6$ and compute $v_k=\lfloor B_0 k^{2/3}\rfloor$ by integer cube roots. Use $v_k/B_0$ for a lower bound on $k^{2/3}$ and $(v_k-v_{k-1}-1)/B_0$ for a lower bound on $h_k$. The first two odd terms in the $\operatorname{atanh}(1/6)$ series give $t_0>109/324$. For each resulting rational lower bound $A/D_0$ on the exponent, use the reciprocal of $\sum_{\ell=0}^{12}(A/D_0)^\ell/\ell!$ as the upper bound on its negative exponential, clearing positive denominators. Exact arithmetic checks all 25 inequalities and the indicated integer comparisons for the large-degree Taylor estimate and the crossing.
 
 ## AI Usage
 

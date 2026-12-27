@@ -11,3 +11,5 @@
 Run `python3 verify.py` to verify all 50 residual cases and the integer cutoff comparisons.
 
 [Lean verification](lean/README.md) checks the complete implication with Ordowski’s conjecture as its only mathematical premise.
+
+The [exact verifier](verify.py) checks all 50 finite cases and cutoff comparisons with no external dependencies.

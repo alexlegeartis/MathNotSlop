@@ -20,36 +20,9 @@ Indeed the sloped cut passes through (a,a),(1-b,b); together with the three orig
 
 Every arc vertex has Euclidean norm <1/2, explicitly max squared norm 13753/58000<1/4. The norm distance between rotations applied to v equals |v| times the distance between unit rotation vectors. Each hi is therefore (|normal_i|/2)-Lipschitz as function of e on S^1 with Euclidean distance. For the first term of g the Lipschitz constant is at most (2+2sqrt2)/2<5/2. For the second, use p+q=1/3, p<1/8, c>1/7, |(p,q)|<=1/3, and |(-1,1)|<3/2. Its Lipschitz constant is strictly less than (7/2)(1/3+3/16+1/3)=287/96<3. Hence g is 3-Lipschitz (or conservatively 4).
 
-Parameterize each quarter of S^1 by quarter-turn rotation of u(t)=((1-t^2)/(1+t^2),2t/(1+t^2)), 0<=t<=1. Its derivative has norm 2/(1+t^2)<=2. For any e, select nearest t in {k/1000:0<=k<=1000} in its quarter and obtain grid e* at Euclidean distance <=1/1000. At all 4004 grid points (some duplicated at quarter boundaries), direct exact rational arithmetic gives g(e*)>=5134377/5091530>201/200=1.005. The following standalone pure Python certificate exhausts these points, only integer/rational operations and comparisons, no floating precision assumption. Therefore g(e)>1.005-3/1000=1.002 throughout the circle, proving no rotation/translation. This strictly excludes every pose and survives small perturbations of the figure's printed constants.
+Parameterize each quarter of S^1 by quarter-turn rotation of u(t)=((1-t^2)/(1+t^2),2t/(1+t^2)), 0<=t<=1. Its derivative has norm 2/(1+t^2)<=2. For any e, select nearest t in {k/1000:0<=k<=1000} in its quarter and obtain grid e* at Euclidean distance <=1/1000. At all 4004 grid points (some duplicated at quarter boundaries), direct exact rational arithmetic gives g(e*)>=5134377/5091530>201/200=1.005. Therefore g(e)>1.005-3/1000=1.002 throughout the circle, proving no rotation/translation. This strictly excludes every pose and survives small perturbations of the figure's printed constants.
 
-```python
-from fractions import Fraction as F
-a, b = F(438925, 1000000), F(1, 3)
-p, q, c = a-b, 1-a-b, a/3
-P = [(F(u,2900), F(v,2900))
-     for u,v in [(0,0),(119,1008),(989,1008),(1108,0)]]
-D = [(0,-1),(-1,1),(1,1),(p,q)]
-assert 119**2 + 1008**2 == 1015**2
-assert 2*1015 + 870 == 2900
-assert max(u*u+v*v for u,v in P) < F(1,4)
-assert p+q == F(1,3) and 0 < p < F(1,8) and c > F(1,7)
-minimum = None
-for k in range(1001):
-    t = F(k,1000)
-    x, y = (1-t*t)/(1+t*t), 2*t/(1+t*t)
-    for j in range(4):
-        R = [(x*u-y*v, y*u+x*v) for u,v in P]
-        h = [max(nu*u+nv*v for u,v in R) for nu,nv in D]
-        g = max(2*h[0]+h[1]+h[2],
-                ((p+q)*h[0]+p*h[1]+h[3])/c)
-        assert g > F(201,200)
-        minimum = g if minimum is None else min(minimum,g)
-        x,y = -y,x
-assert minimum == F(5134377,5091530)
-print("Exact certificate: 4004 checks; minimum grid value",minimum)
-```
-
-Actual local Python Fraction replay succeeded (4004 checks, minimum 5134377/5091530 at k=0,j=0, ~1.00841535). Distinguish exact grid+Lipschitz proof from exploratory finite-dimensional LP / float rotations that suggested the three-segment witness. The latter are not used in proof. Suggested ★4 or conservative ★3 (old explicit geometrical cover conjecture, strong simple witness, no broad worm optimality).
+The rational input also satisfies 119²+1008²=1015², 2·1015+870=2900, every vertex has squared norm below 1/4, p+q=1/3, 0<p<1/8 and c>1/7. For completeness, the finite calculation starts from the four given rational vertices and four normal directions. For each k=0,...,1000, evaluate the rational parametrization and its four quarter-turns, take the four maxima of dot products over the vertices, and compare the two expressions defining g exactly. The minimum occurs at k=0, j=0 and is 5134377/5091530, about 1.00841535. Exploratory numerical optimization suggested the witness but is not used in the proof.
 
 ## AI Usage
  OpenAI Dot independently selected exact question, screened priority, derived support-number elimination, used numerical exploratory convex polygon optimization to discover a witness, then rationalized and rigorously certified it with standard-library exact arithmetic. 

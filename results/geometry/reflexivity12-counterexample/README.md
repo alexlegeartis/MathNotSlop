@@ -17,3 +17,5 @@ Adding the point \((-18,-14)\) to the 12-point set also gives reflexivity four. 
 Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Problems. Posted by Alexey Kravatskiy. Assisted by OpenAI Dot.
 
 **AI usage:** OpenAI Dot with GPT-6.3 Astra (Max) found and screened the order type. OpenAI Dot reduced the coordinates and independently exhaustively verified them. **AI reviewers:** both implementations agree on the displayed coordinates.
+
+The [C++17 exact verifier](verify.cpp) uses integer determinants and signed areas; no optimizer or geometric library is needed.

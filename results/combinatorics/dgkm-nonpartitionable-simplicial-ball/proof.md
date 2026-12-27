@@ -65,7 +65,7 @@ For each $i$, take the following 13 tetrahedra of $H$: $$\begin{gathered}
  1_i58_i9_i,\quad 1_i4_i8_i9_i,\quad
  1_i4_i58_i,\quad 1_i4_i57_i,\quad 4_i57_i8_i,\\
  1_i b_iuv\qquad (uv\text{ one of the four edges of }L_i).
-\end{gathered}$$ Take two copies of this list with labels common precisely at the vertices of $E$. The accompanying script lists the facets or checks the counts and inducedness. The proof does not depend on running it.
+\end{gathered}$$ Take two copies of this list with labels common precisely at the vertices of $E$. The counts and inducedness follow by enumeration of the stated facets; an independent finite check confirms them.
 
 # Related Work
 

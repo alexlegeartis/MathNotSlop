@@ -64,7 +64,7 @@ Across a cube edge between $F$ and $G$, use transverse coordinates $(d_F,d_G)$. 
 
 ## 3. The pictured case
 
-For $m=5$ on all six faces take $\cos\delta=399/401$, $\sin\delta=40/401$. Scaling by $401^5$ gives integer coordinates. The example has $68$ vertices, $162$ edges and $96$ faces. The accompanying `verify.py` checks all $4560$ pairs of faces independently. For an explicit labeling on faces normal to axis $k$, take $C$ with its other coordinates zero, and $u,e$ the positive axes $k+1,k+2$ cyclically. In this example even nonadjacent faces have distinct planes.
+For $m=5$ on all six faces take $\cos\delta=399/401$, $\sin\delta=40/401$. Scaling by $401^5$ gives integer coordinates. The example has $68$ vertices, $162$ edges and $96$ faces. An independent exact check examines all $4560$ pairs of faces. For an explicit labeling on faces normal to axis $k$, take $C$ with its other coordinates zero, and $u,e$ the positive axes $k+1,k+2$ cyclically. In this example even nonadjacent faces have distinct planes.
 
 Thus the suggested impossibility in Fig. 6 fails. This does not classify general polyhedral graphs, settle the convex realization variant or address the asymptotic question in §3(iii) of [1].
 

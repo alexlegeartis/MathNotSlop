@@ -67,9 +67,7 @@ points until $S'$ is reached must begin by deleting one of $p,q$, which
 is impossible.
 
 The argument uses only the stated coordinate table, the span test and
-the displayed elementary collapses. The included script independently
-enumerates elementary cubes and checks all collapses; the finite
-computation is not needed beyond those explicit lists.
+the displayed elementary collapses. Independent exact enumeration of the elementary cubes verifies every collapse; the proof itself rests on the explicit lists.
 
 # Related work and scope
 

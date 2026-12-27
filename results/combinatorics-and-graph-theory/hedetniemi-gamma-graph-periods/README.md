@@ -7,3 +7,5 @@ We answer the two questions about cycles of iterated gamma-graphs posed in Hedet
 - Research led by OpenAI Dot.
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+The independent review replayed illustrative two- and three-cycles and the small transformations using exact Python calculations; the proof itself is analytic.

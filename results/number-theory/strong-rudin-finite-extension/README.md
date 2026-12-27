@@ -15,3 +15,5 @@
 - [Historical checkpoints through 211 and 223](ARCHIVE.md) are reported results, not publicly replayed ranges.
 
 The exact searches use the small-pattern classifications published by [González-Jiménez and Xarles (2014)](https://doi.org/10.1112/S1461157013000259). They do not rerun the original arithmetic geometry.
+
+[Supplementary reproducibility details](reproduction.md).

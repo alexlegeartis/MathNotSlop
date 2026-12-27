@@ -139,7 +139,7 @@ Projecting the equator onto the final two coordinates gives a trapezoid of area 
 
 ## Exact global comparison
 
-The accompanying [verify.py](verify.py) runs a two-variable sign decomposition with rational arithmetic. Here are the projection rules and output needed to reproduce it. They certify more than a numerical search of the two nets.
+Use a two-variable sign decomposition with rational arithmetic. The following projection rules and exact results certify more than a numerical search of the two nets.
 
 For each \(P\) take the leading \(x\)-coefficient and include the projection \(\operatorname{Res}_x(P,P_x)\). Also take the resultants with \(P\) of all numerators and denominators of \(Q,x,A_y,B_y,C_z,D_z,R,H\), the four left sides in (1), and
 \[
@@ -147,7 +147,7 @@ For each \(P\) take the leading \(x\)-coefficient and include the projection \(\
 \]
 Include the denominator of \(F\). Factor the nonzero projection polynomials over \(\mathbb Q\) and isolate all real roots in the relevant parameter interval. This partitions the interval into finitely many cuts and intervening open cells. On one such cell \(P(t,\cdot)\) has fixed degree and only simple roots, so its ordered real roots are continuous and cannot exchange order. Every inequality has a constant sign on each root track; the same holds for \(D_F\), which by implicit differentiation is the derivative of (2) on that track. For a rational sample of each open cell we isolate all real \(x\)-roots and certify signs by rational interval evaluation. Exactly one root passes \(x>0\), the four radicands and \(R,H>0\), and all of (1), in every cell. Since \(Q\) cannot vanish at any point of the track in the open cell by its projection, this proves that the unique true fold has the reported volume on every open cell.
 
-The following row lists are independently reproducible from the formulas. Cutpoint decimals are only for identification; the script isolates with rational endpoints and checks root counts. Root ranks are counted starting at 0 among *all* real roots.
+The following row lists are independently reproducible from the formulas. Cutpoint decimals are only for identification; isolate roots with rational endpoints and check root counts. Root ranks are counted starting at 0 among *all* real roots.
 \[
 \begin{array}{c|l|l}
  &\text{cutpoints in increasing order}&(\text{ranks};\ \operatorname{sgn}D_F)\\ \hline
@@ -168,7 +168,7 @@ Neither peak is on the discriminant or leading-coefficient locus. For the peak's
  0.05584679309<V_L<0.05584679310,\qquad
  0.04901156362<V_S<0.04901156363.
 \]
-The script compares their squares without using a numerical square root. It also checks the nonvanishing of the radicands, the sign tests, and \(Q\) on the peak rectangle as described in the certificate. Thus the reported maximizer is octahedral. The boundary parameters \(0,1/2\) give zero, and continuity across \(1/6\) completes the comparison, proving the theorem.
+Compare their squares without using a numerical square root. Exact arithmetic also checks the nonvanishing of the radicands, the sign tests, and \(Q\) on the peak rectangle as described in the certificate. Thus the reported maximizer is octahedral. The boundary parameters \(0,1/2\) give zero, and continuity across \(1/6\) completes the comparison, proving the theorem.
 
 
 # The remaining square gluings
@@ -255,7 +255,7 @@ Write \(E_i=dH_i,E_j=dH_j\); the squared volume is \((E_i+E_j+2\sqrt{E_iE_j})/36
 \[
  B=\frac9{100}-E_i-E_j,\qquad B^2-4E_iE_j .
 \]
-All the polynomials tested are supplied by these formulas and the tables. The short [verify_y.py](verify_y.py) isolates all roots of their numerator and denominator factors in the two parameter intervals, checks the full counts by Sturm, and evaluates signs at a rational sample of every open cell. There are 17 cells for the same-branch family and 3 for the opposite-branch family. Each cell has a convex net satisfying the volume bound. The selected nets in the same-branch case are in order **same1**, **same2**, **same3** with changes at approximately 0.561553 and exactly 3/4, and the single opposite-branch net works on its entire open interval after excluding the cuts. No numerical root approximation enters the checks.
+All the polynomials tested are supplied by these formulas and the tables. Isolate all roots of their numerator and denominator factors in the two parameter intervals, check the full counts by Sturm, and evaluate signs at a rational sample of every open cell. There are 17 cells for the same-branch family and 3 for the opposite-branch family. Each cell has a convex net satisfying the volume bound. The selected nets in the same-branch case are in order **same1**, **same2**, **same3** with changes at approximately 0.561553 and exactly 3/4, and the single opposite-branch net works on its entire open interval after excluding the cuts. No numerical root approximation enters the checks.
 
 The quotient metrics are continuous within each family by the fan of affine maps in the continuity argument for perimeter halving: include \(A,B,C,D,Q,M,N,P,C',D'\) as breakpoints; the circular order is fixed within each family and paired subintervals map linearly to paired subintervals. This also handles \(t=1/2\) of the opposite family by coming from the left (the breakpoints are distinct at that endpoint). Thus at the finitely many missing cells or included endpoint the volume is at most \(1/20\). The omitted \(k=2\) is a tetrahedral case and the degenerate Y with coincident junction occurrences belongs to the already classified path or collapsed-tree case. All non-path square gluings have therefore been bounded strictly below the perimeter-halving optimum, proving the upgrade.
 

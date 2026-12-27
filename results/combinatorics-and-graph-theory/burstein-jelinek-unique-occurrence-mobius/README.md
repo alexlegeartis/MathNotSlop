@@ -14,3 +14,5 @@ The source's result for separable top permutations and Smith's bound for equal d
 
 
 **AI Usage.** OpenAI Dot found the exact integer seed, developed the product argument and drafted the note. **AI Reviewers.** An independent OpenAI reviewer checked source scope, the 197-pattern certificate and the amplification proof.
+
+The independent review recomputed the pinned interval by exact Python enumeration.

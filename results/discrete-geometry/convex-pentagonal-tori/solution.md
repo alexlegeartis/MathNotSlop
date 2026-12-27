@@ -61,7 +61,7 @@ $$
 1/11,\quad 21/233,\quad 5/338,\quad 1/2,\quad 8/17,\quad 46/83.
 $$
 
-To verify the tables, intersect each triple of planes with independent normals by Cramer's rule, discard points violating any row, and record all equalities at the distinct points retained. This uses $\binom{10}{3}+\binom{8}{3}=176$ triples and is exhaustive since the tight normals at a vertex span three-space. The accompanying [`verify.py`](verify.py) does this in rational arithmetic.
+To verify the tables, intersect each triple of planes with independent normals by Cramer's rule, discard points violating any row, and record all equalities at the distinct points retained. This uses $\binom{10}{3}+\binom{8}{3}=176$ triples and is exhaustive since the tight normals at a vertex span three-space. All these tests use exact rational arithmetic.
 
 Each non-cap row occurs in five vertex labels, so its facet is a convex pentagon. No three of those vertices are collinear, since they are extreme points. The fourteen lateral planes are distinct.
 
@@ -93,7 +93,7 @@ $$
 
 Root at a dual vertex $0$ incident to a maximum number $k$ of quadrangles. We have $2\le k\le 4$: the average is two, and the five neighbors and $k$ opposite labels must be distinct. Label the neighbors $1,\ldots,5$ cyclically. The sectors $S$ containing quadrangles are, up to rotation and reversal, the five patterns in the table below. Sector $i$ has face $(0,i,i^+)$ if triangular, with $i^+$ the cyclic successor; otherwise insert a new label between $i$ and $i^+$. Use $6,7,\ldots$ for these insertions in increasing sector order.
 
-For clarity, here is the complete recursion used in [`verify.py`](verify.py). At each step take the missing reverse arcs of the current directed edges. Among them choose $(a,b)$ maximizing $(d_a+d_b,a,b)$ lexicographically, where $d_i$ counts faces so far incident to $i$. Attach $(a,b,x)$ or $(a,b,x,y)$ using all possible distinct labels, except that $0$ is already saturated and fresh labels are assigned in order of first appearance. Disallow repeated directed arcs and all violations of the diagonal rule above. Never exceed five faces or $k$ quadrangles at a vertex, or the prescribed total of either kind. If $t$ triangles and $q$ quadrangles remain, discard states with more than $3t+4q$ missing reverse arcs.
+For clarity, here is the complete enumeration recursion. At each step take the missing reverse arcs of the current directed edges. Among them choose $(a,b)$ maximizing $(d_a+d_b,a,b)$ lexicographically, where $d_i$ counts faces so far incident to $i$. Attach $(a,b,x)$ or $(a,b,x,y)$ using all possible distinct labels, except that $0$ is already saturated and fresh labels are assigned in order of first appearance. Disallow repeated directed arcs and all violations of the diagonal rule above. Never exceed five faces or $k$ quadrangles at a vertex, or the prescribed total of either kind. If $t$ triangles and $q$ quadrangles remain, discard states with more than $3t+4q$ missing reverse arcs.
 
 When no reverse arc is missing, require the prescribed totals and one five-cycle at each vertex link. A proper closed subcollection cannot occur in a completion because the face adjacency graph of the dual is connected. At every preceding step the face across the chosen arc in a putative completion is one of the branches, after renaming unseen vertices. This proves coverage.
 

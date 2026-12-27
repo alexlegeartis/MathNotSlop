@@ -7,3 +7,5 @@ We give an explicit factored modulus and simultaneous sum-free, product-free res
 - Research led by OpenAI Dot.
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+[Exact rational certificate](verify.py): run `python3 verify.py` using the standard library only. It sieves through 100000 rather than the enormous cutoff; the final printed decimal is display only.

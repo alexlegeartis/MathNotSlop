@@ -90,7 +90,7 @@ n&b&\text{word}&\text{one test}\\\hline
 \end{array}
 $$
 
-The table is a finite certificate: for each $i$ read the letters at the six positions $L_i$, and apply the two inequalities for $0\le r<s<6$ with $2\le s-r\le4$. The accompanying [`verify.py`](verify.py) checks all rows this way and also directly from the planes.
+The table is a finite certificate: for each $i$ read the letters at the six positions $L_i$, and apply the two inequalities for $0\le r<s<6$ with $2\le s-r\le4$. An independent check confirms all rows directly from the planes.
 
 **Lemma 3.** Any cyclic concatenation of the rows with $b=2$ admits distinct positive rational parameters passing the simplicity test in every face.
 
@@ -124,7 +124,7 @@ $$
 (p_{j_s}\cdot v_{r-1}-1)(p_{j_s}\cdot v_r-1)<0.
 $$
 
-For each pair apply this also with $r,s$ interchanged. The results, again directly verifiable by [`verify.py`](verify.py), are
+For each pair apply this also with $r,s$ interchanged. The results of these exact tests are
 
 $$
 \begin{array}{c|rrr}

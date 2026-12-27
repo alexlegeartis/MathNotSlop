@@ -74,9 +74,7 @@ initial part $n/3-(k-1)/2-7/4$ is respectively $1/4,1/12,5/12$, while
 the positive product $(k-1)k$ exceeds respectively $2m,6m+2,2(3m+2)/5$.
 These elementary inequalities follow by substituting the corresponding
 $k=2m-3,2m-2,2m-2$ and checking $m\ge4,4,3$ respectively. Thus $k$ is
-the unique maximum for $n\ge11$. The theorem follows. The companion
-`check.py` checks the formula against the exact hinge-pair values for
-$2\le n\le120$.
+the unique maximum for $n\ge11$. The theorem follows. Direct exact substitution also verifies the formula against all hinge-pair values for $2\le n\le120$.
 
 #### Related work and scope.
 

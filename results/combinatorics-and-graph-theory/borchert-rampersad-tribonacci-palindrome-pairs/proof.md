@@ -27,11 +27,11 @@ The pair predicate on $[i,j)$ is $\exists k\ (P(i,k)\wedge P(k,j))$. Intersect i
 2&4&3&\text{yes}\\
 3&3&3&\text{no}\\
 4&3&3&\text{yes}
-\end{array}$$ Its language is $0^*\cup0^*1\cup0^*10\cup0^*100$, representing $0,1,2,4$. The attached `verify.js` constructs the addition and word automata and all quantified predicates. It checks the final language by an empty symmetric-difference product. It uses no external data or dependencies and checks all integer inputs by finite-state exploration, not a bounded range of lengths.
+\end{array}$$ Its language is $0^*\cup0^*1\cup0^*10\cup0^*100$, representing $0,1,2,4$. Construct the addition and word automata and apply the finite-state operations to the quantified predicates as described above. The symmetric difference of the resulting automaton with the displayed language has no reachable accepting state. This is a finite-state verification for every integer input, not a bounded range of lengths.
 
 # AI Usage
 
-OpenAI Dot located the historical question and antecedents, devised the endpoint/sum verification and integer adder, produced the exact length classification, and wrote and ran the standalone verifier.
+OpenAI Dot located the historical question and antecedents, devised the endpoint/sum verification and integer adder, produced the exact length classification, and checked the finite-state calculation exactly.
 
 # AI Reviewers
 

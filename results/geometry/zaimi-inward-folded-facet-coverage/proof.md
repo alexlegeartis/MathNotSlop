@@ -50,7 +50,7 @@ OpenAI Dot developed the thin-polyhedron construction, found the integer configu
 
 # AI Reviewers
 
-An independent OpenAI reviewer checked the original source and all of its follow-up comments, and independently replayed the eight facet checks and 24 strict inward-fold exclusions in Python.
+An independent OpenAI reviewer checked the original source and all of its follow-up comments, and independently replayed the eight facet checks and 24 strict inward-fold exclusions by exact arithmetic.
 
 
 

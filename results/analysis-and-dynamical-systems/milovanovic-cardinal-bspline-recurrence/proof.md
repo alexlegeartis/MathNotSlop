@@ -70,43 +70,24 @@ ell_1(N)=−N(N−1)(N−2)/10,
 ell_2(N)=−N(N−1)(N−2)(31N+33)/4200,
 ell_3(N)=N(N−1)(N−2)(5N²−50N+63)/3500,
 ell_4(N)=N(N−1)(N−2)(19874N³−133350N²+191699N+1137)/16170000.
-These are exact polynomial identities. To make the finite arithmetic completely reproducible, the following Python 3 standard-library certificate independently evaluates the indicated trace expressions at N=0,...,2r+1 for each r. This is a sufficient set by the polynomial-degree theorem (not numerical extrapolation). The same calculation was executed using exact Fraction matrices for N=0,...,18, with exact zero residuals and no floating point. The minimal certificate can be executed in seconds.
+The exact finite calculation can be specified by matrices alone. For $r=1,2,3,4$ let $f_{r,l}$ be the coefficient of $v^l$ in the displayed polynomial $F_r(v)$. For $0\le i,j<N$ set
+$
+ A^{(r)}_{ij}=\sum_{\substack{l\ge0,\;a=(l+i-j)/2,\;b=l-a\\
+                        a,b\in\mathbb Z_{\ge0},\;i\ge a,\;j\ge b}}
+       f_{r,l}\binom la\,\frac{j!}{(j-b)!}.
+$
+Putting $A=A^{(1)},B=A^{(2)},C=A^{(3)},D=A^{(4)}$, the four quantities to evaluate are
+$
+\begin{gathered}
+ \operatorname{tr}A,\quad
+ \operatorname{tr}(B-A^2/2),\quad
+ \operatorname{tr}(C-AB+A^3/3),\\
+ \operatorname{tr}(D-AC-B^2/2+A^2B-A^4/4).
+\end{gathered}
+$
+For each $r$ the difference between its quantity and the corresponding displayed polynomial vanishes at every integer $0\le N\le 2r+1$ by exact rational arithmetic. The previously proved degree bound $\deg\ell_r\le2r+1$ therefore gives the identity for every $N$.
 
-    from fractions import Fraction as Q
-    from math import comb, factorial
-    from itertools import product
-    F = [{}, {4:Q(-1,20)}, {6:Q(1,105),8:Q(1,800)},
-         {8:Q(-3,1400),10:Q(-1,2100),12:Q(-1,48000)},
-         {10:Q(1,1925),12:Q(269,1764000),14:Q(1,84000),16:Q(1,3840000)}]
-    def mat(n,r):
-        A=[[Q(0) for j in range(n)] for i in range(n)]
-        for i,j in product(range(n),repeat=2):
-            for l,c in F[r].items():
-                if (l+i-j)%2: continue
-                a=(l+i-j)//2; b=l-a
-                if min(a,b,i-a,j-b)<0: continue
-                A[i][j]+=c*comb(l,a)*Q(factorial(j),factorial(j-b))
-        return A
-    def mul(A,B):
-        n=len(A)
-        return [[sum((A[i][s]*B[s][j] for s in range(n)),Q(0))
-                 for j in range(n)] for i in range(n)]
-    def tr(A): return sum((A[i][i] for i in range(len(A))),Q(0))
-    def trp(A,B):
-        return sum((A[i][j]*B[j][i] for i,j in product(range(len(A)),repeat=2)),Q(0))
-    def actual(n):
-        a,b,c,d=[mat(n,r) for r in range(1,5)]
-        aa=mul(a,a)
-        return [tr(a),tr(b)-trp(a,a)/2,tr(c)-trp(a,b)+trp(aa,a)/3,
-                tr(d)-trp(a,c)-trp(b,b)/2+trp(aa,b)-trp(aa,aa)/4]
-    def expected(n):
-        v=n*(n-1)*(n-2)
-        return [Q(-v,10), Q(-v*(31*n+33),4200),
-                Q(v*(5*n*n-50*n+63),3500),
-                Q(v*(19874*n**3-133350*n*n+191699*n+1137),16170000)]
-    for n in range(10):
-        a,b=actual(n),expected(n)
-        assert all(a[r]==b[r] for r in range(4) if n<=2*(r+1)+1)
+The same exact trace calculation through $N=18$ also has zero residuals.
 
 Taking the second differences at k and exponentiating gives
 \[
@@ -119,7 +100,7 @@ b_k(e)=k-\frac35 k(k-1)e
 For explicit elementary checking, if D_j are the second differences of ell_j, the exponential coefficients are D_1, D_2+D_1²/2, D_3+D_1D_2+D_1³/6, D_4+D_1D_3+D_2²/2+D_1²D_2/2+D_1⁴/24. Substitute the four displayed polynomials. Since beta_k^[m]=(m/12)b_k(1/m), this proves all five terms of the original conjecture for every fixed k≥1. The error O_k(m^-4) follows from analyticity near e=0, and the same method gives all further terms.
 
 ## Related work and exact priority
-The original article itself computes the first 60 symbolic coefficients, uses the usual moment method and gives the conjectured asymptotic. Walter Gautschi, Polynomials orthogonal with respect to cardinal B-spline weight functions, Numerical Algorithms 76 (2017), 1099–1107, DOI10.1007/s11075-017-0298-9, provides a numerical discretization approach and symbolic variable-precision Matlab calculations; its abstract and accessible primary sections are about the computation, not the general all-k coefficient identity. Author full text in selected works https://www.cs.purdue.edu/homes/wxg/SelectedWorks/WGvol4.pdf#page=154. Citations of the original include other quadrature methods and 2020 symbolic Bernstein coefficient work, not the exact conjecture. Targeted searches for title, DOI, exact formula, B-spline recurrence asymptotics and conjecture found no exact later closure. No absolute firstness claim.
+The original article itself computes the first 60 symbolic coefficients, uses the usual moment method and gives the conjectured asymptotic. Walter Gautschi, Polynomials orthogonal with respect to cardinal B-spline weight functions, Numerical Algorithms 76 (2017), 1099–1107, DOI10.1007/s11075-017-0298-9, provides a numerical discretization approach and symbolic variable-precision calculations; its abstract and accessible primary sections are about the computation, not the general all-k coefficient identity. Author full text in selected works https://www.cs.purdue.edu/homes/wxg/SelectedWorks/WGvol4.pdf#page=154. Citations of the original include other quadrature methods and 2020 symbolic Bernstein coefficient work, not the exact conjecture. Targeted searches for title, DOI, exact formula, B-spline recurrence asymptotics and conjecture found no exact later closure. No absolute firstness claim.
 Main catalogue blob 9948f763a503b6b53e6652118827251c861a76c0 (708336 characters), exact author/title/DOI/B-spline recurrence search zero. Complete official Left to Solve export https://lefttosolve.com/api/solved 88832 rows, zero exact candidates. 
 Canonical key: milovanovic-2016-2017-conjecture2-cardinal-bspline-recurrence-all-index-asymptotics
 Attempt ID: topology-20261225-milovanovic-bspline-hermite-trace-polynomials-01

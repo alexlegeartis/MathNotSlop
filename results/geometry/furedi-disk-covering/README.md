@@ -13,3 +13,5 @@ Run `python3 -B check.py`. Expected first line: `PASS 57723 28862 37 0`. The che
 ## Lean replay
 
 [`finite_cover_at_49_20` and `countable_cover_unit_disk`](lean/CountableCover.lean) check the closed threshold for finite families and for countable families with a covering finite prefix. The inputs are the published rectangle and two-cap results. See the [replay and dependency audit](lean/README.md).
+
+The exact interval certificate is implemented in [check.py](check.py), with grid denominator 2^24.

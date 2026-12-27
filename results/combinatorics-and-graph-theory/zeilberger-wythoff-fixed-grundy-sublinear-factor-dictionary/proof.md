@@ -71,7 +71,7 @@ For the $n$-th forward pair choose $N=2n+C+1>a_n^g$, count the $g$-occurrences i
 
 Nivasch's bounded offsets and reflection contraction are prior; his logarithmic algorithm assumes convergence. We instead retain the true state and exploit repeated local factors. Friedman--Landsberg (Friedman and Landsberg 2009) study strip geometry; Landman (Landman 2002) establishes fixed-coordinate periodicity. Neither gives the factor-complexity or sublinear theorem. The fixed-cutoff bounds share one mechanism.
 
-The accompanying `check.py` checks four compressed scans and a $44\times44$ direct mex board. The algorithmic bound uses exact tries and comparison trees, rather than Python's hash tables. No benchmark or payout is claimed.
+Exact diagnostics compare four compressed scans with a $44\times44$ direct mex board. The algorithmic bound uses exact tries and comparison trees and makes no assumption on hash-table performance. No benchmark or payout is claimed.
 
 # AI Usage {#ai-usage .unnumbered}
 

@@ -69,75 +69,47 @@ For $F_1$ start with exact $L$ and an inward-rounded $U$. For $F_2$ use the dual
 \end{proof}
 
 \section*{Exact certificate}
-{\small
-\begin{verbatim}
-from math import isqrt
-Q,R,N=10**6,1000,64
-dirs=[(N,j) for j in range(N+1)]+[(j,N) for j in range(N-1,-1,-1)]
-D=[(Q,0),(0,Q),(-Q,0),(0,-Q)]
-def sub(x,y): return (x[0]-y[0],x[1]-y[1])
-def det(x,y): return x[0]*y[1]-x[1]*y[0]
-def dot(x,y): return x[0]*y[0]+x[1]*y[1]
-def ceil(a,b): return (a+b-1)//b
-def rootceil(a):
-    s=isqrt(a)
-    return s+(s*s!=a)
-def hull(P):
-    S=sorted(set(P))
-    def half(S):
-        H=[]
-        for x in S:
-            while len(H)>=2 and det(sub(H[-1],H[-2]),sub(x,H[-1]))<=0:
-                H.pop()
-            H.append(x)
-        return H[:-1]
-    return half(S)+half(reversed(S))
-def sym(P):
-    return hull(D+[(i*x,j*y) for x,y in P for i in (-1,1) for j in (-1,1)])
-def sup(P,u):
-    return max(P,key=lambda x:(dot(x,u),x[0],x[1]))
-def gauge(P,u):
-    n,d=0,1
-    for a,b in zip(P,P[1:]+P[:1]):
-        s,t=Q*det(u,sub(b,a)),det(a,b)
-        assert t>0
-        if s*d>n*t: n,d=s,t
-    return n,d
-def polar_lower(P):
-    return sym([(Q*Q*u[0]//dot(sup(P,u),u),Q*Q*u[1]//dot(sup(P,u),u))
-                for u in dirs])
-def step(X,Y,p):
-    low,high=[],[]
-    for u in dirs:
-        s,t=sup(X,u),sup(Y,u)
-        assert min(s+t)>=0
-        if p==1:
-            high.append(tuple((a+b)//2 for a,b in zip(s,t)))
-        else:
-            a,b=dot(u,s),dot(u,t)
-            d=rootceil(2*(a*a+b*b))
-            high.append(tuple((a*x+b*y)//d for x,y in zip(s,t)))
-        n,d=gauge(X,u); a=ceil(R*n,d)
-        n,d=gauge(Y,u); b=ceil(R*n,d)
-        d=ceil(a+b,2) if p==1 else rootceil(ceil(a*a+b*b,2))
-        low.append(tuple(Q*R*x//d for x in u))
-    return sym(low),sym(high)
-def iterate(X,Y,p):
-    for _ in range(5): X,Y=step(X,Y,p)
-    return X
-A=sym([(Q,0),(3*Q//5,12*Q//25),(0,Q)])
-Bminus=sym([(Q,16*Q//45),(4*Q//5,16*Q//25),(0,Q)])
-Bplus=sym([(Q,ceil(16*Q,45)),(4*Q//5,16*Q//25),(0,Q)])
-P=iterate(A,Bminus,1)
-E=iterate(polar_lower(Bplus),polar_lower(A),2)
-u=(64,45)
-s=sup(P,u); h=dot(s,u); n,d=gauge(E,u)
-assert s==(883245,317416)
-assert (h,n,d)==(70811400,908026000000,12827032012)
-assert h*d-Q*n==274094614536800>0
-print(h,n,d,h*d-Q*n)
-\end{verbatim}
-}
+Use scales \(Q=10^6,\ R=1000\) and directions
+\[
+ {\cal D}=\{(64,j):0\le j\le64\}\cup\{(j,64):0\le j<64\}.
+\]
+All polygon vertex lists below are in integer coordinates, representing bodies after division by \(Q\). For any finite list \(V\), let \(S(V)\) be the vertex list of the convex hull of all coordinate sign changes of the points of \(V\), together with \((\pm Q,0),(0,\pm Q)\). Keep the vertices in counterclockwise order and discard collinear intermediate vertices. For a polygon \(P\) let \(s_P(u)\) maximize \((u\cdot s,s_1,s_2)\) lexicographically over its vertices, and let
+\[
+ g_P(u)=\max_{(v,w)}\frac{Q\det(u,w-v)}{\det(v,w)}
+\]
+where the maximum is over consecutive counterclockwise vertex pairs. All denominators are positive. Floors of vectors and divisions by scalars below are componentwise. Define \(J_1(a,b)=\lceil(a+b)/2\rceil\) and \(J_2(a,b)=\lceil\sqrt{\lceil(a^2+b^2)/2\rceil}\rceil\).
+
+For each pair \(X,Y\), and each \(u\in{\cal D}\), put \(s=s_X(u)\), \(t=s_Y(u)\), \(a=u\cdot s\), \(b=u\cdot t\), and \(c=\lceil Rg_X(u)\rceil,\ d=\lceil Rg_Y(u)\rceil\). The successor pair of integer polygons is
+\[
+ X'=S\left(\left\{\left\lfloor\frac{QRu}{J_p(c,d)}\right\rfloor:
+ u\in{\cal D}\right\}\right),\quad
+ Y'=S\left(\{v_p(u):u\in{\cal D}\}\right),
+\]
+\[
+ v_1(u)=\left\lfloor\frac{s+t}{2}\right\rfloor,\qquad
+ v_2(u)=\left\lfloor\frac{as+bt}{\lceil\sqrt{2(a^2+b^2)}\rceil}\right\rfloor.
+\]
+Only the corresponding \(p\) is used. Ceilings of roots are the least nonnegative integers whose squares are at least the given integer. Define
+\[
+ T(P)=S\left(\left\{\left\lfloor\frac{Q^2u}{u\cdot s_P(u)}\right\rfloor:
+ u\in{\cal D}\right\}\right).
+\]
+Initialize
+\[
+ \begin{aligned}
+ A&=S(\{(Q,0),(3Q/5,12Q/25),(0,Q)\}),\\
+ B_-&=S(\{(Q,\lfloor16Q/45\rfloor),(4Q/5,16Q/25),(0,Q)\}),\\
+ B_+&=S(\{(Q,\lceil16Q/45\rceil),(4Q/5,16Q/25),(0,Q)\}).
+ \end{aligned}
+\]
+Apply five successor steps for \(p=1\) from \((A,B_-)\), and let \(P\) be the first resulting polygon. Apply five steps for \(p=2\) from \((T(B_+),T(A))\), and let \(E\) be the first resulting polygon. The finite integer enumeration gives, at \(u=(64,45)\),
+\[
+ \begin{aligned}
+ s_P(u)&=(883245,317416),& u\cdot s_P(u)&=70811400,\\
+ g_E(u)&=\frac{908026000000}{12827032012}.
+ \end{aligned}
+\]
+The cross-product difference is \(274094614536800>0\). These exact values and the one-sided inclusions proved above certify the strict support inequality.
 
 \section*{Historical scope}
 The earlier eight-axiom posing is in \emph{Irrational constructions in convex geometry} (received 3 October 2016, printed 2017), after Theorem 9~\cite{irrational}. Its list omits continuity, which follows as above. The later 2017 nine-axiom posing in \emph{Powers and logarithms of convex bodies}~\cite{powers} has a typographical error in the ball axiom; the authors' manuscript has $G(K,K^\circ)=B_2^n$, consistent with the earlier source. Brandenberg--Grundbacher's 2023 preprint (Section 7) and June 2026 revision explicitly retain the axiomatic uniqueness question~\cite{bg}. Their direct $p$-mean iterations and the authors' geometric Banach-limit and ellipsoidal constructions are prior work. Our result is the strict distinction of two composites satisfying all the intended axioms, not the underlying seed or iteration definitions. No claim concerns the separate uniqueness question for powers of bodies.
@@ -145,7 +117,7 @@ The earlier eight-axiom posing is in \emph{Irrational constructions in convex ge
 \section*{AI Usage}
 An OpenAI research agent derived the two self-dual mean constructions, selected the exact planar example, and produced the one-sided integer certificate. No human peer review or formal kernel verification is asserted.
 \section*{AI Reviewers}
-OpenAI Dot independently replayed the exact Python certificate and checked the axioms, nested-limit proof, polygon seed calculations and interval directions. Only internal mathematical review is asserted.
+OpenAI Dot independently repeated the exact integer calculation and checked the axioms, nested-limit proof, polygon seed calculations and interval directions. Only internal mathematical review is asserted.
 
 \bibliographystyle{plain}
 \bibliography{refs}

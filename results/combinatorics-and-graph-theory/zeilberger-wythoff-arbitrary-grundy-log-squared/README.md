@@ -10,3 +10,5 @@ We give a deterministic word-RAM algorithm for the Sprague--Grundy value of an a
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
 [Reproducible certificate](check.py).
+
+The reference recurrence was supplied in Zeilberger's Maple program linked by the original challenge; the time comparison counts predecessor visits rather than assuming a Maple set-operation cost.

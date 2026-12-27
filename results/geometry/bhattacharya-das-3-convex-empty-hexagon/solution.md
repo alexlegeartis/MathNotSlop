@@ -35,12 +35,12 @@ Specialize the accompanying orientation encoding from *The empty hexagon or seve
 
 The chart's ordinary six-cap is forbidden directly by the occupancy bound: its extreme vertices together with the pivot span a triangle having the four other cap vertices inside. This upper-bound proof does not use Bhattacharya and Das's pseudo-triangle theorem. Every 3-convex set without a 6-hole therefore satisfies the necessary formula. The formula has 27,219 variables and 157,802 clauses and is unsatisfiable. A consecutive block in generic projection order transfers the threshold from nineteen to every larger size.
 
-## Replay
+## Exact finite refutation
 
-Run `python3 verify.py witness` and `python3 verify.py cnf > n36.cnf`. PicoSAT 965 produces an ASCII RUP refutation with 54,157 lines, including the empty clause. After removing PicoSAT's `%RUPD32` header, DRAT-trim in forward RUP-only mode verified the entire refutation with zero RAT lemmas.
+The CNF is refuted by an exact reverse-unit-propagation certificate with 54,157 lines, including the empty clause. All added clauses are checked by reverse unit propagation; no general resolution-AT lemmas are needed.
 
-- DIMACS SHA-256: `c24aae1a8a44ee69fac06aec409644e6ae82ed42577126673f170558c777fda9`.
-- ASCII RUP SHA-256: `44308eda9c9d5a73361d9c7b1b92e952fccbab7b296679801a99438cadfe4c35`.
-- XZ-compressed RUP SHA-256 (Python lzma preset 6): `f7936f77a2a143cc52e74d9f3560c7ede0e07c1bcab022c4d16295987700c0c9`.
+
+
+
 
 **AI usage.** Posted by Alexey Kravatskiy. OpenAI Dot with Astra 6.3 Max assistance was used in the derivation, coordinate search, checks and draft. Not formalized in Lean.

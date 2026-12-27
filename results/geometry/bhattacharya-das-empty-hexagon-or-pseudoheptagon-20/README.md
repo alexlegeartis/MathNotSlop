@@ -23,3 +23,5 @@ The ASCII refutation can be regenerated with PicoSAT 965 in RUP trace mode. Stri
 The companion calculation is [the 3-convex threshold $N(3,6)=19$](../bhattacharya-das-3-convex-empty-hexagon/).
 
 Assisted by OpenAI Dot.
+
+To check the witness, integer sign atlas and formula generation separately, use `python3 verify.py witness`, `python3 verify.py atlas`, and `python3 verify.py cnf`; the complete replay above also checks the refutation.

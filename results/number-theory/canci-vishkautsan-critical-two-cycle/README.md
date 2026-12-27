@@ -12,3 +12,5 @@ Each of the six nonexceptional portraits in Canci and Vishkautsan’s Table 5.2 
 Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/). Posted by Alexey Kravatskiy.
 
 Assisted by OpenAI Dot.
+
+[verify.py](verify.py) reproduces the polynomial and finite-field calculations by exact arithmetic.

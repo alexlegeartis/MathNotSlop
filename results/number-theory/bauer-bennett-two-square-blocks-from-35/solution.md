@@ -599,15 +599,14 @@ If $15\le h\le34$ then $r\le32/598<0.054$. These four numbers are below $6.5$, a
 
 ## A. Certificate for the numerical inequalities
 
-Run `python3 verify.py` with assertions enabled. Of the $585\cdot586/2=171\,405$ pairs of lengths below $600$, the added range accounts for
+Of the $585\cdot586/2=171\,405$ pairs of lengths below $600$, the added range accounts for
 
 ```math
  \sum_{h=15}^{34}(600-h)=20\cdot600-10(15+34)=11\,510;
 ```
 
-the other $159\,895$ pairs are rechecked with the same tests. The search order is immaterial: one witness suffices per pair. In the interval sieve, before testing primality of $x$ in reverse order, $p$ is the least prime strictly above that integer. The inequalities extend to real $x$ by taking its floor. Both output lines must report `failed: []`.
+the other $159\,895$ pairs are rechecked with the same tests. One witness suffices per pair. For the prime interval, enumerate primes through $4\,005\,000$ and check $245p\le253x$ for every integer $735\le x\le4\,000\,000$, with $p$ the least prime strictly above $x$. The inequalities extend to real $x$ by taking its floor. Exact enumeration finds a successful test for every length pair in both ranges.
 
-[Download the verification script](verify.py).
 
 **Acknowledgment.** OpenAI Dot developed the proof and assisted with verification and writing.
 

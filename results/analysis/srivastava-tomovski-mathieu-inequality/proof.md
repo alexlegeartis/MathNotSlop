@@ -67,8 +67,7 @@ $$E(N,d)=\left\lceil\frac{S d^M M!}{\sum_{j=0}^M N^j d^{M-j}M!/j!}\right\rceil.$
 The truncated exponential gives $E(N,d)\ge S e^{-N/d}$. Write $u_n=i$
 for $n\ge3$ and $u_2=i+1$ if $6(i+1)\le5D$, otherwise $i$. An upper
 bound for $D S A''/(2e^{-t})$ is $$-(2D-i-1)S + DS/1000
- +\sum_{n=2}^5 n^3(n^2u_n-2D)E((n^2-1)u_n,D).$$ The exact integer
-calculation in `verify.py` gives the minimum of its negative over the
+ +\sum_{n=2}^5 n^3(n^2u_n-2D)E((n^2-1)u_n,D).$$ Exact integer evaluation of this expression gives the minimum of its negative over the
 210 intervals as $4604205204>0$.
 
 Finally for $t\ge6/5$, logarithmic differentiation gives

@@ -7,3 +7,5 @@ Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
 [Proof PDF](note.pdf) · [TeX source](note.tex) · [Exact arithmetic checker](check.py)
 
 **AI Usage:** OpenAI Dot found the hexagon and developed the proof. **AI Reviewers:** Independent mathematical, primary-source and rational arithmetic verification passed.
+
+Run `python3 check.py` to reproduce the exact finite checks.

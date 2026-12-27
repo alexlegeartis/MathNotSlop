@@ -133,7 +133,7 @@ A second enumeration gives the same orbits by choosing the pairwise-intersecting
 set of two-element traces and then choosing the complementary triples that
 those edges do not force.
 
-For each orbit, the [certificate file](certificates-six-core.json) expresses
+For each orbit, the exact certificate expresses
 the indicator of \(\mathcal A\) as a convex combination of the six star
 indicators, plus nonnegative multiples of (3) and minus nonnegative exact
 trace weights. To check the identity, expand all projected counts via
@@ -148,8 +148,7 @@ The weighted-star comparison follows by (3). For \(r\le2\), a nontrivial
 intersecting family is either contained in a star or is the three-edge
 triangle, which was covered by the earlier three-core argument.
 
-The [replay](verify-six-core.py) uses no floating-point optimization.
-It independently enumerates the orbits and checks the coefficient identities
+The exact verification independently enumerates the orbits and checks the coefficient identities
 and signs for three fixed ranks and the whole remaining rank range.
 The two-point-cover theorem and hereditary triple result in Peng and Wu [4]
 relate to some of these cases; neither is an input to the certificates.

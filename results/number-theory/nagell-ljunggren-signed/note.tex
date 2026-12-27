@@ -334,22 +334,16 @@ The distinct-prime criterion of Chen and Mih\u{a}ilescu~\cite{CM26} is not neede
 OpenAI~\cite{AI} proves the positive-base classification and supplies the signed spectral inequality and local tests used here. Its Corollary~8.2 states only \(x,y>1\); the signed cutoff and the remaining negative-base proof are given in the present note. The signed classification is not formalized in Lean here.
 
 \appendix
-\section{Exact replay}\label{app:replay}
-The scripts require Python~3 and Node.js, with no third-party packages. From the directory containing this manuscript run
-\begin{verbatim}
-python3 verify-spectral.py
-python3 verify-off-diagonal.py
-node verify-diagonal.js diagonal-certificate.json
-\end{verbatim}
-Use standard Python execution with assertions enabled. The first script checks the inequalities assembled from the local bounds, using the rational expansion of \(\log t\) at \(z=(t-1)/(t+1)\) after reducing \(1\le t\le2\). It bounds the tail of the first \(20\) odd terms by \(2z^{41}/[41(1-z^2)]\).
+\section{Exact finite certificates}\label{app:replay}
+The spectral check verifies the inequalities assembled from the local bounds, using the rational expansion of \(\log t\) at \(z=(t-1)/(t+1)\) after reducing \(1\le t\le2\). It bounds the tail of the first \(20\) odd terms by \(2z^{41}/[41(1-z^2)]\).
 
-For the off-diagonal search, the second script encloses \(\pi\) using Machin's identity and alternating arctangent series. It bounds \(s_j\) by alternating sine series at rational endpoints. If the integral bounds for \(W s_{j_i}\) are \(l_i\le W s_{j_i}\le h_i\), with \(W=10^{74}\), then
+For the off-diagonal search, enclose \(\pi\) using Machin's identity and alternating arctangent series. Bound \(s_j\) by alternating sine series at rational endpoints. If the integral bounds for \(W s_{j_i}\) are \(l_i\le W s_{j_i}\le h_i\), with \(W=10^{74}\), then
 \[
  \frac{p^qW^{2qd}}{(\prod_i h_i)^{2q}}
  \le U_0^{2d}\le
  \frac{p^qW^{2qd}}{(\prod_i l_i)^{2q}} .
 \]
-Integer roots of the floored rational endpoints give a closed search interval after expanding by \(3(q+1)\). The script unions the intervals for each pair and adds \(2\le u<10^4\) as a redundant check. For the \(q\)-th-power test it may reject first modulo primes congruent to \(1\) modulo \(q\); any survivor is checked with an exact integer root. The candidate counts include the redundant small values. Every candidate is rejected. The largest number tested is less than \(8\cdot10^{25}\), but only \(218{,}320\) distinct pairs of exponent row and integer \(u\) are tested.
+Integer roots of the floored rational endpoints give a closed search interval after expanding by \(3(q+1)\). Take the union of intervals for each pair and add \(2\le u<10^4\) as a redundant check. For the \(q\)-th-power test one may reject first modulo primes congruent to \(1\) modulo \(q\); any survivor is checked with an exact integer root. The candidate counts include the redundant small values. Every candidate is rejected. The largest number tested is less than \(8\cdot10^{25}\), but only \(218{,}320\) distinct pairs of exponent row and integer \(u\) are tested.
 \[
 \begin{array}{c|l|l}
 p & q\text{ in increasing order} & \text{candidate counts}\\ \hline
@@ -358,7 +352,7 @@ p & q\text{ in increasing order} & \text{candidate counts}\\ \hline
 7 & 19,23,29,31 &13{,}536,\ 20{,}656,\ 44{,}862,\ 56{,}944
 \end{array}
 \]
-The Node.js script verifies all \(5+49\) phase rows by exact arithmetic in the integral power basis. It checks cancellation of the specified jets, computes the relevant multiplication determinants exactly, and tests all residues modulo each selected split prime. The inequalities that turn these checks into a finite exclusion are proved in Section~\ref{sec:diag}.
+All \(5+49\) phase rows are verified by exact arithmetic in the integral power basis: cancellation of the specified jets, the relevant multiplication determinants, and all residues modulo each selected split prime. The inequalities that turn these checks into a finite exclusion are proved in Section~\ref{sec:diag}.
 
 \section*{AI Usage}
 OpenAI Dot (Astra 6.3, Max reasoning) developed the signed reduction and residual proofs and drafted the note and exact verification code.

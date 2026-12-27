@@ -54,11 +54,8 @@ The exact rank of \(A\) is 23. For each of its ten dependent rows, subtract the 
 
 ## 3. Interval certificates
 
-Replay with SymPy and Node.js:
-~~~sh
-python3 generate_hendecagon_tables.py | node verify_hendecagon.js
-~~~
-The first command constructs all polynomial tables exactly and verifies the geometric identities in §§1, 2 and 4. The second uses directed-rounded interval arithmetic at a fixed-point precision of 100 bits. Floating-point operations only propose chart centers, preconditioners and box widths. All successful checks use intervals with integer endpoints in units of \(2^{-100}\).
+The exact finite calculation proceeds in two stages.
+The first stage constructs all polynomial tables exactly and verifies the geometric identities in §§1, 2 and 4. The second stage uses directed-rounded interval arithmetic at a fixed-point precision of 100 bits. Floating-point operations only propose chart centers, preconditioners and box widths. All successful checks use intervals with integer endpoints in units of \(2^{-100}\).
 
 For a closed parameter interval \(T\) with midpoint \(m\), let \(U\) be the proposed \(h\)-box, \(h_*\) its proposed center and \(C\) the exact dyadic approximation to the inverse midpoint Jacobian. Set
 \[

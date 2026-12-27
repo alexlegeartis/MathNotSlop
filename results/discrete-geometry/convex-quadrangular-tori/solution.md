@@ -101,7 +101,7 @@ $$
 
 In each pair the function vanishes at the shared vertex $5$ and is strictly positive on the three other vertices of the first face and strictly negative on the three others of the second. Hence the faces meet only at vertex $5$. ∎
 
-This gives an embedding and completes the proof of Theorem 1. The accompanying [`verify.py`](verify.py) checks the incidence and sign tables using integers. Independently it subdivides each face by a diagonal and separates every pair of triangles by summing suitable signed determinants.
+This gives an embedding and completes the proof of Theorem 1. The incidence and sign tables admit an exact integer check. An independent check subdivides each face by a diagonal and separates every pair of triangles by summing suitable signed determinants.
 
 ## AI Usage
 OpenAI Dot found the construction, developed the proof, wrote the checker and drafted the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.

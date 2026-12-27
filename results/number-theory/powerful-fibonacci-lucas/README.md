@@ -17,3 +17,7 @@ The finite proof checks 798 terms with \(1\le n<400\): 735 exponent-one prime wi
 **AI Usage.** OpenAI Dot (Astra 6.3, Max reasoning) derived the reduction and prepared the certificate. The new argument is not Lean-formalized. See the note's Related Work for conditional finiteness, earlier perfect-power classifications, and the distinct bounded-support Lean result.
 
 **AI Reviewers.** A separate OpenAI Dot review checked the first-order local bounds and the hypotheses of the spectral estimate, and replayed the exact finite certificate.
+
+Run `python3 verify.py certificate.json`. The [verifier](verify.py) and [certificate](certificate.json) require no external libraries and use no probabilistic tests.
+
+Certificate SHA-256: `63497661ab0eae0a3a59292adf63033f60f8a3fc7435972dfc39083312f936eb`. Verifier SHA-256: `77b761feb33ad75b146604fa8b025b3f43609ac1dcbb0b128be79a74ae4fdee9` (preserved from original solution).

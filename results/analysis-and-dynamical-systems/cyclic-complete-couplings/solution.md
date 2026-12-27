@@ -51,24 +51,7 @@ $$
 
 *Proof.* Here is the full finite enumeration. Subtracting $\sigma(0)$ from all outputs preserves admissibility and every $N_\sigma$ by reindexing $v$. We therefore normalize each individual permutation to fix zero. This does not condition the putative law.
 
-Write $[A]$ for the collection of all translates of $A$. For each four-set there are nine distinct translates, since its translation stabilizer has order dividing both four and nine. With the notation $[A]$ the following pseudocode computes the histogram:
-
-```text
-count = empty counter
-for p in permutations of (1,2,3,4,5,6,7,8):
-    sigma = (0,p[0],...,p[7])
-    if any {sigma[r+3*j] mod 3 : j=0,1,2} has size < 3
-       for r in {0,1,2}: continue
-    L = 0
-    for r,s in {1,4,7} x {1,4,7}:
-        for (C,D) in [(A_r,B_s),(B_s,A_r)]:
-            for S in [C]:
-                if {sigma[x] : x in S} in [D]:
-                    L = L + c(r*s mod 9)
-    count[L] = count[L] + 1
-```
-
-The complete tally, also reproducible with the accompanying [verify.py](verify.py), is
+Write $[A]$ for the collection of all translates of $A$. For each four-set there are nine distinct translates, since its translation stabilizer has order dividing both four and nine. For the finite enumeration, let $\mathcal P$ be the set of permutations $\sigma$ of $\mathbb Z_9$ that fix zero and map every residue class modulo three bijectively onto the three residue classes modulo three. Sum the indicator of $L(\sigma)=\ell$ over $\sigma\in\mathcal P$. Each of the nine pairs $(r,s)\in\{1,4,7\}^2$ contributes $c(rs)$ times the sum, over the nine translates of each of $A_r$ and $B_s$, of the indicator that its image is a translate of the other set. The complete tally is
 
 $$
 \begin{array}{c|rrr}

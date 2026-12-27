@@ -30,3 +30,4 @@ excluded after 1,2,3: 0 29180 0
 
 The program compares the complete sets of exponent matrices constructed by two different enumerations. The two matrix totals on each line must agree. It halts with an error on a mismatch or any unresolved determinant. The exclusion totals count the first test at which the modular gcd becomes constant with a protected leading coefficient. The proof explains why this excludes every complex cross ratio, not just points in a finite field.
 
+[verify.cpp](verify.cpp) implements both exact enumerations described in the proof.

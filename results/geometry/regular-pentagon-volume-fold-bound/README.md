@@ -18,3 +18,5 @@ With Node.js and Python 3 with SymPy installed, replay:
 The independently replayed cover has 151 accepted ordinary intervals for the four-ring case, 3,390 for the five-ring case, and four endpoint or transition checks. Numerical proposals do not enter the proof tests.
 
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
+
+[Supplementary reproducibility details](reproduction.md).

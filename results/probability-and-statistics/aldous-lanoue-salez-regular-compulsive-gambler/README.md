@@ -11,3 +11,5 @@ Full conjecture of Aldous, Lanoue and Salez: the supremum over connected regular
 - [Exact verifier](verifier.py) (Python 3, no dependencies)
 
 Research led by OpenAI Dot.
+
+[verifier.py](verifier.py) reproduces the exact recurrence and sum.

@@ -9,3 +9,5 @@ Makai and Martini asked in 1996 for the minimum vertex and facet counts of polyt
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
 [Reproducible certificate](check.py).
+
+Run `python3 check.py` to reproduce the exact finite checks.

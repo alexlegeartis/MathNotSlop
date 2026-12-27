@@ -10,7 +10,7 @@
 \usepackage{slopnote}
 \begin{document}
 \begin{abstract}
-We determine all perfect powers of the form \(n!\pm m!\) with \(n>m>1\). Erd\H{o}s and Obl\'ath listed the three solutions in 1937 and conjectured that there were no others. An explicit prime estimate reduces their argument to a finite integer computation; the accompanying script checks that range.
+We determine all perfect powers of the form \(n!\pm m!\) with \(n>m>1\). Erd\H{o}s and Obl\'ath listed the three solutions in 1937 and conjectured that there were no others. An explicit prime estimate reduces their argument to a finite exact classification.
 \end{abstract}
 \maketitle
 
@@ -42,7 +42,7 @@ On the other hand the product of the distinct primes in \((u,m]\) divides \(P+\s
 \]
 This contradicts \(P+\sigma\le P+1\).
 
-For \(2\le m<1{,}000{,}002\), sieve the primes through \(1{,}000{,}001\). Let \(\ell_0\) be the smallest in \((m/2,m]\), let \(b\) be the number of such primes, and put \(e=\lfloor\log_2\ell_0\rfloor\). We have \(n\le2\ell_0-1<2^{e+2}\), so \(P+\sigma\le2^{(e+2)(2\ell_0-1-m)}\). The prime product is at least \(2^{eb}\). The accompanying Python script uses this integer comparison to discard \(m\) when \(eb>(e+2)(2\ell_0-1-m)\). For the remaining \(m\) it tries each permissible \(n\) and both signs, checking divisibility by all the primes in \((m/2,m]\). Only seven triples survive:
+For \(2\le m<1{,}000{,}002\), sieve the primes through \(1{,}000{,}001\). Let \(\ell_0\) be the smallest in \((m/2,m]\), let \(b\) be the number of such primes, and put \(e=\lfloor\log_2\ell_0\rfloor\). We have \(n\le2\ell_0-1<2^{e+2}\), so \(P+\sigma\le2^{(e+2)(2\ell_0-1-m)}\). The prime product is at least \(2^{eb}\). Discard \(m\) when \(eb>(e+2)(2\ell_0-1-m)\). For the remaining \(m\), test each permissible \(n\) and both signs, checking divisibility by all the primes in \((m/2,m]\). Only seven triples survive:
 \[
 (3,2,-),(3,2,+),(5,4,+),(8,6,-),(9,6,+),(12,10,+),(13,10,-).
 \]
@@ -54,8 +54,8 @@ On the diagonal the minus sign gives zero. When \(m\ge3\), an odd prime in \((m/
 \section*{Prior work}
 Erd\H{o}s and Obl\'ath gave the list of candidate solutions and proved finiteness using primes in \((m/2,m]\) \cite[Section~6, Satz~4]{eo}. Gawron used a similar prime-product comparison to prove finiteness for the perfect-power equation involving \(n!+m!\) \cite[Theorem~3.1 and Note~3.2]{gawron}. Here the explicit estimate and exact sieve finish the classification for both signs. The case \(m=1\) is outside the theorem.
 
-\section*{Reproducibility}
-Run \texttt{python3 classify.py}. It uses only the Python standard library and integer arithmetic. The script checks 632 pairs \((n,m)\) after the prime-product test and prints the seven survivors and all three solutions for \(n>m>1\).
+\section*{Exact verification}
+The finite enumeration checks 632 pairs \((n,m)\) after the prime-product test and yields the seven survivors and all three solutions with \(n>m>1\).
 
 \section*{AI usage}
 OpenAI Dot drafted the argument, text, and verification code. An independent GPT-6.3 Astra (Max) agent checked the prime cutoff and used a separate integer enumeration to reproduce the seven candidates.

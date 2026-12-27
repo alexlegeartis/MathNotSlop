@@ -19,3 +19,5 @@ python3 verify-rup.py 32 4 6 h46.rup.xz
 ```
 
 Both proof files also passed an independent DRAT-trim replay in forward RUP-only mode. The formula generator is [verify_upper.py](verify_upper.py).
+
+The lower-bound witness counts are reproduced with `python3 verify.py` using exact integer arithmetic.

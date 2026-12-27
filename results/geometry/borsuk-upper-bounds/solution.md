@@ -155,7 +155,7 @@ $$
 $$
 which decreases with $b$ and agrees with $F(\alpha,b_0)$ at the boundary. All cross-band squared distances are therefore bounded by $\max(2R^2(1+C),F(s,b_0))$. The remaining cap lies in the ball of radius $\sqrt{R^2-s^2}$ centered at $se_n$.
 
-The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<1$, $2R^2(1+C)<1$, $F(s,b_0)<1$, and $R^2-s^2<1/4$. For reproducibility, all comparisons can be made with rationals: enclose every positive square root between consecutive multiples of $10^{-6}$ by checking their squares. The accompanying [verifier](verify.py) checks these parameter inequalities with exact rational arithmetic; it does not search for a covering. Intersect the pieces with the original set and remove overlaps in any fixed order to obtain the partition.
+The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<1$, $2R^2(1+C)<1$, $F(s,b_0)<1$, and $R^2-s^2<1/4$. For reproducibility, all comparisons can be made with rationals: enclose every positive square root between consecutive multiples of $10^{-6}$ by checking their squares. These parameter inequalities are checked with exact rational arithmetic; no covering search is needed. Intersect the pieces with the original set and remove overlaps in any fixed order to obtain the partition.
 
 # Dimension six
 
@@ -228,7 +228,7 @@ $$
 since the corresponding expression decreases with both positive heights. For odd upper use $W=T,\ \nu=\sqrt{1-3d^2}$, giving $G<0.997$; for arbitrary top use $W=U,\nu=1$, giving $G<0.705$. Finally all points above $T$ jointly lie in the ball centered at $Te_6$ of radius $S(T)$, so squared distances there are $\le4S(T)^2<0.996$. This includes any overlaps of the odd upper and arbitrary top labels. All seams are accounted for by weak inequalities. With the 26 original and four extra labels every diameter is strictly less than one.
 
 
-The accompanying [dimension-six verifier](verify-six.py) checks the strict parameter inequalities by rational arithmetic with outward square-root enclosures.
+The strict parameter inequalities are checked by rational arithmetic with outward square-root enclosures.
 
 
 # Acute angular blocks and dimensions fifteen and higher
@@ -270,7 +270,7 @@ inside the original corner. At $x_i=0$ the remaining coordinates are nonnegative
 
 For an angular block of dimension one use the two rays. Products of the acute blocks are acute by adding dot products across orthogonal factors. Tolmachev's reduction [2, Proposition 3.3] now gives one cap in addition to the product count. For $n=15,16,17,18,19,20$, the block dimensions are respectively $7+7$, $7+8$, $8+8$, $8+9$, $9+9$, and $9+10$. Single blocks recover the bounds for dimensions eight through twelve; blocks $6+6$ and $6+7$ give $b(13)\le1937$ and $b(14)\le3433$, respectively, improving Theorem 2.
 
-For every $n\ge20$, compare to any factorization in [2, Theorem 3]. Replace its factors $88$ and $156$ by $78$ and $144$, respectively, using the same dimensions. When neither factor occurs, replace seven of the one-dimensional blocks by one seven-dimensional block; $78<2^7$. Thus the minimum of our product counts is strictly smaller than even the optimized bound in [2, Eq. (1.3)]. The [integer check](verify-acute.py) reproduces the tabulated product counts. The $20$-dimensional bound also improves the explicit Schramm bound quoted in [2, Eq. (1.2)]. The asymptotic comparison here is with Tolmachev's formula, not with Schramm's. $\square$
+For every $n\ge20$, compare to any factorization in [2, Theorem 3]. Replace its factors $88$ and $156$ by $78$ and $144$, respectively, using the same dimensions. When neither factor occurs, replace seven of the one-dimensional blocks by one seven-dimensional block; $78<2^7$. Thus the minimum of our product counts is strictly smaller than even the optimized bound in [2, Eq. (1.3)]. The tabulated product counts follow by exact integer arithmetic. The $20$-dimensional bound also improves the explicit Schramm bound quoted in [2, Eq. (1.2)]. The asymptotic comparison here is with Tolmachev's formula, not with Schramm's. $\square$
 
 
 # Dimension seven: forty-four pieces

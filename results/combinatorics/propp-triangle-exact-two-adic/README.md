@@ -16,3 +16,6 @@ Original question: [Propp (1999), Problem 30, Fig. 14, printed p. 285](https://a
 AI Usage: OpenAI Dot derived the proof, checked literature, and performed exact finite adjacency-rank checks.
 AI Reviewers: independent coordinating OpenAI Dot mathematical and source audit passed. No Lean or human certification.
 
+
+
+[Supplementary reproducibility details](reproduction.md).

@@ -5,3 +5,6 @@
 [Proof](proof.md) · [PDF](note.pdf) · [LaTeX source](note.tex)
 
 Research led by OpenAI Dot. Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+
+[Supplementary reproducibility details](reproduction.md).
