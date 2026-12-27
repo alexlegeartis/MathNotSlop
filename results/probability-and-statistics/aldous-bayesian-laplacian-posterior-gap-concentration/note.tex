@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp posterior spectral-gap concentration for Bayesian graph Laplacians (2018 context)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Aldous's questions about Bayesian spectral gaps inferred from Poisson edge counts. The posterior edge weights have an exact Gaussian-square representation, making the square root of the Laplacian gap Lipschitz with dimension-free constant. This gives sharp unconditional and conditional variance bounds. When the prior includes every possible pair, relative concentration is uniform even without assumptions on the underlying graph, because each edge contains an exponential prior component. We then separate posterior bias and random matrix fluctuations to obtain an explicit observation-time guarantee in terms of normalized unweighted Laplacian size and maximal effective resistance, and exhibit distinct sharp-order regimes.
+\end{abstract}
+\begin{slopquestion}
+Does the posterior random spectral gap concentrate near its expectation under weak assumptions, and how long is needed before it is close to the true gap?
+\slopquestionsource{D. Aldous, undated author page \emph{Spectral gap of Bayesian graph Laplacian}~\cite{aldousbayesian}, items (i) and (ii), linked to Aldous--Li's 2018 imperfect-network framework~\cite{aldousli}. The 2018 date refers to this linked context, not a separately verified first-post date. The frequentist spectral-gap stopping question is distinct.}
+\end{slopquestion}
+Let \(n\ge2\), let \(\mathcal E\) be a fixed potential undirected edge set containing a connected positive-rate graph, and orient each edge arbitrarily with incidence vector \(b_e=e_i-e_j\). Write \(H={\bf1}^{\perp}\), \(d=n-1\), \(L=\sum_e a_e b_e b_e^T\), \(\lambda_*=\lambda_{\min}(L|_H)>0\). Edge counts \(N_e(t)\) are independent Poisson of means \(t a_e\), with \(a_e\ge0\). The source's printed density \(s\mapsto t^{-1}p(N_e(t);st)\) is not normalized (integral \(t^{-2}\)); the flat-prior posterior has rate \(t\), and the Exp(1) prior matching the source's specified initial distribution has rate \(t+1\). We cover both: put \(s=t+\kappa\), with \(\kappa=0,\ t>0\) (flat) or \(\kappa=1,\ t\ge0\) (proper). Posterior weights, conditional on counts, are independent
+\[
+ A_e\mid N_e\sim{\rm Gamma}(N_e+1,\text{rate }s).
+\]
+Let \(L_t=\sum_e A_e b_e b_e^T\) and \(\Lambda=\lambda_{\min}(L_t|_H)\).
+
+\section*{1. Exact posterior and sharp scalar concentration}
+Conditionally, \(2sA_e\) is the sum of squares of \(2(N_e+1)\) independent standard real normals. Unconditionally, the weights are jointly in law as independent
+\begin{equation}
+ A_e=\frac{(G_{e1}+\sqrt{2t a_e})^2+G_{e2}^2}{2s}.             \tag{1}
+\end{equation}
+Indeed, for \(\theta<1\) the mgf of \(sA_e\) from the conditional gamma law and Poisson mixing equals
+\((1-\theta)^{-1}\exp[t a_e\theta/(1-\theta)]\); the shifted Gaussian square has precisely this mgf. These are exact fixed-time representations.
+
+In either representation write \(Y=\sqrt\Lambda\) as the smallest singular value on \(H\) of the row matrix with rows \((g_{e,j}+c_{e,j})b_e^T/\sqrt{2s}\), where the \(c_{e,j}\) are the shifts or zero. Comparing the minima over unit vectors,
+\[
+ |Y(g)-Y(g')|\le\frac{1}{\sqrt{2s}}\sup_{\|v\|=1,v\in H}
+ \left(\sum_{e,j}(g_{e,j}-g'_{e,j})^2(b_e^Tv)^2\right)^{1/2}
+ \le s^{-1/2}\|g-g'\|_2.
+\]
+Gaussian concentration and Poincaré therefore give
+\[
+ {\mathbb P}(|Y-\mathbb EY|\ge u)\le2e^{-su^2/2},\qquad
+ {\rm Var}(Y)\le s^{-1}.
+\]
+The bound on the a.e. gradient of \(Y\) implies \(\|\nabla\Lambda\|^2\le4\Lambda/s\), hence
+\[
+ {\rm Var}(\Lambda)\le4\,\mathbb E\Lambda/s.
+\]
+In the conditional centered Gaussian representation, \(\Lambda\) is even in every coordinate; its Hermite expansion has no degree-one term. The Gaussian Hermite spectral gap off constants and linear functions is \(2\), so \({\rm Var}(F)\le\frac12\mathbb E\|\nabla F\|^2\) in this class. Consequently
+\[
+ {\rm Var}(\Lambda\mid N)\le2\,\mathbb E(\Lambda\mid N)/s.
+\]
+All needed moments are finite by gamma moments or trace domination. Both variance constants are sharp: for a two-vertex one-edge graph, \(\Lambda=2A_e\), conditional variance/mean ratio multiplied by \(s\) equals \(2\), unconditional equals \(2(1+2ta_e)/(1+ta_e)\to4\).
+
+For \(m=\mathbb E\Lambda\) (or the conditional mean), \(\sqrt m-\mathbb EY\le\sqrt{{\rm Var}Y}\le s^{-1/2}\); thus
+\[
+ {\mathbb P}(|\sqrt\Lambda-\sqrt m|>s^{-1/2}+u)\le2e^{-s u^2/2}. \tag{2}
+\]
+In particular relative concentration holds whenever \(sm\to\infty\).
+
+\section*{2. Uniform full-pair concentration}
+Every posterior edge admits the coupling \(s A_e=\sum_{j=0}^{N_e}E_{e,j}\) with independent Exp(1) marks. If \(\mathcal E\) is all unordered pairs, then \(L_t\succeq s^{-1}M\), \(M=\sum_{i<j}E_{ij}b_{ij}b_{ij}^T\) with independent Exp(1). On \(H\), the complete unweighted Laplacian is \(nI\).
+Write \(b_e b_e^T=2P_e\) with \(P_e\) a rank-one projection. At \(\theta=1/2\), \(\log\mathbb E e^{-\theta E_e b_e b_e^T}=-(\log2)P_e\). The matrix Laplace bound~\cite{tropp2012} gives
+\[
+ {\mathbb P}(\lambda_{\min}(M|_H)\le n/2)
+ \le (n-1)\exp[-n((\log2)/2-1/4)].
+\]
+It follows uniformly in true weights and \(t\), even conditionally on every possible count array, that \(sm\ge(n/2)(1-(n-1)e^{-c n})\), \(c=(\log2)/2-1/4>0\). The relative coefficient of variation is \(O(n^{-1/2})\), and (2) gives exponential \(e^{-\Omega(n\epsilon^2)}\) relative tails on scales \(\epsilon\) above a sufficiently large multiple of \(n^{-1/2}\). This proves concentration near the posterior mean without any deterministic degree, sparsity or rate assumptions in the full-pair model. It does not ensure the mean is close to truth.
+
+This uniform conclusion need not hold on arbitrary known sparse supports. At \(t=1\) flat prior, join a singleton by one fixed unit-rate bridge to a clique of \(n-1\) vertices with true edge rates \(n^2\). The internal clique gap tends to infinity in probability: (1) and Gaussian tails give all internal weights at least \(n^2/2\) with high probability. The bridge posterior \(A\) has a fixed nondegenerate law. Testing the centered vector constant on the clique gives \(\Lambda\le A n/(n-1)\); for a minimizing vector decompose into that unit vector and a clique-zero-sum part. The latter norm tends to zero because its internal energy is at least the diverging clique gap times its squared norm, while \(A\) is tight. The bridge energy therefore tends to \(A\), so \(\Lambda-A\to0\) in probability and in mean by the upper bound. Relative concentration fails for these supports.
+
+\section*{3. Quantitative time to the true gap}
+On \(H\) put \(C_e=L^{-1/2}b_e b_e^TL^{-1/2}\), \(R_e=\|C_e\|=b_e^TL^\dagger b_e\), \(R=\max R_e\), \(U=\sum_e C_e\), \(\mu=\|U\|\). Here \(R\) is the maximum effective resistance over potential edges, and \(\mu\) the normalized unweighted-potential Laplacian norm. We have \(\sum a_e C_e=I,\ C_e^2=R_e C_e\).
+Let \(W_e=(G_{e1}^2+G_{e2}^2)/2\sim{\rm Exp}(1)\) and \(Q=\sum_e\sqrt{a_e}G_{e1} C_e\). From (1),
+\[
+ L^{-1/2}L_t L^{-1/2}=(t/s)I+\frac{\sqrt{2t}}s Q+
+                          \frac1s\sum_e W_e C_e.             \tag{3}
+\]
+Its mean is \((tI+U)/s\). The Gaussian matrix series variance parameter of \(Q\) is at most \(R\), since \(\sum a_e C_e^2\preceq RI\). Thus \(\|Q\|\le\sqrt{2Rh}\) except with probability \(2d e^{-h}\).
+For the centered prior contribution, on the range of \(C_e\), the log mgf of \(\theta(W_e-1)C_e\) is \(-\theta R_e-\log(1-\theta R_e)\le\theta^2R_e^2\) for \(|\theta|R\le1/2\), and zero off its range. Hence the sum of log mgfs is at most \(\theta^2 R\mu I\). The two-sided matrix Laplace bound gives
+\[
+ \|\sum_e(W_e-1)C_e\|\le2\sqrt{R\mu h}+2Rh
+\]
+except with probability \(2de^{-h}\); choose \(\theta=\min(\sqrt{h/(R\mu)},(2R)^{-1})\) in the tail bound. These two components in (3) need not be mutually independent; use a union bound. For \(h=\log(4d/\delta)\), with probability at least \(1-\delta\),
+\[
+ \|L^{-1/2}(L_t-\mathbb E L_t)L^{-1/2}\|
+ \le s^{-1}\big(2\sqrt{tRh}+2\sqrt{R\mu h}+2Rh\big).          \tag{4}
+\]
+The normalized bias is \((U-\kappa I)/s\). Thus the relative operator error against truth is bounded by
+\[
+ \frac{\mu+\kappa+2\sqrt{tRh}+2\sqrt{R\mu h}+2Rh}{s}.
+\]
+For \(0<\epsilon\le1\), \(t\ge\max\{8(\mu+\kappa)/\epsilon,\ 64Rh/\epsilon^2\}\) makes this at most \(\epsilon\): use \(s\ge t\), \(2\sqrt{R\mu h}\le\mu+Rh\). Therefore \((1-\epsilon)L\preceq L_t\preceq(1+\epsilon)L\), in particular \(|\Lambda/\lambda_*-1|\le\epsilon\). Since \(R\le2/\lambda_*,\ \mu\le n/\lambda_*\) for simple potential pairs, a universal sufficient time is
+\[
+ O\left(\frac{n}{\epsilon\lambda_*}
+       +\frac{\log(n/\delta)}{\epsilon^2\lambda_*}
+       +\frac{\kappa}{\epsilon}\right).
+\]
+This is a fixed-time statement for posterior draws, not a frequentist Poisson empirical-graph stopping rule.
+
+\section*{4. Distinct sharp-order regimes}
+In the true complete graph with weights \(1/n\), \(\lambda_*=1,\ R=2,\ \mu=n\). The posterior mean Laplacian on \(H\) is \((t+n)I/s\), so its bias is \((n-\kappa)/s\). At \(h=3\log n\), the ratio of (4) to that bias is \(O(\sqrt{t\log n}/n+\sqrt{\log n/n}+\log n/n)\). If \(\epsilon n/\log n\to\infty\) and \(t\le n/(4\epsilon)\), the ratio tends to zero while the bias exceeds \(3\epsilon\) for large \(n\). Therefore with probability tending to one the posterior gap overestimates the true gap by more than \(\epsilon\). This exhibits the \(n/\epsilon\) prior-bias scale.
+
+For the known-support true unit star (\(\lambda_*=1\)), two leaf edges of posterior weight at most \(1-2\epsilon\) suffice for \(\Lambda\le1-2\epsilon\), by their difference vector. For \(0<\epsilon\le1/16,\ t\ge16\), put \(z=\sqrt{2t}\), \(v=\max(1,2\epsilon z)\). In (1), the event \(G_{e1}\in[-2v,-v], |G_{e2}|\le1\) implies
+\[
+ (z+G_{e1})^2+G_{e2}^2\le(z-v)^2+1\le(1-2\epsilon)z^2
+\]
+since \(2v\le z\) and directly \(2zv-v^2-1\ge2\epsilon z^2\) in both cases. Because \(s\ge t\), it implies \(A_e\le1-2\epsilon\), with probability at least \(c_0 e^{-16t\epsilon^2}\), using the normal density on the interval and \(v^2\le1+8t\epsilon^2\). If \(t\le(\log n)/(32\epsilon^2)\), independent star edges thus give at least two such deficits with probability tending to one.
+
+For smaller \(t\) the known-support star cannot give uniformly high accuracy either. Write \(W=sA_e\); its density is \(e^{-(t+w)}I_0(2\sqrt{tw})\) by the Poisson-gamma series. Since \(I_0\ge1\), each edge has a uniform positive probability of the same deficit for the proper prior \(0\le t\le16\), or flat prior \(0.1\le t\le16\). For flat \(0<t<0.1\), a necessary condition for relative gap accuracy is that \(\min_e W_e\in[l,u]\), \(l=t(1-\epsilon)(n-1)/n,\ u=t(1+\epsilon)\). Indeed \(\min A_e\le\Lambda\le n\min A_e/(n-1)\) by the star gap and one-leaf test. On \(0\le w\le2t\), the density is between \(e^{-0.3}\) and \(1\), using \(1\le I_0(x)\le e^x\). Thus for \(n\ge4\), \(F_t(l)\ge t/2,\ F_t(u)-F_t(l)\le t(2\epsilon+1/n)\), where \(F_t\) is the CDF of \(W\). The min of \(n-1\) independent copies falls in that interval with probability at most \(4\epsilon+2/n\), by \(m x(1-x)^{m-1}\le1\) for \(m=n-1\). High constant-confidence accuracy is impossible. These examples exhibit the \(\log n/\epsilon^2\) fluctuation term for known support.
+
+If the same true star has all-pair potential support, nonstar leaf-leaf weights are Exp(1)/s. For \(t\ge8n/\epsilon\), all sums \(B_i\) of such weights incident to individual leaves are at most \(\epsilon/4\) with high probability, by a gamma Chernoff bound and union bound \(n(2/e)^{n-2}\). In the additional regime \(t\le(\log n)/(32\epsilon^2)\), the two weak leaf test still yields \(\Lambda\le1-3\epsilon/2\), because the extra Rayleigh contribution is at most \(B_i+B_j\le\epsilon/2\). Hence fluctuation failure persists even after the dense-prior scale where this regime is nonempty. These are distinct sharp-order mechanisms, not a claim of exact graphwise or all-pair minimax optimal time in every regime.
+
+\section*{5. Scope and temporal coupling}
+The author page does not specify coupling of posterior draws across \(t\). The above claims are fixed-time. One compatible coupling uses a fixed independent uniform \(U_e\in(0,1)\) per edge and the \(U_e\)-quantile of its gamma posterior at time \(t\); the observed Poisson paths obey \(N_e(t)/t\to a_e\) a.s. Posterior means converge to \(a_e\) and variances vanish, so every interior quantile converges to \(a_e\). With this chosen coupling finite-graph gaps converge almost surely, by continuity of eigenvalues. Other couplings are not inferred. The linked framework and prior matrix probability inequalities are credited; no empirical or runtime claim.
+\section*{AI Usage}
+Research led by OpenAI Dot. The posterior representation, Gaussian gap bounds, prior baseline, effective-resistance time estimate and sharp-order examples were developed and checked algebraically with an AI research agent. No human peer review or formal kernel verification is asserted.
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical reviewer checked the source model, Gaussian Lipschitz/Poincaré bounds and sharp constants, full-pair baseline, matrix mgf bounds and star examples. No human or Lean verification claimed.
+\section*{Citation}
+Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
