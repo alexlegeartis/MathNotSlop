@@ -1,4 +1,8 @@
-import Minima
+module
+
+public import Minima
+
+@[expose] public section
 
 /-! Exact stable value using simultaneous rotation and translation. -/
 noncomputable section
@@ -39,8 +43,8 @@ def helix (k : ℤ) (hk : k ≠ 0) : Lift G where
   zder := by
     intro j s
     by_cases h : j = G.top
-    · simpa only [if_pos h] using (phase_deriv (turn G k) s).mul_const (G.R : ℂ)
-    · simpa only [if_neg h] using hasDerivAt_const s (0 : ℂ)
+    · simpa only [ite_eq_left h] using (phase_deriv (turn G k) s).mul_const (G.R : ℂ)
+    · simpa only [ite_eq_right h] using hasDerivAt_const s (0 : ℂ)
   wder := fun _ s ↦ hasDerivAt_const s _
   τder := fun s ↦ by simpa using (hasDerivAt_id' s).const_mul (k : ℝ)
   dzc := by

@@ -1,4 +1,8 @@
-import Variation
+module
+
+public import Variation
+
+@[expose] public section
 
 /-! Differentiation in the uniform tensor norm. For a normed space of tensor
 fields, evaluation on a velocity X is a continuous linear functional of norm

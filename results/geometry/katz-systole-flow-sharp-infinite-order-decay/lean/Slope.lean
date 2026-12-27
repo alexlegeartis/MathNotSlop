@@ -1,4 +1,8 @@
-import Curvature
+module
+
+public import Curvature
+
+@[expose] public section
 
 /-! The directional derivative of the actual infimum of energies. No minimizing
 curve at a later time is needed. The same calculation works for every uniform

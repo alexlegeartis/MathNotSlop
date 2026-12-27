@@ -1,6 +1,10 @@
-import Winding
-import Minima
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Winding
+public import Minima
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 /-! The projected class of a minimizing loop generates the circle fundamental
 group. The infinite order assertion in Winding concerns the product itself. -/
@@ -22,7 +26,7 @@ private lemma shift_inj : Function.Injective c.shift := by
 private lemma shift_class : (c.shift c.circleClass : ℝ) = c.k := by
   have h := cover.unop_fundamentalGroupToMulOpposite_smul (e := c.point) (γ := c.circleClass)
   change (c.shift c.circleClass : ℝ) + c.τ 0 =
-    ((AddCircle.isCoveringMap_coe (1 : ℝ)).monodromy c.circleClass c.point).val at h
+    ((AddCircle.isCoveringMap_coe (1 : ℝ)).monodromy c.circleClass.asHom c.point).val at h
   have t := c.translate c.point
   change _ = c.τ 0 + (c.k : ℝ) at t
   exact add_right_cancel ((h.trans t).trans (add_comm _ _))

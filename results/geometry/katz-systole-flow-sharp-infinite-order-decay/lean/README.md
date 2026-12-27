@@ -1,71 +1,95 @@
-# Sharp decay for the infimum of lifted lengths
+# Intrinsic systole decay along a Ricci flow
 
-This package checks the variational construction in [Theorem 1](../note.tex) in covering coordinates. The input to [`Katz.prescribed_angles`](Katz.lean) is just an integer $n \ge 3$, the $m=\lfloor(n-1)/2\rfloor$ angles in $[0,\pi]$, and $R>0$ satisfying $R\theta_j\le 1$ for each $j$. It constructs the model and proves an exact first variation. No Fourier bound, minimizing curve, holonomy bound, energy derivative or stable value is supplied as an input.
+[Theorem 1](../note.tex) realizes prescribed holonomy angles on a compact twisted quotient. The main Lean theorem is [`Katz.Twist.prescribed_ricci_flow`](SharpFlow.lean). Its only inputs are $n\ge3$, $m=\lfloor(n-1)/2\rfloor$ angles $\theta_j\in[0,\pi]$, and $R>0$ with $R\theta_j\le1$ for every $j$.
 
-**Scope.** Lean takes the infimum over all nonzero-winding lifts with $C^1$ coordinate functions on the real line, restricted to $[0,1]$, with the sphere constraint there and the specified twisted endpoints. Only values on this interval enter the integrals. The function `sys` is the infimum of **lengths**. Lean proves that its square equals the infimum of energies and that `stable` equals the infimum of length per absolute winding. Reparametrizing with speed plus $\varepsilon$ covers competitors that stop.
-
-In particular [`Katz.sharp_length_bound`](Latitude.lean) proves that every lifted loop of length $L$ and spherical length $P$ satisfies
+Lean constructs a metric $q$ and an actual short-time unnormalized Ricci flow starting at $q$. For **every** solution from this metric satisfying [`Flow.Solution`](RealFlow.lean), [`systole_estimate`](ActualFlow.lean) gives a constant $B\ge0$ such that, for all sufficiently small $t\ge0$,
 
 $$
-L^2\ge 1+\frac{P^4}{1+P^2}.
+\left|s(g(t))^2-\left(1-4t\sum_j\theta_j^2\right)\right|\le B t^2.
 $$
 
-For each $0\le P\le R\Theta$ a latitude in a plane of maximal angle realizes equality. [`Katz.length_realization`](Katz.lean) proves attainment at the pole and rigidity of the horizontal coordinates of every length minimizer.
+The formal conclusion also gives the right derivative. If any angle is nonzero, [`systole_decreases`](SharpFlow.lean) proves $s(g(t))<s(g(0))$ for every sufficiently small positive time. [`half_turn_decay`](SharpFlow.lean) attains $-4m\pi^2$ with the initial gap between the ordinary and stable lengths in $(0,\delta)$ for any $\delta>0$.
 
-The unconditional derivative of the squared length infimum is for the explicit affine metric expression `tangentLine`. Its coefficient comes from the normal-coordinate warped Ricci formula. [`Katz.tensor_derivative`](Tensor.lean) also proves the energy-infimum derivative for any family in a normed space of tensor fields with this initial value and derivative. Its hypotheses specify evaluation by linear functionals bounded by initial squared speed, continuity along lifted paths, the initial metric and Ricci evaluations, and differentiation in norm at zero. [`Katz.variation_derivative`](Variation.lean) alternatively takes a uniform relative first-order expansion on velocities. [`Katz.length_derivative`](Systole.lean) transfers the calculation to lengths, given `SpeedForm` at zero and for all small positive times. This asks for continuity along lifts, nonnegativity and homogeneity of degree two in velocity. Lean checks those conditions for `tangentLine`. None of the transfer theorems assumes anything about the moving minimum.
+## Conventions and scope
 
-[`Katz.quadratic_estimate`](Quadratic.lean) gives a quantitative version. Suppose the field has two time derivatives on $[0,L]$ when evaluated on each lifted velocity, with the initial metric and derivative above. Assume the absolute value of the second time derivative is at most $C$ times the initial squared speed, with continuity of the metric evaluation along each lift. Then for all sufficiently small $t>0$ the energy infimum $F(t)$ satisfies
+* The model is the smooth compact quotient of $S^{2m+d-1}\times\mathbb R$ by $(p,\tau)\mapsto(Ap,\tau+1)$, where $d=n-2m$. Lean uses the unit sphere with metric $R^2g_{\rm round}$. Its weight is $\|\operatorname{diag}(R\theta_j,0)p\|^2$, identical to the paper's weight on the sphere of radius $R$.
+* [`systole`](IntrinsicLength.lean) is the infimum of Mathlib's Riemannian `Manifold.pathELength` (via `metricPathELength`, converted to a real number) over **all** [noncontractible $C^1$ loops](TwistLoops.lean). A loop is the restriction to $[0,1]$ of a $C^1$ map $\mathbb R\to M$ with matching endpoint values. The homotopy test is inequality to the identity of the actual fundamental group. Endpoint derivatives may differ and the speed may vanish. No restriction to generators, specified homotopy classes or minimizing geodesics enters the definition.
+* [`InitialGeometry`](SharpFlow.lean) includes a smooth, noncontractible, periodic unit-speed systolic geodesic. Every shortest loop has winding $k=\pm1$ and generates $\pi_1$. For each shortest $C^2$ representative, Lean computes the actual Levi-Civita parallel transport on the quotient. In the normal coordinates given by the derivative of the projection, it acts as $A^{-k}$. [`normal_iff`](Holonomy.lean) identifies the whole normal space. [`active_plane`](Holonomy.lean) and [`rot_plane`](CyclicStable.lean) exhibit each nontrivial block as multiplication by $e^{-ik\theta_j}$. The upstream transport operator requires $C^2$ regularity. [`field_parallel`](HorizontalParallel.lean) also proves the parallel field equation along shortest $C^1$ lifts.
+* [`cyclicStable`](CyclicStable.lean) is the infimum of projected loop lengths divided by absolute nonzero winding. Its value is $(1+R^2\max_j\theta_j^2)^{-1/2}$. The paper explains the passage to the integral homology stable norm and the explicit diffeomorphism to $S^{n-1}\times S^1$. These identifications, extension to other conventions for rectifiable curves, the universal index bound, stable monotonicity and the separate Calabi-flow example are outside this Lean proof.
+* [Katz's undated page](https://u.cs.biu.ac.il/~katzmik/sgtdirectory/poincare.html) asks broadly for a nontrivial systolic phenomenon under Ricci flow. The formal theorem specifies the phenomenon proved here. It makes no claim of priority, prize availability or eligibility.
 
-$$
-\left|F(t)-\left(1-4t\sum_j\theta_j^2\right)\right|
-\le \big(C+(2K+C)^2\big)t^2,\qquad K=(n-2)/R^2+\Theta^2.
-$$
+## Proof map
 
-Lean derives the uniform remainder by the mean-value theorem twice, integrates it, and bounds the infimum using the fixed pole and the barrier for all curves. [`Katz.length_quadratic`](Systole.lean) gives the same result for the square of the length infimum for `SpeedForm` families. The constant can grow as $R$ decreases.
+Names below use the `Katz.Twist` namespace unless otherwise indicated.
 
-The paper supplies the smooth quotient and the identification of all essential classes via simple connectivity of the sphere, the identification of the lifted infima with the intrinsic and stable-homology systoles, the Levi-Civita and warped-product curvature identities, and short-time Ricci flow existence and smoothness. Lean proves infinite order in the actual product fundamental group and generation after projection to the circle. It does not compute the whole product fundamental group, solve the Ricci flow PDE, prove the general index-form theorem, formalize the Calabi example or establish prize eligibility.
-
-## Crosswalk
-
-| Step | Checked declaration |
+| Step | Where Lean checks it |
 | --- | --- |
-| Real and complex $C^1$ coordinates, prescribed deck endpoints, $H,V,q$ | [`Model`, `Lift`](Lift.lean) |
-| Infinite order by real-cover monodromy and generation on the circle | [`Lift.infinite_order`](Winding.lean), [`Lift.circle_generator`](Generator.lean) |
-| Shifted Parseval identity and mode comparison, including both signs of $\pi$ | [`twisted`](Twisted.lean) |
-| $V\ge k^2/(1+q)$, $H\ge q$ when $\lvert k\rvert=1$, and $V\ge 1/(1+H)$ for every lift | [`Lift.vertical`, `Lift.horizontal`, `Lift.barrier`](Lift.lean) |
-| Exact minimum and equality case, including zero angles | [`initial_minimum`, `Lift.min_iff`, `Lift.coordinates`](Minima.lean) |
-| Regularized arclength parameter, lengths and weighted energy infima | [`regular_clock`](Clock.lean), [`reparam_energy`, `weighted_length`, `sys_sq`](Length.lean) |
-| Sharp length inequality and its equality examples | [`Lift.length_deficit`, `Lift.shortest`](Shortest.lean), [`sharp_length_bound`](Latitude.lean) |
-| Initial and normalized lengths, first variation and quantitative bound for squared lengths | [`initial_length`, `normalized_length`, `length_line`, `length_derivative`, `length_quadratic`](Systole.lean) |
-| Helices at the largest angle, normalized limit and stable value | [`helix_energy`, `stable_formula`, `gap_limit`](Stable.lean) |
-| First and second derivatives of the vertical metric coefficient and trace on projected axes | [`mixed_formula`](Mixed.lean), [`trace_formula`, `Lift.Vric_le`](Trace.lean) |
-| Ricci expression bounded by $KH+TV$ and equality on the pole | [`Lift.totalRic_le`, `Lift.pole_totalRic`](Curvature.lean) |
-| Positive metric, deck isometry, vanishing warp differential, inverse deck blocks and active Ricci value | [`metric_positive`, `deck_isometry`, `Lift.warp_critical`, `Lift.return_block`, `Lift.active_ric`](Frame.lean) |
-| Energy comparison and right derivative of the infimum | [`Lift.support`, `squeeze`, `least_derivative`](Slope.lean) |
-| Uniform first-order transfer from velocity or tensor data | [`variation_derivative`](Variation.lean), [`tensor_derivative`](Tensor.lean) |
-| Quadratic bound from derivatives in time | [`TimeData`, `quadratic_estimate`](Quadratic.lean) |
-| All dimensions, all angles, and maximal decay with arbitrarily small positive gap | [`length_realization`, `lifted_realization`, `prescribed_angles`, `extremal_gap`](Katz.lean) |
+| Free, properly discontinuous, smooth action, compact quotient and covering | [TwistSpace](TwistSpace.lean) |
+| Positive smooth warp, isometric shifts and metric descent | [`initial_pull`](TwistMetric.lean) |
+| Simple connectivity of the cover, deck group, exhaustive lifting and infinite order | [`deckIso`, `all_lift`](TwistLoops.lean), [`projects_onto`, `essential_infinite`](SharpFlow.lean) |
+| Nonzero winding, rigidity and generator property | [Rigidity](Rigidity.lean) |
+| Riemannian length, regularized arclength, lifted coordinates and exact speed | [IntrinsicLength](IntrinsicLength.lean), [LiftCoordinates](LiftCoordinates.lean), [Clock](Clock.lean) |
+| Shifted Fourier estimate, $V\ge1/(1+H)$ and the sharp $L^2\ge1+P^4/(1+P^2)$ including equality examples | [Twisted](Twisted.lean), [Lift](Lift.lean), [Shortest](Shortest.lean), [Latitude](Latitude.lean) |
+| Stable length, matching projected helices, geodesic equation, parallel transport and return | [CyclicStable](CyclicStable.lean), [PoleGeodesic](PoleGeodesic.lean), [HorizontalParallel](HorizontalParallel.lean), [Holonomy](Holonomy.lean) |
+| Sphere Hessian from the projected connection and sharp vertical Ricci trace | [WarpDerivative](WarpDerivative.lean), [AmbientTrace](AmbientTrace.lean), [TangentFrame](TangentFrame.lean), [VerticalRicci](VerticalRicci.lean) |
+| Vanishing cross term by reflection and uniform horizontal bound | [Reflection](Reflection.lean), [RicciEstimate](RicciEstimate.lean) |
+| Joint smoothness, the full equation $\partial_t g=-2\operatorname{Ric}$ including the right derivative at zero, existence, and Taylor bound on the compact initial unit tangent bundle | [RealFlow](RealFlow.lean), [OnTwist](OnTwist.lean) |
+| Energy lower bound for all competitors and upper bound on the fixed geodesic | [`Katz.Lift.support`](Slope.lean), [ActualFlow](ActualFlow.lean) |
+| Dimension and angle quantifiers, together with the half-turn example | [SharpFlow](SharpFlow.lean) |
+
+[Katz.lean](Katz.lean) imports the results and prints their dependency reports. It also retains the earlier coordinate calculations and independent first-variation results, including the affine metric variation. The proof of [`realization`](ActualFlow.lean) uses the upstream Ricci-flow existence theorem, local isometry naturality of the Ricci tensor, and the geometric estimates above. Neither a Ricci evaluation nor an assumed quadratic error bound is an input.
 
 ## Replay
 
-Use Lean **4.33.1** (commit `819816b2e0a3`, Lake 5.0.0) with [Mathlib at 0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). From this directory run
+The project pins [Lean 4.36.0](lean-toolchain) (commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and [DifferentialGeometry 1.0.0](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f). The [upstream theorem](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean) supplies a positive lifespan, jointly smooth chart Gram matrices on $[0,T)$, and the tensor equation there for a smooth initial metric on a compact boundaryless Hausdorff manifold of positive dimension.
+
+Run these commands from this directory. The checked-in manifest fixes the dependencies. Building the geometric-analysis dependency from source is substantial. To use its optional release cache, insert the restore command below before `lake build`.
 
 ```sh
 export MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4
 MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-lake exe cache get $(awk '/^import Mathlib/ {print $2}' *.lean | sort -u)
 lake build
+lake env lean Katz.lean
 lake env python3 verify.py
 ```
 
-The last command recompiles all 20 local modules in a temporary directory and checks all 14 printed dependency lists. The shorter command `lake env lean Katz.lean` after the build prints them again. The construction and sharp length results give
+[verify.py](verify.py) checks all 40 local modules again in a fresh temporary directory with `lean -t 0`, verifies that all are reachable from the entry point, rejects unfinished proofs, and checks all 32 printed dependency reports. The selected upstream and local declarations can also be replayed with Lean's kernel checker after building.
 
-```text
-'Katz.length_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Katz.sharp_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Katz.lifted_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Katz.prescribed_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Katz.extremal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+```sh
+lake env leanchecker -v DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
+lake env leanchecker -v SharpFlow
 ```
 
-The verification concerns these mathematical declarations. [Katz's undated page](https://u.cs.biu.ac.il/~katzmik/sgtdirectory/poincare.html) poses a broad challenge and gives no formal award criterion.
+To repeat the direct source check of the upstream existence proof, run
+
+```sh
+lake env lean -t 0 .lake/packages/DifferentialGeometry/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean
+```
+
+### Optional release cache
+
+With Python 3.11+, `cat` and `zstd`, the [restore helper](restore_release.py) reads the four `differential-geometry-v1.0.0-build.tar.zst.part0{0,1,2,3}` files from [the upstream release](https://github.com/qinz1yang/differential-geometry/releases/tag/v1.0.0). Pass a directory containing those files, or download them first with the following commands.
+
+```sh
+parts=$(mktemp -d)
+release=https://github.com/qinz1yang/differential-geometry/releases/download/v1.0.0
+for i in 00 01 02 03; do
+  file=differential-geometry-v1.0.0-build.tar.zst.part$i
+  curl --fail --location --retry 3 "$release/$file" --output "$parts/$file" || exit 1
+done
+python3 restore_release.py "$parts"
+```
+
+The helper checks the upstream Git revision and all four SHA-256 digests, asks Mathlib's cache tool for the needed imports, then streams just the relevant upstream build artifacts into Lake's cache. Existing files are left untouched. The compressed parts take about 7.1 GiB. Our selective restore used about 2.6 GiB for DifferentialGeometry in addition to the toolchain and Mathlib. The local checks used these cached dependencies. An empty-directory test restored 37,950 files and compared all 2,530 upstream `.olean` files with the installed copies byte for byte. The replay above recompiles the local Lean sources. It does not rebuild the entire upstream library from source.
+
+### Selected dependency reports
+
+```text
+'Katz.Twist.prescribed_ricci_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Katz.Twist.half_turn_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Katz.Twist.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Katz.Twist.Up.holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialGeometry.RicciFlow.ricci_flow_short_time_existence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```

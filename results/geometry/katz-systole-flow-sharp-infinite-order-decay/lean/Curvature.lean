@@ -1,5 +1,9 @@
-import Trace
-import Minima
+module
+
+public import Trace
+public import Minima
+
+@[expose] public section
 
 /-! The warped-product Ricci expression evaluated on lifted velocities.
 The geometric convention behind the two contractions is explained in the note. -/

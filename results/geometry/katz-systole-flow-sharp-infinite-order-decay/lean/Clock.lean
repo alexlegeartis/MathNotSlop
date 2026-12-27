@@ -1,5 +1,9 @@
-import Lift
-import Mathlib.Analysis.Calculus.Deriv.Inverse
+module
+
+public import Lift
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+
+@[expose] public section
 
 /-! Regularized arclength parametrization. Adding ε before taking the primitive
 retains a C¹ inverse even if the original curve has stationary points. -/

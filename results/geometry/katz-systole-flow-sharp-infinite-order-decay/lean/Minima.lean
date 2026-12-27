@@ -1,4 +1,8 @@
-import Lift
+module
+
+public import Lift
+
+@[expose] public section
 
 /-! Exact equality, including all zero-angle coordinates. -/
 noncomputable section

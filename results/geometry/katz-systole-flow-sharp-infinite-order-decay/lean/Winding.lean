@@ -1,5 +1,9 @@
-import Lift
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Lift
+public import Mathlib.Topology.Homotopy.Lifting
+
+@[expose] public section
 
 /-! The lifted paths really do give infinite-order loops. Project onto the
 circle in product coordinates and compute monodromy in the real cover. -/
@@ -66,10 +70,10 @@ def loopClass : FundamentalGroup (Product G) (c.project 0) :=
 def circleClass : FundamentalGroup Circle1 ↑(c.τ 0) :=
   FundamentalGroup.map ContinuousMap.snd (c.project 0) c.loopClass
 
-private abbrev fiber := {r : ℝ // (r : Circle1) = ↑(c.τ 0)}
+abbrev fiber := {r : ℝ // (r : Circle1) = ↑(c.τ 0)}
 
 lemma translate (r : c.fiber) :
-    ((AddCircle.isCoveringMap_coe (1 : ℝ)).monodromy c.circleClass r).val =
+    ((AddCircle.isCoveringMap_coe (1 : ℝ)).monodromy c.circleClass.asHom r).val =
       r.val + c.k := by
   let p := c.loop.map (continuous_snd : Continuous (Prod.snd : Product G → Circle1))
   let cov := AddCircle.isCoveringMap_coe (1 : ℝ)
@@ -93,9 +97,9 @@ theorem infinite_order : ¬ IsOfFinOrder c.loopClass := by
   have e : c.circleClass ^ n = 1 := by erw [circleClass, ← map_pow, he, map_one]; rfl
   let r : c.fiber := ⟨c.τ 0, rfl⟩
   let cov := AddCircle.isCoveringMap_coe (1 : ℝ)
-  have ht (j : ℕ) : (cov.monodromy (c.circleClass ^ j) r).val = r.val + j * (c.k : ℝ) := by
+  have ht (j : ℕ) : (cov.monodromy (c.circleClass ^ j).asHom r).val = r.val + j * (c.k : ℝ) := by
     induction j with
-    | zero => rw [pow_zero, FundamentalGroup.one_def, cov.monodromy_refl]; simp; rfl
+    | zero => erw [pow_zero, FundamentalGroup.one_def, cov.monodromy_refl]; simp; rfl
     | succ j ih =>
       erw [pow_succ', FundamentalGroup.mul_def, cov.monodromy_trans_apply, c.translate, ih]
       push_cast

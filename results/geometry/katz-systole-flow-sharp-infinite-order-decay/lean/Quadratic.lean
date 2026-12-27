@@ -1,5 +1,9 @@
-import Variation
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Variation
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 /-! Quantitative variation. We take two derivatives in time on a closed
 interval, so the initial equation only needs a right derivative. -/
@@ -9,7 +13,7 @@ namespace Katz
 variable {m d : ℕ} {G : Model m d}
 
 /-- Two applications of the mean-value bound, without a Taylor-series hypothesis. -/
-private lemma remainder {L C : ℝ} (hC : 0 ≤ C) {f v a : ℝ → ℝ}
+lemma remainder {L C : ℝ} (hC : 0 ≤ C) {f v a : ℝ → ℝ}
     (hf : ∀ x ∈ Icc 0 L, HasDerivWithinAt f (v x) (Icc 0 L) x)
     (hv : ∀ x ∈ Icc 0 L, HasDerivWithinAt v (a x) (Icc 0 L) x)
     (ha : ∀ x ∈ Icc 0 L, |a x| ≤ C) {t : ℝ} (ht : t ∈ Icc 0 L) :

@@ -1,4 +1,8 @@
-import Twisted
+module
+
+public import Twisted
+
+@[expose] public section
 
 /-! C¹ lifts of nonzero winding on the round sphere times the line.
 The fixed real block has dimension d, ordinarily one or two. -/

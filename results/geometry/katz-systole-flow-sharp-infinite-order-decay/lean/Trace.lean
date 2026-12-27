@@ -1,4 +1,8 @@
-import Mixed
+module
+
+public import Mixed
+
+@[expose] public section
 
 /-! Trace in the projected ambient frame. Projecting the Cartesian basis onto
 the tangent hyperplane gives a Parseval frame, so no local choice of basis is needed. -/

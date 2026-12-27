@@ -1,4 +1,8 @@
-import Shortest
+module
+
+public import Shortest
+
+@[expose] public section
 
 /-! A sharp lower bound for total length at fixed spherical length P.
 It is attained for each P between zero and R times the largest angle. -/
@@ -20,8 +24,8 @@ def latitude (r : ℝ) (hr : r ∈ Icc 0 G.R) : Lift G where
   zder := by
     intro j s
     by_cases h : j = G.top
-    · simpa only [if_pos h] using (phase_deriv (G.θ G.top) s).mul_const (r : ℂ)
-    · simpa only [if_neg h] using hasDerivAt_const s (0 : ℂ)
+    · simpa only [ite_eq_left h] using (phase_deriv (G.θ G.top) s).mul_const (r : ℂ)
+    · simpa only [ite_eq_right h] using hasDerivAt_const s (0 : ℂ)
   wder _ s := hasDerivAt_const s _
   τder s := hasDerivAt_id s
   dzc := by

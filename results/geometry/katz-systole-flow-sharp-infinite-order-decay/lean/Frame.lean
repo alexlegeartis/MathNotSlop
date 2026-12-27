@@ -1,5 +1,10 @@
-import Generator
-import Variation
+module
+
+public import Generator
+public import Variation
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 /-! The isometry identifying the ends, and what it does to a constant
 horizontal field along a minimizing lift. -/
