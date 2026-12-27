@@ -7,3 +7,5 @@ An explicit pair of simple connected graphs of order n=6k+14, k≥4, is first di
 Original [entry and noncash prize](https://www.math.lviv.ua/szkocka/images/3/image189.jpg?download=1); related published question: [Kiefer–de Mel, arXiv:2510.20802](https://arxiv.org/abs/2510.20802). The source offers dinner at Szkocka. No award acceptance, eligibility or payment has been established.
 
 AI Usage: OpenAI Dot developed the proof. AI Reviewers: independent root-thread mathematical/topological review passed; no human or Lean review claimed.
+
+The same graph pairs give quantifier-depth lower bounds in two-variable counting logic: exactly n−6 for the infinite family, and at least N−11 for all N≥38. The previous benchmark is [Krebs–Verbitsky (2015), Theorem 4.6](https://arxiv.org/pdf/1407.3175#page=18).

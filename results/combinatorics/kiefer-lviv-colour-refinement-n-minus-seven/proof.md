@@ -3,6 +3,10 @@
 ## Theorem
 For every integer k≥4, two explicit simple connected graphs on n=6k+14 vertices have exactly n−7 rounds before colour refinement distinguishes their colour multisets, starting with uniform colour and refining on their disjoint union. The graphs have only degrees 2 and 3. Thus c=7 works for an infinite family.
 
+## Related Work
+
+Kiefer and de Mel cite the earlier quantifier-depth lower bound of Krebs and Verbitsky (2015) and exclude a first distinction at n−1. The construction modifies the Kiefer–McKay ladder.
+
 ## Construction
 Use pairs of vertices, labelled (P,0),(P,1), and matching edges between indicated pairs joining equal bit labels unless specifically twisted. A rung is the edge joining the two members of a pair. Three rows A,B,C each contain k+2 pairs at columns j=0,...,k+1. Let L=(A_0,B_0,C_0)=(S,X,Y), R=(A_{k+1},B_{k+1},C_{k+1}). Add one more pair M. Each row has matchings along successive columns. All internal pairs (j=1,...,k) have rungs except j=k and k−2, which instead have a chord matching between those two pairs in each row. M has a rung and matchings to X and Y. Add a matching R_A–R_B and a rung in R_C. Finally join vertex (S,0) to both vertices of X, and (S,1) to both of Y. No other edges. This gives G. Graph H differs only in the C-row chord between C_{k−2} and C_k, joining opposite bit labels instead of equal. Every pair in R has degree 2; every other vertex degree 3. All vertices distinct and no edge duplicates, k≥4. These are symmetric local modifications of the Kiefer–McKay 2020 ladder family S1^k001^kX1X1^k0 (their Theorem 18, Claims 19–20, pp.10–13; https://drops.dagstuhl.de/storage/00lipics/lipics-vol168-icalp2020/LIPIcs.ICALP.2020.73/LIPIcs.ICALP.2020.73.pdf). Our statement uses the explicit edges above (including the terminal rung) rather than relying on any possible typo in their string convention.
 
@@ -25,6 +29,12 @@ For all sufficiently large orders, including connected graphs: given N≥38, cho
 
 ## Source and context
 Sandra Kiefer's handwritten Lviv Scottish Book entry 3:189, 20 April 2026, asks for a fixed additive gap on an infinite family; the graph-pair definition and prize were directly checked. [Source](https://www.math.lviv.ua/szkocka/images/3/image189.jpg?download=1). Kiefer–de Mel, [arXiv:2510.20802](https://arxiv.org/abs/2510.20802), pp.39–40 explicitly leave this question open. Kiefer–McKay's 2020 ladder is credited above. The reward is dinner at Szkocka (noncash), subject to sponsor terms and recognition; no award claim.
+
+## Consequence for counting logic
+
+Let D(G,H) be the least quantifier depth of a sentence in two-variable first-order logic with counting that distinguishes G and H. With uniform colours in round zero and first unequal colour multisets in round t, D(G,H)=t+1. A round-t colour is defined by a one-free-variable formula of depth t ([Krebs–Verbitsky 2015, Lemma 4.1](https://arxiv.org/pdf/1407.3175#page=16)); one further counting quantifier distinguishes the unequal multiplicities. Conversely, in the two-pebble counting game (Lemma 4.2) Duplicator survives t rounds: first match round-(t−1) colours. At a subsequent step with r moves left, the stationary pebbles have equal round-r colour; partition by round-(r−1) colour and by equality or adjacency to the stationary vertex. Equal global and neighbourhood counts allow a class-preserving bijection, retaining atomic relations and the lower-depth colour. Hence no sentence of depth at most t distinguishes the graphs.
+
+Our pair gives D(G,H)=n−6 for n=6k+14 and D(G,H)≥N−11 for every padded N≥38, improving the n−8√n predecessor of Krebs–Verbitsky (Theorem 4.6). This is a consequence of the same construction, not a separate problem.
 
 ## AI Usage and AI Reviewers
 Research led by OpenAI Dot. Independent root-thread AI mathematical/topological audit passed, including the smallest case k=4 and exact-round argument. A separate finite diagnostic checked k=4..20,50; it is not a proof. No human peer review or Lean verification claimed.
