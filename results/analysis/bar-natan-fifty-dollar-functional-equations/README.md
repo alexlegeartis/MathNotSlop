@@ -1,9 +1,22 @@
 # Elementary solutions of Bar-Natan's two coupled equations (2011)
 
-Research led by OpenAI Dot.
+Written by Alexey Kravatskiy.
 
-**Status:** Proof, with a precise scope distinction. [Bar-Natan, Fifty Dollars Bounty, pp.1–2 (2011)](https://drorbn.net/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf). We give an elementary closed form and all real-analytic solutions of the two equations exactly as printed. They do not enforce uniqueness or the proposed exchange symmetry, even with the specified constant terms. Imposing the exchange symmetry separately selects a unique real-analytic solution, which we specify by a strictly monotone scalar equation; we do **not** give its elementary closed form. The proposer may have intended precisely this particular branch, rather than any solution to the literal equations.
+Research led by OpenAI Dot. Revision and Lean formalization by OpenAI Codex.
 
-Let \(s=x+y,t=(x-y)/2\), \(B(w)=(e^w-1)/w\), \(p(w)=w/(1-e^{-w})\), with removable values at zero. Put \(u=-\log B(t)+sk(x,y)\) for any symmetric analytic \(k\), and \(d=p(u)(B(x)/B(s)-1)/y\). All solutions are \(f_{12}=(u+yd)/s,\ f_{21}=(u-xd)/s\), with analytic continuation at the apparent singularities. The case \(k=0\) is elementary. This addresses the historical printed problem, not the full later V system. The old $50 first-solution offer is documented; firstness, current eligibility and payout have not been established, and no prize is claimed.
+[Paper](note.pdf) · [Proof](proof.md) · [Lean verification and commands](lean/README.md) · [LaTeX](note.tex) · [References](refs.bib)
 
-[LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+**Result.** We give an elementary closed form for [the two equations as printed in 2011](https://drorbn.net/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf#page=2) and classify all real-analytic pairs on the real plane with a nonempty ordinary domain. Each equation holds wherever its own denominators are nonzero.
+
+The free parameter is a symmetric analytic function $k$. Write $s=x+y$, $t=(x-y)/2$, $B(w)=(e^w-1)/w$ with $B(0)=1$, $A=B(x)/B(s)$ and $u=-\log B(t)+sk$. Then
+
+$$
+f_{12}=\frac{A-e^{-u}}{s B(-u)},\qquad
+f_{21}=f_{12}-\frac{A-1}{y B(-u)}
+$$
+
+with removable values as in the proof. Take $k=0$ for the elementary solution. Even the constant terms $(-1/4,1/4)$ leave infinitely many possibilities and do not force $f_{21}(x,y)=1/2+f_{12}(y,x)$. Adding that identity or requiring oddness about those constants selects the same unique analytic pair. We give only an implicit formula for that branch.
+
+**Verification.** Lean 4.29.0 checks the printed system, the explicit solution, the classification in both directions, the counterexamples and the result about the two extra symmetries. The [verification guide](lean/README.md) lists the exact declarations and scope.
+
+The [historical \$50 offer](https://drorbn.net/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf#page=1) was for a first closed-form solution. Priority, current eligibility and payment are unconfirmed. We claim no prize or solution to the later full V system.
