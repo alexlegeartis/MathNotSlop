@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Correctness of van Emde Boas's original stratified-tree procedures (1975)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the correctness of the three original, nonrecursive-representation pointer procedures of van Emde Boas: insertion, deletion and binary-neighbour computation. Rank induction on canonical subtrees explains all field updates, including the exceptional root of a top-subtree call and changes of centre activity. This is the correctness challenge in the 1975 paper; it is not a proof of the later recursive universe representation.
+\end{abstract}
+\begin{slopquestion}
+Section 5.2 of van Emde Boas's 1975 FOCS paper asks for a convincing recursion-induction proof of the correctness of its procedures, with a historical ten-dollar offer. The exact target is the pointer routines on printed pp.~81--82, under the definitions on pp.~78--80.
+\slopquestionsource{\href{https://users.cs.utah.edu/~pandey/courses/cs6968/spring23/papers/veb.pdf\#page=6}{van Emde Boas, Section 5.2, p.~80 (1975)}~\cite{veb1975}.}
+\end{slopquestion}
+
+\section{Representation and statement}
+The terminology and field names below refer to the original representation in Sections 4.2--5.2 of \cite{veb1975}. The data structure is the preallocated binary stratified tree, not the later recursive universe decomposition. A canonical subtree of rank \(q\) is a binary block of height \(2^q\); its lowest-level nodes are called projected leaves, and each is occupied if at least one present actual leaf lies below it. An occupied node can be an endpoint of a block without being an actual leaf of the tree. We write \(P(U)\) for the ordered set of occupied projected leaves of a canonical block \(U\), \(t\) for its root, and refer to its left and right sides. The source defines the four lower-side extrema fields at an active internal node and the flag \texttt{ub} for upper branching. An empty side has both extrema \texttt{nil}; an inactive node has undefined dynamic fields. The permanent sentinel \(n\) remains present, as in the source.
+
+\begin{theorem}
+Under the original representation, valid initial state and stated driver preconditions (insert an absent leaf; delete a present nonsentinel leaf; maintain the usual linked-list splice as specified but omitted from the listings), the three displayed procedures of Section~5.2 preserve all properness and field meanings and return their claimed binary-neighbour or extreme data. Each nonbase call performs one recursive call of rank one less.
+\end{theorem}
+
+This is an abstract correctness proof for the printed pointer routines, not a reconstruction of omitted drivers or a verification of a historical compiler.
+
+\begin{lemma}[Internal fields and centre activity]
+The proper internal nodes of a canonical block \(U\) of rank \(q\), excluding its root, have ranks less than \(q\) and their dynamic fields depend only on \(P(U)\). If \(q>0\), split \(U\) into the top block of rank \(q-1\), whose projected leaves are centres, and the lower blocks at those centres. Write \(D_c\) for the occupied projected leaves of \(U\) below centre \(c\), \(Q\) for the set of occupied centres, and \(Q_s\) for those on side \(s\) of \(t\). For any occupied centre \(c\in Q_s\),
+\[
+ \operatorname{active}(c)\iff |D_c|\ge2\text{ or }|Q_s|\ge2,
+ \qquad
+ \operatorname{ub}(c)=+\iff |Q_s|\ge2
+\]
+when \(c\) is active. The four extrema fields of an active centre are exactly the two minima and maxima of \(D_c\) on its two sides. An unoccupied centre is inactive. Proper internal nodes of the top block depend only on \(Q\); proper internal nodes of a lower block depend only on its \(D_c\).
+\end{lemma}
+\begin{proof}
+Rank-\(r\) levels are odd multiples of \(2^r\). The rank-\(r\) reach of a proper internal node in \(U\) consists of its whole lower block and the half of the upper block containing that centre, both inside the block of rank \(r+1\), itself contained in \(U\). Thus the activity test, upper flag and extrema are unaffected by branching below the projected leaves of \(U\) or at the excluded top endpoint. For a centre \(c\), the lower reach contains an internal branchpoint exactly when \(|D_c|\ge2\). Its upper half contains one exactly when \(|Q_s|\ge2\). Branching at \(c\) itself is counted in the former condition. This proves the claimed formulas directly from the source's reach and properness definitions. The interiors of the top and lower blocks are pairwise disjoint; their shared centres are leaves of the top and roots of the lower blocks. This gives the remaining assertion.
+\end{proof}
+A lower block containing at most one occupied projected leaf has no active proper internal node. If centre occupancy on a side changes by one, the only other centre whose activity or upper flag can change is its formerly sole or newly sole occupied centre. These facts will account for all field changes.
+
+The root is exceptional: its fields describe its own lower canonical subtree (of rank equal to its actual rank). For a bottom call, its rank equals the call rank and its fields are exactly the call's projected-leaf extrema. For a top call its actual rank is larger, so its fields can point to nodes below the projected leaves of the call. In particular, treating them as current projected endpoints in a top call would be invalid. The call contracts below explain why the published branches never do this.
+
+\paragraph{Binary neighbour.}
+For a queried endpoint \(x\) of \(U\), choose the smallest binary subtree containing \(x\) and some other occupied endpoint, excluding \(x\) itself. The child of that subtree not containing \(x\) is the sibling branch \(W\). The near endpoint is the minimum occupied endpoint of \(W\) if \(x\) is to its left, and the maximum if \(x\) is to its right. The opposite endpoint of \(W\) is its far extreme. Return \texttt{nil} if no other endpoint exists. This neighbour is an ordered predecessor or successor. If there are no other occupied endpoints on the side of \(t\) containing \(x\), then \(W\) is the opposite side. If \(x\) lies strictly outside its own side's occupied interval, the nearer endpoint of that interval is its binary neighbour. If its lower block contains another occupied endpoint, \(W\) lies entirely in that block. Otherwise projection of \(x\) to its centre finds the sibling branch in the top, and lifting the first and last occupied centres gives the extrema of \(W\). All statements follow from the lowest common ancestor of two endpoints and the order-preserving consecutive blocks.
+
+\section{Insertion (Section 5.2.1)}
+The inductive contract is as follows. Endpoint \(x\) is initially absent, \texttt{pres} is any occupied projected leaf on its side of \(t\) or \texttt{nil} if none exists, and \texttt{nobranchpoint} is true exactly when the side contains at most one occupied projected leaf before insertion. The proper internal fields are initially correct. The routine preserves them, updates the root extrema only if the root's rank equals the call rank, leaves the bottom root's upper flag to its caller, and returns the binary neighbour in the old projected set. Every top call is made with \texttt{pres} nonnil.
+
+\paragraph{Base case.}
+If \texttt{pres=nil}, the call is a bottom call, as is verified in the recursive branches below. Its side has no occupied endpoint, so all proper internal nodes there remain inactive after the insertion of one. Both extrema on that side become \(x\); the opposite-side near extreme is the neighbour returned. The other side is unaltered. A rank-zero block has just two projected leaves; an admissible insertion on an empty side always ends in this case.
+
+\paragraph{One old endpoint.}
+Otherwise suppose the old side has exactly one endpoint \(p\), so \texttt{nobranchpoint} is true. Let \(h_p\) and \(h_x\) be the respective centres of \(p\) and \(x\). The centre \(h_p\) was inactive by the lemma.
+\begin{itemize}
+\item If \(h_x\ne h_p\), both centres will be singletons below them and there will be two occupied centres on the side. The code creates their singleton fields and sets their upper flags to plus. It inserts \(h_x\) into the top block with witness \(h_p\) and true Boolean. Its proper internal data are then correct by induction. Both lower interiors remain inactive. The old neighbour of \(x\) in \(U\) is \(p\), which is the procedure's return independently of the recursive result.
+\item If \(h_x=h_p\), the top projected set is unchanged, and the centre must become active. Its fields are initialized for \(p\) with upper flag minus. Insertion in its lower block with appropriate same-side minimum and true Boolean satisfies the contract and returns \(p\), the neighbour in that lower block and in \(U\). No other centre changes.
+\end{itemize}
+
+\paragraph{At least two old endpoints.}
+Every occupied centre on the side is then active by the lemma: there are either two centres or one centre with at least two endpoints. Thus the literal test of the target centre \(h_x\)'s upper flag for being undefined tests occupancy correctly.
+\begin{itemize}
+\item If \(h_x\) is occupied, the call proceeds down to its lower block using the same-side minimum and the equality of its two extrema as Boolean (both nil means an empty side). Equality is exactly cardinality at most one, so induction applies. Activity and upper flag of \(h_x\) are unchanged, since its lower count increases and the top projection does not change. The lower returned neighbour is the neighbour in \(U\).
+\item If \(h_x\) is unoccupied, the old witness centre \(h_p\) is active and its upper flag is minus exactly when it was the unique occupied centre on the side. The procedure initializes \(h_x\)'s singleton fields, sets both upper flags plus, and inserts \(h_x\) in the top block with witness \(h_p\) and that saved Boolean. This updates the only formerly sole centre, if any; all other occupied centres already have plus. Induction returns an occupied neighbouring centre in the closest binary sibling branch of the top block. Lifting its minimum or maximum according to direction returns precisely the near endpoint of \(W\) in \(U\). The lower interior of \(h_x\) remains inactive.
+\end{itemize}
+Every top call explicitly passes the old occupied centre \(h_p\), never nil. By the lemma, the only proper internal changes are the recursive updates and the explained centre fields. For a matching-rank bottom root, the final comparison updates exactly the minimum if the new point is smaller, else the maximum if larger. For a top root, this final update is skipped, leaving the fields for the enclosing call. Temporary changes to centre fields before a top recursion are harmless: the centres are endpoints of that call, and only their static father pointers and positions enter its internal tests. This completes insertion induction.
+
+\section{Deletion (Section 5.2.2)}
+The deletion contract is that \(x\) is occupied and \(U\) has another occupied endpoint. Return an ordered pair \(p\le q'\) of surviving endpoints that are the minimum and maximum of the old sibling branch \(W\). The returned Boolean is true exactly when the side of the current root containing these survivors contains a single surviving projected endpoint. This is equivalent to absence of a branchpoint along the root-to-\(p\) path excluding the root after deletion (the source's wording). If the deleted point was alone on its side, the survivor side switches to the opposite side. Proper internal data and matching-rank root extrema must be corrected; the bottom root upper flag is left to the enclosing context. Every top call has at least two occupied projected endpoints on the deleted side before deletion. This strengthened clause is necessary for the literal equality test on its potentially deeper root extrema.
+
+\paragraph{Base.}
+When the same-side root extrema equal each other, that side contains exactly \(x\). This equality is true only for a matching-rank bottom root: a top call has two distinct projected endpoints on the side, so its original deeper extrema cannot coincide. Clear those two extrema. The proper internal nodes on that side stay inactive. The opposite extrema are exactly the extrema of \(W\), and their equality gives the returned Boolean. At rank zero this is the only admissible pattern, so father indices are never negative.
+
+Otherwise the deleted side contains at least two points. The centre \(h_x\) is active and the code's overall minimum and maximum of its lower block are equal exactly when \(D_{h_x}\) is a singleton.
+
+\paragraph{Singleton lower block.}
+Deleting \(x\) empties that block. The current side has an additional occupied centre, so a top recursion deleting \(h_x\) satisfies the strengthened contract. By induction the top interior becomes correct. Its returned pair consists of the first and last occupied centres of the top sibling branch, and its Boolean says exactly whether one centre remains on the deleted side. The literal clearing of \(h_x\) is appropriate; its lower interior was and remains inactive. If one centre \(h_p\) remains, the procedure sets its upper flag minus. The two returned extrema centres are then lifted to the minimum and maximum of their respective lower blocks; this is precisely the sibling branch of \(U\). Lifting is legitimate even if the surviving singleton centre is about to become inactive, since endpoints of the top recursion retain their dynamic lower fields until handled by the enclosing call. When the lifted extrema coincide and only one centre remains, clear that centre: it has one lower point and no upper branching. If instead its lifted extrema are distinct, it retains lower branching and the Boolean is changed to false. With several centres the other centre flags are already plus and the Boolean is false. These are all changes required by the lemma.
+
+\paragraph{Nonsingleton lower block.}
+When \(D_{h_x}\) contains at least two points, deleting \(x\) leaves the centre occupied. Its lower call satisfies the deletion contract; its returned pair already belongs to the sibling branch in \(U\). If its Boolean is true, the side of that lower root containing \(p\) has one survivor. For the caller's root side to contain only one survivor, two additional conditions are necessary and sufficient:
+\[
+ \operatorname{ub}(h_x)=-,\qquad
+ \text{the opposite side of }h_x\text{ has no occupied endpoint}.
+\]
+The printed nested test uses exactly the upper flag and the opposite-side minimum (source's \texttt{yourmin}) for these conditions. If both hold, clear \(h_x\) by the lemma and retain true; otherwise preserve its activity and return false. If the lower Boolean is already false, at least two endpoints remain below \(h_x\); no clearing is needed and the Boolean remains false. Top occupancy is unchanged, and no other centre fields change.
+
+In both nonbase cases the deleted side remains occupied. At a matching-rank root, the literal final assignment sets its minimum to \(p\) if the deleted point was its minimum, and its maximum to \(q'\) if the deleted point was its maximum. These are the new extrema: if \(x\) was the minimum, the sibling branch lies to its right and its near endpoint \(p\) is the successor, and similarly for the maximum. Neither extreme changes when \(x\) was interior. A top recursion skips the final root update, leaving it to the outer matching-rank call. Its root's old fields have not yet been changed by that outer call; nor are they changed by another top call sharing that root. The root equality test is therefore valid even if manual centre updates have been made. This proves deletion induction.
+
+\section{Neighbour computation (Section 5.2.3)}
+The call contract is that \texttt{pmin}, \texttt{pmax} are the exact minima and maxima of the queried side in \(P(U)\), both nil if empty. Endpoint \(x\) may be occupied or absent. Return the binary near endpoint or nil if no other endpoint exists, without modifying state.
+
+The base that reads an opposite-side root field applies on an empty side or a side containing just \(x\); this base cannot occur in a top call. Indeed a top call is made only when the query's lower block has no other occupied point, and the enclosing call has already ruled out an empty side or singleton-self side. If the target centre is empty, the parent side has some other occupied centre; if it is singleton-self, the parent side has at least one other occupied centre. These properties survive each further top call, by the same reasoning. Thus any use of an opposite-side root field is at a matching-rank bottom root. The returned near endpoint is then correct by the binary-neighbour characterization. If there are no others at all, the opposite field is nil.
+
+The two further base branches, for \(x\) strictly below the own-side minimum or above the maximum, return the relevant endpoint of that side. These comparisons use explicit \texttt{pmin}, \texttt{pmax}, valid at top roots too. Rank zero always ends at one of these bases.
+
+Otherwise \(q>0\), the query lies in its own side's occupied interval, and its side is not singleton-self. Its centre cannot be inactive but occupied: that would mean it was the sole centre on its side with exactly one endpoint below, and a previous base would have applied. If its centre is inactive or its lower extrema are both \(x\), then the target lower block has no other occupied endpoint. Project to the top and recurse with the fathers of the explicit \texttt{pmin}, \texttt{pmax}, which are the first and last occupied centres on the side by order preservation. The returned centre is active: if the target is occupied singleton there is another occupied centre, and if empty the earlier range shortcuts imply that occupied centres straddle the target. Thus there are at least two occupied centres on the side. The printed direction test lifts the returned centre's appropriate minimum or maximum, hence returns the near endpoint in \(U\) without dereferencing any inactive centre. In the remaining branch the target lower block contains at least one other occupied endpoint; its centre is active and its correct same-side extrema are passed to the lower recursion. The sibling branch lies inside it, so induction gives the desired neighbour. There are no writes in any branch.
+
+\section{Initialization and overall operations}
+The precomputed father relations of Section~5.1 follow immediately from the definition: every proper ancestor of a node \(v\) is its parent \(w\) or an ancestor of \(w\). Thus the first ancestor of rank at least \(j\) is \(w\) when its rank is at least \(j\), and otherwise \(w\)'s first ancestor of rank at least \(j\). Binary midpoint positions, levels, ranks and powers require only the stated static tree arithmetic.
+
+Start with present sentinel \(n\) alone, initialize the root's right minimum and maximum to \(n\), the other extrema nil, and all proper internal nodes inactive, with nil predecessor and successor of the sentinel. This is precisely the representation assumed in Sections 4.2 and 5, so no insertion into an uninitialized empty root is required. The sentinel is never deleted. The root remains active by convention; its upper flag is not used by the recursive call tree. The induction above preserves all proper internal and relevant root fields. The source expressly delegates linked-list maintenance to the driver: splice the newly present leaf beside the returned predecessor or successor, or remove a known leaf and splice its former neighbours. This preserves membership and the order list; the requested minimum, maximum, predecessor and successor follow from the maintained fields and binary neighbour, using the adjacent list pointer when necessary. Empty user sets are accommodated by the sentinel.
+
+Each nonbase call makes one recursive call of rank one less and performs bounded primitive pointer work. The original \(O(\log\log n)\) bound per operation and preallocated storage model follow; this is not a new speedup.
+
+\section{Related Work and verification}
+As supplementary checks, an independent exact transcription exhaustively tested all sentinel-containing subsets for \(n=4\) and \(n=16\), all query positions and admissible insertions and deletions: 56 and 1,015,808 checks passed respectively. An independent reviewer checked the source and proof, including additional \(n=2\) tests and sampled \(n=256\) states. These tests are not the correctness argument, which is the rank induction above.
+
+The source credits implementation and debugging. The author's 1977 correspondence (published in facsimile in 2013) and historical retrospective explicitly distinguish the original challenge from Knuth's simpler later recursive representation; we adhere to the former \cite{veb2013correspondence,veb2013history}. The historical ten-dollar offer appears on printed p.~80 of the 1975 paper. Current standing, award or payment is unconfirmed. This proof neither introduces a new data structure nor verifies omitted driver code or a historical compiler.
+
+\section*{AI Usage}
+The mathematical derivation and independent finite tests were produced by OpenAI Dot. No human or proof-assistant certification is asserted.
+\section*{AI Reviewers}
+An independent OpenAI research agent reviewed the primary listings and mathematical proof and replayed the finite checks.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
