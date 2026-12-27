@@ -56,21 +56,11 @@ $
 $
 and its denominator is $3691/11000$. In particular $H<132\log2$. For an independent check of this last rounding, use $\log59<4.0776$, $0.6931<\log2<0.6932$ and $\log3<1.0987$; the rational upper bound for the displayed quotient is less than $132\cdot0.6931$. These elementary logarithmic bounds also follow by range reduction to $[1,2]$ and the identity $\log q=2\sum_{j\ge0}v^{2j+1}/(2j+1)$, $v=(q-1)/(q+1)$, with its geometric tail bound.
 
-Consequently $4^y<x^y\le e^H<2^{132}$, so $y<66$. If $y<11$, it already lies in the same range. The full residual box is $5\le x<y\le65$ with both bases odd and coprime. The following complete certificate uses exact integer arithmetic:
-    
-    from math import gcd, isqrt
-    tested = 0
-    for x in range(5, 66, 2):
-        for y in range(x + 2, 66, 2):
-            if gcd(x, y) != 1:
-                continue
-            v = x**y + y**x
-            if isqrt(v)**2 == v:
-                raise RuntimeError((x, y, v))
-            tested += 1
-    print(tested)  # 383
-
-The same finite box was replayed using independent BigInt binary integer roots; all 465 odd pairs were checked for coprimality, leaving 383 square tests and no hits. This completes the last branch and proves Theorem 1.
+Consequently $4^y<x^y\le e^H<2^{132}$, so $y<66$. If $y<11$, it already lies in the same range. The full residual box is
+\[
+  5\le x<y\le65,\qquad x,y\text{ odd},\quad \gcd(x,y)=1.
+\]
+There are \(\binom{31}{2}=465\) odd pairs, of which 383 are coprime. For every coprime pair form the exact integer \(v=x^y+y^x\) and its integer square root \(r=\lfloor\sqrt v\rfloor\) (characterized by \(r^2\le v<(r+1)^2\)). The complete finite certificate finds \(r^2<v\) for all 383 pairs. Independent integer-square-root computations of this box agree. This completes the last branch and proves Theorem 1.
 
 ## Related Work
 

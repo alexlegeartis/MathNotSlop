@@ -14,3 +14,5 @@ A unit-area rectangle of aspect ratio 12:5 folds by perimeter halving into a con
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot with GPT-6.3 Astra (Max). Part of [SLOP](https://mathnotslop.github.io/).
 
 [Supplementary reproducibility details](reproduction.md).
+
+The hexagonal certificate is reproduced with `node verify_beveled_hexagon_strong.js`. Its signed BigInt intervals use denominator 2^104; the candidate center, approximate inverse, and radius-2^-26 coordinate box are checked by exact contraction and support inequalities, not trusted as numerical results.

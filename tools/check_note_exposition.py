@@ -6,6 +6,7 @@ Matches are editorial candidates, not automatic errors: a programming language
 may be an essential part of the original problem, or occur in a genuine citation.
 """
 import argparse
+import hashlib
 import re
 from pathlib import Path
 
@@ -17,9 +18,22 @@ IMPLEMENTATION = re.compile(
 )
 
 
+# The original Merino–Mička–Mütze challenge is explicitly about code length.
+# Preserve only these reviewed statements of its requirement and result.
+CODE_LENGTH_PRIZE = "merino-micka-mutze-middle-levels-compact-gray-code"
+REVIEWED_PRIZE_LINES = {
+    "428ec6cf3943e1f20e4a6a4a299f189ecf07b23840dbb689a2f049a03a7e6fe4",
+    "40370ee48003a64ea7273296ef0229fe5a1194b6c71e688f3ea778250276f5e7",
+    "a4cdf1762955a682b9db20794e2208948097c473111af84bbd4beaa495802534",
+    "c23bec1c4c74a18016ddb31e42ae3e42f92f6483999bdbfa4068d42a8d3734cf",
+}
+
+
 def inspect(path):
     for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if IMPLEMENTATION.search(line) and not line.lstrip().startswith("%"):
+            if path.parent.name == CODE_LENGTH_PRIZE and hashlib.sha256(line.strip().encode()).hexdigest() in REVIEWED_PRIZE_LINES:
+                continue
             yield n, line.strip()
 
 

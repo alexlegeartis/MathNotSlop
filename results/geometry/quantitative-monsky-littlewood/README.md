@@ -7,3 +7,4 @@ For every sufficiently large odd \(N\), there is a dissection of a unit square i
 
 [Proof PDF](note.pdf) · [Full proof](solution.md) · [LaTeX source](note.tex) · [Exact example check](verify.cjs)
 
+The literal length-192 order-nine example was independently replayed using BigInt arithmetic. Run `node verify.cjs` from this directory; this checks the example, not the distinct length-240 theorem.

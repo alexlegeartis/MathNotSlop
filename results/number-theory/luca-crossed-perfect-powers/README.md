@@ -17,3 +17,7 @@ Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github
 **AI Usage.** OpenAI Dot (Astra 6.3, Max reasoning) developed the reduction and ran an exact finite replay.
 
 **AI Reviewers.** Separate OpenAI Dot reviews checked the source statement, quadratic descent, and exact applicability of the main cited results.
+
+## Reproduction
+
+Run `python3 verify.py`. This standalone exact integer check retains the loops and integer square-root test formerly displayed in the proof, and additionally checks the full coverage: 465 odd pairs, 383 coprime pairs, no squares. A second independent replay used BigInt binary integer roots.

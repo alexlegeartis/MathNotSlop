@@ -36,7 +36,7 @@ Optional extensions: any set of length-two signed patterns, including all eight,
 
 ## Exact finite diagnostic
 
-Independent JS BigInt implementations of (i) signed exhaustive permutation enumeration using the source total order rank(a)=a for positive a and rank(−a)=2n+1−a, and (ii) compressed-extrema bounded-height joint polynomial recurrence with denominator subtraction all matched for each of the 28 two-pattern sets and n=0,…,5 (168 complete polynomial comparisons). Example n=3, S={12,1 barred2}: J=5u q²+2u q³+7u²q³+6u²q⁴+3u²q⁵+u³q⁶. Earlier major-only variant clipped at D=n(n+1)/2 also matched 140 complete polynomial comparisons n=0,…,4 after correcting an initial *diagnostic* erroneous reversal of the negative rank order. No numerical experiment required by proof.
+Independent exact integer calculations of (i) signed exhaustive permutation enumeration using the source total order rank(a)=a for positive a and rank(−a)=2n+1−a, and (ii) compressed-extrema bounded-height joint polynomial recurrence with denominator subtraction all matched for each of the 28 two-pattern sets and n=0,…,5 (168 complete polynomial comparisons). Example n=3, S={12,1 barred2}: J=5u q²+2u q³+7u²q³+6u²q⁴+3u²q⁵+u³q⁶. Earlier major-only variant clipped at D=n(n+1)/2 also matched 140 complete polynomial comparisons n=0,…,4 after correcting an initial *diagnostic* erroneous reversal of the negative rank order. No numerical experiment required by proof.
 
 ## Priority and provenance
 

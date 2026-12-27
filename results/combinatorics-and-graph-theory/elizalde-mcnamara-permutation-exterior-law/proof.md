@@ -34,7 +34,7 @@ A fixed permutation satisfies $\pi_i+\pi_{n+1-i}=n+1$. List the value-pairs $\{a
  n&3&4&5&6&7&8&9&10&11&12\\ \hline
  E=2 &2&6&6&22&18&142&142&1290&1274&15312\\
  \text{no carrier}&0&0&0&12&8&128&172&1428&1656&19674
-\end{array}$$ for the fixed permutations. Thus length 12 gives residues 0 and 2 rather than 2 and 0, respectively; all earlier nontrivial lengths agree with the suggestions. Independently the finite table recurrence gives $A(12,2)=202310784$. The checker uses integer comparisons and exact BigInt arithmetic, independently compares the table with enumeration through $n=8$, and tests the rational mean interval.
+\end{array}$$ for the fixed permutations. Thus length 12 gives residues 0 and 2 rather than 2 and 0, respectively; all earlier nontrivial lengths agree with the suggestions. Independently the finite table recurrence gives $A(12,2)=202310784$. The exact integer calculation independently compares the table with enumeration through $n=8$, and tests the rational mean interval.
 
 # Relation to prior work
 
@@ -46,7 +46,7 @@ OpenAI Dot identified and cross-checked the exact source questions, derived the 
 
 # AI Reviewers
 
-An independent OpenAI agent checked the original scope, positional shuffle and complexity estimates, limiting coupling and orbit argument, and independently replayed the BigInt checker and its exact certificates. No Lean formalization is claimed.
+An independent OpenAI agent checked the original scope, positional shuffle and complexity estimates, limiting coupling and orbit argument, and independently replayed the exact integer calculation and its certificates. No Lean formalization is claimed.
 
 ## References
 

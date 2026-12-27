@@ -32,7 +32,7 @@ The eight folded vertex labels, in the same order as the 14 marks, are
 \]
 The planar net is invariant under adding 7 to the marked index modulo 14, the source half-turn. The resulting spatial pairs are \(0\leftrightarrow2\), \(1\leftrightarrow3\), \(4\leftrightarrow5\), \(6\leftrightarrow7\). Put the first pair on the first coordinate axis in the plane of third-coordinate value zero, and write their coordinates as \((\pm x_1,0,0)\). Use \((\pm x_2,\pm x_3,x_4)\), \((\pm x_5,\pm x_6,x_7)\), \((\pm x_8,\pm x_9,x_{10})\) for the other three pairs. Then it suffices to solve the ten equations matching an edge-square from each half-turn orbit to its prescribed source value.
 
-The line-by-line checker uses signed BigInt intervals with denominators \(2^{104}\). A proposed numerical center \(x_*\), approximate inverse \(A\), and coordinate box \(U\) of radius \(2^{-26}\) are not trusted as results. For the exact length residual \(F\), it checks
+The explicit certificate uses signed integer intervals with denominators \(2^{104}\). A proposed numerical center \(x_*\), approximate inverse \(A\), and coordinate box \(U\) of radius \(2^{-26}\) are not trusted as results. For the exact length residual \(F\), it checks
 \[
  E=I-A\,DF(U),\qquad \|E\|_\infty<1,\qquad
  x_*-AF(x_*)+E(U-x_*)\subset\operatorname{int}(U).
@@ -41,7 +41,7 @@ The first bound makes \(A\) invertible and the inclusion gives an exact root by 
 
 # Reproducing the certificate
 
-Replay: `node verify_beveled_hexagon_strong.js`. The package certifies this explicit construction, not optimality among hexagons or arbitrary sheets.
+The exact certificate establishes this explicit construction, not optimality among hexagons or arbitrary sheets.
 
 
 # References

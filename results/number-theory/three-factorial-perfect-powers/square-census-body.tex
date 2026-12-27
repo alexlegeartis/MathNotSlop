@@ -25,13 +25,13 @@ For \(m=4,5,7\), the number in question is \(n!+A\) with \(A=25,121,5041\), resp
 
 The two survivors are verified directly: \(1+2!+3!=9\) and \(1+5!+6!=841\). The conclusion does not cover \(m>10^8\) or nonsquare powerful sums.
 
-\subsection{3. Reproduction}\label{reproduction}
+\subsection{3. Exact arithmetic certificate}\label{reproduction}
 
-The four commands below, run in the replay directory using Node.js, reproduce all coverage and survivor checks: \[
- \begin{gathered}
- \texttt{node square1m.js},\quad \texttt{node square10m.js},\\
- \texttt{node square100m.js},\quad \texttt{node fixed-square-shifts.js}.
- \end{gathered}
-\] The low and middle branches use exact integer operations in the safe \(\texttt{Number}\) range. The upper branch uses a fixed unsigned 64-bit WebAssembly residue multiplication when native JavaScript products might exceed that range. Its operands are less than \(100{,}015{,}000\), so a product fits well within 64 bits. The fixed-shift checker handles the same issue by splitting the multiplier into its half and its low bit. No randomized primality or square decision is used.
+The finite residue calculations in the disjoint ranges above use only exact
+integer operations. In the upper range, products of residue representatives
+have operands less than \(100{,}015{,}000\), so their products are less than
+\(2^{64}\). The fixed-shift check obtains the same exact residue by writing
+one multiplier as \(2a+b\) with \(b\in\{0,1\}\). No randomized primality or
+square decision is used.
 
 \textbf{AI usage.} OpenAI Dot and Astra 6.3 Max developed the independent replay segments; the full modular computations were reproduced, and the analytic exception was checked against the pinned source.

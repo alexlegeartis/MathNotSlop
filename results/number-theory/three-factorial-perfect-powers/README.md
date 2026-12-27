@@ -28,3 +28,7 @@ If \(1+m!+n!\) is powerful, with \(2\le m<n\), then \(n<25\cdot2^{4{,}000{,}000}
 Posted by Alexey Kravatskiy. Assisted by OpenAI Dot. Part of [SLOP](https://mathnotslop.github.io/).
 
 [Supplementary reproducibility details](reproduction.md).
+
+## Square-census reproduction details
+
+In the [square replay directory](square-replay/), run `node square1m.js`, `node square10m.js`, `node square100m.js`, and `node fixed-square-shifts.js` (separately, in any order). The low and middle branches use exact integer operations in the safe JavaScript `Number` range. The upper branch uses fixed unsigned 64-bit WebAssembly residue multiplication if ordinary JavaScript products might exceed that range; operands are less than 100,015,000. The fixed-shift check obtains exact products by splitting the multiplier into its half and low bit. All four commands and full outputs are also indexed in the existing replay README.

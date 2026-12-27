@@ -113,3 +113,10 @@ Part of [SLOP](https://mathnotslop.github.io/): Solving Small and Large Open Pro
 **AI usage:** OpenAI Dot with GPT-6.3 Astra (Max) assisted with the proof and finite-verification packages. **AI reviewers:** OpenAI Dot and an independent GPT-6.3 Astra (Max) run checked the analytic reductions, enumerative coverage and exact prime certificates. The ordinary and undefined-behavior-checked endpoint computations agree.
 
 [Supplementary reproducibility details](reproduction.md).
+
+## Additional reproduction details for the length-specific certificates
+
+- Nine consecutive factors: the `caps.py` component of the length-nine reproduction archive checks all twelve rational square-root and logarithm comparisons.
+- Six-factor Pell restriction: `length-six-verify.py` reproduces the sorted three-integer witness lines `n p i` and checks their SHA-256 digest `950c0faf5084479b4cde7b55f32d45434edef5e2e5091b643214df9776e669be`. The independent JavaScript replay used a larger seed region and obtained the same witnesses.
+- Six/seven consecutive factors: `pell-cap.mjs` in the reproduction archive checks all 90,219 indexed fields and 3,636,038 convergents.
+- Ten/eleven consecutive factors: `check_crt.py` reproduces the 1,208 residue classes and `check_upper.py` independently checks the exact field and convergent counts, congruences, and prime witnesses.

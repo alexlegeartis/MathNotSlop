@@ -12,3 +12,13 @@ Alexey Kravatskiy · 6 December 2026
 Theorems 1 and 2 give the bounds in dimensions 8–14. Theorem 3 gives the new bound in dimension six. Theorem 4 gives the acute angular construction and the bounds from dimension 15 onward. Theorem 5 gives the seven-dimensional bound. Run the Python files to check the parameter inequalities by exact rational arithmetic.
 
 The [full Lean replay](lean/seven-full/README.md) proves all fifteen bounds, including the Jung–Lassak placement used outside dimension 7. It uses Mathlib only.
+
+## Seven-dimensional exact certificate reproduction
+
+From this directory with Node.js:
+```sh
+for f in verify-seven/*.cjs; do
+  node "$f" || exit
+done
+```
+The seven-contact check (`verify-seven/seven-contacts.cjs`) uses 2046 exact rational checks. The eight-contact high-radius check (`verify-seven/eight-high.cjs`) evaluates 7,424 rational boxes and 178,192 inequalities. The middle-band check (`verify-seven/eight-middle.cjs`) uses outward fixed-point BigInt intervals at scale 10^9 and records 267 Gram calculations, 1157 terminal boxes and 6241 local arithmetic checks.

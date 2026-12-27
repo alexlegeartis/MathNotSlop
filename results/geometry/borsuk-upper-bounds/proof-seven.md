@@ -10,13 +10,7 @@ hyperrefoptions: hidelinks
 
 For every bounded diameter-one subset of seven-dimensional Euclidean space, 44 sets of strictly smaller diameter suffice. This is the proof appendix to [Improved Borsuk Upper Bounds in Low Dimensions](note.pdf), Theorem 5. The proof uses the acute six-dimensional angular cover in Theorem 4 of that note. The intermediate eight-contact case in the final section closes the gap left by the preceding radius ranges.
 
-The companion exact checkers can be replayed with Node.js:
-
-```sh
-for f in verify-seven/*.cjs; do
-  node "$f" || exit
-done
-```
+The companion finite certificates use exact arithmetic for the angular and contact-geometry inequalities below.
 
 # Angular cover with forty-three labels
 
@@ -106,7 +100,7 @@ All other proof and closure clauses are unchanged. For \(R=.651\), the two-ball 
 
 **Theorem.** A bounded set of diameter one in \(\mathbb R^7\) has a partition into at most 44 strictly smaller-diameter sets if some at most seven points of its closure support its minimum enclosing ball (i.e. their convex hull contains the ball center and all lie on the ball). The complete middle band between the preceding \(.651\) bound and the seven-contact Jung limit \(\sqrt{3/7}\) is included. This is not a universal bound in 7D: the centered contact simplex can need eight vertices.
 
-This proof uses the established 43-label angular cover \(K(6,17/200)\le43\) (the first section of this appendix), with one specific retained axis label. The precise rational arithmetic is replayable in verify-seven/seven-contacts.cjs (2046 checks).
+This proof uses the established 43-label angular cover \(K(6,17/200)\le43\) (the first section of this appendix), with one specific retained axis label. The rational arithmetic certificate consists of 2046 exact checks.
 
 ## Contact Gram geometry
 
@@ -187,7 +181,7 @@ Assign unsafe middle points with \(\xi>0\) to the cap, together with all points 
 
 # Eight sites at large circumradius
 
-**Theorem.** A compact diameter-one set \(X\subset\mathbb R^7\) of circumradius \(r\ge411/625=.6576\) can be divided into at most 44 sets of strictly smaller diameter. This lowers the all-contact high-radius threshold from the earlier \(\sqrt{7/16-1/2200}\approx.661094\). Together with the separate result for all supports of size at most seven and the low-radius result \(r\le.651\), the regime left to Section 4 is a minimal support with eight vertices and \(.651<r<.6576\). The replay `verify-seven/eight-high.cjs` checked 7,424 rational boxes and 178,192 inequalities.
+**Theorem.** A compact diameter-one set \(X\subset\mathbb R^7\) of circumradius \(r\ge411/625=.6576\) can be divided into at most 44 sets of strictly smaller diameter. This lowers the all-contact high-radius threshold from the earlier \(\sqrt{7/16-1/2200}\approx.661094\). Together with the separate result for all supports of size at most seven and the low-radius result \(r\le.651\), the regime left to Section 4 is a minimal support with eight vertices and \(.651<r<.6576\). The exact high-radius certificate checked 7,424 rational boxes and 178,192 inequalities.
 
 Use the definitions and contact identities from `the supporting-simplex section of this appendix` (the accompanying seven-contact proof), now with eight contacts spanning \(\mathbb R^7\), \(\lambda_0=p=\max_i\lambda_i\), and \(q=\min_i\lambda_i\). Put \(R^2=7/16\) by Jung. The minimal support must have eight vertices since \(r>\sqrt{3/7}\). Here \(\ell=1-2r^2\in[1/8,1081/8000]\); the weighted deficit row argument for eight contacts gives
 \[
@@ -212,7 +206,7 @@ For exact arithmetic cover \((q,p)\) by the intervals of mesh \(1/5000\) in the 
 
 **Theorem.** Every bounded diameter-one subset of \(\mathbb R^7\) can be partitioned into at most \(44\) sets of strictly smaller diameter. This improves the specialized \(45\) in Tolmachev, [Theorem 2](https://arxiv.org/html/2611.16775v1), and is not an exact value of \(b(7)\). Main new step: a thin/thick classification for the eight-contact simplex, even when the circumball radius is not near the Jung endpoint.
 
-**Dependencies.** Use the exact angular theorem \(K(6,.085)\le43\) and its retained \(-e_1\) axis from `the first section of this appendix`. This yields the original low-radius range; the standard lens margin \((1-2r^2)(1-B)/B>.085\), \(B=\sqrt{1-1/(4r^2)}\), holds up to \(r=.65128\) by the new exact check. The seven-contact theorem `the supporting-simplex section of this appendix` covers all \(X\) with a minimal support of at most seven sites. The upper shoulder `the large-circumradius section of this appendix` handles \(r\ge.6576\) even for eight contacts. These are all strict results. The only task below is eight contacts and \(.65128\le r\le.6576\). The companion `verify-seven/eight-middle.cjs` uses exact outward fixed-point BigInt arithmetic (scale \(10^9\)); 267 Gram calls, 1157 terminal boxes and 6241 local arithmetic checks replayed.
+**Dependencies.** Use the exact angular theorem \(K(6,.085)\le43\) and its retained \(-e_1\) axis from `the first section of this appendix`. This yields the original low-radius range; the standard lens margin \((1-2r^2)(1-B)/B>.085\), \(B=\sqrt{1-1/(4r^2)}\), holds up to \(r=.65128\) by the new exact check. The seven-contact theorem `the supporting-simplex section of this appendix` covers all \(X\) with a minimal support of at most seven sites. The upper shoulder `the large-circumradius section of this appendix` handles \(r\ge.6576\) even for eight contacts. These are all strict results. The only task below is eight contacts and \(.65128\le r\le.6576\). The middle-band certificate uses exact outward fixed-point arithmetic on the grid of denominator \(10^9\): 267 Gram calculations, 1157 terminal boxes and 6241 local arithmetic checks.
 
 ## Common lens and safety labels
 
