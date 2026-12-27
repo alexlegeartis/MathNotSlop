@@ -10,6 +10,8 @@ $$
 
 The formal conclusion also gives the right derivative. If any angle is nonzero, [`systole_decreases`](SharpFlow.lean) proves $s(g(t))<s(g(0))$ for every sufficiently small positive time. [`half_turn_decay`](SharpFlow.lean) attains $-4m\pi^2$ with the initial gap between the ordinary and stable lengths in $(0,\delta)$ for any $\delta>0$.
 
+For [Katz’s question](https://u.cs.biu.ac.il/~katzmik/sgtdirectory/poincare.html), the key point is strict decay on a compact manifold where **every essential loop has infinite order**. The formula determines the rate from the prescribed angles. The paper’s general index argument explains why no closed orientable manifold of the same dimension can have a more negative initial slope. The construction and the proof of strict decay do not use that argument.
+
 ## Conventions and scope
 
 * The model is the smooth compact quotient of $S^{2m+d-1}\times\mathbb R$ by $(p,\tau)\mapsto(Ap,\tau+1)$, where $d=n-2m$. Lean uses the unit sphere with metric $R^2g_{\rm round}$. Its weight is $\|\operatorname{diag}(R\theta_j,0)p\|^2$, identical to the paper's weight on the sphere of radius $R$.
@@ -53,7 +55,7 @@ lake env lean Katz.lean
 lake env python3 verify.py
 ```
 
-[verify.py](verify.py) checks all 40 local modules again in a fresh temporary directory with `lean -t 0`, verifies that all are reachable from the entry point, rejects unfinished proofs, and checks all 32 printed dependency reports. The selected upstream and local declarations can also be replayed with Lean's kernel checker after building.
+[verify.py](verify.py) checks all 40 local proof modules again in a fresh temporary directory with `lean -t 0`, verifies that all are reachable from the entry point, rejects unfinished proofs, and checks all 32 printed dependency reports. The selected upstream and local declarations can also be replayed with Lean's kernel checker after building.
 
 ```sh
 lake env leanchecker -v DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
@@ -65,6 +67,16 @@ To repeat the direct source check of the upstream existence proof, run
 ```sh
 lake env lean -t 0 .lake/packages/DifferentialGeometry/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean
 ```
+
+### Extra dependency audit
+
+[This standalone audit](audit/Dependencies.lean) inspects the transitive dependencies of the prescribed-angle and half-turn theorems, the upstream existence theorem, the normal-space and rotation lemmas, and the sharp length bound. It includes the constructors of inductive families and rejects any axiom outside the three listed below.
+
+```sh
+lake env lean --run audit/Dependencies.lean
+```
+
+With the pinned builds the audit found 100,271 declarations and only `propext`, `Quot.sound` and `Classical.choice`. It reads compiled declarations. The source checks and kernel replays above were run separately. An additional attempt to replay the entire selection at once in an empty kernel environment exceeded 16 GiB of memory. We make no claim of such a replay.
 
 ### Optional release cache
 
