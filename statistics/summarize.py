@@ -89,6 +89,13 @@ def summarize(events, cutoff, aliases=None, overrides=None):
             if o == "published_full_new":
                 published.add(k)
                 live_links[k] = e.get("publication_url") or e.get("note_path") or None
+            if e.get("novelty_status") == "prior_claim_pending":
+                # Earlier same-scope claim has not been verified. Preserve the proof
+                # receipt, but exclude the question from unqualified novelty counts.
+                verified.discard(k)
+                published.discard(k)
+                scientific[k] = "prior_claim_pending"
+                live_links.pop(k, None)
             if o in {"retracted", "prior_solved", "verified_known"}:
                 verified.discard(k)
                 published.discard(k)

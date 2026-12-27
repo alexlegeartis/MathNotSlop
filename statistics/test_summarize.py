@@ -32,6 +32,17 @@ class TestLedger(unittest.TestCase):
         out=summarize(events+[ev(5,"a","correction","retracted")],T,overrides={"4":{"outcome":"duplicate"}})
         self.assertEqual(out["published_full_new_questions"],0)
         self.assertEqual(out["current_scientific_status_counts"],{"retracted":1})
+    def test_pending_prior_claim_not_counted_as_new(self):
+        events = [ev(1, "a", "screen", "considered"),
+                  ev(2, "a", "attempt", "candidate", attempt_id="a1"),
+                  ev(3, "a", "publish", "published_full_new"),
+                  ev(4, "a", "correction", "unresolved", novelty_status="prior_claim_pending",
+                     prior_art_found_stage="after_publication")]
+        out = summarize(events, T)
+        self.assertEqual(out["distinct_attempted_questions"], 1)
+        self.assertEqual(out["published_full_new_questions"], 0)
+        self.assertEqual(out["verified_full_new_questions"], 0)
+        self.assertEqual(out["current_scientific_status_counts"], {"prior_claim_pending": 1})
     def test_alias_links_switch_and_resume(self):
         events=[ev(1,"a","screen","considered"),ev(2,"a2","screen","considered"),
                 ev(3,"b","screen","considered",screen_inferred=True),

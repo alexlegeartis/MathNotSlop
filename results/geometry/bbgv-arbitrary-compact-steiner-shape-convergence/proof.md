@@ -2,7 +2,7 @@
 
 **Original problem:** [Open Problem 6.2](https://flore.unifi.it/retrieve/e398c378-d220-179a-e053-3705fe0a4cff/shape-revision-A.pdf#page=11), Bianchi, Burchard, Gronchi, Volčič, Indiana Univ. Math. J. 61 (2012), 1695–1710. They ask whether arbitrary iterated Steiner symmetrizations converge in shape, with the common correcting isometries working for every compact seed.
 
-**Prior:** [Ulivelli 2026](https://arxiv.org/abs/2611.21167), Theorem 1.1, proves the convex-body case with square-summable rotation increments; Lemmas 2.3 and 3.1 supply the reflection-word average and local orbit lift. His compact-set extension concerns Minkowski symmetrization. Here we extend the result to all compact Steiner seeds through a summably perturbed linearization.
+**Prior:** [Ulivelli 2026](https://arxiv.org/abs/2611.21167), Theorem 1.1, proves the convex-body case with square-summable rotation increments; Lemmas 2.3 and 3.1 supply the reflection-word average and local orbit lift. His compact-set extension concerns Minkowski symmetrization. Here we give an independent proof for all compact Steiner seeds through a summably perturbed linearization. An earlier same-scope claim by [Deng, 27 November 2026](https://doi.org/10.5281/zenodo.24585439) was identified after our derivation. The [December 24 AIM review](https://github.com/MColbrook/AIM/blob/main/research/solution_reviews/2026-12-24-literature-sweep/820-review.md) records the same compact-seed scope and outstanding proof checks. We have not obtained the full earlier text for mathematical comparison; original-question priority is not asserted.
 
 ## Theorem
 
@@ -73,3 +73,4 @@ Now every subsequential limit of the aligned determining tuple lies in the orbit
 Let R_m K_m→L_K in Hausdorff distance. For each δ>0, |K_m^δ|≤|K_0^δ| by parallel inclusion and preservation of volume. By continuity of positive parallel volumes under Hausdorff limits, |L_K^δ|≤|K_0^δ|. Let δ↓0 to get |L_K|≤|K|. Conversely eventually R_m K_m⊂L_K^η for every η>0, so |K|=|K_m|≤|L_K^η| and η↓0 gives ≥. Equality and the same inclusion show |R_m K_m\L_K|→0; equal volumes imply the other difference tends to 0 too. This proves the claimed convergence in symmetric difference for every seed including null sets.
 
 AI Usage: OpenAI Dot located and checked the primary question, derived the parallel-set Gaussian mechanism and adapted the prior rotation proof. AI Reviewers: a separate root OpenAI Dot agent independently checked the complete source and proof, including common rotations and convergence in measure. No human refereeing or formal verification is claimed.
+
