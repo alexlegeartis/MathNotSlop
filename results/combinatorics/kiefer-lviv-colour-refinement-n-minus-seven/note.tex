@@ -1,0 +1,62 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Graph pairs distinguished in \(n-7\) rounds of colour refinement (2026)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each \(k\ge4\), we exhibit a pair of connected simple graphs on \(n=6k+14\) vertices whose colour multisets first differ after exactly \(n-7\) rounds of colour refinement on their disjoint union. The graphs have only degrees two and three. The construction answers Sandra Kiefer's fixed-additive-gap infinite-family question in the Lviv Scottish Book (2026). Padding also gives an all-order lower bound of \(N-12\) rounds for every \(N\ge38\).
+\end{abstract}
+\begin{slopquestion}
+Does there exist an infinite family of pairs of graphs, each graph on $n$ vertices, whose colour multisets first differ after $n-c$ rounds of colour refinement, for a fixed constant $c$?
+\slopquestionsource{Paraphrase of Sandra Kiefer, \href{https://www.math.lviv.ua/szkocka/images/3/image189.jpg?download=1}{Lviv Scottish Book, volume 3, p.~189, 20 April 2026}~\cite{kiefer2026lviv}.}
+\end{slopquestion}
+Colour refinement is performed simultaneously on the disjoint union, starting with uniform colours. The entry offers a dinner at Szkocka; no claim is made here about prize eligibility or acceptance.
+Kiefer and de Mel \cite[Conclusion, pp.~39--40 of the preprint]{kieferdemel2025} explicitly leave the constant-gap question open, report a lower bound of \(n-8\sqrt n\), and exclude a first distinction at \(n-1\).
+\section{Construction}
+Use pairs \(P=(P_0,P_1)\) of distinct vertices with bit labels \(0,1\). A matching between pairs joins equal bits unless stated otherwise; a rung joins the two members of one pair.
+There are three rows \(A,B,C\) each of \(k+2\) pairs, indexed by columns \(j=0,\ldots,k+1\), and one extra pair \(M\). Write \(S=A_0,X=B_0,Y=C_0\) and \(R_A=A_{k+1},R_B=B_{k+1},R_C=C_{k+1}\).
+\begin{itemize}
+\item Match consecutive pairs in each row. Give all internal pairs \(j=1,\ldots,k\) rungs except \(j=k-2,k\); instead match these two exceptional pairs by a chord.
+\item Give \(M\) a rung and match it to \(X,Y\). Match \(R_A\) to \(R_B\), and give \(R_C\) a rung.
+\item Join \(S_0\) to both vertices of \(X\) and \(S_1\) to both vertices of \(Y\).
+\end{itemize}
+There are no other edges. This defines \(G\). In \(H\) flip the matching on the single chord \(C_{k-2}C_k\), joining opposite bits. All terminal-column vertices have degree two, and all others degree three. Both graphs are simple and connected. There are \(2(3(k+2)+1)=6k+14\) vertices in each.
+The construction modifies the long-refinement ladder family of Kiefer and McKay \cite[Theorem~18 and Claims~19--20]{kiefermckay2020}, symmetrically in all three rows.
+\section{Exact distinguishing round}
+\begin{theorem}
+Starting with the uniform colour at round zero and assigning common refinement labels on \(G\sqcup H\), the first round with different colour multisets is \(n-7\).
+\end{theorem}
+\begin{proof}
+Each new colour remembers its old colour. Thus classes never merge, and a distinct old class identifies its contribution to any neighbourhood multiset independently.
+
+\paragraph{Column distinctions.}
+At round 1 precisely the terminal column \(R\) splits from the degree-three bulk. Number the columns by distance coordinate \(d=k+1-j\) from \(R\); the chord connects \(d=1\) and \(d=3\). At round 2 the column \(d=1\) splits. At round 3 columns \(d=2,3\) jointly split: each vertex has one neighbour in \(d=1\) and two in old bulk. At round 4 these two columns separate, since the former sees two neighbours in the joint class, the latter only one. Simultaneously \(d=4\) separates. Thereafter internal column \(d=5,\ldots,k\) separates at round \(d\), by the path connections. All separated column classes still agree across the three rows, including the chord. The remaining initial-column pairs \(S,X,Y\) and \(M\) stay together until round \(k+1\), when the initial column separates from \(M\), by its internal-column neighbour. At round \(k+2\), \(S\) splits from \(X\cup Y\): each \(X,Y\) vertex sees \(M\), while \(S\) sees two vertices in its own old initial-column class. Both bits in each pair remain equal. All labels coincide vertexwise between \(G,H\) during this phase.
+
+\paragraph{Row distinctions.}
+Once column classes differ, a row distinction propagates over a row matching in exactly one round: the neighbour in that other column identifies the row tag, and a rung merely repeats the old tag. More precisely, the next row partition at an internal column is the common refinement of its previous row partition and those of adjacent columns, including a chord neighbour where it exists. This holds while pairs remain monochromatic. The shortest row distance from initial to terminal column is \(k\), since the chord saves one step.
+The \(A\mid BC\) distinction starts at \(S,X,Y\) at round \(k+2\), and first reaches \(R\) at round \(2k+2\). Until then the terminal connecting matching and rung see the same terminal colour, and \(B,C\) cannot differ at any internal column or at \(X,Y\). At round \(2k+2\), \(R_A\) differs from \(R_B\cup R_C\). In the next round \(R_B\) sees \(R_A\), whereas \(R_C\) sees its own rung. Thus \(R_B,R_C\) separate at \(2k+3\), and this wave reaches \(X,Y\) exactly \(k\) rounds later. At the initial boundary no earlier \(B,C\) distinction can originate: \(X,Y\) see the same \(M,S\) colours and the respective adjacent-column colours. Consequently at round \(3k+3\) every pair is its own colour class, of size two in both graphs. Until this round both bits in \(S\) have identical multisets, since \(X,Y\) had the same old colour. No other pair can split internally first: all its inter-pair adjacencies are uniform when pairs are monochromatic. Corresponding labels in \(G,H\) agree.
+
+\paragraph{Individual distinctions.}
+At \(t_0=3k+4\) only the pair \(S\) splits internally, since its two vertices see two \(X\) and two \(Y\) neighbours respectively. Each pair is now its own class. Hence a split propagates along each ordinary or twisted matching in one round: both bits receive differing labels from the distinct neighbouring pair class. Rungs do not propagate splitting to other pairs. The exceptional \(S\)--\(X,Y\) edges never induce splitting at \(X,Y\), since both bits of each see precisely the same vertex of \(S\).
+Thus the first split time of a pair is \(t_0\) plus its distance from \(S\) in the matching graph, consisting of the path
+\[
+ S\ldots R_A,R_B\ldots X,M,Y\ldots R_C
+\]
+with one shortcut in each of the three rows. On the third row put \(U=C_{k-2}\), \(V=C_{k-1}\), \(W=C_k\). The first endpoint of its chord reached from \(S\) is \(U\), at path index \(3k+3\) before shortcuts and at distance \(3k+1\) after the first two shortcuts. It splits at time \(t_U=6k+5=n-9\).
+Throughout \(t\le t_U\), labels agree vertexwise in \(G,H\), because the only changed edges join pairs that have not individually split at the preceding round. At \(t_U+1\), \(V,W\) split; the new colours of \(V\) agree vertexwise, while the two new colours of \(W\) are swapped between \(G,H\). All other labels still agree, so the colour multisets still agree. At \(t_U+2\), each vertex of \(V\) sees a different \(W\)-neighbour colour in the two graphs. Its old colour identifies a single vertex in each graph; no vertex elsewhere or other neighbour can substitute for the \(W\)-colour, because the old pair classes are distinct. Hence the multisets differ for the first time, at \(n-7\).
+\end{proof}
+\section{All sufficiently large orders}
+For \(N\ge38\) put \(k=\lfloor(N-14)/6\rfloor\) and \(r=N-(6k+14)\in\{0,\ldots,5\}\).
+Adjoin \(r\) universal vertices forming a clique to both graphs. For \(r>0\), their degree \(N-1\) separates them from old vertices at round 1. Until the first distinction they have a common label across both graphs, since they see all other old and new vertices. Every old vertex receives the same additional multiset of \(r\) universal-neighbour labels. By induction the original refinement partition and cross-graph equality on old vertices is preserved: adjoining a common multiset to each update is injective. The exact distinction time stays \(6k+7=N-7-r\ge N-12\). This is an all-order lower bound, not an assertion that the same exact gap occurs in every residue class.
+\section*{AI Usage}
+OpenAI Dot developed the construction and proof and searched for relevant earlier results. Finite diagnostic checks for $k=4,\ldots,20$ and $k=50$ are not used in the proof.
+\section*{AI Reviewers}
+An independent OpenAI Dot review checked the source question, vertex count, boundary case $k=4$, and exact distinguishing time. No human peer review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
