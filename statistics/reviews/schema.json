@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review quality event",
+  "type": "object",
+  "required": ["event_id", "event_type", "timestamp_utc", "question_key", "attempt_id", "candidate_version", "review_id", "review_scope", "reviewer_role", "independence", "verdict", "issues", "effect", "discovery_event_ids"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {"enum": ["review", "adjudication", "control_selected", "control_completed", "later_defect"]},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "question_key": {"type": "string", "minLength": 1},
+    "linked_question_keys": {"type": "array", "items": {"type": "string"}},
+    "attempt_id": {"type": ["string", "null"]},
+    "candidate_version": {"type": ["object", "null"], "properties": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "git_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "source_path": {"type": "string"}}, "additionalProperties": true},
+    "review_id": {"type": "string", "minLength": 1},
+    "review_scope": {"type": "array", "uniqueItems": true, "items": {"enum": ["mathematics", "statement", "priority", "exposition"]}},
+    "reviewer_role": {"type": "string"},
+    "independence": {"type": "object", "required": ["different_researcher", "blind_to_previous_verdict"], "properties": {"different_researcher": {"type": ["boolean", "null"]}, "blind_to_previous_verdict": {"type": ["boolean", "null"]}, "different_model": {"type": ["boolean", "null"]}}},
+    "verdict": {"enum": ["pass", "fail", "hold", "unknown", "not_applicable"]},
+    "candidate_ready_before_review": {"type": ["boolean", "null"]},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["issue_id", "scope", "severity", "description", "adjudication"], "properties": {"issue_id": {"type": "string"}, "scope": {"enum": ["mathematics", "statement", "priority", "exposition"]}, "severity": {"enum": ["critical", "major", "minor", "unknown"]}, "description": {"type": "string"}, "proposed_fix": {"type": ["string", "null"]}, "adjudication": {"enum": ["confirmed", "false_alarm", "unresolved", "not_applicable"]}, "evidence": {"type": ["string", "null"]}, "missed_by_initial_review": {"type": ["boolean", "null"]}}, "additionalProperties": true}},
+    "effect": {"enum": ["unchanged", "revised", "held", "rejected", "corrected_after_publication", "unknown", "not_applicable"]},
+    "adjudication_basis": {"enum": ["independent_mathematical_check", "explicit_counterexample", "primary_source_comparison", "lean_kernel", "human_expert", "other", "unknown", "not_applicable"]},
+    "control_cohort": {"enum": ["prospective_random_pass", "legacy_random_published", "risk_targeted", "none", "unknown"]},
+    "control_selection_id": {"type": ["string", "null"]},
+    "source_version_same_as_reviewed": {"type": ["boolean", "null"]},
+    "elapsed_seconds": {"type": ["number", "null"], "minimum": 0},
+    "discovery_event_ids": {"type": "array", "items": {"type": "string"}},
+    "retrospective": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}
