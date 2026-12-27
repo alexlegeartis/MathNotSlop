@@ -10,7 +10,7 @@ $$
  c_*=\min_{t>1}\frac{\log t}{(1-1/t)^{3/2}}
  =1.95675586925582\ldots.
 $$
-The unique minimizer $t_*=2.14403284127551\ldots>1$ satisfies $2(t_*-1)=3\log t_*$. Numbers are illustrative; exact minimum is the theorem. The conjectured sharp value $2d^{3/2}$ is attained by the circumscribed cross-polytope, with vertices $\pm\sqrt d\, e_j$, and is still open here. The bound is unrestricted in number, lengths, centering and symmetry of vertices; only the comparison body $B_2^d$ is centered.
+The unique minimizer $t_*=2.14403284127551\ldots>1$ satisfies $2(t_*-1)=3\log t_*$. Numbers are illustrative; exact minimum is the theorem. The conjectured sharp value $2d^{3/2}$ is attained by the circumscribed cross-polytope, with vertices $\pm\sqrt d\, e_j$, and was subsequently established in the preprints of [Schejter](https://hexagonmath.org/2612.02491v2) and [Liu](https://hexagonmath.org/2612.04835v1), both first posted on 15 December 2026. The bound is unrestricted in number, lengths, centering and symmetry of vertices; only the comparison body $B_2^d$ is centered.
 
 * K. Bezdek and A. E. Litvak, “On the vertex index of convex bodies”, Adv. Math. 215 (2007), 626–641, DOI https://doi.org/10.1016/j.aim.2007.04.016, primary https://arxiv.org/pdf/1110.4334 (Conjecture B; Theorem 4.1 proves equality in dimensions two and three). Their general ball lower bound uses coefficient $1/\sqrt{2\pi e}$.
 * E. D. Gluskin and A. E. Litvak, “A remark on vertex index of the convex bodies”, GAFA Seminar, LNM 2050 (Springer, 2012), 255–265, https://www.math.ualberta.ca/~alexandr/OrganizedPapers/GLveinnew6.pdf (Eq. (4), §5), improves the unrestricted Euclidean coefficient to $1/\sqrt3$. It uses a one-sided norm inequality followed by a weighted map and an eigenflag of cube sections; the weighted polar map below is the same normalization in dual coordinates, and the new ingredient is exact per-index averaging in powers.
@@ -94,7 +94,7 @@ For the scalar minimum, differentiate $\log t/(1-1/t)^{3/2}$: its derivative has
 
 ## Exact isotropic case
 
-If $Q$ is scalar, the $j=d$ flag term alone gives the exact conjectural bound: at $s=d$, $F(d)\ge4d^2/S$ by Cauchy–Schwarz on the selected entries and their balancing complements, so $1\ge(d/S) F(d)\ge4d^3/S^2$. There is no argument that a minimizing unrestricted configuration must have $A$ scalar. The global theorem above uses no such assumption and does not close the remaining 2.16% gap. Prior sources concern either the smaller unrestricted Euclidean coefficient or stronger restrictions (equal norms/the squared norm sum), and are credited in their exact scope.
+If $Q$ is scalar, the $j=d$ flag term alone gives the exact conjectural bound: at $s=d$, $F(d)\ge4d^2/S$ by Cauchy–Schwarz on the selected entries and their balancing complements, so $1\ge(d/S) F(d)\ge4d^3/S^2$. There is no argument that a minimizing unrestricted configuration must have $A$ scalar. The global theorem above uses no such assumption and does not close the remaining 2.16% gap. When this note was first posted on 8 December 2026, prior sources concerned either the smaller unrestricted Euclidean coefficient or stronger restrictions (equal norms/the squared norm sum), and are credited in their exact scope.
 
 ## AI Usage
 
