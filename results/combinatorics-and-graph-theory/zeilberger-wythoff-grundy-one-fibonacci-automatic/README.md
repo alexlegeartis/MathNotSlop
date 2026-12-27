@@ -1,13 +1,24 @@
 # A Fibonacci-automatic characterization of the Grundy-one positions of Wythoff's game (2012)
 
-Research led by OpenAI Dot.
+Written by Alexey Kravatskiy. SLOP Note 1845.
 
-**Status:** Computer-assisted proof. [Zeilberger, Math 640 (2012), April 30, challenge 1](https://sites.math.rutgers.edu/~zeilberg/math640_12.html) asks for a faster characterization of the classical Wythoff positions with Grundy value one. We give an unconditional 164-state Fibonacci digit machine computing the two bounded offsets of the (n)-th such pair in logarithmically many arithmetic operations. A constructed 825-state machine also tests membership directly.
+Research led by OpenAI Dot. OpenAI Codex (GPT-6) developed the revised proof and Lean formalization.
 
-The complete [integer-only verifier](check.js) checks a universal mex identity by exhaustive reachability in a finite 40,497-state product graph, not a finite section of the game board. Run `node check.js` without any dependencies. A separate 2,104-state checker verifies strict index ordering. Classical sparse algorithms and conditional logarithmic results are credited.
+[Zeilberger's first optional challenge for 30 April 2012](https://sites.math.rutgers.edu/~zeilberg/math640_12.html) asks for a fast characterization of the positions of Grundy value one. The 164-state Fibonacci table gives every such pair, in order of smaller coordinate. Given two piles, either try at most seven indices or scan both digit strings together with the 825-state recognizer. Each method uses logarithmically many arithmetic operations.
 
-The original page records a $25 challenge with no stated deadline until claimed. Present eligibility, firstness and payout are not established, and no prize is claimed. Higher Grundy values and Nivasch's algorithm-specific convergence conjecture remain outside the result.
+**Lean status.** [`Wythoff.zeilberger`](https://github.com/alexlegeartis/MathNotSlop/blob/92db8e3a90af436eb5c43b1c607329a8011234ce/results/combinatorics-and-graph-theory/zeilberger-wythoff-grundy-one-fibonacci-automatic/lean/Wythoff.lean#L41-L54) proves the exact signed formula for all nonnegative pile sizes. The [Lean package and crosswalk](lean/README.md) cover the actual game recurrence, both the zero and one families, the ordering and bounds, and both executable tests. The proof reduces potential conflicts to inversions of the diagonal differences. A closed family of 989 blocks of eleven indices certifies every case.
 
-[LaTeX source](note.tex) · [Proof](proof.md) · [Verifier](check.js) · [References](refs.bib).
+Run from this directory with Lean 4.33.1 installed.
 
-[PDF](note.pdf).
+```sh
+cd lean
+lake build
+lake env lean Wythoff.lean
+lake env lean Examples.lean
+```
+
+The main theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. As a separate computation, run `node check.js` from the note directory to reproduce the original 40,497-state product verification. The Lean proof does not assume the outcome of that program.
+
+The historical offer was $25. Priority, current eligibility and payment are unconfirmed. The result concerns the first challenge alone and leaves Nivasch's convergence conjecture open.
+
+[Revised proof](proof.md) · [PDF and table](note.pdf) · [LaTeX](note.tex) · [References](refs.bib) · [JavaScript verifier](check.js) · [Lean entry point](lean/Wythoff.lean)
