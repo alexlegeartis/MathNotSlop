@@ -1,1 +1,1 @@
-import Hawkins.Thin
+import Hawkins.Rational
