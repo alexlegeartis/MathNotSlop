@@ -1,47 +1,59 @@
-N = 10**6
-C = 10**18
-composite = bytearray(N+1)
-for p in range(2, 1+int(N**0.5)):
-    if not composite[p]:
-        composite[p*p:N+1:p] = bytes([1])*((N-p*p)//p+1)
-norms = []
-for p in range(3,N+1):
-    if not composite[p]:
-        if p%4 == 1: norms.extend([p,p])
-        elif p*p <= N: norms.append(p*p)
-norms.sort()
-assert len(norms)==78437 and norms[99]==557
-def ceildiv(a,b):
-    assert a>=0 and b>0
-    return (a+b-1)//b
-M=P=C
-S=0
-dist=[0]*201
-dist[1]=C
-for i,q in enumerate(norms):
-    r=q-1
-    if i<100:
-        assert r<800
-        v=4*M-C*r
-        for w in range(1,201):
-            if 4*w<r: v+=(r-4*w)*dist[w]
-        # v may be assembled with an exact negative summand but final is nonnegative.
-        S+=ceildiv(v,3*r)
-        nd=[0]*201
-        for w in range(1,201):
-            if dist[w]:
-                nd[w]+=ceildiv(dist[w]*(3*q-4),3*q)
-                pp=q*q
-                for a in range(1,200//w):
-                    nd[w*(a+1)]+=ceildiv(dist[w]*4*r,3*pp)
-                    pp*=q
-        dist=nd
-        if i==99: assert S==604244942614519193
-    else:
-        S+=ceildiv(4*P,3*r*r)
-    M=ceildiv(M*(3*r+4),3*r)
-    P=ceildiv(P*(3*r*r+4*(3*q-1)),3*r*r)
-assert S==770885299423855478
-assert P==6038001134855871506764
-assert S<78*C//100 and P<6100*C
-print(S,P)
+"""Optional independent arithmetic check for Jordan's Gaussian problem.
+
+The Lean proof computes its own bounds. This version uses ordinary trial
+division instead of the gcd test in Jordan/Certificate.lean.
+"""
+from fractions import Fraction
+from math import gcd, isqrt
+
+
+def slots(q):
+    """Prime ideals at norm q = 4n + 1, up to the finite cutoff."""
+    for p in range(3, isqrt(q) + 1, 2):
+        if q % p == 0:
+            return int(q == p * p and p % 4 == 3)
+    return 2
+
+
+def up(a, b):
+    assert a >= 0 and b > 0
+    return (a + b - 1) // b
+
+
+def check():
+    scale = 10**11
+    first = second = scale
+    cost = 0
+    d = [0] * 45
+    d[1] = scale
+    for n in range(1, 9241):
+        q = 4 * n + 1
+        for _ in range(slots(q)):
+            if n <= 45:
+                correction = sum((n - w) * d[w] for w in range(1, n))
+                cost += up(first + correction - n * scale, 3 * n)
+                first += up(first, 3 * n)
+                new = [0] * 45
+                for w in range(1, 45):
+                    new[w] += up(d[w] * (3 * q - 4), 3 * q)
+                    for j in range(2, 44 // w + 1):
+                        new[j * w] += up(16 * n * d[w], 3 * q**j)
+                d = new
+            else:
+                cost += up(second, 12 * n * n)
+            second += up(second * (6 * n + 1), 6 * n * n)
+        if n == 45:
+            assert (second, cost) == (13127481578617, 55807713556)
+            print("n = 45, scaled (P, S)", (second, cost))
+    assert (second, cost) == (203195951958855, 85774731114)
+    print("n = 9240, scaled (P, S)", (second, cost))
+    period = sum(2 for i in range(1, 1156) if gcd(4 * i + 1, 1155) == 1)
+    assert period == 960 and 6 * period <= 5 * 1155
+    total = Fraction(cost, scale) + Fraction(9 * second, 4 * 40000 * scale)
+    assert total < Fraction(973, 1000)
+    print("period slots", period)
+    print("total bound", total)
+
+
+if __name__ == "__main__":
+    check()

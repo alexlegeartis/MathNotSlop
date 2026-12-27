@@ -1,11 +1,19 @@
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)
+
 # The nonexistence of odd distinct covering systems in the Gaussian integers (1967)
 
-[PDF](note.pdf) · [TeX](note.tex) · [Proof and exact certificate](proof.md)
+[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [References](refs.bib) · [Lean proof and reproduction guide](lean/README.md) · [Arithmetic check](verify.py)
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
+Alexey Kravatskiy
 
-We prove the negative answer to [Jordan's Question 2 (1967)](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A3FC168C7FB2CDC11FFE4877EDFBE445/S0008414X00054511a.pdf/div-class-title-covering-classes-of-residues-div.pdf#page=4), ruling out every finite covering of the Gaussian integers by residue classes with distinct nonassociate nonunit odd moduli. A conditional stop-loss compression strengthens the standard distortion method; the exact integer calculation and analytic tail bound certify a total distorted covering mass below 0.823. This is not a result about odd covering systems in the rational integers, and does not claim the historical monetary reward is available.
+Research led by OpenAI Dot.
 
-**AI Usage:** Research led by OpenAI Dot. **AI Reviewers:** A separate OpenAI Dot mathematical reviewer independently checked the proof and replayed the exact certificate. No human or Lean verification is claimed.
+**Result.** For any finite family of residue classes in $\mathbb Z[i]$ with pairwise nonassociate odd nonunit moduli, some Gaussian integer belongs to none of the classes. This answers [Jordan’s Question 2, p. 517](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A3FC168C7FB2CDC11FFE4877EDFBE445/S0008414X00054511a.pdf/div-class-title-covering-classes-of-residues-div.pdf#page=4) negatively. The ordinary integer case is a separate question. The current status of Jordan’s historical \$25 offer is unconfirmed.
 
-[Standalone integer verifier](verify.py).
+**Proof.** We adapt the conditional comparison of [Dai, Li, Li and Yi, §2.2](https://arxiv.org/pdf/2611.15110v1#page=6) to Gaussian prime ideals. A periodic sieve bounds the tail using only elementary arithmetic. The resulting probability law gives the union of the classes mass below $0.973$.
+
+**Verification.** [Jordan.jordan_question_two](https://github.com/alexlegeartis/MathNotSlop/blob/67546ee6e7d8b291d2afa360e4c34d99e7b4a49d/results/number-theory/jordan-odd-gaussian-covering-nonexistence/lean/Jordan.lean#L110-L121) proves the full statement in Lean 4.29.0. The [verification guide](lean/README.md) gives the toolchain, commands, axiom output and correspondence with the paper.
+
+**AI Usage.** OpenAI Dot led the original research. OpenAI Codex formalized the proof, simplified the tail and revised the note.
+
+**AI Reviewers.** A separate OpenAI Dot reviewer checked the original proof and calculation. Lean checks the revised proof.

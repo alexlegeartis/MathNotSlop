@@ -1,191 +1,215 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,hyperref}
 \slopcredit{Research led by OpenAI Dot}
 \title{The nonexistence of odd distinct covering systems in the Gaussian integers (1967)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{26 December 2026, revised 27 December 2026}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
 \begin{document}
 \maketitle
 \begin{abstract}
-Jordan asked in 1967 whether the Gaussian integers admit a finite covering by residue classes with pairwise nonassociate, nonunit odd moduli. We prove that no such covering exists. We strengthen the distortion method by a conditional stop-loss bound reducing the covering obstruction to a product of independent geometric variables. A short exact integer computation and an explicit analytic tail bound certify a total distorted covering mass below \(0.823\).
+We answer Jordan's second question negatively. We adapt the random
+exponent comparison of Dai, Li, Li and Yi to Gaussian prime ideals.
+A finite calculation and a periodic sieve give a bound below \(0.973\)
+for the covered mass under a suitable probability law. Lean checks the
+theorem, including the rational inequalities.
 \end{abstract}
+
+In \(G=\Z[i]\), Jordan required finitely many pairs \((\alpha_j,\gamma_j)\)
+with \(|\gamma_j|>1\) and no two moduli associates. A cover means that
+every \(z\in G\) satisfies some \(\gamma_j\mid z-\alpha_j\).
 \begin{slopquestion}
-Does there exist a covering class of residues in \(G=\mathbb Z[i]\) with pairwise nonassociate nonunit moduli \(\gamma_j\), all odd (none divisible by \(1+i\))?
-\slopquestionsource{\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A3FC168C7FB2CDC11FFE4877EDFBE445/S0008414X00054511a.pdf/div-class-title-covering-classes-of-residues-div.pdf\#page=4}{J. H. Jordan, Covering classes of residues (1967), p.~517, Question~2.}}
+Does there exist a covering class of residues in \(G\),\\
+\(\{(\alpha_j,\gamma_j)\}\),
+that have all \(\gamma_j\) odd?
+\slopquestionsource{\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A3FC168C7FB2CDC11FFE4877EDFBE445/S0008414X00054511a.pdf/div-class-title-covering-classes-of-residues-div.pdf\#page=4}{J.~H. Jordan, 1967, p.~517, Question~2} \cite{jordan}}
 \end{slopquestion}
-\paragraph{Theorem.}
-There is no finite covering \(\bigcup_j(\alpha_j+(\gamma_j))=\mathbb Z[i]\) with the moduli as above.
+\noindent\textbf{Theorem.}
+If \(1+i\nmid\gamma_j\) for every \(j\), some \(z\in G\) avoids all the classes.
 
-\paragraph{Distortion.}
-Suppose such a covering exists. In the Chinese remainder product for the least common multiple ideal of its moduli, order the prime-power coordinates by increasing prime ideal norms \(q_i\). All \(q_i\ge5\).
-For convenience insert the missing odd Gaussian prime ideals up to the largest actual prime norm as extra coordinates of exponent one; this preserves coverage. The complete ordered norm multiset comprises two copies of each rational prime \(p\equiv1\pmod4\) and one \(p^2\) for each rational prime \(p\equiv3\pmod4\).
-Write \(B_j\) for the union of classes whose largest indexed prime factor is the \(j\)-th prime ideal. This event depends only on the first \(j\) coordinates.
+\section{Prime coordinates}
+Factor the distinct ideals \((\gamma_j)\) into prime ideals. A prime
+\(\mathfrak p\) occurs with exponent \(e_j(\mathfrak p)\), possibly zero.
+Use one coordinate modulo \(\mathfrak p^\nu\), where \(\nu\) is the largest
+such exponent. The Chinese remainder theorem realizes every choice of
+coordinates. The test at exponent \(e\) occupies fraction \(q^{-e}\)
+of this coordinate, where \(q=N\mathfrak p\), since the quotient modulo
+\(\mathfrak p^e\) has size \(q^e\).
 
-We use the distortion method of \cite{bbmst,lwy}. Start with the uniform product measure. Put \(\delta=1/4\). Conditional on the previous coordinates, let \(\alpha_j\) be the fraction of uniform choices of coordinate \(j\) in \(B_j\). If \(\alpha_j<\delta\), delete the covered choices and renormalize uniformly on the complement. If \(\alpha_j\ge\delta\), multiply the uniform masses of covered choices by \((1-\delta/\alpha_j)/(1-\delta)\), and those of uncovered choices by \(1/(1-\delta)\).
-In both cases the conditional distribution is a probability distribution with density at most \(4/3\) relative to uniform, and the previous marginal is preserved.
-The new probability of \(B_j\) is
-\[
-  \frac43\,\mathbb E[(\alpha_j-1/4)_+],
-\]
-where the expectation uses the distorted earlier coordinates. Subsequent steps preserve this probability. Consequently it suffices to show that the sum of these quantities is less than one.
+The norm of \((a+bi)\) is \(a^2+b^2\), by the determinant of
+multiplication. An odd generator has coordinates of opposite parity,
+so every prime norm here is \(q=4n+1\), \(n\ge1\).
+A Gaussian prime \(\pi\) divides its norm, hence some rational prime \(p\).
+Thus \(N\pi\mid p^2\). If \(N\pi=p^2\), then \(\pi\) is associated to
+\(p\), so \(p\equiv3\pmod4\) by the Gaussian prime criterion. This gives
+at most one ideal. At norm \(p\) there are at most two, since any
+other prime of that norm divides \(\pi\bar\pi\) and is associated to one
+of its factors. In particular the first possible norms are \(5,5,9\).
 
-For each earlier coordinate \(i\), conditional on all coordinates preceding it, the probability of any fixed residue class modulo the \(a\)-th power of its prime ideal, \(a\ge1\), is at most \(4/(3q_i^a)\). Indeed the uniform probability is \(q_i^{-a}\); apply the conditional density cap. These conditional laws remain unchanged in later distortions.
+\section{Controlling the mass of new classes}
+Expose coordinates in order of nondecreasing norm. A class becomes
+complete when its last positive exponent is exposed. Given a history,
+let \(\alpha\) be the uniform fraction of the new coordinate that completes
+a matching class. If \(\alpha<1/4\), sample uniformly on the complement.
+Otherwise multiply the uniform weights outside this event by \(4/3\)
+and inside it by \((4/3)(1-1/(4\alpha))\). The new weights sum to one,
+the old law is preserved, and the conditional mass of the event is
+\((4/3)(\alpha-1/4)_+\), where \(x_+=\max(x,0)\).
+Each individual test at exponent \(e>0\) now has probability at most
+\(4/(3q^e)\).
 
-\paragraph{Conditional stop-loss compression.}
-For a finite family of indicators \(I_s\) satisfying \(\mathbb E I_s\le p_s\), nonnegative weights \(w_s\), and real \(t\), one has
+\paragraph{A comparison on one fiber.}
+Take an independent integer \(K\) in \([0,L]\), with
+\(L\ge\max(45,\nu)\) and \(\Pr(K\ge e)=4/(3q^e)\) for \(1\le e\le L\).
+For test indicators \(I_j\) with exponents \(e_j\), replacing all \(I_j\)
+by \(\ind_{K\ge e_j}\) can only increase
+\(\E[(\sum_j u_j I_j-t)_+]\) for \(u_j\ge0\).
+Indeed, remove a term of greatest exponent, with weight \(u\).
+If the remaining sum is \(x\) and its weights total \(b\),
+the increment when this term occurs is at most
 \[
-\begin{split}
- \mathbb E\bigl[(\textstyle\sum_s w_s I_s-t)_+\bigr]
- &=\sup_B \mathbb E\bigl[(\textstyle\sum_s w_s I_s-t)\mathbf1_B\bigr]\\
- &\le \sup_{0\le u\le1}\bigl(\textstyle\sum_s w_s\min(p_s,u)-tu\bigr)\\
- &=\mathbb E\bigl[(\textstyle\sum_s w_s\mathbf1_{\{U\le p_s\}}-t)_+\bigr],
-\end{split}
+ (b+u-t)_+-(b-t)_+,
 \]
-where \(U\) is uniform on \([0,1]\). The final equality follows since the nested indicator sum is a decreasing function of \(U\); its positive part is integrated over an initial interval. Thus common nested indicators dominate every stop-loss expectation, also under conditioning.
+since \((x+u-t)_+-(x-t)_+\) is nondecreasing in \(x\). The replacement
+attains this increment whenever its event occurs, because all other
+tests then hold. Its event is at least as probable. Induction proves
+the comparison, also conditionally for weights fixed by the history.
 
-A modulus contributing to \(B_j\) has exponent tuple \((e_1,\ldots,e_{j-1},r)\) with \(r\ge1\), and there is at most one class for each such tuple by distinctness of the ideals. The union bound for \(\alpha_j\) is a sum of terms \(q_j^{-r}\) multiplied by earlier-coordinate indicators for fixed residue cosets modulo the corresponding prime powers. The indicator for exponent zero is identically one.
+\paragraph{Grouping by exponents.}
+Let \(T_j\) indicate that class \(j\) passes all tests exposed so far.
+Group classes by their exponent vectors on those coordinates.
+Start with \(W=1\) and multiply it by \(1+K\) at each step, using fresh
+independent draws. For any nonnegative weights of total at most \(b\)
+\emph{in each group}, we claim
+\begin{equation}
+ \E\Big[\Big(\sum_j u_jT_j-t\Big)_+\Big]\ \le\ \E[(bW-t)_+] . \label{eq:group}
+\end{equation}
+Initially there is one group. For the induction step, apply the fiber
+comparison with weights \(u_j T_j\) from the previous tests. Fix \(K=k\).
+Each old group retains at most \(k+1\) new groups, of exponents
+\(0,\ldots,k\). Apply the old bound with \((k+1)b\), then average over
+\(k\). This proves \eqref{eq:group}.
 
-Condition on the coordinates preceding \(j-1\) and apply the stop-loss bound to coordinate \(j-1\). Its indicators can be replaced simultaneously by
-\[
-  \mathbf1_{\{K_{j-1}\ge e\}},\qquad
-  \Pr(K_i\ge a)=\frac4{3q_i^a}\quad(a\ge1),
-\]
-where \(K_i\) is nonnegative integer-valued. Conditional weights are nonnegative and fixed in this application. The new \(K_{j-1}\) is independent of the earlier coordinates. Next fix \(K_{j-1}\) and compress coordinate \(j-2\), continuing backwards; at each step the artificial variables are independent of the remaining original coordinates. This works even when residue centers differ for different exponent tuples because their indicators share the same upper marginal bound. At the end, fill in any missing exponent tuples with nonnegative terms and extend each exponent range to infinity. Therefore
-\[
- \mathbb E[(\alpha_j-1/4)_+]\le
- \mathbb E\left[\left(\frac{W_j}{q_j-1}-\frac14\right)_+\right],
- \qquad W_j=\prod_{i<j}(1+K_i),
-\]
-with independent \(K_i\). Here \(\sum_{r\ge1}q_j^{-r}=1/(q_j-1)\) and \(\sum_{e\ge0}\mathbf1_{\{K_i\ge e\}}=1+K_i\).
+Before the step at \(q\), give each class becoming complete weight
+\(q^{-e_j}\) for its new exponent and all other classes weight zero.
+The union bound gives \(\alpha\le\sum_j u_jT_j\). Within an old group,
+each positive exponent occurs at most once among these classes, since
+all later exponents vanish and the full vectors are distinct. Hence
+\(b=\sum_{e\ge1}q^{-e}=1/(4n)\) works. By \eqref{eq:group} the new mass
+is at most
+\begin{equation}
+ H_n=\frac{\E[(W-n)_+]}{3n}\le \frac{P}{12n^2},\qquad
+ M=\E W,\quad P=\E W^2 . \label{eq:charge}
+\end{equation}
+The inequality follows from \(4n(w-n)_+\le w^2\).
+The covered mass is at most the sum of the \(H_n\). We may include
+unused prime slots, charging them too and multiplying \(W\) as usual,
+since this only enlarges the comparison.
 
-We bound the full infinite sum
+\section{A finite rational bound}
+For \(1\le n\le9240\), allocate two slots if \(4n+1\) is prime, one if
+it is the square of a prime congruent to \(3\bmod4\), and none otherwise.
+Trial division through \(200\) suffices since \(4n+1\le36961<200^2\).
+For the first \(45\) values of \(n\), use
 \[
- S=\sum_j\frac43\mathbb E\left[\left(\frac{W_j}{q_j-1}-\frac14\right)_+\right].
+ H_n=\frac{M-n+\sum_{1\le w<n}(n-w)d_w}{3n},
+ \qquad d_w=\Pr(W=w).
 \]
-The two moments \(M_j=\mathbb EW_j\) and \(P_j=\mathbb EW_j^2\) are
+After each slot, update the probabilities for \(1\le w<45\) by
 \[
- M_j=\prod_{i<j}\left(1+\frac4{3(q_i-1)}\right),\qquad
- P_j=\prod_{i<j}\left(1+\frac{4(3q_i-1)}{3(q_i-1)^2}\right).
+ d'_w=\frac{3q-4}{3q}d_w+
+       \sum_{\substack{j\mid w\\j\ge2}}\frac{16n}{3q^j}d_{w/j}.
 \]
-These follow by summing the geometric tails, using the increments \(2a+1\) for the squared moment. Since \((x-1/4)_+\le x^2\) for \(x\ge0\), the \(j\)-th term of \(S\) is bounded by \(4P_j/[3(q_j-1)^2]\).
+These are precisely the probabilities of multipliers \(j=1+K\)
+needed at those values of \(w\). Larger \(W\) can never return.
+For all slots the moments obey
+\[
+ M'\le M+\frac{M}{3n},\qquad
+ P'\le P+\frac{(6n+1)P}{6n^2}.
+\]
+Indeed the increments of \(1+K\) and \((1+K)^2\) at \(e\ge1\)
+are \(1\) and \(2e+1\). Sum against \(\Pr(K\ge e)\) and extend the
+geometric sums to infinity. Once \(n>45\), use just the second bound
+in \eqref{eq:charge} and update only \(P\).
 
-\paragraph{Exact finite bound.}
-For initial norms we use the exact hinge formula, with \(r=q_j-1\),
+Start with \(M=P=d_1=1\), the other probabilities and total \(S\) zero.
+Add the charge \emph{before} updating. Store all bounds multiplied by
+\(C=10^{11}\), rounding each nonnegative fraction up to an integer.
+Subtract \(nC\) exactly in the early charge. Every uncertain input has
+a nonnegative coefficient. The
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/67546ee6e7d8b291d2afa360e4c34d99e7b4a49d/results/number-theory/jordan-odd-gaussian-covering-nonexistence/lean/Jordan/Certificate.lean}{Lean certificate}
+gives the following scaled upper bounds.
 \[
- \frac43\mathbb E[(W_j/r-1/4)_+]
- =\frac{4M_j-r+\sum_{4w<r}(r-4w)\Pr(W_j=w)}{3r}.
+\begin{array}{r|r|r}
+ n\text{ through}&CP&CS\\ \hline
+ 45&13127481578617&55807713556\\
+ 9240&203195951958855&85774731114
+\end{array}
 \]
-The distribution update \(W_{j+1}=W_j(1+K_j)\) has
-\[
- \Pr(K_j=0)=1-\frac4{3q_j},\qquad
- \Pr(K_j=a)=\frac{4(q_j-1)}{3q_j^{a+1}}\quad(a\ge1).
-\]
-Truncating the distribution to \(w\le200\) is exact at these retained values, since the factors are integers at least one. For the first 100 norms the largest norm is 557, so every probability needed in the hinge formula lies in this truncation. For the remaining norms up to \(N=10^6\) use the second moment bound. The integer recurrence in the appendix rounds every nonnegative probability, moment and contribution upward at a scale of \(10^{18}\). It certifies
-\[
- S_{q_j\le N}<0.78,\qquad
- P(N):=\prod_{q_i\le N}\left(1+\frac{4(3q_i-1)}{3(q_i-1)^2}\right)<6100.
-\]
-No floating-point arithmetic is used.
 
-\paragraph{The infinite tail.}
-Let \(A(t)\) count the odd Gaussian prime ideal norms, with multiplicity, at most \(t\). For \(t\ge N\), Rosser--Schoenfeld \cite[Eq.~(3.6)]{rs} gives
-\[
- A(t)\le2\pi(t)+\sqrt t\le\frac{2.6t}{\log t}.
-\]
-Indeed \(\pi(t)<1.25506t/\log t\), while \(\log t/\sqrt t\) is decreasing in this range and is less than \(14/1000\) at \(N\).
-Write \(L=\log N\), so \(13<L<14\). For each \(q>N\),
-\[
- \log\left(1+\frac{4(3q-1)}{3(q-1)^2}\right)\le\frac{4.01}{q}.
-\]
-Partial summation shows
-\[
- \sum_{N<q_i\le q}\frac1{q_i}
- \le\frac{2.6}{\log q}+2.6\log\frac{\log q}{L}.
-\]
-Thus for \(q_j>N\), including earlier factors of equal norm if needed,
-\[
- P_j\le 3P(N)(\log q_j/L)^{11},
-\]
-using \(4.01\cdot2.6<11\) and \(e^{11/L}<3\). Also
-\((q_j-1)^{-2}\le(101/100)q_j^{-2}\).
-The decreasing function \(f(t)=(\log t/L)^{11}/t^2\) satisfies
-\[
-\begin{split}
- \sum_{q_i>N}f(q_i)
- &\le\int_N^\infty (-f'(t))A(t)\,dt\\
- &\le5.2\int_N^\infty\frac{(\log t/L)^{11}}{t^2\log t}\,dt\\
- &=\frac{5.2}{NL}\int_0^\infty e^{-u}(1+u/L)^{10}\,du\\
- &\le\frac{5.2}{N(L-10)}<\frac{5.2}{3N}.
-\end{split}
-\]
-The last step uses \(1+u/L\le e^{u/L}\).
-It follows that the tail of \(S\) is at most
-\[
- \frac43\frac{101}{100}\cdot3\cdot6100\cdot\frac{5.2}{3\cdot10^6}<0.043.
-\]
-Hence \(S<0.823<1\). The union cannot have full probability in the distorted measure, contradicting coverage. \hfill\(\square\)
+\section{The remaining slots}
+For \(n>9240\), allow two slots whenever
+\(\gcd(4n+1,1155)=1\), where \(1155=3\cdot5\cdot7\cdot11\).
+Every possible prime norm in this range passes the test.
+Each period of \(1155\) consecutive indices has \(2\varphi(1155)=960\)
+slots, since multiplication by \(4\) permutes residues.
 
-\paragraph{Scope and prior work.}
-Jordan \cite[p.~517]{jordan} exhibited a family of odd Gaussian congruences covering only the real integers. His separate Question~1, which asks about arbitrarily large minimum modulus, is answered by the general number-field theorem of Li, Wang and Yi \cite[Theorem~1.2]{lwy}. The present result concerns Question~2, not the integer odd-covering problem. The original paper included a monetary reward for a negative answer; this note makes no claim about present availability or eligibility for that historical award. The distortion method and its number-field formulation are prior work; the conditional stop-loss compression and its quantitative use above supply the sharper obstruction.
+Number these slots from \(k=0\). At a slot of index \(n\) put
+\(D=40000+6k\). Then \(D\le5n\). Indeed, write
+\(n=9241+1155a+r\), \(0\le r<1155\). Then \(k<960(a+1)\)
+and \(6\cdot960<5\cdot1155\).
+Reserve \(9P/(4D)\) for this and all subsequent slots. The charge plus
+the next reserve fits because
+\[
+ \frac{1}{12n^2}+\frac{9}{4(D+6)}
+     \left(1+\frac{6n+1}{6n^2}\right)\le\frac{9}{4D}.
+\]
+After clearing denominators, the left side to bound is
+\(2D(D+6)+9D(6n+1)\le320n^2+105n\le324n^2\).
+Thus the reserves telescope for any finite number of remaining slots.
+The total covered mass is at most
+\[
+ \frac1{10^{11}}\left(85774731114+
+       \frac{9\cdot203195951958855}{4\cdot40000}\right)<0.973<1.
+\]
+Some coordinate tuple is uncovered, as is its Gaussian representative.
+\hfill\(\square\)
 
-\appendix
-\section{Exact integer certificate}
-The following Python code uses only integer arithmetic. Scaled probabilities and moments are upper bounds because the initial values are exact and every subsequent positive rational multiplication is rounded upward. In the initial hinge expression the subtraction is an exact known constant; the other coefficients are nonnegative. The assertions reproduce the stated finite estimates.
-\small
-\begin{verbatim}
-N = 10**6
-C = 10**18
-composite = bytearray(N+1)
-for p in range(2, 1001):
-    if not composite[p]:
-        composite[p*p:N+1:p] = bytes([1])*((N-p*p)//p+1)
-norms = []
-for p in range(3,N+1):
-    if not composite[p]:
-        if p%4 == 1: norms.extend([p,p])
-        elif p*p <= N: norms.append(p*p)
-norms.sort()
-assert len(norms)==78437 and norms[99]==557
-def ceildiv(a,b):
-    assert a>=0 and b>0
-    return (a+b-1)//b
-M=P=C
-S=0
-dist=[0]*201
-dist[1]=C
-for i,q in enumerate(norms):
-    r=q-1
-    if i<100:
-        assert r<800
-        v=4*M-C*r
-        for w in range(1,201):
-            if 4*w<r: v+=(r-4*w)*dist[w]
-        S+=ceildiv(v,3*r)
-        nd=[0]*201
-        for w in range(1,201):
-            if dist[w]:
-                nd[w]+=ceildiv(dist[w]*(3*q-4),3*q)
-                pp=q*q
-                for a in range(1,200//w):
-                    nd[w*(a+1)]+=ceildiv(dist[w]*4*r,3*pp)
-                    pp*=q
-        dist=nd
-        if i==99: assert S==604244942614519193
-    else:
-        S+=ceildiv(4*P,3*r*r)
-    M=ceildiv(M*(3*r+4),3*r)
-    P=ceildiv(P*(3*r*r+4*(3*q-1)),3*r*r)
-assert S==770885299423855478
-assert P==6038001134855871506764
-assert S<78*C//100 and P<6100*C
-\end{verbatim}
-\normalsize
+\section*{Related Work}
+Jordan's Theorem~4 \cite{jordan} gives odd Gaussian classes covering
+the real integers. Baczkowski and Blodgett \cite[Theorem~4]{baczkowski}
+give odd covers when suitable pairs of ideals of norms \(3\) and \(5\)
+exist. There is no ideal of norm \(3\) here.
+
+Balister et al.\ \cite[Theorem~3.1]{bbmst} developed the distortion method.
+Li, Wang and Yi \cite[Theorems~1.2 and 2.2]{lwy} give its number field
+form and resolve the minimum modulus question. The comparison is a
+case of the classical comonotonic bound \cite[Theorem~8]{dhaene}.
+Dai, Li, Li and Yi \cite[Lemma~2.5, Theorem~2.6, (12) and Lemma~2.8]{dlly}
+already use nested indicators, independent exponents and truncated
+probabilities for integer covers. Xiang \cite[\S2]{xiang} studies
+limitations in that setting. Here we apply the comparison to Gaussian
+ideals and use a periodic sieve for the tail.
+
+\paragraph{Verification.}
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/67546ee6e7d8b291d2afa360e4c34d99e7b4a49d/results/number-theory/jordan-odd-gaussian-covering-nonexistence/lean/Jordan.lean\#L110-L121}{\texttt{Jordan.jordan\_question\_two}}
+is checked in Lean 4.29.0. The subject is Jordan's Question~2 alone.
+His historical \$25 offer on p.~517 has unconfirmed current status.
+The earlier version of this note obtained a sharper numerical bound
+using a prime-counting estimate. The present proof uses only the
+elementary bound above.
+
+\paragraph{AI Usage.}
+OpenAI Dot led the original research. OpenAI Codex formalized the proof,
+replaced the analytic tail with the sieve and revised the attribution.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot reviewer checked the original argument and
+calculation. The revised proof was checked by Lean.
+
 \nocite{kravatskiy2026slop}
 \bibliographystyle{plain}
 \bibliography{refs}
-\section*{AI Usage}
-Research led by OpenAI Dot. The mathematical compression argument and the integer recurrence were developed with AI assistance.
-\section*{AI Reviewers}
-A separate OpenAI Dot mathematical reviewer independently checked the original question, conditional compression, moment estimates, analytic tail and exact certificate; the integer computation was independently replayed. No human or Lean verification is claimed.
 \end{document}
