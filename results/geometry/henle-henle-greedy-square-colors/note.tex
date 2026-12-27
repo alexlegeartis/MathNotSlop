@@ -1,0 +1,70 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Unbounded greedy colors in connected square placement (2015)},pdfauthor={Alexey Kravatskiy}}
+\title{Unbounded greedy colors in connected square placement (2015)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{27 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Henle and Henle asked how many colors can be forced by greedy coloring of successively placed squares of distinct sizes, with every new square touching an earlier one. There is no finite bound. We realize a recursively defined tree as a square contact graph and join its leaves to a common base by odd attachment paths. The squares can all have distinct positive integer side lengths, and every contact can be along a nontrivial segment.
+\end{abstract}
+
+\section{Original question}
+Henle and Henle \cite{henle2015} propose placing different-sized, nonoverlapping squares one at a time, each after the first adjacent to some earlier square. On arrival, a square is assigned the least positive integer color not used by an adjacent earlier square. Their fifth question in Section~5 is:
+\begin{slopquestion}
+\textquotedblleft What is the largest color we might be forced to use?\textquotedblright
+\slopquestionsource{Henle and Henle, Section~5, \href{https://combinatorialpress.com/article/ojac/vol10/113.pdf\#page=16}{p.~16} (2015) \cite{henle2015}.}
+\end{slopquestion}
+The authors explicitly do not require the squares to tile the plane. Nor is an increasing order of side lengths stipulated here; the preceding question about a full tiling is separate. We use side adjacency in the sense of a shared segment of positive length. The construction has no additional point contacts, so the same answer holds if any common boundary point is counted as adjacency.
+
+\begin{theorem}
+For every positive integer $k$ there is a finite sequence of axis-parallel squares of pairwise distinct positive integer side lengths, with pairwise disjoint interiors, such that every square after the first touches an earlier square along a segment, and greedy coloring in sequence order uses color $k$. No larger color is needed in this construction.
+\end{theorem}
+
+\section{A geometric tree}
+Let $G_1$ be the one-vertex rooted tree. For $k>1$ let $G_k$ have a root whose children are the roots of disjoint copies of $G_1,\ldots,G_{k-1}$. The root of a copy of $G_j$ has intended color $j$. Thus every nonleaf with intended color $j$ has children of intended colors $1,\ldots,j-1$, and leaves have intended color $1$. A postorder traversal (children before parents) would realize these colors without a connectivity requirement. We add attachment paths to meet that requirement.
+
+The case $k=1$ is immediate. Suppose $k\ge2$. First prepare a rational geometric realization of $G_k$ by closed squares $Q_v$. The root has horizontal interval $I_r=[0,1]$ and vertical interval $[-1,0]$. Given a square $Q_v$ with horizontal interval $I_v$ of length $\ell_v$, choose for its children $w$ closed rational intervals $I_w$ strictly inside $I_v$, with positive gaps between them. Choose all lengths $\ell_w$ distinct from each other and from every previously chosen side. This is possible by taking sufficiently short intervals in disjoint rational subintervals and avoiding the finitely many forbidden lengths. Put the top edge of $Q_w$, of side $\ell_w$, at the bottom ordinate of $Q_v$.
+
+A child touches its parent precisely along its top edge. Incomparable vertices belong to horizontally separated branches, and a nonparent ancestor is vertically separated by an intervening square of positive height. Hence the interiors are disjoint, and the contact graph is exactly $G_k$, even when point contacts are counted. The coordinates and sides are rational.
+
+For a leaf $v$, let $x_v$ be the midpoint of $I_v$ and $y_v$ the bottom ordinate of $Q_v$. Its downward strip $I_v\times(-\infty,y_v)$ contains no tree square, by the same separation observations. The strips of different leaves are horizontally separated.
+
+\section{A common base and odd attachment paths}
+Choose a rational ordinate $H$ below all tree-square bottoms. Take a base square $B$ of rational side length greater than $1$, with top edge at ordinate $H$ and horizontal interval strictly containing $[0,1]$. It touches no tree square, and its side length is different from all tree lengths.
+
+For each leaf $v$ put $d_v=y_v-H$ and choose a rational $0<\eta_v<\ell_v/2$. Choose an odd integer $N_v\ge3$ sufficiently large that $d_v/N_v<\eta_v$. There are rational numbers
+\[
+ 0<t_{v,i}<\eta_v\quad(1\le i\le N_v),\qquad
+ \sum_{i=1}^{N_v}t_{v,i}=d_v,
+\]
+all distinct, and distinct from every tree and base size and all sizes already used in other attachment paths. Indeed, the affine hyperplane specified by the sum has a relative open neighborhood of $(d_v/N_v,\ldots,d_v/N_v)$ in the indicated open box. None of the finitely many forbidden equalities $t_{v,i}=t_{v,j}$ ($i\ne j$) or $t_{v,i}=c$ occupies the whole hyperplane. Their union has empty relative interior, and rational points are dense in the hyperplane. Choose a rational point avoiding all these equalities.
+
+Make an attachment column $C_{v,1},\ldots,C_{v,N_v}$ of these squares, centered horizontally at $x_v$, with vertical intervals
+\[
+ \left[H+\sum_{j<i}t_{v,j},\ H+\sum_{j\le i}t_{v,j}\right].
+\]
+The column lies horizontally strictly inside the leaf strip. Consecutive squares touch along a positive-length segment, and nonconsecutive squares have a positive vertical gap. The column touches the base only at its bottom and its own leaf only at its top. Different columns have strictly separated horizontal intervals, and none of them has contacts with other tree squares. Thus the entire family has disjoint interiors, all its contact edges are genuine segment contacts, and there are no additional point contacts.
+
+\section{Connected placement order}
+Place $B$ first; it receives color $1$. Place the columns one at a time from bottom to top. Each column's first square has only $B$ as an earlier neighbor. Its color is $2$. Subsequent squares each have only the preceding square as an earlier neighbor, and the colors alternate $2,1,2,\ldots,2$, ending at $2$ since $N_v$ is odd.
+
+Now place the tree squares in postorder. A leaf has only the last square of its column, of color $2$, as an earlier neighbor, hence receives color $1$. An internal vertex has exactly its children as earlier neighbors: its parent is still unplaced, and the geometric contact graph has no other edges at that vertex. By induction, a vertex of intended color $j$ sees exactly the earlier colors $1,\ldots,j-1$ and receives color $j$. In particular the root receives color $k$. Every square after $B$ has an earlier neighbor, so every prefix is connected in the positive-length contact graph. For $k\ge2$, all colors used are at most $k$.
+
+Finally dilate the finite rational drawing by a common denominator of its side lengths (or of all coordinates). This preserves all contacts and the placement order, and makes the pairwise distinct side lengths positive integers. Since $k$ is arbitrary, the largest forced color is unbounded.
+
+\section{Related Work}
+The recursive tree above is the standard binomial-tree example for arbitrarily large Grundy numbers in unrestricted greedy coloring. Connected sequential coloring was introduced by Hertz and de Werra \cite{hertz1989}; later work such as \cite{mota2020} addresses greedy coloring under connected vertex orders. Our contribution is the realization of unboundedly bad connected orders by geometrically adjacent squares with distinct integer sizes, by adjoining a common base and odd attachment columns. No new unrestricted graph-coloring theorem, optimal number of squares, or full tiling result is claimed.
+
+\section*{AI Usage}
+OpenAI Dot developed the construction and prepared the proof and exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, the complete geometric construction and coloring argument, and the priority comparison. No human peer review or formal verification is asserted.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
