@@ -1,125 +1,124 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\title{A boundary-gap bijection for wicketed Ferrers diagrams}
+\hypersetup{pdftitle={A boundary-gap bijection for wicketed Ferrers diagrams (2007)},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A boundary-gap bijection for wicketed Ferrers diagrams (2007)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{December 26, 2026}
+\date{December 26, 2026 \enspace\textperiodcentered\enspace Revised December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a direct weight-preserving bijection from wicketed Ferrers diagrams to ordered quadruples of nonempty Ferrers diagrams and a Dyck path, answering a question of Ayyer (2007). The construction synchronizes boundary paths, decomposes their gap at its minimum, and redistributes boundary runs and decorated unmatched letters into four unrestricted words.
+We map wicketed Ferrers diagrams bijectively to four Ferrers diagrams and a Dyck path, preserving half-perimeter. The key is to match parentheses twice. The first matching tells us how many boundary runs to pair. The second makes the unpaired runs recoverable from a single binary word. Lean checks the construction from row widths in both directions.
 \end{abstract}
-\section{Original question}
-Ayyer \cite[p.~9, Section 5]{A07} asks for a
-\begin{center}
+
+\section{The question}
+A Ferrers diagram has one or more left-aligned rows of positive lengths increasing weakly from bottom to top. Remove a second such diagram, translated by integers without rotation or reflection, strictly inside the first. The result is a wicketed diagram. Ayyer asks for a
+\begin{slopquestion}
 \emph{nice, natural bijection between the set of wicketed Ferrers diagrams, and the union of four sets of Ferrers diagrams and the set of staircase polygons}
-\end{center}
-Equation (20) of that paper gives a product of generating functions, so the intended target is an ordered quadruple of Ferrers diagrams together with one Catalan object. The source's footnote 2 permits any Catalan family. We use Dyck paths. The original paper offers a monetary reward; its current availability, AI eligibility and the author's acceptance of the proposed bijection have not been established, and we make no reward claim.
-
-\section{Boundary encoding}
-As in Ayyer's Definition 1, the positive row widths of a Ferrers diagram increase weakly from bottom to top, with common left boundary. Its southeast boundary is a word over east and north steps \(E,N\), beginning with \(E\) and ending with \(N\). The length of the word is its half-perimeter. Conversely every such word encodes a unique nonempty Ferrers diagram.
-
-Represent a wicketed diagram by outer boundary \(O\), inner boundary \(I\) of the same orientation, and integral lower-left translation \((A,B)\) of the inner diagram. Their widths and heights are \(W,H\) and \(w,h\). Put \(s=A+B\), \(e=s+|I|\). Write \(O=P M_o Q\), with \(|P|=s\) and \(|M_o|=|I|\). At each common diagonal time \(x+y=j\), \(s\le j\le e\), let \(G(j)\) be the outer boundary's \(x\)-coordinate minus that of the translated inner boundary.
-
-Strict interior placement, as in Definition 3 and Figure 4 of \cite{A07}, is equivalent to
+\slopquestionsource{\href{https://cs.uwaterloo.ca/journals/JIS/VOL10/Ayyer2/ferrers-jis.pdf\#page=9}{Ayyer (2007), \S5, p.~9} \cite{A07}}
+\end{slopquestion}
+We read the target as the product in his equation~(20). Footnote~2 permits any Catalan family. Write \(s(F)\) for width plus height, the half-perimeter of \(F\).
+\begin{theorem}
+Wicketed diagrams with outer diagram \(O\) and hole \(I\) correspond bijectively to ordered tuples \((F_1,F_2,F_3,F_4,T)\) of four nonempty Ferrers diagrams and a possibly empty Dyck path, with
 \[
- A\ge1,\qquad B\ge1,\qquad B+h<H,\qquad G(j)>0\quad(s\le j\le e).
+ s(O)+s(I)=s(F_1)+s(F_2)+s(F_3)+s(F_4)+|T|.
 \]
-Indeed the section of a Ferrers polygon on a diagonal runs from its top/left boundary to its southeast path. The first three inequalities keep the inner polygon strictly past the left wall and below the top; positive gap keeps its southeast path strictly on the interior side of the outer path. Integer diagonal times suffice by linear interpolation on each common unit interval. The last gap also ensures \(A+w<W\).
+\end{theorem}
 
-Let \(g_0=G(s)\), \(h_0=G(e)\). The prefix \(P\) begins with \(E\) and has at least \(g_0+1\) east steps, since
+\section{From rows to a walk}
+Use zero-based row indices and write \(O_j,I_j\) for widths. If \((A,B)\) is the bottom left corner of the hole and the heights are \(H,h\), strict containment means
 \[
- A=\#_E(P)-g_0,\qquad B=\#_N(P)+g_0.
+ A,B\ge1,\qquad B+h<H,\qquad A+I_j<O_{B+j-1}\quad(0\le j<h).
 \]
-The suffix \(Q\) ends \(N\) and has at least \(h_0+1\) north steps since \(H-(B+h)=\#_N(Q)-h_0\). Conversely these prefix/suffix conditions and a positive gap completely specify a valid translation.
+Indeed the bottom right corner of each inner row must clear the outer row immediately below it. All higher rows are at least as wide \cite[Defs.~1, 3 and \S\S3.1--3.2]{A07}.
 
-Separate the first and last simultaneous step pairs. The inner letters are \(E\) and \(N\), respectively. Write
+Read the southeast boundary of each diagram from southwest to northeast as a word in \(E,N\). It starts with \(E\) and ends with \(N\). Conversely, record the number of east steps before each north step to recover the rows. Write \(x_V(t)\) for the number of east steps in the first \(t\) letters of \(V\).
+
+Here is a discrete way to test the clearance. For \(1\le y\le H\),
 \[
- g=G(s+1),\quad h'=G(e-1),\qquad a=g-1,\quad b=h'-1.
+ x_O(x+y)>x \quad\Longleftrightarrow\quad x<O_{y-1}.
 \]
-The first outer letter is \(E\) or \(N\) according as \(g_0=g\) or \(g+1\); the last outer letter is \(N\) or \(E\) according as \(h_0=h'\) or \(h'+1\). These pairs are distinct even for \(|I|=2\). The remaining simultaneous pairs form a nonnegative walk \(M\) from \(a\) to \(b\), with step alphabet
+Both say the \((x+1)\)-st east step precedes the \(y\)-th north step. Take the entire word if \(x+y>|O|\). On row \(j\) the largest inner abscissa occurs just before its north step. The final vertex has the same abscissa as its predecessor. Thus, given the other three clearances, the row tests are equivalent to
 \[
- U=(E,N),\quad D=(N,E),\quad F_1=(E,E),\quad F_2=(N,N),
-\]
-where \(U,D\) change height by \(1,-1\), and the \(F_i\) are flat. Each step represents two boundary letters.
-
-\section{Boundary packets}
-Split the prefix \(P\) at its first \(g_0+1\) east steps:
-\[
- P=E (N^{p_1}E)\cdots(N^{p_{g_0}}E)W_1.
-\]
-Write \(g_0=a+1+\epsilon\), \(\epsilon\in\{0,1\}\). Retain the first \(a\) nonnegative run lengths as a packet list \(p_1,\ldots,p_a\), each of weight \(1+p_i\). Put \(u=p_{a+1}\) and put \(v=0\) if \(\epsilon=0\), \(v=1+p_{a+2}\) otherwise. This is reversible: take the indicated \(a\) packets, then \(N^u E\), then if \(v>0\) take \(N^{v-1}E\), preceded by the initial \(E\) and followed by \(W_1\). The first outer simultaneous letter is \(N\) iff \(v>0\).
-
-Reverse \(Q\) and interchange \(E,N\), obtaining a word of the same kind with \(h_0=b+1+\epsilon'\) in place of \(g_0\). Peel it in precisely the same fashion, giving packet list \(q_1,\ldots,q_b\), free runs \(w',z\), and remaining word \(W_2\). Here the last simultaneous outer letter is \(E\) iff \(z>0\). The reversal and interchange are involutive.
-
-Thus the input is in bijection with these words, lists, runs and the nonnegative walk \(M\). Its half-perimeter \(n\), including the two separated pairs of weight four, is
-\[
- n=8+|W_1|+|W_2|+
- \sum_i(1+p_i)+\sum_j(1+q_j)+u+v+w'+z+2|M|.
+ G(k)=x_O(A+B+k)-A-x_I(k)>0\qquad(0\le k\le |I|).
 \]
 
-\section{The four words and a Dyck path}
-Let \(m\) be the minimum height of \(M\), \(L=a-m\), \(R=b-m\). Cut before the first down step to each new lower level until \(m\) is reached, and after the last up step out of each level \(m,m+1,\ldots,b-1\). This gives a unique decomposition
+Cut \(O=P\,S\,Q\) with \(|P|=A+B,\ |S|=|I|\). Right and top clearance give \(|Q|\ge2\). Pair \(S\) with \(I\) in order. The walk \(G-1\) is nonnegative. Set aside the first and last pairs, whose inner letters are \(E,N\), even when \(|I|=2\). The remaining walk \(M\) runs from \(a\) to \(b\) with steps
 \[
- M=E_1D E_2D\cdots E_LD\,H_0\,U J_1 U J_2\cdots U J_R,
+ U=(E,N),\quad D=(N,E),\quad F_E=(E,E),\quad F_N=(N,N)
 \]
-where all pieces \(E_i,J_j,H_0\), after translating their baseline to zero, are two-colored Motzkin excursions. The left pieces end at their levels immediately before the first descent; the right pieces start immediately after the final exit from the preceding level. The central excursion lies between the first and last visits to \(m\). Conversely every such list of excursions yields precisely the claimed first and last record steps.
+of increments \(1,-1,0,0\). Let \(\epsilon\) indicate that \(S\) starts with \(N\), and \(\eta\) that it ends with \(E\). Then \(G(0)=a+1+\epsilon\) and \(G(|I|)=b+1+\eta\).
 
-For any two-colored Motzkin excursion \(X\), replace \(U\) by \(UU\), \(D\) by \(DD\), \(F_1\) by \(UD\), and \(F_2\) by \(DU\). Prepend \(U\) and append \(D\). Denote the resulting nonempty Dyck word by \(\Phi(X)\). At pair boundaries the new height is twice the old height plus one, hence positive. A \(DU\) pair at the lowest boundary can touch zero, but never cross it. Inversely, every nonempty Dyck word can be decoded after removing its initial \(U\) and final \(D\), because the remaining pair boundaries have odd positive height. Thus \(\Phi\) is bijective and \(|\Phi(X)|=2|X|+2\).
-
-Split \(\Phi(H_0)\) at its first return to zero, writing it uniquely as \(U C D D_0\) with \(C,D_0\) arbitrary Dyck words. We retain \(D_0\) as the Catalan output. In particular \(|C|+|D_0|=2|H_0|\).
-
-The third unrestricted word is
+\section{Two free words and two lists}
+Let \(Q^*\) be \(Q\) reversed with \(E,N\) exchanged. Counting coordinates on the first and last common diagonals gives
 \[
- W_3=D^u
- (U^{1+p_1}D^{1+q_1})\cdots
- (U^{1+p_m}D^{1+q_m})U^{w'}.
+ \#_E P=A+G(0),\qquad \#_E Q^*=H-B-h+G(|I|).
 \]
-This exactly encodes the first \(m\) packets of each list and the two free runs \(u,w'\): every binary word has a unique decomposition as an initial down run, alternating pairs of nonempty up and down runs, and a final up run. This remains true for empty runs and \(m=0\).
-
-For the fourth word, form a list of down letters decorated with Dyck words. For \(i=1,\ldots,L\), append \(p_{m+i}\) down letters with empty decoration, followed by one down letter decorated by the nonempty word \(\Phi(E_i)\). After these groups append \(v\) empty-decorated down letters. Similarly, form a list of up letters for \(j=1,\ldots,R\) using \(q_{m+j}\), the nonempty decorations \(\Phi(J_j)\), and a terminal \(z\) empty-decorated up letters. If the two lists of decorations are \(A_1,\ldots,A_\ell\) and \(B_1,\ldots,B_r\), set
+Both \(P,Q^*\) start with \(E\). Write \(R(k)=N^k E\) and let \(V(0)\) be empty, \(V(k+1)=R(k)\). Peel off runs through the required east steps to obtain
 \[
- W_4=A_1D A_2D\cdots A_\ell D\,C\,
- U B_1 U B_2\cdots U B_r.
+ \begin{aligned}
+ P   &= E\,R(p_1)\cdots R(p_a)\, R(u)\, V(v)\, W_1,\\
+ Q^* &= E\,R(q_1)\cdots R(q_b)\, R(w)\, V(z)\, W_2 .
+ \end{aligned}
 \]
-The word \(W_4\) is unrestricted. Inversely match parentheses (\(U\) to a later \(D\)) by a stack. The unmatched letters are all down letters followed by all up letters. The intervening pieces, including initial and final pieces, are Dyck words; the piece between the down and up lists is \(C\). Hence the displayed factorization is unique. This is valid when either list is empty, with the corresponding initial or final piece as \(C\); if both are empty, \(W_4=C\).
+Take the optional blocks precisely when \(\epsilon=1\) and \(\eta=1\), respectively. The remaining words \(W_1,W_2\) are unrestricted.
 
-The nonempty decorations identify exactly the original record steps. For each such decoration on the down list, count consecutive preceding empty decorations since the previous nonempty one to recover its packet; the final empty decorations recover \(v\). Decode the nonempty pieces by \(\Phi^{-1}\) to recover \(E_i\). The up list recovers the other packets, \(J_j\) and \(z\) identically. Combined with \(W_3\) and \(D_0\) this restores \(m,L,R\), hence \(a,b\), the two complete packet lists, all four free runs, and every excursion of \(M\).
+This step is reversible. Positivity of \(v,z\) gives the two flags. Rebuild the boundaries and set \(A=1+\#_E W_1,\ B=|P|-A=\#_N P+G(0)\). The top clearance is \(1+\#_E W_2\). The restored endpoint gaps and the nonnegativity of \(M\) give every row test.
 
-\section{Inverse and weights}
-For every arbitrary tuple \((W_1,W_2,W_3,W_4,D_0)\), with \(D_0\) a Dyck word, the inverses just given recover a nonnegative \(M\). The boundary packet inverses recover \(P,Q,g_0,h_0\), and the flags \(v>0,z>0\) recover the separated simultaneous pairs. The reconstructed gap is strictly positive, including at the first and last pair; the prefix and suffix conditions yield an integral strict interior translation. All steps are reversible, so there is no further feasibility condition on the output.
-
-Each paired minimum-level packet contributes its full length to \(W_3\), as do \(u,w'\). Each remaining packet contributes one marked unmatched letter and its run of ordinary unmatched letters to \(W_4\); its record step of weight two and accompanying excursion of weight \(2j\) contribute the nonempty decoration of length \(2j+2\). The runs \(v,z\) give the final ordinary letters. The central excursion contributes exactly \(|C|+|D_0|\). Consequently
+\section{One factorization used twice}
+Match each \(D\) to the most recent unmatched \(U\) if possible, ignoring flats. The unmatched letters are downs followed by ups. Cutting at them factors any word uniquely as
 \[
- n=8+\sum_{i=1}^4|W_i|+|D_0|.
+ J(X,C,Y)=X_1D\cdots X_\ell D\,C\, UY_1\cdots UY_r .
 \]
-After identifying binary alphabets with \(E,N\), enclose each \(W_i\) by an initial \(E\) and final \(N\). These are four nonempty Ferrers diagrams. Their half-perimeters sum to \(8+\sum_i|W_i|\); the Dyck length supplies the remaining weight. This establishes the required bijection.
+Each intervening word is an excursion, returning to its starting level without dipping below it. Indeed no matched pair straddles an unmatched letter, and conversely excursions match internally. Lists and excursions may be empty. An excursion without flats is a Dyck word.
 
-\section{Worked example}
-Take
+Apply this to \(M=J(X,K,Y)\). Its minimum \(m\) occurs in the middle, so
+\(a=m+\ell,\ b=m+r\). The first \(m\) runs on each side now pair off. Define
 \[
- P=ENENE,\quad M_o=ENNEN,\quad Q=NNN,\qquad
- I=EENNN,\quad (A,B)=(1,4).
+ W_3=D^u (U^{1+p_1}D^{1+q_1})\cdots
+                (U^{1+p_m}D^{1+q_m})U^w .
 \]
-Thus the outer path has dimensions \(5\times8\), the inner path \(2\times3\), and the combined half-perimeter is \(18\). On the shared diagonals the gaps are \(2,2,1,1,2,2\), so the containment is strict. Removing the first and last simultaneous pairs gives \(a=b=1\) and \(M=DF_2U\). The prefix packets give \(p_1=1,u=1,v=0,W_1=\varnothing\); the reversed and interchanged suffix is \(EEE\), yielding \(q_1=0,w'=z=0,W_2=\varnothing\).
+Every binary word has exactly this form by maximal runs. This recovers \(u,w,m\) and both initial lists.
 
-Here \(m=0\), \(L=R=1\), both record excursions are empty, and \(H_0=F_2\). Hence \(\Phi(H_0)=UDUD\), \(C=\varnothing\), and \(D_0=UD\). The third word is \(W_3=D\). On the down list one empty decoration precedes the marked \(UD\), and the up list has just the marked \(UD\). Consequently
+Turn a two-coloured Motzkin excursion \(Z\) into a nonempty Dyck word \(\Phi(Z)\) by substituting \(UU,DD,UD,DU\) for \(U,D,F_E,F_N\) and enclosing the result in \(U,D\). At pair boundaries the new height is twice the old height plus one, so even a \(DU\) starting at height one is safe. Conversely, after stripping the end letters of any nonempty Dyck word, pair boundaries have odd positive height, so decoding gives an excursion. Split at the first return
 \[
- W_4=D(UD)D\,U(UD)=DUDDUUD.
+                     \Phi(K)=U\,C\,D\,T .
 \]
-The output is \((\varnothing,\varnothing,D,DUDDUUD,UD)\), of weight \(8+1+7+2=18\).
+This yields two independent Dyck words. Keep \(T\) as the Catalan output.
 
-For the inverse, matching parentheses in \(W_4\) leaves the first and fourth down letters and the fifth up letter unmatched (positions \(1,4,5\)); the two intervening nonempty decorations are \(UD\). This restores \(p_1=1,q_1=0,L=R=1,v=z=0\) and the two empty record excursions, with \(C=\varnothing\). The word \(W_3=D\) restores \(m=0,u=1,w'=0\). Since \(UD_{}D_0=UDUD\), its inverse under \(\Phi\) is \(F_2\). We recover \(DF_2U\), both separated pairs, \(P=ENENE,Q=NNN\), then \(M_o=ENNEN,I=EENNN\). Finally \(g_0=2\) gives \(A=3-2=1\) and \(B=2+2=4\), exactly the starting diagram.
+For each \(X_i\), write \(p_{m+i}\) empty Dyck words followed by \(\Phi(X_i)\). Append \(v\) more empty words to the resulting list \(L\). Form \(R'\) likewise from the \(Y_j,q_{m+j}\) and \(z\). Now set
+\[
+                         W_4=J(L,C,R') .
+\]
+The same matching, this time without flats, recovers exactly \(L,C,R'\) from \emph{any} binary word. Nonempty entries mark the excursions to decode. Count consecutive empties before each mark to recover its run. Trailing empties give \(v,z\), including the whole list if unmarked. Together with \(W_3\) and \(T\) this reconstructs all the data, including \(K=\Phi^{-1}(UCDT)\). Placing \(K\) at height \(m\) ensures the reconstructed walk is nonnegative.
 
+\section{Weight and example}
+Each \(R(p_i)\) contributes \(1+p_i\) letters, either in a run of \(W_3\) or as unmatched downs in \(W_4\). The \(R(q_j)\) contribute symmetrically. The four free runs contribute \(u+w+v+z\) letters. Each \(X_i\) and its unmatched step cost \(2|X_i|+2=|\Phi(X_i)|\), likewise for \(Y_j\), and \(2|K|=|C|+|T|\). The first \(E\) and the mandatory run's final \(E\) on each side, plus the two set-aside pairs, leave eight letters. Thus
+\[
+                 s(O)+s(I)=8+\sum_{i=1}^4 |W_i|+|T|.
+\]
+Identify \(U,D\) with \(E,N\) and enclose each \(W_i\) by \(E,N\) to obtain \(F_i\). This accounts for the eight letters and proves the theorem. \hfill\(\square\)
+
+For example take \(P=ENENE,\ S=ENNEN,\ Q=NNN,\ I=EENNN\) and \((A,B)=(1,4)\). The gaps are \(2,2,1,1,2,2\), giving \(M=DF_NU\). Here \(a=b=1,\ m=0,\ p_1=u=1,\ q_1=v=w=z=0\). Both side excursions are empty, and \(\Phi(F_N)=UDUD\) gives empty \(C\) and \(T=UD\). With \(\lambda\) denoting the empty word, the output before enclosure is
+\[
+            (\lambda,\lambda,D,D(UD)D\,U(UD),UD).
+\]
+Matching in \(W_4\) leaves positions \(1,4,5\) unmatched. The first down has an empty decoration and the second has \(UD\), giving \(p_1=1\). The weight is \(8+1+7+2=18\).
+
+\clearpage
 \section{Related Work}
-Ayyer \cite{A07} already established the generating function in Theorem 2 and Eq.~(20); we do not claim new enumeration. Appendix A outlines a path-squeezing idea but leaves the constraint from the inner boundary and the Catalan step unresolved. His dissertation \cite{A08}, Chapter 4.4 and Appendix C, retains the same question and outline. Our construction uses familiar local Dyck-word and unmatched-parenthesis decompositions and supplies the full geometric boundary bijection. The wicketed sequence is OEIS A133106 \cite{OEIS}, offset 8 (the two OEIS labels were interchanged in the source text).
+Ayyer proved the enumeration \cite[Theorem~2 and (20)]{A07}. His Appendix~A and \href{https://sites.math.rutgers.edu/~zeilberg/Theses/ArvindAyyerThesis.pdf#page=91}{dissertation} \cite[\S4.4 and Appendix~C]{A08} describe the obstacle posed by inner boundary clearance. The map \(\Phi\) is classical \href{https://people.brandeis.edu/~gessel/homepage/students/lemusthesis.pdf#page=19}{\cite[Lemma~2.0.1]{L17}}. The construction here uses the unmatched letters to carry exactly the runs left over by that clearance. The wicketed sequence is A133106 and the gated sequence A133107 \cite{OEIS}, interchanged in the article. Searches for wicketed diagrams and Ferrers punctures, including 2025--2026 results indexed for arXiv, Hexagon and GitHub, located no other solution. We make no priority claim.
 
-A small finite diagnostic enumerated all strictly interior translated Ferrers pairs for \(8\le n\le14\), verified distinct target tuples, length preservation and the inverse, and obtained counts \(1,8,41,168,602,1968,6021\). The proof does not depend on these checks. Targeted searches of current MathNotSlop, Left to Solve, VibeMathed, modern literature and archive-domain indices found no equivalent bijection; not all archives were directly fetched, so absolute priority is not asserted.
+\section*{Lean verification}
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/a3251fe2b3b81141a2c5365cd6acf6b7a730964b/results/combinatorics-and-graph-theory/ayyer-wicketed-ferrers-natural-bijection/lean/Wicket.lean#L45-L59}{\texttt{Wicket.ayyer\_bijection}} checks both inverse laws and the weight identity in Lean 4.29.0. Ayyer's historical offer was 50 units of the winner's chosen currency. Its current availability, eligibility and the author's judgment of naturalness remain unconfirmed.
 
 \section*{AI Usage}
-OpenAI Dot developed this mathematical proof autonomously within the SLOP workflow directed by Alexey Kravatskiy. A sibling research lane identified the original historical prize source. No external human referee or Lean formalization is claimed.
+OpenAI Dot developed the proof under Alexey Kravatskiy's direction. OpenAI Codex formalized it and revised the exposition, including the discrete row test and shared matching argument.
+
 \section*{AI Reviewers}
-A separate root Dot independently reviewed the primary source and the geometric, combinatorial and weight-preserving inverse proof, returning a mathematical pass. This does not constitute prize adjudication.
+A separate OpenAI Dot review checked the original argument against the source. No human refereeing or prize adjudication is claimed.
 \nocite{kravatskiy2026slop}
 \bibliographystyle{plain}
 \bibliography{refs}
