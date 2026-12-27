@@ -1,7 +1,14 @@
-import Latitude
-import Tensor
+module
 
-/-! Main results in the covering coordinates of Theorem 1.
+public import ActualFlow
+public import SharpFlow
+public import Latitude
+public import Tensor
+
+@[expose] public section
+
+/-! The intrinsic results of Theorem 1 are in SharpFlow.lean.
+The declarations below retain the original independent covering calculations.
 See README.md for the geometric identifications and the scope of the check. -/
 
 noncomputable section
@@ -104,3 +111,22 @@ theorem extremal_gap (n : ℕ) (hn : 3 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
 #print axioms Katz.deck_isometry
 
 end Katz
+
+#print axioms Katz.Twist.prescribed_ricci_flow
+#print axioms Katz.Twist.half_turn_decay
+#print axioms Katz.Twist.realization
+#print axioms Katz.Twist.initial_geometry
+#print axioms Katz.Twist.systole_estimate
+#print axioms Katz.Twist.systole_derivative
+#print axioms Katz.Twist.projects_onto
+#print axioms Katz.Twist.cyclic_value
+#print axioms Katz.Twist.normal_iff
+#print axioms Katz.Twist.Up.holonomy
+#print axioms Katz.Twist.Up.field_parallel
+#print axioms Katz.Twist.rot_plane
+#print axioms Katz.Twist.pole_geodesic
+#print axioms Katz.Twist.vertical_le
+#print axioms Katz.Twist.vertical_north
+#print axioms Katz.Twist.mixed_zero
+#print axioms Katz.Flow.Solution.taylor
+#print axioms DifferentialGeometry.RicciFlow.ricci_flow_short_time_existence

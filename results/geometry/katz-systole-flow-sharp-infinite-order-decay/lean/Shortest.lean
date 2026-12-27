@@ -1,5 +1,9 @@
-import Systole
-import Frame
+module
+
+public import Systole
+public import Frame
+
+@[expose] public section
 
 /-! A length minimizer need not have constant speed. A quantitative estimate
 forces the spherical part of every such parametrization to be constant. -/

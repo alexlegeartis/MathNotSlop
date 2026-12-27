@@ -22,7 +22,7 @@ Every shortest essential loop generates the fundamental group and has normal hol
 s(g(t))^2=1-4t\sum_j\theta_j^2+O(t^2)\qquad(t\downarrow0).
 \]
 
-All angles equal to \(\pi\) give the sharp orientable slope \(-4m\pi^2\). The gap to the stable systole tends to zero with \(R\). The remainder estimate depends on \(R\).
+If any angle is positive, then \(s(g(t))<1\) for all sufficiently small \(t>0\). All angles equal to \(\pi\) give the sharp orientable slope \(-4m\pi^2\). The gap to the stable systole tends to zero with \(R\). The remainder estimate depends on \(R\).
 
 ### One energy inequality for all windings
 
@@ -40,9 +40,15 @@ For \(C^1\) lifts on \([0,1]\) with \(p(1)=A^kp(0)\), \(\tau(1)-\tau(0)=k\ne0\),
 H=\int_0^1|p'|^2,\qquad V=\int_0^1\frac{\tau'^2}{1+u},\qquad q=\int_0^1 u .
 \]
 
-Energy dominates length squared. A shortest essential geodesic exists by compactness of uniformly Lipschitz loops, lower semicontinuity and stability of homotopy under small uniform changes. At constant speed it realizes equality. Hence the infimum of energies over these lifts is the squared systole.
+We may use \(C^1\) loops throughout. Subdivide a rectifiable loop into arcs in convex normal balls. Traverse each minimizing chord with zero endpoint speeds. This preserves the homotopy class without increasing length.
 
-Weighted Cauchy–Schwarz gives \(V\ge k^2/(1+q)\), with \(q\le R^2\Theta^2\le1\). Thus \(V\ge2\) if \(|k|\ge2\). If \(|k|=1\), the periodic function \(e^{-ik\theta_j r}z_j(r)\) has Fourier coefficients which acquire factors \(i(2\pi l+k\theta_j)\) for \(e^{-ik\theta_j r}z'_j(r)\), by integration by parts. Their moduli are at least \(\theta_j\). Parseval gives \(\int|z_j'|^2\ge\theta_j^2\int|z_j|^2\), so \(H\ge q\). In either case
+In any metric \(L^2\le E\), and their infima in each class agree. Indeed, if \(\ell(s)\) denotes accumulated length, in the parameter
+\[
+ r=\frac{\ell(s)+\varepsilon s}{L+\varepsilon},\qquad \varepsilon>0,
+\]
+the speed is at most \(L+\varepsilon\), even at a stop. Let \(\varepsilon\downarrow0\).
+
+Weighted Cauchy–Schwarz gives \(V\ge k^2/(1+q)\), with \(q\le R^2\Theta^2\le1\). Thus \(V\ge2\) if \(|k|\ge2\). If \(|k|=1\), the periodic function \(e^{-ik\theta_j r}z_j(r)\) has Fourier coefficients which acquire factors \(i(2\pi l+k\theta_j)\) for \(e^{-ik\theta_j r}z'_j(r)\), by integration by parts. The moduli of these factors are at least \(\theta_j\). Parseval gives \(\int|z_j'|^2\ge\theta_j^2\int|z_j|^2\), so \(H\ge q\). In either case
 
 \[
 V\ge\frac1{1+H},\qquad E_0=H+V\ge1+\frac{H^2}{1+H}.
@@ -54,15 +60,15 @@ V\ge\frac1{1+H},\qquad E_0=H+V\ge1+\frac{H^2}{1+H}.
 L^2\ge 1+\frac{P^4}{1+P^2}.
 \]
 
-Indeed \(H\ge P^2\) and \(x^2/(1+x)\) increases on the nonnegative half-line. Apply the energy estimate at constant speed. If the curve stops, use the integral of its speed plus \(\varepsilon>0\), normalized to end at one, as parameter. This bounds the new speed by \(L+\varepsilon\). Let \(\varepsilon\downarrow0\).
+Indeed \(H\ge P^2\) and \(x^2/(1+x)\) increases for \(x\ge0\). Apply the energy bound in the regularized parameter above. It preserves \(P\), so the conclusion follows as \(\varepsilon\downarrow0\).
 
 Every \(P\in[0,R\Theta]\) occurs with equality. Choose \(0\le\rho\le R\) with \(P=\rho\Theta\), take \(z_j(r)=\rho e^{i\Theta r}\) in a maximal-angle plane with all other complex components zero, \(w\) constant of norm \(\sqrt{R^2-\rho^2}\), and \(\tau(r)=r\). The squared speed is \(P^2+1/(1+P^2)\). In particular, \(L=1\) forces \(p\) constant.
 
-Equality \(E_0=1\) holds precisely for vertical generators with \(Bp=0\) and \(\tau'=k=\pm1\). Such points exist in the real block. Since \(da=0\) there, constant horizontal fields are parallel along the lift. The inverse deck map returns them by \(A^{-k}\). All positive-angle planes are tangent at these points, giving the stated angles.
+With \(p\) constant the energy bound after reparametrization excludes \(|k|\ge2\). Then \(q\le H=0\). Equality \(E_0=1\) holds precisely for vertical generators with \(Bp=0\) and \(\tau'=k=\pm1\). Such points exist in the real block. Since \(da=0\) there, constant horizontal fields are parallel along the lift. The inverse deck map returns them by \(A^{-k}\). All positive-angle planes are tangent at these points, giving the stated angles.
 
 ### The stable value
 
-Since \(H_1=\mathbb Z\), the square of the stable norm of the generator equals \(\inf E_0/k^2\). Indeed an integral cycle splits into loops, and the triangle inequality bounds its length per absolute winding below by the infimum for loops. Conversely each loop is a cycle, and minimizing in each class gives a constant-speed geodesic.
+Since \(H_1=\mathbb Z\), the stable systole is the infimum of length per absolute nonzero winding. Indeed an integral cycle splits into loops, and the triangle inequality bounds its length per absolute winding below by the infimum for single loops. Conversely, each loop is a cycle. By the same reparametrization, the square of this infimum is \(\inf E_0/k^2\).
 
 The vertical estimate gives \(E_0/k^2\ge(1+R^2\Theta^2)^{-1}\). In a plane of maximal angle take \(z_j(r)=R e^{i\beta_k r}\), \(\tau(r)=kr\) with \(\beta_k=\arg(e^{ik\Theta})\in(-\pi,\pi]\) and all other coordinates zero. Its energy divided by \(k^2\) is exactly
 
@@ -74,24 +80,22 @@ Letting \(k\to\infty\) proves the formula.
 
 ### The first variation and a quadratic bound
 
-Let \(U=a^{-1}\partial_\tau\), \(T=\operatorname{tr}B=2\sum_j\theta_j^2\) and \(K=(n-2)/R^2+\Theta^2\). The Koszul formula gives \(\nabla_X\partial_\tau=(X\log a)\partial_\tau\) and \(\nabla_{\partial_\tau}\partial_\tau=-a\nabla_S a\). The connection on horizontal fields is the sphere connection. For horizontal \(X\), the mixed curvature is
+Only the vertical Ricci curvature requires a sharp bound. Put \(U=a^{-1}\partial_\tau\) and \(T=\operatorname{tr} B=2\sum_j\theta_j^2\). Choose \(K\ge0\) bounding the horizontal Ricci curvature on unit vectors by compactness. Reflection of the line about any height is a local isometry fixing that slice, so \(\operatorname{Ric}(X,U)=0\) for horizontal \(X\).
 
+The Koszul formula gives \(\nabla_X\partial_\tau=(X\log a)\partial_\tau\) and \(\nabla_{\partial_\tau}\partial_\tau=-a\nabla_S a\). Thus the mixed sectional curvature for unit \(X\) is
 \[
-M(X)=-\frac{\operatorname{Hess}_S a(X,X)}a
-=\frac{\langle BX,X\rangle-u|X|^2/R^2}{1+u}
--\frac{3\langle Bp,X\rangle^2}{(1+u)^2}.
+ M(X)=-\frac{\operatorname{Hess}_S a(X,X)}{a}
+ =\frac{\langle BX,X\rangle-u/R^2}{1+u}
+   -\frac{3\langle Bp,X\rangle^2}{(1+u)^2}
+ \le\langle BX,X\rangle .
 \]
-
-Thus \(\operatorname{Ric}(X,X)=(n-2)|X|^2/R^2+M(X)\le K|X|^2\), with zero cross term. Removing the radial direction from the trace gives
-
+Here the term \(-u/R^2\) comes from the normal acceleration \(-p/R^2\) of a unit great circle. Trace this inequality in an orthonormal tangent frame and add the nonnegative radial term for \(B\). We obtain
 \[
-\operatorname{Ric}(U,U)=\operatorname{tr}_S M
-=\frac{T-nu/R^2}{1+u}-\frac{3|Bp-up/R^2|^2}{(1+u)^2}\le T,
+ \operatorname{Ric}(U,U)\le T,\qquad \operatorname{Ric}(U,U)=T\quad\text{if }Bp=0 .
 \]
+At such a point \(u=0\), so both inequalities are equalities.
 
-with equality at \(Bp=0\).
-
-Hamilton's short-time existence theorem applies ([Morgan–Tian, Theorem 3.11](https://www.claymath.org/library/monographs/cmim03c.pdf)). On a short closed interval smoothness and compactness give \(|\partial_t^2 g|\le Cg_0\) on squared velocities. For small \(0<t\le1\), set \(b=1-2Kt-Ct^2\), \(c=1-2Tt-Ct^2\), both in \([0,1]\). Every competitor satisfies
+Hamilton's short-time existence theorem applies ([Morgan–Tian, Theorem 3.11](https://www.claymath.org/library/monographs/cmim03c.pdf)). On a short closed interval \(\partial_t^2 g(v,v)\) is uniformly bounded on the compact \(g_0\)-unit tangent bundle. Thus \(|g(t)-g_0+2t\operatorname{Ric}_{g_0}|\le Ct^2g_0\) on squared velocities. For small \(0<t\le1\), set \(b=1-2Kt-Ct^2\), \(c=1-2Tt-Ct^2\), both in \([0,1]\). Every competitor satisfies
 
 \[
 E_t\ge bH+cV\ge c\left(bH+\frac1{1+H}\right)\ge c(1-(1-b)^2).
@@ -145,11 +149,13 @@ Both sides agree to first order, so \((s^2)'_+(0)=-12ke^{-2c_k}\to-\infty\). Cha
 
 ## Lean verification
 
-The [main declarations](lean/Katz.lean) verify the lifted length and energy minima, [sharp length inequality with equality examples](lean/Latitude.lean), infinite order in the product, generation on the circle, stable formula and sharp directional derivative. Lean also checks the warp derivatives, curvature expressions and [quadratic bound](lean/Quadratic.lean) under time-derivative hypotheses. The smooth quotient, identification with intrinsic systoles and Levi-Civita curvature, smooth Ricci flow existence, general index bound and Calabi argument are on paper. See the [verification guide](lean/README.md) for the precise statements, commands and dependency reports.
+The [Lean 4.36 theorem](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/SharpFlow.lean#L69-L78) takes the dimension, angles and radius as inputs. It constructs the compact twisted quotient and a short-time Ricci flow using the [existence theorem of Liao and coauthors](https://github.com/qinz1yang/differential-geometry/blob/260d78bde1734eea2c25ed8b015c254d680f481f/DifferentialGeometry/Geometry/Flow/RicciFlow/ShortTime/Existence.lean#L22-L42). Lean proves the [quadratic error bound](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/ActualFlow.lean#L49-L51) for every such solution and [strict decay](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/SharpFlow.lean#L88-L90) whenever some angle is positive. The [half-turn example](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/SharpFlow.lean#L100-L108) has slope \(-4m\pi^2\) and an arbitrarily small positive initial gap to the stable length per winding.
+
+The formal systole is the infimum over [all noncontractible \(C^1\) loops](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/IntrinsicLength.lean#L35-L38). Lean also checks [Levi-Civita transport](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/Holonomy.lean#L80-L85) on shortest \(C^2\) loops, [stable length per winding](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/CyclicStable.lean#L92-L97) and the [sharp quartic inequality](https://github.com/alexlegeartis/MathNotSlop/blob/7ff9f279c11d7e2c219c9686ba469ce7dbba2318/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/Latitude.lean#L76) in lifted coordinates. The product identification, comparisons with rectifiable loops and homology, general index bound, stable monotonicity and Calabi argument remain on paper. The [verification guide](https://github.com/alexlegeartis/MathNotSlop/blob/2952874eed024744f48ead498428f2f18cdde13c/results/geometry/katz-systole-flow-sharp-infinite-order-decay/lean/README.md) gives the exact conventions and replay commands.
 
 ## AI Usage
 
-OpenAI Dot developed the original constructions and proof. OpenAI Codex developed the sharp length estimate, quadratic bound and helix proof, revised the exposition and formalized the lifted calculation.
+OpenAI Dot developed the constructions and original proof. OpenAI Codex revised the argument, developed the sharp length bound, helix proof and uniform quadratic estimate, and formalized the Ricci-flow construction in Lean.
 
 ## AI Reviewers
 

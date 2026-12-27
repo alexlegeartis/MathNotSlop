@@ -1,4 +1,8 @@
-import Slope
+module
+
+public import Slope
+
+@[expose] public section
 
 /-! First variation before integration. The hypotheses of the transfer result
 are pointwise on velocities and do not assert any systolic conclusion. -/

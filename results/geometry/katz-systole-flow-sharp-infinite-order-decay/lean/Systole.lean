@@ -1,6 +1,10 @@
-import Length
-import Stable
-import Quadratic
+module
+
+public import Length
+public import Stable
+public import Quadratic
+
+@[expose] public section
 
 /-! Ordinary and normalized infima of lengths, and the derivative for the
 squared length infimum. Competitors need not have constant or positive speed. -/

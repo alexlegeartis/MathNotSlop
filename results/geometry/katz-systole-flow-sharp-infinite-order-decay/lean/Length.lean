@@ -1,5 +1,9 @@
-import Clock
-import Variation
+module
+
+public import Clock
+public import Variation
+
+@[expose] public section
 
 /-! Length and energy have the same infimum after squaring. The statement
 also allows weights depending on winding, to treat the stable quantity. -/

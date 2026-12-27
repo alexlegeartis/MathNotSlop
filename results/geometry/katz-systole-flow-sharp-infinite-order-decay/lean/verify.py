@@ -8,6 +8,24 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 ENDPOINTS = {
+    "Katz.Twist.prescribed_ricci_flow",
+    "Katz.Twist.half_turn_decay",
+    "Katz.Twist.realization",
+    "Katz.Twist.initial_geometry",
+    "Katz.Twist.systole_estimate",
+    "Katz.Twist.systole_derivative",
+    "Katz.Twist.projects_onto",
+    "Katz.Twist.cyclic_value",
+    "Katz.Twist.normal_iff",
+    "Katz.Twist.Up.holonomy",
+    "Katz.Twist.Up.field_parallel",
+    "Katz.Twist.rot_plane",
+    "Katz.Twist.pole_geodesic",
+    "Katz.Twist.vertical_le",
+    "Katz.Twist.vertical_north",
+    "Katz.Twist.mixed_zero",
+    "Katz.Flow.Solution.taylor",
+    "DifferentialGeometry.RicciFlow.ricci_flow_short_time_existence",
     "Katz.lifted_realization", "Katz.prescribed_angles", "Katz.extremal_gap",
     "Katz.length_realization", "Katz.length_derivative", "Katz.length_quadratic",
     "Katz.Lift.length_deficit", "Katz.sharp_length_bound",
@@ -32,21 +50,21 @@ def main():
                 return
             src = sources[name]
             text = src.read_text(encoding="utf-8")
-            for dep in re.findall(r"^import (\w+)$", text, re.M):
+            for dep in re.findall(r"^(?:public )?import (\w+)$", text, re.M):
                 if dep in sources:
                     check(dep)
             if re.search(r"\b(?:sorry|admit|axiom|native_decide)\b", text):
                 raise RuntimeError(f"Unexpected proof shortcut in {src.name}")
             print(f"Checking {src.name}", flush=True)
-            command = ["lean", "--root=.", "-o", str(Path(build) / (name + ".olean")), src.name]
+            command = ["lean", "-t", "0", "--root=.", "-o", str(Path(build) / (name + ".olean")), src.name]
             result = subprocess.run(command, env=env, text=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT)
             print(result.stdout, end="", flush=True)
             result.check_returncode()
             if "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
                 raise RuntimeError(f"Incomplete proof in {src.name}")
-            for decl, axioms in re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]", result.stdout):
-                printed[decl] = set(axioms.split(", "))
+            for decl, axioms in re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]", result.stdout, re.S):
+                printed[decl] = {a.strip() for a in axioms.split(",")}
             checked.add(name)
 
         check("Katz")

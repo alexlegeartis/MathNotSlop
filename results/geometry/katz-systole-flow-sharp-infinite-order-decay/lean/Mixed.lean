@@ -1,5 +1,9 @@
-import Lift
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import Lift
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 /-! Normal-coordinate computation for a one-dimensional warped factor.
 For a sphere point p and tangent X use (p+sX)/√(1+b s²), b=|X|²/R².
@@ -21,7 +25,7 @@ private lemma quad (a b c x : ℝ) :
     HasDerivAt (fun t ↦ a + b*t + c*t^2) (b + 2*c*x) x := by
   convert! ((hasDerivAt_const x a).add ((hasDerivAt_id' x).const_mul b)).add
     (((hasDerivAt_id' x).pow 2).const_mul c) using 1
-  all_goals first | rfl | (simp; ring)
+  push_cast; ring
 
 theorem mixed_formula (u b W A : ℝ) (hu : 0 ≤ u) :
     mixed u b W A = (A - b*u) / (1 + u) - 3*W^2 / (1 + u)^2 := by
