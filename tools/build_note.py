@@ -12,6 +12,7 @@ import tempfile
 from check_note_layout import check
 from check_bibliography import inspect as inspect_bibliography
 from note_numbers import registry
+from check_note_citations import check_note
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -62,6 +63,8 @@ def build(source):
     source = source.resolve(strict=True)
     if source.suffix != ".tex":
         raise ValueError("expected a .tex source file")
+    if source.name == "note.tex":
+        check_note(source)
     number = registry().get(source.parent.name)
     env = os.environ.copy()
     env["TEXINPUTS"] = (str(ROOT / "templates" / "latex") + os.pathsep

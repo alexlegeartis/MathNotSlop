@@ -46,6 +46,12 @@ entry. Preserve a source's genuine publication status, language and version.
 Use `tools/check_bibliography.py` to screen BibTeX entries for contextual
 commentary; warnings require editorial review rather than blind deletion.
 
+## No umbrella self-citation in individual notes
+
+The SLOP series imprint identifies a note as part of the collection. Do not add the umbrella paper (Kravatskiy and Oseledets, key `kravatskiy2026slop`) to that note's research bibliography or cite it solely for collection membership. Do not use a separate “Citation” section inside the research note to force this entry into References. Remove unused umbrella entries from `refs.bib` and any generated Markdown bibliography. The public external citation record in `CITATION.bib`, the shared `CITATIONS.bib`, and the website's citation buttons are correct; leave them intact. Genuine citations of separate previous results should identify those results precisely.
+
+Run `python3 tools/check_note_citations.py path/to/note.tex`. The builder rejects umbrella self-citations in individual research notes.
+
 ## Build and check
 
 From the repository root, run `python3 tools/build_note.py path/to/note.tex`. For notes with `\bibliography`, the builder runs BibTeX after the first LaTeX pass and then runs LaTeX twice more. With standard `plain`, `unsrt`, `alpha` and `abbrv`, it preserves the capitalization in the database and warns about entries whose titles would change under the original style. Add protective braces so direct BibTeX builds also work. Notes with inline bibliographies still use two LaTeX passes. The builder checks unresolved references, overfull boxes, the top imprint and footer clearance before replacing the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.
