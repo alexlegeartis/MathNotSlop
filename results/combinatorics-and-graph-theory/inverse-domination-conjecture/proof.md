@@ -39,7 +39,7 @@ Kulli and Sigarkanti [@ks] introduced inverse domination in 1991 and asserted t
 
 For clarity, the proof of Theorem 1.3 in the 2025 survey [@jsr] does not establish the minimum-based conjecture. It starts with an arbitrary maximal independent set, which need not be a minimum dominating set. Moreover, even if it is minimum, the asserted cardinality comparison with a dominating set in its complement need not hold: for the center of the star $K_{1,t}$, $t\geq2$, every dominating set in its complement must contain all $t$ leaves. Our example refutes the original standard definition. The author-uploaded 1991 reprint confirms the original minimum-based definition and inequality.
 
-In August 2016 V. R. Kulli recalled a prize he had offered in 2013 for settling the conjecture (US\$200 and a gold medal; [public author profile, Questions](https://www.researchgate.net/profile/V-Kulli)). This is a historical statement, not a claim about a current award or eligibility.
+In August 2016 V. R. Kulli recalled a prize he had offered in 2013 for settling the conjecture (US\$200 and a gold medal; [author’s announcement, 25 August 2016](https://www.researchgate.net/post/Give_an_example_of_a_graph_G_such_that_the_inverse_domination_number_of_G_is_greater_than_the_independence_number_of_G)). This is a historical statement, not a claim about a current award or eligibility.
 
 # AI Usage {#ai-usage .unnumbered}
 
