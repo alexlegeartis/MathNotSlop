@@ -1,187 +1,312 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newcommand{\HS}{\mathrm{HS}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
 \slopcredit{Research led by OpenAI Dot}
-\title{A counterexample to the original uniform-radonification stochastic Weiss conjecture}
+\title{A counterexample to the original stochastic Weiss conjecture (2009)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{26 December 2026, revised 27 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Haak and van Neerven's original Conjecture 5.3 (2009 preprint, 2012 journal) asks whether uniform Gaussian radonification of a sectorial resolvent family implies existence of an invariant measure for a linear stochastic Cauchy problem. We show that this literal implication fails even on Hilbert space, with a bounded self-adjoint drift and positive, injective trace-class noise of dense range. The resolvent family is uniformly radonifying and relatively compact in Hilbert--Schmidt norm, with vanishing norms at both endpoints, but no invariant probability exists. For rank-one noise, the exact distinction is between bounded and summable spectral shell masses. The later positive theorem of Abreu, Haak and van Neerven (2013) uses a genuinely different square-summability condition and is consistent with the counterexample. No current prize eligibility or availability is asserted.
+A single noise direction can feed infinitely many relaxation scales.
+We give a diagonal drift and positive, injective trace-class noise
+for which the scaled resolvents are uniformly Gaussian radonifying and
+have compact closure in Hilbert--Schmidt norm, yet the stochastic equation
+has no invariant probability. A telescoping estimate controls the resolvents.
+Bounded cosine tests rule out stationarity without any moment assumption.
+The example fails the stronger dyadic criterion of Abreu, Haak and van
+Neerven (2013), in agreement with their theorem.
 \end{abstract}
 
+\section{The question and the example}
+
+Let \(A\) generate a strongly continuous semigroup on a Banach space \(E\)
+of finite cotype. Assume that \(-A\) is injective, sectorial of angle less
+than \(\pi/2\), and has a bounded \(H^\infty\)-calculus. Let \(B:H\to E\)
+be bounded, with \(H\) a separable infinite-dimensional Hilbert space. Haak and van Neerven
+ask whether the following are equivalent (paraphrased).
+\begin{itemize}
+\item[(a)] The equation \(dU=AU\,dt+B\,dW_H\), driven by cylindrical
+Brownian motion, admits an invariant probability on \(E\).
+\item[(b)] The operator \((-A)^{-1/2}B\) is \(\gamma\)-radonifying.
+\item[(c)] The operators \(T_\lambda=\sqrt\lambda\,(\lambda-A)^{-1}B\)
+form a uniformly \(\gamma\)-radonifying family for
+\(\lambda\in S_\theta=\{z\ne0:|\arg z|<\theta\}\),
+for some or all \(0<\theta<\pi/2\).
+\end{itemize}
 \begin{slopquestion}
-Let \(E\) be a Banach space of finite cotype, \(-A\) injective and sectorial of angle less than \(\pi/2\), with a bounded \(H^\infty\)-calculus, and \(B:H\to E\) bounded. In their Conjecture 5.3, Haak and van Neerven ask for the equivalence of the following three conditions:
-\begin{enumerate}
-\item the stochastic Cauchy problem \(dU=AU\,dt+B\,dW_H\) admits an invariant measure;
-\item \((-A)^{-1/2}B\) is \(\gamma\)-radonifying;
-\item the family \(\mathcal T_\theta=\{\sqrt{\lambda}R(\lambda,A)B:\lambda\in S_\theta\}\) is uniformly \(\gamma\)-radonifying for some/all \(0<\theta<\pi/2\).
-\end{enumerate}
-Here \(R(\lambda,A)=(\lambda-A)^{-1}\) and \(S_\theta=\{\lambda\ne0:|\arg\lambda|<\theta\}\).
-\slopquestionsource{\href{https://files.ele-math.com/articles/oam-06-50.pdf\#page=23}{Haak--van Neerven, Conjecture 5.3, printed p.~789 (2012)}~\cite{haakvanneerven}; see also arXiv:math/0611724v2 (2009), p.~19, and v3 (2011), p.~19.}
+“Thus the implication that remains to be proved is (c)\(\Rightarrow\)(b).”
+\slopquestionsource{\href{https://files.ele-math.com/articles/oam-06-50.pdf\#page=23}{Haak and van Neerven, Conjecture 5.3, p.~789}~\cite{haakvanneerven}}
 \end{slopquestion}
+The authors also ask about (c)\(\Rightarrow\)(a). Their historical offer
+of 100 euros appears on the same page. We make no claim about current
+availability or eligibility.
 
-The July 2009 preprint states condition (3) for positive real \(\lambda\); the October 2011 preprint and the 2012 journal version use sectors. The example below covers both. The journal article explicitly identifies the missing implication as (3)\(\Rightarrow\)(2) and also asks about (3)\(\Rightarrow\)(1). It attaches a historical offer of 100 euros for resolution, positive or negative. The subsequent positive result~\cite{abreuhaakvanneerven} calls its different, stronger criterion a solution of the stochastic Weiss conjecture. Thus the original offer is not an established currently available reward, and no eligibility, firstness or payment is claimed.
-
-\section{Uniform radonification for a common input}
-Throughout the proof we take separable Hilbert spaces, using complexification for complex resolvent parameters. Independent real standard normal variables are denoted by \(\gamma_k\). A family \(\mathcal T\subseteq\mathcal L(H,E)\) is uniformly \(\gamma\)-radonifying if, for every orthonormal basis \((h_k)\) of \(H\) and every sequence \(T_k\in\mathcal T\),
+\begin{theorem}\label{thm:main}
+Both implications fail on real \(H=E=\ell^2(\mathbb N)\).
+For \(n\ge1\) set
 \[
- \sum_k\gamma_k T_k h_k
+ a_n=2^{-n},\qquad b_n=\sqrt{a_n/n},\qquad
+ Le_n=a_ne_n,\qquad A=-L,\qquad B=L+b\otimes b .
 \]
-converges in \(L^2(\Omega;E)\). This is Definition~2.1 of~\cite{haakvanneerven}; when \(E\) is Hilbert the norm of an individual \(\gamma\)-radonifying operator equals its Hilbert--Schmidt norm.
-
-For a fixed \(v\in H\) and bounded set \(Q\subset E\), the rank-one family
-\[
- q\otimes v:h\mapsto\langle h,v\rangle q,\qquad q\in Q,
-\]
-is uniformly \(\gamma\)-radonifying. In fact for all finite tails,
-\begin{equation}\label{eq:rankone}
- \mathbb E\left\|\sum_{k=m}^n\gamma_k\langle h_k,v\rangle q_k\right\|^2
- \le \sup_{q\in Q}\|q\|^2\sum_{k=m}^n|\langle h_k,v\rangle|^2,
-\end{equation}
-which tends to zero as \(m,n\to\infty\), by Parseval. The uniform norm equals \(\|v\|\sup_{q\in Q}\|q\|\), by also taking a constant sequence \(q_k=q\). The source itself already uses the fixed-input calculation in Example~3.4 (printed p.~780). This elementary mechanism, not a new randomization theorem, is the starting point.
-
-\section{A positive trace-class counterexample}
-\begin{theorem}\label{thm:counter}
-Conjecture 5.3 is false with \(E=H=\ell^2(\mathbb N)\), bounded self-adjoint \(A\), and positive self-adjoint trace-class \(B\) that is injective with dense range. The original condition (3) holds over the full nonzero closed right half-plane, but neither (1) nor (2) holds. The resolvent family even has compact closure in the Hilbert--Schmidt norm.
+Here \(B\) is positive, self-adjoint, injective and trace class with dense
+range. Condition (c) holds on the entire nonzero closed right half-plane.
+The family has compact closure in Hilbert--Schmidt norm and tends to zero
+in that norm as \(|\lambda|\to0\) or \(\infty\). Conditions (a) and (b) fail.
 \end{theorem}
-\begin{proof}
-Put \(a_n=2^{-n}\), \(L=\operatorname{diag}(a_n)\), \(A=-L\), and \(b_n=\sqrt{a_n/n}\). Define
-\begin{equation}\label{eq:noise}
- B=L+b\otimes b.
-\end{equation}
-For comparison a simpler rank-one counterexample is \(B_0=b\otimes e_1\).
-The operator \(L\) is bounded positive self-adjoint, injective and of dense range: each finitely supported vector belongs to its range. Its sectorial angle is zero. Its functional calculus is contractive, because \(f(L)e_n=f(a_n)e_n\) and \(\sup_n|f(a_n)|\le\|f\|_\infty\) for any bounded holomorphic \(f\) on a sector about the positive ray. Hilbert space has finite cotype. The operator \(B\) is positive trace class, with trace \(1+\|b\|^2<\infty\). It is injective, since for \(h\ne0\),
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\paragraph{The operators.}
+Write \((u\otimes v)x=\langle v,x\rangle u\).
+We have \(\sum a_n=1\) and \(\|b\|^2\le1\).
+The quadratic form of \(B\) is
+\(\sum a_n |x_n|^2+|\langle b,x\rangle|^2\).
+It is strictly positive off zero and the trace of \(B\) is \(1+\|b\|^2\) by
+Parseval. Both \(B\) and \(L\) are self-adjoint and injective, hence have
+dense range. They do not commute, since \(B_{21}=b_2b_1>0\) and \(a_2\ne a_1\).
+
+The Hilbert space has cotype two by orthogonality of independent signs.
+The contraction semigroup is \(S(t)e_n=e^{-ta_n}e_n\).
+On the complexification \(E_{\mathbb C}\), the diagonal calculus
+\(f(L)e_n=f(a_n)e_n\) is contractive for all bounded symbols, in
+particular for bounded holomorphic functions on a sector.
+For \(0<\phi\le\pi/2\) and \(|\arg z|\ge\phi\),
+\(|z-a_n|^2\ge(1-\cos\phi)|z|^2\).
+Thus \(L\) is sectorial of angle zero.
+
+\paragraph{A telescoping estimate.}
+Set \(s=|\lambda|>0\), \(\operatorname{Re}\lambda\ge0\), and write
 \[
- \langle Bh,h\rangle=\sum_n a_n |h_n|^2+|\langle h,b\rangle|^2>0,
+ T_\lambda=D_\lambda+q_\lambda\otimes b,\qquad
+ D_\lambda=\sqrt\lambda\,(\lambda+L)^{-1}L,\qquad
+ q_\lambda=\sqrt\lambda\,(\lambda+L)^{-1}b .
 \]
-and its range is dense by self-adjointness. It does not commute with the simple-spectrum diagonal \(L\), so the simultaneously diagonal special case proved in~\cite{haakvanneerven} is not contradicted.
-
-Let \(s=|\lambda|>0\), \(\operatorname{Re}\lambda\ge0\). As
-\(|\lambda+a|^2\ge s^2+a^2\ge(s+a)^2/2\), we have
-\begin{align}
- \|q_\lambda\|^2
- &:=
- \|\sqrt\lambda(\lambda+L)^{-1}b\|^2
- =\sum_{n\ge1}\frac{s a_n}{n|\lambda+a_n|^2}\\
- &\le2\sum_{n\ge1}\min\{a_n/s,s/a_n\}\le8.\label{eq:geom}
-\end{align}
-For the last estimate, split at \(a_N\ge s>a_{N+1}\) if \(s\le a_1\). The two geometric sums are \(s(2^{N+1}-2)\le2\) and \(2^{-N}/s<2\). If \(s>a_1\), just use \(\sum_n a_n/s<2\). Thus the rank-one part \(q_\lambda\otimes b\) of the scaled resolvent is uniformly \(\gamma\)-radonifying by \eqref{eq:rankone}. This already proves condition (3) for \(B_0\), with \(e_1\) in place of \(b\).
-
-For the remaining diagonal part \(D_\lambda=\sqrt\lambda(\lambda+L)^{-1}L\),
+Since \(|\lambda+a|^2\ge s^2+a^2\), we have
 \[
- |(D_\lambda)_{jj}|^2
- \le\frac{s a_j^2}{s^2+a_j^2}\le\frac{a_j}{2}.
+ |(D_\lambda)_{nn}|^2\le a_n/2,\qquad
+ n|(q_\lambda)_n|^2\le\frac{s a_n}{s^2+a_n^2}
+ \le4\left(\frac{s}{s+a_{n+1}}-\frac{s}{s+a_n}\right).
 \]
-For arbitrary \((h_k)\) and \((\lambda_k)\),
+Indeed \((s+a/2)(s+a)\le2(s^2+a^2)\).
+Summing from \(n=N\) gives
 \[
- \mathbb E\left\|\sum_{k=m}^n\gamma_k D_{\lambda_k} h_k\right\|^2
- \le\frac12\sum_j a_j \sum_{k=m}^n|\langle h_k,e_j\rangle|^2.
+ \sum_{n\ge N}|(q_\lambda)_n|^2\le 4/N .
 \]
-For each \(j\) the inner tail tends to zero and is at most \(1\), so dominated convergence using \(\sum_j a_j=1\) verifies uniform radonification of \(D_\lambda\). Combining the two parts establishes condition (3), for both the original positive-ray convention and the final all-sectors condition.
+Both vector families, the diagonals of \(D_\lambda\) and the \(q_\lambda\),
+have uniformly small square tails and bounded finite projections. Thus
+they have compact closure in \(\ell^2\). Each fixed entry vanishes at both
+ends. The two assertions pass to \(T_\lambda\) since
+\(\|q\otimes b\|_{\HS}=\|q\|\|b\|\).
 
-Condition (2) fails: \(B e_1=a_1e_1+b_1b\), and the formal coefficients of \(L^{-1/2} B e_1\) for \(n\ge2\) are \(b_1/\sqrt n\). They are not square summable. Thus \(L^{-1/2}B\) is not an everywhere defined \(\ell^2\)-valued bounded operator, let alone \(\gamma\)-radonifying. For \(B_0e_1=b\) the same argument applies.
-
-For condition (1), first note that the finite-time problem actually exists. The semigroup \(S(t)=e^{-tL}\) is contractive, and \(B\) is Hilbert--Schmidt. Hence the mild solution
+\paragraph{Uniform radonification.}
+For an arbitrary orthonormal basis \((h_k)\) of \(H\) and a separate
+frequency \(\lambda_k\) at each index, the preceding bounds give
 \[
- U(t)=S(t)U(0)+\int_0^t S(t-u)B\,dW_H(u)
+ \sum_k\|T_{\lambda_k}h_k\|^2
+ \le \sum_n a_n\sum_k|\langle e_n,h_k\rangle|^2
+    +8\sum_k|\langle b,h_k\rangle|^2
+ =1+8\|b\|^2 .
 \]
-is well-defined in \(\ell^2\) by the It\^o isometry, since the finite-time squared Hilbert--Schmidt integral is bounded by \(t\|B\|_{\HS}^2\). In fact \(A\) is bounded and the integrated equation with \(BW_H\) has continuous paths.
+For independent real standard normals \(\gamma_k\), the summands
+\(\gamma_k T_{\lambda_k}h_k\) are orthogonal in \(L^2(\Omega;E_{\mathbb C})\).
+The series therefore converges there. This is precisely
+\cite[Definition~2.1]{haakvanneerven}, proving (c).
 
-Suppose that an invariant probability law of \(X\in\ell^2\) exists. Its projection \(P_N X\) onto the first \(N\) coordinates must be invariant for a finite-dimensional stable diagonal Ornstein--Uhlenbeck process. The transition characteristic function, followed by \(t\to\infty\), forces that projected law to be centered Gaussian: the initial characteristic-function factor tends to \(1\) because \(e^{-tL_N}\xi\to0\), and the Gaussian-noise covariance converges. Its \(j\)-th coordinate variance is
+\paragraph{Failure of (b).}
+For \(n\ge2\), a solution to \(L^{1/2}x=Be_1\) would satisfy
+\(x_n=b_1/\sqrt n\). Hence \(Be_1\notin\operatorname{ran}L^{1/2}\).
+
+\paragraph{Finite-time evolution.}
+Use the isonormal representation of deterministic Wiener integrals.
+On \(K=L^2(\R;H)\), let \(W:K\to L^2(\Omega;\R)\) be a linear isometry
+with centered Gaussian values. One construction expands each input in a
+Hilbert basis and pairs its coefficients with independent standard normals.
+For \(t\ge0\), the noise contribution \(Y(t)\) has coordinates
 \[
- \frac{\|B^*e_j\|^2}{2a_j}
- \ge \frac{\|b\|^2 b_j^2}{2a_j}=\frac{\|b\|^2}{2j}.
+ Y_n(t)=W\!\left(\mathbf1_{[0,t]}(u)\,e^{-(t-u)a_n}Be_n\right).
 \]
-The lower bound follows from \(B^*=B\) and the nonnegative cross term in \(\|a_j e_j+b_j b\|^2\).
-Consequently \(M_N=\mathbb E\|P_N X\|^2\to\infty\). For any centered Gaussian vector \(Z\) with covariance \(Q\),
-\(\mathbb E\|Z\|^4=(\operatorname{tr}Q)^2+2\operatorname{tr}(Q^2)\le3(\operatorname{tr}Q)^2\).
-Paley--Zygmund gives
+These are the rows of the stochastic convolution, since the vector in
+parentheses on that interval equals \((S(t-u)B)^*e_n\).
+The sum of the coordinate variances is at most \(t\|B\|_{\HS}^2<\infty\),
+so \(Y(t)\) exists in \(L^2(\Omega;H)\). For initial \(X\) independent
+of the noise the state at time \(t\) is \(S(t)X+Y(t)\).
+
+\paragraph{Failure of (a) by a bounded test.}
+At time \(t_n=1/a_n\), the exponential in row \(n\) is at least \(e^{-1}\)
+throughout \([0,t_n]\). Since \(\|Be_n\|\ge b_1b_n\),
 \[
- \Pr(\|P_N X\|^2\ge M_N/2)\ge1/12.
+ \operatorname{Var}Y_n(t_n)\ge e^{-2}b_1^2/n=:c/n .
 \]
-Since \(\|P_N X\|\le\|X\|\) and \(\|X\|<\infty\) almost surely, this is impossible as \(M_N\to\infty\). For \(B_0\), the coordinate variance is \(1/(2j)\), giving the same contradiction. This rules out arbitrary invariant probabilities, not just ones assumed Gaussian in advance.
-
-The compactness assertion is proved in the next section.
-\end{proof}
-
-\section{Exact rank-one shell tests}
-Let \(L\) now be any nonnegative injective self-adjoint operator on a separable Hilbert space \(E\), \(b\in E\), and \(B_v=b\otimes v\) for fixed nonzero \(v\in H\). Denote by \(\mu_b\) the scalar spectral measure \(\mu_b(D)=\|P_L(D)b\|^2\), and put
+If \(X\) had invariant law, independence of \(X\) and \(Y(t_n)\) would give
 \[
- w_j=\int_{[2^j,2^{j+1})} x^{-1}\,\mu_b(dx),\qquad j\in\mathbb Z.
+ \left|\E e^{\,i\sqrt n X_n}\right|
+ =\left|\E e^{\,i\sqrt n e^{-1} X_n}\right|
+   e^{-n\operatorname{Var}Y_n(t_n)/2}\le e^{-c/2}.
 \]
-Every \(w_j\) is finite. Since \(L\) is injective, \(\mu_b(\{0\})=0\).
+Thus for \(H_N=\sum_{n\le N}1/n\) the bounded tests
+\[
+ F_N(x)=\frac1{H_N}\sum_{n\le N}\frac{1-\cos(\sqrt n\,x_n)}{n}
+\]
+satisfy \(\E F_N(X)\ge1-e^{-c/2}>0\). But
+\(0\le F_N(x)\le\min\{2,\|x\|^2/(2H_N)\}\) by
+\(1-\cos u\le u^2/2\).
+Dominated convergence gives a contradiction for every probability on
+\(\ell^2\). No independence of the output coordinates is needed.
+\hfill\(\square\)
 
-\begin{proposition}\label{prop:shell}
-For rank-one noise, the following properties are equivalent to the respective shell conditions:
+\section{The 2013 dyadic criterion}
+
+Theorem~1.1(d) and (1.2) of Abreu, Haak and van Neerven
+\cite{abreuhaakvanneerven} use property \((\alpha)\), injectivity and
+dense range of \(-A\), and a bounded \(H^\infty\)-calculus of angle less
+than \(\pi/2\). They allow \(B:H\to E_{-1}\). Their test requires
+\((\lambda-A)^{-1}B\in\gamma(H,E)\) for every \(\lambda>0\) and
+convergence in probability of a series of \emph{whole operators}
+\[
+ \sum_{k\in\mathbb Z}\gamma_k T_{2^k}
+ \quad\text{in }\gamma(H,E).
+\]
+In Hilbert spaces this is equivalent to
+\(\sum_k\|T_{2^k}\|_{\HS}^2<\infty\), by Gaussian orthogonality and
+the equivalence of probability and \(L^2\) convergence for Gaussian sums.
+But at \(k=-n\), the \(n\)-th entry of the first column gives
+\[
+ \|T_{a_n}\|_{\HS}^2\ge
+ |\langle e_n,T_{a_n}e_1\rangle|^2
+ \ge\frac{b_1^2 b_n^2}{4a_n}=\frac{b_1^2}{4n}.
+\]
+The dyadic test counts the same input \(e_1\) at every scale.
+In (c), Parseval limits the total squared weight of that input to one.
+
+\section{What changes for general rank-one noise}
+
+Let \(L\) be any injective nonnegative self-adjoint operator on a separable
+Hilbert space \(E\). Take \(A=-L\), \(B_v=b\otimes v\), \(b\in E\) and
+\(0\ne v\in H\). For the spectral projections \(P_L\) define
+\[
+ \mu_b(D)=\|P_L(D)b\|^2,\qquad
+ w_j=\int_{[2^j,2^{j+1})}x^{-1}\,\mu_b(dx)
+ \quad(j\in\mathbb Z).
+\]
+
+\begin{proposition}
+For \(0<\theta<\pi/2\), the following tests are exact.
 \begin{align*}
- \text{uniform \(\gamma\)-radonification on a sector }S_\theta
- &\iff w\in\ell^\infty(\mathbb Z),\\
- \text{invariant probability, or }L^{-1/2} B_v\in\gamma(H,E)
- &\iff w\in\ell^1(\mathbb Z),\\
- \text{relative \(\HS\)-compactness on a sector }S_\theta
- &\iff w\in c_0(\mathbb Z).
+ \text{Uniform radonification on }S_\theta
+   &\iff w\in\ell^\infty(\mathbb Z),\\
+ \text{Compact closure in }\HS\text{ on }S_\theta
+   &\iff w\in c_0(\mathbb Z),\\
+ \text{Invariant probability}
+   &\iff L^{-1/2}B_v\in\gamma(H,E)\iff w\in\ell^1(\mathbb Z).
 \end{align*}
-Here \(0<\theta<\pi/2\); the positive directions in the first and third tests also hold for the entire nonzero closed right half-plane.
 \end{proposition}
 \begin{proof}
-For \(q_\lambda=\sqrt\lambda(\lambda+L)^{-1}b\), spectral calculus gives
-\(\|q_\lambda\|^2=\int s/|\lambda+x|^2\,\mu_b(dx)\), \(s=|\lambda|\).
-At \(\lambda=2^j\) the integrand, written with respect to \(x^{-1}\mu_b(dx)\), is \(2^j x/(2^j+x)^2\ge2/9\) on the \(j\)-th shell. For \(s\in[2^k,2^{k+1})\), \(\operatorname{Re}\lambda\ge0\), and \(x\) in the \(j\)-th shell,
-\[
- \frac{s x}{|\lambda+x|^2}
- \le2\min(s/x,x/s)\le4\,2^{-|j-k|}.
-\]
-Thus
-\begin{equation}\label{eq:shell}
- \|q_{2^j}\|^2\ge(2/9)w_j,\qquad
- \|q_\lambda\|^2\le4\sum_j 2^{-|j-k|}w_j.
-\end{equation}
-Together with \eqref{eq:rankone} these are the first test, with upper bound \(12\|w\|_\infty\) for the squared vector norm.
+Write \(T_\lambda=q_\lambda\otimes v\) as before. By Parseval, boundedness
+of the \(q_\lambda\) suffices for (c). Conversely, if they are unbounded,
+take a basis in which \(v\) has no zero coefficient. Such a basis exists
+by rotating \(v/\|v\|\) to a unit vector with coordinates proportional to
+\(2^{-k}\) in our infinite-dimensional \(H\). Now choose each frequency
+so that \(\|q_{\lambda_k}\|\,|\langle h_k,v\rangle|\ge1\). The Gaussian
+summands then fail to tend to zero in \(L^2\).
 
-Spectral calculus and Tonelli give
+The spectral theorem gives
 \[
- \|L^{-1/2}b\|^2=\sum_j w_j,\qquad
+ \|q_\lambda\|^2=\int\frac{s x}{|\lambda+x|^2}\,x^{-1}\mu_b(dx),
+ \qquad s=|\lambda|.
+\]
+For \(s\in[2^k,2^{k+1})\), \(\operatorname{Re}\lambda\ge0\), the fraction
+on shell \(j\) is at most \(\min(s/x,x/s)\le2\cdot2^{-|j-k|}\).
+For \(\lambda=2^j\) it is at least \(2/9\) on that shell. Hence
+\[
+ \frac29 w_j\le\|q_{2^j}\|^2,\qquad
+ \|q_\lambda\|^2\le2\sum_j2^{-|j-k|}w_j .
+\]
+This proves the first test. If \(w\in c_0\), the upper bound vanishes at
+both ends by summability of the kernel. Norm continuity on compact closed
+half-annuli then gives compact closure. Conversely, compact closure of
+\(T_\lambda\) implies the same for \(q_\lambda\) since \(v\ne0\).
+For real \(s\downarrow0\), \(q_s\) tends weakly to zero by boundedness and
+testing on the dense union of spectral subspaces \(x\ge\varepsilon>0\),
+where the projected norms are at most \(\sqrt s\|b\|/\varepsilon\).
+Compactness gives norm convergence, so \(w_j\to0\) at the negative end.
+At the positive end use \(w_j\le2^{-j}\|b\|^2\).
+
+Finally, \(\mu_b(\{0\})=0\) and Tonelli gives, allowing infinity,
+\[
  \int_0^\infty\|e^{-tL}B_v\|_{\HS}^2\,dt
- =\frac{\|v\|^2}{2}\sum_j w_j.
+ =\frac{\|v\|^2}{2}\int x^{-1}\mu_b(dx)
+ =\frac{\|v\|^2}{2}\sum_j w_j .
 \]
-Finiteness constructs the invariant Gaussian by the full stochastic convolution; splitting the integral at time \(t\) verifies invariance. For necessity, injectivity gives strong stability \(e^{-tL}x\to0\) by dominated convergence. The transition characteristic function of any invariant law, as \(t\to\infty\), therefore gives centered Gaussian finite-dimensional projections with the indicated covariance integrals. Indeed if a scalar covariance integral diverges, every nonzero scalar multiple of its frequency has zero characteristic function, contradicting continuity at zero. Otherwise all finite covariance matrices converge. Their projected traces along any complete orthonormal basis sum by Tonelli to the full displayed integral. If this diverges, the finite Gaussian Paley--Zygmund argument above rules out an invariant probability. Finiteness of the fractional norm is equivalently the Hilbert--Schmidt property of the rank-one composition.
-
-For compactness, if \(w\in c_0\), convolution with the summable kernel \(2^{-|j|}\) is in \(c_0\) by splitting into a finite kernel portion and its small tail. Equation~\eqref{eq:shell} shows \(q_\lambda\to0\) in norm uniformly in angle as \(s\to0\) or \(\infty\). On compact annuli of the closed right half-plane away from zero the resolvent and square root are norm continuous. Thus the vector family is relatively compact, equivalently the rank-one family is relatively \(\HS\)-compact since \(\|q\otimes v\|_{\HS}=\|q\|\|v\|\).
-
-Conversely, compact closure implies boundedness. For real \(s\downarrow0\), \(q_s\rightharpoonup0\): on the spectral subspace \(x\ge\varepsilon>0\), its norm is at most \(\sqrt s\|b\|/\varepsilon\), whereas testing on \(0<x<\varepsilon\) is controlled by its uniformly bounded norm times the norm of the test vector's projection onto this subspace. The latter tends to zero as \(\varepsilon\downarrow0\), by injection. Relative norm compactness upgrades the weak limit to a norm limit (via subsequence compactness). Therefore \(\|q_{2^j}\|\to0\) as \(j\to-\infty\), forcing \(w_j\to0\) by \eqref{eq:shell}. For \(j\to+\infty\), \(w_j\le2^{-j}\|b\|^2\to0\). This proves the third test.
+Finiteness is precisely \(b\in\operatorname{dom} L^{-1/2}\), and also the
+Hilbert-space invariant-measure criterion
+\cite[Proposition~4.4]{vanneervenweis}.
 \end{proof}
 
-In Theorem~\ref{thm:counter}, \(w_{-n}=1/n\) for \(n\ge1\) and all remaining masses vanish. Hence the rank-one part of the resolvent is both relatively compact and uniformly \(\gamma\)-radonifying, although its shell masses are not summable. For the diagonal part \(D_\lambda\), each squared diagonal entry tends to zero as \(s\to0\) or \(s\to\infty\) by the bounds \(|\lambda+a_n|^2\ge a_n^2,s^2\). The entries have summable dominators \(a_n/2\); thus its Hilbert--Schmidt norm also tends to zero uniformly in angle. It is continuous in Hilbert--Schmidt norm on every compact annulus by the resolvent identity multiplied with the fixed Hilbert--Schmidt operator \(L\). Consequently the diagonal family has compact closure, and so does their sum. This completes Theorem~\ref{thm:counter}. The common input structure matters: relative compactness alone does not generally imply uniform \(\gamma\)-radonification, as the source's Example~3.5 shows.
-
-For the minimal rank-one example \(B_0\) the finite-time variance from zero is particularly transparent:
+In our example \(w_{-n}=1/n\) and all other masses vanish. Even the
+single-input choice \(B_0=b\otimes e_1\) suffices. For this choice, starting
+at zero, the accumulated variance grows very slowly as \(t\to\infty\),
 \[
- \mathbb E\|U(t)\|^2=\frac12\sum_{n\ge1}\frac{1-e^{-2t\,2^{-n}}}{n}
+ \E\|Y_0(t)\|^2
+ =\frac12\sum_{n\ge1}\frac{1-e^{-2t2^{-n}}}{n}
  =\frac12\log\log_2(2t)+\frac{\gamma_{\rm Euler}}2+O(1/\log t).
 \]
-Indeed with \(N=\lfloor\log_2(2t)\rfloor\) the \(n>N\) tail is at most \(2/(N+1)\), while the omitted exponential term on \(n\le N\) is \(O(1/N)\) by splitting at \(N/2\) and using \(\sum_{r\ge0}e^{-2^r}<\infty\). The harmonic sum through \(N\) gives the result. Thus norm-square growth can be very slow although stationarity fails.
+Indeed set \(N=\lfloor\log_2(2t)\rfloor\). Before the factor \(1/2\), the
+tail above \(N\) is bounded by \(2/(N+1)\). The omitted exponential terms
+through \(N/2\) total at most \(H_N e^{-2^{N/2}}\), and the remaining ones
+through \(N\) total at most \((2/N)\sum_{r\ge0}e^{-2^r}\).
+Now use the asymptotic for \(H_N\).
 
-\section{The distinction from the 2013 theorem}
-The later theorem of Abreu, Haak and van Neerven~\cite[Theorem~1.1]{abreuhaakvanneerven} explicitly uses property \((\alpha)\) of \(E\), injectivity and dense range of \(-A\), and the bounded functional calculus. Its resolvent criterion is not uniform \(\gamma\)-radonification of the operator set. It is the \(\gamma\)-radonifying property over \(L^2(\mathbb R_+,d\lambda/\lambda;H)\), equivalently convergence in \(\gamma(H,E)\) of the Gaussian sum
-\[
- \sum_{k\in\mathbb Z}\gamma_k\,2^{k/2}R(2^k,A)B .
-\]
-For Hilbert spaces this is precisely square summability of the Hilbert--Schmidt norms of these dyadic operators. It fails in our example: for \(B_0\) the term at \(\lambda=2^{-n}\) has squared Hilbert--Schmidt norm at least \(1/(4n)\); for \(B\), testing on \(e_1\) gives the lower bound \(b_1^2/(4n)\) for \(n\ge2\). Hence neither the later correct theorem nor the source's simultaneous-diagonal special case is contradicted.
+\section{Related Work}
 
-The original fixed-input Gaussian observation, spectral calculus, and invariant-measure characterization by the full stochastic convolution~\cite{vanneervenweis} are classical. The deterministic Weiss problem for contraction semigroups~\cite{jacobpartington} and its weak-norm variant~\cite{haakweak} concern a different admissibility question. The claim here is the explicit failure of the original published stochastic implication, including the positive noise and compact-family strengthening, not a new general admissibility or Gaussian-radonification theorem. Current archive checks and targeted searches found no exact match for this counterexample; this does not establish absolute historical priority.
+Conjecture~5.3 of Haak and van Neerven~\cite{haakvanneerven} uses positive
+real frequencies in the \href{https://arxiv.org/pdf/math/0611724v2\#page=19}{2009 preprint, p.~19},
+and sectors in the \href{https://arxiv.org/pdf/math/0611724v3\#page=19}{2011 revision, p.~19}
+and the 2012 journal version. Their Example~3.4 already uses the common
+input calculation. Their special case on p.~790 requires a basis \((h_k)\) with
+each \(Bh_k\) an eigenvector of \(L\). Each such vector would be supported
+in just one coordinate, giving \(\langle Be_1,Be_2\rangle=0\) by
+self-adjointness and Parseval. Here that inner product is strictly positive. The 2013 theorem
+\cite{abreuhaakvanneerven} gives the distinct dyadic criterion above.
+The deterministic observation result of Jacob and Partington
+\cite[Theorem~1.3]{jacobpartington} and Haak's weak-norm tests
+\cite[Theorems~2.3--2.4]{haakweak} address admissibility.
+
+Searches including 2025 through the revision date on arXiv, Hexagon and
+GitHub covered the named conjecture, uniform radonification, rank-one
+resolvents and invariant laws, including AI-assisted work. We found no
+earlier exact match in those searches and draw no priority conclusion.
+This note is part of the SLOP collection~\cite{kravatskiy2026slop}.
+
+\section*{Lean verification}
+
+Lean and mathlib 4.37.1 check
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/a391e6034c0cb051e29fcf36cbd2550d683a3168/results/analysis/haak-van-neerven-original-stochastic-weiss-counterexample/lean/Weiss.lean\#L91}{\texttt{Weiss.original\_counterexample}}
+(Theorem~\ref{thm:main} and dyadic divergence) and
+\texttt{Weiss.dyadic\_gaussian\_fails} (failure in \(L^2\)).
+The proof uses the diagonal spectral calculus and constructs the
+deterministic Wiener integrals as one isonormal process. There is no
+assumed invariant-measure criterion in the formal proof.
+The general rank-one tests, the growth asymptotic and the 2013 equivalence
+theorem lie outside the formalization.
+The \href{https://github.com/alexlegeartis/MathNotSlop/blob/a391e6034c0cb051e29fcf36cbd2550d683a3168/results/analysis/haak-van-neerven-original-stochastic-weiss-counterexample/lean/README.md}{verification guide}
+gives the build steps, axiom reports and correspondence with the proof.
 
 \section*{AI Usage}
-OpenAI Dot developed the counterexample, the positive trace-class strengthening and the spectral-shell classification, checked the original and subsequent source formulations and literature, and prepared this note. No human peer review or formal kernel verification is asserted.
+OpenAI Dot developed the example, its positive trace-class extension and
+the shell tests. OpenAI Codex formalized the counterexample, introduced
+the telescoping estimate and bounded cosine test, and revised this note.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot review verified the exact original printed conjecture and historical offer, the distinction from the 2013 theorem, Gaussian tail estimates, spectral-shell bounds, compactness endpoints, invariant-measure nonexistence and finite-time log-log growth. Independent current catalogue and archive checks found no exact prior match.
+A separate OpenAI Dot review examined the earlier proof, the source
+formulations, the shell tests and the variance asymptotic. No human peer
+review is claimed.
 
-\section*{Citation}
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale~\cite{kravatskiy2026slop}.
+\clearpage
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}
