@@ -24,4 +24,3 @@ Independent OpenAI Dot review checked the exact Smith norm, weak-to-strong argum
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

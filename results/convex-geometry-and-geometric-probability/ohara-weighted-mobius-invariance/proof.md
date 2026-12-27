@@ -43,12 +43,6 @@ A separate OpenAI Dot reviewer independently checked the original question, diff
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-langevin" class="csl-entry">
 
 O’Hara, Jun. 2008. “Energy of Knots and the Infinitesimal Cross Ratio.” *Geometry & Topology Monographs*. <https://doi.org/10.2140/gtm.2008.13.421>.

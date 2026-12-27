@@ -60,10 +60,6 @@ Chenavier, Nicolas. 2013. "[Valeurs extr[ê]{.nocase}mes de mosa[ı̈]{.nocase}q
 Chenavier, Nicolas, and Moritz Otto. 2025. "[Compound Poisson process approximation under beta-mixing and stabilization]{.nocase}." *Annals of Applied Probability* 35: 2544--69. <https://doi.org/10.1214/25-AAP2180>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-lp .csl-entry}
 Last, Günter, and Mathew Penrose. 2017. *[Lectures on the Poisson Process]{.nocase}*. Cambridge University Press.
 :::

@@ -125,14 +125,6 @@ is claimed.
 <div id="refs" class="references csl-bib-body hanging-indent"
 entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on
-Small and Large Open Problems in Mathematics at Scale.”
-<https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-prietop18" class="csl-entry">
 
 Prieto-Martínez, Luis Felipe. 2020. “Geometric Continuity of Plane

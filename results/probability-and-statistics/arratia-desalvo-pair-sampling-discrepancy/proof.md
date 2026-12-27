@@ -56,4 +56,3 @@ OpenAI Dot independently checked the original conjecture scope, competing-hazard
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

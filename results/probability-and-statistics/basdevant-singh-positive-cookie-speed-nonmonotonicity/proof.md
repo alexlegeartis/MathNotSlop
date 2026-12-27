@@ -83,4 +83,3 @@ Independent OpenAI Dot mathematical reviewer checked the critical polynomial, fi
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -55,7 +55,4 @@ James, Robert C. 1964. "[Weak compactness and reflexivity]{.nocase}." *Israel Jo
 Klee, Victor, Libor Veselý, and Clemente Zanco. 1996. "[Rotundity and smoothness of convex bodies in reflexive and nonreflexive spaces]{.nocase}." *Studia Mathematica* 120 (3): 191--204. <https://doi.org/10.4064/sm-120-3-191-204>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

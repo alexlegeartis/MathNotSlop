@@ -44,4 +44,3 @@ An independent OpenAI Dot review checked the source-specific spectral facts, com
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

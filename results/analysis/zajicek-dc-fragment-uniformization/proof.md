@@ -35,10 +35,6 @@ An OpenAI Dot research agent developed the mathematical argument and checked the
 A separate OpenAI Dot reviewer checked the mathematical proof and its scope, including bounded supporting slopes, closed convex symmetric dual sets, Baire argument and rescaling the common controller. No human verification or formalization is claimed.
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-vz06 .csl-entry}
 Veselý, Libor, and Luděk Zajíček. 2007. "[On connections between delta-convex mappings and convex operators]{.nocase}." *Proceedings of the Edinburgh Mathematical Society*. <https://doi.org/10.1017/S0013091505000040>.
 :::

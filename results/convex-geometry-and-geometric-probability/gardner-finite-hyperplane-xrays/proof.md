@@ -86,7 +86,4 @@ Gardner, Richard J., and Peter Gritzmann. 1997. "Discrete Tomography: Determinat
 Gardner, Richard J., and Peter McMullen. 1980. "On Hammer's x-Ray Problem." *Journal of the London Mathematical Society* 21: 171--75.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

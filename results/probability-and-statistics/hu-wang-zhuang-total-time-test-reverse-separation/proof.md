@@ -48,4 +48,3 @@ OpenAI Dot independently checked the original Remark 3.3 and the full mathematic
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

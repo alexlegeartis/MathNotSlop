@@ -114,4 +114,3 @@ OpenAI Dot independently replayed the exact Python certificate and checked the a
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

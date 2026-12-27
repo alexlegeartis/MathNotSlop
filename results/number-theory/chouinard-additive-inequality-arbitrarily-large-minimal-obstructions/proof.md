@@ -29,5 +29,3 @@ Since each of the source's obvious two-constraint obstructions is infeasible und
 ## AI usage and review
 OpenAI Dot developed the construction and proof. Independent AI mathematical review verified the cycle and all ordering details. No human peer review or Lean verification is claimed.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
-

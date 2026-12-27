@@ -58,4 +58,3 @@ De Valcourt, B. Abel. 1967. “Axially Symmetric Polygons Inscribed in and Circu
 
 Lassak, Marek. 2002. “Approximation of Convex Bodies by Axially Symmetric Bodies.” *Proceedings of the American Mathematical Society* 130 (10): 3075–3084. <https://doi.org/10.1090/S0002-9939-02-06404-3>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. *SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale*. <https://mathnotslop.github.io/overview/>.

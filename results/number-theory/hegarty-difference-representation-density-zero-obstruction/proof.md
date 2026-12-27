@@ -50,4 +50,3 @@ Independent mathematical and primary-source audit by OpenAI Dot passed on 27 Dec
 
 Hegarty, Peter. 2008. "The inverse problem for representation functions for general linear forms." *Integers* 8: A16. <https://math.colgate.edu/~integers/i16/i16.pdf>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.

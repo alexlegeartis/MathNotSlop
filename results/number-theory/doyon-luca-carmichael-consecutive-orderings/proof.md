@@ -86,4 +86,3 @@ Independent root mathematical and primary-source audit passed, including harmoni
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -30,4 +30,3 @@ OpenAI Dot checked the approximate eigenvectors, character extension, and the pr
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

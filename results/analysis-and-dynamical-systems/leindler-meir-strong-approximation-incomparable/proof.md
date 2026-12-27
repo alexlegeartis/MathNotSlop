@@ -54,12 +54,6 @@ A separate OpenAI Dot reviewer independently checked the source statements, Four
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-lei" class="csl-entry">
 
 Leindler, László. 1991. “Embedding Results Pertaining to Strong Approximation.” *Acta Scientiarum Mathematicarum (Szeged)* 55: 67–73.

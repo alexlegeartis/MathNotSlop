@@ -237,15 +237,6 @@ fails in Wiener variation (2011/2019)</span>.”
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026.
-“<span class="nocase">SLOP: AI-Led Research on Small and Large Open
-Problems in Mathematics at Scale</span>.”
-<https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-prus2008" class="csl-entry">
 
 Prus-Wiśniowski, Franciszek. 2008. “Separability of the Space of

@@ -66,10 +66,6 @@ Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at
 Azagra, Daniel, and Carlos Mudarra. 2017. "Whitney Extension Theorems for Convex Functions of the Classes $C^1$ and $C^{1,\omega}$." *Proceedings of the London Mathematical Society* 114 (1): 133--58. <https://doi.org/10.1112/plms.12006>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-swanepoel2011 .csl-entry}
 Swanepoel, Konrad J. 2011. "Midpoint Sets Contained in the Unit Sphere of a Normed Space." *Studia Scientiarum Mathematicarum Hungarica* 48 (2): 180--92. <https://doi.org/10.1556/SScMath.48.2011.2.1165>.
 :::

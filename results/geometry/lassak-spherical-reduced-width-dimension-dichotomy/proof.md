@@ -51,4 +51,3 @@ Independent OpenAI Dot review checked both original questions, uniform estimates
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

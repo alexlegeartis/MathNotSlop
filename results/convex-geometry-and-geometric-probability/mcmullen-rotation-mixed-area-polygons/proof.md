@@ -77,12 +77,6 @@ An independent coordinating OpenAI Dot mathematical and source review verified t
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-mcm" class="csl-entry">
 
 McMullen, Peter. 1987. “Volumes of Complementary Projections of Convex Polytopes.” *Monatshefte für Mathematik* 104: 265–72. <https://doi.org/10.1007/BF01294650>.

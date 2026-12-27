@@ -74,12 +74,6 @@ Borwein, Jonathan, and Rafal Goebel. 2002. “On the Nondifferentiability of Con
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-lpt2010" class="csl-entry">
 
 Lindenstrauss, Joram, David Preiss, and Jaroslav Tišer. 2010. “Fréchet Differentiability of Lipschitz Functions via a Variational Principle.” *Journal of the European Mathematical Society* 12 (2): 385–412. <https://doi.org/10.4171/JEMS/202>.

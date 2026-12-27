@@ -60,4 +60,3 @@ A separate OpenAI Dot mathematical reviewer verified both constructions, the str
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

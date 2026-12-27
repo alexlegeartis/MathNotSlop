@@ -95,12 +95,6 @@ Diederich, J. R. 1974. “Representation of Superharmonic Functions Mean Continu
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-tolsted1950" class="csl-entry">
 
 Tolsted, Elmer. 1950. “Limiting Values of Subharmonic Functions.” *Proceedings of the American Mathematical Society* 1 (5): 636–47. <https://doi.org/10.1090/S0002-9939-1950-0039862-7>.

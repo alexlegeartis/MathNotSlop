@@ -236,13 +236,4 @@ Translates of a Box Spline</span>.” *Journal of Approximation Theory* 40
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026.
-“<span class="nocase">SLOP: AI-Led Research on Small and Large Open
-Problems in Mathematics at Scale</span>.”
-<https://mathnotslop.github.io/overview/>.
-
-</div>
-
 </div>

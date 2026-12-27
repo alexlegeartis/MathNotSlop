@@ -42,4 +42,3 @@ OpenAI Dot checked the cumulant partition suppression, normalization and moment 
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -35,12 +35,6 @@ The mathematical and source review was performed by OpenAI Dot; no human or proo
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-lpr" class="csl-entry">
 
 Lohwater, Arthur J., George Piranian, and Walter Rudin. 1955. “<span class="nocase">The derivative of a Schlichtfunction</span>.” *Mathematica Scandinavica* 3: 103–6. <https://doi.org/10.7146/math.scand.a-10430>.

@@ -73,7 +73,4 @@ Blaschke, Wilhelm. 1915. "Konvexe Bereiche Gegebener Konstanter Breite Und Klein
 Eggleston, H. G. 1965. "Sets of Constant Width in Finite Dimensional Banach Spaces." *Israel Journal of Mathematics* 3: 163--72. <https://doi.org/10.1007/BF02759749>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

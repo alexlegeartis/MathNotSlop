@@ -32,4 +32,3 @@ OpenAI Dot checked the primary question, conditional moment estimate, order of p
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

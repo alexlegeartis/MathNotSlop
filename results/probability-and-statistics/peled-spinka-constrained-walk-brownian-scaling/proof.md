@@ -56,4 +56,3 @@ At every discrete time h differs from the collapsed chain sum by at most max T_i
 ## AI disclosure
 OpenAI Dot developed the proof and checked the primary source. A separate OpenAI research agent reviewed the mathematics and original question, as described in the PDF.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

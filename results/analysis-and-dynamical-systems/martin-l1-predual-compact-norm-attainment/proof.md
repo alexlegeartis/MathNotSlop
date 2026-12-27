@@ -26,10 +26,6 @@ Bishop, Errett, and Robert R. Phelps. 1961. "A Proof That Every Banach Space Is 
 Kadets, Vladimir, Ginés López, Miguel Martín, and Dirk Werner. 2020. "Norm Attaining Operators of Finite Rank." In *The Mathematical Legacy of Victor Lomonosov: Operator Theory*, 157--88. De Gruyter. <https://doi.org/10.1515/9783110656756-013>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-martin14 .csl-entry}
 Martín, Miguel. 2014. "Norm-Attaining Compact Operators." *Journal of Functional Analysis* 267 (5): 1585--92. <https://doi.org/10.1016/j.jfa.2014.05.019>.
 :::

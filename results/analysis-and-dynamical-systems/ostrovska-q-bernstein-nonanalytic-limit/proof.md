@@ -57,12 +57,6 @@ A separate OpenAI Dot reviewer independently checked the Gaussian-binomial ident
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-ostrovska2010" class="csl-entry">
 
 Ostrovska, Sofiya. 2010. “On the Approximation of Analytic Functions by the q-Bernstein Polynomials in the Case q\>1.” *Electronic Transactions on Numerical Analysis* 37: 105–12.

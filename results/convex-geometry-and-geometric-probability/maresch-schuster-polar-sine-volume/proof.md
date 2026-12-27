@@ -59,10 +59,6 @@ A separate OpenAI Dot root reviewer independently verified the anchored degree-t
 Guo, Lujun, and Gangsong Leng. 2015. "Volume Inequalities for the Lp-Sine Transform of Isotropic Measures." *Bulletin of the Korean Mathematical Society* 52: 837--49. <https://doi.org/10.4134/BKMS.2015.52.3.837>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-lxz .csl-entry}
 Li, Ai-Jun, Dongmeng Xi, and Gaoyong Zhang. 2017. "Volume Inequalities of Convex Bodies from Cosine Transforms on Grassmann Manifolds." *Advances in Mathematics* 304. <https://doi.org/10.1016/j.aim.2016.09.007>.
 :::

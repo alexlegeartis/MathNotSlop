@@ -78,12 +78,6 @@ Gasper, George, and Mizan Rahman. 2004. *Basic Hypergeometric Series*. 2nd ed. C
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-szv1" class="csl-entry">
 
 Szabłowski, Paweł J. 2011. “<span class="nocase">Askey–Wilson integral and its generalizations</span>.” <https://arxiv.org/abs/1112.4830v1>.

@@ -49,4 +49,3 @@ OpenAI Dot independently checked the original Proposition 1 threshold and explic
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

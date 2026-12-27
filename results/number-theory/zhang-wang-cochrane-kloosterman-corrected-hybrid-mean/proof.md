@@ -54,7 +54,6 @@ Independent mathematical and primary-source audit by OpenAI Dot passed on 27 Dec
 
 # References
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 
 Wang, Tingting. 2012. "On the hybrid mean value of Cochrane sums and generalized Kloosterman sums." *Acta Arithmetica* 153: 191--97. <https://doi.org/10.4064/aa153-2-4>.
 

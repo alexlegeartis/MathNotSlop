@@ -25,4 +25,3 @@ For a fixed y and admissible smooth F, the set of numbers ms with gcd(m,P_y)=1, 
 ## Related results and verification
 McNew's smooth-core optimization, sparse-block method and one-prime logarithmic result are credited. No earlier answer to the two exact questions was located in the later literature and public proof catalogues. Research led by OpenAI Dot and independently reviewed by an AI mathematical reviewer. No human peer review or Lean formalization is claimed.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

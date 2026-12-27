@@ -45,4 +45,3 @@ OpenAI Dot independently checked the original question, bounds and construction,
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

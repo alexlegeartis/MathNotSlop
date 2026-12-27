@@ -54,4 +54,3 @@ Independent root-agent mathematical review passed the four word cases, crossing 
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -86,4 +86,3 @@ Independent mathematical audit by OpenAI Dot and exact rational certificate repl
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

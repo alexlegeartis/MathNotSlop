@@ -61,7 +61,4 @@ Jakóbczak, Piotr. 1993. "[The exceptional sets for functions from the Bergman s
 Kot, Piotr. 2005. "[Exceptional sets in Hartogs domains]{.nocase}." *Canadian Mathematical Bulletin* 48: 580--86. <https://doi.org/10.4153/CMB-2005-053-0>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

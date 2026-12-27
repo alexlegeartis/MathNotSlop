@@ -32,4 +32,3 @@ OpenAI Dot reviewed the source statement, uniform density approximations, endpoi
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

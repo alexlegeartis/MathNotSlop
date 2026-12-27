@@ -43,10 +43,6 @@ A separate OpenAI Dot reviewer independently checked both constructions and thei
 Berinde, Vasile, Ştefan Măruşter, and Ioan A. Rus. 2019. "On an Open Problem Regarding the Spectral Radius of the Derivatives of a Function and of Its Iterates." *Creative Mathematics and Informatics* 28 (1): 33--39.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-rus2016 .csl-entry}
 Rus, Ioan A. 2016. "Remarks on a LaSalle Conjecture on Global Asymptotic Stability." *Fixed Point Theory* 17 (1): 159--72. <https://www.math.ubbcluj.ro/~nodeacj/download.php?f=161-rus-final.pdf>.
 :::

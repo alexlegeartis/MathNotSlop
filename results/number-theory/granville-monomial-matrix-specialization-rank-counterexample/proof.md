@@ -53,4 +53,3 @@ The certificate checks a fixed finite collection of exact integers and requires 
 ## AI usage and review
 OpenAI Dot developed the matrix and exact arithmetic certificate. Independent AI mathematical review independently replayed every row minor modulo 239 and checked the four row power identities. No human peer review or Lean verification claimed.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

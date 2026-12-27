@@ -1,7 +1,5 @@
 # Iterated duals need not lie in iterated Lipman semigroups of a telescopic semigroup (2007)
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
-
 **Question.** Matthews and Robinson (2007), [p. 2, Eq. (1)](https://math.colgate.edu/~integers/a26int2005/a26int2005.pdf#page=2), ask in particular whether every symmetric or every telescopic numerical semigroup satisfies B_i(S) ⊆ L_i(S) for every nonnegative i.
 
 **Answer.** Both statements are false. Let S = <77,80,140,245>. Its generators are minimal and the order (140,245,77,80) is telescopic: the gcds are 140,35,7,1, and the successive normalized membership checks are 7∈<1>, 11=4+7, 80=4·20. By the source's Lemma 3 S is symmetric and F=−140+3·245+4·77+6·80=1383. The iterated Lipman semigroup is L_i=<3,80−3i> for 1≤i≤17, so 49∉L_17=<3,29>. For T⊇S, every n>F lies in T, and x∈B(T) iff x+g∈T for every minimal generator g of T. Thus the finite exact algorithm below computes B_17 on 0..F and shows 49∈B_17.

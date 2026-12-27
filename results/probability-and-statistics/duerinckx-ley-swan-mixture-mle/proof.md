@@ -82,7 +82,4 @@ A separate OpenAI Dot reviewer independently checked the anchor, empirical trans
 Duerinckx, Mitia, Christophe Ley, and Yvik Swan. 2014. "Maximum Likelihood Characterization of Distributions." *Bernoulli* 20 (2): 775--802. <https://doi.org/10.3150/13-BEJ506>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

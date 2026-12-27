@@ -32,4 +32,3 @@ An independent coordinating OpenAI Dot review verified the two source formulatio
 
 #### Part of SLOP.
 
-Small and Large Open Problems in Mathematics with AI at scale [@kravatskiy2026slop].

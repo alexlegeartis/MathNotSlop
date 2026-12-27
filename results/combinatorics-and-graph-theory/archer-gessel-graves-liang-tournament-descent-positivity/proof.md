@@ -52,4 +52,3 @@ Independent root-agent mathematical review passed the free action, centering, si
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

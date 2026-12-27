@@ -81,12 +81,6 @@ Hitczenko, Paweł, and Svante Janson. 2014. “Weighted Random Staircase Tableau
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-lohss" class="csl-entry">
 
 Lohss, Amanda. 2016. “The Asymptotic Distribution of Symbols on Diagonals of Random Weighted Staircase Tableaux.” *Random Structures & Algorithms* 49: 795–818. <https://doi.org/10.1002/rsa.20665>.

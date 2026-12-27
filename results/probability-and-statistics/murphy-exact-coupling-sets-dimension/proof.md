@@ -40,10 +40,6 @@ An OpenAI Dot research agent developed the mathematical argument and checked the
 A separate OpenAI Dot reviewer checked the mathematical proof and its scope, including total-variation continuity, mixed-radix covers, overlapping product measures and the support/coupling separation. No human verification or formalization is claimed.
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-murphy .csl-entry}
 Murphy, James T. III. 2019. "[Exact coupling of random walks on Polish groups]{.nocase}." *Journal of Theoretical Probability* 32: 1729--45. <https://doi.org/10.1007/s10959-018-0856-7>.
 :::

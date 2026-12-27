@@ -43,10 +43,6 @@ A separate OpenAI Dot reviewer checked the proof and its scope, including statio
 Bertoin, Jean. 2008. "[Two-Parameter Poisson-Dirichlet Measures and Reversible Exchangeable Fragmentation-Coalescence Processes]{.nocase}." *Combinatorics, Probability and Computing* 17: 329--37. <https://doi.org/10.1017/S0963548307008784>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-mw .csl-entry}
 Mayer-Wolf, Eddy, Ofer Zeitouni, and Martin P. W. Zerner. 2002. "[Asymptotics of Certain Coagulation-Fragmentation Processes and Invariant Poisson-Dirichlet Measures]{.nocase}." *Electronic Journal of Probability* 7 (8): 1--25. <https://doi.org/10.1214/EJP.v7-107>.
 :::

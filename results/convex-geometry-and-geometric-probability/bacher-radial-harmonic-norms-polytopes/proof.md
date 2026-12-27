@@ -51,10 +51,6 @@ Groemer, Helmut. 1996. *[Geometric Applications of Fourier Series and Spherical 
 Kravatskiy, Alexey. 2026. "[Random triangle shape laws do not determine spherical sets]{.nocase}." <https://mathnotslop.github.io/notes/garcia-pelayo-random-triangle-shape-law/>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-rs .csl-entry}
 Rosenblatt, Joseph, and Paul D. Seymour. 1982. "[The structure of homometric sets]{.nocase}." *SIAM Journal on Algebraic and Discrete Methods* 3: 343--50. <https://doi.org/10.1137/0603035>.
 :::

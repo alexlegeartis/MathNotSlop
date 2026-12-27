@@ -55,4 +55,3 @@ OpenAI Dot independently checked the original enumeration question, rank-chain b
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

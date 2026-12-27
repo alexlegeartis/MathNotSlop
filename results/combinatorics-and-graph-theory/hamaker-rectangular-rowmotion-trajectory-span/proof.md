@@ -49,4 +49,3 @@ A separate OpenAI Dot root reviewer independently passed the primary-source and 
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

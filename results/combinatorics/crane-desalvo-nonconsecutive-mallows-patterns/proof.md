@@ -61,10 +61,6 @@ Arratia, Richard, Larry Goldstein, and Louis Gordon. 1989. "[Two moments suffice
 Crane, Harry, and Stephen DeSalvo. 2018. "[Pattern avoidance for random permutations]{.nocase}." *Discrete Mathematics and Theoretical Computer Science* 19 (2). <https://arxiv.org/abs/1509.07941>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-mallows .csl-entry}
 Mallows, C. L. 1957. "[Non-null ranking models]{.nocase}." *Biometrika* 44: 114--30.
 :::

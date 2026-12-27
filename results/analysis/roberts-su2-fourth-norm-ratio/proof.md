@@ -58,10 +58,6 @@ Dooley, Anthony H., and Sanjiv K. Gupta. 1996. "[On norms of trigonometric polyn
 Dooley, Anthony H., Sanjiv K. Gupta, and Fulvio Ricci. 2000. "[Asymmetry of Convolution Norms on Lie Groups]{.nocase}." *Journal of Functional Analysis* 174: 399--416. <https://doi.org/10.1006/jfan.2000.3573>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-sogge .csl-entry}
 Sogge, Christopher D. 2011. "[Kakeya--Nikodym averages and Lp-norms of eigenfunctions]{.nocase}." *Tohoku Mathematical Journal* 63: 519--38. <https://doi.org/10.2748/tmj/1325886279>.
 :::

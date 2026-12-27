@@ -74,4 +74,3 @@ OpenAI Dot independently replayed every finite assertion and checked the symboli
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

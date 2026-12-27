@@ -64,5 +64,3 @@ The mathematical argument, literature search and manuscript preparation were car
 ## AI review
 Independent root review checked the exact primary question, uniform squarefree screening, window counting, tightness, independent Bernoulli factorial moments and the CRT lower bound. No human review or Lean formalization is claimed.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
-

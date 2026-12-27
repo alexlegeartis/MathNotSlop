@@ -36,4 +36,3 @@ OpenAI Dot checked the literal original level definition, all slot counts, last-
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

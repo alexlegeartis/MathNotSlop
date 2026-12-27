@@ -36,12 +36,6 @@ The mathematical and source review was performed by OpenAI Dot; no human or proo
 
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-original" class="csl-entry">
 
 Qi, Feng, and Bai-Ni Guo. 2009. “<span class="nocase">Sharpening and generalizations of Carlson’s inequality for the arc cosine function</span>.” <https://arxiv.org/pdf/0902.3495v3#page=6>.

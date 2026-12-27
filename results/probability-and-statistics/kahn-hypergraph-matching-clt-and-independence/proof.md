@@ -61,4 +61,3 @@ Take the complete join of three independent vertices and a seven-vertex clique, 
 ## AI disclosure
 OpenAI Dot developed the proof and checked the primary source. A separate OpenAI research agent reviewed the mathematics and original question, as described in the PDF.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

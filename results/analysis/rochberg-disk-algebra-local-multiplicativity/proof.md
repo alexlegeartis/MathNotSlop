@@ -26,10 +26,6 @@ An OpenAI Dot research agent developed the mathematical argument and checked the
 A separate OpenAI Dot reviewer checked the proof and its scope, including isometry iteration, contact-set norm, Mergelyan approximation and infinite-order zero. No human verification or formalization is claimed.
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-mcd75 .csl-entry}
 McDonald, J. N. 1975. "[Convex sets of operators on the disk algebra]{.nocase}." *Duke Mathematical Journal* 42: 787--96.
 :::

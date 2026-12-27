@@ -64,10 +64,6 @@ Ash, J. Marshall, and Michael Ganzburg. 1999. "An Extremal Problem for Trigonome
 Ash, J. Marshall, G. Wang, and D. Weinberg. 1997. "A Cantor--Lebesgue Theorem with Variable Coefficients." *Proceedings of the American Mathematical Society* 125: 219--28. <https://doi.org/10.1090/S0002-9939-97-03568-5>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-slepian .csl-entry}
 Slepian, David. 1978. "Prolate Spheroidal Wave Functions, Fourier Analysis, and Uncertainty---v: The Discrete Case." *Bell System Technical Journal* 57: 1371--1429. <https://doi.org/10.1002/j.1538-7305.1978.tb02104.x>.
 :::

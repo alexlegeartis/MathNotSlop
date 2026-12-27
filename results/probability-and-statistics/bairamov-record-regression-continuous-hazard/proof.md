@@ -43,12 +43,6 @@ Bairamov, I., M. Ahsanullah, and Anthony G. Pakes. 2005. “<span class="nocase"
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-yanev" class="csl-entry">
 
 Yanev, George, Mohammad Ahsanullah, and Mohammad Beg. 2008. “<span class="nocase">Characterizations of probability distributions via bivariate regression of record values</span>.” *Metrika* 68: 51–64. <https://doi.org/10.1007/s00184-007-0142-7>.

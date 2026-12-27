@@ -385,15 +385,6 @@ polytope approximation characterizes the Euclidean ball</span>.”
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026.
-“<span class="nocase">SLOP: AI-Led Research on Small and Large Open
-Problems in Mathematics at Scale</span>.”
-<https://mathnotslop.github.io/overview/>.
-
-</div>
-
 <div id="ref-rei02" class="csl-entry">
 
 Reitzner, Matthias. 2002. “<span class="nocase">Random polytopes are

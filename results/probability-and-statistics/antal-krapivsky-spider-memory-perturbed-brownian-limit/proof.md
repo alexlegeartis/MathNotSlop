@@ -64,4 +64,3 @@ OpenAI Dot independently checked the original one-hole model, fresh-episode mart
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -46,7 +46,6 @@ A separate OpenAI Dot subagent independently checked the original journal statem
 
 Chen, Joanna N., William Y. C. Chen, and Robin D. P. Zhou. 2014. "On pattern avoiding alternating permutations." *European Journal of Combinatorics* 40: 11--25. <https://doi.org/10.1016/j.ejc.2014.01.012>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 
 Lewis, Joel Brewster. 2012a. "Generating trees and pattern avoidance in alternating permutations." *Electronic Journal of Combinatorics* 19 (1): P21. <https://doi.org/10.37236/1173>.
 

@@ -53,7 +53,4 @@ Baeza-Yates, Ricardo A. 1989. "[Efficient text searching]{.nocase}." CS-89-17b. 
 Baeza-Yates, Ricardo A., and Mireille Régnier. 1992. "[Average running time of the Boyer--Moore--Horspool algorithm]{.nocase}." *Theoretical Computer Science* 92 (1): 19--31. <https://doi.org/10.1016/0304-3975(92)90133-Z>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

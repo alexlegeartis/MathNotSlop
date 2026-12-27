@@ -67,7 +67,4 @@ Bianchi, Gabriele. 2005. "[Some open problems regarding the determination of a s
 Chen, Sihan. 2026. "[Solutions to Bianchi's covariogram problem and Kobayashi's Fourier zero-set problem for C2+ convex bodies]{.nocase}." Hexagon preprint. <https://hexagonmath.org/pdf/2611.00679v2>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

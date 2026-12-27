@@ -50,10 +50,6 @@ Chô, M., S. V. Djordjević, and B. P. Duggal. 2011. "[Bishop's property (beta) 
 Duggal, B. P., and C. S. Kubrusly. 2014. "[PF property and property (beta) for paranormal operators]{.nocase}." *Rendiconti Del Circolo Matematico Di Palermo* 63: 129--40. <https://doi.org/10.1007/s12215-014-0146-x>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-laursen .csl-entry}
 Laursen, K. B. 1992. "[Operators with finite ascent]{.nocase}." *Pacific J. Math.* 152 (2): 323--36. <https://msp.org/pjm/1992/152-2/pjm-v152-n2-p07-p.pdf>.
 :::

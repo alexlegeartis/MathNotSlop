@@ -47,10 +47,6 @@ A separate OpenAI Dot root reviewer independently checked primary v1 p.25, the m
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-morenopre2013 .csl-entry}
 Moreno, Rutilo, and Luis Manuel Rivera. 2013. "Blocks in Cycles and k-Commuting Permutations." <https://arxiv.org/abs/1306.5708v1>.
 :::

@@ -48,7 +48,4 @@ A separate OpenAI Dot reviewer independently checked the source statement, all c
 Bianchi, Gabriele. 2009. "Geometric Tomography of Convex Cones." *Discrete and Computational Geometry* 41: 61--76. <https://doi.org/10.1007/s00454-008-9061-2>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
 :::

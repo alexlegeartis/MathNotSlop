@@ -49,10 +49,6 @@ Fan, Aihua, and Evgeny Verbitskiy. 2025. "[Computation of Lyapunov exponents of 
 Key, Eric S. 1987. "[Computable examples of the maximal Lyapunov exponent]{.nocase}." *Probability Theory and Related Fields*. <https://doi.org/10.1007/BF00320084>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-earlier .csl-entry}
 Lima, R., and M. Rahibe. 1994. "[Exact Lyapunov exponent for infinite products of random matrices]{.nocase}." <https://doi.org/10.1088/0305-4470/27/10/019>.
 :::

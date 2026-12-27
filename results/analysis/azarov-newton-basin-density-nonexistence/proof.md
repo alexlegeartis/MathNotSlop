@@ -47,6 +47,5 @@ Independent root mathematical and primary-source review passed on 27 December 20
 
 Blanchard, Jeffrey D., and Marc Chamberland. 2023. "Newton's Method Without Division." *American Mathematical Monthly* 130 (7): 606--17. <https://doi.org/10.1080/00029890.2022.2093573>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 
 Lviv Scottish Book. 2025. "Measure of Convergence of Iterated Sequences." MathOverflow, question 506432. <https://mathoverflow.net/questions/506432/measure-of-convergence-of-iterated-sequences>.

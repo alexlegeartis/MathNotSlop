@@ -22,4 +22,3 @@ Independent OpenAI Dot review checked original Conjecture 5, known coefficient l
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

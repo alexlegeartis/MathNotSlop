@@ -55,5 +55,3 @@ The original question's only posted answer (Max, 2017, edited Oct 20, 2025) says
 
 Priority check at 15:39 UTC Dec 26: full current MathNotSlop tree (4.8 MB), Left To Solve solved feed (39.4 MB), EulerSolve catalogue (688 kB), TrueTuring direct books tree (1.18 MB), aiXiv exact question (zero) and broad query (311 kB), ProbXiv exact query (zero) searched for the source ID, OEIS ID, mathlove and exact digit-sum/consecutive-square phrases; no match. Public exact searches of arXiv/Zenodo/Hexagon/aiXiv and LTS likewise yielded no equivalent proof. This is a negative search result, not a guarantee of absolute novelty.
 
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

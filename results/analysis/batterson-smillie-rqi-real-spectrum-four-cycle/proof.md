@@ -83,4 +83,3 @@ OpenAI Dot independently replayed the exact certificate and checked the projecti
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -51,6 +51,5 @@ Independent root and sibling mathematical audit PASS; all original hypotheses, g
 
 Bliss, Gilbert Ames. 1930. "An integral inequality." *Journal of the London Mathematical Society* s1-5 (1): 40--46. <https://doi.org/10.1112/jlms/s1-5.1.40>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
 
 Ruzhansky, Michael, and Markos Fisseha Yimer. 2025. "Levin--Cochran--Lee inequalities and best constants on homogeneous groups." <https://arxiv.org/abs/2501.04433>.

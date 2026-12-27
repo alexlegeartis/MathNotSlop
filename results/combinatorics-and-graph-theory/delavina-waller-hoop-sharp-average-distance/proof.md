@@ -41,4 +41,3 @@ DeLaViña, Ermelinda, Ryan Pepper, and Bill Waller. 2009. "A note on dominating 
 
 DeLaViña, Ermelinda, and Bill Waller. 2008. "Spanning Trees with Many Leaves and Average Distance." *Electronic Journal of Combinatorics* 15 (1): R33. <https://doi.org/10.37236/757>.
 
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.

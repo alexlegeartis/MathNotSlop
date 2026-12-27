@@ -43,10 +43,4 @@ Böröczky, Károly J., and Christos Saroglou. 2023. “<span class="nocase">Uni
 
 </div>
 
-<div id="ref-kravatskiy2026slop" class="csl-entry">
-
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. “SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.” <https://mathnotslop.github.io/overview/>.
-
-</div>
-
 </div>

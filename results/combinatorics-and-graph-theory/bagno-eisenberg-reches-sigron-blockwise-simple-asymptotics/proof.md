@@ -36,4 +36,3 @@ Independent mathematical and primary-source review by OpenAI Dot passed on 27 De
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

@@ -60,4 +60,3 @@ An independent coordinating OpenAI Dot review checked the exact original passage
 
 #### Part of SLOP.
 
-Small and Large Open Problems in Mathematics with AI at scale [@kravatskiy2026slop].

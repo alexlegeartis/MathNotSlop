@@ -50,10 +50,6 @@ Jagt, Thomas van der, Geurt Jongbloed, and Martina Vittorietti. 2023. "[Existenc
 ---------. 2024. "[Stereological determination of particle size distributions for similar convex bodies]{.nocase}." *Electronic Journal of Statistics* 18: 742--74. <https://doi.org/10.1214/24-EJS2215>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-schneider .csl-entry}
 Schneider, Rolf. 2014. *Convex Bodies: The Brunn--Minkowski Theory*. 2nd ed. Cambridge University Press.
 :::

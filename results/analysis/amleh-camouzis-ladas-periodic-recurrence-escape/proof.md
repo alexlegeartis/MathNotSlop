@@ -39,4 +39,3 @@ OpenAI Dot checked the original recurrence, analytic unit factors, contraction p
 
 # Citation {#citation .unnumbered}
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale [@kravatskiy2026slop].

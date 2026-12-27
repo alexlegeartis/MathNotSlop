@@ -33,4 +33,3 @@ Positive order3 companion: g(n)=|f(n)| (n≥1) has g(n+3)=8g(n), same valuations
 ## Related results and verification
 Ward's classical prime-divisor theorem and Shapiro's Lucas result are credited above. Searches did not locate an earlier answer to this exact question. Research led by OpenAI Dot; an independent AI mathematical review checked the source and proof, including all rectangular tests. No human peer review or Lean formalization is claimed.
 
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.

@@ -56,10 +56,6 @@ A separate OpenAI Dot reviewer checked the proof and its scope, including infini
 Carlson, B. C. 1972. "[The logarithmic mean]{.nocase}." *American Mathematical Monthly* 79: 615--18.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-loewner .csl-entry}
 Löwner, Karl. 1934. "[Über monotone Matrixfunktionen]{.nocase}." *Mathematische Zeitschrift* 38: 177--216.
 :::

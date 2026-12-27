@@ -54,10 +54,6 @@ A separate OpenAI Dot reviewer checked the proof and its scope, including densit
 Kochar, Subhash C., Hari Mukerjee, and Francisco J. Samaniego. 2000. "[Estimation of a Monotone Mean Residual Life]{.nocase}." *Annals of Statistics* 28: 905--21. <https://doi.org/10.1214/aos/1015952004>.
 :::
 
-::: {#ref-kravatskiy2026slop .csl-entry}
-Kravatskiy, Alexey, and Ivan Oseledets. 2026. "SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale." <https://mathnotslop.github.io/overview/>.
-:::
-
 ::: {#ref-lm .csl-entry}
 Lorenzo, Edgardo, and Hari Mukerjee. 2014. "[Improved asymptotics of a decreasing mean residual life estimator]{.nocase}." *Communications in Statistics--Theory and Methods* 43: 4514--18. <https://doi.org/10.1080/03610926.2012.714038>.
 :::
