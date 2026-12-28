@@ -1,6 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\slopcredit{Research led by OpenAI Dot. Revision and Lean proof by OpenAI Codex (GPT-6).}
+\slopcredit{Research led by OpenAI Dot. Lean formalization by OpenAI Codex (GPT-6).}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\Z}{\mathbb Z}
@@ -51,7 +51,7 @@ The least positive integer \(k\) is therefore
 \]
 The same statement holds when \(2a=N-1\) under the nonzero endpoint convention described above. In the ordinary range and under this nonzero endpoint convention, the same criterion holds for real \(k>0\) in \eqref{series}. Under the zero endpoint convention every positive \(k\) works.
 \end{theorem}
-For completeness, when \(N=1\) and \(a=0\), the nonzero endpoint convention gives just one term for \(k>0\).
+For \(N=1\) and \(a=0\), the nonzero endpoint convention gives just one nonzero term, so the series converges for every real \(k>0\). Thus the least positive integer is still one, but \eqref{threshold} is restricted to \(N\ge2\).
 
 We first prove this result directly, without using the random walk. The connection with the walk will be given in Section~\ref{sec:walk}.
 
@@ -75,7 +75,7 @@ Here \(\mathbf1_E\) denotes the indicator of a condition \(E\). Since \(d-1=N-2-
 \begin{equation}\label{identify}
  A_{N,a}(\lambda)=(-1)^N\DD_S K_d .
 \end{equation}
-To see the sign, note that \(\prod_{r\ne j}(z_j-z_r)\) has \(N-j\) negative factors. Formula \eqref{identify} applies also at \(d=0\) with the specified endpoint convention.
+To see the sign, note that \(\prod_{r\ne j}(z_j-z_r)\) has \(N-j\) negative factors. Formula \eqref{identify} applies also at \(d=0\) with the nonzero endpoint convention.
 
 For an integer \(z\), let \(R_z=|2z-1|\). In particular \(R_z\ge1\). This is twice the distance from \(z\) to \(1/2\), the point separating the nonpositive and the positive integers.
 
@@ -135,9 +135,9 @@ This completes the induction.
 \section{Sufficiency of the two inequalities}\label{sec:suff}
 We now sum the uniform bound. The argument is stated slightly more generally for later use in the odd-exponent random walk.
 
-Fix \(p\in\{1,\ldots,N\}\). We want to prove convergence of
+Fix \(N\ge2\), \(p\in\{1,\ldots,N\}\) and \(u=2k>0\). We want to prove convergence of
 \[
- \sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,\qquad u=2k,
+ \sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,
 \]
 where \(D(S)\) is any function of the set of \(N\) translated integers. Suppose that for each sufficiently small \(\eta>0\), it obeys
 \begin{equation}\label{general_bound}
@@ -160,7 +160,7 @@ Together with \eqref{general_bound}, the individual summand in the target series
 \]
 To sum this bound over all tuples, divide the radii into dyadic intervals: let \(h_i\ge0\) be the unique integer with \(2^{h_i}\le R_i<2^{h_i+1}\). Then \(h_1\ge\cdots\ge h_N\). There are at most \(C_N2^{\sum_i h_i}\) tuples with these values, because the number of integer nodes with radius less than \(2^{h+1}\) is at most \(2^{h+1}+1\). The constant \(C_N\) accounts for permutations and depends only on \(N\).
 
-Combining this count with \eqref{general_bound} and the bound on \(V^2\), the sum over all tuples is bounded by a constant times
+For each real exponent \(\alpha\), on this dyadic interval we have \(R_i^\alpha\le2^{\alpha h_i}\max(1,2^\alpha)\). Combining the count and the individual bound, the sum over all tuples is bounded by a constant depending only on \(N,p,u,\eta\) times
 \begin{equation}\label{dyadic}
  \sum_{h_1\ge\cdots\ge h_N\ge0}
  2^{\sum_{i=1}^N[2(N-i)+1-u\mathbf1_{\{i\le p\}}+u\eta]h_i}.
@@ -233,7 +233,7 @@ For example, the apparent singularity at \(w=1\) is removable by continuity of t
 \begin{equation}\label{fourier}
  \sum_{\lambda_1<\cdots<\lambda_N} V(z)^2 |r_\lambda|^{2k}<\infty.
 \end{equation}
-In fact, if this sum is finite, the prescribed transforms define an \(L^2\) function by Plancherel; density of matrix coefficients then implies that the corresponding measure equals \(\mu_b^{*k}\).
+In fact, if this sum is finite, the prescribed transforms define an \(L^2\) function by Plancherel; uniform density of matrix coefficients in \(C(U(N))\) and uniqueness in the Riesz representation theorem imply that the corresponding measure equals \(\mu_b^{*k}\).
 
 \subsection{Computing the angular integral}
 Set \(S=\{z_1,\ldots,z_N\}\). The coefficients \(c_j\) in \eqref{weyl} are precisely the denominators in \eqref{DD} inverted. Since the divided difference kills polynomials in \(z\) of degree less than \(N-1\), the Laurent polynomial \(\sum_j c_jw^{z_j}\) has a zero of order at least \(N-1\) at \(w=1\). Indeed, its \(r\)th derivative there is \(\sum_j c_jz_j(z_j-1)\cdots(z_j-r+1)\).
@@ -244,13 +244,13 @@ As \(d\le N-1\), we may thus define a finite Laurent polynomial \(Q\) by
 \end{equation}
 where only finitely many coefficients \(h_\ell\) are nonzero.
 
-Using \(w=e^{i\theta}\) and \(\sin(\theta/2)=(w-1)/(2i e^{i\theta/2})\) in \eqref{weyl}, the integrand for \(r_\lambda\), up to a nonzero constant depending only on \(N,b\), becomes
+Using \(w=e^{i\theta}\) and \(\sin(\theta/2)=(w-1)/(2i e^{i\theta/2})\) in \eqref{weyl}, the integrand for \(r_\lambda\), up to a nonzero constant depending only on \(N,b\), becomes (with continuous extension at the endpoints)
 \[
  \sum_{\ell\in\Z}h_\ell e^{i(\ell+\epsilon)\theta}.
 \]
 For even \(b\), integration over \([0,2\pi]\) gives \(2\pi h_0\). For odd \(b\), it gives \(2i\sum_\ell h_\ell/(\ell+1/2)\).
 
-When \(b=2a\), \(z_j=\lambda_j-a\), exactly the translation used in the prize sum. Expanding \((1-w)^{-d}=\sum_{r\ge0}\binom{d+r-1}{d-1}w^r\) at \(w=0\) for \(d\ge1\) in \eqref{Q}, the coefficient of \(w^0\) in \(Q(w)\) is
+When \(b=2a\), \(z_j=\lambda_j-a\), exactly the translation used in the prize sum. Expanding \((1-w)^{-d}=\sum_{r\ge0}\binom{d+r-1}{d-1}w^r\) on \(0<|w|<1\) for \(d\ge1\) in \eqref{Q}, the coefficient of \(w^0\) in \(Q(w)\) is
 \[
  h_0=(-1)^d\sum_{j:z_j\le0}c_j\binom{d-1-z_j}{d-1}
      =(-1)^d\DD_S K_d .
@@ -297,13 +297,13 @@ for each \(0<\eta\le1\), with a constant independent of the integers. In particu
 \end{equation}
 whenever no denominator vanishes; this follows by induction from \eqref{rec}. For \(d=0\) use \eqref{simple} and \(R_z\le6|z+1/2|\). We obtain \eqref{general_bound} with \(\eta=0\).
 
-For \(d=1\), \(F_1=H\) and \(T=S_j\) for some omitted node \(j\).
+For \(d=1\), \(F_1=H\) and \(T=S_j\) for some omitted node \(j\). Since \(S\) is finite and the series for \(H\) converges absolutely at every node, the divided difference can be taken term by term.
 For \(0<\eta\le1\) we show, by induction on \(|S|\), that
 \[
  |\DD_S H|\prod_{z\in S_j}R_z
  \le4^{|S|-1}M^\eta\sum_{r\ge0} A_r^{-1-\eta}.
 \]
-The last sum is finite for \(\eta>0\). For a singleton, the \(r\)th summand of \(H(z)\) is bounded by
+The last sum is finite for \(\eta>0\). For a singleton use \(|z|\le R_z\) and \(\min(1,x)\le x^\eta\) for \(x\ge0\); the \(r\)th summand of \(H(z)\) is bounded by
 \[
  A_r^{-1}\min(1,|z|/A_r)\le R_z^\eta A_r^{-1-\eta},
 \]
@@ -322,7 +322,7 @@ Since \(F_{d+1}(z)=(A_m-z)F_d(z)\), use \eqref{lin}, choosing \(j\notin T\) for 
 Consequently the sufficiency argument of Section~\ref{sec:suff} applies for odd \(b\) with \(p=b+1\).
 
 \subsection{Sharpness}
-For \(d=m+1\ge1\) and nonnegative integer nodes \(S\), the simple fractions have the same sign in the divided difference. More precisely,
+Let \(|S|=N\) and \(d=m+1\ge1\); odd \(b\ge1\) implies \(m\le N-3\). For nonnegative integer nodes, the simple fractions have the same sign in the divided difference. More precisely,
 \begin{equation}\label{odd_lower}
  (-1)^N\DD_S F_{m+1}
  =\sum_{r\ge0}\frac{\prod_{h=0}^{m-1}(A_h+A_r)}
@@ -330,7 +330,7 @@ For \(d=m+1\ge1\) and nonnegative integer nodes \(S\), the simple fractions have
 \end{equation}
 To prove this, insert the series for \(H\) in \(\DD_SP_mH\), which is legitimate by absolute convergence at each of the finitely many nodes. The polynomial term \(P_m(z)/A_r\) vanishes under the divided difference, because \(m\le N-2\). Divide \(P_m(z)\) by \(z+A_r\): the polynomial quotient also vanishes, leaving the remainder \(P_m(-A_r)\) times the divided difference of \(1/(z+A_r)\). The signed form of \eqref{simple} is \((-1)^{N-1}\prod_{z\in S}(A_r+z)^{-1}\), and there is a minus sign in the definition of \(H\). This proves \eqref{odd_lower}.
 
-Take the first family in Section~\ref{sec:necessary}, with all nodes shifted by \(2R+1\) so that they are positive. In \eqref{odd_lower} keep just the \(R\) terms \(R\le r<2R\). Each numerator is at least \(R^m\), and each denominator is at most a constant times \(R^N\). Thus \(|\DD_S F_d|\ge cR^{1+m-N}=cR^{-p}\), with the same Vandermonde lower bound as before. The sum over the \(R^N\) tuples again diverges unless \(up>N^2\).
+Take the first family in Section~\ref{sec:necessary}, shifting every \(z\)-coordinate by \(2R+1\) so that the nodes are positive (the Vandermonde is unchanged). In \eqref{odd_lower} keep just the \(R\) terms \(R\le r<2R\). Each numerator is at least \(R^m\), and each denominator is at most a constant times \(R^N\). Thus \(|\DD_S F_d|\ge cR^{1+m-N}=cR^{-p}\), with the same Vandermonde lower bound as before. The contribution of this family, which escapes every fixed finite set, fails to tend to zero unless \(up>N^2\).
 For the second family of Section~\ref{sec:necessary}, retaining the single term \(r=0\) in \eqref{odd_lower} gives \(|\DD_S F_d|\ge cR^{-1}\). This gives the necessary inequality \(u>2N-1\).
 When \(d=0\), formula \eqref{simple} gives that same lower bound on the second family, and this inequality implies the first because \(p=N\). Both conditions are strict, as proved in Section~\ref{sec:necessary}. This completes the proof of Theorem~\ref{walk}.
 
@@ -340,13 +340,12 @@ The prize sheet~\cite{prize} and the companion notes~\cite[p.~2]{notes} print a 
 Porod~\cite[Theorem~3.1 and \S4, Example~2(a)]{porod1995} obtains lower bounds for subgroup averages, including a uniform angle. Her cutoff results~\cite[Remark~1.2 and \S3]{porod1996} distinguish the uniform and \(b=N-1\) laws. The present question concerns finiteness at fixed \(N\). The divided-difference approach uses the classical product rule (de Boor~\cite[Corollary~28]{deboor}) but estimates the divided difference uniformly over any designated subset of the nodes. Searches through 27 December 2026 found no other proof of the precise convergence criterion. This is not an assertion of exhaustive priority.
 
 \section*{Verification}
-The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4. The identification with the random-walk problem in Sections~\ref{sec:walk} and~\ref{sec:odd} is a mathematical proof on paper. The present article gives a self-contained exposition of the convergence estimates, using a dyadic summation in Section~\ref{sec:suff}.
+The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4; see the \href{https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/README.md}{formalization and theorem list}. The identification with the random-walk problem in Sections~\ref{sec:walk} and~\ref{sec:odd} is a mathematical proof on paper. The present article gives a self-contained exposition of the convergence estimates, using a dyadic summation in Section~\ref{sec:suff}.
 
 \section*{AI Usage}
 OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6) developed the elementary estimates and formalized the series. OpenAI Dot revised the exposition on 28 December 2026.
 \section*{AI Reviewers}
-A separate OpenAI Dot agent checked the revised argument and suggested improvements to its exposition.
-\newpage
+A separate OpenAI Dot agent checked the revised argument. A further AI review of both proofs suggested additional technical clarifications.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

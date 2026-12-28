@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy · 25 December 2026, revised 28 December 2026
 
-Research led by OpenAI Dot. Revision and Lean proof by OpenAI Codex (GPT-6).
+Research led by OpenAI Dot. Lean formalization by OpenAI Codex (GPT-6).
 
 [PDF](note.pdf) · [Lean formalization](lean/README.md)
 
@@ -50,7 +50,7 @@ $$
 
 The same statement holds when $2a=N-1$ under the nonzero endpoint convention described above. In the ordinary range and under this nonzero endpoint convention, the same criterion holds for real $k>0$ in (1). Under the zero endpoint convention every positive $k$ works.
 
-For completeness, when $N=1$ and $a=0$, the nonzero endpoint convention gives just one term for $k>0$.
+For $N=1$ and $a=0$, the nonzero endpoint convention gives just one nonzero term, so the series converges for every real $k>0$. Thus the least positive integer is still one, but (2) is restricted to $N\ge2$.
 
 We first prove this result directly, without using the random walk. The connection with the walk will be given in Section 5.
 
@@ -83,7 +83,7 @@ $$
 A_{N,a}(\lambda)=(-1)^N\mathcal D_S K_d .\tag{4}
 $$
 
-To see the sign, note that $\prod_{r\ne j}(z_j-z_r)$ has $N-j$ negative factors. Formula (4) applies also at $d=0$ with the specified endpoint convention.
+To see the sign, note that $\prod_{r\ne j}(z_j-z_r)$ has $N-j$ negative factors. Formula (4) applies also at $d=0$ with the nonzero endpoint convention.
 
 For an integer $z$, let $R_z=|2z-1|$. In particular $R_z\ge1$. This is twice the distance from $z$ to $1/2$, the point separating the nonpositive and the positive integers.
 
@@ -146,10 +146,10 @@ This completes the induction. ◻
 
 We now sum the uniform bound. The argument is stated slightly more generally for later use in the odd-exponent random walk.
 
-Fix $p\in\{1,\ldots,N\}$. We want to prove convergence of
+Fix $N\ge2$, $p\in\{1,\ldots,N\}$ and $u=2k>0$. We want to prove convergence of
 
 $$
-\sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,\qquad u=2k,
+\sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,
 $$
 
 where $D(S)$ is any function of the set of $N$ translated integers. Suppose that for each sufficiently small $\eta>0$, it obeys 
@@ -180,7 +180,7 @@ $$
 
 To sum this bound over all tuples, divide the radii into dyadic intervals: let $h_i\ge0$ be the unique integer with $2^{h_i}\le R_i<2^{h_i+1}$. Then $h_1\ge\cdots\ge h_N$. There are at most $C_N2^{\sum_i h_i}$ tuples with these values, because the number of integer nodes with radius less than $2^{h+1}$ is at most $2^{h+1}+1$. The constant $C_N$ accounts for permutations and depends only on $N$.
 
-Combining this count with (8) and the bound on $V^2$, the sum over all tuples is bounded by a constant times 
+For each real exponent $\alpha$, on this dyadic interval $R_i^\alpha\le 2^{\alpha h_i}\max(1,2^\alpha)$. Combining the count and individual bound, the sum over all tuples is bounded by a constant depending only on $N,p,u,\eta$ times 
 
 $$
 \sum_{h_1\ge\cdots\ge h_N\ge0}
@@ -274,7 +274,7 @@ $$
 \sum_{\lambda_1<\cdots<\lambda_N} V(z)^2 |r_\lambda|^{2k}<\infty.\tag{13}
 $$
 
-In fact, if this sum is finite, the prescribed transforms define an $L^2$ function by Plancherel; density of matrix coefficients then implies that the corresponding measure equals $\mu_b^{*k}$.
+In fact, if this sum is finite, the prescribed transforms define an $L^2$ function by Plancherel; uniform density of matrix coefficients in $C(U(N))$ and uniqueness in the Riesz representation theorem imply that the corresponding measure equals $\mu_b^{*k}$.
 
 ### Computing the angular integral
 
@@ -287,7 +287,7 @@ $$
 
 where only finitely many coefficients $h_\ell$ are nonzero.
 
-Using $w=e^{i\theta}$ and $\sin(\theta/2)=(w-1)/(2i e^{i\theta/2})$ in (12), the integrand for $r_\lambda$, up to a nonzero constant depending only on $N,b$, becomes 
+Using $w=e^{i\theta}$ and $\sin(\theta/2)=(w-1)/(2i e^{i\theta/2})$ in (12), the integrand for $r_\lambda$, up to a nonzero constant depending only on $N,b$, becomes (with continuous extension at the endpoints) 
 
 $$
 \sum_{\ell\in\mathbb Z}h_\ell e^{i(\ell+\epsilon)\theta}.
@@ -295,7 +295,7 @@ $$
 
 For even $b$, integration over $[0,2\pi]$ gives $2\pi h_0$. For odd $b$, it gives $2i\sum_\ell h_\ell/(\ell+1/2)$.
 
-When $b=2a$, $z_j=\lambda_j-a$, exactly the translation used in the prize sum. Expanding $(1-w)^{-d}=\sum_{r\ge0}\binom{d+r-1}{d-1}w^r$ at $w=0$ for $d\ge1$ in (14), the coefficient of $w^0$ in $Q(w)$ is 
+When $b=2a$, $z_j=\lambda_j-a$, exactly the translation used in the prize sum. Expanding $(1-w)^{-d}=\sum_{r\ge0}\binom{d+r-1}{d-1}w^r$ on $0<|w|<1$ for $d\ge1$ in (14), the coefficient of $w^0$ in $Q(w)$ is 
 
 $$
 h_0=(-1)^d\sum_{j:z_j\le0}c_j\binom{d-1-z_j}{d-1}
@@ -358,14 +358,14 @@ $$
 
 whenever no denominator vanishes; this follows by induction from (6). For $d=0$ use (16) and $R_z\le6|z+1/2|$. We obtain (8) with $\eta=0$.
 
-For $d=1$, $F_1=H$ and $T=S_j$ for some omitted node $j$. For $0<\eta\le1$ we show, by induction on $|S|$, that 
+For $d=1$, $F_1=H$ and $T=S_j$ for some omitted node $j$. Since $S$ is finite and the series for $H$ converges absolutely at every node, the divided difference can be taken term by term. For $0<\eta\le1$ we show, by induction on $|S|$, that 
 
 $$
 |\mathcal D_S H|\prod_{z\in S_j}R_z
 \le4^{|S|-1}M^\eta\sum_{r\ge0} A_r^{-1-\eta}.
 $$
 
-The last sum is finite for $\eta>0$. For a singleton, the $r$th summand of $H(z)$ is bounded by 
+The last sum is finite for $\eta>0$. For a singleton use $|z|\le R_z$ and $\min(1,x)\le x^\eta$ for $x\ge0$; the $r$th summand of $H(z)$ is bounded by 
 
 $$
 A_r^{-1}\min(1,|z|/A_r)\le R_z^\eta A_r^{-1-\eta},
@@ -387,7 +387,7 @@ Finally suppose $d=m+1\ge1$ and the bound is known for $F_d$. Since $F_{d+1}(z)=
 
 ### Sharpness
 
-For $d=m+1\ge1$ and nonnegative integer nodes $S$, the simple fractions have the same sign in the divided difference. More precisely, 
+Let $|S|=N$ and $d=m+1\ge1$; odd $b\ge1$ implies $m\le N-3$. For nonnegative integer nodes, the simple fractions have the same sign in the divided difference. More precisely, 
 
 $$
 (-1)^N\mathcal D_S F_{m+1}
@@ -397,7 +397,7 @@ $$
 
 To prove this, insert the series for $H$ in $\mathcal D_SP_mH$, which is legitimate by absolute convergence at each of the finitely many nodes. The polynomial term $P_m(z)/A_r$ vanishes under the divided difference, because $m\le N-2$. Divide $P_m(z)$ by $z+A_r$: the polynomial quotient also vanishes, leaving the remainder $P_m(-A_r)$ times the divided difference of $1/(z+A_r)$. The signed form of (16) is $(-1)^{N-1}\prod_{z\in S}(A_r+z)^{-1}$, and there is a minus sign in the definition of $H$. This proves (17).
 
-Take the first family in Section 4, with all nodes shifted by $2R+1$ so that they are positive. In (17) keep just the $R$ terms $R\le r<2R$. Each numerator is at least $R^m$, and each denominator is at most a constant times $R^N$. Thus $|\mathcal D_S F_d|\ge cR^{1+m-N}=cR^{-p}$, with the same Vandermonde lower bound as before. The sum over the $R^N$ tuples again diverges unless $up>N^2$. For the second family of Section 4, retaining the single term $r=0$ in (17) gives $|\mathcal D_S F_d|\ge cR^{-1}$. This gives the necessary inequality $u>2N-1$. When $d=0$, formula (16) gives that same lower bound on the second family, and this inequality implies the first because $p=N$. Both conditions are strict, as proved in Section 4. This completes the proof of Theorem 2.
+Take the first family in Section 4, shifting every $z$-coordinate by $2R+1$ so that the nodes are positive (the Vandermonde is unchanged). In (17) keep just the $R$ terms $R\le r<2R$. Each numerator is at least $R^m$, and each denominator is at most a constant times $R^N$. Thus $|\mathcal D_S F_d|\ge cR^{1+m-N}=cR^{-p}$, with the same Vandermonde lower bound as before. The contribution of this family, which escapes every fixed finite set, fails to tend to zero unless $up>N^2$. For the second family of Section 4, retaining the single term $r=0$ in (17) gives $|\mathcal D_S F_d|\ge cR^{-1}$. This gives the necessary inequality $u>2N-1$. When $d=0$, formula (16) gives that same lower bound on the second family, and this inequality implies the first because $p=N$. Both conditions are strict, as proved in Section 4. This completes the proof of Theorem 2.
 
 ## 7. Related Work
 
@@ -407,7 +407,7 @@ Porod [Porod (1995), Theorem 3.1 and §4, Example 2(a)](https://doi.org/10.10
 
 ## Verification
 
-The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4. The identification with the random-walk problem in Sections 5 and 6 is a mathematical proof on paper. The present article gives a self-contained exposition of the convergence estimates, using a dyadic summation in Section 3.
+The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4; see the [formalization and theorem list](https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/README.md). The identification with the random-walk problem in Sections 5 and 6 is a mathematical proof on paper. The present article gives a self-contained exposition of the convergence estimates, using a dyadic summation in Section 3.
 
 ## AI Usage
 
@@ -415,4 +415,4 @@ OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6) develop
 
 ## AI Reviewers
 
-A separate OpenAI Dot agent checked the revised argument and suggested improvements to its exposition.
+A separate OpenAI Dot agent checked the revised argument. A further AI review of both proofs suggested additional technical clarifications.
