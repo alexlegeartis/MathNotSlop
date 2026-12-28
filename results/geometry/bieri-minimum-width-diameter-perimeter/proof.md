@@ -28,11 +28,11 @@ The lower equality model $C$ has genuine circular arcs for every $w>0$. For $w<D
 
 # Related Work
 
-The proof of Lemma 9 in Dumitrescu, Jiang and Tóth (Dumitrescu, Jiang, and Tóth 2014, 138–39) already gives the upper endpoint using the strip construction and the same standard central symmetrization. The other inclusion gives the answer to Bieri’s *minimum* question. Targeted searches did not locate an earlier statement of the lower endpoint; no priority claim is made.
+Both perimeter endpoints were proved by Kubota (1923). Dumitrescu et al., [arXiv:math/0407135v2](https://arxiv.org/pdf/math/0407135v2#page=8), p. 8, and Eq. (14), p. 24, explicitly attribute the lower inequality and cap minimizer and the upper inequality to Kubota. The upper inequality also appears in Dumitrescu, Jiang and Tóth (2014), Lemma 9. Thus the original Bieri question had an earlier answer. This note gives a unified proof, the attainable interval and an equality criterion through central symmetrals; it is not counted as a new solution.
 
 # AI Usage
 
-OpenAI Dot derived the lower comparison and its equality criterion, checked the exact question and distinct known upper bound, and drafted the note.
+OpenAI Dot independently derived the comparisons and equality criterion. A later literature check located and credited Kubota.
 
 # AI Reviewers
 
@@ -59,3 +59,7 @@ Gruber, P. M., and R. Schneider. 1979. “Problems in Geometric Convexity.” In
 
 
 
+
+Kubota, T. 1923. “Einige Ungleichheitsbeziehungen über Eilinien und Eiflächen.” *Science Reports of the Tôhoku Imperial University*, 12:45–65.
+
+Dumitrescu, Adrian, Annette Ebbers-Baumann, Ansgar Grüne, Rolf Klein, and Günter Rote. 2006. “On the geometric dilation of closed curves, graphs, and point sets.” *Computational Geometry* 36:16–38. [DOI](https://doi.org/10.1016/j.comgeo.2005.07.004); [arXiv:math/0407135v2](https://arxiv.org/abs/math/0407135v2).
