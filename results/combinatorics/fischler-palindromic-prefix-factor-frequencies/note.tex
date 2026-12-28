@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Factor Frequencies for Words with Abundant Palindromic Prefixes (2005)},pdfauthor={Alexey Kravatskiy}}
+\title{Factor Frequencies for Words with Abundant Palindromic Prefixes (2005)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $w$ have infinitely many palindromic prefixes, with successive lengths satisfying $n_{i+1}\leq 2n_i+1$. We prove that every finite factor has a frequency in $w$, even over an infinite alphabet. Finite, rigorously shrinking rational intervals compute these frequencies from the directive function. The proof contracts the interval of weighted suffix means of occurrence increments, controlling the exceptions by geometric growth, and then passes from palindromic prefixes to arbitrary prefixes by reflection.
+\end{abstract}
+
+\section*{Question}
+The first question in \S8 of Fischler's March 2005 preprint \cite{fischlerv2}, p.~22, asks whether letters, and more generally factors, have frequencies in words with abundant palindromic prefixes, and whether the directive function determines them computably. The question is repeated in the November 2005 preprint, p.~23, and the published article \cite{fischler2006}, p.~1300. We answer both parts for ordinary prefix frequencies, the full class of words in Definition~1.1 of \cite{fischler2006}, including the boundary case $\limsup n_{i+1}/n_i=2$. We do not assert uniform frequency over arbitrary translated windows or answer the other questions of \S8.
+
+\begin{slopquestion}
+Paraphrase: Do the frequencies of letters and factors exist for words with abundant palindromic prefixes, and how can they be computed from the directive function?
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0501420v2\#page=22}{Fischler, Section~8, first question (2005), p.~22}.}
+\end{slopquestion}
+\begin{theorem}
+Let $w$ be an infinite word over an arbitrary alphabet whose palindromic prefixes have lengths $0=n_1<n_2<\cdots$ with $n_{i+1}\leq 2n_i+1$ for every $i$. Denote the number of occurrences of a nonempty finite word $u$ inside a word $v$ by $|v|_u$, counting overlaps. Then
+\[
+ f(u)=\lim_{N\to\infty}\frac{|w[0,N)|_u}{N}
+\]
+exists, equals $f(\widetilde u)$, where $\widetilde u$ is the reversal of $u$, and is computable to any prescribed accuracy from finitely many values of the directive function of $w$ (with effective equality of its letters).
+\end{theorem}
+
+\section*{Occurrence counts in palindromic prefixes}
+Put $P_i=w[0,n_i)$, $c_i=|P_i|_u$, $d_i=n_{i+1}-n_i$ and $r=|u|\geq1$. By Fischler's construction \cite[Theorem~4.14 and Definition~4.15]{fischler2006}, the directive function $\psi$ specifies the prefixes as
+\[
+ P_{i+1}=
+ \begin{cases}
+ P_i(P_k^{-1}P_i),&\psi(i)=k<i,\\
+ P_i\,a\,P_i,&\psi(i)=a\text{ is a letter}.
+ \end{cases}
+\]
+Here $P_k^{-1}P_i$ denotes deletion of the prefix $P_k$. The numerical recurrences are $n_{i+1}=2n_i-n_k$ in the first case and $n_{i+1}=2n_i+1$ in the second.
+
+The overlap description also follows directly from palindromicity: the two copies of $P_i$ at the beginning and end of $P_{i+1}$ either have a palindrome $P_k$ as their overlap or leave a single central letter. In the first case, inclusion--exclusion of occurrences wholly inside the two copies gives
+\[
+ c_{i+1}=2c_i-c_k+e_i,\qquad 0\le e_i\le r-1.
+\]
+Every uncounted occurrence meets both exclusive sides of the copies. In particular $e_i=0$ if $n_k\ge r-1$. Otherwise there are at most $r-1$ starting positions for such an occurrence. In the central-letter case we have
+\[
+ c_{i+1}=2c_i+e_i,\qquad 0\le e_i\le r,
+\]
+because each occurrence not already counted contains the central letter.
+
+\section*{Contraction of suffix means}
+For $j\geq1$ let $y_j=(c_{j+1}-c_j)/d_j$. The count increases by at most the number of appended letters, so $0\leq y_j\leq1$. For $i\geq2$, define
+\[
+ s_{k,i}=\frac{c_i-c_k}{n_i-n_k}
+       =\frac{\sum_{j=k}^{i-1}d_jy_j}{\sum_{j=k}^{i-1}d_j}
+       \quad(1\leq k<i),\qquad
+ I_i=[m_i,M_i]
+     =\left[\min_{k<i}s_{k,i},\,\max_{k<i}s_{k,i}\right].
+\]
+In particular $c_i/n_i=s_{1,i}\in I_i$. Define $\delta_i=0$ if $\psi(i)=k$ and $n_k\geq r-1$, and $\delta_i=r/d_i$ otherwise. We claim
+\begin{equation}
+ \operatorname{dist}(y_i,I_i)\leq\delta_i.
+ \label{eq:err}
+\end{equation}
+Indeed, for integer $\psi(i)=k$, $y_i=s_{k,i}+e_i/d_i$. In the central-letter case,
+\[
+ y_i=\frac{c_i+e_i}{n_i+1}
+     =\frac{c_i}{n_i}+\frac{e_i-c_i/n_i}{n_i+1},
+\]
+and the numerator of the last fraction has absolute value at most $r$.
+
+For $n_i\geq2r$ the errors satisfy
+\begin{equation}
+ \sum_{j\geq i}\delta_j\leq\frac{6r}{n_i}.
+ \label{eq:sum}
+\end{equation}
+In fact, a step with nonzero error budget has either $n_k<r-1$ or a central letter. In both cases its gap $d_j$ is at least $n_j/2$. Thus $\delta_j\leq2r/n_j$, and at every such step the length grows by a factor at least $3/2$. The lengths at successive exceptional indices at or after $i$ are at least $(3/2)^a n_i$ for $a=0,1,\ldots$, giving \eqref{eq:sum} by summation.
+
+Let $z_i$ be the nearest point of $I_i$ to $y_i$, so $|y_i-z_i|\leq\delta_i$. Put $t_i=n_i/n_{i+1}$ and $W_i=M_i-m_i$. For $k<i$,
+\[
+ s_{k,i+1}=
+ \frac{n_i-n_k}{n_{i+1}-n_k}s_{k,i}
+ +\frac{d_i}{n_{i+1}-n_k}y_i,
+\]
+and $s_{i,i+1}=y_i$. The first coefficient in this convex combination is at most $t_i$. After replacing $y_i$ by $z_i$, all the new suffix means lie in
+\[
+ [z_i+t_i(m_i-z_i),\ z_i+t_i(M_i-z_i)].
+\]
+The replacement changes each mean by at most $\delta_i$. Consequently
+\begin{equation}
+ I_{i+1}\subseteq I_i+[-\delta_i,\delta_i],\qquad
+ W_{i+1}\leq t_i W_i+2\delta_i .
+ \label{eq:contr}
+\end{equation}
+For fixed $i_0$ the product $\prod_{j=i_0}^{i-1}t_j=n_{i_0}/n_i$ tends to zero. Iteration of \eqref{eq:contr}, bounding all the products multiplying errors by $1$, gives
+\[
+ \limsup_{i\to\infty}W_i\leq 2\sum_{j\geq i_0}\delta_j .
+\]
+Letting $i_0$ tend to infinity proves $W_i\to0$, by \eqref{eq:sum}.
+
+For each $j\geq i$, \eqref{eq:contr} also implies
+\[
+ I_j\subseteq I_i+
+ \left[-\sum_{h\geq i}\delta_h,\sum_{h\geq i}\delta_h\right].
+\]
+All ratios $c_j/n_j$ with $j\geq i$ lie in this interval, whose length tends to zero. Hence the ratios converge to a number $f(u)$.
+
+\section*{An effective formula}
+The proof gives the following explicit rational interval containing the limit whenever $n_i\geq2r$:
+\begin{equation}
+ \boxed{
+ \quad f(u)\in
+ \left[m_i-\frac{6r}{n_i},\ M_i+\frac{6r}{n_i}\right]\cap[0,1].
+ \quad}
+ \label{eq:certificate}
+\end{equation}
+Its diameter tends to zero. The values of $\psi$ through index $i-1$ determine $P_1,\ldots,P_i$ by the displayed recursion, so they determine the integer counts $c_1,\ldots,c_i$ and both rational endpoints. For any positive rational tolerance, increasing $i$ until the diameter is smaller than twice the tolerance terminates and certifies the midpoint to that accuracy. No uniform bound on the number of directive values needed is asserted. For every $i$, palindromicity gives $|P_i|_u=|P_i|_{\widetilde u}$, hence the two limits and certificates agree.
+
+\section*{Passage to arbitrary prefixes}
+Let $C_v(N)=|w[0,N)|_v$, for $v=u$ or $\widetilde u$, and set $f=f(u)=f(\widetilde u)$. We have shown $C_v(n_i)/n_i\to f$. Suppose
+\[
+ E=\limsup_{N\to\infty}
+ \max_{v\in\{u,\widetilde u\}}|C_v(N)/N-f|>0.
+\]
+Pass to a sequence of positive integers $N\to\infty$ and a fixed $v$ attaining this limsup. Choose $i$ with $n_i\leq N<n_{i+1}$. Since appending $N-n_i$ letters increases the count by between zero and $N-n_i$, we have
+\[
+ |C_v(N)-fN|\leq |C_v(n_i)-fn_i|+(N-n_i).
+\]
+The first term is $o(n_i)$. Thus on the chosen sequence $N\geq(1+\eta)n_i$ eventually, for some fixed $0<\eta<1$.
+
+Put $M=n_{i+1}-N$. The suffix of length $M$ of the palindrome $P_{i+1}$ is the reversal of the prefix of length $M$. Consequently
+\[
+ C_v(n_{i+1})=C_v(N)+C_{\widetilde v}(M)+b,\qquad 0\leq b\leq r-1,
+\]
+with $b$ counting the occurrences crossing the cut. In particular
+\[
+ |C_v(N)-fN|\leq
+ |C_v(n_{i+1})-fn_{i+1}|+
+ |C_{\widetilde v}(M)-fM|+r-1.
+\]
+We have $n_{i+1}/N\leq2+o(1)$ and
+\[
+ \limsup\frac{M}{N}\leq\frac{1-\eta}{1+\eta}<1.
+\]
+For every $\epsilon>0$ the definition of $E$ supplies a constant $K_\epsilon$ with $|C_{\widetilde v}(M)-fM|\leq (E+\epsilon)M+K_\epsilon$ for all $M\geq0$. Divide the last error bound by $N$, take the limsup along the chosen sequence and then let $\epsilon$ decrease to zero. The first term tends to zero and we obtain the contradiction
+\[
+ E\leq E\,\frac{1-\eta}{1+\eta}<E.
+\]
+Thus $E=0$. This proves the theorem, with the frequencies in \eqref{eq:certificate} valid for all prefix lengths.
+
+\section*{Related Work}
+Justin and Pirillo \cite[\S6]{justinpirillo2002} proved strong factor frequencies for episturmian words. Fischler's own Proposition~6.2 \cite{fischler2006} gives a ratio limit for solutions of the length recurrence when $\delta(w)=\limsup n_{i+1}/n_i<2$. It already yields frequency existence along palindromic prefixes in that range: eventually all extensions overlap, the overlap lengths tend to infinity, and $n'_i=n_i+c_i$ is a strictly increasing nonnegative integer solution of the same recurrence. Taking the ratio limit of $n'_i/n_i$ gives the asserted partial result. Our suffix-mean contraction does not require bounded lookback or a strict gap from~$2$.
+
+Monteil and Marcus \cite[\S4]{monteilmarcus2006} prove unique ergodicity for multi-scale quasiperiodic words. If every sufficiently late extension of an abundant-prefix word is by overlap, each sufficiently late palindromic prefix covers every later prefix, by induction on the two overlapping copies. This gives another known route for that subclass, but not for arbitrary central-letter insertions, including words with infinitely many distinct letters. The present argument treats all insertions and short overlaps and gives the explicit directive-dependent error certificate.
+
+\section*{AI Usage}
+OpenAI Dot was used for the mathematical investigation, source searches, and preparation of the proof. The result is attributed to the author; the prior contributions are identified above.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical argument, the exact 2005 and 2006 question, and the related literature. The proof passed this independent mathematical and source review. The priority search is scoped rather than a guarantee that no earlier equivalent result exists. No external refereeing or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
