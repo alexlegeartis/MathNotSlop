@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A direct probabilistic proof of exponential--atom closure for the continuous Derrida--Retaux model (2018)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hu, Mallein and Pain proved that a two-parameter family of probability laws is preserved by their continuous-time Derrida--Retaux model, and asked for a probabilistic proof of that result. We give one by approximating the defining Yule tree with its equally spaced generation skeleton. Each discrete approximation preserves the family by elementary geometric-sum and exponential-memorylessness identities. The error in the root mass is bounded, on the same realization and for arbitrary nonnegative leaf masses, by the mesh size times the number of branch vertices. Taking the mesh to zero proves the desired invariance without solving an evolution equation.
+\end{abstract}
+\begin{slopquestion}
+\textit{Paraphrase.} Is there a probabilistic proof that mixtures of an exponential distribution and a point mass at zero are preserved by the continuous-time Derrida--Retaux model?
+\slopquestionsource{\href{https://arxiv.org/pdf/1811.08749v1\#page=45}{Hu--Mallein--Pain, Question 6.9, p.~45 (2018)}, repeated in \href{https://arxiv.org/pdf/1811.08749v2\#page=46}{v2, p.~46}; published in 2020~\cite{hmp}.}
+\end{slopquestion}
+
+\section{The model and the idea}
+Write $x_+=\max(x,0)$ for the positive part of a real number. Start one individual at time zero. Each individual independently splits into two after an exponential time of rate one. This is the Yule tree. For a fixed $t>0$, denote by $N(t)$ its number of individuals alive at time $t$. The tree up to $t$ is almost surely finite. Give its $N(t)$ terminal individuals independent masses with a common probability law $\mu_0$ on $[0,\infty)$. Move backwards up the tree: on an edge of length $d$, replace a mass $x$ by $(x-d)_+$, and at a branch vertex add the two child masses. Denote the resulting root mass by $X_t$. By Theorem 1.8 of~\cite{hmp}, its law is precisely the continuous-time Derrida--Retaux model at time $t$.
+
+Let $\delta_0$ be the unit point mass at zero and let $\operatorname{Exp}(\lambda)$ denote the exponential probability law of rate $\lambda>0$. The source proved the invariance of the family
+\[
+ \mathcal E=\{p\delta_0+(1-p)\operatorname{Exp}(\lambda):
+                  0\le p\le1,\ \lambda>0\}
+\]
+by its differential equation, and asks for a probabilistic argument. Here each member has a single exponential rate; arbitrary mixtures of several distinct exponential rates are not at issue.
+
+The key is to divide the tree into short horizontal slabs. Within one slab, first add all the masses of the descendants at its upper boundary and then subtract the slab height once. This replacement overestimates the true mass, but by at most the height times the number of splits in the slab. The resulting discrete model has independent geometric offspring, for which the exponential--atom family is preserved exactly. The accumulated error tends to zero as the mesh shrinks.
+
+\begin{theorem}\label{main}
+If $\mu_0\in\mathcal E$, then the law of $X_t$ is in $\mathcal E$ for every $t\ge0$. More generally, let $X_t^{[n]}$ be the root mass obtained by the slab approximation defined below on the same tree and with the same terminal masses, with $n$ equal slabs of width $h=t/n$. For every nonnegative finite terminal-mass vector,
+\[
+ 0\le X_t^{[n]}-X_t\le h(N(t)-1).
+\]
+In particular, for any common initial law on $[0,\infty)$,
+\[
+ \mathbb E|X_t^{[n]}-X_t|\le h(e^t-1).
+\]
+\end{theorem}
+
+\section{Geometric aggregation preserves the family}
+Let $X_1,X_2,\ldots$ be independent variables of law $p\delta_0+(1-p)\operatorname{Exp}(\lambda)$, and let $K$ be independent with the geometric law on positive integers,
+\[
+ \Pr(K=k)=q(1-q)^{k-1},\qquad 0<q\le1,\quad k\ge1.
+\]
+Let $J$ count the nonzero variables among the first $K$. Conditioning on $K$ gives
+\[
+ \mathbb E z^J=\frac{q[p+(1-p)z]}{1-(1-q)[p+(1-p)z]}.
+\]
+The coefficient of $z^0$ is $p'=qp/[1-(1-q)p]$. When $\Pr(J>0)>0$, the positive-degree coefficients show that, conditional on $J>0$, $J$ has a positive-integer geometric law with parameter
+\[
+  \theta=\frac{q}{1-(1-q)p}.
+\]
+Given which variables are positive, their positive magnitudes are independent $\operatorname{Exp}(\lambda)$ variables. A geometric($\theta$) sum of such magnitudes is exponential of rate $\theta\lambda$: regard the magnitudes as interarrival times of a Poisson process of rate $\lambda$, and stop at its first independently marked event, where each event is marked with probability $\theta$. Thus the sum $\sum_{i=1}^{K}X_i$ has law $p'\delta_0+(1-p')\operatorname{Exp}(\lambda')$ with $\lambda'=\theta\lambda$. For $p=1$ the sum is zero and the same formula specifies a harmless rate. These geometric-sum identities are also established in~\cite[Fact 2.9]{ahm}; we include the argument to explain the probabilistic mechanism.
+
+Deterministic subtraction with truncation also preserves the family. For $X$ of this mixture law, $(X-h)_+$ is positive with probability $(1-p)e^{-\lambda h}$, and its conditional positive law is rate-$\lambda$ exponential by memorylessness. This is the corresponding case of~\cite[Fact 2.10]{ahm}.
+
+\section{A discrete approximation on the same tree}
+Fix $t>0$ and divide $[0,t]$ into $n$ equal subintervals of width $h=t/n$. At level $jh$ for $j=1,\ldots,n$ take the individuals alive at that time. In the approximate painting, working backwards from $t$, an individual at level $(j-1)h$ receives the mark
+\[
+ A_h(x_1,\ldots,x_k)=(x_1+\cdots+x_k-h)_+ ,
+\]
+where $x_1,\ldots,x_k$ are the approximate marks of its $k$ descendants at level $jh$. This defines $X_t^{[n]}$ at the root.
+
+For one Yule individual the number of its descendants after time $h$ has positive-integer geometric law with parameter $q=e^{-h}$. Indeed the population jumps from $k$ to $k+1$ at rate $k$; its forward equations give
+$p_k(h)=e^{-h}(1-e^{-h})^{k-1}$, where $p_k(h)$ is the probability of population size $k$. The process has mean population $e^t$ at time $t$ and is nonexplosive. At each deterministic grid level the independent descendant subtrees have the same residual law by the memorylessness of their split timers.
+
+Conditional on the tree through a grid level, different descendant subtrees from that level are independent, with independent terminal marks. After conditioning on the next slab of the tree, marks computed above that slab are independent copies of the law obtained by painting its remaining grid levels. Thus the backward law at every slab start is exactly the independent geometric aggregation followed by the subtraction just described. It follows by induction that $X_t^{[n]}$ has a law in $\mathcal E$ whenever $\mu_0$ does.
+
+\section{A deterministic error bound}
+Consider one realized slab subtree of height $h$ with $k$ terminal individuals, for a given vector $x=(x_1,\ldots,x_k)$ of nonnegative terminal masses. Write $P_h(x)$ for its true bottom mass, $S=\sum_{i=1}^k x_i$, and $L$ for the sum of the lengths of its edges within the slab. At least one and at most $k$ lineages are present at each height, so $h\le L\le kh$. The sum of the mass removed on all edges is at most $L$, giving the lower bound $P_h(x)\ge(S-L)_+$. The original~\cite[Lemma 6.1 and Proposition 6.3]{hmp} already uses this total-mass loss bound in its analysis of the root paint.
+
+We also have $P_h(x)\le(S-h)_+$. To see this, induct on the number of splits in the slab. If there are none this is equality. Otherwise let $d\in[0,h]$ be the distance to the first split, and put $r=h-d$. The two descendant subtrees both have height $r$. If their terminal mass sums are $S_1,S_2$, the induction bound gives respective bottom masses at most $(S_1-r)_+$ and $(S_2-r)_+$. The elementary inequality
+\[
+ (S_1-r)_++(S_2-r)_+\le(S_1+S_2-r)_+
+\]
+holds for $S_1,S_2,r\ge0$ (if both terms are positive it is immediate by addition; the other cases are simpler). Subtracting $d$ with truncation then bounds the mass at the beginning of the slab by $(S_1+S_2-r-d)_+=(S-h)_+$. The two bounds imply
+\[
+ 0\le A_h(x)-P_h(x)\le (S-h)_+-(S-L)_+\le L-h\le h(k-1).
+\]
+Both $A_h$ and $P_h$ are coordinatewise nondecreasing. Their difference in value upon changing the terminal vector is bounded by the sum of the absolute changes to its entries: this holds for $A_h$ directly and for $P_h$ by induction over the merges and edge subtractions, since each terminal mark is used once.
+
+At the terminal grid level the true and approximate marks are identical. Inductively suppose that the approximate mark at every individual on level $jh$ exceeds its true mark by a nonnegative amount. For a parent $u$ on level $(j-1)h$, write $a_i,b_i$ for the true and approximate marks at its $k_u$ descendants. Coordinatewise $b_i\ge a_i$, so its own error satisfies
+\[
+ 0\le A_h(b)-P_h(a)\le \sum_{i=1}^{k_u}(b_i-a_i)+h(k_u-1).
+\]
+Each descendant has exactly one such parent. If $N(s)$ denotes the tree's population at time $s$, summing the errors from all slabs telescopes, since the total of $k_u-1$ over the parents of slab $j$ is $N(jh)-N((j-1)h)$. Hence the root error is at most
+\[
+ h\sum_{j=1}^n[N(jh)-N((j-1)h)]=h(N(t)-1).
+\]
+All grids for a fixed $t$ can be taken on the same finite tree, with the same terminal marks. We have proved the pathwise assertion of Theorem~\ref{main}. Expectation gives $h(e^t-1)$, independently of the size of the terminal marks. If the initial distribution has finite mean, this also bounds the one-Wasserstein distance between the two root laws.
+
+\section{Pass to the limit}
+Take any initial exponential rate $\lambda_0>0$ and atom weight $p_0\in[0,1]$. After geometric aggregation at $q=e^{-h}$, the new rate is between $q\lambda$ and $\lambda$, and truncation does not change it. After $n$ iterations the rate of the approximate law is therefore in the compact interval $[\lambda_0e^{-t},\lambda_0]$, while its atom weight is in $[0,1]$. Choose a subsequence along which both parameters converge. The corresponding mixture distributions converge weakly to a member of $\mathcal E$, by continuity of the exponential distribution in a strictly positive rate.
+
+But the pathwise error bound implies $X_t^{[n]}\to X_t$ almost surely, so this weak limit is the true root law. Since $t>0$ was arbitrary, and $t=0$ is trivial, this proves Theorem~\ref{main} and answers the original request for a purely probabilistic proof. No differential equation for the distribution was used.
+
+\section{Related Work}
+The closure theorem itself is already proved by the original authors~\cite{hmp}. Alsmeyer, Hu and Mallein~\cite{ahm} proved the geometric aggregation and truncation formulas for their discrete-time model; their Section 2.2 discusses the relation to the continuous model. Li and Zhang~\cite{lzlimit} proved an analytical scaling-limit theorem for a generalized discrete-time model with Bernoulli renewal and a fixed additional-offspring law, and~\cite{lzgeom} treats the geometric-type marginal laws of the integer-valued model. The geometric Yule skeleton used here is an exact realization on the continuous tree, and the pathwise coupling bound quantitatively connects that skeleton to its actual painting. We use the original mass-loss estimate and known distributional operations but obtain the direct pathwise proof asked in Question 6.9. We make no claim of novelty for the already known closure or the earlier analytic scaling-limit theorem.
+
+\section*{AI Usage}
+Research led by OpenAI Dot, including mathematical derivation, source comparison and preparation of the proof.
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the mathematics, exact source and accessible related work. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sparre--Andersen scaling at an actual velocity crossing (2014)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Artuso, Cristadoro, Degli Esposti and Knight asked whether the Sparre--Andersen scaling for symmetric walks with coupled displacement and time survives continuous traversal of each displacement. We prove that in the symmetric i.i.d.\ paired model the actual crossing has the classical $t^{-1/2}$ survival asymptotic with its exact coefficient if and only if the duration has finite mean. For regularly varying duration Laplace deficits, we obtain the sharp order without a speed--time independence hypothesis. Literal pointwise density scaling, however, fails even for smooth joint densities of finite mean. We also obtain exact survival exponents and coefficients for the specifically cited stable-memory waiting-time model.
+\end{abstract}
+\begin{slopquestion}
+\textit{Paraphrase.} Does Sparre--Andersen scaling persist at an actual crossing of zero in the velocity model with spatio-temporal correlations, including the cited possibility of correlated step times?
+\slopquestionsource{\href{https://arxiv.org/pdf/1401.5685v1\#page=6}{Artuso--Cristadoro--Degli Esposti--Knight, closing question, p.~6 (2014)}, repeated in \href{https://arxiv.org/pdf/1401.5685v2\#page=5}{v2, p.~5}~\cite{acdek}.}
+\end{slopquestion}
+
+\section{The crossing law}
+Let $(X_i,T_i)$ be independent identically distributed pairs, with $X_i$ finite and nonatomic, $0<T_i<\infty$ almost surely, and $(X_i,T_i)\stackrel d=(-X_i,T_i)$. Dependence within a pair is unrestricted. Write $S_n=\sum_{i=1}^nX_i$, $C_n=\sum_{i=1}^nT_i$, and $S_0=C_0=0$. Interpolate linearly between $(C_{n-1},S_{n-1})$ and $(C_n,S_n)$. Let $H=\inf\{n\ge1:S_n>0\}$ and $\tau$ be the infimum of physical times at which the interpolated path is positive. Positivity and independence of the durations give $C_n\to\infty$ almost surely. By the classical Sparre--Andersen theorem~\cite{sa},
+\[
+ q_n=\Pr(H>n)=4^{-n}\binom{2n}{n}\sim(\pi n)^{-1/2}.
+\]
+In particular $H<\infty$ almost surely. Since every nonempty partial sum is nonatomic, on $H>1$ one has $S_{H-1}<0<S_H$, and
+\begin{equation}\label{cross}
+ \tau=C_{H-1}+T_H\frac{-S_{H-1}}{X_H},\qquad C_{H-1}\le\tau\le C_H.
+\end{equation}
+On $H=1$ the fraction is zero. This is the actual traversal of zero, rather than the completed-step first positive endpoint.
+
+\begin{theorem}\label{main}
+Put $c(s)=\mathbb E e^{-sT_1}$, $d(s)=1-c(s)$, and $\mu=\mathbb E T_1\in(0,\infty]$. Then
+\[
+ \frac12\sqrt{d(s)}\le1-\mathbb E e^{-s\tau}\le\sqrt{d(s)}\quad(s>0).
+\]
+If $\mu<\infty$, then $\Pr(\tau>t)\sim\sqrt{\mu/\pi}\,t^{-1/2}$. If $\mu=\infty$, the survival function is not even $O(t^{-1/2})$. More generally, if $d(s)$ is regularly varying at zero with index $a\in[0,1]$, then $\Pr(\tau>t)\asymp\sqrt{d(1/t)}$.
+\end{theorem}
+
+\begin{proof}
+The tilted paired law with Radon--Nikodym derivative $e^{-sT}/c(s)$ preserves spatial symmetry and non-atomicity. Hence
+\[
+ \mathbb E[e^{-sC_n};H>n]=c(s)^nq_n,\qquad
+ U(s):=\sum_{n\ge0}\mathbb E[e^{-sC_n};H>n]=d(s)^{-1/2}.
+\]
+Telescoping the stopped cumulative clock, using independence of the next pair and survival through the preceding step, gives
+\begin{equation}\label{endpoint}
+ 1-\mathbb E e^{-sC_H}
+ =\sum_{n\ge1}\mathbb E[e^{-sC_{n-1}}(1-e^{-sT_n});H\ge n]
+ =d(s)U(s)=\sqrt{d(s)}.
+\end{equation}
+This completed-endpoint identity is already Eq.~(13) of the source~\cite{acdek}; the tilted survival computation is also in~\cite{mori}.
+
+The missing final-edge correction is
+\[
+ \Delta(s)=\mathbb E[e^{-sC_{H-1}}(1-e^{-sT_H})].
+\]
+In the sum over $H=n$, the event requires $H\ge n$ and $X_n>0$. By spatial symmetry and $X_n\ne0$ almost surely,
+\[
+ \mathbb E[(1-e^{-sT_n})\mathbf1_{\{X_n>0\}}]=d(s)/2 .
+\]
+Independence of the next pair and the past therefore yields $0\le\Delta(s)\le d(s)U(s)/2$. As the transform deficit of $C_{H-1}$ is $\sqrt{d(s)}-\Delta(s)$, \eqref{cross} proves the two-sided transform inequality.
+
+Suppose $\mu<\infty$. Splitting the defining expectation of $\Delta$ at $T_H=M$ and, for the large-duration part, discarding the specific terminal crossing requirement while retaining $H\ge n$, gives
+\[
+ \Delta(s)\le sM+s\,\mathbb E[T_1;T_1>M]U(s).
+\]
+Here $d(s)\sim\mu s$. Divide by $\sqrt{d(s)}$, let $s\downarrow0$, then let $M\to\infty$. It follows that $\Delta(s)=o(\sqrt{d(s)})$ and $1-\mathbb E e^{-s\tau}\sim\sqrt{\mu s}$. For the nonincreasing survival function $R(t)=\Pr(\tau>t)$,
+\[
+ 1-\mathbb E e^{-s\tau}=s\int_0^\infty e^{-st}R(t)\,dt .
+\]
+Karamata's Tauberian theorem and the monotone-density theorem~\cite{bgt}, applied to this survival function (not the crossing density), imply the stated asymptotic. The atom at zero is harmless. Conversely, for $\mu=\infty$, monotone convergence gives $d(s)/s\to\infty$. The lower transform bound rules out $R(t)=O(t^{-1/2})$, since that would imply a transform deficit $O(\sqrt{s})$.
+
+For the last assertion let $g(t)=\sqrt{d(1/t)}$, regularly varying with index $-a/2$. By \eqref{endpoint} and the same Tauberian theorem, $R_+(t)=\Pr(C_H>t)\sim g(t)/\Gamma(1-a/2)$. Thus $R\le R_+=O(g)$. For fixed $M>1$ and $s=(Mt)^{-1}$, the contribution of $[0,t]$ to the Laplace integral multiplied by $s$ is at most
+\[
+ (Mt)^{-1}\int_0^tR_+(u)\,du
+ \sim\frac{g(t)}{M(1-a/2)\Gamma(1-a/2)} .
+\]
+The remaining contribution is at most $e^{-1/M}R(t)$, whereas the entire integral is at least $g(Mt)/2\sim M^{-a/2}g(t)/2$. Since $a/2<1$, choose $M$ so the latter coefficient strictly exceeds the first. This gives a positive constant lower bound for $R(t)/g(t)$ for all sufficiently large $t$.
+\end{proof}
+In particular, for $\Pr(T_1>t)\sim t^{-a}L(t)$, $0<a<1$, the standard Abelian relation $d(s)\sim\Gamma(1-a)s^aL(1/s)$ gives survival order $t^{-a/2}\sqrt{L(t)}$. No exact heavy-tail amplitude is asserted.
+
+\section{Why the pointwise density exponent fails}
+The source discusses the classical passage density $t^{-3/2}$. Theorem~\ref{main} does not imply a pointwise density law under its assumptions, and that law is false even with a smooth joint density and finite mean.
+
+For $m\ge2$ let $t_m=2^m$, $\varepsilon_m=2^{-2m}$ and $w_m=\varepsilon_m/4$, with $w_0=1-\sum_{m\ge2}w_m>0$. Construct a mixture for $(|X|,T)$: its base, of mass $w_0$, is a normalized smooth product bump in $(1,2)\times(1,2)$; component $m$ of mass $w_m$ is a normalized smooth product bump in
+\[
+ (\varepsilon_m/4,\varepsilon_m/2)\times(t_m,t_m+\varepsilon_m).
+\]
+Give $X$ an independent fair sign. All bumps are compactly supported inside their open intervals and extended by zero. The sum is locally finite on $\mathbb R\times(0,\infty)$ because $t_m\to\infty$, so its reflected joint density is smooth and symmetric. Its mean duration is finite since $\sum_m w_m(t_m+\varepsilon_m)<\infty$.
+
+The event that the first pair uses the negative component $m$ and the second the positive base component has probability $w_mw_0/4$. On it, $H=2$, and
+\[
+ \tau=T_1+|X_1|T_2/X_2\in(t_m,t_m+2\varepsilon_m).
+\]
+Thus the interval mass is at least $w_mw_0/4$. If a density satisfied $f(t)=O(t^{-3/2})$ eventually, even almost everywhere, the interval mass would be at most $2C\varepsilon_m t_m^{-3/2}$, a contradiction as $m\to\infty$.
+
+There is indeed a density on $(0,\infty)$: conditional on $H=n\ge2$, the spatial increments through $n$, and the preceding durations, $T_n$ has a density by independence of the pairs and joint absolute continuity. In \eqref{cross} it has a strictly positive coefficient. Mixtures over the conditioning variables and the countably many $n$ preserve absolute continuity. The only possible remaining atom is at zero. Nevertheless the survival tail is exactly the finite-mean asymptotic of Theorem~\ref{main}. If an eventual nonincreasing density is additionally assumed, the monotone-density theorem restores $f(t)\sim\sqrt{\mu/\pi}/(2t^{3/2})$.
+
+\section{The cited dependent waiting-time model}
+The original closing question explicitly cites the stable-memory waiting clock of Chechkin, Hofmann and Sokolov~\cite{chs}. For its discrete Eq.~(19) (p.~8 of the preprint), use the original initially empty memory and let $Z_j$, $j\ge0$, be independent positive $a$-stable variables with Laplace transform $e^{-s^a}$, $0<a<1$, independent of the i.i.d.\ symmetric nonatomic endpoint jumps. For a positive kernel $M(r)$ on nonnegative integers set
+\[
+ T_i=\sum_{j=0}^{i-1}M(i-1-j)Z_j,\qquad
+ W_m=\sum_{r=0}^m M(r),\qquad
+ b_n=\left(\sum_{m=0}^{n-1}W_m^a\right)^{1/a}.
+\]
+Then $C_n=\sum_{j=0}^{n-1}W_{n-1-j}Z_j\stackrel d=b_n Z$, where $Z$ is a standard positive $a$-stable variable. This follows by multiplication of its independent Laplace factors; the clocks themselves need not be independent across $n$. Nonexplosion follows from $T_i\ge M(0)Z_{i-1}$.
+
+Suppose $b_n\sim b n^h$, $b,h>0$, with $\delta=1/(2h)<a$. Independence of the full clock and $H$ gives marginal mixture laws $C_H\stackrel d=b_H Z$ and $C_{H-1}\stackrel d=b_{H-1} Z$, with independent $Z,H$ in each product representation. Since $q_n\sim(\pi n)^{-1/2}$ and $b_n$ is increasing, both $\Pr(b_H>x)$ and $\Pr(b_{H-1}>x)$ are asymptotic to $b^\delta x^{-\delta}/\sqrt\pi$ and bounded by $C x^{-\delta}$ for all $x>0$. Conditional dominated convergence applies to the products because
+\[
+ \mathbb E Z^\delta
+ =\frac{\Gamma(1-\delta/a)}{\Gamma(1-\delta)}<\infty .
+\]
+For this identity use
+$x^\delta=\frac{\delta}{\Gamma(1-\delta)}\int_0^\infty(1-e^{-ux})u^{-1-\delta}du$,
+Tonelli, then the substitution $y=u^a$ and integration by parts. The original pathwise crossing sandwich \eqref{cross}, now for the dependent clock, implies
+\begin{equation}\label{memory}
+ \Pr(\tau>t)\sim\frac{b^\delta}{\sqrt\pi}
+ \frac{\Gamma(1-\delta/a)}{\Gamma(1-\delta)}t^{-\delta}.
+\end{equation}
+
+For normalized exponential memory $M(r)=(1-q)q^r$, $0<q<1$, one has $W_m\to1$, $b=1$, $h=1/a$, $\delta=a/2$. For power memory $M(r)\sim r^{-\beta}$, $0<\beta<1$, with finite positive $M(0)$,
+\[
+ b=\frac{[1+a(1-\beta)]^{-1/a}}{1-\beta},
+ \qquad h=\frac1a+1-\beta,\qquad
+ \delta=\frac{a}{2[1+a(1-\beta)]}.
+\]
+These follow by summing $W_m\sim m^{1-\beta}/(1-\beta)$. Both cases satisfy $\delta<a$. For the continuous clock in~\cite{chs} sampled at integer operational epochs, its known marginal scale
+$b_n=(\int_0^n F(u)^a\,du)^{1/a}$, $F(u)=\int_0^u M(r)\,dr$, yields the same exponent and the corresponding constant in \eqref{memory}: $b=1$ for normalized exponential memory, and $b=[1+a(1-\beta)]^{-1/a}/\Gamma(2-\beta)$ for $M(u)=u^{-\beta}/\Gamma(1-\beta)$. This uses the known stable marginal scales, not a claim about a Brownian path started exactly at the origin. The model has infinite-mean innovations and initially empty memory as in the cited construction. We make no universality claim for arbitrary dependent step durations.
+
+\section{Related Work}
+The completed-endpoint identity, classical discrete theorem and Tauberian facts are prior. For fixed-speed L\'evy walks, earlier work~\cite{palyulin,giona} already describes the usual finite-mean and power-tail exponents. Mori et al.~\cite{mori}, Section IV A, give the exact endpoint transform and explicitly conjecture, after Eq.~(117), the same large-time survival for continuous instantaneous-tumble motion and the corresponding wait-then-jump process with nonexponential run durations; their finite-mean and power-tail exponents for the former have numerical support. Their Eq.~(89) uses a separate speed distribution. Theorem~\ref{main} proves the exact survival amplitude in the finite-mean case for arbitrary symmetric i.i.d.\ paired laws and proves the heavy-tail order, but not equality of heavy-tail amplitudes. We do not claim a new endpoint formula or those earlier specific exponent predictions. The density counterexample separates pointwise scaling from integrated scaling; the memory calculation is specific to the clock explicitly cited by the original authors. A 2025 conference abstract~\cite{bd} reports related asymptotics for run-and-tumble models with arbitrary flight-time laws; its full proof was not available for comparison.
+
+\section*{AI Usage}
+Research led by OpenAI Dot, including mathematical derivation, source comparison and preparation of the proof.
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the mathematics, the exact primary formulation and accessible related work. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

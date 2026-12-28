@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Nonconvergent edge density in the induced age of an infinite graph (1989/2011)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Cameron's 2011 induced-age formulation of his 1989 edge-density question negatively. A countably infinite disjoint union of finite graphs has uniform labelled induced-graph edge density tending to zero along one subsequence and bounded away from zero along another. The construction alternates high-girth regular graphs and their complements, and a bound on all possible host-block partitions controls the uniform law on distinct labelled graphs.
+\end{abstract}
+\section{Question}
+Cameron posed Problem BCC12.5 at the 1989 British Combinatorial Conference~\cite[p.~3]{cameronbcc}. The word subgraphs in that list is ambiguous. His 2011 restatement~\cite[Problem~1, p.~12]{cameron2011} asks whether the average edge density of labelled graphs in the age of an infinite graph has a limit; his accompanying May 2011 exposition~\cite{cameronblog} explicitly defines the age using induced subgraphs. It also asks about convergence of the frequencies of all finite induced graphs.
+
+\begin{slopquestion}
+\textit{Paraphrase.} Does the average edge density of distinct labelled induced $n$-vertex subgraphs of every infinite graph converge as $n$ tends to infinity?
+\slopquestionsource{\href{https://kam.mff.cuni.cz/kamserie/clanky/2011/s995.pdf\#page=12}{Cameron, Problem 1, p.~12 (2011)}; BCC12.5 (1989), as clarified in the author's May 2011 exposition~\cite{cameronblog}.}
+\end{slopquestion}
+
+For a countably infinite simple graph $G$, let $\mathcal A_n(G)$ be the set of distinct graphs on $[n]$ that embed inducedly in $G$. Set
+\[
+ d_n(G)=\frac{1}{|\mathcal A_n(G)|}\sum_{H\in\mathcal A_n(G)}
+ \frac{|E(H)|}{\binom n2}.
+\]
+Relabelling invariance makes this exactly the probability of edge $12$ in a uniformly chosen member of $\mathcal A_n(G)$.
+
+\begin{theorem}
+There is a countably infinite graph $G$, a disjoint union of finite graphs, such that $\liminf_n d_n(G)=0$ and $\limsup_n d_n(G)>0$.
+\end{theorem}
+
+\section{Construction and counting}
+Let $\mathcal R(n,g)$ be the set of labelled $4$-regular simple graphs on $[n]$ of girth greater than $g$. McKay, Wormald and Wysocka~\cite[Corollary~2]{mww} give, for fixed $g\ge3$,
+\[
+ |\mathcal R(n,g)|\sim
+ \frac{(4n)!}{(2n)!\,2^{2n}(4!)^n}
+ \exp\left(-\sum_{r=1}^g\frac{3^r}{2r}\right).
+\]
+Stirling's formula implies that there is an absolute $C_0>0$ such that, for every fixed $g$, all sufficiently large $n$ satisfy
+\begin{equation}\label{lower}
+ |\mathcal R(n,g)|\ge e^{-C_0n}n^{2n}.
+\end{equation}
+The threshold may depend on $g$.
+
+Choose recursively strictly increasing integers $n_0=3,n_1,n_2,\ldots$. Stage $j$ consists of disjoint copies of all graphs in $\mathcal R(n_j,n_{j-1})$ when $j$ is odd, and of their complements when $j$ is even. Isomorphic duplicates may be omitted. Let $G$ be the disjoint union of these stages. At each step choose $n_j$ sufficiently large in terms of $n_{j-1}$, as specified below. In particular enforce \eqref{lower} with $n=n_j$, $g=n_{j-1}$. The current stage by itself then implies
+\[
+ |\mathcal A_{n_j}(G)|\ge e^{-C_0n_j}n_j^{2n_j}.
+\]
+
+Fix a stage, and abbreviate $n=n_j$, $M=n_{j-1}$. An induced embedding of $H\in\mathcal A_n(G)$ partitions its vertices according to the host finite blocks. Call a part active if its host belongs to stage $j$, and inactive otherwise. Earlier hosts have order at most $M$. A later host is a graph of girth greater than $n$ or its complement, so any restriction to at most $n$ vertices is a forest or a complement of a forest. Thus the inactive parts are small graphs (order at most $M$), forests, or complements of forests. Active parts have maximum degree at most $4$ at odd stages; their complements have maximum degree at most $4$ at even stages. There are no edges between parts. This classification needs no uniqueness of the embedding.
+
+On a fixed labelled $k$-set, the number of maximum-degree-$4$ graphs or of their complements is bounded by $A^k k^{2k}$ for an absolute $A\ge1$: a graph has at most $2k$ edges, and
+$\sum_{r\le2k}\binom{\binom k2}{r}\le A^k k^{2k}$ by the standard binomial estimate, enlarging $A$ for small $k$.
+The number of forests is at most $(k+1)^{k-1}\le e k^k$: choose a root for each tree and adjoin a single vertex adjacent to those roots to obtain a labelled tree. A complement has the same count. For $k\le M$ arbitrary graphs number at most $2^{Mk/2}$. Hence inactive possibilities are bounded by $B_M^k k^k$, with $B_M=3\max(e,2^{M/2})$. Require $B_M\le\sqrt{n_j}$ when choosing $n_j$; this is compatible with \eqref{lower}, since $M$ is fixed then.
+
+Suppose a witness embedding has $t$ inactive vertices, $q=n-t$ active vertices, and ordered active and inactive block sizes $k_1,\ldots,k_a$ and $\ell_1,\ldots,\ell_b$ (positive, with respective sums $q,t$). Empty lists are permitted. For fixed lists the number of represented labelled graphs is at most
+\begin{align*}
+ & \frac{n!}{\prod_i k_i!\prod_s\ell_s!}
+ \prod_i A^{k_i}k_i^{2k_i}\prod_s B_M^{\ell_s}\ell_s^{\ell_s}\\
+ &\qquad\le e^n A^nB_M^t n^{2n-t}
+ \prod_i(k_i/n)^{k_i},
+\end{align*}
+using $n!\le n^n$ and $r!\ge(r/e)^r$.
+There are at most $2^n(n+1)$ pairs of lists and choices of $t$, since each list is a composition. Dividing by the lower bound on $|\mathcal A_n(G)|$ and absorbing the fixed exponential factors proves that for any nonempty designated collection $\mathcal S$ of lists, the uniform probability of graphs admitting any witness in $\mathcal S$ is at most
+\begin{equation}\label{prob}
+ e^{Cn}\max_{\mathcal S}
+ \left[n^{-t/2}\prod_i(k_i/n)^{k_i}\right],
+\end{equation}
+where $C$ is absolute. An empty collection has probability zero. The product for an empty list is $1$. This union bound is over representations of labelled graphs, and is valid even when a graph has many witnesses.
+
+\section{Two density regimes}
+For fixed $\varepsilon>0$, \eqref{prob} bounds the probability of admitting a witness with $t\ge\varepsilon n$ by $e^{Cn}n^{-\varepsilon n/2}=o(1)$ as $j\to\infty$.
+
+At odd stages, outside this exceptional event, any witness gives
+\[
+ |E(H)|\le 2n+\binom{t}{2}\le 2n+\frac{\varepsilon^2 n^2}{2}.
+\]
+Since density is bounded by $1$, taking means gives $\limsup_{j\ {\rm odd}}d_{n_j}\le\varepsilon^2$ for every $\varepsilon>0$. Thus $d_{n_j}\to0$ on odd stages.
+
+At even stages fix $\delta\in(0,1)$ small enough that $\delta^{1/2}<e^{-C-2}$. Consider lists with all $k_i\le\delta n$. If $t\ge n/2$, the bound \eqref{prob} is at most $e^{Cn}n^{-n/4}=o(1)$. Otherwise $\sum_i k_i>n/2$, so the product is at most $\delta^{n/2}$, and the bound is at most $e^{-2n}$. With probability tending to one, therefore, no witness has all active parts of size at most $\delta n$. Since a witness exists, it has an active part of size $k>\delta n$. Its complement has maximum degree at most $4$, so it has at least $\binom k2-2k$ edges. Consequently
+\[
+ \frac{|E(H)|}{\binom n2}\ge\frac{k(k-5)}{n(n-1)}
+ \ge \frac{\delta^2}{2}
+\]
+for all sufficiently large $n$. Taking means yields $\liminf_{j\ {\rm even}}d_{n_j}\ge\delta^2/2>0$. The two subsequences prove the theorem.
+
+Each stage is finite and their union is countable. Its induced age has the joint embedding property, as required for Cameron's formulation. Thus the theorem also refutes convergence of all finite induced-graph frequencies, already for the single edge.
+
+\section{Related Work}
+Hatami, Janson and Szegedy~\cite{hjs} obtain convergence under uniqueness of the maximum-entropy limiting graphon. Their theorem is a sufficient condition and is consistent with the construction above. The related planar question posed in 2015~\cite{zaimi} concerns the normalization by $n$, not by $\binom n2$; a separate counterexample submitted by @jaykobdetar on December 23, 2026 is indexed at~\cite{ltsplanar}. In the present normalization every planar age has limiting density zero by the planar edge bound. We answer only the explicitly induced-age formulation of Cameron's question, not the ordinary non-induced-subgraph interpretation of the earlier wording.
+
+\section*{AI Usage}
+An OpenAI research agent developed the construction and counting proof and checked the sources and relevant literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the original 2011 formulation, the high-girth enumeration, the partition count, the two limiting arguments, and related literature. No Lean formalization is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

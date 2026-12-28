@@ -1,0 +1,119 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Optimal largest-spacing exponents under a rank-tail condition alone (2014)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Maillard and Paquette asked whether the optimal decay exponent of the largest interval in their choice-based fragmentation process holds under a tail lower bound on the choice distribution, without an additional absolute-continuity hypothesis. We prove this using a splitting-work potential whose expected decrease is exactly the total probability of selecting a long interval. A concave time-change of that potential gives a uniform bound for expected threshold times. For comparable power tails of exponent greater than one, a matching lower bound gives tightness on the sharp scale and an almost-sure logarithmic exponent.
+\end{abstract}
+\begin{slopquestion}
+\textit{Paraphrase.} Does the optimal largest-spacing exponent from Lemma 5.2 hold under condition (D) alone, without the derivative lower bound on an absolutely continuous component of the choice distribution?
+\slopquestionsource{\href{https://arxiv.org/pdf/1402.3931v1\#page=16}{Maillard--Paquette, just before Lemma 5.2, p.~16 (2014)}, repeated in \href{https://arxiv.org/pdf/1402.3931v2\#page=17}{v2, pp.~17--18}, published in 2016~\cite{mp}.}
+\end{slopquestion}
+
+\section{Model and theorem}
+Begin with a finite partition of \([0,1]\) into intervals of positive lengths. At step \(n\), let \(D_n(x)=\sum_{l_i\le x}l_i\) be its size-biased length distribution function. Draw \(u\) with cumulative distribution function \(\Psi\) on \((0,1]\), choose an interval of length \(D_n^{-1}(u)\), and split it at an independent uniform relative location. Ties among intervals of the selected length are resolved as in the original model. Let \(L_n\) denote the largest interval length, and put
+\[
+ p(s)=1-\Psi(1-s),\qquad T_\ell=\inf\{n\ge0:L_n\le\ell\}.
+\]
+Condition (D) of \cite{mp} says \(p(s)\ge c s^\kappa\), \(0<s<1\), for some \(c>0\), \(\kappa\ge1\). Their Lemma 5.1 under (D) gave exponent \(1/(\kappa+1)\); the stronger Lemma 5.2 gave the desired exponent \(1/\kappa\) with an additional derivative lower bound. We remove that additional assumption.
+
+\begin{theorem}
+Assume \(p(s)>0\) for each \(0<s\le1\). For any finite initial partition and \(0<\ell\le1\),
+\[
+ \mathbb ET_\ell\le B(\ell):=
+ \frac1{p(\ell/2)}+\frac2\ell\int_{\ell/2}^1\frac{ds}{p(s)}. \tag{1}
+\]
+If \(L_0>\ell\) and \(\ell\le1/2\), then
+\[
+ \Pr(T_\ell\le n)\le n\,p(2\ell). \tag{2}
+\]
+In particular, under (D), almost surely \(L_n\le n^{-\alpha}\) eventually for every \(\alpha<1/\kappa\). In the source Poissonized time the corresponding bound is \(L_t\le e^{-\alpha t}\) eventually, with no density or continuity hypothesis on \(\Psi\).
+
+If \(p(s)\asymp s^\kappa\) near zero and \(\kappa>1\), then
+\[
+ \frac{\log L_n}{\log n}\longrightarrow-\frac1\kappa
+ \quad\text{a.s.}
+\]
+Moreover \(n^{1/\kappa}L_n\) is tight and bounded away from zero in probability, with uniform upper tail bounded by \(2e^{-b t^\kappa}\) at rescaled threshold \(t>0\) for some \(b>0\).
+\end{theorem}
+
+\section{Splitting-work potential}
+For fixed \(\ell\), define
+\[
+ A=\sum_{l_i>\ell}l_i,\qquad
+ W=\sum_{l_i>\ell}(2l_i/\ell-1).
+\]
+Here \(A\) is the total mass in long intervals and \(W\) is a measure of their remaining splitting work. Then \(W=0\) if and only if \(L\le\ell\), and if \(W>0\), then \(W>1\) and \(A/\ell\le W\le 2A/\ell\le2/\ell\).
+
+A split selects a long interval exactly when \(u>D_n(\ell)=1-A\), so its probability is \(p(A)\), including when \(\Psi\) has atoms. The split of a short interval leaves \(A,W\) unchanged. For a chosen interval of length \(l>\ell\), write \(f(x)=(2x/\ell-1)\mathbf1_{\{x>\ell\}}\). Its two children have lengths \(Ul,(1-U)l\), where \(U\) is uniform on \((0,1)\). The drop in \(W\) is nonnegative: it equals \(1\) when both children are long, twice the short child's length divided by \(\ell\) when exactly one child is short, and \(f(l)\) when both are short. Its exact expectation is
+\[
+ f(l)-\frac2l\int_\ell^l(2x/\ell-1)\,dx=1.
+\]
+Thus \(W_n\) is pathwise nonincreasing and, with \(\mathcal F_n\) the history through step \(n\),
+\[
+ \mathbb E[W_n-W_{n+1}\mid\mathcal F_n]=p(A_n),\qquad W_n>0. \tag{3}
+\]
+The linear work quantity has classical precedent in expected stopping counts for Kakutani's longest-interval subdivision \cite{lootgieter,vanzwet,daly}. Equation (3) uses it differently: the selection probability involves the mass of all long intervals, not only the current largest.
+
+\section{A concave clock and upper exponent}
+For \(0\le w\le2/\ell\), let
+\[
+ G(w)=\int_0^w\frac{ds}{p((\ell/2)\max(1,s))}.
+\]
+Since \(p\) is nondecreasing and positive on \((0,1]\), \(G\) is finite, increasing and concave; jumps of \(p\) do not affect these properties. For \(W_n>0\), monotonicity of the integrand and \(W_{n+1}\le W_n\) imply
+\[
+ G(W_n)-G(W_{n+1})\ge
+ \frac{W_n-W_{n+1}}{p(\ell W_n/2)}.
+\]
+Because \(\ell W_n/2\le A_n\), (3) shows the conditional expected drop is at least one up to \(T_\ell\), and zero afterwards. Summing through \(N\) yields
+\[
+ \mathbb E\min(N,T_\ell)\le G(W_0)-\mathbb EG(W_N)\le G(2/\ell).
+\]
+Monotone convergence and a change of variables give (1). Under (D),
+\[
+ B(\ell)\le
+ \begin{cases}
+ (2^\kappa/c)\ell^{-\kappa}(1+1/(\kappa-1)),&\kappa>1,\\
+ (2/c)\ell^{-1}[1+\log(2/\ell)],&\kappa=1 .
+ \end{cases}
+ \tag{4}
+\]
+Indeed, use the lower bound on \(p\) in the defining integral for \(G\). It also holds at \(s=1\) since \(p(1)=1\) and \(c\le1\).
+
+Fix \(\alpha<1/\kappa\), choose \(\beta\) between them, and set \(\ell_r=2^{-\beta r}\). By Markov's inequality and (4),
+\[
+ \sum_{r=1}^\infty\Pr(L_{2^r}>\ell_r)
+ =\sum_{r=1}^\infty\Pr(T_{\ell_r}>2^r)<\infty .
+\]
+Borel--Cantelli gives \(L_{2^r}\le2^{-\beta r}\) eventually almost surely, and monotonicity interpolates this to \(L_n\le n^{-\alpha}\) eventually. A countable sequence of exponents suffices for the simultaneous statement. In the Poissonized source, the event count \(N(t)\) is a rate-one Poisson process at time \(e^t-1\), so \(N(t)/e^t\to1\) almost surely. Taking the discrete exponent slightly larger than \(\alpha\) then yields \(L_{N(t)}\le e^{-\alpha t}\) eventually. This is precisely the conjectured weakening of Lemma 5.2.
+
+\section{Lower bound and sharp order}
+If a single split crosses the threshold from \(L>\ell\) to \(L\le\ell\), just before it there must be exactly one long interval, with length \(l\le2\ell\). Otherwise a second long interval would persist, or one child would still exceed \(\ell\). Conditional on the preceding configuration, the chance of crossing in the next step is therefore at most \(p(2\ell)\). Summing over the first \(n\) steps proves (2).
+
+Now suppose \(p(s)\asymp s^\kappa\) near zero, with \(\kappa>1\). The lower power comparison extends to the whole unit interval by monotonicity. For \(\beta>1/\kappa\), (2) with \(\ell_r=2^{-\beta r}\) gives \(\sum_r\Pr(L_{2^r}\le\ell_r)<\infty\). Borel--Cantelli and monotonic interpolation give the lower almost-sure log exponent, and the upper bound already proved matches it.
+
+For fixed \(t>0\), putting \(\ell=t n^{-1/\kappa}\) in (2) yields \(\Pr(n^{1/\kappa}L_n\le t)\le C_0t^\kappa\) for large \(n\). By (4), a uniform mean bound \(C_1\ell^{-\kappa}\) holds from any initial partition. In blocks of \(M=\lceil2C_1\ell^{-\kappa}\rceil\) steps, the conditional failure probability, given threshold not yet reached, is at most \(1/2\), again by Markov's inequality. Hence
+\[
+ \Pr(T_\ell>n)\le 2^{-\lfloor n/M\rfloor}.
+\]
+Since \(M\le(2C_1+1)\ell^{-\kappa}\) when \(\ell\le1\), substituting \(\ell=t n^{-1/\kappa}\) bounds the upper tail by \(2\exp[-bt^\kappa]\), with \(b=\log2/(2C_1+1)>0\). For \(\ell>1\) this upper-tail event is impossible. The lower and upper estimates prove the asserted scale in probability, and imply moments of every fixed positive order have the corresponding order by integration.
+
+The min-\(k\) rule with real \(k>1\) has \(\Psi(u)=1-(1-u)^k\) and \(p(s)=s^k\). The source already states the min-2 logarithmic exponent (p.~6), and its absolutely-continuous upper theorem already applies to these rules. The two-sided order in probability here follows directly from the threshold estimates, without transferring convergence of the empirical distribution to extreme spacings.
+
+\section{Related Work}
+Only the explicit tail-only weakening of Lemma 5.2 is counted as a historical question. Equidistribution results of Junge \cite{junge} and Maillard--Paquette \cite{mp2022}, classical Kakutani stopping counts, and the original smooth upper bound are prior. Fine extremal results for the distinct largest-only Kakutani rule include \cite{daly}. No general empirical-tail-to-extreme implication, limiting extreme-value law or equidistribution convergence rate is claimed.
+
+\section*{AI Usage}
+OpenAI Dot developed the splitting-work potential and concave-clock proof, and researched the historical question.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the mathematical proof, exact source wording and accessible priority literature. No human or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
