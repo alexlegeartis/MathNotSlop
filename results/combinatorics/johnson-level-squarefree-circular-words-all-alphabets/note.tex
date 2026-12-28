@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Level square-free circular words on every alphabet}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Johnson's 2020 conjecture that a level square-free circular word of every length greater than 18 exists on every alphabet of size at least three. A simple gap-insertion lemma allows new letters with prescribed multiplicities to be added to a square-free circular core. Combining this lemma with the theorem of Currie and Johnson for the ternary alphabet and one explicit four-letter core covers all alphabet sizes and lengths in the conjecture.
+\end{abstract}
+
+A word of length \(n\) on a \(k\)-letter alphabet is called level if any two letters' multiplicities differ by at most one. A circular word \([w]\) is the class of all rotations of a word \(w\). Its factors are ordinary contiguous factors of its rotations; in particular each factor has length at most \(|w|\). A square is a word \(uu\) with \(u\) nonempty, and a circular word is square-free if none of its factors is a square.
+
+\begin{slopquestion}
+For all integers \(k\ge3\) and \(n>18\), is there a level square-free circular word of length \(n\) on a \(k\)-letter alphabet?
+\slopquestionsource{Johnson~\cite[Conjecture 5.0.2, p.~43]{johnson}.}
+\end{slopquestion}
+
+\begin{lemma}
+Let \([v]\) be a nonempty square-free circular word of length \(m\) over an alphabet \(B\). Let \(D\) be a disjoint alphabet and prescribe integers \(0\le c_d\le m\) for \(d\in D\). There is a square-free circular word over \(B\cup D\) with the original multiplicities of letters in \(B\) and multiplicity \(c_d\) for each \(d\in D\).
+\end{lemma}
+\begin{proof}
+There are \(m\) gaps between the cyclically consecutive letters of \([v]\), including the closing gap. Place each new letter \(d\) once in each of \(c_d\) distinct gaps. Letters sharing a gap may be placed in any fixed order. The resulting word \([w]\) has the prescribed counts, and each gap contains only distinct letters.
+
+Suppose that \(uu\) is a square factor of \([w]\). If \(u\) contains a letter of \(B\), erase every letter of \(D\), including those outside the square, from a rotation of \(w\) containing this factor. The resulting word is a rotation of \(v\), in which the image of \(uu\) is a nonempty square. Its length is at most \(m\) because the original factor occupies at most one rotation. This is impossible by the square-freeness of \([v]\). If \(u\) has no letter of \(B\), then \(uu\) lies wholly within one cyclic gap, also impossible because each gap contains no repeated letter.
+\end{proof}
+
+\begin{theorem}
+Johnson's Conjecture 5.0.2 holds.
+\end{theorem}
+\begin{proof}
+Currie and Johnson~\cite{curriejohnson} proved that level ternary square-free circular words exist for every positive integer length except
+\[
+ 5,\ 7,\ 9,\ 10,\ 14,\ 17.
+\]
+We will use their theorem for small cores. We shall also use the four-letter core
+\[
+ [\,0123\ 0231\ 0312\,].
+\]
+This is level, each letter occurring three times. A square with no \(0\) would lie within one of the distinct-letter strings \(123,231,312\). In a square containing \(0\), the two halves contain a \(0\) at the same offset, forcing the half-length to be a multiple of \(4\). Since the total length is at most \(12\), the half-length is \(4\). At every nonzero position of a block, the letters in corresponding positions in neighboring blocks differ cyclically; consequently no factor of length \(4\) equals its shift by four places. Thus the four-letter core is square-free.
+
+Write \(n=kq+r\), where \(0\le r<k\). If \(q=0\), simply take \(n\) distinct letters. If \(k=3\), the desired word exists by the ternary theorem. We may therefore assume \(q\ge1\) and \(k\ge4\).
+
+Our target has \(r\) letters of multiplicity \(q+1\) and \(k-r\) of multiplicity \(q\). Suppose we choose a ternary core with \(s\) letters of multiplicity \(q+1\) and \(3-s\) of multiplicity \(q\); its length must be \(m=3q+s\). The allowable integers \(s\) are
+\[
+ \max(0,r-k+3)\le s\le \min(3,r).
+\]
+Whenever \(m\) is not one of the six exceptional lengths, the ternary theorem gives this core. The other \(k-3\) letters receive counts \(q\) or \(q+1\), exactly \(r-s\) receiving the higher count. The insertion lemma gives a square-free circular word of the desired length and multiplicities, since
+\[
+ q+1\le 3q\le m.
+\]
+
+It remains to select the core in every case:
+\begin{itemize}
+\item If \(q\ge6\), then \(m\ge18\) and any allowable \(s\) works.
+\item If \(q\in\{1,4,5\}\), choose \(s=0\) when \(r\le k-3\), \(s=1\) when \(r=k-2\), and \(s=3\) when \(r=k-1\). These choices are allowable since \(k\ge4\). The resulting lengths belong respectively to \(\{3,4,6\}\), \(\{12,13,15\}\), or \(\{15,16,18\}\); all are admissible.
+\item If \(q=2\), choose \(s=0\) when \(r\le k-3\), and \(s=2\) otherwise. In the latter case \(r\ge k-2\ge2\) and \(r-2\le k-3\). The core length is \(6\) or \(8\), both admissible.
+\item If \(q=3\), the hypothesis \(n>18\) implies \(k\ge5\). When \(r\le k-4\), take the four-letter core of length \(12\); each core letter has multiplicity \(3\). Assign \(r\) of the \(k-4\) remaining letters multiplicity \(4\) and the others multiplicity \(3\), and apply the lemma. Otherwise \(r\ge k-3\ge2\), so the ternary choice \(s=2\) is allowable and yields the admissible length \(11\).
+\end{itemize}
+This exhausts the possibilities. In every case the constructed word has the required level multiplicities and is square-free as a circular word.
+\end{proof}
+
+\section*{Related work and scope}
+The theorem of Currie and Johnson~\cite{curriejohnson} establishes the ternary case and is the essential prior input here. Their proof of existence is not repeated. The additional ingredient is the insertion lemma, which retains square-freeness under enlarging the alphabet while controlling every new letter's multiplicity. The short case selection handles the exceptional ternary core lengths. The argument also covers \(n=18\); the stated conjecture asks only \(n>18\).
+
+We address the square-specific Conjecture 5.0.2, not the adjacent Conjecture 5.0.1 about arbitrary patterns, the frequency-extremum questions on the same page, or Currie's general circular-avoidability conjecture. Erasing newly inserted letters need not preserve a nonempty substitution for every variable in an arbitrary pattern, and thus the insertion lemma makes no assertion for those patterns. Searches of the author's subsequent work, citing literature and resolution catalogues did not locate an exact earlier extension to all alphabet sizes; this is not a claim of absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the gap-insertion argument, selected and checked the cores and case split, verified the primary source and known ternary result, and prepared this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the full proof, all quotient and remainder cases, the cyclic seam, source scope and literature checks. No formal verification or human referee report is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
