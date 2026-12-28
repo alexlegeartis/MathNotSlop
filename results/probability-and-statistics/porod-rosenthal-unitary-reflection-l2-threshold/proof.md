@@ -48,9 +48,9 @@ $$
 \max\left\{N,1+\left\lfloor\frac{N^2}{4a+2}\right\rfloor\right\}.
 $$
 
-The same statement holds when $2a=N-1$ under the nonzero endpoint convention described above. In both the ordinary range and the endpoint case under the nonzero convention, the same criterion holds for real $k>0$ in (1). Under the zero endpoint convention, the series converges for every real $k>0$.
+The same statement holds when $2a=N-1$ under the nonzero endpoint convention described above. Both in the ordinary range and in the endpoint case under the nonzero convention, the same criterion holds for real $k>0$ in (1). Under the zero endpoint convention, the series converges for every real $k>0$.
 
-For $N=1$ and $a=0$, the nonzero endpoint convention gives just one nonzero term, so the series converges for every real $k>0$. Thus the least positive integer is still one, but (2) is restricted to $N\ge2$.
+For $N=1$ and $a=0$, the nonzero endpoint convention gives just one nonzero term, so the series converges for every real $k>0$. Thus the least positive integer is still $1$, but (2) is restricted to $N\ge2$.
 
 We first prove this result directly, without using the random walk. The connection with the walk will be given in Section 5.
 
@@ -74,7 +74,7 @@ For one element this is just $\mathcal D_{\{z\}}f=f(z)$, and for two elements $x
 
 $$
 K_0(z)=\mathbf1_{\{z=0\}},\qquad
-K_{m+1}(z)=\begin{cases}\binom{m-z}{m},&z\le0,\\0,&z>0.\end{cases}
+K_{m+1}(z)=\begin{cases}\binom{m-z}{m},&z\le0,\\0,&z>0\end{cases}.
 $$
 
 Here $\mathbf1_E$ denotes the indicator of a condition $E$. Since $d-1=N-2-2a$, these definitions give, for the $N$-element set of translated integers, 
@@ -136,7 +136,7 @@ In the first term on the right-hand side, apply the induction hypothesis to $T\c
 
 $$
 |\mathcal D_S K_{d+1}|\prod_{z\in T}R_z
-\le 4^{|S|}2^d+\frac{4^{|S|-1}2^d}{d}
+\le 4^{|S|}2^d+\frac{4^{|S|-1}\cdot 2^d}{d}
 \le4^{|S|}2^{d+1}.
 $$
 
@@ -146,7 +146,7 @@ This completes the induction. ◻
 
 We now sum the uniform bound. The argument is stated slightly more generally for later use with odd angular exponents.
 
-Fix $N\ge2$, $p\in\{1,\ldots,N\}$ and $u=2k>0$. We want to prove convergence of
+Fix $N\ge2$, $p\in\{1,\ldots,N\}$, and $u=2k>0$. We want to prove convergence of
 
 $$
 \sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,
@@ -180,7 +180,7 @@ $$
 
 To sum this bound over all tuples, partition the radii into dyadic intervals: let $h_i\ge0$ be the unique integer with $2^{h_i}\le R_i<2^{h_i+1}$. Then $h_1\ge\cdots\ge h_N\ge0$. There are at most $C_N2^{\sum_i h_i}$ tuples with these values, because the number of integer nodes with radius less than $2^{h+1}$ is at most $2^{h+1}+1$. The constant $C_N$ accounts for permutations and depends only on $N$.
 
-For each real exponent $\alpha$, on this dyadic interval $R_i^\alpha\le 2^{\alpha h_i}\max(1,2^\alpha)$. Combining the count and individual bound, the sum over all tuples is bounded by a constant depending only on $N,p,u,\eta$ times 
+For each real exponent $\alpha$, on $[2^{h_i},2^{h_i+1})$, we have $R_i^\alpha\le 2^{\alpha h_i}\max(1,2^\alpha)$. Combining the count and the individual bound, we see that the sum over all tuples is at most a constant depending only on $N,p,u$, and $\eta$ times 
 
 $$
 \sum_{h_1\ge\cdots\ge h_N\ge0}
@@ -207,13 +207,13 @@ Indeed, for $j\le p$, the coefficient is $j(2N-j-u)<0$. For $j>p$, use $j(2N-j)\
 
 We construct two families of tuples, one for each condition in (10). In both arguments $R$ tends to infinity through positive integers. The constants in these estimates may depend on $N$, $a$, and $k$, but not on $R$.
 
-First suppose $d=m+1\ge1$. For $i=0,\ldots,N-1$, choose one integer in the interval 
+First suppose $d=m+1\ge1$. For $i=0,\ldots,N-1$, choose one integer $z_{i+1}$ satisfying 
 
 $$
-(3i-2)R,(3i-1)R).
+(3i-2)R\le z_{i+1}<(3i-1)R.
 $$
 
-This gives $R^N$ increasing tuples with gaps at least $R$ and at most a constant multiple of $R$. Only the first node is negative, so only this node contributes to $\mathcal D_S K_d$; there is no possibility of cancellation. Its numerator is at least $R^m/m!$, and its denominator in absolute value is at most a constant multiple of $R^{N-1}$. Hence 
+Each half-open interval contains exactly $R$ integers, giving $R^N$ increasing tuples with gaps at least $R$ and at most a constant multiple of $R$. Only the first node is negative, so only this node contributes to $\mathcal D_S K_d$; there is no possibility of cancellation. Its numerator is at least $R^m/m!$, and its denominator in absolute value is at most a constant multiple of $R^{N-1}$. Hence 
 
 $$
 |\mathcal D_S K_d|\ge c R^{-p},\qquad V(z)^2\ge R^{N(N-1)}
@@ -221,9 +221,9 @@ $$
 
 for some $c>0$. The contribution of these $R^N$ tuples to the series is bounded below by a positive constant multiple of $R^{N^2-up}$.
 
-For the second family, fix the first $N-1$ nodes at $0,1,\ldots,N-2$ and choose the last node in $[N-1+R,N-1+2R)$. For every $d\ge0$, only the node $0$ contributes to $\mathcal D_S K_d$, with numerator $1$. Therefore $|\mathcal D_S K_d|\ge c'R^{-1}$ and $V(z)^2\ge c''R^{2(N-1)}$. There are $R$ tuples; their total contribution is at least a positive constant multiple of $R^{2N-1-u}$.
+For the second family, fix the first $N-1$ nodes at $0,1,\ldots,N-2$ and choose the last node $z_N$ with $N-1+R\le z_N<N-1+2R$. For every $d\ge0$, only the node $0$ contributes to $\mathcal D_S K_d$, with numerator $1$. Therefore $|\mathcal D_S K_d|\ge c'R^{-1}$ and $V(z)^2\ge c''R^{2(N-1)}$. There are exactly $R$ tuples; their total contribution is at least a positive constant multiple of $R^{2N-1-u}$.
 
-Both families of tuples eventually lie outside every fixed finite set. If a series of nonnegative terms converges, the sum over any sequence of finite index sets eventually disjoint from every fixed finite set must tend to zero. The lower bounds just obtained therefore rule out $up\le N^2$ (for $d\ge1$) and $u\le2N-1$ (for every $d$), including the boundary cases. When $d=0$, we have $p=N$, and the second condition already implies the first since $N\ge2$. This proves Theorem [1.
+Both families of tuples eventually lie outside every fixed finite set. If a series of nonnegative terms converges, the sum over any sequence of finite index sets eventually disjoint from every fixed finite set must tend to zero. The lower bounds just obtained therefore rule out $up\le N^2$ (for $d\ge1$) and $u\le2N-1$ (for every $d$), including the boundary cases. When $d=0$, we have $p=N$, and the second condition already implies the first since $N\ge2$. This proves Theorem 1.
 
 ## 5. The random walk that gives rise to the series
 
@@ -245,7 +245,7 @@ $$
 
 For $N=1$, the only allowed value is $b=0$, in which case the one-step law is already Haar measure.
 
-For integer $k$, the necessary bound $k\ge N$ has a simple geometric explanation. Each reflection fixes a hyperplane. A product of fewer than $N$ reflections fixes the nonzero intersection of their hyperplanes and hence has eigenvalue 1. This event has Haar measure zero: multiplication of a Haar unitary by an independent uniform scalar phase preserves its law, and only finitely many phases can give that eigenvalue.
+The necessary bound $k\ge N$ has a simple geometric explanation. Each reflection fixes a hyperplane. A product of fewer than $N$ reflections fixes the nonzero intersection of their hyperplanes and hence has eigenvalue 1. This event has Haar measure zero: multiplication of a Haar unitary by an independent uniform scalar phase preserves its law, and only finitely many phases can give that eigenvalue. Thus, for fewer than $N$ reflections, $\mu_b^{*k}$ is singular with respect to Haar measure and has no density.
 
 ### From the group to an integer series
 
@@ -389,7 +389,7 @@ Finally suppose $d=m+1\ge1$ and the bound is known for $F_d$. Since $F_{d+1}(z)=
 
 ### Sharpness
 
-Let $|S|=N$ and $d=m+1\ge1$; odd $b\ge1$ implies $m\le N-3$. For nonnegative integer nodes, the simple fractions have the same sign in the divided difference. More precisely, 
+Let $|S|=N$ and $1\le d=m+1\le N-1$ (so $m\le N-2$; for odd $b\ge1$, we have $m\le N-3$). For nonnegative integer nodes, the simple fractions have the same sign in the divided difference. More precisely, 
 
 $$
 (-1)^N\mathcal D_S F_{m+1}
@@ -399,17 +399,17 @@ $$
 
 To prove this, insert the series for $H$ into $\mathcal D_S(P_mH)$, which is legitimate by absolute convergence at each of the finitely many nodes. The polynomial term $P_m(z)/A_r$ vanishes under the divided difference, because $m\le N-2$. Divide $P_m(z)$ by $z+A_r$: the divided difference of the polynomial quotient also vanishes, leaving the remainder $P_m(-A_r)$ times the divided difference of $1/(z+A_r)$. The signed form of (16) is $(-1)^{N-1}\prod_{z\in S}(A_r+z)^{-1}$, and there is a minus sign in the definition of $H$. This proves (17).
 
-Take the first family in Section 4, shifting every $z$-coordinate by $2R+1$ so that the nodes are positive (the Vandermonde is unchanged). In (17) keep just the $R$ terms $R\le r<2R$. Each numerator is at least $R^m$, and each denominator is at most a constant multiple of $R^N$. Thus $|\mathcal D_S F_d|\ge cR^{1+m-N}=cR^{-p}$, and the same Vandermonde lower bound applies. The family has $R^N$ tuples with $z_N\to\infty$ uniformly. Its total contribution is at least a positive constant multiple of $R^{N^2-up}$, which fails to tend to zero unless $up>N^2$. For $d\ge1$, in the second family of Section 4, retaining the single term $r=0$ in (17) gives $|\mathcal D_S F_d|\ge c'R^{-1}$. This gives the necessary condition $u>2N-1$. When $d=0$, formula (16) gives the same lower bound on the second family, and this inequality implies $up>N^2$ because $p=N$ and $N\ge2$. Both conditions are strict, as proved in Section 4. This completes the proof of Theorem 2.
+Take the first family in Section 4, shifting every $z$-coordinate by $2R+1$ so that the nodes are positive (the Vandermonde is unchanged). In (17) keep just the $R$ terms $R\le r<2R$. Each numerator is at least $R^m$, and each denominator is at most a constant multiple of $R^N$. Thus $|\mathcal D_S F_d|\ge cR^{1+m-N}=cR^{-p}$, and the same Vandermonde lower bound applies. The family consists of $R^N$ tuples because translation preserves the cardinality of each half-open interval. Moreover, $z_N\to\infty$ uniformly. Its total contribution is at least a positive constant multiple of $R^{N^2-up}$, which fails to tend to zero unless $up>N^2$. For $d\ge1$, in the second family of Section 4, retaining the single term $r=0$ in (17) gives $|\mathcal D_S F_d|\ge c'R^{-1}$. This gives the necessary condition $u>2N-1$. When $d=0$, formula (16) gives the same lower bound on the second family, and this inequality implies $up>N^2$ because $p=N$ and $N\ge2$. Both conditions are strict, as proved in Section 4. This completes the proof of Theorem 2.
 
 ## 7. Related Work
 
-The prize sheet [Porod and Rosenthal (1994)](https://probability.ca/jeff/ftpdir/open.pdf) and the companion notes [Porod and Rosenthal, companion notes (1994), p. 2](https://probability.ca/jeff/ftpdir/L2.pdf) give the lower threshold $(N^2-N+1)/(2(a+1))$. In the ordinary range $0\le2a\le N-2$, consider the ray $(-L,L,2L,\ldots,(N-1)L)$ for integers $L>a$. Only the first node contributes to the inner sum. The numerator in the inner sum has degree $N-2-2a$ in $L$ and the denominator has degree $N-1$. Including the factor $V(\lambda)^2$, the outer summand is of order $L^{N(N-1)-2k(2a+1)}$. Summing along this ray alone therefore gives divergence if $k\le [N(N-1)+1]/[2(2a+1)]$. The companion notes denote the angular exponent by $a$, whereas the prize series uses $a=b/2$ in our notation. This is consistent with a denominator $2(a+1)$ for the angular parameter, but the exponent in the printed prize series gives $2(2a+1)$. For example, for $N=10$ and $a=1$, the printed lower bound is $91/4=22.75$, whereas Theorem 1 gives convergence already at $k=17$, since $100/6<17$.
+The prize sheet [Porod and Rosenthal (1994)](https://probability.ca/jeff/ftpdir/open.pdf) and the companion notes [Porod and Rosenthal, companion notes (1994), p. 2](https://probability.ca/jeff/ftpdir/L2.pdf) give the lower threshold $(N^2-N+1)/(2(a+1))$. In the ordinary range $0\le2a\le N-2$, consider the ray $(-L,L,2L,\ldots,(N-1)L)$ for integers $L>a$. Only the first node contributes to the inner sum. The numerator in the inner sum has degree $N-2-2a$ in $L$ and the denominator has degree $N-1$. Including the factor $V(\lambda)^2$, the outer summand is of order $L^{N(N-1)-2k(2a+1)}$. Summing along this ray alone therefore gives divergence if $k\le [N(N-1)+1]/[2(2a+1)]$. The companion notes denote the angular exponent by $a$, whereas the prize series uses $a=b/2$ in our notation. This is consistent with a denominator $2(a+1)$ for the angular parameter, but the binomial coefficient in the printed prize series corresponds to angular exponent $2a$, giving denominator $2(2a+1)$. For example, for $N=10$ and $a=1$, the printed lower bound is $91/4=22.75$, whereas Theorem 1 gives convergence already at $k=17$, since $100/6<17$.
 
 Porod [Porod (1995), Theorem 3.1 and §4, Example 2(a)](https://doi.org/10.1007/BF01375829) obtains lower bounds for subgroup averages, including the case of a uniform angle. Her cutoff results [Porod (1996), Remark 1.2 and §3](https://doi.org/10.1007/BF01247837) distinguish the uniform and $b=N-1$ laws. The present question concerns finiteness at fixed $N$. The divided-difference approach uses a special case of the classical product rule (de Boor [de Boor (2005), Corollary 28](https://arxiv.org/abs/math/0502036v1)) but weights the divided difference by the product of the radii over any subset of the prescribed size. Searches through 27 December 2026 found no other proof of the precise convergence criterion. We do not claim that this search is exhaustive.
 
 ## Verification
 
-The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4; see the [formalization and theorem list](https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/README.md). The identification with the random-walk problem in Sections 5 and 6 is proved on paper and is not formalized in Lean. The present article gives a self-contained exposition of the convergence estimates, using dyadic summation in Section 3.
+The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4; see the [formalization and theorem list in the MathNotSlop repository (commit 795af62)](https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/README.md). The identification with the random-walk problem in Sections 5 and 6 is proved on paper and is not formalized in Lean.
 
 ## AI Usage
 
