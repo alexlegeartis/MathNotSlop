@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Coincidence probability and finite-mean criterion for birth--death processes (1959)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Karlin and McGregor (1959) posed two separate questions about the first finite-state coincidence time of two independent copies of a reflecting birth--death process on the nonnegative integers. We show that its expectation is finite exactly when the one-particle process is positive recurrent, for every pair of distinct fixed finite starting states. The necessity follows by combining the coupling inequality with the backward equation at the reflecting endpoint. We also evaluate the coincidence probability in the bounded-passage-time-variance regime by an absolutely convergent scalar integral whose factors are given by the birth and death rates. Finite products give monotone approximations with a variance-tail error bound.
+\end{abstract}
+
+\begin{slopquestion}
+When their sequence \(v_n\) is bounded, calculate the probability of coincidence; separately, determine when the first coincidence time has finite expectation.
+\slopquestionsource{Karlin and McGregor (1959), p.~1138~\cite{karlinmcgregor1959}.}
+\end{slopquestion}
+The two questions occur in consecutive paragraphs at the end of the paper. We consider the original model: a time-homogeneous birth--death process on the nonnegative integers, with finite positive birth rates \(\lambda_r\) for \(r\ge0\), finite positive death rates \(\mu_r\) for \(r\ge1\), and \(\mu_0=0\). Two particles evolve independently according to these same rates, starting at distinct finite states \(a,b\). Their first coincidence time \(T\) is the infimum of times at which they occupy the same finite state; if none occurs, \(T=\infty\). Under the original uniqueness assumption on the rates the paper also allows the nonconservative process killed at infinity. We include this case where applicable. When \(a=b\), the coincidence time is zero, so the two results below address the distinct-start convention. The paper's almost-sure coincidence classification and its separate problem of describing all positive harmonic solutions are not claimed here. Stanford's \href{https://statistics.stanford.edu/technical-reports/coincident-properties-of-birth-and-death-processes}{catalogue} lists a November 1958 precursor report by the authors; we use the exact inspected 1959 publication.
+
+\section{Finite mean coincidence time}
+
+We first prove the criterion for finite expected coincidence time. Write
+\[
+ c_r=\lambda_r\pi_r,\qquad
+ \pi_0=1,\qquad
+ \pi_r=\frac{\lambda_0\lambda_1\cdots\lambda_{r-1}}
+                 {\mu_1\mu_2\cdots\mu_r}\quad(r\ge1).
+\]
+The original assumption that the rates uniquely determine the process is
+\begin{equation}
+ \sum_{r=0}^{\infty}(\pi_r+c_r^{-1})=\infty.               \label{eq:unique}
+\end{equation}
+This is stated in \cite[p.~1109]{karlinmcgregor1959} and includes nonconservative processes that are killed at infinity. State zero is reflecting, with \(\mu_0=0\) and rate \(\lambda_0>0\) of jumping to one. All other rates are positive and finite.
+
+\begin{theorem}\label{thm:mean}
+Under \eqref{eq:unique}, for any distinct finite starting states \(a,b\), the first finite-state coincidence time \(T\) of two independent copies satisfies
+\[
+ \mathbb{E}_{a,b}T<\infty
+ \quad\Longleftrightarrow\quad
+ \sum_{r=0}^{\infty}\pi_r<\infty.
+\]
+We set \(T=\infty\) if finite-state coincidence never occurs.
+\end{theorem}
+
+The sufficient condition is classical and is already stated in the original article. The necessity follows from a short observation: at the reflecting end, the time derivative of the transition law is a multiple of the difference of the laws started at zero and one. An integrable meeting time would therefore make the entire transition-law path have finite length in total variation, forcing it to converge to an invariant probability.
+
+\begin{proof}
+Suppose \(a<b\); the reverse ordering is symmetric. There is a finite sequence of legal jumps in the ordered chamber \(\{(x,y):0\le x<y\}\) from \((a,b)\) to \((0,1)\): move the lower particle to zero and then the upper particle to one. Each prescribed finite sequence has positive probability, since the rates are finite and positive. The strong Markov property gives \(\mathbb E_{a,b}T\ge p_{a,b}\mathbb E_{0,1}T\) for some \(p_{a,b}>0\), in the extended sense. Hence finite mean at any distinct pair implies finite mean at \((0,1)\).
+
+In the strongly transient, nonconservative case the original article already establishes noncertainty of finite-state coincidence \cite[pp.~1128--1129]{karlinmcgregor1959}. Indeed, possible explosion in an irreducible nearest-neighbor minimal chain implies positive probability of exploding from one before returning to zero. Otherwise all excursions from zero would be safe from explosion, and infinitely many visits to zero could not accumulate in finite time because the sum of the independent exponential holding times there diverges almost surely. For some finite \(t\), the upper path therefore explodes before either hitting zero or time \(t\) with positive probability. Independently the lower path stays at zero until \(t\) with probability \(e^{-\lambda_0t}>0\). There is no finite-state coincidence on this joint event. Thus finite mean requires conservativity.
+
+Assume now that the process is conservative. Write \(P_t(x,k)=\mathbb P_x(X_t=k)\) for its transition matrix. The norm \(\|u\|_1=\sum_k|u(k)|\) is twice the total variation distance when \(u\) is the difference of two probability laws. Run the independent copies from zero and one until their first meeting \(T\), then make them follow the same future trajectory. This produces a coupling of the original marginal laws: at \(T\) both copies have the same finite state, and by the strong Markov property the future of either copy from that state has the correct conditional law. The pre-meeting evolution remains independent and the law of \(T\) is exactly the original one. The classical coupling inequality gives
+\begin{equation}
+ \|P_t(1,\cdot)-P_t(0,\cdot)\|_1\le 2\mathbb P_{0,1}(T>t).
+ \label{eq:coupling}
+\end{equation}
+Because zero has precisely one outgoing jump, the backward equation reads
+\[
+ \frac{d}{dt}P_t(0,k)=\lambda_0\big(P_t(1,k)-P_t(0,k)\big).
+\]
+This coordinatewise identity requires no uniform bound on the rates. For \(0\le u<v\), integrate in \(t\), take coordinatewise absolute values and sum. Tonelli's theorem and \eqref{eq:coupling} yield
+\begin{equation}
+ \|P_v(0,\cdot)-P_u(0,\cdot)\|_1
+ \le 2\lambda_0\int_u^v\mathbb P_{0,1}(T>t)\,dt.          \label{eq:pathlength}
+\end{equation}
+If \(\mathbb E_{0,1}T<\infty\), the last integral tends to zero uniformly in \(v>u\) as \(u\to\infty\). The complete space \(\ell^1\) thus contains a limit probability vector \(\nu=\lim_{t\to\infty}P_t(0,\cdot)\). For fixed \(h\ge0\), the stochastic matrix \(P_h\) contracts the \(\ell^1\) norm. Passing to the limit in \(P_{t+h}(0,\cdot)=P_t(0,\cdot)P_h\) gives \(\nu P_h=\nu\). Stationarity applied to the indicator of \(\{0,\ldots,r\}\) gives \(\nu_r\lambda_r=\nu_{r+1}\mu_{r+1}\). Indeed its generator is zero away from \(r,r+1\), and takes the finite values \(-\lambda_r,\mu_{r+1}\) there, so the generator identity under stationarity is justified by stopping on finite sets and bounded convergence. It follows that \(\nu_r=\nu_0\pi_r\) and necessarily \(\sum_r\pi_r=1/\nu_0<\infty\).
+
+For completeness, suppose conversely that \(\sum_r\pi_r<\infty\). By \eqref{eq:unique}, \(\sum_r c_r^{-1}=\infty\). The probability that the embedded discrete jump chain, started at \(0<r<N\), hits \(N\) before zero is
+\[
+ \frac{\sum_{k=0}^{r-1} c_k^{-1}}{\sum_{k=0}^{N-1} c_k^{-1}}.
+\]
+This is the solution of the two-boundary harmonic equation, whose successive differences are proportional to \(c_k^{-1}\). It tends to zero as \(N\to\infty\), implying that the embedded chain hits zero almost surely. It cannot remain forever in any fixed finite interval, because from each of its states an exit has a uniformly positive chance within a bounded number of jumps. Repeating the argument shows infinitely many visits to zero, and their holding times have divergent sum. Thus the continuous-time process is conservative.
+
+Define \(h_0=0\) and, for \(r\ge1\),
+\[
+ h_r=\sum_{k=0}^{r-1}\frac{\sum_{\ell=k+1}^{\infty}\pi_\ell}{c_k}.
+\]
+This is finite and nonnegative. For \(r\ge1\), its birth--death generator satisfies
+\[
+ (Lh)(r)=\lambda_r(h_{r+1}-h_r)+\mu_r(h_{r-1}-h_r)
+ =\frac{\sum_{\ell=r+1}^\infty\pi_\ell-\sum_{\ell=r}^\infty\pi_\ell}{\pi_r}=-1.
+\]
+Stop a path from \(r>0\) at the first hit of zero or \(N>r\), or time \(t\), whichever occurs first. Dynkin's identity on this finite interval gives expected stopped duration at most \(h_r\). By nonexplosion the first hits of \(N\) tend to infinity as \(N\to\infty\); monotone convergence, first in \(N\) and then in \(t\), shows that the first hit \(H_0\) of zero satisfies \(\mathbb E_r H_0\le h_r\). Two nearest-neighbor paths cannot reverse their order without meeting, since simultaneous jumps have probability zero. For independent copies from \(a<b\), the upper path's hitting time of zero is therefore at least \(T\); hence \(\mathbb E_{a,b}T\le h_b<\infty\).
+\end{proof}
+
+\section{Coincidence probability when the passage-time variance is bounded}
+
+The first original question concerns the probability itself in the regime of bounded \(v_n\). For the single birth--death chain, let \(U_k\) have the law of the duration of first passage from level \(k\) to \(k+1\). Before hitting \(k+1\), the process is confined to the finite set \(\{0,\ldots,k\}\). From each state there is a positive probability of an exit through \(k+1\) along at most \(k+1\) consecutive births; holding times have finite rates and means. Thus \(U_k\) is finite almost surely and has all finite integer moments. The strong Markov property gives independence of successive first-passage increments. In the original notation, their equation (43) and its following discussion show that bounded \(v_n\) is equivalent to bounded variance of the passage time from zero to \(n\), that is, to
+\begin{equation}
+ \sum_{k=0}^\infty\operatorname{Var}(U_k)<\infty.           \label{eq:var}
+\end{equation}
+This equivalence and the known distinction between certain and noncertain coincidence are taken from \cite[Theorem~3 and pp.~1131--1136]{karlinmcgregor1959}.
+
+Let \(\mathrm{i}=\sqrt{-1}\). For complex \(s\) with \(\operatorname{Re}s\ge0\), define \(\phi_k(s)=\mathbb E[e^{-s U_k}]\). These transforms can be determined directly from the rates:
+\begin{equation}
+ \phi_0(s)=\frac{\lambda_0}{\lambda_0+s},\qquad
+ \phi_k(s)=\frac{\lambda_k}{\lambda_k+\mu_k+s-\mu_k\phi_{k-1}(s)}
+ \quad(k\ge1).                                           \label{eq:rec}
+\end{equation}
+For two initial levels \(a<b\) and a real \(t\), put
+\[
+ G_{ab}(t)=\prod_{k=a}^{b-1}\phi_k(-\mathrm{i}t),\qquad
+ K_b(t)=\prod_{k=b}^\infty |\phi_k(\mathrm{i}t)|^2.
+\]
+
+\begin{theorem}\label{thm:prob}
+Under \eqref{eq:var}, the probability of never coinciding is
+\begin{equation}
+ w_{ab}:=\mathbb P_{a,b}(T=\infty)
+   =\frac{2}{\pi}\int_0^\infty
+        \frac{\operatorname{Im} G_{ab}(t)}{t}\,K_b(t)\,dt. \label{eq:formula}
+\end{equation}
+The integral converges absolutely, and its factors are determined by the scalar recurrence \eqref{eq:rec}. In particular
+\begin{equation}
+ w_{01}=\frac{2\lambda_0}{\pi}
+          \int_0^\infty\frac{K_1(t)}{\lambda_0^2+t^2}\,dt. \label{eq:positive}
+\end{equation}
+For \(N>b\), let \(w_{ab}^{(N)}\) be the value in \eqref{eq:formula} with \(K_b\) replaced by the product over \(b\le k<N\). These approximants decrease to \(w_{ab}\), with
+\begin{equation}
+ 0\le w_{ab}^{(N)}-w_{ab}
+ \le 2(\lambda_a+\mu_a)
+         \left(2\sum_{k=N}^{\infty}\operatorname{Var}(U_k)\right)^{1/2}.
+ \label{eq:error}
+\end{equation}
+\end{theorem}
+
+The desired coincidence probability is \(1-w_{ab}\). Our calculation reduces the two-dimensional harmonic recurrence (37) of the original paper to scalar first-passage transforms. The key is an exact finite-level symmetry identity, followed by a limit of independent passage-time differences. The original paper already uses such increments and post-meeting symmetry to prove the certainty classification (Lemmas 2--5); we use that symmetry to calculate the probability.
+
+\begin{proof}
+\emph{The race to level \(N\).}
+Let \(H_N^X,H_N^Y\) denote first hit times of \(N>b\) by the independent copies started at \(a,b\), and \(\sigma_N=\min(H_N^X,H_N^Y)\). Both times are finite almost surely: before reaching \(N\), a path cannot explode or remain forever in the finite set below \(N\), from each point of which a finite sequence of births gives a positive chance of exit. The first-hit laws are continuous, since each begins with an exponential holding time independent of its remaining duration, so independent first hits cannot tie. On the event of no coincidence before \(\sigma_N\), the upper path \(Y\) must hit \(N\) first. If \(T<\sigma_N\), both particles meet at a common state below \(N\). Conditional on their past at \(T\), the independent product strong Markov property gives two independent copies started from that same state, so either reaches \(N\) first with probability \(1/2\). Equality \(T=\sigma_N\) would require a simultaneous first hit of \(N\), an event of probability zero. Therefore
+\begin{equation}
+ \mathbb{P}(T<\sigma_N)=2\mathbb{P}(H_N^X<H_N^Y).           \label{eq:race}
+\end{equation}
+For a conservative process the increasing first hit times tend to infinity by nonexplosion. If killed at an explosion, they instead tend to the explosion time, with infinity allowed. A finite-state coincidence in the killed model occurs before either explosion. In both cases the events on the left of \eqref{eq:race} increase to \(\{T<\infty\}\). In particular \eqref{eq:race} applies on the original conservative bounded-\(v_n\) domain of Theorem~3, and also on the killed domain.
+
+\emph{The difference of passage times.}
+Let \(U\) have the law of passage from \(a\) to \(b\). By independent first-passage increments for the two copies,
+\[
+ H_N^X-H_N^Y\ \stackrel{d}{=}\ U+Z_N,\qquad
+ Z_N=\sum_{k=b}^{N-1}(A_k-B_k),
+\]
+where the sequences \(A_k,B_k\) consist of mutually independent variables, each \(A_k,B_k\) having law \(U_k\), and all these variables are independent of \(U\). Since the increments are centered, symmetric and have variances \(2\operatorname{Var}(U_k)\), condition \eqref{eq:var} makes \(Z_N\) converge almost surely and in \(L^2\) to a symmetric real variable \(Z\), by the \(L^2\) martingale convergence theorem. The law of \(U\) has a density bounded by \(q_a=\lambda_a+\mu_a\): its first holding time is exponential of rate \(q_a\) and is independent of the remaining duration. This density bound persists after convolution with any independent law, so \(U+Z\) has no atom at zero. From \eqref{eq:race} and convergence of sign probabilities we obtain
+\begin{equation}
+ w_{ab}=2\mathbb P(U+Z>0)-1=\mathbb P(|Z|<U).              \label{eq:sign}
+\end{equation}
+The last equality uses the symmetry of \(Z\) and independence and continuity of \(U>0\).
+
+\emph{The transforms.}
+Starting at \(k\ge1\), condition on the first holding time and whether the jump is a birth or a death. If it is a death, passage to \(k+1\) consists of successive independent passages from \(k-1\) to \(k\) and from \(k\) to \(k+1\). Thus
+\[
+ \phi_k(s)=\frac{\lambda_k+\mu_k\phi_{k-1}(s)\phi_k(s)}
+                 {\lambda_k+\mu_k+s}.
+\]
+This establishes \eqref{eq:rec}, with the \(k=0\) case being the first exponential holding time. The denominators have real part at least \(\lambda_k>0\), since \(|\phi_{k-1}(s)|\le1\) for \(\operatorname{Re}s\ge0\). By independence and convergence in \(L^2\), the characteristic function of \(U+Z\) is \(G_{ab}(t)K_b(t)\). The infinite product converges uniformly on bounded \(t\)-intervals, by
+\[
+ 0\le 1-|\phi_k(\mathrm{i}t)|^2
+   =\mathbb E[1-\cos(t(A_k-B_k))]
+   \le t^2\operatorname{Var}(U_k).
+\]
+Its value is between zero and one. Near zero, \(|\operatorname{Im}G_{ab}(t)|\le |t|\mathbb E U\); near infinity,
+\[
+ |G_{ab}(t)|\le \frac{q_a}{\sqrt{q_a^2+t^2}},
+\]
+by the independent first exponential holding time of \(U\). These bounds imply absolute integrability of the imaginary part of the characteristic function divided by \(t\).
+
+The sign inversion formula now follows, for example, by integrating against \(e^{-\varepsilon t}/t\). For a real \(x\) and \(\varepsilon>0\),
+\[
+ \int_0^\infty e^{-\varepsilon t}\frac{\sin(tx)}{t}\,dt
+   =\arctan(x/\varepsilon).
+\]
+Differentiate in \(x\) and integrate \(\varepsilon/(\varepsilon^2+x^2)\) to verify this identity. Fubini with \(x=U+Z\) is justified by \(\mathbb E|U+Z|<\infty\) near zero and the exponential damping at infinity. Let \(\varepsilon\downarrow0\); bounded convergence on the arctangent and the absolute integrability established above give
+\[
+ \mathbb E[\operatorname{sign}(U+Z)]
+ =\frac{2}{\pi}\int_0^\infty
+       \frac{\operatorname{Im}G_{ab}(t)}{t}\,K_b(t)\,dt.
+\]
+Together with \eqref{eq:sign} this proves \eqref{eq:formula}. Formula \eqref{eq:positive} follows from \(G_{01}(t)=\lambda_0/(\lambda_0-\mathrm{i}t)\).
+
+\emph{Finite approximations and error.}
+The same formula for \(U+Z_N\) gives \(w_{ab}^{(N)}\), which by \eqref{eq:race} is \(\mathbb P(T\ge\sigma_N)\). These events decrease to noncoincidence (up to null boundaries), proving monotonicity. The remainder \(R_N=Z-Z_N\) is independent of \(U+Z_N\) and has variance \(2\sum_{k=N}^\infty\operatorname{Var}(U_k)\). The density of \(U+Z_N\) is bounded by \(q_a\), so a fixed shift \(r\) changes the probability of being positive by at most \(q_a|r|\). Averaging over \(R_N\) and using Cauchy--Schwarz yields a change of at most \(q_a\sqrt{2\sum_{k=N}^\infty\operatorname{Var}(U_k)}\). Multiplying by two, as in \eqref{eq:sign}, proves \eqref{eq:error}.
+\end{proof}
+The variance tails in \eqref{eq:error} can be evaluated or bounded from the rates using the derivatives at zero of \eqref{eq:rec}, or equation (43) of the original paper. A bound on the remaining variance yields a rigorous approximation error; no rate independent of the original data is asserted.
+
+One can also express \eqref{eq:formula} directly in the original orthogonal polynomials \(Q_n\). Their first-passage identity at p.~1131 gives \(\phi_k(s)=Q_k(-s)/Q_{k+1}(-s)\). Consequently, if
+\[
+ K(t)=\lim_{N\to\infty}|Q_N(\mathrm{i}t)|^{-2}
+     =\prod_{k=0}^\infty|\phi_k(\mathrm{i}t)|^2,
+\]
+the same formula becomes
+\[
+ w_{ab}=\frac{2}{\pi}\int_0^\infty
+ \frac{\operatorname{Im}[Q_a(\mathrm{i}t)Q_b(-\mathrm{i}t)]}{t}
+ K(t)\,dt.
+\]
+For \(a=0,b=1\) this equals \(2/(\pi\lambda_0)\int_0^\infty K(t)\,dt\). Neither the passage-time transform identity nor the original certainty criterion is claimed anew.
+
+
+\section{Related Work}
+The one-particle classification is classical~\cite{karlinmcgregor1957}. The original authors already establish noncertainty in the strongly transient case, recognize finite expected coincidence for ergodic processes, and prove the certainty classification (Theorem~3)~\cite{karlinmcgregor1959}. Their Lemmas~3--5 use successive first-passage increments and the symmetry of the two particles after meeting. We credit these results explicitly. The independent-until-meeting coupling and the total variation inequality are classical, as in Thorisson~\cite[Chapter~2, Sections~2 and~4.1]{thorisson2000}; the finite mean necessity here follows by applying them to the derivative at the unique outgoing edge of zero. Aldous~\cite{aldous1991} gives expected meeting bounds for reversible chains in terms of maximal hitting times, a different formulation from the exact infinite-state criterion. The contribution for bounded \(v_n\) is the exact finite-threshold race identity, its one-dimensional limit and the rate-defined evaluation with an explicit truncation bound. No higher-moment characterization, all-harmonic-solutions description or absolute historical priority is asserted.
+
+\section*{AI Usage}
+OpenAI Dot developed the transition-law path-length argument and the finite-level race and Fourier calculation, checked the original source and related literature, and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked both mathematical proofs, the two distinct original questions, and scoped prior work. The wording concerning the original harmonic recurrence was clarified in review; the mathematical results passed. No Lean or human certification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

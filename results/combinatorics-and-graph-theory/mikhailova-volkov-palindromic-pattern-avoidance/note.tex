@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={A binary pattern avoidable by words but not by long palindromes (2007)},pdfauthor={Alexey Kravatskiy}}
+\title{A binary pattern avoidable by words but not by long palindromes (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The pattern $ABABCBABA$ can be avoided by an infinite binary word. We show that every binary palindrome of length at least $69$ contains this pattern. This answers a question of Mikhailova and Volkov negatively, by an elementary argument on run lengths.
+\end{abstract}
+
+\section*{Question}
+Mikhailova and Volkov showed that every avoidable pattern has arbitrarily long palindromic avoiders over some finite alphabet \cite{mv2009}. At WORDS 2007 \cite{mv2007} they asked whether this alphabet can be chosen to be any alphabet on which the pattern is avoidable. The exact question is recorded as Question 1.1.07.1 in N\'eraud's 2017 list \cite[p.~6]{neraud2017} and repeated in its 2018 update \cite{neraud2018}.
+
+A pattern $P$ occurs in a word if some non-erasing morphism from its variables to words over the target alphabet sends $P$ to a contiguous factor. It is $k$-avoidable if an infinite word on $k$ letters avoids it. An infinite sequence of distinct finite palindromic avoiders over a fixed finite alphabet is equivalent to palindromic avoiders of unbounded length. We use a variable alphabet disjoint from the binary target alphabet $\{0,1\}$.
+
+\begin{slopquestion}Does every pattern avoidable over an alphabet admit arbitrarily long palindromic avoiders over the same alphabet?\slopquestionsource{Mikhailova and Volkov (2007), as recorded by N\'eraud (2017), Question~1.1.07.1, p.~6~\cite{neraud2017}.}\end{slopquestion}
+
+\begin{theorem}
+The pattern
+\[
+P=ABABCBABA=(AB)^2C(BA)^2
+\]
+is $2$-avoidable, but every binary palindrome of length at least $69$ contains $P$.
+\end{theorem}
+
+\section*{Binary avoidability}
+Fraenkel and Simpson \cite{fs1995} constructed an infinite binary word whose only distinct square factors are $00$, $11$ and $0101$. Suppose it contained an occurrence of $P$, sending $A$ to $U$, $B$ to $V$ and $C$ to a nonempty word. Both $(UV)^2$ and $(VU)^2$ would then occur and have length at least four. The only possible such square is $0101$, which forces $U=0$ and $V=1$ from the first square. The second would be $1010$, a contradiction.
+
+\section*{An elementary square lemma}
+\begin{lemma}
+Every binary word of length at least $34$ contains a square $(UV)^2$ in which $U,V$ are nonempty constant-letter words.
+\end{lemma}
+\begin{proof}
+Suppose no such factor occurs. Let $r_1,\ldots,r_s$ be the lengths of its maximal constant-letter runs. Every $r_i\le3$, since $aaaa$ is forbidden. If $s\le2$ the word has length at most six. For $s\ge3$ put $\Delta_j=r_{j+2}-r_j$, $1\le j\le s-2$.
+
+Consider four consecutive runs of the form
+$a^{r_j}b^{r_{j+1}}a^{r_{j+2}}b^{r_{j+3}}$, with $a\ne b$. If $\Delta_j\le0$ and $\Delta_{j+1}\ge0$, the suffix of the first run, both middle runs, and the prefix of the fourth run form the square
+\[
+(a^{r_{j+2}}b^{r_{j+1}})^2.
+\]
+Thus $\Delta_j\le0$ implies $\Delta_{j+1}<0$. The finite sequence of differences consists of a positive initial block, at most one zero, and a negative final block. There can be at most four positive differences: on each of the two parities of $j$, the run lengths increase consecutively by at least one, within $\{1,2,3\}$. Likewise there can be at most four negative differences. Therefore $s-2\le9$ and the word has length at most $3s\le33$, proving the lemma.
+\end{proof}
+
+\section*{Palindromic obstruction}
+Let $w$ be a binary palindrome of length $N\ge69$. Its first $34$ letters contain a square $(UV)^2$ from the lemma, starting at an index $s$ and ending at $t\le34$. Since $U$ and $V$ are themselves palindromes, reflection produces the factor $(VU)^2$ at indices $N+1-t,\ldots,N+1-s$. The gap between these factors has length $N-2t\ge1$. Calling that nonempty gap $G$, we have an occurrence
+\[
+(UV)^2G(VU)^2
+\]
+of $P$. The theorem follows, and answers the question negatively. The bound $69$ is not asserted to be optimal.
+
+\section{Related Work}
+The ordinary binary avoidability of this example is known in substance. Ochem and Rosenfeld \cite[pp.~3, 10]{or2017} prove binary avoidability of the associated formula $ABAB.BABA$, obtained by replacing the isolated variable $C$ by a dot. Our argument uses the classical three-square word of Fraenkel and Simpson and adds the obstruction to palindromic avoidance. Shallit \cite{shallit2016} studies minimum critical exponents of palindromes over fixed alphabets, a different condition on repetitions. The original 2007 conference proceedings and the full 2009 article were not accessible; attribution and exact wording of the question are checked in N\'eraud's records and the journal metadata.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexample and the elementary run argument, performed the source and literature checks, and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently verified the mathematical proof, the exact recorded question and source attribution, and conducted a scoped priority check. No formal-verification claim is made.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
