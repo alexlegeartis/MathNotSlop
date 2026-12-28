@@ -52,6 +52,7 @@ comparisons and access limitations belong in the text, not in the reference
 entry. Preserve a source's genuine publication status, language and version.
 Use `tools/check_bibliography.py` to screen BibTeX entries for contextual
 commentary; warnings require editorial review rather than blind deletion.
+For electronic references, print a clickable DOI or exact arXiv identifier where one exists. Otherwise link the publication title directly to its stable source. Do not append generic link labels such as “Online version” or “Full text” simply to make a URL visible. Preserve meaningful version and edition details; do not duplicate the same identifier.
 
 ## No umbrella self-citation in individual notes
 

@@ -60,7 +60,9 @@ def fields(text):
 
 def inspect(path):
     for key, field, value, line in fields(path.read_text(encoding="utf-8")):
-        if COMMENTARY.search(value):
+        if re.search(r"\\href\s*\{[^{}]+\}\s*\{\s*Online version\s*\}", value, re.I):
+            yield line, key, field, "generic Online version link label; use DOI, arXiv identifier or linked title", value
+        elif COMMENTARY.search(value):
             yield line, key, field, "research commentary", value
         elif LOCATOR.search(value):
             yield line, key, field, "claim locator (review; bibliographic item identifiers are allowed)", value

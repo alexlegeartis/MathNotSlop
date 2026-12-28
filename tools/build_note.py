@@ -29,6 +29,8 @@ def run_bibtex(aux, directory, env):
             if candidate.exists():
                 for line, key, field, reason, _ in inspect_bibliography(candidate):
                     print(f"{candidate}:{line}: {key} {field}: {reason}; review in running text", file=sys.stderr)
+                    if reason.startswith("generic Online version"):
+                        raise ValueError("replace generic bibliography link labels with DOI, arXiv identifier, or linked title")
 
     # Use BibTeX's own parser for nested braces, accents, math and macros.
     # Only change the title formatter, never the style's sorting or name rules.
