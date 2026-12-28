@@ -30,13 +30,46 @@ Among the remaining perfect matchings, prescribe all edges incident to the at mo
 
 Taking $p=3$, $h=1$, $R=15$, and letting $K$ grow gives minimum degree $n-43$ and answers Thomassé’s question negatively for every fixed $0<\varepsilon<1/2$. When one entry is allowed to change to an arbitrary integer, the conclusion is the same: a permanent is affine in that entry and is zero modulo $3$ at both Boolean values, so it is zero at all integer values. More generally, keeping $R/(R+K)$ fixed and positive but below $1/2-\varepsilon$ gives the same density threshold with $h$ a positive constant multiple of $n$.
 
+# Sharper density for the one-entry question modulo three
+
+The preceding theorem allows many edge changes and arbitrary odd primes. For a single change modulo three, a different construction yields the sharper minimum degree $n-3$.
+
+**Theorem 2.** Let $t\ge6$ be a multiple of three and $n=3t$. There is an $n\times n$ binary matrix $M$ with every row and column containing at least $n-3$ ones, $\det M\not\equiv0\pmod3$, and $\operatorname{per}M\equiv0\pmod3$ even after any one entry is changed to any integer.
+
+**Proof.** Set
+$$
+B=\begin{pmatrix}0&1&1\\1&0&1\\1&1&1\end{pmatrix},\qquad
+A=\operatorname{diag}(B,\ldots,B),\qquad M=J_n-A,
+$$
+where $A$ has $t$ blocks and $J_n$ is all ones. The minimum degree of the associated bipartite graph is exactly $n-3$. Direct expansion gives $\det B=1$, $\operatorname{per}B=3$, and $Be_3=\mathbf1_3$, where $e_3=(0,0,1)^{\mathsf T}$. Thus $\det A=1$ and $\mathbf1_n^{\mathsf T}A^{-1}\mathbf1_n=t$. The determinant lemma gives
+$$
+\det M=(-1)^n(1-t)\not\equiv0\pmod3.
+$$
+Let $C$ be a square binary matrix of size $N$, and let $r_k(C)$ count choices of $k$ ones in distinct rows and columns. Inclusion-exclusion over forbidden positions gives the classical rook identity
+$$
+\operatorname{per}(J_N-C)
+=\sum_{k=0}^N(-1)^k r_k(C)(N-k)!.
+$$
+Modulo three, only $k\ge N-2$ can contribute. Apply this to $C=A$, and separately to every $C$ obtained from $A$ by deleting one row and one column, with $N=n-1$ in the latter case.
+
+Partition the choices counted by $r_k(C)$ according to the number of chosen entries in each of the $t$ blocks. For each fixed vector of block counts the number of choices is a product of the local rook counts, because blocks have disjoint row sets and disjoint column sets. At most two original blocks are affected by deleting a row and a column. If $k\ge N-2$, at most two rows are unused, so at most two intact blocks fail to contribute three chosen entries. Since $t\ge6$, at least one intact block contributes a full matching, whose local count is $r_3(B)=3$. Every product of local counts is therefore a multiple of three, and so is $r_k(C)$.
+
+The rook identity now shows that $\operatorname{per}M$ and every $(n-1)$-row-and-column-deleted permanent of $M$ vanish modulo three. If entry $M_{ij}$ is changed by $d$, multilinearity changes the permanent by $d\operatorname{per}M^{(i,j)}$, where $M^{(i,j)}$ is the minor with row $i$ and column $j$ removed. This is zero modulo three for every integer $d$. ∎
+
+For each fixed $0<\varepsilon<1/2$, the inequality $n-3>(1/2+\varepsilon)n$ holds for all sufficiently large $n$ in the stated infinite family. Thus the original one-entry question is refuted at minimum degree $n-3$; the general odd-prime multi-edit theorem above remains a separate stronger robustness statement.
+
+
 # AI Usage
 
 OpenAI Dot developed the block construction, the determinant calculation, and the symmetry argument that survives edits. The proof uses no computer-assisted verification.
 
+A subsequent OpenAI Dot research pass derived the sharper degree n−3 construction and rook-count argument.
+
 # AI Reviewers
 
 A separate OpenAI Dot researcher verified the original strict density and one-entry question, the determinant calculation over the prime field, and the matching-orbit argument for every edit set within the stated bound.
+
+An independent OpenAI Dot reviewer checked the source scope, new determinant and all deleted-minor divisibility arguments, and the distinction from the existing general multi-edit theorem.
 
 
 

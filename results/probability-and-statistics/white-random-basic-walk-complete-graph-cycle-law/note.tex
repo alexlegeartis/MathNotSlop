@@ -1,0 +1,173 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The exact cycle-entry law of the random basic walk on a complete graph (2012)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+White conjectured that the mean number of arcs traversed by a random basic walk on the complete graph $K_n$ is asymptotic to $1.8n$. We establish the exact limit law and convergence of the normalized mean. Its coefficient is
+$1+\sum_{k\geq1}e^{-k(k-1)/2}(1-e^{-k})/k=1.80755359\ldots$.
+This confirms the displayed numerical coefficient to one decimal place, but not the literal asymptotic equivalent $1.8n$. White's conjecture was based on a cyclic-room birthday model. Deferred random arc labels and a two-step survival bound justify its limiting prediction for the dependent graph walk. We also obtain the limiting joint law of the entrance time and eventual cycle length.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.} Determine the asymptotic expected number of arcs traversed by a random basic walk on $K_n$. White's Conjecture 5.3 states that this expectation is $1.8n$ as $n\to\infty$.
+\slopquestionsource{\href{https://arxiv.org/pdf/1308.1041v1\#page=66}{White, Conjecture 5.3, p.~60 (2012 thesis, 2013 arXiv version)}~\cite{white2012}.}
+\end{slopquestion}
+
+\section{The complete-graph walk}
+At each vertex of $K_n$, the outgoing directed arcs are labeled by an independent uniform permutation of $\{1,\ldots,d\}$, where $d=n-1$. Given a fixed initial vertex and label, the walk traverses the arc of that label, and cyclically increments the label before the next step. In particular, the label carried to the destination is the outgoing label at the source, not a local incoming label at the destination. Write $V_t$ for the vertex at time $t$. The state is $(V_t,i_t)$ with $i_t$ of period $d$, and its first repetition occurs at
+\[
+ T_n=\min\{t\ge1:\ V_t=V_{t-jd}\text{ for some }1\le j\le\lfloor t/d\rfloor\}.
+\]
+Thus $T_n$ is the number of distinct directed arcs traversed before the first repeated arc, at most $nd$. Including the first repeated arc changes this count by one.
+
+\begin{theorem}
+For every $x\ge0$, with $k=\lfloor x\rfloor$,
+\[
+ \lim_{n\to\infty}\Pr(T_n/n>x)=S(x)
+ :=\exp\!\left(-\int_0^x\lfloor u\rfloor\,du\right)
+ =e^{-k(k-1)/2-k(x-k)}.
+\]
+The normalized times are uniformly integrable. In particular
+\begin{equation}\label{eq:mean}
+ \lim_{n\to\infty}\frac{\mathbb ET_n}{n}
+ =1+\sum_{k=1}^\infty \frac{e^{-k(k-1)/2}(1-e^{-k})}{k}
+ =1.807553591793614\ldots .
+\end{equation}
+All fixed positive moments converge.
+\end{theorem}
+
+\section{Deferred labels with a visit cap}
+Before the first repeated state, the current outgoing label has never been queried at that vertex. Its destination, conditioned on the explored trajectory, is uniform among the unused outgoing neighbors. To extend this sampling rule beyond the stopping time, let $Y_0=V_0$ and define an auxiliary walk. Set
+\[
+ L=\lfloor n/8\rfloor,\quad
+ N_v(t)=\#\{0\le s\le t:Y_s=v\},\quad
+ \tau=\inf\{t\ge0:\max_v N_v(t)>L\}.
+\]
+For $t-1<\tau$, choose $Y_t$ uniformly outside
+\[
+ F_t=\{Y_{t-1}\}\cup
+ \{Y_{i+1}:0\le i<t-1,\ Y_i=Y_{t-1}\}.
+\]
+The choice is possible for all sufficiently large $n$, since $|F_t|\le L+1\le n/2$. This uses a fresh directed arc and never makes a self-loop. Once the cap is reached, instead choose independent uniform vertices from the whole vertex set. In particular, for all $t\ge1$ and vertices $v$,
+\begin{equation}\label{eq:mass}
+ \Pr(Y_t=v\mid Y_0,\ldots,Y_{t-1})\le 2/n.
+\end{equation}
+Let $T^Y$ denote the analogous first repeated vertex--label state. By revealing arc-label permutations as needed, the auxiliary and actual trajectories can be coupled up to the cap or first repeated state, whichever comes first. Hence for $t\le M$,
+\begin{equation}\label{eq:couple}
+ |\Pr(T_n>t)-\Pr(T^Y>t)|\le\Pr(\tau\le M).
+\end{equation}
+For a specified vertex and $L$ distinct positive times, iterated conditioning using \eqref{eq:mass} bounds their simultaneous visit probability by $(2/n)^L$. A cap crossing by $M$ requires at least $L$ positive-time visits to some vertex (one initial visit may be at time zero). Thus
+\begin{equation}\label{eq:cap}
+ \Pr(\tau\le M)\le n\binom ML(2/n)^L
+ \le n\left(\frac{2eM}{nL}\right)^L
+\end{equation}
+for $M\ge L$, with probability zero for $M<L$. For $M=\lfloor An\log n\rfloor$, any fixed $A>0$, this is $\exp[-\Omega(n\log n)]$.
+
+\section{Collision hazards on a linear horizon}
+On $\{T^Y>t-1\}$ the set
+\[
+ A_t=\{Y_{t-jd}:1\le j\le b_t\},\qquad b_t=\lfloor t/d\rfloor ,
+\]
+has $b_t$ distinct vertices, all associated with the next label. Before the cap the conditional probability of stopping at $t$ is
+\[
+ h_t=\frac{b_t-|A_t\cap F_t|}{n-|F_t|}.
+\]
+After the cap the corresponding probability equals $b_t/n$. For the pre-cap histories,
+\begin{equation}\label{eq:hazard}
+ |h_t-b_t/n|\le 2b_t|F_t|/n^2+2|A_t\cap F_t|/n.
+\end{equation}
+We show that its expectation restricted to surviving, pre-cap histories is $O_C(n^{-2})$ for $t\le Cn$, with $C$ fixed.
+
+First, the expected number of previous visits to the current source, restricted to pre-cap histories, is at most $2(t-1)/n$ by \eqref{eq:mass}; hence the corresponding expectation of $|F_t|$ is $O_C(1)$.
+For a fixed $s=t-jd$ in $A_t$, $s<t-1$ for large $n$. The equality $Y_s=Y_{t-1}$ has probability at most $2/n$. The remaining possibility for $Y_s\in F_t$ is
+\begin{equation}\label{eq:double}
+ Y_i=Y_{t-1},\qquad Y_{i+1}=Y_s,\qquad 0\le i<t-1.
+\end{equation}
+If $i+1=s$, only the first equality needs checking, with probability at most $2/n$; there is at most one such $i$. If $i=s$ or $i+1=t-1$, a self-loop is required, impossible before the cap. Otherwise the four indices are distinct. At the later time of either equality its earlier value is known, and these two later times are distinct. Applying \eqref{eq:mass} chronologically gives probability at most $(2/n)^2$. This explanation also covers index zero, whose value is fixed. The union bound yields
+\[
+ \Pr(Y_s\in F_t,\ \tau>t-1)
+ \le 4/n+4(t-1)/n^2=O_C(1/n).
+\]
+Since $b_t=O_C(1)$, the expected intersection size restricted to the indicated histories is $O_C(1/n)$. Inserting these estimates in \eqref{eq:hazard}, with zero deviation after the cap, proves
+\begin{equation}\label{eq:avg}
+ \mathbb E[\mathbf 1_{\{T^Y>t-1\}}|h_t-b_t/n|]
+ =O_C(n^{-2}).
+\end{equation}
+Consequently, if $f_n(t)=\Pr(T^Y>t)$,
+\[
+ f_n(t)=(1-b_t/n)f_n(t-1)+O_C(n^{-2}),\qquad f_n(0)=1.
+\]
+Iterating over at most $Cn$ steps, each multiplicative coefficient lying in $[0,1]$ for sufficiently large $n$, gives
+\begin{equation}\label{eq:product}
+ f_n(t)=\prod_{s=1}^t(1-\lfloor s/d\rfloor/n)+O_C(1/n).
+\end{equation}
+At $t=\lfloor nx\rfloor$, the logarithm of the product is
+\[
+ -\frac1n\sum_{s=1}^t\lfloor s/(n-1)\rfloor+O_C(1/n)
+ \longrightarrow-\int_0^x\lfloor u\rfloor\,du.
+\]
+Indeed $d/n\to1$ and only neighborhoods of finitely many integer thresholds affect the Riemann sum. Equations \eqref{eq:couple} and \eqref{eq:cap} transfer this limit to $T_n$. The proof compares the dependent trajectory to the cyclic-room birthday calculation; it does not approximate the trajectory itself by independent draws.
+
+\section{Uniform tails and the mean}
+A limiting survival law does not by itself establish convergence of the mean, since $T_n$ may reach order $n^2$.
+Consider a surviving, pre-cap history at time $t\ge d$. The earlier vertex $y=Y_{t+2-d}$ is already known and has the label that will be used at time $t+2$. At least $n-2L-2\ge n/2$ possible intermediate vertices $z$ satisfy all of the following: $Y_t\to z$ is unused and is not a self-loop; $z\ne y$; and the arc $z\to y$ is unused. In fact at most $L+1$ vertices are excluded by the current source, at most $L$ by previously used arcs entering $y$, and at most one more by $z=y$. The chance of selecting such a $z$ is at least $1/2$. If the walk stops or crosses its cap on that step, the joint survival event has failed. Otherwise the new arc $Y_t\to z$ has not used $z\to y$ (as $Y_t\ne z$), and the probability of choosing $y$ next is at least $1/n$. This choice repeats the earlier state. Thus writing $\mathcal H_t=\sigma(Y_0,\ldots,Y_t)$,
+\[
+ \Pr(T^Y>t+2,\tau>t+2\mid \mathcal H_t)
+ \le 1-\frac1{2n}\quad\text{on }\{T^Y>t,\tau>t\}.
+\]
+Iterating from $d$, and using monotonicity on odd steps, proves
+\[
+ \Pr(T^Y>t,\tau>t)\le
+ e^{-(t-d-2)/(4n)},\qquad t\ge d.
+\]
+The coupling and \eqref{eq:cap} give for $d\le t\le M=\lfloor An\log n\rfloor$,
+\begin{equation}\label{eq:tail}
+ \Pr(T_n>t)\le e^{-(t-d-2)/(4n)}+\exp[-\Omega(n\log n)].
+\end{equation}
+For $t>M$, use $T_n\le n(n-1)$ and $\Pr(T_n>t)\le\Pr(T_n>M)=O(n^{-A/4})$. Taking $A>8$ bounds the contribution to $\mathbb ET_n/n$ past $M$ by $o(1)$. The normalized contribution from $Cn$ to $M$ is bounded by $O(e^{-(C-1)/4})+o(1)$; similarly $C\Pr(T_n>Cn)$ tends to zero as $C\to\infty$, uniformly in the limiting range of $n$. This proves uniform integrability. For each fixed power, increasing $A$ makes the tail past $M$ negligible, and the same exponential envelope proves convergence of that moment.
+
+It follows that $\mathbb ET_n/n\to\int_0^\infty S(x)\,dx$, giving \eqref{eq:mean} by integration on the successive unit intervals. For $a=e^{-1}<3/8$, the first three summands after the leading one sum to $1-a/2-a^3/6-a^6/3>0.8$. Thus the exact coefficient exceeds $1.8$, independently of numerical evaluation. For $K\ge1$ the omitted series beginning at $k=K$ is at most
+\[
+ \frac{e^{-K(K-1)/2}}{K(1-e^{-K})},
+\]
+by bounding successive ratios of $e^{-k(k-1)/2}/k$ by $e^{-K}$. This also certifies the numerical value.
+
+\section{The eventual cycle}
+At the first repeat let $J_n$ be the unique matching lag in units of $d$, so that the repeated state first occurred at $T_n-J_nd$. The subsequent period is exactly $J_nd$. Conditional on a surviving pre-cap history, the probability of hitting a specified candidate $Y_{t-jd}$ equals $1/(n-|F_t|)$ if it is allowed, and zero otherwise. The deviation from $1/n$ is at most
+\[
+ 2|F_t|/n^2+2\mathbf 1_{\{Y_{t-jd}\in F_t\}}/n.
+\]
+The bounds used in \eqref{eq:avg} therefore show, with the cap error included,
+\[
+ \Pr(T_n=t,J_n=j)=\frac{f_n(t-1)}n+O_C(n^{-2})
+  +O(\Pr(\tau\le Cn)),
+\]
+uniformly for $t\le Cn$ and $1\le j\le b_t$. Riemann summation in \eqref{eq:product}, and the tail bound \eqref{eq:tail}, prove joint convergence of $(T_n/n,J_n)$ to $(X,J)$ with
+\[
+ \Pr(X\in dx,J=j)=S(x)\,\mathbf 1_{\{1\le j\le\lfloor x\rfloor\}}\,dx.
+\]
+Summing the densities over $j$ gives $-\!S'(x)$ almost everywhere, as required. Since $J_nd\le T_n$, uniform integrability yields
+\[
+ \lim_{n\to\infty}\frac{\mathbb E(J_nd)}n
+ =\sum_{k\ge1}\frac{k+1}{2}\,e^{-k(k-1)/2}(1-e^{-k})
+ =1.21009548415\ldots.
+\]
+The expected preperiod divided by $n$ tends to the difference between the coefficient in \eqref{eq:mean} and this number, namely $0.59745810764\ldots$.
+
+\section*{Related Work and scope}
+White, pp.~62--63 of the thesis, proposes a birthday approximation with cyclic rooms and credits numerical recursion to Danny Krizanc and Sunil Shende. The contribution here is the rigorous passage to the actual dependent complete-graph trajectory, not the room-model idea. The decimal printed in Conjecture 5.3 agrees with the exact coefficient when rounded to one decimal place. The argument concerns a fixed starting state on $K_n$, not arbitrary graphs, lattice tours, or a process based on destination-local incoming labels. The proof does not assume or establish a stronger claim about the longest cycle over all starts. The private 2012 precursor cited by White on random-basic-walk tours could not be inspected in full; no absolute priority claim is made.
+
+\section*{AI Usage}
+OpenAI Dot developed the deferred-label, collision-hazard and uniform-tail arguments and the proof of the joint limiting law.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the primary source, proof, numerical constants and scoped literature priority. No human or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

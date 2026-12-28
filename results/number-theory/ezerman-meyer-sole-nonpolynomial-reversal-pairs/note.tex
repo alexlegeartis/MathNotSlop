@@ -1,0 +1,60 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Non-polynomial reversal pairs with neither factor palindromic (2012)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Conjecture 4 of Ezerman, Meyer and Solé by constructing infinitely many decimal reversal pairs that require carries although neither factor is palindromic.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.} If decimal reversal satisfies \(\operatorname{REV}(AB)=\operatorname{REV}(A)\operatorname{REV}(B)\), and neither factor is palindromic, must multiplication be carry-free?
+\slopquestionsource{\href{https://arxiv.org/pdf/1210.7593v1\#page=4}{Ezerman--Meyer--Solé, Conjecture 4 (2012), p.~4} \cite{ems2012}; \href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Ezerman/eze3.pdf\#page=5}{published version (2015), p.~5} \cite{ems2015}.}
+\end{slopquestion}
+\begin{theorem}
+For every integer \(t\ge3\), put \(T=10^t\) and
+\[
+ A=7(1+T+T^3),\qquad B=88(1+T^4+T^9).
+\]
+Then \(\operatorname{REV}(AB)=\operatorname{REV}(A)\operatorname{REV}(B)\), neither \(A\) nor \(B\) is palindromic, and their multiplication requires a carry.
+\end{theorem}
+\begin{proof}
+For a positive integer \(N\), let \(P_N(z)\) be its decimal digit polynomial. Write \(P^*(z)=z^{\deg P}P(1/z)\). Reversal is \(P_N^*(10)\).
+Define \(K(u)=1+u+u^3\), \(L(u)=1+u^4+u^9\). The nine pairwise sums of support exponents are distinct: they form the disjoint sets \(\{0,1,3\},\{4,5,7\},\{9,10,12\}\). Thus \(KL\) has coefficients zero or one and degree 12.
+
+The authors' Table 1 \cite{ems2015} contains the seed \(7\cdot88=616\), whose three entries are palindromic although its multiplication is not carry-free. Since \(t\ge3\), repetitions of these three seed digit blocks at distinct support exponents never overlap, so
+\[
+ P_A(z)=7K(z^t),\quad P_B(z)=(8+8z)L(z^t),\quad
+ P_{AB}(z)=(6+z+6z^2)(KL)(z^t).
+\]
+Their exact degrees are \(3t,9t+1,12t+2\), respectively. Both endpoints of each polynomial are nonzero. Taking reciprocals, using \((KL)^*=K^*L^*\), and evaluating at ten gives
+\[
+ \operatorname{REV}(AB)=616K^*(T)L^*(T)
+ =\operatorname{REV}(A)\operatorname{REV}(B).
+\]
+Neither \(K\) nor \(L\) equals its reciprocal; their nonsymmetric support positions give different decimal digit blocks after reversal, so neither factor is palindromic. The units digits multiply to \(7\cdot8=56\), forcing a carry. Since \(A\) increases strictly with \(t\), the construction gives infinitely many counterexamples.
+\end{proof}
+\paragraph{Example.}
+At \(t=3\), one obtains
+\[
+ A=7000007007,\quad B=88000000000000088000000000088.
+\]
+Both are nonpalindromic and the product requires a carry by the units-digit test. The preceding reciprocal identity proves the required reversal equality.
+
+\paragraph{General mechanism.}
+The same disjoint-support masks amplify any carryful reversal pair \(a,b\) with nonzero first and last digits in \(a,b,ab\). Choose \(t\) at least the maximum of their digit lengths and use \(A=aK(10^t), B=bL(10^t)\). The digit polynomials are products of the seed digit polynomials with the masks, and reciprocal multiplicativity transfers the reversal identity from the seed. The exact support positions force both factors to be nonpalindromic, because the masks are nonsymmetric and their blocks are nonzero and nonoverlapping. Multiplication of the original digit polynomials had a coefficient exceeding nine; multiplication by the nonnegative masks, which have constant coefficient one, preserves at least that coefficient. Hence the new multiplication also requires a carry.
+
+This resolves Conjecture 4, not the separate conjecture about a number multiplied by its own reversal.
+\section*{Related Work}
+The seed $7\cdot88=616$ is already in Table 1 of \cite{ems2015}. The contribution here is the nonpalindromic digit-block amplification, not the seed or the sufficient carry-free condition. The construction addresses Conjecture 4 of \cite{ems2012,ems2015}, not Conjecture 11 on multiplication by one's own reversal. A targeted literature search through December 2026 found no exact same-scope refutation. 
+\section*{AI Usage}
+ OpenAI Dot developed the digit-block proof and verified the explicit instance and source.
+\section*{AI Reviewers}
+ A separate OpenAI Dot reviewer independently checked the full mathematical argument, exact original and published question, numerical instance, and targeted priority. No Lean or human certification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
