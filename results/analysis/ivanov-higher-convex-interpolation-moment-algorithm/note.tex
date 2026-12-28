@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\hypersetup{pdftitle={An exact local moment algorithm for higher convex interpolation (1985)},pdfauthor={Alexey Kravatskiy}}
+\title{An Exact Local Moment Algorithm for Higher Convex Interpolation (1985)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Ivanov's 1985 question asks for an algorithm deciding whether strictly \(k\)-convex data admit a \(k\)-convex interpolant, for every \(k\ge4\). We reduce his exact positive-density feasibility problem to two strict moment-matrix inequalities on each knot interval, with sparse linear compatibility equations. The construction also recovers a continuous, strictly positive density. At fixed order the number of blocks and variables is linear in the number of knots; at \(k=4\) the blocks are \(2\times2\). Exact real-algebraic decision applies even at infeasible boundary data. No polynomial bit-complexity assertion is made.
+\end{abstract}
+
+\section{Original question}
+Let \(x_1<\cdots<x_N\), \(n=N-k\ge1\), and \(\Delta_i=y[x_i,\ldots,x_{i+k}]>0\), where the brackets denote ordinary divided differences. Ivanov's order-\(k\) B-splines are
+\[
+B_i(t)=k[x_i,\ldots,x_{i+k};(x-t)_+^{k-1}],\quad i=1,\ldots,n.
+\]
+They have integral one, degree at most \(k-1\) on each knot interval, support \([x_i,x_{i+k}]\), and are positive on the interior of their supports. Problem~2a \cite[p.~400]{ivanov85} asks whether \(\Delta\in D_p\), where \(1\le p\le\infty\) and
+\[
+ D_p=\left\{\Delta\in(0,\infty)^n:\exists g\in L_p[x_1,x_N],\
+ g\ge0,\quad\int B_i(t)g(t)\,dt=\Delta_i\ \forall i\right\}.
+\]
+Ivanov proved that the set is independent of \(p\), and gave an algorithm for \(k=3\). He asked:
+\begin{slopquestion}
+\textquotedblleft{}The problem for constructing an algorithm solving Problem 2 a in the case \(k\ge4\) is open.\textquotedblright
+\slopquestionsource{Ivanov~\cite[\S9.4, p.~412]{ivanov85}.}
+\end{slopquestion}
+
+\section{A finite criterion}
+Put \(d=k-1\). On the \(j\)-th knot interval set \(l_j=x_{j+1}-x_j\), \(s=(t-x_j)/l_j\), and write
+\[
+ B_i(x_j+l_js)=\sum_{a=0}^d c_{ija}s^a.
+\]
+The coefficients can be calculated directly from the divided-difference formula. They vanish unless \(i\le j<i+k\).
+
+\begin{theorem}
+For every \(k\ge4\), \(\Delta\in D_p\) if and only if there are real vectors \(m_j=(m_{j,0},\ldots,m_{j,d})\), \(1\le j<N\), satisfying
+\[
+ \sum_{j=1}^{N-1}\sum_{a=0}^d c_{ija}m_{j,a}=\Delta_i \quad(1\le i\le n)
+ \tag{1}
+\]
+and the following strict positive-definiteness conditions on each vector \(m=m_j\):
+\begin{align*}
+d=2r-1:\quad&
+ [m_{a+b+1}]_{a,b=0}^{r-1}\succ0,\quad
+ [m_{a+b}-m_{a+b+1}]_{a,b=0}^{r-1}\succ0; \tag{2}\\
+d=2r:\quad&
+ [m_{a+b}]_{a,b=0}^{r}\succ0,\quad
+ [m_{a+b+1}-m_{a+b+2}]_{a,b=0}^{r-1}\succ0.\tag{3}
+\end{align*}
+If feasible, the system yields a continuous \(g>0\) on \([x_1,x_N]\) satisfying all the original equations, hence a solution for every \(1\le p\le\infty\).
+\end{theorem}
+
+There are \(k(N-1)\) scalar moment variables, \(n\) linear equations with at most \(k^2\) terms each, and \(2(N-1)\) matrix blocks of order at most \(\lceil k/2\rceil\). At \(k=4\), both blocks are of order two and may be written as second-order-cone conditions. The strict inequalities are essential: mere positive semidefiniteness describes a different, measure-valued notion.
+
+The necessity follows from Ivanov's Corollary~4 \cite[p.~402]{ivanov85}: feasible \(\Delta\) admits an everywhere positive continuous \(g\). Take
+\[
+ m_{j,a}=\int_{x_j}^{x_{j+1}} ((t-x_j)/l_j)^a g(t)\,dt.
+\]
+Equation (1) follows. The quadratic forms of the matrices in (2)--(3) integrate \(s q(s)^2\), \((1-s)q(s)^2\), \(q(s)^2\), or \(s(1-s)q(s)^2\) for suitable nonzero polynomials \(q\). They are all strictly positive.
+
+\section{Constructing densities from strict moments}
+We give a constructive proof of sufficiency, using standard interval moment and Gaussian quadrature ideas \cite{krein77}.
+
+\begin{lemma}
+A real vector \(m=(m_0,\ldots,m_d)\) satisfying (2) or (3) is the sequence of moments through degree \(d\) of a continuous nonnegative density on \([0,1]\) supported in a compact subinterval of \((0,1)\).
+\end{lemma}
+\begin{proof}
+Write \(\mathcal L(s^a)=m_a\). First suppose \(d=2r-1\), and denote the matrices in (2) by \(T,U\). The matrix \(P=T+U\) defines an inner product \(\langle p,q\rangle=\mathcal L(pq)\) on polynomials of degree at most \(r-1\). The operator \(J\) defined by
+\(\langle p,Jq\rangle=\mathcal L(spq)\) is self-adjoint and has spectrum in \((0,1)\) since \(0\prec T\prec P\). Moreover \(J^a1=s^a\) for \(0\le a\le r-1\). Thus \(1\) is cyclic for \(J\). Its \(r\) eigenvalues \(\xi_i\) are distinct and the weights \(w_i=\|\Pi_i1\|^2\) of their spectral projections are positive. For \(a+b\le2r-2\), \(a,b\le r-1\), the spectral expansion of \(\langle J^a1,J^b1\rangle\) gives the corresponding moment; the last moment is \(\langle s^{r-1},Js^{r-1}\rangle\). Therefore
+\[
+ m_a=\sum_{i=1}^{r} w_i\xi_i^a,\qquad 0\le a\le 2r-1. \tag{4}
+\]
+Whenever \(T-hP\succ0\) and \((1-h)P-T\succ0\), the nodes are in \((h,1-h)\).
+
+Now suppose \(d=2r\). Set
+\[
+ A=[m_{a+b+1}]_{a,b=0}^{r-1},\quad
+ B=[m_{a+b}-m_{a+b+1}]_{a,b=0}^{r-1}.
+\]
+Both are positive definite by (3), because
+\(s q^2=s(1-s)q^2+(s q)^2\), and the analogous identity holds for \(1-s\).
+Let \(a=(m_{r+1},\ldots,m_{2r})^{\mathsf T}\), and
+\(b=(m_r-m_{r+1},\ldots,m_{2r-1}-m_{2r})^{\mathsf T}\).
+By Schur complements the extension \(z=m_{2r+1}\) satisfies (2) at the next order precisely if
+\[
+ a^{\mathsf T}A^{-1}a<z<m_{2r}-b^{\mathsf T}B^{-1}b. \tag{5}
+\]
+The interval is nonempty. Indeed, the difference between its upper and lower endpoints is the attained minimum of
+\(\mathcal L(sp^2+(1-s)q^2)\) over monic polynomials \(p,q\) of degree \(r\), as is seen by completing the two positive definite squares in their lower coefficients. The top-degree terms cancel, so the expression uses only the known moments. The identity
+\[
+ sp^2+(1-s)q^2=(sp+(1-s)q)^2+s(1-s)(p-q)^2
+\]
+shows that the minimum is strictly positive by (3): the first squared polynomial has degree at most \(r\), and the second has degree at most \(r-1\); they cannot both vanish. Choose the midpoint in (5) and apply the odd-degree argument.
+
+It remains to turn the quadrature measure into a genuine density without altering its moments. Work with the odd vector, extended if necessary, with last index \(D\). Put
+\[
+ \phi_h(v)=h^{-2}(h-|v|)_+,\qquad \mu_b(h)=\int v^b\phi_h(v)\,dv .
+\]
+Thus \(\mu_0=1\), the odd moments are zero and
+\(\mu_b(h)=2h^b/((b+1)(b+2))\) for even \(b\).
+For \(a=0,\ldots,D\) define recursively
+\[
+ \widetilde m_a=m_a-\sum_{b=1}^{a}{a\choose b}\mu_b(h)\widetilde m_{a-b}.
+\]
+These transformed moments tend to \(m_a\) as \(h\downarrow0\).
+For sufficiently small \(0<h<1/2\), the corresponding matrices satisfy
+\(\widetilde T-h\widetilde P\succ0\) and
+\((1-h)\widetilde P-\widetilde T\succ0\). Dyadic halving finds such an \(h\) by strictness and continuity. Apply (4) to the transformed moments, obtaining positive weights and nodes \(\xi_i\in(h,1-h)\). The continuous density
+\[
+ \rho(s)=\sum_i w_i\phi_h(s-\xi_i)
+\]
+vanishes near both endpoints. Its moment of degree \(a\le D\) is
+\(\sum_{b=0}^a {a\choose b}\mu_b(h)\widetilde m_{a-b}=m_a\)
+by the binomial formula. This proves the lemma.
+\end{proof}
+
+To finish the theorem, take a feasible system (1)--(3). Choose a common \(\varepsilon>0\) sufficiently small so that every residual vector
+\[
+ m'_{j,a}=m_{j,a}-\varepsilon l_j/(a+1)
+\]
+still satisfies the strict local tests. There are finitely many matrices, so this is possible and dyadic halving terminates. Apply the lemma to each residual vector to obtain \(\rho_j\) vanishing near the endpoints, and define on each cell
+\[
+ g(t)=\varepsilon+l_j^{-1}\rho_j((t-x_j)/l_j).
+\]
+These definitions coincide at knots. The resulting \(g\) is continuous and \(g\ge\varepsilon\), and substitution shows that its cell moments are exactly \(m_j\). Hence (1) gives the original equations.
+
+For completeness, recovering the interpolant amounts to \(k\)-fold integration of \(k!g\), then adding a polynomial of degree at most \(k-1\) to match the first \(k\) values. With the normalized \(B_i\) and ordinary divided differences, the Peano formula is
+\(
+ f[x_i,\ldots,x_{i+k}]=(k!)^{-1}\int B_i f^{(k)}
+\)
+(the printed equation (2.1) in \cite{ivanov85} omits this factor). This identity follows by taking the divided difference of Taylor's integral remainder. All consecutive divided differences agree, so agreement at the first \(k\) values propagates over all the remaining knots. This normalization does not change Problem~2a or its feasible set.
+
+\section{Exact decision and related work}
+Sylvester's criterion replaces each strict matrix condition by positivity of the leading principal minors. Together with (1), this is an explicit finite semialgebraic feasibility problem. Real-closed-field quantifier elimination \cite{bpr06} gives a terminating exact decision for rational or algebraic inputs; equivalently, for fixed \(k,N\) one can eliminate the moment variables and evaluate the resulting finite Boolean combination of polynomial signs in the knots and data by exact real arithmetic and comparisons. A feasible algebraic sample, if desired, followed by the above spectral and dyadic constructions gives the density. For arbitrary real coefficients, sample construction is understood with real-algebraic operations relative to those coefficients. Numerical conic feasibility is a useful alternative but is not itself a certified boundary decision.
+
+Ivanov's Theorem~1(c) already characterizes feasibility by strict positivity against B-spline combinations, and a generic quantifier-elimination decision follows from that characterization; we do not claim that consequence as new. Zwick \cite[pp.~3--7]{zwick86} treats existence through positive-functional extension and bounded-density duality. Pinkus and Wulbert \cite[\S6, p.~148]{pinkus05} characterize related moment-cone interiors and discuss the difficulty of constructing principal representations. The contribution here is a uniform, explicit sparse system of local moment matrices, with a construction of a strictly positive continuous density, rather than a new abstract existence theorem. It covers the whole stated \(k\ge4\) question. Locating the feasible boundary using only approximate numerical optimization, proving a polynomial bit-time bound, or giving a minimal-norm interpolant are not claimed. A targeted search of later literature and recent research archives found no matching explicit local test; the related classical moment criteria and exact decision machinery are credited.
+
+\section*{AI Usage}
+OpenAI Dot located and checked the original question and related literature, developed the local moment construction, and prepared the exposition.
+
+\section*{AI Reviewers}
+A different OpenAI Dot researcher independently checked the original printed question and normalization, the full odd- and even-degree moment argument, continuous density reconstruction, and scoped prior-art comparison. No formal-proof verification or independent human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
