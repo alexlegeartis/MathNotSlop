@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Annealed energy fluctuations of full-dimensional random-walk Metropolis (2012)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Beskos, Crisan and Jasra asked whether the annealed log-weight statistic of full-dimensional random-walk Metropolis in high dimension has the same weak limit as when the coordinate diffusion limits are used independently. We disprove this equivalence for a smooth Gaussian target and a fixed nonzero annealing span. A common Metropolis acceptance decision changes the relaxation of total energy. We derive the two distinct limiting variances and prove uniform integrability, so that equality in distribution is impossible. The proof combines a radial fluctuation estimate, a known quantitative spectral gap, and an adiabatic covariance argument. No assertion about failure of the broader stability conjecture is made.
+\end{abstract}
+\begin{slopquestion}
+Paraphrase: Does replacing the full-dimensional \(d\)-step random-walk Metropolis kernel at each of \(d\) bridges by the product of its scalar unit-time diffusion limits preserve the weak limit of the centered log-weight statistic?
+\slopquestionsource{\href{https://arxiv.org/pdf/1103.3965v2\#page=16}{Beskos--Crisan--Jasra, Section 6.2, Eq.~(34), p.~16, 18 April 2012}, published in 2014~\cite{bcj}.}
+\end{slopquestion}
+
+\section{Statement}
+The original question concerns the i.i.d.\ target without resampling. Take the log-density \(g(x)=-x^2/2\), the proposal scale \(l=1\), and \(\varepsilon=10^{-6}\). Put \(\phi(u)=1-\varepsilon+\varepsilon u\), \(\phi_n=\phi(n/d)\), and let \(Q_\phi=N(0,\phi^{-1}I_d)\).
+Write \(P_\phi\) for the full-dimensional Metropolis kernel with proposal \(x+Z/\sqrt d\), \(Z\sim N(0,I_d)\), and acceptance probability
+\[
+ A_\phi(v)=\min(1,e^{-\phi v/2}),\qquad
+ v=\|x+Z/\sqrt d\|^2-\|x\|^2.
+\]
+Let \(X_0\sim Q_{\phi_0}\) and \(X_n\mid X_{n-1}\sim P_{\phi_n}^{d}(X_{n-1},\cdot)\).
+The variable in Eq.~(34) becomes
+\[
+ W_d=-\frac1{2d}\sum_{n=1}^{d}\Big(\|X_{n-1}\|^2-\frac{d}{\phi_n}\Big).
+\]
+Its proposed surrogate \(W_d^*\) uses independent scalar transitions of duration one for the stochastic differential equation
+\[
+ dY_t=-\frac{a_\phi\phi}{2}Y_t\,dt+\sqrt{a_\phi}\,dB_t,\qquad
+ a_\phi=2\Phi(-b_\phi),\quad b_\phi=\frac{\sqrt\phi}{2},
+\]
+at each bridge, initialized with the same product Gaussian law. Here \(\Phi,\varphi\) denote the standard normal distribution function and density. This is the usual coordinate limit~\cite{rgg}; setting \(l=1\) also avoids any distinction between the printed and conventional powers of \(l\) in the source's Eq.~(33).
+
+\begin{theorem}
+Define
+\[
+ \kappa_\phi=2\phi\big[(1+b_\phi^2)\Phi(-b_\phi)
+                              -b_\phi\varphi(b_\phi)\big].
+\]
+Both \(W_d,W_d^*\) have uniformly bounded fourth moments. Their limiting variances are respectively
+\begin{align*}
+ V_R&=\frac12\int_0^1\phi(u)^{-2}
+                         \coth\!\left(\frac{\kappa_{\phi(u)}}{2}\right)du,\\
+ V_*&=\frac12\int_0^1\phi(u)^{-2}
+                         \coth\!\left(\frac{\phi(u)a_{\phi(u)}}{2}\right)du.
+\end{align*}
+They satisfy \(V_R>V_*\). Thus the two sequences cannot converge weakly to the same distribution, even after their respective mean centerings.
+\end{theorem}
+
+\section{The radial fluctuation mode}
+Put \(S=\|x\|^2\), \(s=S/d\), \(f_\phi=(S-d/\phi)/\sqrt d\).
+Under \(Q_\phi\), \(f_\phi\) has mean zero, variance \(2/\phi^2\), and bounded moments of each fixed finite order uniformly for \(\phi\in[1/2,1]\). These follow by expanding even centered chi-square moments; the chi-square exponential moment also gives exponential concentration of \(s\) about \(1/\phi\).
+
+By rotation invariance the proposed energy increment has the conditional law
+\[
+ D_d=1+2\sqrt s Z_1+E_d,\qquad E_d=d^{-1}\sum_{j=1}^d(Z_j^2-1).
+\]
+The function \(F_\phi(v)=vA_\phi(v)\) has bounded, globally Lipschitz first derivative, uniformly on the stated \(\phi\)-interval. A Taylor estimate yields
+\[
+ \big|{\mathbb E}F_\phi(D_d)-{\mathbb E}F_\phi(1+2\sqrt s Z_1)\big|
+ \le C/d.
+\]
+Indeed, the linear error from \(Z_2,\ldots,Z_d\) vanishes by independence, that from \(Z_1^2-1\) is \(O(d^{-1})\), and \({\mathbb E}E_d^2=2/d\).
+Set \(m_\phi(s)={\mathbb E}F_\phi(1+2\sqrt s Z_1)\).
+Differentiation of the normal density shows that its first two derivatives are bounded on compact subintervals of \(s>0\). At \(s_*=1/\phi\) the density of \(V=1+2Z_1/\sqrt\phi\) satisfies \(p(v)/p(-v)=e^{\phi v/2}\). Consequently \(p(v)A_\phi(v)\) is even and \(m_\phi(s_*)=0\). Taylor expansion gives, for any fixed \(p<\infty\),
+\[
+ d(P_\phi-I)f_\phi=m_\phi'(s_*)f_\phi+O_{L^p(Q_\phi)}(d^{-1/2}).       \tag{1}
+\]
+On \(s\in[1/2,4]\) the error is bounded by \(C(1+f_\phi^2)/\sqrt d\); outside this interval polynomial bounds and the exponential chi-square tail suffice.
+
+Self-adjointness and stationarity of \(P_\phi\) identify the derivative:
+\[
+ -\langle f_\phi,d(P_\phi-I)f_\phi\rangle
+   =\frac12{\mathbb E}[D_d^2A_\phi(D_d)]\longrightarrow
+     \frac12{\mathbb E}[V^2A_\phi(V)].
+\]
+Here the expectation is under equilibrium and the limit follows from moment bounds and \(s\to1/\phi\).
+By (1) and the known variance of \(f_\phi\),
+\[
+ -m_\phi'(s_*)=\frac{\phi^2}{4}\,{\mathbb E}[V^2A_\phi(V)]
+  =2\phi\big[(1+b_\phi^2)\Phi(-b_\phi)-b_\phi\varphi(b_\phi)\big].
+\]
+The last equality uses the even accepted density and integration of the truncated normal second moment. Also \({\mathbb E}A_\phi(V)=a_\phi\).
+Since \(\varphi(b)=\int_b^\infty z\varphi(z)\,dz>b\Phi(-b)\) for \(b>0\),
+\[
+ 0<\kappa_\phi<\phi a_\phi.                                           \tag{2}
+\]
+The rate \(\kappa_\phi\) agrees with the linearization of the deterministic Gaussian second-moment equation in Jourdain--Leli\`evre--Miasojedow~\cite[Lemma 1, Eq.~(20); Remark 3, Eq.~(30)]{jlm} after rescaling the proposal. We use its stronger stationary \(L^p\) approximate-mode formulation (1) for the annealed covariance, not just a deterministic law of large numbers.
+
+\section{Uniform mixing and a common trace}
+Andrieu, Lee, Power and Wang~\cite[Theorem 1 and Corollary 35]{alpw} give a dimension-dependent spectral gap for Gaussian-proposal Metropolis under strong convexity and smoothness. Applied here with both Hessian constants \(\phi\) and variance \(1/d\), it gives a gap at least \(c_0/d\), \(c_0=10^{-5}\), uniformly for \(\phi\in[1/2,1]\). In particular their explicit constant \(1.972\cdot10^{-4}\), times \(\phi e^{-2\phi}/d\), is at least this bound.
+
+Let \(B_d=\{S\le4d\}\), \(\nu_\phi=Q_\phi(\cdot\mid B_d)\); its discarded mass and all fixed polynomial tail moments are exponentially small. Let \(T_\phi\) be the trace of \(P_\phi\) on \(B_d\), meaning the transition to the first strictly subsequent visit there. It is reversible for \(\nu_\phi\) by path reversal. Its gap is at least that of \(P_\phi\): for a bounded function \(h\) on \(B_d\) extend it by its expected value at first entrance outside \(B_d\). For this extension \(H\), \(H=P_\phi H\) outside and \(P_\phi H=T_\phi h\) on \(B_d\). The Dirichlet form is \(Q_\phi(B_d)\mathcal E_{T_\phi}(h,h)\), and the variance is at least \(Q_\phi(B_d)\operatorname{Var}_{\nu_\phi}h\). Apply the original gap and approximation by bounded functions.
+
+These kernels have nonnegative spectrum. For \(P_\phi\) the accepted symmetric kernel in Lebesgue measure is the Gaussian proposal density \(q(y-x)\) times \(\min(p(x),p(y))\), where \(p\) is the target density. Express the minimum as the integral of products of superlevel indicators. The positive definiteness of Gaussian convolution and the nonnegative rejection term give positivity; approximation extends from bounded compactly supported functions. In the block decomposition for \(B_d\) and its complement \(C\), the trace is \(P_{BB}+\sum_{j\ge0}P_{BC}P_{CC}^{j}P_{CB}\), with each summand positive by adjointness and positivity of the compression. The integral series is absolutely convergent for bounded tests by the total return probability one, so the trace is positive as well. Hence \(K_n=T_{\phi_n}^d\) contracts centered stationary \(L^2(\nu_n)\), \(\nu_n=\nu_{\phi_n}\), by \(\rho=e^{-c_0}\); all stationary \(L^p\) norms contract by Jensen.
+
+Estimate (1) holds for the trace as well. Couple a single \(P_\phi\) move and the trace until first exit. The exit and its original-step polynomial moments under initial \(\nu_\phi\) are exponentially small, by stationarity under \(Q_\phi\); the final trace value has \(|f_\phi|\le C\sqrt d\). Jensen bounds the \(L^p\) difference of the two operators on \(f_\phi\) exponentially. Telescoping their powers, using stationary \(L^p\) contraction and \(0\le 1-\kappa_\phi/d\le1\) for large \(d\), gives
+\[
+ \|T_\phi^d f_\phi-r_\phi f_\phi\|_{p,\nu_\phi}=O(d^{-1/2}),
+ \qquad r_\phi=e^{-\kappa_\phi}.                                    \tag{3}
+\]
+This is uniform in \(\phi\). The trace is only a proof device; we remove it below.
+
+\section{Marginals and covariances under annealing}
+The ratio
+\[
+ R_n=\frac{d\nu_{n-1}}{d\nu_n}
+ =\frac{\exp(\varepsilon S/(2d))}
+        {{\mathbb E}_{\nu_n}\exp(\varepsilon S/(2d))}
+\]
+is bounded by \(B=e^{2\varepsilon}\). Also \(\|R_n-1\|_{p,\nu_n}=O(d^{-1/2})\), because the exponential on \([0,4d]\) has Lipschitz constant \(O(d^{-1})\) and the centered energy has \(L^p\) norm \(O(\sqrt d)\).
+Set \(q_0=\rho\sqrt B\); then \(q_0 B=e^{-c_0+3\varepsilon}<1\).
+
+Write \(U_{ij}=K_{i+1}\cdots K_j\) for the backward expectation and \(S_{ij}\) for its density adjoint relative to \(\nu_i,\nu_j\). One adjoint step is \(S_{n-1,n}h=K_n(R_nh)\). It preserves the integral, contracts mean-zero \(L^2\) by \(q_0\), and has \(L^\infty\) norm at most \(B\). For the mean projection \(\Pi_i\) under \(\nu_i\), Riesz--Thorin applied to \(S_{ij}(I-\Pi_i)\) gives \(L^4\) norm at most \(\sqrt2(q_0B)^{(j-i)/2}\) (interpolate \(q_0^{j-i}\) and \(2B^{j-i}\)). If \(h_j^{(i)}\) denotes the density at \(j\) of the trace chain begun at \(\nu_i\), then telescoping gives
+\[
+ h_j^{(i)}-1=\sum_{k=i+1}^j S_{kj} K_k(R_k-1).
+\]
+Every summand begins centered; summing the geometric estimates proves
+\[
+ \sup_{i\le j}\|h_j^{(i)}-1\|_{4,\nu_j}=O(d^{-1/2}).                 \tag{4}
+\]
+In particular all fixed moments of \(f_j=f_{\phi_j}\) under these marginals are bounded by H\"older and stationary moments. For the actual trace chain let \(\mu_j\) denote its marginal and \(h_j=h_j^{(0)}\); then \({\mathbb E}_{\mu_j} f_j=O(d^{-1/2})\).
+
+For the backward step use the quotient norm
+\(\|h\|_{2/\mathrm{const},\nu}=\inf_c\|h-c\|_{2,\nu}\).
+Changing measure and using mixing shows that it contracts by \(q_0\). Hence \((I-\Pi_i)U_{ij}\) has \(L^2\) norm at most \(q_0^{j-i}\) and \(L^\infty\) norm at most \(2\); interpolation gives \(L^p\) norm at most \(2^{1-2/p}q_0^{2(j-i)/p}\) for \(p\ge2\).
+
+Let \(Y_j=f_j(X_j)-{\mathbb E}_{\mu_j}f_j\) for this trace chain. For \(i\le j\), subtracting a constant from the backward factor in \(\int h_iY_iU_{ij}f_j\,d\nu_i\) and using \(\|h_iY_i\|_2=O(1)\) gives
+\[
+ |\operatorname{Cov}(f_i(X_i),f_j(X_j))|\le Cq_0^{j-i}.              \tag{5}
+\]
+For a fixed lag \(m\), (3) implies
+\[
+ U_{i,i+m}f_{i+m}=r_{\phi_i}^{m} f_i+O_{L^2(\nu_i),m}(d^{-1/2}).
+\]
+Indeed each backward change of measure costs at most \(\sqrt B\); the neighboring \(f\)'s differ by the deterministic \(O(d^{-1/2})\) and the \(r\)'s differ by \(O(d^{-1})\). Induction over the fixed lag proves the estimate uniformly in \(i\). By (4) and the variance of \(f_i\), the covariance is thus \(2\phi_i^{-2}r_{\phi_i}^m+O_m(d^{-1/2})\). Sum the covariances of \(Z_d=d^{-1/2}\sum_{j=0}^{d-1}f_j(X_j)\) over lags, using (5) for domination and Riemann sums at each fixed lag:
+\[
+ \lim_{d\to\infty}\operatorname{Var}Z_d
+ =2\int_0^1\phi(u)^{-2}\Big(1+2\sum_{m\ge1}e^{-m\kappa_{\phi(u)}}\Big)du.
+                                                                    \tag{6}
+\]
+
+\section{Fourth moments and removal of the trace}
+To justify inference from variances to weak limits, consider \(i\le j\le k\le l\).
+The backward \(L^8\) estimate, (4), and H\"older imply
+\[
+ \|{\mathbb E}[Y_l\mid X_k]\|_{4,\mu_k}\le Cq_0^{(l-k)/4}.
+\]
+Indeed the backward factor after subtracting its \(\nu_k\) mean has this \(L^8(\nu_k)\) bound; changing to \(\mu_k\) costs a constant by its bounded density \(L^2\) norm, and subtracting the \(\mu_k\) mean costs at most another factor two. Hence \(|{\mathbb E}Y_iY_jY_kY_l|\le Cq_0^{(l-k)/4}\).
+Alternatively, condition from \(i\) to \(j\) on the function
+\(J(x)=Y_j(x){\mathbb E}_x[Y_kY_l]\).
+It has bounded \(L^2(\nu_j)\) norm by conditional Jensen, H\"older, and (4) applied to a chain started at \(\nu_j\). Subtracting a constant from \(U_{ij}J\) and using the backward \(L^2\) bound gives \(Cq_0^{j-i}\). Thus the absolute quadruple moment is bounded by \(C\theta^{\max(j-i,l-k)}\) for \(\theta=q_0^{1/4}<1\). Summing the two outer gaps costs a constant; the first index and middle gap cost at most \(d^2\). The fourth moment of the centered \(Z_d\) is therefore bounded. Its mean is \(O(1)\) by (4).
+
+The statistic is exactly \(W_d=-Z_d/2-\tfrac12(1/\phi_0-1)\) for either chain; the last term telescopes the deterministic centerings. Formula (6) gives \(V_R\) for the trace chain.
+
+Couple the true chain to the trace chain with common Gaussian proposals until accepted exit from \(B_d\), and couple their initial laws except on the exponentially small discarded mass. On entering bridge \(n\), the trace density relative to \(\nu_n\) is \(R_n h_{n-1}\), bounded in \(L^2\) by \(\sqrt B\|h_{n-1}\|_2\), and subsequent trace microsteps preserve that bound. The first-move exit probability under \(\nu_n\) is at most \(Q_{\phi_n}(B_d^c)/Q_{\phi_n}(B_d)\) by stationarity. Its conditional probability function has \(L^2(\nu_n)\) norm at most the square root of this exponentially small number. Cauchy--Schwarz and a union bound over \(d^2\) proposals show that coupling fails with probability at most \(Cd^2e^{-cd}\).
+The true maximal norm is bounded by
+\(\|X_0\|+d^{-1/2}\sum_{a=1}^{d^2}\|Z_a\|\), with polynomial \(L^p\) bounds for each fixed \(p\); the trace statistic is bounded by \(O(d)\). H\"older on the exceptional coupling event therefore transfers first, second, and fourth moments with \(o(1)\) errors. This proves the claimed limiting variance and moment bound for the unmodified chain.
+
+\section{Product diffusion and strict discrepancy}
+The independent OU surrogate is exactly the scalar Gaussian recursion at each coordinate
+\[
+ Y_{n+1}=\alpha_{n+1}Y_n+
+   \sqrt{(1-\alpha_{n+1}^{2})/\phi_{n+1}}\,G_{n+1},
+ \qquad \alpha_n=e^{-a_{\phi_n}\phi_n/2},
+\]
+where the innovations and initial coordinates are independent. If \(v_n\) is its coordinate variance, the recursion and \(\sup_n\alpha_n^2<1\) give \(v_n=\phi_n^{-1}+O(d^{-1})\) uniformly. Wick's identity gives the covariance of centered squared coordinates at \(i,j\) (\(i\le j\)) as
+\(2v_i^2\prod_{k=i+1}^j\alpha_k^2\).
+This is also the covariance of the normalized total-energy fluctuations, by coordinate independence. The same lag summation gives \(V_*\). The centered statistic is a Gaussian quadratic form, a sum \(\sum_m\lambda_m(G_m^2-1)\) of independent terms. Expanding its fourth moment gives at most \(15\) times the squared variance; its mean is bounded as \(v_n-\phi_n^{-1}=O(d^{-1})\).
+The scalar kernels satisfy the regularity used by the source: the Gaussian variance parameter is uniformly positive, the autoregressive coefficient is uniformly below one, and their derivatives in \(\phi\) are bounded. Compact-set minorization is immediate from the density. A sufficiently small exponential drift weight \(e^{\eta x^2}\) is contracted outside a compact set because
+\[
+ K_\phi e^{\eta x^2}=(1-2\eta\sigma_\phi^2)^{-1/2}
+ \exp\big(\eta\alpha_\phi^2 x^2/(1-2\eta\sigma_\phi^2)\big).
+\]
+Differentiation of the density in \(\phi\) contributes a polynomial of degree at most two, absorbed by the same strict exponent contraction, proving the weighted Lipschitz bound. Enlarge the compact set as needed for the source minorization/drift constants.
+
+By (2) and strict monotonic decrease of \(\coth\), \(V_R>V_*\). Uniform fourth moments imply uniform integrability of the squares and first moments; two sequences converging weakly to the same law must then have identical limiting variances. The stronger coupling suggested in the source is consequently impossible too. This refutes the Eq.~(34) equivalence even with strictly positive regular Gaussian density. The actual log-weights differ by a fixed nonzero factor \(1-\phi_0\) and deterministic terms, so the obstruction remains.
+
+\section*{Related Work}
+The independent-coordinate limit~\cite{rgg,mps}, deterministic collective relaxation~\cite{jlm}, related stationary radial scaling~\cite{sr}, and high-dimensional SMC results~\cite{bcjw,arw} are not disputed: the missing quantity is the annealed aggregate fluctuation under the common accept/reject decision. The result asserts neither a full central limit theorem for the true chain nor failure of general SMC stability.
+
+\section*{AI Usage}
+OpenAI Dot selected and checked the historical question, developed the proof, and researched related work.
+\section*{AI Reviewers}
+A separate OpenAI Dot review checked the exact primary statement, the radial fluctuation calculation, trace gap, adiabatic covariance and fourth-moment estimates, and scoped priority. No human or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

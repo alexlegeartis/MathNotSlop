@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={A Nonrecursive Bijection for Even-Vertex and Descent Sets (2006)},pdfauthor={Alexey Kravatskiy}}
+\title{A Nonrecursive Bijection for Even-Vertex and Descent Sets (2006)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Br\"and\'en gave a recursive bijection between the even-vertex sets of increasing unordered trees associated with permutations and descent sets, and asked for a nonrecursive bijection. We give one in the reverse direction: alternating gaps between record minima of each suffix determine the Lehmer ranks of the image. An insertion identity proves bijectivity and preservation of the specified sets of positions.
+\end{abstract}
+
+\section*{Question}
+Given a permutation $\eta$, form an increasing unordered tree with a special root $0$. The parent of a letter is the first smaller letter to its right, or $0$ if none exists. The height of a vertex is its distance in edges from the root, and $\operatorname{EV}(\eta)$ is the set of positions of the letters at even height. Write
+\[
+  \operatorname{Des}(\pi)=\{i:\pi_i>\pi_{i+1}\}
+\]
+for the usual descent set. Br\"and\'en \cite{branden2006,branden2008} proves $\operatorname{EV}(\Theta(\pi))=\operatorname{Des}(\pi)$ by a recursive construction $\Theta$ and explicitly asks for a bijection not defined recursively (after Theorem~8.1 in Section~8 of the original 2006 preprint; p.~528 of the published paper).
+
+\begin{slopquestion}
+Find \textquotedblleft a bijection which is not defined recursively and which proves Theorem 8.1\textquotedblright.
+\slopquestionsource{\href{https://ar5iv.labs.arxiv.org/html/math/0610185v1\#S8.p5.1}{Br\"and\'en, Section~8 (2006)}, and p.~528 (2008).}
+\end{slopquestion}
+\begin{theorem}
+For every $n\ge1$ there is an explicitly defined nonrecursive bijection $\Phi:S_n\to S_n$ such that
+\[
+  \operatorname{Des}(\Phi(\eta))=\operatorname{EV}(\eta)
+       \qquad(\eta\in S_n).
+\]
+\end{theorem}
+
+\section*{The map}
+For a word $a$ of $m>0$ distinct letters, replace the letters by their ranks in $a$. Let
+\[
+ b_1>b_2>\cdots>b_k=1
+\]
+be the successive left-to-right record minima, and put $b_0=m+1$. Define the following statistic directly:
+\[
+ E(a)=\sum_{\substack{1\le j\le k\\k-j\ \mathrm{even}}}(b_{j-1}-b_j),
+ \qquad E(\varnothing)=0.
+\]
+For $\eta=\eta_1\cdots\eta_n$, set
+\[
+ e_i=E(\eta_i\cdots\eta_n),\qquad r_i=n-i+2-e_i .
+\]
+We will show that $1\le r_i\le n-i+1$. Write $c_{i,r}$ for the cycle $(i,i+1,\ldots,i+r-1)$, with the length-one cycle the identity. With ordinary function composition convention, define
+\[
+ \Phi(\eta)= c_{1,r_1}^{-1} c_{2,r_2}^{-1}\cdots c_{n,r_n}^{-1}.
+\]
+This finite product is determined by the gap sums on the input suffixes. Equivalently, $r_i$ is the rank of the $i$th letter of $\Phi(\eta)$ within its suffix: starting with the identity, right-composition with $c_{i,r_i}^{-1}$ moves the $r_i$th remaining letter to position $i$ while preserving the relative order of the remaining letters. These one-based Lehmer ranks parametrize all permutations bijectively.
+
+\section*{Proof}
+For a standardized word $a$ of length $m$, let $a_s$ be obtained by prepending a letter of rank $s\in[m+1]$ (increasing the old ranks at least $s$ by one). Let $\chi_a(s)$ be the indicator that the new letter is at even height. When $s=1$, its parent is the root. When $b_j<s\le b_{j-1}$, the parent is the $j$th record minimum of $a$. The chain of next-smaller parents of this record minimum consists of the subsequent record minima, followed by the root. Its height is therefore $k-j+1$, so $\chi_a(s)=1$ precisely when $k-j$ is even. This proves
+\[
+ E(a)=\sum_{s=1}^{m+1}\chi_a(s).
+\]
+It also holds for the empty word, whose only possible new letter has height one.
+
+Prepending a letter does not alter any of the old vertices' parents or heights. Consider prepending a second letter of rank $t\in[m+2]$ to $a_s$. If $t\le s$, its first possible parent is among the letters of $a$, with exactly the same parent test as for $\chi_a(t)$. If $t>s$, its parent is the first letter of $a_s$, so its height is even precisely when $\chi_a(s)=0$. Hence
+\begin{equation}\label{update}
+ E(a_s)=\sum_{t=1}^{s}\chi_a(t)
+           +(m+2-s)(1-\chi_a(s)).
+\end{equation}
+For even-height choices of $s$ this is the number of such choices up to $s$. In increasing order these values are $1,\ldots,E(a)$. For the other choices, it equals $m+2$ minus the number of odd-height choices up to $s$; these values are $m+1,m,\ldots,E(a)+1$. Thus
+\begin{equation}\label{rank}
+ s\longmapsto E(a_s)
+ \quad\text{is a bijection of }[m+1],
+ \qquad
+ \chi_a(s)=1\ \Longleftrightarrow\ E(a_s)\le E(a).
+\end{equation}
+In particular every nonempty word of length $m+1$ has $1\le E\le m+1$.
+
+It follows that the $r_i$ are admissible suffix ranks. Moreover, every admissible rank tuple has a unique preimage: it specifies the suffix gap values $e_i=n-i+2-r_i$. Given a standardized suffix, \eqref{rank} determines the unique rank of the preceding letter having the specified next gap value. Induction on the suffix length, beginning with the empty suffix, proves existence and uniqueness. This inductive argument proves bijectivity; the definition of $\Phi$ itself is the direct formula above.
+
+The height of the letter $\eta_i$ depends only on its suffix. Applying \eqref{rank} to the actual prepending of $\eta_i$ gives, for $i<n$,
+\[
+ i\in\operatorname{EV}(\eta)
+ \ \Longleftrightarrow\ e_i\le e_{i+1}
+ \ \Longleftrightarrow\ r_i>r_{i+1}.
+\]
+For the suffix ranks of any permutation $\pi$, $r_i>r_{i+1}$ holds exactly when $\pi_i>\pi_{i+1}$: if $\pi_i>\pi_{i+1}$ there is at least one additional smaller letter, whereas if $\pi_i<\pi_{i+1}$ the number of smaller letters cannot increase. The last letter of $\eta$ has height one, and neither set contains the last position. This proves the theorem.
+
+The map is not simply Br\"and\'en's inverse. For $\eta=213$ the gap values are $(1,2,1)$, giving ranks $(3,1,1)$ and $\Phi(213)=312$. The minimum-split construction $\Theta$ fixes $312$, since its two side words each have length one. Thus $\Theta\circ\Phi$ is not the identity.
+
+\section*{Related Work and Scope}
+The equidistribution itself and the original recursive bijection are due to Br\"and\'en \cite{branden2006,branden2008}. The result here supplies the requested nonrecursive bijection in the equivalent direction from even-vertex sets to descent sets; its inverse gives the direction of Theorem~8.1. It concerns the increasing tree and the position sets of Section~8, not the different tree statistic of Section~7 or the conjectures of Section~10.
+
+\section*{AI Usage}
+OpenAI Dot developed the direct gap-sum construction and proof and located the original question.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical argument, the exact source statement, and available related literature. No formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
