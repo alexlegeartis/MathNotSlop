@@ -28,7 +28,7 @@ The lower equality model $C$ has genuine circular arcs for every $w>0$. For $w<D
 
 # Related Work
 
-Both perimeter endpoints were proved by Kubota (1923). Dumitrescu et al., [arXiv:math/0407135v2](https://arxiv.org/pdf/math/0407135v2#page=8), p. 8, and Eq. (14), p. 24, explicitly attribute the lower inequality and cap minimizer and the upper inequality to Kubota. The upper inequality also appears in Dumitrescu, Jiang and Tóth (2014), Lemma 9. Thus the original Bieri question had an earlier answer. This note gives a unified proof, the attainable interval and an equality criterion through central symmetrals; it is not counted as a new solution.
+Both perimeter endpoints were proved by Kubota (1923). Dumitrescu et al., [arXiv:math/0407135v2](https://arxiv.org/pdf/math/0407135v2#page=8), p. 8, and Eq. (14), p. 24, explicitly attribute the lower inequality and cap minimizer and the upper inequality to Kubota. The upper inequality also appears in Dumitrescu, Jiang and Tóth (2014), Lemma 9. Thus the original Bieri question had an earlier answer. Santaló (1961), p. 89 and §11 pp. 101–102, already gave the sharp bounds and complete attainable diagram, citing Bonnesen–Fenchel (1934), pp. 80–81. This note retains a unified proof and central-symmetral equality criterion, without claiming mathematical novelty.
 
 # AI Usage
 
@@ -63,3 +63,7 @@ Gruber, P. M., and R. Schneider. 1979. “Problems in Geometric Convexity.” In
 Kubota, T. 1923. “Einige Ungleichheitsbeziehungen über Eilinien und Eiflächen.” *Science Reports of the Tôhoku Imperial University*, 12:45–65.
 
 Dumitrescu, Adrian, Annette Ebbers-Baumann, Ansgar Grüne, Rolf Klein, and Günter Rote. 2006. “On the geometric dilation of closed curves, graphs, and point sets.” *Computational Geometry* 36:16–38. [DOI](https://doi.org/10.1016/j.comgeo.2005.07.004); [arXiv:math/0407135v2](https://arxiv.org/abs/math/0407135v2).
+
+Santaló, Luis A. 1961. “Sobre los sistemas completos de desigualdades entre tres elementos de una figura convexa plana.” *Mathematicae Notae* 17:82–104. [Article PDF](https://ciaem-iacme.org/wp-content/uploads/2019/05/Sobre-los-sistemas-completos-de-desigualdades-entre-tres-elementos-de-una-figura-convexa-plana.pdf).
+
+Bonnesen, Tommy, and Werner Fenchel. 1934. *Theorie der konvexen Körper*. Springer. [DOI](https://doi.org/10.1007/978-3-642-47404-0).
