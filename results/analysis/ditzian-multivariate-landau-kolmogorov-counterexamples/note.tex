@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\slopcredit{Research led by OpenAI Dot}
+\hypersetup{pdftitle={A counterexample to the multivariate Landau--Kolmogorov conjecture (2000)},pdfauthor={Alexey Kravatskiy}}
+\title{A counterexample to the multivariate Landau--Kolmogorov conjecture}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Ditzian conjectured in 2000 that the sharp supremum-norm constants in the multivariate Landau--Kolmogorov inequality agree with the corresponding one-dimensional constants. We disprove this already in dimension four for derivative order \(2n-1\) and all sufficiently large \(n\), even for a repeated derivative in one coordinate. We also show that the multivariate constants are unbounded as the dimension and order vary, answering the associated uniform-boundedness question negatively. Both arguments use the same limiting Gaussian convolution formula.
+\end{abstract}
+
+\section{Original question}
+For \(0<k<2n\), let \(C_d(n,k,p)\) denote the sharp constant in
+\[
+ \|\partial_{\xi_1}\cdots\partial_{\xi_k}f\|_{L^p(\mathbb R^d)}
+ \le C_d(n,k,p)\|\Delta^n f\|_{L^p(\mathbb R^d)}^{k/(2n)}
+ \|f\|_{L^p(\mathbb R^d)}^{1-k/(2n)},
+\]
+where the directions \(\xi_i\) are Euclidean unit vectors. Ditzian's notation suppresses \(d\). Existence of finite constants for \(k<2n\) was established in \cite{ditzian89}. He conjectured:
+\begin{slopquestion}
+\textquotedblleft{}I conjecture that \(C(n,k,\infty)=K(2n,k,L_\infty(\mathbb R))\).\textquotedblright
+\slopquestionsource{Ditzian, Conjecture (B), \cite[p.~17]{ditzian00}, \href{https://files.ele-math.com/articles/mia-03-02.pdf\#page=3}{original page}.}
+\end{slopquestion}
+Here \(K(N,k,L_\infty(\mathbb R))\) is the corresponding one-dimensional constant with derivative order \(N\). On the next page, he also conjectured that the constants for \(1\le p\le\infty\), \(k<2n\), are \textquotedblleft{}bounded by a constant independent of \(k,n,d\) and \(p\)\textquotedblright{} \cite[p.~18]{ditzian00}. The same article credits Timofeev's sharp value \(\sqrt2\) for \(n=k=1,p=\infty\).
+
+\begin{theorem}
+\leavevmode
+\begin{enumerate}
+\item For every sufficiently large \(n\),
+\[
+ C_4(n,2n-1,\infty)>K(2n,2n-1,L_\infty(\mathbb R)).
+\]
+The counterexamples use repeated differentiation in a single coordinate.
+\item For every integer \(M\ge1\) and \(0<\varepsilon<1\), if
+\(D\ge 200M^2/\varepsilon\) is an integer, then
+\[
+ \liminf_{n\to\infty} C_{D+1}(n,2n-1,\infty)
+ \ge (1-\varepsilon)\sum_{m=1}^M\frac1m.
+\]
+In particular the constants are unbounded as \(d,n\) vary.
+\end{enumerate}
+\end{theorem}
+
+\section{A Gaussian limit}
+For \(s>0\), let \(P_s\) denote Gaussian convolution in \(\mathbb R^D\) with density
+\[
+ G_s(y)=(4\pi s)^{-D/2}\exp(-|y|^2/(4s)),
+\]
+and put \(P_0b=b\).
+
+\begin{lemma}
+Let \(g(x,y)=\sum_{m=1}^M b_m(y)\sin(mx)\) be real, with \(\|g\|_\infty\le1\), and each \(b_m\) smooth and bounded together with all derivatives. Then
+\[
+ \liminf_{n\to\infty} C_{D+1}(n,2n-1,\infty)
+ \ge L_D(g):=\sum_{m=1}^M\frac1m(P_{1/m^2}b_m)(0).
+ \tag{1}
+\]
+\end{lemma}
+
+\begin{proof}
+The conclusion is immediate if \(L_D(g)\le0\), so assume otherwise. Set
+\[
+ u_{n,m}(y)=\frac1{(n-1)!}\int_0^\infty
+ t^{n-1}e^{-m^2t}(P_{t/n}b_m)(y)\,dt .
+\]
+Gaussian averaging gives
+\[
+ (m^2-\Delta_y/n)^n u_{n,m}=b_m,\qquad
+ \|u_{n,m}\|_\infty\le m^{-2n}\|b_m\|_\infty .
+\]
+Indeed, \(R b=\int_0^\infty e^{-m^2t}P_{t/n}b\,dt\) satisfies \((m^2-\Delta_y/n)Rb=b\) by integrating the negative time derivative of the integrand. The Gaussian convolution identity \(P_sP_t=P_{s+t}\) yields \(R^n b=u_{n,m}\) by Fubini, with the factor \(t^{n-1}/(n-1)!\). All spatial derivatives pass under the integrals because those of \(b_m\) are bounded.
+
+Define a test function on Euclidean space by
+\[
+ f_n(x,z)=\sum_{m=1}^M u_{n,m}(z/\sqrt n)\sin(mx),\qquad z\in\mathbb R^D.
+\]
+It is smooth and bounded, with
+\[
+ \Delta^nf_n(x,z)=(-1)^n g(x,z/\sqrt n),\qquad
+ \|f_n\|_\infty\le A:=\max\left(1,\sum_{m=1}^M\|b_m\|_\infty\right).
+\]
+In particular \(\|\Delta^nf_n\|_\infty\le1\).
+
+Let \(T_{n,m}\) be gamma distributed, with shape \(n\) and rate \(m^2\). Differentiating the sine factors gives
+\[
+ (-1)^{n-1}\partial_x^{2n-1} f_n(0,z)
+ =\sum_{m=1}^M\frac1m
+       \mathbb E[(P_{T_{n,m}/n}b_m)(z/\sqrt n)].
+\]
+The mean and variance of \(T_{n,m}/n\) are \(1/m^2\) and \(1/(nm^4)\). The heat equation gives
+\(\|P_sb-P_tb\|_\infty\le |s-t|\|\Delta b\|_\infty\).
+Hence
+\[
+ \left\|\mathbb E P_{T_{n,m}/n}b_m-P_{1/m^2}b_m\right\|_\infty
+ \le \frac{\|\Delta b_m\|_\infty}{m^2\sqrt n}.
+\]
+It follows that the sign-adjusted derivative at \((0,0)\) tends to \(L_D(g)>0\). Since \(A\) is independent of \(n\) and \(A^{1/(2n)}\to1\), the defining inequality for \(C_{D+1}(n,2n-1,\infty)\) applied to \(f_n\) proves (1).
+\end{proof}
+
+\section{Unbounded constants}
+Fix \(M,\varepsilon,D\) as in the theorem, and let \(\delta=1/(10M)\), \(r_m=\sqrt{2D}/m\). The annuli
+\[
+ (1-2\delta)r_m<|y|<(1+2\delta)r_m,\qquad 1\le m\le M,
+\]
+are disjoint: adjacent radii satisfy the required strict inequality because \(2\delta(2m+1)<1\).
+Choose smooth radial \(0\le b_m\le1\), supported in these annuli and equal to one on the narrower annuli
+\((1-\delta)r_m\le |y|\le(1+\delta)r_m\).
+Thus the function \(g=\sum b_m\sin(mx)\) has supremum norm at most one.
+
+If \(Z_m\) has density \(G_{1/m^2}\), then \(m^2|Z_m|^2/2\) is chi-squared with \(D\) degrees of freedom, of mean \(D\) and variance \(2D\). By Chebyshev's inequality,
+\[
+ \Pr\left(\left|\frac{m^2|Z_m|^2}{2D}-1\right|\le\delta\right)
+ \ge1-\frac2{D\delta^2}\ge1-\varepsilon.
+\]
+This event implies \(\bigl||Z_m|/r_m-1\bigr|\le\delta\), hence \(b_m(Z_m)=1\). Consequently \((P_{1/m^2}b_m)(0)\ge1-\varepsilon\), and (1) proves the stated harmonic-sum lower bound. The dimension is fixed for each chosen \(M,\varepsilon\) as \(n\) tends to infinity. Taking \(M\) arbitrarily large disproves the uniform bound.
+
+\section{A counterexample in dimension four}
+For the comparison, Kolmogorov's classical sharp theorem \cite{kolmogorov39,goncharov12} gives
+\[
+ K(2n,2n-1,L_\infty(\mathbb R))
+ =\frac{\pi/2}{F_{2n}^{1/(2n)}}<\frac{\pi}{2},
+ \qquad
+ F_j=\frac4\pi\sum_{r=0}^\infty
+          \frac{(-1)^{r(j+1)}}{(2r+1)^{j+1}}.
+ \tag{2}
+\]
+Indeed the perfect spline of order \(2n\) has norm \(F_{2n}\), highest derivative of norm one, and derivative of order \(2n-1\) of norm \(F_1=\pi/2\). The alternating series gives \(F_{2n}\ge(4/\pi)(1-3^{-(2n+1)})>1\).
+
+We construct a finite trigonometric sum with \(D=3\) and \(L_3(g)>\pi/2\). For a smooth \(2\pi\)-periodic function \(h(s,y)\), odd in \(s\) and compactly supported in \(y\) away from zero, its sine coefficients define an absolutely convergent extension of \(L_3\). Substituting these coefficients into (1) gives
+\[
+ L_3(h)=\frac{2}{\pi(4\pi)^{3/2}}
+ \int_0^\pi\int_{\mathbb R^3} h(s,y)\,\mathcal K(s,y)\,dy\,ds,
+\]
+where
+\[
+ \mathcal K(s,y)=\sum_{m=1}^\infty
+ m^2e^{-m^2|y|^2/4}\sin(ms).
+\]
+The interchange is justified by uniform absolute convergence on the transverse support of \(h\) (bounded away from zero). At \(s=\pi/2\), \(|y|^2=\log2\), one has
+\[
+ \mathcal K(\pi/2,y)
+ =2^{-1/4}\sum_{j=0}^\infty
+ (-1)^j(2j+1)^2 2^{-j(j+1)}
+ \le 2^{-1/4}\left(1-\frac94+\frac{25}{64}\right)<0.
+\]
+The last bound follows from the alternating-series estimate, as the absolute terms decrease for \(j\ge1\). By continuity of \(\mathcal K\) for \(y\ne0\), choose a nonzero smooth \(h\) supported in a small open neighborhood of this point within \(0<s<\pi\), with \(0\le h\le1\) there, and extend it oddly and periodically in \(s\). Then \(L_3(h)<0\).
+
+On the other hand \(g_0(s)=\operatorname{sign}(\sin s)\), independent of \(y\), has sine coefficients \(4/(\pi m)\) for odd \(m\) and zero otherwise. The defining series gives \(L_3(g_0)=\pi/2\). Thus \(g=g_0-h\) satisfies \(\|g\|_\infty\le1\) and \(L_3(g)>\pi/2\).
+
+Let \(g_J\) be the Fej\'er means in the periodic variable \(s\). They are finite odd sine sums with supremum norm at most one, since the averaging kernel is positive. Their coefficients are constants plus smooth bounded functions of \(y\) with bounded derivatives. The series defining \(L_3(g)\) is absolutely summable: the contribution of \(g_0\) is proportional to \(\sum m^{-2}\), and the sine coefficients of the smooth \(h\) decay uniformly faster than any power of \(m\). Hence \(L_3(g_J)\to L_3(g)\). Fix \(J\) such that \(L_3(g_J)>\pi/2\). Inequality (1) and (2) now prove the strict counterexample in dimension four for every sufficiently large \(n\).
+
+The argument extends to any \(d\ge4\) by making the functions independent of the additional coordinates. It makes no claim about dimensions two and three or about the optimal multivariate constants.
+
+\section{Related Work}
+Ditzian's earlier multivariate inequality \cite{ditzian89} establishes existence of the interpolation constants for each admissible pair of orders. His 2000 paper \cite{ditzian00} explicitly asks whether they coincide with the one-dimensional sharp constants and whether there is an all-parameter uniform bound. The one-variable perfect-spline formula is classical \cite{kolmogorov39,goncharov12}. A later result of Babenko et al.\ \cite{babenko24} gives sharp inequalities involving gradient norms and seminorms on convex cones, a different formulation from the iterated Laplacian in (B). Neither Conjecture (A) nor (C) in \cite{ditzian00} is addressed here.
+
+\section*{AI Usage}
+OpenAI Dot located and checked the original question, developed the Gaussian limit and radial-shell construction and the four-dimensional counterexample, and prepared the exposition.
+
+\section*{AI Reviewers}
+A different OpenAI Dot researcher independently checked the original statements on pages 17--18, the one-dimensional sharp benchmark, the Gaussian transfer, both counterexamples and their scope, and the scoped priority search. No formal-proof verification or independent human review is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
