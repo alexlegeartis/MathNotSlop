@@ -5,7 +5,7 @@ Research led by OpenAI Dot
 
 ## Abstract
 
-We construct explicit smooth, positively curved convex bodies in four-dimensional Euclidean space having equal surface areas of all corresponding three-dimensional orthogonal projections but unequal areas of a corresponding two-dimensional projection. This refutes Goodey's Problem 4 in the 2009 Banach Center proceedings. The support functions are arbitrarily small polynomial perturbations of the unit ball, and the equalities hold exactly rather than asymptotically.
+We construct explicit smooth, positively curved convex bodies in four-dimensional Euclidean space having equal surface areas of all corresponding three-dimensional orthogonal projections but unequal areas of a corresponding two-dimensional projection. This gives an explicit alternative counterexample to Goodey's Problem 4 in the 2009 Banach Center proceedings. The support functions are arbitrarily small polynomial perturbations of the unit ball, and the equalities hold exactly rather than asymptotically.
 
 ## Original question
 
@@ -181,7 +181,7 @@ Finally $h_-$ is even, whereas the odd part of $h_+$ is $2\varepsilon f$, a nonz
 
 Goodey [2] established injectivity results for Radon transforms of projection functions of centrally symmetric bodies and polytopes. His survey in the question's proceedings [3, pp. 15–18] discusses the Cauchy–Kubota identity and the connection with area measures and projection data. The general Grassmannian Radon transform has a known linear kernel, as the question itself notes. However, the existence of this kernel alone does not imply the existence of two projection functions of convex bodies with the same transform. The theorem supplies an explicit such pair.
 
-Further integral representations of projection functions are given by Goodey et al. [5]. Recent work [6] addresses log-concavity of Radon-induced convex-body operators, a different question. We found no earlier exact counterexample to Goodey's implication in the accessible subsequent literature and archives examined; some older full texts could not be retrieved. The result here concerns the four-dimensional question and does not address the separate one-ball problem or a classification for other dimensions.
+Further integral representations of projection functions are given by Goodey et al. [5]. Recent work [6] addresses log-concavity of Radon-induced convex-body operators, a different question. A prior draft, attributed to ChatGPT Plus and dated August 2026, was posted on Richard J. Gardner's research page [7]. Theorem 1 there covers every $n\ge4$ and $2\le i\le n-2$: bodies arbitrarily close to the ball have constant $i$-girth $V_i(K|u^\perp)$ but nonconstant $i$-brightness $V_i(K|E)$. For $(n,i)=(4,2)$, the surface area of the three-dimensional projection is twice its second intrinsic volume, so comparison with a ball of suitably chosen radius gives a counterexample to Goodey's implication as well. Gardner's September 14, 2026 update to *Geometric Tomography* reports the August 30 construction under Problem 3.7 [8, p. 9]. The draft uses an odd cubic perturbation and an implicit even correction; its Lemma 5 gives the same nonconstant coefficients, after specialization and normalization, as half of the polynomial $g$ used here. The present note instead gives two explicit polynomial support functions and an exact finite-parameter area difference, without solving an implicit equation. It is an alternative proof, not a claim of first resolution. Gardner describes the earlier answer as tentative, checked by ChatGPT Pro but still awaiting hand verification; we verified its implication and the mathematical argument in the four-dimensional case. The explicit pair in this note does not contain a ball, and we do not claim a dimension-by-dimension classification.
 
 ## AI Usage
 
@@ -189,7 +189,7 @@ OpenAI Dot led the mathematical derivation, verified the primary source and prep
 
 ## AI Reviewers
 
-A different OpenAI Dot researcher independently audited the full convexity and moment calculations, the exact printed question and the subsequent literature and priority scope. The audit confirmed the mathematical result and scoped source check. This does not constitute human peer review or formal verification.
+A different OpenAI Dot researcher independently audited the full convexity and moment calculations, the exact printed question and the subsequent literature and priority scope. The mathematical and source audit passed. A later independent OpenAI Dot review identified the earlier draft and corrected the priority assessment. These reviews do not constitute human peer review or formal verification.
 
 ## References
 
@@ -199,3 +199,6 @@ A different OpenAI Dot researcher independently audited the full convexity and m
 4. Rolf Schneider. *Convex Bodies: The Brunn–Minkowski Theory*, 2nd expanded ed., Encyclopedia of Mathematics and its Applications 151, Cambridge University Press, 2014. [DOI](https://doi.org/10.1017/CBO9781139003858).
 5. Paul Goodey, Wolfram Hinderer, Daniel Hug, Jan Rataj, Wolfgang Weil. *A flag representation of projection functions*. Advances in Geometry 17(3), 303–322, 2017. [DOI](https://doi.org/10.1515/advgeom-2017-0022), [arXiv:1502.06747](https://arxiv.org/abs/1502.06747).
 6. Leo Brauner, Oscar Ortega-Moreno, Franz E. Schuster. *Radon Transforms of Projection Functions and Aleksandrov-Fenchel Inequalities*. [arXiv:2610.18268v1](https://arxiv.org/abs/2610.18268v1), 13 October 2026.
+
+7. ChatGPT Plus (as attributed by R. J. Gardner). *Convex Bodies of Constant i-Girth Without Constant i-Brightness*. Draft, August 2026. [PDF](https://faculty.gardner.wwu.edu/problem3_7v3.pdf), [host page](https://faculty.gardner.wwu.edu/research.html).
+8. Richard J. Gardner. *Geometric Tomography, Second Edition: Corrections and Update*. Version 3.0, September 14, 2026. [PDF](https://faculty.gardner.wwu.edu/Update%20Version%203_0.pdf).

@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp entropy budgets for logarithmic height of growing trees (2015)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A growing rooted tree acquires one vertex at each step by drawing its parent from the existing vertices. Mehrabian (2015) proposed that logarithmic diameter should follow from sufficient entropy or relative-entropy proximity to uniform attachment. We give an exact necessary and sufficient condition on deterministic per-step entropy budgets guaranteeing logarithmic diameter uniformly over all adaptive attachment laws obeying those budgets. The key quantity is the sum of the largest allowed probabilities of individual parents. A depth-profile bound and a matching adaptive attachment at a deepest vertex establish the optimal worst-case order. Budgets of order \(1/t\) suffice at time \(t\), and simultaneous vanishing of both relative-entropy divergences and total variation distance is insufficient without a rate.
+\end{abstract}
+
+\begin{slopquestion}
+Does attachment \emph{close enough} to uniform, \emph{according to the Kullback-Leibler divergence or the Shannon entropy}, guarantee logarithmic height?
+\slopquestionsource{\href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/3bcb3ff9-fdd0-4605-9e83-5d4e5752eff0/content\#page=188}{Mehrabian, doctoral thesis (2015), Open Problem~8.2, p.~178}~\cite{mehrabian15}.}
+\end{slopquestion}
+The question does not prescribe a numerical closeness scale. We study its explicit entropy-closeness clause in the following precise sense: for a given deterministic sequence of per-step divergence budgets, when does \emph{every} attachment law obeying the budgets have logarithmic height? The laws may depend on the complete tree history, as in the original problem's example of attaching at a farthest vertex from the root. This is a universal guarantee over a class of laws, not a classification of individual attachment mechanisms. The italicized phrases in the question are excerpts from the source.
+
+\section{A bound on individual attachment probabilities}
+At time \(t\ge1\), let \(T_t\) be a tree on vertices \(1,\ldots,t\), rooted at vertex \(1\), and let \(\mathcal F_t\) denote the history through that time. The new vertex \(t+1\) is joined to one parent \(A_t\in\{1,\ldots,t\}\), with conditional probabilities
+\[
+ p_t(i)=\mathbb P(A_t=i\mid\mathcal F_t).
+\]
+Write \(H_n\) for the maximum graph distance of any vertex from the root in \(T_n\), and \(D_n\) for its graph diameter. Deterministically \(H_n\le D_n\le2H_n\).
+Suppose \(q_t\in[1/t,1]\) are deterministic numbers, and \(p_t(i)\le q_t\) for every \(i\), almost surely. Put
+\[
+ S_n=\sum_{t=1}^{n-1}q_t.
+\]
+We have \(q_1=1\), and \(S_n\ge\log n\) for \(n\ge2\).
+
+\begin{theorem}\label{thm:maximum}
+For every law satisfying these bounds and every integer \(h\ge1\),
+\[
+ \mathbb P(H_n\ge h)\le {S_n^h\over h!}.
+\]
+In particular \(H_n=O(S_n)\) eventually almost surely. If \(S_n=O(\log n)\), every such law has \(H_n=\Theta(\log n)\) eventually almost surely, and the constants in the order bounds can be chosen independently of the law. Conversely there is a single law satisfying the bounds for which
+\[
+ H_n\ge (1-o(1))S_n\quad\text{almost surely}.
+\]
+Thus the optimal worst-case order is \(S_n\), and \(S_n=O(\log n)\) is necessary and sufficient for a universal logarithmic-height guarantee (in probability as well as almost surely). The same order assertions hold for the diameter.
+\end{theorem}
+\begin{proof}
+Let \(Z_k(t)\) count the vertices of depth exactly \(k\) in \(T_t\). In particular \(Z_0(t)=1\) and \(Z_k(1)=0\) for \(k\ge1\). Given \(\mathcal F_t\), the new vertex has depth \(k\) precisely when its parent is one of the \(Z_{k-1}(t)\) vertices of depth \(k-1\). Hence
+\[
+ \mathbb E[Z_k(t+1)-Z_k(t)\mid\mathcal F_t]\le q_t Z_{k-1}(t).
+\]
+Summing in time and inducting on \(k\) gives
+\[
+ \mathbb EZ_k(n)\le
+ \sum_{1\le t_1<\cdots<t_k<n}\prod_{j=1}^k q_{t_j}
+ \le {S_n^k\over k!},
+\]
+where the empty product for \(k=0\) is one. The final inequality follows by expanding the \(k\)-th power of \(S_n\) and retaining terms with distinct indices. The event \(H_n\ge h\) implies \(Z_h(n)\ge1\), proving the stated probability bound. Taking \(h=\lceil e^2 S_n\rceil\) and using \(h!\ge(h/e)^h\) gives
+\(\mathbb P(H_n\ge h)\le e^{-h}\le n^{-e^2}\).
+Borel--Cantelli proves the eventual upper bound.
+
+Now assume \(S_n\le C\log n\) for all sufficiently large \(n\), with \(C\ge1\). Choose \(c\in(0,1/2)\) so small that \(c\log(eC/c)<1/2\), and set \(h=\lfloor c\log n\rfloor\). The event \(H_n\le h\) requires all \(n\) vertices to have depth at most \(h\), so
+\[
+ \mathbb P(H_n\le h)\le {1\over n}\sum_{j=0}^h\mathbb EZ_j(n)
+ \le {1\over n}\sum_{j=0}^h{(C\log n)^j\over j!}.
+\]
+For \(1\le j\le h\), the term is bounded by
+\(\exp(j\log(eC\log n/j))\le n^{c\log(eC/c)}\le n^{1/2}\).
+Indeed \(x\log(eC\log n/x)\) increases on \(0<x<C\log n\).
+The resulting probability bound \((h+1)n^{-1/2}\) tends to zero and is summable along \(n=2^m\), \(m\ge1\). By Borel--Cantelli and monotonicity of \(H_n\), it follows that \(H_n\ge(c/2)\log n\) eventually almost surely.
+
+For the converse, at time \(t\ge2\) give a deepest vertex \(v_t\) (using a deterministic rule to resolve ties) probability \(q_t\), and give each other vertex probability \((1-q_t)/(t-1)\). These latter probabilities are at most \(q_t\), because \(q_t\ge1/t\). At \(t=1\) attach to the root. Realize the choices of \(v_t\) using independent Bernoulli random variables \(B_t\) of means \(q_t\), with \(B_1=1\). Each such choice increases maximum depth by one, and other choices cannot decrease it. Therefore
+\[
+ H_n\ge\sum_{t<n}B_t.
+\]
+Since \(S_2=1\), the variance bound
+\[
+ \sum_{t\ge2}\frac{\operatorname{Var}(B_t)}{S_{t+1}^2}
+ \le \sum_{t\ge2}\frac{q_t}{S_{t+1}^2}
+ \le \sum_{t\ge2}\int_{S_t}^{S_{t+1}}s^{-2}\,ds=1
+\]
+shows that \(\sum_{t\ge1}(B_t-q_t)/S_{t+1}\) converges almost surely by the square-summable variance criterion. Kronecker's lemma gives
+\(\sum_{t<n}B_t/S_n\to1\) almost surely. In particular if \(S_n/\log n\) is unbounded, this one law has a diverging height-to-logarithm ratio along any subsequence where \(S_n/\log n\to\infty\), both almost surely and in probability. Combining with the upper bound proves all assertions. Here and below the almost-sure bounds hold for each law, rather than asserting a simultaneous event on a common probability space for an uncountable class of laws.
+\end{proof}
+
+\section{Forward relative entropy and Shannon entropy}
+Let \(u_t=(1/t,\ldots,1/t)\) be the uniform probability vector, let \(\log\) denote the natural logarithm, and write
+\[
+ K(p\|u_t)=\sum_{i=1}^{t}p_i\log(tp_i)=\log t-\mathcal H(p),
+ \qquad
+ \mathcal H(p)=-\sum_{i=1}^{t}p_i\log p_i ,
+\]
+using \(0\log0=0\). For \(y\in(0,1)\) and \(x\in[0,1]\), define the binary relative entropy
+\[
+ d(x\|y)=x\log(x/y)+(1-x)\log((1-x)/(1-y)).
+\]
+For each deterministic budget \(b_t\ge0\), suppose \(K(p_t\|u_t)\le b_t\) almost surely. Define \(q_1=1\) and
+\[
+ q_t=\max\{x\in[1/t,1]:d(x\|1/t)\le b_t\},\qquad t\ge2.
+ \tag{1}
+\]
+The function \(d(x\|1/t)\) is continuous and strictly increasing for \(x>1/t\). Consequently \(q_t=1/t\) for \(b_t=0\); \(q_t=1\) for \(b_t\ge\log t\); otherwise \(q_t\) is the unique root of \(d(q_t\|1/t)=b_t\) in \((1/t,1)\).
+
+\begin{corollary}\label{cor:entropy}
+The entropy-deficit budgets guarantee logarithmic height and diameter for every admissible law if and only if
+\[
+ \boxed{\displaystyle\sum_{t<n}q_t=O(\log n),\quad
+ q_t\ \text{given by (1)}.}
+\]
+All such laws have \(D_n=O(S_n)\) eventually almost surely, and a single admissible law attains \(D_n=\Theta(S_n)\) eventually almost surely.
+\end{corollary}
+\begin{proof}
+For a probability vector \(p\) having \(p_i=x\), the chain rule for relative entropy, grouping coordinate \(i\) against all the others, gives
+\(K(p\|u_t)\ge d(x\|1/t)\). The difference is \((1-x)\) times the relative entropy of the conditional law on the complement against its uniform law, and is zero for a uniform complement. The endpoint \(x=1\) also gives equality. Thus each coordinate is at most \(q_t\). Theorem~\ref{thm:maximum} gives the upper bounds and the logarithmic lower bound when the boxed condition holds. Its deepest-vertex construction has a uniform complement and therefore satisfies \(K(p_t\|u_t)=d(q_t\|1/t)\le b_t\) after every history. Its order \(S_n\) proves the converse.
+\end{proof}
+
+\paragraph{The pointwise scale.}
+If \(b_t=O(1/t)\), then \(q_t=O(1/t)\). In fact for \(a=tx\ge1\),
+\[
+ t\,d(x\|1/t)\ge a\log a-a+1,
+\]
+by applying \(\log z\ge1-1/z\) to the complementary logarithm (and continuity at \(x=1\)). The right hand side tends increasingly to infinity with \(a\); bounded \(t b_t\) therefore bounds \(tq_t\). In the opposite direction, if \(tb_t\to\infty\), then for every fixed \(A>1\) and \(t>A\),
+\[
+ d(A/t\|1/t)\le (A/t)\log A,
+\]
+so \(q_t\ge A/t\) eventually. Since \(A\) is arbitrary, \(S_n/\log n\to\infty\). For irregular budgets the summed criterion is exact; a pointwise condition is not necessary.
+
+\paragraph{Vanishing entropy deficits are not enough.}
+In particular, take \(q_t=t^{-1/2}\) in the deepest-vertex construction. The integral comparison \(S_n\sim2\sqrt n\) and Theorem~\ref{thm:maximum} give \(H_n,D_n=\Theta(\sqrt n)\) almost surely, despite the conditional entropy deficit
+\[
+ K(p_t\|u_t)=d(t^{-1/2}\|1/t)\le\frac{\log t}{2\sqrt t}\longrightarrow0
+ \qquad(t\ge2).
+\]
+The inequality holds after every history. The Shannon entropy approaches the maximum even in absolute difference, not just as a ratio, while the height is polynomial.
+
+\section{Reverse relative entropy and total variation}
+The other orientation of relative entropy leads to an equally exact criterion. Under budgets \(K(u_t\|p_t)\le b_t\), set \(q_1=1\) and define
+\[
+ \bar q_t=\max\{x\in[1/t,1]:d(1/t\|x)\le b_t\},\qquad t\ge2.
+\]
+For finite \(b_t\), this maximum is less than one, because the divergence tends to infinity as \(x\uparrow1\); it equals \(1/t\) when the budget is zero. An infinite budget is interpreted as no constraint. Grouping a coordinate with its complement in the reverse divergence again gives the maximum-coordinate bound, with equality for the uniform complement. Thus Theorem~\ref{thm:maximum} applies with \(S_n=1+\sum_{2\le t<n}\bar q_t\) for \(n\ge2\), establishing the same necessary and sufficient summed condition and matching worst-case order.
+Here the analogous inequality for \(a=tx\ge1\) is
+\[
+ t\,d(1/t\|x)\ge a-1-\log a,
+\]
+also from \(\log z\ge1-1/z\). It shows that \(b_t=O(1/t)\) suffices. For fixed \(A>1\) and \(t>A\),
+\[
+ d(1/t\|A/t)\le\frac{A-1}{t(1-A/t)} .
+\]
+This follows from dropping the first negative logarithm and using \(\log(1+y)\le y\) on the complement. If \(tb_t\to\infty\), then \(\bar q_t\ge A/t\) eventually for every \(A>1\); hence again the maximum allowable height is superlogarithmic. The preceding example with \(q_t=t^{-1/2}\) also satisfies
+\(K(u_t\|p_t)\le-\log(1-t^{-1/2})\to0\) for \(t\ge2\).
+Consequently both relative-entropy directions vanish simultaneously in that example.
+
+Finally the total variation distance \(d_{\mathrm{TV}}(p,u_t)=\frac12\sum_i|p_i-1/t|\) has exact maximum allowed coordinate \(\min(1,1/t+b_t)\) under a budget \(b_t\). The singleton event inequality gives the upper bound, and the uniform complement attains it. Theorem~\ref{thm:maximum} gives the same summed characterization. For the example just given, the total variation distance is \(t^{-1/2}-1/t\to0\). These are different proximity measures for the one original entropy-closeness proposal, not independent original questions.
+
+\section{Related Work}
+The uniform recursive tree's logarithmic height is classical~\cite{pittel94}. The depth-profile proof above extends the elementary increasing-label root-path product bound already used in Mehrabian's thesis~\cite[Lemma~3.3, pp.~35--36]{mehrabian15}, which in turn credits Frieze and Tsourakakis. A related path-counting argument appears in Mehrabian's own paper~\cite[Lemma~2.1]{mehrabian16}. Scaled attachment with an independent parent fraction~\cite{dff12} is a different model from arbitrary history-dependent attachment under deterministic divergence budgets. The mathematical tools used here are classical. The result is the exact universal budget characterization, including the uniform lower bound and matching adaptive extremizer, not a new general path-counting method, an exact leading constant for height, or a classification of individual attachment laws.
+
+\section*{AI Usage}
+OpenAI Dot developed the maximum-coordinate argument, the sharp entropy-budget characterization and the deepest-vertex construction, checked the original source and related literature, and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked the complete mathematical proof, the exact entropy-closeness clause and related work, with no mathematical corrections. No Lean or human certification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
