@@ -1,14 +1,17 @@
 # Weiss's Abel extension density conjecture (1994)
 
-**Proof, significance ★★★★.** [Weiss (1994), p. 43](https://www.researchgate.net/profile/George-Weiss/publication/227127333_Regular_linear_systems_with_feedback/links/09e4150fa87f0d95fc000000/Regular-linear-systems-with-feedback.pdf#page=21). The generator domain is dense in the strong Abel extension with its supremum resolvent norm; a logarithmically spread resolvent average converges in this norm.
+Research led by OpenAI Dot. Assisted by OpenAI Codex (GPT-6).
 
-Affirmative answer to the 1994 conjecture, under weaker graph-bounded Banach-space hypotheses. Same question restated 1995 and 2002; no result for the weak extension.
+Written by Alexey Kravatskiy.
 
-The historical $100 reward was offered for a solution; current availability and payment are unconfirmed.
+**Proof.** For every strongly continuous semigroup on a real or complex Banach space and every graph-bounded observation operator, the generator domain is dense in the strong Abel domain with [Weiss’s norm (5.9)](https://www.researchgate.net/profile/George-Weiss/publication/227127333_Regular_linear_systems_with_feedback/links/09e4150fa87f0d95fc000000/Regular-linear-systems-with-feedback.pdf#page=21). The proof covers every allowed real cutoff. It makes no assertion about weak limits.
 
-- [Proof](proof.md)
-- [PDF](note.pdf)
-- [LaTeX](note.tex)
-- [Bibliography](refs.bib)
+[Proof](proof.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [References](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No human peer review or formal verification is claimed.
+The 28 December 2026 revision replaces the logarithmic integral by finite sums. The original $100 offer appears on page 43 of Weiss’s article. Its current status is unverified.
+
+## Lean replay
+
+Lean 4.33.1 checks the full density theorem, including the semigroup estimates and convergence of the finite averages uniformly in the real observation parameter. No external theorem is assumed.
+
+[Density](https://github.com/alexlegeartis/MathNotSlop/blob/b100d5ed2b7f0aaf18f5bb0cecd14cfb6a6bf9e3/results/analysis/weiss-abel-extension-domain-density/lean/Abel.lean#L29-L39) · [Explicit norm inequality](https://github.com/alexlegeartis/MathNotSlop/blob/b100d5ed2b7f0aaf18f5bb0cecd14cfb6a6bf9e3/results/analysis/weiss-abel-extension-domain-density/lean/Abel.lean#L20-L27) · [Complex spaces](https://github.com/alexlegeartis/MathNotSlop/blob/b100d5ed2b7f0aaf18f5bb0cecd14cfb6a6bf9e3/results/analysis/weiss-abel-extension-domain-density/lean/Abel.lean#L59-L77) · [Theorem crosswalk and replay instructions](lean/README.md)
