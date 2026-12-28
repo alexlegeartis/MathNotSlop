@@ -78,13 +78,31 @@ Since Ψ has mean zero and normalized L²-norm 1, its minimum ≤0, maximum ≥0
 
   max h / min h = 1 + ε_n (max Ψ−min Ψ)/(1+ε_n min Ψ) ≥ 1+ε_n.
 
-The distance from a centered Euclidean ball in the source's intended homothetic sense is exactly log(max h/min h), independent of the radius of that ball. We may choose δ_n=(1/2)log(1+ε_n)>0 to ensure the strict bound. Even allowing displacement of the center cannot improve the sandwich ratio for a centrally symmetric K: if a+rB⊆K⊆a+RB, central symmetry also gives −a+rB⊆K⊆−a+RB. Averaging the two inner inclusions gives rB⊆K by convexity, and membership of any x∈K in both outer balls gives x∈RB by their Minkowski average. This does not claim distance from arbitrary ellipsoids or refute classical Dvoretzky for sections of a fixed ambient body.
+The distance from a centered Euclidean ball in the source's intended homothetic sense is exactly log(max h/min h), independent of the radius of that ball. We may choose δ_n=(1/2)log(1+ε_n)>0 to ensure the strict bound. Even allowing displacement of the center cannot improve the sandwich ratio for a centrally symmetric K: if a+rB⊆K⊆a+RB, central symmetry also gives −a+rB⊆K⊆−a+RB. Averaging the two inner inclusions gives rB⊆K by convexity, and membership of any x∈K in both outer balls gives x∈RB by their Minkowski average. The next corollary strengthens this homothetic separation to arbitrary affine ellipsoids, without changing the continuous field.
 
+
+## 5. A uniform affine-ellipsoid gap
+
+Use the multiplicative Banach–Mazur distance d_BM(K,B): the infimum of λ≥1 for which a+TB⊆K⊆b+λTB for some invertible linear map T and translations a,b. For the centrally symmetric bodies here both translations may be removed. For the inner inclusion, average the two translates contained in K using convexity; for the outer inclusion, any x∈K belongs to both translated ellipsoids reflected about zero, so average its two representations to obtain x∈λTB.
+
+**Corollary.** For every even n≥4, the same field of the theorem satisfies d_BM(K_W,B_W)≥1+c_n for some c_n>0 independent of N and W. Equivalently, it has a uniform positive logarithmic gap from every ellipsoid.
+
+**Proof.** Fix n and set R(x)=x_1²+⋯+x_n². For any unit Ψ∈F_n^8, the support h=1+ε_nΨ on the sphere is the restriction of a homogeneous real polynomial J of degree eight; multiply each homogeneous component of degree 2k by R^{4−k}. If the corresponding body were an ellipsoid, its center would be zero by central symmetry and boundedness. Its support on the sphere would equal √q for a positive-definite quadratic form q. By homogeneity this gives the polynomial identity
+
+  J² = q R⁷.
+
+Both R and q are irreducible over the real polynomial ring: any nontrivial factorization of a homogeneous quadratic consists of two homogeneous real linear factors and would create a nonzero real zero in dimension at least two. Unique factorization forces q to be proportional to R, for otherwise the irreducible factor q occurs on the right with multiplicity one. But then h>0 implies h is constant on the sphere, contradicting the mean-zero and unit-norm conditions on Ψ. Thus no member of the full unit-polynomial family is an ellipsoid.
+
+The family of all its bodies in a fixed Euclidean R^n is Hausdorff-compact and satisfies 1/2 B⊆K⊆3/2 B. If its distances from B had infimum one, there would be unit polynomials Ψ_j, their bodies K_j, invertible linear maps T_j and λ_j→1 such that, after centering as above,
+
+  T_j B ⊆ K_j ⊆ λ_j T_j B.
+
+Replacing each T_j by its positive-definite symmetric representative (T_j T_j^T)^{1/2} keeps the ellipsoid unchanged. The fixed ball inclusions force all eigenvalues of T_j into [1/(2λ_j),3/2]. Pass to subsequences so that T_j→T is positive definite and Ψ_j→Ψ in the compact unit sphere. The inclusions give K_Ψ=TB in the limit, an ellipsoid, which is impossible. The infimum of the distances is therefore strictly greater than one; take a smaller positive gap c_n. Each K_W is isometric to a member of this compact family, so the gap holds uniformly over W and N. ∎
 
 ## Related work and scope
 
-The broad non-integrable question already appears in [Makeev (2001)](https://www.mathnet.ru/eng/znsl1481). BIT's own earlier results, and their Lemmas 1.1 and 1.3, are credited. Earlier general theory of equivariant sphere degrees includes [Marzantowicz (1990)](https://doi.org/10.2140/PJM.1990.144.299), [Bartsch (1992)](https://doi.org/10.1016/0040-9383(92)90048-M), and [Costenoble–Waner (2004), Prop. 4.3](https://doi.org/10.1016/j.jpaa.2003.07.009). The quartic normalizer orbit and the full even-dimensional application are the specific contribution. [Dol'nikov–Karasev (2011)](https://doi.org/10.1007/s00039-011-0109-8) gives related polynomial-field results, including special positive quadratic and complex cases. We do not claim a new general equivariant-degree theorem, a result on Banach–Mazur distance from ellipsoids, or a counterexample to ordinary Dvoretzky for sections of one body.
+The broad non-integrable question already appears in [Makeev (2001)](https://www.mathnet.ru/eng/znsl1481). BIT's own earlier results, and their Lemmas 1.1 and 1.3, are credited. Earlier general theory of equivariant sphere degrees includes [Marzantowicz (1990)](https://doi.org/10.2140/PJM.1990.144.299), [Bartsch (1992)](https://doi.org/10.1016/0040-9383(92)90048-M), and [Costenoble–Waner (2004), Prop. 4.3](https://doi.org/10.1016/j.jpaa.2003.07.009). The quartic normalizer orbit and the full even-dimensional application are the specific contribution. [Dol'nikov–Karasev (2011)](https://doi.org/10.1007/s00039-011-0109-8) gives related polynomial-field results, including special positive quadratic and complex cases. The affine-ellipsoid corollary strengthens the field's separation from roundness but is not a separate historical question. We do not claim a new general equivariant-degree theorem or a counterexample to ordinary Dvoretzky for sections of one ambient body.
 
 ## AI Usage and Review
 
-OpenAI Dot developed the construction and proof and prepared the note. A separate OpenAI Dot researcher independently reviewed the original question, the complete topological and convex-geometric proof and its scope, and compared the result with subsequent related literature. This is an independent AI mathematical and source review, not human peer review or formal verification.
+OpenAI Dot developed the construction and proof and prepared the note, including the affine-ellipsoid corollary. A separate OpenAI Dot researcher independently reviewed the original question, the complete topological and convex-geometric proof and its scope, and compared the result with subsequent related literature. A further independent OpenAI Dot researcher verified the affine-ellipsoid corollary. This is an independent AI mathematical and source review, not human peer review or formal verification.
