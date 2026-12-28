@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A modal chain decomposition for a rank extension of composition ideals}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sagan proved the unimodality of the numbers of compositions fitting inside a rectangle by an algebraic argument, and asked for a combinatorial proof via modal chains. We define a related graded poset by adding first-letter reset edges to the componentwise composition order. A recursion constructs a modal chain decomposition of this extension, in fact for arbitrary composition ideals. We also give a counterexample to the suggested formula for a modal rank.
+\end{abstract}
+
+For a tuple \(c=(c_1,\ldots,c_k)\) of positive integers, let \(X_c\) consist of all compositions \(u=(u_1,\ldots,u_j)\) with \(j\leq k\) and \(1\leq u_i\leq c_i\), including the empty composition. Write \(|u|\) for the sum of its parts. The componentwise composition order, with zeros padded at the end, makes \(X_c\) the principal ideal \(K(c)\), graded by \(|u|\). A modal chain decomposition (MCD) partitions a graded poset into saturated chains all meeting the same rank.
+
+\begin{slopquestion}
+Find a modal chain decomposition for \(K(\ell^k)\), or for a related poset having the same ranks, thus giving a combinatorial proof of the unimodality of the rectangle composition counts.
+\slopquestionsource{Sagan~\cite[\S3.3, p.~410]{sagan}.}
+\end{slopquestion}
+
+For nonempty \(c\), put \(\ell=c_1\) and \(d=(c_2,\ldots,c_k)\). Define \(R_c\) on \(X_c\) by the transitive closure of the following upward moves:
+\begin{enumerate}
+\item Increase an existing part by one within its cap, or append a part of size one if a position is available.
+\item Reset the first part according to
+\[
+  (\ell,x)\longrightarrow (1,y),\qquad x,y\in X_d,\qquad
+  |y|=|x|+\ell.
+\]
+\end{enumerate}
+Here \((a,x)\) denotes concatenation. The empty cap tuple has the singleton poset. Every move increases weight by exactly one, so there are no cycles and each move is a cover. The first family gives all the covers of \(K(c)\); thus the empty word and \(c\) remain the unique minimum and maximum, respectively. All chains from the minimum formed by covers have length equal to the weight of their endpoint. In particular \(R_c\) is a graded extension of \(K(c)\) with the same ranks.
+
+\begin{theorem}
+For every finite cap tuple \(c\), the related poset \(R_c\) has a modal chain decomposition.
+\end{theorem}
+
+\begin{proof}
+Induct on the number of parts of \(c\). For the empty tuple the claim is immediate, with modal rank zero. Otherwise retain the notation \(\ell,d\) above. Let \(D_1,\ldots,D_N\) be the inductively constructed modal chains of \(R_d\), with common rank \(m\). The rank interval of \(D_i\) is \([a_i,b_i]\), where \(a_i\leq m\leq b_i\), and the chain contains a unique word of each rank in its interval. Put
+\[
+  I(t)=\{i:a_i\leq t\leq b_i\}.
+\]
+This set is empty outside the tail rank range. As integer \(t\) increases to \(m\), \(I(t)\) increases by inclusion; from \(m\) onward it decreases by inclusion.
+
+Let \(e\) be the \(N\)-th smallest member, counting multiplicities, of the \(2N\) numbers
+\[
+  a_1+\ell,\ldots,a_N+\ell,\quad b_1+1,\ldots,b_N+1,
+\]
+and put \(M=\max(m,e)\). Since every event value is positive and all \(N\) values \(a_i+\ell\) are at most \(m+\ell\), we have \(1\leq M\leq m+\ell\leq |c|\).
+
+We claim that
+\begin{equation}\label{crossing}
+ \begin{cases}
+ |I(r-\ell)|\leq |I(r)|,&r<M,\\
+ |I(r-\ell)|\geq |I(r)|,&r\geq M .
+ \end{cases}
+\end{equation}
+For \(r\leq m\), the first weak inequality follows from inclusion, and for \(r\geq m+\ell\), the reverse follows from inclusion. In the intermediate range \(m\leq r\leq m+\ell\),
+\[
+ I(r-\ell)=\{i:a_i+\ell\leq r\},\qquad
+ I(r)=\{i:b_i+1>r\}.
+\]
+The reverse inequality holds exactly when at least \(N\) event values are at most \(r\), equivalently \(r\geq e\). These observations prove \eqref{crossing}, including its endpoints.
+
+Construct matchings between each pair of successive ranks \(r,r+1\) of \(X_c\). At rank zero match the empty word to \((1)\). For \(r\geq1\), first match every word \((a,x)\) of rank \(r\) with \(a<\ell\) to \((a+1,x)\). This pairs precisely the lower words with first part less than \(\ell\) with the upper words with first part greater than one.
+
+The remaining lower words are \((\ell,x)\) with \(|x|=r-\ell\); the remaining upper words are \((1,y)\) with \(|y|=r\). Identify each of these words by its tail-chain label, in \(I(r-\ell)\) or \(I(r)\), respectively. Match labels that occur in both sets first, then match the remaining labels in any fixed linear order until the smaller set is exhausted. Every resulting pair is a reset edge. By \eqref{crossing}, the matching saturates the lower rank for \(r<M\) and the upper rank for \(r\geq M\). This works also for \(\ell=1\), when the first family of matched pairs is empty.
+
+The union of all the matchings is a disjoint union of directed paths, since every edge increases rank by one and every vertex has at most one incoming and one outgoing edge. Each path is a saturated chain of \(R_c\). No path can end below \(M\), because all such vertices have successors; no path can start above \(M\), because all such vertices have predecessors. Hence every path meets rank \(M\). This is the required MCD.
+\end{proof}
+
+Taking \(c=(\ell,\ldots,\ell)\) proves the published combinatorial-proof assertion: below \(M\), following successors gives injections into the next rank, while above \(M\) predecessors give the reverse injections. This argument uses neither the algebraic unimodality theorem nor the rank numbers of the current poset to obtain the decomposition.
+
+\section*{The suggested modal rank}
+
+Sagan also suggested \(m=\lceil k(\ell+1)/2\rceil-1\). This need not maximize the rank size. For \(k=29,\ell=2\), the number of words of weight \(n\) and length \(j\) is \(\binom{j}{n-j}\), since exactly \(n-j\) parts are twos. Thus
+\[
+ c^{29,2}(n)=
+ \sum_{j=\lceil n/2\rceil}^{\min(29,n)}\binom{j}{n-j}.
+\]
+In particular,
+\[
+ c^{29,2}(42)=131901368>131688362=c^{29,2}(43).
+\]
+The suggested rank is \(43\), so it cannot be modal in any chain decomposition of a poset with these ranks.
+
+\section*{Related work and scope}
+
+Sagan's Theorems 2.2 and 3.3~\cite{sagan} establish the unimodality of the rank numbers algebraically. Our result provides the requested constructive chain decomposition in a specified related poset, in accordance with the May 2008 revision and the published wording. The preliminary July 2007 preprint~\cite{saganpreprint}, Question 3.6, asks for an MCD of \(K(c)\) itself. The reset edges need not belong to that order, so we do not claim to resolve that stronger question.
+
+The symmetric chain decomposition for fixed-length weak compositions by Zhong~\cite{zhong} concerns a different, rank-symmetric poset. Vatter~\cite{vatter} reproduces Sagan's algebraic argument and distinguishes the componentwise and generalized subword orders. The recent work of Ari~\cite{ari} addresses the broader rank-unimodality question for generalized subword ideals, not the modal chain construction here. Targeted searches did not locate an earlier exact construction of the present kind; this is not a claim of absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the rank-extension construction and the recursive chain argument, verified the primary source and computed the exact binomial-sum comparison.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical proof, the source formulations and the modal-rank example, including checks of the recursion on small cap tuples. No human referee report or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
