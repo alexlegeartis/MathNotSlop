@@ -1,0 +1,162 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{A comparison of pinned Mayer series with continuum connection probabilities (2017)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hofer--Temmel (2017) asked for a direct comparison between pinned cluster expansions of the hard-sphere gas and connection probabilities in the associated Boolean model. We prove that the absolute Mayer series with any fixed set of roots bounds from above the probability that all those roots are connected. In particular, the absolute one-root series minus one bounds the integrated two-point connection function. The proof applies to nonnegative pair potentials and nonhomogeneous diffuse Poisson intensity measures. Its main step relates each Mayer coefficient to the linear coefficient of the chromatic polynomial of a finite random graph.
+\end{abstract}
+
+\begin{slopquestion}
+Is there a direct comparison between the pinned series in the cluster expansion of the hard-sphere model and the connection function in the Boolean model [...]?
+\slopquestionsource{C.~Hofer--Temmel, Disagreement percolation for the hard-sphere model, Oberwolfach Report 8/2017, p.~430, second question, \cite{hofer2017}.}
+\end{slopquestion}
+
+\section{Setting and comparison}
+
+Let \(m\) be a diffuse, sigma-finite measure on a standard Borel space \(X\), and let \(p:X^2\to[0,1]\) be measurable and symmetric. Conditionally on the points of a Poisson point process \(\eta\) with intensity measure \(m\), independently connect distinct points \(x,y\) with probability \(p(x,y)\). Given a nonnegative pair potential \(V\), take \(p=1-e^{-V}\); the corresponding Mayer function is \(-p\). For hard spheres of exclusion distance \(R\) on \(\mathbb R^d\), \(p(x,y)=\mathbf{1}_{\{|x-y|\le R\}}\). Its connected components are those of the Boolean model with balls of radius \(R/2\), with the usual boundary convention.
+
+Write \(\mathcal C_n\) for the connected simple graphs on \(n\) labeled vertices; the edgeless one-vertex graph is included. The connected Mayer coefficient is
+\[
+ U_n(x_1,\ldots,x_n)=\sum_{H\in\mathcal C_n}
+      \prod_{\{i,j\}\in E(H)}[-p(x_i,x_j)].
+\]
+Thus \(U_1=1\). For distinct fixed vertices \(q_1,\ldots,q_k\), define the absolute pinned series
+\[
+ S_k(q_1,\ldots,q_k;m)
+ =\sum_{j=0}^{\infty}\frac1{j!}\int_{X^j}
+  |U_{k+j}(q_1,\ldots,q_k,y_1,\ldots,y_j)|\,m^j(dy).
+\]
+The term \(j=0\) denotes the coefficient at the fixed vertices alone. The fixed vertices are not integrated, and their activity factors are omitted. Write \(\tau_k(q_1,\ldots,q_k;m)\) for the probability that all of them belong to one connected component after inserting them into the random connection graph, sampling all new edges by the same rule. In particular \(\tau_2\) is the pair connection function. Denote by \(C(q)\) the component of a single added vertex \(q\), and put
+\[
+ b_n(q;m)=\frac{1}{(n-1)!}\int_{X^{n-1}}
+          |U_n(q,y_2,\ldots,y_n)|\,m^{n-1}(dy).
+\]
+All sums and integrals of nonnegative quantities below allow the value infinity.
+
+\begin{theorem}
+For every \(k\ge2\) and pairwise distinct \(q_1,\ldots,q_k\),
+\begin{equation}
+ \tau_k(q_1,\ldots,q_k;m)\le S_k(q_1,\ldots,q_k;m).
+ \label{eq:k}
+\end{equation}
+Moreover, for every \(q\in X\) and \(n\ge1\),
+\begin{equation}
+ \mathbb P(|C(q)|\ge n)\le b_n(q;m).
+ \label{eq:tail}
+\end{equation}
+In particular,
+\begin{align}
+ \int_X\tau_2(q,r;m)\,m(dr)
+ &=\mathbb E[|C(q)|-1]\le S_1(q;m)-1, \label{eq:one}\\
+ \mathbb E\sum_{n=1}^{|C(q)|}e^{t(n-1)}
+ &\le S_1(q;e^tm)\qquad(t\ge0). \label{eq:moment}
+\end{align}
+\end{theorem}
+
+The right sides of \eqref{eq:k} and \eqref{eq:one} are, respectively, the two-root and one-root versions of the comparison proposed by Hofer--Temmel. The inequalities concern the actual absolute Mayer coefficients, rather than a particular sufficient condition for convergence. We prove them by first comparing a finite graph's connectivity probability with its Mayer coefficient, and then counting the finite subsets witnessing connectivity in a Poisson graph.
+
+\section{A finite-graph inequality}
+
+\begin{lemma}
+For any locations \(x_1,\ldots,x_n\), let \(G\) be the random graph on the \(n\) labels with independent edges of probabilities \(p(x_i,x_j)\). Then
+\begin{equation}
+ |U_n(x_1,\ldots,x_n)|\ge \mathbb P(G\text{ is connected}).
+ \label{eq:finite}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a deterministic graph \(g\) on \(n\) labels, let \(\chi_g(s)\) be its chromatic polynomial. Inclusion--exclusion over monochromatic edges gives
+\[
+ \chi_g(s)=\sum_{A\subseteq E(g)}(-1)^{|A|}s^{c(A)},
+\]
+where \(c(A)\) is the number of components of the spanning subgraph with edges \(A\). Thus the coefficient of \(s\) is
+\[
+ [s]\chi_g(s)=
+ \sum_{\substack{A\subseteq E(g)\\([n],A)\ {\rm connected}}}
+ (-1)^{|A|}.
+\]
+It vanishes for disconnected graphs. For connected graphs,
+\(D(g)=(-1)^{n-1}[s]\chi_g(s)\) is a positive integer. Indeed a tree has chromatic polynomial \(s(s-1)^{n-1}\), giving \(D(g)=1\). In any other connected graph choose an edge \(e\) on a cycle. Both \(g\setminus e\) and \(g/e\) are connected; deletion--contraction gives \(D(g)=D(g\setminus e)+D(g/e)\), by their respective vertex counts \(n,n-1\). Parallel edges after contraction can be suppressed. Induction proves the claim. This classical coefficient is also the number of acyclic orientations with a specified unique sink \cite{gebhardsagan}.
+
+For random \(G\), take expectations of its linear coefficient. Independence of its edges gives
+\[
+ \mathbb E [s]\chi_G(s)=
+ \sum_{H\in\mathcal C_n}(-1)^{|E(H)|}
+       \mathbb P(E(H)\subseteq E(G))=U_n(x_1,\ldots,x_n).
+\]
+Every connected \(G\) has \(D(G)\ge1\), and every disconnected \(G\) has \(D(G)=0\). Since the sign is fixed for all realizations,
+\(
+ |U_n|=\mathbb E D(G)\ge \mathbb P(G\text{ is connected}),
+\)
+as claimed.
+\end{proof}
+
+\section{Proof of the comparison}
+
+For fixed roots \(q_1,\ldots,q_k\) let \(N_{k,j}\) count the unordered \(j\)-element subsets of Poisson points for which the induced graph on the subset together with all the roots is connected. By the Poisson factorial moment (Mecke) formula,
+\[
+ \mathbb E N_{k,j}=\frac1{j!}\int_{X^j}
+ \mathbb P\bigl(G(q_1,\ldots,q_k,y_1,\ldots,y_j)
+       \text{ is connected}\bigr)m^j(dy).
+\]
+Here \(G\) is the finite independent-edge graph on the displayed vertices. Diffuseness makes coincidences among these vertices a null event. Each unordered set is counted by \(j!\) ordered tuples. There is no assumption of independence between different subsets of the full random graph.
+
+If the roots are connected in the full graph, the union of finitely many finite paths joining them contains a finite connected induced subgraph. Hence the indicator of their connection is at most \(\sum_{j\ge0}N_{k,j}\). Taking expectations and applying \eqref{eq:finite} proves \eqref{eq:k}.
+
+Similarly, if \(|C(q)|\ge n\), one can repeatedly adjoin an adjacent vertex to a connected set starting from \(q\), until obtaining a connected induced \(n\)-vertex subgraph. This works also for an infinite component. Therefore
+\[
+ \mathbf{1}_{\{|C(q)|\ge n\}}\le N_{1,n-1}.
+\]
+The same calculation proves \eqref{eq:tail}.
+
+By the one-point Mecke formula, the expected number of other vertices connected to \(q\) equals \(\int_X\tau_2(q,r;m)m(dr)\). Summing \eqref{eq:tail} proves \eqref{eq:one}. Multiplying it by \(e^{t(n-1)}\) and summing proves \eqref{eq:moment}, since scaling \(m\) by \(e^t\) multiplies \(b_n\) by \(e^{t(n-1)}\). All exchanges use monotone convergence. For \(t>0\), the geometric sum gives
+\[
+ \mathbb E e^{t|C(q)|}\le 1+(e^t-1)S_1(q;e^tm).
+\]
+If \(S_1(q;m)<\infty\) for \(m\)-almost every \(q\), then almost surely the unrooted graph has no infinite component: on every finite-measure set the expected number of Poisson vertices belonging to infinite components is zero by Mecke and \eqref{eq:tail}, and a countable finite-measure exhaustion covers \(X\).
+
+\section{Homogeneous pressure and previously known radius bounds}
+
+Let \(m=z\,dx\) on \(\mathbb R^d\), \(z>0\), and suppose \(p\) is translation invariant. The absolute pressure series is
+\[
+ \sum_{n\ge1}\left|\frac{z^n}{n!}
+ \int U_n(0,y_2,\ldots,y_n)\,dy_2\cdots dy_n\right|
+ =z\sum_{n\ge1}\frac{b_n(0;z\,dx)}{n},
+\]
+because the proof of \eqref{eq:finite} gives a fixed sign of \(U_n\). Thus its absolute convergence implies through \eqref{eq:tail} that
+\[
+ \mathbb E\sum_{n=1}^{|C(0)|}\frac1n
+ \le\sum_{n\ge1}\frac{b_n(0;z\,dx)}n<\infty.
+\]
+In particular the component is finite almost surely. By translation invariance and Mecke the random connection graph does not percolate. The argument works even at an absolutely convergent endpoint of the pressure series when its derivative may diverge.
+
+At an interior activity \(0<z<R_{\rm M}\), where \(R_{\rm M}\) is the pressure-series radius, choose \(z'\) with \(z<z'<R_{\rm M}\) and \(t>0\) with \(e^tz<z'\). Then
+\[
+ S_1(0;e^tz\,dx)
+ =\sum_{n\ge1} b_n(0;z'\,dx)(e^tz/z')^{n-1}<\infty
+\]
+since \(n(e^tz/z')^{n-1}\) is bounded. Hence \eqref{eq:moment} gives an exponential cluster-size moment in the interior. This provides a direct series-based explanation of the nonstrict inequality \(R_{\rm M}\le z_{\rm perc}\), where \(z_{\rm perc}\) denotes the onset of percolation.
+
+The homogeneous scalar nonpercolation implication does not constitute a new solution of Jansen's related question \cite[Sec.~2.6]{jansen2019}, nor of Hofer--Temmel's earlier radius comparison \cite[Sec.~3.3]{hofer2019}. In fact, for \(C=\int_{\mathbb R^d}p(0,y)\,dy\) finite and positive, the classical upper bound \(R_{\rm M}\le1/C\) is due to Groeneveld and Penrose, as explicitly recorded in \cite[Remark~3.7, Eq.~(3.21)]{nguyen2020}. At \(zC\le1\), critical or subcritical Poisson branching-process domination already implies no percolation. Thus the scalar conclusion is already implied by older results; our proof gives the particular coefficientwise and pinned comparison requested in 2017.
+
+\section*{Related Work}
+
+Alternating signs of repulsive Mayer coefficients are classical; see \cite{scottsokal}. The chromatic coefficients used above also have a classical orientation interpretation \cite{gebhardsagan}. Our contribution is the direct comparison obtained by combining their finite random-graph expectation with the Poisson count of connected witnesses. Last and Ziesche \cite{lastziesche} and Jansen, Kolesnikov and Matzke \cite{jkm2023} establish related expansions of connection and direct-connection functions; the latter use signed graph expansions rather than the absolute pinned inequality above. Results connecting comparison-model nonpercolation with Gibbs uniqueness also predate this argument \cite{betschlast}. We make no new claim on that implication, a strict gap between the pressure radius and the percolation threshold, the converse, attractive interactions, or conditional pressure convergence at the outer endpoint.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the finite random-graph comparison, the Poisson counting proof and the manuscript.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical research agent independently checked the proof, the precise 2017 question and related work, and identified the earlier scalar radius bound. No human or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,222 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Resonant activation with infinite-mean switching waits (2000)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Novotn\'y and Chvosta (2000) conjectured that a divergent first moment of the relevant switching waiting time prevents a resonance minimum of the mean first-passage time of a diffusion in a fluctuating potential. We construct fixed waiting-time distributions for which this minimum persists. In the nonstationary renewal model the ordinary wait has infinite mean, including examples with a power-law density. In the stationary model the ordinary wait has finite mean but the first residual wait has infinite mean. The constructions preserve a strict finite-scale gap from the exponential-switching model, while controlling the limiting slow and fast switching behavior.
+\end{abstract}
+
+\begin{slopquestion}
+\textit{Paraphrase of the original conjecture.} Does a divergent first moment of the waiting-time density involved in the renewal switching preclude a resonant activation minimum of the mean first-passage time?
+\slopquestionsource{T.~Novotn\'y and P.~Chvosta, Resonant activation phenomenon for non-Markovian potential-fluctuation processes, April 2000 preprint p.~1 and October 2000 revision p.~5, \cite{novotnychvosta}.}
+\end{slopquestion}
+
+\section{Model and result}
+
+Fix a standard Brownian motion \(B\), a force \(F=8\), and a symmetric initial sign \(Q(0)\in\{-1,+1\}\), independent of \(B\) and of the switching times. The sign flips at each renewal, with independent subsequent waits of a fixed unscaled law \(W\) divided by a scale \(\mu>0\). Denote this process by \(Q_\mu\). For the fresh, nonstationary initialization the first wait also has law \(W/\mu\). When \(W\) has finite positive mean \(m\), the stationary initialization uses an unscaled first wait of density
+\[
+ h(t)=\frac{\mathbb P(W>t)}{m},\qquad t\ge0,
+\]
+again divided by \(\mu\), independently of the subsequent ordinary waits. This is the equilibrium residual waiting-time distribution in the original article. In the finite-mean case the reciprocal actual ordinary waiting mean, used there as a rate, is \(\mu/m\); the deterministic scale \(\mu\) is convenient also when \(m=\infty\).
+
+Starting the diffusion at \(1\), let
+\[
+ Y_\mu(t)=1+F\int_0^tQ_\mu(v)\,dv+\sqrt2 B(t),\qquad
+ X_\mu(t)=Y_\mu(t)-\max_{0\le v\le t}(Y_\mu(v)-1)^+ .
+\]
+This is reflection at \(1\). The first-passage time to the absorbing boundary \(0\) is \(\tau_\mu=\inf\{t\ge0:X_\mu(t)\le0\}\); we consider \(M(\mu)=\mathbb E\tau_\mu\). Before absorption this is exactly the source's Eq.~(1), with Gaussian noise covariance \(2\delta(t-s)\).
+
+\begin{theorem}
+There exist three fixed absolutely continuous waiting-time laws with the following properties.
+\begin{enumerate}
+\item In the fresh renewal model, the ordinary waiting time has infinite mean and \(M(\mu)\) has an attained interior minimum strictly below its two endpoint limits as \(\mu\downarrow0\) and \(\mu\to\infty\).
+\item There is also such an infinite-mean fresh-wait example with a density asymptotic to \(c t^{-1-\beta}\) for some \(c>0\) and \(0<\beta<1\). Here the minimum is strictly below the slow limit and fast limit inferior.
+\item In the stationary model, the ordinary waiting law has finite mean and infinite second moment, so its equilibrium first residual has infinite mean. Again \(M(\mu)\) has an attained interior minimum strictly below both endpoint limits.
+\end{enumerate}
+\end{theorem}
+
+Each example uses a fixed shape of the waiting-time density, rescaled only by the rate parameter. They refute the universal first-moment obstruction in the source, not its particular inverse-gamma numerical examples.
+
+\section{Uniform absorption and passage-time continuity}
+
+For any independent sign schedule, the reflection regulator is nondecreasing. At an integer time \(j\) before absorption we have \(X_\mu(j)\le1\), and
+\[
+ X_\mu(j+1)\le1+F+\sqrt2[B(j+1)-B(j)].
+\]
+Thus a Brownian increment at most \(-(1+F)/\sqrt2\) ensures absorption within that interval. Let \(p_0=\mathbb P(N(0,1)\le-(1+F)/\sqrt2)>0\). Conditioning on the full independent switching schedule and Brownian history gives
+\begin{equation}
+ \mathbb P(\tau_\mu>j)\le(1-p_0)^j,\qquad j=0,1,\ldots .
+ \label{eq:tail}
+\end{equation}
+This holds uniformly over all waiting laws, scales and even constant drifts in \([-F,F]\).
+
+The upper-reflection map in the definition of \(X_\mu\) is Lipschitz with constant two for the supremum distance on a bounded time interval. We will use the following consequence. Uniform convergence in probability of reflected paths on bounded intervals to a comparison diffusion with bounded drift, or to comparison copies of a common law, implies convergence of their mean first-passage times. Indeed, after a first hit of zero the comparison path takes negative values arbitrarily soon, by the strong Markov property and the Brownian small-time oscillation exceeding every bounded linear drift. Upper reflection is inactive immediately after the hit by continuity. The independent sign schedule can be included at time zero in the Brownian filtration. Thus at every continuity point \(t\) of the comparison hitting-time distribution the running minimum on \([0,t]\) has no atom at zero. If \(X_i\) is a coupled approximation to \(X\), then for every \(\delta>0\),
+\[
+ \left|\mathbb P(\tau_i>t)-\mathbb P(\tau>t)\right|
+ \le\mathbb P(\|X_i-X\|_{[0,t]}>\delta)
+ +\mathbb P\!\left(\left|\min_{0\le v\le t}X(v)\right|\le\delta\right).
+\]
+First let \(i\to\infty\), then \(\delta\downarrow0\). The same proof applies to comparison copies of a common law. Integrate the survival functions, using \eqref{eq:tail}, to obtain convergence of means.
+
+\section{An exact reference gap}
+
+We first verify a strict gap for exponential switching, whose resonance is classical \cite{doeringgadoua,novotnychvosta}. Take an unscaled rate-one exponential wait, so switching occurs at rate \(\mu\) under either initialization. Let \(u_+(x),u_-(x)\) be the mean absorption times with particle position \(x\) and current sign \(+,-\), respectively. Their backward equations are
+\[
+ u_+''+Fu_+'+\mu(u_--u_+)=-1,\qquad
+ u_-''-Fu_-'+\mu(u_+-u_-)=-1,
+\]
+with \(u_\pm(0)=0\), \(u_\pm'(1)=0\). Write \(s=(u_++u_-)/2\) and \(d=(u_+-u_-)/2\). Then \(s''+Fd'=-1\), \(d''+Fs'-2\mu d=0\). Define
+\[
+ k=\sqrt{F^2+2\mu},\quad q=F^2/k^2,\quad
+ a=\tanh k,\quad b=1/\cosh k .
+\]
+For a constant \(C\), \(s'=C-x-Fd\), so \(d''-k^2d=F(x-C)\). Solving with \(d(0)=d'(1)=0\) gives
+\[
+ d(x)=\frac{F}{k^2}
+ [-C\cosh(kx)+(Ca+b/k)\sinh(kx)+C-x].
+\]
+The remaining derivative condition \(s'(1)=0\) is \(C=1+Fd(1)\), which becomes
+\(C(1-q+qb)=1-q+qa/k\).
+From
+\(F\int_0^1d(x)\,dx=q(C-1/2-Ca/k+(1-b)/k^2)\),
+the averaged reference mean starting at \(1\) is
+\begin{equation}
+ M_{\rm exp}(\mu)=s(1)=
+ \frac{(1-q+qa/k)^2}{1-q+qb}
+ -\frac{1-q}{2}-\frac{q(1-b)}{k^2}.
+ \label{eq:reference}
+\end{equation}
+The smooth bounded functions constructed above satisfy the boundary-value problem. Applying the stopped It\^o formula with Markov jumps, using the zero reflecting derivative and the absorbing value zero, then letting the stopping horizon tend to infinity by \eqref{eq:tail}, identifies them with the required means.
+
+At \(F=8\), \(\mu=18\), we have \(k=10\) and \(q=16/25\). Since \(0<a,b<1\),
+\begin{equation}
+ M_{\rm exp}(18)
+ <\frac{(9/25+8/125)^2}{9/25}-\frac9{50}
+ =\frac{2809}{5625}-\frac9{50}
+ <\frac8{25}<\frac13 .
+ \label{eq:gap}
+\end{equation}
+The last comparison uses \(5618<5625\). For constant drift \(c\ne0\), solving \(u''+cu'=-1\), \(u(0)=u'(1)=0\), gives \(u(1)=(e^c-1-c)/c^2\). The mean at zero drift is \(1/2\), and the equally likely static mixture of drifts \(+8,-8\) has mean
+\begin{equation}
+ M_{\rm stat}=\frac{e^8+e^{-8}-2}{128}>1.
+ \label{eq:static}
+\end{equation}
+These strict reference inequalities require no numerical evaluation.
+
+\section{A rare change of the waiting-time law}
+
+Let \(E\) have a rate-one exponential law and \(H\) a positive absolutely continuous law chosen below. For \(0<\epsilon<1\), take the fixed unscaled wait
+\[
+ W_\epsilon=\begin{cases}
+ E &\text{with probability }1-\epsilon,\\
+ H &\text{with probability }\epsilon.
+ \end{cases}
+\]
+Choose all ordinary waits independently and divide by \(\mu\). Their partial sums diverge almost surely because some positive lower threshold is exceeded with positive probability on independent trials; this ensures finitely many renewals on bounded intervals.
+
+At \(\mu=18\) couple the fresh initialization to the exponential reference, using the same exponential draw whenever its independent contamination tag is absent. If the first \(N_T+1\) reference draws are uncontaminated, where \(N_T\) is the number of reference renewals by time \(T\), the two sign paths and, with common Brownian noise, particle paths coincide through \(T\). The failure probability is at most \(\epsilon\mathbb E(N_T+1)=\epsilon(18T+1)\). Hence the truncated means \(\mathbb E(\tau\wedge T)\) differ by at most \(T\epsilon(18T+1)\). Together with \eqref{eq:tail} this proves
+\begin{equation}
+ M_\epsilon(18)\longrightarrow M_{\rm exp}(18)
+ \quad\text{as }\epsilon\downarrow0,
+ \label{eq:perturb}
+\end{equation}
+uniformly in the choice of heavy component \(H\). In particular fix \(\epsilon>0\) sufficiently small that \(M_\epsilon(18)<2/5\). The stationary version below uses the same argument with an additional first-wait contamination probability tending to zero.
+
+For every fixed law considered here, \(M_\epsilon\) is continuous on \((0,\infty)\): couple the unscaled waits, sign and Brownian path at different scales. On a bounded time interval and a compact neighborhood of a positive scale there are uniformly finitely many switching times, and these times are continuous functions of the scale, so the integrated sign paths converge uniformly. Apply the passage-time continuity and tail bound proved above. At \(\mu\downarrow0\), the first unscaled wait is almost surely positive, so eventually the sign is constant on every bounded interval. The slow limit is \(M_{\rm stat}\) in every example.
+
+\section{Infinite ordinary mean: the first long wait}
+
+For the first construction let \(H\) have survival function \(1\) for \(0\le t\le1\) and \(1/(1+\log t)\) for \(t>1\), with density \(1/[t(1+\log t)^2]\) there. This is an infinite-mean law. Use fresh initialization, so all waiting times have the same scaled mixture law.
+
+Fix a horizon \(T>0\). For the unscaled iid waits \(W_j\) with law \(W_\epsilon\), let \(J=\min\{j:W_j>\mu T\}\) and \(L=\mu^{-1}\sum_{j<J}W_j\). Here \(L\) is the physical start time of the first wait lasting more than \(T\). Independence and a geometric sum give
+\begin{equation}
+ \mathbb E L=\frac{\mathbb E[W_\epsilon\mathbf1_{\{W_\epsilon\le\mu T\}}]}
+                    {\mu\mathbb P(W_\epsilon>\mu T)} .
+ \label{eq:long}
+\end{equation}
+Indeed, for each \(j\) the contribution of the \(j\)-th wait on the event \(j<J\) has expectation \((1-p)^{j-1}\mathbb E[W_\epsilon\mathbf1_{\{W_\epsilon\le\mu T\}}]\), with \(p=\mathbb P(W_\epsilon>\mu T)\).
+
+For \(r>1\) the truncated first moment of \(H\) is
+\[
+ \mathbb E[H\mathbf1_{\{H\le r\}}]
+ =\int_1^r\frac{du}{(1+\log u)^2}
+ \le\sqrt r+\frac{4r}{(1+\log r)^2}.
+\]
+The bound splits the integral at \(\sqrt r\). The exponential part has truncated mean at most one, whereas \(\mathbb P(W_\epsilon>r)\ge\epsilon/(1+\log r)\). Thus the ratio of the numerator of \eqref{eq:long} to \(r\mathbb P(W_\epsilon>r)\), with \(r=\mu T\), tends to zero. Consequently \(L\to0\) in \(L^1\) as \(\mu\to\infty\).
+
+Let \(Z=Q(0)(-1)^{J-1}\) be the sign of the long wait. The initial sign is fair and independent of all waiting times, so \(Z\) is fair, independent of the waits and \(B\). If the long wait starts before \(T\), its sign remains constant through \(T\). Including the case \(L\ge T\), we have
+\begin{equation}
+ \sup_{0\le t\le T}\left|\int_0^tQ_\mu(v)\,dv-Zt\right|\le2L.
+ \label{eq:coupled}
+\end{equation}
+Use the same Brownian path for a comparison diffusion with constant drift \(FZ\). By reflection Lipschitz continuity, its distance from the actual reflected path is at most \(4FL\) through \(T\). The comparison law is the same fair static mixture at every scale. The mean-passage continuity argument now proves
+\[
+ \lim_{\mu\to\infty}M_\epsilon(\mu)=M_{\rm stat}.
+\]
+The slow limit is also \(M_{\rm stat}>1\) while the value at 18 is below \(2/5\). Continuity therefore ensures a global minimizer in the interior: choose a compact interval containing 18 outside which the values are larger than \(M_\epsilon(18)\), and apply the extreme value theorem there. This establishes the first claim.
+
+\section{A power-law variant}
+
+For the second construction take \(H_\beta\) with survival \(1\) for \(0\le t\le1\) and \(t^{-\beta}\) for \(t>1\), where \(0<\beta<1\). Its density is \(\beta t^{-1-\beta}\) for \(t>1\), and its mean is infinite. Our fixed sufficiently small \(\epsilon\) makes the value at 18 less than \(2/5\) for all these laws, by the uniform perturbation estimate.
+
+The expectation in \eqref{eq:long} now satisfies
+\[
+ \mathbb E[H_\beta\mathbf1_{\{H_\beta\le r\}}]
+ =\frac{\beta}{1-\beta}(r^{1-\beta}-1),\qquad
+ \lim_{\mu\to\infty}\mathbb E L=\frac{T\beta}{1-\beta}.
+\]
+The same sign comparison \eqref{eq:coupled} remains valid. For \(\delta>0\), whenever \(L\le\delta\) and the static comparison path \(X^Z\) has minimum greater than \(4F\delta\) through \(t\le T\), the actual process survives to \(t\). Hence
+\[
+ M_{\epsilon,\beta}(\mu)\ge
+ \int_0^T\mathbb P\!\left(\min_{0\le v\le t}X^Z(v)>4F\delta\right)\,dt
+ -T\mathbb P(L>\delta).
+\]
+Choose a finite \(T\) so large that \(\mathbb E(\tau_{\rm stat}\wedge T)>1\), possible by \eqref{eq:static}. As \(\delta\downarrow0\) the displayed integral increases to that truncated mean, by continuity of paths and monotone convergence. Choose \(\delta>0\) so that the integral exceeds \(3/4\). By Markov's inequality,
+\[
+ \liminf_{\mu\to\infty}M_{\epsilon,\beta}(\mu)
+ \ge \frac34-\frac{T^2\beta}{(1-\beta)\delta}.
+\]
+Fix a sufficiently small positive \(\beta<1\) that the last fraction is below \(1/8\). The fast limit inferior is then at least \(5/8\), strictly larger than \(2/5\). As the slow limit is also larger, the same continuity argument yields a global interior minimum. This fixes a single power-law-tailed density for the entire curve; it does not assert a minimum for every exponent or every inverse-gamma distribution.
+
+\section{Stationary switching with infinite mean first residual}
+
+For the third construction use \(H\) with survival \((1+t)^{-3/2}\) on \(t\ge0\), of mean \(2\) and infinite second moment. The ordinary mixture \(W_\epsilon\) has mean \(m_\epsilon=1+\epsilon\), but \(\mathbb EW_\epsilon^2=\infty\). The source's equilibrium first-wait density is
+\[
+ h_\epsilon(t)=\frac{(1-\epsilon)e^{-t}+\epsilon(1+t)^{-3/2}}{1+\epsilon}.
+\]
+It integrates to one and has infinite mean, since the residual mean equals
+\(\int_0^\infty t\,\mathbb P(W_\epsilon>t)\,dt/m_\epsilon
+=\mathbb EW_\epsilon^2/(2m_\epsilon)\)
+by Tonelli. The initial sign is fair and independent of the first residual and subsequent ordinary waits. Divide these waits by \(\mu\); the equilibrium residual density scales in the same way. This is the source's stationary initialization, and its reciprocal ordinary waiting mean is \(\mu/(1+\epsilon)\). The point \(\mu=18\) thus corresponds to source rate \(18/(1+\epsilon)\); this fixed positive rescaling has no effect on existence of the minimum.
+
+The first residual law is a mixture with rate-one exponential component of weight \((1-\epsilon)/(1+\epsilon)\), and the density \((1+t)^{-3/2}/2\) of weight \(2\epsilon/(1+\epsilon)\). In the finite-horizon coupling of Section 4 the probability of a failed path coupling is therefore at most \(2\epsilon/(1+\epsilon)+18T\epsilon\). The uniform tail bound again gives \(M_\epsilon(18)\to M_{\rm exp}(18)\). Fix a sufficiently small positive \(\epsilon\) with \(M_\epsilon(18)<2/5\).
+
+The slow limit is still \(M_{\rm stat}\). For the fast limit, let \(Q(t)\) be the unscaled sign path and \(A(u)=\int_0^uQ(v)\,dv\). Its first residual is finite almost surely (though its expectation is infinite). Subsequently group ordinary iid waits into pairs. Their durations have finite mean \(2m_\epsilon\); their signed rewards, up to a common sign, are differences of two iid waits, integrable with mean zero. The strong law therefore gives that completed signed rewards divided by completed-pair time tend to zero. The next pair's length divided by its index tends to zero almost surely by the same law, subtracting consecutive partial sums divided by their indices. Since elapsed time grows linearly with the number of pairs, the incomplete final pair contributes \(o(u)\). Thus \(A(u)/u\to0\) almost surely. For every fixed \(T>0\) this implies
+\[
+ \sup_{0\le t\le T}\left|\int_0^tQ(\mu v)\,dv\right|
+ =\mu^{-1}\sup_{0\le u\le\mu T}|A(u)|\longrightarrow0
+\]
+almost surely, by splitting the supremum into a bounded initial interval and the interval where \(|A(u)|/u\) is arbitrarily small. The sign path rescaled in this expression is \(Q_\mu(t)\). Reflection continuity, the hitting-time argument, and \eqref{eq:tail} give
+\(\lim_{\mu\to\infty}M_\epsilon(\mu)=1/2\), the zero-drift mean. Since the slow limit exceeds 1 and the interior value is below \(2/5\), there is again an attained global interior minimum strictly smaller than both endpoints.
+
+\section*{Related Work}
+
+The first April 2000 preprint phrased the possible obstruction in terms of second or first moments, and its final discussion also reported a shallow minimum numerically for a fresh finite-mean, infinite-second-moment example. In the revised October 2000 version, p.~5 identifies the relevant first moment with the ordinary wait for fresh initialization and with the initial residual for stationary initialization \cite{novotnychvosta}. The same family is discussed in the first author's June 2000 dissertation \cite{novotnythesis}. Our results refute this literal universal first-moment obstruction for both initializations, not the numerical results with the particular inverse-gamma laws. The stationary example has ordinary density tail of exponent \(5/2\) and residual density tail of exponent \(3/2\), matching the moment thresholds, but not the source's density shapes.
+
+Earlier work on semi-Markov switching by Chvosta and Reineker \cite{chvosta1997,chvosta1999} provides related methods for escape with time-dependent potentials. In a different setting, Szczepaniec and Dybiec \cite{szczepaniec2014} demonstrate quantile-based resonance when the particle's continuous-time random walk itself has heavy-tailed waits and its first-passage mean can diverge. Our particle is always an ordinary reflected Brownian diffusion; only the sign-switching waits are heavy-tailed and the particle's first-passage mean is finite by \eqref{eq:tail}. The older 1999 article was not fully accessible in the priority check. No earlier counterpart to the counterexamples was identified in the sources checked, but no absolute firstness claim is made. We do not claim new Markov formulas, a characterization of all waiting laws, or a general result about every process that is far from Markovian under other metrics.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the three constructions, their endpoint and perturbation estimates, and the manuscript.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical research agent independently checked all three proofs, the original question and the related literature. No formal proof-assistant verification or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

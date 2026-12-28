@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{Nonperiodicity of two Conway--Hofstadter clocks (2004)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Pelesko about the clocks of the modular Conway--Hofstadter sequences of orders seven and thirteen. Both clocks tend to infinity at least linearly, so neither is eventually periodic. The proof uses an invariant interval for the ratio of a sequence value to its index, initialized by a small exact integer calculation.
+\end{abstract}
+
+\section{The question}
+For every positive integer $k$, let $c_k(1)=c_k(2)=1$. For $n\ge2$ write $r_k(n)$ for the unique integer in $\{1,\ldots,n\}$ congruent to $kc_k(n)$ modulo $n$. Set
+\begin{equation}\label{eq:rec}
+ c_k(n+1)=c_k(r_k(n))+c_k(n+1-r_k(n)).
+\end{equation}
+Both indices are between $1$ and $n$, so the recurrence defines every term. This is Pelesko's Definition~1 \cite[p.~3]{pelesko2004}, including the convention that a zero remainder is replaced by the modulus.
+
+The associated clock is defined by $t_k(1)=t_k(2)=1$ and
+\begin{equation}\label{eq:clock}
+ t_k(n+1)=\min\{r_k(n),n+1-r_k(n)\},\qquad n\ge2.
+\end{equation}
+This is Definition~3 on p.~6, with the index shifted by one. The subsequent alternative expression for $c_k(n)$ in terms of $t_k(n-1)$ has an index discrepancy; the defining recurrence and clock formula above are unambiguous.
+
+Pelesko asks in Section~5, p.~9:
+\begin{quote}
+Do the clocks of sequences such as $c_7$ or $c_{13}$ ever become periodic or do they always beat irregularly?
+\end{quote}
+We prove the following quantitative answer for both stated examples.
+
+\textbf{Theorem.} For every integer $n\ge52$,
+\[
+29n\le49c_7(n)\le34n,\qquad
+50n\le91c_{13}(n)\le55n.
+\]
+Consequently, $t_7(n+1)\ge n/7$ and $t_{13}(n+1)\ge n/7$ for $n\ge52$. In particular, both clocks tend to infinity and neither is eventually periodic.
+
+\section{An invariant interval}
+Fix positive integers $k,q,N$ and define
+\[
+ I_{k,q}=\left[\frac{7q+1}{7k},\frac{7q+6}{7k}\right].
+\]
+Suppose $c_k(j)/j\in I_{k,q}$ for every integer $N\le j\le7N$. We claim this remains true for all $j\ge N$.
+
+Let $n\ge7N$ and assume the interval condition holds through $n$. In particular,
+\[
+ q+\frac17\le\frac{kc_k(n)}{n}\le q+\frac67.
+\]
+It follows that $r=r_k(n)=kc_k(n)-qn$ and
+\[
+ \frac n7\le r\le\frac{6n}{7}.
+\]
+The other index $s=n+1-r$ also satisfies $s\ge n/7$. Both $r$ and $s$ belong to $[N,n]$ since $n\ge7N$. Equation~\eqref{eq:rec} gives
+\[
+ \frac{c_k(n+1)}{n+1}
+ =\frac{r}{n+1}\frac{c_k(r)}r
+  +\frac{s}{n+1}\frac{c_k(s)}s.
+\]
+The right-hand side is a convex combination of two numbers in $I_{k,q}$, as $r+s=n+1$. Thus $c_k(n+1)/(n+1)\in I_{k,q}$. Strong induction proves the claim.
+
+Moreover, once this interval condition is established, the remainder bounds apply at every $n\ge N$ and imply $t_k(n+1)\ge n/7$ by \eqref{eq:clock}.
+
+\section{Exact initialization}
+Take $N=52$. For $(k,q)=(7,4)$, the interval is $[29/49,34/49]$; for $(k,q)=(13,7)$ it is $[50/91,55/91]$.
+We calculate the terms through $7N=364$ by the following integer recurrence, which is exactly \eqref{eq:rec}. With $m=3,\ldots,364$, form
+\[
+ u_m=kc_k(m-1)-(m-1)\left\lfloor\frac{kc_k(m-1)}{m-1}\right\rfloor,
+ \quad
+ i_m=\begin{cases}u_m,&u_m>0,\\m-1,&u_m=0,\end{cases}
+\]
+and set $c_k(m)=c_k(i_m)+c_k(m-i_m)$. The following table records the exact minimum of each integer slack over each inclusive range of $j$.
+\begin{center}
+\small
+\begin{tabular}{c|rrrr}
+$j$ & $49c_7(j)-29j$ & $34j-49c_7(j)$ & $91c_{13}(j)-50j$ & $55j-91c_{13}(j)$\\ \hline
+52--100 & 17 & 140 & 8 & 41\\
+101--150 & 11 & 317 & 19 & 186\\
+151--200 & 80 & 517 & 127 & 225\\
+201--250 & 73 & 615 & 120 & 437\\
+251--300 & 123 & 755 & 286 & 411\\
+301--364 & 179 & 1007 & 320 & 450
+\end{tabular}
+\end{center}
+As additional checks, the first twenty terms agree with the table in Pelesko's Section~2.1, and the endpoints and sums are
+\[
+\begin{array}{c|rrr}
+ k & c_k(52)&c_k(364)&\sum_{j=1}^{364}c_k(j)\\\hline
+7 &32&222&40726\\
+13&30&208&37931
+\end{array}
+\]
+All slack minima are positive, verifying the required interval condition on $52\le j\le364$ in both cases. The invariant interval argument now gives the asserted inequalities for every $n\ge52$, and the clock bounds follow. A sequence tending to infinity cannot be eventually periodic. This answers Pelesko's question for the two named clocks. No assertion about the existence of limits of $c_k(n)/n$ is needed.
+
+\section{Related Work}
+
+Pelesko's original paper establishes the recursion and its elementary global bounds, and explicitly raises the question of eventual periodicity. The contribution here is the invariant interval away from the adjacent multiples of $1/k$ and its exact finite initialization. A recent related work of Mantovanelli~\cite{mantovanelli2026} concerns a different perturbed Hofstadter $Q$-recursion. Its clock identity does not give the present bounds for Pelesko's modular sequences. No earlier exact proof for both named clocks was located in the scoped literature search.
+
+\section*{AI Usage}
+OpenAI Dot developed the invariant interval argument and exact initialization, and prepared the note.
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the original question, all recurrence indices, the complete finite initialization, the induction, and related literature.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
