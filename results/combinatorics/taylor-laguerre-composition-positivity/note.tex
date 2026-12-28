@@ -1,0 +1,123 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Positive integer coefficients for Laguerre composition}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Taylor's 2013 conjecture that the composition of two normalized Laguerre polynomials, with the inner polynomial of positive index, has nonnegative integer coefficients in the same Laguerre basis. The proof uses insertion of a new color into Carlitz factorizations to compare successive terms in an alternating expansion. A finite matching construction gives a combinatorial interpretation of the coefficients.
+\end{abstract}
+
+Taylor's normalized Laguerre polynomials are defined by
+\[
+ \sum_{n\geq0}\ell_n(t)x^n
+ =\exp\left(\frac{tx}{1+x}\right),
+ \qquad
+ \ell_n(t)=(-1)^n L_n^{(-1)}(t).
+\]
+In particular, \(\ell_0=1,\ \ell_1=t\). Expanding the generating function gives, for \(h\geq1\),
+\begin{equation}
+ \ell_h(t)=\sum_{a=1}^h(-1)^{h-a}
+    \binom{h-1}{a-1}\frac{t^a}{a!}.
+ \label{eq:basis}
+\end{equation}
+The leading coefficient of \(\ell_h\) is \(1/h!\), so these polynomials form a basis of the polynomial space over \(\mathbb Q\).
+
+\begin{slopquestion}
+Does \(\ell_i(\ell_j(t))\) have nonnegative integer coefficients in the \(\ell_k\)-basis for every \(j>0\)? Can one obtain a combinatorial interpretation?
+\slopquestionsource{Taylor~\cite[Chapter 6, p.~26]{thesis}; \cite[Section 6, p.~20]{preprint}; \cite[Section 6, p.~21]{taylor}.}
+\end{slopquestion}
+
+\begin{theorem}
+For all \(i\geq0\) and \(j\geq1\), writing
+\[
+ \ell_i(\ell_j(t))=\sum_{k\geq0}c_{i,j,k}\ell_k(t),
+\]
+we have \(c_{i,j,k}\in\mathbb Z_{\geq0}\) for every \(k\geq0\).
+\end{theorem}
+
+A Carlitz word has no two identical adjacent letters. A factorization is an ordered list of nonempty words, and may have identical letters across a boundary between two factors. We use the following known result.
+
+\begin{lemma}[Taylor~\cite{taylor}, Corollary 2.6]
+For nonnegative integers \(n_1,\ldots,n_a\), the coefficient of \(\ell_k(t)\) in \(\prod_{r=1}^a\ell_{n_r}(t)\) counts ordered lists of \(k\) nonempty Carlitz words on a labeled alphabet of size \(a\), with letter \(r\) occurring exactly \(n_r\) times in total.
+\end{lemma}
+
+For completeness, this follows directly from formal series. If \(F\) is the generating series of Carlitz words including the empty word, with letter variables \(x_1,\ldots,x_a\), and \(F_r\) counts the nonempty words ending in \(r\), then \(F_r=x_r(F-F_r)\) and \(F=1+\sum_r F_r\). Put \(S=\sum_r x_r/(1+x_r)\). Thus \(F=(1-S)^{-1}\), and the series of ordered lists of \(k\) nonempty Carlitz words is \(W^k\), where \(W=F-1=S/(1-S)\). Extracting the coefficient of \(\prod_r x_r^{n_r}\) from
+\[
+ \prod_r\exp\left(\frac{tx_r}{1+x_r}\right)
+ =\exp(tS)=\sum_{k\geq0}\ell_k(t)W^k
+\]
+proves the lemma.
+
+\begin{proof}[Proof of the theorem]
+Suppose first that \(i,k\geq1\) and \(j\geq2\). For \(a\geq1\) let \(\Omega_a\) be the finite set of ordered factorizations into \(k\) nonempty Carlitz words with \(a\) \emph{unlabeled} color classes, each occurring exactly \(j\) times over all factors. The unlabeled classes are obtained by quotienting the labeled factorizations by simultaneous permutations of the color names, not by rearranging any positions or factors. The action on labeled factorizations is free because every color occurs. Consequently, if \(d_a=|\Omega_a|\), the lemma gives
+\begin{equation}
+ d_a=[\ell_k]\frac{\ell_j(t)^a}{a!}.
+ \label{eq:unlabeled}
+\end{equation}
+
+Each factor of length \(L\) has \(L+1\) gaps, including the two ends. A factorization in \(\Omega_a\) therefore has \(aj+k\) gaps, with gaps at the ends of consecutive factors distinguished. Choose \(j\) different gaps and insert in each of them one occurrence of the same fresh color. The resulting factorization belongs to \(\Omega_{a+1}\) and has a distinguished new color class. Indeed, fresh occurrences within one factor are separated by an old letter, and each old factor remains nonempty.
+
+Deleting the distinguished color class from each factor recovers the original factorization, and the number of old letters preceding each deleted occurrence in its factor recovers the selected gaps. Hence insertion is injective into the pairs consisting of a member of \(\Omega_{a+1}\) and one of its color classes. In particular,
+\[
+ (a+1)d_{a+1}\geq\binom{aj+k}{j}d_a.
+\]
+For \(a=1\), the binomial coefficient is at least \(j+1\geq 2=a(a+1)\). For \(a\geq2\), putting \(N=aj+k\), we have \(N\geq2a+1\) and \(2\leq j\leq N-2\). Symmetry and unimodality of the binomial coefficients give
+\[
+ \binom{N}{j}\geq\binom{N}{2}\geq a(2a+1)\geq a(a+1).
+\]
+In both cases we conclude that
+\begin{equation}
+ d_{a+1}\geq a\,d_a.
+ \label{eq:growth}
+\end{equation}
+
+By \eqref{eq:basis} and \eqref{eq:unlabeled},
+\[
+ c_{i,j,k}=\sum_{a=1}^i(-1)^{i-a}T_a,
+ \qquad T_a=\binom{i-1}{a-1}d_a.
+\]
+All \(T_a\) are nonnegative integers. Using \eqref{eq:growth}, for \(a<i\) we obtain
+\[
+ T_{a+1}\geq(i-a)T_a\geq T_a.
+\]
+Pair the last two summands in the alternating sum, then the preceding two, and so on. Every pair is nonnegative, and if \(i\) is odd the unpaired first summand is \(T_1\geq0\). This proves the claimed integer positivity in this case.
+
+If \(i=0\), the composition is \(1\); if \(j=1\), it is \(\ell_i(t)\). For \(i,j\geq1\), the coefficient \(c_{i,j,0}\) is zero since both the composition and every \(\ell_h\) of positive index vanish at zero. These cases complete the proof.
+\end{proof}
+
+\section*{A combinatorial interpretation by matchings}
+
+Fix \(i,k\geq1,\ j\geq2\), and use the notation of the proof. Let
+\[
+ \mathcal C_a=\{(F,S): F\in\Omega_a,\ 
+            S\subseteq\{1,\ldots,i-1\},\ |S|=a-1\}.
+\]
+Thus \(|\mathcal C_a|=T_a\). For each paired negative level \(a=i-1,i-3,\ldots\geq1\) and positive level \(a+1\), define a bipartite graph, with parallel edges allowed, between \(\mathcal C_a\) and \(\mathcal C_{a+1}\). From \((F,S)\), add any \(e\in\{1,\ldots,i-1\}\setminus S\) and insert a fresh color into \(j\) distinct gaps as above, obtaining \((F',S\cup\{e\})\). Preserve the insertion data as the edge label.
+
+The left multidegree is \((i-a)\binom{aj+k}{j}\). A right vertex has at most \(a(a+1)\) incident edges: one chooses one of its \(a\) marks to remove and one of its \(a+1\) colors to delete. Such a choice determines the predecessor and the selected gaps whenever valid. If removal empties a factor, creates a forbidden adjacency, or fails to correspond to distinct old gaps, there is no corresponding edge. Hence, for every set \(B\) of left vertices, counting incident edges with multiplicities gives
+\[
+ a(a+1)|N(B)|\geq(i-a)\binom{aj+k}{j}|B|
+ \geq a(a+1)|B|.
+\]
+By Hall's marriage theorem~\cite{hall}, applied to the underlying simple graph, there is a matching saturating the left level.
+
+A definite matching can be chosen solely from the combinatorial insertion relation. Name the color classes in each factorization \(1,2,\ldots\) in order of their first occurrence in the concatenated factors. Record the resulting word, the ordered cut positions, and the increasing list of marks. These records give a finite lexicographic order on each side. In the order of the left vertices, choose the lexicographically first list of distinct matched right vertices among all saturating matchings. Take the unmatched positive vertices of each paired level and, if \(i\) is odd, all of \(\mathcal C_1\). Their disjoint union has cardinality \(c_{i,j,k}\). In the exceptional cases \(i=0,\ j=1\) or \(k=0\), use a singleton or the empty set according to the coefficients described in the proof. This gives a combinatorial interpretation of every coefficient through the insertion graph. It does not assert a simpler natural bijection or a closed-form formula without matching.
+
+\section*{Related work and scope}
+The product interpretation in Corollary 2.6 is Taylor's, using the combinatorial framework for Laguerre polynomials developed in his earlier work and Gessel's generalized rook theory~\cite{gessel}. The new argument here concerns composition rather than product linearization. A later work of Su~\cite{su2026}, Theorems 14.1 and 37.2, also uses normalized Laguerre factors in enumerating restricted words and recovering letter multiplicities, but addresses different problems. A direct prior answer to the composition question was not identified in the sources checked. The 2013 thesis, FPSAC proceedings~\cite[p.~1111]{fpsac} and preprint, and the 2014 journal version give the same question; no claim is made about Taylor's other questions in the concluding section.
+
+\section*{AI Usage}
+OpenAI Dot developed the gap-insertion comparison and matching argument, and drafted this note. Prior mathematical results are explicitly credited.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently checked the mathematical proof, the precise primary-source question and the scope of the priority claims. No formal verification is asserted.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
