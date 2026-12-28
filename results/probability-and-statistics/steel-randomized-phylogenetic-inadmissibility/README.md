@@ -1,7 +1,17 @@
 # Finite-sample inadmissibility of randomized maximum parsimony and maximum likelihood (2006)
 
-**Status:** Proof. Both randomized topology estimators are inadmissible in the symmetric four-state common-edge model. The rival always returns a tied optimizer; seven leaves and 1157 sites suffice for MP, and eight leaves with every sufficiently large finite sample size suffice for profile ML.
+Written by Alexey Kravatskiy.
 
-Original source: [question](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf). Two explicit distinct 2006 questions in a single historical prize document, also reposed in 2007 SC3. Full-support randomized topology ties only (original does not specify ties), exact profile supremum over positive fitted lengths, common edge parameters across sites; strict dominance somewhere, weak everywhere. No deterministic tie-rule claim, no claim at all prescribed small sample sizes, no award or eligibility claim.
+Research led by OpenAI Dot and OpenAI Codex (Astra 6.3, Max reasoning).
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+[Steel’s original questions, p. 1](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf) · [PDF](note.pdf) · [Proof](proof.md) · [LaTeX](note.tex) · [References](refs.bib)
+
+**Both conjectures hold with full-support randomized topology ties.** On the three binary trees with four labelled leaves, changing only six ordered alignments improves correct reconstruction on two trees at every positive finite branch vector. It leaves success on the third unchanged. The result holds for maximum parsimony with $k\ge 2$ sites and profile maximum likelihood with $k\ge 4$ sites. The sites follow the four-state Jukes–Cantor model with common edge lengths.
+
+Steel leaves ties unspecified. The baseline and rival give positive probability to every optimizing topology and zero to all others. Profile likelihood uses the supremum over positive finite lengths. The theorem includes uniform ties and allows order-dependent randomization. It makes no claim about deterministic ties.
+
+## Lean replay
+
+[Maximum parsimony](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L9-L10) · [Profile maximum likelihood](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L13-L14) · [Uniform ties](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L17-L20) · [Proof crosswalk, build and axiom reports](lean/README.md)
+
+Lean 4 checks Theorem 1, including the global likelihood bound and the rival’s full support, using only Mathlib. The [previous proof](https://github.com/alexlegeartis/MathNotSlop/blob/2cf8ffd8a63b5feef668d474d8bbd4db3035df30/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/proof.md) used seven and eight leaves. The formalization covers the revised quartet proof.

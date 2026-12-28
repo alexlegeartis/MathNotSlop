@@ -1,73 +1,126 @@
 # Finite-sample inadmissibility of randomized maximum parsimony and maximum likelihood (2006)
 
-We construct finite-sample randomized estimators that dominate maximum parsimony and profile maximum likelihood in correct-topology probability, for every true fully resolved tree and every positive finite common edge vector in the symmetric four-state model. The constructions modify only tie probabilities. For parsimony, a neutral subtree and repeated split characters isolate two tied winners while permitting a rank-invariant statistic. For likelihood, many constant and singleton sites force every global profile maximum onto a common star model even after a bounded list of informative sites. In both cases an unbiased polynomial statistic transfers probability between tied topologies and yields the required dominance.
+## Abstract
 
-**Original question:** Are maximum parsimony and maximum likelihood inadmissible, in the sense that another topology estimator uniformly improves the probability of correct reconstruction and improves it strictly for some true tree and edge vector?
+On four labelled leaves, changing the probabilities of tied trees on just six alignments improves the probability of correct reconstruction. The same construction works for maximum parsimony from two sites onwards and for profile maximum likelihood from four sites onwards. A difference of two pattern probabilities isolates the chance that a specified pair of leaves is connected by copying edges and both other leaves are separate.
 
-[Primary source](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf).
+## Steel's questions
 
-## Model and scope
+For a method $M$, write $R_M(T,\lambda)$ for the probability that it returns the true topology $T$ from $k$ independent sites with common branch lengths $\lambda$. In Steel's terminology, $M$ is inadmissible if some method $M'$ satisfies
 
-For a fully resolved unrooted tree on $n$ labelled leaves, the $q$-state symmetric Poisson model has uniform root law and transition matrix $$P_e=(1-\theta_e)I+\theta_e J/q,\qquad 0<\theta_e<1.$$ Here $J$ is the all-one matrix, and positive finite edge lengths correspond exactly to $0<\theta_e<1$. The data are $k$ independent sites with the same edge parameters. A rule is inadmissible if another rule has at least its probability of returning the true topology for every true topology and every positive finite edge vector, and strictly more at some parameter.
+$$
+ R_{M'}(T,\lambda)\ge R_M(T,\lambda)
+$$
 
-We establish both assertions for uniformly randomized topology ties, or any baseline rule giving every tied optimizer positive probability. The rival rule always chooses an optimizer of the same criterion. For maximum parsimony (MP), four states, seven leaves and $k=1157$ suffice, and the same result holds for every larger $k$ at seven leaves. For profile maximum likelihood (ML), four states, eight leaves and every sufficiently large finite $k$ suffice. A rule defined on arbitrary sample sizes can coincide with the original outside these sizes. No assertion is made for every prescribed small $k$, for arbitrary deterministic tie-breaking, or for ML fitting with internal edge lengths bounded away from zero. The primary question does not specify a tie convention; uniform topology ties are used explicitly by Steel and Zhu (Zhu and Steel 2013) in related reconstruction work.
+for every fully resolved tree and every positive finite branch vector, with strict inequality for at least one such pair.
 
-For discrete-target parametric ML, [Steel and Székely (2006), p. 3 after Eq. (4)](https://arxiv.org/pdf/math/0608273v1#page=3) explicitly propose uniform random ties for a setting including phylogeny reconstruction. This supports the ML convention, not deterministic ties or the uniform-dominance conclusion.
+> Prove (or disprove) the following conjectures.
+>
+> - Maximum Parsimony is inadmissible
+> - Maximum Likelihood is inadmissible
+>
+> Mike Steel, [*Inadmissibility conjectures*, 15 March 2006, p. 1, both conjectures](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf).
 
-## A decision-theoretic construction
+We use Steel's four-state Jukes–Cantor model. The root state is uniform. Independently on each edge of length $\lambda>0$, copy the parent state with probability $e^{-\lambda}$ and otherwise draw a fresh uniform state. This choice of length units allows every copy probability in $(0,1)$.
 
-Let $p=(p_c)_c$ be the one-site pattern probabilities and let $$H(p)=\sum_{|m|=k} a_m\prod_c p_c^{m_c}.$$ Suppose every count vector $m$ with $a_m\ne0$ ties two fixed topologies $A,B$ for the estimation criterion. For the sample count $N$, define $$h(N)=\frac{a_N}{k!/\prod_c N_c!}.$$ The multinomial formula gives $\mathbb E_p h(N)=H(p)$. Transfer probability $\varepsilon h(N)$ from $B$ to $A$ in the baseline rule, keeping every other probability unchanged. Since the sample space is finite and both baseline masses are strictly positive whenever $h\ne0$, some fixed $\varepsilon>0$ makes the transfer legitimate; for example, for uniform ties one may take $\varepsilon$ smaller than half the minimum baseline mass divided by $\max(1,\max |h|)$. The same finite minimum works if the tie rule depends on site order. If $H\ge0$ on true $A$, $H\le0$ on true $B$, and at least one of these inequalities is strict at a positive finite edge vector, the new rule dominates the baseline. Its exact improvements are $\varepsilon H(p)$ on $A$, $-\varepsilon H(p)$ on $B$, and zero on every other topology. We construct suitable polynomials using the classical rank bound: a site-probability flattening across a true edge split has rank at most $q$, by conditioning on the hidden states at that edge (Allman and Rhodes 2008; Snyman, Fox, and Bryant 2023).
+Maximum parsimony (MP) minimizes the sum over sites of the fewest edge changes in an extension to the internal vertices. Profile maximum likelihood (ML) maximizes over topologies the supremum of the sample likelihood over positive finite fitted lengths, using one vector for all sites. Steel leaves ties unspecified. We allow any rule giving positive probability to every optimizing topology and zero to every other topology. This includes uniform ties and allows dependence on site order.
 
-## Maximum parsimony
+**Theorem 1.** On four labelled leaves every such MP rule is inadmissible for each $k\ge2$, and every such profile ML rule is inadmissible for each $k\ge4$. The rival has the same full support. For every positive finite branch vector it improves strictly on $A=12|34$ and $B=13|24$, with equality on $C=14|23$.
 
-The construction works for every $q\ge2$. Attach a rooted binary tree $G$ with $q$ leaves $g_1,\ldots,g_q$ to a central quartet whose other three groups are the individual leaves $y,z,w$. Let $A=(G,y)|(z,w)$ and $B=(G,z)|(y,w)$, so $n=q+3$. For each $a\in\{1,\ldots,q\}$, fix a bijective labelling $\eta_a$ of the leaves of $G$ by the $q$ states with $g_1$ labelled $a$. Write $c_{abcd}$ for the site with label vector $\eta_a$ on $G$ and labels $b,c,d$ at $y,z,w$.
+These are all the fully resolved unrooted quartets. A method defined for other leaf sets and sample sizes may be left unchanged there. We make no assertion for deterministic ties or about the smallest possible sample sizes.
 
-Each such site has equal parsimony score in $A$ and $B$. Indeed, with all $q$ leaf states distinct in $G$, at least $q-1$ changes are required, since every monochromatic connected component contains at most one leaf. Exactly $q-1$ are attainable with any prescribed root state: recursively give the child whose leaf set contains that state a matching root state, give the other child a state occurring among its leaves, and make one change on its child edge. Thus $G$’s attaching edge can have no change. The remaining minimum score is the number of distinct labels among $b,c,d$ minus one, the minimum on the same three-leaf star after suppressing degree-two vertices.
+## A contrast on five patterns
 
-Define $q^2$-square matrices $$F_A[(a,b),(c,d)]=p_{c_{abcd}},\qquad
- F_B[(a,c),(b,d)]=p_{c_{abcd}}.$$ The edge rank bound gives $\det F_A=0$ on $A$ and $\det F_B=0$ on $B$. On some true $A$ parameters $\det F_B\ne0$: root at the central vertex $U$ next to $G,y$, and denote the other central vertex by $V$. If $L_G[a,u]=\Pr(\eta_a\mid U=u)$, and $L_y,L_z,L_w$ are the conditional transition matrices to their corresponding leaves, then $$F_B=(L_G\otimes L_z)\,
-       \operatorname{diag}\big(\Pr(U=u,V=v)\big)\,
-       (L_y\otimes L_w)^{\mathsf T}.$$ Each single-leaf transition matrix is invertible for finite lengths and the central hidden-state probabilities are positive. As the edges on the path from $U$ to $g_1$ tend to length zero and the other pendant edges in $G$ tend to infinite length, $L_G$ tends to $q^{-(q-1)}I$. By continuity, it is invertible for some actual positive finite lengths. This proves the claimed nonzero determinant.
+Write $p_S$ for the one-site probability of the specified pattern $S$ in leaf order $1,2,3,4$. Use
 
-It remains to isolate the two MP winners. For each of the $n-4$ common internal splits, and for each of the two differing central splits, take the binary site with those two classes of leaves in states 1 and 2. Call this list $D$. Each binary split site has score one precisely when the split is displayed. The two central split sites are incompatible, and on the two trees $A,B$ their scores are respectively $1,2$ and $2,1$. Hence both trees have total score $n-1$ on $D$. Every other topology has score at least $n$: if it misses a common split it loses at least one further change, while if it displays all common splits it must miss both differing splits (otherwise it is $A$ or $B$). Set $b_0=2q^2$ and $K=nb_0+1$, and include $K$ copies of every site in $D$ as an anchor. Adding any $b_0$ variable sites $c_{abcd}$ preserves the tie of $A,B$, and cannot erase the anchor gap of $K$ to other topologies, since every individual site score is between zero and $n$.
+$$
+ D=0123,\quad X=0023,\quad Y=0122,\quad Z=0103,\quad W=0121.
+$$
 
-The homogeneous polynomial $$H_{\rm MP}(p)=\left(\prod_{\chi\in D}p_\chi^K\right)
- \left((\det F_B)^2-(\det F_A)^2\right)$$ has degree $k=(n-2)K+b_0$. Every nonzero monomial is an anchor together with $b_0$ variable sites, so its count vector has exactly the two MP winners. The required signs follow from the rank bounds, and the anchor factor is strictly positive at every genuine model parameter. The common decision device gives inadmissibility. In particular, for $q=4$, $n=7$, $K=225$ and $k=1157$. Multiplying by any power of a constant-site probability extends the construction to every larger sample size, because a constant site has zero score on every tree.
+The equal pairs in $X,Y,Z,W$ are respectively $12,34,13,24$. We will show that
 
-## Maximum likelihood: reduction to a star
+$$
+ H=(p_X-p_D)(p_Y-p_D)-(p_Z-p_D)(p_W-p_D)\qquad (1)
+$$
 
-For ML use the usual profile supremum for each topology over positive finite fitted edge parameters. Equivalently maximize on the compact closure $[0,1]^{2n-3}$ by continuity (Warnow 2012). Thus the fitted internal parameters may be zero, even though all true parameters in the dominance statement are strictly between zero and one.
+is strictly positive on $A$ and strictly negative on $B$.
 
-Fix $q\ge3$, $n\ge4$, and an integer $b$. Let $c_0$ be the all-zero site, and $s_i$ the site with a prescribed nonzero label at leaf $i$ and zeros elsewhere. In any list of $b$ variable sites allow $c_0$, a nonzero singleton site, or two singleton sites at distinct leaves with distinct nonzero labels (three states altogether, including the background). For large integers $M,L$ satisfying $p=L/M\to0$, $L\to\infty$, and $|\log p|/L\to0$, take $M$ copies of $c_0$, $L$ copies of every $s_i$, and the $b$ variable sites. We prove that every ML maximizing edge vector on every topology has exactly zero internal edge parameters, uniformly over the finitely many possible variable lists and topologies.
+Delete each edge on which a fresh state is drawn. Conditional on the surviving forest, the components receive independent uniform states. Let $d$ be the probability that the four leaves lie in separate components, and $w_{ij}$ the probability that $i,j$ form the only connected pair of leaves. For any of our patterns $S$ with equal pair $ij$, the only possible leaf partitions are the four singletons and the one with just that pair. Hence
 
-Write $S=\sum_e\theta_e$, $N_E=2n-3$, and $c=(q-1)/q$. Symmetry gives $q p_0=\Pr(\text{all leaves coincide})$. For any edge $e$, a path between two leaves on opposite sides contains $e$, so their probability of agreement is at most $1-c\theta_e$. Consequently $$\log(qp_0)\le-c S/N_E,\qquad p_{s_i}\le S.$$ The latter inequality holds because a singleton requires at least one resampling event in the independent edge resampling representation. Normalize the log likelihood by $$F(\theta)=p^{-1}\log(qp_0)+\sum_i\log(p_{s_i}/p)
-             +L^{-1}\sum_{j=1}^b\log p_{v_j}.$$ At the candidate star with every pendant parameter $p$ and internal parameters zero, conditioning on root state zero gives $p_0\ge q^{-1}(1-p)^n$, $p_{s_i}\ge q^{-2}p(1-p)^{n-1}$, and $p_{v_j}\ge a p^2$ for some fixed $a>0$ and small $p$. Hence $F\ge-C_0$ at every global maximizer. On the other hand, with $x=S/p$, $$F(\theta)\le -(c/N_E)x+n\log x .$$ This upper bound tends to minus infinity at both zero and infinity. Therefore $S=O(p)$ at every maximizer, and each $p_{s_i}\ge c_1p$ for a constant $c_1>0$: all the other singleton logarithms are bounded above, and all other terms in $F$ are nonpositive.
+$$
+ 256p_D=d,\qquad 256p_S=d+4w_{ij}.\qquad (2)
+$$
 
-All site probabilities are fixed polynomials in the finitely many $\theta_e$. Their expansions at zero are $$p_0=q^{-1}(1-cS)+O(S^2),\qquad
- p_{s_i}=\theta_i/q^2+O(S^2).$$ Here $\theta_i$ denotes the pendant parameter of leaf $i$. With one resampling event only, a singleton arises on its own pendant edge, since every internal split has at least two leaves on each side. Thus the lower singleton bound forces every pendant $\theta_i\ge c_2p$. Moreover, for an internal edge $e$, $$\partial_e p_0=-c/q+O(S),\qquad
- \partial_e p_{s_i}=O(S).$$ Every two-singleton variable pattern has zero constant and linear terms, since a single resampling event gives at most two colors. Its derivative is $O(S)$, and its probability is at least $c_3p^2$ at a maximizer: use the event root zero, resample precisely on the two pendant edges to the prescribed states, and no resampling elsewhere. The same event argument gives a lower bound of order $p$ for singletons. All estimates are uniform by finiteness of the pattern and topology sets.
+Indeed the prescribed states have conditional probability $4^{-4}$ for four components containing leaves and $4^{-3}$ for three.
 
-At each global maximizer, all required site probabilities are positive. If $\ell$ is the unnormalized log likelihood, the preceding estimates give for every internal $e$ $$\partial_e\ell=-cM+O(Mp)+O(L)+O(b/p)=-cM+o(M)<0.$$ The final step uses $p=L/M$, $p\to0$, and $L\to\infty$. Any internal $\theta_e>0$ can be decreased slightly within the cube to increase likelihood, a contradiction. All internal parameters are therefore zero. Every topology has exactly the same profile optimum, namely the maximum over its common star model with free pendant parameters. This proves the lemma, without assuming uniqueness of the pendant optimum.
+On $A$ let $a_i$ be the copy probability at leaf $i$ and $e$ that of the central edge. Conditioning on that edge gives
 
-## Maximum likelihood: constructing the competing rule
+$$
+\begin{aligned}
+ w_{12}&=a_1a_2\big[(1-e)(1-a_3a_4)+e(1-a_3)(1-a_4)\big],\\
+ w_{13}&=e a_1a_3(1-a_2)(1-a_4).
+\end{aligned}
+$$
 
-Take $n=2q$, leaves $A_1,\ldots,A_q,B_1,\ldots,B_q$. Choose topology $B$ displaying the split of all $A_i$ from all $B_j$, and topology $A$ containing all cross-cherries $\{A_i,B_i\}$, connected by any binary backbone. Form a $(q+1)$-square matrix $F$, indexed by $0\le i,j\le q$, whose entry $F_{ij}$ is the probability of the site with all-zero background, state 1 at $A_i$ if $i>0$, and state 2 at $B_j$ if $j>0$. These are precisely the allowed variable patterns. On $B$, $F$ is a submatrix of a true-edge flattening, so $\det F=0$.
+For $w_{12}$, a deleted central edge requires only that leaves 3 and 4 be disconnected. If the central edge survives, both their pendant edges must be deleted. For $w_{13}$ the entire path must survive and the two remaining leaves must be cut off. Applying the same argument to the complementary pairs gives
 
-On $A$, set the backbone edges joining the cherry parents to the rest of the tree to full resampling, and set each pendant edge to a common $t\in(0,1)$. This boundary model has mutually independent uniform cherry-parent states. Let $u$ be the probability of a fixed equal-label pair in one cherry, and $v$ the probability of a fixed unequal-label pair. Then $u>v>0$; explicitly, $$u=q^{-1}\big((1-t)^2+(1-(1-t)^2)/q\big),\quad
- v=q^{-2}\big(1-(1-t)^2\big).$$ We have $F_{00}=u^q$, $F_{i0}=F_{0i}=vu^{q-1}$, $F_{ii}=vu^{q-1}$ for $i>0$, and $F_{ij}=v^2u^{q-2}$ for distinct positive $i,j$. The Schur complement of $F_{00}$ is diagonal with entries $vu^{q-2}(u-v)>0$. Thus $\det F>0$, and by continuity this remains true at some strictly positive finite edge vector.
+$$
+ w_{12}w_{34}>e^2\prod_{i=1}^4 a_i(1-a_i)=w_{13}w_{24}.
+$$
 
-Choose any sufficiently large $k$, set $b=2(q+1)$, $L=\lfloor\sqrt{k}\rfloor$ and $M=k-nL-b$. In the anchor take state 1 for every $s_i$. Then $$H_{\rm ML}(p)=p_0^M\prod_i p_{s_i}^L\,(\det F)^2$$ is homogeneous of degree $k$. Every surviving monomial consists of exactly the prescribed anchor and $b$ allowed variable sites, with multiplicity. The lemma shows that every topology is tied for ML on those count vectors. The polynomial is nonnegative on $A$, strictly positive at some admissible parameter, and identically zero on $B$. It therefore satisfies the hypotheses of the common decision device. This proves profile ML inadmissible for every sufficiently large sample size, with $n=8$ in the four-state model. In particular the proof uses actual global likelihood maxima over the closure, not just approximate star fits or local stationary points.
+The strict inequality follows by dropping the positive terms with factor $1-e$. By (2), $4096H=w_{12}w_{34}-w_{13}w_{24}$. Since only the equal pairs matter in (2), interchanging leaves 2 and 3 proves the opposite sign on $B$.
+
+## Six tied alignments
+
+Let $m=k-2$. Define a statistic $h$ on ordered samples by the table below when the last $m$ sites are all $D$. Set $h=0$ in every other case.
+
+| $h$ | First two sites |
+|:---:|:---|
+| $+1$ | $(X,Y)$, $(Z,D)$, $(D,W)$ |
+| $-1$ | $(Z,W)$, $(X,D)$, $(D,Y)$ |
+
+Every topology has site score three on $D$ and two on each of $X,Y,Z,W$. In fact, $r$ distinct states require at least $r-1$ changes, since cutting the changed edges leaves monochromatic components. Giving both internal vertices the repeated state, or any leaf state for $D$, attains this bound. Thus all three trees tie for MP on the six samples.
+
+For ML, fix an arbitrary topology and any fitted lengths. For $(U,V)=(X,Y)$ or $(Z,W)$, write $u=256p_U$ and $v=256p_V$. The two events specifying a single connected pair and the event of four separate leaves are disjoint. By (2),
+
+$$
+ d\le u,\qquad d\le v,\qquad 2d+u+v\le4.
+$$
+
+Replacing either pattern by $D$ preserves these inequalities. When $m\ge2$, the arithmetic–geometric mean inequality on $d,d,u,v$ gives
+
+$$
+ d^m u v \le d^2 u v \le \left(\frac{2d+u+v}{4}\right)^4\le1.
+$$
+
+The left side is the likelihood multiplied by $256^k$. Thus every fitted likelihood on these samples is at most $256^{-k}$. As all five copy probabilities tend to zero through positive values, the leaves tend to independent uniform states. The likelihood tends to $256^{-k}$ on every topology. This proves the exact profile tie without requiring any finite maximizer.
+
+## Changing the tie probabilities
+
+On the six samples add $\varepsilon h$ to the probability of $A$ and subtract it from that of $B$. Choose $\varepsilon>0$ smaller than all twelve original masses of $A,B$ on these samples. This single choice preserves full support and total mass at every sample. By independence, expanding (1) gives
+
+$$
+ \mathbb E h=p_D^m H.
+$$
+
+The two terms $p_D^2$ cancel, leaving precisely the six signed products in the table. As $p_D>0$, the change in success probability is $\varepsilon p_D^m H>0$ on $A$, $-\varepsilon p_D^m H>0$ on $B$, and zero on $C$. This proves Theorem 1.
 
 ## Related Work
 
-Steel’s March 15, 2006 document states the two inadmissibility questions; they are repeated as SC3 in his 2007 problem collection (Steel 2007). The flattening rank bound and parsimony split criterion are classical. Our two constructions use different anchors: an exact parsimony-score gap, and a global likelihood star-forcing lemma. The common contribution is the tie-supported polynomial decision perturbation. Neither conventional consistency results nor the no-common-mechanism MP/ML equivalence give this finite-sample uniform dominance for common edge parameters. The primary challenge is one historical prize offer covering the two questions (US\$100, or the alternative awards listed on Steel’s challenge page (Steel, n.d.)). Neither current eligibility nor payment is confirmed. Searches of the source literature and public problem-solution archives did not locate an earlier exact answer, but this is not a claim of absolute priority.
+Steel restated the questions as [SC3, pp. 5–6](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf#page=5). [Steel and Székely, p. 3, after (4)](https://arxiv.org/pdf/math/0608273v1#page=3) discuss uniform random ties in discrete maximum likelihood with nuisance parameters. [Casanellas and Steel, Proposition 5](https://arxiv.org/pdf/1602.04671v3#page=6) prove the random cluster representation used in (2) for general equal input models. Here the same disjoint events give both a signed contrast and a global likelihood bound. [Alonso and Álvarez, Sections 1–2](https://arxiv.org/pdf/2601.15517v1) study uniqueness of a likelihood maximum for a rooted three-leaf tree under a molecular clock. Our comparison concerns finite-sample success probabilities on unrooted quartets with unrestricted positive lengths.
 
 ## AI Usage
 
-The independent proof constructions, source and priority checks, and formulation were developed with OpenAI Dot; no claim of empirical or human verification, and no Lean formalization is asserted.
+OpenAI Dot developed the earlier constructions. OpenAI Codex (Astra 6.3, Max reasoning) found the quartet proof, revised the note and formalized Theorem 1.
 
 ## AI Reviewers
 
-Independent OpenAI Dot topology agent reviewed both full mathematical arguments, including the rank restrictions, exact ties, global star optimization and scope; the coordinating assistant separately verified the archived original challenge and accepted both mathematical reviews. The present note combines both proofs with those reviews. No independent human review claimed.
+An independent OpenAI Dot reviewer checked the earlier seven- and eight-leaf arguments. That review predates the quartet proof. No independent review of this revision is claimed.
 
-[References](refs.bib) · [LaTeX source](note.tex).
+## References
+
+1. María Emilia Alonso and Ernesto Álvarez. [A computation of maximum likelihood for 4-states-triplets under Jukes-Cantor and MC](https://arxiv.org/pdf/2601.15517v1). arXiv:2601.15517v1, 2026.
+2. Marta Casanellas and Mike Steel. [Phylogenetic mixtures and linear invariants for equal input models](https://arxiv.org/pdf/1602.04671v3). arXiv:1602.04671v3, 2016.
+3. Mike Steel. [Inadmissibility conjectures](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf). Problem sheet, University of Canterbury, 15 March 2006.
+4. Mike Steel. [Phylogenetics: challenges and conjectures](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf). Isaac Newton Institute, 2007 programme, July 2018 update.
+5. Mike A. Steel and László A. Székely. [Inverting Random Functions III: Discrete MLE Revisited](https://arxiv.org/pdf/math/0608273v1). arXiv:math/0608273v1, 2006.
