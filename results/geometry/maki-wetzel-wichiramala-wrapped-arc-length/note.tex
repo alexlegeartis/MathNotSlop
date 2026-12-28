@@ -1,0 +1,74 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp length bound for wrapped arcs (Maki--Wetzel--Wichiramala, 2005)}
+\author{Alexey Kravatskiy}
+\date{December 28, 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the 2005 conjecture of Maki, Wetzel and Wichiramala, restated as Conjecture 3 by Movshovich and Wetzel in 2025. Every wrapped rectifiable arc has length at least three times the distance between its endpoints. In fact its length is at least the perimeter of its convex hull plus the endpoint distance. The argument uses a one-dimensional level-crossing lemma, valid without any regularity beyond continuity and bounded variation.
+\end{abstract}
+\begin{slopquestion}
+Maki, Wetzel and Wichiramala \cite[p.~651]{mww2005} conjecture:
+\begin{quote}
+It is probably true that if $\gamma$ is wrapped, then $l(\gamma)\ge 3d$
+\end{quote}
+\slopquestionsource{Maki, Wetzel and Wichiramala, \href{https://www.researchgate.net/profile/John-Wetzel-2/publication/220453164_Drapeability/links/5997354aa6fdcc2615786d41/Drapeability.pdf\#page=15}{\textit{Drapeability}}, 2005, p.~651. Restated in Movshovich and Wetzel, \href{https://www.mdpi.com/3042-402X/2/4/18/pdf\#page=18}{2025, Conjecture~3}.}
+\end{slopquestion}
+
+A rectifiable arc $\gamma:[0,1]\to\mathbb R^2$ has endpoints $P,Q$, length $L$, and endpoint distance $d=|P-Q|>0$. Following \cite[p.~649]{mww2005}, it is wrapped if every line meeting the closed segment $[P,Q]$ has at least two parameter preimages under $\gamma$. This counts visits, not distinct points of the trace.
+
+\begin{theorem}
+If $\gamma$ is wrapped and $H=\operatorname{conv}\gamma([0,1])$, then
+\[
+L\ge p(H)+d\ge3d,
+\]
+where $p(H)$ is the perimeter, with the convention that a segment has twice its length as perimeter. The factor $3$ is sharp. For the bound $L\ge3d$, wrapping only for perpendicular lines meeting the relative interior of $[P,Q]$ suffices.
+\end{theorem}
+
+\begin{lemma}
+Let $f:[0,1]\to\mathbb R$ be continuous and of bounded variation, with endpoint values $a,b$ and range $[m,M]$. If every level strictly between $a$ and $b$ has at least two parameter preimages, then
+\[
+\operatorname{Var}f\ge 2(M-m)+|a-b|.
+\]
+\end{lemma}
+\begin{proof}
+Let $E$ be the set of values at local maxima or minima attained at interior parameter times, including non-strict extrema. This set is countable: each such value is the maximum or minimum on some closed subinterval with rational endpoints, containing the time in its interior.
+
+For $r$ strictly between $a$ and $b$ and outside $E$, there are at least three preimages. Indeed, if there were exactly two, the signs of $f-r$ on the three complementary intervals would be constant, with opposite initial and final signs. At one of the two zero times the signs on its two sides would agree, making $r$ a local extremal value. For a level strictly between $m$ and $\min(a,b)$, or between $\max(a,b)$ and $M$, there are at least two preimages by continuity.
+
+For completeness, take a nested sequence of finite partitions with dense union, containing both endpoints. Let $c_j(r)$ count adjacent partition nodes whose values lie strictly on opposite sides of $r$. Then
+\[
+\int_{\mathbb R}c_j(r)\,dr\le\operatorname{Var}f.
+\]
+At a level outside $E$, each interior preimage has both signs in every neighborhood. For any finite collection of distinct interior preimages, take disjoint neighborhoods of them. Eventually the partition contains nodes of both signs in every neighborhood, so each contributes at least one sign change. Discard the countably many partition-node values as well as the endpoint and range-boundary levels. Then $\liminf_j c_j(r)\ge3$ between $a$ and $b$, and $\liminf_j c_j(r)\ge2$ in the rest of $(m,M)$. Fatou's lemma yields the result. The middle interval may be empty.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+For a unit vector $u$, apply the lemma to $f_u(t)=u\cdot\gamma(t)$. A level strictly between $u\cdot P$ and $u\cdot Q$ is a line meeting the relative interior of the endpoint segment and hence satisfies the lemma's hypothesis. The range width of $f_u$ is the width $w_H(u)$ of $H$. Consequently
+\[
+\operatorname{Var} f_u\ge2w_H(u)+|u\cdot(Q-P)|.
+\]
+Taking $u=(Q-P)/d$ already gives $L\ge3d$ from the perpendicular lines alone.
+
+For the stronger inequality, put $u_\theta=(\cos\theta,\sin\theta)$ and integrate over $0\le\theta\le\pi$. Cauchy's perimeter formula gives $\int_0^\pi w_H(u_\theta)\,d\theta=p(H)$. For a fixed finite partition, its projected variation sum integrates to twice its polygonal arc length, since $\int_0^\pi|u_\theta\cdot v|\,d\theta=2|v|$. Along nested dyadic partitions these sums increase to the scalar variations and the arc length, respectively, by continuity and density of their union. Monotone convergence therefore gives $\int_0^\pi \operatorname{Var}f_{u_\theta}\,d\theta=2L$. Finally $\int_0^\pi |u_\theta\cdot(Q-P)|\,d\theta=2d$. Thus $2L\ge 2p(H)+2d$. Since $H$ contains $[P,Q]$, its perimeter is at least $2d$ by monotonicity of widths.
+
+The three successive traversals $P\to Q\to P\to Q$ give a rectifiable arc of length $3d$. A line containing the endpoint segment has infinitely many preimages; a line meeting it only in its relative interior has three; a line meeting it only at an endpoint has two. This is a wrapped arc in the stated parameterized class and proves sharpness.
+\end{proof}
+
+\section{Related Work}
+Lemma~12 of \cite{mww2005} proves the conjectured bound under the stronger \emph{tightly wrapped} condition. The general wrapped-arc question is explicitly restated in \cite{mw2025}. The crossing lemma is a consequence of the classical Banach indicatrix principle; its short proof above avoids any assumption of generic smoothness. The integration step is the usual Cauchy projection formula, which also underlies the tightly wrapped argument in the original article. The perimeter strengthening concerns the same conjecture, not a separate historical problem. No claim is made for simple-arc equality cases or for other drapeability conjectures.
+
+\section*{AI Usage}
+OpenAI Dot identified the exact historical question, recovered the 2025 restatement, screened prior work, and developed the level-crossing and perimeter arguments.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently verified the mathematical proof, visually checked the relevant pages of the 2005 author-uploaded article and the 2025 question, and conducted a scoped priority check.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
