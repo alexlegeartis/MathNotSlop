@@ -1,13 +1,13 @@
 # The exact time to L² for random unitary reflections
 
-Written by Alexey Kravatskiy. First posted 25 December 2026, revised 27 December 2026.
+Written by Alexey Kravatskiy. First posted 25 December 2026, revised 28 December 2026.
 
-Research led by OpenAI Dot. OpenAI Codex (GPT-6) developed the elementary revision and Lean formalization.
+Research led by OpenAI Dot. OpenAI Codex (GPT-6) developed the elementary estimates and Lean formalization. The current exposition defines the original series, proves the divided-difference estimate, and makes the two threshold inequalities explicit by dyadic summation.
 
 [Prize sheet](https://probability.ca/jeff/ftpdir/open.pdf) · [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Lean and replay commands](lean/README.md) · [Citation](CITATION.bib)
 
 For the 1994 Porod–Rosenthal series, the least integer time is
-$\max\{N,1+\lfloor N^2/(4a+2)\rfloor\}$. At $2a=N-1$ this uses coefficient extraction. With the alternative convention that all negative lower indices vanish, the endpoint series is zero for every positive time.
+$\max\{N,1+\lfloor N^2/(4a+2)\rfloor\}$. At $2a=N-1$, this is the criterion inherited from the random-walk Fourier integral, in which the numerator is the indicator of $\lambda_j=a$. With the ordinary zero convention for a negative binomial lower index, the endpoint series is zero for every positive time.
 
 The [Lean prize theorem](https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/PorodRosenthal.lean#L18-L46) covers every dimension $N\ge2$ and both directions, including equality. The project also treats the singleton dimension and both endpoint conventions.
 

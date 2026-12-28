@@ -2,29 +2,24 @@
 \usepackage{slopnote}
 \slopcredit{Research led by OpenAI Dot. Revision and Lean proof by OpenAI Codex (GPT-6).}
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\DD}{\mathcal D}
 \title{The exact time to \(L^2\) for random unitary reflections\\[2pt]The Porod--Rosenthal problem of 1994}
 \author{Alexey Kravatskiy}
-\date{25 December 2026, revised 27 December 2026}
+\date{25 December 2026, revised 28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The first finite time for the prize sum is
-\mbox{$\max\{N,1+\lfloor N^2/(4a+2)\rfloor\}$},
-using coefficient extraction at the endpoint.
-One large coordinate forces the first bound. A family with all coordinates large forces the second.
-A divided-difference recursion gives a matching upper bound for arbitrary spacings.
-We also treat every integer angular exponent in the companion random walk.
-Lean checks the numerical criteria and the finite-difference identities.
+Porod and Rosenthal asked in 1994 for the smallest integer \(k\) for which a series indexed by increasing integer tuples converges. We show that this integer is
+\(\max\{N,1+\lfloor N^2/(4a+2)\rfloor\}\), with an explicitly specified interpretation of the endpoint \(2a=N-1\).
+The two necessary inequalities come from tuples with all coordinates large and from tuples with only one large coordinate. An estimate for divided differences proves that these inequalities are also sufficient. The same approach determines the exact time to an \(L^2\) density for the associated random walk on the unitary group.
 \end{abstract}
 
-\section{The prize series}
-On 24 March 1994 Porod and Rosenthal offered dinner for a convergence criterion.
-The labels are integers of either sign, $N\ge2$ and $a$ is an integer with
-$0\le 2a\le N-1$. Their question reads
-\begin{center}
-\textquotedblleft As a function of $N$ and $a$, how large does $k$ need to be so that the sum
+\section{The question and the answer}
+On 24 March 1994, Porod and Rosenthal posed the following question. Let \(N\ge2\) be an integer, let \(a\) be a nonnegative integer with \(2a\le N-1\), and let \(k\) be a positive integer. The outer sum is over all strictly increasing \(N\)-tuples \(\lambda=(\lambda_1,\ldots,\lambda_N)\) of integers, including negative integers.
+\begin{slopquestion}
+As a function of \(N\) and \(a\), how large does \(k\) need to be so that the sum
 \[
 \sum_{\lambda_1<\cdots<\lambda_N}
 \left(\sum_{\substack{1\le j\le N\\ \lambda_j\le a}}
@@ -33,233 +28,310 @@ $0\le 2a\le N-1$. Their question reads
  \prod_{r=1}^{j-1}(\lambda_j-\lambda_r)}\right)^{2k}
 \left(\prod_{1\le r<s\le N}(\lambda_s-\lambda_r)\right)^2
 \]
-is finite?''\\
-\href{https://probability.ca/jeff/ftpdir/open.pdf\#page=1}{Porod and Rosenthal, prize sheet, p.~1}~\cite{prize}
-\end{center}
+is finite?
+\slopquestionsource{\href{https://probability.ca/jeff/ftpdir/open.pdf\#page=1}{Porod and Rosenthal, prize sheet, p.~1 (1994)}~\cite{prize}.}
+\end{slopquestion}
+We denote the entire inner sum in parentheses by \(A_{N,a}(\lambda)\), and the last product, without its square, by \(V(\lambda)\). Thus the series to be studied is
+\begin{equation}\label{series}
+ \sum_{\lambda_1<\cdots<\lambda_N}
+ |A_{N,a}(\lambda)|^{2k}V(\lambda)^2 .
+\end{equation}
+For integer \(k\), the absolute value does not change the original expression.
+
+At the endpoint \(2a=N-1\), the lower index in the binomial coefficient in the question is then \(-1\). Ordinary binomial coefficients with negative lower index are zero, which would make the series identically zero. The interpretation arising from the companion random-walk problem (explained below) instead replaces the numerator's binomial coefficient at this endpoint by \(1\) when \(\lambda_j=a\) and by \(0\) otherwise. We state both conventions explicitly.
 
 \begin{theorem}\label{thm:prize}
-For $2a\le N-2$ the displayed sum converges for a positive integer $k$ exactly when
-\[
+Suppose \(N\ge2\) and \(0\le 2a\le N-2\). The series \eqref{series} converges if and only if
+\begin{equation}\label{threshold}
  k>\max\left\{\frac{N^2}{2(2a+1)},\,N-\frac12\right\}.
-\]
-The same criterion holds for real $k>0$ with the absolute value of the inner sum.
-For $2a=N-1$, the lower binomial index is $-1$. Coefficient extraction
-selects only $\lambda_j=a$ and gives the same criterion. Setting every such binomial
-to zero gives the zero series instead.
-\end{theorem}
-
-In particular, the least integer $k$ is the larger of $N$ and
-$1+\lfloor N^2/(4a+2)\rfloor$ under extraction. For $N=1$ and $a=0$, extraction
-leaves just one term for $k>0$. Throughout the proof take $N\ge2$.
-We first solve the prize problem without group theory.
-
-\section{Cancellation before estimation}
-Put $p=2a+1$, $d=N-p$, $z_j=\lambda_j-a$, and write
-$V(z)=\prod_{i<j}(z_j-z_i)$. For a set $S$ of distinct integer nodes put
-\[
- \DD_S f=\sum_{z\in S}\frac{f(z)}{\prod_{y\in S\setminus\{z\}}(z-y)},\qquad
- K_0(z)=\mathbf1_{\{z=0\}},\qquad
- K_{m+1}(z)=\mathbf1_{\{z\le0\}}\binom{m-z}{m}.
-\]
-If $S$ consists of the $N$ centered nodes, the prize coefficient is
-$(-1)^N\DD_S K_d$. Indeed the signed denominator at $z_j$ has $N-j$ negative
-factors. The binomial for $d\ge1$ has $m=N-2-2a$.
-
-Let $R_z=|2z-1|\ge1$. We claim that for every $T\subseteq S$ of size $|S|-d$,
-\begin{equation}\label{bound}
- |\DD_S K_d|\prod_{z\in T}R_z\ \le\ 4^{|S|}2^d .
 \end{equation}
-Two identities explain the choice of $T$. Write $S_j=S\setminus\{j\}$ for a
-node $j\in S$. Cancellation of one factor gives
+The least positive integer \(k\) is therefore
+\[
+ \max\left\{N,1+\left\lfloor\frac{N^2}{4a+2}\right\rfloor\right\}.
+\]
+The same statement holds when \(2a=N-1\) under the nonzero endpoint convention described above; under the zero convention every positive \(k\) works. The criterion for convergence also holds for real \(k>0\) in \eqref{series}.
+\end{theorem}
+For completeness, when \(N=1\) and \(a=0\), the nonzero endpoint convention gives just one term for \(k>0\).
+
+We first prove this result directly, without using the random walk. The connection with the walk will be given in Section~\ref{sec:walk}.
+
+\section{Divided differences and a uniform estimate}
+For the rest of the proof set
+\[
+ p=2a+1,\qquad d=N-p,\qquad z_j=\lambda_j-a.
+\]
+The translated integers \(z_j\) are still strictly increasing. Write \(S=\{z_1,\ldots,z_N\}\). In particular, the restriction \(\lambda_j\le a\) in the question is exactly \(z_j\le0\), and \(V(\lambda)=V(z)=\prod_{i<j}(z_j-z_i)\).
+
+We need a standard divided difference, which we define for any nonempty finite set \(S\) of distinct integers (not necessarily the original \(N\)-element set). For any function \(f:S\to\mathbb R\), put
+\begin{equation}\label{DD}
+ \DD_S f=\sum_{z\in S}\frac{f(z)}{\prod_{y\in S\setminus\{z\}}(z-y)}.
+\end{equation}
+For one element this is just \(\DD_{\{z\}}f=f(z)\), and for two elements \(x,y\) it is the usual difference quotient \((f(x)-f(y))/(x-y)\). Empty products equal one. When a node is removed, the same function is restricted to the smaller set. For every \(m\ge0\) define a function on all integers by
+\[
+ K_0(z)=\mathbf1_{\{z=0\}},\qquad
+ K_{m+1}(z)=\begin{cases}\binom{m-z}{m},&z\le0,\\0,&z>0.\end{cases}
+\]
+Here \(\mathbf1_E\) denotes the indicator of a condition \(E\). Since \(d-1=N-2-2a\), these definitions give, for the \(N\)-element set of translated integers,
+\begin{equation}\label{identify}
+ A_{N,a}(\lambda)=(-1)^N\DD_S K_d .
+\end{equation}
+To see the sign, note that \(\prod_{r\ne j}(z_j-z_r)\) has \(N-j\) negative factors. Formula \eqref{identify} applies also at \(d=0\) with the specified endpoint convention.
+
+For an integer \(z\), let \(R_z=|2z-1|\). In particular \(R_z\ge1\). This is twice the distance from \(z\) to \(1/2\), the point separating the nonpositive and the positive integers.
+
+\begin{lemma}\label{lem:estimate}
+For every nonempty finite set \(S\) of distinct integers, every integer \(0\le d\le |S|\), and every subset \(T\subseteq S\) of size \(|S|-d\),
+\begin{equation}\label{bound}
+ |\DD_S K_d|\prod_{z\in T}R_z\le 4^{|S|}2^d .
+\end{equation}
+In particular, when \(S\) consists of the \(N\) translated integers in the prize sum, the bound holds for the \(p=N-d\) integers with the largest radii.
+\end{lemma}
+
+\begin{proof}
+Two elementary identities will be used repeatedly. For distinct \(i,j\in S\), write \(S_j=S\setminus\{j\}\). From \eqref{DD}, by combining the two sums, we obtain
 \begin{align}
-(i-j)\DD_S f&=\DD_{S_j}f-\DD_{S_i}f,\label{rec}\\
-\DD_S((c-z)f(z))&=(c-j)\DD_S f-\DD_{S_j}f.\label{lin}
+ (i-j)\DD_S f&=\DD_{S_j}f-\DD_{S_i}f,\label{rec}\\
+ \DD_S((c-z)f(z))&=(c-j)\DD_S f-\DD_{S_j}f.\label{lin}
 \end{align}
-These hold directly from the sum, with $\DD_\varnothing f=0$.
-In particular $\DD_S$ kills constants when $|S|>1$, and by iteration it
-kills polynomials of degree less than $|S|-1$.
+The second identity holds for any real \(c\): subtract \((c-j)\DD_S f\) from its left side and cancel \(z-j\) in each remaining term. For a singleton use \(\DD_\varnothing f=0\).
+These identities also imply that \(\DD_S f=0\) for any polynomial \(f\) of degree less than \(|S|-1\): the constant case follows by induction from \eqref{rec}, and the general case follows from \eqref{lin}.
 
-For $d=0$ the only possible term is at zero. Every other radius is at most
-$3|z|$, proving \eqref{bound}. For $d=1$ we show the stronger bound $4^{|T|}$
-by induction on $|S|$. A singleton is immediate. If the step function is
-constant on the nodes, the difference vanishes. Otherwise let $j$ be the
-omitted node and take $i\in T$ on the opposite side of $1/2$.
-Then $R_i\le2|i-j|$. Apply \eqref{rec} and use the same product over
-$T\setminus\{i\}$ for both smaller differences. This costs at most a factor four.
+We prove the desired estimate in three steps.
 
-For the induction from $d\ge1$ to $d+1$, take any $j\notin T$ in $S$.
-As $dK_{d+1}(z)=(d-z)K_d(z)$, use \eqref{lin} with $c=d$.
-In the first term use $T\cup\{j\}$ and $|d-j|\le dR_j$.
-In the second use $T$ on $S_j$. After division by $d$, the two bounds
-sum to at most twice the previous bound. This proves \eqref{bound}.
-
-\section{Why only two inequalities matter}
-The following comparison applies to any coefficient $D$ satisfying
+\emph{Case \(d=0\).}
+If \(0\notin S\), then \(\DD_S K_0=0\). Otherwise only the term at zero survives, so
 \[
- |D|\prod_{z\in T} R_z \le C_\eta M^\eta,\qquad
- M=\prod_{z\in S}R_z,
+ |\DD_S K_0|\prod_{z\in S}R_z
+ =\prod_{z\in S\setminus\{0\}}\frac{|2z-1|}{|z|}
+ \le 3^{|S|-1}.
 \]
-for $T$ consisting of the $p$ largest radii and all sufficiently small $\eta>0$.
-For the prize series we can take $\eta=0$. Write $u=2k$, and let $c$ be the
-smallest log-radius in $T$. Set $e_z=\max\{0,\log R_z-c\}$ and $E=\sum_z e_z$.
-Then $\sum_{z\in T}\log R_z=pc+E$ and $\log M\le Nc+E$.
-Since $|z-y|\le\max(R_z,R_y)$, each pair costs at most $c+e_z+e_y$ in
-$\log V$. Consequently, for $q>1$,
-\[
- \log(V^2 M^q)\le \bigl(N(N-1)+qN\bigr)c+\bigl(2(N-1)+q\bigr)E .
-\]
-If $up>N^2$ and $u>2N-1$, choose $q$ just above one to bound the right side
-by $u(pc+E)$. Taking $\eta$ so that $q-u\eta>1$ now gives
-\[
- |D|^u V^2\le C_\eta^u\prod_{z\in S} R_z^{-(q-u\eta)}.
-\]
-Even the sum over unrestricted integer tuples on the right converges by
-the ordinary $p$-series test.
 
-\paragraph{Sharpness.}
-For $d=m+1\ge1$, let $R$ be a large positive integer. Choose one integer
-from each half-open interval $[(3i-2)R,(3i-1)R)$, $0\le i<N$.
-There are $R^N$ choices, all gaps are at least $R$, and just the negative
-node contributes. Its numerator is at least $R^m/m!$ and its denominator is
-$O(R^{N-1})$. Thus the total of the block is at least a positive constant
-times $R^{N^2-up}$.
-For the second obstruction fix $0,1,\ldots,N-2$ and choose the last node
-in $[N-1+R,N-1+2R)$. For every $d$, including zero, only the first node
-contributes, with numerator one. The block has mass at least a constant
-times $R^{2N-1-u}$. Both families eventually avoid any prescribed finite
-set of tuples. A convergent nonnegative series must give such blocks vanishing
-mass, ruling out equality in either bound. For $d=0$, $p=N$
-and the second condition implies the first. This proves Theorem~\ref{thm:prize}.
+\emph{Case \(d=1\).}
+Here \(K_1(z)=\mathbf1_{\{z\le0\}}\), and \(T\) omits just one node \(j\). We show the slightly stronger bound \(4^{|S|-1}\) by induction on \(|S|\).
+The singleton case is immediate. If all nodes are on the same side of \(1/2\), then \(K_1\) is constant on \(S\), and the divided difference vanishes. Otherwise select a node \(i\in T\) on the opposite side of \(1/2\) from \(j\).
+Then \(R_i\le2|i-j|\). Multiplying \eqref{rec} by the product of the radii in \(T\), and taking absolute values, gives
+\[
+ |\DD_S K_1|\prod_{z\in T}R_z
+ \le 2\bigl(|\DD_{S_j}K_1|+|\DD_{S_i}K_1|\bigr)
+       \prod_{z\in T\setminus\{i\}}R_z.
+\]
+In either smaller set, \(T\setminus\{i\}\) has the required cardinality (one less than that of the smaller set). The induction hypothesis gives the bound \(4\cdot4^{|S|-2}=4^{|S|-1}\).
 
-\section{The companion walk}
-In the companion problem~\cite[pp.~1--2]{notes}, a step is a Haar conjugate
-of $\operatorname{diag}(e^{i\theta},1,\ldots,1)$ on $U(N)$. Independently of the
-conjugation, draw $\theta$ on $[0,2\pi]$ with density proportional to
-$\sin^b(\theta/2)$. Write $\mu_b$ for the law of one step.
+\emph{Induction from \(d\ge1\) to \(d+1\).}
+Let now \(T\) have \(|S|-d-1\) nodes and choose any \(j\in S\setminus T\).
+The binomial identity \(dK_{d+1}(z)=(d-z)K_d(z)\), together with \eqref{lin}, gives
+\[
+ d\DD_S K_{d+1}=(d-j)\DD_S K_d-\DD_{S_j}K_d.
+\]
+In the first term on the right apply the induction hypothesis to \(T\cup\{j\}\) in \(S\); in the second apply it to \(T\) in \(S_j\). Since \(|d-j|\le dR_j\) and \(d\ge1\), we obtain
+\[
+ |\DD_S K_{d+1}|\prod_{z\in T}R_z
+ \le 4^{|S|}2^d+\frac{4^{|S|-1}2^d}{d}
+ \le4^{|S|}2^{d+1}.
+\]
+This completes the induction.
+\end{proof}
+
+\section{Sufficiency of the two inequalities}\label{sec:suff}
+We now sum the uniform bound. The argument is stated slightly more generally for later use in the odd-exponent random walk.
+
+Suppose a function \(D(S)\) of the set of \(N\) integers obeys, for each sufficiently small \(\eta>0\),
+\begin{equation}\label{general_bound}
+ |D(S)|\prod_{z\in T}R_z\le C_\eta\left(\prod_{z\in S}R_z\right)^\eta ,
+\end{equation}
+where \(T\) consists of the \(p\) largest radii and \(C_\eta\) does not depend on the integers. Lemma~\ref{lem:estimate} proves this with \(\eta=0\) for \(D(S)=\DD_S K_d\), so it also holds for every \(\eta>0\).
+
+Write \(u=2k\), and reorder the nodes by decreasing radius:
+\(R_1\ge R_2\ge\cdots\ge R_N\), where the index now refers to radius order, not integer order. For any two integers \(z,y\),
+\[
+ |z-y|\le\frac{R_z+R_y}{2}\le\max(R_z,R_y).
+\]
+Consequently
+\[
+ V(z)^2\le\prod_{i=1}^N R_i^{2(N-i)}.
+\]
+Divide the radii into dyadic intervals: let \(h_i\ge0\) be the unique integer with \(2^{h_i}\le R_i<2^{h_i+1}\). Then \(h_1\ge\cdots\ge h_N\). There are at most \(C_N2^{\sum_i h_i}\) tuples with these values, because the number of integer nodes with radius less than \(2^{h+1}\) is at most \(2^{h+1}+1\). The constant \(C_N\) accounts for permutations and depends only on \(N\).
+
+Combining this count with \eqref{general_bound} and the bound on \(V^2\), the sum over all tuples is bounded by a constant times
+\begin{equation}\label{dyadic}
+ \sum_{h_1\ge\cdots\ge h_N\ge0}
+ 2^{\sum_{i=1}^N[2(N-i)+1-u\mathbf1_{\{i\le p\}}+u\eta]h_i}.
+\end{equation}
+To sum it, put \(h_{N+1}=0\) and \(g_j=h_j-h_{j+1}\ge0\). The exponent in \eqref{dyadic} becomes
+\[
+ \sum_{j=1}^N\bigl[j(2N-j)-u\min(j,p)+u\eta j\bigr]g_j.
+\]
+The variables \(g_j\) now range independently over nonnegative integers. The sum is a product of convergent geometric series if each coefficient in brackets is strictly negative.
+
+For \(\eta=0\) this follows from just two strict inequalities:
+\begin{equation}\label{two}
+ u>2N-1,\qquad up>N^2.
+\end{equation}
+Indeed, for \(j\le p\) the bracket is \(j(2N-j-u)<0\). For \(j>p\), use \(j(2N-j)\le N^2\). There are only finitely many brackets, so they remain negative for sufficiently small \(\eta>0\).
+Thus \eqref{series} converges whenever \eqref{two} holds. Substituting \(u=2k\) and \(p=2a+1\) gives \eqref{threshold}.
+
+\section{Necessity and the equality cases}\label{sec:necessary}
+We construct two families of tuples, one for each condition in \eqref{two}. In both arguments \(R\) tends to infinity through positive integers. All constants implicit in the estimates may depend on \(N\), \(a\), and \(k\), but not on \(R\).
+
+First suppose \(d=m+1\ge1\). For \(i=0,\ldots,N-1\), choose one integer in the interval
+\[
+ [(3i-2)R,(3i-1)R).
+\]
+This gives \(R^N\) increasing tuples with gaps at least \(R\) and at most a constant times \(R\). Only the first node is negative, so only this node contributes to \(\DD_S K_d\); there is no possibility of cancellation. Its numerator is at least \(R^m/m!\), and its denominator in absolute value is at most a constant times \(R^{N-1}\). Hence
+\[
+ |\DD_S K_d|\ge c R^{-p},\qquad V(z)^2\ge R^{N(N-1)}
+\]
+for some \(c>0\). The contribution of these \(R^N\) tuples to the series is bounded below by a positive constant times \(R^{N^2-up}\).
+
+For the second family, fix the first \(N-1\) nodes at \(0,1,\ldots,N-2\) and choose the last node in \([N-1+R,N-1+2R)\). For every \(d\ge0\), only the zero node contributes to \(\DD_S K_d\), with numerator one. Therefore \(|\DD_S K_d|\ge c'R^{-1}\) and \(V(z)^2\ge c''R^{2(N-1)}\). There are \(R\) tuples; their total contribution is at least a positive constant times \(R^{2N-1-u}\).
+
+Both sets of tuples eventually lie outside every fixed finite set. If a series of nonnegative terms converges, the sum over any finite set of terms outside a growing finite exhaustion must tend to zero. The lower bounds just obtained therefore rule out \(up\le N^2\) (for \(d\ge1\)) and \(u\le2N-1\) (for every \(d\)), including equality in both. When \(d=0\), \(p=N\) and the second condition already implies the first. This proves Theorem~\ref{thm:prize}.
+
+\section{The random walk that gives rise to the series}\label{sec:walk}
+The prize problem is connected to a random walk on the unitary group \(U(N)\), described in the companion notes~\cite[pp.~1--2]{notes}. A single step is a random conjugate
+\[
+ U\operatorname{diag}(e^{i\theta},1,\ldots,1)U^*,
+\]
+where \(U\) is Haar-uniform on \(U(N)\) and \(\theta\in[0,2\pi]\), independently of \(U\), has density proportional to \(\sin^b(\theta/2)\).
+Write \(\mu_b\) for the law of this step and \(\mu_b^{*k}\) for the law of the product of \(k\) independent steps. The problem is the first \(k\) at which the latter law has a square-integrable density with respect to Haar probability measure. The parameter \(b\) here is the angular exponent; for the original prize series \(b=2a\).
+
 \begin{theorem}\label{walk}
-For integers $0\le b<N$ and $k\ge1$,
+For every integer \(0\le b<N\) and positive integer \(k\),
 \[
  \mu_b^{*k}\text{ has an }L^2\text{ density}
  \quad\Longleftrightarrow\quad
  k>\max\left\{\frac{N^2}{2(b+1)},\,N-\frac12\right\}.
 \]
+For \(N=1\), the only allowed value is \(b=0\), when the one-step law is already Haar.
 \end{theorem}
-For $N=1$ the law is Haar. For $N\ge2$, set $p=b+1$, $d=N-p$,
-$z_j=\lambda_j-\lceil b/2\rceil$ and $\epsilon=\lceil b/2\rceil-b/2$.
-The Weyl formulas, specialized at coincident eigenvalues as in
-Porod~\cite[\S3]{porod1996}, give
+
+\subsection{From the group to an integer series}
+Assume \(N\ge2\), put \(p=b+1\), \(d=N-p\), and set
 \[
- d_\lambda=\frac{V}{\prod_{j=1}^{N-1}j!},\qquad
+ z_j=\lambda_j-\lceil b/2\rceil,\qquad
+ \epsilon=\lceil b/2\rceil-b/2.
+\]
+Here \(\epsilon=0\) for even \(b\) and \(\epsilon=1/2\) for odd \(b\). Irreducible representations of \(U(N)\) are indexed, in the shifted highest-weight convention, by strictly increasing integer tuples \(\lambda\). Denote their characters by \(\chi_\lambda\) and their dimensions by \(d_\lambda\), to distinguish the latter from the integer \(d=N-b-1\).
+
+The Weyl dimension and character formulas, specialized to eigenvalues \((w,1,\ldots,1)\) as in Porod~\cite[\S3]{porod1996}, give
+\begin{align}
+ d_\lambda&=\frac{V(z)}{\prod_{j=1}^{N-1}j!},\label{weyl_dimension}\\
  \frac{\chi_\lambda(w,1,\ldots,1)}{d_\lambda}
- =\frac{(N-1)!}{(w-1)^{N-1}}\sum_j c_j w^{\lambda_j},\qquad
- c_j=\prod_{\ell\ne j}(z_j-z_\ell)^{-1}.
-\]
-By centrality the transform is scalar, say $r_\lambda$, the mean of this
-normalized character. Peter--Weyl and Plancherel give exactly the criterion
-$\sum_\lambda V^2|r_\lambda|^{2k}<\infty$. In the reverse direction reconstruct
-an $L^2$ function with the prescribed transforms and use density of matrix
-coefficients to identify the measure.
+ &=\frac{(N-1)!}{(w-1)^{N-1}}\sum_{j=1}^N c_j w^{\lambda_j},
+ & c_j&=\prod_{\ell\ne j}(z_j-z_\ell)^{-1}.
+ \label{weyl}
+\end{align}
+For example, the apparent singularity at \(w=1\) is removable by continuity of the character. Because \(\mu_b\) is invariant under conjugation, Schur's lemma says its Fourier transform at each representation is a scalar \(r_\lambda\) times the identity matrix. This scalar is the expected normalized character in \eqref{weyl} (or its conjugate, according to the Fourier convention, which has no effect on its absolute value). The convolution power has scalar \(r_\lambda^k\). By the Peter--Weyl theorem and the Plancherel identity, the criterion for an \(L^2\) density is therefore
+\begin{equation}\label{fourier}
+ \sum_{\lambda_1<\cdots<\lambda_N} V(z)^2 |r_\lambda|^{2k}<\infty.
+\end{equation}
+In fact, if this sum is finite, the prescribed transforms define an \(L^2\) function by Plancherel; density of matrix coefficients then implies that the corresponding measure equals \(\mu_b^{*k}\).
 
-Since $\DD_S$ kills low-degree polynomials, the first $N-1$ Taylor coefficients
-of $\sum_j c_jw^{z_j}$ at $w=1$ vanish. Define a finite Laurent sum by
-\[
- \sum_j c_jw^{z_j}=(w-1)^d\sum_{\ell\in\Z} h_\ell w^\ell .
-\]
-With $w=e^{i\theta}$, the sine factor reduces the integral, up to a fixed
-nonzero constant, to the integral of $\sum_\ell h_\ell e^{i(\ell+\epsilon)\theta}$.
-For $\epsilon=0$ it selects $h_0$. For $\epsilon=1/2$ it gives
-$2i\sum_\ell h_\ell/(\ell+1/2)$.
-Writing $\Delta f(z)=f(z+1)-f(z)$ and pairing coefficients gives
-$\DD_S f=\sum_\ell h_\ell\Delta^d f(\ell)$.
-Pascal's rule gives $\Delta^d K_d=(-1)^d K_0$, including $d=0$.
-This proves the even case with $b=2a$ and explains the endpoint convention.
+\subsection{Computing the angular integral}
+Set \(S=\{z_1,\ldots,z_N\}\). The coefficients \(c_j\) in \eqref{weyl} are precisely the denominators in \eqref{DD} inverted. Since the divided difference kills polynomials in \(z\) of degree less than \(N-1\), the Laurent polynomial \(\sum_j c_jw^{z_j}\) has a zero of order at least \(N-1\) at \(w=1\). Indeed, its \(r\)th derivative there is \(\sum_j c_jz_j(z_j-1)\cdots(z_j-r+1)\).
+As \(d\le N-1\), we may thus define a finite Laurent polynomial \(Q\) by
+\begin{equation}\label{Q}
+ \sum_j c_jw^{z_j}=(w-1)^d Q(w),\qquad
+ Q(w)=\sum_{\ell\in\Z}h_\ell w^\ell ,
+\end{equation}
+where only finitely many coefficients \(h_\ell\) are nonzero.
 
-\section{Odd powers by simple fractions}
-Write $A_r=r+1/2$ and define on integers
+Using \(w=e^{i\theta}\) and \(\sin(\theta/2)=(w-1)/(2i e^{i\theta/2})\) in \eqref{weyl}, the integrand for \(r_\lambda\), up to a nonzero constant depending only on \(N,b\), becomes
 \[
- H(z)=\sum_{r\ge0}\left(\frac1{A_r}-\frac1{A_r+|z|}\right),\qquad
- P_m(z)=\prod_{h=0}^{m-1}(A_h-z).
+ \sum_{\ell\in\Z}h_\ell e^{i(\ell+\epsilon)\theta}.
 \]
-The series telescopes to $\sum_{0\le r<|z|}1/A_r$, so $\Delta H(z)=1/(z+1/2)$
-on both sides of zero. Take $F_0(z)=1/(z+1/2)$ and $F_{m+1}=P_m H$.
-Since $P_{m+1}(z+1)=-(z+1/2)P_m(z)$, for any constant $C$,
-\[
- \Delta\big(P_{m+1}(H+C)\big)=-(m+1)P_m\big(H+C+1/(m+1)\big).
-\]
-Thus $\Delta^{m+1}F_{m+1}=(-1)^m m! F_0$.
-It suffices to prove the same summability criterion for $D=\DD_S F_d$.
+For even \(b\), integration over \([0,2\pi]\) gives \(2\pi h_0\). For odd \(b\), it gives \(2i\sum_\ell h_\ell/(\ell+1/2)\).
 
-\paragraph{Upper bound.}
-For $d=0$ the absolute divided difference is $\prod_z |z+1/2|^{-1}$ by
-\eqref{rec}, and $R_z\le6|z+1/2|$. For $d=1$ let $j$ be the omitted node
-and take $0<\eta\le1$. We show
+When \(b=2a\), \(z_j=\lambda_j-a\), exactly the translation used in the prize sum. Expanding \((1-w)^{-d}=\sum_{r\ge0}\binom{d+r-1}{d-1}w^r\) at \(w=0\) for \(d\ge1\) in \eqref{Q}, the coefficient of \(w^0\) in \(Q(w)\) is
 \[
- |\DD_S H|\prod_{z\in S_j} R_z\ \le\
- 4^{|S|-1}M^\eta\sum_{r\ge0} A_r^{-1-\eta}.
+ h_0=(-1)^d\sum_{j:z_j\le0}c_j\binom{d-1-z_j}{d-1}
+     =(-1)^d\DD_S K_d .
 \]
-For a singleton, the $r$th summand of $H$ is at most
-$A_r^{-1}\min(1,|z|/A_r)\le R_z^\eta A_r^{-1-\eta}$.
-If there are nodes on both sides of $1/2$, use \eqref{rec} exactly as for
-$K_1$, since deleting nodes cannot increase $M$.
-Otherwise $|S|\ge2$ and $|z|$ has a common linear formula on $S$.
-The constant drops out, and the simple pole has absolute divided difference
-$\prod_z B_z^{-1}$ where $B_z=A_r+|z|$, by \eqref{rec}. Use $B_j\ge A_r$ and
-$R_z/B_z\le2$ at each other node. At one such node improve this to
-\[
- R_z/B_z\le\min(2,R_z/A_r)\le 2 M^\eta A_r^{-\eta}.
-\]
-Summing gives the claim. For increasing $m$ use \eqref{lin} as in the prize
-proof with $|A_m-j|\le(m+2)R_j$. This gives the comparison of Section~3.
+For \(d=0\), division is absent, so the coefficient is simply \(\sum_{j:z_j=0}c_j\). This is the reason for the nonzero endpoint convention in Theorem~\ref{thm:prize}: selecting the constant coefficient in the angular integral requires an indicator at \(z=0\), not a binomial coefficient with negative lower index. As the factor relating \(r_\lambda\) and \(\DD_S K_d\) does not depend on \(\lambda\), the even case of Theorem~\ref{walk} follows directly from Theorem~\ref{thm:prize}.
 
-\paragraph{Lower bounds.}
-For $d=m+1$ and nonnegative nodes the simple fractions all have the same sign.
-In fact
+For the odd case, write \(\Delta f(z)=f(z+1)-f(z)\) for the forward difference of a function on the integers. Multiplying out \((w-1)^d\) in \eqref{Q} shows that, for any such function,
+\begin{equation}\label{pairing}
+ \DD_S f=\sum_{\ell\in\Z}h_\ell\Delta^d f(\ell).
+\end{equation}
+Thus it suffices to find a function \(F_d\) whose \(d\)th difference is proportional to \(1/(z+1/2)\), and to analyze the series \eqref{fourier} with \(r_\lambda\) replaced by \(\DD_S F_d\).
+
+\section{Odd angular exponents}\label{sec:odd}
+For \(r\ge0\) let \(A_r=r+1/2\), and set
 \[
+ H(z)=\sum_{r\ge0}\left(\frac1{A_r}-\frac1{A_r+|z|}\right),
+ \qquad P_m(z)=\prod_{h=0}^{m-1}(A_h-z).
+\]
+The series defining \(H(z)\) converges absolutely for every integer \(z\). In fact it telescopes to \(\sum_{0\le r<|z|}1/A_r\), from which one checks
+\[
+ H(z+1)-H(z)=\frac1{z+1/2}
+\]
+for both negative and nonnegative \(z\). Define
+\[
+ F_0(z)=\frac1{z+1/2},\qquad F_{m+1}(z)=P_m(z)H(z)\quad(m\ge0).
+\]
+Because \(P_{m+1}(z+1)=-(z+1/2)P_m(z)\) and
+\(P_{m+1}(z)=(m+1/2-z)P_m(z)\), any constant \(C\) satisfies
+\[
+ \Delta\big(P_{m+1}(H+C)\big)
+ =-(m+1)P_m\big(H+C+1/(m+1)\big).
+\]
+Applying this identity repeatedly and then using \(\Delta H=F_0\) gives
+\(\Delta^{m+1}F_{m+1}=(-1)^m m!F_0\). Hence \eqref{pairing} and the odd angular integral give the desired relation between \(r_\lambda\) and \(\DD_S F_d\), up to a nonzero scalar depending only on \(N,b\).
+
+\subsection{An estimate for the odd case}
+We prove that \(\DD_S F_d\) satisfies \eqref{general_bound}, with \(T\) in fact allowed to be any subset of size \(|S|-d\), and \(M=\prod_{z\in S}R_z\). The divided difference of a simple fraction satisfies
+\begin{equation}\label{simple}
+ \left|\DD_S\frac1{z+c}\right|=\prod_{z\in S}|z+c|^{-1}
+\end{equation}
+whenever no denominator vanishes; this follows by induction from \eqref{rec}. For \(d=0\) use \eqref{simple} and \(R_z\le6|z+1/2|\). We obtain \eqref{general_bound} with \(\eta=0\).
+
+For \(d=1\), \(F_1=H\) and \(T=S_j\) for some omitted node \(j\).
+For \(0<\eta\le1\) we show, by induction on \(|S|\), that
+\[
+ |\DD_S H|\prod_{z\in S_j}R_z
+ \le4^{|S|-1}M^\eta\sum_{r\ge0} A_r^{-1-\eta}.
+\]
+The last sum is finite for \(\eta>0\). For a singleton, the \(r\)th summand of \(H(z)\) is bounded by
+\[
+ A_r^{-1}\min(1,|z|/A_r)\le R_z^\eta A_r^{-1-\eta},
+\]
+giving the estimate.
+
+If the set has nodes on both sides of \(1/2\), choose a node \(i\in S_j\) on the opposite side from \(j\), and apply \eqref{rec} as in the \(d=1\) proof of Lemma~\ref{lem:estimate}, noting that deleting nodes cannot increase \(M\) (all radii are at least one). If all nodes lie on the same side of \(1/2\) and \(|S|\ge2\), \(|z|\) is a common linear function of \(z\) on \(S\). In the divided difference of the \(r\)th summand of \(H\), the constant \(1/A_r\) disappears. Formula \eqref{simple} then gives the absolute value \(\prod_{z\in S}(A_r+|z|)^{-1}\). Multiply by the radii in \(S_j\). The denominator of the omitted node is at least \(A_r\), and every other ratio \(R_z/(A_r+|z|)\le2\). At one of the latter nodes use the stronger bound
+\[
+ \frac{R_z}{A_r+|z|}
+ \le\min(2,R_z/A_r)
+ \le 2M^\eta A_r^{-\eta}.
+\]
+Summing these bounds proves the induction claim.
+
+Finally suppose \(d=m+1\ge1\) and the bound is known for \(F_d\).
+Since \(F_{d+1}(z)=(A_m-z)F_d(z)\), use \eqref{lin}, choosing \(j\notin T\) for a set \(T\) of size \(|S|-d-1\). Apply the bound for \(F_d\) to \(T\cup\{j\}\) on \(S\) and to \(T\) on \(S_j\); use \(|A_m-j|\le(m+2)R_j\). This gives \eqref{general_bound} for \(F_{d+1}\), with a new finite constant depending only on the cardinality, \(d\) and \(\eta\).
+Consequently the sufficiency argument of Section~\ref{sec:suff} applies for odd \(b\) with \(p=b+1\).
+
+\subsection{Sharpness}
+For \(d=m+1\ge1\) and nonnegative integer nodes \(S\), the simple fractions have the same sign in the divided difference. More precisely,
+\begin{equation}\label{odd_lower}
  (-1)^N\DD_S F_{m+1}
- =\sum_{r\ge0}\frac{\prod_{h=0}^{m-1}(A_h+A_r)}{\prod_{z\in S}(A_r+z)} .
-\]
-Indeed $\DD_S$ kills $P_m$ and the polynomial quotient of
-$P_m(z)/(z+A_r)$, leaving $P_m(-A_r)$ times the simple pole.
-The exchange of sums is legitimate since $S$ is finite and each defining
-series converges absolutely. Take the first block of Section~3 shifted by
-$2R+1$. The $R$ terms $R\le r<2R$ give a lower bound of order
-$R^{1+m-N}=R^{-p}$. Each numerator is at least $R^m$ and each
-denominator is $O(R^N)$. On the second block take just $r=0$ to get a lower
-bound of order $R^{-1}$. For $d=0$ the product formula gives the same
-second bound, which suffices. This proves Theorem~\ref{walk}.
+ =\sum_{r\ge0}\frac{\prod_{h=0}^{m-1}(A_h+A_r)}
+ {\prod_{z\in S}(A_r+z)} .
+\end{equation}
+To prove this, insert the series for \(H\) in \(\DD_SP_mH\), which is legitimate by absolute convergence at each of the finitely many nodes. The polynomial term \(P_m(z)/A_r\) vanishes under the divided difference, because \(m\le N-2\). Divide \(P_m(z)\) by \(z+A_r\): the polynomial quotient also vanishes, leaving the remainder \(P_m(-A_r)\) times the divided difference of \(1/(z+A_r)\). The signed form of \eqref{simple} is \((-1)^{N-1}\prod_{z\in S}(A_r+z)^{-1}\), and there is a minus sign in the definition of \(H\). This proves \eqref{odd_lower}.
 
-\newpage
+Take the first family in Section~\ref{sec:necessary}, with all nodes shifted by \(2R+1\) so that they are positive. In \eqref{odd_lower} keep just the \(R\) terms \(R\le r<2R\). Each numerator is at least \(R^m\), and each denominator is at most a constant times \(R^N\). Thus \(|\DD_S F_d|\ge cR^{1+m-N}=cR^{-p}\), with the same Vandermonde lower bound as before. The sum over the \(R^N\) tuples again diverges unless \(up>N^2\).
+For the second family of Section~\ref{sec:necessary}, retaining the single term \(r=0\) in \eqref{odd_lower} gives \(|\DD_S F_d|\ge cR^{-1}\). This gives the necessary inequality \(u>2N-1\).
+When \(d=0\), formula \eqref{simple} gives that same lower bound on the second family, and this inequality implies the first because \(p=N\). Both conditions are strict, as proved in Section~\ref{sec:necessary}. This completes the proof of Theorem~\ref{walk}.
+
 \section{Related Work}
-The prize sheet~\cite{prize} and the companion notes~\cite[p.~2]{notes}
-print a lower bound with $a+1$. On their ray
-$(-L,L,2L,\ldots,(N-1)L)$ the displayed binomial has degree $N-2-2a$,
-so the summand has order $L^{N(N-1)-2k(2a+1)}$ in the ordinary range.
-The factor $a+1$ would correspond to $a$ denoting the angular exponent.
-For example $N=10$, $a=1$, $k=17$ gives convergence of the printed series.
+The prize sheet~\cite{prize} and the companion notes~\cite[p.~2]{notes} print a lower bound with \(a+1\). For the ordinary range of the printed binomial index, consider the ray \((-L,L,2L,\ldots,(N-1)L)\). The numerator in the inner sum has degree \(N-2-2a\) in \(L\) and the denominator has degree \(N-1\). Therefore the summand is of order \(L^{N(N-1)-2k(2a+1)}\). The factor \(a+1\) would correspond to \(a\) denoting the angular exponent rather than half of it. For example, \(N=10,a=1,k=17\) already gives convergence of the printed series under Theorem~\ref{thm:prize}.
 
-Porod~\cite[Theorem~3.1 and \S4, Example~2(a)]{porod1995} gives lower bounds
-for subgroup averages, including a uniform angle.
-Her cutoff results~\cite[Remark~1.2 and \S3]{porod1996} distinguish the
-uniform and $b=N-1$ laws. Our question concerns finiteness at fixed $N$.
-For the classical divided-difference product rule see de Boor~\cite[Corollary~28]{deboor}.
-Here we choose the deleted node outside a prescribed product.
-Searches through 27 December 2026, including 2025--26 work on arXiv, Hexagon
-and public code repositories, located no other proof of this precise criterion.
-This search does not establish priority.
+Porod~\cite[Theorem~3.1 and \S4, Example~2(a)]{porod1995} obtains lower bounds for subgroup averages, including a uniform angle. Her cutoff results~\cite[Remark~1.2 and \S3]{porod1996} distinguish the uniform and \(b=N-1\) laws. The present question concerns finiteness at fixed \(N\). The divided-difference approach uses the classical product rule (de Boor~\cite[Corollary~28]{deboor}) but estimates the divided difference uniformly over any designated subset of the nodes. Searches through 27 December 2026 found no other proof of the precise convergence criterion. This is not an assertion of exhaustive priority.
 
 \section*{Verification}
-Lean 4 checks Theorem~\ref{thm:prize}, both endpoint conventions, the
-finite-difference identities and the numerical series criterion for every $b$.
-The Weyl specialization, Laurent pairing, angular integral and Peter--Weyl passage to
-Theorem~\ref{walk} are paper arguments. See \texttt{lean/README.md} for
-the declarations and replay commands.
+The numerical series criterion (including the equality cases and both endpoint conventions) and the finite-difference identities have been formalized in Lean 4. The identification with the random-walk problem in Sections~\ref{sec:walk} and~\ref{sec:odd} is a mathematical proof on paper. The present article gives a self-contained exposition of the convergence estimates, using a dyadic summation in Section~\ref{sec:suff}.
 
 \section*{AI Usage}
-OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6)
-developed the elementary estimates, revised the proof and formalized the series.
-\section*{AI Reviewers}
-A separate OpenAI Dot review covered the original contour argument and the
-source conventions. That review predates this revision.
+OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6) developed the elementary estimates and formalized the series. OpenAI Dot revised the exposition on 28 December 2026.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}
