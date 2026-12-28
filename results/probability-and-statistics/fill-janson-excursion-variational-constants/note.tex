@@ -1,0 +1,187 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Sharp Brownian-excursion variational constants for random trees (2007)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fill and Janson (2007) left open two variational constants governing the logarithmic right-tail asymptotics of limiting random-tree functionals. We prove that the Wiener-index constant is \(1/\sqrt{30}\), and that the subtree-power constant is \(1/\sqrt{2\alpha+1}\) for the entire unresolved range \(1/2<\alpha<1\). These values were known on the symmetric unimodal subclass only. We establish the upper bounds on all admissible excursions by a level-set argument: the telescoping sum of a superadditive primitive of squared interval weights controls the effect of every split of the excursion's superlevel components.
+\end{abstract}
+
+\begin{slopquestion}
+Determine the variational constant \(\gamma\) for the Wiener-index limit \(\zeta\) and for the subtree-power limit \(W_\alpha\) when \(1/2<\alpha<1\).
+\slopquestionsource{Fill and Janson (2007), Example~4.4, p.~9 and Example~4.6, p.~11~\cite{filljanson2007}.}
+\end{slopquestion}
+
+For an absolutely continuous nonnegative function \(f:[0,1]\to[0,\infty)\) with \(f(0)=f(1)=0\), write \(\|f'\|_2^2=\int_0^1|f'(t)|^2\,dt\). The source's admissible class is
+\[
+ \mathcal K=\{f:f\text{ is as above and }\|f'\|_2\le1\}.
+\]
+For \(0\le s\le t\le1\), put \(m(f;s,t)=\min_{u\in[s,t]} f(u)\) and \(d_f(s,t)=f(s)+f(t)-2m(f;s,t)\).
+The two functionals from the original examples, including their normalization, are
+\begin{align}
+ \Phi(f)&=2\int_{0<s<t<1}d_f(s,t)\,ds\,dt,\label{eq:wiener}\\
+ \Phi_\alpha(f)&=\alpha\int_0^1(t^{\alpha-1}+(1-t)^{\alpha-1})f(t)\,dt
+ \notag\\
+ &\quad+\alpha(1-\alpha)\int_{0<s<t<1}(t-s)^{\alpha-2}d_f(s,t)\,ds\,dt,
+ \qquad 1/2<\alpha<1.\label{eq:subtree}
+\end{align}
+Equation \eqref{eq:subtree} is Eq.~(9) of the source. If \(B_{\rm ex}\) is the standard Brownian excursion on \([0,1]\), the limit random variables of interest are \(\zeta=\Phi(B_{\rm ex})\) and \(W_\alpha=\Phi_\alpha(B_{\rm ex})\). The source's Theorems 2.1 and 2.4 already express the logarithmic right-tail rate as \(-1/(2\gamma^2)\), where \(\gamma\) is the maximum of the corresponding functional on \(\mathcal K\). They compute the two maxima on the symmetric unimodal subclass but do not know whether those maxima hold on \(\mathcal K\).
+
+\begin{theorem}
+The two maxima on the full class are
+\[
+ \max_{f\in\mathcal K}\Phi(f)=\frac{1}{\sqrt{30}},\qquad
+ \max_{f\in\mathcal K}\Phi_\alpha(f)=\frac{1}{\sqrt{2\alpha+1}}
+ \quad (1/2<\alpha<1).
+\]
+Consequently the source-normalized limits satisfy
+\[
+ \lim_{x\to\infty}\frac{\log\mathbb P(\zeta>x)}{x^2}=-15,\qquad
+ \lim_{x\to\infty}\frac{\log\mathbb P(W_\alpha>x)}{x^2}
+ =-\frac{2\alpha+1}{2}.
+\]
+\end{theorem}
+
+The difficulty is that neither functional in the stated ranges is concave or monotone on the full excursion class, so symmetry and unimodality cannot simply be assumed. The proof instead follows the connected intervals above each height of \(f\). It bounds the total integral by controlling what happens when such an interval splits.
+
+\section{A level-set bound}
+
+For \(h>0\), denote by \(\mathcal I_f(h)\) the open interval components of \(\{t:f(t)>h\}\) and write \(\ell_I(h)\) for the length of \(I\in\mathcal I_f(h)\).
+\begin{lemma}\label{lem:level}
+Suppose \(w:[0,1]\to[0,\infty)\) is continuous and the primitive \(G(x)=\int_0^x w(s)^2\,ds\) is superadditive: \(G(a+b)\ge G(a)+G(b)\) for nonnegative \(a,b\) with \(a+b\le1\).
+If \(f\) is polygonal, nonnegative, vanishes at both endpoints, and has strictly positive distinct interior vertex heights and no horizontal segments, then
+\[
+ 2\int_0^\infty\sum_{I\in\mathcal I_f(h)} w(\ell_I(h))\,dh
+ \le \sqrt{G(1)}\,\|f'\|_2.
+\]
+\end{lemma}
+\begin{proof}
+A height is regular if it differs from all vertex heights. At a regular height \(h\) each component \(I=(a_I,b_I)\) has two endpoints on affine segments, and
+\[
+ -\ell_I'(h)=|f'(a_I)|^{-1}+|f'(b_I)|^{-1}.
+\]
+For a point \(t\) whose height is regular, let \(L(t)\) be the length of the unique interval component of \(\{u:f(u)>f(t)\}\) adjacent to \(t\) at its boundary. Define \(L\) arbitrarily on the exceptional finite set. Changing variables \(h=f(t)\) on each affine segment gives
+\[
+ 2\int_0^\infty\sum_I w(\ell_I(h))\,dh
+ =\int_0^1 w(L(t))|f'(t)|\,dt.
+\]
+Every component is counted twice, once from each endpoint. Similarly, changing variables in the length integral gives
+\[
+ \int_0^1 w(L(t))^2\,dt
+ =\int_0^\infty\sum_I w(\ell_I(h))^2(-\ell_I'(h))\,dh.
+\]
+On each interval of regular heights the integrand on the right is the negative derivative of \(\sum_I G(\ell_I(h))\). At height zero there is one limiting component of length 1; just above the largest height there are no components. At a local maximum an interval disappears with limiting length zero. At an interior local minimum one interval of limiting length \(m\) splits into two of lengths \(m_1,m_2\) satisfying \(m_1+m_2=m\), because the separating point has zero length. Monotone crossings of vertices leave the lengths continuous. Thus telescoping over all regular-height intervals yields
+\[
+ \int_0^1 w(L(t))^2\,dt
+ =G(1)+\sum_{\text{splits}}
+ [G(m_1)+G(m_2)-G(m)]
+ \le G(1).
+\]
+Cauchy--Schwarz in the first identity proves the lemma.
+\end{proof}
+
+We will apply the lemma to a sequence of generic polygonal approximations to \(f\in\mathcal K\). Interpolate \(f\) on the uniform partitions of mesh \(1/n\). The derivatives of the interpolants are the cell averages of \(f'\) and converge to \(f'\) in \(L^2\), by approximation of \(f'\) by continuous functions and the \(L^2\)-contraction of cell averaging. The interpolants are nonnegative. At any fixed \(n\), perturb their finitely many interior vertex heights by arbitrarily small amounts to obtain positive distinct values, with derivative error at most \(1/n\). This is possible by continuity of the derivative in the finite-dimensional nodal coordinates. Keep the two endpoint heights zero and divide by the maximum of \(1\) and the perturbed derivative norm. The resulting generic polygonal functions \(f_n\in\mathcal K\) satisfy \(f_n'\to f'\) in \(L^2\); the divisors tend to one. The common zero endpoint also gives uniform convergence, since \(\|f_n-f\|_\infty\le\|f_n'-f'\|_2\). For each functional below we verify continuity along this approximation.
+
+\section{The Wiener-index functional}
+
+For any continuous nonnegative excursion, integrating first over height gives
+\[
+ \int_0^1 f(t)\,dt
+   =\int_0^\infty\sum_I\ell_I(h)\,dh,\qquad
+ \int_{0<s<t<1}m(f;s,t)\,ds\,dt
+   =\tfrac12\int_0^\infty\sum_I\ell_I(h)^2\,dh .
+\]
+Indeed, \(m(f;s,t)>h\) means that \(s,t\) are in the same interval component; the half-square \(s<t\) in an interval of length \(\ell\) has area \(\ell^2/2\). All the integrands are nonnegative, so Tonelli's theorem justifies the identities for any number of components. Since the integral of \(f(s)+f(t)\) over \(s<t\) equals \(\int_0^1f\), we have
+\[
+ \Phi(f)=2\int_0^\infty\sum_I \ell_I(h)(1-\ell_I(h))\,dh.
+\]
+Use Lemma~\ref{lem:level} with \(w(s)=s(1-s)\). Its primitive is
+\[
+ G(x)=x^3/3-x^4/2+x^5/5,\qquad G(1)=1/30.
+\]
+To see superadditivity, write \(\rho(s)=s^2(1-s)^2\); this is symmetric about \(1/2\), and decreases as distance from \(1/2\) increases. For fixed \(b\in[0,1]\), let \(H_b(a)=\int_a^{a+b}\rho(s)\,ds\) for \(0\le a\le1-b\). Its derivative is \(\rho(a+b)-\rho(a)\), nonnegative for \(a\le(1-b)/2\) and nonpositive for \(a\ge(1-b)/2\), since
+\[
+ (a+b-\tfrac12)^2-(a-\tfrac12)^2=b(2a+b-1).
+\]
+Therefore \(H_b\) has its minimum at an endpoint, and the two endpoint values agree by symmetry. It follows that \(G(a+b)-G(a)=H_b(a)\ge H_b(0)=G(b)\).
+
+The lemma gives \(\Phi(f_n)\le1/\sqrt{30}\) for the polygonal approximations. The minimum over any compact interval is 1-Lipschitz in the uniform norm, and hence \(|\Phi(f)-\Phi(g)|\le4\|f-g\|_\infty\). Passing to the limit proves the upper bound for every \(f\in\mathcal K\).
+
+The symmetric excursion
+\[
+ f_*(t)=\sqrt{30}(t^2-4t^3/3)\quad(0\le t\le1/2),
+ \qquad f_*(t)=f_*(1-t)\quad(1/2\le t\le1)
+\]
+has derivative \(\sqrt{30}\,w(1-2t)\) on its increasing branch and the negative reflection on the other branch. At height \(f_*(t)\), \(0<t<1/2\), the single interval has length \(1-2t\). Consequently
+\[
+ \|f_*'\|_2^2=30\int_0^1w(s)^2\,ds=1,\quad
+ \Phi(f_*)=2\int_0^{1/2} w(1-2t)f_*'(t)\,dt
+ =\sqrt{30}\,G(1)=1/\sqrt{30}.
+\]
+This recovers the source's known symmetric-unimodal extremum and proves that it is also the global maximum. Theorem 2.1 of \cite{filljanson2007} yields the advertised tail constant.
+
+Unimodality is in fact not necessary for equality. Fix \(a\in(0,1)\). On each of the intervals \([0,a]\) and \([a,1]\), form a symmetric arch vanishing at its endpoints, with derivative \(\sqrt{30}\,w(L-2u)\) on the first half of an arch of length \(L\), where \(u\) is measured from its left endpoint. On the other half take the negative reflected derivative. Each arch contributes energy \(30G(L)\) and functional value \(\sqrt{30}G(L)\) by the same height integration. The identity \(G(a)+G(1-a)=G(1)\) follows from the symmetry of \(\rho\). The joined nonunimodal excursion is therefore also a maximizer. This is a companion observation, not another original question.
+
+\section{The subtree-power functional}
+
+Fix \(1/2<\alpha<1\). For \(f\in\mathcal K\), absolute continuity and Cauchy--Schwarz give
+\[
+ 0\le d_f(s,t)\le2\sqrt{t-s}.
+\]
+Thus both integrals in \eqref{eq:subtree} are finite: the first has integrable endpoint weights, while the singular kernel in the second is dominated by \(2(t-s)^{\alpha-3/2}\).
+
+We first derive a level-set expression in which the singular terms cancel. At height \(h>0\), fix \(I=(a,b)\in\mathcal I_f(h)\), with length \(\ell=b-a\). Its contribution to the first integral in \eqref{eq:subtree}, after integrating in height, is
+\[
+ B_I=b^\alpha-a^\alpha+(1-a)^\alpha-(1-b)^\alpha .
+\]
+For the distance integral, the layer representation of \(d_f(s,t)\) counts, at each height \(h\), exactly one for every component that contains one of \(s,t\) but not the other. The count is zero when neither endpoint is above the level or when both are in the same component, one when exactly one endpoint is above, and two when they are in different components. Thus an interval \(I\)'s contribution to the weighted distance term is the integral over unordered pairs with one endpoint in \(I\) and the other outside \(I\). By symmetry of the kernel, we can represent such pairs exactly once by \(t\in I\) and \(s\in[0,1]\setminus I\).
+
+For the portion on the left,
+\begin{align*}
+ \alpha(1-\alpha)\int_a^b\int_0^a(t-s)^{\alpha-2}\,ds\,dt
+ &=\alpha\int_a^b[(t-a)^{\alpha-1}-t^{\alpha-1}]\,dt\\
+ &=\ell^\alpha-(b^\alpha-a^\alpha).
+\end{align*}
+The right portion, by reflection, equals
+\(\ell^\alpha-[(1-a)^\alpha-(1-b)^\alpha]\).
+The formulas also hold when \(a=0\) or \(b=1\), with the corresponding outside integral zero. Adding these two terms to \(B_I\) yields \(2\ell^\alpha\). The original layer integrals and all cross integrals are nonnegative, so these changes of order are valid by Tonelli; no subtraction of divergent integrals is involved. Summing components and integrating their heights now gives
+\[
+ \Phi_\alpha(f)=2\int_0^\infty\sum_{I\in\mathcal I_f(h)}
+                                  \ell_I(h)^\alpha\,dh.
+\]
+Here the component-mass representation has prior antecedents discussed below. The new upper bound uses this identity together with Lemma~\ref{lem:level}.
+
+Use \(w(s)=s^\alpha\); its primitive \(G(x)=x^{2\alpha+1}/(2\alpha+1)\) is superadditive because \((a+b)^r\ge a^r+b^r\) for \(r>1\) and \(a,b\ge0\). The lemma gives \(\Phi_\alpha(f_n)\le1/\sqrt{2\alpha+1}\). The first term of \eqref{eq:subtree} passes to the limit by uniform convergence and integrability of its weights. In the second term \(d_{f_n}(s,t)\to d_f(s,t)\) everywhere and \(d_{f_n}(s,t)\le2\sqrt{t-s}\) uniformly. Dominated convergence using \(\alpha>1/2\) proves the same upper bound for all \(f\in\mathcal K\).
+
+For equality take
+\[
+ f_\alpha(t)=\frac{\sqrt{2\alpha+1}}{2(\alpha+1)}
+             (1-|1-2t|^{\alpha+1}).
+\]
+This symmetric excursion has derivative \(\sqrt{2\alpha+1}(1-2t)^\alpha\) on the first half and its negative reflection on the second. Its squared derivative integral is \((2\alpha+1)\int_0^1 s^{2\alpha}\,ds=1\). As above, its single superlevel interval at height \(f_\alpha(t)\), \(0<t<1/2\), has length \(1-2t\). Therefore
+\[
+ \Phi_\alpha(f_\alpha)=2\sqrt{2\alpha+1}
+           \int_0^{1/2}(1-2t)^{2\alpha}\,dt
+ =1/\sqrt{2\alpha+1}.
+\]
+The global maximum equals the restricted maximum previously found by Fill and Janson. Their Theorem 2.4 applies using a H\"older exponent between \(1-\alpha\) and \(1/2\), as already observed in Example 4.6. This proves the claimed logarithmic tail rate. No assertion concerning \(\alpha\le1/2\) is made, and the known case \(\alpha\ge1\) is not counted anew.
+
+\section{Related Work}
+
+The Wiener-index limit and its excursion representation were established by Janson \cite{janson2003}; Janson and Chassaing \cite{jansonchassaing2004} previously derived the logarithmic tail order by a different method. The large-deviation variational principle and the symmetric-unimodal maxima are due to Fill and Janson \cite{filljanson2007}. We compute the two exact unrestricted maxima, not finer probability prefactors. 
+
+Delmas, Dhersin and Sciauveau \cite{delmas2018}, Eqs.~(14)--(15), introduced the integral over height and time of a power of the mass of the component above that height. Integration over time within each interval gives precisely the corresponding level-set sum of powers of component lengths. Their Corollary 3.2 establishes subtree-power limit laws. Fill and Janson \cite[Remark 1.26]{filljanson2022} explicitly identify the equivalent representation for \(\alpha>1/2\) in their 2021 preprint, also citing the real-tree formulation of Abraham, Delmas and Nassif \cite[Theorem 1.1]{abraham2022}. Those component-mass representations are prior; the new contribution is the deterministic extremal bound from the superadditive squared-weight primitive, including the direct cancellation connecting the original Eq.~(9) to the component lengths. The 2021 preprint was inspected; the final 2022 publisher PDF was not accessible for the priority check. No earlier exact unrestricted variational maximum was identified in the sources checked, but this is not an absolute firstness claim.
+
+\section*{AI Usage}
+OpenAI Dot developed the level-set bound, its two applications and the manuscript.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical research agent independently checked both proofs, the exact 2007 problem formulations and related work. No formal proof-assistant verification or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
