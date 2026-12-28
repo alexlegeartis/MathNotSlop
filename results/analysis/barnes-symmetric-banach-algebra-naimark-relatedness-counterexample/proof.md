@@ -1,8 +1,8 @@
-# A faithful cyclic representation not Naimark-related to a *-representation (1977)
+# A faithful cyclic representation not Naimark-related to a \*-representation (1977)
 
-[Original question (1977)](https://msp.org/pjm/1977/72-1/pjm-v72-n1-p02-s.pdf#page=20). Barnes’s Question 1, §7, printed p.23, 1977. Counterexample satisfies even faithfulness, algebraic cyclicity and separable Hilbert space. It concerns a symmetric Banach *-algebra, not a C*-algebra; no irreducibility claim, no claim on the separate Questions 2–4, and no assertion concerning the corrected 1980 theorem.
+[Original question (1977)](https://msp.org/pjm/1977/72-1/pjm-v72-n1-p02-s.pdf#page=20). Barnes’s Question 1, §7, printed p.23, 1977. Counterexample satisfies even faithfulness, algebraic cyclicity and separable Hilbert space. It concerns a symmetric Banach \*-algebra, not a C\*-algebra; no irreducibility claim, no claim on the separate Questions 2–4, and no assertion concerning the corrected 1980 theorem.
 
-A separable unital symmetric Banach *-algebra has a faithful continuous unital algebraically cyclic representation on a separable Hilbert space, with Gelfand–Naimark-closed kernel, that is not Naimark-related to any Hilbert *-representation. An exact cyclic-vector state criterion identifies why the global kernel condition is insufficient.
+A separable unital symmetric Banach \*-algebra has a faithful continuous unital algebraically cyclic representation on a separable Hilbert space, with Gelfand–Naimark-closed kernel, that is not Naimark-related to any Hilbert \*-representation. An exact cyclic-vector state criterion identifies why the global kernel condition is insufficient.
 
 For a Banach $*$-algebra $A$, put $\gamma(a)=\sup_\rho\|\rho(a)\|$, where the supremum is over Hilbert-space $*$-representations. A representation $\pi$ is essential if no nonzero vector is annihilated by all $\pi(A)$. Naimark-relatedness to a $*$-representation $\rho$ means that there is a closed injective densely defined linear operator $V$ from the representation space into the Hilbert space of $\rho$, with dense range and $\pi(A)$-invariant domain, such that $V\pi(a)x=\rho(a)Vx$ on that domain. These are the definitions used in (see barnes). In particular the question does not require irreducibility.
 

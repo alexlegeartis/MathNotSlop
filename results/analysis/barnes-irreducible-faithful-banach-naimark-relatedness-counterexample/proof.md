@@ -1,6 +1,6 @@
-# A faithful irreducible representation not Naimark-related to a *-representation (1977)
+# A faithful irreducible representation not Naimark-related to a \*-representation (1977)
 
-[Original source](https://msp.org/pjm/1977/72-1/pjm-v72-n1-p02-s.pdf#page=21). Barnes’s Question 4, §7, printed p.24, 1977. The source imposes no symmetry or Hilbert-space assumption on the given Banach representation, and irreducibility means absence of nonzero proper closed invariant subspaces. This is separate from Question 1 about symmetric Banach *-algebras and essential representations. No claim about algebraic irreducibility, C*-algebras, Hilbert-space invariant subspaces, or Questions 2–3.
+[Original source](https://msp.org/pjm/1977/72-1/pjm-v72-n1-p02-s.pdf#page=21). Barnes’s Question 4, §7, printed p.24, 1977. The source imposes no symmetry or Hilbert-space assumption on the given Banach representation, and irreducibility means absence of nonzero proper closed invariant subspaces. This is separate from Question 1 about symmetric Banach \*-algebras and essential representations. No claim about algebraic irreducibility, C\*-algebras, Hilbert-space invariant subspaces, or Questions 2–3.
 
 Barnes defines irreducibility by the absence of nontrivial \emph{closed} invariant subspaces; algebraic irreducibility is a different condition. Naimark-relatedness of a representation $\pi$ on $X$ to a representation $\rho$ on $H$ means that there is a closed injective densely defined linear operator $V:X\supset\mathcal D(V)\to H$ with dense range, $\pi(A)$-invariant domain, and
 $$
