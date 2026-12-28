@@ -65,6 +65,8 @@ The volume ratio of (4) to $C_{2m}(n)$ is $m^m\prod_k r_k^2$, by block scaling. 
 
 Lotter and Preiß (Lotter and Preiß 2025) give an earlier signed-volume formula via iterated integrals. Medgyes (Medgyes 2026) obtained a nonsharp upper bound of $2/5$ for the cyclic $d=4$ case and settled Problem 2 there; the sharp cyclic value, vertexwise local classification and all-even comparison above are separate results.
 
+A subsequent preprint by Ye (2026, [first version](https://doi.org/10.5281/zenodo.25592120) posted 24 December and [version 1.1](https://doi.org/10.5281/zenodo.25640940) posted 25 December) gives the same sharp cyclic volume and global even-dimensional comparison using the cycle-Pfaffian compression. It treats arbitrary cyclic realizations without a symmetry assumption. The present note was added to the project repository on 22 December 2026. Ye explicitly leaves the one-vertex stationarity question open and does not address the separate dihedral-radius classification.
+
 # AI Usage
 
 OpenAI Dot developed the Pfaffian compression and weighted-cycle argument, the exact comparison with the three-simplex construction, and the Fourier classification and explicit counterexample. The proof is analytic.
@@ -118,3 +120,7 @@ Padrol, Arnau. 2013. “Many Neighborly Polytopes and Oriented Matroids.” *Dis
 
 
 
+
+Ye, Zi-Ning. 2026. “The Maximum Volume of an Inscribed Polytope with Three More Vertices than the Dimension.” Zenodo preprint, first version, 24 December 2026. <https://doi.org/10.5281/zenodo.25592120>.
+
+Ye, Zi-Ning. 2026. “Maximum-Volume Inscribed Polytopes with $d+3$ Vertices in Even Dimension $d$.” Zenodo preprint, version 1.1, 25 December 2026. <https://doi.org/10.5281/zenodo.25640940>.

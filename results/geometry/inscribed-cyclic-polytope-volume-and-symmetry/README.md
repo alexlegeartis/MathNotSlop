@@ -10,6 +10,8 @@ Part of [SLOP: Small and Large Open Problems in Mathematics with AI at scale](ht
 
 **Relation to prior work.** Medgyes (2026) settled the noncyclic conclusion in dimension four using a nonsharp bound. The unrestricted classification after cyclicity is excluded uses Horváth–Lángi's own noncyclic theorem. The congruence classification builds on the combinatorial symmetry theorem of Kaibel–Waßmer and the Fourier fixed-point mechanism of Karp.
 
+**Subsequent work.** Ye's [24 December 2026 preprint](https://doi.org/10.5281/zenodo.25592120) ([version 1.1](https://doi.org/10.5281/zenodo.25640940), 25 December) gives the same sharp cyclic volume and all-even global comparison using the cycle-Pfaffian compression, but leaves Property Z open and does not treat the separate dihedral-radius classification. The present note was added to the project repository on 22 December 2026.
+
 **AI Usage.** OpenAI Dot developed the Pfaffian compression and weighted-cycle argument, the exact comparison with the three-simplex construction, and the Fourier classification and explicit counterexample. The proof is analytic.
 
 **AI Reviewers.** Two independent OpenAI reviewers checked the original questions, the oriented volume and weighted-cycle arguments, the comparison inequalities, and the dihedral classification and preprint corrections.
