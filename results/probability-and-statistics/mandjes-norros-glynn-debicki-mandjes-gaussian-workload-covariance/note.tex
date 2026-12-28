@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exact covariance asymptotics for Gaussian storage (2009, 2011)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading stationary workload covariance for fractional Brownian storage with every Hurst parameter \(H\in(0,1)\). The coefficient is \(H(2H-1)(\mathbb E T_c)^2\), where \(T_c\) is the time of the maximum of fractional Brownian motion with negative drift \(-c\). This proves the positive long-memory asymptotic conjectured in 2009, and determines the sign in the remaining regimes. For the broader 2011 conjecture about Gaussian queues, we construct two counterexamples with continuous, strictly positive, decaying covariances of the input rate. In the first, the input variance grows linearly but the workload covariance decays polynomially; in the second, the normalized covariance oscillates between distinct positive limits. The common argument expresses the covariance of two maxima through the cross-covariance of their underlying Gaussian increments evaluated at the maximizing times.
+\end{abstract}
+
+\begin{slopquestion}
+\textit{Paraphrase of the two source conjectures.} Determine the limiting stationary workload covariance \(t^{2-2H}\operatorname{Cov}(Q(0),Q(t))\) for fractional Brownian storage. For more general Gaussian input with variance regularly varying at infinity with index \(\alpha_\infty\), does the stationary workload correlation have a strictly negative exponential log-rate for \(\alpha_\infty=1\), or a positive finite limit after division by the input variance divided by \(t^2\) for \(1<\alpha_\infty<2\)?
+\slopquestionsource{\href{https://arxiv.org/pdf/0908.4472v1\#page=17}{Mandjes, Norros and Glynn (2009), Conjecture 7.1, p.~17}~\cite{mng2009}; \href{https://pure.tue.nl/ws/portalfiles/portal/3711674/Metis254811.pdf\#page=4}{D\k{e}bicki and Mandjes (2011), Conjecture 2.1(i)--(ii), p.~269}~\cite{dm2011}.}
+\end{slopquestion}
+
+\section{Statements}
+
+For a centered continuous Gaussian process \(X\) on \(\mathbb R\) with \(X(0)=0\) and stationary increments, and a constant service rate \(c>0\), define its stationary workload by
+\[
+ Q_c(t)=\sup_{u\geq0}\{X(t)-X(t-u)-cu\}.
+\]
+It is the largest excess of the input over the service capacity on any interval ending at \(t\). Put \(V(t)=\operatorname{Var}X(t)\). When the workload has finite positive variance, write
+\[
+ \rho(t)=\frac{\operatorname{Cov}(Q_c(0),Q_c(t))}
+                   {\operatorname{Var}Q_c(0)}.
+\]
+Recall that \(V\) is regularly varying at infinity with index \(\alpha\) if \(V(at)/V(t)\to a^\alpha\) for every \(a>0\). For all inputs below the maximizer \(T_c\) of \(X(u)-cu\) over \(u\geq0\) exists and is almost surely unique, with all moments finite and \(\mathbb E T_c>0\).
+
+\begin{theorem}\label{thm:fbm}
+Let \(X=B_H\) be standard two-sided fractional Brownian motion, with \(V(t)=|t|^{2H}\) and \(0<H<1\). Then
+\begin{equation}\label{eq:fbm}
+ \lim_{t\to\infty}t^{2-2H}\operatorname{Cov}(Q_c(0),Q_c(t))
+ =H(2H-1)(\mathbb E T_c)^2.
+\end{equation}
+Moreover, \(\mathbb E T_c=H\,\mathbb E Q_c(0)/((1-H)c)\).
+\end{theorem}
+
+The original 2009 conjecture gives a positive finite limit for \(c=1\). Equation~\eqref{eq:fbm} proves that statement in its intended persistent-increment regime \(H>1/2\); the limit is strictly negative when \(H<1/2\), and zero at \(H=1/2\). The source's introduction includes all \(0<H<1\), so positivity cannot be asserted without this qualification. We make no new claim about the already known exponential decay in the Brownian case.
+
+\begin{theorem}\label{thm:examples}
+Let \(X(t)=\int_0^t Z(s)\,ds\) for a centered stationary Gaussian process \(Z\) with covariance \(R(s)=\mathbb E[Z(0)Z(s)]\). The following two choices of \(R\) define continuous stationary Gaussian rates, with strictly positive covariance tending to zero at infinity:
+\begin{enumerate}
+\item \(R(s)=(1+s^2)^{-1}\). Then \(V(t)\sim\pi t\), but
+\begin{equation}\label{eq:A}
+ \operatorname{Cov}(Q_c(0),Q_c(t))\sim t^{-2}(\mathbb E T_c)^2.
+\end{equation}
+\item \(R(s)=(1+s^2)^{-p/2}(1+\varepsilon\cos s)\), where \(0<p<1\) and \(0<\varepsilon<1\). Then
+\begin{equation}\label{eq:Bvar}
+ V(t)\sim\frac{2t^{2-p}}{(1-p)(2-p)}.
+\end{equation}
+Writing \(J(u)=\int_0^u e^{ir}\,dr\) for \(u\geq0\), one has \(\mathbb E J(T_c)\ne0\) and
+\begin{equation}\label{eq:Bcov}
+ \operatorname{Cov}(Q_c(0),Q_c(t))
+ =t^{-p}\left[(\mathbb E T_c)^2+
+ \varepsilon\cos(t)|\mathbb E J(T_c)|^2+o(1)\right].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The integrated Gaussian processes in Theorem~\ref{thm:examples} belong to the class explicitly described in the 2011 source (p.~268). In its first example, \(\log\rho(t)/t\to0\), refuting clause (i). In its second example, \(\rho(t)/(V(t)/t^2)\) has distinct strictly positive limiting values along \(t=2\pi n\) and \(t=(2n+1)\pi\), refuting clause (ii) for every specified index \(\alpha_\infty=2-p\in(1,2)\). The examples even have mixing stationary Gaussian rate processes in the ordinary sense of mixing under shifts. No assertion about a stronger uniform mixing coefficient is needed.
+
+\section{Truncation and the maximizing time}
+
+In each of the models in the theorems, \(V(u)\le C(1+u)^\alpha\) for \(u\ge0\), for some constants \(C>0\) and \(\alpha<2\) (the variance formulas for the integrated inputs are proved in Section~\ref{sec:integrated}). Throughout the proof, constants in estimates may depend on the input and on \(c\), but not on the time separation or on a truncation length.
+
+For \(L>0\), define \(M_L=\max_{0\leq u\leq L}(X(u)-cu)\) and \(M=\sup_{u\ge0}(X(u)-cu)\). On the unit interval \([j,j+1]\), stationarity of increments and centeredness give
+\[
+ \mathbb E\sup_{j\leq u\leq j+1}X(u)
+ \leq C_0:=\mathbb E\sup_{0\leq v\leq1}|X(v)|<\infty,
+\]
+by the Gaussian compact supremum bound~\cite{adler2007}. If \(Y_j=\sup_{j\le u\le j+1}(X(u)-cu)\), the Borell--TIS inequality gives, for some \(a>0\), every sufficiently large integer \(j\) and \(x\ge0\),
+\begin{equation}\label{eq:tail}
+ \Pr(Y_j>x)\le \exp\left(-a(j+x)^2/(1+j)^\alpha\right).
+\end{equation}
+Indeed, the event requires the supremum of \(X\) to exceed \(cj+x\), with maximal point variance on the interval at most \(C(2+j)^\alpha\). The gap above \(C_0\) is at least a positive constant times \(j+x\) for large \(j\). Using \(cj/2\) in place of \(cj+x\) likewise bounds \(\Pr(Y_j\ge-cj/2)\) by a summable sequence. Hence \(X(u)-cu\to-\infty\) almost surely; its maximum is attained at a finite time. Both \(M\) and \(M_L\) are nonnegative. Integration of~\eqref{eq:tail} using \((j+x)^2\ge j^2+x^2\) yields, for suitable \(a_1,C_1>0\) and all large \(L\),
+\begin{align}
+ \mathbb E(M-M_L)^2
+ &\le\sum_{j\ge\lfloor L\rfloor}\int_0^\infty2x\Pr(Y_j>x)\,dx
+ \le C_1e^{-a_1 L^{2-\alpha}}.\label{eq:trunc}
+\end{align}
+The same integration with any positive moment power, and the finitely many remaining compact intervals, gives all moments of \(M\). Its variance is positive because \(M\ge X(1)-c\) and \(X(1)\) has a nondegenerate Gaussian law.
+
+We check uniqueness rather than assume differentiability of maximizing times. For each fixed \(L>0\), decompose
+\[
+ X(u)=g_L(u)\xi+Y(u),\qquad
+ g_L(u)=\frac{\operatorname{Cov}(X(u),X(L))}
+                  {\sqrt{V(L)}},\qquad 0\le u\le L.
+\]
+Here \(\xi=X(L)/\sqrt{V(L)}\) is standard normal and independent of the continuous Gaussian residual \(Y\). The function \(g_L\) is strictly increasing: for fractional Brownian motion its numerator is \((u^{2H}+L^{2H}-(L-u)^{2H})/2\), and for integrated Gaussian input it is \(\int_0^u\int_0^L R(v-w)\,dw\,dv\), with \(R>0\).
+Conditional on \(Y\), the map \(z\mapsto\max_{0\le u\le L}(Y(u)-cu+zg_L(u))\) is convex and finite. At every differentiability point all active affine functions have the same slope, hence strict increase of \(g_L\) forces a unique maximizer. A convex function is differentiable Lebesgue-almost everywhere, and \(\xi\) independently has a density. Thus the compact maximizing time, denoted \(T_L\), is almost surely unique. Taking the intersection of this assertion over integer \(L\) gives the unique global maximizer \(T=T_c\) and almost surely \(T_L=T\) once \(L\ge T\).
+
+Since the maximum is nonnegative, the event \(T_L\ge m\) (or \(T\ge m\)) requires \(Y_j\ge0\) for some \(j\ge\lfloor m\rfloor\). By~\eqref{eq:tail}, uniformly in \(L>0\),
+\begin{equation}\label{eq:Ttail}
+ \Pr(T_L\ge m),\Pr(T\ge m)\le C_2 e^{-a_2m^{2-\alpha}}
+\end{equation}
+for large \(m\), with \(C_2,a_2>0\). All moments of \(T_L\) are bounded uniformly in \(L\). Also \(\Pr(T>0)\ge\Pr(X(1)>c)>0\), so \(\mathbb E T>0\).
+
+For each \(t\) the process \(X_t(u)=X(t)-X(t-u)\) on \(u\ge0\) has the same law as \(X(u)\), by stationary increments and the centered Gaussian covariance formula. The joint laws of these increment fields are also unchanged under simultaneous shifts in \(t\). It follows that \(Q_c\) is strictly stationary, with one-time law \(M\). Define \(Q_c^L(t)=\max_{0\le u\le L}(X_t(u)-cu)\). Its one-time law is \(M_L\), and Cauchy--Schwarz and~\eqref{eq:trunc} give
+\begin{equation}\label{eq:covtrunc}
+ |\operatorname{Cov}(Q_c(0),Q_c(t))-
+   \operatorname{Cov}(Q_c^L(0),Q_c^L(t))|
+ \le C_3 e^{-a_3 L^{2-\alpha}}
+\end{equation}
+uniformly in \(t\).
+
+\section{An interpolation formula for covariance of maxima}
+
+Fix \(L,t>0\), and put \(K_t(u,v)=\operatorname{Cov}(X_0(u),X_t(v))\) on \([0,L]^2\). For \(\theta\in[0,1]\), let \((A_\theta,B_\theta)\) be a Gaussian pair with the same marginal process laws as \((X_0,X_t)\), and cross-covariance \(\theta K_t\). Such a pair is obtained as \(\sqrt\theta(X_0,X_t)+\sqrt{1-\theta}(X',X'')\), where \(X',X''\) are independent copies of \(X\), independent of the actual pair. Write \(U_{\theta,L},W_{\theta,L}\) for the maximizing times on \([0,L]\) of \(A_\theta(u)-cu\) and \(B_\theta(v)-cv\), respectively. Both have marginal law \(T_L\).
+
+We claim
+\begin{equation}\label{eq:price}
+ \operatorname{Cov}(Q_c^L(0),Q_c^L(t))
+ =\int_0^1\mathbb E K_t(U_{\theta,L},W_{\theta,L})\,d\theta.
+\end{equation}
+To see this, first restrict all paths to a finite grid \(u_0,\dots,u_k\) containing 0 and \(L\). For \(b>0\), let
+\(f_b(x)=b^{-1}\log\sum_{j=0}^k\exp(b(x_j-cu_j))\);
+its gradient consists of nonnegative weights summing to one. Gaussian covariance differentiation (Price's theorem~\cite{price1958,voigtlaender2021}) gives
+\[
+ \frac{d}{d\theta}\mathbb E[f_b(A_\theta)f_b(B_\theta)]
+ =\sum_{i,j=0}^k K_t(u_i,u_j)
+    \mathbb E[(\partial_i f_b)(A_\theta)(\partial_j f_b)(B_\theta)]
+\]
+on the grid. This follows by the Gaussian density differentiation identity with one half times the sum over Hessian entries; the two mixed covariance blocks cancel the factor one half. In case of a singular covariance matrix, add independent Gaussian noise of variance \(\delta>0\) to every grid coordinate, integrate in \(\theta\), and let \(\delta\downarrow0\). The bounded gradients and at-most-linear growth of \(f_b\) justify dominated convergence of the integral and endpoint expectations. At \(\theta=0\) the components are independent, and at \(\theta=1\) their law is that of the actual pair.
+
+Let \(b\to\infty\). The functions tend to the finite-grid maxima and the gradients select the maximizing coordinates. Ties on the grid have probability zero, since the increments between distinct times are nondegenerate Gaussians (by the fractional Brownian variance or by positivity of the integrated rate covariance). The integrand is bounded by \(\max_{u,v\in[0,L]}|K_t(u,v)|\). Finally let the grid mesh tend to zero. The maxima converge in \(L^2\) by continuous paths and Gaussian compact moment bounds, and their maximizing times converge almost surely to the unique compact maximizers. By continuity and boundedness of \(K_t\) on this compact square, dominated convergence proves~\eqref{eq:price}. Measurability in \(\theta\) follows from the explicit Gaussian pair construction, using the least grid maximizer at finite grid size.
+
+The key use of~\eqref{eq:price} is that each maximizing time stays near the present with high probability. Choose
+\[
+ L=L(t)=(\log(t+2))^\kappa,\qquad \kappa(2-\alpha)>1.
+\]
+Then~\eqref{eq:covtrunc} is smaller than every inverse polynomial in \(t\). For each input under consideration we will have \(K_t(u,v)\to0\) uniformly on every fixed compact square. For any sequence \(\theta_t\in[0,1]\), the corresponding Gaussian pair restricted to a fixed \([0,D]\) converges in law on the continuous path space to independent copies of \(X\). The marginal laws are fixed, giving tightness, and finite-dimensional laws converge by vanishing cross-covariances. Almost-sure uniqueness of the compact maximizing times permits the continuous mapping theorem. The probability that either maximizing time for \([0,L(t)]\) differs from its counterpart for \([0,D]\), for \(L(t)>D\), is bounded by \(2C_2e^{-a_2D^{2-\alpha}}\) using~\eqref{eq:Ttail}. Sending \(D\to\infty\) gives convergence of \((U_{\theta_t,L(t)},W_{\theta_t,L(t)})\) in distribution to two independent copies of \(T\). The uniform higher moment bounds imply uniform integrability of products and of continuous functions of polynomial growth. Since this works for arbitrary \(\theta_t\), in particular
+\begin{align}
+ \mathbb E[U_{\theta,L(t)}W_{\theta,L(t)}]&\to(\mathbb E T)^2,\notag\\
+ \mathbb E[J(U_{\theta,L(t)})\overline{J(W_{\theta,L(t)})}]
+ &\to|\mathbb E J(T)|^2,\label{eq:indep}
+\end{align}
+uniformly in \(\theta\), where \(|J(u)|\le u\). Only this limiting independence is used; the input blocks are not independent at finite separation.
+
+\section{Fractional Brownian input}
+
+For \(t>L\), the covariance of increments on \([-u,0]\) and \([t-v,t]\) is
+\[
+ K_t(u,v)=H(2H-1)\int_0^u\int_0^v(t+r-s)^{2H-2}\,ds\,dr.
+\]
+There is no singularity because the increments are separated in time. The formula follows by integrating the mixed derivative of the fractional Brownian covariance and also gives zero for \(H=1/2\). Uniformly for \(0\le u,v\le L(t)\),
+\[
+ t^{2-2H}K_t(u,v)=H(2H-1)uv+O(L(t)^3/t),
+\]
+since after scaling the integrand differs from its limiting constant by \(O(L(t)/t)\). This provides the required fixed-compact vanishing cross-covariance. Substitution in~\eqref{eq:price}, followed by~\eqref{eq:indep} and~\eqref{eq:covtrunc}, proves~\eqref{eq:fbm}.
+
+To express the coefficient in terms of the mean workload, put \(m(c)=\mathbb E\sup_{u\ge0}(B_H(u)-cu)\). Fractional Brownian self-similarity gives \(m(c)=c^{-H/(1-H)}m(1)\). For a given path with unique maximizing time at \(c\), write \(M(c)=\sup_{u\ge0}(B_H(u)-cu)\). For \(h>0\) the difference quotient of \(M\) is between \(-T_c\) and \(-T_{c+h}\), in that order. The analogous inequalities apply for \(h<0\). Any choice of maximizing time for \(c'\) near \(c\) tends to \(T_c\) as \(c'\to c\), since all such maxima are attained in a common pathwise compact interval (use \(B_H(u)-(c/2)u\to-\infty\)). The defining optimality inequalities show that maximizing times are nonincreasing with \(c'\), hence dominated near \(c\) by \(T_{c/2}\), which is integrable. Thus differentiation under expectation is justified and \(m'(c)=-\mathbb E T_c\). Differentiating the scaling identity proves the remaining assertion of Theorem~\ref{thm:fbm}.
+
+\section{Integrated Gaussian inputs}\label{sec:integrated}
+
+For \(p>0\), write \(r_p(s)=(1+s^2)^{-p/2}\). The Gamma integral representation expresses \(r_p\) as a positive mixture of the positive-definite functions \(e^{-as^2}\), \(a>0\). The function \(1+\varepsilon\cos(s)\) is also positive definite, and products of positive-definite functions are positive definite. Therefore both proposed \(R\)'s are positive-definite, continuous, even, strictly positive and tend to zero. Since \(R(0)-R(h)=O(h^2)\), the fourth moment of the corresponding Gaussian increment is \(O(h^4)\). The two-sided stationary Gaussian process has a continuous version by Kolmogorov's criterion. Its shift is mixing: bounded continuous functions of finitely many coordinates decorrelate under diverging shifts by the Gaussian finite-dimensional distribution convergence to a product, then \(L^2\) approximation by such functions proves mixing for events in the path sigma-field.
+
+The integral \(X(t)=\int_0^t Z(s)\,ds\), oriented also for negative \(t\), is Gaussian with \(C^1\) paths and stationary increments. Its variance is \(V(t)=2\int_0^t(t-s)R(s)\,ds\) for \(t\ge0\). For case (i) of Theorem~\ref{thm:examples}, dominated convergence gives
+\[
+ V(t)/t\to2\int_0^\infty (1+s^2)^{-1}\,ds=\pi.
+\]
+For case (ii), the nonoscillating term yields
+\[
+ t^{p-2}\int_0^t(t-s)r_p(s)\,ds
+ \to\int_0^1(1-x)x^{-p}\,dx=\frac1{(1-p)(2-p)}.
+\]
+Here the rescaled integrand is bounded by \((1-x)x^{-p}\). The remaining term \(\int_0^t(t-s)r_p(s)\cos s\,ds\) is \(O(t)\): the primitive \(\int_0^x r_p(s)\cos s\,ds\) is uniformly bounded by Dirichlet's test, and integrating that primitive gives the displayed term. This proves~\eqref{eq:Bvar} and the variance growth \(\alpha<2\) used earlier. Both examples have strictly increasing variance on positive times.
+
+For \(t>L(t)\), use the exact cross-covariance
+\[
+ K_t(u,v)=\int_0^u\int_0^v R(t+r-s)\,ds\,dr.
+\]
+Uniformly for \(|z|\le L(t)\), \(t^pr_p(t+z)=1+O(L(t)/t+t^{-2})\). Thus in case (i),
+\(t^2K_t(u,v)=uv+O(L(t)^3/t+L(t)^2/t^2)\).
+In case (ii),
+\[
+ t^pK_t(u,v)=uv+\varepsilon\operatorname{Re}
+       (e^{it}J(u)\overline{J(v)})
+       +O(L(t)^3/t+L(t)^2/t^2).
+\]
+The estimates are uniform on the square \([0,L(t)]^2\); their errors vanish and the fixed-compact cross-covariance converges to zero. Equations~\eqref{eq:price}, \eqref{eq:indep} and~\eqref{eq:covtrunc} now give~\eqref{eq:A} and~\eqref{eq:Bcov}.
+
+It remains to show that the oscillation has nonzero amplitude. Since \(J(u)=\sin u+i(1-\cos u)\), the equality \(\mathbb E J(T)=0\) would force \(T\in2\pi\mathbb Z\) almost surely by nonnegativity of its imaginary part. On \(\{T>0\}\), however, differentiability of \(X(u)-cu\) at its interior maximum gives \(Z(T)=c\). At each fixed positive lattice point \(2\pi k\), the probability of \(Z(2\pi k)=c\) is zero, because that marginal is a nondegenerate Gaussian. Countable union and \(\Pr(T>0)>0\) give a contradiction. Hence \(\mathbb E J(T)\ne0\); moreover \(|\mathbb E J(T)|\le\mathbb E T\), making even the smaller coefficient \((\mathbb E T)^2-\varepsilon|\mathbb E J(T)|^2\) strictly positive. In case (ii) the two distinct limiting values for the normalized correlation are consequently
+\[
+ \frac{(1-p)(2-p)}{2\operatorname{Var}Q_c(0)}
+ \left[(\mathbb E T)^2\pm\varepsilon|\mathbb E J(T)|^2\right].
+\]
+Theorem~\ref{thm:examples} follows.
+
+\section{Related Work}
+
+Es-Saghouani and Mandjes studied Gaussian queues in a 2007 report~\cite{esm2007}, subsequently published under the title \emph{On the dependence structure of Gaussian queues}~\cite{esm2009}. Their report Section~5.B and journal Section~5.2 use the same second-derivative expansion of the cross-increment covariance, with factor \(uv V''(t)/2\) when the expansion applies. Their Theorem~3.3 concerns a different dependence measure, derived from logarithmic probabilities of joint buffer overflow in the many-sources scaling. The present results concern the ordinary covariance of the two stationary workloads themselves. Thus the known expansion and many-sources results, as well as Gaussian differentiation and Gaussian tail inequalities, are credited as prior ingredients, not new results. The 2009 source already knows the Brownian exponential rate; the new statement is the exact fractional Brownian coefficient, and the two integrated-input counterexamples show why the regular variation index alone is insufficient in the wider 2011 formulation. No earlier exact answer to these original questions was found in the sources examined.
+
+\section*{AI Usage}
+OpenAI Dot developed the Gaussian covariance interpolation argument, the exact fractional Brownian coefficient and the two counterexamples, and prepared this manuscript.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical research agent independently checked the full estimates, Gaussian interpolation, both source statements and related-work scope. The original 2009 preprint and journal article and the 2011 journal version were verified. No human review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

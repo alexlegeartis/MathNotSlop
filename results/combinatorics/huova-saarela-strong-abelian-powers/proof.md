@@ -46,7 +46,9 @@ Fourier inversion at the target uses the factor $\zeta^{-\theta\cdot a}$. For ea
 
 # Related Work
 
-Huova and Saarela (Huova and Saarela 2013, Lemmas 8 and 11 and Theorem 12) give the Euler model, sufficient divisibility and abundance conditions, and unavoidability. They also note the equality of class counts for square roots and square-containing classes. Saarela (Saarela 2016, Theorem 6.1) obtains the order of growth of cumulative power-class counts. Cassaigne, Karhumäki, Puzynina and Whiteland (Cassaigne et al. 2017, Theorem 9) establish rationality for counting all root classes, so rationality of the resulting power-class counts alone is not new. Further work (Karhumäki et al. 2017) counts members of a prescribed class. The contributions here are the exact residual support test and resulting finite formulas for words, the polynomial bound <a href="#eq:bound" data-reference-type="eqref" data-reference="eq:bound">[eq:bound]</a>, and the sharp density <a href="#eq:density" data-reference-type="eqref" data-reference="eq:density">[eq:density]</a>. These results pertain to strong powers, not ordinary blockwise $k$-Abelian repetitions.
+Huova and Saarela (Huova and Saarela 2013, Lemmas 8 and 11 and Theorem 12) give the Euler model, sufficient divisibility and abundance conditions, and unavoidability. They also note the equality of class counts for square roots and square-containing classes. Saarela (Saarela 2016, Theorem 6.1) obtains the order of growth of cumulative power-class counts. Cassaigne, Karhumäki, Puzynina and Whiteland (Cassaigne et al. 2017, Theorem 9) establish rationality for counting all root classes, so rationality of the resulting power-class counts alone is not new. Further work (Karhumäki et al. 2017) counts members of a prescribed class. The statements here pertain to strong powers, not ordinary blockwise $k$-Abelian repetitions.
+
+Peter Graham (2026) answered the whole-word counting question in a preprint dated 11 December and registered on 12 December 2026. His Theorem 1 and Sections 2–4 give a rational generating function and the same residual-support criterion and limiting proportion; his proof of Lemma 2 explicitly contracts total variation at a geometric rate, which also implies exponential convergence for the uniform source. Zixuan He (2026) answered the longest-avoider and avoidance-count questions on 13 December 2026: his Theorem 1 gives the same capped-residue suffix-state transfer, its finite generating polynomial, and complementary counts. These works predate the posting of this note. The results above are therefore presented as alternative derivations, not first answers to these questions. The displayed polynomial bound is an additional estimate: for $q,k\ge2$ fixed, its exponent in $p$ is $q^k-q^{k-1}+2$, smaller than $q^k(q^k+3)/2$ in He’s Theorem 2. He also gives exact boundary cases for $k=1$ and the unary alphabet.
 
 # AI Usage
 
@@ -83,3 +85,7 @@ Saarela, Aleksi. 2016. “Equivalence Relations Defined by Numbers of Occurrence
 
 
 
+
+Graham, Peter. 2026. “Counting words equivalent to powers.” Zenodo, version 1. <https://doi.org/10.5281/zenodo.25123254>.
+
+He, Zixuan. 2026. [“Exact counting of strong abelian-power avoidance.”](https://worldresearchstate.com/research/papers/WRS-P008579/v/1/) WRS Research, WRS-P008579-v1. Originally registered at <https://doi.org/10.5281/zenodo.25144132>.

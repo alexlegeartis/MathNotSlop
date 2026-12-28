@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Joint marginal-record laws of all orders (2019)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kemalbay and Bayramo\u{g}lu (2019) obtained joint distributions of the marginal record times and values of independent observations of a bivariate random vector for several small record orders, and asked for the distributions at arbitrary orders. We give an exact finite recursion for the joint generating function of both record times together with the density of both record values. It has at most \(nm\) states for target orders \(n,m\), and each update is an integral of dimension at most two. The key is to monitor record arrivals only in coordinates whose target order has not yet been reached; the waiting time to each such arrival can be summed geometrically.
+\end{abstract}
+
+\begin{slopquestion}
+The derivation of the joint distribution of marginal record values and record times for any $n$ and $m$ is still an open problem.
+\slopquestionsource{Kemalbay and Bayramo\u{g}lu (2019), p.~1491, concluding open problem~\cite{kb2019}; Definition~2.1, p.~1476, specifies the marginal record scheme.}
+\end{slopquestion}
+
+\section{Setup and result}
+
+Let \((X_i,Y_i)_{i\ge1}\) be independent copies of a bivariate random vector with joint distribution function \(F\) and density \(f\), and strictly increasing continuous marginal distribution functions \(F_X,F_Y\), with densities \(f_X,f_Y\), as in the source. Its two coordinates need not be independent. Define the marginal record times separately by \(T(1)=S(1)=1\) and
+\[
+ T(r+1)=\min\{i>T(r):X_i>X_{T(r)}\},\qquad
+ S(s+1)=\min\{i>S(s):Y_i>Y_{S(s)}\}.
+\]
+The two target record values are \(X_{T(n)}\) and \(Y_{S(m)}\), where \(n,m\) are positive integers.
+
+Let \((U_i,V_i)=(F_X(X_i),F_Y(Y_i))\). Each marginal is uniform on \((0,1)\); the pair has joint distribution function (copula) \(C\) and density \(c\). All separate record times are unchanged by this transformation almost surely, since the maps are increasing and the transformed marginal samples have no ties. The copula is absolutely continuous: the original joint measure is absolutely continuous with respect to the product of its marginal measures, by Tonelli applied to its density on the sets where either marginal density vanishes. The coordinate transform sends that product to the product of two uniform laws.
+
+\begin{theorem}\label{thm:main}
+For every pair of positive integers \(n,m\) and \(0\le z,w\le1\), the nonnegative function \(h_{n,m}(u,v;z,w)\) specified by the finite recursion below satisfies
+\begin{equation}\label{eq:jlaw}
+ \mathbb E[z^{T(n)}w^{S(m)}
+        \mathbf 1_{\{U_{T(n)}\in A,\,V_{S(m)}\in B\}}]
+ =\int_A\int_B h_{n,m}(u,v;z,w)\,dv\,du
+\end{equation}
+for Borel sets \(A,B\subset(0,1)\). In particular,
+\begin{align}
+ \Pr(T(n)=i,S(m)=j)
+ &=[z^iw^j]\int_0^1\int_0^1h_{n,m}(u,v;z,w)\,dv\,du,
+ \label{eq:pmf}\\
+ \Pr(X_{T(n)}\le x,Y_{S(m)}\le y)
+ &=\int_0^{F_X(x)}\int_0^{F_Y(y)}h_{n,m}(u,v;1,1)\,dv\,du,
+ \label{eq:cdf}\\
+ f_{n,m}(x,y)&=h_{n,m}(F_X(x),F_Y(y);1,1)f_X(x)f_Y(y)
+ \label{eq:pdf}
+\end{align}
+where \([z^iw^j]\) denotes the coefficient of the indicated monomial in a power series, and \(f_{n,m}\) is the joint record-value density almost everywhere.
+\end{theorem}
+
+For any nonnegative copula density \(c\), the recursion uses only integrals of known functions and at most \(nm-1\) nonterminal state updates; no unspecified conditional distributions are involved. It treats both coincident and noncoincident record times. The coefficient in~\eqref{eq:pmf} can be evaluated as a finite sum of integrals.
+
+\subsection*{Recursion}
+
+Fix the target orders \(n,m\). A state is a pair of integers \((r,s)\) with \(1\le r\le n\), \(1\le s\le m\). These are the counts of records in the two coordinates, stopping each count when it reaches its respective target. The two stored values \(u,v\) are the recorded maxima until their target orders are reached; thereafter they are held at their target record values. Thus, for example, if \(r=n\) but \(s<m\), we ignore future records in the first coordinate and retain its \(n\)-th record value. Write
+\[
+ a_{r,s}=\mathbf 1_{\{r<n\}},\qquad b_{r,s}=\mathbf 1_{\{s<m\}},
+ \qquad q_{r,s}=z^{a_{r,s}}w^{b_{r,s}} .
+\]
+An exponent of zero denotes the constant 1 even when \(z=0\) or \(w=0\). At each nonterminal state let
+\[
+ p_{r,s}(u,v)=
+ \begin{cases}
+  C(u,v)&r<n,\ s<m,\\
+  u&r<n,\ s=m,\\
+  v&r=n,\ s<m,
+ \end{cases}
+ \qquad
+ W_{r,s}(u,v)=\frac{q_{r,s}}{1-q_{r,s}p_{r,s}(u,v)}.
+\]
+On the open unit square \(p_{r,s}<1\), so the ratio always exists. The probability \(p_{r,s}\) is the probability that a single new observation causes no record among the coordinates that are still monitored.
+
+Initialize functions \(H_{r,s}\) to zero except \(H_{1,1}(u,v)=zwc(u,v)\). Process states in increasing order of \(r+s\), making all of the following specified additions from each nonterminal state to its successors. Finally set \(h_{n,m}=H_{n,m}\). The variables \(z,w\) are held fixed and suppressed in \(H,W\).
+
+If \(r<n\) and \(s<m\), define
+\(a_C(x,y)=\int_0^y c(x,t)\,dt\) and \(b_C(x,y)=\int_0^x c(t,y)\,dt\). For the three possible record events make the additions
+\begin{align}
+ H_{r+1,s}(x,y)&\mathrel{+}=a_C(x,y)
+     \int_0^x W_{r,s}(u,y)H_{r,s}(u,y)\,du,\label{eq:first}\\
+ H_{r,s+1}(x,y)&\mathrel{+}=b_C(x,y)
+     \int_0^y W_{r,s}(x,v)H_{r,s}(x,v)\,dv,\label{eq:second}\\
+ H_{r+1,s+1}(x,y)&\mathrel{+}=c(x,y)
+     \int_0^x\int_0^y W_{r,s}(u,v)H_{r,s}(u,v)\,dv\,du.\label{eq:both}
+\end{align}
+Here the symbol \(\mathrel{+}=\) specifies adding the expression on the right to the function already accumulated on the left. If only the first or the second coordinate is still monitored, respectively make just one addition,
+\begin{align}
+ H_{r+1,m}(x,y)&\mathrel{+}=\int_0^x W_{r,m}(u,y)H_{r,m}(u,y)\,du
+   && (r<n,\ s=m), \label{eq:onlyfirst}\\
+ H_{n,s+1}(x,y)&\mathrel{+}=\int_0^y W_{n,s}(x,v)H_{n,s}(x,v)\,dv
+   && (r=n,\ s<m). \label{eq:onlysecond}
+\end{align}
+All density identities are interpreted almost everywhere; nonnegative integrals can equivalently be treated first as measures. Because each transition strictly increases \(r+s\), the recursion is finite, including the case \(n=m=1\) in which no update is necessary.
+
+\section{Proof}
+
+Start with both record counts one at observation time \(\tau_0=1\), and values \(U_1,V_1\). Given a nonterminal state at time \(\tau_k\), let \(\tau_{k+1}\) be the first subsequent observation at which some unfinished coordinate exceeds its stored value. Update all exceeding unfinished coordinates, incrementing exactly their counts and recording the corresponding sample value. Induction shows that every unfinished stored value is its actual marginal running maximum, with correct record count, and every finished value is its target record. No unfinished record can occur between these monitored events. Each \(\tau_k\) is a stopping time for the sequence of observed pairs. The next gap is finite almost surely: every active current value is less than one, and independent future observations exceed it with positive probability. The process terminates at the two targets after at most \(n+m-2\) events beyond \(\tau_0\).
+
+At each \(\tau_k\) introduce running clocks \(L_X,L_Y\), setting \(L_X=\tau_k\) while the first coordinate is unfinished and \(L_X=T(n)\) when finished. Similarly put \(L_Y=\tau_k\) while the second coordinate is unfinished and \(L_Y=S(m)\) after completion. Initially each clock is one, and at the terminal state the clocks equal the two target record times. On a gap \(g=\tau_{k+1}-\tau_k\ge1\), either unfinished clock advances by \(g\) even if that coordinate does not break a record at the new event. A finished clock does not advance. Therefore the weight \(z^{L_X}w^{L_Y}\) is multiplied by \(q_{r,s}^{g}\) after that gap.
+
+Conditional on the entire history up to \(\tau_k\), fresh observations are independent copies of \((U_1,V_1)\). This fact for a finite stopping time follows by conditioning on each value of the time. At state \((r,s)\) and stored values \((u,v)\), the probability of \(g-1\) successive failures to produce a monitored record is \(p_{r,s}(u,v)^{g-1}\). The successful observation is in one of these disjoint regions when both coordinates are still active:
+\[
+ (x>u,\ y\le v),\qquad (x\le u,\ y>v),\qquad (x>u,\ y>v).
+\]
+Its density at \((x,y)\), restricted to the indicated region, is \(c(x,y)\) multiplied by the failure factor. Including the clock weight and summing all gap lengths gives precisely the geometric multiplier
+\[
+ \sum_{g\ge1}q_{r,s}^g p_{r,s}(u,v)^{g-1}=W_{r,s}(u,v).
+\]
+
+In the first-only region the new stored pair is \((x,v)\); integrating out the unrecorded coordinate gives the one-dimensional density \(a_C(x,v)\mathbf 1_{\{x>u\}}\) in \(x\), multiplied by \(W_{r,s}(u,v)\). In the second-only region the new stored pair is \((u,y)\) with the analogous factor \(b_C(u,y)\mathbf 1_{\{y>v\}}\). In the two-record region, both values are updated and the joint density of the new pair is \(c(x,y)\mathbf 1_{\{x>u,y>v\}}\) times the geometric multiplier. Once one coordinate has finished, its future observations are ignored. Integrating out that coordinate then gives the uniform marginal density in the remaining active coordinate; this explains why neither \(a_C\) nor \(b_C\) is needed in~\eqref{eq:onlyfirst} and~\eqref{eq:onlysecond}.
+
+We can consequently induct on \(r+s\). The measure of entry into state \((r,s)\), weighted by the two clocks, is defined by the expectation of \(z^{L_X}w^{L_Y}\) times the indicator of entry and of the two stored values belonging to a given Borel subset of the unit square. Each state is entered at most once. The initial measure has density \(zwc\). If the entry measure has density \(H_{r,s}\), integrating each of the above conditional outgoing measures against that density gives exactly the additions~\eqref{eq:first}--\eqref{eq:onlysecond}, by Tonelli's theorem. Each successor receives the sum over its possible immediate predecessor states. Thus the terminal entry measure has density \(H_{n,m}=h_{n,m}\). It has total mass one at \(z=w=1\), since the terminal state is reached almost surely, and mass at most one for other \(z,w\in[0,1]\). In particular all these densities are integrable even for an unbounded copula density.
+
+The clock and stored values at termination are exactly the two target times and their two corresponding target record values. This proves~\eqref{eq:jlaw}. By expanding each geometric multiplier into nonnegative monomials, the same recursion gives the joint probability generating function: for the coefficient \(z^iw^j\), each gap has size at most \(\max(i,j)\) because at least one monitored clock advances. There are finitely many paths through the states and only finitely many such gap lengths on a path. Thus each coefficient is obtained by finite summation and integration, and equals the indicated joint event probability. This proves~\eqref{eq:pmf}. Setting \(z=w=1\) and undoing the marginal probability transforms gives~\eqref{eq:cdf} and~\eqref{eq:pdf}, the latter by substitution of the marginal density measures. This completes the proof.
+
+\section{Recovery of the original small-order formulas}
+
+When \(n=m=2\), the possible state paths have either two single-coordinate transitions or one two-coordinate transition. For \(i<j\) the first gap is \(i-1\), the second is \(j-i\), and the first coordinate finishes first. Conditional on the initial pair \((u,v)\), the probability of this event is
+\[
+ C(u,v)^{i-2}\big(v-C(u,v)\big)v^{j-i-1}(1-v).
+\]
+Integrating against \(c(u,v)\,du\,dv\) is the first case of the source's Theorem~2.2. The case \(i>j\) follows by exchanging the two coordinates. For \(i=j\) there is one gap \(i-1\) and the corresponding conditional probability is \(C(u,v)^{i-2}(1-u-v+C(u,v))\), recovering the third case.
+
+At \(z=w=1\), the three paths likewise give the uniform-margin density
+\[
+ h_{2,2}(x,y;1,1)=
+ \int_0^x\int_0^y\frac{c(u,v)}{1-C(u,v)}
+ \left[c(x,y)+\frac{a_C(x,v)}{1-v}
+              +\frac{b_C(u,y)}{1-u}\right]\,dv\,du.
+\]
+Undoing the marginal transforms recovers the source's Corollary~2.13. Thus the formula extends the previous explicit examples while accounting for all temporal orderings simultaneously.
+
+A measure version of the recursion also handles singular copulas: start with the actual pair measure \(dC\), restrict it to the relevant successful region, multiply by \(W_{r,s}(u,v)\), and push it forward to the updated stored pair while keeping unchanged coordinates fixed. The same proof applies to the resulting weighted terminal measure, giving the time probabilities and value distribution functions; a density need not exist in that case.
+
+\section{Related Work}
+
+Bayramoglu's earlier paper~\cite{bayramoglu2016} (Definition~1, Lemmas~1--2) uses geometric waiting times for records relative to the most recently accepted \emph{entire} bivariate observation. Under that scheme a nonrecord-breaking coordinate can decrease when the other coordinate breaks a record. In the 2019 marginal-record question the reference values are instead separate running coordinate maxima, and the two orders must be tracked separately. Classical record theory~\cite{arnold1998} and the geometric waiting calculation are prior ingredients. The new result is the finite joint recursion with a separate stopping rule for each coordinate, recovering both target-time and target-value distributions for every order pair.
+
+The author's \href{https://avesis.yildiz.edu.tr/kemalbay/yayinlar}{institutional publication list} also records a May 2018 abstract about joint marginal-record distributions and a June 2019 abstract about component-wise records. Their complete abstracts could not be inspected, and the metadata do not establish an earlier all-order theorem. The 2020 cited work on north-east record order concerns a different scheme~\cite{bsn2020}; its full text was inaccessible. No earlier exact all-order answer was found in the accessible sources. The separate question in the 2019 conclusion concerning Markov properties of the marginal record vectors is not addressed here.
+
+\section*{AI Usage}
+OpenAI Dot developed the capped record-event recursion, its joint generating function, and the proof, and prepared this manuscript.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical research agent independently checked the recursion, source definitions, exact small-order identities, and related-work scope, including the complete published 2019 article. No human review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

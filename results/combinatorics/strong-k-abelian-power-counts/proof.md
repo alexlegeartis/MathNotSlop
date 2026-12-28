@@ -28,7 +28,11 @@ For terminal vertex $B$, the required count residue is $(r-1)z_{BA}$. It has the
 
 
 
-For a unary alphabet all words at lengths divisible by $r$ are powers, so the same formula holds trivially. We do not address avoidance or longest avoiding words. Exact class-size methods and their links to de Bruijn graphs are existing work (Karhumäki et al. 2017); our quantitative conclusion is the full-word count and its sharp exponential-rate asymptotic.
+For a unary alphabet all words at lengths divisible by $r$ are powers, so the same formula holds trivially. We do not address avoidance or longest avoiding words. Exact class-size methods and their links to de Bruijn graphs are existing work (Karhumäki et al. 2017); the determinant count and convergence argument above give an alternative presentation.
+
+# Related Work and Priority
+
+Peter Graham (2026) answered Huova and Saarela’s whole-word counting question in a preprint dated 11 December and registered on 12 December 2026, before the present note was posted. His Theorem 1 and Sections 2–4 give a rational generating function, the same residual-support criterion (Lemma 1), and the same limiting proportion. His proof of Lemma 2 explicitly contracts total variation by a fixed factor per block; together with the binomial tail estimate this also gives exponentially fast convergence for the uniform source. Graham notes on p. 2 that earlier class-size formulas yield a sum over eligible classes. The present note gives an alternative determinant evaluation of that sum and states the exponential convergence result for all fully supported Markov sources of order $k-1$. This last formulation is not stated in Graham’s preprint.
 
 #### AI Usage.
 
@@ -71,3 +75,5 @@ Saarela, Aleksi. 2016. “Equivalence Relations Defined by Numbers of Occurrence
 
 
 
+
+Graham, Peter. 2026. “Counting words equivalent to powers.” Zenodo, version 1. <https://doi.org/10.5281/zenodo.25123254>.

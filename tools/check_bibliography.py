@@ -58,10 +58,38 @@ def fields(text):
                text.count("\n", 0, match.start()) + 1)
 
 
+def generic_link_label(value):
+    """Detect only a complete boilerplate href label, not a title or sentence."""
+    def group(start):
+        if start >= len(value) or value[start] != "{":
+            return None, start
+        depth, i = 1, start + 1
+        while i < len(value) and depth:
+            if value[i] == "{" and value[i - 1] != "\\":
+                depth += 1
+            elif value[i] == "}" and value[i - 1] != "\\":
+                depth -= 1
+            i += 1
+        return (value[start + 1:i - 1], i) if not depth else (None, i)
+
+    for match in re.finditer(r"\\href\s*", value):
+        _, i = group(match.end())
+        while i < len(value) and value[i].isspace():
+            i += 1
+        label, _ = group(i)
+        if label is None:
+            continue
+        label = re.sub(r"\\(?:textit|textbf|texttt|textrm|emph|mbox|nolinkurl)\s*(?=\{)", "", label)
+        label = label.replace("{", "").replace("}", "").replace("~", " ")
+        if " ".join(label.split()).casefold() in {"online version", "full text"}:
+            return True
+    return False
+
+
 def inspect(path):
     for key, field, value, line in fields(path.read_text(encoding="utf-8")):
-        if re.search(r"\\href\s*\{[^{}]+\}\s*\{\s*Online version\s*\}", value, re.I):
-            yield line, key, field, "generic Online version link label; use DOI, arXiv identifier or linked title", value
+        if generic_link_label(value):
+            yield line, key, field, "generic bibliography link label; use DOI, arXiv identifier or linked title", value
         elif COMMENTARY.search(value):
             yield line, key, field, "research commentary", value
         elif LOCATOR.search(value):
