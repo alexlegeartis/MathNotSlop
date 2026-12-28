@@ -1,0 +1,173 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Sharp growth deficit for doubled-pattern avoidance (2007)},pdfauthor={Alexey Kravatskiy}}
+\title{Sharp growth deficit for doubled-pattern avoidance (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bell and Goh asked for an exact large-alphabet asymptotic of the growth deficit of words avoiding a fixed finite family of doubled patterns. We obtain the leading term for every such family. In the absence of the square pattern, it is determined by the smallest number of symbol equalities imposed by a unit-length occurrence and the number of inequivalent patterns attaining this minimum. When the square pattern is present, the deficit is \(1+m^{-1}+o(m^{-1})\), independently of the other patterns in the family. The proof combines a suffix-deletion lower bound with a matching block estimate based on overlapping equality partitions.
+\end{abstract}
+
+\section{The question}
+
+A pattern is a nonempty word in variables. An occurrence in a word means a contiguous factor obtained by replacing each variable with a nonempty word, using the same replacement at each occurrence of that variable. Distinct variables need not have distinct images. A pattern is \emph{doubled} if every variable appearing in it occurs at least twice.
+
+Let \(A_n(m,S)\) count the words of length \(n\) on an \(m\)-letter alphabet avoiding all occurrences of every pattern in a fixed finite family \(S\). Set
+\[
+ \alpha(m,S)=\lim_{n\to\infty} A_n(m,S)^{1/n},
+ \qquad \Gamma(m,S)=m-\alpha(m,S).
+\]
+The limit exists since the avoiding language is factorial: \(A_{n+t}\le A_n A_t\), and hence \(\alpha=\inf_{n\ge1}A_n^{1/n}\).
+
+In the author manuscript dated 8 January 2007, Bell and Goh \cite[Corollary~3, p.~3]{bellgoh2007} prove that for a finite doubled family \(\Gamma(m,S)\) tends to \(L=1\) if \(S\) contains the pattern \(xx\), and to \(L=0\) otherwise. They give an error bound \(O(m^{-1/2})\). \href{https://www.math.uwaterloo.ca/\string~jpbell/patternavoid1.pdf\#page=15}{Question~2 in Section~5, p.~15}, asks: \textquotedblleft What can be said about the rate at which \(\Gamma(m,S)\) tends to its limit?\textquotedblright\ They specifically seek an exact asymptotic estimate of \(\Gamma(m,S)-L\). The following result supplies it.
+
+\begin{theorem}\label{thm:main}
+Let \(S\) be a fixed nonempty finite family of doubled patterns, with patterns identified if they differ only by a renaming of their variables. Write \(v(p)\) for the number of variables in \(p\) and \(r(p)=|p|-v(p)\).
+
+If \(S\) does not contain \(xx\) (up to renaming), put
+\[
+ r=\min_{p\in S}r(p),\qquad
+ c=\#\{p\in S:r(p)=r\}.
+\]
+Then \(r\ge2\) and, as \(m\to\infty\),
+\[
+ \boxed{\Gamma(m,S)=c\,m^{1-r}\bigl(1+O_S(m^{-1/2})\bigr).}
+\]
+If \(S\) contains \(xx\), then
+\[
+ \boxed{\Gamma(m,S)=1+m^{-1}\bigl(1+O_S(m^{-1/2})\bigr).}
+\]
+For \(S=\varnothing\), the deficit is identically zero.
+\end{theorem}
+
+\section{A lower bound by suffix deletion}
+For this section suppress \(m,S\) from \(A_n\), and set \(A_0=1\). Suppose there are at least \(b\) baseline ways to append a letter to a valid word, and every new forbidden occurrence must be a suffix. Let \(f_d\) be an upper bound on the number of forbidden suffix words of length \(d\) among those baseline extensions. Deleting the suffix leaves a valid word of length \(n-d\), so
+\begin{equation}\label{eq:suffix}
+ A_n\ge bA_{n-1}-\sum_{d=1}^n f_d A_{n-d}.
+\end{equation}
+It suffices that the number of baseline extensions be at least \(b\), including at the first step.
+
+\begin{lemma}\label{lem:ratio}
+If \(\lambda>0\) satisfies
+\[
+ b-\sum_{d\ge1} f_d\lambda^{1-d}\ge\lambda,
+\]
+then \(A_n\ge\lambda A_{n-1}\) for all \(n\ge1\) and \(\alpha\ge\lambda\).
+\end{lemma}
+\begin{proof}
+Induct on \(n\), using \(A_{n-d}\le\lambda^{1-d}A_{n-1}\) from the previous steps in \eqref{eq:suffix}. This gives the desired bound at step \(n\), including \(n=1\) with the empty induction hypothesis. Iteration and the growth limit give \(\alpha\ge\lambda\).
+\end{proof}
+
+\subsection{Families without the square pattern}
+
+Here \(b=m\). For a representative \(p\in S\) whose variable multiplicities are \(t_1,\ldots,t_k\ge2\), let \(\ell_i\ge1\) be the length of the image of variable \(i\). An occurrence has length \(d=\sum_i t_i\ell_i\), and the number of words with these image lengths is at most \(m^{\sum_i\ell_i}\). Summing over all positive image lengths and representatives gives
+\[
+ \sum_{d\ge1} f_d\lambda^{1-d}
+ \le \sum_{p\in S}
+  \lambda\prod_{i=1}^{v(p)}
+  \frac{m/\lambda^{t_i}}{1-m/\lambda^{t_i}},
+\]
+provided all ratios \(m/\lambda^{t_i}\) are less than one. This count can overcount the same suffix; that only gives a larger upper bound. With
+\(\lambda=m-cm^{1-r}(1+m^{-1/2})\) we have
+\(\lambda/m=1+O_S(m^{-2})\). For each \(p\), its term on the right is
+\[
+ m^{1-r(p)}(1+O_S(m^{-1})).
+\]
+The terms of rank \(r\) contribute \(c m^{1-r}(1+O_S(m^{-1}))\), and the remaining finitely many contribute \(O_S(m^{-r})\). Thus the sum is at most \(m-\lambda\) for all sufficiently large \(m\). Lemma~\ref{lem:ratio} gives
+\begin{equation}\label{eq:upper_nosquare}
+ \Gamma(m,S)\le c m^{1-r}(1+m^{-1/2}).
+\end{equation}
+
+\section{The matching block estimate without squares}
+
+Let \(B=\lfloor\sqrt m\rfloor\) and consider an independent uniform random word of length \(B\). For each of the \(c\) representatives of rank \(r\), and each starting position whose window fits in the block, consider the event that the window is an occurrence with all replacement words of length one. Such an event imposes the partition of its positions into classes corresponding to variables. The letters on distinct classes can be chosen independently, including coincidences. Thus the event has probability \(m^{-r}\), and there are \(cB-O_S(1)\) events.
+
+We claim that any two distinct events with overlapping windows have joint probability at most \(m^{-r-1}\). Extend their equivalence relations to the union of the positions, with unmentioned positions singleton classes. The rank of a partition is the number of positions minus its number of classes. Each event partition has rank \(r\); their join (the equivalence relation generated by both constraints) can only increase rank. If the join still had rank \(r\), it would equal both partitions, since strict coarsening increases rank. Every coordinate of a doubled pattern belongs to a nonsingleton class. Equal partitions would therefore imply identical windows, and then identical partitions within them. The representatives would differ only by renaming variables and the events would coincide. This proves the claimed strict increase for distinct events. Their intersection probability is exactly \(m^{-s}\) when the rank of the join is \(s\), by the same independent assignment of letters to classes.
+
+The lengths of the templates are bounded, so there are \(O_S(B)\) overlapping pairs. Disjoint pairs are independent and have joint probability \(m^{-2r}\); there are \(O_S(B^2)\) of them. The first two Bonferroni terms yield
+\[
+ \begin{aligned}
+ \mathbb P(\text{at least one event})
+ &\ge (cB-O_S(1))m^{-r}
+       -O_S(Bm^{-r-1}+B^2m^{-2r})\\
+ &\ge cB m^{-r}\bigl(1-O_S(m^{-1/2})\bigr).
+ \end{aligned}
+\]
+Every valid block avoids these events. Consequently \(A_B\le m^B(1-u_m)\), where \(u_m=cB m^{-r}(1-O_S(m^{-1/2}))\) may be chosen in \([0,1]\) for large \(m\). The infimum characterization of \(\alpha\) and concavity give
+\[
+ \alpha\le A_B^{1/B}\le m(1-u_m)^{1/B}
+       \le m(1-u_m/B).
+\]
+We obtain the reverse of \eqref{eq:upper_nosquare} to relative error \(O_S(m^{-1/2})\). This proves the first assertion.
+
+\section{Families containing the square pattern}
+
+The leading unit deficit from the square pattern \(xx\) is already present in the requirement that adjacent letters differ. We now account for the next-order deficit.
+
+\subsection{The lower bound}
+
+Use proper words (words with no adjacent equal letters) as the baseline, so each nonempty prefix has \(b=m-1\) extensions, and the empty word has \(m\ge b\). Each letter in a doubled-pattern occurrence must appear at least twice: every image position of each variable is replicated. Therefore no proper occurrence of length two or three is possible. At length four, the only proper words in which every letter appears at least twice are \(abab\) with \(a\ne b\); all of these are instances of \(xx\). We can thus take
+\[
+ f_1=f_2=f_3=0,\qquad f_4=m(m-1).
+\]
+For \(d\ge5\), choosing positive image lengths with \(\sum_i t_i\ell_i=d\) and then assigning at most \(\lfloor d/2\rfloor\) free letters gives
+\[
+ f_d\le C_S(d+1)^{K_S}m^{\lfloor d/2\rfloor}
+\]
+for fixed constants \(C_S,K_S\).
+
+Put \(\lambda=m-1-m^{-1}(1+m^{-1/2})\). The length-four suffix term is \(m(m-1)\lambda^{-3}=m^{-1}(1+O(m^{-1}))\). The sum of the terms with \(d\ge5\) is \(O_S(m^{-2})\): use \(\lambda\ge m-2\), and separate \(d=5+2j\) and \(d=6+2j\), \(j\ge0\). In each progression the first bound is \(O_S(m^{-2})\), and the later bounds are at most this order times a fixed polynomial in \(j\) times \([m/(m-2)^2]^j\), whose sum is uniformly bounded. Hence \(b-\sum_{d\ge1} f_d\lambda^{1-d}\ge\lambda\) for large \(m\). Lemma~\ref{lem:ratio} proves
+\[
+ \Gamma(m,S)\le 1+m^{-1}(1+m^{-1/2}).
+\]
+
+\subsection{The matching upper bound}
+
+Again take \(B=\lfloor\sqrt m\rfloor\). Generate a proper block following an arbitrary specified preceding letter: each next letter is uniform among the \(m-1\) choices different from the immediately preceding one. The \((m-1)^B\) resulting blocks are equiprobable. Each possible window of length four has probability \(p=(m-1)^{-2}\) of being \(abab\). Conditional on the entire history before the window, the first two letters are free proper choices and each of the next two is a required permitted choice of probability \(1/(m-1)\). Hence disjoint window events have joint probability \(p^2\), by conditioning before the later window.
+
+For overlapping windows, offsets of one, two or three require respectively three, four or four forced choices: an offset of one or two continues the alternating word over five or six positions, while offset three shares only the last position and adds a fresh free choice followed by two forced choices. Thus every overlapping pair has probability at most \((m-1)^{-3}\). Bonferroni applied to the \(B-3\) windows gives
+\[
+ \mathbb P(\text{some alternating square})
+ \ge (B-3)p-O\bigl(B(m-1)^{-3}+B^2p^2\bigr)
+ \ge Bp(1-O(m^{-1/2})).
+\]
+This estimate is independent of the preceding letter. Among blocks extending any nonempty valid prefix, at most
+\[
+ (m-1)^B(1-u_m),\qquad u_m=Bp(1-O(m^{-1/2})),
+\]
+can therefore be valid. Other forbidden occurrences, including boundary-crossing ones, only reduce their number. Starting with one arbitrary letter and appending \(k\) blocks gives
+\[
+ A_{1+kB}\le m\bigl((m-1)^B(1-u_m)\bigr)^k.
+\]
+Let \(k\to\infty\) for fixed \(m\), then use concavity as before. We find
+\[
+ \alpha\le(m-1)(1-u_m)^{1/B}
+       \le(m-1)(1-u_m/B)
+       =m-1-m^{-1}(1-O(m^{-1/2})).
+\]
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{Examples and Related Work}
+
+For \(S=\{aabb,abab\}\), the two distinct equality partitions have rank two and \(\Gamma\sim 2/m\). Adding a renaming of either pattern does not change it. For one doubled pattern in which \(k\ge2\) variables each appear exactly twice, \(\Gamma\sim m^{1-k}\); higher multiplicities give the corresponding larger rank. If \(xx\) is present, additional doubled templates do not change the first-order correction to one.
+
+The suffix-deletion method is the combinatorial version of the power-series lower-bound argument in Bell--Goh \cite{bellgoh2007}; related developments include Rampersad \cite{rampersad2011}, Ochem \cite[Section~2]{ochem2016}, Lane's multiplicity-sensitive product bound \cite[Section~2.4]{lane2015}, and the general criterion in Bui--Rosenfeld \cite[Theorem~1]{buirosenfeld2025}. The lower-bound technique is not a new method here. The matching estimate for arbitrary fixed finite doubled families comes from counting minimal-rank partitions and bounding their intersections.
+
+Individual power-avoidance asymptotics, including sharper results for the square-only specialization, were previously studied by Shur \cite{shur2014}, Rosenfeld \cite{rosenfeld2021}, and Bui--Rosenfeld \cite{buirosenfeldmfcs2025}. Those special cases are included for completeness, not asserted as new results. Ochem \cite[Section~5]{ochem2016} also answered the distinct Question~3 of Bell--Goh negatively. The present paper answers Question~2; Question~1, which permits arbitrary avoidable patterns, is not addressed.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the original 2007 manuscript, both cases of the proof, and scoped prior work. No human peer review or formal proof-assistant verification is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
