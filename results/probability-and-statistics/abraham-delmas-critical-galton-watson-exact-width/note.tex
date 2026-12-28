@@ -1,0 +1,121 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Failure of local convergence under exact-width conditioning of critical Galton-Watson trees (2015)},pdfauthor={Alexey Kravatskiy}}
+\title{Failure of local convergence under exact-width conditioning of critical Galton--Watson trees (2015)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Abraham and Delmas asked whether critical Galton--Watson trees conditioned to have width exactly $n$ admit the same local limit as those conditioned to have width at least $n$. We construct a single critical aperiodic offspring law with positive probability of every integer width, for which the exact-width conditioned laws are not even locally tight along a subsequence. The key is a lacunary offspring distribution and a uniform bound, obtained by telescoping extinction probabilities, on the chance of hitting a large width by a single large offspring count.
+\end{abstract}
+
+\section{Original question}
+Let $\tau$ be a critical Galton--Watson tree with offspring law $p$. Write $Z_t=z_t(\tau)$ for its population at generation $t$, and $Z(\tau)=\sup_{t\geq0}Z_t$ for its width. Abraham and Delmas prove that under the assumptions $0<p(0)<1$, $p(0)+p(1)<1$, and $\sum_k kp(k)=1$, the law of $\tau$ conditioned on $Z(\tau)\geq n$ converges locally to Kesten's tree \cite[Corollary~2.3.4]{ad2015}. They then ask about exact-width conditioning.
+\begin{slopquestion}
+“Thus, considering the conditioning event $\{Z(\tau)=n\}$ is still an open problem.”
+\slopquestionsource{Abraham and Delmas, \href{https://arxiv.org/pdf/1506.05571v1\#page=28}{Remark~2.3.5, p.~28} (18 June 2015) \cite{ad2015}.}
+\end{slopquestion}
+The third arXiv version, dated 18 September 2024, repeats the question for the unbounded-support case and credits He for resolving the bounded-support case \cite[Remark~3.19, p.~23]{ad2024}.
+
+\begin{theorem}
+There is a critical, aperiodic offspring law $p$ satisfying the above nondegeneracy assumptions such that $\mathbb P(Z(\tau)=n)>0$ for every integer $n\geq1$ and the laws of $\tau$ conditioned on $Z(\tau)=n$ do not converge locally to any locally finite tree as $n\to\infty$. More precisely, for a sequence of positive integers $N_j\to\infty$,
+\[
+ \mathbb P(Z_1=N_j\mid Z(\tau)=N_j)\ \geq\ \frac19
+ \qquad(j\geq1).
+\]
+\end{theorem}
+The law constructed below has infinite variance, which is permitted by the original hypotheses. No assertion is made for all finite-variance laws.
+
+\section{Proof}
+
+\paragraph{A lacunary critical offspring law.}
+Fix $a_j=2^{-j-2}$ for $j\geq1$, so $\sum_{j\geq1}a_j=1/4$. We shall select strictly increasing integers $N_j\geq\max(3,2^{j+2})$ and define
+\[
+ \begin{aligned}
+ p(1)&=\tfrac12,\qquad p(2)=\tfrac18,\qquad
+ p(N_j)=\frac{a_j}{N_j},\\
+ p(0)&=\tfrac38-\sum_{j\geq1}\frac{a_j}{N_j},
+ \end{aligned}
+\]
+with zero mass at all other values. This defines a probability law for any such sequence. Indeed, $7/24\leq p(0)<3/8$ and its mean is
+\[
+ \sum_k kp(k)=\tfrac12+2\cdot\tfrac18+\tfrac14=1.
+\]
+It is nondegenerate and aperiodic, and its second moment is infinite because $a_jN_j\geq1$.
+
+Suppose $N_1,\ldots,N_{j-1}$ are fixed. Let $p^{<j}$ be the auxiliary law keeping the above positive offspring masses at $1,2,N_1,\ldots,N_{j-1}$ and placing the remaining mass at zero. This law is independent of the later choices, has bounded support, and has mean $3/4+\sum_{i<j}a_i<1$. If $X$ has law $p^{<j}$, there exists $\theta_j>0$ with
+\[
+ \rho_j:=\mathbb E e^{\theta_j(X-1)}<1,
+\]
+because the derivative at zero of the finite moment generating function is negative. Write $S_j$ for the total progeny of a Galton--Watson tree with this auxiliary law. In a breadth-first exploration, after processing the first $m-1$ individuals the queue length on $\{S_j\geq m\}$ is $1+\sum_{i=1}^{m-1}(X_i-1)\geq1$, where $X_i$ are independent copies of $X$. The exponential Markov inequality gives
+\[
+ \mathbb P(S_j\geq m)\leq \rho_j^{m-1}.
+\]
+We can therefore select $N_j$ larger than the previous entries, with $N_j\geq\max(3,2^{j+2})$, and so large that
+\begin{equation}
+ \rho_j^{N_j-1}\leq \frac{a_j}{jN_j}.
+ \label{eq:lacunarity}
+\end{equation}
+This completes the recursive definition of one fixed offspring distribution.
+
+Its tree is finite almost surely by the classical extinction theorem for a nondegenerate critical process. For $n>1$, starting at one individual, specify that at every successive generation of size $k=1,\ldots,n-1$, one individual has two children and all others have one child. When the population reaches $n$, specify that all individuals have zero children. Every factor in this finite event has positive probability; its width is $n$. Width one has positive probability by immediate extinction.
+
+\paragraph{A uniform bound on opportunities for large jumps.}
+Let $r=p(0)>1/4$ and let $F(s)=\sum_{k\geq0}p(k)s^k$ be the offspring generating function. Put $b=F(r)$. We have $r<b<1$ and $b\geq(1+p(1))r=3r/2$. For $k\geq1$, Bernoulli's inequality yields
+\[
+ b^k-r^k\ \geq\ r^k((3/2)^k-1)\ \geq\ (k/2)r^k .
+\]
+Consequently $kr^{k-1}\leq8(b^k-r^k)$, also holding at $k=0$ if the left side is defined to be zero. Conditional on $Z_t=k$, the probabilities of extinction by times $t+1$ and $t+2$ are $r^k$ and $b^k$, respectively. Thus
+\begin{equation}
+ \begin{aligned}
+ \sum_{t\geq0}\mathbb E[Z_t r^{Z_t-1}\mathbf1_{\{Z_t\geq1\}}]
+ &\leq8\sum_{t\geq0}\bigl(\mathbb P(Z_{t+2}=0)\\
+ &\hspace{35mm}-\mathbb P(Z_{t+1}=0)\bigr)\\
+ &\leq8.
+ \end{aligned}
+ \label{eq:telescoping}
+\end{equation}
+Here the integrand is understood to be zero when $Z_t=0$. All summands are nonnegative, so passage to the infinite sum follows by monotone convergence.
+
+Fix $j$ and write $n=N_j$, $p_j=p(n)$. Given a generation of size $k\geq1$, the next generation can have size exactly $n$ and include the offspring of an individual with at least $n$ children only if one individual has exactly $n$ children and all others have zero. This event has probability $kp_jr^{k-1}$. A union bound over all generations and \eqref{eq:telescoping} give
+\begin{equation}
+ \mathbb P(\text{some generation reaches size $n$ in this way})\leq8p_j.
+ \label{eq:jump}
+\end{equation}
+
+\paragraph{First hitting the target width.}
+Set $H_n=\inf\{t\geq0:Z_t\geq n\}$, with $\inf\varnothing=\infty$, and let $E_n$ be the event $H_n<\infty$ and $Z_{H_n}=n$. Before the first crossing step, no individual can have had at least $n$ children. At the crossing step there are two possibilities. If an individual has at least $n$ children, this is the event bounded by \eqref{eq:jump}. Otherwise every offspring count through the crossing step is below $n$. Couple the original tree and the auxiliary tree of law $p^{<j}$ by replacing each original offspring count at least $n$ by zero in an independent vertex offspring field. On the second event, both processes agree up to the crossing. The auxiliary population reaches $n$, so $S_j\geq n$. By \eqref{eq:lacunarity} this second event has probability at most $p_j/j$. It follows that
+\[
+ p_j\ \leq\ \mathbb P(E_n)\ \leq\ (8+1/j)p_j .
+\]
+The lower bound follows from the case where the root itself has $n$ children.
+
+Let $\mathbb P_n$ denote the population process started with $n$ individuals under the original offspring law, and put $R_n=\mathbb P_n(Z_t\leq n\text{ for every }t\geq0)$. Immediate extinction gives $R_n\geq r^n>0$. By the Markov property at the first crossing, the event of exact width $n$ consists precisely of $E_n$ followed by no future generation exceeding $n$. Similarly, if the root has $n$ children then the same future condition is necessary and sufficient. Hence
+\[
+ \mathbb P(Z(\tau)=n)=\mathbb P(E_n)R_n,\qquad
+ \mathbb P(Z_1=n,\ Z(\tau)=n)=p_jR_n .
+\]
+The same strictly positive factor $R_n$ cancels. This proves
+\[
+ \mathbb P(Z_1=N_j\mid Z(\tau)=N_j)
+   =\frac{p_j}{\mathbb P(E_n)}
+   \geq\frac{1}{8+1/j}\geq\frac19.
+\]
+
+In the local topology the root degree is a continuous map from the space of locally finite rooted trees to the discrete nonnegative integers. If the laws along the exact-width subsequence converged to a locally finite tree, their root degrees would be tight. For every fixed $M$, however, the displayed estimate bounds the probability of root degree greater than $M$ below by $1/9$ whenever $N_j>M$. Thus the conditioned laws on this subsequence are not tight, proving the theorem. \hfill$\square$
+
+\section{Related Work}
+He proves the positive exact-width local limit for bounded-support critical offspring distributions \cite[Corollary~2.6, arXiv version]{he2022}; this is the case explicitly acknowledged by Abraham and Delmas in their 2024 revision. Bouaziz also describes a proof for large-width conditioning with finite support \cite{bouaziz2024}. The unbounded support in our construction is essential to the stated distinction from these results. The 2025 online publication by Abraham, Bi and Delmas treats conditioning by counts of nodes with offspring numbers belonging to specified sets \cite{abd2026}, rather than the maximum population over generations. Our counterexample concerns the original unrestricted critical exact-width question, not the known tail-width limit or a classification of offspring laws. In particular it does not assert that every unbounded-support law fails to converge, nor that finite variance is insufficient. We make no claim about subsequential limits in compactified spaces allowing infinite-degree nodes.
+
+\section*{AI Usage}
+OpenAI Dot developed the construction and proof and investigated the original question and related literature.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently checked the full mathematical proof, the exact 2015 and 2024 formulations, and a scoped priority search. This note has not been human-reviewed or formally verified.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

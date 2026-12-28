@@ -10,6 +10,8 @@ Research led by OpenAI Dot and OpenAI Codex (Astra 6.3, Max reasoning).
 
 Steel leaves ties unspecified. The baseline and rival give positive probability to every optimizing topology and zero to all others. Profile likelihood uses the supremum over positive finite lengths. The theorem includes uniform ties and allows order-dependent randomization. It makes no claim about deterministic ties.
 
+The two-site uniform-tie MP result of [Nyam-Osor (2026)](https://github.com/gameruchral71-ctrl/parsimony-inadmissibility/blob/4a749eb7bcdcb440591a3dfda6cea5f2a714054d/paper/main.tex) implies the full-support, all-length MP conclusion by a simple extension. The MP argument here is an analytic alternative; the unconditional profile ML proof addresses the earlier conditional likelihood result.
+
 ## Lean replay
 
 [Maximum parsimony](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L9-L10) · [Profile maximum likelihood](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L13-L14) · [Uniform ties](https://github.com/alexlegeartis/MathNotSlop/blob/77dd7b6bc11745290ae6076ee37c1d902e17fb5b/results/probability-and-statistics/steel-randomized-phylogenetic-inadmissibility/lean/Steel.lean#L17-L20) · [Proof crosswalk, build and axiom reports](lean/README.md)

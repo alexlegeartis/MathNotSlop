@@ -109,6 +109,9 @@ The two terms $p_D^2$ cancel, leaving precisely the six signed products in the t
 
 Steel restated the questions as [SC3, pp. 5–6](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf#page=5). [Steel and Székely, p. 3, after (4)](https://arxiv.org/pdf/math/0608273v1#page=3) discuss uniform random ties in discrete maximum likelihood with nuisance parameters. [Casanellas and Steel, Proposition 5](https://arxiv.org/pdf/1602.04671v3#page=6) prove the random cluster representation used in (2) for general equal input models. Here the same disjoint events give both a signed contrast and a global likelihood bound. [Alonso and Álvarez, Sections 1–2](https://arxiv.org/pdf/2601.15517v1) study uniqueness of a likelihood maximum for a rooted three-leaf tree under a molecular clock. Our comparison concerns finite-sample success probabilities on unrooted quartets with unrestricted positive lengths.
 
+
+[Nyam-Osor (October 2026), Theorem 1](https://github.com/gameruchral71-ctrl/parsimony-inadmissibility/blob/4a749eb7bcdcb440591a3dfda6cea5f2a714054d/paper/main.tex) established the two-site uniform-tie maximum-parsimony result by a different tie rule and an exact Bernstein certificate. Scaling that perturbation and appending a fixed all-distinct pattern extends it to arbitrary full-support ties and every $k\ge2$. The maximum-parsimony argument here is an analytic alternative. The likelihood result in the earlier work remains conditional on unproved likelihood ties; our exact profile bound supplies an unconditional likelihood argument. No priority claim is made concerning earlier unpublished solutions.
+
 ## AI Usage
 
 OpenAI Dot developed the earlier constructions. OpenAI Codex (Astra 6.3, Max reasoning) found the quartet proof, revised the note and formalized Theorem 1.
@@ -124,3 +127,4 @@ An independent OpenAI Dot reviewer checked the quartet proof, its mathematical s
 3. Mike Steel. [Inadmissibility conjectures](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjecture2.pdf). Problem sheet, University of Canterbury, 15 March 2006.
 4. Mike Steel. [Phylogenetics: challenges and conjectures](https://web.archive.org/web/20250801id_/https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf). Isaac Newton Institute, 2007 programme, July 2018 update.
 5. Mike A. Steel and László A. Székely. [Inverting Random Functions III: Discrete MLE Revisited](https://arxiv.org/pdf/math/0608273v1). arXiv:math/0608273v1, 2006.
+6. Uchral Nyam-Osor. [Maximum parsimony is inadmissible for small phylogenetic trees: exact computer-assisted examples](https://github.com/gameruchral71-ctrl/parsimony-inadmissibility/blob/4a749eb7bcdcb440591a3dfda6cea5f2a714054d/paper/main.tex). Preprint, October 2026.
