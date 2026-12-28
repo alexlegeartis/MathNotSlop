@@ -48,7 +48,7 @@ $$
 \max\left\{N,1+\left\lfloor\frac{N^2}{4a+2}\right\rfloor\right\}.
 $$
 
-The same statement holds when $2a=N-1$ under the nonzero endpoint convention described above; under the zero convention every positive $k$ works. The criterion for convergence also holds for real $k>0$ in (1).
+The same statement holds when $2a=N-1$ under the nonzero endpoint convention described above. In the ordinary range and under this nonzero endpoint convention, the same criterion holds for real $k>0$ in (1). Under the zero endpoint convention every positive $k$ works.
 
 For completeness, when $N=1$ and $a=0$, the nonzero endpoint convention gives just one term for $k>0$.
 
@@ -146,7 +146,13 @@ This completes the induction. ◻
 
 We now sum the uniform bound. The argument is stated slightly more generally for later use in the odd-exponent random walk.
 
-Suppose a function $D(S)$ of the set of $N$ integers obeys, for each sufficiently small $\eta>0$, 
+Fix $p\in\{1,\ldots,N\}$. We want to prove convergence of
+
+$$
+\sum_{\lambda_1<\cdots<\lambda_N}|D(S)|^u V(z)^2,\qquad u=2k,
+$$
+
+where $D(S)$ is any function of the set of $N$ translated integers. Suppose that for each sufficiently small $\eta>0$, it obeys 
 
 $$
 |D(S)|\prod_{z\in T}R_z\le C_\eta\left(\prod_{z\in S}R_z\right)^\eta ,\tag{8}
@@ -154,7 +160,7 @@ $$
 
 where $T$ consists of the $p$ largest radii and $C_\eta$ does not depend on the integers. Lemma 1 proves this with $\eta=0$ for $D(S)=\mathcal D_S K_d$, so it also holds for every $\eta>0$.
 
-Write $u=2k$, and reorder the nodes by decreasing radius: $R_1\ge R_2\ge\cdots\ge R_N$, where the index now refers to radius order, not integer order. For any two integers $z,y$, 
+Reorder the nodes by decreasing radius: $R_1\ge R_2\ge\cdots\ge R_N$, where the index now refers to radius order, not integer order. For any two integers $z,y$, 
 
 $$
 |z-y|\le\frac{R_z+R_y}{2}\le\max(R_z,R_y).
@@ -166,7 +172,13 @@ $$
 V(z)^2\le\prod_{i=1}^N R_i^{2(N-i)}.
 $$
 
-Divide the radii into dyadic intervals: let $h_i\ge0$ be the unique integer with $2^{h_i}\le R_i<2^{h_i+1}$. Then $h_1\ge\cdots\ge h_N$. There are at most $C_N2^{\sum_i h_i}$ tuples with these values, because the number of integer nodes with radius less than $2^{h+1}$ is at most $2^{h+1}+1$. The constant $C_N$ accounts for permutations and depends only on $N$.
+Consequently, the individual summand in the target series is at most
+
+$$
+C_\eta^u\prod_{i=1}^N R_i^{2(N-i)-u\mathbf1_{\{i\le p\}}+u\eta}.
+$$
+
+To sum this bound over all tuples, divide the radii into dyadic intervals: let $h_i\ge0$ be the unique integer with $2^{h_i}\le R_i<2^{h_i+1}$. Then $h_1\ge\cdots\ge h_N$. There are at most $C_N2^{\sum_i h_i}$ tuples with these values, because the number of integer nodes with radius less than $2^{h+1}$ is at most $2^{h+1}+1$. The constant $C_N$ accounts for permutations and depends only on $N$.
 
 Combining this count with (8) and the bound on $V^2$, the sum over all tuples is bounded by a constant times 
 
@@ -221,7 +233,7 @@ $$
 U\operatorname{diag}(e^{i\theta},1,\ldots,1)U^*,
 $$
 
-where $U$ is Haar-uniform on $U(N)$ and $\theta\in[0,2\pi]$, independently of $U$, has density proportional to $\sin^b(\theta/2)$. Write $\mu_b$ for the law of this step and $\mu_b^{*k}$ for the law of the product of $k$ independent steps. The problem is the first $k$ at which the latter law has a square-integrable density with respect to Haar probability measure. The parameter $b$ here is the angular exponent; for the original prize series $b=2a$.
+where $U$ is Haar-uniform on $U(N)$ and $\theta\in[0,2\pi]$, independently of $U$, has density proportional to $\sin^b(\theta/2)$. Write $\mu_b$ for the law of this step and $\mu_b^{*k}$ for the law of the product of $k$ independent steps. The problem is the first $k$ at which the latter law has a square-integrable density with respect to Haar probability measure. The companion notes use $a$ for the angular exponent; we call it $b$ to distinguish it from the parameter of the prize series, where $b=2a$.
 
 **Theorem 2**. For every integer $0\le b<N$ and positive integer $k$, 
 
@@ -332,7 +344,13 @@ Applying this identity repeatedly and then using $\Delta H=F_0$ gives $\Delta^{m
 
 ### An estimate for the odd case
 
-We prove that $\mathcal D_S F_d$ satisfies (8), with $T$ in fact allowed to be any subset of size $|S|-d$, and $M=\prod_{z\in S}R_z$. The divided difference of a simple fraction satisfies 
+We prove the analogue of (8) for every nonempty finite set $S$ of distinct integers, every integer $0\le d\le |S|$, and any subset $T\subseteq S$ of size $|S|-d$. Write $M=\prod_{z\in S}R_z$. The desired estimate is
+
+$$
+|\mathcal D_S F_d|\prod_{z\in T}R_z\le C_{|S|,d,\eta}M^\eta
+$$
+
+for each $0<\eta\le1$, with a constant independent of the integers. In particular, this implies (8) when $|S|=N$. The divided difference of a simple fraction satisfies 
 
 $$
 \left|\mathcal D_S\frac1{z+c}\right|=\prod_{z\in S}|z+c|^{-1}\tag{16}
@@ -383,7 +401,7 @@ Take the first family in Section 4, with all nodes shifted by $2R+1$ so that th
 
 ## 7. Related Work
 
-The prize sheet [Porod and Rosenthal (1994)](https://probability.ca/jeff/ftpdir/open.pdf) and the companion notes [Porod and Rosenthal, companion notes (1994), p. 2](https://probability.ca/jeff/ftpdir/L2.pdf) print a lower bound with $a+1$. For the ordinary range of the printed binomial index, consider the ray $(-L,L,2L,\ldots,(N-1)L)$. The numerator in the inner sum has degree $N-2-2a$ in $L$ and the denominator has degree $N-1$. Therefore the summand is of order $L^{N(N-1)-2k(2a+1)}$. The factor $a+1$ would correspond to $a$ denoting the angular exponent rather than half of it. For example, $N=10,a=1,k=17$ already gives convergence of the printed series under Theorem 1.
+The prize sheet [Porod and Rosenthal (1994)](https://probability.ca/jeff/ftpdir/open.pdf) and the companion notes [Porod and Rosenthal, companion notes (1994), p. 2](https://probability.ca/jeff/ftpdir/L2.pdf) print a lower bound with $a+1$. For the ordinary range of the printed binomial index, consider the ray $(-L,L,2L,\ldots,(N-1)L)$. The numerator in the inner sum has degree $N-2-2a$ in $L$ and the denominator has degree $N-1$. Therefore the summand is of order $L^{N(N-1)-2k(2a+1)}$. Summing along this ray alone therefore gives divergence if $k\le [N(N-1)+1]/[2(2a+1)]$. The factor $a+1$ in the companion notes uses $a$ for the angular exponent rather than half of it. For example, $N=10,a=1,k=17$ already gives convergence of the printed series under Theorem 1.
 
 Porod [Porod (1995), Theorem 3.1 and §4, Example 2(a)](https://doi.org/10.1007/BF01375829) obtains lower bounds for subgroup averages, including a uniform angle. Her cutoff results [Porod (1996), Remark 1.2 and §3](https://doi.org/10.1007/BF01247837) distinguish the uniform and $b=N-1$ laws. The present question concerns finiteness at fixed $N$. The divided-difference approach uses the classical product rule (de Boor [de Boor (2005), Corollary 28](https://arxiv.org/abs/math/0502036v1)) but estimates the divided difference uniformly over any designated subset of the nodes. Searches through 27 December 2026 found no other proof of the precise convergence criterion. This is not an assertion of exhaustive priority.
 
@@ -394,3 +412,7 @@ The numerical series criterion (including the equality cases and both endpoint c
 ## AI Usage
 
 OpenAI Dot developed the original Fourier argument. OpenAI Codex (GPT-6) developed the elementary estimates and formalized the series. OpenAI Dot revised the exposition on 28 December 2026.
+
+## AI Reviewers
+
+A separate OpenAI Dot agent checked the revised argument and suggested improvements to its exposition.

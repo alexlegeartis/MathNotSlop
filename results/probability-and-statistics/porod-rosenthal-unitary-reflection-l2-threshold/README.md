@@ -13,3 +13,5 @@ The [Lean prize theorem](https://github.com/alexlegeartis/MathNotSlop/blob/795af
 
 For the [companion walk](https://probability.ca/jeff/ftpdir/L2.pdf), the criterion is
 $k>\max\{N^2/[2(b+1)],N-1/2\}$ for each integer angular exponent $0\le b<N$. The prize formula corresponds to $b=2a$. Lean checks the [numerical series for all exponents](https://github.com/alexlegeartis/MathNotSlop/blob/795af628f4f450c556fae8925f999a2fb0606e11/results/probability-and-statistics/porod-rosenthal-unitary-reflection-l2-threshold/lean/PorodRosenthal.lean#L80-L100) and both finite-difference identities. The passage from these sums to an $L^2$ density on the unitary group is proved in the paper.
+
+A separate OpenAI Dot agent checked the revised argument and suggested improvements to its exposition.
