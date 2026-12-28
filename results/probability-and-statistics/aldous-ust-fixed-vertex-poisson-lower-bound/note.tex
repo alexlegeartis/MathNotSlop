@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Aldous's Poisson lower bound at a fixed spanning-tree vertex (1990)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a finite connected simple $d$-regular graph, $v$ a specified vertex, and $T$ a uniform spanning tree. We show that the cumulative distribution function of $\deg_T(v)-1$ is bounded above by that of a Poisson random variable of mean one plus a uniform error of at most $3/d$. This proves Aldous's Conjecture 13 (1990), even with a limit superior in place of its limit inferior. The proof uses the classical transfer-current determinant and compares its star compression to a spectral lower bound involving only edges between neighbors of $v$. Unlike local-limit results with a uniformly sampled root, the bound holds at every designated vertex.
+\end{abstract}
+
+\begin{slopquestion}
+In the notation of Aldous (1990), if $1+D^K$ is the degree in a uniform spanning tree at a specified vertex $v^K$ of a connected $r^K$-regular graph $G^K$, with $r^K\to\infty$, can the bound of Corollary 12,
+\[
+ \liminf_{K\to\infty}\mathbb P(D^K\le u)\le
+ \mathbb P(\operatorname{Poi}(1/2)\le u),
+ \qquad u=0,1,\ldots,
+\]
+be improved by replacing $\operatorname{Poi}(1/2)$ by $\operatorname{Poi}(1)$?
+\slopquestionsource{\href{https://www.cs.cmu.edu/afs/cs/user/glmiller/public/Scientific-Computing/F-11/RelatedWork/AldousRandomTrees.pdf\#page=15}{Aldous, Conjecture 13 immediately after Corollary 12, author manuscript p.~15}~\cite{aldous90}. Here $\operatorname{Poi}(a)$ denotes a Poisson random variable of mean $a$.}
+\end{slopquestion}
+
+\section{Main result}
+Let $G$ be a finite connected simple $d$-regular graph with $d\ge1$. Fix a vertex $v$, and draw a spanning tree $T$ uniformly from the finite set of spanning trees of $G$. Set $N=\deg_T(v)$ and $D=N-1$, a nonnegative integer. The simplicity convention matches the transition rule in the original problem~\cite[p.~2 of the author manuscript]{aldous90}.
+
+\begin{theorem}\label{main}
+For every real $u$,
+\[
+ \mathbb P(D\le u)
+ \le \mathbb P(\operatorname{Poi}(1)\le u)
+       +\frac3d-\frac1{d^2}-\frac1{d^3}.
+\]
+In particular, the bound holds with an error $3/d$, uniformly in both $G$ and the specified vertex $v$. It implies Conjecture 13 with $\limsup$ in place of $\liminf$.
+\end{theorem}
+
+The decisive step is to remove the obligatory one unit of tree degree and compare the remaining Bernoulli parameters with the spectrum of the adjacency matrix among the neighbors of $v$. Its compression has nonpositive trace, so individual positive and negative spectral deviations need not be bounded separately. This makes the comparison mean approach one with an error of order $1/d$.
+
+\section{The star determinant}
+Let $n$ be the number of vertices of $G$. Write $\mathbf e_x$ for the coordinate vector of vertex $x$ in $\mathbb R^n$. Orient graph edges arbitrarily, except that all edges incident to $v$ are oriented away from $v$. The incidence matrix $B$ has a column $\mathbf e_x-\mathbf e_y$ for each oriented edge $x\to y$. Let $B_v$ be its submatrix of $d$ columns incident to $v$, and let $A$ be the adjacency matrix of $G$. The graph Laplacian is
+\[
+ L=BB^\top=d I_n-A.
+\]
+Write $\mathbf 1_n$ for the all-ones vector in $\mathbb R^n$ and $L^+$ for the inverse of $L$ on the perpendicular subspace $\mathbf 1_n^\perp$, extended by zero on constant vectors. Connectivity ensures that this inverse exists.
+
+For a real $z\ge0$, weight each edge incident to $v$ by $z$ and all other edges by one. The weighted matrix-tree theorem and the determinant identity give
+\begin{equation}\label{pgf}
+ \mathbb E z^N
+ =\frac{\det_{\mathbf 1_n^\perp}(L+(z-1)B_v B_v^\top)}
+             {\det_{\mathbf 1_n^\perp}(L)}
+ =\det(I_d+(z-1)K_v),
+ \qquad K_v=B_v^\top L^+ B_v .
+\end{equation}
+The determinant in the ratio is evaluated on $\mathbf 1_n^\perp$; the normalization factor cancels. Equation~\eqref{pgf} is also the classical transfer-current count formula~\cite{bp93,lp16}; the corresponding mixed-binomial count law for arbitrary subsets of edges is attributed to Bapat~\cite{bapat92} in~\cite[p.~125]{lp16}.
+
+The full matrix $B^\top L^+B$ is a symmetric projection, because $L^+LL^+=L^+$. Its principal submatrix $K_v$ therefore satisfies $0\preceq K_v\preceq I_d$, where $\preceq$ denotes the quadratic-form order between symmetric matrices. Also,
+\[
+ B_v\mathbf 1_d=L\mathbf e_v,\qquad
+ K_v\mathbf 1_d=B_v^\top L^+L\mathbf e_v
+ =B_v^\top(\mathbf e_v-\mathbf 1_n/n)=\mathbf 1_d.
+\]
+Let $S=\mathbf 1_d^\perp\subseteq\mathbb R^d$, an invariant subspace of $K_v$, and let $\lambda_1,\ldots,\lambda_{d-1}$ denote the eigenvalues of $K_v|_S$. Factoring the probability generating function \eqref{pgf} shows that
+\begin{equation}\label{bernoulli}
+ D \ \stackrel{\rm law}{=}\ \sum_{j=1}^{d-1}\xi_j,
+ \qquad \xi_j\sim\operatorname{Bernoulli}(\lambda_j)
+ \text{ independently}.
+\end{equation}
+This concerns the law of the count, not independence of actual tree edges.
+
+\section{A spectral comparison at the specified vertex}
+Let $W$ be the set of neighbors of $v$, so $\lvert W\rvert=d$; identify the coordinates of $\mathbb R^d$ with $W$. Write $A_W$ for the adjacency matrix of the graph induced on $W$. Let $P_S$ denote orthogonal projection onto $S$, and define the self-adjoint compression $A_S=P_S A_W|_S$. We identify $S$ isometrically with the subspace $U\subseteq\mathbf 1_n^\perp$ of sum-zero vectors supported on $W$, by extending vectors by zero. Under this identification $B_v|_S$ is the negative of that embedding, since
+\[
+ B_v c=-\sum_{w\in W}c_w\mathbf e_w \qquad(c\in S).
+\]
+Thus $K_v|_S$ equals the compression of the inverse Laplacian to $U$, while the compression of $L$ to $U$ is $dI_S-A_S$, which is positive definite.
+
+For $f\in U$ the standard quadratic variational identity for positive definite inverses gives
+\[
+ \langle f,L^+f\rangle
+ =\max_{g\in\mathbf 1_n^\perp}
+       \big(2\langle f,g\rangle-\langle g,Lg\rangle\big)
+ \ge \max_{g\in U}
+       \big(2\langle f,g\rangle-\langle g,Lg\rangle\big).
+\]
+The right-hand side is the quadratic form of the inverse of the compressed Laplacian. Consequently, in the coordinates of $S$,
+\begin{equation}\label{inverse}
+ K_v|_S\succeq(dI_S-A_S)^{-1}
+           \succeq\frac{dI_S+A_S}{d^2}.
+\end{equation}
+Indeed, for each eigenvalue $\theta$ of $A_S$, $d-\theta>0$ and
+\[
+ \frac1{d-\theta}-\frac{d+\theta}{d^2}
+ =\frac{\theta^2}{d^2(d-\theta)}\ge0.
+\]
+The spectrum of $A_W$ lies in $[-(d-1),d-1]$ by its maximum absolute row sum; the same bounds hold for $A_S$. If $\theta_j$ are the eigenvalues of $A_S$, put
+\[
+ \gamma_j=\frac{d+\theta_j}{d^2}\quad (1\le j<d).
+\]
+These numbers belong to $[0,1]$ (when $d=1$ the list is empty). By the min--max principle applied to~\eqref{inverse}, the sorted eigenvalues in~\eqref{bernoulli} satisfy $\lambda_j\ge\gamma_j$ after both lists are placed in nondecreasing order. Coupling each pair of Bernoulli variables by the same uniform random variable therefore proves the stochastic domination
+\begin{equation}\label{domination}
+ D\succeq_{\rm st}Z,\qquad
+ Z=\sum_{j=1}^{d-1}\eta_j,\qquad
+ \eta_j\sim\operatorname{Bernoulli}(\gamma_j)\ \text{independently}.
+\end{equation}
+Here stochastic domination means $\mathbb P(D\le u)\le\mathbb P(Z\le u)$ for every $u$.
+
+\section{Trace control and Poisson approximation}
+Let $e(W)$ denote the number of graph edges with both endpoints in $W$. Since the diagonal of $A_W$ is zero and $\mathbf 1_d/\sqrt d$ is a unit vector perpendicular to $S$,
+\[
+ \operatorname{tr}A_S
+ =\operatorname{tr}A_W-\frac1d\mathbf 1_d^\top A_W\mathbf 1_d
+ =-\frac{2e(W)}d\in[-(d-1),0].
+\]
+The comparison mean $\mu=\sum_j\gamma_j$ therefore satisfies
+\[
+ 1-\frac2d+\frac1{d^2}\le
+ \mu=\frac{d-1}{d}+\frac{\operatorname{tr}A_S}{d^2}
+ \le1-\frac1d.
+\]
+The squared Hilbert--Schmidt norm of $A_W$ is $2e(W)$ and orthogonal compression cannot increase this norm. Consequently $\operatorname{tr}(A_S^2)\le d(d-1)$, and
+\begin{align*}
+ \sum_j\gamma_j^2
+ &=\frac{d-1}{d^2}
+   +\frac{2\operatorname{tr}A_S}{d^3}
+   +\frac{\operatorname{tr}(A_S^2)}{d^4}\\
+ &\le\frac{d-1}{d^2}+\frac{d-1}{d^3}
+ =\frac1d-\frac1{d^3}.
+\end{align*}
+
+For probability laws $P,Q$, let $d_{\rm TV}(P,Q)=\sup_E|P(E)-Q(E)|$ be total variation distance. The distance between one Bernoulli variable of parameter $p$ and a Poisson variable of mean $p$ equals $p(1-e^{-p})\le p^2$. Independent maximal couplings of the summands in $Z$ with Poisson variables of the same parameters yield
+\[
+ d_{\rm TV}(\mathcal L(Z),\operatorname{Poi}(\mu))
+ \le\sum_j\gamma_j^2.
+\]
+In this expression $\mathcal L(Z)$ denotes the law of $Z$ and the Poisson notation also refers to its law. Since $\mu\le1$, adding an independent Poisson variable of mean $1-\mu$ changes the Poisson sum with probability at most $1-\mu$. The triangle inequality gives
+\[
+ d_{\rm TV}(\mathcal L(Z),\operatorname{Poi}(1))
+ \le\sum_j\gamma_j^2+1-\mu
+ \le\frac3d-\frac1{d^2}-\frac1{d^3}.
+\]
+Combining with~\eqref{domination} proves Theorem~\ref{main}. This argument also covers $d=1$, for which all eigenvalue lists and sums are empty.
+
+\section{Sharp parameter and equality in the limit}
+The asymptotic Poisson parameter cannot be increased: for the complete graph on $n$ vertices, Pr\"ufer coding gives
+$D\sim\operatorname{Binomial}(n-2,1/n)$, which converges to $\operatorname{Poi}(1)$. The quantitative error in Theorem~\ref{main} is not asserted optimal.
+
+A useful consequence is that, along any sequence with $d\to\infty$ and a specified vertex in each graph, $D$ converges in law to $\operatorname{Poi}(1)$ if and only if $\mathbb E D\to1$. In fact, if the means converge to one, the monotone coupling of~\eqref{domination} gives
+\[
+ \mathbb P(D\ne Z)\le\mathbb E(D-Z)=\mathbb E D-\mu\longrightarrow0,
+\]
+so the conclusion holds even in total variation. Conversely if $D$ converges in law to $\operatorname{Poi}(1)$, then for any fixed $z\in(0,1)$, \eqref{bernoulli} yields
+\[
+ \mathbb E z^D=\prod_j(1-(1-z)\lambda_j)
+ \le\exp(-(1-z)\mathbb E D).
+\]
+The left side tends to the strictly positive Poisson generating function. Hence the means are bounded. For any fixed $a>0$, the same Bernoulli factorization implies $\mathbb E e^{aD}\le\exp((e^a-1)\mathbb E D)$, uniformly bounded. This proves uniform integrability of $D$ and convergence of its means. The criterion does not give equality of the limiting laws for every fixed root without the mean hypothesis.
+
+\section{Relation to previous work}
+The count representation is classical: Bapat's mixed-binomial result~\cite{bapat92} is recorded explicitly in Lyons and Peres~\cite[p.~125]{lp16} for any subset of spanning-tree edges; it has been proved again here in the specific star setting for completeness. The original article by Bapat was not accessible for direct inspection. The transfer-current theorem of Burton and Pemantle~\cite{bp93} provides the determinant representation; their Section~5 disproves the distinct Conjecture 11 of~\cite{aldous90} and gives local limit laws with further hypotheses.
+
+Nachmias and Peres~\cite{np22} proved convergence of the local distribution seen from a \emph{uniformly sampled} vertex in growing-degree regular graphs, and discuss exceptional specified vertices in Section~7.2. K\'usz~\cite{kusz25}, in particular Theorem~1.1 of her December 2026 revision, extends the uniform-root local limit to balanced weighted networks. Tang and Zhang~\cite{tz26} prove a sharp second-moment upper bound for a uniformly chosen vertex. These results concern vertex-averaged laws; they are distinct from the present uniform lower comparison at every prescribed vertex. The adjacent range-of-walk Conjecture 14 of~\cite{aldous90} is not settled here.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, conducted the source and literature searches, and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked the mathematical argument, exact source and related literature. The reviewer also contributed the linear spectral minorant in~\eqref{inverse} and the negative-trace estimate, improving the original $O(d^{-1/2})$ error to $O(d^{-1})$. The refinement was separately checked. No Lean or human certification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
