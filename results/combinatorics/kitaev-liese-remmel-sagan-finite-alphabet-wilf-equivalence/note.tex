@@ -1,0 +1,129 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Finite-Alphabet Wilf Equivalence in Generalized Factor Order (2008)},pdfauthor={Alexey Kravatskiy}}
+\title{Finite-Alphabet Wilf Equivalence in Generalized Factor Order (2008)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that Wilf equivalence in generalized factor order over a finite alphabet need not imply Wilf equivalence over the positive integers. The words $223133$ and $233213$ have equal bivariate avoidance generating functions over $\{1,2,3\}$, but different unrestricted generating functions. This answers a question of Kitaev, Liese, Remmel and Sagan.
+\end{abstract}
+
+\section{The question}
+
+For words on the positive integers $\mathbb P$, generalized factor order is defined by $p\le w$ if $w$ has a consecutive factor of length $|p|$ dominating $p$ componentwise. Give a word $w=w_1\cdots w_n$ weight $t^n x^{w_1+\cdots+w_n}$. Two words $u,v$ are Wilf equivalent if the generating functions of words containing them agree, or equivalently if the generating functions of words avoiding them agree. Denote the relation over $\mathbb P$ by $\sim$, and the corresponding relation over $[m]=\{1,\ldots,m\}$ by $\sim_m$. Kitaev, Liese, Remmel and Sagan asked whether $u\sim_m v$ holds if and only if $u\sim v$ for $u,v\in[m]^*$ \cite[Section~8.4(2), p.~21]{klrs2008}; the published version repeats this question \cite[p.~22]{klrs2009}.
+
+
+\begin{slopquestion}
+\textit{Paraphrase.} For words $u,v$ over $[m]$, is $u\sim_m v$ equivalent to $u\sim v$?
+\slopquestionsource{\href{https://arxiv.org/pdf/0806.3469v1\#page=21}{Kitaev--Liese--Remmel--Sagan, Section 8.4, Question (2), p.~21 (2008)}}
+\end{slopquestion}
+\begin{theorem}
+The words
+\[
+ u=223133,\qquad v=233213
+\]
+satisfy $u\sim_3 v$ but $u\not\sim v$. In the unrestricted alphabet the length-eight avoidance generating series, with weight $x^{\sum w}$, differ by $-x^{22}/(1-x)^7$, in the order $u$ minus $v$.
+\end{theorem}
+
+\section{Finite-alphabet equality}
+
+Both patterns have length six and largest letter three. Introduce independent weights $A,B,C$ for the letter categories $1,2,\ge3$, respectively. We compute the corresponding avoidance generating functions by a weighted suffix automaton, using the method of \cite{klrs2008}.
+
+For an avoiding prefix of a word, retain the set of lengths $k\in\{1,\ldots,5\}$ for which the current suffix of length $k$ dominates the first $k$ letters of the pattern. Encode the set by its mask $\sum_k2^{k-1}$. On appending a letter of category $d\in\{1,2,3\}$, the new state contains 1 if and only if $d\ge p_1$, and contains $k+1$ if and only if the previous state contains $k$ and $d\ge p_{k+1}$. If a suffix of length six is obtained, reject that word. This recurrence follows by deleting the newest letter of the suffix, and rejects exactly when a forbidden occurrence is first completed. Every other state is accepting.
+
+The following table gives the nine-state automaton for each pattern. A row is labelled by its state index, and the second and sixth columns list the corresponding suffix masks. Two or three masks collected in one entry have identical outgoing transitions before identification. The triples give the target state indices for the three letter categories. Here $-1$ denotes rejection.
+\[
+\begin{array}{c|r|rrr|r|rrr}
+&\multicolumn{4}{c|}{u}&\multicolumn{4}{c}{v}\\
+i&\text{mask}&1&2&3&\text{mask}&1&2&3\\\hline
+0&0&0&1&1&0&0&1&1\\
+1&1&0&2&2&1&0&1&2\\
+2&3&0&2&3&3&0&1&3\\
+3&7&4&5&6&7&0&4&5\\
+4&8&0&1&7&9&6&6&6\\
+5&11&0&2&8&15&6&7&8\\
+6&15&4&5&8&16,17,19&0&1&-1\\
+7&17&0&2&-1&25&6&6&-1\\
+8&23,31&4&5&-1&31&6&7&-1
+\end{array}
+\]
+Every row is checked directly by the suffix recurrence, starting with mask zero. In particular every nonrejecting successor has a displayed mask, and the indicated identifications preserve the weighted avoiding language.
+
+Form the $9\times9$ matrix $M_p$ with entry $M_p(i,j)$ equal to the sum of those weights $A,B,C$ for which the transition in row $i$ has target $j$. Rejection contributes nothing. Because the initial state is 0 and every nonrejecting state is accepting, the generating function for all avoiders is
+\[
+ G_p=e_0^\top(I-M_p)^{-1}\mathbf1=\frac{N_p}{D_p},
+\]
+where $D_p=\det(I-M_p)$ and $N_p$ is the determinant of $I-M_p$ with column 0 replaced by $\mathbf1$. The last identity follows from Cramer's rule. The inverse exists as a formal power series because every entry of $M_p$ has zero constant part.
+
+The determinant differences are
+\begin{align}
+ N_u-N_v&=C^2(AC-B^2)(C+1)(C^2+1),\label{eq:N}\\
+ D_u-D_v&=-C^2(AC-B^2)
+  (AC^3+AC^2+AC+A+BC^2+BC+B-1).\label{eq:D}
+\end{align}
+For completeness, these are finite polynomial identities with the matrices fully specified by the table. They can be verified by the following determinant expansion. Given a determinant matrix $H$, set $f(\varnothing)=1$. For a subset $S\subseteq\{0,\ldots,8\}$, let $\operatorname{rk}_S(j)$ be the position of $j$ in increasing order, starting at one. Then
+\[
+ f(S)=\sum_{j\in S}(-1)^{|S|+\operatorname{rk}_S(j)}
+    H_{|S|-1,j}f(S\setminus\{j\}).
+\]
+This expands the last row of the submatrix formed from the first $|S|$ rows and columns $S$, so $f(\{0,\ldots,8\})=\det H$. Applying the recurrence to the two numerator and two denominator matrices gives \eqref{eq:N}--\eqref{eq:D}; the individual expressions for $u$ are
+\begin{align*}
+ N_u={}&AB(C^5+C^4+C^3)+A(C^6+2C^5+2C^4+C^3)\\
+       &+B^2(C^4+C^3)+B(C^5+3C^4+2C^3+C^2)\\
+       &+C^5+C^4+C^3+C^2+C+1,\\
+ D_u={}&-A^2B(C^5+C^4+C^3)-A^2(C^6+2C^5+2C^4+C^3)\\
+       &-AB^2(C^4+C^3)-AB(C^5+3C^4+2C^3+C^2)\\
+       &-A(C^2+C+1)-B^2(C^3+C^2)-B(C+1)+1 .
+\end{align*}
+Both denominators have constant coefficient 1.
+
+Over $[3]$, the specializations are $A=tx$, $B=tx^2$, $C=tx^3$. Thus $AC=B^2$, and the two numerators and the two denominators agree. Consequently $G_u=G_v$ in this specialization, proving the exact equality of the avoidance generating functions over $[3]$ at every length and sum.
+
+\section{Unrestricted inequality}
+
+We compute one coefficient of the length variable directly, independently of the determinant calculation. In the unrestricted alphabet set
+\[
+ a=x,\qquad b=x^2,\qquad c=\frac{x^3}{1-x}.
+\]
+A coordinate with threshold 1, 2 or 3 imposes a factor $a+b+c$, $b+c$ or $c$, respectively.
+
+A length-eight word can contain a length-six pattern starting at positions 1, 2 or 3. The single-occurrence terms in inclusion-exclusion agree because $u$ and $v$ are rearrangements. The intersections of two occurrences at adjacent starts also agree: they impose two thresholds 2 and five thresholds 3, with one free coordinate.
+
+For occurrences at starts 1 and 3, the coordinatewise maximum threshold vectors are
+\[
+ (2,2,3,2,3,3,3,3),\quad (2,3,3,3,3,3,1,3)
+\]
+for $u$ and $v$, respectively. For occurrences at all three starts these vectors are
+\[
+ (2,2,3,3,3,3,3,3),\quad(2,3,3,3,3,3,3,3).
+\]
+Hence the difference in the length-eight avoidance generating functions is
+\begin{align*}
+ &(b+c)^3c^5-(a+b+c)(b+c)c^6
+                 -(b+c)^2c^6+(b+c)c^7\\
+ &=c^5(b+c)(b^2-ac)\\
+ &=-\frac{x^{22}}{(1-x)^7}.
+\end{align*}
+The plus sign for pair intersections and the minus sign for the triple intersection are those of inclusion-exclusion on the complement of the occurrence events. In particular the coefficients at length eight and sum 22 differ by one. The unrestricted equivalence fails.
+
+\section{Related Work}
+
+The original authors' finite-state approach already establishes rationality; its use here gives the explicit pair. Langley, Liese and Remmel \cite[Theorem~11, p.~22]{llr2011} study the finer finite-alphabet generating function with a separate variable for each letter, and characterize its agreement by an unrestricted rearrangement witness (Theorem~7, p.~21 in the preprint \cite{llr2010}). This is different from the two-variable length-and-sum function; indeed the independent-weight length-eight difference in our example is $C^5(B+C)(B^2-AC)$, which does not vanish identically. The strong rearrangement theorem of Pantone and Vatter \cite{pv2014} concerns strong, rather than ordinary, Wilf equivalence; they also answer the separate increment-converse question. Fidler et al.\ \cite[Section~5]{fidler2018} exhibit the different pair $(223133,233132)$ which is strongly Wilf equivalent but not shift equivalent. Their second word and the equivalence property both differ from the present example.
+
+Only the original biconditional of Section~8.4(2) is refuted here. No claim is made about the other implication in isolation or about minimality of the example.
+
+\section*{AI Usage}
+OpenAI Dot found the pair, derived the exact generating-function identities and the separate length-eight count, and checked the primary question and related literature.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently reconstructed the suffix automata, verified the polynomial identities and inclusion-exclusion, and checked the exact original question and scoped priority. This is not a claim of exhaustive firstness or kernel formalization.
+
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

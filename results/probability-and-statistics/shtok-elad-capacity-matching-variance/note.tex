@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Recovery bounds and matching variance for pair-capacity dictionaries (2008/2010)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Shtok and Elad proposed a lower bound on the probability that a uniformly chosen support permits sparse recovery by $\ell_1$ minimization. Their argument depended on an open comparison between the variance of a sum of capacities over a random matching and over independently sampled pairs. We give an exact formula for the matching variance and construct normalized real dictionaries disproving this comparison. Nevertheless the intended non-strict probability bound is valid: averaging a matching's cost conditional on its support gives a different statistic whose variance is smaller. We obtain its exact variance using the classical order-two finite-population decomposition. The printed strict inequality is false even with nonconstant capacities, but it does hold at every even support size greater than two when the capacities are nonconstant, under the intended convention that the support is that of the unique sparse solution.
+\end{abstract}
+
+
+\section{Setup and the distinction between two variances}
+Let $D\in\mathbb R^{N\times L}$ have full row rank, $N<L$, with columns of Euclidean norm one. Write $\Omega=\{1,\ldots,L\}$ for the column labels. For a signal $v\in\mathbb R^N$, consider the two minimization problems
+\[
+  (P_0):\ \min_{D\alpha=v}\|\alpha\|_0,\qquad
+  (P_1):\ \min_{D\alpha=v}\|\alpha\|_1 .
+\]
+Here $\|\alpha\|_0$ counts nonzero entries and $\|\alpha\|_1=\sum_i|\alpha_i|$. As in~\cite[pp.~2--3]{se}, let $S(D)$ consist of signals whose $P_0$ minimizer is unique. The source's Definition 1.1 refers to signals in $S(D)$ having a representation with the specified support $\Gamma\subseteq\Omega$. For the positive recovery bound, we use the intended sparse-support convention of their recovery analysis: $\Gamma$ is the support of the unique $P_0$ solution, and a support is reconstructible if $P_1$ has precisely that same solution for every such signal. Let $P(\ell)$ be the probability of reconstructibility of a uniformly chosen support of size $\ell$. The classical nullspace criterion stated in their Lemma 2.1 ensures recovery of a representation supported on $\Gamma$; it does not assert that an arbitrary nonsparsest representation is itself sparsest. Our negative examples below use unique sparsest representations, so they also refute the literal strict inequality if arbitrary representations are allowed in Definition 1.1.
+
+For distinct $i,j\in\Omega$ define the pair capacity
+\[
+ Q_{ij}=\max_{\delta\in\ker D,\;\|\delta\|_1=1}(|\delta_i|+|\delta_j|).
+\]
+The nonempty feasible set is compact and the maximum is attained. Put $M=\binom L2$ and let $\mu=M^{-1}\sum_{i<j}Q_{ij}$ and $\sigma^2=M^{-1}\sum_{i<j}(Q_{ij}-\mu)^2$ be the mean and variance of a uniformly chosen unordered pair. For even $\ell=2n\le L$, draw a uniform support $\Gamma$ and then a uniform perfect matching $\mathcal I$ of its vertices. The original variables are
+\[
+  X=\sum_{\{i,j\}\in\mathcal I}Q_{ij},\qquad
+  Y=\sum_{r=1}^n Q_{E_r},
+\]
+where the $E_r$ are independent uniform unordered pairs drawn from $\Omega$. This independent convention is the one used in the original variance calculation. Both means are $n\mu$; $\operatorname{Var}(Y)=n\sigma^2$. The support-size condition in Conjecture B is $\ell\mu<1$. Writing $d=1/2-n\mu>0$, its proposed inequality is
+\begin{equation}\label{old}
+  P(\ell)>\frac{d^2}{n\sigma^2+d^2}.
+\end{equation}
+
+The random matching can have positively correlated costs and thus greater variance than $Y$. The crucial point is that the classical nullspace criterion for reconstructibility only needs \emph{one} matching whose cost is less than $1/2$. Consequently, the conditional mean
+\[
+  Z_\Gamma=\mathbb E[X\mid\Gamma]
+\]
+also gives a valid sufficient test. Unlike the matching variance, its variance can never exceed $n\sigma^2$.
+
+\begin{slopquestion}
+\textit{Paraphrase.} Does the randomly paired capacity sum have variance at most that of the independent-pair sum? Does the proposed strict lower bound for the probability of reconstructibility hold?
+\slopquestionsource{\href{https://arxiv.org/pdf/1004.4329v1\#page=14}{Shtok--Elad, Conjecture B, Eq.~(3.7), p.~14}, and \href{https://arxiv.org/pdf/1004.4329v1\#page=15}{the open variance comparison, Eq.~(3.8), p.~15}, in the 2010 arXiv version of their 2008 paper~\cite{se}.}
+\end{slopquestion}
+
+\section{Matching costs}
+For each pair let $c_{ij}=Q_{ij}-\mu$, and define $U=\sum_{i<j}c_{ij}^2=M\sigma^2$ and $r_i=\sum_{j\ne i}c_{ij}$. Thus $\sum_{i<j}c_{ij}=\sum_i r_i=0$. For $L\ge4$ let $H=\binom{L-2}{2}$.
+
+\begin{theorem}
+For every $n\ge2$,
+\begin{equation}\label{matching}
+  \operatorname{Var}(X)
+  = n\sigma^2+\frac{n(n-1)}{MH}\left(U-\sum_i r_i^2\right).
+\end{equation}
+In particular the conjectured variance comparison holds exactly when $\sum_i r_i^2\ge U$. The sharp universal bound for symmetric pair arrays is
+\[
+  \operatorname{Var}(X)\le n\sigma^2\left(1+\frac{n-1}{H}\right).
+\]
+The bound is attained by genuine normalized dictionaries in infinitely many dimensions. For $n=1$, the two variances coincide.
+\end{theorem}
+\begin{proof}
+Randomly order the matching edges. Each is a uniform pair, and every two different slots form a uniform ordered pair of disjoint edges. For any fixed edge $\{i,j\}$, the sum of all centered weights on edges disjoint from it equals $c_{ij}-r_i-r_j$. Indeed, the sum on meeting edges is $r_i+r_j-c_{ij}$ and the total sum is zero. Multiplying by $c_{ij}$ and summing gives
+\[
+ \sum_{\substack{e,f\ \text{ordered}\\e\cap f=\varnothing}}c_ec_f
+ =U-\sum_i r_i^2.
+\]
+Division by $MH$ yields the covariance of two matching slots, and summing the variances and covariances proves~\eqref{matching}. If all $r_i=0$ the bound is attained. A nonzero array of alternating positive and negative entries on the four edges of a cycle, zero elsewhere, has this property for every $L\ge4$. The dictionary case follows from the construction below.
+\end{proof}
+
+Take $g\ge2$ mutually orthogonal copies of a regular simplex with $s\ge3$ vertices, represented in $\mathbb R^{g(s-1)}$. In the hyperplane $\{u\in\mathbb R^s:\sum_i u_i=0\}$, one such simplex has unit columns
+\[
+  \sqrt{\frac{s}{s-1}}\left(e_i-\frac{\boldsymbol{1}}s\right),
+  \quad i=1,\ldots,s,
+\]
+where $e_i$ are the coordinate vectors and $\boldsymbol{1}$ is the all-one vector. The resulting dictionary has $N=g(s-1)$ rows and $L=gs$ columns. A vector belongs to its kernel exactly when it is constant, say $a_j$, on each block $j$. Its $\ell_1$ norm is $s\sum_j|a_j|$. Hence
+\begin{equation}\label{simplex}
+  Q_{ij}=\begin{cases}
+  2/s,&i,j\text{ in the same block},\\
+  1/s,&i,j\text{ in different blocks}.
+  \end{cases}
+\end{equation}
+Each row has $s-1$ high entries and $L-s$ low entries, so all $r_i=0$ and $\sigma^2>0$. The high-pair frequency is $f=(s-1)/(L-1)$. Thus $\mu=(1+f)/s$ and $\sigma^2=f(1-f)/s^2$. In particular, with $s=8,g=2,\ell=4$, one obtains $\ell\mu=11/15<1$ and
+\[
+  \operatorname{Var}(X)=\left(1+\frac1{91}\right)\operatorname{Var}(Y).
+\]
+The variance comparison fails strictly even in its intended parameter regime.
+
+\section{The conditional support mean}
+Since each pair of vertices of $\Gamma$ belongs to its random matching with probability $1/(\ell-1)$,
+\begin{equation}\label{Z}
+ Z_\Gamma=\frac{1}{\ell-1}\sum_{\{i,j\}\subseteq\Gamma}Q_{ij}.
+\end{equation}
+For every normalized nullspace vector $\delta$ and every matching of $\Gamma$,
+\[
+  \sum_{i\in\Gamma}|\delta_i|\le \sum_{\{i,j\}\in\mathcal I}Q_{ij}.
+\]
+Thus $Z_\Gamma<1/2$ implies the strict nullspace criterion $\sum_{i\in\Gamma}|\delta_i|<1/2$ for all such $\delta$, which suffices for reconstructibility~\cite{de}. This is the original matching criterion on p.~13 of~\cite{se}; the new step is averaging the cost before estimating the probability.
+
+We evaluate the variance by the classical order-two finite-population decomposition~\cite{zc,bg}, including its elementary derivation for clarity. For $L\ge4$, set
+\[
+ a_i=r_i/(L-2),\qquad b_{ij}=c_{ij}-a_i-a_j,\qquad
+ \sigma_A^2=\frac1M\sum_{i<j}(a_i+a_j)^2,\quad
+ \sigma_B^2=\frac1M\sum_{i<j}b_{ij}^2 .
+\]
+Then $\sum_i a_i=0$ and $\sum_{j\ne i}b_{ij}=0$ for every $i$. The two arrays $a_i+a_j$ and $b_{ij}$ are orthogonal in the uniform edge inner product, because $\sum_{i<j}(a_i+a_j)b_{ij}=\sum_i a_i\sum_{j\ne i}b_{ij}=0$. In particular $\sigma^2=\sigma_A^2+\sigma_B^2$, and
+\[
+ Z_\Gamma-n\mu=
+ A_\Gamma+B_\Gamma,\qquad
+ A_\Gamma=\sum_{i\in\Gamma}a_i,\qquad
+ B_\Gamma=\frac1{\ell-1}\sum_{\{i,j\}\subseteq\Gamma}b_{ij}.
+\]
+Both terms have zero mean. For $j=1,2,3,4$ let $p_j=(\ell)_j/(L)_j$ be the probability that a fixed set of $j$ distinct indices belongs to $\Gamma$, with $(x)_j=x(x-1)\cdots(x-j+1)$ and $p_j=0$ if $j>\ell$. Expanding the cross term yields
+\[
+ (\ell-1)\mathbb E[A_\Gamma B_\Gamma]
+ =(p_2-p_3)\sum_{i<j}b_{ij}(a_i+a_j)=0.
+\]
+The additive part satisfies
+\[
+ \operatorname{Var}(A_\Gamma)=(p_1-p_2)\sum_i a_i^2
+ =n\sigma_A^2\,\frac{L-\ell}{L-2},
+\]
+using $\sum_{i<j}(a_i+a_j)^2=(L-2)\sum_i a_i^2$. To compute the residual variance, write $W=\sum_{i<j}b_{ij}^2=M\sigma_B^2$. The ordered sum of products of distinct edges sharing a vertex equals $-2W$ by the zero row sums; the sum over ordered disjoint edges equals $W$ by the zero total sum. Therefore
+\[
+ \operatorname{Var}(B_\Gamma)
+ =\frac{W}{(\ell-1)^2}(p_2-2p_3+p_4)
+ =n\sigma_B^2\,\frac{(L-\ell)(L-\ell-1)}
+ {(\ell-1)(L-2)(L-3)}.
+\]
+The last equality follows by $Mp_2=n(\ell-1)$ and expansion of the terms $p_3/p_2$ and $p_4/p_2$.
+
+\begin{theorem}
+Let $V=\operatorname{Var}(Z_\Gamma)$. For $L\ge4$, its exact value is
+\begin{equation}\label{V}
+ V=n\sigma_A^2\frac{L-\ell}{L-2}
+   +n\sigma_B^2\frac{(L-\ell)(L-\ell-1)}
+       {(\ell-1)(L-2)(L-3)}.
+\end{equation}
+This satisfies $V\le n\sigma^2$, strictly if $\ell>2$ and $\sigma^2>0$. For $L<4$ the only positive even support size is $\ell=2$, and $V=\sigma^2$. If $d=1/2-n\mu>0$ then
+\begin{equation}\label{bound}
+ P(\ell)\ \ge\ \frac{d^2}{V+d^2}
+ \ \ge\ \frac{d^2}{n\sigma^2+d^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The variance formula follows from the preceding decomposition; both ratios in~\eqref{V} are at most one, and strictly less than one when $\ell>2$. Since $\mathbb E[Z_\Gamma]=n\mu$ and $Z_\Gamma<1/2$ suffices for reconstructibility, Cantelli's one-sided inequality gives
+\[
+  1-P(\ell)\le\Pr(Z_\Gamma-n\mu\ge d)\le\frac{V}{V+d^2}.
+\]
+For completeness, for any $t\ge0$ the probability is bounded by $(V+t^2)/(d+t)^2$ on applying Markov's inequality to $(Z_\Gamma-n\mu+t)^2$; choose $t=V/d$. The case $V=0$ is immediate. This proves~\eqref{bound}.
+\end{proof}
+
+\section{Why the strict sign cannot be kept}
+For nonconstant capacities and $\ell>2$, the variance improvement proves the strict inequality~\eqref{old}. Constant capacities trivially preclude strictness, since then its right hand side is one. But equality is also possible when $\sigma^2>0$. Use the dictionary~\eqref{simplex} with $s=4,g=2$ and $\ell=2$. There are $\binom82$ pairs, $3/7$ of them within blocks of capacity $1/2$, and the other $4/7$ across blocks of capacity $1/4$. The latter are reconstructible by the strict criterion even under the broader literal representation convention: a representation with one nonzero entry per block is already the unique sparsest representation. Indeed any nonzero constant shift in either block creates at least three nonzeros instead of one, and shifts in the two blocks are independent.
+
+For any within-block pair take a coefficient vector with entries $1,2$ on that pair and zero elsewhere. Every other representation of its signal is obtained by adding an independent constant to each block. A nonzero shift on the chosen block gives two nonzeros on its complementary pair and retains at least one original nonzero; a nonzero shift on the other block adds four. Hence the original vector is the unique $P_0$ solution and its signal belongs to $S(D)$. But shifting the chosen block by $t$ gives $\ell_1$ norm $|1+t|+|2+t|+2|t|\ge3$, with equality throughout $[-1,0]$. The unique sparse solution belongs to a non-singleton family of $P_1$ solutions, so the support is not reconstructible. It follows that
+\[
+  P(2)=\frac47,\qquad \mu=\frac5{14},\qquad
+  \sigma^2=\frac3{196},\qquad d=\frac17.
+\]
+The right hand side of~\eqref{old} equals $4/7$ exactly. This is a genuine nonconstant-capacity equality within the required regime. The intended non-strict lower bound is therefore sharp; the printed strict form is false under either support convention.
+
+\section{Related Work}
+The pair capacity and sufficient nullspace criterion are from the original source and earlier sparse-recovery theory~\cite{de}. The orthogonal decomposition and variance of an order-two statistic sampled without replacement are classical~\cite{zc,bg}; we have given the derivation to show why they apply to the conditional support average rather than to the random matching. The source-specific contributions are the exact correction to the matching comparison, realization by genuine normalized dictionaries, and proof and sharpness of the corrected recovery bound. No claim is made for empirical random-sign recovery, odd support sizes, or a new general finite-population variance identity. The journal paper appeared in 2008, but the two exact questions above have been verified in the authors' 2010 arXiv version; the journal full text was not accessible.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the mathematics, primary question and scoped priority. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

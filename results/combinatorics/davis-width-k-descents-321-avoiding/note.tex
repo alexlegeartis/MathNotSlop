@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Width-k Descent Polynomials for 321-Avoiding Permutations (2017)},pdfauthor={Alexey Kravatskiy}}
+\title{Width-$k$ Descent Polynomials for $321$-Avoiding Permutations (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a four-transition recurrence for the width-$k$ descent polynomials on $321$-avoiding permutations, answering a question of Robert Davis. In the increasing excedance code of a permutation, the occurrence of a width-$k$ descent can be detected from the current height and the last $k$ membership bits of two subsets. For fixed $k$, the recurrence uses polynomially many states in the permutation length. The corresponding ordinary generating function in the length is algebraic.
+\end{abstract}
+
+\section{The question}
+
+For a permutation $\pi\in\mathfrak S_n$ and integer $k\geq1$, put
+\[
+  \operatorname{des}_k(\pi)
+  =\#\{i:1\leq i\leq n-k,\ \pi(i)>\pi(i+k)\}.
+\]
+Write $\operatorname{Av}_n(321)$ for the permutations with no decreasing subsequence of length three. Davis~\cite{davispreprint,davis} asked for a closed formula or simple recurrence for
+\[
+ F_{n,k}(q)=\sum_{\pi\in\operatorname{Av}_n(321)}
+               q^{\operatorname{des}_k(\pi)}
+\]
+(equivalently, for $123$-avoidance). This is Question 3.5, p.~8, of the January 2017 preprint and Question 15, p.~10, of the published article. We include the empty permutation and use $\operatorname{des}_k(\pi)=0$ when $n\leq k$. The ordinary descent case $k=1$ was already known.
+
+\section{A recurrence with two binary memories}
+
+\begin{slopquestion}
+\textit{Paraphrase.} Determine the generating polynomials of width-$k$ descents for permutations avoiding $321$ or $123$.
+\slopquestionsource{\href{https://arxiv.org/pdf/1701.04788v1\#page=8}{Davis, Question 3.5, p.~8 (2017); journal Question 15, p.~10.}}
+\end{slopquestion}
+
+\begin{theorem}
+Fix $k\geq1$. For a nonnegative integer $h$ and binary words $A,B$ of length $k$, define polynomials $W_j(h,A,B)$ as follows. The initial entry is $W_0(0,0^k,0^k)=1$; all other entries are zero.
+
+At each step $j\geq1$, for every state $(h,A,B)$ and $a,b\in\{0,1\}$, allow the transition except when $h=0$ and $b=1$. Set
+\[
+ h'=h+a-b,\qquad
+ A'=(A_2,\ldots,A_k,a),\qquad
+ B'=(B_2,\ldots,B_k,b),\qquad
+ d=\sum_{\ell=1}^k A'_\ell.
+\]
+Let $e=0$ unless $A_1=1$ and $a=0$. In that case $d\leq k-1$ and let
+\[
+ e=\mathbf 1\left\{h'+\sum_{\ell=k-d}^kB'_\ell>d\right\}.
+\]
+Add $q^eW_{j-1}(h,A,B)$ to $W_j(h',A',B')$, starting each new layer from zero. Then
+\[
+ \boxed{\quad F_{n,k}(q)=\sum_{A,B\in\{0,1\}^k}W_n(0,A,B).\quad}
+\]
+The corresponding polynomial for $123$-avoidance is
+$q^{\max(n-k,0)}F_{n,k}(q^{-1})$.
+\end{theorem}
+
+\begin{proof}
+We first recall the increasing excedance code underlying the Billey--Jockusch--Stanley bijection~\cite{bjs,callan}.
+
+In a $321$-avoiding permutation, the strict excedance entries, those at positions $i$ with $\pi(i)>i$, form an increasing subsequence. Indeed, if $i<j$ were strict excedances with $\pi(i)>\pi(j)>j$, a value smaller than $\pi(j)$ would have to occur after $j$, giving a decreasing triple. The remaining entries also increase: if $i<j$ were nonexcedances with $\pi(i)>\pi(j)$, then $\pi(i)\leq i$ and at least one of the $\pi(i)-1$ smaller values is after $i$. Some entry before $i$ must therefore exceed $\pi(i)$, again giving a decreasing triple. Conversely, a union of two increasing subsequences contains no decreasing triple.
+
+Let $E=\{e_1<\cdots<e_r\}$ be the positions of strict excedances and $V=\{v_1<\cdots<v_r\}$ their values. Then $e_s<v_s$ and $\pi(e_s)=v_s$. The complementary values are assigned in order to the complementary positions. Conversely, every pair of equal-size subsets $E,V\subseteq[n]$ with $e_s<v_s$ for all $s$ defines such a permutation. To see that the complementary entries are nonexcedances, observe that
+\[
+ |V\cap[t]|\leq |E\cap[t]|.
+\]
+At the $s$-th position outside $E$, there are at least $s$ values outside $V$ not exceeding that position. The $s$-th complementary value is therefore no larger than its assigned position. Thus the two subsequences are increasing and the code is bijective.
+
+Read these subsets from left to right, writing $\alpha_t=\mathbf 1_{\{t\in E\}}$ and $\beta_t=\mathbf 1_{\{t\in V\}}$, with both sequences padded by zeros for $t\leq0$. The height
+\[
+ H(t)=|E\cap[t]|-|V\cap[t]|
+\]
+has $H(0)=H(n)=0$. The strict inequalities $e_s<v_s$ are equivalent to requiring that $\beta_t=1$ only when $H(t-1)>0$: the position matched with the value at $t$ must already have appeared. The four allowed bit transitions in the theorem accordingly produce all codes exactly once when ending at height zero. At time $j-1$ the words $A,B$ are the last $k$ bits of $\alpha,\beta$, respectively.
+
+A descent between $i$ and $j=i+k$ can occur only when $i\in E$ and $j\notin E$. This follows from the increasing subsequences and the inequality $\pi(i)\leq i<j<\pi(j)$ in the reverse membership case. For such a potential descent, define
+\[
+ r_i=|E\cap[i]|,\quad s_j=j-|E\cap[j]|,\quad
+ d=|E\cap(i,j]|.
+\]
+Here $\pi(i)=v_{r_i}$, while $\pi(j)$ is the $s_j$-th value outside $V$, denoted by $w_{s_j}$. The number of values outside $V$ strictly below $v_{r_i}$ is $v_{r_i}-r_i$. Since $r_i+s_j=j-d$, we obtain
+\begin{align*}
+ \pi(i)>\pi(j)
+ &\iff v_{r_i}-r_i\geq s_j\\
+ &\iff v_{r_i}\geq j-d\\
+ &\iff |V\cap[j-d-1]|<r_i\\
+ &\iff H(j)+|V\cap\{j-d,\ldots,j\}|>d .
+\end{align*}
+The last test uses only the new height, the number $d$ of recent $\alpha$ bits, and the last $d+1$ bits of $\beta$. As $j\notin E$, we have $d+1\leq k$. The test acts precisely when $A_1=\alpha_{j-k}=1$ and $a=\alpha_j=0$, so no nonexistent descent in the first $k$ steps is counted. This is the exponent $e$ of the theorem.
+
+Each complete walk thus receives total weight $q^{\operatorname{des}_k(\pi)}$. Summing its weight over terminal states of height zero proves the recurrence. Complementing the values of a permutation exchanges $321$-avoidance with $123$-avoidance and width-$k$ descents with width-$k$ ascents, proving the reciprocal formula.
+\end{proof}
+
+There are at most $(j+1)4^k$ states at layer $j$ and four outgoing transitions per state. The recurrence takes $O(n^2 4^k)$ polynomial shifts and additions, or $O(n^3 4^k)$ integer coefficient additions using dense coefficient vectors. All bit-window tests can be prepared from the binary memories. In particular these bounds are polynomial in $n$ for fixed $k$, not polynomial in the variable $k$. Some examples for $k=2$ are
+\[
+\begin{array}{c|l}
+ n&F_{n,2}(q)\\ \hline
+3&3+2q\\
+4&6+6q+2q^2\\
+5&10+22q+10q^2\\
+6&20+56q+56q^2\\
+7&35+156q+210q^2+28q^3\\
+8&70+370q+780q^2+196q^3+14q^4\\
+9&126+926q+2472q^2+1212q^3+126q^4
+\end{array}
+\]
+
+\section{Algebraicity in the length}
+
+\begin{theorem}
+For every fixed integer $k\geq1$, the series $\sum_{n\geq0} F_{n,k}(q)z^n$ is algebraic over $\mathbb Q(q,z)$.
+\end{theorem}
+
+\begin{proof}
+Use the $4^k$ pairs of binary words as memory indices. At height $h$, let $L_h,U_h,D_h$ be the matrices of allowed transitions with height increments $0,1,-1$, respectively, with entry equal to the sum of the weights $q^e$ for transitions between its row and column memories. Only $D_h$ for $h\geq1$ is needed.
+
+For $h\geq k+1$, every bit pair is allowed, and all resulting heights satisfy $h'\geq k$. Thus whenever $A_1=1$ and $a=0$, the descent test is automatically positive since $d\leq k-1$. The transition matrices in this range are independent of $h$; denote them by $L_*,U_*,D_*$.
+
+Let $M_h$ be the matrix of generating series of walks starting and ending at height $h$, never going below $h$, with variable $z$ per step. Initial and final memories index its rows and columns. A nonempty walk either starts horizontally, followed by another walk, or goes up, makes an excursion above $h$, and returns down to $h$ before continuing. This first-return decomposition yields
+\[
+ M_h=I+zL_hM_h+z^2U_hM_{h+1}D_{h+1}M_h .
+\]
+Above height $k$, vertical translation preserves all these weighted walks, so $M_h=M_*$ for $h\geq k+1$ and
+\[
+ M_*=I+zL_*M_*+z^2U_*M_*D_*M_*.
+\]
+This finite polynomial system has the solution with constant matrix $I$; its Jacobian in the entries of $M_*$ at $z=0$, $M_*=I$, is the identity. The algebraic formal implicit function theorem implies that every entry is algebraic over $\mathbb Q(q,z)$. Now successively for $h=k,k-1,\ldots,0$,
+\[
+ M_h=(I-zL_h-z^2U_hM_{h+1}D_{h+1})^{-1}.
+\]
+The constant matrix being the identity, the inverse exists as a formal power series matrix, and its entries are algebraic by field operations. The desired series is the sum of the entries in the row of $M_0$ indexed by the two zero memories. It is consequently algebraic.
+\end{proof}
+
+\section{Related Work}
+
+The excedance encoding itself is classical~\cite{bjs,callan}. Our recurrence is obtained by expressing the width-$k$ descent condition in that encoding as a local membership-window test. Later work on cyclic sieving~\cite{adams} and width-$k$ Eulerian polynomials of types A and B~\cite{widthAB} studies these statistics on unrestricted or signed permutations, rather than the restricted polynomial asked for here. In particular, Davis's separate question on the difference of width-$k$ and width-$(n-k)$ descents on all permutations was answered by Liu~\cite{liu} and is not the question considered in this note. Algebraicity is an additional consequence of the same recurrence, not a second original question.
+
+\section*{AI Usage}
+OpenAI Dot developed the recurrence, the algebraicity argument, and the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently verified the source questions, the bit transitions, the proof of the recurrence and the first-return decomposition, and checked the coefficients by an independent enumeration. The literature search was scoped and is not a claim of exhaustive firstness.
+
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

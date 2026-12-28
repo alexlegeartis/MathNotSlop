@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Eventual stabilization of exact-multiplicity taxicab numbers (2024)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benfield, Lippard and Roy conjectured that for each fixed exponent and exact multiplicity the generalized taxicab minimum eventually either increases by one at every step or is undefined at every step. We establish the full dichotomy. The proof combines a classical fixed-length Waring theorem with a uniform bound on the excess over the number of summands.
+\end{abstract}
+
+\section{The question}
+For integers \(k\ge2\), \(j\ge1\) and \(m\ge2\), let
+\(\operatorname{Taxicab}(k,j,m)\) be the least positive integer expressible as a sum of exactly \(j\) positive integer \(k\)-th powers in exactly \(m\) ways, disregarding the order of the summands. If no such integer exists, the minimum is undefined.
+
+Benfield, Lippard and Roy \cite[Conjecture 1.6, p.~3]{blr2024} asked whether for every fixed \(k,m\ge2\) some \(J\) exists such that either
+\[
+\operatorname{Taxicab}(k,j+1,m)
+=\operatorname{Taxicab}(k,j,m)+1\quad(j\ge J),
+\]
+or the minimum is undefined for every \(j\ge J\). This is Conjecture 1.7 in the journal version \cite[p.~3]{blr2025}, published online in December 2024.
+
+\begin{slopquestion}
+\textit{Paraphrase.} For fixed $k,m\ge2$, does the least exact-multiplicity taxicab number eventually increase by one whenever the number of summands increases by one, or eventually cease to exist?
+\slopquestionsource{\href{https://arxiv.org/pdf/2404.08190v1\#page=3}{Benfield--Lippard--Roy, Conjecture 1.6 (2024); journal Conjecture 1.7.}}
+\end{slopquestion}
+
+For a nonnegative integer \(E\) let \(P_k(E)\) count its unordered partitions into parts \(i^k-1\) for integers \(i\ge2\), allowing repeated parts and counting the empty partition of zero. Define
+\[
+A_{k,m}=\{E\ge0:P_k(E)=m\}.
+\]
+
+\begin{theorem}
+For each \(k,m\ge2\), the set \(A_{k,m}\) is finite. For all sufficiently large \(j\), the set of integers with exactly \(m\) unordered representations as a sum of \(j\) positive \(k\)-th powers is
+\[
+\{j+E:E\in A_{k,m}\}.
+\]
+Consequently the conjecture holds: if \(A_{k,m}\) is empty the minimum is eventually undefined, and otherwise it eventually equals \(j+\min A_{k,m}\).
+\end{theorem}
+
+\section{Proof}
+Write \(w_i=i^k-1\) for \(i\ge2\) and let \(P_{k,j}(E)\) count the partitions considered in \(P_k(E)\) that have at most \(j\) parts.
+
+An unordered representation of \(L\) in exactly \(j\) positive \(k\)-th powers corresponds bijectively to a partition of \(E=L-j\) into at most \(j\) parts \(w_i\): subtract one from each summand and omit the zeros. The inverse restores the ones. In particular no negative \(E\) is possible, and
+\begin{equation}
+P_{k,j}(E)=P_k(E)
+\quad\text{if }j\ge\lfloor E/w_2\rfloor.
+\label{eq:fixed}
+\end{equation}
+
+It remains to control the size of \(E\), uniformly in \(j\), if the number of representations equals \(m\). The fixed-length positive-power representation theorem of Zenkin \cite{zenkin1990}, stated explicitly as Theorem 1.1 in Benfield and Lippard \cite[p.~2]{bl2025}, asserts that for each \(k\ge2\) there exists \(j_0\) such that every sufficiently large integer is a sum of exactly \(j_0\) positive \(k\)-th powers. Therefore some integer \(B\ge0\) satisfies
+\[
+P_{k,j_0}(E)\ge1\qquad(E\ge B).
+\]
+Indeed, apply the prior theorem to \(E+j_0\) and use the partition correspondence.
+
+We now convert one bounded-length partition into \(m+1\) distinct partitions. Since \(w_4=(2^k+1)w_2\), put \(E_0=mw_4\) and \(H=m(2^k+1)\). For each \(r=0,\ldots,m\), a partition of \(E_0\) is given by
+\[
+r\text{ copies of }w_4,\qquad
+(m-r)(2^k+1)\text{ copies of }w_2.
+\]
+These \(m+1\) partitions are distinct and each uses at most \(H\) parts.
+
+For \(E\ge B+E_0\), take a partition of \(E-E_0\) into at most \(j_0\) parts and append it to each of the preceding partitions. Adding the same multiplicity vector is injective, so the resulting partitions are distinct and contain at most \(H+j_0\) parts. In particular
+\begin{equation}
+P_{k,j}(E)\ge m+1
+\qquad(E\ge B+E_0,\ j\ge H+j_0).
+\label{eq:uniform}
+\end{equation}
+The unrestricted count \(P_k(E)\) also satisfies this inequality. It follows that \(A_{k,m}\) is contained in the finite interval \(0\le E<B+E_0\).
+
+Set \(M=B+E_0\) and take
+\[
+J=\max\{H+j_0,\ \lfloor(M-1)/w_2\rfloor,\ 1\}.
+\]
+For every \(j\ge J\), equation \eqref{eq:fixed} gives the unrestricted partition count for every \(0\le E<M\); equation \eqref{eq:uniform} excludes every \(E\ge M\) from the exact multiplicity \(m\). This proves the claimed characterization, and taking the minimum proves the dichotomy.
+
+\section{Related Work}
+The original paper treats squares and obtains bounds for higher powers. In the final version \cite[Theorem 1.3, p.~2 and Section 7, p.~16]{blr2025}, the authors give a fixed-\(j\) search bound
+\[
+N^k(m,j)=(mj+a(k,j)+1)^k,
+\]
+where \(a(k,j)\) is the largest integer not representable with exactly \(j\) positive \(k\)-th powers, when such a largest integer exists. That bound does not provide a uniform cutoff on the excess \(E=L-j\) as \(j\) grows. The precise remaining conjecture is the eventual shift/nonexistence dichotomy stated in their Section 7.
+
+The squares-only version of such a uniform excess bound is available in Li \cite[Section 7]{li2026}, who also credits the corresponding formalization \cite{lts2026} for the stable-multiplicity criterion and uniform large-offset bound. The contribution here concerns arbitrary fixed exponents \(k\ge2\) through the classical theorem of Zenkin and an elementary multiplicity construction. The earlier seed conjecture of Dinitz, Games and Roth \cite{dgr2019} has a different at-least-multiplicity and growing-exponent formulation. No new claim about Waring's theorem or the squares-only result is made. No exact formula for the least threshold \(J\), or for \(A_{k,m}\) in general, is asserted.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the proof, exact source statements, and related literature, and identified the squares-only uniform bound to be credited. No human or Lean verification of this note is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

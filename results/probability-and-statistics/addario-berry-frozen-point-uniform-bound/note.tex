@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A uniform bound for meeting before a frozen stationary point (2012/2015)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let two independent copies of a finite reversible continuous-time Markov chain start in stationarity, and let a third, independent stationary point remain fixed. We prove that the two moving chains meet before either reaches the fixed point, with ties allowed, with probability at least $1/192$, independently of the state space and transition rates. This answers the qualitative absolute-positive-bound problem posed by Addario-Berry in 2012 (as dated in his 2022 lecture notes) and explicitly left open by Addario-Berry, Oliveira, Peres and Sousi in 2015. The proof uses a collision occupation integral normalized by the return probability at each state. It does not settle their stronger $1/3$ conjecture.
+\end{abstract}
+\begin{slopquestion}
+Is the probability that two independent stationary copies of a finite reversible continuous-time Markov chain meet before either hits an independent frozen stationary point bounded below by an absolute positive constant, with ties allowed?
+\slopquestionsource{\href{https://problab.ca/louigi/talks/op.pdf\#page=4}{Addario-Berry, OP 2.1 and its equivalent OP 2.2, p.~4}, attributed to 2012 in the 2022 handout~\cite{ab22}; see also the explicit weaker question following \href{https://arxiv.org/pdf/1506.07845v1\#page=3}{Conjecture 1.5, p.~3 of the 2015 preprint}~\cite{abops16}, renumbered Conjecture 1.6 in the 2016 manuscript.}
+\end{slopquestion}
+
+\section{Setup and result}
+Let $V$ be a finite state space and $L$ the generator of a continuous-time Markov chain reversible with respect to a stationary probability $\pi$. Let $X$ and $Y$ be independent copies of the chain, both initially distributed according to $\pi$, independently of a random point $Z$ drawn from $\pi$ and held fixed. Set
+\[
+ M=\inf\{s\geq0:X_s=Y_s\},\qquad
+ H=\inf\{s\geq0:X_s=Z\text{ or }Y_s=Z\}.
+\]
+The infimum of an empty set is understood to be infinity.
+
+\begin{theorem}\label{thm}
+For every such chain,
+\[
+ \mathbb{P}(M\leq H)\ \geq\ \frac{1}{192}.
+\]
+\end{theorem}
+
+The earlier paper~\cite[\S4, Eqs.~(4.2)--(4.5)]{abops16} already used the occupation of the collision diagonal before hitting the third walker and the reversal of paths from a stationary collision. Its uniform lower bounds required transitivity. For a fixed third point, the key to removing that assumption is to weight a collision at each state by the inverse of its own finite-time return integral. This simultaneously gives control of the second moment of collision occupation and a useful splitting of the possible frozen points into those that are hard to hit on the chosen time scale.
+
+\section{Proof for irreducible chains}
+Assume first that the chain is irreducible, so that $\pi(x)>0$ for every $x\in V$. Write $p_s(x,y)=\mathbb{P}(X_s=y\mid X_0=x)$ for its transition semigroup, for $s\geq0$. The detailed balance identity is
+\[
+ \pi(x)p_s(x,y)=\pi(y)p_s(y,x).
+\]
+In particular, $p_s(x,x)$ is nonincreasing in $s$. Indeed, if $\phi_j$ are the members of an orthonormal eigenbasis of the self-adjoint operator $L$ in $L^2(\pi)$, with eigenvalues $-\lambda_j$ for $\lambda_j\geq0$, then
+\[
+ \frac{p_s(x,x)}{\pi(x)}
+ =\sum_j e^{-\lambda_j s}\phi_j(x)^2.
+\]
+Also $p_0(x,x)=1$ and $p_s(x,x)\to\pi(x)$ as $s\to\infty$.
+
+\subsection{Choice of time scale}
+For $t>0$ define the return integral and its normalized inverse by
+\[
+ G_x(t)=\int_0^t p_u(x,x)\,du,\qquad
+ a_x(t)=\frac{\pi(x)}{G_x(t)},\qquad r_x(t)=t\,a_x(t).
+\]
+Define the scalar function $S(t)=\sum_{x\in V}\pi(x)r_x(t)$. It is continuous, with
+\[
+ S(0+)=\sum_x\pi(x)^2,\qquad \lim_{t\to\infty}S(t)=1.
+\]
+If $\sum_x\pi(x)^2\geq1/48$, then the probability of an initial meeting $M=0$ already exceeds the required lower bound. Otherwise choose a finite positive time $t$ with $S(t)=1/48$ by continuity. In the rest of the proof write $G_x=G_x(t)$, $a_x=a_x(t)$ and $r_x=r_x(t)$. Define
+\[
+ B=\{z\in V:r_z\leq1/12\}.
+\]
+Markov's inequality and $\sum_z\pi(z)r_z=1/48$ show that $\pi(B)\geq3/4$.
+
+\subsection{Avoidance of a frozen point}
+Use $\mathbb{P}_x$ for a single chain started from $x$, and write $\tau_z$ for its first hitting time of $z$. For $s\in[0,t]$, the strong Markov property gives
+\[
+ \mathbb{P}_x(\tau_z\leq s)G_z
+ \ \leq\ \mathbb{E}_x\!\int_0^{s+t}\mathbf{1}_{\{X_v=z\}}\,dv
+ \ =\ \int_0^{s+t}p_v(x,z)\,dv .
+\]
+Indeed, if $\tau_z\leq s$, the entire interval $[\tau_z,\tau_z+t]$ lies in $[0,s+t]$ and its expected occupation of $z$, conditional on the path through $\tau_z$, is $G_z$. Consequently,
+\begin{equation}\label{hit}
+ \sum_{z\in B}\pi(z)\mathbb{P}_x(\tau_z\leq s)
+ \leq\int_0^{s+t}\sum_{z\in B}a_zp_v(x,z)\,dv
+ \leq\frac{1+s/t}{12},
+\end{equation}
+since $a_z\leq1/(12t)$ on $B$ and the transition probabilities sum to one. In particular, if two independent chains start at the same arbitrary state $x$ and $Z$ is independently sampled from $\pi$, the probability that $Z\in B$ and neither chain visits $Z$ during $[0,s]$ is, by the union bound, at least
+\begin{equation}\label{avoid}
+ \frac34-\frac{1+s/t}{6}.
+\end{equation}
+The estimate is uniform over the common starting state.
+
+\subsection{First and second moments of collision occupation}
+For the un-killed stationary pair define the nonnegative random variable
+\[
+ J=\int_0^t\mathbf{1}_{\{X_s=Y_s\}}\frac{a_{X_s}}{\pi(X_s)}\,ds
+ =\int_0^t\frac{\mathbf{1}_{\{X_s=Y_s\}}}{G_{X_s}}\,ds .
+\]
+By stationarity and independence,
+\begin{equation}\label{first}
+ \mathbb{E}J=t\sum_x\pi(x)a_x=\frac1{48}.
+\end{equation}
+For $u\geq0$ let $K_u(x,y)=\pi(x)p_u(x,y)^2/\pi(y)$. This is a nonnegative symmetric matrix by detailed balance, with row sums
+\[
+ \sum_y K_u(x,y)
+ =\sum_y p_u(x,y)p_u(y,x)
+ =p_{2u}(x,x).
+\]
+The expectation of the product of the occupation integrands at two deterministic times separated by $u$ equals $\sum_{x,y}a_xa_yK_u(x,y)$. By symmetry and $2a_xa_y\leq a_x^2+a_y^2$, this expectation is at most $\sum_x a_x^2p_{2u}(x,x)$. Integrating over the square of times $[0,t]^2$ gives
+\[
+\begin{aligned}
+ \mathbb{E}J^2
+ &\leq 2\sum_x a_x^2\int_0^t(t-u)p_{2u}(x,x)\,du\\
+ &=t\sum_x a_x^2\int_0^{2t}\left(1-\frac{v}{2t}\right)
+                                  p_v(x,x)\,dv .
+\end{aligned}
+\]
+For every nonincreasing nonnegative function $f$ on $[0,2t]$,
+\[
+ \int_0^{2t}\left(1-\frac{v}{2t}\right)f(v)\,dv
+ \leq\int_0^t f(v)\,dv.
+\]
+In fact the deficit in the first weight relative to the second on $[0,t]$ and its excess on $[t,2t]$ both have area $t/4$, while $f(v)\geq f(t)$ on the first interval and $f(v)\leq f(t)$ on the second. Apply this inequality to the nonincreasing function $p_v(x,x)$. It follows that
+\begin{equation}\label{second}
+ \mathbb{E}J^2\leq t\sum_x a_x^2G_x
+                =t\sum_x\pi(x)a_x=\mathbb{E}J .
+\end{equation}
+
+\subsection{Reversal and the good event}
+Let $A=\{M\leq H\}$. Conditional on a collision at a deterministic time $s$, specifically $X_s=Y_s=x$, the two time-reversed paths through time $s$ have the independent laws of the original chain started at $x$. This follows from stationarity and detailed balance applied to the finite-dimensional distributions. The event that a path visits a specified state in $[0,s]$ is determined by the states at a countable dense set of times and the two endpoints, since finite-state continuous-time chains have finitely many jumps on bounded time intervals almost surely. Thus the avoidance estimate~\eqref{avoid} also applies to the two past paths conditional on the collision.
+
+If both past paths avoid $Z$ through time $s$ and collide at time $s$, then $M\leq s<H$. As $Z$ is independent of the pair, we obtain
+\[
+ \mathbb{P}(A\mid X_s=Y_s=x)\geq \frac34-\frac{1+s/t}{6}.
+\]
+Multiplying by the occupation weight and summing over $x$ using $\mathbb{P}(X_s=Y_s=x)=\pi(x)^2$, then integrating over $s$, yields
+\[
+ \mathbb{E}\big[J\mathbf{1}_A\big]\geq
+ \left(\sum_x\pi(x)a_x\right)
+ \int_0^t\left(\frac34-\frac{1+s/t}{6}\right)\,ds
+ =\frac{\mathbb{E}J}{2}.
+\]
+Finally Cauchy--Schwarz and~\eqref{first}--\eqref{second} give
+\[
+ \mathbb{P}(A)\geq\frac{\big(\mathbb{E}[J\mathbf{1}_A]\big)^2}
+                         {\mathbb{E}J^2}
+ \geq\frac{\mathbb{E}J}{4}=\frac1{192}.
+\]
+This completes the irreducible case of Theorem~\ref{thm}.
+
+\section{Reducible chains and the equivalent range question}
+For a general finite stationary reversible chain, first restrict to the support of $\pi$. A stationary path cannot enter a state of zero stationary mass. If the restriction is reducible, give each moving chain independent refresh jumps at rate $\delta>0$, each selecting a new state from $\pi$ independently. The perturbed generator is $L+\delta(\Pi-I)$, where $\Pi$ maps a function to its constant $\pi$-mean and $I$ is the identity operator. This generator is irreducible and still reversible with stationary law $\pi$. Couple the perturbed and unperturbed paths to agree through time $T$ if both refresh clocks make no jump through $T$. On the event $H<M$, $H\leq T$, this agreement implies the strict bad order for the perturbed paths. Since that probability is at most $1-1/192$, we have
+\[
+ e^{-2\delta T}\mathbb{P}(H<M,\ H\leq T)\leq 1-\frac1{192}.
+\]
+Let $\delta\downarrow0$ and then $T\uparrow\infty$; $H<M$ implies $H<\infty$. This proves the theorem, including the convention of infinite times.
+
+For a sample path $W$, write $W[0,M)$ for the set of its states visited strictly before $M$. Conditional on the entire pair $X,Y$, the independent point $Z$ has law $\pi$. Its membership in $X[0,M)\cup Y[0,M)$ is precisely the event $H<M$. Therefore
+\[
+ \mathbb{E}\big[\pi(X[0,M)\cup Y[0,M))\big]
+ =\mathbb{P}(H<M)\leq 1-\frac1{192}<1-\frac1{384}.
+\]
+This is the affirmative answer to the strict inequality in OP~2.2 of~\cite{ab22}; it is the same question as OP~2.1, not a second independent result. The initial meeting event, including an initial triple collision, is part of the stated non-strict probability. A uniform positive bound on the strict event $M<H$ cannot hold without further assumptions on $\pi$.
+
+\section{Related work and scope}
+The earlier occupation method~\cite[\S4]{abops16} along with its stationary reversal identity is a direct precursor to the present approach. The finite-time, state-normalized collision occupation estimate and the avoidance estimate~\eqref{hit} replace the transitivity requirement for a fixed third point. More recently Shmalo~\cite{shmalo26} establishes the stronger strict bound $1/3+(2/3)\sum_x\pi(x)^3$ for chains with three or four states. This is a small-state result on the stronger conjecture, not the general absolute-positive-bound assertion. The present theorem applies to arbitrarily many states but does not establish $1/3$, the stronger triple-collision correction proposed in~\cite{ab22}, optimality of the constant, or bounds for a third chain with a positive speed. The date 2012 comes from Addario-Berry's retrospective attribution; the absolute-positive-bound question is explicitly present in the independently dated 2015 preprint and repeated in the later handout.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, conducted the source and literature searches, and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked the mathematical argument, the exact source statements and relevant earlier work, including the three- and four-state result. No Lean or human certification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

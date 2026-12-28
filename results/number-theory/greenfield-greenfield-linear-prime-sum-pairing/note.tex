@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Eventual prime-sum pairing for arithmetic progressions (1998)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Greenfield and Greenfield conjectured that an increasing integer arithmetic progression with slope \(a\), intercept \(b\), and \(\gcd(a,2b)=1\) admits prime-sum pairings of all sufficiently long even prefixes. We prove this by applying the established Green--Tao theorem on linear equations in primes to a construction with three consecutive blocks of even size.
+\end{abstract}
+
+\section{The question}
+An integer sequence \(f(1),f(2),\ldots\) has the eventual combinatorial Bertrand property if for every sufficiently large integer \(n\) its first \(2n\) indexed terms can be partitioned into \(n\) pairs, each with prime sum. Greenfield and Greenfield \cite[Definition 2 and Conjecture 0]{gg1998} asked whether a linear function \(f(j)=aj+b\) satisfying \(\gcd(a,2b)=1\) has this property.
+
+The source discusses increasing arithmetic progressions with positive terms. The displayed conjecture does not explicitly impose a sign on \(a\); if read as permitting a negative slope, it is false (for example, \(f(j)=-j\)). The theorem below establishes the natural increasing interpretation, even without requiring that the first terms are positive.
+
+\begin{theorem}
+Let \(a>0\) and \(b\) be fixed integers with \(\gcd(a,2b)=1\). For every sufficiently large integer \(n\), the terms \(f(1),\ldots,f(2n)\) can be partitioned into pairs of prime sum. Moreover, it suffices to partition the index interval into three consecutive blocks of even size and pair indices by reflection within each block.
+\end{theorem}
+
+\section{Proof}
+Set \(c=a+2b\). The gcd condition implies that \(a\) is odd and that \(\gcd(2a,c)=1\).
+
+The reflection argument of Greenfield and Greenfield \cite[Theorem 1]{gg1998} pairs the indices in an even-length interval by taking its first and last element, its second and next-to-last element, and so on. For a block \(\{2u+1,\ldots,2v\}\), with \(0\le u<v\), all resulting sums of \(f\)-values equal \(2a(u+v)+c\).
+
+It is therefore enough to find integers \(0<x<y<n\) such that the three forms
+\[
+\begin{aligned}
+L_1(x,y)&=2ax+c,\\
+L_2(x,y)&=2a(x+y)+c,\\
+L_3(x,y)&=2a(y+n)+c
+\end{aligned}
+\]
+are prime. The three corresponding index blocks are
+\(\{1,\ldots,2x\}\), \(\{2x+1,\ldots,2y\}\), and
+\(\{2y+1,\ldots,2n\}\).
+
+We use the unconditional complexity-one case of the theorem of Green and Tao on linear equations in primes \cite[Corollary 1.7 and Eq.~(1.8)]{gt2010}. In its prime-counting form, for three integer affine-linear forms in two variables with pairwise nonparallel linear parts, bounded coefficients, and constant terms of order at most \(n\), the count in a convex region of area of order \(n^2\), on which all forms are positive and of order \(n\), is
+\begin{equation}
+(1+o(1))\frac{\operatorname{area}(K_n)}{(\log n)^3}
+\prod_p\beta_p(n)+o\!\left(\frac{n^2}{(\log n)^3}\right),
+\label{eq:count}
+\end{equation}
+where the errors are uniform for systems of bounded size in the sense of that theorem and \(\beta_p(n)\) is the local factor at the prime \(p\).
+
+Apply this to the box
+\[
+K_n=[n/4,n/3]\times[2n/3,3n/4].
+\]
+Its area is \(n^2/144\); every point has \(0<x<y<n\). The forms have pairwise nonparallel linear parts \((2a,0),(2a,2a),(0,2a)\). Thus they have complexity at most one. On \(K_n\), all three forms are positive and of order \(n\) for sufficiently large \(n\). Their linear coefficients and constant terms divided by \(n\) are uniformly bounded for fixed \(a,b\).
+
+We check that the product of local factors is uniformly bounded away from zero. For each prime \(p\), this factor is
+\[
+\beta_p(n)=\left(1-\frac1p\right)^{-3}
+\frac{\#\{(x,y)\in\mathbb F_p^2:
+L_1L_2L_3\ne0\}}{p^2}.
+\]
+If \(p\mid 2a\), the forms are all congruent to the nonzero residue \(c\), so \(\beta_p(n)=(1-1/p)^{-3}>0\).
+
+If \(p\nmid 2a\), then \(p\ge3\). The zero sets of the three forms are one vertical, one diagonal, and one horizontal line in \(\mathbb F_p^2\). Each contains \(p\) points; each pair intersects in one point. Their union has \(3p-3+\delta\) points, with \(\delta=1\) if all three meet and \(\delta=0\) otherwise. Consequently
+\[
+\beta_p(n)=\left(1-\frac1p\right)^{-3}
+  \left(1-\frac3p+\frac{3-\delta}{p^2}\right).
+\]
+This is positive, since \(p^2-3p+2\ge2\) for each \(p\ge3\). It is also \(1+O(p^{-2})\), uniformly in \(n\). Taking positive lower bounds for the finitely many small primes and using the convergence of \(\sum_p p^{-2}\) for the remaining primes proves that \(\prod_p\beta_p(n)\) is bounded below by a positive constant independent of \(n\).
+
+Equation \eqref{eq:count} now gives a positive count of pairs \((x,y)\) for every sufficiently large \(n\). Reflecting inside the three corresponding blocks yields the required pairing.
+
+\section{Related work and scope}
+For the ordinary integers, the original paper proves the result directly from Bertrand's postulate. Its proposed arithmetic-progression induction can leave a short unmatched initial segment, an obstacle explicitly credited by the authors to Andrew Granville. The three-block construction removes that issue and requires no initial finite verification. The prime-counting input is entirely prior; the complexity-one case is classical and unconditional, as Green and Tao note, and does not invoke unproved hypotheses. No effective bound for the eventual threshold is claimed.
+
+The separate conjecture about nonlinear polynomials in the same 1998 article has been refuted by Ma and Zhang \cite{mz2026}. That counterexample is not part of the present result. Results on Hamilton cycles in ordinary prime-sum graphs \cite{chen2021,she2026} also address a different question. No earlier resolution of Conjecture 0 was found in the inspected literature, including 2025--2026 work.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the proof, original source, and related literature. No human or Lean verification of this note is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

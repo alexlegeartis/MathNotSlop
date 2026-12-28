@@ -1,0 +1,96 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Generalized taxicab seeds for large exponents (2019)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed integer \(t\ge2\), we determine the eventual seed of the generalized taxicab sequence of Dinitz, Games and Roth: for all sufficiently large exponents \(m\), it equals \((t-1)(2^m+1)\), with seed value \(2^m(t-1)(2^m+1)\). The proof uses the established greatest-common-divisor estimate of Bugeaud, Corvaja and Zannier and an elementary count of power-sum representations.
+\end{abstract}
+
+\section{The question}
+For positive integers \(n,m,t\), let \(T(n,m,t)\) be the smallest integer representable as a sum of exactly \(n\) positive integer \(m\)-th powers in at least \(t\) ways, disregarding the order of the summands, when such an integer exists. The seed \(S(m,t)\) is the least positive integer \(s\) such that
+\[
+T(s+k,m,t)=T(s,m,t)+k\qquad(k\ge0).
+\]
+The seed value is \(V(m,t)=T(S(m,t),m,t)\).
+
+Dinitz, Games and Roth \cite[Conjecture 5.2, p.~13]{dgr2019v1} asked whether, for each fixed number \(t\) of representations and all sufficiently large \(m\), the seed is the \((t-1)\)-st smallest value of \(a l_3+b l_4\) for nonnegative integers \(a,b\), where
+\[
+d=\gcd(3^m-2^m,2^m-1),\quad
+l_3=\frac{3^m-1}{d},\quad l_4=2^m+1,
+\]
+and whether \(V(m,t)=2^m S(m,t)\). The proof of their preceding Theorem 5.1 counts the all-twos representation separately, so the ordered list is understood to start with the first \emph{positive} value, excluding \(a=b=0\). If zero were included in the rank count, the printed rank would be off by one. For the relevant initial segment, the values are distinct as shown below. The journal version \cite[Conjecture 16, p.~15]{dgr2019} writes \(V(m,3)\) where the preprint has \(V(m,t)\); we use the generic notation of the preprint.
+
+
+\begin{slopquestion}
+\textit{Paraphrase.} For fixed $t$, eventually in $m$, is $S(m,t)$ the $(t-1)$-st positive value of $a l_3+b l_4$ with $a,b\ge0$, and is $V(m,t)=2^m S(m,t)$?
+\slopquestionsource{\href{https://arxiv.org/pdf/1901.09053v1\#page=13}{Dinitz--Games--Roth, Conjecture 5.2, p.~13 (2019)}}
+\end{slopquestion}
+\begin{theorem}
+For every fixed integer \(t\ge2\), for all sufficiently large integers \(m\),
+\[
+S(m,t)=(t-1)(2^m+1),\qquad
+V(m,t)=2^m(t-1)(2^m+1).
+\]
+In particular the conjectured positive rank and seed value hold.
+\end{theorem}
+
+\section{Proof}
+For \(i\ge2\) write \(w_i=i^m-1\). We have
+\[
+d=\gcd(w_2,w_3),\qquad l_3=w_3/d,\qquad l_4=w_4/w_2.
+\]
+The theorem of Bugeaud, Corvaja and Zannier \cite{bcz2003} states that if \(a,b\ge2\) are multiplicatively independent integers, then for every \(\varepsilon>0\),
+\[
+\gcd(a^m-1,b^m-1)<\exp(\varepsilon m)
+\]
+for all sufficiently large \(m\). Taking \(a=2,b=3\) and \(\varepsilon=\frac12\log(3/2)\) yields \(l_3/l_4\to\infty\). Also \(w_5/w_4\to\infty\). Thus for each fixed \(t\ge2\) we may take \(m\) large enough that
+\begin{equation}
+l_3>(t-1)l_4,\qquad w_5>(t-1)w_4.
+\label{eq:gaps}
+\end{equation}
+
+Representations of an integer \(L\) in \(n\) positive \(m\)-th powers correspond bijectively to nonnegative integer multiplicities \(c_i\) (\(i\ge2\)) satisfying
+\[
+E:=L-n=\sum_{i\ge2} c_iw_i,\qquad \sum_{i\ge2}c_i\le n.
+\]
+The unused summands are ones. Call the equation without the count constraint an excess representation.
+
+Put \(E_*=(t-1)w_4\). For \(0\le E\le E_*\), inequality \eqref{eq:gaps} excludes every base \(i\ge5\). Hence the equation reduces to
+\[
+E=c_2w_2+c_3w_3+c_4w_4.
+\]
+In any two solutions, the \(c_3\)-values are congruent modulo \(q=w_2/d\), since \(w_4=w_2 l_4\). If the values differed then the larger would be at least \(q\), contributing
+\[
+q w_3=w_2 l_3>(t-1)w_4=E_*
+\]
+on its own, which is impossible. For a given \(E\) all solutions therefore have the same \(c_3\). Each possible \(c_4\) fixes a unique \(c_2\), and there are at most \(\lfloor E/w_4\rfloor+1\) choices. For \(E<E_*\) this is at most \(t-1\), also after imposing the summand count. No \(L<n+E_*\) can have \(t\) representations.
+
+At \(E=E_*\), one excess representation has \(c_3=c_4=0\), so every solution must have \(c_3=0\). The solutions are precisely
+\[
+c_4=j,\qquad c_2=(t-1-j)l_4,\qquad 0\le j\le t-1.
+\]
+There are exactly \(t\) of them, and their largest count of non-one summands is \(N=(t-1)l_4\), attained at \(j=0\). For \(n\ge N\) all these solutions can be padded with ones to length \(n\). Consequently \(T(n,m,t)=n+E_*\). For \(n<N\) fewer than \(t\) solutions fit and \(T(n,m,t)>n+E_*\) whenever defined.
+
+An arithmetic tail beginning before \(N\) would have to have the same intercept \(E_*\) as the eventual tail, which is impossible. Therefore \(S(m,t)=N\), and
+\[
+V(m,t)=N+E_*=(1+w_2)N=2^m N.
+\]
+Finally \eqref{eq:gaps} shows that the first \(t-1\) positive values of \(al_3+bl_4\) are \(l_4,2l_4,\ldots,(t-1)l_4\), establishing the conjectured rank.
+
+\section{Related Work}
+The original paper established the existence of seeds and found explicit results for \(t=2,3\); its general construction supplies an upper bound. The argument above gives the matching lower bound using the established gcd theorem \cite{bcz2003}; no new gcd estimate or effective threshold for \(m\) is claimed. Benfield, Lippard and Roy \cite{blr2025} consider a different minimum, requiring exactly rather than at least a fixed number of representations at a fixed exponent. No earlier resolution of the full 2019 conjecture was located in the inspected literature, including searches for work from 2025--2026. The one-representation case \(t=1\) is trivial and not part of the multiple-representation question.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the source, the gcd input and the mathematical proof. No human or Lean verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
