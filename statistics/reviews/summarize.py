@@ -15,9 +15,18 @@ def version_key(e):
     return None
 
 def covers(e, scopes):
-    return scopes <= set(e.get('review_scope', [])) and all(e.get('scope_completion',{}).get(scope,True) for scope in scopes)
+    return scopes <= set(e.get('review_scope', [])) and all(e.get('scope_completion',{}).get(scope) is True for scope in scopes)
 
-def summarize(events):
+def classify(review_id, issue, legacy):
+    annotation=legacy.get(review_id+'|'+issue['issue_id'], {})
+    return (issue.get('issue_kind') or annotation.get('issue_kind', 'unclassified'),
+            issue.get('metric_scope') or annotation.get('metric_scope', issue['scope']))
+
+def summarize(events, classifications=None):
+    legacy=(classifications or {}).get('issues', {})
+    def alleged(rid, issue, scopes):
+        kind, scope=classify(rid, issue, legacy)
+        return kind=='defect_allegation' and scope in scopes
     ids=[e['event_id'] for e in events]
     if len(set(ids))!=len(ids): raise ValueError('Duplicate review event id')
     groups=collections.defaultdict(list)
@@ -49,27 +58,28 @@ def summarize(events):
                     scope_issues=[i for (rid,_),i in issue_state.items() if rid==k and i['scope'] in scopes]
                     if covers(reviews[k],scopes) and any(covers(e,scopes) for e in adj) and all(i['adjudication']!='unresolved' for i in scope_issues):
                         eligible.add(v)
-                        if effect in ('revised','held','rejected','corrected_after_publication') and any(i['adjudication']=='confirmed' and i['severity'] in ('critical','major') for i in scope_issues):
+                        if effect in ('revised','held','rejected','corrected_after_publication') and any(alleged(k,i,scopes) and i['adjudication']=='confirmed' and i['severity'] in ('critical','major') for i in scope_issues):
                             affected.add(v)
     # An objection is an initially raised issue, not a later miss.
     initial={(k,i['issue_id']) for k,e in reviews.items() for i in e['issues']}
     precision={}
     for label,scopes in [('math_statement',{'mathematics','statement'}),('priority',{'priority'}),('exposition',{'exposition'})]:
-        z=[issue_state[q] for q in initial if issue_state[q]['scope'] in scopes];confirmed=sum(i['adjudication']=='confirmed' for i in z);false=sum(i['adjudication']=='false_alarm' for i in z)
+        z=[issue_state[q] for q in initial if alleged(q[0],issue_state[q],scopes)];confirmed=sum(i['adjudication']=='confirmed' for i in z);false=sum(i['adjudication']=='false_alarm' for i in z)
         precision[label]={'raised':len(z),'adjudicated':confirmed+false,'unresolved':len(z)-confirmed-false,'precision':rate(confirmed,confirmed+false)}
+    non_objections=collections.Counter(classify(q[0],issue_state[q],legacy)[0] for q in initial if classify(q[0],issue_state[q],legacy)[0]!='defect_allegation')
     controls={}
     for cohort,selection in selected.items():
         finished=[controlled[(cohort,k)] for k in selection if (cohort,k) in controlled]
         # For prospective false-accept estimates require same frozen version and independent blinding.
-        eligible=[e for e in finished if e['independence'].get('different_researcher') is True and e['independence'].get('blind_to_previous_verdict') is True and (cohort!='prospective_random_pass' or e.get('source_version_same_as_reviewed') is True) and e['verdict'] in ('pass','fail') and e.get('adjudication_basis') not in (None,'unknown','not_applicable') and covers(e,{'mathematics','statement'}) and all(i['adjudication']!='unresolved' for i in e['issues'] if i['scope'] in ('mathematics','statement'))]
-        math_miss=sum(any(i['scope'] in ('mathematics','statement') and i['severity'] in ('critical','major') and i['adjudication']=='confirmed' and (cohort!='prospective_random_pass' or i.get('missed_by_initial_review') is True) for i in e['issues']) for e in eligible)
-        control_issues=[i for e in finished for i in e['issues']]
+        eligible=[e for e in finished if e['independence'].get('different_researcher') is True and e['independence'].get('blind_to_previous_verdict') is True and (cohort!='prospective_random_pass' or e.get('source_version_same_as_reviewed') is True) and e['verdict'] in ('pass','fail') and e.get('adjudication_basis') not in (None,'unknown','not_applicable') and covers(e,{'mathematics','statement'}) and all(i['adjudication']!='unresolved' and not (i['severity'] in ('critical','major','unknown') and classify(e['review_id'],i,legacy)[0]=='unclassified') for i in e['issues'] if i['scope'] in ('mathematics','statement'))]
+        math_miss=sum(any(alleged(e['review_id'],i,{'mathematics','statement'}) and i['severity'] in ('critical','major') and i['adjudication']=='confirmed' and (cohort!='prospective_random_pass' or i.get('missed_by_initial_review') is True) for i in e['issues']) for e in eligible)
+        control_issues=[(e['review_id'],i) for e in finished for i in e['issues']]
         objections={}
         for label,scopes in [('math_statement',{'mathematics','statement'}),('priority',{'priority'}),('exposition',{'exposition'})]:
-            z=[i for i in control_issues if i['scope'] in scopes]
+            z=[i for rid,i in control_issues if alleged(rid,i,scopes)]
             objections[label]={'confirmed':sum(i['adjudication']=='confirmed' for i in z),'false_alarm':sum(i['adjudication']=='false_alarm' for i in z),'unresolved':sum(i['adjudication']=='unresolved' for i in z)}
-        controls[cohort]={'selected':len(selection),'completed':len(finished),'eligible_completed':len(eligible),'material_math_or_statement_defect_rate':rate(math_miss,len(eligible)),'control_issue_dispositions':objections}
-    return {'event_count':len(events),'recorded_review_episodes':len(reviews),'verdicts':dict(verdicts),'publication_ready_review_episodes':len(ready_episodes),'publication_ready_unidentified_version_episodes':sum(version_key(reviews[k]) is None for k in ready_episodes),'publication_ready_before_review':len(ready),'publication_ready_adjudicated':len(ready_adjudicated),'material_math_or_statement_effect_among_adjudicated_ready':rate(len(math_effect),len(math_adjudicated)),'priority_effect_among_adjudicated_ready':rate(len(priority_effect),len(priority_adjudicated)),'effects':dict(collections.Counter(effects_by_version.values())),'objection_precision':precision,'control_cohorts':controls,'warning':'These are observed and adjudicated episodes, not an error rate over all SLOP notes.'}
+        controls[cohort]={'selected':len(selection),'completed':len(finished),'eligible_completed':len(eligible),'material_math_or_statement_defect_rate':rate(math_miss,len(eligible)),'control_issue_dispositions':objections,'non_objection_records':dict(collections.Counter(classify(rid,i,legacy)[0] for rid,i in control_issues if classify(rid,i,legacy)[0]!='defect_allegation'))}
+    return {'event_count':len(events),'recorded_review_episodes':len(reviews),'verdicts':dict(verdicts),'publication_ready_review_episodes':len(ready_episodes),'publication_ready_unidentified_version_episodes':sum(version_key(reviews[k]) is None for k in ready_episodes),'publication_ready_before_review':len(ready),'publication_ready_adjudicated':len(ready_adjudicated),'material_math_or_statement_effect_among_adjudicated_ready':rate(len(math_effect),len(math_adjudicated)),'priority_effect_among_adjudicated_ready':rate(len(priority_effect),len(priority_adjudicated)),'effects':dict(collections.Counter(effects_by_version.values())),'objection_precision':precision,'non_objection_records':dict(non_objections),'control_cohorts':controls,'warning':'These are observed and adjudicated episodes, not an error rate over all SLOP notes.'}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--events',type=Path,default=Path(__file__).with_name('events.jsonl'));a=p.parse_args();events=[json.loads(l) for l in a.events.read_text().splitlines() if l.strip()];print(json.dumps(summarize(events),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--events',type=Path,default=Path(__file__).with_name('events.jsonl'));p.add_argument('--classifications',type=Path,default=Path(__file__).with_name('issue-classifications.json'));a=p.parse_args();events=[json.loads(l) for l in a.events.read_text().splitlines() if l.strip()];classifications=json.loads(a.classifications.read_text()) if a.classifications.exists() else {};print(json.dumps(summarize(events,classifications),indent=2))
