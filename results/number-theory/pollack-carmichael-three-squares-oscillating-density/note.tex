@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{An oscillating density for Carmichael values represented by three squares (2011)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Pollack's conjecture that the positive integers whose Carmichael function is a sum of three integer squares do not possess an asymptotic density. More precisely, we determine an asymptotic profile that is a nonconstant periodic function of \(\log\log\log x\). The key step is the asymptotic independence of the parity of the dyadic valuation of the Carmichael function and the residue class of its odd part modulo eight.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.} Does the set of positive integers \(n\) for which \(\lambda(n)\) is a sum of three integer squares fail to possess an asymptotic density?
+\slopquestionsource{\href{https://www.pollack-math.net/phi3squares.pdf\#page=3}{Pollack, conjecture following Theorem 2, manuscript p.~3 (2011)}~\cite{pollack2011}. The author established strictly positive lower density and upper density strictly below one, and conjectured that these two quantities differ.}
+\end{slopquestion}
+\begin{theorem}
+Put
+\[
+ F(t)=\sum_{k\in\mathbb Z}
+ \left(\exp(-e^t/4^k)-\exp(-2e^t/4^k)\right).
+\]
+Then, as \(x\to\infty\),
+\[
+ \frac1x\#\{n\le x:\lambda(n)=a^2+b^2+c^2,\ a,b,c\in\mathbb Z\}
+ =1-\frac14 F(\log\log\log x)+o(1).
+\]
+The function \(F\) is continuous, \(\log 4\)-periodic and nonconstant. Consequently the indicated set has no asymptotic density.
+\end{theorem}
+
+\section{The odd part and dyadic valuation}
+Write \(v_2(N)\) for the dyadic valuation and \(U(N)=N/2^{v_2(N)}\) for the odd part. Legendre's three-square theorem says that failure of representation is equivalent to \(v_2(\lambda(n))\) being even and \(U(\lambda(n))\equiv 7\pmod 8\). We first prove that for each odd residue \(a\bmod 8\),
+\begin{equation}\label{eq:unif}
+ \#\{n\le x:v_2(\lambda(n))\in B,\ U(\lambda(n))\equiv a\bmod8\}
+ =\tfrac14\#\{n\le x:v_2(\lambda(n))\in B\}+o(x),
+\end{equation}
+uniformly in sets \(B\subseteq\mathbb Z_{\ge0}\), even if they depend on \(x\).
+
+Fix \(0<\delta<1/4\), and let \(P(n)\) be the largest prime divisor, with \(P(1)=1\). There are at most \((2\delta+o(1))x\) integers \(n\le x\) with \(P(n)\le x^\delta\): discard \(n\le\sqrt x\), and apply Markov's inequality to
+\[
+ \sum_{n\le x}\sum_{\substack{r\le x^\delta\\r\text{ prime}}}
+ \sum_{\substack{b\ge1\\r^b\mid n}}\log r
+ \le x\sum_{r\le x^\delta}\frac{\log r}{r-1}
+ =x\bigl(\delta\log x+O(1)\bigr).
+\]
+The last equality is Mertens' estimate, and for each remaining integer with \(P(n)\le x^\delta\) the inner sum equals \(\log n>\tfrac12\log x\).
+Integers divisible by the square of a prime greater than \(x^\delta\) are also negligible, at most \(x\sum_{j>x^\delta}j^{-2}=o(x)\). All other integers have a unique decomposition \(n=mp\), where \(p>\max(x^\delta,P(m))\) is prime and \(p\le x/m\). For these,
+\[
+ \lambda(n)=\operatorname{lcm}(\lambda(m),p-1).
+\]
+If \(j=v_2(p-1)\) and \(D=\gcd(U(\lambda(m)),U(p-1))\), this gives
+\begin{equation}\label{eq:lcm}
+ v_2(\lambda(n))=\max(v_2(\lambda(m)),j),\quad
+ U(\lambda(n))=U(\lambda(m))\,\frac{(p-1)/2^j}{D}.
+\end{equation}
+
+\subsection{Truncating the common odd factors}
+Use \(L=\log\log x\) and \(Y=L\). For integers \(h\ge2\) put
+\[
+ T(h)=\sum_{\substack{x^\delta<p\le x\\p\equiv1\bmod h}}\frac1p,\qquad
+ H(h)=\sum_{\substack{r\le x\\r\equiv1\bmod h}}\frac1r,
+\]
+where the sums are over primes. By Brun--Titchmarsh and partial summation,
+\(T(h)\ll_\delta1/\varphi(h)\) for \(h\le x^{\delta/2}\): for \(z\ge x^\delta\), one has \(\log(z/h)\ge \tfrac12\log z\), and the integral of \(1/(z\log z)\) from \(x^\delta\) to \(x\) is bounded in terms of \(\delta\). For larger \(h\), summing over \(1+bh\), \(b\ge1\), gives \(T(h),H(h)\ll(1+\log x)/h\). We also use the uniform estimate from Pollack's Lemma 1, equation (10)~\cite{pollack2011},
+\begin{equation}\label{eq:ap}
+ H(h)=\frac{L}{\varphi(h)}
+ +O\left(\frac{\log h}{\varphi(h)}\right).
+\end{equation}
+
+We claim that an odd prime \(q>Y\) divides \(D\) for only \(o_\delta(x)\) integers in the decomposition above. By the prime-power formula for \(\lambda\), \(q\mid\lambda(m)\) requires either \(q^2\mid m\) or another prime \(r\mid m\) with \(r\equiv1\bmod q\). The former costs at most \(x\sum_{q>Y}q^{-2}=o(x)\). In the latter case \(r\ne p\), and \(q\mid p-1\); summing the bound \(x/(pr)\) for multiples of \(pr\) costs at most \(x\sum_{q>Y}T(q)H(q)\). For \(Y<q\le x^{\delta/2}\), this last sum of products is
+\[
+ \ll_\delta\sum_{q>Y}\frac{L+\log q}{(q-1)^2}
+ \ll_\delta\frac{L}{Y\log Y}+\frac1Y=o(1),
+\]
+using partial summation and the prime number theorem. For \(q>x^{\delta/2}\) it is
+\(\ll(1+\log x)^2\sum_{b>x^{\delta/2}}b^{-2}=o(1)\).
+
+Define
+\[
+ D_0=\prod_{\substack{3\le q\le Y\\q\text{ prime}}}
+ q^{\min(v_q(\lambda(m)),v_q(p-1))}.
+\]
+The preceding argument shows \(D=D_0\) outside \(o_\delta(x)\) exceptions. The average of \(\log D_0\) (normalized by \(x\)) is bounded by
+\[
+ \sum_{3\le q\le Y}\log q
+ \sum_{\substack{b\ge1\\q^b\le x}}T(q^b)
+ \ll_\delta \log Y+o(1).
+\]
+Indeed for \(q^b\le x^{\delta/2}\) use the estimate for \(T\) and
+\(\sum_{b\ge1}1/\varphi(q^b)=q/(q-1)^2\).
+For \(q^b>x^{\delta/2}\) the trivial estimate and a geometric sum give \(O(Y\log Y(1+\log x)x^{-\delta/2})\).
+Since \(\log Y=o(L)\), Markov's inequality shows \(D_0\le\log x\) outside \(o_\delta(x)\) exceptions. Likewise, with \(j_0=\lfloor\log_2\log x\rfloor\), the exceptional event \(j>j_0\) costs at most \(xT(2^{j_0+1})=o_\delta(x)\).
+
+\subsection{Equidistribution by congruences}
+For each \(m\le x^{1-\delta}\), we count primes in
+\[
+ \max(x^\delta,P(m))<p\le x/m.
+\]
+We may ignore empty intervals. Take an odd \(Y\)-smooth divisor \(d\le\log x\) of \(U(\lambda(m))\), and \(1\le j\le j_0\). The condition \(D_0=d\) is a union of residue classes modulo
+\[
+ M_d=d\prod_{\substack{3\le q\le Y,\ q\text{ prime}\\v_q(d)<v_q(\lambda(m))}}q.
+\]
+For each relevant prime \(q\), impose \(q^{v_q(d)}\mid p-1\) and, when \(v_q(d)<v_q(\lambda(m))\), forbid \(q^{v_q(d)+1}\mid p-1\). A zero valuation imposes only the latter prohibition. The modulus satisfies \(M_d\le(\log x)^{2+o(1)}\) by the prime number theorem. Any nonreduced class contributes no primes \(p>x^\delta\) for large \(x\).
+
+The condition \(v_2(p-1)=j\) and the desired odd part of \(p-1\) are encoded by
+\[
+ p\equiv1+2^j b\pmod {2^{j+3}},\qquad b\in\{1,3,5,7\}.
+\]
+These are four reduced classes. By the Chinese remainder theorem, each \(b\) has exactly the same number of compatible reduced classes modulo \(M=2^{j+3}M_d\le(\log x)^{3+o(1)}\). The Siegel--Walfisz theorem gives the same main term per reduced class on the interval above, with error \(O_\delta((x/m)e^{-c_\delta\sqrt{\log x}})\) (an arbitrarily large fixed inverse power of \(\log x\) also suffices). This is uniform because both endpoints are at least \(x^\delta\) and \(M\le(\log x)^4\) for large \(x\).
+
+There are at most \((\log x)^4\) classes, at most \(\log x\) possible \(d\), and \(O(L)\) choices of \(j\) for each \(m\); the summed errors are \(o_\delta(x)\) by the harmonic sum over \(m\). In the model \(D=D_0\), equation~\eqref{eq:lcm} shows that \(v_2(\lambda(n))\) is fixed by \(m,j\), while \(U(\lambda(n))\equiv U(\lambda(m))b/d\bmod8\) runs through the four odd residues bijectively as \(b\) does. We thus have the count~\eqref{eq:unif} for all \(B\), up to \(O(\delta x)+o_\delta(x)\). The truncation errors above are independent of \(B\). Taking \(x\to\infty\) followed by \(\delta\downarrow0\) proves~\eqref{eq:unif}.
+
+\section{The distribution of the maximum valuation}
+Write \(V=v_2(\lambda(n))\), with uniform empirical probability on \(1\le n\le x\). For an integer \(r\ge1\) with \(|r-\log_2 L|\le H\), where \(H\) is fixed, the prime-power formula for \(\lambda\) shows that \(V\le r\) exactly when there is no odd prime divisor \(p\equiv1\bmod 2^{r+1}\) of \(n\), apart from a set of probability \(O(2^{-r})\) coming from \(2^{r+3}\mid n\).
+Set \(h=2^{r+1}\) and \(y=x^{1/L}\).
+Using~\eqref{eq:ap} at \(x\) and \(y\),
+\[
+ \sum_{\substack{y<p\le x\\p\equiv1\bmod h}}\frac1p
+ =O\left(\frac{\log L}{L}\right)=o(1).
+\]
+Thus we can restrict attention to primes \(p\le y\) in the progression. Their reciprocal sum is
+\[
+ \mu=\frac{L}{2^r}+o(1),
+\]
+and their squared reciprocal sum is \(o(1)\), since all exceed \(h\).
+For each fixed \(b\ge1\), the sum of probabilities of divisibility by \(b\) distinct such primes is \(\mu^b/b!+o(1)\). The reciprocal products give this expression after removing repeated tuples using the squared reciprocal sum and boundedness of \(\mu\), and the total floor error is \(O(y^b/x)=o(1)\).
+Bonferroni's inequalities, first with fixed truncation level and then with that level tending to infinity, yield \(\exp(-\mu)+o(1)\) for the probability of no such divisor. The approximation is uniform when \(\mu\) remains in a fixed compact subset of \((0,\infty)\). We conclude
+\begin{equation}\label{eq:cdf}
+ \Pr_x(V\le r)=\exp(-L/2^r)+o(1).
+\end{equation}
+
+The centered valuation \(V-\log_2 L\) is tight: the union bound with~\eqref{eq:ap} and the power-of-two exception gives
+\(\Pr_x(V>\lfloor\log_2 L\rfloor+H)\ll2^{-H}+o(1)\); the lower-threshold case of~\eqref{eq:cdf} gives
+\(\Pr_x(V<\lfloor\log_2 L\rfloor-H)\ll\exp(-2^H)+o(1)\).
+Subtracting successive values of~\eqref{eq:cdf} and summing over even \(r\), first within this bounded window and then letting \(H\to\infty\), gives
+\[
+ \Pr_x(V\text{ even})
+ =\sum_{k\in\mathbb Z} \left(e^{-L/4^k}-e^{-2L/4^k}\right)+o(1)
+ =F(\log L)+o(1).
+\]
+The two tails of the limiting sum obey the corresponding geometric and exponential bounds, either by telescoping the full sequence of consecutive integer differences or by direct estimates. Negative valuation indices added in the model have total probability tending to zero.
+
+\section{The oscillation is genuine}
+Let \(g(u)=e^{-u}-e^{-2u}\). Then \(F(t)=\sum_{k\in\mathbb Z}g(e^{t-k\log4})\). Both tails converge uniformly on compact \(t\)-intervals, so this is a continuous periodization with period \(\log4\). Set \(\omega=2\pi/\log4\). Its first Fourier coefficient is
+\begin{align*}
+ \frac1{\log4}\int_{-\infty}^{\infty}g(e^t)e^{-i\omega t}\,dt
+ &=\frac1{\log4}\int_0^\infty(e^{-u}-e^{-2u})u^{-1-i\omega}\,du\\
+ &=\frac{\Gamma(-i\omega)(1-2^{i\omega})}{\log4}
+ =\frac{2\Gamma(-i\omega)}{\log4}\ne0.
+\end{align*}
+The integral converges absolutely; the gamma identity follows by integration by parts and the gamma recurrence. The nonvanishing uses the fact that \(\Gamma\) has no zeros. Therefore \(F\) is nonconstant.
+
+Apply~\eqref{eq:unif} with \(B\) the even integers and \(a=7\), and use Legendre's criterion. This proves the claimed formula. Each phase of \(\log\log\log x\) modulo \(\log4\) occurs along sequences \(x\to\infty\), also if \(x\) is restricted to integers by rounding. Continuity and nonconstancy of \(F\) imply distinct limiting subsequential probabilities, proving Pollack's conjecture.
+
+\section*{Related Work}
+Pollack established nontrivial upper and lower density bounds and posed the conjecture~\cite{pollack2011}; his lower-bound strategy was suggested by Florian Luca and Carl Pomerance (manuscript pp.~9--10), and Lemma 1 supplies the uniform reciprocal-prime estimate used here. The related large-prime decomposition and smooth-gcd method is developed in Pollack's later work on odd-modulus distributions and Benford's law~\cite{pollack2023}. The present proof uses a direct small-modulus truncation to obtain the odd-part distribution modulo eight jointly with the dyadic valuation, then determines the nonconstant parity profile.
+
+\section*{AI Usage}
+OpenAI Dot's independent number-theory research agent derived the proof and asymptotic profile.
+\section*{AI Reviewers}
+An independent OpenAI Dot significance and mathematical reviewer replayed the estimates, confirmed the original source and checked the scoped priority; no mathematical correction was required. No Lean verification or human certification is asserted.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

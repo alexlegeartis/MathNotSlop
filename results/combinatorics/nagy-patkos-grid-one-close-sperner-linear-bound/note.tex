@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Linear Bounds for Close Sperner Systems in a Finite Grid (2020)},pdfauthor={Alexey Kravatskiy}}
+\title{Linear bounds for close Sperner systems in a finite grid (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagy and Patk\'os conjectured that a family of points in a fixed-alphabet grid in which every distinct pair differs in exactly one coordinate in at least one of the two comparison directions has cardinality linear in the dimension. We prove this for every alphabet size. The proof combines a low-rank comparison matrix, a triangular decomposition by coordinate sums, and a compatible-coordinate selection within each equal-sum block.
+\end{abstract}
+
+\section{The question}
+
+Let \(Q=\{0,1,\ldots,q-1\}\) and \(n,q\) be positive integers. For \(a,b\in Q^n\), define
+\[
+ d_<(a,b)=|\{i:a_i<b_i\}|,\qquad
+ d_>(a,b)=|\{i:a_i>b_i\}|.
+\]
+A set \(A\subseteq Q^n\) is \(\{1\}\)-close Sperner if
+\[
+ \min\{d_<(a,b),d_>(a,b)\}=1
+ \quad\text{for all distinct }a,b\in A.
+\]
+In the April 2020 revision of their paper \cite[p.~7]{nagypatkos2020}, Nagy and Patk\'os conjecture that, for each \(q\), there exists a constant \(C_q\) such that every such \(A\) has \(|A|\le C_qn\). The conjecture appears at the end of the published 2021 paper \cite[p.~795]{nagypatkos2021}. Their general upper bound was \(O_q(n^{q-1})\). Patk\'os's 2019 preprint \cite[p.~8]{patkos2019} had already posed the broader cardinality question. Nagy explicitly revisited the linear-order gap at a 2023 workshop \cite[p.~14]{nagy2023}.
+
+\begin{slopquestion}
+\emph{Paraphrase.} For each fixed \(q\), is the cardinality of every \(\{1\}\)-close Sperner set in \(Q^n\) bounded by \(C_q n\) for some constant \(C_q\)?
+\slopquestionsource{\href{https://arxiv.org/pdf/1908.01744v3\#page=7}{Nagy--Patk\'os (2020), p.~7}~\cite{nagypatkos2020}; journal p.~795.}
+\end{slopquestion}
+\begin{theorem}
+For every \(q\ge2\) and \(n\ge1\), every \(\{1\}\)-close Sperner set \(A\subseteq Q^n\) satisfies
+\[
+ |A|\le q\bigl(1+2(q-1)^{q+1}\bigr)
+             \bigl(1+(q-1)n\bigr).
+\]
+In particular, its maximum cardinality has order \(n\) for each fixed \(q\).
+\end{theorem}
+
+\section{Proof}
+
+For any \(B\subseteq A\), let \(M(B)\) be the real matrix indexed by \(B\), with entries
+\[
+ M(B)_{ab}=d_<(a,b)-1.
+\]
+Since
+\[
+ {\bf 1}_{a_i<b_i}
+ =\sum_{t=0}^{q-2}{\bf 1}_{a_i=t}{\bf 1}_{b_i>t},
+\]
+each coordinate contributes a sum of \(q-1\) matrices of rank at most one. Subtracting the all-ones matrix yields
+\begin{equation}\label{eq:upper}
+ \operatorname{rank} M(B)\le1+(q-1)n.
+\end{equation}
+
+\subsection{Equal-sum blocks}
+
+Put \(K_q=1+2(q-1)^{q+1}\). We show that whenever all points in \(B\) have the same coordinate sum,
+\begin{equation}\label{eq:lower}
+ |B|\le K_q\operatorname{rank} M(B).
+\end{equation}
+Let \(m=|B|\). The case \(m=0\) is immediate. Choose \(a^0\in B\). The nonzero diagonal entry gives \(\operatorname{rank}M(B)\ge1\), so the assertion holds if \(m=1\).
+
+For every \(a\in B\setminus\{a^0\}\), let
+\[
+ D(a)=\{i:a_i\ne a_i^0\},\qquad
+ r(a)=|D(a)|,\qquad
+ p(a)=|\{i:a_i>a_i^0\}|.
+\]
+Both signs of deviation occur, and one sign occurs exactly once. Because the coordinate sums are equal, the total magnitudes of the positive and negative deviations agree. The side with a single deviation has magnitude at most \(q-1\). Hence the other side has at most \(q-1\) nonzero deviations. It follows that
+\[
+ 2\le r(a)\le q,\qquad p(a)\in\{1,r(a)-1\}.
+\]
+There are at most \(2(q-1)\) possibilities for \((r(a),p(a))\), so some subfamily \(B_0\) of size at least \((m-1)/(2(q-1))\) has a common pair \((r,p)\).
+
+For each coordinate \(i\), choose independently a uniformly random element \(c_i\in Q\setminus\{a_i^0\}\). Retain \(a\in B_0\) if \(a_i=c_i\) for every \(i\in D(a)\). Each point is retained with probability \((q-1)^{-r}\ge(q-1)^{-q}\). Thus some fixed choice retains a subfamily \(B_1\) with
+\[
+ |B_1|\ge\frac{m-1}{2(q-1)^{q+1}}.
+\]
+
+For distinct \(a,b\in B_1\), their entries agree on \(D(a)\cap D(b)\), and also outside \(D(a)\cup D(b)\). The two remaining disjoint parts \(D(a)\setminus D(b)\) and \(D(b)\setminus D(a)\) have the same size, say \(k\). They contain the same number \(u\) of positive deviations from \(a^0\), because the two original points have the same \(p\) and the entries on the intersection agree. On the first part, \(a>b\) occurs \(u\) times and \(a<b\) occurs \(k-u\) times; on the second part the roles are reversed. Consequently
+\[
+ d_<(a,b)=d_>(a,b)=k.
+\]
+The assumed property implies \(k=1\). Therefore \(M(B_1)=-I\), and \(\operatorname{rank}M(B)\ge |B_1|\). Together with \(\operatorname{rank}M(B)\ge1\), this proves \eqref{eq:lower}.
+
+\subsection{Triangular decomposition}
+
+Partition \(A\) by its coordinate sum modulo \(q\). In each nonempty residue class \(C\), order points by increasing coordinate sum, grouping the equal sums into blocks \(B_s\). If \(a,b\in C\) and the sum of \(a\) is strictly larger than that of \(b\), then
+\[
+ \sum_i(a_i-b_i)\ge q.
+\]
+There cannot be exactly one coordinate with \(a_i>b_i\), as its positive contribution is at most \(q-1\) and the remaining contributions are nonpositive. By the \(\{1\}\)-close condition, exactly one coordinate satisfies \(a_i<b_i\). Hence \(M(C)_{ab}=0\) wherever the row lies in a later block than the column. This makes \(M(C)\) block upper-triangular, with diagonal blocks \(M(B_s)\).
+
+Its rank is at least the sum of the ranks of the diagonal blocks. Indeed, choosing a nonzero minor of full rank in each diagonal block and combining the respective row and column index sets gives a block-upper-triangular minor with nonzero determinant. By \eqref{eq:lower} and \eqref{eq:upper},
+\[
+ |C|
+ \le K_q\sum_s\operatorname{rank}M(B_s)
+ \le K_q\operatorname{rank}M(C)
+ \le K_q(1+(q-1)n).
+\]
+There are at most \(q\) residue classes. Summing proves the claimed upper bound.
+
+\subsection{Matching growth order}
+
+For \(n\ge1\), take the point \((q-1,0,\ldots,0)\), and for every \(2\le i\le n\) and \(1\le h\le q-1\) take the point with first coordinate \(q-1-h\), \(i\)th coordinate \(h\), and all other coordinates zero. For different points supported on the same pair of coordinates, the comparisons go in opposite directions on those two coordinates. For different active coordinates, their active coordinates give one comparison in each direction and the first coordinate contributes to at most one direction. The initial point also compares in each direction exactly once with every other point. Thus the family is \(\{1\}\)-close and has \((q-1)(n-1)+1\) elements. This is a minor variant of the authors' construction, showing that the order of growth is optimal. The case \(q=1\) is trivial.
+
+\section*{Related Work}
+The Boolean case, including the use of ordering by set size in linear-algebraic estimates, is already treated by Nagy and Patk\'os \cite{nagypatkos2021}. In the grid, a coordinate comparison counts positions rather than the magnitudes of their differences, so the Boolean size-ordering argument alone does not suffice. The equal-sum extraction above provides large diagonal minors, and the residue classes recover triangularity between different sums. Related work on restricted set differences by Xu and Yip \cite{xuyip2022} and Ge, Xu and Zhao \cite{gexuzhao2026} concerns Boolean families; the restrictions there are not the grid-coordinate condition considered here. We prove the requested linear order, not the exact extremal cardinality or the optimal coefficient of \(n\).
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the comparison-matrix proof, the compatible-coordinate selection argument, and the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the full mathematical proof, the 2020 and 2021 statements, and scoped prior work, and identified the author's 2023 reprise. No human peer review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
