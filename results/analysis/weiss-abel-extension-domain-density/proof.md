@@ -114,7 +114,7 @@ A search of 2025–2026 work through 28 December 2026, including AI-assisted man
 
 ## AI Usage
 
-OpenAI Dot found the question and derived the original logarithmic integral proof. OpenAI Codex (GPT-6) found the discrete argument, revised the proof and formalized the theorem.
+OpenAI Dot found the question and derived the original logarithmic integral proof. OpenAI Codex (Astra 6.3, Max reasoning) found the discrete argument, revised the proof and formalized the theorem.
 
 ## AI Reviewers
 

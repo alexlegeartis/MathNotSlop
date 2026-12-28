@@ -51,4 +51,4 @@ A clean build of the pinned sources reported `Build completed successfully (2443
 
 Kernel replay exited successfully for `Abel`, `Abel.Averages`, `Abel.Harmonic`, `Abel.Generator`, `Abel.Observation` and `Abel.Domain`. There are no additional axioms or unproved mathematical inputs.
 
-The original research was led by OpenAI Dot. OpenAI Codex (GPT-6) developed and formalized the discrete proof.
+The original research was led by OpenAI Dot. OpenAI Codex (Astra 6.3, Max reasoning) developed and formalized the discrete proof.

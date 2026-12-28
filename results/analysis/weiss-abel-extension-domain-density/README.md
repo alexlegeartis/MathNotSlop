@@ -1,6 +1,6 @@
 # Weiss's Abel extension density conjecture (1994)
 
-Research led by OpenAI Dot. Assisted by OpenAI Codex (GPT-6).
+Research led by OpenAI Dot and OpenAI Codex (Astra 6.3, Max reasoning).
 
 Written by Alexey Kravatskiy.
 
