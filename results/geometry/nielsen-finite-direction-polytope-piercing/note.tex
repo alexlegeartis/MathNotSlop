@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Uniform piercing of finite-direction polytopes (1998)},pdfauthor={Alexey Kravatskiy}}
+\title{Uniform piercing of finite-direction polytopes (1998)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nielsen asked whether every pairwise intersecting family of polytopes whose facet normals belong to a fixed finite set admits a transversal with cardinality bounded in terms of the number of allowed normals alone. We prove that it does, even for an arbitrary infinite family and in arbitrary dimension. The argument reduces simultaneous feasibility of the halfspace inequalities to finitely many positive linear dependencies. Each dependency leads to a family of homothetic simplices for which an elementary finite grid suffices; the labels from these grids are combined using Farkas' lemma.
+\end{abstract}
+
+\section{The question}
+In the 1998 conference paper \cite[Section~3.2.3, p.~7]{nielsen1998}, Nielsen asks \textquotedblleft whether \(\mathcal G(2,c)\) is bounded or not (assuming \(c\) as a constant parameter) for arbitrary infinitely many \(c\)-oriented polytopes.\textquotedblright\ The same question appears in the \href{https://www.lix.polytechnique.fr/\string~nielsen/PiercingBoxes/2001-J-TCS-PiercingOrientedPolygons.pdf\#page=10}{2001 journal version} \cite[Section~3.2.3, p.~26]{nielsen2001}. Here \(\mathcal G(2,c)\) denotes the Gallai number, namely the uniform number of points needed to pierce a pairwise intersecting family. To be \(c\)-oriented means that all members are intersections of translates of halfspaces from a common family of \(c\) one-sided directions; the intersections are bounded. This is the general case after the known results for fat objects, homothets and translates. Section~3.2 of the journal article concerns arbitrary dimension, although the paper's main algorithm is planar.
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge 1\) and \(c\ge2\), and fix nonzero vectors \(a_1,\ldots,a_c\in\mathbb R^d\). Let \(\mathcal P\) be any pairwise intersecting family of nonempty compact polytopes of the form
+\[
+ P_i=\{x\in\mathbb R^d:a_j\cdot x\le b_{ij},\quad 1\le j\le c\}.
+\]
+There are at most
+\[
+ M(c)=\left((4c^2+1)^{c-1}\right)^{2^c}
+\]
+points that pierce all members of \(\mathcal P\).
+\end{theorem}
+
+The number \(M(c)\) is independent of \(d\), the vectors \(a_j\), and the number of members of the family. For a polytope defined using only some of the allowed directions, inequalities for the missing directions may be added redundantly using its finite supporting values. In positive dimension no nonempty bounded polytope is defined by a single halfspace, so \(c=1\) is vacuous. We do not seek the optimal dependence on \(c\).
+
+\section{A grid lemma for simplices}
+
+\begin{lemma}\label{lem:grid}
+Let \(r\ge2\) and \(H=\{y\in\mathbb R^r:\sum_{j=1}^r y_j=0\}\).
+Every finite pairwise intersecting family of nonempty simplices
+\[
+ S_i=\{y\in H:y_j\le h_{ij},\quad 1\le j\le r\},
+ \qquad h_i\in\mathbb R^r,
+\]
+is pierced by at most \(N(r)=(4r^2+1)^{r-1}\) points.
+\end{lemma}
+
+\begin{proof}
+Put \(R_i=\sum_j h_{ij}\). For \(y\in S_i\), the coordinate slacks \(h_{ij}-y_j\) are nonnegative and sum to \(R_i\). In particular \(R_i\ge0\), and \(S_i\) is a singleton if \(R_i=0\). Choose \(S_0\) with minimal \(R_0\). If \(R_0=0\), its unique point lies in every \(S_i\), by pairwise intersection. Otherwise apply a common dilation to arrange \(R_0=1\), so \(R_i\ge1\) for all \(i\).
+
+For every \(i\), choose \(y_i\in S_i\cap S_0\). Its slacks in \(S_0\) sum to \(1\), hence \(\lVert y_i-h_0\rVert_\infty\le1\). The center
+\[
+ u_i=h_i-\frac{R_i}{r}\mathbf 1\in H
+\]
+has slack \(R_i/r\) in each inequality of \(S_i\). Move a fraction \(1/R_i\) of the way from \(y_i\) to \(u_i\), setting
+\[
+ z_i=(1-1/R_i)y_i+u_i/R_i.
+\]
+Every coordinate slack of \(z_i\) in \(S_i\) is at least \(1/r\).
+Since \(y_i,u_i\in S_i\) and their coordinate slacks all belong to \([0,R_i]\), we also have
+\[
+ \lVert z_i-y_i\rVert_\infty\le1,\qquad
+ \lVert z_i-h_0\rVert_\infty\le2.
+\]
+
+Consider the fixed grid in \(H\) whose first \(r-1\) coordinates have the form
+\[
+ h_{0j}+\frac{k_j}{r^2},\qquad -2r^2\le k_j\le2r^2,\quad k_j\in\mathbb Z,
+\]
+and whose last coordinate is minus the sum of the others. This grid has \(N(r)\) points. Rounding the first \(r-1\) coordinates of \(z_i\) to the nearest grid values gives errors at most \(1/(2r^2)\); the last coordinate has error at most \((r-1)/(2r^2)\). Each error is strictly smaller than \(1/r\), so the resulting point still lies in \(S_i\). The same fixed grid therefore pierces every \(S_i\). Undo the common dilation.
+\end{proof}
+
+\section{Positive dependencies and a finite transversal}
+
+First assume \(\mathcal P\) is finite. Write \(A\) for the matrix with rows \(a_j^\mathsf T\), and let
+\[
+ C=\{\lambda\in\mathbb R^c:\lambda\ge0,\ A^\mathsf T\lambda=0\}.
+\]
+The following finite family of dependencies depends only on the allowed normals: let \(\Lambda\) be the vertices of the compact polyhedron
+\[
+ D=\{\lambda\in C:\textstyle\sum_{j=1}^c\lambda_j=1\}.
+\]
+For \(C=\{0\}\), take \(\Lambda=\varnothing\).
+Every element of \(C\) is a nonnegative linear combination of elements of \(\Lambda\), by normalizing each nonzero element and using the convex-hull representation of \(D\) by its vertices.
+
+For \(\lambda\in\Lambda\), let \(I_\lambda=\{j:\lambda_j>0\}\), and put \(r_\lambda=|I_\lambda|\). The vectors \((a_j,1)\), \(j\in I_\lambda\), are linearly independent. Indeed, a nonzero linear dependence would permit a sufficiently small perturbation of \(\lambda\) in both opposite directions while retaining its nonnegative entries, the equation \(A^\mathsf T\lambda=0\), and coordinate sum \(1\). This contradicts extremality in \(D\). It follows that \(r_\lambda\le\min(c,d+1)\), and a vertex is uniquely determined by its support. Since each \(a_j\ne0\), \(r_\lambda\ge2\). In particular \(|\Lambda|\le2^c\).
+
+For each \(\lambda\in\Lambda\) consider the hyperplane
+\[
+ H_\lambda=\{y\in\mathbb R^{I_\lambda}:
+                   \textstyle\sum_{j\in I_\lambda}y_j=0\}
+\]
+and the family
+\[
+ S_i^\lambda=\{y\in H_\lambda:y_j\le\lambda_jb_{ij}
+                    \quad(j\in I_\lambda)\}.
+\]
+If \(x\in P_i\), then \(y_j=\lambda_j a_j\cdot x\) belongs to \(S_i^\lambda\); this follows from \(A^\mathsf T\lambda=0\). The image of a point in \(P_i\cap P_k\) similarly belongs to \(S_i^\lambda\cap S_k^\lambda\). Thus the family consists of nonempty pairwise intersecting simplices, including possibly singletons. No assumption of surjectivity of the map \(x\mapsto y\) is needed.
+
+By Lemma~\ref{lem:grid}, for each \(\lambda\) there is a fixed list of at most \(N(r_\lambda)\) piercing points for the family \(S_i^\lambda\). Label \(P_i\) by the choice of one such point lying in \(S_i^\lambda\), for each \(\lambda\). Partition the original family by its resulting vectors of labels. There are at most
+\[
+ \prod_{\lambda\in\Lambda}N(r_\lambda)
+       \le \left((4c^2+1)^{c-1}\right)^{2^c}
+\]
+nonempty classes, with the empty product interpreted as \(1\).
+
+We claim that the polytopes in each nonempty class \(J\) have a common point.
+Put \(m_j=\min_{i\in J}b_{ij}\). For every \(\lambda\in\Lambda\), the common label supplies a point \(y\in H_\lambda\) satisfying
+\[
+ y_j\le\lambda_jb_{ij}\quad(i\in J,\ j\in I_\lambda),
+ \qquad\text{hence}\qquad y_j\le\lambda_jm_j.
+\]
+Summing yields \(0\le\lambda\cdot m\).
+Every element of \(C\) is a nonnegative combination of these dependencies, so \(\eta\cdot m\ge0\) for all \(\eta\in C\).
+The classical Farkas lemma \cite{schrijver1986} says that \(Ax\le m\) is feasible precisely when \(\eta\cdot m\ge0\) for every nonnegative \(\eta\) with \(A^\mathsf T\eta=0\). The condition just proved therefore supplies \(x\) lying in every \(P_i\), \(i\in J\). One point for each nonempty class gives the claimed finite transversal.
+
+\section{Infinite families}
+
+Let \(X=\mathbb R^d\cup\{\infty\}\) be the one-point compactification, and \(M=M(c)\).
+For a member \(P_i\) of the given arbitrary family, define
+\[
+ Z_i=\{(x_1,\ldots,x_M)\in X^M:
+                      x_j\in P_i\text{ for some }1\le j\le M\}.
+\]
+Because \(P_i\) is compact in \(\mathbb R^d\), it is a closed subset of \(X\) not containing \(\infty\). The set \(Z_i\) is closed in the compact space \(X^M\), being a finite union of inverse images of \(P_i\) under coordinate projections. For every finite subfamily, the finite result gives a piercing tuple, padded by \(\infty\) if necessary. Thus the family of closed sets \(Z_i\) has the finite intersection property. Its intersection in \(X^M\) is nonempty. Remove all occurrences of \(\infty\) and any repetitions from a tuple in that intersection; the remaining at most \(M\) points pierce every \(P_i\).
+
+This proves Theorem~\ref{thm:main} and answers the question affirmatively. No common bound on the diameters of the members, and no countability assumption, is needed.
+
+\section*{Related Work}
+Nielsen's Section~3.2.2 credits Grünbaum \cite{grunbaum1959} for the boundedness in the homothetic case. Fat objects and translates are other proper subcases already discussed by Nielsen. In \cite{nielsen2000} and the later work of Mandal et al.\ \cite{mandal2012}, a symbolic Gallai number remains in the relevant bounds. Bazargani, Biniaz and Bose \cite[Corollary~1]{bazargani2022} give an \(O(\alpha)\) bound for pairwise intersecting planar \(c\)-oriented \(\alpha\)-fat polygons, retaining a fatness assumption. The present argument imposes no such restriction: it uses the positive dependencies of the common normals and a uniform bound for each associated simplex family. The bound \(M(c)\) is a sufficient bound, not a sharp estimate. No algorithmic optimality or bound for polytopes whose orientations vary arbitrarily is asserted.
+
+\section*{AI Usage}
+OpenAI Dot developed the reduction to positive dependencies, the grid argument, and the mathematical proof, and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the full argument, including the compactness step, and directly inspected both archived original question pages (1998 and 2001). A scoped literature and priority search did not identify an earlier answer to the unrestricted question among the sources examined. No exhaustive priority guarantee, human peer review, or formal proof-assistant verification is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
