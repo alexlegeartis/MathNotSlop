@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Maximal Subrepetitions in Binary Words: a Sharp Order Bound (2015)},pdfauthor={Alexey Kravatskiy}}
+\title{Maximal Subrepetitions in Binary Words: a Sharp Order Bound (2015)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Crochemore, Kolpakov and Kucherov asked whether their upper bound \(O(n/\delta)\) on maximal \(\delta\)-subrepetition occurrences is asymptotically tight over a fixed alphabet. We answer affirmatively for the binary alphabet, with absolute constants uniformly in the natural two-parameter range. For \(0<\delta\le 1/2\) the exact order, including quadratic saturation when \(\delta<1/n\), is \(\Theta(n\min\{n,1/\delta\})\).
+\end{abstract}
+
+\section{The question}
+
+A positive integer \(p\le |v|\) is a period of a word \(v\) if \(v_i=v_{i+p}\) whenever both indices are in the word. Let \(p(v)\) be its least period and \(e(v)=|v|/p(v)\) its exponent. For \(0<\delta<1\), a \(\delta\)-subrepetition in a word \(W\) is a factor occurrence \(v=W[i..j]\) with \(1+\delta\le e(v)<2\). It is maximal if neither a left nor a right extension by one letter, when available, retains its least period. Occurrences are distinguished by their intervals, not by their word contents.
+
+Crochemore, Kolpakov and Kucherov proved that every length-\(n\) word has \(O(n/\delta)\) maximal \(\delta\)-subrepetitions, and gave matching examples over unbounded alphabets for \(\delta\le1/2\) \cite[Corollary~3, p.~9]{ckk2015}. In their conclusion \cite[p.~19]{ckk2015}, they ask whether the bound is asymptotically sharp for a constant-size alphabet. The journal version \cite[\S5]{ckk2019} repeats this question. We prove that an alphabet of two letters suffices.
+
+\begin{theorem}
+Let \(M_2(n,\delta)\) denote the largest possible number of maximal \(\delta\)-subrepetition occurrences in a binary word of length \(n\). There are absolute constants \(c,C>0\) such that, for every \(n\ge8\) and \(0<\delta\le1/2\),
+\[
+ c n\min\{n,1/\delta\}\le M_2(n,\delta)
+       \le C n\min\{n,1/\delta\}.
+\]
+Moreover, if \(1/2<\delta<1\) and \(n\ge8/(1-\delta)\), then
+\[
+ c n/\delta\le M_2(n,\delta)\le C n/\delta.
+\]
+In particular, the bound is sharp for every fixed \(0<\delta<1\) as \(n\to\infty\), and uniformly when \(1/n\le\delta\le1-8/n\).
+\end{theorem}
+
+The upper estimates follow from \cite[Corollary~3]{ckk2015} and the trivial bound \(n(n+1)/2\) on the number of interval occurrences. We prove the lower estimates. The restriction close to \(\delta=1\) is meaningful: since the period and length are integers and the exponent is strictly below \(2\), no such factor can have exponent greater than \(2-1/n\).
+
+\section{A uniform border estimate}
+
+A proper border of a length-\(L\) word is a nonempty prefix which coincides with a suffix of the same length less than \(L\). The longest proper border has length \(L-p(v)\) when \(p(v)<L\).
+
+\begin{lemma}
+For every \(L\ge3\), a uniformly random binary word of length \(L\) has longest proper border of length one with probability at least \(1/32\).
+\end{lemma}
+
+\begin{proof}
+For \(1\le\ell<L\) let \(B_\ell\) be the event of a border of length \(\ell\). The period \(L-\ell\) gives exactly \(L-\ell\) independent residue-class chains of positions, even when the prefix and suffix overlap. Thus
+\[
+ \Pr(B_\ell)=2^{-\ell},\qquad \Pr(B_1)=\tfrac12.
+\]
+Conditioning on \(B_1\) gives \(\Pr(B_\ell\mid B_1)\le2^{1-\ell}\). For \(3\le L\le5\), summing over \(2\le\ell<L\) gives at most \(7/8\).
+
+For \(L\ge6\), the event that the first and last three letters are all equal lies in \(B_1\cap B_2\cap B_3\) and has unconditional probability \(1/32\). Consequently
+\[
+ \Pr(B_2\cap B_3\mid B_1)\ge\tfrac1{16}.
+\]
+Grouping \(B_2,B_3\) before applying the union bound,
+\[
+ \Pr\left(\bigcup_{\ell=2}^{L-1} B_\ell\mid B_1\right)
+ \le \sum_{\ell=2}^{L-1}2^{1-\ell}-\tfrac1{16}
+ \le\tfrac{15}{16}.
+\]
+Multiplication by \(\Pr(B_1)=1/2\) proves the estimate.
+\end{proof}
+
+The lemma is a coarse elementary form of classical border-distribution estimates; we include it for a self-contained argument.
+
+\section{The lower estimates}
+
+\paragraph{The range \(0<\delta\le1/2\).}
+Let \(W\) be a uniformly random binary word of length \(n\), and set
+\[
+ M=\min\{\lfloor1/\delta\rfloor,\lfloor n/2\rfloor\}.
+\]
+For each \(2\le p\le M\) and each strictly interior factor
+\(W[i..i+p]\), its least period is exactly \(p\) with probability at least \(1/32\), by the lemma. Its exponent is then \(1+1/p\in[1+\delta,2)\).
+
+Given the entire factor, the letters \(W[i-1]\) and \(W[i+p+1]\) are independent fair bits. Period \(p\) persists to the left exactly when the preceding letter equals \(W[i+p-1]\), and persists to the right exactly when the following letter equals \(W[i+1]\). Both extensions fail with conditional probability \(1/4\). An extension having period \(p\) cannot acquire a smaller least period, since a smaller period of the extension would also be a period of the original factor. Thus the occurrence is a maximal \(\delta\)-subrepetition with probability at least \(1/128\).
+
+There are \(n-p-2\ge n/4\) strictly interior occurrences for each chosen \(p\), and for \(n\ge8\),
+\[
+ M-1\ge\tfrac18\min\{n,1/\delta\}.
+\]
+All these intervals are distinct. Linearity of expectation, not independence between different intervals, gives
+\[
+ \mathbb{E}[\text{number of such maximal subrepetitions}]
+ \ge\frac{n\min\{n,1/\delta\}}{4096}.
+\]
+At least one binary word attains this bound.
+
+\paragraph{The range \(1/2<\delta<1\).}
+Take \(W=0^a1\,0^b\) with \(a+b=n-1\) and \(|a-b|\le1\).
+For each integer
+\[
+ \left\lceil\frac{1}{1-\delta}\right\rceil
+ \le p\le \min(a,b)+1=\left\lfloor\frac{n+1}{2}\right\rfloor
+\]
+consider the centered occurrence \(0^{p-1}1\,0^{p-1}\).
+Its longest proper border consists of \(p-1\) zeros: any longer proper border would contain the unique \(1\) in both prefix and suffix at different relative positions. Hence its least period is \(p\), and its exponent is \(2-1/p\in[1+\delta,2)\).
+Any existing one-letter extension fails to have period \(p\), because the additional zero is compared with the central \(1\) at distance \(p\). These distinct occurrences are all maximal.
+
+When \(n\ge8/(1-\delta)\), the displayed integer interval contains at least \(n/4\) choices. Since \(\delta>1/2\), this gives \(M_2(n,\delta)\ge n/(8\delta)\). This completes the proof of the theorem with, for example, \(c=1/4096\).
+
+\section*{Related Work}
+Harborth \cite[Eq.~(36)]{harborth1974}, as credited by Holub and Shallit \cite[\S4.2, Theorem~8]{holub2016}, had already given the binary recurrence for words with longest border one. Holub and Shallit establish more precise border-distribution formulas and limiting probabilities, so their results can replace the elementary lemma. The issue here is the positional count of \emph{maximal} subrepetitions: the independent exterior-letter conditions and summation over periods turn a border probability into the required lower bound.
+
+Ordinary gapped-repeat statistics \cite{duchon2017} concern occurrences where the chosen period need not be the minimum period of the factor, and therefore do not directly give the desired subrepetition count. Kolpakov's subsequent algorithm \cite{kolpakov2022} works over polynomially bounded integer alphabets. Pape-Lange \cite[\S5.1.4, p.~50]{papelange2023} notes tightness for unbounded alphabets; his distinct-factor bounds in compressed strings use a different counting parameter. The present theorem concerns positional occurrences over a fixed two-letter alphabet. We make no claim about the adjacent conjectures on the exact number of gapped repeats.
+
+\section*{AI Usage}
+OpenAI Dot developed the positional counting argument, the maximality conditions and the large-\(\delta\) construction, and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the original preprint and journal question, the border and maximality arguments, the parameter ranges, and scoped prior work. No human peer review or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
