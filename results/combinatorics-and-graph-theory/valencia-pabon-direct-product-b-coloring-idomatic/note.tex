@@ -1,0 +1,75 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A non-idomatic maximum b-coloring of a connected product of complete graphs (2010)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Valencia-Pabon's 2010 conjecture that every b-coloring of a direct product of complete graphs is idomatic. The connected 4-regular graph $K_2\times K_3\times K_3$ has a five-color b-coloring, attaining the degree upper bound, in which one color class is not dominating. A coordinate projection extends the counterexample to products with more factors.
+\end{abstract}
+\section{Question}
+Valencia-Pabon~\cite[Conjecture~1, p.~100]{vp2010} conjectured that every $b$-coloring of $\prod_{i=1}^{k}K_{n_i}$, with $k,n_i\ge2$, is an idomatic partition. The question also appears in the author's 2010 workshop slides~\cite[p.~82]{vpslides}. In the direct product, two vertices are adjacent exactly when they differ in every coordinate. A proper coloring is a $b$-coloring if each color has at least one vertex adjacent to every other color; it is idomatic (also called a fall-coloring) if every vertex has that property. The two-factor case is established in the original article and also in later work of Silva~\cite[Theorem~4]{silva}. The latter discusses a three-factor fall-coloring; it is not a counterexample to the conjecture.
+
+\begin{slopquestion}
+\emph{Paraphrase.} Is every $b$-coloring of a direct product of complete graphs idomatic?
+\slopquestionsource{Valencia-Pabon (2010), Conjecture~1, p.~100~\cite{vp2010}; \href{https://lipn.fr/~cb/Seminaires/Slides/valenciapabon.pdf\#page=82}{author's CALIN slides, p.~82}~\cite{vpslides}.}
+\end{slopquestion}
+The conjecture as literally stated allows disconnected graphs. Already $K_2\times K_2\times K_3$ consists of two copies of $C_6$: fixing the parity of the first two binary coordinates gives one component, with adjacency between its two layers except for matching third coordinates. On one cycle color cyclically $1,2,3,1,2,3$, and on the other alternate colors $1,2$. This gives a three-color $b$-coloring that is not idomatic. The following connected example also attains the greatest possible number of colors.
+
+\section{Connected counterexample}
+\begin{theorem}
+The connected four-regular graph $K_2\times K_3\times K_3$ has a five-color $b$-coloring that is not idomatic. In particular its $b$-chromatic number is five.
+\end{theorem}
+\begin{proof}
+Write vertices as $(e,i,j)$, with $e\in\{0,1\}$ and $i,j\in\{0,1,2\}$. Every vertex has four neighbors in the opposite layer. Any two vertices in layer zero have a common neighbor in layer one: choose each of the two ternary coordinates different from both corresponding coordinates. Every vertex in layer one has neighbors in layer zero. Thus the graph is connected.
+
+Use the following color matrices for layers zero and one, respectively:
+\[
+ A=\begin{pmatrix}5&3&2\\4&2&3\\1&2&5\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}4&2&3\\1&3&4\\5&1&1\end{pmatrix}.
+\]
+Rows and columns are indexed by $0,1,2$. The neighbors of a vertex correspond to deleting its row and column in the opposite layer. Listing their colors in sorted order gives the following tables (each four-digit string denotes four colors, with repetitions):
+\[
+ N_A=\begin{pmatrix}1134&1145&1135\\1123&1345&1245\\2334&1344&1234\end{pmatrix},
+ \qquad
+ N_B=\begin{pmatrix}2235&1345&1224\\2235&1255&1235\\2233&2345&2345\end{pmatrix}.
+\]
+No entry contains the color of its own vertex, so the coloring is proper. A vertex adjacent to every other color is supplied for each color by
+\[
+\begin{array}{c|c|c}
+\text{color}&\text{vertex}&\text{neighbor colors}\\ \hline
+1&(1,2,1)&2345\\
+2&(0,1,1)&1345\\
+3&(0,1,2)&1245\\
+4&(1,1,2)&1235\\
+5&(0,2,2)&1234
+\end{array}
+\]
+Hence this is a $b$-coloring. Its five colors attain the degree upper bound $\Delta+1=5$, since a $b$-vertex in a coloring with $q$ colors has at least $q-1$ neighbors. But $(0,0,0)$ has color five and sees only colors one, three and four; in particular color class two is not dominating. This proves the theorem.
+\end{proof}
+
+\section{More factors}
+\begin{corollary}
+For every $k\ge3$ and $n_4,\ldots,n_k\ge2$, the product $K_2\times K_3\times K_3\times\prod_{i=4}^{k} K_{n_i}$ has a five-color $b$-coloring that is not idomatic. It is connected when all appended orders are at least three.
+\end{corollary}
+\begin{proof}
+Color by the first three coordinates, ignoring the rest. Adjacent vertices project to adjacent vertices, proving properness. For each of the five displayed $b$-vertices, each lift can reach a vertex of every other color by choosing an original neighbor and any distinct value in each appended coordinate. A lift of $(0,0,0)$ still sees no vertex of color two, since projection preserves adjacency. If all appended orders are at least three, the common-neighbor argument for pairs in layer zero extends to all the nonbinary coordinates; all vertices in the other layer have neighbors. The five-color coloring need not be maximal in the larger products.
+\end{proof}
+
+\section*{Related Work}
+The two-factor theorem of Valencia-Pabon~\cite{vp2010} and Silva~\cite[Theorem~4]{silva} does not imply the conjecture for three factors. Silva's example of a six-color fall-coloring of $K_2\times K_3\times K_4$ is not a counterexample. Our contribution is the connected maximum-color witness; the lift does not count as a separate question. We do not classify idomatic partitions.
+\section*{AI Usage}
+An OpenAI research agent found the finite coloring, verified its entries and proved the product extension, and screened primary and later literature.
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the original indexed journal statement and the author's workshop slides, every neighbor entry, connectedness, maximality, the lift, and relevant later work. The review also identified a simpler disconnected example, which is distinguished from the connected result. No Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

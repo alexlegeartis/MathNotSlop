@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Enumerating Interval Orders by Width (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Enumerating Interval Orders by Width (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Keller and Young asked for an enumeration of interval orders (or semiorders) by width. For every fixed width bound $w\geq1$ we give an explicit rational generating function for the numbers of unlabeled interval orders on $n$ elements, using a matrix indexed by the $2^{w-1}$ compositions of total at most $w-1$. A specialization recovers the classical bounded-height Dyck-path enumeration of semiorders.
+\end{abstract}
+
+\section*{Question and result}
+In the final section of their preprint \cite[p.~25]{keller2018}, reproduced in the journal paper \cite[p.~29]{keller2020}, Keller and Young ask for an enumeration of interval orders or semiorders by width. We count isomorphism classes throughout. An interval order is a finite poset admitting a representation by closed intervals, with $p<q$ precisely when the interval for $p$ ends strictly before the interval for $q$ starts. Equivalently, it is an induced-$(2+2)$-free poset. Its width is its largest antichain size.
+
+\begin{slopquestion}
+\emph{Paraphrase.} How many interval orders (or semiorders) have a prescribed width?
+\slopquestionsource{Keller and Young, Open Questions, \href{https://arxiv.org/pdf/1801.00501v1\#page=25}{preprint p.~25 (2018)}~\cite{keller2018}; journal p.~29~\cite{keller2020}.}
+\end{slopquestion}
+Write $I(n,w)$ for the number of $n$-element interval orders of width at most $w$, and put $I_w(x)=\sum_{n\geq0}I(n,w)x^n$.
+
+\begin{theorem}
+Set $I_0(x)=1$. For $w\geq1$, let $\mathcal C_w$ be the set of compositions of total at most $w-1$, including the empty composition $e$. Its cardinality is $2^{w-1}$. For a tuple $v$ of nonnegative integers, let $\operatorname{red}(v)$ delete all zero entries.
+
+Define a polynomial matrix $M_w$ indexed by $\mathcal C_w$ as follows. For each state $a=(a_1,\ldots,a_k)$, each integer $1\leq s\leq w-\sum_i a_i$, and each tuple $c$ satisfying
+\[
+ b=(a_1,\ldots,a_k,s),\qquad 0\leq c_i\leq b_i,\qquad \sum_i c_i\geq1,
+\]
+add $x^s$ to the entry $(M_w)_{a,\operatorname{red}(b-c)}$. Then
+\[
+ I_w(x)=\bigl((\mathrm{Id}-M_w(x))^{-1}\bigr)_{e,e}.
+\]
+In particular, $I_w$ is rational for every $w$, and the series for exact width $w\geq1$ is $I_w-I_{w-1}$.
+\end{theorem}
+
+\section*{Proof}
+\paragraph{Canonical intervals.}
+We use the classical canonical integer interval representation, equivalently a Fishburn matrix \cite{fishburn,bcdk}. For completeness, if the distinct strict downsets of a nonempty interval order are
+\[
+ \varnothing=D_1\subsetneq D_2\subsetneq\cdots\subsetneq D_m,
+\]
+assign to an element $p$ the interval $[\ell(p),r(p)]$, where $D(p)=D_{\ell(p)}$ and $r(p)$ is the largest index $j$ such that $p\notin D_j$. Downsets of an interval order are nested, $r(p)\geq\ell(p)$, and $p<q$ iff $r(p)<\ell(q)$. All left endpoints occur by definition. For $j<m$, any element of $D_{j+1}\setminus D_j$ has right endpoint $j$; a maximal element has right endpoint $m$.
+
+Conversely, an interval multiset with endpoints $1,\ldots,m$ in which each integer occurs both as a left and as a right endpoint gives an interval order. Its downsets are exactly the sets of intervals ending before each integer, which are distinct by the endpoint conditions. The construction recovers the original multiset. Thus the representation is unique up to isomorphism, and repeated identical intervals are allowed. The empty order has the empty representation.
+
+An antichain is a pairwise-intersecting family of intervals. By the elementary intersection property of intervals, such a family has a common point, which may be chosen integer in the canonical representation. The width is therefore the maximum number of interval copies containing an integer endpoint. 
+
+\paragraph{The sweep.}
+Process the endpoints from left to right. Immediately after an endpoint, record the multiplicities of intervals still open, grouped by distinct left endpoints in increasing order. Omit exhausted groups. Thus the record is a composition. At the next endpoint, introduce $s\geq1$ intervals to ensure that the left endpoint occurs, appending their multiplicity to the record $a$. Before closing any interval, there are exactly $\sum_i a_i+s$ intervals containing the current endpoint, so impose the stated width bound on $s$. Choose the multiplicity $c_i$ of each group ending there, with at least one interval ending. This is exactly the transition in the theorem. Since at least one interval closes, the remaining total is at most $w-1$.
+
+There is no binomial factor for a closure choice: intervals with equal left and right endpoints are indistinguishable. Distinct tuples producing the same reduced state must nevertheless be counted separately. A complete walk from $e$ to $e$ reconstructs a unique multiset by retaining the actual left endpoint of each group and recording the chosen number ending at each step. Conversely the multiset specifies each such choice. Every walk may revisit $e$ at an intermediate endpoint, and the empty walk represents the empty order.
+
+The weight of a walk is $x^n$, where $n$ is the total number of intervals introduced. The number of compositions of $t\geq1$ is $2^{t-1}$, so $|\mathcal C_w|=2^{w-1}$. Since every transition has positive degree, the sum of all weighted walks equals the indicated entry of $\sum_{j\geq0}M_w^j=(\mathrm{Id}-M_w)^{-1}$. The determinant of $\mathrm{Id}-M_w$ has constant term one, proving rationality. The exact-width formula follows by subtraction. \hfill$\square$
+
+Consequently the full bivariate size-width series is
+\[
+ 1+\sum_{w\geq1}y^w\bigl(I_w(x)-I_{w-1}(x)\bigr).
+\]
+Its coefficients are well defined because width never exceeds size. For example $I_1=1/(1-x)$, and
+\[
+ M_2=\begin{pmatrix}x+x^2&x^2\\x&2x\end{pmatrix},
+ \qquad
+ I_2=\frac{1-2x}{(1-x)(1-2x-x^2)}.
+\]
+The width-two formula is already known from Stanley \cite[Theorem~3.4]{stanley2012}.
+
+\section*{Semiorders: the classical specialization}
+The characterization in \cite[Lemma~4]{keller2020} says that a canonical interval representation is a semiorder iff no interval strictly contains another at both endpoints. Indeed a chain of three elements together with a fourth incomparable to all forces the fourth interval strictly to contain the middle interval. Conversely, for strictly nested $[a,b]\supset[c,d]$ with $a<c\leq d<b$, choose an interval ending at $c-1$ and one starting at $d+1$. Together with the nested intervals these give an induced $3+1$. Both witnesses exist by the endpoint conditions. Thus the criterion follows from the usual forbidden-subposet characterization of semiorders.
+
+The sweep must accordingly close intervals in increasing order of their left endpoints: closing a later-starting interval while an earlier-starting one remains open would create strict nesting. Conversely this rule excludes all such nesting. For each given positive number $h$ of closures the multiplicity tuple is unique. Recording $s$ up-steps and then $h$ down-steps at each endpoint gives precisely a Dyck path of semilength $n$ and height at most $w$. The correspondence is invertible by the unique grouping into consecutive positive up-runs and down-runs, and the increasing-left-endpoint closure rule. Thus the series $S_w$ for semiorders satisfies the classical recurrence
+\[
+ S_0=1,\qquad S_w=1+xS_{w-1}S_w
+ \quad\text{or equivalently}\quad
+ S_w=\frac1{1-xS_{w-1}}\quad(w\geq1).
+\]
+In particular $S_w-S_{w-1}$ counts semiorders of exact width $w$. This specialization is included for completeness, not as a new enumeration.
+
+\section*{Related Work}
+The canonical representation is classical \cite{fishburn,bcdk}. Engel Shaposhnik \cite[Chapter~2]{engel2016} gives the same up-run/down-run Dyck-path projection and identifies the peak heights with interval overlaps (Definition~2.2.1 and Corollary~2.2.2), counts antichains of individual interval orders (Theorem~1.1.2), and establishes the inverse for semiorders (Lemma~2.3.1 and Proposition~2.3.2). These earlier descriptions, including the semiorder--Dyck-path bijection and its immediate bounded-height specialization, are not new here. Counting all antichains of a given cardinality across orders is different from counting the orders according to their maximum antichain cardinality. The contribution above is the composition-indexed finite rational generating function for arbitrary bounded width in the general interval-order class, while the width-two case was already established by Stanley \cite{stanley2012}. Gowravaram's earlier Problem~6.1 \cite[p.~16]{gowravaram2013} concerns the broader problem of avoiding an arbitrary induced pattern containing a three-element antichain, with numerical data including pure antichain avoidance; the present theorem addresses the pure antichain cases, not that entire problem.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite-state formulation and assisted in producing the proof and consulting the sources.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical argument, original question, and relevant previous results. No absolute priority or formal verification claim is made.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

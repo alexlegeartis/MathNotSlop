@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={An Infinite Family of Wilf-Equivalences in Interval Orders (2013)},pdfauthor={Alexey Kravatskiy}}
+\title{An Infinite Family of Wilf-Equivalences in Interval Orders (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gowravaram conjectured that the disjoint union of a two-element chain and a two-element antichain is Wilf-equivalent to the diamond among interval orders. He also asked for further nontrivial equivalences. We prove that, for every $k\geq1$, the disjoint union of a two-element chain and a $k$-element antichain is Wilf-equivalent to the ordinal sum of a singleton, a $k$-element antichain and a singleton. The proof gives a common rational generating function through an exact matrix identity; at $k=2$ it confirms the conjecture, and the cases $k\geq3$ provide further equivalences.
+\end{abstract}
+
+\section*{Question and theorem}
+Gowravaram's 2013 research paper \cite[p.~17]{gowravaram2013} poses Conjecture~6.3, the Wilf-equivalence of $2+1+1$ and the diamond, within the $(2+2)$-free posets. Open Problem~6.4 asks for other nontrivial equivalences. We count unlabeled interval orders, equivalently induced-$(2+2)$-free posets, and every forbidden pattern is induced. Write $\sqcup$ for disjoint poset union, $\oplus$ for ordinal sum, $C_2$ for the two-element chain, and $A_k$ for the $k$-element antichain.
+
+\begin{slopquestion}
+\emph{Paraphrase.} Are the disjoint union of a two-element chain and two singletons, and the diamond, Wilf-equivalent in interval orders? Are there other nontrivial Wilf-equivalences?
+\slopquestionsource{Gowravaram (2013), \href{https://math.mit.edu/research/highschool/primes/materials/2013/Gowravaram.pdf\#page=17}{p.~17}, Conjecture~6.3 and Open Problem~6.4~\cite{gowravaram2013}.}
+\end{slopquestion}
+\begin{theorem}
+For every $k\geq1$, the patterns
+\[
+ Q_k=C_2\sqcup A_k,\qquad P_k=1\oplus A_k\oplus1
+\]
+are Wilf-equivalent in interval orders: the numbers of $n$-element interval orders avoiding them agree for every $n\geq0$. Their common generating function is rational, with an explicit representation by matrices of order $2^{k-1}$. In particular, at $k=2$ it is
+\[
+ \frac{(1-x)(1-3x)}{1-5x+6x^2-x^3}.
+\]
+\end{theorem}
+
+\section*{Proof}
+\paragraph{Canonical intervals.}
+Use the classical canonical interval multiset, equivalently a Fishburn matrix \cite{fishburn,bcdk}. Its integer endpoints are $1,\ldots,m$ and each occurs both as a left and as a right endpoint. The strict comparison is $[a,b]<[c,d]$ iff $b<c$. For completeness, list the distinct strict downsets of a nonempty interval order as $\varnothing=D_1\subsetneq\cdots\subsetneq D_m$. Assign the element $p$ endpoints $\ell(p)$ and $r(p)$, where $D(p)=D_{\ell(p)}$ and $r$ is the largest index $j$ for which $p\notin D_j$. Then $r(p)\geq\ell(p)$, and $p<q$ precisely when $r(p)<\ell(q)$. All left endpoints occur by definition. Every right endpoint $j<m$ occurs on an element of $D_{j+1}\setminus D_j$, and a maximal element has right endpoint $m$. Conversely, the downsets of the resulting multiset are exactly the sets of intervals ending before each integer, distinct by the endpoint conditions. This recovers the multiset uniquely up to isomorphism. The empty multiset represents the empty order.
+
+Let
+\[
+ g=\max_{1\leq j<m}\#\{[a,b]:a\leq j<b\},
+ \qquad
+ h=\max_{1\leq j\leq m}\#\{[a,b]:1<a\leq j\leq b<m\}.
+\]
+Counts include multiplicity, and empty maxima are zero. Avoidance of $Q_k$ is equivalent to $g<k$. Indeed, if $k$ intervals span a gap from $j$ to $j+1$, an interval ending at $j$ and one starting at $j+1$ form a chain incomparable to each of the $k$ mutually intersecting intervals. Conversely, if $[a,b]<[c,d]$ is the chain in an induced $Q_k$, every isolated interval meets both and therefore spans the gap from $b$ to $b+1$.
+
+Avoidance of $P_k$ is equivalent to $h<k$. If $k$ interior intervals, with left endpoints greater than $1$ and right endpoints less than $m$, meet at an integer, choose an interval ending one less than the smallest of their left endpoints and one starting one more than the largest of their right endpoints. These witnesses exist and give the lower and upper elements of $P_k$. Conversely the middle antichain of an induced $P_k$ consists of interior intervals, all pairwise intersecting. Their intersection contains a common integer, proving the claim.
+
+\paragraph{Two transition operations.}
+Set $U=(1-x)^{-1}$ and $L=xU=U-1$. Let $\mathcal C$ be the set of compositions of total at most $k-1$, with empty composition $e$. There are $2^{k-1}$ such states.
+
+A state $a=(a_1,\ldots,a_r)$ records multiplicities of open intervals grouped by their distinct left endpoints in increasing order; exhausted groups are omitted. Use rows for starting states and columns for ending states. Define $D$ by removing any number $d_i$ from each group, $0\leq d_i\leq a_i$, retaining only positive entries of $(a_i-d_i)$ in order. Each distinct allowable tuple contributes one to the corresponding matrix entry. No-removal gives the identity. Define $J$ by appending a positive group of size $t$ with weight $x^t$, when the resulting total is at most $k-1$. Put
+\[
+ R=L\,\mathrm{Id}+UJ,\qquad C=UD-\mathrm{Id}.
+\]
+Applications of these operations in sequence correspond to matrix products in the same order. The constant terms of $R$ and $J$ vanish.
+
+\paragraph{Counting $Q_k$-avoiding orders.}
+The maximum of the number of open intervals immediately after each endpoint equals $g$, so the condition permits at most $k-1$ pending copies. At an endpoint, first close old groups using $D$. There must be a positive number $s$ of new intervals. If none survives this endpoint, then all $s$ end there, giving total weight $\sum_{s\geq1}x^s=L$. If a positive number $t$ survives, sum over $s\geq t$ with $s-t$ ending there. Their weight is $Ux^t$, precisely $UJ$. Hence $DR$ counts the possibilities except that no interval may end at the endpoint. The forbidden cases have no old closure and $s=t>0$, represented exactly by $J$. Thus set
+\[
+ M=DR-J.
+\]
+Every coefficient counts valid detailed transitions. Keeping the original left endpoint of each group reconstructs each closed interval multiplicity uniquely from a complete walk. Conversely every canonical multiset gives its detailed walk starting and ending at $e$. There are no binomial factors for indistinguishable interval copies, but distinct removal tuples with equal reduced states count separately. Intermediate visits to $e$ and the empty walk are allowed. Each new copy contributes $x$, so the generating function for $Q_k$-avoidance is
+\[
+ F_Q=\bigl((\mathrm{Id}-M)^{-1}\bigr)_{ee}.
+\]
+This formal inverse is well defined since each endpoint introduces at least one new interval.
+
+\paragraph{Counting $P_k$-avoiding orders.}
+For $m=0,1$ there are only antichains, with total series $U$. For $m\geq2$, split the intervals into
+\[
+\begin{array}{c|c}
+\text{intervals}&\text{multiplicity}\\ \hline
+{[1,j]},\ 1\leq j<m&a_j\\
+{[i,m]},\ 1<i\leq m&b_i\\
+{[1,m]}&z
+\end{array}
+\]
+and the interior intervals $[i,j]$ with $1<i\leq j<m$. Column $1$ requires $a_1\geq1$, row $m$ requires $b_m\geq1$, and $z\geq0$ is arbitrary. Row $1$ and column $m$ are then automatically nonempty. These boundary choices give weight $L^2U$.
+
+Sweep just the interior endpoints $j=2,\ldots,m-1$. The pending groups of interior intervals form a state in $\mathcal C$. At each such endpoint, first introduce $s\geq0$ new interior copies. If $s=0$, a positive $b_j$ is required to make row $j$ nonempty, of weight $L$. If $s>0$, then $b_j$ is arbitrary, so the weighted operation is $UJ$. The cap at this stage is exactly the number of interior intervals covering $j$, as required by $h<k$. This starting operation is $R$. Next use $D$ to close interior copies. A positive closure allows arbitrary $a_j$ with weight $U$, whereas no closure requires $a_j>0$, of weight $L=U-1$. Thus the closing operation is $C$.
+
+Interior walks start and end at $e$ and reconstruct the canonical multiset together with all external multiplicities. The number of interior endpoints may be zero ($m=2$). Since $RC$ has zero constant term,
+\[
+ F_P=U+L^2U\bigl((\mathrm{Id}-RC)^{-1}\bigr)_{ee}.
+\]
+
+\paragraph{The identity.}
+By the definitions,
+\[
+ U(\mathrm{Id}-M)
+   =U\,\mathrm{Id}-UDR+UJ
+   =\mathrm{Id}+R-UDR=\mathrm{Id}-CR.
+\]
+Consequently $F_Q=U((\mathrm{Id}-CR)^{-1})_{ee}$. Expanding both formal inverses yields
+\[
+ (\mathrm{Id}-CR)^{-1}
+   =\mathrm{Id}+C(\mathrm{Id}-RC)^{-1}R.
+\]
+The row of $D$ at $e$ is the identity row; thus the row of $C$ at $e$ is $L$ times that row. The column of $J$ at $e$ is zero, so the column of $R$ at $e$ is $L$ times the identity column. Taking the $ee$ entry proves
+\[
+ F_Q=U+UL^2((\mathrm{Id}-RC)^{-1})_{ee}=F_P.
+\]
+All matrices are finite with rational entries and the denominators of the inverses have nonzero constant term. This gives the theorem and, in fact, equality of the whole distributions of $g$ and $h$ at each size.
+
+At $k=2$ the two states are $e,(1)$ and
+\[
+ D=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&x\\0&0\end{pmatrix},\qquad
+ M=\begin{pmatrix}L&xL\\L&2L\end{pmatrix}.
+\]
+The inverse's $ee$ entry equals $(1-2L)/((1-L)(1-2L)-xL^2)$, which simplifies to the asserted rational function. \hfill$\square$
+
+\section*{Related Work and scope}
+The four-element case gives Conjecture~6.3 exactly, with initial counts
+\[
+ 1,\ 1,\ 2,\ 5,\ 14,\ 42,\ 131,\ 417,\ 1341,\ldots.
+\]
+Gowravaram had already enumerated diamond avoidance \cite[Theorem~4.5]{gowravaram2013}; that enumeration is not new. The same numerical sequence occurs independently for $0123$-avoiding ascent sequences \cite[Theorem~3.3]{mansour2012}, and equality of those numerical sequences does not itself give the poset equivalence established above. For $k\geq3$ the displayed patterns are nonisomorphic and nondual (one is disconnected of height two, the other connected of height three), and also differ from the previously known families described in Gowravaram's paper. These provide further nontrivial equivalences answering Open Problem~6.4; they do not classify all Wilf-equivalences.
+
+Liu, Kitaev and Zhang \cite[p.~3]{liu2026} describe a related manuscript by Liu, Kitaev, Lv and Zhang, submitted in 2025, concerning joint avoidance of a specified list of five poset patterns. The stated list includes the diamond but not $Q_2$. The full manuscript was not available for inspection; the stated scope is different, and no absolute priority claim is made here.
+
+\section*{AI Usage}
+OpenAI Dot developed the two finite-state enumerations and the matrix identity, and assisted in producing the proof and consulting the sources.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical argument, original question, and relevant previous results. No formal verification claim is made.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+
