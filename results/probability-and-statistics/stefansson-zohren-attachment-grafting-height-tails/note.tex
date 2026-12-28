@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Height tails of attachment-and-grafting trees (2012)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Stefánsson and Zohren conjectured a reciprocal-radius upper bound for the height tail of the outgrowths from the spine of an attachment-and-grafting tree. We prove it for every admissible parameter of their unique-spine ensemble, giving the conjectured graph Hausdorff and spectral dimensions. The argument extracts a marked-two-child identity from the explicit splitting law. This implies a balanced split with probability at least a constant times $N^{-\alpha}$ in a tree of $N$ edges, and hence finite-tree height moments of order $N^{\alpha p}$ by induction. Combining the moment bound with the known outgrowth-size distribution proves the result.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.} For the attachment-and-grafting model with a unique infinite spine, establish the bound $\nu(X_R^i>0)\le (c/R)(1+o(1))$ for each fixed model parameter, where $X_R^i$ counts vertices at distance $R$ in the outgrowth at spine vertex $i$.
+\slopquestionsource{\href{https://arxiv.org/pdf/1202.5388v1\#page=24}{Stefánsson--Zohren, Conjecture (95), p.~24 (2012)}, also \href{https://arxiv.org/pdf/1202.5388v2\#page=24}{revised version}~\cite{sz2012}.}
+\end{slopquestion}
+
+\section{Parameters and result}
+Write $\nu_N$ for the distribution of the planar rooted attachment-and-grafting (AG) tree with $N$ edges and root of degree one, and $\nu$ for its infinite-tree limit~\cite{stefansson2012}. The unique-spine construction of \cite[Theorem 4.1]{stefansson2012} has $0<\alpha\le1$, $D\in\{3,4,\dots\}\cup\{\infty\}$ and $\gamma\in[0,1]$ (inactive when $D<\infty$). Set
+\[
+ \eta=-\frac{1-\alpha}{D-2}\quad(D<\infty),\qquad \eta=1-\gamma\quad(D=\infty).
+\]
+The case $\alpha=1$ is the infinite path and has no outgrowths; the case $D=\infty,\gamma=0$ is a caterpillar, with side branches only single edges. Both cases were already identified in the source. We henceforth assume $0<\alpha<1$ and $\eta<1$, applying the argument to all remaining allowed parameters. The finite growth model also permits $\alpha=0$, but the cited unique-spine construction does not; the statement here is not about that endpoint.
+
+\begin{theorem}
+For every fixed admissible unique-spine parameter, every spine vertex $i$ with outgrowth distribution as in the source, and $R\ge1$,
+\[
+ \nu(X_R^i>0)\le C/R.
+\]
+The graph Hausdorff and spectral dimensions in the sense of~\cite{sz2012} satisfy almost surely
+\[
+ d_h=1/\alpha,\qquad d_s=2/(1+\alpha).
+\]
+In the nondegenerate regime the finite-tree height $h_N$ satisfies
+$\mathbb E_{\nu_N}h_N^p\le C_p N^{\alpha p}$ for every fixed $p>0$.
+\end{theorem}
+
+\section{A positive splitting formula}
+Remove the root edge of a tree of $N\ge2$ edges and split at its neighbor into an ordered list of $L\ge1$ rooted side trees of sizes $m_j\ge1$, $\sum_jm_j=N-1$. Conditional on these sizes the trees have their respective laws $\nu_{m_j}$, by the Markov branching property~\cite[Propositions 3.1--3.2]{stefansson2012}. Introduce
+\[
+ u_m=\frac{\Gamma(m-\eta)}{\Gamma(1-\eta)\Gamma(m+1)},\quad
+ P_s=\prod_{j=0}^{s-1}(1-\alpha+j\eta),\quad P_0=1,\quad
+ G_N=\frac{\Gamma(1-\eta)\Gamma(N)}{\Gamma(N-\eta)}.
+\]
+The source's formulas (74)--(75) for the joint probability of the ordered sizes become
+\begin{equation}\label{split}
+ q_{L+1}(\mathbf m)=G_N\frac{P_{L-1}}{L!}\prod_{j=1}^L u_{m_j}
+ \left(1-\eta-\alpha+\alpha\sum_{j=1}^L\frac{m_j}{N-m_j}\right).
+\end{equation}
+For $\eta\ne0$, cancellation uses $P_s=\eta^s((1-\alpha)/\eta)_s$ with the rising factorial. For finite $D$ the first zero factor occurs at $j=D-2$, enforcing $L\le D-1$; all nonzero products are positive. At $\eta=0$ the expression follows by continuity of the finite growth law, whose normalization is positive, or directly as the nonsingular limit of the splitting formula. In particular it avoids spurious singularities from gamma factors.
+
+For fixed parameters, the gamma-ratio estimate and binomial expansion give
+\begin{equation}\label{u}
+ u_m\asymp m^{-1-\eta},\qquad G_N\asymp N^\eta,\qquad
+ U(z)=\sum_{m\ge1}u_mz^m=
+ \begin{cases}(1-(1-z)^\eta)/\eta,&\eta\ne0,\\-\log(1-z),&\eta=0.\end{cases}
+\end{equation}
+The bracket of~\eqref{split} is at least $1-\eta-\alpha/N$, since
+$\sum_jm_j/(N-m_j)\ge(N-1)/N$. It is therefore at least $(1-\eta)/2$ for all large $N$.
+
+\section{Two marked children}
+Set $b=1-\alpha+\eta\ge0$. Summing over choices of two ordered distinct child positions multiplies the arity weight of~\eqref{split} by $L(L-1)$. The generating function of all remaining sizes has the exact expansion
+\begin{align}
+ \sum_{L\ge2}\frac{P_{L-1}}{(L-2)!}U(z)^{L-2}
+ &=(1-\alpha)\sum_{s\ge0}\frac{\prod_{j=1}^{s}(1-\alpha+j\eta)}{s!}U(z)^s\notag\\
+ &=(1-\alpha)(1-z)^{-b}.\label{mark}
+\end{align}
+For $\eta\ne0$ the intermediate binomial sum is
+$(1-\eta U(z))^{-b/\eta}$. It terminates for $\eta<0$, because $-b/\eta=D-3$. For $\eta=0$ it is the exponential of $(1-\alpha)U(z)$. These manipulations are valid as formal series with nonnegative coefficients.
+
+Let $v_r=[z^r](1-z)^{-b}$. Its partial sums satisfy
+\[
+ \sum_{r=0}^{H}v_r=[z^H](1-z)^{-b-1}
+ =\frac{\Gamma(H+b+1)}{\Gamma(b+1)\Gamma(H+1)}
+ \asymp (H+1)^b
+\]
+(including $b=0$, when the sum is identically one).
+For each $0\le r\le\lfloor N/12\rfloor$ and each integer $m$ in $[N/3,5N/12]$, take the two marked sizes
+$m$ and $m'=N-1-r-m$. For large $N$, $m'$ lies in $[N/2-1,2N/3]$, and $m<m'$. These two are the unique larger children, as the remaining total size is only $r$. Consequently there is no overcount from marking, and the maximum child size is at most $3N/4$.
+Using \eqref{split}--\eqref{mark},
+\begin{align}
+ \Pr\bigl(\max_j m_j\le3N/4\bigr)
+ &\ge\frac{1-\eta}{2}G_N(1-\alpha)
+ \sum_{r\le N/12}v_r
+ \sum_{N/3\le m\le5N/12}u_m u_{N-1-r-m}\notag\\
+ &\ge c N^\eta N^b N\cdot N^{-2-2\eta}
+ =cN^{-\alpha}.\label{balanced}
+\end{align}
+All constants may depend on the fixed parameters. This estimate covers both bounded and unbounded degrees, including $\eta=0$.
+
+\section{Height induction}
+Fix $p>1/\alpha$. Write $s=\alpha p>1$ and $a_N=(\mathbb E h_N^p)^{1/p}$. For any split, $\sum_j(m_j/N)^s\le1$. On the event in~\eqref{balanced} this sum is at most $(3/4)^{s-1}$. Thus for all large $N$ and some $\delta>0$,
+\[
+ \mathbb E\sum_j(m_j/N)^s\le1-\delta N^{-\alpha}.
+\]
+Suppose inductively that $a_m\le A m^\alpha$ for $m<N$. The height is one plus the maximum of the child heights. By Minkowski's inequality and the conditional subtree laws,
+\[
+ \begin{split}
+ a_N &\le 1+\Bigl(\mathbb E\sum_j h_{m_j}^p\Bigr)^{1/p}\\
+ &\le1+A N^\alpha(1-\delta N^{-\alpha})^{1/p}
+ \le A N^\alpha+1-A\delta/p .
+ \end{split}
+\]
+Choose $A\ge p/\delta$ and enlarge it to cover the finitely many smaller sizes. This proves induction, and all smaller positive $p$ follow by monotonicity of the moment norms.
+
+The height induction is the standard Markov branching strategy: Haas and Miermont~\cite[Lemma 33]{haasmiermont2012} establish related estimates under a splitting-measure scaling assumption. Our step~\eqref{balanced} gives the required contraction directly for this AG family, without identifying a fragmentation scaling limit.
+
+\section{Mixing over the outgrowth size}
+Let $M$ be the total number of side edges at a spine vertex and $H$ its outgrowth height. The known spine distribution~\cite[(76), (79)]{sz2012} has conditional side-tree laws $\nu_{m_j}$ given their sizes. More explicitly, its aggregate shape-and-size probability, after the position of the distinguished spine is summed out, takes the nonsingular form
+\[
+ \frac{\alpha P_\ell}{\ell!\,(1+M)}
+ \prod_{j=1}^{\ell}u_{m_j}\nu_{m_j}(T_j),
+ \qquad M=\sum_{j=1}^{\ell}m_j .
+\]
+The empty collection ($\ell=0$) has unconditional probability $\alpha$, consistent with the degree law in~\cite[Theorem 4.1]{stefansson2012}.
+The probability generating function of $M$ was computed in~\cite[Eq. (79)]{sz2012}:
+\[
+ \mathbb E z^M=\frac{1-(1-z)^\alpha}{z},\qquad
+ \Pr(M=m)=\frac{\alpha\Gamma(m+1-\alpha)}{\Gamma(1-\alpha)\Gamma(m+2)}
+ \le C_\alpha(m+1)^{-1-\alpha}.
+\]
+For example, the same expression follows from the aggregate formula by
+$\sum_{\ell\ge0}P_\ell U(z)^\ell/\ell!=(1-z)^{-(1-\alpha)}$
+and integrating from $0$ to $z$ with factor $\alpha/z$.
+
+By the height moment estimate for $p>1/\alpha$,
+\[
+ \mathbb E(H^p\mid (m_j))\le C_p\sum_jm_j^{\alpha p}
+ \le C_p M^{\alpha p}.
+\]
+Use the truncation $T=\lfloor R^{1/\alpha}\rfloor$, $R\ge2$, to avoid the infinite untruncated moment. Then
+\begin{align*}
+ \Pr(H\ge R)&\le\Pr(M>T)+C_p R^{-p}\mathbb E[M^{\alpha p}\mathbf 1_{M\le T}]\\
+ &\le C T^{-\alpha}+C'R^{-p}\sum_{m=1}^T m^{\alpha p-1-\alpha}\\
+ &\le C T^{-\alpha}+C''R^{-p}T^{\alpha(p-1)}
+ \le C'''/R.
+\end{align*}
+This is the desired bound, since $X_R^i>0$ is exactly $H\ge R$. The degenerate cases and bounded $R$ are immediate. For $0<\alpha<1$, the established size generating function has
+$1-\mathbb E z^M\sim(1-z)^\alpha$. Together with the height tail, Theorem 5(ii) of~\cite{sz2012} now gives the asserted almost-sure Hausdorff and spectral dimensions. The infinite path at $\alpha=1$ already has both dimensions one.
+
+\section{Related Work and scope}
+The earlier model preprint~\cite[Section 5.2 of v1]{stefansson2012} in 2011 asked for the spectral dimension, and its v2 suggested applying the general Markov branching scaling-limit theory~\cite{haasmiermont2012}. The displayed 2012 conjecture is a precise sufficient tail estimate for that same dimension question; we count these as one question. The original size distribution, general height-moment method, and dimension implication are prior results. General local-limit volume growth results such as~\cite{pagnard2016} are related; the calculation here directly verifies the necessary height estimate on the explicit AG splitting law. The stronger possible asymptotic $1/(\alpha R)$ mentioned after (95) is not asserted, nor are analogous conjectures for other growth models.
+
+\clearpage
+\section*{AI Usage}
+ Research led by OpenAI Dot. The marked-child identity, height contraction, and application to the exact AG outgrowth law were developed with OpenAI Dot.
+\section*{AI Reviewers}
+ An independent OpenAI Dot reviewer checked the mathematics, source and scoped priority. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

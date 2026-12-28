@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\title{Distinct least common multiples in natural exact covering systems (2017)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite exact formula and a multiplicative asymptotic equivalent for the number of least common multiples realized by natural exact covering systems with a prescribed number of residue classes. The argument combines a prime-branching tree recurrence, an injection that pads the number of classes without changing the new least common multiple, and a lattice local limit argument for weighted prime partitions.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.} Let \(t(k)\) count the distinct least common multiples of the moduli of natural exact covering systems of size \(k\). Give a formula for \(t(k)\) and determine its asymptotics.
+\slopquestionsource{\href{https://discovery.ucl.ac.uk/id/eprint/10060048/1/natural-exact-covering-2.pdf\#page=18}{Goulden, Granville, Richmond and Shallit, Problem 2, p.~18 (2017)}~\cite{ggrs}. We use the corrected natural-cover version, arXiv:1711.04109v3, dated 12 December 2017.}
+\end{slopquestion}
+
+A natural exact covering system (NECS) is built from \(0\bmod1\) by replacing a class \(a\bmod d\) by its \(r\) classes \(a+jd\bmod rd\), where \(0\le j<r\) and \(r\ge2\). Put
+\[
+ w(m)=\sum_{p}(p-1)v_p(m),\qquad A(N)=\#\{m\ge1:w(m)\le N\}.
+\]
+\begin{theorem}
+Set \(F_1(z)=z\), and recursively define
+\[
+ F_m(z)=z+\sum_{p\mid m} F_{m/p}(z)^p,\qquad
+ E_m(z)=\sum_{d\mid m}\mu(m/d)F_d(z),
+\]
+where the first sum is over distinct primes and \(\mu\) is the M\"obius function. Then
+\[
+ t(k)=\sum_{\substack{m\ge1\\w(m)\le k-1}}
+ \mathbf 1_{\{[z^k]E_m(z)>0\}}.
+\]
+Write
+\[
+ Z(s)=\frac{1}{1-e^{-s}}\prod_{p}\frac1{1-e^{-s(p-1)}},
+ \quad H(s)=\log Z(s),
+\]
+and let \(s_N\) be the unique positive solution of \(-H'(s_N)=N\). For \(N=k-1\to\infty\),
+\[
+ t(k)\sim A(N)\sim
+ \frac{\exp(H(s_N)+Ns_N)}{\sqrt{2\pi H''(s_N)}}.
+\]
+In particular, \(\log t(k)\sim \dfrac{2\pi}{\sqrt3}\sqrt{k/\log k}\).
+\end{theorem}
+
+\section{Exact formula and padding}
+Replace a composite split by successive prime splits; this leaves the residue classes unchanged. In a prime-branching ordered rooted tree, the modulus of each leaf is the product of branching primes on its path. Every such tree defines an NECS, though the converse correspondence is not one-to-one. The least common multiple divides \(m\) precisely when all path products do. The root is a leaf or makes a prime split \(p\mid m\), with each child corresponding to a tree constrained by \(m/p\). Thus \(F_m\) enumerates these trees by leaves. M\"obius inversion gives \(E_m\) for the exact least common multiple; only the positivity of a coefficient is needed.
+
+For a tree with \(k\) leaves, \(k-1\) equals the sum of \(p-1\) over internal prime-branching nodes. The maximum number of \(p\)-nodes along a path equals \(v_p(m)\); consequently \(w(m)\le k-1\). This bound is a special case of the classical bound of Korec~\cite{Korec} for arbitrary exact covering systems (the Mycielski function); the nested construction is sharp, as in Zn\'am's construction. In the natural case a single distinguished path with all prime splits of \(m\) attains equality. The sum in the theorem is finite, since \(p\le 2^{p-1}\) gives \(m\le 2^{k-1}\). The recurrence reproduces the twelve values printed in the source:
+\[
+ 1,1,2,3,6,8,15,18,31,35,56,62.
+\]
+
+For \(L=\lceil\log_2 k\rceil\), we claim
+\[
+ A(k-1-L)\le t(k)\le A(k-1)
+\]
+for sufficiently large \(k\). Only the lower bound is new here. Inject \(m\) of weight at most \(k-1-L\) into \(m'=2^Lm\), of weight at most \(k-1\). Write \(m'=M2^a\), \(M\) odd and \(a\ge L\). Make the distinguished path construction with odd prime splits first and binary splits last. The binary subtree has \(a+1\) leaves and full depth \(a\) achieved by at least one path. Successively split other leaves of depth less than \(a\), never deleting the full-depth path, until there are exactly \(k\) leaves: this is possible because each split increases the leaf count by one and the final full binary subtree yields \(w(M)+2^a\ge k\) leaves in all. Each new modulus divides \(m'\), while the deepest path attains \(m'\). This proves the claimed injection.
+
+\section{Weighted prime partitions}
+Unique factorization, together with a slack part, gives
+\[
+ \sum_{N\ge0} A(N)e^{-sN}=Z(s).
+\]
+Use the independent geometric variables \(G_w\) with probabilities
+\(\Pr(G_w=j)=(1-e^{-sw})e^{-swj}\), indexed by weights \(w=p-1\) and a separate slack weight \(1\), so weight \(1\) occurs twice. Let \(T_s=\sum_w wG_w\), finite almost surely by finite expectation. Its mean and variance are
+\[
+ \mu_s=-H'(s),\qquad V_s=H''(s),
+ \quad \Pr(T_s=N)= A(N)e^{-sN}/Z(s).
+\]
+The product and its derivatives converge absolutely for \(s>0\). The mean decreases strictly from infinity to zero, giving the unique saddle.
+
+Put \(\ell=\log(1/s)\), \(C=\zeta(2)=\pi^2/6\). The prime number theorem yields
+\[
+ H(s)\sim\frac{C}{s\ell},\quad
+ \mu_s\sim\frac{C}{s^2\ell},\quad V_s\sim\frac{2C}{s^3\ell},
+ \quad \sum_w\mathbb E|wG_w-\mathbb E(wG_w)|^3=O(s^{-4}/\ell).
+\]
+Here are details. On every fixed interval \(0<a<b\), for continuous \(f\), the prime number theorem gives the Riemann sum
+\[
+ s\ell\sum_{p:\,a\le s(p-1)\le b} f(s(p-1))
+ \longrightarrow\int_a^b f(u)\,du.
+\]
+Use the functions
+\[
+\begin{gathered}
+ f_0(u)=-\log(1-e^{-u}),\quad f_1(u)=u/(e^u-1),\\
+ f_2(u)=u^2 e^u/(e^u-1)^2,\quad f_3(u)=u^3e^{-u}/(1-e^{-u})^3.
+\end{gathered}
+\]
+They decay exponentially times a polynomial at infinity and are bounded near zero except \(f_0=O(1+|\log u|)\). For \(u<\sqrt{s}\), at most \(O(s^{-1/2})\) primes each contribute \(O(1+\ell)\), negligible on multiplying by \(s\ell\). For \(\sqrt{s}\le u\le a\), dyadic blocks \((2^{-j-1}a,2^{-j}a]\) contain \(O(2^{-j}a/(s\ell))\) primes using \(\pi(x)\ll x/\log x\). Their normalized sum is \(O(a(1+|\log a|))\) for \(f_0\), \(O(a)\) otherwise. Unit intervals for \(u\ge b\) carry normalized counts \(O(u+1)\), giving exponentially small tail bounds. The single slack part is negligible for the three asymptotics and within the displayed third-moment estimate. The centered third moment of \(wG_w\) is bounded by an absolute constant times \(w^3e^{-sw}/(1-e^{-sw})^3\), using the raw third moment and the cube of the mean. Termwise integration of the geometric expansions gives \(\int f_0=\int f_1=C\), \(\int f_2=2C\). These establish the estimates.
+
+\section{A lattice local limit at the saddle}
+Write \(\phi_s(\theta)=\mathbb E e^{i\theta(T_s-\mu_s)}\). Its modulus is the product of factors
+\[
+ \left(1+\frac{2q_w(1-\cos(w\theta))}{(1-q_w)^2}\right)^{-1/2},
+ \qquad q_w=e^{-sw}.
+\]
+The centered third-moment sum divided by \(V_s^{3/2}\) tends to zero, of order \(O(\sqrt{s\ell})\). Thus for fixed \(u\),
+\(\phi_s(u/\sqrt{V_s})\to e^{-u^2/2}\). Indeed Taylor expansion with remainder bounded by the third moment gives total normalized remainder \(o(1)\); the maximal variance proportion tends to zero by H\"older's inequality, and the sum of normalized variances is one. Countable products follow by \(L^2\) truncation.
+
+For \(|\theta|\le s\), restrict the modulus product to \(1/(2s)\le w\le1/s\). There are asymptotically \(1/(2s\ell)\) such prime weights. Their \(q_w\) stay in a compact subinterval of \((0,1)\), and \(1-\cos(w\theta)\gg w^2\theta^2\), giving
+\[
+ |\phi_s(\theta)|\le \exp(-c\theta^2/(s^3\ell))
+ \le \exp(-c'V_s\theta^2).
+\]
+For \(s\le|\theta|\le s^{1/4}\), use instead weights in
+\([1/(2|\theta|),1/|\theta|]\). Uniformly their count is
+\(\gg 1/(|\theta|\log(1/|\theta|))\) by the prime number theorem. Each factor is at most an absolute \(\rho<1\), as \(q_w\ge e^{-1}\) and \(1/2\le |w\theta|\le1\). The middle-arc integral is \(O(\exp(-c''s^{-1/4}/\ell))\). Finally on \(s^{1/4}\le|\theta|\le\pi\), the two weight-one factors give \(O(s^2/\theta^2)\), whose integral is \(O(s^{7/4})=o(V_s^{-1/2})\). Fourier inversion at an integer mean and dominated convergence on the scaled central arc establish
+\[
+ \Pr(T_s=\mu_s)\sim(2\pi V_s)^{-1/2}.
+\]
+The exact probability identity gives the claimed multiplicative equivalent for \(A(N)\).
+
+\section{Transfer to exact size}
+The mean estimate implies
+\[
+ s_N\sim\sqrt{\frac{2C}{N\log N}},
+ \quad \frac{s_{N-L}}{s_N}\to1,\qquad
+ \frac{V_{s_{N-L}}}{V_{s_N}}\to1
+\]
+when \(L=O(\log N)\), by monotonicity and regular variation of the mean. For real \(N>0\), put \(J(N)=H(s_N)+Ns_N\). Differentiation gives \(J'(N)=s_N\), whence
+\[
+ |J(N)-J(N-L)|\le Ls_{N-L}=o(1).
+\]
+The saddle equivalents imply \(A(N-L)/A(N)\to1\), and the padding comparison transfers the equivalent to \(t(k)\). Since \(\log(1/s_N)\sim\frac12\log N\), both \(H(s_N)\) and \(Ns_N\) are asymptotic to \(\sqrt{2CN/\log N}\); the logarithm of the variance contributes only \(O(\log N)\). This gives the asserted logarithmic asymptotic.
+
+\section*{Related Work and scope}
+The original paper's tree correspondence and enumeration by gcd, lcm and size are antecedents~\cite{ggrs}; our formula concerns the exact set of attained lcm values, and our asymptotics use the padding argument. Korec's earlier general cost bound~\cite{Korec} does not give the fixed-size support or its asymptotics. This solves Problem 2 for NECS, not the unrestricted ECS enumeration listed at OEIS A294496, and does not claim Problem 3.
+
+\section*{AI Usage}
+OpenAI Dot developed the weighted-partition recurrence, padding argument and analytic local-limit proof.
+\section*{AI Reviewers}
+An independent OpenAI Dot significance referee verified the original question, all mathematical steps and the scoped priority search, including Korec's antecedent. No human peer review or Lean certification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

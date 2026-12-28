@@ -1,0 +1,68 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+
+\newtheorem{theorem}{Theorem}
+\title{The Bowler--Brown--Fenner edge-card bound: exact exceptions (2010)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an $n$-vertex tree and a connected unicyclic graph together with one isolated vertex, the number of common edge-cards is at most $\lfloor n/2\rfloor$, except at $n=4,5,7$, where the exact maxima are $3,3,4$. We prove this corrected form of the 2010 conjecture by degree polynomials and caterpillar structure.
+\end{abstract}
+\section{Question and context}
+Conjecture~3.1 of Asciak, Francalanza, Lauri and Myrvold~\cite[p.~451]{aflm2010}, attributed to Bowler, Brown and Fenner, asserts that an $n$-vertex tree and a connected unicyclic graph together with one isolated vertex have at most $n/2$ edge-cards in common. Lauri~\cite[following Theorem~11]{lauri2011} repeats the question. The 2010 survey credits Francalanza's 1999 thesis with the upper bound $n/2+1$. The order-four exceptional pair is classical. Our contribution is the corrected bound at all orders, not priority for the small examples.
+
+\begin{slopquestion}
+\emph{Paraphrase.} Can an \(n\)-vertex tree and the union of a connected unicyclic graph with an isolated vertex have more than \(n/2\) edge-deleted cards in common?
+\slopquestionsource{\href{https://staff.um.edu.mt/\_\_data/assets/pdf\_file/0015/130821/reconstruction-numbers-ars-final.pdf\#page=9}{Asciak, Francalanza, Lauri and Myrvold (2010), Conjecture 3.1, p.~451}~\cite{aflm2010}.}
+\end{slopquestion}
+\begin{theorem}
+Let $T$ be a simple tree of order $n$, and $H=U\sqcup K_1$, where $U$ is a connected simple unicyclic graph of order $n-1$. Write $s$ for the cardinality of the multiset intersection of their edge decks. Then $s\le\lfloor n/2\rfloor$ for $n\ge4$ except $n=4,5,7$, where the exact maxima are $3,3,4$, respectively.
+\end{theorem}
+
+\begin{proof}
+Let $L,c,R$ be the number of leaves of $T$, the cycle length of $U$, and the number of leaves of $U$, respectively, and put $a=n-1-c$. A common card must delete a leaf edge of $T$ and a cycle edge of $U$. Consequently $s\le\min(L,c)$. The leaf count after deleting a tree leaf edge is $L-1+\delta$, where $\delta=1$ if its parent has degree two and zero otherwise. The leaf count after deleting a cycle edge is $R+j$, where $j$ counts its degree-two endpoints. Since $R\le a$ and $j\le2$, any common card implies
+\[
+L+c\le n+2.
+\]
+
+Suppose $s>n/2$. For $n=2h$ this forces $L=c=s=h+1$, $a=h-2$, and the leaf count forces $R=a$ and $j=2$ on all cycle edges. Thus every cycle vertex has degree two, impossible for $h\ge3$ since $a>0$.
+
+For $n=2h+1$ with $h\ge4$, the possibilities for $(L,c)$ are $(h+1,h+1),(h+1,h+2),(h+2,h+1)$. In the second, the leaf count forces $j=2$ for every common cycle card, but at most $c-2=h$ cycle edges can have two degree-two endpoints, since some cycle vertex has an attachment. In the third, $s=c$ and the leaf count forces $j=2$ on all cycle edges, also impossible. Hence $L=c=s=h+1\ge5$, $a=c-2$, and all tree leaf cards and cycle cards agree as multisets. We have $R\ge c-3$; equality again forces all cycle edges to have $j=2$. Therefore $R=c-2=a$, all off-cycle vertices are leaves attached to cycle vertices, and every cycle edge has $j\ge1$. No two attachment-bearing vertices are consecutive.
+
+Let $b$ count attachment-bearing cycle vertices and $t=c-2b$ count edges between two unadorned vertices. The leaf-count equality gives $\delta=j-1$, so exactly $t$ leaves of $T$ have degree-two parents. Every tree leaf card is a caterpillar apart from the isolated vertex. Hence $T$ itself is a caterpillar: otherwise its core contains a vertex of degree at least three, and a fixed subdivided claw with three arms of length two survives deletion of a leaf outside it, which exists since $L\ge5$. Here the core, induced by nonleaves, has order $n-L=c-1\ge4$. At most two leaves of a caterpillar have degree-two parents, so $0\le t\le2$.
+
+Let $b_d$ count cycle vertices of degree $d\ge3$, and $\ell_d$ count leaves of $T$ with parent of degree $d$. Then $\sum b_d=b$ and $\sum \ell_d=c-t=2b$. Define $P_G(z)=\sum_{v\in V(G)}z^{\deg_G(v)}$. Summing degree polynomials over all $c$ common cards in two ways yields
+\[
+c(P_T-P_H)=(1-z)\left[-c+(2(c-b)-t)z+
+ \sum_{d\ge3}(2b_d-\ell_d)z^{d-1}\right].
+\]
+Indeed the change for tree leaf deletion of parent degree $d$ is $(1-z)(1+z^{d-1})$, and for cycle deletion of endpoint degrees $d,e$ it is $(1-z)(z^{d-1}+z^{e-1})$. Division by $1-z$ in formal integer power series shows that each $2b_d-\ell_d$ is divisible by $c$. If $t>0$, both terms are between zero and $c-t<c$, so they coincide. If $t=0$, $b=c/2$, and the attachment-bearing vertices cannot all have the same degree: their common number of attached leaves would be $2-4/c$, not an integer for $c>4$. For each positive $b_d$, then $0<2b_d<c$, forcing $\ell_d=2b_d$; the total sums are both $c$, so the remaining terms vanish too. Thus in either case $\ell_d=2b_d$, and using $2(c-b)-t=c$ gives
+\[
+P_T-P_H=-(1-z)^2=-1+2z-z^2.
+\]
+In particular high-degree multiplicities agree.
+
+Let $e_d$ be the number of core endpoints of $T$ of degree $d\ge3$. Counting adjacent leaves gives $\ell_d=(d-2)b_d+e_d$, so $e_d=(4-d)b_d$. Thus $b_d=0$ for $d\ge5$, every degree-four tree vertex is core-internal, and every degree-three tree vertex is a core endpoint. Write $u$ for the number of attached leaves at a cycle vertex, so $u\in\{0,1,2\}$ and positive positions are nonadjacent. Exactly $b_3=2-t$ positions have $u=1$, since the total attachment count is $c-2$ while $2b=c-t$. The endpoint leaf-count multiset of $T$ is $\{2,2\}$, $\{1,2\}$, or $\{1,1\}$ according as $t=0,1,2$.
+
+Cut a cycle edge from a positively adorned vertex $v$ to an unadorned neighbor $w$. In the resulting tree $w$ becomes a leaf; the two core ends have leaf counts $u_v$ and $u_z+1$, where $z$ is the next cycle vertex after $w$ away from $v$. The degree-polynomial identity implies that the sum of squared degrees of $T$ minus that of $H$ is $-2$. Tree leaf deletion decreases that sum by $2d_T$, with $d_T$ the parent degree, while this cycle deletion decreases it by $2(d_U(v)+2)-2$. Matching the cards gives $d_T=d_U(v)$.
+
+For $t=1$ or $2$, some $u_v=2$ exists (otherwise $c-2=2-t$, contradicting $c\ge5$). A cut incident with it corresponds to deleting a leaf with degree-four parent, internal to the tree core, so the endpoint counts of $T$ do not change. If $t=2$, the H-card endpoint count $2$ contradicts $\{1,1\}$. If $t=1$, the opposite endpoint must have count one, hence $u_z=0$. Applying this to both edges incident with $v$ forces two distinct unadorned--unadorned cycle edges, contradicting $t=1$.
+
+For $t=0$, the cycle alternates adorned and unadorned vertices, with exactly two positions having $u=1$. Cut either edge incident with one of them. The corresponding T-parent has degree three, so the T-card endpoint counts become $\{1,2\}$. Hence $u_z+1=2$, or $u_z=1$. Both neighboring adorned vertices in cyclic order are therefore of count one. Propagating around the cycle forces every adorned vertex to have count one; there are exactly two of them, so $c=4$, a contradiction.
+
+Finally, at $n=4$ the classical pair $K_{1,3}$ and $C_3\sqcup K_1$ share three cards. At $n=5$, take a tree with two core vertices carrying respectively two and one leaves, and take $U$ to be a triangle with one pendant leaf. They share two cards $P_4\sqcup K_1$ and one $K_{1,3}\sqcup K_1$. At $n=7$, take a three-vertex tree core path with two leaves at each endpoint, and take $U$ to be a four-cycle with one pendant leaf at each of two opposite vertices. All four tree leaf cards and four cycle cards are the same caterpillar with core attachment sequence $(1,0,2)$, together with the isolate. The universal inequality $L+c\le n+2$ gives $s\le\lfloor n/2\rfloor+1$, proving these maxima. No assertion of attainment for all other orders is needed.
+\end{proof}
+
+\section*{Related Work}
+The source credits Francalanza with the upper bound \(n/2+1\), and Lauri's later survey restates the original conjecture. The order-four exceptional case is classical. The contribution here is the exact finite list of exceptions and the corrected universal bound for all remaining orders; we do not assert general attainment.
+\section*{AI Usage}
+An OpenAI research agent derived the degree-polynomial argument and exceptional-order classification, verified the primary formulation, and screened prior literature.
+\section*{AI Reviewers}
+Independent OpenAI Dot review checked the source and all cases of the proof, and the scoped priority. No Lean formalization or human review is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

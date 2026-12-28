@@ -1,0 +1,59 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+
+\newtheorem{theorem}{Theorem}
+\title{The maximum number of crossings of two even-bend grid paths (2012)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two grid paths with $2j$ bends can cross properly at most $(j+1)^2$ times, and this bound is attained for every $j\ge0$. This answers Question~2 of Heldt, Knauer and Ueckerdt in their revised 2012 preprint.
+\end{abstract}
+\section{Question and context}
+Heldt, Knauer and Ueckerdt~\cite[Question~2, p.~154]{hku2014} ask for the maximum number of crossings of two $2j$-bend grid paths. The question occurs in the revised preprint of August 17, 2012 (arXiv:1009.2861v2, p.~18); the 2010 first version has a different Question~2. Their Lemma~4.7 proves the sharp bound $j(j+1)$ for two $(2j-1)$-bend paths using a noncrossing-pair association, also treated in Ueckerdt's thesis~\cite[Lemma~4.1.5]{ueckerdt2012}. We use that association, estimating the endpoint deficit for even parity. Related monotonic-path bounds are studied in~\cite{dgc2023}. A crossing means an intersection in the relative interiors of a horizontal and a vertical segment, excluding overlaps and endpoint contacts.
+
+\begin{slopquestion}
+\emph{Paraphrase.} What is the maximum number of proper crossings of two grid paths with \(2j\) bends?
+\slopquestionsource{\href{https://arxiv.org/pdf/1009.2861v2\#page=18}{Heldt, Knauer and Ueckerdt (2012), Question 2, p.~18}; final p.~154~\cite{hku2014}.}
+\end{slopquestion}
+\begin{theorem}
+For every integer $j\ge0$, the maximum number of proper crossings of two $2j$-bend grid paths is $(j+1)^2$. Equality is attained by simple edge-disjoint paths.
+\end{theorem}
+
+\begin{proof}
+The case $j=0$ is immediate. Rotate the first path $P$ so it begins and ends with a horizontal segment. Its $j$ vertical segments are internal. Call a pair of segments blue if it consists of a vertical segment of $P$ and a horizontal segment of the second path $Q$, and red if it consists of a horizontal segment of $P$ and a vertical segment of $Q$. Denote by $B,R$ the numbers of crossing blue and red pairs, and by $M$ the total number of red pairs.
+
+Consider a crossing blue pair $(V,H)$. Each of the two horizontal neighbors $S$ of $V$ along $P$ extends to a definite side of the supporting vertical line of $V$. If a vertical neighbor $T$ of $H$ along $Q$ lies strictly on the opposite side, associate the red pair $(S,T)$ with this crossing. The associated red pair does not cross. Since the blue crossing is proper, when $H$ is internal its two endpoint neighbors lie on opposite sides, so there are exactly two associations.
+
+Each red noncrossing pair $(S,T)$ receives at most two associations. The vertical segment $V$ must be a neighbor of $S$ in $P$. At most one such neighbor works, since the two possible vertical supporting lines lie at the opposite endpoints of $S$, and at most one separates the relative interior of $S$ from the line of $T$, with the latter strictly on the opposite side. For this one $V$, the horizontal $H$ is one of at most two neighbors of $T$ in $Q$.
+
+If $Q$ begins and ends with vertical segments, every horizontal $H$ is internal. Hence $2B\le2(M-R)$, and $M=(j+1)^2$ gives $B+R\le(j+1)^2$.
+
+Otherwise $Q$ begins and ends horizontally. The only possible deficit from two associations per blue crossing arises from the two end horizontals. Fix one of them, $H$, with unique vertical neighbor $T$. A horizontal neighbor $S$ of a crossing $V$ fails to give its association exactly when it extends toward the line of $T$. For this fixed $H$, each horizontal segment $S$ of $P$ contributes at most one deficit: if both its vertical neighbors cross $H$, their lines lie strictly between the endpoints of $H$, hence strictly to the same side of the line of $T$. The horizontal segment $S$ extends toward $T$ from at most one of its endpoints. If fewer neighbors cross $H$, the conclusion is immediate. Thus each end horizontal contributes at most $j+1$ deficits, and
+\[
+ 2B-2(j+1)\le 2(M-R).
+\]
+Here $M=j(j+1)$, yielding $B+R\le(j+1)^2$ again. These bounds count segment-pair crossings and so also bound the number of distinct crossing points, even if a path has self-crossings.
+
+For equality, take $P$ to traverse alternately left-to-right and right-to-left along the horizontal segments $[0,j+2]\times\{i\}$, $i=1,\ldots,j+1$, joined at alternate ends by unit vertical segments. Take $Q$ to traverse alternately up and down along the vertical segments $\{i\}\times[0,j+2]$, joined at alternate ends by unit horizontals. Each path has $2j$ bends. Their long segments cross properly at all $(j+1)^2$ integer points $(i,h)$ with $1\le i,h\le j+1$. The connectors introduce no additional crossings or shared edges. Both paths are simple.
+\end{proof}
+
+Together with the odd case in~\cite{hku2014}, the sharp maximum for two $k$-bend paths is $\lfloor(k+2)^2/4\rfloor$. For even $k=2j$ this sharpens the crossing term in their Lemma~4.8 to
+\[
+ n(2m-k-2)\le m(m-1)(j+1)^2+2(k+1)m.
+\]
+We make no claim concerning the other conjectures about bend numbers or the maximum total crossing count of a collection of more than two paths.
+
+\clearpage
+\section*{Related Work}
+The odd-parity bound and noncrossing-pair association are established in \cite{hku2014,ueckerdt2012}. The even-parity endpoint deficit is the additional argument. The crossing and pseudocrossing bound by the raw perpendicular segment count in \cite{dgc2023} does not establish the sharp crossing-only maximum.
+\section*{AI Usage}
+An OpenAI research agent derived the even-parity endpoint count and extremal construction and checked the historical source and related literature.
+\section*{AI Reviewers}
+Independent OpenAI Dot review checked both orientations, all association multiplicities, the sharp construction and the source chronology. No human review or Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

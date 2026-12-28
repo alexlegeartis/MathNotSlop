@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={The Size Distribution of Consecutive-Swap Permutation Classes (2012)},pdfauthor={Alexey Kravatskiy}}
+\title{The size distribution of consecutive-swap permutation classes (2012)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Stanley asked for the number of equivalence classes of a prescribed cardinality under swaps of adjacent permutation entries whose values differ by one. We give a formal generating function for the entire size distribution, combining the known Fibonacci class-size weights with inclusion-exclusion on ordered blocks.
+\end{abstract}
+
+\section{The question}
+
+For a permutation of \([n]\), allow a swap of two adjacent entries if their values differ by exactly one. Let \(c(n,r)\) count the resulting equivalence classes with exactly \(r\) permutations, with \(c(0,1)=1\) for the empty permutation. Immediately after Proposition~2.9, Stanley \cite[p.~288]{stanley2012} asks for the number of equivalence classes of a given size \(r\), then considers only \(r=1\). The same question appears in the 2012 preprint \cite[p.~10]{stanley2012preprint}.
+
+\begin{slopquestion}
+\emph{Paraphrase.} How many equivalence classes of size \(r\) are there under swaps of adjacent entries differing by one?
+\slopquestionsource{\href{https://arxiv.org/pdf/1208.3540v1\#page=10}{Stanley (2012), preprint p.~10}; published p.~288~\cite{stanley2012}.}
+\end{slopquestion}
+Let \(R\) be the integral monoid algebra of positive integers under multiplication, with basis \([r]\), multiplication \([a][b]=[ab]\), and unit \([1]\). Write \(F_1=F_2=1\) for the Fibonacci numbers. Define
+\[
+ T(x)=\sum_{m\ge1}x^m[F_{m+1}],\qquad
+ A(x)=x[1]+x^2[2]+2\sum_{m\ge3}x^m[F_{m+1}].
+\]
+
+\begin{theorem}
+The full size distribution is given by the identity in \(R[[x]]\)
+\[
+ \sum_{n\ge0}\sum_{r\ge1}c(n,r)x^n[r]
+   =\sum_{j\ge0} j!\left(A(x)-\frac{2T(x)^2}{1+T(x)}\right)^j.
+\]
+\end{theorem}
+The formal operations require only finitely many terms at each degree \(n\). The multiplicative label \([r]\) records a class cardinality, rather than a statistic that adds across blocks.
+
+\section{Proof}
+
+\paragraph{Monotone blocks.}
+Consider an interval \(I\) of \(m\) consecutive values written increasingly. Any allowed swap changes the relative order of only one consecutive pair of values. Thus in an equivalent word the inversions are consecutive value pairs, and they cannot share an endpoint: otherwise transitivity inverts a pair differing by two. Conversely, every matching of the path on \(I\) is realized by swapping its edges in the increasing word, and relative orders determine the word. There are \(F_{m+1}\) such matchings. The same holds for a decreasing interval. For \(m=1,2\), the two orientations belong to the same internal class; for \(m\ge3\), the order of the extreme values distinguishes them. These are the monotone internal classes, not necessarily all classes on an interval.
+
+For a long block (length at least three) of increasing orientation, the first value is its minimum or that minimum plus one, and the last is its maximum or that maximum minus one. For a decreasing block the statements reverse. In particular, the larger endpoint can appear at the right boundary of a long block precisely for increasing orientation, and at its left boundary precisely for decreasing orientation. Blocks of length one or two can be given either orientation without changing their internal class.
+
+\paragraph{Admissible block data.}
+Partition \([n]\) into intervals \(I_1,\ldots,I_k\) of consecutive values, indexed in increasing order of their values. Specify an arbitrary order of the blocks in the word, and independently give each long block one of two orientations. Blocks of length one or two have a single flexible mark, permitting both orientations.
+
+Two consecutive blocks in the word are mergeable if they have neighboring value labels and their marks permit the common monotone direction: increasing for \(I_i I_{i+1}\), decreasing for \(I_{i+1}I_i\). Call the data admissible if no such boundary occurs.
+
+Every class has admissible block data. Starting from singletons in any permutation, repeatedly merge a mergeable pair, first reorienting any flexible length-two block by an allowed swap if necessary. The joined interval is monotone and can be marked accordingly. Each merge decreases the number of blocks and stays within the same class. The process terminates at admissible data.
+
+No allowed swap can cross a block boundary of admissible data: at a first such crossing all previous swaps would be internal. The two boundary values can differ by one only if the blocks have neighboring value labels and their facing extreme endpoints can appear there. By the preceding paragraph, this requires the mergeable orientation, contrary to admissibility. Conversely, all combinations of internally equivalent words are obtainable independently. Hence the class has size
+\[
+ \prod_{i=1}^{k} F_{|I_i|+1}.
+\]
+This is the class-size product of Stanley's Proposition~2.9, credited there to Joel Lewis.
+
+The admissible data are unique. On the values \([n]\), join \(i\) to \(i+1\) if they appear adjacently in any word of the class. Every edge inside a block occurs in a monotone representative, and none crosses between blocks by the first-crossing argument. Therefore the connected components are exactly the blocks. Their word-order is invariant, and the orientation of a long block is determined by the relative order of its extremes. This proves the claimed classification of the classes by admissible data, rederiving the structural ingredients from Stanley's Lemma~2.8 and Proposition~2.9.
+
+\paragraph{Inclusion-exclusion.}
+Fix the positive lengths \(m_1,\ldots,m_k\) in value order. Start with all block permutations and all allowed orientation marks. For each neighboring label pair \(i,i+1\), forbid both bad events: \(I_i\) is followed immediately by \(I_{i+1}\) with both marks permitting increasing, or \(I_{i+1}\) is followed immediately by \(I_i\) with both permitting decreasing. The size label \(\prod_i [F_{m_i+1}]\) is independent of marks and word-order.
+
+In an intersection of selected bad events, both directions on the same pair are impossible. The selected unoriented edges of the value-label path form consecutive components. In any component with at least two blocks, the selected directions must agree along the path, or a block would require two immediate predecessors or two immediate successors. Thus the component must be a contiguous run in the word. There are exactly two possible directions; either fixes the orientations of all its long blocks, with short blocks still given their unique flexible mark. For a singleton component the orientation choice is instead one for lengths one and two, and two for longer lengths. The \(j\) components can be placed in any of \(j!\) orders. Additional bad adjacencies between components are allowed in such intersection counts and canceled by inclusion-exclusion.
+
+Sum now over lengths and selected edge sets. A component of one block contributes \(A(x)\). A component with \(s\ge2\) blocks contributes \(2(-1)^{s-1}T(x)^s\), the sign accounting for its \(s-1\) selected edges and the factor two for the direction. Components in value order form a sequence of nonempty groups of blocks. The weight series for one group is
+\[
+ B(x)=A(x)+2\sum_{s\ge2}(-1)^{s-1}T(x)^s
+      =A(x)-\frac{2T(x)^2}{1+T(x)}.
+\]
+There are \(j!\) word-orders of the \(j\) distinct components. The contribution for \(j\) groups is \(j!B(x)^j\). Summing over \(j\) proves the theorem, with \(j=0\) the empty permutation.
+
+\section{Specializations}
+
+Under \([r]\mapsto1\), one has \(T=x/(1-x)\) and \(B=x-x^2\), recovering Stanley's total class count. Under the homomorphism \([1]\mapsto1,\ [r]\mapsto0\) for \(r>1\), one has \(T=A=x\), hence \(B=x(1-x)/(1+x)\), recovering his singleton count. Neither specialization is a new result.
+
+For instance the complete distribution at \(n=5\) is
+\[
+ (r:c(5,r))=(1:14),(2:8),(3:10),(5:4),(6:4),(8:2).
+\]
+For each fixed integer \(t\ge0\), the homomorphism \([r]\mapsto r^t\) also gives the generating series for \(\sum_r c(n,r)r^t\). The specialized \(T\) and \(A\) are rational, since Fibonacci powers are finite linear combinations of geometric sequences.
+
+\section*{Related Work}
+Stanley's original paper establishes the block decomposition, the Fibonacci class-size product, the unmarked count and the singleton count \cite{stanley2012}. Claesson \cite[Example~3.5]{claesson2022} derives the unmarked count from a pattern-rewriting construction. Kuszmaul \cite[Theorem~4.5]{kuszmaul2014} studies more general doubly adjacent equivalences and extends the structural interval-block decomposition. The contribution here is the explicit cardinality-marked inclusion-exclusion formula for Stanley's question, not these earlier structural or unmarked results.
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the cardinality-marked inclusion-exclusion argument and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the full mathematical proof, both original 2012 statements, the distribution through \(n=8\), and scoped prior work. No human peer review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
