@@ -6,12 +6,13 @@ We prove density of the generator domain in the strong Abel extension domain for
 
 ## The question
 
-Let $A$ generate a strongly continuous semigroup $T$ on a real or complex Banach space $X$. Let $Y$ be a normed space and $C:D(A)\to Y$ linear and bounded for the graph norm. Fix any real $a$ with $[a,\infty)\subset\rho(A)$, and write $R_s=(sI-A)^{-1}$ and $F_x(s)=sCR_sx$. Weiss [@weiss1994, §5, pp. 40–43, (5.8)–(5.9)] takes $X_1=D(A)$ and defines
+Let $A$ generate a strongly continuous semigroup $T$ on a real or complex Banach space $X$. Let $Y$ be a normed space and $C:D(A)\to Y$ linear and bounded for the graph norm. Fix any real $a$ with $[a,\infty)\subset\rho(A)$, and write $R_s=(sI-A)^{-1}$ and $F_x(s)=sCR_sx$. Weiss [-@weiss1994, §5, pp. 40–43, (5.8)–(5.9)] takes $X_1=D(A)$. A vector $x\in X$ belongs to $D(C_\Lambda)$ exactly when the following limit exists in the norm of $Y$.
 
 $$
- C_\Lambda x = \lim_{s\to+\infty}F_x(s),\qquad
- D(C_\Lambda)=\{x\in X:\text{this norm limit exists}\},
+ C_\Lambda x = \lim_{s\to+\infty}F_x(s).
 $$
+
+The norm on this domain is
 
 $$
  \|x\|_\Lambda = \|x\|_X+\sup_{s\ge a}\|F_x(s)\|_Y.
@@ -25,10 +26,10 @@ The parameter $s$ is real. In Weiss's Hilbert space setting $C$ is admissible. O
 
 ## Theorem 1
 
-Put $H_n=\sum_{k=1}^n 1/k$. For integers $n>m>\max\{a,0\}$ with $H_n\ge 2H_m$, set
+Write $H_n=\sum_{k=1}^n 1/k$. For integers $n>m>\max\{a,0\}$ with $H_n\ge 2H_m$, put $W=H_n-H_m$ and set
 
 $$
- W=H_n-H_m,\qquad Q_{m,n}x=\frac1W\sum_{k=m+1}^n R_kx.
+ Q_{m,n}x=\frac1W\sum_{k=m+1}^n R_kx.
 $$
 
 Then $Q_{m,n}x\in D(A)$ and, for every $x\in D(C_\Lambda)$,
@@ -62,10 +63,9 @@ In $R_sx=R_tx+(t-s)R_tR_sx$, absorb the last term for $s$ close to $t$ to obtain
 
 ## Uniform approximation
 
-Fix $x\in D(C_\Lambda)$ and $\delta>0$. Choose $b\ge a$ so that $\|F_x(s)-F_x(k)\|\le\delta$ whenever $s,k\ge b$. For all sufficiently large integers $k$,
+Fix $x\in D(C_\Lambda)$ and $\delta>0$. Choose $b\ge a$ so that $\|F_x(s)-F_x(k)\|\le\delta$ whenever $s,k\ge b$. For all sufficiently large integers $k$ we have $\|e_k\|\le\min\{1,\delta\}$ and
 
 $$
- \|e_k\|\le\min\{1,\delta\},\qquad
  \sup_{a\le s\le b}\|F_{e_k}(s)\|\le\delta ,
 $$
 
@@ -75,10 +75,10 @@ $$
  u_k=\frac{\|F_{e_k}(s)\|-\delta}{k}.
 $$
 
-We claim that, uniformly in $s$,
+With $D=2K+\delta$ we claim two bounds uniform in $s$.
 
 $$
- |s-k|u_k\le\delta,\qquad u_k\le D:=2K+\delta .\qquad (1)
+ |s-k|u_k\le\delta,\qquad u_k\le D.\qquad (1)
 $$
 
 For $s\le b$ we have $u_k\le0$. For $s\ge b$, the resolvent identity gives
@@ -99,16 +99,16 @@ Since $Q_{m,n}x-x=W^{-1}\sum_{k=m+1}^n e_k/k$, its state norm is at most $\delta
 
 $$
  \|F_{Q_{m,n}x-x}(s)\|
- \le\delta+\frac{D+4\delta H_n}{W}\le10\delta
+ \le\delta+\frac{D+4\delta H_n}{W}.
 $$
 
-as soon as $H_m\ge D/\delta$, because $W\ge H_m$ and $W\ge H_n/2$. The bound $11\delta$ in (5.9) proves Theorem 1. $\square$
+This is at most $10\delta$ as soon as $H_m\ge D/\delta$, because $W\ge H_m$ and $W\ge H_n/2$. The bound $11\delta$ in (5.9) proves Theorem 1. $\square$
 
 ## Related Work
 
-Weiss [@weiss1994, Theorem 5.2 and p. 43] proved density in the Cesàro domain and offered \$100 for the Abel question. Katsnelson and Weiss [@katsnelsonweiss1995, Problem 2.6, p. 711] restated it. Their Theorem 1.1 with $p=2$ and the shift model of Example 2.7 give an obstruction to individual Yosida approximants. The Laplace transform $f(s)=CR_sx$ can satisfy $sf(s)\to0$ while $-s^2f'(s)=F_{sR_sx}(s)$ is unbounded. Estimate (1) allows one exceptional term in each sum.
+Weiss [-@weiss1994, Theorem 5.2 and p. 43] proved density in the Cesàro domain and offered \$100 for the Abel question. Katsnelson and Weiss [-@katsnelsonweiss1995, Problem 2.6, p. 711] restated it. Their Theorem 1.1 with $p=2$ and the shift model of Example 2.7 give an obstruction to individual Yosida approximants. The Laplace transform $f(s)=CR_sx$ can satisfy $sf(s)\to0$ while $-s^2f'(s)=F_{sR_sx}(s)$ is unbounded. Estimate (1) allows one exceptional term in each sum.
 
-Staffans and Weiss [@staffansweiss2002, after Proposition 4.2] distinguish the weak and strong extensions and ask again about the strong one. Hadd and Rhandi [@haddrhandi2008, p. 55, proof of Proposition 11] assert non-density. The passage they cite proposes density and gives no counterexample. Theorem 1 identifies their closure $\mathcal W_1$ with the full strong domain. We make no claim for weak Abel limits.
+Staffans and Weiss [-@staffansweiss2002, after Proposition 4.2] distinguish the weak and strong extensions and ask again about the strong one. Hadd and Rhandi [-@haddrhandi2008, p. 55, proof of Proposition 11] assert non-density. The passage they cite proposes density and gives no counterexample. Theorem 1 identifies their closure $\mathcal W_1$ with the full strong domain. We make no claim for weak Abel limits.
 
 A search of 2025–2026 work through 28 December 2026, including AI-assisted manuscripts on arXiv, Hexagon and public repositories, found no other resolution of Problem 2.6 or earlier application of these weights to this problem. This search establishes no priority.
 
