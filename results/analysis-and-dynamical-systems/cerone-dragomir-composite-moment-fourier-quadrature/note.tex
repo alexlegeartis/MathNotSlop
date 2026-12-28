@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Sharp convergence rates for the composite moment Fourier rule (2007)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Sharp convergence rates for the composite moment Fourier rule (2007)}
+\author{Alexey Kravatskiy}
+\date{27 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cerone and Dragomir asked whether their composite moment quadrature for the finite Fourier transform converges uniformly and what its order of convergence is. We prove uniform convergence for every Riemann-integrable input and every fixed positive moment parameter. No vanishing rate can be prescribed for all continuous inputs when the parameter differs from one. At parameter one, every input has error little-o of the mesh, but no universal smaller specified rate exists. For continuously differentiable inputs, we obtain the leading first- or second-order error on uniform meshes.
+\end{abstract}
+\section{The question}
+In their March 2007 report \cite[pp.~7--8, Eq.~(5.2)]{cd2007}, Cerone and Dragomir ask:
+\begin{slopquestion}
+\textquotedblleft{}whether or not $A(I_n,t)$ is uniformly convergent to $\mathcal F(f)(t)$ on $[a,b]$ and what the order of convergence is?\textquotedblright{}
+\slopquestionsource{Cerone and Dragomir~\cite[p.~8]{cd2007}.}
+\end{slopquestion}
+The question is repeated in their journal article \cite[p.~247]{cd2009}.
+\section{The rule and the result}
+Let $a<b$, let $f:[a,b]\to\mathbb R$ be Riemann integrable, and fix $p>0$. Put
+\[
+ e_t(s)=e^{-2\pi i ts},\qquad \mathcal F(f)(t)=\int_a^b f(s)e_t(s)\,ds,
+ \qquad t\in[a,b].
+\]
+For a partition $P=(a=x_0<\cdots<x_n=b)$ write $h_i=x_{i+1}-x_i$ and $h=\max_i h_i$. The exponential mean is
+\[
+ E(z,w)=\begin{cases}(e^z-e^w)/(z-w),&z\ne w,\\ e^w,&z=w.\end{cases}
+\]
+The rule (5.2) is
+\[
+ A_p(P;f,t)=\sum_{i=0}^{n-1}p h_i^{1-p}
+ E(-2\pi itx_{i+1},-2\pi itx_i)
+ \int_{x_i}^{x_{i+1}}(s-x_i)^{p-1}f(s)\,ds .
+\]
+When $0<p<1$, the weighted integral is understood as an improper Riemann integral at the left endpoint; it exists since $f$ is bounded and the weight is integrable. Convergence of partitions means $h\to0$, not simply increasing $n$.
+
+Set
+\[
+ T=\max(|a|,|b|),\qquad
+ D(P,f)=\sum_i h_i\operatorname{osc}_{[x_i,x_{i+1}]}f,\qquad
+ c_p=\frac12\int_0^1|1-pu^{p-1}|\,du.
+\]
+
+\begin{theorem}
+For every partition and every Riemann-integrable $f$,
+\begin{equation}\label{err}
+ \sup_{t\in[a,b]}|\mathcal F(f)(t)-A_p(P;f,t)|
+ \le (c_p+\pi T h)D(P,f).
+\end{equation}
+In particular the rule converges uniformly as $h\to0$.
+For uniform partitions $P_n$ with $h_n=(b-a)/n$, the following sharper rate statements hold:
+\begin{enumerate}
+\item If $p\ne1$, for every positive sequence $r_n\to0$ there is some real continuous $f$ such that
+\[
+ \sup_n\frac{\sup_t|\mathcal F(f)(t)-A_p(P_n;f,t)|}{r_n}=\infty .
+\]
+\item If $p=1$, every Riemann-integrable $f$ has error $o(h)$ as $h\to0$. For every positive sequence $r_n=o(h_n)$ there is some real continuous $f$ for which the displayed supremum is infinite.
+\end{enumerate}
+On the unit sup-norm ball of continuous inputs, the worst-case error on the uniform partitions has order $1$ when $p\ne1$ and order $h_n$ when $p=1$.
+\end{theorem}
+
+\section{Uniform convergence}
+For $I_i=[x_i,x_{i+1}]$ let
+\[
+ m_i(g)=\frac1{h_i}\int_{I_i}g(s)\,ds,\qquad
+ m_{i,p}(g)=\int_0^1p u^{p-1}g(x_i+h_i u)\,du.
+\]
+The exponential mean in the original rule is $m_i(e_t)$, even at $t=0$. Changing variables in the weighted integral therefore gives $A_p=\sum_i h_i m_i(e_t)m_{i,p}(f)$. Subtracting and adding the ordinary cell average yields the exact identity
+\begin{equation}\label{split}
+\begin{split}
+ \mathcal F(f)-A_p
+ =\sum_i h_i\big[
+ &m_i((f-m_i(f))(e_t-m_i(e_t)))\\
+ &+m_i(e_t)(m_i(f)-m_{i,p}(f))\big].
+\end{split}
+\end{equation}
+Here and below the argument $t$ is suppressed in the left-hand side.
+
+For $s\in I_i$, Lipschitz continuity gives
+\[
+ |e_t(s)-m_i(e_t)|\le \frac{2\pi T}{h_i}\int_{I_i}|s-v|\,dv
+ \le \pi T h_i.
+\]
+The modulus of the first bracketed term in \eqref{split} is at most $\pi T h_i\operatorname{osc}_{I_i}f$. Both averages have discrepancy zero on constants. Subtracting the midpoint of the supremum and infimum of $f$ on $I_i$ gives
+\[
+ |m_i(f)-m_{i,p}(f)|\le c_p\operatorname{osc}_{I_i}f .
+\]
+Since $|m_i(e_t)|\le1$, summation proves \eqref{err}.
+
+For completeness, the Darboux criterion implies $D(P,f)\to0$: fix a finite reference partition with Darboux sum difference less than $\varepsilon$. Its common refinement with $P$ has difference at most $\varepsilon$, and only cells of $P$ containing internal reference endpoints can contribute any excess. Their combined length is bounded by the number of reference endpoints times $h$, and the oscillation of $f$ is bounded. Taking $h\to0$ and then $\varepsilon\to0$ proves the assertion. This establishes uniform convergence, and the bound is $o(h)$ if $p=1$ because $c_1=0$. For continuous $f$ it also gives $D(P,f)\le(b-a)\omega_f(h)$, with $\omega_f$ the modulus of continuity.
+
+\section{Why no better general rate is possible}
+Work in the real Banach space $C[a,b]$ with the sup norm. On the uniform partitions and for fixed $t_0\in[a,b]$ and $|\zeta|=1$, consider the real continuous functional
+\[
+ L_n(f)=\operatorname{Re}\big(\zeta(\mathcal F(f)(t_0)-A_p(P_n;f,t_0))\big).
+\]
+Writing $g(s)=\operatorname{Re}(\zeta e_{t_0}(s))$, its density on $I_i$ is
+\begin{equation}\label{density}
+ g(s)-p\big((s-x_i)/h_n\big)^{p-1} m_i(g).
+\end{equation}
+The norm of a functional represented by a real integrable density on $C[a,b]$ equals the $L^1$ norm of the density. This follows by approximating its sign by continuous functions bounded by one in the finite absolute-value measure.
+
+If $p\ne1$, choose $t_0$ and the phase so $g$ is at least $1/2$ on a closed interval $J\subset(a,b)$ of positive length. Subtract $m_i(g)(1-pu^{p-1})$ from \eqref{density}, where $u=(s-x_i)/h_n$. The resulting $g(s)-m_i(g)$ has integral of its absolute value at most $\pi T h_n^2$. Thus on each full cell in $J$ the density has $L^1$ norm at least $c_p h_n-\pi T h_n^2$. Full cells cover length at least $|J|-2h_n$. As $c_p>0$, summing shows $\|L_n\|$ is bounded below by a positive constant for sufficiently large $n$. Applying the uniform boundedness principle \cite{rudin1991} to $L_n/r_n$ for any $r_n\to0$ supplies the claimed fixed continuous input with unbounded normalized error.
+
+If $p=1$, choose nonzero $t_0\in[a,b]$ and a phase for which $g'$ is bounded away from zero in modulus and has constant sign on a closed interval $J\subset(a,b)$ of positive length. On each full cell in $J$, continuity supplies $s_i\in I_i$ with $m_i(g)=g(s_i)$. For some $\kappa>0$ independent of the cell,
+\[
+ \int_{I_i}|g(s)-m_i(g)|\,ds
+ \ge \kappa\int_{I_i}|s-s_i|\,ds\ge\kappa h_n^2/4.
+\]
+Hence $\|L_n\|\ge\kappa h_n(|J|-2h_n)/4$. Uniform boundedness applied to $L_n/r_n$ for arbitrary $r_n=o(h_n)$ yields the second claimed impossibility. Finally \eqref{err}, with $D(P,f)\le 2(b-a)\|f\|_\infty$, supplies the matching upper operator orders. This proves the theorem.
+
+\section{Smooth inputs}
+The numerical experiment in the source uses a linear function. On uniform partitions its regime has a more precise description.
+
+\begin{theorem}
+If $f\in C^1[a,b]$, uniformly in $t\in[a,b]$,
+\begin{align*}
+ \frac{\mathcal F(f)(t)-A_p(P_n;f,t)}{h_n}
+ &\longrightarrow \frac{1-p}{2(p+1)}\int_a^b f'(s)e_t(s)\,ds
+ &&(p\ne1),\\
+ \frac{\mathcal F(f)(t)-A_1(P_n;f,t)}{h_n^2}
+ &\longrightarrow \frac1{12}\int_a^b f'(s)e_t'(s)\,ds .
+\end{align*}
+The corresponding first- and second-order errors are attained in order by linear inputs.
+\end{theorem}
+
+\begin{proof}
+With $u=(s-x_i)/h_n$, Taylor expansion of $f(x_i+h_nu)$ has remainder $o(h_n)$ uniformly in $i,u$, since $f'$ is uniformly continuous. Expansion of $e_t(x_i+h_nu)$ has remainder $O(h_n^2)$ uniformly in $i,u,t$. Both normalized averages preserve these remainder bounds. Thus
+\[
+ m_i(f)-m_{i,p}(f)
+ =h_n\left(\frac12-\frac{p}{p+1}\right)f'(x_i)+o(h_n),
+\]
+and the covariance in \eqref{split} is $O(h_n^2)$. Dividing the sum by $h_n$ yields the first formula by uniform Riemann sum convergence. For $p=1$ the bias vanishes. The centered Taylor expansions yield
+\[
+ m_i((f-m_i(f))(e_t-m_i(e_t)))
+ =\frac{h_n^2}{12}f'(x_i)e_t'(x_i)+o(h_n^2),
+\]
+using $\int_0^1(u-\frac12)^2\,du=1/12$. The second formula follows by uniform Riemann sum convergence. Both uniformities hold because the limiting integrands are jointly continuous on the compact variable-frequency rectangle. For $f(s)=s$, choose a nonzero frequency in $[a,b]$ outside the discrete zeros of $\int_a^b e_t(s)\,ds$ and of $e_t(b)-e_t(a)$; the respective leading coefficient is then nonzero.
+\end{proof}
+\section*{Related Work}
+The source derives Stieltjes remainder identities and bounds in several regularity regimes \cite{cd2007,cd2009}. Later work treats other quadrature formulas and smooth integrands or bounded-variation integrators, for example \cite{dragomir2013}. Here the original formula is used without modification, for its stated Riemann-integrable class. In particular no bounded-variation hypothesis on $f$ is needed for \eqref{split}; the lower bounds use the classical uniform boundedness principle. Targeted searches through December 2026 did not identify an earlier answer to this exact combined convergence and rate question.
+\section*{AI Usage}
+An OpenAI research agent retrieved and checked the original quadrature formula and question, derived the covariance-bias identity and Darboux estimate, established the sharp qualitative rate limitations using real error densities and the uniform boundedness principle, and derived the smooth-input asymptotic formulas.
+\section*{AI Reviewers}
+An independent OpenAI reviewer checked the original report and journal question, normalization and endpoint-integrability issue, uniform Darboux estimate, sharp lower error-density estimates and uniform boundedness argument, and the first- and second-order smooth asymptotics. Targeted priority searches were also independently checked. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
