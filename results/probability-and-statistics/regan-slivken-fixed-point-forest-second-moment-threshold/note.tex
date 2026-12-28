@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The exact second-moment threshold for the fixed-point forest (2018)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Regan and Slivken asked for the exact second-moment phase transition in their Poissonized fixed-point forest. Writing $D_\alpha$ for the tree size at intensity $0<\alpha\leq1$, we prove that $\mathbb E_\alpha D_\alpha^2<\infty$ holds exactly for $\alpha\leq1-\tfrac12\log3$, including the critical endpoint. The proof counts ordered pairs of bumpable sets by their common coordinate order. An ideal two-type comparison gives the exponential radius exactly, while a stretched-exponential imbalance penalty establishes critical summability.
+\end{abstract}
+\begin{slopquestion}
+At the end of their proof of Theorem 3, Regan and Slivken suggest obtaining \emph{the exact location where this phase transition occurs}.
+\slopquestionsource{\href{https://arxiv.org/pdf/1812.05997v4\#page=13}{Regan--Slivken, revised 2019 version, \S6, p.~13 after (24)}~\cite{rs2019}; the earlier formulation appears in \href{https://arxiv.org/pdf/1812.05997v1\#page=11}{the 2018 preprint, p.~11}~\cite{rs2018}. The phase transition concerns the second moment of tree size, not the almost-sure occurrence of infinite trees. The authors establish finiteness for $\alpha<(3-\sqrt5)/2$ and divergence for $\alpha\geq(\sqrt5-1)/2$.}
+\end{slopquestion}
+
+\section{Exact enumeration}
+Following \cite{rs2019}, start with independent Poisson point processes of intensity $\alpha$ on $[0,1]$ in rows indexed by $\mathbb N_0$. An allowed bump deletes a row-zero atom at $x$ and lowers the row of every atom strictly to its left by one. Atoms moved below zero are irrelevant thereafter. The rooted tree of finite allowed bump sequences has size $D_\alpha\in\mathbb N\cup\{\infty\}$, counting the root. This is the intensity-$\alpha$ version of the tree arising from the fixed-point forest of \cite{jss2017}.
+
+\begin{theorem}
+For $0<\alpha\leq1$,
+\[
+ \mathbb E_\alpha[D_\alpha^2]<\infty
+ \quad\Longleftrightarrow\quad
+ \alpha\leq t_*:=1-\frac12\log3.
+\]
+At $\alpha=t_*$ the second moment is finite.
+\end{theorem}
+
+Almost surely all atom coordinates are distinct. A finite marked set $A$, sorted as $x_1>\cdots>x_m$ with original rows $\ell_1,\ldots,\ell_m$, corresponds to exactly one allowed bump sequence if and only if $0\leq\ell_j\leq j-1$ for each $j$. Indeed, to bump $x_j$ its row must equal the number of earlier bumps strictly to its right. Conversely, successively insert $x_j$ after precisely $\ell_j$ of the already ordered larger atoms. Inserting a smaller atom leaves all previous larger-atom ranks unchanged. This gives the characterization and uniqueness (the complete-index correspondence of \cite[Lemma~6]{rs2019}). The empty set represents the root.
+
+The variable $D_\alpha^2$ counts ordered pairs $(A,B)$ of finite bumpable sets. Enumerate their union in descending coordinate order. After $a$ members of $A$ and $b$ members of $B$ have appeared, the next atom has three possible membership types; the numbers of permitted row marks and count increments are
+\[
+\begin{array}{c|c|c}
+\text{membership}&\text{weight}&(a,b)\text{ increment}\\\hline
+A\setminus B&a+1&(1,0)\\
+B\setminus A&b+1&(0,1)\\
+A\cap B&\min(a,b)+1&(1,1).
+\end{array}
+\]
+The shared mark simply obeys both rank bounds; the two chronological orders are independently reconstructed, so no additional compatibility condition is necessary.
+
+Let $W_n$ be the sum of products of these weights over all length-$n$ membership paths starting at $(0,0)$, with $W_0=1$. The factorial moment formula for the marked Poisson process gives
+\begin{equation}
+ \mathbb E_\alpha[D_\alpha^2]=\sum_{n\geq0}\frac{\alpha^n W_n}{n!}.\label{eq:series}
+\end{equation}
+For fixed membership and allowed row labels the expected number of distinct tuples in descending order is $\alpha^n/n!$; this remains true when row labels repeat, by the Poisson factorial measure. At each fixed $n$ only finitely many labels occur. Every ordered pair appears once and Tonelli applies even if the expectation is infinite. This retains precisely the relative-order information bounded in (14)--(24) of \cite{rs2019}.
+
+\section{An ideal radius}
+Set $k=a+b+2$ and $d=a-b$. Replace the shared weight $(k-|d|)/2$ by $k/2$; leave the single-membership weights unchanged. Let $S_n$ be the resulting ideal path count. Aggregating the two kinds of single membership into type $S$ gives weight $k$ and increment $k\mapsto k+1$; the common type $C$ gives weight $k/2$ and increment $k\mapsto k+2$. Future aggregate weights depend only on $k$.
+
+For arbitrary integer $k\geq1$, denote the corresponding counts by $S_n(k)$; thus $S_n=S_n(2)$ and
+\[
+ S_0(k)=1,\qquad S_{n+1}(k)=k S_n(k+1)+\tfrac{k}{2}S_n(k+2).
+\]
+The formal exponential generating functions $F_k(t)=\sum_{n\geq0}S_n(k)t^n/n!$ satisfy
+$F'_k=kF_{k+1}+\tfrac k2 F_{k+2}$, $F_k(0)=1$. If $f(0)=1$ and
+\begin{equation}
+ f'=f^2+\tfrac12 f^3,\label{eq:ode}
+\end{equation}
+then $f^k$ satisfies the same equations. Coefficient induction simultaneously in all $k$ proves the formal identity $F_k=f^k$.
+
+All coefficients are nonnegative. Before blow-up, the formal Taylor series equals the ODE solution: Picard iterations $f_0=1$, $f_{r+1}=1+\int_0^t(f_r^2+\tfrac12f_r^3)$ increase coefficientwise, stabilize at each fixed degree, and are bounded by the positive ODE solution. Monotone convergence and ODE uniqueness identify their limit with $f$. Consequently $F_2=f^2$ on the positive interval of existence. The blow-up time is
+\[
+ t_*=\int_1^\infty\frac{du}{u^2+u^3/2}
+      =1-\tfrac12\log3.
+\]
+Thus the power series $F_2$ has radius exactly $t_*$. Moreover
+\[
+ t_*-t=\int_{f(t)}^\infty\frac{du}{u^2+u^3/2}\leq f(t)^{-2},
+ \qquad 0\leq t<t_*.
+\]
+Evaluating at $t=t_*(1-1/n)$ and using positivity yields, for $n\geq2$,
+\begin{equation}
+ \frac{t_*^n S_n}{n!}\leq (1-1/n)^{-n} F_2(t_*(1-1/n))
+ \leq \frac{4n}{t_*}.\label{eq:criticalideal}
+\end{equation}
+Since $W_n\leq S_n$, this already proves finiteness for $\alpha<t_*$.
+
+\section{A weighted type law}
+For a length-$n$ type word $T=(T_1,\ldots,T_n)\in\{S,C\}^n$, let $c_j$ count $C$ among its first $j$ events and set $k_j=2+j+c_j$. Its aggregate ideal weight is
+\[
+ w(T)=2^{-c_n}\prod_{j=0}^{n-1}k_j,\qquad \sum_T w(T)=S_n.
+\]
+Choose $T$ with probability $w(T)/S_n$. Conditional on $T$, for each single event choose its recipient $A$ or $B$ with probabilities $(a+1)/k$ and $(b+1)/k$, respectively; a common event increments both counts. This samples precisely the ideal refined path according to its weight, since the total single-event weight is $k$ and all future aggregate weights depend only on $k$. Writing $d_j=a_j-b_j$ after $j$ events, the ratio of actual to ideal weights is
+\begin{equation}
+ Q_n=\prod_{j:T_{j+1}=C}\left(1-\frac{|d_j|}{k_j}\right),
+ \qquad \frac{W_n}{S_n}=\mathbb E Q_n. \label{eq:ratio}
+\end{equation}
+Here and below expectations involving $Q_n$ refer to this auxiliary type-and-recipient law, not an independence approximation for original tree branches.
+
+\section{The lower exponential comparison}
+Fix $0<\delta<1$. Conditional on any type word with $n\geq M$, force each single recipient in the first $M$ events to keep $|d|\leq1$ (choose the smaller count when unequal, one fixed side at equality). Each prescribed choice has probability at least $1/4$. The forced prefix therefore has probability at least $4^{-M}$ and its shared factor product is at least $2^{-M}$.
+
+Given such a prefix, let $r_j=d_j/k_j$ for $j\geq M$. At a single event $d\mapsto d+\epsilon$ with $\epsilon=\pm1$ of conditional mean $r$, and $k\mapsto k+1$. Thus
+\[
+ \mathbb E[r' \mid \text{past}]=r,\qquad
+ \operatorname{Var}(r'\mid \text{past})=\frac{1-r^2}{(k+1)^2}.
+\]
+A common event instead shrinks $|r|$. With the type word fixed,
+\[
+ Z_j=r_j^2+\sum_{s=j}^{n-1}(k_s+1)^{-2}
+\]
+is a nonnegative supermartingale, with $Z_M\leq2/(M+1)$ since $|d_M|\leq1$ and $k_s\geq s+2$. The maximal inequality yields
+$\Pr(\sup_{M\leq j\leq n}|r_j|>\delta)\leq2/((M+1)\delta^2)$. Choose $M$ depending only on $\delta$ so that this is at most $1/2$. With conditional probability at least $1/2$ all remaining shared factors are at least $1-\delta$. Averaging over the ideal words gives
+\begin{equation}
+ W_n/S_n\geq\tfrac12\,8^{-M}(1-\delta)^n,\qquad n\geq M.\label{eq:lower}
+\end{equation}
+If $\alpha>t_*$, choose $\delta$ so that $\alpha(1-\delta)>t_*$. Comparison with the divergent nonnegative ideal series at $\alpha(1-\delta)$ proves divergence of \eqref{eq:series}.
+
+\section{Critical convergence}
+It remains to show that the loss in \eqref{eq:ratio} at the critical radius is sufficiently large, despite the matching exponential radius.
+
+\subsection{Mixed late blocks}
+For $j\geq\lceil n/2\rceil$, condition on all type bits except $T_j$. Changing that bit from $S$ to $C$ increases every later $k_l$ by one, so
+\[
+ \frac{w(T_j=C)}{w(T_j=S)}
+ =\frac12\prod_{l=j}^{n-1}\left(1+\frac1{k_l^{(S)}}\right)
+ \in[1/2,e^2/2].
+\]
+The conditional probability of either bit is at least $\eta=1/10$, and the same bounds hold under arbitrary partial conditioning by averaging. In any interval of $m$ such late positions, the probability of fewer than $\eta m/2$ singles is at most $e^{-c_\eta m}$; the analogous bound holds for common events. Indeed, reveal the positions in order and use the conditional probability lower bound to obtain
+$\mathbb E e^{-sN}\leq(1-\eta+\eta e^{-s})^m$. Choosing small $s>0$ proves the Chernoff estimate.
+
+Put $L=\lfloor n^{2/3}\rfloor$ and take $B$ consecutive disjoint full blocks of length $2L$ in the second half of the word, with $B\geq c_0n^{1/3}$ for large $n$. Call a word good if each block has at least $\eta L/2$ singles in its first half and at least $\eta L/2$ common events in its second half. The probability of a bad word is at most $2B e^{-c_\eta L}$.
+
+\subsection{Imbalance costs a fixed factor per block}
+Fix any good type word and arbitrary recipient history before a block. On the clock of single events, $|d|$ increases by one with probability $(1+|d|/k)/2\geq1/2$ at nonzero $d$, and necessarily increases at zero. Common events preserve $d$. It therefore stochastically dominates the reflected simple symmetric walk $|Z|$, where $Z$ starts at $0$ or $1$ according to the initial parity of $|d|$. For a pathwise coupling, use common uniform variables for upward/downward transitions: at equality the actual upward probability is no smaller, whereas if unequal the matching parities make the gap at least two, so single steps cannot reverse order. Both chains reflect up at zero.
+
+The first half of the block contains $q\in[\eta L/2,L]$ singles. The simple random walk central limit theorem gives a constant $p_0>0$ such that $\Pr(|Z_q|\geq4\sqrt L)\geq p_0$ uniformly for these $q$ and either initial parity, for large $L$. In fact $4\sqrt{L/q}$ is bounded and $q\to\infty$ uniformly. For the remaining at most $L$ single increments, the Kolmogorov maximum inequality gives probability at least $3/4$ that all their partial sums have magnitude at most $2\sqrt L$. These future increments are independent of the first half. Thus with probability at least $3p_0/4$ the actual $|d|$ is at least $2\sqrt L$ throughout the block's second half, including the intervening common events.
+
+On this event, since $k\leq2+2n$, the product of the second-half common factors is at most
+\[
+ \exp\left(-\frac{2\sqrt L}{2+2n}\cdot\frac{\eta L}{2}\right)
+ \leq e^{-\eta/8}
+\]
+for large $n$. All other factors are at most one. Hence, uniformly in the history and in the fixed good word, the conditional expectation of the whole block product is at most
+\[
+ \theta:=1-\tfrac34 p_0(1-e^{-\eta/8})<1.
+\]
+Iterating conditional expectations over blocks gives $\mathbb E[Q_n\mid T]\leq\theta^B$ on good words. No independence of blocks or of the ideal type bits is required.
+
+\subsection{Summability at the boundary}
+Combining good and bad words,
+\[
+ W_n/S_n\leq\theta^B+2B e^{-c_\eta L}
+ \leq C e^{-c n^{1/3}}.
+\]
+By \eqref{eq:criticalideal}, the critical terms of \eqref{eq:series} are bounded by $C'n e^{-c n^{1/3}}$, a summable sequence. This proves the theorem, including the endpoint.
+
+\section{Scope}
+The exact threshold $t_*\approx0.450693856$ lies strictly between the two bounds in \cite[Theorem~3]{rs2019}. The first-moment formula $\mathbb E_\alpha D_\alpha=(1-\alpha)^{-1}$ for $\alpha<1$ is already due to Regan and Slivken. Hence, within that finite-mean domain, the same exact range characterizes finite variance. At $\alpha=1$ the first moment diverges too. The argument establishes a moment threshold, not an almost-sure survival transition, a limiting distribution, or an asymptotically sharp coefficient estimate.
+
+\section*{AI Usage}
+OpenAI Dot developed the ordered-pair expansion, ideal comparison, two-sided estimates, and manuscript; it checked the primary source and searched for related results.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical reviewer checked the source's question, the complete-index correspondence, and the proof, including critical convergence. Neither human review nor formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
