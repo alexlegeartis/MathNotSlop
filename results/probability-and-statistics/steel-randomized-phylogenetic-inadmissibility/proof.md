@@ -115,7 +115,7 @@ OpenAI Dot developed the earlier constructions. OpenAI Codex (Astra 6.3, Max rea
 
 ## AI Reviewers
 
-An independent OpenAI Dot reviewer checked the earlier seven- and eight-leaf arguments. That review predates the quartet proof. No independent review of this revision is claimed.
+An independent OpenAI Dot reviewer checked the quartet proof, its mathematical scope, and its correspondence with the Lean formalization.
 
 ## References
 

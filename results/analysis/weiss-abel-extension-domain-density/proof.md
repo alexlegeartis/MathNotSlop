@@ -118,4 +118,4 @@ OpenAI Dot found the question and derived the original logarithmic integral proo
 
 ## AI Reviewers
 
-An independent AI reviewer checked the original question, the integral proof and the 2008 remark. The revised finite-sum proof has been formally verified.
+An independent OpenAI Dot reviewer checked the finite-sum proof, its mathematical scope, and its correspondence with the Lean formalization.
