@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{Exponential stabilization time for the fixed-laziness stochastic sandpile on a cycle (2021)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Melchionna asked whether the stochastic sandpile of $n$ particles on an $n$-cycle stabilizes in polynomial time when the laziness probability is fixed. For every fixed $p\in(0,1)$, we exhibit a deterministic initial configuration with two particles at each even site and none at odd sites, such that the number of topplings is exponentially large with exponentially high probability. A lazy half-toppling construction and a one-dimensional excursion estimate yield the lower bound. It does not concern the source's proved fast-stabilization regime with $p$ depending on $n$.
+\end{abstract}
+\begin{slopquestion}
+The question is whether the $n$-particle stochastic sandpile on the cycle with fixed laziness $p\in(0,1)$ has polynomial stabilization time.
+\slopquestionsource{\href{https://arxiv.org/pdf/2112.10243v1\#page=3}{Melchionna, Section 1, p.~3 of the 2021 preprint}~\cite{melchionna2021}; published in 2022, printed p.~3, PDF p.~4~\cite{melchionna2022}. The positive theorem in the source applies when $p=p(n)$ tends sufficiently rapidly to one; the question is the constant-laziness case.}
+\end{slopquestion}
+
+\section{Statement and model}
+On the cycle $\mathbb Z/n\mathbb Z$, take $n$ indistinguishable particles. A site with at least two particles is unstable. An ordinary toppling at such a site selects two particles, independently moving each by $-1,0,+1$ with probabilities $(1-p)/2,p,(1-p)/2$. Each toppling counts one time unit, even if neither particle moves. A stable configuration has one particle at every site. As in \cite{melchionna2021,melchionna2022}, the abelian property makes the stabilizing odometer independent of the order of legal topplings for fixed instruction stacks.
+
+\begin{theorem}
+For every fixed $p\in(0,1)$ there are constants $c_p>0$ and $n_p$ such that, for every even $n\geq n_p$, the initial configuration with two particles at each even site and zero at each odd site has stabilization time $K_n$ satisfying
+\[
+ \Pr(K_n\geq e^{c_p n})\geq 1-e^{-c_p n}.
+\]
+\end{theorem}
+In particular the proposed polynomial bound for arbitrary initial configurations is false, both in expectation and with high probability.
+
+The comparison with activated random walks with instantaneous deactivation (ARWD) is motivated by Campailla, Forien and Taggi \cite{cft2024}, who prove exponential stabilization for the \emph{nonlazy} stochastic sandpile and give a parity-based half-toppling comparison. Their ARWD exponential-time proposition is stated for dimension at least two. We adapt the parity comparison to lazy instructions and then give a direct proof in dimension one.
+
+\section{Half-topplings and a macro-walk construction}
+At each site $x$, take an independent infinite stack of independent destination instructions, equal to $x$ with probability $p$ and to either neighbor with probability $(1-p)/2$. Ordinary toppling uses two successive instructions. A half-toppling consumes one next instruction at $x$ and moves one particle according to it. Let $a(x)$ be the previously consumed half-instruction count. The half-step is legal if the occupancy is at least two, or if it is one and $a(x)$ is odd; it is never legal at an empty site. Ordinary legal topplings expand to legal pairs of half-topplings.
+
+Every finite legal half-history has $a(x)\leq2u(x)$ at every site, where $u$ is the ordinary stabilizing odometer for the same stacks. Indeed, immediately before the first violation at a site $x$, its count equals the even value $2u(x)$ and the other counts do not exceed their terminal values. Its occupancy is therefore at most the stable occupancy one: outgoing instructions at $x$ equal the terminal ones, incoming instructions from other sites are no more numerous, and self-instructions cancel. This forbids the next legal half-step. Consequently any such history consuming $H$ half-instructions gives
+\begin{equation}
+ K_n\geq H/2.\label{eq:least}
+\end{equation}
+
+Write $n=2m$ and $B$ for the even sites. First perform $m$ filling walks, each starting from a chosen site with at least two particles. Treat one particle as the traveler, consuming successive instructions along its walk until the first arrival at a site without any resident other than the traveler. It settles there. Every half-step occurs at a site with a resident and the traveler, hence is legal. Each walk fills exactly one hole and eventually terminates on the finite cycle. Occupied sites remain occupied at the macro boundaries; after all $m$ walks each site contains one particle. Each even site has been a departing site in this phase, since its original surplus has been removed. Record just the occupancy vectors at macro boundaries.
+
+Now introduce flags $U\subseteq B$ for active sites, initially $U_0=B$. They are not additional particles. At a macro-step select $x\in U$ by a deterministic rule based on the flag history. Either deactivate it without moving, or start a lazy walk at $x$ and stop on its first positive-time return to $x$. The origin is temporarily the unique site without a resident. On this walk, all intermediate sites contain a resident plus traveler, so the sole half-step needing a parity condition is the first at $x$. If that instruction is a self-instruction, the walk ends immediately. After a walk, deactivate $x$ and activate every other site of $B$ that it visited. At macro boundaries the occupancies remain identically one.
+
+We will choose the walk probabilities so that the macro-process has a simple transition law, yet every half-step is legal. The coarse history $\mathcal H$ consists only of the filling occupancy vectors and the post-filling flag sets, not the paths, lengths or half-odometer.
+
+\section{A lazy parity insertion}
+\begin{lemma}
+For every reachable coarse history ending at a macro boundary, if $x$ is currently active then
+\[
+ \pi_x(\mathcal H):=\Pr(a(x)\text{ is odd}\mid\mathcal H)
+ \geq \frac{p}{1+p}.
+\]
+This holds when the earlier decisions to start a walk used only the parity at the selected site, a fresh uniform variable, and a threshold given by the coarse history.
+\end{lemma}
+
+\begin{proof}
+Fix the coarse history ending with $x$ active, and fix all uniforms used in earlier decisions. The realizations can be partitioned into disjoint cylinders specifying the finite used stack prefixes. Such a prefix forces the entire recorded history and the consumed counts under the fixed uniforms. Since instructions are exposed only as used and walks terminate almost surely, these cylinders exhaust the history up to a null set. Their probabilities are products of the probabilities of their used instructions.
+
+Given a used-prefix realization with $a(x)$ even, identify the last macro-walk consuming an instruction at $x$. Such a walk exists since the filling phase removes its original surplus. If the last such walk were a post-filling walk started at $x$, it would end with $x$ deactivated. A later reactivation by a walk from another origin would require a departure from $x$, since $x$ is then occupied by a resident and is not the terminating hole. This contradicts the choice of the last walk and final activity. Thus the last walk is a filling walk or a post-filling walk from another origin. In either case $x$ has a resident during the walk, including when it is a filling origin.
+
+Insert one self-instruction immediately before the first consumed instruction at $x$ in this last walk. Shift the subsequent instructions in the used prefix there, leaving every other site's prefix unchanged. This adds one waiting step at an occupied site; it cannot end the walk, and the rest of the walk is the same. In particular its endpoint, visited sites and all recorded boundary configurations are unchanged. The parity at $x$ flips, and all other parities are unchanged. The decision to begin the altered walk is unchanged, since if it was a post-filling walk its origin was different. No later walk consumes at $x$, and there cannot be a later sleep decision there without making $x$ inactive at the final boundary. Other decisions use identical coarse histories, parities and uniforms. Hence the modified used prefix realizes the same coarse history and has odd $a(x)$.
+
+The map is injective: replay the modified history, identify the last walk consuming at $x$, and delete its first instruction at $x$, which is the inserted self-instruction. Its probability weight is exactly $p$ times the original cylinder weight. Summing over the disjoint used prefixes and then integrating the fixed uniforms gives
+\[
+ \Pr(\mathcal H,a(x)\text{ odd})\geq p\,\Pr(\mathcal H,a(x)\text{ even}).
+\]
+Rearrangement proves the lemma.
+\end{proof}
+
+This is a lazy variant of the two-jump parity insertion in \cite[Lemma~5.2 and \S5.5]{cft2024}. The adapted construction changes only one site's parity, and the argument conditions on the coarse history rather than the hidden paths.
+
+\section{The effective excursion chain}
+Put $q_0=p/(1+p)$. At a macro-step with selected active site $x$, use a fresh independent uniform variable $Z$ to start a walk if $a(x)$ is odd and $Z\leq q_0/\pi_x(\mathcal H)$. Otherwise deactivate without walking. This defines the procedure recursively; one can cap the threshold at one before applying the lemma, which then shows the cap is unnecessary on reachable histories. The probability of attempting a walk conditional on the coarse history is exactly $q_0$, and its first half-step is legal.
+
+Unused stack instructions remain fresh independent of the revealed ones, since choices and stopping rules depend only on instructions already used and the decision uniforms. The first instruction is nonlazy with probability $1-p$. If it is lazy, the walk returns at its first step and no other site is visited. Otherwise deleting the waiting steps yields a nonlazy symmetric simple random walk excursion from $x$ to its first return, with the same visited-site set. Thus the flag chain, conditional on its coarse history, has transitions
+\begin{itemize}
+ \item with probability $1-q$, deactivate $x$ only;
+ \item with probability $q$, perform a nonlazy simple excursion, deactivate $x$ and activate every other site of $B$ it visits,
+\end{itemize}
+where
+\[
+ q=q_0(1-p)=\frac{p(1-p)}{1+p}>0.
+\]
+Let $T$ be the number of macro-steps before $U=\varnothing$. It is finite almost surely on each finite cycle since sleeping every selected flag during the next $m$ steps has conditional probability at least $(1-q)^m>0$.
+
+At each macro-step, one flag is removed and $W_j$ previously inactive flags may be activated. Each newly activated site is a nonterminal site of the walk distinct from its origin, hence requires at least one consumed half-instruction. Therefore $T=m+\sum_{j<T}W_j\leq m+H$, and by \eqref{eq:least},
+\begin{equation}
+ K_n\geq (T-m)/2.\label{eq:macro}
+\end{equation}
+
+\section{One-dimensional exponential survival}
+Write $b=\lfloor m/2\rfloor$. Whenever $1\leq |U|\leq b$, choose an active $x$ such that in every clockwise prefix of the remaining $B$ sites after $x$, at most half are active. Such a site exists: cyclically label $B$ starting with an active site and form the partial sums of $\mathbf 1_{\{y\in U\}}-1/2$. Their total is nonpositive and their first increment positive. Choose the active site just before a first maximum. A forward prefix without wrap has sum at most zero by maximality, and a wrapping prefix also has sum at most zero since the total is nonpositive. For $|U|>b$, choose any active site.
+
+For $2k<m$, the first $2k$ even sites clockwise after the chosen $x$ contain at least $k$ inactive flags. A nonlazy excursion that first steps clockwise and reaches $x+4k$ before returning to $x$ visits all those sites. Its probability is $(1/2)(1/(4k))=1/(8k)$ by the usual interval gambler's ruin, since $4k<n$. Thus the number $W$ of newly activated flags in a genuine excursion satisfies
+\begin{equation}
+ \Pr(W\geq k\mid U,x,\text{genuine excursion})\geq\frac1{8k},\qquad 2k<m.
+ \label{eq:tail}
+\end{equation}
+No independence of the visited sites is needed.
+
+Choose a fixed integer $J$ sufficiently large that $(q/16)\sum_{k=1}^J 1/k\geq1$. Choose $\theta>0$ small enough that $e^{-\theta(J-1)}\geq 1/2$. For $m>2J$ and $1\leq |U|\leq b$, the integer tail-sum identity and \eqref{eq:tail} give
+\begin{align*}
+ \mathbb E[1-e^{-\theta W}\mid\text{genuine excursion}]
+ &= (1-e^{-\theta})\sum_{k\geq1}e^{-\theta(k-1)}\Pr(W\geq k\mid\text{genuine excursion})\\
+ &\geq\frac{1-e^{-\theta}}{16}\sum_{k=1}^J\frac1k
+ \geq\frac{1-e^{-\theta}}q.
+\end{align*}
+Since a macro-step decreases the active count by one before adding the new activations,
+\[
+ \mathbb E\bigl[e^{-\theta(|U_{j+1}|-|U_j|)}\mid\mathcal H_j\bigr]
+ \leq e^\theta\bigl(1-(1-e^{-\theta})\bigr)=1
+\]
+inside this band. Consequently $e^{-\theta|U_j|}$ stopped on exiting $[1,b]$ is a bounded nonnegative supermartingale. Starting from $b$ active flags, conditional on any preceding history, extinction before exceeding $b$ has probability at most $e^{-\theta b}$. Indeed, stop at either exit or a finite horizon, retain the event of the zero exit (where the stopped value is one), and increase the horizon.
+
+The process starts with $m$ active flags and can decrease by at most one per step. Every extinction by time $N$ must therefore include a visit to $b$ at some $s\leq N$ followed by extinction before exiting above $b$. A union bound over $s$ and the conditional estimate give
+\[
+ \Pr(T\leq N)\leq(N+1)e^{-\theta b}.
+\]
+Take $N=\lfloor e^{\theta b/2}\rfloor$. Then the right-hand side is at most $2e^{-\theta b/2}$ for large $m$. Applying \eqref{eq:macro} gives $K_n\geq(N-m)/2$ on the complement. Since $b=\lfloor n/4\rfloor$, for example $c_p=\theta/32$ works for all sufficiently large $n$. This proves the theorem.
+
+\section{Scope and prior work}
+Campailla, Forien and Taggi \cite{cft2024} develop the nonlazy half-toppling comparison and prove an exponential lower bound on stabilization on a torus for densities below and close to one. Their Proposition 4.2 is restricted to dimension at least two; it is not used in the one-dimensional proof here. Hoffman, Hu, Richey and Rizzolo \cite{hhrr2022} establish an active phase for the nonlazy model on the infinite line. Neither is the fixed-laziness, exactly $n$-particle finite-cycle question. The present proof uses a single inserted lazy instruction and a cyclic prefix selection rule with a harmonic excursion tail.
+
+The constants are not uniform as $p$ approaches either endpoint and the size required for the lower bound can be large. Thus the conclusion neither contradicts the source's varying-$p$ upper bound nor claims any finite-size discrepancy with its reported simulations. We answer the specific fixed-constant polynomial-time question for arbitrary initial configurations by a deterministic worst-case family; no claim is made for every initial configuration, optimal exponential rate, or infinite-volume phase threshold.
+
+\clearpage
+\section*{AI Usage}
+OpenAI Dot developed the lazy parity comparison, one-dimensional excursion argument, and manuscript, and checked the primary source and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot mathematical reviewer verified the exact source and proof, including half-toppling legality, parity insertion, excursion law, and the exponential survival estimate. No human or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

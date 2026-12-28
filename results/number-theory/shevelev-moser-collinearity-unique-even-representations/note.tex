@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Collinearity and unique even representations in the Moser--de Bruijn sequence (2008)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two questions of Shevelev about a digit-interleaving sequence. We give an exact formula and sharp remainder constants for the intended collinearity counting function. We also determine the even integers with a unique unordered representation from his union sequence, their density, and the exact exceptional count on base-four blocks.
+\end{abstract}
+\begin{slopquestion}
+Shevelev asks for an efficient evaluation formula and asymptotics for his totient analogue, and for the density of uniquely represented even integers in his union sequence. These are Questions 3 and 4 of the \href{https://arxiv.org/abs/0811.0290v1}{3 November 2008 version} and Questions 2 and 3 of the \href{https://arxiv.org/abs/0811.0290v5}{2 December 2008 version}.
+\slopquestionsource{\href{https://arxiv.org/pdf/0811.0290v1\#page=7}{Shevelev, v1, pp.~7, 9}~\cite{shevelev2008v1}; \href{https://arxiv.org/pdf/0811.0290v5\#page=11}{v5, \S6, p.~11} and \href{https://arxiv.org/pdf/0811.0290v5\#page=13}{\S8, p.~13}~\cite{shevelev2008v5}.}
+\end{slopquestion}
+
+\section{Definitions and scope}
+Let \(m(u)=\sum_{j\ge0}\varepsilon_j4^j\) for the binary expansion \(u=\sum_{j\ge0}\varepsilon_j2^j\), and let \(M=\{m(u):u\ge0\}\). The unique decomposition
+\[
+x=m(u)+2m(v)\qquad(x\in\mathbb Z_{\ge0})
+\]
+is the splitting of the base-four digits of \(x\) into binary coordinates. This classical construction is already present in the thin additive bases of Raikov and St\"ohr~\cite{raikov1937,stohr1937}, as described by Schmitt~\cite{schmitt2005}, \S3.2.6, p.~86, and in the generating-series treatment of Moser~\cite{moser1962}. See also de Bruijn~\cite{debruijn1964}.
+
+In Shevelev's notation \(s_k=1+2m(k-1)\); every odd \(n>1\) thus has unique coordinates \(n=s_k+2s_\ell\). The collinearity definition in the prose of v5, \S6, omits the coefficient \(2\) in its displayed decompositions, which are literally impossible for odd \(n\). The intended weighted decomposition is explicit in the cited Theorem~3 and in v1, equations (16)--(17), immediately preceding the question. We use exactly those coordinates, with two odd integers greater than \(1\) called collinear when either coordinate agrees, and \(1\) stipulated noncollinear. The function \(\psi(n)\) counts smaller positive odd integers noncollinear with \(n\). Its printed initial values and Theorem~5 of v5 agree with this definition.
+
+For the second question the union is
+\[
+T=(1+2M)\cup(1+4M).
+\]
+The printed sequence repeats \(1\), but the source lists \(2\) and \(4\) as uniquely representable; indexed copies of \(1\) would give more than one representation of \(4=1+3\). Accordingly, we count unordered pairs of numerical values from \(T\), allowing equal summands. This is also the convention of \href{https://oeis.org/A145866}{OEIS A145866}.
+
+\section{Collinearity counts}
+\begin{theorem}
+For each odd \(n\ge3\), write \(x=(n-3)/2=\sum_jd_j4^j\), and set
+\[
+u=\sum_j(d_j\bmod 2)2^j,\qquad
+v=\sum_j\lfloor d_j/2\rfloor2^j.
+\]
+Then \(\psi(1)=0\) and
+\[
+\psi(n)=\frac{n-1}{2}-u-v.
+\]
+In particular \(\psi(n)\sim n/2\) through odd integers, and
+\[
+\liminf_{\substack{n\to\infty\\n\ {\rm odd}}}
+\frac{(n-1)/2-\psi(n)}{\sqrt n}=\frac12,\qquad
+\limsup_{\substack{n\to\infty\\n\ {\rm odd}}}
+\frac{(n-1)/2-\psi(n)}{\sqrt n}=\frac32.
+\]
+\end{theorem}
+\begin{proof}
+The coordinates of \(n\) are \(u+1,v+1\). The function \(m\) is strictly increasing, since each positional weight \(4^j\) exceeds the sum of all lower weights. Among smaller odd integers at least \(3\) with the same first coordinate, the second index runs over exactly \(0,\ldots,v-1\). Those sharing the second coordinate instead number \(u\). These sets are disjoint by uniqueness of the coordinate pair. Since \(1\) is noncollinear, subtraction from the \((n-1)/2\) smaller odd integers gives the formula.
+
+For every \(w\ge0\),
+\[
+\frac{w^2+2w}{3}\le m(w)\le w^2.
+\]
+The upper bound follows by squaring the sum of binary powers. The lower bound follows by induction from \(m(2w)=4m(w)\) and \(m(2w+1)=4m(w)+1\). Specifically, the even step gives a lower bound exceeding \(((2w)^2+4w)/3\) by \(4w/3\), and the odd step gives the claimed polynomial exactly. Writing \(q=u+v\), we have
+\[
+\frac{2q^2}{9}
+\le\frac{u^2+2v^2}{3}
+\le x
+\le u^2+2v^2
+\le2q^2,
+\]
+where the first inequality reduces to \((u-2v)^2\ge0\). As \(n=2x+3\), the asserted bounds on the limit inferior and superior follow. They are attained along \(u=0,v=2^j\), for which \(x=2\cdot4^j\), and along \(u=2^j-1,v=2^{j-1}-1\), for which \(x=4^j/2-1\) and \(q=3\cdot2^{j-1}-2\).
+\end{proof}
+The formula requires a single scan of the base-four digits. For \(n=4h-1\), \(x\) is even; replacing \(n\) by \(n+2\) increments \(u\) by one and leaves \(v\) fixed. This recovers the author's Theorem~5 and all 18 displayed initial values.
+
+\section{Unique even representations}
+Let \(D\) consist of all nonnegative integers with base-four digits in \(\{0,1,2\}\). For real \(y\notin D\), define \(f(y)=0\); for \(y\in D\) write \(h(y)\) for its number of digits equal to \(1\) and put
+\[
+f(y)=2^{\max\{h(y)-1,0\}}.
+\]
+Denote the indicator of \(M\), extended by zero to nonintegers, by \(\mathbf 1_M\).
+
+\begin{theorem}
+The number \(R(x)\) of unordered numerical pairs from \(T\) with sum \(2+2x\), for \(x\in\mathbb Z_{\ge0}\), is
+\[
+R(x)=1+f(x)+f(x/2)-\mathbf 1_M(x)-\mathbf 1_M(x/2).
+\]
+Consequently \(R(x)>1\) if and only if
+\[
+x\in (D\cup2D)\setminus\{0,1\}.
+\]
+The uniquely represented integers have natural density \(1/2\) among all positive integers, or relative density \(1\) among the positive evens. For \(b\ge1\) the exact exceptional count in \(0\le x<4^b\) is
+\[
+\frac53\,3^b-F_{2b+1}-2,
+\]
+where \(F_0=0,F_1=1\) are Fibonacci numbers. In particular the number of positive even exceptions up to \(X\) is \(\Theta(X^{\log_4 3})\).
+\end{theorem}
+\begin{proof}
+Under the affine map \(t\mapsto(t-1)/2\), the union becomes \(M\cup2M\), and a pair with sum \(2+2x\) becomes a pair with sum \(x\). The unique cross decomposition gives one pair with one member in \(M\) and one in \(2M\). Their intersection is \(\{0\}\), so there is no further ordering ambiguity.
+
+For pairs in \(M+M\) no base-four carry occurs. A digit \(0\) or \(2\) forces both input digits, while a digit \(1\) allows two choices. Thus for \(x\in D\) there are \(2^{h(x)}\) ordered pairs. If \(h(x)=0\), the sole pair is diagonal; otherwise all pairs come in two-element interchange orbits. This gives \(f(x)\) unordered pairs. Analogously \(2M+2M\) gives \(f(x/2)\). The cross pair is present also in the first collection precisely for \(x\in M\), and in the second precisely for \(x\in2M\). The two same-type collections intersect only in \(\{0,0\}\) at \(x=0\), and this coincides with the triple intersection, canceling in inclusion--exclusion. The representation formula follows.
+
+The difference \(f(y)-\mathbf1_M(y)\) is nonnegative and strictly positive precisely on \(D\setminus(\{0\}\cup\{4^j:j\ge0\})\). The analogous assertion for the second contribution applies after multiplication by \(2\). Every \(4^j\) for \(j\ge1\) is in \(2(D\setminus M)\), and every \(2\cdot4^j\) is in \(D\setminus M\). This proves the claimed exception set.
+
+In \(0\le x<4^b\), the sets \(D\) and \(2D\) contain \(3^b\) and \(2\cdot3^{b-1}\) numbers respectively, by counting padded digits. To count the intersection, write \(x=2y\) with digits of \(y\) in \(\{0,1,2\}\) and require all output digits of \(x\) also to belong to that set. Multiplication by \(2\) has carries \(0,1\), both initial and terminal carries being zero. From incoming carry \(0\), two digits lead to carry \(0\) and one to carry \(1\). From incoming carry \(1\), one digit leads to each carry and the remaining digit gives the forbidden output digit \(3\). The transition matrix is therefore
+\[
+L=\begin{pmatrix}2&1\\1&1\end{pmatrix}
+=\begin{pmatrix}1&1\\1&0\end{pmatrix}^{\!2}.
+\]
+The number of intersections is \((L^b)_{00}=F_{2b+1}\). Inclusion--exclusion and deletion of \(0,1\) give the exact count. Since the exponential growth rate of \(F_{2b+1}\) in \(b\) is \((3+\sqrt5)/2<3\), interpolation by monotonicity between consecutive powers of \(4\) gives the order of growth. The exponent is less than \(1\), proving the density statements.
+\end{proof}
+The representation formula agrees with every even example printed in the source (the list is non-exhaustive), and with the first 50 values in A145866. No other question in Shevelev's paper is claimed here.
+
+\section*{AI Usage}
+OpenAI Dot developed the digit-counting proofs and checked the stated sample values against the primary source and OEIS.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical reviewer independently checked the original versions, proofs, endpoint examples, and all 18 and 50 sample values; the review passed the mathematical and source scope. Targeted priority searches found no exact antecedent for these two formulas, beyond the credited classical digit-splitting construction. This does not certify absolute novelty. There is no claimed Lean or human certification.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
