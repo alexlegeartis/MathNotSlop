@@ -2,6 +2,10 @@
 
 This directory records the discovery process, including unsuccessful work. The initial historical corpus contains 630 note cards at the pinned baseline in `baseline.json`. These cards are not necessarily 630 distinct, newly solved questions. Historical screening and attempt denominators were not recorded exhaustively; do not infer a historical success rate from the corpus count.
 
+## Literature coverage
+
+See [citation statistics](citations/README.md) for the deduplicated author-name and referenced-work counts, reuse across notes, and reproducible snapshot history. These are literature-coverage measurements, not counts of citations received or successful discoveries.
+
 ## Prospective cohort
 
 The logging boundary is 2026-12-22 21:18 UTC (23 December, 00:18 Moscow time). Record each distinct original mathematical question considered from this point forward, even if it is rejected before substantial proof work. A question already considered before the boundary belongs to the historical cohort, not a new problem selected prospectively. Retrospective events are kept separately and never used to estimate the prospective rate.
