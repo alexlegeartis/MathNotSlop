@@ -1,0 +1,109 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={The Mean Largest Crossing Number of Random Permutations (2009)},pdfauthor={Alexey Kravatskiy}}
+\title{The Mean Largest Crossing Number of Random Permutations (2009)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Burrill, Mishna and Post asked for the mean largest crossing number of a uniform random permutation. We prove that the largest crossing number divided by $\sqrt n$ tends to one in probability and every fixed finite $L^p$. In particular its mean is asymptotic to $\sqrt n$, contrary to a subsequent conjecture of the authors. The proof reduces crossings to increasing chains in opposite rectangles and uses a finite mesh of cuts together with the classical longest increasing subsequence law.
+\end{abstract}
+\section{Question and result}
+
+Burrill, Mishna and Post \cite{bmp2009,bmp2010} asked in Section~3.1 about the distribution, or simply the average, of the largest crossing number of a uniform permutation. A poster by the same authors \cite{bmpposter} gives the conjectural mean $(7/10)n^{\sqrt{3}/\pi}$. Here the statistic is the largest size of a mutually crossing collection of arcs, not the number of crossing pairs.
+
+For a permutation $\sigma$ of $[n]=\{1,\ldots,n\}$ the published definition \cite[Section~2.2]{bmp2010} of an upper crossing of size $k$ is
+\[
+a_1<\cdots<a_k\leq \sigma(a_1)<\cdots<\sigma(a_k).
+\]
+The lower crossing condition is
+\[
+\sigma(a_1)<\cdots<\sigma(a_k)<a_1<\cdots<a_k.
+\]
+The earlier version has a strict inequality at the middle of the upper condition. Both conventions have the same asymptotic below.
+
+\begin{slopquestion}
+\emph{Paraphrase.} What is the average largest crossing number of a uniformly random permutation?
+\slopquestionsource{Burrill, Mishna and Post (2009), \href{https://arxiv.org/pdf/0912.0239v1\#page=5}{Section~3.1, p.~5}~\cite{bmp2009}; journal p.~598~\cite{bmp2010}.}
+\end{slopquestion}
+\begin{theorem}
+Let $C_n$ denote the largest crossing size of a uniform random permutation in $S_n$. Then $C_n/\sqrt n\to1$ in probability and in $L^p$ for every fixed $1\leq p<\infty$. In particular,
+\[
+\mathbb E C_n=(1+o(1))\sqrt n.
+\]
+The same result holds for the largest nesting number.
+\end{theorem}
+Since $\sqrt3/\pi>1/2$, the mean is asymptotically smaller than the expression proposed in the poster.
+
+\section{Proof}
+
+\paragraph{Rectangles.}
+Represent a permutation by its points $(i,\sigma(i))$, and let $L(R)$ be the largest size of a strictly increasing chain of points in a rectangle $R$. For an integer cut $0\leq t\leq n$ define
+\[
+R_t^+=[1,t]\times[t+1,n],\qquad
+R_t^-=[t+1,n]\times[1,t],
+\]
+where the intervals contain integers only. A strictly separated upper or lower crossing is precisely an increasing chain in one of these rectangles. Let
+\[
+C_n^0=\max_{0\leq t\leq n}\max\{L(R_t^+),L(R_t^-)\}.
+\]
+An upper crossing in the published, enhanced sense that is not strictly separated satisfies $a_k=\sigma(a_1)$. Removing the arc with target $\sigma(a_1)$ makes it strictly separated, or leaves the empty collection when $k=1$. Thus
+\begin{equation}\label{enhance}
+C_n^0\leq C_n\leq C_n^0+1.
+\end{equation}
+
+\paragraph{Fixed rectangles.}
+Suppose $R_n=A_n\times B_n$, where $A_n,B_n\subseteq[n]$ have cardinalities $a_n,b_n$ satisfying $a_n/n\to a>0$ and $b_n/n\to b>0$. Let $N$ be the number of permutation points in $R_n$. Since the images of $A_n$ form a uniformly chosen $a_n$-element subset, $N$ has a hypergeometric distribution, with mean $a_nb_n/n$ and variance at most $n$. Therefore $N/n\to ab$ in probability.
+
+Conditional on the actual sets of selected rows and columns, all bijections between these sets are equally likely, by invariance under permutations of the selected column labels. Hence, conditional on $N=m$, the distribution of $L(R_n)$ is the same as the longest increasing subsequence length $L_m$ of a uniform permutation on $m$ elements. The classical Ulam law of large numbers gives $L_m/\sqrt m\to2$ in probability; see, for example, the stronger theorem of Baik, Deift and Johansson \cite{bdj1999}. Since $N\to\infty$ in probability, conditioning yields $L(R_n)/\sqrt N\to2$ in probability (with an arbitrary value when $N=0$). Consequently
+\begin{equation}\label{rect}
+\frac{L(R_n)}{\sqrt n}\longrightarrow 2\sqrt{ab}
+\quad\text{in probability}.
+\end{equation}
+
+\paragraph{Uniformity over the cut.}
+The rectangle $R_{\lfloor n/2\rfloor}^+$ has both limiting proportions $1/2$, so \eqref{rect} supplies the lower bound in probability.
+
+For the upper bound, fix an integer $r\geq1$ and put $t_j=\lfloor jn/r\rfloor$ for $0\leq j\leq r$. Whenever $t_j\leq t\leq t_{j+1}$, the rectangles $R_t^+$ and $R_t^-$ are contained respectively in
+\[
+T_j^+=[1,t_{j+1}]\times[t_j+1,n],
+\qquad
+T_j^-=[t_j+1,n]\times[1,t_{j+1}].
+\]
+The limiting row and column proportions of each of these $2r$ rectangles sum to $1+1/r$, so their product is at most $(1+1/r)^2/4$. For each fixed $r$, \eqref{rect} and a finite union bound imply
+\[
+\mathbb P\bigl(C_n^0/\sqrt n>1+1/r+\varepsilon\bigr)\to0
+\qquad(\varepsilon>0).
+\]
+Given any positive target error, choose $r$ sufficiently large before taking $n\to\infty$. Together with the lower bound this proves $C_n^0/\sqrt n\to1$ in probability. Equation~\eqref{enhance} gives the same conclusion for $C_n$.
+
+\paragraph{Moment convergence.}
+Every crossing is an increasing subsequence of the original permutation, so $0\leq C_n\leq L_n$. For $1\leq s\leq n$, a fixed set of $s$ positions has increasing values with probability $1/s!$. The union bound and $s!\geq(s/e)^s$ give
+\[
+\mathbb P(L_n\geq s)\leq {n\choose s}\frac1{s!}
+\leq\left(\frac{e^2n}{s^2}\right)^s.
+\]
+For $s>n$ the probability is zero. Taking $s=\lceil u\sqrt n\rceil$, for every real $u\geq2e$ we obtain the uniform estimate
+\[
+\mathbb P(C_n/\sqrt n>u)\leq4^{-s}\leq4^{-u}.
+\]
+All fixed positive moments are therefore uniformly integrable. Convergence in probability implies the claimed $L^p$ convergence, including the mean. The crossing--nesting equidistribution in Theorem~1 of \cite{bmp2010} gives the nesting assertion.
+
+\section{Related Work and scope}
+
+The fixed-rectangle limit is an elementary application of the classical longest increasing subsequence law, whose leading constant was established by Logan--Shepp and Vershik--Kerov. The point here is that a finite mesh of cuts controls the maximum over every possible separator, without requiring independence between rectangles. Baik and Jenkins \cite{bj2013} obtained much finer asymptotics for maximal crossings and nestings of Poissonized random complete matchings, a different probability model. The present result answers the original average question and the subsequent explicit conjecture, not the distribution of centered fluctuations or the generating-function questions.
+
+\section*{AI Usage}
+OpenAI Dot developed the rectangle reduction, finite-mesh argument and moment estimate, and assisted with source checking and preparation of the proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical proof, the crossing conventions, the original question and the related literature. The priority assessment is limited to the accessible sources checked.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

@@ -1,0 +1,134 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\slopcredit{Research led by OpenAI Dot}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Eventual division-free Fibonacci recurrences for almost all initial pairs (2014)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An \(n\)-free Fibonacci sequence is formed by adding the previous two terms and removing the highest possible power of \(n\). Avila and Khovanova conjectured that whenever a sequence requiring no divisions exists, almost all positive integer initial pairs eventually enter such a sequence. We prove this for all bases \(n\ge2\), with a power-saving bound on the exceptional proportion. The key is a unit-coordinate division-free modular state and an exact conditional Haar distribution for the quotient at every division.
+\end{abstract}
+\begin{slopquestion}
+Fix \(n\ge2\), and assume an ordinary Fibonacci-like sequence exists which never has a term divisible by \(n\). For independently uniform initial terms \(a,b\in\{1,\ldots,N\}\), does the \(n\)-free Fibonacci sequence eventually require no further divisions with probability tending to \(1\) as \(N\to\infty\)?
+\slopquestionsource{\href{https://arxiv.org/pdf/1403.4614\#page=16}{Avila--Khovanova, Conjecture 33, original preprint p.~16 (2014)}~\cite{ak}; final journal p.~18. Conjecture 31 is the particular case \(n=5\).}
+\end{slopquestion}
+
+Write \(\nu_n(t)=\max\{j\ge0:n^j\mid t\}\) for a positive integer \(t\). From \(a_0=a\), \(a_1=b\), the \(n\)-free sequence satisfies
+\[
+ a_{j+2}=\frac{a_j+a_{j+1}}{n^{\nu_n(a_j+a_{j+1})}}.
+\]
+We say it is eventually division-free if the exponent is zero at all sufficiently late steps.
+
+\begin{theorem}
+If some division-free sequence exists for base \(n\), there is a constant \(\delta_n>0\) such that
+\[
+ \#\{(a,b)\in[1,N]^2\cap\mathbb Z^2:
+       (a_j)\text{ is not eventually division-free}\}
+ =O_n(N^{2-\delta_n}).
+\]
+In particular, Conjecture 33 holds, and so does Conjecture 31.
+\end{theorem}
+
+\section{Division-free residue states}
+
+Call a residue pair \((r,s)\) modulo \(m\ge2\) safe if its ordinary Fibonacci recurrence never has a zero term modulo \(m\). The map \(M(r,s)=(s,r+s)\) is invertible modulo \(m\); every orbit is periodic. Thus a pair is safe if and only if its two-sided ordinary orbit avoids zero. A nonsafe pair necessarily leads to a zero sum within at most \(m^2\) steps. This is equivalent to the division-free criterion in Section~8 of \cite{ak}.
+
+\begin{lemma}
+If a safe pair exists modulo \(n\), then a safe pair \((u,v)\) exists with \(\gcd(u,n)=1\).
+\end{lemma}
+\begin{proof}
+Let \(F_j\), \(j\in\mathbb Z\), be the two-sided Fibonacci sequence with \(F_0=0,F_1=1\). Its zero indices modulo \(m\) form a subgroup of \(\mathbb Z\): the Fibonacci matrix identity shows that \(F_j\equiv0\pmod m\) holds exactly when \(M^j\) is a scalar matrix modulo \(m\). The scalar is a unit since the matrix is invertible. This subgroup has finite index \(Z(m)\), the usual entry point (rank of apparition). Also \(Z(m)\mid Z(m')\) if \(m\mid m'\), and \(Z(p)\ge3\) for any prime \(p\).
+
+Write \(n=\prod p^e\). Suppose first that some component \(p^e\) admits a safe pair. Divide its initial terms by their maximal common \(p\)-power \(p^d\), where \(d<e\), to obtain a primitive safe pair modulo \(p^{e-d}\). At least one of its first two coordinates is a unit modulo \(p\). Shift the ordinary sequence by at most one position so that the first coordinate is a unit. Lifting its first two coordinates to modulus \(p^e\) retains safety, as a zero modulo \(p^e\) would also be a zero modulo \(p^{e-d}\). For every other prime-power component choose any pair whose first coordinate is a unit. The Chinese remainder theorem produces a global safe pair with first coordinate a unit.
+
+Otherwise all prime-power components admit no safe pair. Consider an arbitrary local Fibonacci sequence modulo \(p^e\). Factor out the maximal common \(p\)-power \(p^d\) of its coordinates. If \(d=e\) it vanishes everywhere. If \(d<e\), the resulting primitive sequence modulo \(p^{e-d}\) has a zero at some index \(t\), since the original sequence has one. Its successor there is a unit (primitivity is preserved by \(M\)). Hence its zero set, and the zero set of the original sequence modulo \(p^e\), is
+\[
+ t+Z(p^{e-d})\mathbb Z .
+\]
+If the ranks \(Z(p^e)\) were pairwise coprime across the components, all local zero conditions would have a simultaneous integer solution, since their moduli divide the respective ranks. This would contradict the existence of a safe pair modulo \(n\).
+
+Thus two distinct component ranks share a divisor greater than one. At those components choose local sequences \(F_{j-1}\) and \(F_{j-2}\), respectively. Their zero conditions have offsets \(1\) and \(2\) modulo the respective ranks, and cannot hold simultaneously. Both first values \(F_{-1}=1\), \(F_{-2}=-1\) are units. At the remaining components choose \(F_{j-1}\). Combining the initial pairs by CRT produces the claimed safe pair.
+\end{proof}
+Fix a pair as in the lemma. For any unit residue \(r\) modulo \(n\), the pair
+\[
+ (r,r u^{-1}v)
+\]
+is also safe; scaling by a unit preserves the entire zero pattern. The second coordinate is nonzero modulo \(n\).
+
+\section{Exactly uniform remainders after division}
+
+Put \(R=\varprojlim_k\mathbb Z/n^k\mathbb Z\), with its normalized additive Haar measure. This works for composite as well as prime \(n\): \(R\) is the product of the \(p\)-adic integer rings for primes \(p\mid n\). Multiplication by \(n\) is injective with image \(nR\), and the measure of \(n^kR\) is \(n^{-k}\).
+
+Start from independent Haar variables \(x,y\in R\) and apply the recurrence. At each step reveal the current residues modulo \(n\) and, when division occurs, the exact exponent removed. Conditional on every finite revealed history of positive probability, the current coordinates are independent uniform on their respective residue cosets \(r+nR\), \(s+nR\).
+
+Indeed this invariant holds initially. If \(r+s\ne0\pmod n\), the ordinary recurrence is a Haar-preserving bijection from the present product coset to the next, so the invariant persists. If \(r+s=0\pmod n\), use the invertible change of variables
+\[
+ (x,y)\longmapsto (y,z=x+y).
+\]
+It maps the present coset to \((s+nR)\times nR\), with independent uniform coordinates. The event \(z=0\) has probability zero. Given that the largest power of \(n\) dividing \(z\) has exponent \(i\ge1\), the quotient \(c=z/n^i\) is uniform on \(R\setminus nR\), independently of \(y\). Consequently its residue modulo \(n\) is exactly uniform among the \(n-1\) nonzero classes. After revealing that residue, \(c\) is uniform on its residue coset, again independently of \(y\). The next pair is \((y,c)\), establishing the invariant.
+
+This also gives the conditional exponent law at every actual division:
+\[
+ \Pr(I=i\mid\text{history, division})=(n-1)n^{-i},
+ \qquad i\ge1.
+\]
+Thus all subsequent steps are defined almost surely, and the random-remainder heuristic of \cite{ak} becomes an exact stepwise conditional law.
+
+\section{Absorption and integer density}
+
+A safe pair is absorbing, since ordinary recurrence continues indefinitely without division. At a division, the probability of a unit quotient residue is \(\varphi(n)/(n-1)\), where \(\varphi\) is Euler's totient. If this happens, the pair is primitive modulo every \(p\mid n\); intervening ordinary steps preserve this property. If a second division is needed, the two predivision residues sum to zero modulo \(n\). Primitivity then implies that both are units modulo every \(p\mid n\), so the first coordinate \(r\) after this second division is a unit.
+
+There is therefore a particular quotient residue \(r u^{-1}v\) which makes the next state safe. The conditional probability of this residue is \(1/(n-1)\). Whether the second division will occur is already determined by the previous residue state; if none occurs, absorption has already happened. From any not-yet-safe history, the probability of absorption by the next two divisions is at least
+\[
+ c_n=\frac{\varphi(n)}{(n-1)^2}>0.
+\]
+Repeated conditioning bounds the probability of remaining unabsorbed after \(h\) divisions by
+\[
+ (1-c_n)^{\lfloor h/2\rfloor}.
+\]
+Between divisions ordinary modular recurrence either becomes safe or hits a zero within \(n^2\) steps. Almost every Haar initial pair is therefore absorbed in finite time.
+
+Each absorbing finite history is determined by finitely many base-\(n\) digits of the two initial values. If the total removed exponent in the history is \(E\), the initial residues modulo \(n^{E+1}\) suffice: ordinary steps preserve the available precision, and division by \(n^i\) loses at most \(i\) digits. Thus the absorbed set is a countable union of residue cylinders of Haar measure one. Given \(\varepsilon>0\), a finite subunion has measure at least \(1-\varepsilon\), and every positive integer pair belonging to it satisfies the same absorbing history. Uniform integer pairs in \([1,N]^2\) are asymptotically uniform modulo every fixed modulus. Their lower limiting absorbed proportion is at least \(1-\varepsilon\). Letting \(\varepsilon\to0\) gives the desired density one.
+
+\section{A power saving}
+
+For a quantitative bound, set
+\[
+ L=\left\lfloor\frac{\log N}{2\log n}\right\rfloor,\qquad
+ h=\left\lfloor\frac{L\log n}{4\log(\sqrt n+1)}\right\rfloor .
+\]
+Stop the finite test when it absorbs, when it has made \(h\) divisions, or when the sum of removed exponents exceeds \(L\). The test depends only on initial residues modulo \(n^{L+1}\): in particular at a division it is sufficient to check if the sum is divisible by one power more than the remaining exponent budget.
+
+Let \(I_j\) be the exponent at the \(j\)-th division, set to zero if already absorbed. The conditional law gives
+\[
+ \mathbb E(n^{I_j/2}\mid\text{previous history})
+ \ \le\ (n-1)\sum_{i\ge1}n^{-i/2}
+ \ =\sqrt n+1.
+\]
+Iteration and Markov's inequality give
+\[
+ \Pr\Big(\sum_{j=1}^h I_j>L\Big)
+ \le n^{-L/2}(\sqrt n+1)^h\le n^{-L/4}.
+\]
+The remaining failure probability is at most \((1-c_n)^{\lfloor h/2\rfloor}\). The Haar failure of the finite test is consequently \(O_n(\exp(-d_n L))\) for some \(d_n>0\).
+
+The total variation difference between a uniform integer in \([1,N]\) reduced modulo \(n^{L+1}\) and the uniform residue law is at most \(n^{L+1}/N\), by direct residue-class counting. For two independent initial coordinates the difference is at most twice this quantity. Since \(n^{L+1}\le n\sqrt N\), the exceptional integer-pair proportion is bounded by the Haar failure plus \(2n/\sqrt N\), which is \(O_n(N^{-\delta_n})\) for some \(\delta_n>0\).
+
+\clearpage
+\section*{Related Work and scope}
+Finally in base \(5\) the Lucas sequence has residues \(2,1,3,4\) periodically, as already observed in \cite{ak}, so the hypothesis holds and Conjecture 31 follows from Conjecture 33. No claim is made for every individual pair or for bases admitting no division-free sequence.
+
+\section*{AI Usage}
+OpenAI Dot (Astra 6.2) developed the modular unit-state lemma and the exact conditional Haar and residue-budget argument. The author-curated source and priority checks were conducted with the same research workflow.
+
+\section*{AI Reviewers}
+An independent discrete-mathematics Astra reviewer checked the source formulations, prime-power and CRT analysis, conditional Haar invariant, absorption and quantitative transfer, and searched for matching prior results. The review returned PASS for the stated scope. No Lean formalization or human referee report is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
+

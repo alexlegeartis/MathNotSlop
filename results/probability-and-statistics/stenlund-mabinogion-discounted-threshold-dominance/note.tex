@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Strictly dominated threshold strategies in the Mabinogion urn (2018)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Stenlund conjectured that every threshold strategy in the controlled Mabinogion urn is optimal for at least one discount factor. We disprove this even for the equal initial counts used in his simulations, and in fact for any initial state with at least four black balls and at least one white ball. A whole interval of threshold strategies is strictly dominated for every discount by one of two explicit competing strategies. The proof reduces the high-threshold regime to an exact one-white-ball recursion and also determines the optimal strategy throughout this regime.
+\end{abstract}
+\begin{slopquestion}
+Is each fixed threshold strategy in the Mabinogion urn optimal among such strategies for at least one discount factor?
+\slopquestionsource{\href{https://arxiv.org/pdf/1802.07054v1\#page=10}{Stenlund, Section 3, p.~10 (2018)}~\cite{stenlund2018}, explicitly repeated as a conjecture in his \href{https://www.doria.fi/bitstream/10024/177860/2/stenlund_david.pdf\#page=38}{2020 dissertation, p.~24}~\cite{stenlund2020}.}
+\end{slopquestion}
+
+\section{The urn and the threshold family}
+The Mabinogion urn~\cite{williams1991} initially contains $b$ black and $w$ white balls. At each step with both colors present, one ball is drawn uniformly and returned, and one ball of the other color changes to the drawn color. The process stops when only one color remains. A controller may permanently remove white balls at time zero or immediately after a draw. Stenlund~\cite{stenlund2018} considers the fixed threshold $q\in(0,1)$ strategy which removes the least number of white balls necessary to make the black fraction strictly greater than $q$. Thus a state with $k>0$ black balls among $n$ total has post-removal total
+\[
+n'=\min\{n,\lceil k/q\rceil-1\}.
+\]
+It is essential that the threshold inequality is strict. If $H$ is the number of draws until absorption, the discounted terminal reward is $e^{-\mu H}B_H$, for $\mu\ge0$. Write $z=e^{-\mu}$, and let $F(q,z)$ be its expectation for the fixed initial state. The all-white-removal strategy earns $b$ immediately. Stenlund's Figure 4 uses $b=w=50$.
+
+\begin{theorem}
+Fix integers $b\ge4$ and $w\ge1$. Set
+\[
+h_0=\lfloor b/2\rfloor,\qquad q_0=\frac{b}{b+2},\qquad q_R=\frac{b}{b+1}.
+\]
+For every
+\[
+\frac{h_0+1}{h_0+2}\le q<q_R
+\]
+and every $z\in(0,1]$,
+\[
+ F(q,z)<\max\{F(q_0,z),F(q_R,z)\}.
+\]
+In particular, none of these strategies is optimal for any discount, even allowing ties. For the source's initial counts $b=w=50$, the interval is $[26/27,50/51)$.
+\end{theorem}
+
+\begin{proof}
+Consider first $q_0\le q<q_R$. It leaves precisely one white ball initially. Any state with $k\le b$ black balls and at least two white balls must be trimmed, because $k/(k+2)\le q_0\le q$. A state with $k$ black balls and one white ball is left unchanged exactly when $k/(k+1)>q$. Put
+\[
+ h=\left\lfloor\frac{q}{1-q}\right\rfloor,\qquad h_0\le h\le b-1.
+\]
+At a state with one white and $k>h$ black balls, a black draw creates $k+1$ black balls and ends the process. A white draw creates $k-1$ black and two white balls; trimming leaves one white if $k-1>h$, and otherwise removes both and ends the process. In particular there are no other reachable states with two or more white balls after trimming, and $k$ can never increase without absorption.
+
+Let $U_k^h(z)$ be the value of this retry process with $k$ black balls, where it retires at $h$. Then
+\[
+ U_h^h=h,\qquad
+ U_k^h=z\left(k+\frac{U_{k-1}^h}{k+1}\right)\quad (k>h).
+ \tag{1}
+\]
+Indeed the success probability is $k/(k+1)$ and the success reward $k+1$, while failure has probability $1/(k+1)$. Thus $F(q,z)=U_b^h(z)$ and $F(q_R,z)=b$.
+
+The break-even value for trying one draw rather than retiring immediately at $k$ is
+\[
+ t_k=\frac{k(k+1)}{k^2+2k-1},\qquad
+ t_k-t_{k-1}=\frac{k(k-3)}{(k^2+2k-1)(k^2-2)}.
+\]
+Here $t_2=t_3=6/7$ and $t_k$ increases strictly for $k\ge4$.
+
+For a threshold in the stated interval, $h>h_0\ge2$.
+If $z\le t_h$, then $z<t_k$ for all $k\ge h+1$. Inducting in (1), starting with $U_h^h=h$, gives
+\[
+ U_k^h\le z\left(k+\frac{k-1}{k+1}\right)<k \qquad(k>h).
+\]
+In particular $U_b^h<b$. If $z>t_h$, the more patient policy $q_0$ has retirement level $h_0$. For $h_0<k\le h$ we have $z>t_k$. Induction now gives $U_k^{h_0}>k$, starting at $U_{h_0}^{h_0}=h_0$. At $k=h$ the two values differ strictly, and (1) propagates the difference:
+\[
+ U_b^{h_0}-U_b^h
+ =z^{b-h}\frac{(h+1)!}{(b+1)!}(U_h^{h_0}-h)>0.
+\]
+The two cases prove the strict inequality, including $z=t_h$ and $z=1$.
+\end{proof}
+
+\section{Exact optimal high-threshold envelope}
+Among all strategies with $q\ge q_0$, the preceding proof leaves just the patient one-white policy $q_0$ and immediate retirement $q_R$ as possible maximizers, up to thresholds producing identical policies from the given initial state. Iterating (1) gives
+\[
+ U_b^h(z)=\sum_{k=h+1}^b
+ k z^{b-k+1}\frac{(k+1)!}{(b+1)!}
+ +h z^{b-h}\frac{(h+1)!}{(b+1)!}.
+\]
+The optimal value in this region is $\max\{b,U_b^{h_0}(z)\}$. The polynomial has positive coefficients, starts at zero and exceeds $b$ at $z=1$, so there is exactly one crossover $z_*\in(0,1)$ defined by $U_b^{h_0}(z_*)=b$. More precisely $t_{h_0+1}<z_*<t_b$: at the lower endpoint the first one-step comparison is equality and subsequent comparisons are strict losses; at the upper endpoint every earlier comparison is a strict gain and the last is equality. Hence retirement is optimal below the crossover, and $q_0$ above it. This characterizes the entire high-threshold subfamily, not the global optimum over all smaller thresholds.
+
+\section{Exact finite selection over all thresholds}
+For completeness, one can also select an optimal threshold at any particular discount by a finite exact computation. If the initial total is $N$, all policies change only at ratios $k/n$ with $1\le k<n\le N$. Values are constant on the left-inclusive, right-exclusive parameter intervals between consecutive ratios, because the rule keeps a black proportion strictly greater than $q$. Include one representative below $1/N$ and immediate retirement. For each of these $O(N^2)$ representatives compute $G(n,k)$, the value before trimming, in increasing $n$. The boundary values are $G(n,0)=0$ and $G(n,n)=n$. If $k/n\le q$ and $k>0$, set $G(n,k)=G(\lceil k/q\rceil-1,k)$, which refers to a smaller total. On the consecutive remaining internal states,
+\[
+ G(n,k)=z\left(\frac{n-k}{n}G(n,k-1)+\frac{k}{n}G(n,k+1)\right).
+\]
+This tridiagonal system is nonsingular even at $z=1$: any nonzero extremal absolute value in a homogeneous solution would propagate to a zero boundary (or contradict strict contraction for $z<1$). The tridiagonal elimination requires $O(n)$ arithmetic operations, so all policies can be compared using $O(N^4)$ arithmetic operations at a fixed discount. This standard finite-state calculation is not an additional asymptotic or originality claim.
+
+\section{Related Work and scope}
+Williams' original undiscounted optimal control problem is solved by the strict-majority strategy~\cite{williams1991,stenlund2018}. The uncontrolled urn has precise absorption-time asymptotics~\cite{flajhuil2008}. Stenlund's papers introduce threshold strategies and the discounted objective; his 2020 dissertation explicitly repeats the conjecture refuted here. Our proof does not contradict the undiscounted optimum, and does not settle the separate asymptotic question on the threshold maximizing the mean time to absorption. It neither needs nor asserts an optimal policy among general state-dependent controls.
+
+\paragraph{AI Usage.} Research led by OpenAI Dot. The one-white-ball reduction, strict dominance proof and exact high-threshold characterization were developed with OpenAI Dot.
+\paragraph{AI Reviewers.} An independent OpenAI Dot reviewer checked the mathematics, primary source and scoped priority. No human or proof-assistant verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

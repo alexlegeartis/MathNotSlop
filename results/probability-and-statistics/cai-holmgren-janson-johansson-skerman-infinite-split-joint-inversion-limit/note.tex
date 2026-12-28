@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Joint inversion limits in infinite-dimensional preferential split trees (2017)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cai, Holmgren, Janson, Johansson and Skerman conjectured an extension of their joint inversion and path-length limit theorem from finite-branching split trees to random recursive and preferential attachment trees with infinite-dimensional splitting vectors. We establish the exact analogue for all admissible nondegenerate linear preferential attachment parameters, including convergence in quadratic Wasserstein distance and convergence of joint moment generating functions in a neighborhood of the origin. The key estimates are an exponential-moment bound for empirical entropy in the infinitely many root branches and a direct contraction argument for the centered recursions.
+\end{abstract}
+\begin{slopquestion}
+\emph{Paraphrase.}\ 
+Extend the joint inversion and path-length limit theorem for finite split vectors to the random recursive and linear preferential attachment trees with countably many possible children.
+\slopquestionsource{\href{https://arxiv.org/pdf/1709.00216v1\#page=6}{Cai et al., Remark 6 and Theorem 4, p.~6 (2017)}, repeated as \href{https://arxiv.org/pdf/1709.00216v2\#page=7}{Remark 1.14 in v2}~\cite{cai2019}.}
+\end{slopquestion}
+
+\section{Model and limit}
+In the rooted linear preferential attachment model, the $(n+1)$st vertex attaches to an existing vertex of outdegree $d$ with probability proportional to $\chi d+\rho$. Assume $\rho>0$, $\chi+\rho>0$, and if $\chi<0$ assume $\rho/|\chi|\in\{2,3,\ldots\}$, as in~\cite{janson2019}. Let
+\[
+ a=\frac{\chi}{\chi+\rho},\qquad \gamma=\frac{\rho}{\chi+\rho}=1-a>0 .
+\]
+Random recursive trees have $a=0$, and standard preferential attachment trees have $a=1/2$. By Janson's representation~\cite[Theorem 1.5]{janson2019}, this is a random split tree with one ball at each occupied vertex and splitting law $V=(V_i)_{i\ge1}\sim\mathrm{GEM}(a,1-a)$. In the finite-branching cases $a<0$, the sequence terminates with zero weights. At each vertex the split vector is an independent copy of $V$; balls arriving at a previously occupied vertex are independently routed according to its split vector. The representation concerns the tree with unordered children.
+
+Independently of the tree, label its $n$ vertices by a uniformly random bijection to $\{1,\ldots,n\}$. Let $I_n$ be the number of strict ancestor-descendant pairs for which the ancestor has the larger label. Let $L_n$ be the total root-to-vertex path length, $\ell_n=\mathbb E L_n$, and define
+\[
+ X_n=\frac{I_n-\mathbb E I_n}{n},\qquad
+ Y_n=\frac{I_n-L_n/2}{n},\qquad W_n=\frac{L_n-\ell_n}{n}.
+\]
+By pair symmetry $\mathbb E[I_n\mid T_n]=L_n/2$, so the variables are centered and $X_n=Y_n+W_n/2$. Since each vertex holds one ball, these coincide with the corresponding ball and node variables in~\cite[(1.10)]{cai2019}.
+
+Write $H(V)=-\sum_i V_i\log V_i$, with $0\log0=0$, and $D(V)=-\gamma H(V)$. Janson's size-biased splitting identity~\cite[Lemma 4.1]{janson2019} is that $V_J\sim\mathrm{Beta}(\gamma,1)$ for $J$ drawn conditionally according to $V$. In particular
+\begin{equation}
+ \mathbb E H(V)=1/\gamma,\qquad
+ s_2:=\mathbb E\sum_i V_i^2=\gamma/(\gamma+1)<1.
+ \label{eq:beta}
+\end{equation}
+\begin{theorem}
+There is a unique centered finite-second-moment joint law solving
+\begin{align*}
+ X&\overset d=\sum_i V_i X^{(i)}+U+D(V)/2,\\
+ Y&\overset d=\sum_i V_i Y^{(i)}+U-1/2,\\
+ W&\overset d=\sum_i V_i W^{(i)}+1+D(V),
+\end{align*}
+where the equations are joint, $U\sim\mathrm{Unif}[0,1]$ is independent of $V$, and $(X^{(i)},Y^{(i)},W^{(i)})$ are independent copies of the limit triple, independent of $V,U$. The sums converge in $L^2$. The vectors $(X_n,Y_n,W_n)$ converge to this law in quadratic Wasserstein distance (Mallows $d_2$), and their joint moment generating functions converge in a neighborhood of the origin.
+\end{theorem}
+This is precisely the countable, one-ball-per-node counterpart of Theorem 4 in~\cite{cai2019}.
+
+\section{Exact recursions}
+The total attachment weight after $n$ vertices is $n-a$ in the normalization $ad+\gamma$. Since the sum of depths of parents of nonroot vertices equals $L_n-(n-1)$, the conditional expected depth of the new vertex is
+\[
+ 1+\frac{L_n-a(n-1)}{n-a}=\frac{L_n+\gamma n}{n-a}.
+\]
+Consequently $\ell_1=0$ and
+\begin{equation}
+ \frac{\ell_{n+1}}{n+1-a}=\frac{\ell_n}{n-a}
+ +\frac{\gamma n}{(n-a)(n+1-a)} .
+\end{equation}
+The identity $n/[(n-a)(n+1-a)]=a/(n-a)+(1-a)/(n+1-a)$ and the harmonic-sum expansion imply
+\begin{equation}
+ \ell_n/n=\gamma\log n+c_a+r_n,\qquad
+ r_n=O_a(\log(n+1)/n)\longrightarrow0.
+ \label{eq:mean}
+\end{equation}
+
+Given $V$, the root subtree sizes $N_i$ are multinomial counts of $n-1$ draws with probabilities $V_i$. They sum to $n-1$, and conditional on sizes the subtrees are independent copies of $T_{N_i}$. Couple all size vectors using the same $V$ and an infinite iid categorical stream. The root inversion count $R_n$ is uniform on $\{0,\ldots,n-1\}$, independently of sizes and internal relative label rankings: choose the root label and subsets belonging to its subtrees, then fill each subset in independent uniformly random order. With $Z_n=(Y_n,W_n)$ and $A_{ni}=N_i/n$,
+\begin{equation}
+ Z_n\overset d=\sum_i A_{ni} Z_{N_i}^{(i)}+B_n,\qquad
+ B_n=\left(\frac{R_n-(n-1)/2}{n},
+ \frac{n-1+\sum_i\ell_{N_i}-\ell_n}{n}\right).
+ \label{eq:rec}
+\end{equation}
+Only finitely many $N_i$ are positive. Take $Z_0=0$ and $\ell_0=0$. Each toll vector is centered by the exact root recursion. Conditional on $V,N,R_n$, the child vectors are independent of their respective laws. This is the one-ball version of the established finite-split recursion~\cite{cai2019}.
+
+\section{Infinite entropy and toll estimates}
+For $n\ge2$ write $P_{ni}=N_i/(n-1)$ and $c_n=(n-1)/n$. Conditional on $V$, coordinatewise strong laws give $P_{ni}\to V_i$ simultaneously. Fatou's lemma applied to the nonnegative entropy terms gives $H(V)\le\liminf H(P_n)$. On the other hand, nonnegativity of relative entropy and the conditional strong law give
+\[
+ H(P_n)\le\frac{1}{n-1}\sum_{j=1}^{n-1}(-\log V_{J_j})
+ \longrightarrow H(V)
+\]
+almost surely, with $J_j$ the root categorical draws. This entropy is finite almost surely by~\eqref{eq:beta}. Moreover for $0<t<\gamma$, Jensen's inequality and the size-biased beta law give
+\begin{align}
+ \mathbb E e^{tH(P_n)}
+ &\le \mathbb E\left[\frac1{n-1}\sum_j V_{J_j}^{-t}\right]
+ =\frac{\gamma}{\gamma-t}.
+ \label{eq:entropy}
+\end{align}
+Thus the empirical entropy converges also in $L^2$ by uniform integrability. Importantly, these estimates require no bound on the number of categories.
+
+Using~\eqref{eq:mean}, the second component $B_n^W$ of the toll in~\eqref{eq:rec} becomes
+\[
+ 1-\frac1n-\frac{c_a+\gamma\log n}{n}
+ +\gamma\sum_i A_{ni}\log A_{ni}
+ +\sum_{N_i>0}A_{ni}r_{N_i}-r_n .
+\]
+Here $\sum_i A_{ni}\log A_{ni}=c_n\log c_n-c_n H(P_n)$. Also the remainder sum tends to zero almost surely and in $L^2$: for any fixed $K$, the mass $\sum_{0<N_i\le K}A_{ni}$ tends to zero, since every positive coordinate in a fixed finite prefix eventually exceeds $K$ in count, and the remaining mass tends to at most the tail of $V$. Now use $r_k\to0$ and $\sup_k|r_k|<\infty$.
+
+Couple the root rank by $R_n=\lfloor nU\rfloor$. We conclude that
+\begin{equation}
+ B_n\longrightarrow B=(U-1/2,1+D(V))\quad\text{in }L^2,\qquad
+ \sup_n\mathbb E e^{\delta\|B_n\|}<\infty
+ \label{eq:toll}
+\end{equation}
+for some $\delta>0$. The exponential bound follows directly from \eqref{eq:entropy}, since $|B_n^W|\le C_a+\gamma H(P_n)$ and the first coordinate is bounded.
+
+Finally, coordinatewise convergence $A_{ni}\to V_i$ and convergence of the total mass to one imply $\ell^1$ convergence almost surely by finite-prefix truncation. As all masses sum to at most one,
+\begin{equation}
+ \mathbb E\sum_i(A_{ni}-V_i)^2\longrightarrow0.
+ \label{eq:weights}
+\end{equation}
+
+\section{Quadratic Wasserstein convergence}
+Let $\mathcal F$ act on centered finite-second-moment laws on $\mathbb R^2$ by
+\[
+ Z\mapsto \sum_i V_i Z^{(i)}+B .
+\]
+The sum exists in $L^2$ because the terms are conditionally independent and centered and $s_2<1$. With independent copies of an optimal quadratic coupling, cross terms vanish conditionally on $V$, giving
+\[
+ d_2(\mathcal F(\nu),\mathcal F(\nu'))^2\le s_2 d_2(\nu,\nu')^2.
+\]
+The centered finite-second-moment law space is complete in $d_2$, hence the mapping has a unique fixed point $Z=(Y,W)$. Put $X=Y+W/2$. This gives the asserted triple, and any centered $L^2$ triple solution must satisfy this relation because its difference solves the homogeneous smoothing equation, whose second moment is multiplied by $s_2<1$.
+
+Write $d_n=d_2(Z_n,Z)$. Couple each child vector in~\eqref{eq:rec} to an independent limit copy conditional on its size, using an optimal coupling for each possible size. These limit copies have common law independent of the sizes and root randomness. Minkowski's inequality, conditional centering, \eqref{eq:toll} and \eqref{eq:weights} give
+\[
+ d_n\le \left(\mathbb E\sum_i A_{ni}^2 d_{N_i}^2\right)^{1/2}+e_n,
+ \quad
+ e_n=\|Z\|_2\left(\mathbb E\sum_i(A_{ni}-V_i)^2\right)^{1/2}
+       +\|B_n-B\|_2\longrightarrow0.
+\]
+For $n\ge2$ the multinomial identity yields
+\[
+ \mathbb E\sum_i A_{ni}^2
+ =\frac{(n-1)+(n-1)(n-2)s_2}{n^2}
+ \le \frac{1+s_2}{2}=:\kappa^2<1 .
+\]
+Since $N_i<n$, induction first bounds $d_n$ uniformly, for example by $\max\{d_0,d_1,\sup_n e_n/(1-\kappa)\}$. For fixed $K$, $\sum_{N_i\le K}A_{ni}^2\le K/n$. Splitting small and large sizes in the coupling bound gives $\limsup_n d_n\le\kappa\sup_{j>K}d_j$. Letting $K\to\infty$ implies $d_n\to0$. The triple then converges by its linear relation to $Z_n$.
+
+\section{Joint local moment generating functions}
+We prove that for some $K,t_0>0$,
+\begin{equation}
+ \mathbb E e^{t\cdot Z_n}\le e^{K\|t\|^2}\quad(\|t\|\le t_0,\ \ n\ge0).
+ \label{eq:mgf}
+\end{equation}
+Let $S_n=\sum_i A_{ni}^2\le1$, and $c=1-\kappa^2>0$. From~\eqref{eq:toll}, choose $\delta>0$ such that
+\[
+ C=\frac12\sup_n\mathbb E[(\|B_n\|+1)^2e^{(\delta/2)(\|B_n\|+1)}]<\infty.
+\]
+Take $K>(C+1)/c$ and $t_0\le\min(\delta/2,1/K)$. For $n\ge2$, put
+\[
+ Q_n(t)=t\cdot B_n-K\|t\|^2(1-S_n).
+\]
+Since the toll is centered, $\mathbb E Q_n(t)\le-Kc\|t\|^2$. Also $|Q_n(t)|\le\|t\|(\|B_n\|+1)$ for $\|t\|\le t_0$. Using $e^x\le1+x+x^2e^{|x|}/2$ gives
+\[
+ \mathbb E e^{Q_n(t)}\le1-Kc\|t\|^2+C\|t\|^2\le1 .
+\]
+No independence between the toll and the child sizes is assumed. The bound~\eqref{eq:mgf} follows by induction: $Z_0=Z_1=0$, and for larger $n$, conditioning on the root randomness and using independent children in \eqref{eq:rec} gives
+\[
+ \mathbb E e^{t\cdot Z_n}
+ \le \mathbb E e^{t\cdot B_n+K\|t\|^2S_n}
+ =e^{K\|t\|^2}\mathbb E e^{Q_n(t)}
+ \le e^{K\|t\|^2}.
+\]
+For $\|t\|\le t_0/2$, the bound at $2t$ implies uniform integrability of $e^{t\cdot Z_n}$. Weak convergence therefore yields MGF convergence. Applying the linear triple map $Z_n\mapsto(X_n,Y_n,W_n)$ proves the full theorem.
+
+\section{Related Work and scope}
+The contraction method~\cite{rosler1991}, finite-split inversion theorem~\cite{cai2019}, split-tree representation and size-biased identity~\cite{janson2019}, and marginal path-length limit theorems~\cite{dobrowfill1999,broutinholmgren2012,lundbladwagner2026} are prior results. The 2020 work on permutation embeddings~\cite{albert2020} considers finite split vectors. Holmgren's survey~\cite{holmgren2021} discusses related split-tree characteristics (the full survey text was not accessible for our examination). The proof above establishes the joint theorem with infinite-branch entropy control in the precise preferential families in Remark 6. It makes no claim of novelty for the finite-branching cases, nor a global MGF bound for arbitrary arguments or a result for all countably infinite split laws. Inversions are for fresh uniform labels, not insertion labels. The deterministic path is outside the nondegenerate model.
+
+\paragraph{AI Usage.} Research led by OpenAI Dot. The infinite-entropy estimate, countable contraction proof and uniform exponential-moment argument were developed with OpenAI Dot.
+\paragraph{AI Reviewers.} An independent OpenAI Dot reviewer checked the mathematics, primary source and scoped priority. No human or proof-assistant verification is claimed.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
