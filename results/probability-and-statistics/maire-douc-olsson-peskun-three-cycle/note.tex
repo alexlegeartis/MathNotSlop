@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{A three-kernel counterexample to periodic Peskun ordering (2013)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Maire, Douc and Olsson proved that improving each of two alternating reversible Markov kernels in covariance order cannot increase the asymptotic variance. They asked whether the comparison extends to more than two kernels. We give a three-state, three-phase counterexample in which all kernels have strictly positive entries and nonnegative spectra, and the changed kernel improves in the stronger Peskun order. The variance increases from \(83/4\) to \(1001/48\). A perturbation gives positive definite kernels as well. A two-state example suffices if negative eigenvalues are allowed, and the two-state positive semidefinite case cannot exhibit this failure.
+\end{abstract}
+
+\section*{Question and notation}
+
+In a periodic Markov chain, let \(K_{i,1},\ldots,K_{i,k}\) be the kernels for schedule \(i\in\{0,1\}\), applied in this order and repeated. All kernels are reversible with respect to the same probability measure \(\pi\), and both chains start at \(\pi\). For real-valued functions use the inner product \(\langle g,h\rangle_\pi=\int gh\,\mathrm d\pi\). The covariance improvement assumption is
+\begin{equation}
+ \langle g,K_{1,j}g\rangle_\pi\leq
+ \langle g,K_{0,j}g\rangle_\pi
+ \qquad(g\in L^2(\pi),\ 1\leq j\leq k).
+ \label{eq:order}
+\end{equation}
+Maire, Douc and Olsson \cite{maire2014} prove in Theorem~4 that for \(k=2\), under their absolute covariance summability assumption, \(v_1(f)\leq v_0(f)\), where
+\begin{equation}
+ v_i(f)=\lim_{N\to\infty}\frac1N
+       \operatorname{Var}_{\pi}
+       \left(\sum_{t=0}^{N-1}f(X_t^{(i)})\right).
+ \label{eq:variance}
+\end{equation}
+Their question is whether the same comparison holds in general for \(k\geq3\).
+
+\begin{slopquestion}
+\textquotedblleft we have not been able to find a counterexample rejecting the hypothesis that a similar result would hold true also in that case.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1307.3719v2\#page=6}{Maire--Douc--Olsson, arXiv:1307.3719v2 (9 December 2013), p.~6, Remark~5} \cite{maire2014}.}
+\end{slopquestion}
+
+For finite state spaces, Peskun improvement means \(K_{1,j}(x,y)\geq K_{0,j}(x,y)\) when \(x\ne y\). For reversible kernels, it implies \eqref{eq:order}. We disprove the proposed comparison even under this stronger condition with positive semidefinite (PSD) kernels.
+
+\section*{Three-state counterexample with strictly positive entries and PSD kernels}
+
+Let the state space be \(\{1,2,3\}\), and let \(\pi\) be uniform. Write \(I\) for the identity, \(J\) for the matrix all of whose entries are \(1/3\), and \(S_{ab}\) for the matrix exchanging states \(a,b\) and fixing the third state. Put \(H_{ab}=(I+S_{ab})/2\), and define
+\[
+ A=\frac34 H_{13}+\frac14 J,\quad
+ B_0=\frac34 I+\frac14 J,\quad
+ B_1=\frac34 H_{12}+\frac14 J,\quad R=J.
+\]
+
+\begin{theorem}
+The periodic schedules \((A,B_0,R)\) and \((A,B_1,R)\) satisfy phasewise Peskun improvement and \eqref{eq:order}, with strictly positive entries and positive semidefinite kernels. For \(f=(3,2,-5)^{\mathsf T}\), the variances in \eqref{eq:variance} are
+\[
+ v_0(f)=\frac{83}{4},\qquad v_1(f)=\frac{1001}{48},
+ \qquad v_1(f)-v_0(f)=\frac5{48}>0.
+\]
+\end{theorem}
+
+\begin{proof}
+All four kernels are symmetric stochastic matrices. Their entries are at least \(1/12\), and positive semidefiniteness follows because \(I,J,H_{13},H_{12}\) are orthogonal projections. The three kernels in each schedule are distinct. Only the middle kernel is changed. Its difference is
+\[
+ B_1-B_0=\frac38(S_{12}-I)=-\frac38 dd^{\mathsf T},
+ \qquad d=(1,-1,0)^{\mathsf T}.
+\]
+Thus only the off-diagonal entries for the transitions \(1\leftrightarrow2\) increase, both by \(3/8\). Moreover
+\(\langle g,(B_0-B_1)g\rangle_\pi=(g_1-g_2)^2/8\geq0\),
+so the covariance order holds for all real \(g\).
+
+Since \(R=J\) draws independently from \(\pi\), the triples
+\((X_{3j},X_{3j+1},X_{3j+2})\) are independent and identically distributed within each schedule. Each observation has law \(\pi\). The observable \(f\) is centered, and the three pairwise covariances within a triple are
+\[
+ \langle f,Af\rangle_\pi,\qquad
+ \langle f,B_i f\rangle_\pi,\qquad
+ \langle f,AB_i f\rangle_\pi.
+\]
+All covariances at lag at least three vanish, at every phase, so the summability assumption is satisfied. Adding independent block variances gives
+\begin{equation}
+ v_i(f)=\langle f,f\rangle_\pi
+  +\frac23\bigl(\langle f,Af\rangle_\pi+
+      \langle f,B_i f\rangle_\pi+\langle f,AB_i f\rangle_\pi\bigr).
+ \label{eq:block}
+\end{equation}
+An incomplete final block has bounded variance and makes no contribution to the limit.
+
+Subtract \eqref{eq:block} for the two schedules. By symmetry of \(A\) and the displayed rank-one difference,
+\[
+ v_1(f)-v_0(f)
+ =\frac23\langle(I+A)f,(B_1-B_0)f\rangle_\pi
+ =-\frac1{12}\bigl(d^{\mathsf T}(I+A)f\bigr)
+                  \bigl(d^{\mathsf T}f\bigr).
+\]
+Here \(Jf=0\), \(H_{13}f=(-1,2,-1)^{\mathsf T}\), and
+\(Af=(-3/4,3/2,-3/4)^{\mathsf T}\). Consequently \(d^{\mathsf T}f=1\) and \(d^{\mathsf T}(I+A)f=-5/4\), yielding the claimed difference \(5/48\).
+
+Finally,
+\[
+ \langle f,f\rangle_\pi=\frac{38}{3},\quad
+ \langle f,Af\rangle_\pi=\frac32,\quad
+ \langle f,B_0 f\rangle_\pi=\frac{19}{2},\quad
+ \langle f,AB_0 f\rangle_\pi=\frac98.
+\]
+Substitution into \eqref{eq:block} gives \(v_0=83/4\), and hence \(v_1=1001/48\).
+\end{proof}
+
+The sign reversal comes from the different arguments in the bilinear form
+\(\langle(I+A)f,(B_1-B_0)f\rangle_\pi\). Covariance order controls the sign only when both arguments coincide.
+
+\paragraph{Positive definite kernels.}
+For \(0<\varepsilon<1/2\), replace every kernel \(K\) in both schedules by
+\(K^\varepsilon=(1-\varepsilon)K+\varepsilon I\).
+The eigenvalues then lie in \([\varepsilon,1]\), every entry remains strictly positive, and the same off-diagonal order holds because the differences are multiplied by \(1-\varepsilon\). On the mean-zero subspace all the original kernels have operator norm at most \(3/4\), so the modified norms are bounded by \(7/8\). At every phase the lag-\(\ell\) covariance is therefore bounded in absolute value by
+\(\|f\|_{L^2(\pi)}^2(7/8)^\ell\), uniformly for \(0\leq\varepsilon\leq1/2\).
+Every fixed-lag covariance is a polynomial in \(\varepsilon\). Expansion of \eqref{eq:variance} gives the marginal variance plus twice the sum over positive lags of the average of their three phase covariances: each phase occurs with limiting frequency \(1/3\) and the geometric bound justifies passing to the infinite sum. Dominated convergence therefore makes the variance difference continuous at \(\varepsilon=0\). Its value \(5/48>0\) implies a strict reversal for all sufficiently small positive \(\varepsilon\).
+
+\section*{Two states and the role of the spectrum}
+
+For \(-1<t<1\), put
+\[
+ K(t)=\frac12
+ \begin{pmatrix}1+t&1-t\\1-t&1+t\end{pmatrix}.
+\]
+This is a symmetric, strictly positive stochastic matrix on two states. On the centered observable \(f=(1,-1)^{\mathsf T}\) for uniform \(\pi\), its eigenvalue is \(t\), and \(\langle f,f\rangle_\pi=1\). Decreasing \(t\) improves the off-diagonal Peskun probabilities.
+
+In a three-phase schedule with scalars \(a,b,c\in(-1,1)\), write \(r=abc\). For \(m\geq0\), the averages over the starting phase of the covariances at lags \(3m+1,3m+2,3m+3\), respectively, are
+\[
+ r^m\frac{a+b+c}{3},\qquad
+ r^m\frac{ab+bc+ca}{3},\qquad r^{m+1}.
+\]
+These expressions follow by applying the three centered eigenscalars successively. As all have modulus less than one, the covariance series is absolutely summable. Counting the phases in the finite-sample variance and summing the geometric series gives
+\begin{equation}
+ v(a,b,c)=1+2\,\frac{(a+b+c+ab+bc+ca)/3+r}{1-r}.
+ \label{eq:two}
+\end{equation}
+Compare \((a_0,b,c)=(1/2,-3/4,3/4)\) with
+\((a_1,b,c)=(0,-3/4,3/4)\). Each schedule has three different reversible kernels, only the first phase improves strictly in the Peskun order, and all centered eigenvalues have modulus at most \(3/4\). Formula \eqref{eq:two} gives
+\[
+ v_0=\frac{65}{123},\qquad
+ v_1=\frac58,\qquad v_1-v_0=\frac{95}{984}>0.
+\]
+In this example every matrix commutes with every other matrix.
+
+Conversely, for any two-state reversible kernels with a strictly positive common invariant measure, the centered subspace is one-dimensional. If the kernels are positive semidefinite, their centered eigenvalues are in \([0,1]\). Phasewise covariance improvement makes each of these scalars no larger. Every lag covariance of a centered observable is its squared norm times a product of the scalars, and therefore cannot increase. Under absolute summability neither can the asymptotic variance. Thus three states are necessary for the positive semidefinite counterexample, while two are the smallest nontrivial state space without this restriction. Three phases are minimal by the classical homogeneous Peskun--Tierney comparison \cite{peskun1973,tierney1998} and Theorem~4 of \cite{maire2014}.
+
+\section*{Related Work}
+
+The source question is stated in Remark~5 of the December 2013 version of \cite{maire2014} and repeated in the 2014 electronic reprint. The two-phase result proved there is stronger than a homogeneous comparison because a product of two reversible kernels need not be reversible.
+
+Andrieu derived the covariance-sum representation and studied changes of one kernel in a periodic scan in \cite{andrieu2015,andrieu2016}. Proposition~1 and Remark~9 of the \href{https://arxiv.org/pdf/1504.03467v1\#page=7}{April 2015 preprint}, and Proposition~1 and Remark~1 of the \href{https://research-information.bris.ac.uk/ws/portalfiles/portal/72476341/novice_final.pdf\#page=9}{2016 accepted manuscript}, show that the variance derivative involves different forward and backward resolvent arguments; special palindromic cases admit a positive comparison. This identifies the precise structural obstruction used here. The contribution of the present examples is an explicit strict order reversal with finite reversible kernels, including the positive-spectrum realization, rather than a new covariance representation or derivative formula.
+
+Andrieu and Livingstone explicitly discuss the obstruction for three or more kernels in Remark~3.3 of their \href{https://arxiv.org/pdf/1906.06197v1\#page=8}{2019 preprint} and Remark~6 (p.~1964) of the \href{https://discovery.ucl.ac.uk/id/eprint/10108137/1/Livingstone_20-AOS2008.pdf\#page=7}{2021 article} \cite{andrieu2019,andrieu2021}. Their extended comparison there concerns two kernels. Hu, Ma and Eun \cite{hu2025} instead study a history-dependent target, and Brown, Rosenthal and Zhou \cite{brown2026} resolve questions on existence and agreement of Markov-chain central-limit-theorem variance formulas. Neither gives the phasewise improvement comparison for fixed periodic reversible kernels. The literature examined did not reveal an earlier explicit counterexample to this exact question. The examples here concern an estimator using every individual update, not only observations after complete sweeps, nor a comparison of random and systematic scans.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexamples, checked the exact original question and related literature, and prepared the mathematical exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewing instance independently verified the source versions, transition kernels and covariance calculations, both strict variance reversals, the positive definite perturbation, and the minimal state-space assertions. It also checked the closest prior results and scoped priority.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
