@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Nondegenerate closure triangles in uniform contexts (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot; independently reviewed.}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite connected noncomplete bipartite graph whose degrees are constant separately on the two sides has a nondegenerate triangle for Czédli's recursively defined closure operators. The proof shows that parity-constrained distance balls are closed and constructs the triangle from a minimal neighborhood intersection at a farthest vertex. This proves Czédli's 2007 conjecture on uniform indecomposable subdirect contexts and yields the stated consequence for congruences in finite uniform majority algebras.
+\end{abstract}
+
+\paragraph{Question and notation.}
+Cz\'edli \cite{czedli2007} introduced a pair of closure operators associated with a binary relation and conjectured that every finite uniform indecomposable subdirect context with both sides of cardinality at least three, and whose relation is not the full product, contains a nondegenerate triangle. The conjecture appears at the end of the paper.
+
+Represent the context by a bipartite graph $G$ on disjoint classes $A^{(0)}$ and $A^{(1)}$, with the relation as edges. Subdirectness means there are no isolated vertices. In this case indecomposability is equivalent to connectedness: the relation decomposes into two nonempty diagonal blocks exactly when its incidence graph is disconnected. Uniformity means degree is constant on each of the two classes separately. The two degree constants may differ.
+
+For a vertex $v$, let $N(v)$ be its neighbor set, and write $N(S)=\bigcup_{v\in S}N(v)$. For a subset $X$ of one class, let $X^\perp$ be its common-neighbor set in the other class. The initial closure is $C_0(X)=(X^\perp)^\perp$. Write $\Psi(X)$ for the collection of sets that arise as the images of maps selecting one neighbor of each member of $X$. On either class the recursion is
+\[
+ C_{n+1}(X)= C_n(X)\cap
+ \bigcap_{Y\in\Psi(X)}N(C_n(Y)),\qquad
+ C(X)=\bigcap_{n\ge0}C_n(X),
+\]
+where the closure on each side is used as appropriate. By \cite[Lemma~1]{czedli2007}, these are closure operators, with $C_{n+1}(X)\subseteq C_n(X)$. A nondegenerate triangle is a triple $a,b,c$ in one class such that
+\[
+ C(\{a,b\})\cap C(\{a,c\})\cap C(\{b,c\})=\varnothing.
+\]
+
+\begin{theorem}
+Every finite, connected, noncomplete bipartite graph with degrees constant within each class has a nondegenerate triangle for the closure operators above.
+\end{theorem}
+
+\begin{proof}
+The sequences of closure operators stabilize simultaneously, since the context is finite and the recursion is deterministic. In particular,
+\begin{equation}
+ C(X)\subseteq N(C(Y)) \qquad(Y\in\Psi(X)).
+ \label{eq:selection}
+\end{equation}
+Also each $N(v)$ is $C$-closed: its Galois closure is itself, since $v$ is a common neighbor of $N(v)$, and $C$ is extensive and contained in $C_0$.
+
+Choose a root $r$ with a nonneighbor in the opposite class. Let $T$ be the set of vertices on its side with exactly the same neighbor set as $r$. Since degrees on that side are equal,
+\[
+ C_0(T)=\{x:N(r)\subseteq N(x)\}=T,
+\]
+so $C(T)=T$. Write $\delta(x)=\operatorname{dist}_G(x,T)$, and for $j\ge0$ put
+\[
+ B_j=\{x:\delta(x)\le j,\ \delta(x)\equiv j\pmod{2}\}.
+\]
+Each $B_j$ lies in one class. We first prove that all $B_j$ are $C$-closed.
+
+The base $B_0=T$ was just proved. For $j\ge1$, each vertex of $B_j$ at positive distance from $T$ has a neighbor one step nearer to $T$, in $B_{j-1}$. A vertex of distance zero can arise here only if $j\ge2$ is even; any of its neighbors then belongs to $B_{j-1}$. Thus there is a selection of neighbors with image $Y\subseteq B_{j-1}$. Assuming $C(B_{j-1})=B_{j-1}$, \eqref{eq:selection} and monotonicity give
+\[
+ C(B_j)\subseteq N(C(Y))\subseteq N(B_{j-1})\subseteq B_j,
+\]
+the last inclusion following from the distance bound and parity of an edge. Extensivity gives $C(B_j)=B_j$, completing the induction.
+
+Choose $u$ at maximal distance $d=\delta(u)$ from $T$. The nonneighbor of $r$ on the opposite side is also a nonneighbor of all $T$, so $d\ge3$. Every $v\in N(u)$ has $\delta(v)=d-1$. Put $B=B_{d-2}$, a closed set on the same side as $u$. Each $N(v)$ for $v\in N(u)$ is closed and meets $B$: a shortest path from $v$ to $T$ goes through a neighbor at distance $d-2$.
+
+Nevertheless
+\begin{equation}
+ B\cap\bigcap_{v\in N(u)}N(v)=\varnothing.
+ \label{eq:empty}
+\end{equation}
+Indeed, a vertex $w$ in this intersection would satisfy $N(u)\subseteq N(w)$, and equal degrees give $N(w)=N(u)$. Such twins have the same distance from $T$ unless one is in $T$, in which case both are in $T$. To see the first assertion, use the initial neighbor of a shortest path from either twin to $T$ as the initial neighbor of a path from the other. Thus $\delta(w)=d$, contradicting $w\in B$.
+
+Choose a minimal subfamily $V\subseteq N(u)$ for which $B\cap\bigcap_{v\in V}N(v)=\varnothing$. It has at least two members because every individual neighborhood meets $B$ and $B$ is nonempty. For distinct $v_1,v_2\in V$, choose witnesses
+\[
+ b\in B\cap\bigcap_{v\in V\setminus\{v_1\}}N(v),\qquad
+ c\in B\cap\bigcap_{v\in V\setminus\{v_2\}}N(v).
+\]
+Both exist by minimality. They are distinct, since a common point would lie in the empty intersection. Set $a=u$. Each $N(v)$ for $v\in V$ contains $a$ and at least one of $b,c$. Because the neighborhoods are closed,
+\[
+ C(\{a,b\})\cap C(\{a,c\})\subseteq
+ \bigcap_{v\in V}N(v).
+\]
+And $C(\{b,c\})\subseteq B$, because $B$ is closed. Their triple intersection is empty by the choice of $V$.
+\end{proof}
+
+\paragraph{Algebraic consequence.}
+A majority term is a ternary term satisfying
+$m(x,x,y)=m(x,y,x)=m(y,x,x)=x$.
+If a finite algebra has a majority term and its congruences $\alpha,\beta,\alpha\wedge\beta$ are uniform (all classes of each congruence have equal sizes), then $\alpha$ and $\beta$ permute. In particular a finite uniform majority algebra is congruence permutable, as anticipated by Cz\'edli.
+
+To verify this consequence, pass to the quotient by $\alpha\wedge\beta$, so that the images $\alpha',\beta'$ are still uniform and have trivial meet. Restrict to a block of $\alpha'\vee\beta'$ in the idempotent majority reduct. Mapping an element to its two congruence classes embeds this block into the product of the two quotient algebras, since the meet is trivial. The image is a uniform indecomposable subdirect context: its row and column sizes are the respective congruence class sizes, and the join on the block is universal. If the context were noncomplete, the theorem would give a nondegenerate triangle. But Proposition~3 of \cite{czedli2007} places the majority value of its three vertices in each of the three pair closures, a contradiction. Hence each block has the full product incidence relation, making the two congruences permute on it. Lifting through the meet gives permutability on the original algebra.
+
+\paragraph{Related work.}
+Cz\'edli's original Proposition~2 treats the $2$-uniform case using closed arcs in cycles. He repeats the question in \cite[Problem~1]{czedli2009} and \cite[Problem~8]{czedli2011}, with the exclusion of the complete context omitted; the complete context has no such triangle, so the noncomplete restriction in the original statement matters.
+
+The geometric obstruction is classical: half-ball Helly bipartite graphs were characterized by Bandelt, D\"ahlmann and Sch\"utte \cite{bandelt1987}. In particular, Theorem~3.3(a),(e) of the survey \cite{bandelt2008} requires the neighbors of $u$ in an interval $I(r,u)$ with $d(r,u)\ge3$ to have a second common neighbor in that interval. Taking a farthest $u$ makes all its neighbors lie in the interval, incompatible with equal degrees and a strictly nearer twin. Siggers \cite[Lemma~4.2 and Claim~4.3]{siggers2022} gives a related efficient dismantling argument under an actual majority (three-ary near-unanimity) graph polymorphism. The new bridge here is that the abstract recursively defined closure, without any assumed polymorphism, closes the parity balls and thereby allows direct extraction of a nondegenerate closure triangle. No novelty is claimed for the underlying graph Helly obstruction or for the algebraic consequence independently of this proof.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the parity-ball closure lemma, the triangle construction and the algebraic application, and prepared this note.
+
+\paragraph{AI Reviewers.}
+An independent OpenAI Dot researcher checked the full mathematical proof, the precise primary question and the scoped priority comparison, and identified the exact earlier graph obstruction in the half-ball Helly characterization. No formal proof-assistant verification is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
