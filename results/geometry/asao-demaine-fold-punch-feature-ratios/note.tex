@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Intermediate Feature Ratios for Folding and Punching Paper (2017)},pdfauthor={Alexey Kravatskiy}}
+\title{Intermediate Feature Ratios for Folding and Punching Paper (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Asao et al.\ asked whether the worst-case inflation of two geometric feature ratios is linear, quadratic, or intermediate in the number of marked points. We prove that both ratios have growth exponent \(3/2\): the worst-case inflation lies between \(cn^{3/2}/\log n\) and \(Cn^{3/2}\). The upper bound uses weighted angular exclusion, while the lower bound constructs randomly perturbed arrays with small projection gaps in every direction and small radial gaps about every center. Both ratios are strictly intermediate. The logarithmic gap remains open.
+\end{abstract}
+
+\section{The question}
+
+Let \(P=\{p_1,\ldots,p_n\}\subset\mathbb R^2\) consist of distinct points, \(n\ge2\). Write \(D,\ell\) for the largest and smallest positive pair distances, with \(r=D/\ell\). In the bounded-paper case include the four corners of the bounding rectangle of the paper in calculating \(D,\ell\), as in \cite[p.~593]{asao2017}. The radial and projected feature ratios in Definitions 3.5 and 3.6 are
+\[
+ r'(o)=\frac{\max_i|p_i-o|}{\min_{i<j}\big||p_i-o|-|p_j-o|\big|},
+\quad
+ r''(u)=\frac{\max_{i,j}|u^\perp\cdot(p_i-p_j)|}
+ {\min_{i<j}\min\{|u\cdot(p_i-p_j)|,|u^\perp\cdot(p_i-p_j)|\}},
+\]
+where \(o\) is exterior to bounded paper and \(u,u^\perp\) are orthogonal unit vectors. Values with zero denominator are regarded as \(+\infty\).
+
+The authors showed that suitable choices of translation and rotation give \(r',r''=O(rn^2)\), and noted examples requiring a factor \(\Omega(n)\). In Section~8, p.~599 of \cite{asao2017}, they ask: \textquotedblleft Is the tight bound one of these extremes, or something in between?\textquotedblright\ Thus the relevant worst-case quantities are
+\[
+ W_{\rm rad}(n)=\sup_{P,\ \text{paper}}\inf_{o\text{ exterior}}\frac{r'(o)}r,\qquad
+ W_{\rm proj}(n)=\sup_P\inf_{|u|=1}\frac{r''(u)}r .
+\]
+
+\begin{theorem}\label{thm:main}
+There are absolute constants \(c,C>0\) such that, for all sufficiently large \(n\),
+\[
+ \frac{cn^{3/2}}{\log n}\le W_{\rm rad}(n),\ W_{\rm proj}(n)
+ \le Cn^{3/2}.
+\]
+In particular each is \(\omega(n)\) and \(o(n^2)\), and
+\[
+ \lim_{n\to\infty}\frac{\log W_{\rm rad}(n)}{\log n}
+ =\lim_{n\to\infty}\frac{\log W_{\rm proj}(n)}{\log n}=\frac32 .
+\]
+\end{theorem}
+
+\section{Weighted angular exclusion}
+
+For a fixed \(p_i\), the \(j\)-th nearest other point is at distance \(d_j\ge c_0\ell\sqrt j\) for an absolute \(c_0>0\). Indeed, \(j+1\) disjoint disks of radius \(\ell/2\) around these points and \(p_i\) fit within a disk of radius \(d_j+\ell/2\). Thus
+\[
+ \sum_{i<j}\frac{\ell}{|p_i-p_j|}\le C_0n^{3/2}.
+\]
+The bound also holds when \(\ell\) is the smaller separation obtained after including bounding-box corners.
+
+Set \(\varepsilon=a\ell n^{-3/2}\) with a sufficiently small absolute \(a>0\). For any pair difference \(v=p_i-p_j\), the directions \(u\) with \(|u\cdot v|<\varepsilon\) have total angular measure \(O(\varepsilon/|v|)\); the same is true of \(u^\perp\). Adding over pairs gives \(O(a)<2\pi\), so some rotation makes both projections of every pair at least \(\varepsilon\). The numerator is at most \(D\), giving \(r''=O(rn^{3/2})\).
+
+For the radial estimate put \(o=p_1+10D u\), which is outside the bounding rectangle since that rectangle lies within distance \(D\) of \(p_1\). For \(i\ne j\), let
+\[
+ v=p_i-p_j,\qquad M=\tfrac12(p_i+p_j)-p_1,\qquad R_i=|o-p_i|.
+\]
+We have \(|M|\le D\), \(9D\le R_i\le11D\), and
+\[
+ |R_i-R_j|=\frac{2|v\cdot(10Du-M)|}{R_i+R_j}.
+\]
+If this is less than \(\varepsilon\), then
+\[
+ \left|u\cdot\frac v{|v|}
+       -\frac{v\cdot M}{10D|v|}\right|
+ <\frac{11\varepsilon}{10|v|}.
+\]
+The middle level lies in \([-1/10,1/10]\); for small \(a\), the whole band lies in \([-1/2,1/2]\), where cosine has derivative bounded away from zero on each monotone branch. Its angular measure is \(O(\varepsilon/|v|)\). The weighted pair sum again ensures a direction avoiding all bad bands. For this exterior center, \(r'\le11D/\varepsilon=O(rn^{3/2})\).
+
+\section{A scalar collision estimate}
+
+\begin{lemma}\label{lem:collision}
+Fix positive constants \(b,\kappa,K\). Suppose \(N\ge m^2-1\) independent real observations \(Y_i\) have centers \(a_i\) lying in an interval of length at most \(Km\), and each law dominates \(\kappa\) times Lebesgue measure on \([a_i-b,a_i+b]\). For absolute constants depending only on \(b,\kappa,K\), all large \(m\), and \(0<\varepsilon<b\),
+\[
+ \mathbb P(\min_{i<j}|Y_i-Y_j|>\varepsilon)
+ \le C_1m e^{-c_1m}+e^{-c_2\varepsilon m^3}.
+\]
+\end{lemma}
+\begin{proof}
+Divide the centers into \(B=O(m)\) consecutive bins of length \(b\). Each law whose center is in one bin dominates a common positive multiple of the uniform law on that bin. Represent it as a mixture with a fixed probability \(\rho>0\) of a uniform draw on the bin, and a residual draw otherwise. Take the mixture choices independent.
+
+Call a bin large if its occupancy \(k\ge N/(2B)\). Large bins contain at least \(N/2\) indices, and each has occupancy at least a constant times \(m\). By the binomial lower-tail bound and union bound, except on an event of probability \(O(m)e^{-cm}\), every large bin has at least \(\rho k/2\) uniform draws. Condition on mixture choices satisfying this property. If \(s\) independent uniform draws on an interval of length \(b\) are all separated by more than \(\varepsilon\), its probability is
+\[
+ \left(\max\{1-(s-1)\varepsilon/b,0\}\right)^s
+ \le e^{-s(s-1)\varepsilon/b}.
+\]
+Indeed, order the draws and subtract \((j-1)\varepsilon\) from the \(j\)-th order statistic. Therefore in each large bin the conditional separation probability is at most \(e^{-c\varepsilon k^2}\) for large \(m\). The uniform draws in different bins remain independent. By Cauchy--Schwarz,
+\[
+ \sum_{\text{large bins}}k^2\ge\frac{(N/2)^2}{B}\ge c'm^3 .
+\]
+Multiplying the conditional bounds and including the exceptional probability proves the lemma.
+\end{proof}
+
+\section{A simultaneously bad point array}
+
+Take \(m^2\) centers \(z_{ij}=(4i,4j)\), \(0\le i,j<m\), and choose each point \(p_{ij}\) independently and uniformly from its disk of radius \(1/4\). Pair separations are at least \(7/2\), and all points lie within distance \(K_0m\) of the origin, for an absolute \(K_0\). Their diameter and width in every direction are bounded above and below by constant multiples of \(m\): opposite extreme grid corners in direction \(u\) have projection difference \(4(m-1)(|u_1|+|u_2|)\), and perturbation changes this by at most \(1/2\). For the bounded-paper case take a square of side \(O(m)\) enclosing the array, with its corners separated from all marked points by at least one. In either case \(r=O(m)\).
+
+For fixed unit \(u\), observations \(Y_{ij}=u\cdot p_{ij}\) are independent with centers \(u\cdot z_{ij}\) in an interval of length \(O(m)\). Their laws dominate a fixed multiple of Lebesgue measure within \(b=1/16\) of their centers: the jitter disk contains a rectangle \(|t|\le1/8,\ |s|\le1/16\) in coordinates parallel and perpendicular to \(u\).
+
+For fixed \(o\in\mathbb R^2\), omit at most one grid center at distance less than one from \(o\). The remaining independent radial observations \(Y_{ij}=|p_{ij}-o|\) have centers \(R=|z_{ij}-o|\ge1\) in an interval of length \(O(m)\). In radial jitter coordinates, for \(|t|\le1/8,\ |s|\le1/16\), the observation is
+\[
+ g_s(t)=\sqrt{(R+t)^2+s^2}.
+\]
+It is increasing and \(1\)-Lipschitz in \(t\), and its endpoints bracket \([R-1/16,R+1/16]\). For the lower endpoint,
+\[
+ g_s(-1/8)\le R-1/8+\frac{(1/16)^2}{2(R-1/8)}<R-1/16.
+\]
+For each fixed \(s\) the preimage of a measurable set in that interval has length at least its length. Integrating over \(|s|\le1/16\) proves the same uniform density domination. Lemma~\ref{lem:collision} applies to both observations, uniformly over each fixed direction or center.
+
+Set
+\[
+ \varepsilon=\frac{A\log m}{m^3},
+ \qquad R_0=\frac{4K_0^2m^2}{\varepsilon},
+\]
+with a sufficiently large absolute \(A\). Take a net of unit directions of Euclidean mesh \(\varepsilon/(4K_0m)\) with \(O(m/\varepsilon)\) elements; take also an \(\varepsilon/4\)-net of the disk of radius \(R_0\), with \(O((1+R_0/\varepsilon)^2)\) elements. The total is \(O(m^{16})\) tests. By the lemma and union bound, the probability of failure of any test (absence of a pair gap at most \(\varepsilon\)) is at most
+\[
+ O(m^{16})\big(C_1m e^{-c_1m}+m^{-c_2A}\big)<1
+\]
+for large \(m\) and sufficiently large \(A\). Fix a realization passing every test.
+
+Replacing a direction by its nearest net direction changes a pair projection by at most \(\varepsilon/2\), because pair lengths are at most \(2K_0m\). Thus every direction has a gap at most \(2\varepsilon\). Likewise the radial pair gap changes by at most \(2|o-o_0|\) when a center \(o_0\) is replaced by \(o\); every center of norm at most \(R_0\) has a radial gap at most \(2\varepsilon\).
+
+For a more distant center \(o=Ru\), rationalization gives, for \(|p|\le K_0m\) and \(R>2K_0m\),
+\[
+ 0\le |Ru-p|-(R-u\cdot p)
+ =\frac{|p|^2-(u\cdot p)^2}{|Ru-p|+R-u\cdot p}
+ \le \frac{K_0^2m^2}{R}.
+\]
+A pair with \(u\)-projection gap at most \(2\varepsilon\) consequently has radial gap at most \(3\varepsilon\) about \(o\). This establishes the conclusion about \emph{all} radial centers.
+
+For any orientation, the projected denominator is at most \(2\varepsilon\), and its numerator at least \(cm\) by the width estimate. For any center, the radial denominator is at most \(3\varepsilon\) and numerator at least half the diameter, also at least \(cm\). Since \(r=O(m)\), both inflations are at least \(c'/\varepsilon\). For general sufficiently large \(n\), take \(m=\lfloor\sqrt n\rfloor\) and add \(n-m^2\le2m\) separated points at unused grid centers in two additional rows, enlarging the enclosing square if necessary. The pair-gap bounds only improve, the relevant numerators cannot decrease, and \(r\) is still \(O(m)\). The lower estimate is therefore \(\Omega(n^{3/2}/\log n)\). Together with the upper bounds this completes Theorem~\ref{thm:main}.
+
+\section*{Related Work}
+Lemmas 3.7 and 3.8 of \cite{asao2017} exclude angular neighborhoods using the smallest pair distance throughout. The refinement uses the actual pair lengths, while the simultaneous lower bound uses perturbed point arrays. The subsequent work \cite{mit2026} improves folding constructions for certain marked configurations and introduces orthogonal feature ratios (Definitions 3 and 4, p.~81); these use fixed axes and differ from the optimized ratios here. The theorem determines the intermediate alternative and power exponent, not the exact logarithmic correction, nor the other fold-count and direction questions of Section~8 of \cite{asao2017}.
+
+\section*{AI Usage}
+OpenAI Dot developed the weighted exclusion and random point-array arguments and prepared this exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the original definitions and question, the complete upper and lower proofs (including the radial-density estimate and remote-center argument), and scoped prior work, including the 2026 conference paper. No human peer review or proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

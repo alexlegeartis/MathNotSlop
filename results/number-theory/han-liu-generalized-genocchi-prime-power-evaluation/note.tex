@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{A binomial formula for generalized Genocchi numbers modulo prime powers (2017)}
+\author{Alexey Kravatskiy}
+\date{28 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate Han and Liu's generalized Genocchi numbers modulo $k=p^t$ for every prime $p$ and $t\ge3$, answering their 2017 question. Their product formula reduces to a signed binomial coefficient, and the residues are periodic from index zero with period $p^{t-1}$.
+\end{abstract}
+\section{The question}
+Let $L_{kn+1}^{(k)}$ count ordered complete $k$-ary trees with $kn+1$ vertices labeled increasingly along each root-to-leaf path; complete means each nonleaf has exactly $k$ children. Han and Liu define
+\[
+m_n=M_{k^2n-kn+k}^{(k)}
+=\frac{(k^2n-kn+k)!L_{kn+1}^{(k)}}{(k!)^{kn+1}(kn+1)!}.
+\]
+They prove integrality and $m_n\equiv1\pmod{p^2}$ when $k=p^t$, $t\ge2$. Problem 3 \cite[p. 3]{hl2017,hl2018} requests evaluation of $m_n$ modulo $k=p^t$ for prime $p$ and $t\ge3$, and conjectures that \textquotedblleft the sequence $(m_n)_{n\ge0}$ is always periodic for any $p$ and $t$.\textquotedblright Both the 2017 preprint and the revised 2018 author manuscript pose this question.
+\section{Exact evaluation}
+For every prime $p$, integer $t\ge3$, and $k=p^t$, we prove
+\[
+\boxed{m_0=1,\quad
+m_n\equiv(-1)^{(k-1)(n-1)}\binom{kn-1}{k-1}\pmod{k}
+\quad(n\ge1).}
+\]
+Moreover $m_{n+p^{t-1}}\equiv m_n\pmod{k}$ for every $n\ge0$. This gives a period, not necessarily the least.
+
+The product formula of Han and Liu \cite[Eqs. (4.12)--(4.14)]{hl2018} is our starting point:
+\begin{equation}
+m_n\equiv
+\left[\prod_{i=0}^{(k-1)n}\binom{ki+k-1}{k-1}\right]
+\left[\prod_{i=0}^{n-1}\binom{ki+k-1}{k-1}\right]\pmod{k}.
+\label{eq:product}
+\end{equation}
+\section{Proof}
+Work in $R=\mathbb Z/p^t\mathbb Z$. For any integer $i$, set
+\[
+B(i)=\prod_{j=1}^{k-1}\left(1+\frac{ki}{j}\right)\in R.
+\]
+If $j=p^v u$ with $p\nmid u$ and $0\le v<t$, its factor means $1+p^{t-v}iu^{-1}$ in $R$. Every factor is $1$ modulo $p$, hence a unit. For $i\ge0$, the factorial product gives $B(i)=\binom{ki+k-1}{k-1}$ in $R$. This definition also covers negative $i$ without negative factorials.
+
+Put $P=p^{t-1}$. Each factor is unchanged by replacing $i$ by $i+P$, because $t-v+t-1\ge t$, so $B(i+P)=B(i)$. Reversing the numerator factors gives
+\begin{equation}
+B(-i-1)
+=(-1)^{k-1}\prod_{j=1}^{k-1}\frac{ki+k-j}{j}
+=(-1)^{k-1}B(i).
+\label{eq:reflection}
+\end{equation}
+These are equalities of rational products with denominators coprime to $p$ after cancellation, so reduction is legitimate.
+
+Let $C=\prod_{i=0}^{P-1}B(i)$. We show $C^p=1$. Fix $j=p^v u$. As $i$ runs through a full period, its factors run equally often through
+\[
+H_v=\{1+p^{t-v}x:x\in\mathbb Z/p^v\mathbb Z\}\subseteq R^\times.
+\]
+Indeed $P$ is divisible by $p^v$ and multiplication by $u^{-1}$ permutes the residues modulo $p^v$. The set $H_v$ consists of units, contains one and is closed under multiplication, hence is a subgroup by finiteness. The product of all elements of a finite abelian group has square one because inversion permutes the elements. Each element occurs $P/p^v$ times; grouping the factors by $j$ yields $C^2=1$. Further $C\equiv1\pmod p$. For odd $p$, $C+1$ is a unit and $C^2=1$ implies $C=1$. For $p=2$, $C^p=C^2=1$ directly.
+
+Define $F$ on all integers by $F(0)=1$ and $F(m+1)=F(m)B(m)$. The definition extends uniquely backwards since $B(m)$ is a unit. Every $P$ consecutive factors have product $C$, so $F(m+P)=CF(m)$ for all integers $m$. Since $k=pP$ and $C^p=1$, we obtain
+\begin{equation}
+F(m+k)=F(m)\qquad(m\in\mathbb Z).
+\label{eq:Fperiod}
+\end{equation}
+Equation \eqref{eq:product} reads $m_n=F((k-1)n+1)F(n)$ in $R$. By \eqref{eq:Fperiod}, the first argument can be replaced with $1-n$. For $n\ge1$, the backward recursion and \eqref{eq:reflection} give
+\[
+F(1-n)=
+\left[\prod_{i=1-n}^{-1}B(i)\right]^{-1}
+=\left[(-1)^{(k-1)(n-1)}F(n-1)\right]^{-1}.
+\]
+This includes the empty product for $n=1$. Multiplication by $F(n)$ gives
+\[
+m_n=(-1)^{(k-1)(n-1)}B(n-1)\quad\text{in }R,
+\]
+proving the formula.
+
+Finally $L_1^{(k)}=1$ gives $m_0=1$. For $n\ge1$, the formula has period $P$: the sign is constant for odd $p$, and for $p=2$, $P$ is even. At the initial index $B(P-1)=B(-1)=(-1)^{k-1}B(0)=(-1)^{k-1}$, so $m_P=(-1)^{(k-1)P}=1=m_0$ in $R$. Thus periodicity starts at index zero.
+
+\section{Examples and scope}
+The formula reproduces the four repeating blocks in the original question:
+\[
+\begin{array}{c|l}
+k&\text{repeating block of residues}\\ \hline
+8&1,1,5,5\\
+27&1,1,10\\
+625&1,1,126,376,126\\
+16&1,1,13,5,9,9,5,13
+\end{array}
+\]
+These checks are not needed in the proof. The earlier product formula is due to Han and Liu; the contribution is its reduction to one binomial coefficient and the uniform period. No exact earlier solution was located in the related literature examined. Citation-index access was incomplete, so no exhaustive priority claim is made. Problems 1 and 2 of the source are not addressed.
+\section*{AI Usage}
+OpenAI Dot developed the argument and prepared the note.
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the proof, original source and related literature. No human or Lean verification is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
