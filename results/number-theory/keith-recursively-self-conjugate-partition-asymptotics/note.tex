@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Two-term logarithmic asymptotics for recursively self-conjugate partitions (2011)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(R(n)\) count recursively self-conjugate partitions of \(n\), as defined by Keith. We prove that, as \(n\) tends to infinity through all integers,
+\[
+ \log R(n)=\frac{(\log n)^2}{8\log 2}
+            -\frac{\log n\,\log\log n}{2\log 2}
+            +O(\log n).
+\]
+The upper bound follows from Keith's binary-partition correspondence for the largest part. For the matching lower bound we construct partitions with an outer Durfee square of side slightly larger than \(\sqrt{n/2}\), retaining enough choices at every recursive step. This answers Keith's question about the asymptotic behavior of the weight-counting function at the level of its first two logarithmic terms.
+\end{abstract}
+
+\section*{Question}
+
+Keith \cite{keith2011} defines a recursively self-conjugate partition by a condition on its Ferrers diagram. A nonempty partition is self-conjugate if the diagram is unchanged by transposition; its Durfee square is the largest square of cells in the upper-left corner. In a recursively self-conjugate partition, the two portions to the right of and below the Durfee square are themselves recursively self-conjugate partitions. The empty partition satisfies the recursive condition. In particular, the two portions are identical after transposition.
+
+Write \(R(n)=\mathrm{rscp}(n)\) for the number of these partitions of total weight \(n\), where weight is the number of cells. Keith asks the following question and returns to it in his concluding section:
+\begin{slopquestion}
+\textquotedblleft What is the asymptotic behavior of the counting function?\textquotedblright
+\slopquestionsource{\href{https://math.colgate.edu/~integers/a10int2009/a10int2009.pdf\#page=5}{Keith, INTEGERS 11A (2011), Article 12, p.~5, question~4} \cite{keith2011}.}
+\end{slopquestion}
+
+\begin{theorem}
+With natural logarithms,
+\[
+ \log R(n)=\frac{(\log n)^2}{8\log 2}
+            -\frac{\log n\,\log\log n}{2\log 2}
+            +O(\log n)
+ \qquad(n\longrightarrow\infty).
+\]
+In particular, \(R(n)\) grows faster than every power of \(n\), but slower than \(\exp(n^\varepsilon)\) for every fixed \(\varepsilon>0\).
+\end{theorem}
+
+The estimate holds pointwise on the integers, not merely along a subsequence or for a cumulative count. It determines two terms in \(\log R(n)\); the remaining uncertainty in \(R(n)\) itself is a factor bounded above and below by powers of \(n\).
+
+\section*{Recursive description}
+
+For a recursively self-conjugate partition \(P\), let \(s(P)\) be its largest part, and set \(s(\varnothing)=0\). Since \(P\) is self-conjugate, this also equals the number of rows of its diagram. Denote the weight by \(|P|\).
+
+Suppose the outer Durfee square of \(P\) has side \(j\), and each portion outside the square is a copy of the recursively self-conjugate partition \(Q\), with side \(k=s(Q)\le j\) and weight \(m=|Q|\). Then
+\[
+ |P|=j^2+2m,\qquad s(P)=j+k.
+\]
+Conversely, any \(j\ge1\) and such a \(Q\) with \(k\le j\) give a unique \(P\). The two copies of \(Q\) fit to the right and below the \(j\)-square, and no cell belongs to the lower-right quadrant. Thus the outer Durfee square of \(P\) has side exactly \(j\), including when \(k=j\).
+
+Induction on the number of recursive Durfee squares gives the useful side bound
+\begin{equation}
+ 2|P|\ge s(P)^2. \label{eq:side}
+\end{equation}
+Indeed, it holds for the empty partition. From the induction hypothesis for \(Q\),
+\[
+ |P|=j^2+2|Q|\ge j^2+k^2\ge\tfrac12(j+k)^2.
+\]
+Keith established a slightly stronger staircase bound in his Lemma~12.
+
+Let \(j_0,\ldots,j_r\) be the successive positive Durfee sides, from the outside inward. The preceding construction identifies partitions \(P\) with finite sequences satisfying
+\[
+ j_i\ge\sum_{h>i}j_h,
+ \qquad s(P)=\sum_{i=0}^r j_i.
+\]
+Set \(s_i=\sum_{h=i}^r j_h\), \(s_{r+1}=0\), and \(e_i=j_i-s_{i+1}\).
+We have
+\[
+ e_i\ge0,\quad e_r>0,\quad
+ s_i=e_i+2s_{i+1},\qquad s(P)=\sum_{i=0}^r 2^i e_i.
+\]
+Conversely, from any representation of a positive integer \(s\) as \(\sum_i 2^i e_i\) with nonnegative integral multiplicities, start at the highest nonzero \(e_i\) and recover \(s_i\) and \(j_i=e_i+s_{i+1}\) in descending order. These give exactly the admissible positive Durfee sides. Thus the partitions of side \(s\) are in bijection with binary partitions of \(s\), meaning partitions into powers of two. This correspondence is already due to Keith (Theorem~11 and Section~4 of \cite{keith2011}), building on the non-squashing partition correspondence of Hirschhorn and Sellers \cite{hirschhornsellers2004}.
+
+\section*{Upper bound}
+
+Let \(B(K)\) be the number of binary partitions of all nonnegative integers at most \(K\), including the empty partition. Bound \eqref{eq:side} implies
+\[
+ R(n)\le B(K),\qquad K=\lfloor\sqrt{2n}\rfloor .
+\]
+For \(t>0\), the binary-partition generating product gives
+\[
+ B(K)\le e^{tK}\prod_{i\ge0}(1-e^{-t2^i})^{-1}.
+\]
+Indeed, at the argument \(e^{-t}\) each binary partition of weight at most \(K\) contributes at least \(e^{-tK}\). The product converges for each \(t>0\).
+
+For \(0<t<1\), put \(L_t=\log(1/t)\) and \(J=\lfloor L_t/\log2\rfloor\). For \(0\le i\le J\), use \(1-e^{-t2^i}\ge t2^i/2\) to obtain
+\[
+ \sum_{i=0}^J -\log(1-e^{-t2^i})
+ \le (J+1)L_t-\tfrac12 J(J+1)\log 2+(J+1)\log 2
+ = \frac{L_t^2}{2\log2}+O(L_t+1).
+\]
+For \(i=J+\ell\), \(\ell\ge1\), we have \(t2^i>2^{\ell-1}\). Since
+\[
+ -\log(1-e^{-u})\le\frac{e^{-u}}{1-e^{-1}}
+ \qquad(u\ge1),
+\]
+the remaining sum is bounded by an absolute constant, independently of \(t\). Hence
+\[
+ \log B(K)\le tK+\frac{\log^2(1/t)}{2\log2}
+                  +O(\log(1/t)+1).
+\]
+For sufficiently large \(K\), take \(t=(\log K)/K\). Expanding the square, and noting that \((\log\log K)^2=O(\log K)\), yields
+\[
+ \log B(K)\le\frac{(\log K)^2}{2\log2}
+            -\frac{\log K\,\log\log K}{\log2}
+            +O(\log K).
+\]
+We have \(\log K=\tfrac12\log n+O(1)\). Substituting gives the upper bound
+\begin{equation}
+ \log R(n)\le\frac{(\log n)^2}{8\log2}
+            -\frac{\log n\,\log\log n}{2\log2}
+            +O(\log n).
+ \label{eq:upper}
+\end{equation}
+Here and below, the logarithm of \(R(n)\) is well defined for \(n>545\), as proved by Keith (Theorem~13 of \cite{keith2011}).
+
+\section*{Lower bound at each weight}
+
+Let \(L=\log n\). For large \(n\), consider the integers \(j\equiv n\pmod2\) in the interval
+\[
+ \sqrt{n/2}\le j\le \sqrt{\frac n2\left(1+\frac1L\right)} .
+\]
+For each such \(j\), the integer \(m=(n-j^2)/2\) satisfies
+\begin{equation}
+ \frac n4\left(1-\frac1L\right)\le m\le\frac n4 .
+ \label{eq:window}
+\end{equation}
+Since \(2m\le j^2\), every recursively self-conjugate partition of \(m\) fits next to a square of side \(j\) by \eqref{eq:side}. Attach two copies to form a partition of \(n\). Different choices of \(j\) give different outer Durfee squares, while different partitions of \(m\) give different partitions for the same \(j\). Consequently,
+\begin{equation}
+ R(n)\ge\sum_j R((n-j^2)/2),
+ \label{eq:recurrence}
+\end{equation}
+where the sum is over the indicated integers \(j\). The interval for \(j\) has length
+\[
+ \frac{\sqrt{n/2}}{L(\sqrt{1+1/L}+1)}
+ \ge\frac{\sqrt n}{4L}\qquad(L\ge1).
+\]
+An interval of length \(d\) contains at least \(d/2-1\) integers of any prescribed parity. Thus the number of summands in \eqref{eq:recurrence} is at least \(c\sqrt n/L\) for all sufficiently large \(n\), with \(c=1/16\), for example.
+
+Put
+\[
+ D=\log4,\qquad a=\frac1{4D},\qquad b=\frac1D,\qquad
+ G(u)=a u^2-bu\log u\quad (u>0).
+\]
+We prove that there is a constant \(C\ge0\) such that
+\begin{equation}
+ \log R(n)\ge G(\log n)-C\log n
+ \qquad(n\ge546).
+ \label{eq:induct}
+\end{equation}
+Positivity of these counts is the aforementioned Theorem~13 of Keith. For large \(n\), all the integers \(m\) in \eqref{eq:window} are at least \(546\) and smaller than \(n\). Write \(\log m=L-h\). By \eqref{eq:window} and \(-\log(1-z)\le2z\) for \(0\le z\le1/2\),
+\[
+ D\le h\le D+\frac2L.
+\]
+There is an absolute constant \(C_0\) such that, uniformly in this interval for all sufficiently large \(L\),
+\begin{equation}
+ G(L-h)\ge G(L)-L/2+\log L-C_0 .
+ \label{eq:difference}
+\end{equation}
+To see this, the change in the square term is
+\[
+ a(L-h)^2-aL^2=-2ahL+ah^2=-L/2+O(1)
+\]
+because \(2aD=1/2\). For some \(\xi\in(L-h,L)\), the mean value theorem gives
+\[
+ L\log L-(L-h)\log(L-h)=h(\log\xi+1)
+                       =D\log L+O(1).
+\]
+Multiplying by \(b\) gives \(\log L+O(1)\). This proves \eqref{eq:difference}.
+
+Now use strong induction. Assuming \eqref{eq:induct} for all smaller integers at least \(546\), we have for each summand in \eqref{eq:recurrence}
+\[
+ \begin{aligned}
+ \log R(m)&\ge G(L-h)-C(L-h)\\
+           &\ge G(L)-CL-L/2+\log L-C_0+CD.
+ \end{aligned}
+\]
+Taking into account at least \(c\sqrt n/L\) summands,
+\[
+ \begin{aligned}
+ \log R(n)&\ge \log(c\sqrt n/L)+G(L)-CL
+                  -L/2+\log L-C_0+CD\\
+           &= G(L)-CL+\log c-C_0+CD.
+ \end{aligned}
+\]
+Choose \(C\) so large that \(CD\ge C_0-\log c\). Enlarge \(C\) further, if necessary, so that \eqref{eq:induct} holds on the finite interval \(546\le n<N\), where \(N\) is a fixed threshold for the estimates above. This is possible by positivity of \(R(n)\) there. The threshold is independent of \(C\), and increasing \(C\) only improves the inductive estimate through the term \(CD\). Thus \eqref{eq:induct} holds for every \(n\ge546\).
+
+Substituting \(a=1/(8\log 2)\) and \(b=1/(2\log 2)\) in \eqref{eq:induct}, and combining with \eqref{eq:upper}, proves the theorem.
+
+\section*{Related Work}
+
+The recurrence for \(R(n)\) with a specified largest part, the side-count correspondence, the stronger staircase bound, and eventual positivity all appear in Keith's original paper \cite{keith2011}. Counting binary partitions has a long history, including de Bruijn's precise asymptotic expansion \cite{debruijn1948}. Hirschhorn and Sellers \cite{hirschhornsellers2004} give the non-squashing interpretation of \(m\)-ary partitions. Folsom, Homma, Ryu and Tong \cite{folsom2016} extend the theory of non-squashing partition functions, including asymptotic estimates. Those results count partitions with a prescribed linear sum of parts, not the quadratic weight \(\sum_{i=0}^r2^ij_i^2\) that gives the number of cells of a recursively self-conjugate partition. The two-term estimate here concerns this weight-counting function. Its lower bound uses the recursive construction to retain on each step a full interval of possible outer sides of the requisite parity. The related literature examined did not reveal an earlier estimate of these two terms at every sufficiently large weight. The other questions in Keith's paper, including surjectivity of the counting function, are not addressed here.
+
+\section*{AI Usage}
+OpenAI Dot developed the asymptotic argument, checked the original problem and related literature, and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot instance independently verified the original question, the recursive construction and its injectivity, the binary-partition upper bound, the parity-restricted lower recurrence, and the uniform strong induction. It also checked the related work and scoped priority.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
