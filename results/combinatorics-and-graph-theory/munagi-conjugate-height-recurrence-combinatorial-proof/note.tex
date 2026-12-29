@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={A Direct Combinatorial Proof of the Conjugate-Height Recurrence (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{A Direct Combinatorial Proof of the Conjugate-Height Recurrence (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Compositions of fixed conjugate height admit a counting model by tilings with unit tiles and tiles of a fixed integer length. We use a tiling injection and a disjoint first-tile classification to give a direct combinatorial proof of Munagi's recurrence for the number of such compositions (Corollary 21, 2018), including its initial values. The recurrence itself is known; this answers the author's request for a proof without generating functions.
+\end{abstract}
+
+\section{The question}
+
+In \cite{munagi2018}, p.~17, immediately following Corollary~21, Augustine O.\ Munagi explicitly asks for a direct combinatorial proof of that corollary. It gives a recurrence for the number of integer compositions of each fixed conjugate height, obtained in the source using generating functions. We give the requested combinatorial argument.
+
+A composition of \(n\) is an ordered sequence of positive integers with sum \(n\). A composition is called \(t\)-conjugable, for a positive integer \(t\), when it has a conjugate of order \(t\) in the sense of Definition~2 of \cite{munagi2018}. The characterization in Theorem~3 of that paper is that each part greater than \(1\) at either end has size at least \(t+1\), and each such part in the interior has size at least \(2t\). The all-ones composition and the one-part composition are, by convention, \(t\)-conjugable for all \(t\).
+
+Write \(c_t(n)\) for the number of \(t\)-conjugable compositions of \(n\). The conjugate height of a nontrivial composition is the largest \(t\) for which it is \(t\)-conjugable. These classes are nested, so that the number \(g_t(n)\) of compositions having finite conjugate height exactly \(t\) is
+\[
+g_t(n)=c_t(n)-c_{t+1}(n).
+\]
+This follows from Equation~(6) of \cite{munagi2018}. For \(n=1\) there is one composition, of infinite height, and \(g_t(1)=0\).
+
+\begin{theorem}[Munagi's Corollary 21]
+For integers \(t>1\) and \(n\ge 2t+2\),
+\[
+\begin{split}
+g_t(n)={}&2g_t(n-1)-g_t(n-2)+g_t(n-t)\\
+ &-g_t(n-t-2)-g_t(n-2t-1).
+\end{split}
+\]
+The initial values are \(g_t(n)=0\) for \(1\le n\le t+1\), \(g_t(n)=2\) for \(t+2\le n\le 2t+1\), and \(g_1(4)=4\).
+\end{theorem}
+
+\section{A tiling model}
+
+Fix \(t\ge2\). Let \(T_t(m)\) count ordered tilings of a strip of \(m\) cells using tiles of lengths \(1\) and \(t\). Set \(T_t(0)=1\) and \(T_t(m)=0\) for \(m<0\). Partitioning the nonempty tilings by their first tile gives, for every integer \(m\),
+\begin{equation}\label{eq:T}
+ T_t(m)-T_t(m-1)-T_t(m-t)=\mathbf{1}_{m=0}.
+\end{equation}
+
+For \(n\ge2\), Munagi's Theorem~17 gives \(c_t(n)=2T_t(n-2)\). We obtain this equality without generating functions by replaying the direct first-part argument of his Theorem~18. For \(n\ge 2t+2\), the possible first parts of a \(t\)-conjugable composition are \(1\), \(t+1\), those in \([t+2,2t]\), and those at least \(2t+1\). Deleting a first part \(1\), or decreasing a first part in \([t+2,2t]\) by \(1\), gives a \(t\)-conjugable composition of \(n-1\). In the image, the first part is respectively either \(1\) or at least \(2t\), or belongs to \([t+1,2t-1]\). These possibilities are disjoint and exhaustive, and the two operations are inverted by prepending \(1\) or increasing the first part by \(1\), respectively. Subtracting \(t\) from a first part equal to \(t+1\) or at least \(2t+1\) gives a \(t\)-conjugable composition of \(n-t\), with inverse obtained by increasing its first part by \(t\). The characterizations at the ends and in the interior ensure these operations preserve the required part bounds. Hence
+\[
+c_t(n)=c_t(n-1)+c_t(n-t)\quad(n\ge 2t+2).
+\]
+For \(2\le n\le t+1\) only the two trivial compositions qualify. For \(t+2\le n\le 2t+1\), a nontrivial composition can have just one part greater than \(1\), necessarily a boundary part with size \(b\in[t+1,n-1]\); this gives \(2(n-t-1)\) choices in addition to the two trivial compositions. Thus \(c_t(n)=2(n-t)\) in this second range.
+
+A strip of length \(m<t\) has a unique tiling, and a strip of length \(t\le m\le 2t-1\) has one all-singleton tiling and \(m-t+1\) possibilities with just one long tile. The same initial values and the first-tile recurrence \eqref{eq:T} therefore give
+\begin{equation}\label{eq:ct}
+c_t(n)=2T_t(n-2)\qquad(n\ge2).
+\end{equation}
+
+Now expand each tile of length \(t+1\) in a tiling by lengths \(1,t+1\) into a tile of length \(t\) followed immediately by a singleton, leaving all singletons unchanged. This is an injection into tilings by lengths \(1,t\). Its image consists exactly of the tilings in which each long tile is immediately followed by a singleton: the disjoint long-tile--singleton pairs can be contracted uniquely. Let \(R_t(m)\) count the complementary tilings, those in which some long tile is followed by another long tile or is the last tile. For \(m\le0\) set \(R_t(m)=0\). Equation~\eqref{eq:ct} implies
+\begin{equation}\label{eq:Rcount}
+g_t(n)=2R_t(n-2)\qquad(n\ge2).
+\end{equation}
+
+\section{A direct recurrence}
+
+There are four disjoint cases for a tiling counted by \(R_t(m)\):
+\begin{enumerate}
+\item It begins with a singleton. The remainder is counted by \(R_t(m-1)\).
+\item It begins with a long tile followed by a singleton. The remainder is counted by \(R_t(m-t-1)\).
+\item It begins with two long tiles. The remainder is unrestricted and is counted by \(T_t(m-2t)\).
+\item It consists of a single long tile, possible precisely when \(m=t\).
+\end{enumerate}
+Removing the indicated prefix is reversible in each case. Consequently, for every integer \(m\),
+\begin{equation}\label{eq:R}
+R_t(m)-R_t(m-1)-R_t(m-t-1)
+   =T_t(m-2t)+\mathbf{1}_{m=t}.
+\end{equation}
+
+From \eqref{eq:R} at \(m\), subtract the same identities at \(m-1\) and at \(m-t\). On the right, the unrestricted tilings cancel by their first tile, as in \eqref{eq:T}; the sole empty-strip remainder at \(m=2t\) cancels the last shifted single-long-tile term. We obtain
+\[
+\begin{split}
+R_t(m)-2R_t(m-1)+R_t(m-2)-R_t(m-t)
+ &+R_t(m-t-2)\\
+ &+R_t(m-2t-1)\\
+ &=\mathbf{1}_{m=t}-\mathbf{1}_{m=t+1}.
+\end{split}
+\]
+Both sides arose from finite disjoint decompositions and the indicated cancellations. For \(m\ge 2t\) the right-hand side vanishes, since \(t\ge2\). With \(m=n-2\), Equation~\eqref{eq:Rcount} gives the stated recurrence. At its first value \(n=2t+2\), the term \(g_t(n-2t-1)=g_t(1)=0\) agrees with our zero extension of \(R_t\).
+
+The initial values follow from the same model: if \(0\le m<t\), there is no long tile; if \(t\le m\le 2t-1\), at most one long tile fits, and it violates the successor condition only when it is last. Hence in these two ranges \(R_t(m)\) is respectively \(0\) and \(1\). This proves the claimed values of \(g_t\), including \(n=1\) by its separate convention. Finally, among the eight compositions of \(4\), exactly the four
+\[
+(1,1,2),\quad (1,2,1),\quad (2,1,1),\quad (2,2)
+\]
+are \(1\)-conjugable but not \(2\)-conjugable by the part-size criterion, so \(g_1(4)=4\). This completes the proof.
+
+\section{Related work}
+
+The recurrence, the \(t\)-conjugable counts, and the first-part decomposition of \(c_t(n)\) are due to Munagi \cite{munagi2018}. His later paper \cite{munagi2019}, Equation~(2.7), recalls the count of \(t\)-conjugable compositions and studies related restricted classes. Waldron's modular-composition bijection \cite{waldron2024}, Lemma~1, serves a different partition-perimeter problem. The more recent work on colored compositions \cite{munagi2026} concerns a different conjugation model. The contribution here is only the tiling-complement argument for the already established recurrence of exact conjugate heights.
+
+\section*{AI Usage}
+OpenAI Dot developed the tiling-complement construction and its combinatorial proof.
+
+\section*{AI Reviewers}
+A separate OpenAI researcher independently checked the original problem, the proof including its boundary values, and the literature and catalogue for earlier answers. No human peer review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

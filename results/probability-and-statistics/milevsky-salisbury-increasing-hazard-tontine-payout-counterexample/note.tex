@@ -1,0 +1,186 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Increasing Mortality Hazard Does Not Order Cumulative Optimal Tontine Payouts (2015)},pdfauthor={Alexey Kravatskiy}}
+\title{Increasing Mortality Hazard Does Not Order Cumulative Optimal Tontine Payouts (2015)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A continuous strictly increasing mortality hazard need not ensure that larger risk aversion delays the cumulative optimal tontine payout. For every fixed positive discount rate, we construct a common survival distribution, a finite pool of \(65536\) participants, and finite risk-aversion parameters \(\gamma_1>\gamma_2>1\) for which the cumulative discounted payout is strictly larger for \(\gamma_1\) at some positive time. This refutes the increasing-hazard implication conjectured by Milevsky and Salisbury in 2015. The proof uses a simultaneous large-risk-aversion limit of the finite binomial payout formula and a strict comparison of the normalized densities near a cutoff. No conclusion concerning calibrated human mortality models is intended.
+\end{abstract}
+
+\section{The conjecture}
+
+Milevsky and Salisbury \cite{milevsky2015}, Section~3.2, Equation~(10) on p.~13 of the author manuscript, conjecture that larger risk aversion gives a smaller cumulative discounted optimal tontine payout at each positive time, specifically when the mortality distribution has increasing hazard. We consider precisely this stipulated mathematical condition.
+
+Let \(n\ge2\) be the number of initial participants, \(\gamma>0\) the constant relative risk-aversion parameter, \(p(t)\) their common survival probability to time \(t\), and \(r>0\) the discount rate. The participant lifetimes are independent and identically distributed. In the notation of \cite{milevsky2015}, Equation~(7), put
+\[
+\begin{split}
+ \theta_{n,\gamma}(p)
+ &=\sum_{j=1}^n\binom{n-1}{j-1}p^{j-1}(1-p)^{n-j}
+                        (j/n)^{\gamma-1},\\
+ \beta_{n,\gamma}(p)&=p\,\theta_{n,\gamma}(p),\qquad
+ f_\gamma(p)=\beta_{n,\gamma}(p)^{1/\gamma}.
+\end{split}
+\]
+Here \(j-1\) is the binomial number of other survivors conditional on a given participant being alive. Corollary~3 and Equation~(8) of the source give the optimal payout rate per invested dollar
+\[
+ d_{n,\gamma}(t)=
+ \frac{f_\gamma(p(t))}{\displaystyle\int_0^\infty e^{-rs}f_\gamma(p(s))\,ds}.
+\]
+The conjectured comparison is
+\begin{equation}\label{eq:conjecture}
+ \gamma_1>\gamma_2\ \Longrightarrow\
+ \Delta_{n,\gamma_1}(t)<\Delta_{n,\gamma_2}(t),\qquad t>0,
+\end{equation}
+where
+\begin{equation}\label{eq:delta}
+ \Delta_{n,\gamma}(t)
+ =\int_0^t e^{-rs}d_{n,\gamma}(s)\,ds
+ =\frac{\displaystyle\int_0^t e^{-rs}f_\gamma(p(s))\,ds}
+        {\displaystyle\int_0^\infty e^{-rs}f_\gamma(p(s))\,ds}.
+\end{equation}
+The source already gives a counterexample to the unrestricted comparison, using a low-hazard lull between two high-hazard periods (p.~31). The authors explicitly note that its hazard is not monotone. The remaining question here is whether the stipulated increasing-hazard condition suffices.
+
+\begin{theorem}\label{thm:main}
+For every discount rate \(r>0\), there is a survival distribution with continuous strictly increasing positive hazard, a fixed finite pool of \(n=2^{16}\) participants, and finite parameters \(\gamma_1>\gamma_2>1\) for which
+\[
+\Delta_{n,\gamma_1}(t)>\Delta_{n,\gamma_2}(t)
+\]
+at some positive time \(t\).
+\end{theorem}
+
+\section{Increasing hazards and limiting payouts}
+
+Fix \(n=2^{16}\), \(c=6/5\), and \(b=9/10\). Initially use a dimensionless time variable \(y\) and discount \(\rho=1/1000\). For \(g>1\), define
+\begin{equation}\label{eq:survival}
+ p_g(y)=\exp\!\left(-gy-\frac{y^2}{2}
+                  -\frac{g^2}{2}(y-b)_+^2\right),
+ \qquad y\ge0,
+\end{equation}
+where \(v_+=\max(v,0)\). This is a survival function, since \(p_g(0)=1\), it stays positive and decreases strictly, and its limit at infinity is zero. Its hazard
+\[
+ \mu_g(y)=-\frac{d}{dy}\log p_g(y)=g+y+g^2(y-b)_+
+\]
+is positive, continuous and strictly increasing. At every finite \(g\) both risk-aversion parameters will be evaluated with this same survival law.
+
+For \(a=1\) or \(a=c\), consider the risk-aversion parameter \(ag\). Define
+\[
+ F(y)=\max_{1\le j\le n}(j/n)e^{-jy},\qquad y\ge0.
+\]
+We claim the pointwise limit
+\begin{equation}\label{eq:limit}
+ f_{ag}(p_g(y))\longrightarrow
+ \begin{cases}
+ F(y/a),&0\le y\le b,\\
+ 0,&y>b
+ \end{cases}
+ \quad\text{as }g\to\infty.
+\end{equation}
+Indeed,
+\[
+ \beta_{n,ag}(p_g(y))
+ =\sum_{j=1}^n\binom{n-1}{j-1}p_g(y)^j
+             (1-p_g(y))^{n-j}(j/n)^{ag-1}.
+\]
+For \(0<y\le b\), we have \(p_g(y)\to0\) and
+\[
+ -\frac{\log p_g(y)}g=y+\frac{y^2}{2g}\longrightarrow y.
+\]
+Each summand's \((ag)\)-th root therefore tends to \((j/n)e^{-jy/a}\). Since \(n\) is fixed, the root of their sum lies between the largest root and \(n^{1/(ag)}\) times the largest root. At \(y=0\), \(p_g(0)=1\) and \(\beta_{n,ag}(1)=1=F(0)\).
+
+When \(\gamma\ge1\), the factors \((j/n)^{\gamma-1}\) in the expectation defining \(\theta_{n,\gamma}\) are at most \(1\), so \(f_\gamma(p)\le p^{1/\gamma}\). Thus
+\begin{equation}\label{eq:domination}
+ 0\le f_{ag}(p_g(y))\le
+ \exp\!\left(-\frac ya-\frac{y^2}{2ag}
+              -\frac{g}{2a}(y-b)_+^2\right)
+ \le e^{-y/a}.
+\end{equation}
+The middle expression tends to zero for \(y>b\), proving \eqref{eq:limit}. The last bound is integrable on the whole half-line. The model's optimal payout is well defined at every finite parameter, with positive finite normalizing constant \(Z_\gamma=\int_0^\infty e^{-\rho y}f_\gamma(p_g(y))\,dy\). Its discounted expected CRRA utility is also finite: for \(d=f_\gamma/Z_\gamma\), the undiscounted integrand is \(\beta_{n,\gamma}(p_g)d^{1-\gamma}/(1-\gamma)=Z_\gamma^{\gamma-1}f_\gamma(p_g)/(1-\gamma)\). Dominated convergence applies to the infinite-time denominator in \eqref{eq:delta} as well as its numerator. Put
+\[
+ N_a=\int_0^b e^{-\rho y}F(y/a)\,dy>0,\qquad
+ H_a(t)=\frac{\displaystyle\int_0^{\min(t,b)}
+                         e^{-\rho y}F(y/a)\,dy}{N_a}.
+\]
+Writing \(\Delta_{n,ag}^{(g)}\) for the cumulative payout with survival law \eqref{eq:survival} and discount \(\rho\), we obtain, for every fixed \(t\ge0\),
+\begin{equation}\label{eq:cdfconv}
+ \Delta_{n,ag}^{(g)}(t)\longrightarrow H_a(t).
+\end{equation}
+
+\section{A reversal of the cumulative comparison}
+
+Let \(I(v)=\int_0^v F(y)\,dy\) and \(u=b/c=3/4\). For \(y\ge\log2\), the single-survivor term realizes the maximum:
+\begin{equation}\label{eq:Ftail}
+ F(y)=e^{-y}/n.
+\end{equation}
+Indeed \(j\le2^{j-1}\) for all integers \(j\ge1\), and hence \(je^{-(j-1)y}\le1\) on this range. Also \(u>\log2\), since \(e^{3/4}>1+3/4+(3/4)^2/2>2\). Consequently
+\begin{equation}\label{eq:ratio}
+ \frac{F(b/c)}{F(b)}=e^{b-u}=e^{3/20}.
+\end{equation}
+We will show that this ratio is strictly smaller than \(N_c/N_1\).
+
+For each \(k=1,\ldots,16\), use \(j=2^k\) in the maximum defining \(F\) on the interval \([2^{-k-1},2^{-k}]\subset[0,u]\). On that interval \(jy\le1\), giving \(nF(y)\ge 2^k/e\). The intervals have disjoint interiors, whence
+\[
+ nI(u)\ge\sum_{k=1}^{16}(2^k/e)2^{-k-1}=8/e>8/3.
+\]
+On \([u,b]\), \eqref{eq:Ftail} and \(e^{-u}<1/2\) imply
+\[
+ n(I(b)-I(u))=\int_u^b e^{-y}\,dy<\frac{b-u}{2}=\frac3{40}.
+\]
+It follows that
+\begin{equation}\label{eq:I}
+ \frac{I(b)}{I(u)}<1+\frac{9}{320}=\frac{329}{320}.
+\end{equation}
+The normalization constants satisfy
+\begin{equation}\label{eq:N}
+ \frac{N_c}{N_1}
+ \ge e^{-\rho b}\,
+     \frac{\int_0^b F(y/c)\,dy}{\int_0^b F(y)\,dy}
+ =e^{-\rho b}c\,\frac{I(u)}{I(b)}.
+\end{equation}
+For an exact rational comparison, note that
+\(\rho b+b-u=1509/10000<151/1000\). At \(x=151/1000\), Taylor's theorem with positive fourth-order remainder gives
+\[
+ e^{-x}\ge 1-x+\frac{x^2}{2}-\frac{x^3}{6}
+ =\frac{5158960049}{6000000000}>\frac{859}{1000}.
+\]
+Therefore
+\[
+ c e^{-\rho b-(b-u)}>\frac{5154}{5000}>\frac{329}{320}.
+\]
+Combining this with \eqref{eq:I} and \eqref{eq:N} proves the strict inequality
+\[
+ \frac{N_c}{N_1}>e^{b-u}=\frac{F(b/c)}{F(b)}.
+\]
+In particular, at the common right endpoint \(y=b\),
+\[
+ \frac{e^{-\rho b}F(b/c)}{N_c}
+ <
+ \frac{e^{-\rho b}F(b)}{N_1}.
+\]
+Both limiting normalized densities are continuous on \([0,b]\). The strict inequality therefore holds on an interval \([t_*,b]\) with \(0<t_*<b\). Each density has total mass \(1\) on \([0,b]\), so subtraction of the remaining masses gives \(H_c(t_*)>H_1(t_*)\). Equation~\eqref{eq:cdfconv} transfers this strict inequality to the finite-parameter model for every sufficiently large finite \(g\):
+\[
+ \Delta_{n,cg}^{(g)}(t_*)>\Delta_{n,g}^{(g)}(t_*).
+\]
+Here the hazard remains strictly increasing and continuous, and \(cg>g>1\). There is no truncation of the original payout budget at a finite time.
+
+For an arbitrary specified discount \(r>0\), make the change of time \(y=(r/\rho)t\), using the survival function \(\widetilde p_g(t)=p_g((r/\rho)t)\). Its hazard is \((r/\rho)\mu_g((r/\rho)t)\), still positive, continuous and strictly increasing. In \eqref{eq:delta} the Jacobian cancels and the discount becomes \(e^{-\rho y}\). The strict inequality persists at time \((\rho/r)t_*>0\). This proves Theorem~\ref{thm:main}.
+
+\section{Scope and related results}
+
+Milevsky and Salisbury \cite{milevsky2015}, p.~31, already establish that the ratio of the two unnormalized optimal payouts need not be monotone in survival probability for large risk aversion. Their example defeating the cumulative comparison uses a nonmonotone mortality hazard. The present construction instead keeps that hazard continuous and strictly increasing. The source's Theorem~5 covers restricted ranges, including risk-aversion parameters on opposite sides of \(1\), the limit when only the larger parameter tends to infinity, and the initial time interval. Theorem~12 treats a capped payout and a large-pool limit at fixed risk-aversion parameters. The construction above uses two simultaneously growing parameters and a fixed finite pool, so it does not contradict those proven results.
+
+The earlier work \cite{milevsky2014} studies optimal retirement tontines, and the later paper \cite{milevsky2016} considers heterogeneous pools. Our result concerns only the precise mathematical comparison \eqref{eq:conjecture} under the stated increasing-hazard condition. It makes no claim about calibrated Gompertz models, realistic human survival, or financial recommendations.
+
+\section*{AI Usage}
+OpenAI Dot developed the increasing-hazard construction and mathematical proof.
+
+\section*{AI Reviewers}
+Two separate OpenAI researchers independently checked the original problem, mathematical argument, and scoped prior work. The second review was blind to the first review and used the same frozen proof. No human peer review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
