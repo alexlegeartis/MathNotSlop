@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Nonperiodicity of the relatively prime subset divisor sum (2013)},pdfauthor={Alexey Kravatskiy}}
+\title{Nonperiodicity of the relatively prime subset divisor sum (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ count the nonempty relatively prime subsets of $\{1,\ldots,n\}$ and let $D(n)=\sum_{d\mid n}f(d)$. We prove that $D(n)$ is not eventually periodic modulo any integer greater than one. This completes the divisor-sum part of Pongsriiam's 2013 periodicity question. The proof uses M\"obius inversion to derive vanishing at two suitably chosen indices from a hypothetical period, then applies the Chinese remainder theorem and Dirichlet's theorem to make the increments between those indices sum to a nonzero residue.
+\end{abstract}
+
+\section{The question}
+For a positive integer $n$, let $f(n)$ count the nonempty subsets of $\{1,\ldots,n\}$ whose greatest common divisor is one. Let $\Phi(n)$ count the nonempty subsets $A$ of the same set for which $\gcd(A\cup\{n\})=1$, and put
+\[
+D(n)=\sum_{d\mid n}f(d).
+\]
+In Comment 3.5 of \cite[p.~9]{pongsriiam2013}, Pongsriiam asked:
+\begin{center}
+\begin{minipage}{0.87\linewidth}
+\centering
+\textquotedblleft Are the sequences $D(n)$ and $\Phi(n)$ periodic modulo a prime $p$?\textquotedblright
+\end{minipage}
+\end{center}
+We use the eventual-periodicity convention of Ayad and Kihel \cite{ayadkihel2009}, cited in that question. A sequence $a(n)$ is eventually periodic modulo $m$ if there exist $N_0,T\geq1$ such that $a(n+T)\equiv a(n)\pmod m$ for every $n\geq N_0$. Pure periodicity requires $N_0=1$.
+
+\begin{theorem}
+For every integer $m>1$, the sequence $D(n)$ is not eventually periodic modulo $m$.
+\end{theorem}
+
+For completeness, the companion sequence $\Phi(n)$ is eventually periodic modulo a prime $p$ exactly when $p\in\{2,3\}$, in both cases with eventual value zero. It is not purely periodic modulo any prime. These conclusions about $\Phi$ follow from Ayad and Kihel's earlier work \cite{ayadkihel2009}, as explained below.
+
+\section{Preliminaries}
+Let $\mu$ be the M\"obius function and $\tau$ the divisor-counting function. Nathanson's identities \cite{nathanson2007} give
+\begin{align}
+f(n)&=\sum_{d\leq n}\mu(d)\big(2^{\lfloor n/d\rfloor}-1\big),\label{eq:f}\\
+\Phi(n)&=\sum_{d\mid n}\mu(d)\big(2^{n/d}-1\big).\label{eq:phi}
+\end{align}
+For $n\geq2$, the constant terms in \eqref{eq:phi} sum to zero. Subtracting \eqref{eq:f} at consecutive indices yields
+\begin{equation}
+2\big(f(n)-f(n-1)\big)=\Phi(n)\qquad(n\geq2),\label{eq:increment}
+\end{equation}
+as in \cite[Lemma~1]{ayadkihel2009}.
+
+\section{Proof of nonperiodicity}
+Since eventual periodicity modulo a composite integer implies eventual periodicity modulo every prime divisor, it suffices to treat a prime modulus $p$. Suppose for a contradiction that $D$ has an eventual period $T$, valid from $N_0$ onwards modulo $p$.
+
+\begin{lemma}
+Let $q$ be a prime satisfying $q\equiv1\pmod T$. If $q\nmid b$ and $R^2\mid b$ for some prime $R>N_0$, then
+\[
+f(qb)\equiv0\pmod p.
+\]
+\end{lemma}
+\begin{proof}
+M\"obius inversion of $D(n)=\sum_{d\mid n}f(d)$ and $q\nmid b$ give
+\begin{equation}
+f(qb)=\sum_{d\mid b}\mu(b/d)\big(D(qd)-D(d)\big).\label{eq:invert}
+\end{equation}
+If $d\geq N_0$, then $qd\equiv d\pmod T$ and $qd\geq d$, so the difference vanishes modulo $p$. If $d<N_0$, then $R\nmid d$ and hence $R^2\mid b/d$. The M\"obius coefficient is zero. Every summand in \eqref{eq:invert} therefore vanishes.
+\end{proof}
+
+\subsection{The case $p\geq5$}
+Choose a prime $q>p$ with $q\equiv1\pmod{T(p-1)}$. Choose distinct primes $R,S>\max(N_0,q)$ and, for $j=2,\ldots,q$, distinct primes $r_j>q$ with $r_j\equiv1\pmod{p-1}$, all different from $R,S$. Dirichlet's theorem ensures the existence of these primes.
+
+Consider the following congruences for an integer $P$:
+\begin{align*}
+P&\equiv q+1\pmod{q^2},&
+P&\equiv -1\pmod{p-1},\\
+P&\equiv1\pmod{R^2},&
+P&\equiv1-q\pmod{S^2},\\
+P&\equiv1-j\pmod{r_j}\qquad(2\leq j\leq q).
+\end{align*}
+The moduli are pairwise coprime. Each residue is coprime to its modulus: in particular, $S>q$ and $r_j>q\geq j$ ensure that the negative residues in the last two conditions are nonzero modulo the relevant primes. The Chinese remainder theorem gives a reduced residue class modulo the product of the moduli. Dirichlet's theorem gives arbitrarily large prime values of $P$ in that class.
+
+Fix such a prime and write $b=(P-1)/q>0$. The congruence modulo $q^2$ gives $b\equiv1\pmod q$, so $q$ divides neither $b$ nor $b+1$, because $q>2$. The congruences modulo $R^2,S^2$ yield $R^2\mid b$ and $S^2\mid b+1$. The lemma therefore gives
+\begin{equation}
+f(qb)\equiv f(q(b+1))\equiv0\pmod p.\label{eq:ends}
+\end{equation}
+
+On the other hand, the first point in the block $qb+1,\ldots,q(b+1)$ is $P$, and
+\[
+\Phi(P)=2^P-2\equiv 2^{-1}-2=-3/2\not\equiv0\pmod p.
+\]
+Every other point $qb+j=P+j-1$, for $2\leq j\leq q$, is divisible by $r_j$. If a prime $r\equiv1\pmod{p-1}$ divides an integer $n=r^a u>1$ with $r\nmid u$, then \eqref{eq:phi} gives
+\[
+\Phi(n)=\sum_{e\mid u}\mu(e)
+\left(2^{r^a u/e}-2^{r^{a-1}u/e}\right)\equiv0\pmod p.
+\]
+The exponents in each difference agree modulo $p-1$. Thus only the first point of the block contributes a nonzero residue to the sum of $\Phi$. By \eqref{eq:increment},
+\[
+0\not\equiv
+\sum_{j=1}^{q}\Phi(qb+j)
+=2\big(f(q(b+1))-f(qb)\big)\pmod p,
+\]
+contradicting \eqref{eq:ends}.
+
+\subsection{The case $p=2$}
+Choose a prime $q>2$ with $q\equiv1\pmod T$, distinct primes $R,S>\max(N_0,q)$, and distinct primes $r_j>q$ for $2\leq j\leq q$, different from $R,S$. This time impose
+\begin{align*}
+P&\equiv q+1\pmod{q^2},&
+P&\equiv1\pmod{R^2},\\
+P&\equiv1-q\pmod{S^2},&
+P&\equiv1-j\pmod{r_j^2}\qquad(2\leq j\leq q).
+\end{align*}
+These conditions again specify a reduced residue class, so there is an arbitrarily large prime $P$ satisfying them. With $b=(P-1)/q$, exactly the same application of the lemma gives \eqref{eq:ends}.
+
+For $n\geq2$, reduction of \eqref{eq:f} modulo two gives
+\[
+f(n)-f(n-1)\equiv\mu(n)\pmod2.
+\]
+The integer $qb+1=P$ is squarefree; every other $qb+j$ in the block is divisible by $r_j^2$. Consequently
+\[
+f(q(b+1))-f(qb)
+\equiv\sum_{j=1}^{q}\mu(qb+j)\equiv1\pmod2,
+\]
+again contradicting \eqref{eq:ends}.
+
+\subsection{The case $p=3$}
+Pongsriiam's Theorem 10 already gives
+\[
+D(n)\equiv-\tau(n)-1\pmod3
+\]
+for every $n\geq1$. Choose distinct primes $a,c\geq N_0$, both congruent to $1$ modulo $T$. Then $a$ and $ac$ lie in the periodic tail and are congruent modulo $T$, but $\tau(a)=2$ and $\tau(ac)=4$. Hence $D(a)\equiv0$ and $D(ac)\equiv1\pmod3$, a contradiction. This is a direct consequence of the original paper's congruence.
+
+The three cases prove the theorem.
+
+\section{The companion sequence and earlier work}
+For $p=2$, all terms of \eqref{eq:phi} after removal of the constant terms are even when $n\geq2$. For $p=3$, Ayad and Kihel's Lemma~2 gives $\Phi(n)\equiv0\pmod3$ for all $n\geq3$. In both cases $\Phi(1)=1$, so eventual periodicity cannot be pure periodicity.
+
+For $p\geq5$, suppose $\Phi$ has an eventual period $T$. Take distinct sufficiently large primes $a,c$ with
+\[
+a\equiv1\pmod{T(p-1)},\qquad
+c\equiv-1\pmod{T(p-1)} .
+\]
+Then $ac\equiv c\pmod T$, whereas
+\[
+\begin{split}
+\Phi(ac)&=2^{ac}-2^a-2^c+2\equiv0\pmod p,\\
+\Phi(c)&=2^c-2\equiv-3/2\not\equiv0\pmod p .
+\end{split}
+\]
+This is the argument already used by Ayad and Kihel in the proof of their Theorem 3, not a new periodicity result.
+
+The M\"obius identities are due to Nathanson \cite{nathanson2007}. Ayad and Kihel \cite{ayadkihel2009} establish the increment identity, the parity mechanism for $f$, and nonperiodicity of $f$ for prime moduli other than three. The new argument here addresses the divisor sum $D$ for $p=2$ and $p\geq5$, rather than the function $f$ or its increments alone. Pongsriiam's later work \cite{pongsriiam2016} treats local ratios and sign comparisons, not this periodicity question.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and its exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, the complete proof, and the related literature. No human peer review or Lean verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

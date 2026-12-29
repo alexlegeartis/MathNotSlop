@@ -1,11 +1,14 @@
-# Pongsriiam 2013 Comment 3.3: four deficit quantities (full answer candidate)
-Frozen 26 December 2026 UTC. Ordinary SLOP, no monetary offer. Independent root AI mathematical review passed. No human peer review or Lean certification is claimed.
+# Pongsriiam 2013 Comment 3.3: quantitative refinements of four deficit quantities
+Alexey Kravatskiy
+
+Research led by OpenAI Dot.
+
 Primary Prapanpong Pongsriiam, Relatively Prime Sets, Divisor Sums, and Partial Sums, JIS 16 (2013), Article 13.9.1, p. 9 Comment 3.3, https://cs.uwaterloo.ca/journals/JIS/VOL16/Pongsriiam/pong2.pdf#page=9 (visually verified); arXiv:1306.4891. The source asks about upper/lower limits of (2^n-D(n))/(2^n-Phi(n)) and both partial sums of this ratio and reciprocal. Corollary 9 identifies D(n) as count of nonempty subsets A of [n] with gcd(A)|n. Phi(n) counts nonempty subsets with gcd(A∪{n})=1.
 
 ## Theorem
 Write A(n)=2^n-D(n), B(n)=2^n-Phi(n); m(n) least positive integer not dividing n, p(n) least prime divisor for n≥2. Uniformly
 log_2(A(n)/B(n))=n/m(n)-n/p(n)+O(log n).
-In fact A(n)=2^floor(n/m(n))(1+o(1)) as n→∞, uniformly. The liminf is 0 and limsup +∞; the ratio tends exponentially to 0 through evens and to ∞ through odds. Let S1(N)=∑A/B, S2(N)=∑B/A. As N→∞ both logarithms divided by N tend to 1/2. More sharply
+In fact A(n)=2^floor(n/m(n))(1+o(1)) as n→∞, uniformly. The previously known liminf is 0 and limsup +∞; the ratio tends exponentially to 0 through evens and to ∞ through odds. Let S1(N)=∑A/B, S2(N)=∑B/A. As N→∞ both logarithms divided by N tend to 1/2. More sharply
 log_2 S2(N)=N/2-(1+o(1))N/log N, where log is natural.
 No multiplicative equivalent is claimed or explicitly requested.
 
@@ -17,7 +20,13 @@ By definition lcm(1,...,m−1)|n, so ψ(m−1)≤log n. The prime number theorem
 For S1, A(n)≤(n+1)2^{n/2}, B(n)≥1, so S1≤N(N+1)2^{N/2}. At largest prime q≤N, q/N→1 by PNT, B(q)=2 (empty and singleton {q}), m(q)=2 for odd q. Thus S1≥2^{floor(q/2)-1}, proving the claimed limit.
 For S2, fix ε∈(0,1). For all sufficiently large n, m≤(1+ε)log n. Consequently B(n)/A(n)≤2(n+1)2^{n/2-n/[(1+ε)log n]}. The exponent function t/2−t/[(1+ε)log t] is increasing for all sufficiently large t, since derivative tends to 1/2. Summing and taking logs yields log₂ S2(N)≤N/2−N/[(1+ε)log N]+O(log N); the finitely many earlier n terms do not affect this. For lower bound put K=floor((1−ε)log N), and L=lcm(1,...,K)=exp(ψ(K))=N^{1−ε+o(1)}=o(N/logN). Let n=L floor(N/L); then n=N−O(L), n even for large N, m(n)≥K+1. Therefore B(n)/A(n)≥2^{n/2−n/(K+1)}/(n+1), giving log₂ S2(N)≥N/2−(1+o(1))N/[(1−ε)logN]. Taking ε→0 proves exact second-order exponent.
 
-## Priority and boundaries
-Fresh README main SHA 37b0668f0908828c380ace949dfc09817f460dcb: no Pongsriiam/relatively prime sets/deficit ratios. Full LTS /api/solved 94,380 entries no Pongsriiam/arXiv1306.4891/relatively prime sets/A224840. ProbXiv and aiXiv direct Pongsriiam searches returned zero. Indexed paraphrases (author, title, ratios, deficits; Hexagon/EulerSolve/Zenodo/TrueTuring) no exact. OEIS A224840 direct includes original Cor9 and formulas, no ratios or limits. Related Pongsriiam 2016, Local behaviors of the number of relatively prime sets, IJNT 12(6), DOI 10.1142/S1793042116500962, Theorem 9 answers original adjacent Q3.1/3.2 and gives local ratios (D−f)/(Phi−f), not Q3.3. We had independent elementary eventual-sign observation before finding that exact prior and count it as prior, not discovery. Q3.4 is literally answered in source Table1 by D(5)=27; no new count. No claim for Q3.5 (D and Phi periodicity). No absolute priority guarantee; one linked original question group, four quantities.
+## Related work and scope
+Pongsriiam's 2016 paper, *Local Behaviors of the Number of Relatively Prime Sets* ([DOI](https://doi.org/10.1142/S1793042116500962), Theorem 9), establishes sign alternation. Liu's December 2, 2026 manuscript, *The sign of D(n) − Φ(n) for relatively prime subsets* ([DOI](https://doi.org/10.5281/zenodo.24734344)), Theorem 3 and the following paragraph (p. 2), explicitly answers all four qualitative quantities of Comment 3.3: the parity limits, the lower and upper limits, and the divergence of both sums. Section 4 (pp. 3–4) also gives exponential parity bounds. The contribution here is the uniform least-nondivisor estimate, precise exponential growth of both sums, and the sharp second-order exponent. The qualitative answer is not claimed as new, and no multiplicative equivalent or result for Comment 3.5 is claimed in this note.
+
+## AI Usage
+OpenAI Dot developed the least-nondivisor estimate, subset-family bounds, and the matching primorial-multiple construction.
+
+## AI Reviewers
+An independent OpenAI Dot mathematical reviewer verified the source question, the uniform deficit estimate and partial-sum bounds. The priority attribution was corrected on December 29, 2026.
 
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale. [Overview](https://mathnotslop.github.io/overview/).

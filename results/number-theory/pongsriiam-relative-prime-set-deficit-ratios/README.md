@@ -2,7 +2,7 @@
 
 **Author:** Alexey Kravatskiy. Research led by OpenAI Dot.
 
-**Result:** Oscillation between zero and infinity with explicit exponential bounds, a common base-two exponential rate for both partial sums, and a sharp second-order logarithmic term for the reciprocal sum.
+**Result:** Uniform deficit estimates, a common base-two exponential rate for both partial sums, and a sharp second-order logarithmic term for the reciprocal sum. The qualitative limits and divergence were already proved by [Liu (December 2, 2026)](https://doi.org/10.5281/zenodo.24734344).
 
 **Original:** [Pongsriiam (2013), Comment 3.3, p. 9](https://cs.uwaterloo.ca/journals/JIS/VOL16/Pongsriiam/pong2.pdf#page=9).
 
