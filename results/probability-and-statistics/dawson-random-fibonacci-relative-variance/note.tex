@@ -1,0 +1,191 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{Bounded relative variance in random Fibonacci-type recurrences (1985)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dawson, Gabor, Nowakowski and Wiens (1985) conjectured that the coefficient of variation of a random second-order linear recurrence is bounded only when its coefficients are deterministic. We give a positive-coefficient counterexample with nondegenerate random outputs and strictly positive means at all times. More generally, we characterize bounded asymptotic relative variance for every non-eventually-zero mean solution in terms of a real characteristic root, a zero-variance linear combination of the random coefficients, and a scalar second-moment condition. The necessity follows from a martingale associated with the mean recurrence.
+\end{abstract}
+
+\begin{slopquestion}
+\emph{We conjecture that \(\{\sigma_n/|\mu_n|\}\) is bounded iff \(\sigma_x^2=\sigma_y^2=0\).}
+\slopquestionsource{\href{https://www.fq.math.ca/Scanned/23-2/dawson.pdf\#page=6}{Dawson, Gabor, Nowakowski and Wiens (1985), Section~3, p.~174, after Theorem~4}~\cite{dawson1985}.}
+\end{slopquestion}
+
+Let \(G_0=g_0,G_1=g_1\) be deterministic real numbers and
+\[
+  G_{n+1}=X_nG_n+Y_nG_{n-1},\qquad n\ge1.
+\]
+We have relabelled the second coefficient of the original recurrence. The random vectors \((X_n,Y_n)\) are independent across \(n\), with finite first and second moments independent of \(n\). In particular their means \(a=\mathbb E X_n\), \(b=\mathbb E Y_n\), and their covariance matrix \(\Sigma\) are common. The two entries of a given pair need not be independent, as in the original definition and moment formulas. Put \(\mu_n=\mathbb E G_n\) and \(\sigma_n^2=\operatorname{Var}(G_n)\). Then
+\[
+  \mu_{n+1}=a\mu_n+b\mu_{n-1}.
+\]
+
+\section{Counterexample to the conjecture}
+
+Choose \(g_0=1,g_1=2\), let \(Y_n\) be independent and uniform on \([1/4,3/4]\), and set \(X_n=1-Y_n\). Both coefficients are strictly positive and have positive variance. Every update is a convex combination of the preceding two values, so \(1\le G_n\le2\) almost surely for every \(n\ge0\). In particular \(\mu_n\ge1\) and \(\sigma_n/|\mu_n|\le 1/2\) for all \(n\). Moreover,
+\[
+ G_{n+1}-G_n=-Y_n(G_n-G_{n-1}).
+\]
+Since \(G_1-G_0=1\) and no \(Y_n\) is zero, every successive difference is nonzero almost surely. Conditional on the preceding coefficient pairs, \(G_{n+1}\) has strictly positive variance for \(n\ge1\). Thus the sequence itself is genuinely random. This refutes the original conjecture on its literal bounded-quotient formulation, with no zero denominators. If desired, replacing \(G_n\) by \(t^nG_n\), for any fixed \(t>1\), gives a counterexample with exponentially growing positive means and the same coefficients of variation.
+
+\section{Exact criterion}
+
+For a mean sequence which is not eventually zero, call its asymptotic relative variance bounded if there are \(C<\infty\) and \(N\ge0\) such that
+\begin{equation}\label{eq:bound}
+ \sigma_n^2\le C\mu_n^2\qquad(n\ge N).
+\end{equation}
+This is equivalent to boundedness of the tail of the coefficient of variation whenever all sufficiently late means are nonzero. The inequality is meaningful also at zero means; it does not define a numerical quotient \(0/0\).
+
+\begin{theorem}\label{thm:main}
+Suppose \(\mu_n\) is not eventually zero. Condition \eqref{eq:bound} holds if and only if either \(\Sigma=0\), or there exists a nonzero real root \(r\) of \(z^2-az-b\) such that
+\begin{equation}\label{eq:cancel}
+ rX_n+Y_n=r^2\qquad\text{almost surely for every }n,
+\end{equation}
+and one of the following holds:
+\begin{enumerate}
+\item \(g_1=rg_0\);
+\item the other characteristic root \(s\) satisfies \(|s|<|r|\), the coefficient of \(r^n\) in \(\mu_n\) is nonzero, and
+\[
+  \mathbb E\big[(Y_n/r^2)^2\big]<1.
+\]
+\end{enumerate}
+In the second case the coefficient of \(r^n\) is \((g_1-sg_0)/(r-s)\).
+\end{theorem}
+
+Equation \eqref{eq:cancel} is equivalent to
+\((r,1)\Sigma(r,1)^{\mathsf T}=0\), since \(ar+b=r^2\).
+
+\subsection{A martingale associated with a mean root}
+
+Let \(\lambda\ne0\) be any characteristic root, possibly non-real. For \(n\ge1\) define
+\[
+ M_n=\lambda^{-n}\big(G_n+(b/\lambda)G_{n-1}\big).
+\]
+With respect to the filtration of coefficient pairs through index \(n-1\), this is a square-integrable martingale, since \(a+b/\lambda=\lambda\). Its increment is
+\[
+ M_{n+1}-M_n
+ =\lambda^{-n-1}\big((X_n-a)G_n+(Y_n-b)G_{n-1}\big).
+\]
+Independence of the next pair and positive semidefiniteness of \(\Sigma\), followed by Jensen's inequality for its quadratic form, give
+\begin{align}
+ \mathbb E|M_{n+1}-M_n|^2
+ &=|\lambda|^{-2n-2}
+   \mathbb E\big[(G_n,G_{n-1})\Sigma(G_n,G_{n-1})^{\mathsf T}\big]\notag\\
+ &\ge|\lambda|^{-2n-2}
+   (\mu_n,\mu_{n-1})\Sigma(\mu_n,\mu_{n-1})^{\mathsf T}.
+ \label{eq:increment}
+\end{align}
+The increments are orthogonal in \(L^2\), including for complex \(\lambda\).
+On the other hand, \eqref{eq:bound} gives \(\mathbb E G_n^2\le C'\mu_n^2\) for sufficiently large \(n\). Hence for all sufficiently large \(n\),
+\begin{equation}\label{eq:upper}
+ \mathbb E|M_n|^2
+ \le 2C'|\lambda|^{-2n}
+ \left(\mu_n^2+|b/\lambda|^2\mu_{n-1}^2\right).
+\end{equation}
+These two estimates will force the random coefficient pair to preserve a deterministic mode.
+
+\subsection{A real dominant active mode}
+
+First suppose \(\mu_n/r^n\to c\ne0\) for some nonzero real characteristic root \(r\). This includes pure modes, even when the unused root has larger absolute value. If \eqref{eq:cancel} fails, the right side of \eqref{eq:increment}, with \(\lambda=r\), tends to
+\[
+ c^2r^{-4}(r,1)\Sigma(r,1)^{\mathsf T}>0.
+\]
+The accumulated increment variances would grow without bound, whereas \eqref{eq:upper} is bounded. Thus \eqref{eq:cancel} is necessary.
+
+Assume now \eqref{eq:cancel} and define
+\[
+ H_n=G_n/r^n,\qquad \beta_n=Y_n/r^2,\qquad D_n=H_n-H_{n-1}\quad(n\ge1).
+\]
+The recurrence becomes
+\[
+ H_{n+1}=(1-\beta_n)H_n+\beta_n H_{n-1},
+ \qquad D_{n+1}=-\beta_nD_n.
+\]
+With \(\rho=\mathbb E\beta_n^2\), independence gives
+\begin{equation}\label{eq:diff}
+ \mathbb E D_n^2=D_1^2\rho^{\,n-1}.
+\end{equation}
+If \(D_1=0\), then \(H_n=g_0\) for every \(n\) almost surely. This proves sufficiency in the first alternative without restrictions on the second root.
+
+Otherwise, within the present class of mean sequences the other root \(s\) satisfies \(|s|<|r|\): a non-pure real mean with equal-modulus distinct roots or with a nonconstant polynomial factor at a repeated root cannot have the assumed nonzero limit after division by \(r^n\). Put \(\bar\beta=\mathbb E\beta_n=b/r^2=-s/r\), so \(|\bar\beta|<1\). If \(\rho<1\), \eqref{eq:diff} implies \(\sum_{n\ge1}\|D_n\|_2<\infty\), and therefore \(\sup_n\|H_n\|_2<\infty\). Since \(\mathbb E H_n\to c\ne0\), this proves \eqref{eq:bound}.
+
+If instead \(\rho\ge1\), then \(\operatorname{Var}(\beta_n)=\rho-\bar\beta^2>0\). The martingale for \(\lambda=r\) above is \(M_n=H_n+\bar\beta H_{n-1}\), with increment
+\[
+ M_{n+1}-M_n=-(\beta_n-\bar\beta)D_n.
+\]
+By \eqref{eq:diff} its increment variance is
+\((\rho-\bar\beta^2)D_1^2\rho^{n-1}\). The sum diverges, contradicting \eqref{eq:upper}. This proves the equivalence in the real dominant active mode case.
+
+\subsection{All remaining mean solutions}
+
+The case \(\Sigma=0\) is deterministic and satisfies \eqref{eq:bound}. Hence assume \(\Sigma\ne0\).
+
+\paragraph{Opposite roots.}
+Suppose both roots \(r,-r\), with \(r>0\), occur with nonzero coefficients \(c,d\). Then \(\mu_n=r^n(c+d(-1)^n)\). The vectors \(r^{-n}(\mu_n,\mu_{n-1})\) alternate between
+\[
+ (c+d,(c-d)/r),\qquad (c-d,(c+d)/r).
+\]
+Their determinant is \(4cd/r\ne0\). At least one of their quadratic forms under \(\Sigma\) is strictly positive, since otherwise both independent vectors would belong to \(\ker\Sigma\). Thus \eqref{eq:increment}, with \(\lambda=r\), has a positive lower bound on every second index. This contradicts the bounded upper estimate \eqref{eq:upper}.
+
+\paragraph{Non-real roots.}
+Write the conjugate roots as \(R e^{\pm i\theta}\), \(R>0\), \(0<\theta<\pi\), and the real mean as
+\(\mu_n=AR^n\cos(n\theta+\phi)\), with \(A>0\).
+The normalized mean vector is
+\[
+ R^{-n}(\mu_n,\mu_{n-1})
+ =u\cos(n\theta+\phi)+v\sin(n\theta+\phi),
+\]
+where \(u=A(1,\cos\theta/R)\) and \(v=A(0,\sin\theta/R)\) are linearly independent.
+The Ces\`aro averages of the squared sine and cosine are \(1/2\), and that of their product is zero, because \(e^{2i\theta}\ne1\). The average of the corresponding \(\Sigma\)-quadratic forms is consequently
+\[
+ \tfrac12\big(u\Sigma u^{\mathsf T}+v\Sigma v^{\mathsf T}\big)>0.
+\]
+For \(\lambda=Re^{i\theta}\), the sum of the lower bounds \eqref{eq:increment} grows at least linearly, contradicting \eqref{eq:upper}.
+
+\paragraph{A repeated nonzero root.}
+The only remaining possibility is \(\mu_n=(c+dn)r^n\), where \(d\ne0\) and \(r\ne0\). Now \eqref{eq:upper} with \(\lambda=r\) gives \(\mathbb E|M_n|^2=O(n^2)\).
+If \eqref{eq:cancel} fails, the lower bound in \eqref{eq:increment} grows like
+\(d^2r^{-4}(r,1)\Sigma(r,1)^{\mathsf T}n^2\) with positive leading constant, so its sum has order at least \(n^3\). This is impossible.
+If \eqref{eq:cancel} holds, the common mean \(\bar\beta=-1\), since the second root equals \(r\). From \(\Sigma\ne0\) and the linear identity \eqref{eq:cancel}, \(\operatorname{Var}(\beta_n)>0\), so \(\rho>1\).
+Here \(D_1=g_1/r-g_0=d\ne0\). Equation \eqref{eq:diff} forces exponential growth of \(\mathbb E D_n^2\), whereas \eqref{eq:bound} would give
+\[
+ \mathbb E D_n^2\le 2\mathbb E H_n^2+2\mathbb E H_{n-1}^2=O(n^2).
+\]
+This final contradiction completes the proof of Theorem~\ref{thm:main}. Indeed, the other cases of the elementary second-order mean recurrence have already been treated, or have an eventually zero mean.
+
+\section{Consequences and scope}
+
+For strictly positive random coefficients and positive starting values, the positive mean root \(r\) has larger absolute value than the other root \(s<0\), and its mean coefficient is positive. Under \eqref{eq:cancel}, \(0<Y_n/r^2<1\) almost surely. Thus the exact boundedness condition reduces simply to
+\[
+ \operatorname{Var}(rX_n+Y_n)=0.
+\]
+In this setting every mean is positive, so asymptotic boundedness and boundedness of the entire coefficient-of-variation sequence are equivalent.
+
+For general signed data, Theorem~\ref{thm:main} deliberately uses the eventual inequality \eqref{eq:bound}. If the inequality is instead required at \emph{every} \(n\), there is one further finite-index check in the genuinely random, non-pure stable case: no \(\mu_n\) may vanish for \(n\ge2\).
+Indeed, in that case \(\operatorname{Var}(\beta_n)>0\), \(D_1\ne0\) and \(\rho>0\), and
+\[
+ \operatorname{Var}(H_{n+1})
+ \ge \mathbb E\big[\operatorname{Var}(H_{n+1}\mid G_0,\ldots,G_n)\big]
+ =\operatorname{Var}(\beta_n)\mathbb E D_n^2>0.
+\]
+The deterministic and pure-mode cases have zero variance at all times. This distinction concerns the inequality at zero means, not a division-by-zero convention. Mean sequences which are eventually zero are excluded from the characterization because their literal asymptotic coefficient of variation is undefined. The counterexample in Section~1 has none of these exceptions.
+
+\section*{Relation to earlier work}
+The mean and second-moment recurrences, and a divergence result under a real-distinct-root hypothesis, are already in Dawson et al.~\cite[Section~3, Proposition~1, equations (3.1)--(3.4), and Theorem~4]{dawson1985}. Random coefficient autoregressions and their stationarity and stability criteria have a substantial classical literature \cite{nichollsquinn1982}; Maillard and Wintenberger \cite{maillardwintenberger2024} give related moment conditions for nonnegative-coefficient stationary autoregressions of infinite order. These settings are distinct from bounded relative variance along the deterministic initial mean trajectory of a homogeneous recurrence. Liptai and Szalay \cite{liptaiszalay2024} study an additive random perturbation of Fibonacci recurrence and discuss the earlier-index model in \cite{dawson1985}. The counterexample and explicit rootwise criterion here address the conjecture in Section~3, not the separate questions of Section~5. No earlier exact answer was identified in the sources checked; this is a scoped priority statement.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the counterexample and the rootwise characterization and prepared this manuscript.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical research agent independently checked the proof, original formulation and related work, and clarified the distinction between the eventual and all-time variance inequalities. No human review or formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
