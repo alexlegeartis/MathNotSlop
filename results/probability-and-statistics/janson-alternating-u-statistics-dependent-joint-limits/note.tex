@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Dependent Joint Limits of Alternating U-Statistics (2025)},pdfauthor={Alexey Kravatskiy}}
+\title{Dependent Joint Limits of Alternating U-Statistics (2025)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The conjectured independence of the degenerate joint limits of alternating \(U\)-statistics is false. For every nonzero completely degenerate square-integrable kernel, the limit of the ordinary statistic is dependent on the limit of either singly alternating statistic, despite zero covariance. The same holds for the bi-alternating statistic and either singly alternating statistic. We give a common Gaussian representation of all five ordinary, cyclic, and alternating statistics, and establish strict dependence by a positive covariance of squares. A rank-one kernel already gives an explicit counterexample with mixed third moment \(1/3\).
+\end{abstract}
+
+\section{The conjecture}
+Janson \cite[Section 9.1, p.~33]{janson2025} observes that, except for the ordinary and cyclic pair, different \(U\)-statistics of the degenerate type have asymptotically zero covariance, and conjectures their joint convergence to independent limits. We refute the independence assertion and determine a common joint limit for all five statistics in the completely degenerate case.
+
+Let \(X_1,X_2,\ldots\) be independent identically distributed random elements with law \(\nu\) on a measurable space \(\mathcal X\). Assume \(f:\mathcal X^2\to\mathbb R\) is square-integrable and completely degenerate:
+\[
+ \int f(x,y)\,d\nu(y)=0\quad\text{for \(\nu\)-a.e. }x,
+ \qquad
+ \int f(x,y)\,d\nu(x)=0\quad\text{for \(\nu\)-a.e. }y.
+\]
+Thus \(f\) equals the second-order term \(f_{12}\) in the source Hoeffding decomposition. Following the source's sign conventions in \cite[(1.3), (1.7)--(1.10)]{janson2025}, write
+\begin{align*}
+ U_n&=\sum_{1\le i<j\le n} f(X_i,X_j),&
+ U_n^{+-}&=\sum_{i<j}(-1)^j f(X_i,X_j),\\
+ U_n^{-+}&=\sum_{i<j}(-1)^{i+1}f(X_i,X_j),&
+ U_n^{--}&=\sum_{i<j}(-1)^{i+j}f(X_i,X_j),\\
+ U_n^\circ&=\sum_{i=1}^{n}\sum_{1\le d<n/2}f(X_i,X_{i+d}).
+\end{align*}
+The index in the last sum is taken modulo \(n\), with representatives in \(\{1,\ldots,n\}\). The even-\(n\) antipodal pairs are excluded. All five statistics have mean zero, and their degenerate normalization is \(n^{-1}\).
+
+\subsection*{A concrete counterexample}
+Take \(\nu=N(0,1)\) on \(\mathbb R\) and \(f(x,y)=xy\). Let \(B,W\) be independent standard Brownian motions on \([0,1]\). The joint-limit theorem proved below gives
+\[
+ (n^{-1}U_n,n^{-1}U_n^{+-})
+ \ \xrightarrow{\mathrm d}\
+ \left(\frac{B(1)^2-1}{2},\;\int_0^1B(t)\,dW(t)\right)=:(P,Q).
+\]
+Janson \cite[Example 8.1]{janson2025} already identifies the marginal laws for this kernel. The relevant issue is their joint realization. Conditional on the entire path of \(B\), the variable \(Q\) is centered normal with variance \(\int_0^1 B(t)^2\,dt\). Since \(\mathbb E[(B(1)^2-1)B(t)^2]=2t^2\),
+\[
+ \mathbb E[PQ^2]
+  =\frac12\int_0^1\mathbb E[(B(1)^2-1)B(t)^2]\,dt
+  =\int_0^1 t^2\,dt=\frac13.
+\]
+All moments used here are finite and \(\mathbb E[P]=0\), so independence would give a zero mixed moment. This refutes the universal conjecture. The two limits are nevertheless uncorrelated by conditional centering.
+
+The mechanism generalizes: the ordinary limit is a centered quadratic form in a Gaussian process, while the singly alternating limit is a bilinear form using that same process and an independent one. The conditional variance of the latter therefore depends on part of the Gaussian input of the former. We show that this dependence cannot vanish for a nonzero completely degenerate kernel.
+
+\section{A common Gaussian representation}
+
+Let \(H_0=L^2_0(\nu)\) denote the real space of square-integrable mean-zero functions, and let \(\mathcal H=L^2([0,1];H_0)\), with Lebesgue measure on \([0,1]\). If \(H_0\) is not separable, we can restrict it to a closed separable subspace supporting the kernel \(f\): finite sums of product functions are dense in \(L^2(\nu\otimes\nu)\), and applying the orthogonal mean-zero projections in both coordinates gives a countable approximating sequence of finite mean-zero tensors. Their factors span the required subspace.
+
+Define Hilbert--Schmidt operators \(K,C\) on \(\mathcal H\) by their integral kernels, with \((s,x)\) the output variable and \((t,y)\) the integration variable:
+\[
+ K((s,x),(t,y))=\mathbf{1}_{s<t}f(x,y),\qquad
+ C((s,x),(t,y))=\mathbf{1}_{0<(t-s)\bmod1<1/2}f(x,y).
+\]
+Here \((t-s)\bmod1\) is the representative in \([0,1)\). Both operators act on the mean-zero spatial subspace by complete degeneracy. Put \(A=(K+K^*)/2\), \(D=(C+C^*)/2\), where \(K^*\) denotes the Hilbert-space adjoint of \(K\).
+
+Let \(\Gamma_0,\Gamma_1\) be independent isonormal Gaussian processes on \(\mathcal H\): each is a centered Gaussian linear process with covariance \(\mathbb E[\Gamma_a(h)\Gamma_a(k)]=\langle h,k\rangle\). For an orthonormal basis \((u_j)\), set \(Z_{aj}=\Gamma_a(u_j)\). If \(R\) is self-adjoint Hilbert--Schmidt and \(L\) is Hilbert--Schmidt, define
+\begin{align*}
+ Q_R(\Gamma_a)&=\lim_{m\to\infty}
+ \sum_{i,j\le m}\langle u_i,Ru_j\rangle(Z_{ai}Z_{aj}-\delta_{ij}),\\
+ B_L(\Gamma_0,\Gamma_1)&=\lim_{m\to\infty}
+ \sum_{i,j\le m}\langle u_i,Lu_j\rangle Z_{0i}Z_{1j},
+\end{align*}
+where \(\delta_{ij}\) is the Kronecker delta and both limits are in \(L^2\). Their second moments are \(2\|R\|_{\mathrm{HS}}^2\), \(\|L\|_{\mathrm{HS}}^2\), respectively. These Gaussian identities ensure existence, basis-independent meaning as functions of the Gaussian processes, and continuity in Hilbert--Schmidt norm. In particular, \(R\) need not be trace-class; each finite quadratic form is centered before taking the limit.
+
+\begin{theorem}\label{thm:joint}
+For every completely degenerate kernel \(f\) as above,
+\begin{equation}\label{eq:joint}
+ \frac1n(U_n,U_n^\circ,U_n^{+-},U_n^{-+},U_n^{--})
+ \xrightarrow{\mathrm d}
+ (Q_A(\Gamma_0),Q_D(\Gamma_0),
+  B_K(\Gamma_0,\Gamma_1),-B_{K^*}(\Gamma_0,\Gamma_1),Q_A(\Gamma_1)).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First suppose \(f(x,y)=\sum_{a,b=1}^r c_{ab}e_a(x)e_b(y)\), where the \(e_a\) are orthonormal real mean-zero functions in \(L^2(\nu)\). Fix \(m\ge2\) and partition \((0,1]\) into intervals \(I_p=((p-1)/m,p/m]\), \(p=1,\ldots,m\). For the index times \(i/n\), define
+\[
+ Z^{(n)}_{0,p,a}=n^{-1/2}\sum_{i/n\in I_p}e_a(X_i),\qquad
+ Z^{(n)}_{1,p,a}=n^{-1/2}\sum_{i/n\in I_p}(-1)^ie_a(X_i).
+\]
+These finitely many coordinates converge jointly to
+\(\Gamma_\ell(\mathbf{1}_{I_p}\otimes e_a)\), for \(\ell=0,1\).
+Indeed the vector is a sum of independent centered vectors. For each fixed \(\varepsilon>0\), its Lindeberg contribution is bounded by a fixed dimension-dependent multiple of
+\(\mathbb E[\|e(X_1)\|^2\mathbf{1}_{\|e(X_1)\|>c_\varepsilon\sqrt n}]\to0\), where \(e=(e_a)_{a=1}^r\) and \(c_\varepsilon>0\). Covariances across distinct time intervals vanish. Within one interval, same-sign covariances tend to \(|I_p|\delta_{ab}\); opposite-sign covariances equal
+\(n^{-1}\delta_{ab}\sum_{i/n\in I_p}(-1)^i\to0\), since a consecutive alternating sum is bounded by one. The finite-dimensional Lindeberg--Feller theorem proves the claim.
+
+Replace the time triangle \(s<t\) by the union of cells \(I_p\times I_q\) with \(p<q\). Replace the cyclic condition by the union of off-diagonal cells whose interiors lie wholly on the positive half-circle side of the boundaries \(t-s=0,\pm1/2\), omitting cells crossing these lines. Within an individual time interval no pair is used. At fixed \(m\), all five restricted sums, after division by \(n\), are polynomials in the block vectors. For example, the restricted \(n^{-1}U_n^{+-}\) is
+\(\sum_{p<q}\sum_{a,b}c_{ab}Z^{(n)}_{0,p,a}Z^{(n)}_{1,q,b}\).
+The analogous first-index alternating sum has a minus sign and reversed Gaussian processes. Continuous mapping gives joint convergence of the restricted sums. The limits are the Gaussian forms on the right of \eqref{eq:joint}, with \(K,C\) replaced by their time-cell approximations. Products from distinct time intervals need no diagonal subtraction, since the corresponding Gaussian coordinates are orthogonal; symmetrizing the causal or cyclic kernel preserves the quadratic polynomial. Swapping the two Gaussian labels in a bilinear form transposes its operator, giving the fourth coordinate in \eqref{eq:joint} with the source sign.
+
+We bound the error uniformly in \(n\). Terms \(f(X_i,X_j)\), \(f(X_k,X_l)\) from distinct unordered pairs have covariance zero: disjoint pairs are independent; for a single shared index, condition on that index and use both zero conditional means of \(f\). If the two orientations of the same pair occur, apply Cauchy--Schwarz to their sum. Thus a discarded sum involving \(N_0\) unordered pairs with absolute coefficients at most one has squared \(L^2\) norm at most \(4N_0\|f\|_2^2\).
+The discarded time cells lie within strips near the diagonal or antipodal separation lines. For each \(i\) at most \(O(n/m+1)\) indices \(j\) fall in these strips or in the same interval. Therefore at most \(O(n^2/m+n)\) unordered pairs are discarded, and the squared \(L^2\) error of each normalized statistic is
+\[
+ O\bigl((1/m+1/n)\|f\|_2^2\bigr).
+\]
+This covers odd \(n\) and even \(n\) with its excluded antipodal pairs. As \(m\to\infty\), the approximating operators converge in Hilbert--Schmidt norm, since the omitted time strips have area tending to zero. The Gaussian forms therefore converge in \(L^2\). The approximation argument using bounded Lipschitz test functions, first \(n\to\infty\) for each fixed \(m\) and then \(m\to\infty\), proves \eqref{eq:joint} for finite-rank \(f\).
+
+Finally use finite-rank completely degenerate approximants \(f_r\to f\) in \(L^2(\nu\otimes\nu)\), chosen in the countable subspace described above. The unordered-pair covariance bound shows that the squared \(L^2\) norm of the difference between each normalized statistic formed from \(f\) and from \(f_r\) is at most \(4\|f-f_r\|_2^2\), uniformly in \(n\). The associated integral operators converge in Hilbert--Schmidt norm because the time indicators are bounded by one. The same bounded Lipschitz argument proves \eqref{eq:joint} for arbitrary \(f\) in the stated class.
+\end{proof}
+
+In the rank-one example, \(A\) is the kernel \(\frac12 xy\) for almost every pair of times. Thus \(Q_A(\Gamma_0)=(B(1)^2-1)/2\), where \(B(t)=\Gamma_0(\mathbf{1}_{[0,t]}\otimes x)\). Independently let \(W(t)=\Gamma_1(\mathbf{1}_{[0,t]}\otimes x)\), using continuous Brownian versions. The triangle approximants to \(B_K\) are sums of \(B((q-1)/m)(W(q/m)-W((q-1)/m))\); the It\^{o} isometry gives their \(L^2\) convergence to \(\int_0^1 B(t)\,dW(t)\). This proves the joint limit used in the counterexample.
+
+\section{Strict dependence for every nonzero kernel}
+
+\begin{lemma}\label{lem:cov}
+For a self-adjoint Hilbert--Schmidt operator \(R\) and any Hilbert--Schmidt operator \(L\),
+\[
+ \operatorname{Cov}\bigl(Q_R(\Gamma_0)^2,B_L(\Gamma_0,\Gamma_1)^2\bigr)
+   =8\|RL\|_{\mathrm{HS}}^2.
+\]
+\end{lemma}
+\begin{proof}
+In finite dimension let \(x,y\) be independent standard Gaussian vectors. Then \(Q_R=x^\top Rx-\operatorname{tr}R\) and \(B_L=x^\top Ly\). Conditional on \(x\), the second moment of \(B_L\) is \(x^\top LL^\top x\). Put \(S=LL^\top\). The centered third mixed quadratic-form moment is
+\[
+ \mathbb E[(x^\top Rx-\operatorname{tr}R)^2
+            (x^\top Sx-\operatorname{tr}S)]
+ =8\operatorname{tr}(R^2 S).
+\]
+For completeness, near \(u=v=0\) expand the log moment generating function
+\[
+ -\tfrac12\log\det(I-2uR-2vS)
+ =\tfrac12\sum_{k\ge1}\operatorname{tr}((2uR+2vS)^k)/k.
+\]
+Centering changes only first-degree terms. The coefficient of \(u^2v\) is \(4\operatorname{tr}(R^2S)\), giving the displayed mixed centered moment by differentiation. Since \(\operatorname{tr}(R^2LL^\top)=\|RL\|_{\mathrm{HS}}^2\), this proves the formula in finite dimension.
+
+For the general case, compress \(R,L\) to increasing finite-dimensional subspaces whose orthogonal projections converge strongly to the identity. Both compressions converge in Hilbert--Schmidt norm. The corresponding Gaussian forms converge in \(L^4\), not merely \(L^2\): for a symmetric finite matrix \(M\), diagonalization and the centered \(\chi^2_1\) second and fourth cumulants give
+\[
+ \mathbb E|Q_M|^4=12(\operatorname{tr}M^2)^2+
+                                48\operatorname{tr}M^4
+ \le60\|M\|_{\mathrm{HS}}^4.
+\]
+A bilinear form on independent Gaussian vectors is a centered quadratic form on their direct sum, with symmetric off-diagonal blocks \(L/2,L^*/2\), so the same bound applies with the corresponding norm. Applying it to approximation differences establishes \(L^4\) convergence. Hence the covariance of the squares converges by H\"older's inequality, and the right-hand side converges by Hilbert--Schmidt continuity of products.
+\end{proof}
+
+\begin{theorem}\label{thm:dependence}
+For every nonzero completely degenerate kernel \(f\), the ordinary limit in \eqref{eq:joint} is dependent on either singly alternating limit. The bi-alternating limit is likewise dependent on either singly alternating limit.
+\end{theorem}
+\begin{proof}
+The operator \(A=(K+K^*)/2\) is nonzero: its kernel on \(s<t\) is \(f(x,y)/2\). We claim \(AK\ne0\) and \(AK^*\ne0\). If \(AK=0\), then \(K^*A=0\). Since \(A\) is compact self-adjoint and nonzero, choose an eigenvector \(v\) with eigenvalue \(\lambda\ne0\). Then \(K^*v=0\), \(Kv=2Av=2\lambda v\), and hence \(AKv=2\lambda^2v\ne0\), a contradiction. Interchanging \(K\) and \(K^*\) proves the second claim.
+
+Lemma~\ref{lem:cov}, with \(R=A,L=K\) or \(K^*\), gives strictly positive covariance of the squares of the respective limits. Independence is impossible. Interchanging \(\Gamma_0,\Gamma_1\) transposes the bilinear operator, so the same positive quantities prove the bi-alternating comparisons. The minus sign of the first-index alternating limit disappears on squaring.
+\end{proof}
+These four pairings nevertheless have zero covariance, since a bilinear limit has conditional mean zero given either Gaussian process. We do not assert that every other pairing is dependent: the ordinary and bi-alternating limits in \eqref{eq:joint}, for instance, are functions of independent Gaussian processes.
+
+\section{Relation to earlier results}
+Janson \cite{janson2025} establishes the marginal limits by Hilbert--Schmidt operators and sample grouping, and explicitly suggests extending this grouping to joint convergence in Section 9.1. Our common representation uses these classical ideas and identifies the actual dependence. In particular, Remark 5.2 of the source already gives independent ordinary and bi-alternating limits in the symmetric case. The marginal rank-one laws in Example 8.1 are also prior.
+
+The classical Gaussian quadratic-form cumulant calculation goes back to Lancaster \cite{lancaster1954}. More generally, independence of multiple Wiener--It\^{o} integrals was characterized by the first-contraction criterion of \"Ust\"unel and Zakai \cite{ustunelzakai1989}; the covariance-of-squares criterion is described by Rosi\'nski and Samorodnitsky \cite{rosinskisamorodnitsky1999} and Nourdin and Rosi\'nski \cite[Theorem 1.1 and (1.2)]{nourdinrosinski2014}. The Gaussian representation of degenerate \(U\)-statistics is classical; see Janson \cite[Chapter 11]{janson1997}. We have given the needed identities and approximation proof explicitly. The conclusion here concerns the specific joint limit of the five statistics in the source and the impossibility of a zero contraction in the four stated comparisons, not a new general Gaussian independence criterion. No claim is made about mixed degenerate/nondegenerate regimes or the other questions of Section 9.
+
+\section*{AI Usage}
+OpenAI Dot was used for literature search, mathematical discovery, proof development and manuscript preparation.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked the complete mathematical proof, the exact source question, the scope, exposition and relevant priority. The review also identified additional references to the classical Wiener-chaos independence criteria, included above. No human peer review or formal proof verification is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

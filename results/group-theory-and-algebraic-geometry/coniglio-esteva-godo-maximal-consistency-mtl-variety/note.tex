@@ -1,0 +1,129 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={An equational basis for maximal-consistency MTL expansions},pdfauthor={Alexey Kravatskiy}}
+\title{An equational basis for maximal-consistency MTL expansions}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every axiomatic extension $L$ of monoidal t-norm based logic, the algebraic semantics of its maximal-consistency expansion $L_\circ^{\max}$ is a variety. Seven equations over the equations for $L$ suffice. The key device is the term $d(x)=x\wedge\circ x$, whose value on a maximal-consistency chain is $x$ on the dense tail and zero elsewhere. Its preservation of joins converts the disjunctive inference rules for maximal consistency into identities. This answers a question posed by Coniglio, Esteva and Godo in 2013, beyond the previously established case of extensions of basic fuzzy logic.
+\end{abstract}
+
+\section*{1. The question and its algebraic setting}
+Let $L$ be an axiomatic extension of monoidal t-norm based logic (MTL). Its algebraic semantics consists of a variety of bounded integral commutative residuated lattices satisfying prelinearity, together with the equations specifying the extension. Write $\otimes$ for the monoid operation, $\to$ for its residuum, $\neg x=x\to0$, and $x\leftrightarrow y=(x\to y)\wedge(y\to x)$. In particular,
+\[
+ a\otimes b\le c\ \ \Longleftrightarrow\ \ b\le a\to c .
+\]
+In a chain, elements are linearly ordered.
+
+Coniglio, Esteva and Godo \cite{ceg}, Definition 4.2, Definition 4.3 and Proposition 4.20, introduce a consistency operation $\circ$ and a maximal-consistency extension $L_\circ^{\max}$ of $L_\circ$. In algebraic notation the consistency axioms are
+\begin{equation}\label{base}
+ \circ0=\circ1=1,\qquad x\wedge\neg x\wedge\circ x=0 ,
+\end{equation}
+and the disjunctive inference rules have the following algebraic forms:
+\begin{align}
+ (x\leftrightarrow y)\vee z=1
+ &\ \Longrightarrow\ 
+ (\circ x\leftrightarrow\circ y)\vee z=1,\label{cong}\\
+ (\neg\neg x\wedge(x\to y))\vee z=1
+ &\ \Longrightarrow\ 
+ (\circ x\to\circ y)\vee z=1,\label{coh}\\
+ \neg\neg x\vee z=1
+ &\ \Longrightarrow\ 
+ \circ x\vee z=1.\label{max}
+\end{align}
+The first two are the congruence and coherence rules; the third imposes maximality. We retain all three rules explicitly.
+
+The semilinearity criterion in \cite[Section 2]{ceg} applies because the rules are closed under disjunctive forms. As in Proposition 4.4 and Proposition 4.20 of that work, the logic is algebraizable and complete with respect to the $L_\circ^{\max}$-chains. In particular any equation valid on those chains is valid in its equivalent algebraic semantics, by translation of $s=t$ to $s\leftrightarrow t=1$.
+
+On a chain the operation is uniquely determined:
+\begin{equation}\label{chain}
+ \circ x=
+ \begin{cases}
+ 1,&x=0\text{ or }\neg x=0,\\
+ 0,&x>0\text{ and }\neg x>0.
+ \end{cases}
+\end{equation}
+In fact \eqref{max} at $z=0$ forces $\circ x=1$ when $\neg x=0$, while \eqref{base} forces the value zero if both $x$ and $\neg x$ are positive. Conversely the operation \eqref{chain} satisfies the chain conditions for consistency and maximality.
+
+Coniglio, Esteva and Godo showed that the resulting quasivariety is a variety when $L$ extends basic fuzzy logic (BL). Immediately after Proposition 4.20 in the revised \href{https://arxiv.org/pdf/1307.3667v2\#page=20}{arXiv:1307.3667v2 (25 September 2013), p.~20}, they ask whether the class is a variety in the general case. The first July 2013 version ends the passage with the BL result only. Their discussion in Section 4 excludes extensions of SMTL for the paraconsistent application, but Definition 4.2 permits arbitrary axiomatic extensions of MTL; our result applies to all of them. The displayed chain formula \eqref{chain}, rather than a condition excluding nontrivial dense elements, fixes the interpretation of maximality.
+
+\section*{2. A relative finite equational basis}
+
+\noindent\textbf{Theorem.}
+For every axiomatic extension $L$ of MTL, the quasivariety of $L_\circ^{\max}$-algebras is a variety. Over the equations for $L$-algebras, it is axiomatized by \eqref{base} and
+\begin{align}
+ d(x\vee y)&=d(x)\vee d(y),\label{join}\\
+ d(x\leftrightarrow y)&\le\circ x\leftrightarrow\circ y,\label{e1}\\
+ d(\neg\neg x\wedge(x\to y))&\le\circ x\to\circ y,\label{e2}\\
+ d(\neg\neg x)&\le\circ x,\label{e3}
+\end{align}
+where $d(x)=x\wedge\circ x$ is a term, not an additional operation symbol. Every inequality $u\le v$ abbreviates the equation $u\wedge v=u$.
+
+\smallskip
+\noindent\textit{Proof.}
+We first establish a few elementary facts about dense elements, meaning those $a$ with $\neg a=0$. In a bounded integral commutative residuated lattice,
+\[
+ a\le\neg\neg a,\qquad
+ \neg\neg\neg a=\neg a,\qquad
+ \neg0=1,\quad\neg1=0.
+\]
+Indeed residuation of $a\otimes\neg a\le0$ gives the first inequality; antitonicity of negation and the same inequality at $\neg a$ give the triple-negation law. Let
+$D=\{a:\neg a=0\}$. This set is upward closed, and $\neg\neg a\in D$ if and only if $a\in D$. It is also closed under $\otimes$, since adjointness gives
+\[
+ \neg(a\otimes b)=a\to\neg b.
+\]
+In particular, if $a$ and $a\to b$ are dense, then $b$ is dense because $a\otimes(a\to b)\le b$.
+
+Suppose $a\leftrightarrow b$ is dense. By upward closure both $a\to b$ and $b\to a$ are dense. Thus $a$ is dense if and only if $b$ is dense. If $a=0$, then $a\leftrightarrow b=\neg b$ is dense, giving $\neg\neg b=0$ and hence $b=0$. By symmetry, $a=0$ if and only if $b=0$.
+
+\smallskip
+\noindent\textit{Necessity of the equations.}
+On a nontrivial maximal-consistency chain, formula \eqref{chain} gives
+\[
+ d(x)=
+ \begin{cases}
+ x,&x\in D,\\
+ 0,&x\notin D.
+ \end{cases}
+\]
+As $D$ is upward closed, this term is increasing and therefore preserves binary joins on the chain, proving \eqref{join}. If $d(x\leftrightarrow y)>0$, then $x\leftrightarrow y$ is dense; the preceding facts and \eqref{chain} imply $\circ x=\circ y$. This proves \eqref{e1}, since the case where the left side is zero is immediate.
+
+If $d(\neg\neg x\wedge(x\to y))>0$, then $\neg\neg x$ and $x\to y$ are both dense. Consequently $x$ is dense, and then $y$ is dense as well. Hence $\circ x=\circ y=1$, proving \eqref{e2}. Finally, if $d(\neg\neg x)>0$, then $\neg\neg x$ is dense, so $x$ is dense and $\circ x=1$, proving \eqref{e3}. The zero cases again give the inequalities immediately. The one-element chain satisfies all equations trivially. As all the equations hold in the chains, completeness implies that they hold throughout the equivalent algebraic semantics of $L_\circ^{\max}$.
+
+\smallskip
+\noindent\textit{Sufficiency of the equations.}
+Conversely let an $L$-algebra expanded with $\circ$ satisfy \eqref{base} and \eqref{join}--\eqref{e3}. The algebra need not be a chain. By definition, $d(z)\le z$, and \eqref{base} gives $d(1)=1$. Therefore, whenever $u\vee z=1$, equation \eqref{join} yields
+\[
+ 1=d(1)=d(u)\vee d(z)\le d(u)\vee z\le1,
+\]
+and hence $d(u)\vee z=1$. If $d(u)\le v$, it follows that $v\vee z=1$.
+
+Apply this implication first with $u=x\leftrightarrow y$ and $v=\circ x\leftrightarrow\circ y$, using \eqref{e1}. This is \eqref{cong}. Apply it next with $u=\neg\neg x\wedge(x\to y)$ and $v=\circ x\to\circ y$, using \eqref{e2}. This is \eqref{coh}. Finally take $u=\neg\neg x$ and $v=\circ x$, using \eqref{e3}, to obtain \eqref{max}. The original consistency equations already hold by \eqref{base}. Thus the algebra is an $L_\circ^{\max}$-algebra. This proves equality with the claimed equational class.\hfill$\square$
+
+\smallskip
+There are seven individual equations, counting the two endpoint equations separately. This basis is finite \emph{relative} to the equations for $L$; it does not assert that every axiomatic extension of MTL is itself finitely axiomatizable. The argument does not require either involution or divisibility.
+
+\section*{3. A structural argument}
+There is also a short proof of varietal closure alone. Let $\mathcal K$ be the class of all maximal-consistency $L$-chains. Formula \eqref{chain} and triple negation imply the identity
+$\circ(\neg\neg x)=\circ x$ on these chains. Every homomorphic image of such a chain remains a chain and satisfies that identity and \eqref{base}. In the image, $\neg x=0$ implies $\neg\neg x=1$, so $\circ x=1$. If $x,\neg x>0$, equation \eqref{base} gives $\circ x=0$. Thus the homomorphic image again has operation \eqref{chain}. Subalgebras and ultraproducts also preserve the chain and the defining formula. Hence $\mathcal K$ is closed under homomorphic images, subalgebras and ultraproducts.
+
+The variety generated by $\mathcal K$ is congruence-distributive, since it has a lattice majority term. By J\'onsson's lemma \cite{jonsson}, its nontrivial subdirectly irreducible members lie in $\mathcal K$. The subdirect representation theorem then shows that every member is a subalgebra of a product of maximal-consistency chains and consequently belongs to the source quasivariety. The converse follows from strong chain completeness. This is another proof of the affirmative answer; the explicit relative equational basis above gives more information.
+
+\section*{4. Relation to previously established cases}
+The original paper \cite{ceg} already establishes the BL case. Its Proposition 4.18 interdefines \emph{minimal} consistency and the Baaz--Monteiro projection $\Delta$; minimal and maximal consistency coincide on involutive chains. Esteva, Figallo-Orellano, Flaminio and Godo \cite[Corollary 3.27]{effg} subsequently proved that several semilinear expansions of \emph{involutive} residuated lattices coincide with a variety of IMTL expansions. Gispert, Esteva, Godo and Coniglio \cite[Proposition 4.5(i)]{gegcnm} explicitly interdefine maximal consistency with $\Delta$ for Nilpotent Minimum logic. In these involutive cases $d$ agrees with $\Delta$ on chains. In general it is different: it is the identity on the whole dense tail rather than only at 1.
+
+Flaminio, Godo and Rivieccio \cite[Definition 4.1 and Proposition 4.12]{fgr} study consistency over the proper, three-potent quasi-Nelson subclass, including noninvolutive prelinear members. Their globally maximal operators form an equational class, which need not be semilinear; they also identify several semilinear expansions of that subclass. The present theorem concerns the specific \emph{semilinear} CEG maximal-consistency expansion for every axiomatic extension of MTL. It does not assert varietal closure for unrelated nonsemilinear maxB consistency classes.
+
+\section*{AI Usage}
+OpenAI Dot developed both arguments and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate AI reviewer independently checked the mathematical arguments, exact original question and relevant prior literature.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
