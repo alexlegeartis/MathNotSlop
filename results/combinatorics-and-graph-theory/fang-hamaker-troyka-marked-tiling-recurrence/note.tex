@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={A combinatorial proof of the recurrence for 132-avoiding involutions (2020)},pdfauthor={Alexey Kravatskiy}}
+\title{A Combinatorial Proof of the Recurrence for 132-Avoiding Involutions (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a combinatorial proof of the three-term recurrence for the number of involutions avoiding 132 in the containment order of Fang, Hamaker and Troyka. Their structural characterization gives a model of monomers and distinctly labeled dominoes. Two double counts, involving a distinguished monomer and a final domino, yield the recurrence without manipulating generating functions. The recurrence itself was previously established by Han.
+\end{abstract}
+
+\section*{Original question}
+For a positive integer \(n\), write \([n]=\{1,\ldots,n\}\). An involution is a permutation \(\tau\) of \([n]\) satisfying \(\tau^{-1}=\tau\).
+We use the \(\mathcal I\)-containment order of Fang, Hamaker and Troyka \cite[Definition~1.1]{fht}, rather than ordinary permutation-pattern containment. In this order one may delete a 2-cycle, delete a fixed point, or contract a 2-cycle joining adjacent positions to a fixed point, relabeling the remaining positions in increasing order. An involution avoids 132 if no sequence of these operations yields the involution 132.
+
+Let \(a_n\) count the 132-avoiding involutions of \([n]\) in this order, including the empty involution for \(n=0\). The authors give the enumeration
+\[
+a_n=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}{k}k!.
+\]
+They ask for a combinatorial proof of the following known recurrence, Equation~(4.2) on p.~10 of the 2020 preprint \cite{fhtpre}, and Equation~(3) on p.~11 of the published paper \cite{fht}.
+
+\paragraph{Theorem.}
+For all \(n\ge3\),
+\[
+2a_n=3a_{n-1}+(n-1)a_{n-2}-(n-1)a_{n-3},
+\qquad a_0=a_1=1,\quad a_2=2.
+\]
+
+\section*{Labeled tilings}
+Proposition~4.2 of \cite{fht} characterizes these involutions: if there are \(k\) transpositions, their smaller entries are the first \(k\) positions. Their larger entries and the fixed points may occur in arbitrary order among the other positions, with any bijective pairing between smaller and larger entries.
+
+This yields a tiling model. Tile a line of \(n\) unit cells by monomers (tiles of length one) and dominoes (tiles of length two). If there are \(k\) dominoes, label them bijectively by \([k]\), and leave the monomers unlabeled. Write \(\mathcal T_n\) for the set of such tilings. To encode a 132-avoiding involution, omit its first \(k\) positions and read the rest in increasing order. Replace a fixed point by a monomer and the larger entry of a transposition by a domino labeled with its smaller entry. The line has length \(n\). Conversely, the number \(k\) of dominoes specifies the initial \(k\) smaller entries of the transpositions; each subsequent entry is either the fixed point indicated by a monomer or the larger entry paired with the indicated domino label. These maps are inverse by the cited characterization, so \(|\mathcal T_n|=a_n\).
+
+The recurrence follows by counting two kinds of distinguished objects. For \(n\ge1\), let \(b_n\) count the tilings in \(\mathcal T_n\) whose final tile is a domino. For \(j\ge0\), let \(R_j\) count pairs consisting of a tiling in \(\mathcal T_j\) and a distinguished monomer of that tiling.
+
+\section*{Two double counts}
+Removing a final monomer gives a bijection from the tilings not counted by \(b_n\) to \(\mathcal T_{n-1}\). Thus
+\begin{equation}
+b_n=a_n-a_{n-1}.\label{eq:b}
+\end{equation}
+
+Fix \(n\ge2\) and a tiling \(T\in\mathcal T_{n-2}\) with \(k\) dominoes and \(r\) monomers. There are \(k+1\) ways to append a domino: choose its label \(i\in[k+1]\) and increase by one each old label at least \(i\). Give the added domino either of two colors, yielding \(2(k+1)\) objects. Alternatively, mark one of the \(r\) monomers of \(T\). Since \(2k+r=n-2\), these two classes together give \(n\) objects for each \(T\). Deleting the final colored domino and standardizing the remaining labels recovers the first class, whereas forgetting the mark recovers the second. Hence
+\begin{equation}
+2b_n+R_{n-2}=n a_{n-2}.\label{eq:first}
+\end{equation}
+
+Next fix \(n\ge3\) and a tiling \(T\in\mathcal T_{n-3}\) with \(k\) dominoes and \(r\) monomers. One may insert a distinguished monomer in any of the \(k+r+1\) gaps between its tiles, including the two ends. Alternatively, append a domino, with \(k+1\) choices for its label as before. These two types of objects give \(2k+r+2=n-1\) choices for each \(T\). Removing the marked monomer from a tiling of length \(n-2\) recovers its gap; adjacent unlabeled monomers cause no ambiguity because the distinguished position is recorded. Removing a final domino from a tiling of length \(n-1\) recovers its label. Thus
+\begin{equation}
+R_{n-2}+b_{n-1}=(n-1)a_{n-3}.\label{eq:second}
+\end{equation}
+
+Subtracting \eqref{eq:second} from \eqref{eq:first} gives
+\[
+2b_n-b_{n-1}=n a_{n-2}-(n-1)a_{n-3}.
+\]
+Substituting \eqref{eq:b} at \(n\) and \(n-1\) proves the stated recurrence. The counts also apply at \(n=3\), where \(\mathcal T_0\) consists of the empty tiling, with one gap. Directly \(a_0=a_1=1\) and \(a_2=2\).
+
+\section*{Relation to earlier work}
+The recurrence is not a new numerical identity. Han \cite[Eq.~(7.7)]{han} established it by analytic methods, crediting Paul Barry for the explicit sum and R.~J. Mathar for the recurrence conjecture. Pan and Zeng \cite[Remark~5]{panzeng} give a combinatorial proof of the sum via Andr\'e paths and distinguish it from Han's proof of the recurrence. Fang, Hamaker and Troyka \cite{fhtpre,fht} explicitly request a combinatorial proof of the recurrence. The contribution here is the two marked-tiling counts deriving that identity directly from their known structural characterization.
+
+\section*{AI Usage}
+OpenAI Dot identified the source question, developed the marked-tiling argument and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original containment convention, the tiling bijection, both double counts including the empty tiling, and the attribution to the earlier recurrence and explicit-sum proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
