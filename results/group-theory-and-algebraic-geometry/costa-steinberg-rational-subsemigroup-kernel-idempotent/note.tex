@@ -1,0 +1,121 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Polynomial evaluation of the rational-subsemigroup kernel idempotent},pdfauthor={Alexey Kravatskiy}}
+\title{Polynomial evaluation of the rational-subsemigroup kernel idempotent}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T\) be a nonempty rational subsemigroup of a finitely generated free semigroup. The value in a finite semigroup of the particular profinite idempotent constructed by Costa and Steinberg can be computed in time polynomial jointly in the size of an automaton for \(T\) and the multiplication table of the finite semigroup. The algorithm finds the first subsequent word on which the descending sequence of idempotents changes, using a product automaton and a shortlex comparison. It requires at most twice the order of the finite semigroup such searches and answers the question posed by Costa and Steinberg in 2009, extending the earlier algorithm of Almeida and Volkov for the entire free semigroup.
+\end{abstract}
+
+\section{The question}
+
+Let \(X\) be a nonempty finite totally ordered alphabet, let \(X^+\) denote the nonempty words on \(X\), and let \(T\subseteq X^+\) be a nonempty rational subsemigroup (a regular language closed under concatenation). The \emph{shortlex} order compares length first and then lexicographic order among words of equal length. Write \(v_1,v_2,\ldots\) for the enumeration of \(T\) in this order. Define
+\begin{equation}\label{eq:rec}
+w_1=v_1,\qquad w_{n+1}=(w_n v_{n+1}w_n)^{(n+1)!}\quad(n\geq1).
+\end{equation}
+Costa and Steinberg \cite[Theorem 7.4]{cs} proved that this sequence converges to a computable idempotent \(\rho_T\) in the minimal ideal of the closure of \(T\) in the free profinite semigroup on \(X\). Their construction extends the Reilly--Zhang kernel idempotent \cite{rz}, which occurs when \(T=X^+\). Immediately after Corollary 7.5, p.~28 of the August 2009 arXiv version, they ask if the polynomial-time evaluation algorithm for the latter extends to arbitrary rational subsemigroups. The same question appears on p.~33 of their institutional preprint. The precise query in the August 2009 version is:
+\begin{center}\begin{minipage}{0.87\linewidth}\itshape
+``whether the polynomial time algorithm in [9] to compute the Reilly-Zhang idempotent [\ldots] can be extended to arbitrary rational subsemigroups.''\end{minipage}\end{center}
+The number [9] is the source's reference to Almeida and Volkov.
+
+\section*{Related Work}
+
+Almeida and Volkov \cite[\S4, Lemma 4.2, Proposition 4.3, Lemma 4.4 and Theorem 4.5]{av} had already developed the pertinent staircase method for \(T=X^+\): after a finite initial segment, the sequence of idempotents descends, and their restricted-attainability procedure (RA) finds successors that allow their polynomial evaluation procedure (PI) to skip constant stretches. They give an \(O(k^5)\) bound for a \(k\)-element finite semigroup with a fixed alphabet. Their subsequent work \cite{av2} constructs other implicit operations through subword complexity and iteration. The result below retains the original, prescribed idempotent \(\rho_T\); its new ingredient is a direct search for the first word with an image that changes the current idempotent, incorporating an arbitrary automaton for \(T\) into the search.
+
+\begin{theorem}\label{thm:main}
+Let \(S\) be a finite semigroup of order \(k\), given by its multiplication table, and let \(\varphi:X^+\to S\) be a morphism specified by the images of the letters. Given an automaton for the nonempty rational subsemigroup \(T\) of \(X^+\), the value \(\widehat\varphi(\rho_T)\) is computable in time polynomial in the joint input size.
+
+For an epsilon-free nondeterministic finite automaton having \(m\) states and \(h\) labelled transitions, accepting only nonempty words, one may use
+\[
+O\big((m+h)m(k+1)^3+k^2\log(k+1)+|X|(k+1)\big)
+\]
+graph and multiplication-table operations, together with polynomial bit arithmetic for the first \(k\) factorial exponents.
+\end{theorem}
+
+Here \(\widehat\varphi\) is the continuous extension to the free profinite semigroup. In particular, the theorem evaluates the same \(\rho_T\) as in \eqref{eq:rec}, not an arbitrary idempotent in the minimal ideal of \(\varphi(T)\).
+
+\section{Finite cutoff and the descending sequence}
+
+Write \(s_x=\varphi(x)\) for \(x\in X\) and \(U=\varphi(T)\). Adjoin a fresh identity \(1\) to \(S\), even if \(S\) already has an identity, to obtain a monoid \(S^1\) of order \(k+1\). Reading \(x\) changes \(s\in S^1\) to \(ss_x\). Starting at \(1\), this computes the image of a word in \(X^+\). In the product of the given automaton for \(T\) and this letter-action automaton, an accepting path for a particular image \(a\in U\) ends at a state whose components are a final state of the first automaton and \(a\). A shortest successful path has no repeated vertex. Since \(a\in S\) differs from the fresh identity, this path is nonempty. Thus every \(a\in U\) has a representative in \(T\) of length at most
+\begin{equation}\label{eq:r}
+r=m(k+1)-1.
+\end{equation}
+This is the product-automaton bound of Costa--Steinberg \cite[Lemma 7.3]{cs}, valid also for nondeterministic automata.
+
+Let \(N\) count the words of \(T\) of length at most \(r\); we will not compute \(N\). Because \(T\) accepts no empty word, a shortest successful path in its automaton has length at most \(m-1\). If its word is \(v\), then \(v,v^2,\ldots,v^k\) are distinct members of \(T\), each of length at most \(k(m-1)\leq r\). In particular \(N\geq k\).
+
+For any \(s\in S\), write \(s^\omega\) for its unique idempotent power. This power occurs among \(s,\ldots,s^k\): choose \(i<j\leq k+1\) with \(s^i=s^j\), and take the least multiple of \(j-i\) at least \(i\). This exponent is at most \(j-1\leq k\), and the corresponding power is idempotent by periodicity. The same periodicity gives \(s^{n!}=s^\omega\) for \(n\geq k\). Uniqueness follows because two idempotent powers remain unchanged when raised to a common multiple of their exponents. The entire table of idempotent powers can therefore be formed using \(O(k^2)\) multiplications.
+
+Set \(e_n=\varphi(w_n)\). For \(n\geq k\), \(e_n\) is idempotent (if \(k=1\), this also holds for \(n=1\)), and \eqref{eq:rec} becomes
+\begin{equation}\label{eq:omega}
+e_{n+1}=(e_n\varphi(v_{n+1})e_n)^\omega.
+\end{equation}
+The natural partial order on idempotents is \(f\preceq e\) when \(fe=ef=f\). Both products with \(e_n\) fix the right side of \eqref{eq:omega}, so \(e_{n+1}\preceq e_n\). Hence there can be at most \(k-1\) strict decreases after \(e_k\).
+
+The stabilization argument of \cite[Theorem 7.4]{cs} applies at the cutoff \(N\). Every \(v_i\) for \(i\leq N\) occurs as a factor of \(w_N\) with preceding and following blocks belonging to \(T\) or empty, by the recursive definition \eqref{eq:rec}. By \eqref{eq:r} every element of \(U\) therefore divides \(e_N\) in \(U^1\). Taking an element of the minimal ideal of \(U\), we find that \(e_N\) lies in that ideal. (A finite nonempty semigroup has a unique minimal nonempty two-sided ideal, since the product of two nonempty ideals is contained in their intersection.) The minimal ideal is completely simple and has no strictly comparable idempotents in the natural order. The subsequent recurrence remains in this ideal and hence
+\begin{equation}\label{eq:target}
+\widehat\varphi(\rho_T)=e_N=e_{N+1}=e_{N+2}=\cdots.
+\end{equation}
+In particular it suffices to find the final value of the recurrence through the bounded word lengths, without enumerating all the words.
+
+\section{Finding a first successor}
+
+For a word \(w\) of length at most \(r\) and a subset \(B\subseteq S\), we need the first word in shortlex order satisfying
+\begin{equation}\label{eq:successor}
+v\in T,\quad w<v,\quad 1\leq |v|\leq r,\quad \varphi(v)\in B,
+\end{equation}
+or a determination that none exists. The empty word may serve as \(w\) initially.
+
+A deterministic comparator records the length \(j\) read so far, \(0\leq j\leq r\), and the sign of the lexicographic comparison with the corresponding prefix of \(w\). While reading at most \(|w|\) letters, the first unequal letter determines the sign; further letters do not change a nonzero sign. Once \(j>|w|\), the lexicographic sign is immaterial. The comparator accepts if \(j>|w|\), or if \(j=|w|\) and the sign is positive. No transition is allowed beyond \(r\). It has at most \(3(r+1)\) states.
+
+Take the product of the comparator, the given automaton for \(T\), and the letter-action automaton on \(S^1\) used above. Accept precisely when the \(T\)-component is final, the comparator accepts, and the semigroup component belongs to \(B\). Thus the accepted words are exactly those in \eqref{eq:successor}. The graph has at most \(3m(k+1)(r+1)\) vertices and \(3h(k+1)(r+1)\) labelled edges.
+
+We explain why finding the least accepted word does not require determinizing the automaton. Reverse breadth-first search computes the distance from each vertex to the accepting set. If all initial vertices have infinite distance, there is no word. Otherwise let \(d\) be the smallest distance from an initial vertex, and retain every initial vertex at distance \(d\). At each step with remaining distance \(j>0\), consider the edges from retained vertices to vertices of distance \(j-1\); choose the least label among these edges and retain all endpoints attainable with this label. Append that letter to the output word. The retained set consists precisely of the endpoints of paths with the chosen prefix that can be completed in the remaining distance. Consequently, this procedure constructs the lexicographically first among all shortest accepted words, as required.
+
+Because the retained distances decrease strictly, any vertex is retained at most once in the reconstruction. Inspecting its outgoing edges and marking their selected endpoints requires work linear in the graph size over the entire search (only marks actually used need be cleared). Even though several successful paths may have the same least word \(v\), the semigroup component at their endpoints is the same, namely \(\varphi(v)\). Hence the search returns both \(v\) and this value in
+\[
+O((m+h)(k+1)(r+1))
+\]
+graph operations, with all letter transitions on \(S^1\) precomputed.
+
+\section{Evaluation and complexity}
+
+First use the preceding subroutine with \(B=S\) to obtain the first \(k\) words \(v_1,\ldots,v_k\), starting with the empty sentinel and repeatedly using the previously returned word as \(w\). All these searches succeed since \(N\geq k\). Compute \(e_1,\ldots,e_k\) using \eqref{eq:rec}, with factorial powers evaluated by repeated squaring.
+
+At the start of the main loop, set \(w=v_k\) and \(e=e_k\). For any current idempotent \(e\), form the set
+\[
+B_e=\{a\in S:(eae)^\omega\ne e\}.
+\]
+It requires only \(O(k)\) table operations once the idempotent-power table has been formed. The algorithm then proceeds as follows:
+\begin{enumerate}
+\item Search for the first successor in \eqref{eq:successor} with \(B=B_e\).
+\item If no such word exists, return \(e\).
+\item Otherwise, with the returned word \(v\), replace \(w\) by \(v\) and \(e\) by \((e\varphi(v)e)^\omega\), and repeat.
+\end{enumerate}
+
+To prove correctness, suppose at some stage that \((w,e)=(v_i,e_i)\), with \(i\geq k\). If the search returns \(v_j\), then every intervening \(v_\ell\) (\(i<\ell<j\)) has image outside \(B_e\). Equation \eqref{eq:omega} therefore keeps the value equal to \(e\) through those indices and changes it at \(j\) to exactly the indicated new value. The new pair is \((v_j,e_j)\). If the search fails, the same argument shows that \(e_N=e\), so by \eqref{eq:target} the returned value is correct. The enumeration index \(j\), which could be very large, is never needed once \(i\geq k\). Each successful iteration strictly decreases the idempotent; thus there are at most \(k-1\) successful main-loop searches and at most one final unsuccessful search. Together with initialization there are at most \(2k\) searches.
+
+In view of \eqref{eq:r}, the total graph work is
+\[
+O(k(m+h)(k+1)(r+1))
+=O((m+h)m(k+1)^3).
+\]
+The initialization by repeated squaring uses \(O(k^2\log(k+1))\) table multiplications, because \(n!\) has \(O(n\log(n+1))\) bits for \(n\leq k\). Successively computing these factorials takes polynomial bit arithmetic. The idempotent-power table and all the sets \(B_e\) take \(O(k^2)\) table operations, and the letter-transition table takes \(O(|X|(k+1))\). The graph indices are of logarithmic bit-width in the size of the product graph. Reading the explicit multiplication table and the automaton is also polynomial in the input size. This proves Theorem~\ref{thm:main}. Epsilon transitions, if present, can be removed in polynomial time by computing epsilon closures and replacing epsilon--letter--epsilon paths by labelled edges, with the corresponding initial and accepting states. If necessary, intersect first with the two-state automaton for \(X^+\) to exclude the empty word. Neither operation requires subset determinization.
+
+For \(T=X^+\) and a fixed alphabet, a two-state automaton suffices, so the bound is \(O(k^3)\) graph and table operations, together with polynomial bit arithmetic for the factorials. This is a smaller displayed operation-count upper bound than that of \cite[Theorem 4.5]{av}; it does not assert optimality or measured speed. The underlying strategy of skipping constant stretches is theirs. The direct image condition and product automaton above provide the extension to arbitrary rational subsemigroups, which is the question in \cite[\S7]{cs}. Applied to the loop language of an irreducible sofic shift, the theorem also gives a polynomial-time computable idempotent in the corresponding \(\mathcal J\)-class, using \cite[Lemma 7.2]{cs}.
+
+\section*{AI Usage}
+OpenAI Dot developed the direct image-based successor search, its complexity analysis and the manuscript, using the earlier construction and algorithm cited above.
+
+\section*{AI Reviewers}
+An independent AI reviewer checked the source question, the complete proof, the operation counts and bit-complexity distinction, and the relevant prior work, including the restricted-attainability staircase algorithm.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
