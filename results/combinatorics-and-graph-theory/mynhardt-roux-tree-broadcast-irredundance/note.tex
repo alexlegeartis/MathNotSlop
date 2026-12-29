@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ir}{\operatorname{ir}}
+\newcommand{\irb}{\operatorname{ir}_b}
+\newcommand{\gb}{\gamma_b}
+\newcommand{\PN}{\operatorname{PN}}
+\title{Broadcast irredundance is at most ordinary irredundance in trees (2016)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mynhardt and Roux asked in 2016 whether the lower broadcast irredundance number of every tree is at most its ordinary irredundance number. We prove the stronger bound $\gb(T)\leq\ir(T)$ for the broadcast domination number. The proof constructs a dominating broadcast of cost at most the size of any maximal irredundant set by partitioning the tree into subtrees and controlling their diameters.
+\end{abstract}
+
+\section{Question and definitions}
+For finite simple nontrivial connected graphs, Mynhardt and Roux~\cite[Section 6, Problem 3, p.~18 of the 2016 preprint]{mr2017} ask: \textit{is it true that $\irb(T)\leq\ir(T)$ for all trees $T$?} We answer this question affirmatively. The subsequent request for an equality classification is not addressed here.
+
+Write $N[x]$ for the closed neighborhood of $x$ and $N[X]=\bigcup_{x\in X}N[x]$. The private neighborhood of $x\in X$ with respect to a vertex set $X$ is
+\[
+  \PN(x,X)=N[x]\setminus N[X\setminus\{x\}].
+\]
+The set $X$ is \emph{irredundant} if $\PN(x,X)\neq\varnothing$ for every $x\in X$; it is maximal irredundant if it is inclusion-maximal with this property. The ordinary irredundance number $\ir(G)$ is the least cardinality of a maximal irredundant set in $G$.
+
+A \emph{broadcast} is an assignment $f:V(G)\to\mathbb Z_{\geq 0}$ with $f(v)\leq\operatorname{ecc}_G(v)$, where $\operatorname{ecc}_G(v)=\max_{w\in V(G)}d_G(v,w)$. A station is a vertex $v$ with $f(v)>0$; it covers the vertices within distance $f(v)$ of $v$. The broadcast is dominating if it covers all vertices, and its cost is $\sum_v f(v)$. The minimum cost of a dominating broadcast is $\gb(G)$.
+
+A broadcast is irredundant if decreasing the strength of any station by one leaves some previously covered vertex uncovered. It is maximal irredundant if no strictly larger coordinatewise broadcast is irredundant. The minimum cost of a maximal irredundant broadcast is $\irb(G)$. A minimum-cost dominating broadcast is irredundant and cannot have a strictly larger irredundant broadcast above it, because any increased station could be decreased by one while the graph remained fully covered. Thus $\irb(G)\leq\gb(G)$, as already established in~\cite{mr2017}.
+
+\section{Main result}
+\begin{theorem}
+For every finite nontrivial tree $T$,
+\[
+\boxed{\irb(T)\leq\gb(T)\leq\ir(T).}
+\]
+More precisely, any maximal ordinary irredundant set $X$ in $T$ gives a dominating broadcast of cost at most $|X|$.
+\end{theorem}
+
+\begin{proof}
+Fix a maximal irredundant set $X$ in $T$ and let $U=V(T)\setminus N[X]$. If $u\in U$, then $\PN(u,X\cup\{u\})$ contains $u$ itself. Maximality of $X$ implies $X\cup\{u\}$ is not irredundant, so some $x\in X$ loses all its private neighbors:
+\[
+  \varnothing\neq \PN(x,X)\subseteq N[u].
+\]
+Since $u\notin N[X]$, the set on the left lies in $N[u]\setminus\{u\}$. It contains exactly one vertex: two distinct private neighbors $p,q$ would give a cycle $x,p,u,q,x$ in $T$. Denote that unique vertex by $p_x$. We have
+\[
+  \PN(x,X)=\{p_x\},\qquad x\sim p_x\sim u,
+\]
+where $\sim$ denotes adjacency. Also $x$ has a neighbor in $X$: otherwise $x$ would itself be in $\PN(x,X)$. For each $u\in U$, choose one such $x$, and say that $u$ is assigned to $x$.
+
+Construct an auxiliary graph $H$ on vertex set $X$, joining distinct $x,y$ when $d_T(x,y)\leq 2$. For a connected component $C$ of $H$, define
+\[
+ S_C=N[C]\ \cup\ \{u\in U:u\text{ is assigned to a vertex of }C\}.
+\]
+Different components have disjoint closed neighborhoods, since an intersection would give an edge of $H$. Thus the sets $S_C$ form a partition of $V(T)$. Each induces a connected subtree $T_C$: adjacent stations in $H$ have intersecting closed neighborhoods, and every assigned vertex $u$ has a neighbor $p_x\in N[C]$. Distances within $T_C$ agree with those in $T$.
+
+We show that $S_C$ can be covered by a broadcast of cost at most $k=|C|$. When $k=1$, no uncovered vertex can have been assigned to the sole station, since a station receiving an assignment has a neighbor in $X$. A unit broadcast from that station covers $S_C$.
+
+Assume $k\geq2$. For any $a\in S_C$ choose a station $x\in C$ with $d_T(a,x)\leq1$ when $a$ is covered by $X$, and its assigned station when $a\in U$. Put $e_a=0$ in the first case and $e_a=1$ in the second, so that $d_T(a,x)\leq1+e_a$. For $b\in S_C$ choose $y$ and $e_b$ in the same way. If $x=y$ then $d_T(a,b)\leq4\leq2k$. Otherwise take a shortest path $x=x_1,\ldots,x_\ell=y$ in $H[C]$, with $\ell$ distinct stations. We obtain
+\[
+\begin{aligned}
+ d_T(a,b)&\leq d_T(a,x)+\sum_{i=1}^{\ell-1}d_T(x_i,x_{i+1})+d_T(y,b)\\
+ &\leq 2\ell+e_a+e_b.
+\end{aligned}
+\]
+When $\ell\leq k-1$ this gives $d_T(a,b)\leq2k$.
+
+Suppose $\ell=k$. The path contains every vertex of $C$, and there can be no edge of $H[C]$ between nonconsecutive path vertices, since it would shorten this path. If $e_a=1$, then $x_1$ has a neighbor in $X$, necessarily $x_2$, so $d_T(x_1,x_2)=1$ instead of the upper bound $2$. This saves one unit in the distance estimate. Similarly, if $e_b=1$, the last station edge has length $1$. For $k\geq3$, the first and last station edges are distinct, giving a total saving of $e_a+e_b$ and hence $d_T(a,b)\leq2k$. For $k=2$, the single station edge pays for the excess in the same way when at most one endpoint is uncovered.
+
+There is one exceptional case to treat separately: $k=2$ and uncovered vertices are assigned to both stations $x$ and $y$. Then $xy\in E(T)$ and
+\[
+  \PN(x,X)=\{p_x\},\qquad \PN(y,X)=\{p_y\}.
+\]
+No other vertex of $X$ is within distance $2$ of either station. Since a tree has no triangle, $x$ and $y$ have no common neighbor. Every neighbor of $x$ other than $y$ is therefore private to $x$, and every neighbor of $y$ other than $x$ is private to $y$. It follows that
+\[
+ N[x]\cup N[y]=\{x,y,p_x,p_y\}.
+\]
+The two distinct private neighbors $p_x,p_y$ are valid unit-broadcast stations. Their broadcasts cover these four vertices and all uncovered vertices assigned to either $x$ or $y$, since each such vertex is adjacent to its station's private neighbor. Their total cost is $2=k$.
+
+In all other cases, the distance bound proved above yields $\operatorname{diam}(T_C)\leq 2k$. A finite tree has a vertex center $c$ of eccentricity $\lceil\operatorname{diam}(T_C)/2\rceil\leq k$. Broadcast from $c$ with that strength. This is a valid positive strength in $T$: the subtree has at least two vertices because it contains $N[x]$ for some station $x$ of the nontrivial tree, and distances agree. The broadcast covers all of $S_C$ at cost at most $k$.
+
+Combining these broadcasts for all components gives a dominating broadcast of total cost at most $\sum_C|C|=|X|$. Choosing $X$ with minimum cardinality proves $\gb(T)\leq\ir(T)$.
+\end{proof}
+For the two-vertex tree, all three quantities equal $1$, so the bound is sharp as a universal multiplicative factor. The source excludes the one-vertex graph; under the separate convention permitting a strength-$1$ broadcast at its unique vertex, the three quantities also equal $1$ there.
+
+\section{Related Work}
+The concept of broadcast irredundance was introduced by Ahmadi et al.~\cite{ahmadi2015}. For general graphs, Brewster, Mynhardt and Teshima~\cite{bmt2013} proved $\gb(G)\leq 3\ir(G)/2$, using the private-neighbor annihilation property and grouping ordinary irredundant vertices by the components of their induced subgraph. Their Corollary 5.1 gives $\gb(G)\leq\ir(G)$ when some minimum maximal irredundant set has no component of order two. Our argument uses components defined by distance at most two and treats the exceptional two-station case using acyclicity. In particular it establishes the bound for all trees without the extra hypothesis. The general ratio $3/2$ is attained on graphs containing cycles, as constructed in~\cite{bmt2013}; our bound is not asserted for general graphs.
+
+Bouchouika, Bouchemakh and Sopena~\cite{bouchouika2020} determined the broadcast irredundance and broadcast domination numbers for paths and cycles, including equality of the two broadcast numbers for paths. The current result concerns all trees and compares each lower broadcast parameter with ordinary irredundance. Recent work on Problems 1, 4(i) and 5 of the same original paper~\cite{he2026a,he2026b} considers different equality and upper-parameter questions.
+
+\section*{AI Usage}
+An OpenAI research agent derived the subtree partition and diameter argument and checked the historical question and related literature.
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the complete mathematical proof, including the two-station case, the precise original question and the relevant prior work. No Lean formalization is claimed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
