@@ -1,12 +1,10 @@
 # Original question
 
-For convex bodies $K\subseteq L\subset\mathbf R^d$, Beermann and Reitzner (Beermann and Reitzner 2017) ask whether their inequality (1), $V_n(K)\le V_n(L)$, holds once the sample is large:
+For convex bodies $K\subseteq L\subset\mathbf R^d$, [Rademacher (2010 preprint; 2012 journal)](https://arxiv.org/pdf/1008.3944v1#page=15) observed that $V_{n+1}(K)\le V_{n+1}(L)$ holds for sufficiently large $n$, with a threshold possibly depending on both bodies. He then asked:
 
-> It remains an open problem whether there is a number $N$, maybe depending on $K$ or only on the dimension $d$, such that monotonicity holds for $n\ge N$. *[Beermann and Reitzner, §2, p. 1 (2017)](https://arxiv.org/pdf/1706.08342#page=1).*
+> Can one choose $n_0$ so that it may depend on $d$ but is independent of $K$ and $L$? — [Rademacher, §4(1), p. 15 (2010); journal version p. 88 (2012)](https://arxiv.org/pdf/1008.3944v1#page=15).
 
-Allowing $N$ to depend on both $K,L$ would give a weaker, immediate statement from volume convergence. We prove the dimension-only assertion.
-
-
+Rademacher credits Meckes and Reitzner for the broader random-polytope monotonicity problem. The dimension-only question was explicitly reposed by [Kunis, Reichenwallner and Reitzner (2016), p. 2](https://arxiv.org/pdf/1612.01893v1#page=2) and [Beermann and Reitzner (2017), §2, p. 1](https://arxiv.org/pdf/1706.08342v1#page=1). We prove it, with strict inequality for every proper inclusion.
 
 **Theorem 1**. *For every $d\ge1$ there is a computable integer $N(d)$ such that $V_n(K)<V_n(L)$ for any full-dimensional compact convex $K\subsetneq L\subset\mathbf R^d$ and $n\ge N(d)$.*
 
@@ -47,7 +45,7 @@ For general inclusion join $K,L$ by the bodies $K_t=(1-t)K+tL$, $0\le t\le1$. Th
 
 # Related work
 
-Rademacher (Rademacher 2012) and Kunis et al. (Kunis, Reichenwallner, and Reitzner 2016) establish obstructions for small samples under body inclusion, which our eventual result does not contradict. Monotonicity in sample size for a *fixed* body is a different question; the volume then increases by inclusion of the sample hulls, and expected vertex counts require other arguments. We do not determine the smallest dimension-dependent threshold.
+Rademacher (Rademacher 2012) and Kunis et al. (Kunis, Reichenwallner, and Reitzner 2016) establish obstructions for small samples under body inclusion, which our eventual result does not contradict. Rademacher’s general Crofton first-variation formula ([2010 preprint, Proposition 16, p. 14](https://arxiv.org/pdf/1008.3944v1#page=14)) also gives the underlying boundary conditional comparison. The present proof obtains a uniform strict exterior-point advantage and derives global inclusion monotonicity by a direct finite-mixture argument. Monotonicity in sample size for a *fixed* body is a different question; the volume then increases by inclusion of the sample hulls, and expected vertex counts require other arguments. We do not determine the smallest dimension-dependent threshold.
 
 # AI Usage
 
@@ -79,7 +77,7 @@ Kunis, Stefan, Benjamin Reichenwallner, and Matthias Reitzner. 2016. “Monotoni
 
 
 
-Rademacher, Luis. 2012. “On the Monotonicity of the Expected Volume of a Random Simplex.” *Mathematika* 58 (1): 77–91.
+Rademacher, Luis. 2012. “On the Monotonicity of the Expected Volume of a Random Simplex.” *Mathematika* 58 (1): 77–91. [DOI](https://doi.org/10.1112/S0025579311002063); [arXiv:1008.3944v1](https://arxiv.org/abs/1008.3944v1).
 
 
 
