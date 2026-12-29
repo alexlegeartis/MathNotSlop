@@ -1,0 +1,269 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={No additive deconvolution between finite super-Gaussian orders (2017--2018)},pdfauthor={Alexey Kravatskiy}}
+\title{No additive deconvolution between finite super-Gaussian orders (2017--2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dytso and coauthors conjectured that the ratio of the characteristic functions of two generalized Gaussian distributions is not a characteristic function when the numerator has smaller or equal finite order, both orders exceed two, and the numerator is dilated by a factor greater than one. We prove the conjecture, including every exceptional scale left open by the earlier counting argument for zeros. Polynomial Fourier tails and nonreal zeros handle non-even orders. For even orders, a two-term asymptotic expansion for the positive Fourier zeros gives an integer-spacing obstruction. The classical first phase correction in that expansion is essential for ruling out the exceptional dilations in the equal-order case.
+\end{abstract}
+
+\section{The conjecture}
+For $p>0$, let $X_p$ have density proportional to $\exp(-|x|^p/2)$ on $\mathbb R$, and write $\phi_p(t)=\mathbb E e^{itX_p}$.
+\begin{slopquestion}
+For $2<q\le p<\infty$ and $\alpha>1$, can
+\[
+  \frac{\phi_q(\alpha t)}{\phi_p(t)}
+\]
+be a characteristic function, with a continuous extension across the zeros of the denominator?
+\slopquestionsource{\href{https://devroye.lab.uic.edu/wp-content/uploads/sites/570/2019/09/Dytso_ITA2017.pdf\#page=5}{Dytso et al., ITA manuscript, Conjecture 1, p.~5 (2017)}~\cite{dytsoita}; \href{https://shamai.net.technion.ac.il/files/2017/04/dbs-ISIT2017.pdf\#page=3}{Dytso et al., ISIT, Conjecture 1, p.~428 (2017)}~\cite{dytsoisit}; \href{https://d-nb.info/1175844985/34\#page=24}{Dytso et al., Conjecture 2, p.~24 (2018)}~\cite{dytso2018}. The equivalent additive formulation is in equations (58)--(59), p.~22 of~\cite{dytso2018}.}
+\end{slopquestion}
+
+The answer is no. In fact, a convenient normalization gives a slightly stronger statement for unequal orders. Let $U_p$ have density proportional to $e^{-|x|^p}$, and define
+\[
+ F_p(z)=\int_{\mathbb R}e^{-|x|^p}e^{izx}\,dx,\qquad
+ \psi_p(z)=\frac{F_p(z)}{F_p(0)}.
+\]
+
+\begin{theorem}\label{thm:main}
+If $p>q>2$, no $\beta>0$ permits the distributional identity
+\begin{equation}\label{decomp}
+ \beta U_q\overset{d}{=}U_p+Y
+\end{equation}
+with $Y$ independent of $U_p$. If $p=q>2$, no $\beta>1$ permits \eqref{decomp}.
+\end{theorem}
+
+Since $X_p\overset{d}{=}2^{1/p}U_p$, a decomposition $\alpha X_q\overset{d}{=}X_p+Y'$ would give \eqref{decomp} with $\beta=\alpha\,2^{1/q-1/p}$. Thus Theorem~\ref{thm:main} proves the conjecture exactly as stated. The identity at $p=q$, $\alpha=1$, and the infinite-order limiting uniform law are not part of the conjecture.
+
+\section{Two necessary conditions}
+For $p>1$, the function $F_p$ is entire, by dominated differentiation on each bounded complex disk: the functions $|x|^j\exp(-|x|^p+M|x|)$ are integrable for every $j$ and $M$. The function is even and is real on the real axis.
+
+If \eqref{decomp} holds, the product formula for characteristic functions gives
+\begin{equation}\label{magnitudes}
+ |\psi_q(\beta t)|\le |\psi_p(t)|\qquad(t\in\mathbb R).
+\end{equation}
+Moreover, the independent remainder $Y$ has all real exponential moments. Indeed, for real $v$, Tonelli's theorem and independence give
+\[
+ \mathbb E e^{v\beta U_q}=(\mathbb E e^{vU_p})(\mathbb E e^{vY}).
+\]
+The left side is finite and the first factor on the right is finite and positive. In particular, $\mathbb E e^{M|Y|}<\infty$ for all $M>0$, using $e^{M|y|}\le e^{My}+e^{-My}$. This implies that the characteristic function of $Y$ extends to an entire function. The product identity therefore extends from the real axis to the whole complex plane, so
+\begin{equation}\label{inclusion}
+ F_p(z)=0\quad\Longrightarrow\quad F_q(\beta z)=0,\qquad z\in\mathbb C.
+\end{equation}
+The complex, not merely real, zero inclusion will be useful when the two orders have different parity properties.
+
+\section{Non-even orders}
+\begin{lemma}\label{lem:tail}
+If $p>2$ is not an even integer, then
+\begin{equation}\label{tail}
+ F_p(t)=2\Gamma(p+1)\sin(\pi p/2)t^{-p-1}
+            +o(t^{-p-1})\qquad(t\to+\infty).
+\end{equation}
+In particular, $F_p$ has a nonempty finite set of positive real zeros.
+\end{lemma}
+\begin{proof}
+Choose an even, smooth, compactly supported cutoff $\chi$ equal to one near zero, and decompose
+\[
+ e^{-|x|^p}=\chi(x)(1-|x|^p)+R(x).
+\]
+For derivative order $j$, the remainder on either open half-axis has the bound $R^{(j)}(x)=O(|x|^{2p-j})$ near zero. Away from zero it is smooth, and its derivatives decay at infinity. Set $m=\lfloor p+1\rfloor+1$, so $p+1<m\le p+2<2p+1$. The derivatives through order $m-1$ extend across zero with the same value zero, and the $m$th derivative is integrable. Integrating by parts on the two half-lines $m$ times shows that the Fourier transform of $R$ is $O(t^{-m})$. The transform of $\chi$ decreases faster than every power.
+
+For the remaining term on $x>0$, compare $x^p\chi(x)$ with $x^p(1+x)e^{-x}$. Their difference has derivatives of order $j$ bounded by $O(x^{p+2-j})$ near zero; the same integration by parts gives $O(t^{-m})$ for its transform. The comparison integral is explicit:
+\[
+ \int_0^\infty x^p(1+x)e^{-x}e^{itx}\,dx
+   =\frac{\Gamma(p+1)}{(1-it)^{p+1}}
+    +\frac{\Gamma(p+2)}{(1-it)^{p+2}}.
+\]
+Its real part has leading coefficient
+$\Gamma(p+1)\cos((p+1)\pi/2)=-\Gamma(p+1)\sin(\pi p/2)$
+at power $t^{-p-1}$. The negative sign in the cutoff representation and the evenness of the density give \eqref{tail}.
+
+Since $\sin(\pi p/2)\ne0$, there are no zeros for sufficiently large real $|t|$. An entire function not identically zero has isolated zeros, so there are only finitely many real zeros. To see directly that there is a positive one, suppose otherwise. Then evenness, continuity and $F_p(0)>0$ imply $F_p(t)\ge0$ on $\mathbb R$. By \eqref{tail}, $F_p$ is integrable; Fourier inversion at zero gives $\int_{\mathbb R}F_p(t)\,dt=2\pi$. Fourier inversion at every real point would therefore make $e^{-|t|^p}$ the characteristic function of the density $F_p/(2\pi)$. For a random variable $V$ with this characteristic function,
+\[
+ \mathbb E\frac{1-\cos(tV)}{t^2}
+   =\frac{1-e^{-|t|^p}}{t^2}\longrightarrow0.
+\]
+Fatou's lemma gives $\mathbb E V^2/2=0$, a contradiction. This also follows from the original authors' zero-crossing result~\cite[Theorem~3]{dytso2018}.
+\end{proof}
+
+Three cases of the theorem follow immediately.
+\begin{itemize}
+\item If $p=q$ is not an even integer, let $z_*$ be the largest positive real zero. For $\beta>1$, \eqref{inclusion} would force $\beta z_*>z_*$ to be another zero.
+\item If $p>q$ and neither order is an even integer, \eqref{tail} shows that $|\psi_q(\beta t)|/|\psi_p(t)|$ is asymptotic to a positive constant times $t^{p-q}$, contradicting \eqref{magnitudes}.
+\item If $p$ is even and $q<p$ is not even, $e^{-x^p}$ is a Schwartz function and its Fourier transform is also Schwartz. The nonzero polynomial tail of the numerator again contradicts \eqref{magnitudes}. This case was already noted in the conjecture's original sources, using analyticity.
+\end{itemize}
+
+\section{A non-even denominator and an even numerator}
+Suppose $p>q>2$, with $p$ not an even integer and $q$ an even integer. Young's inequality gives constants depending only on $p$ for which
+\[
+ |F_p(z)|\le \int_{\mathbb R}e^{-|x|^p+|z||x|}\,dx
+   \le C\exp(C|z|^{p/(p-1)}).
+\]
+Thus $F_p$ has order at most $p/(p-1)<2$ as an entire function. If all its zeros were real, Lemma~\ref{lem:tail} would imply that it had only finitely many zeros in the plane. Hadamard's factorization theorem would then give
+\[
+ F_p(z)=P(z)e^{az+b}
+\]
+with $P$ a nonzero polynomial and $a,b\in\mathbb C$. Evenness implies $e^{2az}=P(-z)/P(z)$ away from the finite zero set. A nonconstant exponential cannot be rational, so $a=0$. The resulting nonzero polynomial cannot tend to zero on the real axis, contrary to \eqref{tail}. Hence $F_p$ has a nonreal zero.
+
+In contrast, the Fourier transform of $e^{-x^{2m}}$ has only real zeros for each positive integer $m$ (the classical theorem of P\'olya, also stated and strengthened to simple zeros in \cite[Theorem~1.3]{kamimoto1999} and \cite{kamimoto2000}). Since multiplication by $\beta>0$ preserves nonrealness, the complex inclusion \eqref{inclusion} is impossible.
+
+\section{Even orders: the positive Fourier zeros}
+We treat the remaining case where both orders are even integers at least four. The relevant asymptotic expansions are classical; in particular, Senouf~\cite[Theorem~1.1 and Eqs.~(3.19)--(3.20)]{senouf} gives high-order expansions of the positive Fourier zeros. We derive the two terms required below to make the nonzero phase correction explicit in our normalization. This also avoids relying on the labeling of the initial zeros.
+
+For a fixed even integer $p\ge4$, write
+\[
+ \begin{aligned}
+ &r_p=\frac{p}{p-1},\quad \theta_p=\frac{\pi}{2(p-1)},\quad h_p=\sin\theta_p,\\
+ &s_p(t)=(t/p)^{1/(p-1)},\quad
+ \Lambda_p(t)=t s_p(t)=p^{-1/(p-1)}t^{r_p}\quad(t>0).
+ \end{aligned}
+\]
+Put $\Psi(z)=iz-z^p/p$. The substitution $x=s_p(t)y$ gives
+\[
+ F_p(t)=s_p(t)\int_{\mathbb R}e^{\Lambda_p(t)\Psi(y)}\,dy.
+\]
+We may shift the contour to $\mathbb R+ih_p$: the integrand is entire, and on the vertical sides at $\pm R+iv$, $0\le v\le h_p$, the real part of $(\pm R+iv)^p$ is $R^p+O(R^{p-2})$ uniformly. The vertical integrals tend to zero and the horizontal integrals converge absolutely.
+
+Suppress the subscript $p$ on $\theta,h,\Lambda$ temporarily. The extrema on the shifted line of
+\[
+ \Re\Psi(y+ih)=-h-\frac{1}{p}\Re[(y+ih)^p]
+\]
+occur at
+\[
+ z_j=\frac{h}{\sin\theta_j}e^{i\theta_j},\qquad
+ \theta_j=\frac{(2j+1)\pi}{2(p-1)},\quad 0\le j\le p-2,
+\]
+because the derivative with respect to $y$ is $-\Re[(y+ih)^{p-1}]$. At those points the value is
+\[
+ -h+\frac{(-1)^j h^p}{p\sin^{p-1}\theta_j}.
+\]
+The smallest sine occurs precisely at $j=0,p-2$, both even, while every other critical value is strictly smaller. The real part tends to $-\infty$ at both ends of the shifted line. The only two global maxima are therefore $z_+=e^{i\theta}$ and $z_-=-e^{-i\theta}$. They are stationary points of $\Psi$, since $z_\pm^{p-1}=i$. Furthermore, $\Psi(-\bar z)=\overline{\Psi(z)}$, so the contributions of symmetric neighborhoods of these points are conjugate.
+
+At $z_+$ define
+\[
+ \begin{aligned}
+ &\Psi(z_+)=-d_p+i\omega_p,\qquad
+ d_p=\frac{p-1}{p}\sin\theta,\quad
+ \omega_p=\frac{p-1}{p}\cos\theta>0,\\
+ &A=-\Psi''(z_+)=(p-1)e^{i(p-2)\theta}.
+ \end{aligned}
+\]
+Here $\Re A>0$. For a fixed sufficiently small symmetric interval on the shifted line centered at $z_+$, Laplace expansion gives
+\begin{equation}\label{saddle}
+ \int_{\text{interval}}e^{\Lambda\Psi(z)}\,dz
+  =e^{\Lambda\Psi(z_+)}\sqrt{\frac{2\pi}{\Lambda A}}
+       \left(1+\frac{a_p}{\Lambda}+O(\Lambda^{-2})\right),
+\end{equation}
+where the square root uses the branch positive on positive reals. The first correction is
+\begin{align}
+ a_p&=\frac{\Psi^{(4)}(z_+)}{8A^2}
+             +\frac{5\Psi^{(3)}(z_+)^2}{24A^3}\nonumber\\
+    &=\frac{(p-2)(2p-1)}{24(p-1)}e^{-ip\theta}.
+ \label{coeff}
+\end{align}
+
+For clarity, \eqref{saddle} follows by setting $z=z_++v/\sqrt{\Lambda}$, with real $v$. Removing the constant saddle exponent leaves
+\[
+ -Av^2/2+\frac{\Psi^{(3)}(z_+)v^3}{6\sqrt{\Lambda}}
+          +\frac{\Psi^{(4)}(z_+)v^4}{24\Lambda}+\cdots .
+\]
+On $|v|\le \Lambda^{1/100}$, Taylor expansion in $\Lambda^{-1/2}$ through order $\Lambda^{-3/2}$ is valid with integrated error $O(\Lambda^{-2})$. More explicitly, the perturbation of $-Av^2/2$ is uniformly small there; the fourth-order remainder of its exponential and the higher terms of the fixed polynomial are bounded by $\Lambda^{-2}$ times a fixed polynomial in $|v|$, integrable against $e^{-\Re(A)v^2/2}$. The terms of orders $\Lambda^{-1/2}$ and $\Lambda^{-3/2}$ are odd and integrate to zero. The order-$\Lambda^{-1}$ term is
+\[
+ \frac{\Psi^{(4)}(z_+)v^4}{24}
+        +\frac{\Psi^{(3)}(z_+)^2v^6}{72}.
+\]
+The complex Gaussian integral and its fourth and sixth moments are given by analytic continuation of the corresponding real Gaussian integrals to $\Re A>0$. They give the first line of \eqref{coeff}; substituting the derivatives of $\Psi$ gives the second line. In the rest of the small interval the real part of the exponent decreases by at least $c\Lambda|z-z_+|^2$, making the error exponentially small in $\Lambda^{1/50}$ after rescaling. Outside the two saddle intervals there is a strict real-part gap on compact sets, and for large $|y|$ the real part is at most $-c'|y|^p$. Thus the remaining contour integral is exponentially smaller relative to the saddle contributions.
+
+Set
+\[
+ \varphi_p=-\frac{p-2}{2}\theta_p,\qquad R_p=\Re a_p,\qquad
+ \delta_p=\Im a_p=-\frac{(p-2)(2p-1)}{24(p-1)}\cos\theta_p<0.
+\]
+The last formula uses $p\theta_p=\pi/2+\theta_p$. Combining the conjugate saddles gives, with $\Lambda=\Lambda_p(t)$,
+\begin{align}
+F_p(t)
+ &=2s_p(t)\sqrt{\frac{2\pi}{(p-1)\Lambda}}e^{-d_p\Lambda}
+ \bigg[\left(1+\frac{R_p}{\Lambda}\right)
+              \cos(\omega_p\Lambda+\varphi_p)\nonumber\\
+ &\hspace{35mm}-\frac{\delta_p}{\Lambda}
+              \sin(\omega_p\Lambda+\varphi_p)
+             +O(\Lambda^{-2})\bigg].
+ \label{osc}
+\end{align}
+The bracket equals
+$(1+R_p/\Lambda)\cos(\omega_p\Lambda+\varphi_p+\delta_p/\Lambda)+O(\Lambda^{-2})$.
+At any sufficiently large positive zero, the argument of this cosine is within $O(\Lambda^{-2})$ of a half-integer multiple of $\pi$. Thus
+\begin{equation}\label{phase}
+ \omega_p\Lambda_p(t)+\varphi_p+\frac{\delta_p}{\Lambda_p(t)}
+ =\left(n+\tfrac12\right)\pi+O(\Lambda_p(t)^{-2})
+\end{equation}
+for an integer $n$. Conversely, for every sufficiently large integer $n$, there is at least one zero in the phase interval
+\[
+ n\pi<\omega_p\Lambda_p(t)+\varphi_p<(n+1)\pi:
+\]
+the endpoint signs in \eqref{osc} are opposite. Such a zero is associated with that index $n$ in \eqref{phase}. We need no uniqueness of a root in the interval.
+
+Let
+\[
+ L_p=\frac{\pi}{\omega_p},\qquad c_p=\frac12-\frac{\varphi_p}{\pi},
+ \qquad D_p=-\frac{\delta_p}{\pi}>0.
+\]
+Solving \eqref{phase} first to leading order and then substituting that leading term in the reciprocal correction gives
+\begin{equation}\label{zeros}
+ \Lambda_p(t)=L_p(n+c_p)+\frac{D_p}{n+c_p}+O(n^{-2}).
+\end{equation}
+This holds uniformly for all positive zeros in sufficiently large phase intervals. Select one such zero $t_n$ for each sufficiently large $n$.
+
+\section{The spacing obstruction}
+Assume the necessary zero inclusion \eqref{inclusion} holds. Then $\beta t_n$ is a positive zero of $F_q$, and, for large $n$, it has an integer phase index $m_n$ as in \eqref{phase}.
+
+\subsection*{Unequal even orders}
+Suppose $p>q$. Put $b=r_q/r_p$, so $1<b<2$. The definitions give the exact scaling relation
+\[
+ \Lambda_q(\beta t_n)=K\Lambda_p(t_n)^b,\qquad
+ K=q^{-1/(q-1)}\beta^{r_q}p^{b/(p-1)}>0.
+\]
+Using \eqref{zeros} and then the $q$-phase equation \eqref{phase}, we obtain a constant $C>0$ with
+\[
+ m_n=C(n+c_p)^b-c_q+O(n^{b-2}).
+\]
+Indeed, the relative correction in \eqref{zeros} is $O(n^{-2})$, and the additional $q$-phase correction is $O(n^{-b})$, which is absorbed in $O(n^{b-2})$. The second forward difference of the main term is $O(n^{b-2})$, by the second derivative of $x^b$. The error itself tends to zero, so its second forward difference tends to zero as well. Hence the integer $m_{n+2}-2m_{n+1}+m_n$ is zero for all sufficiently large $n$. This would make $m_n$ eventually affine in $n$, contradicting $m_n\sim C n^b$ with $b>1$.
+
+\subsection*{Equal even orders}
+Now $p=q$ and $\beta>1$. Write $A_0=\beta^{r_p}>1$, $L=L_p$, $c=c_p$, $D=D_p>0$. We have
+\[
+ A_0\Lambda_p(t_n)=\Lambda_p(\beta t_n)
+       =L(m_n+c)+\frac{D}{m_n+c}+O(m_n^{-2}).
+\]
+First this gives $m_n\sim A_0n$. Inserting \eqref{zeros} for $\Lambda_p(t_n)$ gives $m_n+c=A_0(n+c)+O(n^{-1})$. Substituting once more into the reciprocal term yields
+\begin{equation}\label{equal}
+ m_n=A_0n+(A_0-1)c+
+    \frac{(A_0-A_0^{-1})D}{L(n+c)}+O(n^{-2}).
+\end{equation}
+The integer differences $m_{n+1}-m_n$ converge to $A_0$. Thus $A_0$ is an integer and the differences eventually equal $A_0$. For some integer $B$, we have $m_n=A_0n+B$ for all sufficiently large $n$. Equation~\eqref{equal} then forces $B=(A_0-1)c$. Subtracting these leading terms from \eqref{equal}, multiplying by $n+c$, and passing to the limit would give
+\[
+ (A_0-A_0^{-1})D/L=0.
+\]
+This is impossible. The nonzero first phase correction is what excludes integer dilations in the phase variable.
+
+The cases exhausted in Sections 3--6 prove Theorem~\ref{thm:main}.
+
+\section{Related Work}
+The 2017 formulations~\cite{dytsoita,dytsoisit} explicitly ask for exclusion at every fixed $\alpha>1$. The journal version~\cite{dytso2018}, Theorem~6 and Appendix~K, excludes almost every scale when $2<q<p$: fixing a denominator zero leaves only countably many possible scales at which that particular zero cancels. Its equal-order discussion uses failure of self-decomposability, which alone does not exclude an individual scale. The 2018 conference sequel~\cite{dytsoicsee}, Theorem~6, repeats the almost-every-scale result. Salinger~\cite[Theorem~2.22, p.~35]{salinger} later lists the conjecture as a theorem's final clause, but the proof refers solely to Appendix~K of~\cite{dytso2018}, where the all-scale argument is absent. Thus that assertion does not supply a proof eliminating the possible exceptional scales. The even-denominator/non-even-numerator case was already identified in the original articles.
+
+Real-zero results and the Fourier asymptotics used here are classical. Senouf~\cite{senouf} derives higher-order large-zero expansions, including the first correction used in \eqref{zeros}. The argument in Sections 5--6 applies these asymptotics to the necessary inclusion of scaled zeros; it is not a new special-function asymptotic. The equal-order result specifically requires more than the leading-order spacing of the zeros. This work concerns the finite-order \emph{additive} conjecture; it makes no assertion about the separate multiplicative scale-mixture problem posed in \cite[Eq.~(62)]{dytso2018}.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, searched the primary sources and related literature, and prepared the exposition.
+\section*{AI Reviewers}
+An independent OpenAI Dot research agent checked the complete Fourier and complex-analytic argument, the exact source formulations, and related literature, and identified additional source and bibliographic attributions. A separate agent recovered the classical asymptotic source and performed targeted priority searches. No formal or human certification is asserted.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
