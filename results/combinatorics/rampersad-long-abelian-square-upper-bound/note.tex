@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\slopcredit{Research led by OpenAI Dot}
+\title{A smaller upper bound for avoiding long abelian squares (2004)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rampersad's Problem 7.2 (2004) asks whether the bound $k^2+6k$ of Entringer, Jackson and Schatz for the length of binary words avoiding long abelian squares can be improved. We prove that every binary word of length at least $k^2+5k$ contains an abelian square with half-length at least $k$, for every positive integer $k$. The proof refines the original sign-change argument: the differences of adjacent block counts cannot remain at their smallest positive value for too many consecutive positions. Summing these differences gives the improvement of the linear term.
+\end{abstract}
+
+\paragraph{Original question.}
+An \emph{abelian square} is a word $uv$ in which $v$ is a permutation of $u$. Its half-length is $|u|=|v|$. In Theorem 2.19, p.~28 of his 2004 thesis \cite{rampersad}, Rampersad records the theorem of Entringer, Jackson and Schatz \cite{ejs}: if a binary word $w$ contains no abelian square of half-length at least a positive integer $k$, then $|w|<k^2+6k$. His Problem 7.2, p.~55, asks whether this upper bound can be improved.
+
+\begin{theorem}
+For every integer $k\geq1$, a binary word of length at least $k^2+5k$ contains an abelian square of half-length at least $k$.
+\end{theorem}
+
+\begin{proof}
+A longer word has a contiguous factor of length $k^2+5k$, so suppose that $w=w_0\cdots w_{n-1}$, with $n=k^2+5k$ and $w_j\in\{0,1\}$, contains no such square. Define the number of ones in a block of length $k$ by
+\[
+ f(i)=\sum_{j=0}^{k-1}w_{i+j}
+ \quad(0\leq i\leq n-k),
+\]
+and the difference between adjacent block counts by
+\[
+ h(i)=f(i+k)-f(i)
+ \quad(0\leq i\leq n-2k).
+\]
+Since two binary words of the same length are permutations of one another exactly when their numbers of ones agree, $h(i)\neq0$ for every index for which it is defined.
+
+We first recall the sign-change argument of Entringer, Jackson and Schatz \cite[Theorem 3]{ejs}, with the endpoints made explicit. The function $h$ has a constant sign on the integer interval
+\[
+ [a,b]=[2k-1,n-4k+1].
+\]
+Indeed, suppose a sign change occurs between $h(i)$ and $h(i+1)$ for $2k-1\leq i\leq n-4k$. Interchanging zeros and ones if necessary, take $h(i)>0>h(i+1)$. The identity
+\[
+ h(i+1)-h(i)=w_i-2w_{i+k}+w_{i+2k}
+\]
+forces $h(i)=1$, $h(i+1)=-1$, and $w_i=w_{i+2k}=0$, $w_{i+k}=1$.
+
+Let $A$ be the distance from $i$ to the nearest one strictly to its left, and $B$ the distance from $i+2k$ to the nearest one strictly to its right. Both exist and are at most $2k-1$: otherwise the $2k$ positions ending at $i$, or the $2k$ positions starting at $i+2k$, would all be zero, giving a forbidden abelian square. These positions are within the word by the assumed bounds on $i$.
+
+If $A\leq B$, extend the two length-$k$ blocks starting at $i$ outward to length $k+A$ each, preserving their common boundary. The added left part $w_{i-A}\cdots w_{i-1}$ contains exactly one one. The added right part $w_{i+2k}\cdots w_{i+2k+A-1}$ contains no ones because $A-1<B$. This cancels the original difference $h(i)=1$. If $A>B$, instead extend the two length-$k$ blocks starting at $i+1$ outward by $B$ letters on each side. The added left part consists entirely of zeros, since $i+1-B>i-A$, and the added right part ends at the nearest one $w_{i+2k+B}$ and contains exactly one one. This cancels $h(i+1)=-1$. In both cases the indicated blocks exist, and their half-length is at least $k$, a contradiction. The sign of $h$ is therefore constant on $[a,b]$.
+
+Complementing the whole word if necessary, assume $h(i)\geq1$ there. The interval has length
+\[
+ L=b-a+1=k^2-k+3\geq k.
+\]
+We now use the additional observation that $h$ cannot equal $1$ at $k+1$ consecutive positions. Otherwise, if these positions start at $t$, the difference identity for $j=t,\ldots,t+k-1$ gives
+\[
+ w_j-2w_{j+k}+w_{j+2k}=0.
+\]
+As each letter is either zero or one, $w_j=w_{j+k}=w_{j+2k}$. Thus the first two length-$k$ blocks starting at $t$ and $t+k$ agree letter by letter, contradicting $h(t)=1$.
+
+Partition the $L$ positions of $[a,b]$ into $\lfloor L/(k+1)\rfloor$ full groups of $k+1$ consecutive positions and a possible remainder. Every term is at least one, and each full group has a term at least two. Consequently
+\[
+ \sum_{i=a}^{b}h(i)\ \geq\ L+\left\lfloor\frac{L}{k+1}\right\rfloor.
+\]
+On the other hand, telescoping yields
+\[
+ \sum_{i=a}^{b}h(i)
+ =\sum_{i=b+1}^{b+k}f(i)-\sum_{i=a}^{a+k-1}f(i)
+ \leq k^2,
+\]
+because $L\geq k$ and $0\leq f(i)\leq k$. All the displayed indices are valid; in particular $b+k=n-3k+1\leq n-k$.
+
+Finally $L=(k-2)(k+1)+5$, so
+\[
+ L+\left\lfloor\frac{L}{k+1}\right\rfloor
+ \geq k^2-k+3+k-2=k^2+1,
+\]
+a contradiction. The calculation also holds for $k=1$ and $k=2$. This proves the theorem.
+\end{proof}
+
+\paragraph{Related work and scope.}
+The original proof in \cite{ejs} gives the bound $k^2+6k$ and the local sign-change construction used here. Grant \cite{grant} noted in 2010 that the upper bound was not best possible but a general improvement remained unknown; he established the matching quadratic order from the lower side and recorded exact values for small $k$ due to Shallit and Rampersad. The survey of Fici and Puzynina \cite{survey} still cites the $k^2+6k$ bound in its discussion of abelian-square factors. The improvement here is only in the linear term. We do not claim that $k^2+5k$ is optimal, that the leading coefficient of $k^2$ is sharp, or that the other questions in the thesis are resolved. No earlier general improved upper bound was identified in the sources checked.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the counting refinement of the sign-change argument, checked its endpoints, and prepared the manuscript.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical research agent independently checked the full proof, original formulation and related literature. No formal proof-assistant verification or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
