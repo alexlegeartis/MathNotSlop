@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Exact speed of a finite-memory walk perturbed at one extremum (2011)},pdfauthor={Alexey Kravatskiy}}
+\title{Exact speed of a finite-memory walk perturbed at one extremum (2011)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nearest-neighbour walk whose upward transition probability is $p$ when its current position is a weak maximum among the current and previous $L$ positions and $1/2$ elsewhere, the stationary probability of such a maximum is
+\[
+ \left[1+2(1-p)\left(\frac{2^L}{\binom{L}{\lfloor L/2\rfloor}}-1\right)\right]^{-1}.
+\]
+This proves the one-sided formula conjectured by Basak and Volkov, including the coefficient asymptotic to $\sqrt{2\pi L}$. The speed is consequently of order $L^{-1/2}$ when $p\ne1/2$, disproving their proposed universal logarithmic correction. Reflection also yields two parameter pairs with the same drift parameter but different speeds at every $L$.
+\end{abstract}
+
+\section{The question}
+
+Let $0<p,q<1$ and $L\ge1$ be an integer. In the model of Basak and Volkov~\cite{basakvolkov}, a nearest-neighbour walk $X_n$ on $\mathbb Z$ moves up with probability $p$ at a weak maximum among $X_n,\ldots,X_{\max(0,n-L)}$, with probability $q$ at a weak minimum, and with probability $1/2$ otherwise. The first step is fair. Write $\pi_L(\max;p,q)$ and $\pi_L(\min;p,q)$ for the stationary probabilities of the two extrema events in the length-$L$ increment chain. Their Lemma~1 establishes the almost-sure speed
+\[
+ \Delta_L(p,q)= (2p-1)\pi_L(\max;p,q)+(2q-1)\pi_L(\min;p,q).
+\]
+Their Theorem~2 gives transience precisely when $p+q\ne1$.
+
+In Section~4 of the December 2011 preprint (pp.~12--13), the authors conjecture the one-sided formula
+\[
+ \pi_L(\max;p,1/2)=\frac{1}{1+a_L(1-p)},\qquad a_L\sim L^{1/2}.
+\]
+\begin{slopquestion}
+\textquotedblleft{}it would be hence nice to obtain a rigorous proof of this asymptotic dependence.\textquotedblright{}
+\slopquestionsource{\href{https://arxiv.org/pdf/1112.0934v1\#page=13}{Basak and Volkov, Section~4, p.~13.}}
+\end{slopquestion}
+They also suggest a universal speed proportional to $(2L\log\log L)^{-1/2}$ for fixed transient parameters, and conjecture that the speed is not determined by $p+q-1$ alone. The following theorem answers all three linked propositions, with the precise square-root coefficient in the first: the literal unit-coefficient equivalence is replaced by $a_L\sim\sqrt{2\pi L}$.
+
+\section{The renewal formula}
+
+\begin{theorem}
+Define
+\[
+ b_L=2^{-L}\binom{L}{\lfloor L/2\rfloor},\qquad
+ a_L=2(b_L^{-1}-1).
+\]
+For every $L\ge1$ and $0<p<1$,
+\[
+ \pi_L(\max;p,1/2)=\frac1{1+(1-p)a_L},\qquad
+ \Delta_L(p,1/2)=\frac{2p-1}{1+(1-p)a_L}.
+\]
+Moreover $a_L\sim\sqrt{2\pi L}$, and
+\[
+ \lim_{L\to\infty}\sqrt L\,\Delta_L(p,1/2)
+ =\frac{2p-1}{(1-p)\sqrt{2\pi}}.
+\]
+By reflection, for $0<q<1$,
+\[
+ \pi_L(\min;1/2,q)=\frac1{1+qa_L},\qquad
+ \Delta_L(1/2,q)=\frac{2q-1}{1+qa_L}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $n\ge L$, let $A_n$ be the event that $X_n$ is at least as large as each of the previous $L$ positions. The reversed increment vector
+\[
+ Y_n=(X_n-X_{n-1},\ldots,X_{n-L+1}-X_{n-L})
+\]
+is an irreducible finite-state Markov chain: any prescribed sequence of $L$ new increments has probability bounded below by a positive constant. Its all-positive state has a self-loop, so it is aperiodic. The empirical frequency of $A_n$ converges almost surely to $\pi_L(\max;p,q)$.
+
+Fix $q=1/2$. Let $T_0$ be the first time $n\ge L$ at which $A_n$ holds, and let $T_{j+1}$ be the next such time strictly after $T_j$. These stopping times are finite: any run of $L$ consecutive positive increments forces a maximum, and conditional on any history the probability of such a run within the next $L$ steps is at least $\min(p,1/2)^L$. In particular the waiting times have a geometric tail on blocks of length $L$.
+
+At a time $t=T_j$, an upward step produces another maximum immediately, so the next return takes one step with probability $p$. If the first step is downward, write $S_i=X_{t+i}-X_t$ for $i\ge0$. Every position before $t$ still in the moving window is at most $X_t$. Thus for $1\le i\le L$ the event $A_{t+i}$ is equivalent to
+\[
+ S_i=\max_{0\le h\le i}S_h,
+\]
+because $t$ itself remains in the window. For $i>L$, the entire window lies after $t$, and the event is equivalent to
+\[
+ S_i=\max_{i-L\le h\le i}S_h.
+\]
+Both tests depend solely on the increments after $t$. Until the next maximum occurs, subsequent increments are fair since $q=1/2$.
+
+Let $D_L$ be the first time $i\ge1$ at which
+\[
+ S_i=\max_{\max(0,i-L)\le h\le i}S_h
+\]
+for a path starting with $S_0=0$, $S_1=-1$, and independent fair increments thereafter. It is at least two and has finite expectation by the same block argument. Conditional on the entire history up to $T_j$, the return interval $H_j=T_{j+1}-T_j$ has law
+\[
+ p\delta_1+(1-p)\mathcal L(D_L).
+\]
+Indeed, independent innovations generate the next excursion, and the criterion for its termination has just been shown to be independent of the history before $T_j$. This constant conditional law makes the successive intervals independent and identically distributed.
+
+Set temporarily $a_L=\mathbb E D_L-1$. Then $\mathbb E H_j=1+(1-p)a_L$. The strong law and renewal inversion imply that the frequency of visits to $A_n$ is $1/\mathbb E H_j$. More explicitly, $T_j/j\to\mathbb E H_j$, and sandwiching time $n$ between the last renewal before $n$ and the next one gives the reciprocal limit. Every weak maximum, including tied or consecutive maxima, is counted once. Comparing with the Markov-chain stationary frequency establishes the rational formula, with $a_L$ independent of $p$.
+
+To determine its value, take $p=q=1/2$. Reversed increments are then independent fair signs, and $A_n$ means all their partial sums are nonnegative. For terminal height $h\ge0$ of the same parity as $L$, the reflection principle gives the number of such paths as
+\[
+ \binom{L}{(L+h)/2}-\binom{L}{(L+h)/2+1}.
+\]
+Summing over admissible $h$ telescopes, so the probability is $b_L$. Hence $b_L^{-1}=1+a_L/2$, giving the asserted exact coefficient. The classical central binomial estimate yields $b_L\sim\sqrt{2/(\pi L)}$ for both parities, and consequently $a_L\sim\sqrt{2\pi L}$. For example, $a_1=a_2=2$.
+
+The original speed identity now gives the first speed formula and its limit. Reflecting the path by replacing $X_n$ with $-X_n$ exchanges maxima with minima, sends $(p,q)$ to $(1-q,1-p)$ and negates the speed. This proves the remaining formulas.
+\end{proof}
+
+\section{Consequences for the speed}
+
+At $(p,q)=(3/4,1/2)$ the theorem yields
+\[
+ \Delta_L(3/4,1/2)\sim \frac{2}{\sqrt{2\pi L}},
+ \qquad
+ \sqrt{2L\log\log L}\,\Delta_L(3/4,1/2)\longrightarrow+\infty .
+\]
+Thus the proposed universal logarithmic correction fails even for positive speed. This does not determine the asymptotic for the particular two-sided choice $p=q=0.6$ in the authors' Figure~2.
+
+For $0<r<1/2$ the pairs $(1/2+r,1/2)$ and $(1/2,1/2+r)$ both have $p+q-1=r$, but their speeds are respectively
+\[
+ \frac{2r}{1+(1/2-r)a_L},
+ \qquad
+ \frac{2r}{1+(1/2+r)a_L}.
+\]
+Since $a_L>0$, the first is strictly greater than the second at every $L\ge1$. The limits after multiplication by $\sqrt L$ also differ. Hence neither the finite-memory speed nor its leading coefficient in this family depends on the drift sum alone. No general two-sided stationary formula or estimate for the frequency of both extrema is asserted.
+
+\section{Related work}
+
+The original paper supplies the Markov-chain representation, speed identity and transience criterion, as well as the conjectured rational form. It uses regeneration at all-positive memory states in its drift comparison. Our argument instead renews the return intervals at every weak maximum when the minimum is unperturbed. The ballot count used for calibration is classical; see Feller~\cite{feller}, also cited by the original authors. For the weak maximum of $L$ increments its leading probability is $\sqrt{2/(\pi L)}$.
+
+Davis~\cite{davis} studies the corresponding perturbation at global extrema and its scaling limit. Kosygina and Zerner~\cite[Section 1.4]{kosygina} discuss the infinite-memory walk and its cookie representation in their survey of excited random walks. These are distinct from the fixed sliding-window return law calculated here.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, mathematical proof and related literature.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
