@@ -91,27 +91,40 @@ $$
 This companion estimate also requires no smoothness.
 
 ## Approximation from a finite tensor basis
-Divide each coordinate interval into $m$ equal subintervals. Let $P_i$ average the function over the subinterval containing coordinate $i$, holding the other coordinates fixed. These commuting orthogonal projections commute with the $E_j$ and satisfy $P_iE_i=E_iP_i=E_i$.
+Let $P_i$ average the function over the bin containing coordinate $i$ in a fixed partition of $[0,1]$, holding the other coordinates fixed. These commuting orthogonal projections commute with the $E_j$ and satisfy $P_iE_i=E_iP_i=E_i$; equal bin lengths are not needed.
 
-Every bounded convex univariate section has total variation at most $2$ on the interior, and every monotone section has variation at most $1$. For the one-dimensional grid projection $P_m$ this implies
-$$
-\|u-P_m u\|_2^2\le \|u-P_m u\|_1
-\le \frac{1}{m}\sum_I\operatorname{osc}_{\operatorname{int}I}(u)
-\le \frac{2}{m}.
-\tag{6}
-$$
-Here the sum of oscillations on disjoint interval interiors is bounded by the variation, by choosing pairs approximately attaining the oscillations and ordering them along the line.
+For finite $p$, set $\eta=\varepsilon^{\max(2,p)}$. For convex inputs use a geometrically graded partition. Put $\delta=\eta/(16d)$ and $h=\eta/8$. Keep the two endpoint bins $[0,\delta]$ and $[1-\delta,1]$. Starting at $a=\delta$, let each left-half interior bin end at $\min\{(1+h)a,1/2\}$, and reflect these bins about $1/2$. The total number of bins is
+$
+ m=2+2\left\lceil\frac{\log(1/(2\delta))}{\log(1+h)}\right\rceil
+ =O\bigl(\eta^{-1}\log(d/\eta)\bigr).
+$
+Bin boundaries have measure zero. For a section $u:[0,1]\to[0,1]$ of a bounded convex function and an interior bin $I=[a,b]$ of length $\ell=b-a$, let $\bar u_I$ be its mean. Since $|u-\bar u_I|\leq1$, Jensen's inequality, local absolute continuity, and Tonelli's theorem give
+$
+\begin{aligned}
+ \int_I|u-\bar u_I|^2
+ &\leq \frac1\ell\int_I\int_I|u(s)-u(t)|\,ds\,dt\\
+ &\leq \int_a^b\frac{2(r-a)(b-r)}{\ell}|u'(r)|\,dr .
+\end{aligned}
+$
+The coefficient is bounded by $\ell/2$. For a left-half bin, $\ell\leq ha$ and $r(1-r)\geq a/2$, so it is bounded by $hr(1-r)$. Reflection gives the same estimate in the right half. Each endpoint bin contributes at most $\delta$ directly from the range constraint; no regularity at the endpoints is required. Integrating over the remaining coordinates, then summing and using (2), we obtain
+$
+ \sum_i\|f-P_if\|_2^2
+ \leq 2d\delta+h\int\sum_i x_i(1-x_i)|\partial_i f(x)|\,d\mu(x)
+ \leq 2d\delta+h=\eta/4 .
+ \tag{6}
+$
+For monotone inputs retain $m=\lceil 8d/\eta\rceil$ equal bins. Each monotone section has variation at most $1$; the squared averaging error is bounded by the $L^1$ error, which is at most $m^{-1}$ times the sum of its bin oscillations, hence at most $1/m$. In particular the sum of the coordinate errors is at most $2d/m\leq\eta/4$.
 
 Put $P=\prod_iP_i$, and let $Q_k$ be the orthogonal projection onto the components $f_S$ with $|S|\le k$. Then
-$$
-\|f-Pf\|_2^2\le\sum_i\|f-P_if\|_2^2\le2d/m,
-\qquad \|f-Q_kf\|_2^2\le T(f)/(k+1).
-$$
-The second error vanishes for $k=d$. The projections $P,Q_k$ commute, so
-$$
-\|f-PQ_kf\|_2^2\le 2d/m+T(f)/(k+1),
-\tag{7}
-$$
+$
+ \|f-Pf\|_2^2\leq\sum_i\|f-P_if\|_2^2\leq\eta/4,
+ \qquad \|f-Q_kf\|_2^2\leq T(f)/(k+1).
+$
+The second error vanishes for $k=d$. Set $B_d=1$ for convex inputs or $B_d=\sqrt{d/12}$ for monotone inputs, and choose $k=\min\{d,\lceil4B_d/\eta\rceil\}$. The projections $P,Q_k$ commute, so
+$
+ \|f-PQ_kf\|_2^2\leq\eta/4+T(f)/(k+1)\leq\eta/2,
+ \tag{7}
+$
 with the second term omitted for $k=d$. Indeed, $(I-P)f$ and $P(I-Q_k)f$ are orthogonal.
 
 In one coordinate, the grid-step space is spanned by the constant function $1$ and an orthonormal family of $m-1$ bounded zero-mean functions. Tensor products with at most $k$ nonconstant factors form an orthonormal basis $\{\phi_j\}_{j=1}^N$ of the range of $PQ_k$, where
@@ -121,13 +134,6 @@ N=\sum_{j=0}^k\binom dj(m-1)^j .
 $$
 This low-active-coordinate approximation is the same general mechanism as the Haar approximation used by Kunsch for monotone inputs [Kunsch (2019)](https://doi.org/10.1016/j.jat.2019.01.003). Equation (4) supplies the bound specific to bounded convex inputs.
 
-For finite $p$, set $\eta=\varepsilon^{\max(2,p)}$, and $B_d=1$ for convex inputs or $B_d=\sqrt{d/12}$ for monotone inputs. Choose
-$$
-m=\left\lceil8d/\eta\right\rceil,\qquad
-k=\min\{d,\lceil4B_d/\eta\rceil\}.
-$$
-Equation (7) bounds the squared approximation error by $\eta/2$.
-
 ### Deterministic arbitrary-linear information
 Query the $N$ linear functionals
 $$
@@ -135,7 +141,7 @@ c_j(f)=\int f(x)\phi_j(x)\,d\mu(x)
 $$
 and form $g=\sum_j c_j(f)\phi_j=PQ_kf$. These functionals are bounded on $L^p$, because the basis functions are bounded. Apply the clipping map $\chi(t)=\min(1,\max(0,t))$ pointwise. It cannot increase the error from $f\in[0,1]$. For $p\le2$ the $L^p$ norm is bounded by the $L^2$ norm. For $p>2$ the pointwise clipped error is at most $1$, so its $p$th power is bounded by its square. In both cases $\|f-\chi(g)\|_p\le\varepsilon$.
 
-For fixed $p,\varepsilon$, $m=O_{p,\varepsilon}(d)$ and $k=O_{p,\varepsilon}(1)$ for convex inputs, whereas $k=O_{p,\varepsilon}(\sqrt d)$ for monotone inputs. The bound $N\le(k+1)(dm)^k$ proves the respective polynomial and subexponential growth.
+For convex inputs $m=O_{p,\varepsilon}(\log(2d))$ and $k=\min\{d,\lceil4/\eta\rceil\}$; thus $N\leq(k+1)(dm)^k=O_{p,\varepsilon}((d\log(2d))^k)$. One may use the smaller of this graded partition and the uniform partition with $\lceil 8d/\eta\rceil$ bins, for which the bounded convex section variation is at most $2$. For monotone inputs $m=O_{p,\varepsilon}(d)$ and $k=O_{p,\varepsilon}(\sqrt d)$, so the bound remains $\exp(O_{p,\varepsilon}(\sqrt d\log(2d)))$.
 
 ### Randomized point information
 Take $n=\lceil 2N/\eta\rceil$ independent uniform points $X_1,\ldots,X_n$. Using the same $n$ point evaluations for every coefficient, set
@@ -189,7 +195,7 @@ Ferreira Pinto Jr., Marcussen, Mossel and Nadimpalli [Ferreira Pinto Jr. et al. 
 The contribution here is the dimension-free bound (4), and its use to settle the bounded convex approximation problem for every finite $p$ in both stated information models, together with the supremum-norm distinction. In particular the deterministic point-information lower bound of [Hinrichs–Novak–Woźniakowski (2011; arXiv version, p. 3)](https://arxiv.org/pdf/1011.3680v1#page=3) is not contradicted.
 
 ## AI Usage
-OpenAI Dot developed the weighted coordinate-influence argument, its approximation consequences and the supremum-norm lower bounds, and prepared this note.
+OpenAI Dot developed the weighted coordinate-influence argument, its approximation consequences and the supremum-norm lower bounds, and prepared this note. A subsequent OpenAI Dot research pass developed the graded partition refinement of the convex upper bound.
 
 ## AI Reviewers
-An independent OpenAI Dot mathematical reviewer checked the original question, the weighted variation estimate, tensor projection and coefficient estimates, adaptive lower bounds, and the relation to earlier approximation and learning results.
+An independent OpenAI Dot mathematical reviewer checked the original question, the weighted variation estimate, tensor projection and coefficient estimates, adaptive lower bounds, and the relation to earlier approximation and learning results. A separate independent OpenAI Dot reviewer verified the graded partition, its coordinate projection error, and the unchanged coefficient-estimation guarantees.

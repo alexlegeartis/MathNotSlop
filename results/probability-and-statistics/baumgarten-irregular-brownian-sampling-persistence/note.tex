@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={An exact criterion for Brownian persistence on irregular sampling grids (2013)},pdfauthor={Alexey Kravatskiy}}
+\title{An Exact Criterion for Brownian Persistence on Irregular Sampling Grids (2013)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot; independently reviewed.}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an arbitrary deterministic sequence of positive Brownian sampling times tending to infinity, we characterize exactly when the persistence probability has exponent $-1/2$ relative to the final sampling time. The maximum logarithmic time must be asymptotic to the final logarithmic time, and the total length of neighboring logarithmic gaps bounded away from zero must be negligible relative to the logarithmic span. A quantitative lower bound obtained from the positive Ornstein--Uhlenbeck process conditioned by its ground state proves necessity; a compressed-semigroup norm estimate proves sufficiency. The result includes nonmonotone grids and repeated times, and answers Baumgarten's 2013 question.
+\end{abstract}
+\section*{Original question}
+Baumgarten \cite[p.~129, Chapter~6]{baumgarten} asks for which functions $\kappa$ tending to infinity the probability that a standard Brownian motion satisfies $B_{\kappa(n)}\leq1$ for every $n\leq N$ is $\kappa(N)^{-1/2+o(1)}$. This is separate from the preceding conjecture about weighted sums and from the question about the exponent on a uniform logarithmic grid.
+
+\section*{Criterion}
+Let $a_n>0$ with $a_n\to\infty$; write the distinct numbers $\log a_1,\ldots,\log a_N$ in increasing order as $t_0<\cdots<t_m$. For large $N$ put $T_N=t_m-t_0$, $d_j=t_j-t_{j-1}$, $A_N=t_m$ and $u_N=\log a_N$. Set
+\[
+ H_N(\epsilon)=\sum_{d_j\geq\epsilon}d_j.
+\]
+For every fixed real $b$, the following are equivalent:
+\begin{enumerate}
+\item $\Pr(B_{a_n}\leq b,\ 1\leq n\leq N)=a_N^{-1/2+o(1)}$.
+\item $A_N/u_N\to1$ and $H_N(\epsilon)/T_N\to0$ for every $\epsilon>0$.
+\item $A_N/u_N\to1$ and $T_N^{-1}\sum_j d_j\min(d_j,1)\to0$.
+\end{enumerate}
+In particular the first condition in (2) is automatic for nondecreasing times. The condition concerns the fraction of the logarithmic span occupied by large gaps; the largest gap need not tend to zero. Finite repeated observations make no difference. Taking $a_n=\kappa(n)$ and $b=1$ gives the requested characterization. If zero sampling times are permitted, their finitely many observations may simply be discarded at barrier $1$.
+
+\section*{Upper bound}
+The process $U(t)=-e^{-t/2}B(e^t)$ is stationary Ornstein--Uhlenbeck, with standard normal law $\gamma$ and transition density $p_d(x,y)$ of mean $rx$ and variance $1-r^2$, $r=e^{-d/2}$. Its sign samples correspond to Brownian zero-barrier samples. Repeats can be removed and the remaining log times sorted. Stationarity eliminates the initial log time.
+
+Let $P_d$ be the OU semigroup on $L^2(\gamma)$, and $Q_d$ its compression to functions supported on $(0,\infty)$. This is a selfadjoint positive semidefinite contraction: detailed balance gives symmetry, and $P_d=P_{d/2}^2$ gives positivity. Write $r_d=\|Q_d\|$ and $f(d)=-\log r_d$. For any finite ordered grid of span $T=\sum_jd_j$, its zero-barrier survival probability $P$ satisfies
+\[
+ P=\langle 1_+,Q_{d_1}\cdots Q_{d_m}1_+\rangle
+ \leq \tfrac12\prod_jr_{d_j}.
+ \tag{1}
+\]
+Here $1_+$ is the indicator of the positive half-line. The factors need not commute.
+
+We recall the dense-grid limit $f(d)/d\to1/2$, for which general results are known \cite{am,ffm}; the following short proof suffices in this case. For $g(x)=x_+$, $Q_dg(x)\geq e^{-d/2}g(x)$ on $x>0$, so $r_d\geq e^{-d/2}$. Let $d_i\downarrow0$ realize the lower limit of $(1-r_{d_i})/d_i$, and choose unit vectors $v_i$ supported on the positive half-line with $\langle v_i,P_{d_i}v_i\rangle\geq r_{d_i}-d_i^2$. Writing their coefficients $a_{ki}$ in the orthonormal probabilists' Hermite basis, whose eigenvalues under $P_d$ are $e^{-kd/2}$, gives
+\[
+ E_i=\sum_{k\geq0}\frac{1-e^{-kd_i/2}}{d_i}|a_{ki}|^2
+ \leq \frac{1-r_{d_i}}{d_i}+d_i\leq \tfrac12+d_i.
+\]
+For each $K\geq1$ the coefficient tail has upper limit at most $1/K$. Indeed monotonicity of the weights bounds the tail by $(1/2+d_i)d_i/(1-e^{-Kd_i/2})$. Diagonal extraction of the finitely many low coefficients and this tail estimate give strong convergence along a subsequence to a unit vector $v$ supported on the positive half-line. If $a_k$ are its coefficients, finite-sum limits yield
+\[
+ \liminf_i E_i\geq\tfrac12\sum_k k|a_k|^2.
+\]
+In particular the sum is finite. Differentiating Hermite truncations, using $H_k'=\sqrt{k}H_{k-1}$, shows that $v$ has Gaussian weak derivative with $\int |v'|^2d\gamma=\sum k|a_k|^2$. The Gaussian density is bounded and bounded below on compact intervals, so $v$ is locally Sobolev and has trace zero at the origin. Its odd extension $w(x)=v(x)-v(-x)$ has squared norm $2$ and derivative energy twice that of $v$. Gaussian Poincaré gives $\int |w'|^2d\gamma\geq2$. Thus $\liminf_i E_i\geq1/2$. The near-optimizer error is bounded by $d_i$, proving $(1-r_d)/d\to1/2$ and consequently $f(d)/d\to1/2$.
+
+\section*{Lower bound for arbitrary gaps}
+For $x,y>0$ the OU density killed at zero is
+\[
+ k_d(x,y)=p_d(x,y)-p_d(x,-y).
+\]
+Indeed OU started at $x$ has the law of $e^{-t/2}(x+W(e^t-1))$ with standard Brownian motion $W$; reflection gives the formula. Its positive ground state $h(x)=x$ satisfies $\int_0^\infty k_d(x,y)y\,dy=e^{-d/2}x$, by reflection and the unrestricted Gaussian mean. Therefore
+\[
+ R_d(x,dy)=e^{d/2}\frac yx k_d(x,y)\,dy
+\]
+is a Markov kernel. Reversibility of $k_d$ with respect to $\gamma$ shows that every $R_d$ preserves the probability measure $\pi(dx)=2x^2\gamma(dx)$ on the positive half-line.
+
+Start $Y_0$ with law $\pi$ and let $Y_j$ evolve via $R_{d_j}$. Every $Y_j$ has marginal $\pi$, even for heterogeneous gaps. The unrestricted-to-killed density ratio is
+\[
+ b_d(x,y)=\frac{p_d(x,y)}{k_d(x,y)}
+ =\frac1{1-\exp(-2rxy/(1-r^2))}>1 .
+\]
+Substitution into the grid-survival integral and cancellation of the successive $x/y$ factors yield
+\[
+ P=\tfrac12 e^{-T/2}\mathbb E\left[\frac1{Y_0Y_m}
+                    \prod_{j=1}^m b_{d_j}(Y_{j-1},Y_j)\right].
+ \tag{2}
+\]
+The expectation is finite because it equals $2e^{T/2}P$. The logarithms of both endpoint variables are integrable under $\pi$. Each $\log b_d$ is also integrable, since $1-e^{-z}\geq(1-e^{-1})\min(z,1)$ for $z>0$ and hence
+$\log b_d(x,y)\leq C_d+(-\log x)_++(-\log y)_+$.
+
+Jensen's inequality for the logarithm in (2) gives
+\[
+ \log P\geq-T/2+C_0+\sum_j\mathbb E\log b_{d_j}(Y_{j-1},Y_j),
+ \quad C_0=-\log 2-2\mathbb E_\pi\log Y.
+ \tag{3}
+\]
+Choose $M>0$ with $\pi((0,M])\geq3/4$. The probability that both variables of any adjacent pair are at most $M$ is at least $1/2$. On this event
+\[
+ \log b_d\geq L(d):=-\log\!\left(1-\exp[-2e^{-d/2}M^2/(1-e^{-d})]\right).
+\]
+This is continuous and strictly positive on $(0,\infty)$ and $L(d)=d/2-\log(2M^2)+o(1)$ as $d\to\infty$. Hence, for every $\epsilon>0$, $\inf_{d\geq\epsilon}L(d)/d>0$. With $c_\epsilon$ equal to half this infimum, (3) implies
+\[
+ \log P\geq -T/2+C_0+c_\epsilon\sum_{d_j\geq\epsilon}d_j.
+ \tag{4}
+\]
+The same stationary marginal at every index, not independence of adjacent pairs, is the only probabilistic input in this estimate.
+
+\section*{Fixed barriers}
+The global minimum $a_*=\min_n a_n>0$ is attained and is the smallest sample for all sufficiently large $N$. Put $P_b(N)=\Pr(B_{a_n}\leq b,\ n\leq N)$. Translation of the scalar normal $B(a_*)$ by $-b$, independently of future increments, gives
+\[
+ P_b(N)=\mathbb E\left[1_{\{B_{a_n}\leq0,\ n\leq N\}}
+ \exp(-bB(a_*)/a_*-b^2/(2a_*))\right].
+\]
+Hölder's inequality and the Gaussian moment formula give for $p>1$
+\[
+ P_b(N)\leq P_0(N)^{1-1/p}\exp((p-1)b^2/(2a_*)).
+\]
+The inverse translation gives the same inequality with $P_0$ and $P_b$ interchanged. By (4), $-\log P_0(N)\leq T_N/2-C_0$. Taking $p=\max(2,\sqrt{T_N})$ in the two inequalities shows $-\log P_b(N)=O(T_N)$ and
+\[
+ \log P_b(N)=\log P_0(N)+O(\sqrt{T_N}+1).
+ \tag{5}
+\]
+The constants may depend on $b,a_*$, but not on the grid.
+
+\section*{Conclusion}
+For large $N$, $T_N=A_N-\log a_*$, and $A_N,u_N,T_N$ all tend to infinity. Suppose (2) of the criterion holds. By (4) the lower limit of $\log P_0(N)/T_N$ is at least $-1/2$. Given $\eta>0$, choose $\epsilon>0$ with $f(d)\geq(1/2-\eta)d$ on $0<d<\epsilon$. The sum of these small gaps is $T_N-H_N(\epsilon)=T_N-o(T_N)$. Since $f(d)\geq0$, (1) gives an upper limit at most $-1/2+\eta$. Letting $\eta$ decrease to zero proves convergence, and (5) and $A_N/u_N\to1$ give (1) of the criterion.
+
+Conversely, assume (1) of the criterion. For each $N$ choose $k_N\leq N$ with $a_{k_N}=\max_{n\leq N}a_n$. As $N\to\infty$, $k_N\to\infty$. The events defining $P_b(N)$ are nested regardless of the ordering of the times. Applying the assumed exponent at both $N$ and $k_N$ yields
+\[
+ (1+o(1))u_N=-2\log P_b(N)\geq
+ -2\log P_b(k_N)=(1+o(1))A_N.
+\]
+Because $u_N\leq A_N$, this proves $A_N/u_N\to1$. Hence $\log P_0(N)/T_N\to-1/2$ by (5); (4) now forces $H_N(\epsilon)/T_N\to0$ for every $\epsilon>0$.
+
+Finally for $0<\epsilon<1$,
+\[
+ \frac1{T_N}\sum_jd_j\min(d_j,1)
+ \leq \epsilon+\frac{H_N(\epsilon)}{T_N};
+\]
+conversely the left side is at least $\min(\epsilon,1)H_N(\epsilon)/T_N$ for every $\epsilon>0$. This proves the equivalence with (3) and completes the proof.
+
+\section*{Relation to earlier work}
+Aurzada and Baumgarten \cite{ab}, and Baumgarten's thesis \cite[Remarks~2.2.3, 2.2.13 and Theorem~2.2.28]{baumgarten}, establish polynomial and subexponential sufficient conditions, staircase obstructions, and the integral-operator formulation on a fixed geometric grid. Uniform-grid persistence and its corrections were studied by Majumdar, Bray and Ehrhardt \cite{mbe,ebm}. The dense-spacing exponent itself is known from Aurzada and Mukherjee \cite[Remarks~3.8--3.9]{am} and Feldheim, Feldheim and Mukherjee \cite[Theorem~5(II) and Remark~6]{ffm}; Mendon\c{c}a and Smii \cite[Corollary~5.7]{ms} use the latter result and consider a different stable-OU conjecture. The present contribution is the necessity and sufficiency for arbitrary deterministic grids, especially the uniform gain (4) for large gaps. The OU ground-state transform is classical, and no new result on the uniform-spacing exponent is claimed.
+\section*{AI Usage}
+OpenAI Dot developed the mathematical argument and prepared the exposition.
+\section*{AI Reviewers}
+A different OpenAI Dot research agent independently checked the original statement, the complete proof, and scoped priority.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
