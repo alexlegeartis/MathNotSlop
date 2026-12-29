@@ -44,7 +44,7 @@ Fix $n\ge1$ and arbitrary nonnegative numbers $x_1,\ldots,x_{n+1}$. Write $s=\su
 
 $$
 g(s)\le\prod_{i=1}^{n+1}g(s_i)^{1/n}.
- \label{eq:leave-out}
+ \qquad (1)
 $$
 
 If $s=0$, both sides are one. If $g(s)=0$, the inequality is immediate. Otherwise $s>0$, $H(s)<\infty$, and monotonicity of $H(u)/u$ gives
@@ -53,19 +53,19 @@ $$
 H(s_i)\le\frac{s_i}{s}H(s).
 $$
 
-This holds also for $s_i=0$ because $H(0)=0$. Since $\sum_i s_i=ns$, summation gives $\sum_i H(s_i)\le nH(s)$, proving [\[eq:leave-out\]](#eq:leave-out){reference-type="eqref" reference="eq:leave-out"} by exponentiation.
+This holds also for $s_i=0$ because $H(0)=0$. Since $\sum_i s_i=ns$, summation gives $\sum_i H(s_i)\le nH(s)$, proving (1) by exponentiation.
 
 We use the following instance of Finner's generalized Hölder inequality ([Finner (1992)](https://doi.org/10.1214/aop/1176989534); [Bennett and Tao (2024)](https://doi.org/10.1112/plms.12633)). For independent random variables $Y_1,\ldots,Y_{n+1}$, suppose that each bounded nonnegative measurable function $f_i$ depends only on the coordinates with indices different from $i$. Then
 
 $$
 \mathbb E\prod_{i=1}^{n+1} f_i^{1/n}
  \le\prod_{i=1}^{n+1}(\mathbb E f_i)^{1/n}.
- \label{eq:holder}
+ \qquad (2)
 $$
 
-For completeness, integrate the product successively in the independent coordinates. When integrating coordinate $j$, the factor with index $j$ is independent of that coordinate; apply ordinary Hölder with $n$ equal exponents $n$ to the remaining factors. In each factor this replaces the underlying function $f_i$ by its integral in the coordinate just integrated, retaining its exponent $1/n$. At each subsequent step the factor with the current coordinate's index is still independent of that coordinate. Tonelli's theorem justifies the successive integrals. After all $n+1$ coordinates are integrated this is [\[eq:holder\]](#eq:holder){reference-type="eqref" reference="eq:holder"}; for $n=1$ it is independence.
+For completeness, integrate the product successively in the independent coordinates. When integrating coordinate $j$, the factor with index $j$ is independent of that coordinate; apply ordinary Hölder with $n$ equal exponents $n$ to the remaining factors. In each factor this replaces the underlying function $f_i$ by its integral in the coordinate just integrated, retaining its exponent $1/n$. At each subsequent step the factor with the current coordinate's index is still independent of that coordinate. Tonelli's theorem justifies the successive integrals. After all $n+1$ coordinates are integrated this is (2); for $n=1$ it is independence.
 
-Applying [\[eq:leave-out\]](#eq:leave-out){reference-type="eqref" reference="eq:leave-out"} and [\[eq:holder\]](#eq:holder){reference-type="eqref" reference="eq:holder"} with $Y_i=X_i$ and $f_i=g\!\left(\sum_{j\ne i}X_j\right)$ gives
+Applying (1) and (2) with $Y_i=X_i$ and $f_i=g\!\left(\sum_{j\ne i}X_j\right)$ gives
 
 $$
 \begin{aligned}
@@ -95,7 +95,7 @@ The function $H_T$ is nondecreasing, starts at zero and tends to infinity, so th
 
 ## Related Work
 
-As reported by Badía and Sangüesa ([Badía and Sangüesa (2007/2008)](https://doi.org/10.1017/S0269964808000016)), Esary, Marshall and Proschan ([Esary, Marshall and Proschan (1973)](https://doi.org/10.1214/aop/1176996891)) already established discrete IFRA at deterministic observation times (Lemma 4.1) and when the independent observation time has the stronger IFR property (Theorem 5.2(a)). The homogeneous Poisson case also predates the present work. Badía and Sangüesa ([Badía and Sangüesa (2007/2008)](https://doi.org/10.1017/S0269964808000016)) prove IFRA preservation under likelihood-ratio ordering of the arrival times, including their technical assumption of no common time-distribution jumps. The proof above removes these restrictions. It uses the classical product-space Hölder inequality of Finner ([Finner (1992)](https://doi.org/10.1214/aop/1176989534)), also described in Remark 2.3 of Bennett and Tao ([Bennett and Tao (2024)](https://doi.org/10.1112/plms.12633)). The innovation is the comparison [\[eq:leave-out\]](#eq:leave-out){reference-type="eqref" reference="eq:leave-out"} for the general IFRA survival and its application to independent renewal counts; we make no claim of novelty for the Hölder inequality, the previously established special cases, or preservation of decreasing failure rate average. The full 1973 text and the full 1992 application section could not be retrieved, so the original attribution rests on the verified primary 2007 and 2011 restatements.
+As reported by Badía and Sangüesa ([Badía and Sangüesa (2007/2008)](https://doi.org/10.1017/S0269964808000016)), Esary, Marshall and Proschan ([Esary, Marshall and Proschan (1973)](https://doi.org/10.1214/aop/1176996891)) already established discrete IFRA at deterministic observation times (Lemma 4.1) and when the independent observation time has the stronger IFR property (Theorem 5.2(a)). The homogeneous Poisson case also predates the present work. Badía and Sangüesa ([Badía and Sangüesa (2007/2008)](https://doi.org/10.1017/S0269964808000016)) prove IFRA preservation under likelihood-ratio ordering of the arrival times, including their technical assumption of no common time-distribution jumps. The proof above removes these restrictions. It uses the classical product-space Hölder inequality of Finner ([Finner (1992)](https://doi.org/10.1214/aop/1176989534)), also described in Remark 2.3 of Bennett and Tao ([Bennett and Tao (2024)](https://doi.org/10.1112/plms.12633)). The innovation is the comparison (1) for the general IFRA survival and its application to independent renewal counts; we make no claim of novelty for the Hölder inequality, the previously established special cases, or preservation of decreasing failure rate average. The full 1973 text and the full 1992 application section could not be retrieved, so the original attribution rests on the verified primary 2007 and 2011 restatements.
 
 ## AI Usage
 
