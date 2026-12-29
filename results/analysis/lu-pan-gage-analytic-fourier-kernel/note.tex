@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{A Fourier-kernel proof of the Gage inequality (2004)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lu and Pan asked in 2004 for a proof of Gage's isoperimetric inequality
+using mathematical analysis. We give such a proof for every strictly
+positive periodic $C^2$ support function with strictly positive radius
+of curvature, without a symmetry assumption. A pointwise bound on an
+explicit Fourier kernel yields the inequality and its classical
+equality condition by a weighted quadratic estimate.
+\end{abstract}
+
+\section{The original question}
+
+In their 2004 note, Lu and Pan \cite[pp.~4--5, (3.3)--(3.4)]{LP2004}
+formulate Gage's inequality in terms of a $2\pi$-periodic real function
+$p\in C^2(\mathbb R)$ with $p>0$ and $p+p''>0$. They ask for
+\begin{slopquestion}
+\textquotedblleft{}a mathematical analysis proof of this conjecture.\textquotedblright{}
+\slopquestionsource{Lu and Pan \cite[p.~5]{LP2004}}
+\end{slopquestion}
+The statement and its equality case are classical geometric results;
+the question concerns the method of proof.
+
+\begin{theorem}
+Under the above hypotheses,
+\[
+ \left(\int_0^{2\pi} p(p+p'')\,d\theta\right)
+ \left(\int_0^{2\pi}\frac{d\theta}{p+p''}\right)
+ \geq 2\pi\int_0^{2\pi}p\,d\theta,
+\]
+with equality if and only if $p+p''$ is constant.
+\end{theorem}
+
+\section{Analytic proof}
+
+Write $d\mu=d\theta/(2\pi)$ on the circle. Since the assertion is
+homogeneous in $p$, divide $p$ by its positive mean, so that
+$\int p\,d\mu=1$. Set $\rho=p+p''$. For a function $h$ on the circle
+write $\widehat h(n)=\int h(\theta)e^{-in\theta}\,d\mu(\theta)$.
+Periodicity and two integrations by parts give
+\[
+ \widehat\rho(n)=(1-n^2)\widehat p(n),\qquad
+ \widehat\rho(0)=1,\quad \widehat\rho(\pm1)=0.
+\]
+By Parseval's identity,
+\[
+ \int p\rho\,d\mu=1-E,\qquad
+ E=\sum_{|n|\geq2}\frac{|\widehat\rho(n)|^2}{n^2-1}.
+\]
+Define the harmonic mean $H=(\int\rho^{-1}\,d\mu)^{-1}$.
+Strict positivity and continuity of $\rho$ ensure that $H>0$.
+Cauchy--Schwarz gives $H\leq1$, with equality only if $\rho$ is
+constant. The desired inequality after normalization is $E\leq1-H$.
+
+Consider the continuous periodic kernel
+\[
+ K(t)=1+\frac12\cos t-(\pi-t)\sin t,\qquad 0\leq t\leq2\pi.
+\]
+It is even on the circle. Its Fourier coefficients are
+\[
+ \widehat K(n)=
+ \begin{cases}
+ (n^2-1)^{-1},& |n|\geq2,\\
+ 0,& n=0,\pm1.
+ \end{cases}
+\]
+Indeed, on the open interval $K''+K=1+2\cos t$, and the derivative
+has a jump of $-2\pi$ at the periodic seam. Thus the distribution
+$K''+K$ is $1+2\cos t-2\pi\delta_0$, where $\delta_0$ is unit point
+mass relative to ordinary Lebesgue measure. Its normalized Fourier
+coefficients are zero for $n=0,\pm1$, and $-1$ otherwise, proving
+the formula except at $n=\pm1$. Evenness and integration by parts
+give
+\[
+ \int K(t)\cos t\,d\mu(t)
+ =\tfrac14-\frac1{4\pi}
+ \int_0^{2\pi}(\pi-t)\sin(2t)\,dt=0,
+\]
+so the remaining coefficients vanish as well. The Fourier series of $K$
+converges absolutely and represents $K$.
+
+The key estimate is
+\begin{equation}\label{eq:kernel}
+ |K(t)|\leq 1+\tfrac12\cos t,
+\end{equation}
+with strict inequality except at $0,\pi$ modulo $2\pi$.
+The upper bound follows from $(\pi-t)\sin t\geq0$. For the lower
+bound, let $q(t)=(\pi-t)\sin t-\cos t$. On $[0,\pi]$ its derivative
+is $(\pi-t)\cos t$, so its maximum is $q(\pi/2)=\pi/2<2$.
+Reflection about $\pi$ gives the same bound on the other half.
+Hence $K(t)>-1-\tfrac12\cos t$, proving \eqref{eq:kernel} and its
+strictness statement.
+
+Let
+\[
+ J(\theta)=\int|K(\theta-\phi)|\rho(\phi)\,d\mu(\phi).
+\]
+Since $\widehat\rho(\pm1)=0$ and $\int\rho\,d\mu=1$,
+the integral of $1+\tfrac12\cos(\theta-\phi)$ against
+$\rho(\phi)d\mu(\phi)$ is exactly one. The strictness in
+\eqref{eq:kernel}, together with $\rho>0$, gives $J(\theta)<1$
+at every $\theta$. Continuity of $J$ on the compact circle therefore
+gives $M:=\max_\theta J(\theta)<1$.
+
+Set $u=1-H/\rho$. Then
+\[
+ \int u^2\rho\,d\mu=1-H.
+\]
+The nonzero Fourier coefficients of $u\rho=\rho-H$ are those of
+$\rho$. Since $\widehat K(0)=0$, the absolutely convergent Fourier
+series yields
+\[
+ E=\iint K(\theta-\phi)u(\theta)u(\phi)
+       \rho(\theta)\rho(\phi)\,d\mu(\theta)d\mu(\phi).
+\]
+Using $2|ab|\leq a^2+b^2$ and the evenness of $K$, we obtain
+\[
+ E\leq\int J(\theta)u(\theta)^2\rho(\theta)\,d\mu(\theta)
+   \leq M(1-H)\leq1-H.
+\]
+If $\rho$ is nonconstant, $1-H>0$ and $M<1$, so the inequality
+is strict. If $\rho$ is constant, its normalized value is one,
+$E=0$ and $H=1$, giving equality. Restoring the original scale
+completes the proof.
+
+\section{Related work}
+
+Gage proved the geometric inequality in 1983 \cite{Gage1983}.
+Green and Osher \cite{GO1999} established a geometric
+generalization, which Lu and Pan explicitly cite. Gao, Pan and Yang
+\cite[Theorems 2.1--2.2, Theorem 3.1 and Remark 1]{GPY2015}
+gave the equality characterization for Green--Osher's inequality
+and its Gage specialization. A 2018 report of Pan's lecture
+\cite{PanLecture2018} records the analytic-proof question again.
+Ma \cite{Ma2025} subsequently gave a purely analytic proof of the
+Wulff--Gage inequality, and hence of Gage's inequality, in the
+origin-symmetric case, as stated in the published abstract.
+The proof above uses no symmetry assumption on $p$ or $\rho$ and
+no geometric inequality. Its contribution is a self-contained
+analytic method in the full class posed by Lu and Pan, not a new
+inequality or equality characterization.
+
+\section*{AI Usage}
+OpenAI Dot developed the Fourier-kernel argument and prepared the
+manuscript.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the
+historical question, proof and relevant literature. No human peer
+review or formal verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

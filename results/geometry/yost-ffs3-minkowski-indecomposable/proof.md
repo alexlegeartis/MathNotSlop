@@ -49,6 +49,6 @@ If U nonconstant, if necessary reverse all inequalities by replacing λ by 1−�
 Thus all λ are a single c∈[0,1]. The graph is connected, so q_v=cv+a fixed vector a for every v, and r_v=(1−c)v−a. To show Q itself consists of convex hull of q_v, note every linear functional w is maximized on P at some vertex v, whose decomposition v=q_v+r_v realizes maxima in each summand since h_P=h_Q+h_R. Hence h_Q(w)=max_v⟨q_v,w⟩ for every w, and similarly R. Therefore Q=cP+a and R=(1−c)P−a, only trivial decomposition. ∎
 
 
-**Scope.** The 2018 paper describes FFS3 as the remaining problem for ≤16 edges at that time; we do not assert the completeness of that enumeration or a general decision algorithm. Classical edge-map method of Przesławski and Yost credited.
+**Scope.** The 2018 paper describes FFS3 as the remaining problem for ≤16 edges at that time; we do not assert the completeness of that enumeration or a general decision algorithm. Classical edge-map method of Przesławski and Yost credited. [Keito Takeyama's earlier report](https://doi.org/10.5281/zenodo.25076008), released 10 December 2026 and archived 11 December, resolves the same full conjecture via alternating normal relations and a sign-nonsingular minor of facet-support equations. The proof here is an independently developed alternative, not the first resolution.
 
 **AI Usage.** OpenAI Dot derived the quadrilateral order property and contradiction. **AI Reviewers.** Separate OpenAI Dot checked primary graph, proof and scope. No human or formal checking claimed.
