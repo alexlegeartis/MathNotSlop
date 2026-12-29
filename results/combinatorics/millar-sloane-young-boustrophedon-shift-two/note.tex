@@ -1,0 +1,71 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\title{A permutation interpretation of the shift-two boustrophedon eigen-sequence (1996)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Millar, Sloane and Young asked for a combinatorial interpretation of the lexicographically earliest nonnegative integer sequence beginning with $1$ whose boustrophedon transform is its shift by two. We interpret the sequence as counting ordinary permutations whose right-to-left maxima occur in pairs with alternating intervening words and no gaps between pairs.
+\end{abstract}
+
+\section{The question}
+In Example 4 of \cite[p.~52]{millar1996}, Millar, Sloane and Young asked for a combinatorial interpretation of the sequence
+\[
+ 1,0,1,1,2,6,17,62,259,1230,\ldots
+\]
+(\cite{oeisA000661}). It is the lexicographically earliest nonnegative integer sequence beginning with $1$ whose boustrophedon transform shifts it two places to the left. \begin{slopquestion}
+``We do not know of any combinatorial interpretation for these numbers.''\ \cite[p.~52]{millar1996}.
+\end{slopquestion}
+Sloane repeated the question in \cite[PDF p.~22]{sloane1999}. The exponential generating function of the transform and its two-group combinatorial interpretation already appear in \cite[\S3, p.~51]{millar1996}.
+
+\section{The family of permutations}
+A right-to-left maximum of a permutation $w_1\cdots w_n$ of $\{1,\ldots,n\}$ is a letter larger than every letter strictly to its right. Let $r_1<\cdots<r_t$ be the positions of these maxima. Include the empty permutation, and all nonempty permutations satisfying:
+\begin{enumerate}
+\item $r_1=1$ and $t$ is even.
+\item $r_{2i+1}=r_{2i}+1$ whenever $2i<t$.
+\item For each pair $(r_{2i-1},r_{2i})$, the intervening word $w_{r_{2i-1}+1}\cdots w_{r_{2i}-1}$ is alternating down-up, starting with a descent if its length is at least two.
+\end{enumerate}
+Empty and one-letter intervening words are allowed. For example, the only member on two letters is $21$. Membership is defined solely by the ordinary permutation, with no auxiliary data.
+
+\begin{theorem}
+The number $c_n$ of members on $n$ letters equals \textup{A000661}$(n)$ for every $n\ge0$.
+\end{theorem}
+\begin{proof}
+The empty permutation gives $c_0=1$. The one-letter word has a single right-to-left maximum, so $c_1=0$.
+
+In a member on $n+2$ letters, the first letter must be $n+2$, and the letter $n+1$ must be the second right-to-left maximum: every letter between them is smaller than $n+1$. Thus the word uniquely has the form
+\[
+ (n+2)\,u\,(n+1)\,v.
+\]
+By condition 3, $u$ is alternating down-up. If $v$ is nonempty, condition 2 implies that its first letter is the next right-to-left maximum. Its maxima are precisely the remaining maxima of the full word, and all three conditions are inherited after order-preserving relabelling.
+
+Conversely, partition the remaining $n$ labels into labels for $u$ and $v$. Choose any down-up alternating permutation $u$ on its labels and any member $v$ on its labels. Concatenation as above gives a member: no letter of $u$ is a right-to-left maximum, because $n+1$ is to its right. The remaining maxima are exactly those of $v$, and the adjacency condition across the first pair and the next pair is satisfied. The constructions are inverse.
+
+Let $E_j$ be the number of down-up alternating permutations on $j$ letters, with $E_0=1$. This decomposition gives
+\[
+ c_{n+2}=\sum_{k=0}^n\binom nk E_{n-k}c_k.
+\]
+The right-hand side is the classical coefficient relation for the boustrophedon transform. In generating-function terms,
+\[
+ C''(x)=(\sec x+\tan x)C(x),\qquad C(0)=1,\quad C'(0)=0,
+\]
+where $C(x)=\sum_{n\ge0}c_nx^n/n!$. The recurrence determines the whole sequence and agrees with the shift-two eigen-sequence. Indeed, the earliest possible second entry is $0$, and the recurrence gives nonnegative integers for that choice. Hence $c_n=\textup{A000661}(n)$ for every $n$.
+\end{proof}
+
+The contribution is the static permutation family and its bijection, not the known recurrence or generating-function identity. Independent enumeration of the permutation conditions through $n=9$ gives the first ten published terms.
+
+\section*{AI Usage}
+OpenAI Dot developed the permutation family, bijection and exposition.
+
+\section*{AI Reviewers}
+Two independent OpenAI Dot reviewers checked the source question, combinatorial bijection, generating-function argument and earlier literature. The second reviewer independently enumerated all permutations through $n=9$.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

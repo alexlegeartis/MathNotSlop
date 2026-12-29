@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\title{A square-free counterexample to the factorial digit-deficit conjecture of Oller-Marcén and Grau (2010)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Oller-Marcén and Grau conjectured a bound on the number of base-$b$ digits of a deficit associated with trailing zeros of factorials when $b$ is square-free. The base $2310$ and exponent $2309$ give a counterexample: the deficit is $2570$ and has two base-$2310$ digits, whereas the conjectured bound is one.
+\end{abstract}
+
+\section{The conjecture}
+For an integer $b\ge2$, let $Z_b(n)$ be the largest integer $e$ such that $b^e\mid n!$. Put
+\[
+ \vartheta(b)=\lim_{n\to\infty}\frac{Z_b(n)}n,\qquad
+ D_b(k)=\lfloor \vartheta(b)b^k\rfloor-Z_b(b^k).
+\]
+For positive $D_b(k)$, its base-$b$ digit length is
+\[
+ \eta(b,k)=\lfloor\log_b D_b(k)\rfloor+1.
+\]
+Oller-Marcén and Grau posed Conjecture 2 in~\cite[p.~13]{oller2010}, repeated as Conjecture 26 in~\cite[p.~15]{oller2011}:
+\begin{slopquestion}
+``If $b$ is a square-free integer, then $\eta(b,k)\le\lfloor\log_b k+1\rfloor$.''
+\end{slopquestion}
+Their Proposition 24~\cite[p.~15]{oller2011} (Proposition 7 in~\cite[pp.~12--13]{oller2010}) already relates the square-free deficit to a prime-base digit sum. Their Remark 20~\cite[p.~15]{oller2011} lists examples attaining the general bound for bases below $1000$. We apply the same digit-sum relation to a square-free base outside that range.
+
+\begin{theorem}
+For $b=2310=2\cdot3\cdot5\cdot7\cdot11$ and $k=2309$,
+\[
+ D_b(k)=2570,\qquad
+ \eta(b,k)=2>\lfloor\log_b k\rfloor+1=1.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $N=b^k$ and denote by $s_p(M)$ the sum of the base-$p$ digits of an integer $M$. As $b$ is square-free,
+\[
+ Z_b(n)=\min_{p\mid b}v_p(n!).
+\]
+Legendre's formula gives
+\[
+ v_p(n!)=\sum_{j\ge1}\left\lfloor\frac n{p^j}\right\rfloor
+ =\frac{n-s_p(n)}{p-1}.
+\]
+The digit sum grows at most logarithmically in $n$ for each fixed $p$. Hence $\vartheta(b)=\min_{p\mid b}1/(p-1)=1/10$ for the selected base. For any prime $p\le7$ dividing $b$,
+\[
+ v_p(N!)\ge\lfloor N/p\rfloor\ge N/7-1>N/10.
+\]
+Since $v_{11}(N!)\le N/10$, it is the minimum. Moreover, $10\mid N$ and multiplying by $11^k$ appends $k$ zeros in base $11$. Consequently
+\begin{equation}\label{eq:deficit}
+ D_b(k)=\frac{N}{10}-\frac{N-s_{11}(N)}{10}
+       =\frac{s_{11}(210^{2309})}{10}.
+\end{equation}
+
+The following exact arithmetic gives the last digit sum. Set $q_0=210^{2309}$ and recursively take
+\[
+ q_{j+1}=\lfloor q_j/11\rfloor,\qquad
+ d_j=q_j-11q_{j+1}.
+\]
+Then $q_{5149}=0$. The sums of the digits in successive blocks, starting at the least significant digit, are
+\[
+\begin{array}{r|r@{\qquad}r|r}
+j&\sum d_j&j&\sum d_j\\\hline
+0\text{--}499&2487 &500\text{--}999&2595\\
+1000\text{--}1499&2460&1500\text{--}1999&2538\\
+2000\text{--}2499&2536&2500\text{--}2999&2373\\
+3000\text{--}3499&2511&3500\text{--}3999&2498\\
+4000\text{--}4499&2548&4500\text{--}4999&2397\\
+5000\text{--}5148&757&&
+\end{array}
+\]
+Their sum is $25700$. Equation~\eqref{eq:deficit} gives $D_b(k)=2570$. Since $b\le2570<b^2$ while $1\le k<b$, the claimed inequality is violated.
+\end{proof}
+
+The general upper bound $\eta(b,k)\le\lfloor\log_b k\rfloor+2$ of Oller-Marcén and Grau~\cite[Theorem 19]{oller2011} is therefore attained even at a square-free base. Their distinct Conjecture 23 concerns the count of unequal digit positions, rather than the length of the deficit; it was addressed affirmatively by Ayre~\cite{ayre2026}. The counterexample here is consistent with that result.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexample and worked out the arithmetic argument.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the source statement, proof, and exact digit calculation, and searched for earlier solutions to the stated conjecture.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
