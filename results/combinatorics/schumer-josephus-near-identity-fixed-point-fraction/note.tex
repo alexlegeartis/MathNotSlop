@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Almost all positions can be fixed in a nonidentity Josephus permutation (2002)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+Schumer asked how large, relative to the deck size, the number of fixed positions of a nonidentity Josephus permutation can be. We show that the maximum possible fraction tends to one. Two prime congruences force a cyclic shift on a short interval of consecutive positions while fixing the rest. The prime number theorem gives a logarithmic bound on the number of moved positions; a known theorem on bounded prime gaps in short intervals further gives a constant bound.
+\end{abstract}
+
+\section{The historical question}
+In the final paragraph of his paper, Schumer~\cite[p.~17]{schumer2002} asks: “For \(q>1\) (and not congruent to \(1\) modulo \(L(n)\)), how large (relative to \(n\)) can the number of fixed points be?” Here
+\[
+ L(n)=\operatorname{lcm}(1,2,\ldots,n).
+\]
+The Josephus permutation \(P(n,q)=(P_1,\ldots,P_n)\) lists the removal order of labels \(1,\ldots,n\), arranged clockwise on a circle. Starting with label \(1\), count \(q\) positions among the remaining labels, remove the label reached, and continue counting with its successor. With \(m\) labels remaining, the next removal depends on \(q\bmod m\). Residue \(1\) removes the current first label, and residue \(0\) removes the last label in the current cyclic order.
+
+Dowdy and Mays~\cite[pp.~126--128]{dowdy1989} established the period \(L(n)\) and a general congruence criterion for realizability of Josephus permutations. Schumer uses the Chinese remainder theorem at one exceptional prime stage for a different question involving survivors. Our two exceptional stages restore the usual cyclic order after moving a short block of indices.
+
+For \(n\ge2\), put
+\[
+ F(n)=\max_{\substack{q>1\\q\not\equiv1\pmod{L(n)}}}
+    \#\{i:P(n,q)_i=i\}.
+\]
+The maximum exists because the removal order depends only on \(q\bmod L(n)\). Indeed the order is the identity if and only if \(q\equiv1\pmod{L(n)}\): in the identity order every stage removes its first label, requiring \(q\equiv1\pmod m\) for every \(m\le n\). Conversely, these congruences force the identity.
+
+\begin{theorem}
+The maximum possible fraction of fixed positions in a nonidentity Josephus permutation satisfies
+\[
+ \lim_{n\to\infty}\frac{F(n)}n=1.
+\]
+More precisely, \(F(n)\ge n-(1+o(1))\log n\).
+\end{theorem}
+
+\section{Proof}
+
+Let \(n/2<r<p\le n\) be distinct primes. Each occurs with exponent one in \(L(n)\) and divides no other stage size. In particular, the three moduli \(p,r,L(n)/(pr)\) are pairwise coprime. The Chinese remainder theorem gives an integer \(q>1\) such that
+\[
+ q\equiv2\pmod p,\qquad q\equiv0\pmod r,\qquad
+ q\equiv1\pmod{L(n)/(pr)}.
+\]
+For every other size \(m\le n\), one has \(m\mid L(n)/(pr)\), so \(q\equiv1\pmod m\).
+
+Write \(a=n-p+1\) and \(b=n-r+1\), where \(a<b\). The first \(n-p\) removals are \(1,\ldots,a-1\). At the stage with \(p\) labels remaining, counting starts at \(a\); residue \(2\) removes \(a+1\). The following stages before the size reaches \(r\) have residue \(1\), so they remove \(a+2,\ldots,b\), if any. The cyclic order of the remaining labels, starting with the current first, is therefore
+\[
+ b+1,\ldots,n,a.
+\]
+The residue \(0\) at size \(r\) removes the last label \(a\). Counting resumes at \(b+1\), and every subsequent stage removes the current first label. Thus
+\[
+ P(n,q)=(1,\ldots,a-1,\ a+1,a+2,\ldots,b,a,\ b+1,\ldots,n).
+\]
+The indices \(a,\ldots,b\), a block of length \(p-r+1\), are moved by a cyclic shift, while all other indices are fixed. In particular,
+\[
+ F(n)\ge n-(p-r+1).
+\]
+For example, when \(n=8\), take \(p=7,r=5\) and \(q=625\). The moduli are \(7,5,24\), and the removal order is \((1,3,4,2,5,6,7,8)\).
+
+The prime number theorem gives
+\[
+ K_n:=\pi(n)-\pi(n/2)\sim \frac{n}{2\log n}.
+\]
+For large \(n\), there are at least two such primes and the sum of their \(K_n-1\) successive gaps is less than \(n/2\). Some consecutive primes \(r<p\) therefore satisfy
+\[
+ p-r\le \frac{n/2}{K_n-1}=(1+o(1))\log n.
+\]
+The construction gives the claimed lower bound, with the additional \(1\) absorbed into \(o(\log n)\). A nonidentity permutation cannot move only one index, so \(F(n)\le n-2\). Dividing by \(n\) and letting \(n\) tend to infinity proves the theorem.
+
+\section{A consequence of bounded prime gaps}
+
+The same construction gives a sharper numerical estimate using a later theorem. Alweiss and Luo~\cite[Corollary~1.2]{alweiss2017} show that for some constant \(d\) every sufficiently large interval \([x-x^{0.525},x]\) contains a pair of consecutive primes differing by at most \(d\). For \(x=n\) this interval lies entirely in \((n/2,n]\) for large \(n\). Taking the resulting pair \(r<p\) in the construction yields \(F(n)\ge n-d-1\). Thus \(n-F(n)=O(1)\). The refinement uses their theorem; the prime-number-theorem argument already answers the original relative-size question. We do not assert an exact finite-\(n\) maximum.
+
+\section*{Related Work}
+
+The original statement is visible in the final paragraph on p.~17 in two indexed copies of Schumer's article. The bibliographic record matches, but the direct publisher PDF was inaccessible. The earlier criterion in \cite{dowdy1989}, and the isolated example attributed by Herstein and Kaplansky to Michael O'Nan, do not give the uniform relative-size estimate proved here. No equivalent answer was found in the literature and public proof catalogues examined.
+
+\section*{AI Usage}
+Research led by OpenAI Dot; the argument was developed and written with AI assistance.
+
+\section*{AI Reviewers}
+The mathematical argument, original question and scoped priority were independently reviewed by a separate AI reviewer and a further independent control reviewer.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
