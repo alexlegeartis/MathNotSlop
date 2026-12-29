@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Counting Idempotent Partial Contractions of a Finite Chain (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Counting Idempotent Partial Contractions of a Finite Chain (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zubairu and Ali asked in 2018 for the number of idempotents of the semigroup of partial contractions of a finite chain. We give an exact generating function that also records the image and domain sizes. The fixed points determine a central interval in which the map has no other defined points. On either side, the map is described by a finite sequence of transitions between its fixed points, with the contractive condition imposed on successive domain points. A rational matrix generating function counts these transitions, giving a finite coefficient recurrence for every chain length.
+\end{abstract}
+
+\section{The original question}
+
+For an integer \(n\geq1\), let \([n]=\{1,\ldots,n\}\) and let \(CP_n\) denote the semigroup of all partial maps \(\alpha:D_\alpha\to[n]\), with \(D_\alpha\subseteq[n]\), satisfying
+\[
+|\alpha(a)-\alpha(b)|\leq |a-b| \qquad(a,b\in D_\alpha).
+\]
+The product is composition of partial maps. An element \(\alpha\) is idempotent if \(\alpha^2=\alpha\) as partial maps, and \(E(CP_n)\) is the set of all such elements. There is no order-preserving or injectivity requirement; the empty map is included. Zubairu and Ali \cite[Question~(2), p.~379]{zb2018} asked for \(|E(CP_n)|\). In their 2021 follow-up \cite[p.~240]{zb2021}, after obtaining some restricted counts, they explicitly left the number of idempotents of image size \(r\), for \(3\leq r\leq n-3\), open. Here we count all idempotents, simultaneously by image size and domain size.
+
+\section{The enumeration}
+
+For \(n\geq0\), let \(e_{n,r,k}\) be the number of idempotents of \(CP_n\) whose image has \(r\) elements and domain has \(k\) elements; for \(n=0\) the only map is empty. Image size and domain size are also called height and width, respectively. Define the formal generating function
+\[
+ E(x,u,v)=\sum_{n\geq0}\sum_{r,k=0}^n e_{n,r,k}x^nu^rv^k .
+\]
+Thus \(x,u,v\) mark chain length, image size and domain size. For an integer \(r\geq1\), let \(d=(d_1,\dots,d_{r-1})\) be a vector of positive integral gaps. Set
+\[
+s_1=0,\qquad s_j=\sum_{i=1}^{j-1}d_i\quad(2\leq j\leq r),
+\qquad D=s_r.
+\]
+For \(r=1\) the vector \(d\) is empty and \(D=0\). Let \(G_d(x)\) be the \(r\times r\) matrix with entries
+\[
+(G_d(x))_{ij}=\frac{x^{\max\{1,\,|s_i-s_j|\}}}{1-x},\qquad 1\leq i,j\leq r .
+\]
+With \(\mathbf e_i\) the \(i\)-th coordinate vector, \(\mathbf 1\) the vector of ones, and \(I_r\) the identity matrix, put
+\[
+H_{d,i}(x,v)=\frac{1}{1-x}\mathbf e_i^{T}(I_r-vG_d(x))^{-1}\mathbf 1 .
+\]
+The inverse is defined as a formal power series because \(G_d(0)=0\).
+
+\begin{theorem}
+The generating function of all idempotent partial contractions is
+\begin{equation}
+\boxed{\displaystyle
+ E(x,u,v)=\frac1{1-x}+
+ \sum_{r\geq1}(uv)^r
+ \sum_{d_1,\ldots,d_{r-1}\geq1} x^{D+1}H_{d,1}(x,v)H_{d,r}(x,v).}
+\label{eq:main}
+\end{equation}
+In particular the answer to Question~(2) is \(|E(CP_n)|=[x^n]E(x,1,1)\), where \([x^n]\) denotes the coefficient of \(x^n\).
+\end{theorem}
+
+\begin{proof}
+A partial self-map is idempotent if and only if its image is its fixed-point set \(S\). Indeed, equality of the domains of \(\alpha^2\) and \(\alpha\) implies \(\alpha(a)\in D_\alpha\) for every \(a\in D_\alpha\), and the idempotence equation means \(\alpha(\alpha(a))=\alpha(a)\). Conversely, a map fixing its image is idempotent. If the image is empty, the map is empty. Otherwise write \(S=\{a_1<\cdots<a_r\}\). Suppose \(z\in D_\alpha\) lies between \(a_1\) and \(a_r\). The inequalities against these fixed endpoints give
+\[
+\alpha(z)\leq a_1+(z-a_1)=z,\qquad
+\alpha(z)\geq a_r-(a_r-z)=z.
+\]
+Hence \(z\) is fixed. This is the relative convexity of the fixed-point set in the domain established in \cite[Theorem~3]{zb2021}. All positions in \([a_1,a_r]\) not belonging to \(S\) are therefore undefined.
+
+Let \(\ell=a_1-1\) and \(m=n-a_r\) be the available numbers of positions to the left and right of the fixed set. Translation by \(a_1\) identifies the fixed set with \(\{s_1,\ldots,s_r\}\) as defined above, so
+\[
+n=\ell+(D+1)+m,\qquad D=a_r-a_1 .
+\]
+The remaining domain points lie strictly to the left or strictly to the right of this central interval, and their images belong to \(S\).
+
+On either side, begin at the extreme fixed point (state \(1\) on the left and state \(r\) on the right), and list the selected domain points in order of increasing distance from that extreme. Suppose a selected point is at positive integral distance \(a\) beyond the preceding selected point, and the two image labels are \(s_i,s_j\). The contraction inequality on these two points is precisely \(a\geq |s_i-s_j|\). These local conditions are sufficient: for any two points in the sorted domain, the difference between their images is at most the sum of the differences between images of consecutive points, which is at most the sum of the intervening domain gaps. That sum is exactly the original distance. Within the central interval the map fixes its domain points, so these conditions hold automatically. The left and right tails may thus be chosen independently, with their respective fixed extreme points serving as anchors.
+
+For each allowed transition from state \(i\) to \(j\), a gap of length \(a\) contributes \(x^a\), and the newly defined point contributes \(v\). Summing over the admissible positive lengths gives
+\[
+v\sum_{a\geq\max\{1,|s_i-s_j|\}}x^a=v(G_d(x))_{ij}.
+\]
+After the final selected point, any nonnegative number of undefined positions may remain. Their generating function is \(1/(1-x)\). A tail with \(q\geq0\) selected points starting from state \(i\) therefore contributes
+\[
+ \frac{1}{1-x}\mathbf e_i^T(vG_d(x))^q\mathbf 1 .
+\]
+There is no overcounting: the gaps specify the selected domain positions, the labels specify their images, and the remaining number of omitted positions specifies the total tail length. Summing over \(q\geq0\) yields \(H_{d,i}\).
+
+All \(D+1\) positions in the central interval contribute \(x^{D+1}\), whether defined or not; its \(r\) fixed points contribute \(u^rv^r\). Multiply by the independent tail generating functions and sum over the gap vectors and all \(r\geq1\). The empty map contributes one for each \(n\geq0\), hence \(1/(1-x)\). Since \(D\geq r-1\), only finitely many gap vectors contribute to each coefficient. This proves \eqref{eq:main}.
+\end{proof}
+
+\section{Finite coefficient formulas}
+
+Write \(h_{d,i}(m;v)=[x^m]H_{d,i}(x,v)\) for \(m\geq0\). Separating the choice of no selected point from the length and image of the first selected point gives
+\begin{equation}
+h_{d,i}(0;v)=1,\qquad
+h_{d,i}(m;v)=1+v\sum_{a=1}^m
+\sum_{\substack{1\leq j\leq r\\ |s_i-s_j|\leq a}}
+h_{d,j}(m-a;v)\quad(m\geq1).
+\label{eq:rec}
+\end{equation}
+For a prescribed positive image size \(r\), the width polynomial is
+\begin{equation}
+\boxed{\displaystyle
+\sum_{k\geq r}e_{n,r,k}v^k
+=v^r
+\sum_{\substack{d\in\mathbb Z_{>0}^{r-1}\\D\leq n-1}}
+\sum_{\ell=0}^{n-1-D}
+h_{d,1}(\ell;v)h_{d,r}(n-1-D-\ell;v).}
+\label{eq:width}
+\end{equation}
+For \(r=0\) the polynomial is \(1\). Thus every individual width and height count is determined explicitly. For fixed gaps, evaluating \eqref{eq:rec} at \(v=1\) uses \(O(n^2r^2)\) arithmetic additions for all needed lengths and states. There are exactly \(2^{n-1}\) gap vectors of all sizes combined with \(D\leq n-1\) when \(n\geq1\): the empty vector contributes one, and for span \(D>0\) the number is \(2^{D-1}\), the number of compositions of \(D\). The convolution in \eqref{eq:width} and retention of the width parameter introduce only polynomial arithmetic work per vector. This is a singly exponential times polynomial arithmetic bound, rather than enumerating all \((n+1)^n\) possible partial maps. No polynomial-time bound in \(n\) is claimed.
+
+For instance, when \(r=1\), \(H_{d,1}(x,v)=1/(1-(1+v)x)\), so the width polynomial is \(nv(1+v)^{n-1}\). For \(r=2\), writing \(d\) for the single gap, the two rows of \(G_d(x)\) have the same sum and
+\[
+H_{d,1}(x,v)=H_{d,2}(x,v)=\frac{1}{1-(1+v)x-vx^d}.
+\]
+The image-size-two part of \(E\) is therefore
+\[
+(uv)^2\sum_{d\geq1}\frac{x^{d+1}}{(1-(1+v)x-vx^d)^2}.
+\]
+At image size \(r=n\) only the identity occurs. The first totals, including \(n=0\), are
+\[
+\begin{array}{c|rrrrrrr}
+ n&0&1&2&3&4&5&6\\ \hline
+ |E(CP_n)|&1&2&6&21&74&262&925\\[2pt]
+ n&7&8&9&10&11&12\\ \hline
+ |E(CP_n)|&3287&11753&42349&153723&562143&2070335
+\end{array}
+\]
+
+\section{Relation to earlier work}
+The fixed-set characterization and relative convexity are classical ingredients; the latter is proved in the authors' follow-up \cite[Theorem~3]{zb2021}. Their paper also gives several restricted height and width counts. Ojo, Al-Kharousi and Umar \cite[Lemmas~2.1--2.3]{ojo} used fixed endpoints to count idempotents for order-preserving partial contractions and obtained formulas also for their order-decreasing subsemigroup. The unrestricted problem requires allowing the image labels to move in either direction, which is encoded by the transition matrix above. Umar and Zubairu \cite[Lemma~10]{umar} characterized the fixed convex transversal for full contractions, a distinct setting. Akinwunmi and Makanjuola \cite{akinwunmi} considered cardinalities of partial-contraction semigroups and associated parameters, not the unrestricted idempotent count. Formula \eqref{eq:main} answers exactly the 2018 partial-contraction Question~(2), including its nested 2021 height refinement; no claim is made for other questions in those papers.
+ 
+\section*{AI Usage}
+OpenAI Dot developed the mathematical argument, searched the related literature and prepared this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the original question, the complete proof and the related work, confirming the count and the coefficient recurrence.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

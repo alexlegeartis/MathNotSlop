@@ -1,0 +1,185 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Exact starting columns of Lucas--Wythoff tails (2020)},pdfauthor={Alexey Kravatskiy}}
+\title{Exact starting columns of Lucas--Wythoff tails (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Kimberling's 2020 question about the first occurrence of a Wythoff pair in each row of the two Lucas--Wythoff arrays. The starting column of the persistent Wythoff tail and the index of its Wythoff row are given explicitly in terms of the fractional part of $n\varphi$. Because the first array contains an inserted column, its earliest winning pair can precede its persistent tail. We determine that first pair as well as the earliest pair of adjacent entries in a Wythoff row.
+\end{abstract}
+
+\section{The question}
+
+In Section 2 of \cite[p. 6]{kimberling2020}, Clark Kimberling asks where the first Wythoff pair occurs in each row of either Lucas--Wythoff array. He notes that a row of either array eventually agrees with a row of the Wythoff array, and suggests that all pairs after the first occurrence are Wythoff pairs. The inserted second column of the first Lucas--Wythoff array makes it necessary to distinguish a literal first occurrence from the beginning of a persistent tail. We answer both.
+
+Let $\varphi=(1+\sqrt5)/2$, and define, for every positive integer $n$,
+\[
+A=\lfloor n\varphi\rfloor,\qquad t=\{n\varphi\}=n\varphi-A,\qquad
+T=\frac{1}{\sqrt5},\qquad H=\frac{1}{3-\varphi}.
+\]
+Neither $t=T=(2\varphi-1)/5$ nor $t=H=(\varphi+2)/5$ is possible for an integer $n$, by irrationality of $\varphi$.
+
+We use the array definitions in \cite[Theorems 4--5, pp. 3--5]{kimberling2020}. The Wythoff array $W$ has row $m$ beginning with
+\[
+(B+m-1,\ 2B+m-1),\qquad B=\lfloor m\varphi\rfloor,
+\]
+and its subsequent entries follow the Fibonacci recurrence. The second Lucas--Wythoff array $r^*$ has entries
+\[
+r^*_{n,k}=A L_k+(n-1)L_{k-1},\qquad k\ge1,
+\]
+where $L_0=2$, $L_1=1$ and $L_{k+1}=L_k+L_{k-1}$ for $k\ge1$. The first array $r$ is obtained by inserting the entry $r^*_{n,1}+1$ between its first and second entries; indeed, the sequences $B_0,B_1$ of \cite[p. 5]{kimberling2020} differ by one.
+
+A \emph{winning Wythoff pair} is a pair $(a,b)=(\lfloor d\varphi\rfloor,\lfloor d\varphi\rfloor+d)$, where $d$ is a positive integer. An \emph{adjacent pair of $W$} is any two consecutive entries in a row of $W$. Every winning Wythoff pair occurs in $W$, but not every adjacent pair of $W$ is a winning pair. A \emph{persistent Wythoff tail} is the remaining part of a row, starting at some column, that agrees term by term with a tail of a single row of $W$.
+
+\section{Exact formulas}
+
+\begin{theorem}
+For the second Lucas--Wythoff array, the earliest winning Wythoff pair, the earliest adjacent pair of $W$, and the earliest persistent Wythoff tail all begin at column
+\[
+j(n)=\begin{cases}
+3,&t>T,\\
+5,&t<T.
+\end{cases}
+\]
+The persistent tail begins at the first column of the following row of $W$:
+\[
+m(n)=\begin{cases}
+A+2n-1,&t>T,\\
+4A+3n-2,&t<T.
+\end{cases}
+\]
+For the first Lucas--Wythoff array the earliest persistent tail starts at column $j(n)+1$, with the same $m(n)$. Its earliest winning pair starts at
+\[
+\begin{cases}
+1,&n=1,\\
+2,&n>1,\ t<T,\\
+4,&n>1,\ t>T,
+\end{cases}
+\]
+and its earliest adjacent pair of $W$ starts at
+\[
+\begin{cases}
+1,&n=1,\\
+2,&n>1,\ t<H,\\
+4,&n>1,\ t>H.
+\end{cases}
+\]
+\end{theorem}
+
+For example, the first four values of $m(n)$ are $2,16,9,13$, as in Kimberling's examples. His question is thus resolved for every row, not just for those examples.
+
+\section{Proof}
+
+\subsection{Recognizing a pair of entries in $W$}
+
+For positive integers $a<b$, set $e=b-\varphi a$. Since
+\[
+\varphi(b-a)-a=\varphi e,
+\]
+the pair $(a,b)$ is a winning Wythoff pair exactly when $0<e<\varphi^{-1}$. Under the Fibonacci transition $(a,b)\mapsto(b,a+b)$, the deviation $e$ changes to $-e/\varphi$.
+
+For the first two entries of row $m$ of $W$, put $B=\lfloor m\varphi\rfloor$ and $u=\{m\varphi\}$. Their deviation is
+\[
+\begin{aligned}
+e&=(2-\varphi)B+(1-\varphi)(m-1)\\
+ &=\varphi^{-1}-\varphi^{-2}u.
+\end{aligned}
+\]
+Thus $\varphi^{-3}<e<\varphi^{-1}$. Conversely, if a positive increasing integer pair satisfies these strict bounds, put
+\[
+m=2a-b+1,\qquad B=b-a.
+\]
+Then
+\[
+\varphi m-B=\varphi-\varphi^2e\in(0,1).
+\]
+Since $B>0$, this implies $m\ge1$ and $B=\lfloor m\varphi\rfloor$. Substitution gives $a=B+m-1$ and $b=2B+m-1$, so $(a,b)$ is the first pair of row $m$.
+
+We will also use the characterization
+\begin{equation}
+(a,b)\text{ is adjacent in }W
+\quad\Longleftrightarrow\quad
+-\varphi^{-2}<e<\varphi^{-1}.
+\label{eq:adjacent}
+\end{equation}
+The forward implication follows by iterating the Fibonacci transition on the first pair of a row. For the converse, if $e<0$, apply one inverse transition $(a,b)\mapsto(b-a,a)$ to obtain a positive deviation $-\varphi e\in(0,\varphi^{-1})$. If the positive deviation is below $\varphi^{-3}$, apply two inverse transitions repeatedly: each such pair of steps multiplies the deviation by $\varphi^2$. After finitely many steps the deviation lies in $(\varphi^{-3},\varphi^{-1})$. All inverse transitions that are required are legitimate: if $a\ge2$ and $-\varphi^{-2}<e<\varphi^{-1}$, then $a<b<2a$, so $(b-a,a)$ is positive and increasing. If $a=1$, the only possible $b$ in the same interval is $2$, for which the first-column condition already holds. Equalities at the boundary, and $e=0$, are excluded by irrationality. In particular, $e=\varphi^{-3}=2\varphi-3$ would imply $b+3=\varphi(a+2)$. The reverse process therefore reaches the first pair of a row of $W$, proving \eqref{eq:adjacent}.
+
+The general first-column formula and the predecessor structure in $W$ are classical; see \cite{kimberling1994,kimberling1995,oeis035513}. We have given the elementary deviation test because it is convenient for both Lucas--Wythoff arrays.
+
+\subsection{The second Lucas--Wythoff array}
+
+Let $a_k=r^*_{n,k}$. Its first two entries are
+\[
+a_1=A+2(n-1),\qquad a_2=3A+(n-1).
+\]
+Their deviation is
+\[
+\begin{aligned}
+E&=(3-\varphi)A+(1-2\varphi)(n-1)\\
+ &=\sqrt5-(3-\varphi)t.
+\end{aligned}
+\]
+In particular $\varphi^{-1}<E<\sqrt5$. The deviation for the pair starting at column $k$ equals
+\[
+e_k=\left(-\frac1{\varphi}\right)^{k-1} E.
+\]
+Columns 1 and 2 fail \eqref{eq:adjacent}. At column 3 the condition is $E/\varphi^2<\varphi^{-1}$, or $E<\varphi$, which is equivalent to $t>T$. If this holds, then $E/\varphi^2>\varphi^{-3}$, so the pair is a first-column pair in $W$. It follows that the whole remaining row agrees with that row of $W$.
+
+If $E>\varphi$, then columns 3 and 4 also fail \eqref{eq:adjacent}. But $E/\varphi^4$ lies in $(\varphi^{-3},\varphi^{-1})$, using $E>\varphi$ for the lower bound and $E<\sqrt5<\varphi^3$ for the upper bound. Hence column 5 is a first-column pair of $W$. This proves the claimed starting column, for all three meanings of first occurrence. Positive deviations correspond to winning pairs, so every second pair in the persistent tail is winning.
+
+In either case its row number is $m=2a_j-a_{j+1}+1$. The relevant entries are
+\[
+\begin{array}{ll}
+a_3=4A+3(n-1),& a_4=7A+4(n-1),\\
+a_5=11A+7(n-1),& a_6=18A+11(n-1).
+\end{array}
+\]
+They give the two asserted values of $m$.
+
+\subsection{The inserted column in the first array}
+
+Write the first array's row as
+\[
+(a_1,\ a_1+1,\ a_2,\ a_3,\ a_4,\ldots).
+\]
+From column 3 onward the pairs coincide with the corresponding pairs of the second array, with column indices increased by one. The pair starting at column 3 coincides with the failed pair at column 2 of the second array. Thus no persistent tail can start at columns 1 or 2, and the first persistent tail starts at column $j+1$.
+
+The deviations of the first and second pairs are respectively
+\[
+1-\frac{a_1}{\varphi},\qquad E-\varphi.
+\]
+If $n=1$, the first pair is $(1,2)$, which is winning. If $n>1$, then $a_1\ge5$, so the first deviation is smaller than $-\varphi^{-2}$ and the pair is not even adjacent in $W$.
+
+Because $E<\sqrt5=\varphi+\varphi^{-1}$, the second deviation is always less than $\varphi^{-1}$. It is positive exactly when $E>\varphi$, that is, $t<T$. It is greater than $-\varphi^{-2}$ exactly when
+\[
+E>\varphi-\varphi^{-2}=\sqrt5-1,
+\]
+or $t<H$. Since $H>T$, failure of the relevant second-pair condition in either case implies that $t>T$. Then column 4 is the first persistent pair and is winning. This proves both asserted literal first-pair formulas and completes the proof.
+
+\section{The distinction between the first pair and the persistent tail}
+
+In row $2$ of the first array, the entries are
+\[
+5,\ 6,\ 10,\ 15,\ 25,\ 40,\ 65,\ldots .
+\]
+The pair $(6,10)$ is winning, but the next overlapping pair $(10,15)$ is not adjacent in $W$, and the next disjoint pair $(15,25)$ is not winning. The persistent tail actually starts at column 6, with $(40,65)$ in row $16$ of $W$. This shows why the parenthetical observation in the 2020 question requires care for the first array. The precise results above address the original question whether a Wythoff pair is taken to mean a winning pair or any adjacent pair of $W$, and determine the tail equivalence as intended in \cite[p. 6]{kimberling2020}.
+
+\section{Related results}
+
+The formulas for the arrays are Kimberling's \cite{kimberling2020,oeis335499,oeis335500}, based on the earlier theory of Wythoff and Zeckendorf arrays \cite{kimberling1994,kimberling1995,oeis035513}. In particular the existence of an eventual Wythoff tail for any positive Fibonacci recurrence sequence is known (and is already noted in the source question); see also \cite{oeis349550}. Stier's OEIS A220249 \cite{oeis220249} concerns multiples of tails of the single Lucas sequence, and the backward recurrence construction in the Wythoff triangle is recorded in \cite{oeis166310}. The contribution here is the explicit first-pair and persistent-tail formulas for both specified Lucas--Wythoff arrays, including their corresponding row numbers, not these general array properties.
+
+\section*{AI Usage}
+Research led by OpenAI Dot, including the mathematical construction and proof.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot researcher verified the proof, original question, and scoped literature search. No human or formal kernel verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
