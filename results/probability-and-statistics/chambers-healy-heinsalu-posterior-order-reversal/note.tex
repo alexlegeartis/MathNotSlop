@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Posterior order reversal for two-sided unbounded priors and noise (2011--2019)},pdfauthor={Alexey Kravatskiy}}
+\title{Posterior Order Reversal for Two-Sided Unbounded Priors and Noise (2011--2019)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A full-support prior cannot exhibit a reversed first-order stochastic ordering of its posteriors under independent additive symmetric unimodal noise. This gives a negative answer to the universal unbounded-prior extension proposed by Chambers and Healy in 2011. If unimodality of the noise is dropped, such a reversal is possible with both the prior and the noise unbounded in both directions. An explicit construction with smooth, everywhere positive symmetric densities and finite exponential moments gives strict reversal at every finite threshold for two fixed signals, resolving the existence question posed by Heinsalu in 2019.
+\end{abstract}
+
+\section*{Original questions}
+Chambers and Healy \cite[p.~179]{ch} prove that for any bounded interval, there are an independent additive symmetric unimodal signal noise and two ordered signals such that the posterior after the lower signal strictly first-order stochastically dominates the posterior after the higher signal for every nondegenerate prior supported in the interval. They ask whether their result extends to integrable unbounded priors. Their working-paper version \cite[p.~3]{chwp} poses the same question. Their positive theorem and this proposed universal extension retain symmetric unimodal noise.
+
+Heinsalu \cite[p.~4, after Corollary~5]{h2} asks whether reversed first-order stochastic dominance is possible for some signals when both the variable of interest and the noise are unbounded above and below. This existential question appears in the second arXiv version, dated 10 October 2019, and is repeated in \cite[p.~5]{h6} and the final author's manuscript of \cite{h} (Appendix, PDF p.~13). It does not impose unimodality of the noise. The two questions thus differ both in quantifiers and in the class of admissible noise. We give a negative answer to the first and an explicit positive answer to the second.
+
+\section*{Posterior order}
+Let a real random variable \(X\) have prior law \(\Pi\), and let \(\varepsilon\) be independent of \(X\) with density \(g\) and mean zero. We observe \(Z=X+\varepsilon\). For any real \(z\) with positive finite normalizing constant
+\[
+M(z)=\int_{\mathbb R}g(z-x)\,\Pi(dx),
+\]
+the posterior distribution function is
+\[
+F_z(w)=\frac{\displaystyle\int_{(-\infty,w]}g(z-x)\,\Pi(dx)}{M(z)} .
+\]
+A strict order reversal means that for some \(z_1<z_2\), \(F_{z_1}(w)\le F_{z_2}(w)\) for every \(w\in\mathbb R\), with strict inequality somewhere. Thus the lower signal yields the stochastically larger posterior. In particular it is not sufficient to reverse a posterior mean or to violate the ordinary ordering at just one threshold.
+
+\paragraph{Theorem 1 (unimodal noise).}
+Suppose \(\Pi\) has support equal to \(\mathbb R\) and \(g\) is symmetric and unimodal: \(g(u)=g(-u)\) and \(g\) is nonincreasing on \([0,\infty)\). No two signals with positive finite normalizing constants give a strict reversal. In particular, a standard normal prior disproves the proposed universal extension of Chambers and Healy within their original noise class.
+
+\begin{proof}
+Fix \(z_1<z_2\), put \(c=(z_1+z_2)/2\), \(g_i(x)=g(z_i-x)\), and \(M_i=M(z_i)\). The distance comparison gives
+\[
+g_1(x)\ge g_2(x)\quad(x\le c),\qquad
+g_1(x)\le g_2(x)\quad(x\ge c).
+\]
+Since \(g\) is a nonzero symmetric unimodal density, it is positive on a neighborhood of zero. Since \(\Pi\) has full support, the integral of \(g_1\) on \(x<c\) and that of \(g_2\) on \(x>c\) are positive: take small intervals around \(z_1\) and \(z_2\), respectively. If the prior is normal, the normalizing constants are finite for every \(z\) because its density is bounded and \(\int g=1\).
+
+If \(M_2>M_1\), the left-hand integral gives
+\[
+F_{z_2}(c)\le\frac{M_1}{M_2}F_{z_1}(c)<F_{z_1}(c),
+\]
+contradicting reversal. If \(M_2<M_1\), the right-hand integral gives
+\[
+1-F_{z_1}(c)\le\frac{M_2}{M_1}(1-F_{z_2}(c))<1-F_{z_2}(c),
+\]
+again contradicting reversal. If \(M_1=M_2\), the pointwise comparisons imply \(F_{z_1}(w)\ge F_{z_2}(w)\) for \(w\le c\) by integrating on the left, and for \(w\ge c\) by integrating on the right and taking complements. In this case only equality of the two distribution functions could satisfy the reverse weak ordering. A strict reversal is impossible.
+\end{proof}
+This conclusion is not a claim that arbitrary pairs of posteriors must be stochastically ordered in the usual direction. The same proof rules out reversal for a prior unbounded in both directions, even without full support, if the symmetric unimodal noise has unbounded support and hence is positive everywhere.
+
+\paragraph{Theorem 2 (two-sided unbounded example).}
+There exist independent \(X,\varepsilon\), each with an even, everywhere strictly positive \(C^\infty\) density on \(\mathbb R\), satisfying \(\mathbb E e^{d|X|}<\infty\) and \(\mathbb E e^{d|\varepsilon|}<\infty\) for every \(0<d<1\), such that
+\[
+F_{-1/4}(w)<F_{1/4}(w)\qquad(w\in\mathbb R).
+\]
+In particular both variables are unbounded in both directions, and \(Z=X+\varepsilon\) is an unbiased independent additive signal. Its noise is not unimodal.
+
+\begin{proof}
+The construction uses an oscillatory noise density and a prior concentrated primarily in successive intervals where the noise likelihood difference has the desired sign. A small positive background gives the prior full support. We ensure that the positive contribution in every upper tail dominates any adverse contribution from the background.
+
+Let \(a=1/4\), \(H(u)=\sqrt{1+u^2}\), and define the even unnormalized noise density
+\[
+g_0(u)=e^{-H(u)}(2+\cos(2\pi u)).
+\]
+It is smooth, positive, integrable, bounded by \(3e^{-|u|}\), and normalizes to a mean-zero density \(g\) with the claimed moments. Put
+\[
+D(y)=g_0(y+a)-g_0(y-a)\qquad (y\ge0).
+\]
+Set \(\eta=1/24\), \(y_n=n+3/4\) for integers \(n\ge0\), and \(I_n=[y_n-\eta,y_n+\eta]\). For \(y\in I_n\),
+\[
+\cos(2\pi(y+a))\ge c_*=\cos(\pi/12)>9/10,\qquad
+\cos(2\pi(y-a))\le-c_*.
+\]
+Here the strict elementary bound follows, for instance, from \(\cos u\ge1-u^2/2\) and \(\pi/12<1/3\). Since \(H\) is \(1\)-Lipschitz and \(H(y-a)\le1+y+a\),
+\begin{equation}
+D(y)\ge e^{-H(y-a)}
+ \{e^{-1/2}(2+c_*)-(2-c_*)\}\ge c_0e^{-y},
+\qquad c_0=\tfrac7{20}e^{-5/4}>0 . \label{pos}
+\end{equation}
+The last bound uses \(e^{-1/2}>1/2\). Also, using \(|y\pm a|\ge y-a\), we have on the entire nonnegative half-line
+\begin{equation}
+|D(y)|\le 6e^a e^{-y}. \label{abs}
+\end{equation}
+
+Take a nonnegative even smooth probability density \(\psi\) supported inside \((-\eta,\eta)\), for instance a suitably rescaled and normalized function proportional to \(e^{-1/(\eta^2-u^2)}\) on that interval and zero outside. Define the unnormalized prior
+\begin{equation}
+p_0(x)=b e^{-2H(x)}+
+\sum_{n\ge0}e^{-n}\{\psi(x-y_n)+\psi(x+y_n)\},\qquad
+b=\frac{c_0e^{-3}}{4e^a}. \label{prior}
+\end{equation}
+The summands have disjoint supports and are locally finite, so \(p_0\) is smooth. It is even and positive everywhere, and is integrable since the masses of the bumps form a convergent geometric series. The supports with index \(n\) lie where \(|x|\le n+1\), giving the asserted exponential moments upon normalization. Choose \(X,\varepsilon\) independently with the resulting density \(p\) and the density \(g\).
+
+We claim
+\begin{equation}
+\int_r^\infty p_0(y)D(y)\,dy>0 \qquad(r\ge0). \label{tail}
+\end{equation}
+Every bump contribution on this half-line is nonnegative by \eqref{pos}. For fixed \(r\), take \(n=\lceil r\rceil\). The entire interval \(I_n\) lies in \([r,\infty)\) and \(y\le n+1\) there. This bump contributes at least
+\[
+e^{-n}\int_{I_n}\psi(y-y_n)c_0e^{-y}\,dy
+\ge c_0e^{-2n-1}\ge c_0e^{-3}e^{-2r}.
+\]
+The possible negative contribution from the background in \eqref{prior} has absolute value at most, by \eqref{abs},
+\[
+6be^a\int_r^\infty e^{-3y}\,dy
+=2be^a e^{-3r}=\tfrac12 c_0e^{-3}e^{-3r}.
+\]
+Thus the full integral is at least \(\tfrac12c_0e^{-3}e^{-2r}>0\), proving \eqref{tail} for every \(r\).
+
+For the two signals \(-a\) and \(a\), evenness of both densities implies that the marginal normalizing constants are equal. With the unnormalized densities write their common value
+\[
+M=\int_{\mathbb R}p_0(x)g_0(a-x)\,dx
+=\int_{\mathbb R}p_0(x)g_0(-a-x)\,dx>0.
+\]
+It is finite since \(p_0\) is integrable and \(g_0\) bounded. The posterior difference is
+\[
+M\{F_a(w)-F_{-a}(w)\}
+=\int_{-\infty}^w p_0(x)\{g_0(a-x)-g_0(-a-x)\}\,dx .
+\]
+The integrand is odd in \(x\) by evenness of both densities. At \(w=-r\le0\), substitute \(y=-x\) to obtain the integral in \eqref{tail}. At \(w=r\ge0\), use oddness and its zero total integral to obtain the same integral. Hence the difference is positive for every finite \(w\), as claimed. Unimodality is impossible for this full-support symmetric example by Theorem 1.
+\end{proof}
+
+\section*{Relation to previous work}
+The closer-state likelihood comparison is already part of the argument of Chambers and Healy \cite[p.~180]{ch}; their positive theorem uses bounded support. The distinction here is the incompatibility of posterior normalizations and opposite half-line likelihood comparisons with a strict reversal for a full-support fixed prior. Heinsalu's Lemma~4 and Corollary~5 \cite[pp.~4--5]{h6} give support obstructions for bounded noise, while his Theorem~6 and Corollary~8 \cite[pp.~5--6]{h6} establish positive reversal when the prior is bounded on one side, with suitable thicker-tailed noise. The present construction instead permits both laws to have full two-sided support, and generates a true stochastic order reversal, not merely a decrease of the posterior mean.
+
+Milgrom's monotone-likelihood-ratio framework \cite{milgrom} concerns ordinary stochastic ordering and its failure, not these two exact prior-specific and existential questions. Chambers and Healy \cite{updating} treat updating toward the signal in terms of posterior means. De Silva et al.\ \cite[p.~21, Corollary~1 and note~7]{desilva} cite the bounded-prior reversal in studying mean reversion and tail expectations, rather than a full posterior stochastic ordering. Lagziel and Lehrer \cite{ll} investigate multi-stage screening and threshold selection. These are related but distinct settings. The construction above answers the two linked original questions with the stated difference in their hypotheses. We do not assert absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot identified the source questions, derived the midpoint obstruction, constructed the two-sided example and prepared this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot mathematical research agent independently checked both original questions, the proof of the obstruction and the construction including the uniform tail estimates, and the scoped priority evidence.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
