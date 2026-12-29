@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit implementation-specific wording in public mathematical prose.
+"""Audit implementation-specific wording and conversational abstract openings.
 
 The research files are scanned, not READMEs or supplementary certificates.
 Matches are editorial candidates, not automatic errors: a programming language
@@ -18,6 +18,14 @@ IMPLEMENTATION = re.compile(
 )
 
 
+ABSTRACT_OPENING = re.compile(
+    r"(?m)(?:\\begin\{abstract\}|^\s*\#{1,6}\s+Abstract\s*$|"
+    r"^\s*\*\*Abstract\*\*:?)\s*(?:\\textbf\{|\*\*)?"
+    r"(?:Yes|No)(?:\}|\*\*)?[.!:;,](?:\s|$)",
+    re.IGNORECASE,
+)
+
+
 # The original Merino–Mička–Mütze challenge is explicitly about code length.
 # Preserve only these reviewed statements of its requirement and result.
 CODE_LENGTH_PRIZE = "merino-micka-mutze-middle-levels-compact-gray-code"
@@ -30,7 +38,10 @@ REVIEWED_PRIZE_LINES = {
 
 
 def inspect(path):
-    for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+    text = path.read_text(encoding="utf-8", errors="replace")
+    for match in ABSTRACT_OPENING.finditer(text):
+        yield text.count("\n", 0, match.end()) + 1, "Conversational abstract opening; state the mathematical result directly."
+    for n, line in enumerate(text.splitlines(), 1):
         if IMPLEMENTATION.search(line) and not line.lstrip().startswith("%"):
             if path.parent.name == CODE_LENGTH_PRIZE and hashlib.sha256(line.strip().encode()).hexdigest() in REVIEWED_PRIZE_LINES:
                 continue
@@ -45,7 +56,7 @@ def main():
     files = ([args.path] if args.path.is_file() else sorted(p for p in args.path.rglob("*") if p.is_file() and (p.name in SCIENTIFIC_FILES or p.suffix == ".tex")))
     hits = [(p, n, line) for p in files for n, line in inspect(p)]
     for p, n, line in hits:
-        print(f"{p}:{n}: review implementation detail: {line[:160]}")
+        print(f"{p}:{n}: review scientific exposition: {line[:160]}")
     print(f"Checked {len(files)} scientific files; {len(hits)} editorial candidates.")
     return int(args.strict and bool(hits))
 

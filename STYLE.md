@@ -7,7 +7,7 @@ Use the [LaTeX template](templates/latex/note-template.tex) and [shared style pa
 1. Start with **Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)**, once, on its own line **above** the title. The words “Part of” are not linked. LaTeX prints the line automatically; the site inserts it before the note heading.
 2. Use a short title describing the result, with the **original question year**. The date of publication, if supplied, belongs separately below the byline.
 3. List the human authors. Identify the poster separately when different or useful. Use **Research led by** for documented agent-led research and **Assisted by** when the tool helped with human-led work. Name the actual tool; add model and reasoning level when known. Do not infer the tool’s role from the presence of AI credit.
-4. Use a short abstract that says what was proved and, if needed, what was not.
+4. Use a short abstract that says what was proved and, if needed, what was not. Open with a self-contained mathematical statement of the result, not a conversational “Yes.” or “No.” Include the scope and main mechanism when they help the reader. A mathematical quantifier such as “No nonzero operator …” is fine.
 
 ## Readable mathematical layout
 

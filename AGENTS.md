@@ -2,6 +2,7 @@
 
 Read [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before writing, reviewing, or posting a note. Apply the following checklist to the PDF, the Markdown proof, and the catalogue.
 
+- Write a self-contained scientific abstract: begin with the mathematical result, never a standalone “Yes.” or “No.” Run the exposition checker before publication.
 - Give the question's original year and source. Before the new theorem, introduce enough context to make the original question intelligible, then quote the shortest exact passage that states it. Put it in a separate centered block in the PDF and a block quote in Markdown, with a direct citation to the source page and question or theorem number. Label any paraphrase and distinguish what we prove from what the source asks.
 - Add a precise result type in `result-types.json`. Keep scope and Lean verification separate. Put case notes for a single question under its main result in `result-families.json` rather than adding duplicate top-level cards. Keep their individual links.
 - Prioritize established open questions with meaningful consequences. Start with two genuinely different mechanisms, including one outside the usual toolkit, and state the first decisive lemma or test for each. Do not treat successive small cases as standalone targets. Record a precise blocker or change approach rather than ship work for volume.
