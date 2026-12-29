@@ -1,0 +1,106 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Failure of product-marginal decoupling for short-range dependent binary sequences (2007)},pdfauthor={Alexey Kravatskiy}}
+\title{Failure of Product-Marginal Decoupling for Short-Range Dependent Binary Sequences (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Both product-marginal decoupling inequalities proposed by Kontorovich in 2007 fail even for full-support binary laws formed by independent copies of one fixed pair distribution. The mixing matrix has maximum row sum \(3/2\) in every even dimension. A nonnegative \(1\)-Lipschitz function has expectation growing linearly under the dependent law but tending to zero under the product of its marginals; an event of dependent probability tending to one has product probability tending to zero.
+\end{abstract}
+
+\section*{Original questions}
+Kontorovich \cite[Conjecture~4.3.2, p.~51]{k} asks whether, for an arbitrary probability measure \(\mu\) on \(\Omega^n\) and its independent product approximation \(\widetilde\mu\) with the same coordinate marginals,
+\[
+ \mathbb E_\mu\varphi\le 1+\|\Delta_n(\mu)\|_\infty
+                              \mathbb E_{\widetilde\mu}\varphi                    \tag{1}
+\]
+holds for every nonnegative \(1\)-Lipschitz function \(\varphi\) with respect to the unnormalized Hamming metric. The \(1\) is an additive term, not part of a multiplier. Section~6.2 of the thesis repeats (1) and asks whether for some universal constant \(c_0>0\) every event \(A\) with \(\mu(A)\ge1/2\) satisfies
+\[
+ (c_0\|\Delta_n(\mu)\|_\infty)^{-1}
+ \le\frac{\widetilde\mu(A)}{\mu(A)}
+ \le c_0\|\Delta_n(\mu)\|_\infty .                              \tag{2}
+\]
+This is Eq.~(6.1), p.~68 of \cite{k}. Both inequalities are false, as the same example will show.
+
+\section*{Mixing matrix}
+For \(X=(X_1,\ldots,X_n)\) with law \(\mu\), write \(X_a^b=(X_a,\ldots,X_b)\). For \(i<j\) define
+\[
+ \bar\eta_{ij}=\max_{y,a,b}
+ \left\|\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=a)
+       -\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=b)\right\|_{\mathrm{TV}},
+\]
+where the maximum ranges over \(y\in\Omega^{i-1}\), \(a,b\in\Omega\) with positive conditioning probability. Here total variation on a finite set is half the sum of absolute differences of masses. For the full-support laws below all conditioning events have positive probability. The upper triangular matrix \(\Delta_n\) has unit diagonal, entries \(\bar\eta_{ij}\) above the diagonal, and zero entries below it. Its \(\ell^\infty\) operator norm is the largest row sum,
+\[
+ \|\Delta_n\|_\infty=\max_i\left(1+\sum_{j>i}\bar\eta_{ij}\right).
+\]
+These are the definitions in Eqs.~(3.13)--(3.16) of \cite{k}. In particular the block-diagonal form of this matrix for independent blocks is already observed in Lemma~3.2.1(c), p.~24.
+
+\section*{A fixed pair distribution}
+For each \(m\ge1\) take \(n=2m\), \(\Omega=\{0,1\}\), and mutually independent pairs \((X_{2r-1},X_{2r})\), \(1\le r\le m\), with distribution
+\[
+ \mathbb P(0,0)=\mathbb P(1,1)=3/8,\qquad
+ \mathbb P(0,1)=\mathbb P(1,0)=1/8.
+\]
+Write \(\mu_m\) for the joint law. It has full support and each coordinate is fair Bernoulli, so \(\widetilde\mu_m\) is uniform on \(\{0,1\}^{2m}\).
+
+For odd \(i=2r-1\), conditioning on \(X_i=0\) or \(1\) changes the probability of \(X_{i+1}=1\) from \(1/4\) to \(3/4\). The later pairs are independent of this conditioning and of earlier histories. Taking a product with the same probability measure preserves total variation, so \(\bar\eta_{2r-1,2r}=1/2\). For odd \(i\) and \(j\ge i+2\), and for all even \(i\) and \(j>i\), the entire suffix consists of later pairs and its conditional law is unchanged. Hence every other coefficient is zero. In accordance with the source's block-diagonal observation, \(\Delta_{2m}\) is the direct sum of \(m\) copies of
+\[
+ \begin{pmatrix}1&1/2\\0&1\end{pmatrix},
+ \qquad \|\Delta_{2m}(\mu_m)\|_\infty=3/2.                       \tag{3}
+\]
+The same pair law is used for every \(m\).
+
+\section*{Refutation of the additive bound}
+Consider the agreement count and its positive part above a threshold,
+\[
+ S_m(x)=\sum_{r=1}^m\mathbf{1}\{x_{2r-1}=x_{2r}\},\qquad
+ \varphi_m(x)=(S_m(x)-5m/8)_+ ,
+\]
+where \(u_+=\max(u,0)\). Flipping a single coordinate changes only its own pair's agreement indicator, by at most one. A sequence of such flips shows that \(S_m\) is \(1\)-Lipschitz for Hamming distance. Taking the positive part after subtracting a constant preserves this bound, so \(\varphi_m\) satisfies the exact requirement of (1).
+
+Under \(\mu_m\), the agreement indicators are independent Bernoulli variables of parameter \(3/4\). Under \(\widetilde\mu_m\), they are independent Bernoulli variables of parameter \(1/2\). In the first case,
+\[
+ \mathbb E_{\mu_m}\varphi_m\ge \mathbb E_{\mu_m}S_m-5m/8=m/8.
+\]
+In the second, Hoeffding's inequality \cite{h} gives
+\[
+ \widetilde\mu_m\{S_m\ge5m/8\}\le\exp(-2m(1/8)^2)=e^{-m/32}.
+\]
+Since \(0\le\varphi_m\le m\), and \(\varphi_m\) vanishes outside that event,
+\[
+ \mathbb E_{\widetilde\mu_m}\varphi_m\le me^{-m/32}.
+\]
+By (3), the right side of (1) is at most \(1+(3/2)me^{-m/32}\), tending to \(1\), whereas the left side is at least \(m/8\). Thus (1) fails for all sufficiently large \(m\). Indeed no replacement of the additive term and multiplier by finite functions of the mixing norm alone can work in all dimensions.
+
+The positive-part count is important: an event indicator cannot by itself violate (1), whose additive term already bounds every indicator.
+
+\section*{Refutation of the probability-ratio bound}
+Let \(A_m=\{S_m\ge5m/8\}\). The same Hoeffding upper-tail estimate under \(\widetilde\mu_m\) and lower-tail estimate under \(\mu_m\) give
+\[
+ \widetilde\mu_m(A_m)\le e^{-m/32},\qquad
+ \mu_m(A_m)\ge1-e^{-m/32}.
+\]
+For sufficiently large \(m\), \(\mu_m(A_m)\ge1/2\), but
+\[
+ \frac{\widetilde\mu_m(A_m)}{\mu_m(A_m)}
+ \le\frac{e^{-m/32}}{1-e^{-m/32}}\longrightarrow0.
+\]
+With the constant norm in (3), this contradicts the lower bound in (2) for every fixed \(c_0>0\). Its upper bound alone holds trivially with \(c_0=2\), because the numerator is at most one and the denominator at least \(1/2\).
+
+\section*{Related work and scope}
+The example uses the independent-block observation of \cite[Lemma~3.2.1(c)]{k} and the classical Hoeffding inequality. It does not contradict concentration about the actual dependent expectation or the martingale concentration inequalities in \cite{kr}. Kontorovich's later work \cite{km} on prescribing the mixing coefficients addresses a separate question. The failed comparisons here are between two laws with identical one-dimensional marginals. We resolve the two linked decoupling conjectures, not the specialized Rademacher-average inequality (4.52) or the Talagrand-type inequality (6.3) in the thesis.
+
+\section*{AI Usage}
+OpenAI Dot developed the repeated-pair counterexample, thresholded Lipschitz function and probability-ratio estimates using the source's mixing coefficients and classical concentration.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the original inequalities, exact norm, full support, probability estimates and historical scope, and searched for earlier results.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

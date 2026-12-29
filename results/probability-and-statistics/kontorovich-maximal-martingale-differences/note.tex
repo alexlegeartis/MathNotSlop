@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Sharp linear growth of maximal martingale differences for convex support functions (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent fair Bernoulli coordinates, the largest possible sum of squared maximal martingale differences of a support function of Euclidean unit vectors grows as \(n/4+o(n)\). Explicit finite sets of nonnegative unit vectors attain the asymptotic constant \(1/4\). This refutes the logarithmic bound proposed by Kontorovich in Conjecture 6.3.1 of his 2007 thesis, even in the product case specifically suggested there. The construction uses different positive-probability prefixes to expose different linear forms of the same support function.
+\end{abstract}
+
+\section{The question}
+
+Let \(X=(X_1,\ldots,X_n)\) be a random vector. For a history of positive probability, write
+\[
+V_i(f;y_1,\ldots,y_i)=
+\mathbb E[f(X)\mid X_1=y_1,\ldots,X_i=y_i]-
+\mathbb E[f(X)\mid X_1=y_1,\ldots,X_{i-1}=y_{i-1}],
+\]
+where the second term for \(i=1\) is the unconditional expectation. Put
+\[
+\overline V_i(f)=\max_{y_1,\ldots,y_i}|V_i(f;y_1,\ldots,y_i)|.
+\]
+Kontorovich \cite[Conjecture 6.3.1, p.~69, equations (6.4)--(6.5)]{kontorovich2007} considers functions
+\[
+f(x)=\sup_{w\in F}\langle w,x\rangle,\qquad x\in[0,1]^n,
+\]
+with \(F\) a countable nonempty subset of the Euclidean unit ball. He asks whether a universal constant \(c\) satisfies
+\[
+\sum_{i=1}^n\overline V_i(f)^2\le c\log(n)\|\Delta_n\|_2^2.
+\]
+Here \(\Delta_n\) is the upper-triangular conditional mixing matrix, with diagonal entries one and off-diagonal conditional suffix total variation coefficients; its norm is the Euclidean operator norm. The thesis explicitly proposes treating product measures first. For independent fair Bernoulli inputs every off-diagonal mixing coefficient is zero, so \(\Delta_n=I_n\).
+
+\begin{theorem}
+For \(X_1,\ldots,X_n\) independent fair Bernoulli variables, let \(M_n\) be the supremum of \(\sum_i\overline V_i(f)^2\) over the support functions above. Then
+\[
+M_n\le \frac n4,\qquad
+\lim_{n\to\infty}\frac{M_n}{n}=\frac14.
+\]
+In fact, writing \(r=\lceil\log_2 n\rceil\), for all sufficiently large \(n\),
+\[
+M_n\ge \frac{(n-2r^3)(1-1/r)}4.
+\]
+The lower bound uses a finite set of nonnegative unit vectors.
+\end{theorem}
+
+\section{Upper bound and a simple counterexample}
+
+If \(x,x'\) differ only in coordinate \(i\), then, by taking the supremum of the linear forms in both directions,
+\[
+|f(x)-f(x')|\le |x_i-x_i'|,
+\]
+because \(|w_i|\le1\) for each \(w\in F\). Fix the history up to \(i-1\), and let \(a,b\) be the conditional expectations with \(X_i=0,1\), respectively. The future bits have the same independent fair law, and coupling them identically gives \(|a-b|\le1\). The expectation before revealing \(X_i\) is \((a+b)/2\); the jump is therefore at most \(1/2\) in modulus. Taking maxima and summing proves \(M_n\le n/4\).
+
+For a simple linear lower bound at \(n=2m\), let the first \(m\) coordinates be \(s_1,\ldots,s_m\) and the last \(m\) coordinates be \(x_1,\ldots,x_m\). Set
+\[
+f(s,x)=\max_{1\le j\le m}
+\left(\frac{\sqrt3}{2}s_j+\frac12x_j\right).
+\]
+Each coefficient vector has norm one and is nonnegative. At the selector history \(s_j=1,\ s_\ell=0\) for \(\ell\ne j\), the \(j\)-th term equals the maximum for every possible \(x\), since \(\sqrt3/2>1/2\). Immediately before revealing \(x_j\), its conditional mean is \(\sqrt3/2+1/4\), and after \(x_j=1\) it is \(\sqrt3/2+1/2\). Thus \(\overline V_{m+j}(f)\ge1/4\) for every \(j\), yielding \(M_{2m}\ge n/32\).
+
+\section{Sharp asymptotic constant}
+
+Let \(r=\lceil\log_2 n\rceil\), \(k=2r^3\), and \(m=n-k>0\), with \(n\) sufficiently large that \(r\ge2\). We make \(k\) selector bits control \(m\) target bits. Divide the first \(k\) coordinates into \(r\) ordered pairs of disjoint blocks, each block of size \(r^2\). Choose \(m\) distinct binary words \(u^{(j)}\) of length \(r\), possible since \(m\le2^r\). For each \(j\), form the pattern \(s^{(j)}\in\{0,1\}^k\) by choosing one block from each pair according to \(u^{(j)}\), filling the chosen blocks with ones and the other blocks with zeros. Each pattern has \(r^3\) ones, and two distinct patterns have at most \(r^3-r^2\) common ones.
+
+Set \(b=\sqrt{1-1/r}\). For \(s\in[0,1]^k,\ x\in[0,1]^m\), define
+\[
+L_j(s,x)=\frac{1}{r^2}\sum_{\ell=1}^k s^{(j)}_\ell s_\ell+b x_j,\qquad
+f(s,x)=\max_{1\le j\le m}L_j(s,x).
+\]
+The coefficient vectors are nonnegative and have squared norm
+\(r^3/r^4+b^2=1\). On the selector history \(s=s^{(j)}\), the term \(L_j\) is at least \(r\), while every other term is at most \(r-1+b<r\). Consequently
+\[
+f(s^{(j)},x)=r+b x_j\qquad\text{for all }x\in[0,1]^m.
+\]
+This history, together with any earlier target history, has positive probability. Before the \(j\)-th target bit is revealed the conditional expectation is \(r+b/2\); after it is revealed to be one the expectation is \(r+b\). Hence
+\[
+\overline V_{k+j}(f)\ge b/2,\qquad
+\sum_{i=1}^n\overline V_i(f)^2\ge
+\frac{m b^2}4=\frac{(n-2r^3)(1-1/r)}4.
+\]
+Since \(r\to\infty\) and \(r^3/n\to0\), this proves the theorem.
+
+The different target jumps need not occur along the same sample path: the conjectured sum maximizes over histories separately for every coordinate. This is precisely why the linear growth is possible.
+
+\section{Related work and scope}
+
+Kontorovich's Theorem 3.3.4 already gives an order-\(n\) upper bound here through weighted Hamming Lipschitz estimates. Kontorovich and Ramanan \cite[Section 7.3, Theorem 7.5]{kontorovichramanan2008} study extremizers for individual martingale differences in the Hamming-Lipschitz class under Markov measures (binary-additive representation functions). That theorem allows a different extremizer for a specified coordinate; it does not provide a single Euclidean-normalized support function with large coordinatewise maxima for almost every coordinate. The present construction makes all these maxima large in one function, though at distinct histories. The concentration inequalities for convex Lipschitz functions studied by Samson \cite{samson2000} and the general martingale concentration inequalities of Kontorovich and Ramanan are unaffected. The sharp leading constant proved here refers specifically to the fixed fair Bernoulli product law, not to all dependent input laws.
+
+\paragraph{AI Usage.} OpenAI Dot carried out the mathematical investigation, including the selector constructions and the sharp upper and lower bounds.
+
+\paragraph{AI Reviewers.} A separate OpenAI Dot research agent independently checked the original conjecture, the proof, and relevant literature. No formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -4,7 +4,7 @@ Alexey Kravatskiy
 
 ## Statement
 
-In Problem 14 of the 2004 Colorado problem list [Bergman (2006)](https://math.berkeley.edu/~gbergman/papers/WTq.pdf#page=7), McNulty asks whether a finite system of continuous operations on the real line, determined up to topological algebra isomorphism by finitely many identities, can contain addition, subtraction, multiplication, the constant $1$, and the ordinary sine (or exponential). He also asks whether such a system can contain two continuous unary decoding functions $F,G$ with $(F,G)(\mathbb R)=\mathbb R^2$. Both requests allow auxiliary operations.
+In Problem 14 of the 2004 Colorado problem list [Bergman, ed. (2006), preprint p. 7](https://math.berkeley.edu/~gbergman/papers/WTq.pdf#page=7), McNulty asks whether a finite system of continuous operations on the real line, determined up to topological algebra isomorphism by finitely many identities, can contain addition, subtraction, multiplication, the constant $1$, and the ordinary sine (or exponential). He also asks whether such a system can contain two continuous unary decoding functions $F,G$ with $(F,G)(\mathbb R)=\mathbb R^2$. Both requests allow auxiliary operations.
 
 **Theorem.** There is a finite signature and a finite set of identities having, up to topological algebra isomorphism, exactly one model on the real line. Its operations include those of the usual real ring, the ordinary sine, cosine and exponential, and continuous unary operations $F,G$ with $(F,G)(\mathbb R)=\mathbb R^2$.
 
