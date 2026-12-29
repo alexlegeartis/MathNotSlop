@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={The Connell sum sequence is an additive basis of order at most eight (2007)},pdfauthor={Alexey Kravatskiy}}
+\title{The Connell Sum Sequence Is an Additive Basis of Order at Most Eight (2007)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot; independently reviewed.}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive integer is a sum of at most eight, not necessarily distinct, terms of the Connell sum sequence. Symmetric pairs of partial sums within a quadratic block give three-square corrections. A greedy summand reduces the gaps between consecutive blocks, and one additional term removes the three-square obstruction. An elementary finite-range propagation covers the initial interval. This answers Bullington's 2007 existence question without asserting that eight is optimal.
+\end{abstract}
+\section*{Original question}
+Let \(C(i)\) be the Connell sequence \(1,2,4,5,7,9,\ldots\), and put \(A(i)=\sum_{j=1}^iC(j)\) for \(i\ge1\). Its partial sums are \(1,3,7,12,19,28,\ldots\) (OEIS A122793). In Section~5 of \cite{bullington}, Bullington asks whether every positive integer can be expressed as a sum of a bounded number of these partial sums, allowing repetitions. The source notes that 37 cannot be expressed as a sum of three.
+
+\paragraph{Theorem.} Every positive integer is a sum of at most eight elements of the Connell sum sequence.
+
+\section*{Quadratic blocks}
+For convenience set \(A(0)=0\), and put \(T_r=r(r+1)/2\). The \(r\)-th row of the Connell triangle comprises indices \(T_{r-1}+1,\ldots,T_r\). By the row rules of \cite[Definition~1.3]{bullington}, \(C(i)=2i-r\) on this row. Indeed the formula gives the first term, increments by 2 within a row, and increments by 1 across a row boundary. Since \(1\le r\le i\), we have
+\[
+ i\le C(i)\le 2i,\qquad
+ \frac{i(i+1)}2\le A(i)\le i(i+1).
+\]
+In each row, \(A(i)\) agrees with a quadratic polynomial in \(i\) of leading coefficient 1.
+
+Choose \(c_r=T_{r-1}+\lfloor(r+1)/2\rfloor\) and \(h_r=\lfloor(r-1)/2\rfloor\). For any integer \(0\le t\le h_r\), both indices \(c_r\pm t\) stay in the same row, and hence
+\[
+ A(c_r-t)+A(c_r+t)=2A(c_r)+2t^2.
+\]
+Write \(B_r=6A(c_r)\). Legendre's three-square theorem \cite{hardywright} implies that, for every integer \(0\le m\le h_r^2\) not of the form \(4^a(8b+7)\), with \(a,b\) nonnegative integers, the number \(B_r+2m\) is a sum of six sequence members. Indeed write \(m=t_1^2+t_2^2+t_3^2\) with \(0\le t_j\le\sqrt m\le h_r\), and add the three symmetric pairs. Repetition and \(t_j=0\) are permitted.
+
+\section*{Filling the gaps}
+Fix \(N\ge B_{4096}\) and choose \(r\ge4096\) with \(B_r\le N<B_{r+1}\). Put \(R=N-B_r\). As \(c_{r+1}-c_r\le r+1\) and \(c_{r+1}\le(r+1)(r+2)/2\), we have
+\[
+ 0\le R<B_{r+1}-B_r
+ \le 16(r+1)c_{r+1}\le 16(r+1)^3.
+\]
+Choose \(k\ge0\) with \(A(k)\le R<A(k+1)\), and let \(D=R-A(k)\). Then
+\[
+ k\le\sqrt{2R}<6(r+1)^{3/2},
+ \qquad 0\le D<C(k+1)\le2(k+1)<12(r+1)^{3/2}+2.
+\]
+For \(r\ge4096\), we have \((r+1)^{3/2}<2r^{3/2}\) and \(\sqrt r\ge64\), so
+\[
+ D<3r^2/8+2< (r-2)^2/2+1\le2h_r^2+1.
+\]
+The middle strict inequality follows from \(r^2/8-2r+1>0\).
+
+Choose a correction \(\epsilon\in\{0,1,3,7,12\}=\{A(0),\ldots,A(4)\}\) as follows.
+\begin{itemize}
+\item For even \(D\), put \(m_0=D/2\). Take \(\epsilon=0\) if \(D<12\) or \(m_0\equiv1,2\pmod4\); otherwise take \(\epsilon=12\).
+\item For odd \(D\), put \(m_0=(D-1)/2\). Take \(\epsilon=1\) if \(D<7\) or \(m_0\equiv1,2\pmod4\); otherwise take \(\epsilon=3\) for \(m_0\equiv3\pmod4\) and \(\epsilon=7\) for \(m_0\equiv0\pmod4\).
+\end{itemize}
+In every case \(m=(D-\epsilon)/2\) is a nonnegative integer at most \(\lfloor D/2\rfloor\le h_r^2\). In the even case with \(\epsilon=12\), subtracting 6 from \(m_0\ge6\) leaves residue 2 or 1 modulo 4. In the odd case with \(\epsilon=3\), subtracting 1 from \(m_0\ge3\) leaves residue 2; with \(\epsilon=7\), subtracting 3 from \(m_0\ge4\) leaves residue 1. The unchanged small values \(m_0=0,\ldots,5\) are directly sums of at most three squares; all other unchanged values have residue 1 or 2 modulo 4. Hence none of the resulting \(m\) has the excluded form \(4^a(8b+7)\).
+
+We have
+\[
+ N=(B_r+2m)+A(k)+\epsilon.
+\]
+The first term needs six sequence members, and each of the other terms needs at most one, with zero summands omitted. Thus eight suffice for every \(N\ge B_{4096}\).
+
+\section*{The initial interval}
+Every integer from 0 to 36 is a sum of at most three members of \(\{1,3,7,12,19,28\}\), with 0 the empty sum. The integers requiring three terms have the following witnesses:
+\[
+\begin{array}{c|l@{\quad}c|l@{\quad}c|l}
+5&1+1+3&9&1+1+7&11&1+3+7\\
+16&1+3+12&17&3+7+7&18&3+3+12\\
+21&1+1+19&23&1+3+19&25&1+12+12\\
+27&1+7+19&30&1+1+28&32&1+3+28\\
+33&7+7+19&34&3+3+28&36&1+7+28
+\end{array}
+\]
+Every other positive integer up to 36 is one of the six displayed members or a sum of two of them.
+
+Suppose every integer in \([0,H]\) needs at most \(\ell\) summands. Put \(q=\lfloor(H+1)/2\rfloor\). For each \(N\le q(q+1)/2-1<A(q)\), choose \(A(k)\le N<A(k+1)\) with \(k\le q-1\). The remainder is at most \(C(k+1)-1\le2q-1\le H\), proving that every integer in \([0,q(q+1)/2-1]\) needs at most \(\ell+1\) summands.
+
+Starting from \(H=36\), five applications of this propagation give the successive covered bounds
+\[
+ 36,\quad170,\quad3654,\quad1600000,\quad
+ 320000000000,\quad10^{15}.
+\]
+Indeed the respective \(q\) are \(18,85,1827,800000,160000000000\), and each next bound is at most \(q(q+1)/2-1\). Thus every integer up to \(10^{15}\) uses at most eight terms.
+
+Finally \(c_{4096}\le T_{4096}=8390656<9\cdot10^6-1\), and
+\[
+ B_{4096}\le 8c_{4096}(c_{4096}+1)<8(9\cdot10^6)^2<10^{15}.
+\]
+The two ranges overlap and cover all positive integers. This proves the theorem.
+
+\section*{Scope}
+The Connell row rules and partial-sum formulas are already given by \cite{bullington}, and the three-square theorem is classical. The new argument combines symmetric quadratic pairs, greedy subtraction, and a residue adjustment. The exact least additive basis order is not asserted.
+\section*{AI Usage}
+OpenAI Dot developed the quadratic-block and greedy-gap argument; an independent reviewing agent supplied the three-square residue improvement from ten terms to eight.
+\section*{AI Reviewers}
+Two separate OpenAI Dot agents checked the original proof and the strengthened eight-term version, respectively. The second reviewer independently checked the original statement, the residue cases and finite-range propagation.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

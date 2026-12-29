@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={The signal per spike of Weibull renewal models (2010)},pdfauthor={Alexey Kravatskiy}}
+\title{The Signal per Spike of Weibull Renewal Models (2010)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot; independently reviewed.}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a multiplicative independent Markov intervals (mIMI) neuron with Weibull interspike intervals of fixed shape \(p\ge2\), we derive the exact large-count limit of the signal-per-spike measure defined using the count-only maximum likelihood decoder. If the mean-one input \(X\) is supported on a compact positive interval, the limit is \(\bigl(p^2v_p\,\mathbb E X^{1/p}\,\mathbb E X^{2-1/p}\bigr)^{-1}\), where \(v_p\) is the baseline squared coefficient of variation. Shape two already gives a limit strictly less than one. The calculation applies to every global likelihood maximizer and both ordinary and equilibrium renewal initialization, refuting Pachitariu's universal exact equality conjecture.
+\end{abstract}
+\section*{Original question}
+Pachitariu \cite[Section~4.5, p.~19]{pachitariu} conjectured that the signal-per-spike measure \(\mathrm{SS}\) of a multiplicative independent Markov intervals (mIMI) model is exactly one, independent of the recovery function. In Section~4.3, the input \(x\ge0\) is normalized to have mean one under a probability law. The decoder uses only the spike count and maximizes its likelihood over \(x\), without using the input law. Equation~(4.5) defines \(\mathrm{SS}\) as the reciprocal of actual mean squared error times actual expected count. The conjecture follows a matching construction with a time-rescaled renewal process (TRRP) and is motivated by Gaussian approximations to count distributions. We address the asserted exact equality, including its leading large-count interpretation, not the numerical accuracy of the illustrative gamma models.
+
+\section*{A Weibull scale family}
+Fix a baseline firing rate \(b>0\) and a real shape \(p\ge2\). Put
+\[
+ a=[b\Gamma(1+1/p)]^p,\qquad
+ \lambda_2(u)=ap u^{p-1}/b,\qquad
+ v_p=\frac{\Gamma(1+2/p)}{\Gamma(1+1/p)^2}-1 .
+\]
+For constant input \(x>0\), use the multiplicative hazard \(bx\lambda_2(u)\), where \(u\) is the time since the previous spike. This is precisely the mIMI form of \cite{pachitariu,kassventura}. The interspike interval \(W_x\) has survival
+\[
+ \Pr(W_x>u)=\exp(-axu^p).
+\]
+Thus \(W_x\) has the law of \(x^{-1/p}W\), where \(W=W_1\) has survival \(B(u)=e^{-au^p}\), density \(f(u)=ap u^{p-1}e^{-au^p}\) on \(u>0\) (zero otherwise), mean \(\mu=1/b\), and variance \(\sigma^2=\mu^2 v_p>0\). The moment formulas follow by changing variables \(au^p\). The density is absolutely continuous, bounded, and has integrable derivative. The gaps are independent by the age-hazard construction and positive with finite mean, so the processes are nonexplosive.
+
+Let \(N_x(T)\) count the spikes in \((0,T]\) at input \(x\), with zero count at zero input. Define \(G_T(n)\) to be any maximizer of \(\Pr(N_y(T)=n)\) over \(y\ge0\). Given any input law \(X\) supported on \([\ell,h]\subset(0,\infty)\) with \(\mathbb E X=1\), write
+\[
+ \mathrm{SS}_T=\frac{1}{\mathbb E[(G_T(N_X(T))-X)^2]\,\mathbb E N_X(T)}.
+\]
+
+\paragraph{Theorem.}
+For either ordinary renewal initialization (the spike at zero is not counted) or equilibrium renewal initialization,
+\[
+ \lim_{T\to\infty}\mathrm{SS}_T
+ =\frac{1}{p^2v_p\,\mathbb E[X^{1/p}]\,\mathbb E[X^{2-1/p}]}.
+ \tag{1}
+\]
+For \(p=2\), this limit is at most \(\pi/[4(4-\pi)]<1\).
+
+\section*{Exact likelihood maximizers}
+For a baseline ordinary renewal, let \(S_n\) be the sum of \(n\) independent copies of \(W\), with \(S_0=0\). Its count is \(N(t)=\max\{n:S_n\le t\}\). For the equilibrium renewal the \(n\)-th arrival time for \(n\ge1\) is \(D+S_{n-1}\), where \(D\) is independent of the later gaps and has density \(d(u)=B(u)/\mu\) on \(u\ge0\). This follows by size-biasing the interval containing the origin and placing the origin uniformly in that interval: for a nonnegative test function \(g\), the expectation is \(\mu^{-1}\mathbb E\int_0^Wg(u)\,du\). The equilibrium delay scales in the same way as the gaps. Hence for either initialization
+\[
+ N_x(T)\overset{d}=N(Tx^{1/p}).
+ \tag{2}
+\]
+Let \(L_n(t)=\Pr(N(t)=n)\). We show that all its global maximizing times \(t_n\) satisfy
+\[
+ t_n=n\mu+o(\sqrt n),
+ \tag{3}
+\]
+uniformly over maximizing choices.
+
+Write \(\phi(z)=(2\pi)^{-1/2}e^{-z^2/2}\). The uniform local central limit theorem for the densities of the baseline gap sums is
+\[
+ \sup_{z\in\mathbb R}
+ \left|\sigma\sqrt n\, f^{*n}(n\mu+\sigma\sqrt n z)-\phi(z)\right|
+ \longrightarrow0.
+ \tag{4}
+\]
+Here is a direct proof of the required uniformity. Let \(\chi\) be the characteristic function of \((W-\mu)/\sigma\). Absolute continuity and positivity on an interval give \(|\chi(s)|<1\) for \(s\ne0\); integration by parts gives \(\chi(s)=O(|s|^{-1})\) at infinity, since \(f(0)=0\), \(f\) tends to zero at infinity and \(f'\) is integrable. In particular \(\int|\chi(s)|^2\,ds<\infty\). Near zero \(\chi(s)=1-s^2/2+o(s^2)\); choose \(\delta>0\) so that \(|\chi(s)|\le e^{-s^2/4}\) for \(|s|\le\delta\). The normalized sum has characteristic function \(\chi(s/\sqrt n)^n\). On \(|s|\le\delta\sqrt n\) it converges pointwise to \(e^{-s^2/2}\) with integrable domination. Outside that interval, put \(\rho=\sup_{|u|\ge\delta}|\chi(u)|<1\); the integral of the modulus is bounded by \(\sqrt n\,\rho^{n-2}\int|\chi(u)|^2\,du\to0\). Thus the transforms converge in \(L^1\), giving (4) by Fourier inversion.
+
+Extend densities by zero to negative arguments. Conditioning on the \(n\)-th arrival gives for ordinary renewals
+\[
+ L_n(t)=\int_0^\infty f^{*n}(t-u)B(u)\,du\qquad(n\ge1).
+\]
+As \(\int B=\mu\), (4) implies
+\[
+ \sup_{z\in\mathbb R}\left|
+ \sqrt n\, L_n(n\mu+\sigma\sqrt n z)-\frac{\mu}{\sigma}\phi(z)
+ \right|\longrightarrow0.
+ \tag{5}
+\]
+Indeed the density error is uniformly small, while the normal term integrated against \(B(u)\,du\) changes uniformly little under shifts \(u/(\sigma\sqrt n)\). This last statement follows by restricting \(u\) to a compact interval and then bounding the tail by integrability of \(B\). For equilibrium renewal and \(n\ge2\), the corresponding formula is
+\[
+ L_n(t)=\int_0^\infty\!\int_0^\infty
+ d(y)B(u) f^{*(n-1)}(t-y-u)\,du\,dy.
+\]
+Use the same argument with \(n-1\) and the finite-mass product measure of mass \(\mu\). Replacing \((n-1)\mu,\sqrt{n-1}\) by \(n\mu,\sqrt n\) in the normalization changes the normal term uniformly by \(o(1)\), so (5) holds in this case too.
+
+For each \(n\ge1\), \(L_n\) is continuous on \([0,\infty)\), tends to zero at zero and at infinity, and is positive somewhere; these facts follow from the continuous distributions of successive arrival times, strictly positive gaps and eventual occurrence of every finite arrival. It therefore has a nonempty compact set of maximizers. For \(n=0\), the maximum is at zero. At \(t=n\mu\), (5) has limiting scaled likelihood \((\mu/\sigma)\phi(0)>0\). Outside every fixed neighborhood of zero in the \(z\)-coordinate, the normal density is uniformly bounded strictly below its value at zero. Uniform convergence in (5) establishes (3) for every maximizing choice. Thus write \(t_n=n\mu+e_n\sqrt n\), with \(e_n\to0\) uniformly over all choices and \(|e_n|\) bounded for all \(n\) (for finitely many small \(n\) use compactness). Set \(t_0=e_0=0\). By (2) the actual decoder is
+\[
+ G_T(n)=(t_n/T)^p.
+ \tag{6}
+\]
+
+\section*{Count fluctuations and moment bounds}
+For either initialization, the central limit theorem for independent gaps and the inversion of arrival times give
+\[
+ \frac{N(t)-t/\mu}{\sqrt t}\ \Longrightarrow\
+ \mathcal N(0,\sigma^2/\mu^3).
+ \tag{7}
+\]
+Indeed for \(n=\lceil t/\mu+z\sqrt t\rceil\), the event \(N(t)\ge n\) is that the \(n\)-th arrival occurs by \(t\), and \((t-n\mu)/(\sigma\sqrt n)\to-z\mu^{3/2}/\sigma\). For equilibrium initialization the independent delay has a negligible contribution after division by \(\sqrt n\).
+
+For every fixed \(q\ge1\), we also have
+\[
+ \mathbb E|N(t)-t/\mu|^q\le C_q t^{q/2},\qquad t\ge1.
+ \tag{8}
+\]
+To prove this, note that \(W\) and \(D\) have exponential moments in a neighborhood of zero, so their centered moment generating functions are bounded by \(e^{Cs^2}\) for \(|s|\le s_0\). The \(n\)-th arrival \(U_n\) then has
+\[
+ \mathbb E e^{s(U_n-\mathbb EU_n)}\le e^{C(n+1)s^2},
+ \qquad \mathbb EU_n=n\mu+O(1).
+\]
+Exponential Markov inequalities, choosing \(|s|\) proportional to \(\min(s_0,w/(n+1))\), give each one-sided deviation probability at distance \(w\) a bound
+\(\exp[-C'\min(w^2/(n+1),w)]\).
+For \(N(t)\ge t/\mu+u\), take \(n=\lceil t/\mu+u\rceil\) and use \(U_n\le t\). For sufficiently large \(u\), \(\mathbb EU_n-t\ge\mu u/2\) and \(n+1\le C''(t+u)\). For the lower count tail take \(n=\lfloor t/\mu-u\rfloor+1\) if positive, and use \(U_n>t\); now \(t-\mathbb EU_n\ge\mu u/2\), \(n+1\le C''t\). Hence for suitable constants and all \(u\ge0,t\ge1\),
+\[
+ \Pr(|N(t)-t/\mu|\ge u)\le C_1\exp[-C_2\min(u^2/t,u)].
+\]
+The bounded rounding and small-\(u\) cases are absorbed into \(C_1\). Integrating \(q u^{q-1}\) times this bound over \(u\), splitting at \(t\), proves (8).
+
+\section*{Mean squared error}
+Fix \(\ell\le x\le h\), let \(t=Tx^{1/p}\), and realize \(N_x(T)\) as \(N=N(t)\) using (2). The maximizing time has
+\[
+ Z_T=\frac{t_N-t}{\sqrt T}
+ =\frac{\mu(N-t/\mu)}{\sqrt T}+e_N\sqrt{N/T}
+ \ \Longrightarrow\ \mathcal N(0,\mu v_p x^{1/p}).
+\]
+This follows from (7), \(N/T\to x^{1/p}/\mu\) in probability, \(N\to\infty\) in probability, and uniform \(e_N\to0\). The boundedness of \(e_N\), together with (8), gives
+\[
+ \sup_{\ell\le x\le h}\mathbb E|Z_T|^q<\infty
+\]
+for each fixed \(q\ge1\) and all sufficiently large \(T\). The constant can be chosen uniformly in \(T\) since \(t/T=x^{1/p}\) stays in a compact positive interval. In particular the contribution \(\mathbb E(N/T)^{q/2}\) is bounded by (8) and the deterministic mean scale.
+
+The mean-value theorem applied to (6), and convergence \(t_N/T\to x^{1/p}\), show that
+\[
+ \sqrt T\,(G_T(N_x(T))-x)
+ \Longrightarrow \mathcal N(0,p^2\mu v_p x^{2-1/p}).
+\]
+For nonnegative \(s,r\), \(|s^p-r^p|\le p(s+r)^{p-1}|s-r|\). Taking \(s=t_N/T,r=t/T\), we obtain
+\[
+ |\sqrt T\,(G_T(N_x(T))-x)|
+ \le p(C+|Z_T|)^{p-1}|Z_T|
+\]
+with a fixed constant \(C\) independent of \(x,T\ge1\). Its fourth moment is bounded uniformly by the preceding estimate with \(q\ge4p\). Thus the squares are uniformly integrable. Pointwise convergence of their expectations, and dominated convergence over the fixed law of \(X\), give
+\[
+ T\,\mathbb E[(G_T(N_X(T))-X)^2]
+ \longrightarrow p^2\mu v_p\,\mathbb E X^{2-1/p}.
+\]
+Similarly (8) gives the integrated expected count limit
+\[
+ \frac{\mathbb E N_X(T)}{T}\longrightarrow
+ \frac{\mathbb E X^{1/p}}{\mu}.
+\]
+Taking the reciprocal of the product proves (1).
+
+\section*{Strict counterexample and matching}
+For \(p=2\), \(v_2=4/\pi-1\) and the recovery function is \(\lambda_2(u)=\pi b u/2\), nonnegative and independent of the input. Cauchy--Schwarz gives
+\[
+ \mathbb E X^{1/2}\,\mathbb E X^{3/2}\ge(\mathbb EX)^2=1.
+\]
+Hence (1) is at most \(\pi/[4(4-\pi)]<1\), since \(\pi<16/5\). For example \(X\) can be uniform on \([1/2,3/2]\), with strict Cauchy--Schwarz inequality. This is a counterexample to the universal exact signal-per-spike equality.
+
+If matching a comparison TRRP at rate \(b\), use the same baseline Weibull interval law at input one. Alternatively, if the matching rate \(c\) is required to be the actual long-run mean across the input law, choose \(b=c/\mathbb E X^{1/p}\). At rate \(c\) the mIMI intervals have the same Weibull shape and the scale corresponding to mean \(1/c\); a comparison TRRP can use that law at rate \(c\), with mean rate \(c\) across the mean-one input. The limit (1) does not depend on \(b\). These conventions need not coincide for nonconstant inputs. By exact time scaling the large-count limit is also obtained by increasing the baseline rate at fixed observation length, so the short physical window in the source is not an obstacle to the counterexample.
+
+\section*{Related work and scope}
+The mIMI model itself is due to Kass and Ventura \cite{kassventura}. Toyoizumi, Aihara and Amari \cite[p.~098102-2]{toyoizumi} already give the rate-based Fisher-information expression \(T(r')^2/(r\,\mathrm{CV}^2)\) in the asymptotically Gaussian renewal calculation; it predicts the same local coefficient in this Weibull model. The count CLT is classical \cite{cox}. Kahle and Liese \cite{kahle} analyze likelihood estimators using observed renewal gaps, a richer observation than the count alone. The result here establishes the actual integrated squared error of every global count-likelihood maximizer by a uniform local limit and moment control, rather than substituting a Gaussian approximation into the decoder. No claim is made about full spike-time decoding, Bayesian optimization or biological data.
+
+\section*{AI Usage}
+OpenAI Dot developed the Weibull scaling argument, global likelihood analysis and integrated error limit.
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the original source, exact model and matching convention, local limit, global maximizers, moment bounds and related literature.
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
