@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Universal Implicit Max-Infinite Divisibility (2016)},pdfauthor={Alexey Kravatskiy}}
+\title{Universal Implicit Max-Infinite Divisibility (2016)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Goldbach conjectured in 2016 that every random vector is \(f\)-implicit max-infinitely divisible and proposed an explicit formula for its roots. We prove that formula for arbitrary score distributions, including mixtures of atoms and singular continuous parts, by changing the scalar score distribution while preserving the conditional distribution along each loss level. The root is unique, as also follows directly from Goldbach's general formula for the law of an implicit maximum. The same construction gives a continuous convolution family and a nondegenerate compound-Poisson approximation in total variation.
+\end{abstract}
+
+\section{The question}
+
+Let \(f:\mathbb R^d\to[0,\infty)\) be a Borel loss function. The \(f\)-implicit maximum of a vector sample is the vector whose loss is largest, choosing the first vector among ties. A probability measure \(\mu\) is \(f\)-implicit max-infinitely divisible if for every integer \(n\ge1\) it is the distribution of the implicit maximum of \(n\) independent vectors with a common distribution \(\mu_{1/n}\).
+
+In his 2016 dissertation, Goldbach \cite[Conjecture 2.4.1, p.~61]{goldbach2016} proposed that every vector distribution has this property, together with a formula for the root density. He also asked whether the root itself is unique \cite[pp.~29, 63]{goldbach2016}. The dissertation assumes a continuous, positive away from zero, 1-homogeneous loss, with \(f(0)=0\). The root theorem below uses only measurability and finiteness of the loss, thus including that class.
+
+\begin{center}\itshape \textquotedblleft Every random vector $X$ in $\mathbb R^d$ is $f$-implicit max-infinitely divisible.\textquotedblright\end{center}
+
+\begin{theorem}
+Let \(E=\mathbb R^d\), or more generally a standard Borel space, \(f:E\to[0,\infty)\) Borel and finite valued, and \(\mu\) a probability measure. Let \(F(y)=\mu\{x:f(x)\le y\}\). For every integer \(n\ge1\) the \(n\)-th implicit maximum root exists and is unique. Its density with respect to \(\mu\) is \(H_{1/n}(f(x))\), where for \(t>0\),
+\[
+ H_t(y)=
+ \begin{cases}
+ \displaystyle\frac{F(y)^t-F(y-)^t}{F(y)-F(y-)},
+   & F(y)>F(y-),\\[5pt]
+ t F(y)^{t-1}, & F(y)=F(y-)>0.
+ \end{cases}
+ \tag{1}
+\]
+On the \(\mu\)-null set where \(F(f(x))=0\) and there is no atom, the density may be set to \(1\).
+\end{theorem}
+
+Taking \(t=1/n\) gives exactly the formula in Conjecture 2.4.1.
+
+\section{Changing the scalar score distribution}
+
+Write \(\nu=f_*\mu\). For \(0<u<1\), let
+\[
+ Q(u)=\inf\{y:F(y)\ge u\}.
+\]
+Right continuity of \(F\) gives \(Q(u)\le y\) if and only if \(u\le F(y)\). Let \(U\) be uniform on \((0,1)\). Then \(Y=Q(U)\) has distribution \(\nu\). For \(t>0\), let \(U_t\) instead have cumulative distribution \(u^t\) and density \(tu^{t-1}\), and denote the distribution of \(Q(U_t)\) by \(\nu_t\). Its cumulative distribution is \(F^t\). Since the distribution of \(U_t\) is equivalent to that of \(U\), their images \(\nu_t\) and \(\nu\) are mutually absolutely continuous.
+
+We compute the density of \(\nu_t\) with respect to \(\nu\). The inequalities
+\[
+ F(Y-)\le U\le F(Y)
+\]
+follow from the definition of the generalized inverse. At any atom \(y\) of \(\nu\), the event \(Y=y\) is, up to null endpoints, the interval \(F(y-)<U\le F(y)\). Therefore the conditional distribution of \(U\) given \(Y=y\) is uniform on that interval. Away from the atoms \(U=F(Y)\) almost surely; this is positive almost surely.
+
+For any bounded Borel function \(\phi\),
+\[
+ \int\phi(y)\nu_t(dy)=\mathbb E[\phi(Q(U))tU^{t-1}].
+\]
+The conditional expectation of \(tU^{t-1}\) given \(Y=y\) is the function \(H_t(y)\) of \((1)\): at atoms use the average of \(tu^{t-1}\) over the indicated interval, and elsewhere use \(U=F(Y)\). This conditional expectation is well defined even when \(t<1\), because the factor is integrable with expectation \(1\). Hence
+\[
+ \nu_t(dy)=H_t(y)\nu(dy).
+ \tag{2}
+\]
+This derivation uses the classical distributional transform \cite{rueschendorf2009}; it requires neither absolute continuity nor an enumeration of atoms.
+
+\section{Preserving the conditional vector law}
+
+Let \(K(y,\cdot)\) be a regular conditional distribution of \(X\sim\mu\) given \(f(X)=y\). Thus \(\mu(A)=\int K(y,A)\nu(dy)\) for each Borel set \(A\). Since the joint distribution of \((f(X),X)\) is concentrated on the Borel graph \(\{(y,x):f(x)=y\}\), disintegration shows that \(K(y,f^{-1}\{y\})=1\) for \(\nu\)-almost every \(y\). The same holds for \(\nu_t\)-almost every \(y\) by equivalence of the score laws.
+
+Define
+\[
+ \mu_t(A)=\int K(y,A)\nu_t(dy).
+ \tag{3}
+\]
+The distribution of \(f(X)\) under \(\mu_t\) is \(\nu_t\), with cumulative distribution \(F^t\), and \((2)\) implies
+\[
+ \mu_t(dx)=H_t(f(x))\mu(dx).
+ \tag{4}
+\]
+The expression is independent of the chosen version of the conditional distribution.
+
+To show that \(\mu_{1/n}\) is the desired root, sample independent scores \(Y_1,\dots,Y_n\) with distribution \(\nu_{1/n}\), and conditionally sample independent vectors \(Z_i\) with distributions \(K(Y_i,\cdot)\). The vectors are independent with common distribution \(\mu_{1/n}\) and losses \(f(Z_i)=Y_i\) almost surely. Let \(M=\max_iY_i\) and let \(J\) be the smallest index attaining \(M\). Given all scores, the selected vector has conditional distribution \(K(M,\cdot)\). Since \(M\) has cumulative distribution \((F^{1/n})^n=F\), for every Borel \(A\) we obtain
+\[
+ \Pr(Z_J\in A)
+ =\mathbb E[K(M,A)]
+ =\int K(y,A)\nu(dy)
+ =\mu(A).
+\]
+The proof covers every mixed, discrete, continuous, singular continuous and degenerate score law.
+
+\section{Uniqueness and convolution}
+
+Suppose \(\eta\) is any \(n\)-th root of \(\mu\) and has loss distribution \(G\). Then \(G^n=F\), so \(G=F^{1/n}\). Let \(L(y,\cdot)\) be its conditional vector distribution. The same conditional-selection argument shows that the maximum score and selected vector have joint distribution
+\[
+ \nu(dy)L(y,dx).
+\]
+But, by assumption, the selected vector has distribution \(\mu\) and its score is its loss. Its joint distribution with the score is therefore \(\nu(dy)K(y,dx)\). Uniqueness of regular conditional distributions on standard Borel spaces gives \(L(y,\cdot)=K(y,\cdot)\) for \(\nu\)-almost every \(y\), hence for \(\nu_{1/n}\)-almost every \(y\). It follows that \(\eta=\mu_{1/n}\).
+
+In fact this uniqueness conclusion is also a direct consequence of Goldbach's own Lemma 1.4.1, p.~19, Eq.~(1.4.4) \cite{goldbach2016}. The density of the winning vector with respect to its input distribution \(\eta\) is
+\[
+ \begin{cases}
+ \displaystyle\frac{G(f(x))^n-G(f(x)-)^n}
+ {G(f(x))-G(f(x)-)}, & G(f(x))>G(f(x)-),\\[5pt]
+ nG(f(x))^{n-1}, & G(f(x))=G(f(x)-).
+ \end{cases}
+\]
+This density is positive \(\eta\)-almost everywhere, since a score having CDF value zero belongs to a null set. As \(G=F^{1/n}\) is determined by \(\mu\), inverting the weight determines the root uniquely. The conditional argument above makes both existence and uniqueness transparent.
+
+For two independent vectors with laws \(\mu_s,\mu_t\) from \((3)\), their maximum score has cumulative distribution \(F^{s+t}\), and the selected mark again has conditional distribution \(K\). Thus
+\[
+ \mu_s *_f \mu_t=\mu_{s+t}\qquad(s,t>0),
+\]
+where \(*_f\) denotes the implicit maximum convolution. This family is commutative despite the first-index convention on individual vectors. The map \(t\mapsto\mu_t\) is continuous in total variation for \(t>0\): the rank densities \(tu^{t-1}\) depend continuously on \(t\) in \(L^1(0,1)\) by dominated convergence locally at each positive \(t\), and application of the fixed quantile and mark kernel cannot increase total variation. No limit at zero time is asserted.
+
+\section{Compound-Poisson approximation}
+
+Goldbach also asked about weak approximation by implicit max-compound Poisson laws \cite[pp.~62--63]{goldbach2016}. Definition 2.3.2, p.~56, allows a zero Poisson parameter and an arbitrary zero-jump distribution, so the literal approximation question already has a trivial affirmative answer. Here is a stronger nondegenerate form under the original assumption \(f^{-1}(0)=\{0\}\).
+
+Suppose first that \(\tilde\mu(\{0\})=m\in(0,1)\), and let \(\tilde F\) be its score CDF. Put \(\lambda=-\log m>0\). Define a jump score CDF by
+\[
+ G(y)=0\ (y<0),\qquad
+ G(y)=1+\frac{\log\tilde F(y)}{\lambda}\ (y\ge0).
+\]
+It is nondecreasing, right continuous, with \(G(0)=0\) and \(G(y)\to1\). Its law \(\sigma\) is supported on positive scores and absolutely continuous with respect to the score law of \(\tilde\mu\), because \(\log\) is Lipschitz on \([m,1]\): for \(0\le a\le b\),
+\[
+ 0\le G(b)-G(a)\le \frac{\tilde F(b)-\tilde F(a)}{\lambda m}.
+\]
+The interval inequality extends to Borel sets of positive scores by the monotone class theorem. Let a jump have score law \(\sigma\) and conditional vector law \(\tilde K\) taken from \(\tilde\mu\). Take an independent Poisson number \(N\) of such jumps, of parameter \(\lambda\), returning \(0\) for \(N=0\), otherwise their implicit maximum. Its score cumulative distribution at \(y\ge0\) is
+\[
+ e^{-\lambda}\sum_{k\ge0}\frac{\lambda^kG(y)^k}{k!}
+ =e^{-\lambda(1-G(y))}=\tilde F(y).
+\]
+At positive score the winning vector has conditional distribution \(\tilde K\); at score zero the vector is \(0\). Hence its law is exactly \(\tilde\mu\).
+
+If \(\mu\ne\delta_0\), the measures \((1-\varepsilon)\mu+\varepsilon\delta_0\) for \(0<\varepsilon<1\) have a zero atom strictly between zero and one and are within \(\varepsilon\) of \(\mu\) in total variation. For \(\mu=\delta_0\), use \((1-\varepsilon)\delta_0+\varepsilon\delta_x\) for fixed \(x\ne0\). Thus every law in the original setting is a total-variation limit of positive finite-rate implicit max-compound Poisson laws with fixed zero-jump distribution \(\delta_0\). This is a companion to the root theorem.
+
+\section{Related Work}
+
+Scheffler and Stoev \cite[arXiv:1411.4688v1]{schefflerstoev2014} introduced the implicit extreme-value framework; their Lemma 2.1 gives bounds on implicit maximum probabilities and the continuous-score formula. Goldbach's Lemma 1.4.1 \cite[pp.~19--20]{goldbach2016} provides the general forward winner-law formula, including ties. His Corollary 2.2.21, Theorem 2.2.24 and Proposition 2.2.26 establish the conjectured root formula in specific continuous, enumerated discrete, and partially mixed cases. He explicitly proposes the general formula in Conjecture 2.4.1. The contribution here is its proof in the entire original class by the classical scalar distributional transform and preservation of conditional marks. Neither the conjectured expression nor scalar max-infinite divisibility is claimed to be new. The separate uniqueness question is already implied by the same source's forward formula and is recorded as a consequence, not another novel result. The later paper of Kremer \cite{kremer2021} solves a different question from Goldbach, on stochastic integrals with respect to implicit max-stable sup-measures. The scoped search located no earlier proof of the complete mixed-score root conjecture; no absolute priority is claimed.
+
+\section*{AI Usage}
+OpenAI Dot developed the quantile-rank and conditional-mark proof, checked the exact source and its earlier cases, and prepared the manuscript.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently audited the density normalization, the conditional distributions, uniqueness and Poisson construction, and the original question and prior work. The review identified the direct prior implication of uniqueness and clarified the companion approximation and bibliographic attribution. No formal proof-assistant verification is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
