@@ -1,0 +1,324 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Greedy homological discrete vector fields can fail on contractible complexes (2016)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finite contractible simplicial complex and a finite
+contractible cubical complex, both of dimension two, on which a
+permitted execution of the greedy integral homological discrete vector
+field algorithm fails to be perfect. The reduced boundary in each case
+is the unimodular matrix $\left(\begin{smallmatrix}2&3\\3&5\end{smallmatrix}\right)$,
+which has no unit entry. This answers Question~1 in the 2016 dissertation
+of Gonz\'alez-Lorenzo and its 2017 reprise, for the remaining simplicial
+and cubical cases.
+\end{abstract}
+
+\section{Original question and result}
+A homological discrete vector field (HDVF) is a pair of disjoint sets
+$(P,S)$ of primary and secondary cells of a cellular complex such that,
+in every degree, the boundary submatrix with secondary-cell columns
+and primary-cell rows is invertible over the coefficient ring.
+Cells in neither set are called critical. The construction of
+Gonz\'alez-Lorenzo and his coauthors associates a reduced chain complex
+to an HDVF, with the critical cells as basis. The HDVF is perfect if
+the reduced differential is zero.
+
+In his 2016 dissertation, Gonz\'alez-Lorenzo asked the following
+question about the greedy algorithm for computing an HDVF
+\cite[Section 3.6.3, pp.~41--42]{GL2016}. The question was repeated
+in \cite[Section 6.3, pp.~18--19]{GLBMR2017}.
+\begin{slopquestion}
+\textquotedblleft{}Question 1: does Algorithm 1 return a perfect HDVF?\textquotedblright{}
+\slopquestionsource{Gonz\'alez-Lorenzo \cite[p.~41]{GL2016}; Gonz\'alez-Lorenzo et al.\ \cite[p.~18]{GLBMR2017}}
+\end{slopquestion}
+The authors answer affirmatively over fields, and exhibit a
+counterexample over the integers for an abstract chain complex with
+torsion-free homology. They then state that the question remains open
+for simplicial or cubical complexes. Their example compares a
+successful and an unsuccessful run of the same algorithm. Thus it is
+enough to exhibit a permitted unsuccessful run on an actual complex
+having torsion-free integral homology.
+
+Here we work over $\mathbb Z$. Algorithm~1 begins with all cells
+critical; it repeatedly chooses two critical cells $\sigma,\tau$ of
+consecutive dimensions whose reduced boundary coefficient
+$\langle d'(\tau),\sigma\rangle$ is a unit (that is, $\pm1$). The
+algorithm adds these cells to the primary and secondary sets and
+updates the reduced differential. In the pivot degree this update is
+the Schur complement of the deleted row and column
+\cite[Propositions 6.1 and 6.4, and Algorithm 1]{GLBMR2017}.
+There is no prescribed rule for choosing the unit
+\cite[p.~17]{GLBMR2017}.
+
+\begin{theorem}
+There is a finite contractible two-dimensional simplicial complex, and
+also a finite contractible two-dimensional cubical complex, each with a
+permitted execution of Algorithm~1 leaving one critical vertex, two
+critical edges and two critical two-cells. After choosing orientations
+of those cells, the only nonzero reduced boundary matrix is
+\[
+B=\begin{pmatrix}2&3\\3&5\end{pmatrix}.
+\]
+In particular Algorithm~1 terminates without a perfect HDVF.
+\end{theorem}
+
+\section{A simplicial presentation complex}
+Let $G$ be the wedge of two directed three-edge cycles $x$ and $y$,
+with respective vertices $(o,x_1,x_2)$ and $(o,y_1,y_2)$. The graph
+contains no two-dimensional simplices. Attach oriented disks along
+the closed directed edge paths
+\[
+w_1=x^2y^3,\qquad w_2=x^3y^5.
+\]
+We first describe explicitly a triangulation of these attachments,
+so the resulting space is an actual simplicial complex.
+
+For one of the words, denote its successive vertices by
+$q_i$, with indices modulo the path length $\ell$; consecutive
+vertices are distinct, but other occurrences may coincide in $G$.
+The two path lengths are $15$ and $24$. Introduce fresh distinct
+vertices $p_0,\dots,p_{\ell-1}$ and $c$. Use separate fresh vertices
+for each word. Add the triangles
+\[
+ \{q_i,q_{i+1},p_{i+1}\},\qquad
+ \{q_i,p_{i+1},p_i\},\qquad
+ \{p_i,p_{i+1},c\}
+ \quad (0\le i<\ell)
+\]
+and all their faces. Together with $G$ these form a simplicial complex $K$.
+
+To see precisely what space these triangles describe, first regard the
+boundary occurrences $q_i$ as fresh distinct vertices $q_i^*$.
+The first two triangles for each $i$ triangulate an annulus between
+the cycles $(q_i^*)$ and $(p_i)$, and the final triangles cone the
+inner cycle to $c$. This is a triangulated disk. The map from its
+outer boundary to $G$ sends $q_i^*$ to $q_i$ and each edge to the
+corresponding directed edge of the word. No two different simplices
+outside this boundary become identified: the only edges from $p_i$
+to old vertices are the vertical edge to $q_i$ and the diagonal edge
+to $q_{i-1}$, and their endpoints differ because $q_{i-1}\ne q_i$.
+The three displayed types of triangles are distinguished by their
+fresh vertices. The only additional shared faces lie in the
+identified boundary graph. Consequently the quotient of the two
+disks and $G$ by the prescribed boundary maps is homeomorphic to
+$|K|$ (the induced affine map on the finite collection of simplices
+is a continuous bijection from a compact space to a Hausdorff space).
+
+By van Kampen's theorem,
+\[
+\pi_1(K)=\langle x,y\mid x^2y^3,\ x^3y^5\rangle=1.
+\]
+Indeed, the two relations give $x^2=y^{-3}$ and $x^3=y^{-5}$, whence
+$x=x^3(x^2)^{-1}=y^{-2}$; the first relation now gives $y^{-1}=1$.
+Contracting a spanning tree of the wedge's graph describes the
+ordinary presentation CW complex, whose two attaching words have
+exponent-sum columns $(2,3)^{\mathsf T}$ and $(3,5)^{\mathsf T}$.
+Their determinant is $1$, so $K$ is acyclic in positive degrees.
+We also obtain this homology computation directly from the
+cancellations below. Since $K$ is a simply connected acyclic CW
+complex, it is contractible by the Hurewicz and Whitehead theorems.
+
+\section{Cancellation on a cellulated disk}
+The following lemma gives a sequence of individual unit pivots
+and applies both to the triangulation just described and to its
+cubical counterpart.
+
+\begin{lemma}
+Suppose a connected graph $G$ is glued to finitely many oriented disks
+along closed boundary edge paths. Each disk has a finite regular
+polygonal cellulation, none of its interior cells are identified with
+one another or with cells of other disks or of $G$, and the face
+orientations are coherent. Let $T_0$ be a spanning tree of $G$.
+There is an execution of Algorithm~1 that leaves one vertex,
+the edges of $G$ outside $T_0$, and one polygon from each disk.
+The remaining boundary columns are the attaching edge paths
+projected to the edges of $G$ outside $T_0$.
+\end{lemma}
+
+\begin{proof}
+For each disk $D$, choose a forest $T_D$ of edges outside its
+boundary, rooted at the boundary vertices, reaching every interior
+vertex and with exactly one boundary vertex in each component.
+Such a forest is obtained by contracting the boundary vertices in
+the one-skeleton of the unglued disk to one vertex, taking a spanning
+tree of the resulting graph, and lifting the selected edges.
+In particular $|T_D|$ equals the number of interior vertices.
+After gluing, the union of the forests and $T_0$ is a spanning tree
+$T$ of the whole graph. Even if several boundary roots become the
+same vertex of $G$, each forest component attaches to just one
+vertex of $G$, introducing no cycles.
+
+Cancel the edges of $T$ successively against leaf vertices of the
+remaining tree, except for a fixed root. Each pivot is a unit because
+the reduced degree-one boundary of a graph is the incidence matrix
+after contracting the previously canceled tree edges. The update
+in the next degree deletes only the row of the canceled edge.
+In more detail, projection from the degree-one chain group kills
+the canceled edge and fixes all other edge generators, while the
+degree-two generators are unchanged. Thus the new degree-two boundary
+is the old one with that edge row deleted, and the degree-one
+boundary is zero when just the root remains.
+
+In the unglued disk, form the dual graph whose vertices are its
+polygonal faces and whose edges correspond to the interior edges
+not belonging to $T_D$. (An interior edge means an edge not contained
+in the disk boundary, even if an endpoint lies on that boundary.)
+We claim this dual graph is a tree. The full dual graph, using all
+interior edges, is connected: a path in the disk interior can join
+interior points of two faces while avoiding vertices and crossing
+edges transversely. If the reduced dual graph were disconnected,
+sum the coherently oriented faces in one of its proper components.
+The boundary of this two-chain, relative to the disk boundary,
+is supported on $T_D$. But the relative boundary map on chains
+supported on $T_D$ is injective, since each component is a tree with
+one boundary root (remove its other leaves successively).
+The relative boundary of our two-chain is a relative cycle and
+must therefore vanish. This contradicts the existence of an edge
+of the full dual graph joining the component to its complement;
+the coefficient of such an edge is $\pm1$.
+
+Writing $F$, $V_{\rm int}$ and $E_{\rm int}$ for the numbers of
+faces, interior vertices and interior edges of the disk, Euler's
+identity yields
+\[
+E_{\rm int}-V_{\rm int}=F-1.
+\]
+Here the boundary circle has the same number of vertices and edges.
+Deleting the $V_{\rm int}$ edges of the forest leaves $F-1$ dual
+edges; the connected complementary dual graph is a tree.
+
+Now cancel along the complementary dual tree. Choose an interior edge
+incident to a dual-tree leaf and the polygon at that leaf.
+The current boundary row of this edge has exactly two nonzero
+entries, opposite units in its two incident face columns.
+The unit cancellation deletes the leaf column and adds that column
+to the neighboring face column, in coherent orientations, deleting
+the edge row. The new columns thus represent sums of coherently
+oriented faces in the contracted dual clusters. Each remaining dual
+edge connects different clusters, since contracting edges in a tree
+cannot form a cycle. Its row again has exactly two opposite units.
+No row used for these cancellations involves another disk.
+This proves inductively that all leaf cancellations are permitted.
+
+After these cancellations one polygon generator remains for each
+disk. Its boundary is the projection onto the surviving graph edges
+of the sum of the boundaries of all its coherently oriented polygons.
+Interior edges cancel in this sum; the attaching path is exactly
+the remaining boundary. All other non-boundary edges were removed
+in the tree or dual-tree cancellations.
+\end{proof}
+
+\section{The terminal integral boundary}
+Apply the lemma to $K$. In the graph $G$, choose $T_0$ to consist
+of the first two edges of each directed cycle. One traversal of
+either cycle then contributes $+1$ to its one surviving edge
+in the corresponding orientation. In each triangulated disk,
+a possible forest $T_D$ consists of all the vertical edges
+$\{q_i^*,p_i\}$ and the radial edge $\{p_0,c\}$. In the
+complementary dual tree, the cone triangles form a path, with
+each cone triangle joined to its two associated annulus triangles
+through the inner-polygon edge and the diagonal. Thus a specific
+choice of forest and the leaf-cancellation prescription suffice.
+
+There are $46$ vertices, $162$ edges and $117$ triangles in $K$:
+each disk of path length $\ell$ contributes $\ell+1$ fresh vertices,
+$4\ell$ fresh edges and $3\ell$ triangles. The tree and dual-tree
+stages eliminate respectively $45$ vertex--edge pairs and $115$
+edge--triangle pairs. The remaining edge orientations and face
+columns give exactly
+\[
+\partial_2'=B=\begin{pmatrix}2&3\\3&5\end{pmatrix},\qquad
+\partial_1'=0.
+\]
+The two surviving columns are the exponent sums of $w_1,w_2$.
+There are no higher cells. All entries of $B$ are nonunits,
+so no further pair is eligible, yet $\det B=1$. In particular
+this reduction has torsion-free homology and is not perfect.
+The matrix $B$ can be canceled as a two-pair block by the authors'
+alternative extension rule \cite[Section 6.4]{GLBMR2017}.
+Thus this example actually has a perfect HDVF; it is the greedy
+single-pair algorithm that may fail.
+
+\section{An embedded cubical complex}
+Let $V$ denote the finite vertex set of $K$. In the coordinate
+unit cube $[0,1]^V$, take the cubical complex consisting of the
+coordinate cubes
+\[
+ C_{\sigma,\tau}=
+ \{z:z_i=1\ (i\in\sigma),\ z_i=0\ (i\notin\tau),\
+       0\le z_i\le1\ (i\in\tau\setminus\sigma)\},
+ \qquad \varnothing\ne\sigma\subseteq\tau\in K.
+\]
+Here a simplex is identified with its vertex set. These are ordinary
+axis-parallel unit cubes; their intersections are common faces or
+empty, and all their faces are included. Their largest dimension is
+two. The maps
+\[
+ z\longmapsto\frac{z}{\sum_{i\in V}z_i},
+ \qquad
+ y\longmapsto \frac{y}{\max_{i\in V}y_i}
+\]
+are mutually inverse continuous maps between this cubical complex
+and the barycentric realization of $K$. This proves contractibility.
+It also exhibits a cubical subdivision: every original edge splits
+into two intervals and every original triangle into three
+quadrilaterals, each represented by a coordinate unit square.
+The subdivision agrees on all faces.
+
+Apply the same subdivision to each unglued disk and the graph.
+The formula for the subdivision commutes with the identification of
+each individual original boundary edge, since the attaching map is
+injective on that edge. A subdivided cell outside the boundary has
+a maximal original simplex $\tau$ that is not in the boundary.
+These original simplices were individually distinct after attachment,
+so only the intended boundary cells are identified. The embedded
+cubical complex is consequently obtained from two regularly
+cellulated disks attached along the subdivided graph, and the
+lemma applies unchanged. Choose a spanning tree of that graph
+omitting one edge of each of the two subdivided cycles. Each directed
+cycle has six edges, so a traversal again contributes $+1$ to the
+surviving oriented edge.
+
+There are $325$ cubical vertices (one per nonempty simplex of $K$),
+$675$ cubical edges (two per original edge and three per original
+triangle), and $351$ squares (three per original triangle).
+The prescribed individual pivots again leave one vertex,
+two edges and two squares with terminal boundary $B$. Therefore
+both the simplicial and the cubical residuals of the original
+question have negative answers.
+
+\section{Related work}
+The abstract chain-complex obstruction and the reduced boundary
+update are already in the 2016 dissertation and the 2017 paper
+\cite{GL2016,GLBMR2017}. The distinction here is the realization
+on actual contractible complexes and the explicit permissible
+unit-pivot sequence. The later technical report of
+Gazull, Gonz\'alez-Lorenzo and Bac
+\cite[Section 2.1]{GGLB2025} studies characterization of computed
+homology bases over fields, not the integral greedy obstruction.
+A journal article on that topic appeared in 2026
+\cite{GGLB2026}; its final text was not accessible for comparison.
+No assertion is made about Questions~2 and~3 or about every possible
+execution of Algorithm~1.
+
+\section*{AI Usage}
+An OpenAI Dot research agent identified the question, devised the
+simplicial and cubical constructions and the cancellation argument,
+and supplied the proof. OpenAI Dot prepared this manuscript.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently inspected the
+original dissertation and journal question, checked the full
+construction, contractibility, unit-pivot sequence and related
+literature. This is AI review, not human peer review or formal
+verification.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

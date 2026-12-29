@@ -1,0 +1,218 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Stationary Laws of Quenched and Independently Refreshed Preferential Urns (2006)},pdfauthor={Alexey Kravatskiy}}
+\title{Stationary Laws of Quenched and Independently Refreshed Preferential Urns (2006)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ohkubo, Yasuda and Tanaka asked in 2006 why the apparent agreement between quenched and annealed preferential urn distributions was incompatible with simulations in which the local inverse temperatures changed at each update. The original authors corrected their quenched saddle-point equation in 2007. We distinguish that corrected equilibrium from both the ratio of averaged partition functions and the dynamics with independent uniform refresh of all local inverse temperatures at each placement. For the latter precise model, we prove the stationary thermodynamic limit explicitly, without assuming independent urn occupations. Its distribution has every exponential moment, whereas the fixed-density quenched distribution has an exponential tail with a logarithmic correction. The high-density limit of the quenched law has tail \(1/(k^2\log k)\).
+\end{abstract}
+
+\section{The question and the three laws}
+Consider \(N\) urns containing \(M\) distinguishable balls. A uniformly chosen ball is removed and placed in urn \(i\) with probability proportional to \((n_i+1)^{\beta_i}\), where \(n_i\) is the occupation after removal, and \(0\leq\beta_i\leq1\). This is the heat-bath dynamics of \cite{oyt2005,oyt2006}, with the energies and factorial weights in Section 3 and equations (7)--(9) of \cite{oyt2006}. The ball may return to its original urn.
+
+In Section 6.3, p.~5 of the April 12, 2006 author version \cite{oyt2006}, the authors identify averaging a ratio of partition functions with taking the ratio of their averages. They report that changing every inverse local temperature at each step destroys the apparent fat tail, and ask for an explanation of the discrepancy. This question appears in version 4, not in the first three preprint versions.
+
+The corrected quenched saddle equation is already in Inoue's June 2006 preprint \cite{inoue2006}, equation (47), and the original authors' 2007 erratum \cite{oyt2007erratum}. Inoue also compares the two density equations, equations (53)--(54). The erratum explicitly corrects the repeated disorder average in equations (18)--(19) and replaces equation (24) by the average of a ratio. It does not discuss the stationary law of the refreshed dynamics. The latter is the main residual question addressed here.
+
+There are three different distributions:
+\begin{enumerate}
+\item \(Q\): the \(\beta_i\) are independent uniform random variables on \([0,1]\), sampled once and then fixed. We average the resulting quenched equilibrium law.
+\item \(A\): we average the factorial weights in the partition function before normalizing. This is the ratio-of-averages calculation in equation (31), with the tagged inverse temperature fixed there.
+\item \(D\): before each placement, independently of the state and earlier placements, all \(\beta_i\) are sampled anew from the independent uniform law on \([0,1]\).
+\end{enumerate}
+The last is the independent full-refresh interpretation of the reported simulation. The source does not specify a temporal correlation law or give its simulation implementation; our result applies to this explicit dynamics, not arbitrary time-dependent disorder.
+
+For \(0\leq b\leq1\) set
+\[
+ w_b(k)=(k!)^{b-1},\qquad H_b(z)=\sum_{k\geq0} w_b(k)z^k,\qquad
+ m_b(z)=\frac{zH_b'(z)}{H_b(z)}.
+\]
+Write
+\[
+ H_A(z)=\int_0^1 H_b(z)\,db,\quad
+ D_Q(z)=\int_0^1 m_b(z)\,db,\quad
+ D_A(z)=\frac{zH_A'(z)}{H_A(z)}.
+\]
+
+\begin{theorem}\label{thm:main}
+Let \(N,M\to\infty\) with \(M/N\to\rho\in(0,\infty)\). There are unique \(z_Q,z_A\in(0,1)\) with \(D_Q(z_Q)=D_A(z_A)=\rho\), and \(z_A<z_Q\).
+\begin{enumerate}
+\item The quenched tagged and empirical occupation laws tend to
+\[
+ P_Q(k)=\int_0^1\frac{w_b(k)z_Q^k}{H_b(z_Q)}\,db.
+\]
+The ratio of averages with fixed tag \(b\) instead tends to \(w_b(k)z_A^k/H_b(z_A)\). Averaging this tag uniformly gives a law of mean \(D_Q(z_A)<\rho\). Averaging the partition function over all disorder, including the tag, gives the fixed-density law
+\[
+ P_A(k)=\frac{z_A^k\int_0^1w_b(k)\,db}{H_A(z_A)}.
+\]
+\item The independent full-refresh process \(D\) has a unique stationary probability on count vectors for each finite \(N,M\). Its stationary empirical and tagged occupation laws converge to
+\[
+ q_k=\frac{a_k z_D^k}{H_D(z_D)},\qquad H_D(z)=\sum_{k\geq0}a_kz^k,
+ \quad a_0=1,\quad
+ a_k=\frac1{k\prod_{r=2}^{k}\log r}\quad(k\geq1),
+\]
+The empty product is \(1\). The function \(H_D\) is entire, and \(z_D>0\) is the unique solution of
+\[
+ \frac{z_D H_D'(z_D)}{H_D(z_D)}=\rho.
+\]
+\end{enumerate}
+For fixed finite \(\rho\),
+\[
+ P_Q(k)\sim\frac{(1-z_Q)z_Q^k}{k\log k},\qquad
+ P_A(k)\sim\frac{z_A^k}{H_A(z_A)k\log k}.
+\]
+After the limit \(N,M\to\infty\), letting \(\rho\to\infty\) in \(Q\) gives a probability law \(P_{Q,\infty}\) satisfying \(P_{Q,\infty}(k)\sim1/(k^2\log k)\).
+\end{theorem}
+
+\section{Quenched and static annealed ensembles}
+For fixed disorder the weight of an assignment of the labeled balls is \(\prod_i(n_i!)^{\beta_i}\). The conditional distribution of one selected label given the others is precisely the specified heat bath. Hence the unique invariant occupation law is proportional to \(\prod_iw_{\beta_i}(n_i)\), with \(\sum_i n_i=M\), by multinomial multiplicity. For any \(z\in(0,1)\) it is also the law of independent variables \(X_i\), with probabilities \(w_{\beta_i}(k)z^k/H_{\beta_i}(z)\), conditioned on their sum being \(M\).
+
+For each \(b\) the derivative of \(m_b(z)\) is \(\mathrm{Var}(X_i)/z>0\). All moments are uniformly bounded in \(b\) on compact \(z\)-intervals in \((0,1)\), since \(w_b(k)\leq1\). Both \(H_b(z)\) and \(m_b(z)\) increase strictly with \(b\); the latter follows from the strict positive covariance of \(k\) and \(\log(k!)\). We show below that \(D_Q(z)\to\infty\) as \(z\uparrow1\). The same holds for \(D_A\), since for \(k\geq2\)
+\[
+ \overline w(k)=\int_0^1w_b(k)\,db=\frac{1-1/k!}{\log(k!)}
+ \sim\frac1{k\log k}.
+\]
+Thus \(H_A(1)=\infty\), and the normalized mass of every finite range tends to zero as \(z\uparrow1\). The variance derivative shows strict increase of \(D_A\) as well.
+
+For almost every disorder sequence the strong law, first at a countable dense set of \(z\)'s and then by monotonicity, gives a unique \(z_N\to z_Q\) with \(\sum_i m_{\beta_i}(z_N)=M\) for all sufficiently large \(N\). Indeed, each fixed pair of \(z\)'s bracketing \(z_Q\) eventually brackets the finite density equation. In particular these \(z_N\)'s belong to a compact interval in \((0,1)\).
+
+Here are details justifying the conditioning asymptotics. At \(z_N\), the \(X_i\)'s have uniformly bounded third moments and probabilities of \(0\) and \(1\) bounded below by \(c>0\). Their total variance \(V_N\) is therefore comparable to \(N\). For any characteristic function \(\phi_i\),
+\[
+ |\phi_i(t)|^2
+ =1-2\sum_{a<b}p_i(a)p_i(b)\{1-\cos((a-b)t)\}
+ \leq1-2c^2(1-\cos t).
+\]
+Consequently \(|\phi_i(t)|\leq e^{-c't^2}\) on \([-\pi,\pi]\). The logarithm of the centered characteristic function at small \(t\) equals \(-\mathrm{Var}(X_i)t^2/2+O(|t|^3)\) uniformly. Lattice Fourier inversion with \(s=t\sqrt{V_N}\) and dominated convergence now gives
+\[
+ \Pr\bigl(\textstyle\sum_iX_i=M\bigr)\sim(2\pi V_N)^{-1/2}.
+\]
+Omitting one or two terms and decreasing \(M\) by fixed occupation counts gives the same equivalent uniformly over the omitted indices: the displacement from the new mean is bounded and the variance differs by \(O(1)\). Conditional one- and two-tag probabilities thus approach the corresponding independent probabilities uniformly for fixed counts. The strong law for the empirical disorder, followed by the variance formula for proportions, proves conditional empirical convergence in probability to \(P_Q\). Boundedness gives annealed tagged convergence as well.
+
+For the ratio of averages with tag \(b\) fixed, integrated weights are \(\overline w(k)\) at all other sites. Uniformly averaging all sites uses these weights everywhere. The same conditioned-independent argument, now at the root tending to \(z_A\), proves the two asserted static laws.
+
+The roots differ strictly. In fact,
+\[
+ D_A(z)-D_Q(z)=
+ \frac{\mathrm{Cov}_b(H_b(z),m_b(z))}{\mathbb E_b H_b(z)}>0.
+\]
+The strict inequality follows by taking half the expectation of the product of the differences of two independent copies of these two strictly increasing functions. This proves \(z_A<z_Q\) and the deficit \(D_Q(z_A)<\rho\). The mean deficit matters: the ratio-of-averages with fixed tag, integrated uniformly over that tag, cannot itself be an exchangeable fixed-density occupation law with matching means. The all-disorder Gibbs law instead weights the environments in proportion to their partition functions, not uniformly.
+
+Even at \(N=M=2\) the distinction is visible. With \(\beta_1=b\), put \(X=2^{\beta_2-1}\), \(c_0=1+2^{b-1}\). The quenched probability of occupation zero at urn 1 is \(\mathbb E[X/(c_0+X)]\), not \(\mathbb E X/(c_0+\mathbb E X)\). Strict concavity proves nonidentity.
+
+For the fixed-density tails let \(L_k=\log(k!)\). The continuous function \(1/H_{1-\varepsilon}(z_Q)\) on \([0,1]\) has value \(1-z_Q\) at \(\varepsilon=0\). The elementary Laplace integral gives
+\[
+ \int_0^1\frac{e^{-\varepsilon L_k}}{H_{1-\varepsilon}(z_Q)}\,d\varepsilon
+ \sim\frac{1-z_Q}{L_k}.
+\]
+Using \(\overline w(k)\sim1/L_k\) and \(L_k\sim k\log k\) proves both fixed-density equivalents; their exponential rates differ.
+
+\section{The high-density quenched limit}
+For \(0<\varepsilon<1\), put \(B=1/(\varepsilon\log(1/\varepsilon))\). For each \(x>0\), Stirling's formula gives \(\varepsilon\log(\lfloor Bx\rfloor!)\to x\) as \(\varepsilon\downarrow0\). Uniformly for \(x\geq1\) and sufficiently small \(\varepsilon\), the inequality \(\log(k!)\geq(k/2)\log(k/2)\) for \(k=\lfloor Bx\rfloor\) gives \(\varepsilon\log(k!)\geq c x\). On \(0\leq x<1\) the exponential is bounded by one. Interpreting the sums as integrals of step functions and using dominated convergence (also with a factor \(x\)) yields
+\[
+ H_{1-\varepsilon}(1)\sim B,\qquad
+ \sum_{j\geq0}j(j!)^{-\varepsilon}\sim B^2,\qquad
+ m_{1-\varepsilon}(1)\sim B.
+\]
+It follows from monotone convergence in \(z\) and nonintegrability of \(B\) at zero that \(D_Q(1)=\infty\), completing the earlier argument. This is a proof of the critical-mean divergence already stated in \cite{ohkubo2007cond}; for density of \(\varepsilon\) proportional to \(\varepsilon^\alpha\), \(\alpha>-1\), the integral at the endpoint is finite exactly when \(\alpha>0\). This is only an integral criterion, not a proof of macroscopic condensation.
+
+As \(\rho\to\infty\), \(z_Q\uparrow1\); dominated convergence and Tonelli give the probability law \(P_{Q,\infty}(k)=\int_0^1(k!)^{-\varepsilon}/H_{1-\varepsilon}(1)\,d\varepsilon\), interpreting the measure-zero endpoint by zero. Since \(1/H_{1-\varepsilon}(1)\sim\varepsilon\log(1/\varepsilon)\), we obtain
+\[
+ \int_0^1\frac{e^{-\varepsilon L_k}}{H_{1-\varepsilon}(1)}\,d\varepsilon
+ \sim\frac{\log L_k}{L_k^2}
+ \sim\frac1{k^2\log k}.
+\]
+For the first equivalent, beyond any fixed small \(\eta>0\) the integral is exponentially small. Below \(\eta\) sandwich the inverse partition function between \(1\pm\delta\) times \(\varepsilon\log(1/\varepsilon)\), and substitute \(y=\varepsilon L_k\); the comparison integral is \(L_k^{-2}\int_0^{\eta L_k}e^{-y}y(\log L_k-\log y)\,dy\). The integrability of \(ye^{-y}|\log y|\) and then \(\delta\downarrow0\) prove the assertion. This corrects the squared inverse-log factor in equation (30) of the 2006 paper in the high-density limit.
+
+\section{Independently refreshed dynamics: a uniform tail estimate}
+For the residual occupation vector \(n\), with \(\sum_i n_i=M-1\), write \(R_i=(n_i+1)^{\beta_i}\) and
+\[
+ r_i(n)=\mathbb E\frac{R_i}{\sum_jR_j},\qquad
+ f(k)=\mathbb E(k+1)^\beta=
+ \begin{cases}1&k=0,\\ k/\log(k+1)&k\geq1.\end{cases}
+\]
+The chain on finite count vectors is irreducible, has a self-loop, and its unique stationary law is exchangeable. Because \(\sum_i R_i\geq N\), we have \(r_i(n)\leq f(n_i)/N\). For a tagged urn of initial count \(k+1\), conditional on removing a ball from that urn, the probability of placing it elsewhere is at least \((N-1)/(N+k)\).
+
+Let \(\pi_N(k)\) be the stationary tagged probability. Equality of stationary flows across \(\{0,\dots,k\}\) gives
+\[
+ \pi_N(k+1)\leq \pi_N(k)
+ \frac{(M-k)f(k)(N+k)}{N(N-1)(k+1)},\qquad 0\leq k<M.
+\]
+Indeed the upward transition rate per step is at most \((M-k)f(k)/(MN)\), and the downward one at least \((k+1)(N-1)/(M(N+k))\). For \(N\geq2\) and \(M/N\leq R\), iteration gives the uniform bound
+\[
+ \pi_N(k)\leq \frac{C_R^k}{\prod_{r=2}^{k}\log r}\quad(k\geq1).
+\]
+Its successive-factor ratio tends to zero. Consequently every fixed exponential moment of the stationary count is uniformly bounded in \(N\).
+
+\section{The limiting stationary occupation law}
+The crucial averaging is that of a transition, not of a Gibbs weight. Put \(F_n=\sum_i f(n_i)\). Independence of the refreshed inverse temperatures gives
+\begin{align}
+ \sum_i\left|r_i(n)-\frac{f(n_i)}{F_n}\right|
+ &\leq\frac{\mathbb E|\sum_i R_i-F_n|}{F_n}\notag\\
+ &\leq \frac{\sqrt{\sum_i(n_i+1)^2}}{N}.\label{eq:error}
+\end{align}
+By the preceding moment bound the expected right side at stationarity is \(O(N^{-1/2})\), also for residual counts.
+
+Poissonize the updates at rate \(M\), which preserves stationarity, and let \(p_{N,k}(t)\) be the empirical proportion at count \(k\). Write \(F(p)=\sum_j f(j)p_j\) and \(\rho_N=M/N\). Donor selection is exactly proportional to count. The residual configuration differs from the original in one urn, and \(f'(x)=\int_0^1 b(x+1)^{b-1}db\leq1/2\) for \(x\geq0\). Thus replacing the residual mean-weight placement distribution by the pre-removal distribution incurs an \(O_k(N^{-1})\) error in each fixed coordinate; computing removal at the original and addition at the residual configuration also handles return to the donor. By \eqref{eq:error}, the drift of \(p_{N,k}\) is
+\begin{equation}\label{eq:ode}
+ B_{\rho_N,k}(p_N)+e_{N,k},\qquad
+ B_{\rho,k}(p)=(k+1)p_{k+1}-kp_k+
+ \frac{\rho}{F(p)}\bigl(f(k-1)p_{k-1}-f(k)p_k\bigr),
+\end{equation}
+where \(p_{-1}=0\) and the negative-index product is zero, and \(\mathbb E|e_{N,k}|\to0\) at stationarity. Every coordinate jump is at most \(2/N\); the compensated martingale has expected quadratic variation \(O(T/N)\) on \([0,T]\). Its supremum and the time integral of \(|e_{N,k}|\) vanish in probability. The drift is uniformly bounded for each \(k\). Hence the coordinate paths are tight in the countable product of Skorokhod path spaces, with continuous limits.
+
+To preserve the first moment in this passage, let \(L_a(p)=\sum_k e^{ak}p_k\) for \(a>0\). Removal cannot increase \(L_a\), and conditional on the residual vector the expected positive increment at reinsertion is at most
+\[
+ \frac{e^a-1}{N^2}\sum_i(n_i+1)e^{an_i}.
+\]
+Together with the rate \(M\), stationarity and the uniform moment estimates this implies
+\begin{equation}\label{eq:moment}
+ \mathbb E\sup_{t\leq T}L_a(p_N(t))\leq C_{a,R,T}.
+\end{equation}
+For a subsequence take a joint weak limit with the scalar supremum in \eqref{eq:moment}, and use a Skorokhod representation. Coordinate convergence is uniform in time because the limit is continuous, and the represented scalar suprema are bounded almost surely along the subsequence. The bound on exponential moments then makes tails in the weighted \(\ell^1\) norm with weight \(1+k\) uniformly small. This proves uniform convergence in that norm, preserves total mass and mean \(\rho\), and passes \(F(p_N)\) and the drift integrals to the limit (the martingales and error integrals vanish in probability). Every limiting path \(p(t)\) thus solves \(p'_k=B_{\rho,k}(p)\), has the same distribution at every time, and has bounded exponential moments on compact time intervals, with finite expectation of these bounds by Fatou.
+
+We identify this stationary-in-law solution without assuming independence. Define \(a_0=1,\ a_{k+1}/a_k=f(k)/(k+1)\); the displayed coefficients in Theorem~\ref{thm:main} follow immediately. Their ratio tends to zero, so \(H_D\) is entire. The mean \(zH_D'(z)/H_D(z)\) has positive variance derivative divided by \(z\), increases from zero, and tends to infinity as \(z\to\infty\) (the mass of any fixed finite range is bounded by a polynomial divided by a higher-degree term of \(H_D\)). This gives the unique \(z_D\). For \(q_k=a_kz_D^k/H_D(z_D)\),
+\[
+ (k+1)q_{k+1}=z_D f(k)q_k,\qquad z_D F(q)=\rho.
+\]
+
+For any limiting path write \(\lambda=\rho/F(p)\) and \(J_k=\lambda f(k)p_k-(k+1)p_{k+1}\), with \(J_{-1}=0\). Then \(p'_k=J_{k-1}-J_k\) and \(\sum_kJ_k=0\) by absolute convergence and mean conservation. Consider \(E(p)=\sum_kp_k\log(p_k/q_k)\). It is nonnegative, finite, and has finite expectation since \(a_k\geq1/k!\) implies \(-\log q_k\leq C(1+k\log(k+1))\).
+
+We justify differentiating after positive time. For \(t\geq\tau>0\), at time \(t-\tau\) at least half the mass lies in some fixed range \(0,\dots,K\) by the mean bound, so some \(j\leq K\) has mass at least \(1/[2(K+1)]\). Along the monotone nearest-neighbor path from \(j\) to \(k\), every desired directional rate is at least \(d=\min(1,\rho/(1+\rho))>0\), since \(1\leq F(p)\leq1+\rho\). Exit rates along the path are at most \(C(k+K+1)\). Iterating the scalar differential inequalities along the path gives
+\[
+ p_k(t)\geq
+ \frac{e^{-C(k+K+1)\tau}}{2(K+1)}
+ \frac{(d\tau)^{|k-j|}}{|k-j|!}.
+\]
+Thus all coordinates are positive and \(-\log p_k(t)\leq C_\tau(1+k\log(k+1))\). The exponential moment bound and
+\(|p'_k|\leq C(k+1)(p_{k-1}+p_k+p_{k+1})\)
+give a summable envelope for termwise differentiation on compact time intervals away from zero. Telescoping and the recurrence for \(q\) now yield
+\begin{align*}
+ \frac{d}{dt}E(p(t))
+ &=\sum_{k\geq0}J_k\log\frac{(k+1)p_{k+1}}{z_D f(k)p_k}\\
+ &=-\sum_{k\geq0}(\lambda f(k)p_k-(k+1)p_{k+1})
+       \log\frac{\lambda f(k)p_k}{(k+1)p_{k+1}}\leq0,
+\end{align*}
+because the constant logarithm \(\log(\lambda/z_D)\) times \(\sum_kJ_k\) vanishes. The summands before the negative sign are nonnegative, with equality only if \(J_k=0\).
+
+Since the path is stationary in law, the entropy has constant finite expectation. Its pathwise monotonicity implies it is constant almost surely, first at rational positive times and then by continuity. If a current were nonzero at some positive time, the corresponding positive dissipation would persist on an interval and give strict decrease. Hence every current vanishes. The resulting recurrence has the form of \(q\) with parameter \(\lambda\), and the fixed mean forces \(\lambda=z_D\), so \(p(t)=q\), also at time zero by continuity. Every subsequential stationary limit is the same deterministic vector. This proves convergence in probability of the entire empirical sequence; exchangeability gives the tagged limit. Finally \(H_D\) entire and the uniform moment bound give every fixed exponential moment. This proves Theorem~\ref{thm:main}.
+
+\section{Relation to earlier work}
+The quenched density and occupation equations already occur in Inoue's first 2006 version \cite{inoue2006}, equations (47), (53)--(54), and in the original authors' exact 2007 erratum \cite{oyt2007erratum}. The latter corrects the shared-disorder average in equations (18)--(19); replacing an average of a product by a product of averages was the cause of the wrong saddle equation. Later analyses \cite{ohkubo2007free,ohkubo2007cond,inoueohkubo2008} also give the corrected formal quenched expressions. The conditioning proof above supplies a direct justification. Inoue's equations (48), (57)--(58) discuss the fixed-density exponential tail and repeat the squared-log high-density prediction; the related 2010 chapter \cite{inoueohkubo2010} reiterates it. The strict comparison and asymptotic proofs here clarify these earlier formulas. General mean-field equations for complete-graph particle systems have been rigorously studied, for example in \cite{grosskinsky2019}; our argument addresses the normalized randomly refreshed rates of this particular urn model and identifies their stationary limit.
+
+The residual explanation is that a static ratio-of-averages corresponds to changing the environment's Gibbs weight, whereas rapid independent refresh averages the actual placement probabilities. These operations have different occupation laws. We make no claim for arbitrary temporal correlations, other disorder distributions, or a full condensation theorem. The 2007 corrected saddle equation and the other previously established formulas are not presented as new results.
+
+\section*{AI Usage}
+OpenAI Dot developed the proofs, searched the related literature, and prepared this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the mathematical arguments, the original question and the cited related work. The review identified the earlier 2006 comparison and the authors' 2007 erratum, which are credited above. The review confirmed the independently refreshed equilibrium theorem under the stated model; it does not establish absolute priority.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
