@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+
+\newtheorem{theorem}{Theorem}
+\slopcredit{Research led by OpenAI Dot}
+\title{The atomic derivative of the Milnor--Shapley value function (1957)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Example 9 of Milnor and Shapley (1957) asks whether the strictly increasing value of a finite-action translation game has derivative zero almost everywhere. We prove that its distributional derivative is purely atomic. A uniform positive gap between the values before and after each permitted move yields a geometric bound on the duration under either player's optimal local policy. The value is consequently approximated exponentially fast by step functions having polynomially many jumps. This forces all its Stieltjes mass to lie on a countable union of finite displacement sets.
+\end{abstract}
+
+\begin{slopquestion}
+\emph{Whether the derivative vanishes almost everywhere in this case is an open question.}
+\slopquestionsource{\href{https://api.pageplace.de/preview/DT0400.9781400882151_A27168849/preview-9781400882151_A27168849.pdf\#page=31}{Milnor and Shapley (1957), Example 9, p.~20}~\cite{milnorshapley1957}.}
+\end{slopquestion}
+
+Let \(a>0\) be irrational, and suppose \(0<\varepsilon<a<R-1\).
+The game starts at a state \(x\) in \((0,R)\). At each step the maximizing player independently chooses a row and the minimizing player a column of the displacement matrix
+\[
+ D=\begin{pmatrix}1&-a+\varepsilon\\-a&1\end{pmatrix}.
+\]
+The state changes by the selected entry. The game stops upon leaving \((0,R)\) and pays the maximizing player 0 for an exit to \(x\le0\), or 1 for an exit to \(x\ge R\). As in the original, any nontermination payoff lies in \([0,1]\). Write \(v(x)\) for the value, extended by these terminal constants outside \((0,R)\). Milnor and Shapley established existence and state that \(v\) is strictly increasing with a dense set of discontinuities in this example. They leave its almost-everywhere derivative undetermined.
+
+\begin{theorem}
+The distributional derivative \(Dv\) is a purely atomic measure. For each integer \(n\ge0\), define
+\[
+ S_n=\{k_1-k_2a-k_3(a-\varepsilon):
+       k_i\in\mathbb Z_{\ge0},\ k_1+k_2+k_3\le n\},\qquad
+ E_n=(-S_n)\cup(R-S_n).
+\]
+There is an integer \(m\ge1\), depending only on the parameters, such that
+\[
+ (Dv)(\mathbb R\setminus E_n)
+ \le 2\left(2\binom{n+3}{3}+1\right)2^{-\lfloor n/m\rfloor}.
+\]
+In particular, \(Dv\) is concentrated on the countable set \(\bigcup_{n\ge0}E_n\), and \(v'=0\) almost everywhere.
+\end{theorem}
+
+The key to the proof is a quantitative stopping bound. Although strict increase does not imply continuity, the permitted nonzero displacements give a uniformly positive gap in value at every move. The square of a bounded submartingale then has a fixed positive conditional drift up to absorption. We prove this below, including independent elementary proofs of the old qualitative properties needed for the estimate.
+
+\section{Finite horizons and interior bounds}
+
+For a real matrix \(M\), let \(\operatorname{val}M\) denote the value of its finite zero-sum matrix game. For \(f:\mathbb R\to[0,1]\), with terminal extensions 0 and 1, set
+\[
+ (Tf)(x)=
+ \begin{cases}
+ 0,&x\le0,\\
+ \operatorname{val}(f(x+D_{ij}))_{i,j=1}^2,&0<x<R,\\
+ 1,&x\ge R.
+ \end{cases}
+\]
+Put \(v_0=\mathbf1_{[R,\infty)}\) and \(v_n=T^nv_0\). This is the finite-horizon iteration from Eq.~(7) of \cite{milnorshapley1957}, with zero payoff if the state is still interior after \(n\) moves. Matrix value is order preserving and 1-Lipschitz in the maximum entry norm. Thus \(v_n\) is nondecreasing both in \(x\) and in \(n\), and the pointwise limit \(w=\lim_n v_n\) satisfies \(Tw=w\).
+
+There is a constant \(c_0>0\) such that
+\begin{equation}
+ c_0\le w(x)\le 1-c_0\qquad(0<x<R).
+ \label{eq:interior}
+\end{equation}
+Indeed, if the maximizing player chooses each current row uniformly and independently, the conditional probability of a diagonal move \(+1\) at each active step is \(1/2\), regardless of the other player's strategy. At most \(N_+=\lceil R\rceil+1\) consecutive such moves suffice for upper absorption. This guarantees at least \(2^{-N_+}\) in every horizon of length at least \(N_+\). Likewise, uniform current columns give conditional probability \(1/2\) of an off-diagonal move of size at most \(-(a-\varepsilon)\). A run of \(N_-=\lceil R/(a-\varepsilon)\rceil+1\) such moves forces lower absorption. Hence \eqref{eq:interior} holds with \(c_0=\min(2^{-N_+},2^{-N_-})\). This is the interior-bound mechanism of the source's Lemma 3, p.~23.
+
+\section{Strict monotonicity}
+
+For completeness we show directly that \(w\) is strictly increasing in the interior, without relying on a derivative or any continuity. Suppose a value \(c\) is attained at an interior point, and let \(C=\{x:w(x)=c\}\), an interval contained in \((0,R)\). For \(r\in C\) write
+\[
+ M(r)=\begin{pmatrix}A(r)&B(r)\\F(r)&A(r)\end{pmatrix},\qquad
+ A(r)=w(r+1),\quad B(r)=w(r-a+\varepsilon),\quad F(r)=w(r-a).
+\]
+All entries are nondecreasing in \(r\), and \(A(r)\ge c\ge B(r),F(r)\).
+The entrywise infimum \(M_-\) and supremum \(M_+\) over \(C\) both have value \(c\). In fact, if the corresponding endpoint is not attained, a monotone sequence in \(C\) tending to that endpoint realizes all entrywise limits simultaneously, so continuity of matrix value applies.
+
+For a point \(r\) close enough to \(\inf C\), both negative displacements give values strictly below \(c\). Thus the off-diagonal entries \(B_-,F_-\) of \(M_-\) are less than \(c\). If its diagonal \(A_-=c\), the uniform column mixture would give both rows a mean strictly below \(c\), a contradiction. Hence \(A_->c\). Similarly the diagonal \(A_+>c\) by looking near \(\sup C\). If the upper off-diagonal entry \(B_+=c\), mixing nearly all weight on row 1 and a small positive weight on row 2 would give both columns a mean strictly greater than \(c\), a contradiction. The same argument for row 2 excludes \(F_+=c\). Therefore every \(r\in C\) satisfies
+\[
+ A(r)>c>B(r),F(r).
+\]
+Every optimal row and column mixture at such \(r\) is fully supported: either pure row loses against an off-diagonal column and either pure column loses against its diagonal row.
+
+Now suppose \(x<y\) are in \(C\), and choose an optimal row mixture \(p\) at \(x\) and an optimal column mixture \(q\) at \(y\). Monotone entries imply
+\[
+ c\le p^\mathsf{T}M(x)q\le p^\mathsf{T}M(y)q\le c.
+\]
+Full support and nonnegativity of each entrywise difference imply
+\begin{equation}
+ w(x+d)=w(y+d)\qquad(d\in\{1,-a,-a+\varepsilon\}).
+ \label{eq:propagation}
+\end{equation}
+The equality thus propagates along any common sequence of permitted shifts, while both states remain in the interior.
+
+Put \(h=y-x\) and \(L=1+a<R\). Choose \(s\) with \(0<s<R-L\) and \(s+L>R-h\), possible since \(h>0\). Starting at \(x\), moves of \(+1\) when below \(s\), or of \(-a\) when at or above \(s+L\), enter the interval \([s,s+L)\) in finitely many steps without leaving \((0,R)\); the last move cannot skip across this interval because \(L>1,a\). Within this interval the rule to move by \(+1\) if still inside and by \(-a\) otherwise is rotation by 1 modulo \(L\). The forward orbit is dense since \(1/L\) is irrational. Thus a finite sequence of these shifts sends \(x\) into \((R-h,R)\), keeping its intermediate states interior. Applying the same shifts to \(y\) preserves the value equality by \eqref{eq:propagation}; \eqref{eq:interior} ensures that the second state must remain interior whenever the first does. But at the last state its separation \(h\) forces it above \(R\). This contradiction proves strict increase.
+
+\section{A geometric stopping bound}
+
+Write \(d_*=\min(1,a-\varepsilon)>0\). There is a uniform positive lower bound on \(w(y)-w(x)\) when \(0<x<y<R\) and \(y-x\ge d_*\). To see this, choose an integer \(J\) giving a mesh \(g=R/J<d_*/3\). Every such \([x,y]\) contains two consecutive interior mesh points. Strict increase implies
+\[
+ w(y)-w(x)\ge
+ \gamma_0:=\min_{1\le j\le J-2}
+          \{w((j+1)g)-w(jg)\}>0.
+\]
+For a move leaving the interior, \eqref{eq:interior} instead gives an absolute gap at least \(c_0\).
+Set \(\gamma=\min(\gamma_0,c_0)>0\). For all allowed moves from an interior state,
+\begin{equation}
+ |w(x+D_{ij})-w(x)|\ge\gamma.
+ \label{eq:gap}
+\end{equation}
+
+Choose the optimal local mixed action of either player in the matrix defined by \(w\). These choices are measurable: at each interior state, with \(A,B,F\) as above, the first-row and first-column probabilities are respectively
+\[
+ \frac{A-F}{2A-B-F},\qquad \frac{A-B}{2A-B-F},
+\]
+obtained by balancing the two opposing pure actions. If the maximizing player uses its local policy against any other strategy, \(w(X_k)\) is a bounded submartingale, where \(X_k\) is the state after \(k\) moves, held fixed after absorption. Under the minimizing player's local policy, \(1-w(X_k)\) is instead a bounded submartingale. Let \(Z_k\) denote the corresponding submartingale in either case, let \(\mathcal F_k\) contain the history up through time \(k\), and let
+\[
+ \tau=\inf\{k\ge0:X_k\notin(0,R)\}.
+\]
+By \eqref{eq:gap}, up to absorption \(|Z_{k+1}-Z_k|\ge\gamma\), and thereafter the increments vanish. Since \(Z_k\ge0\),
+\begin{align*}
+ \mathbb E[Z_{k+1}^2-Z_k^2\mid\mathcal F_k]
+ &=2Z_k\mathbb E[Z_{k+1}-Z_k\mid\mathcal F_k]
+   +\mathbb E[(Z_{k+1}-Z_k)^2\mid\mathcal F_k]\\
+ &\ge\gamma^2\mathbf1_{\{\tau>k\}} .
+\end{align*}
+Conditionally summing from any time \(k\), using \(Z_k^2\le1\) and conditional monotone convergence, gives
+\[
+ \mathbb E[(\tau-k)_+\mid\mathcal F_k]
+     \le\gamma^{-2}\mathbf1_{\{\tau>k\}} .
+\]
+With \(m=\lceil2\gamma^{-2}\rceil\), conditional Markov's inequality and iteration over blocks of \(m\) steps yield
+\begin{equation}
+ \mathbb P(\tau>n)\le 2^{-\lfloor n/m\rfloor}.
+ \label{eq:tail}
+\end{equation}
+The bound holds uniformly in the initial state and against arbitrary opposing strategies.
+
+In particular, under either local policy absorption occurs almost surely. Bounded convergence of the stopped submartingale proves that the maximizing policy guarantees terminal mean at least \(w(x)\), and the minimizing policy at most \(w(x)\). Hence the infinite-horizon value \(v=w\), regardless of the specified nontermination payoff. Further, under the maximizing local policy the finite-horizon payoff with zero continuation differs from \(w(X_n)\) by at most \(\mathbf1_{\{\tau>n\}}\). Its expectation is therefore at least \(w(x)-2^{-\lfloor n/m\rfloor}\) against every opponent. Taking the finite-horizon value proves the uniform error bound
+\begin{equation}
+ 0\le v(x)-v_n(x)\le 2^{-\lfloor n/m\rfloor}\qquad(x\in\mathbb R).
+ \label{eq:error}
+\end{equation}
+
+\section{The distributional derivative}
+
+The sets \(E_n\) in the theorem increase with \(n\), and contain 0 and \(R\).
+The number of nonnegative integer triples summing to at most \(n\) is
+\(\binom{n+3}{3}\), so \(|E_n|\le2\binom{n+3}{3}\).
+We show that \(v_n\) is constant on every open component of
+\(\mathbb R\setminus E_n\). The claim is immediate for \(n=0\). If two points lie in the same component of \(\mathbb R\setminus E_{n+1}\), they either belong to the same fixed terminal region, or both lie in the interior. For each permitted displacement \(d\), their translates lie in the same component of \(\mathbb R\setminus E_n\), since \(E_n-d\subset E_{n+1}\). The entries of the matrices formed by their translated \(v_n\)-values agree by induction, so the two \(v_{n+1}\)-values agree.
+
+The positive Stieltjes measure \(\mu=Dv\) has mass 1. Its mass on any open interval is at most the oscillation of \(v\) there, using the endpoint limits from inside the interval. On each component of \(\mathbb R\setminus E_n\), the constant approximant and \eqref{eq:error} bound this oscillation by \(2\cdot2^{-\lfloor n/m\rfloor}\). There are at most \(|E_n|+1\) components, including the two unbounded ones. Consequently
+\[
+ \mu(\mathbb R\setminus E_n)
+ \le 2\left(2\binom{n+3}{3}+1\right)2^{-\lfloor n/m\rfloor}\longrightarrow0.
+\]
+Continuity of measure along the decreasing complements gives
+\(\mu(\mathbb R\setminus\bigcup_n E_n)=0\). Thus \(\mu\) is purely atomic. The almost-everywhere derivative of a monotone function is the density of the absolutely continuous part of its distributional derivative, so \(v'=0\) almost everywhere. This proves the theorem.
+
+\section*{Relation to earlier work}
+The value's existence and qualitative finite-horizon approximation are due to Milnor and Shapley \cite{milnorshapley1957}, whose Lemmas 3 and 4 provide an interior bound and almost-sure termination under strict increase and an optimal local policy. They explicitly describe the strict increase and dense discontinuities in Example 9. These facts are not new claims. The additional steps are the squared-value drift giving a uniform geometric approximation error and the polynomial cut count, together proving pure atomicity. Orkin's later finite-game approximation \cite[Corollaries 2--3]{orkin1972} does not give this uniform rate. Romanovskii \cite{romanovskii1961} treats game-type random walks and continuity or absolute continuity for suitable densities of random increments, rather than the fixed translations here.
+
+The earliest exact formulation inspected is the 1957 chapter. A preceding RAND report P-622 (1955/56) and a 1991 same-author chapter \cite{milnorshapley1991} listed under \emph{Ancestral Papers} were not accessible in full. No earlier exact answer was identified in the sources checked; this is a scoped priority statement.
+
+\paragraph{AI Usage.}
+OpenAI Dot developed the proof of the uniform geometric stopping bound and the atomic-derivative conclusion, and prepared the manuscript.
+
+\paragraph{AI Reviewers.}
+A separate OpenAI Dot mathematical research agent independently checked the full proof, original formulation and related work. No formal proof-assistant verification or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
