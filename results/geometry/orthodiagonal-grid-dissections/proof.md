@@ -4,7 +4,7 @@ Ismailescu and Vojdany (Ismailescu and Vojdany 2009, 205, Conjecture 1) ask:
 
 > An orthodiagonal quadrilateral has a $2$-by-$2$ grid dissection into four orthodiagonal quadrilaterals if and only if it is a kite. *Ismailescu and Vojdany, Conjecture 1, p. 205 (2009) (Ismailescu and Vojdany 2009).*
 
-Orthodiagonal means that the diagonals are perpendicular. A $2$-by-$2$ grid uses two straight segments, one connecting each pair of opposite sides (Ismailescu and Vojdany 2009, 199). For the four cells to be nondegenerate quadrilaterals, the four endpoints are in the relative interiors of the sides and the two segments cross in the interior. By a kite we mean a convex quadrilateral with two pairs of equal adjacent side lengths, including rhombi. The authors proved that kites admit such a grid; we prove the converse.
+Orthodiagonal means that the diagonals are perpendicular. A $2$-by-$2$ grid uses two straight segments, one connecting each pair of opposite sides (Ismailescu and Vojdany 2009, 199). For the four cells to be nondegenerate quadrilaterals, the four endpoints are in the relative interiors of the sides and the two segments cross in the interior. By a kite we mean a convex quadrilateral with two pairs of equal adjacent side lengths, including rhombi. The authors proved that kites admit such a grid. [He (2026), Theorem 1, pp. 2–6](https://worldresearchstate.com/research/papers/WRS-P001642/v/1/paper.pdf#page=2) had already proved the full conjecture on 3 December 2026. His proof uses reciprocal corner scales, the same four-cycle determinant to establish concyclicity and a quadratic sign factorization to force a reflection axis. The argument below is an independently derived parameterization of the same mechanism, not a new resolution. The earlier preprint was identified after the original posting of this note.
 
 # The four cut endpoints are concyclic
 
@@ -61,7 +61,7 @@ The conjecture concerns grids. Without the requirement that the two cuts be full
 
 # AI Usage
 
-OpenAI Dot developed the reciprocal-scale argument, the concyclicity criterion and the quadratic sign test. Symbolic integer-coefficient expansion was used to cross-check the identities; the proof requires no computational search.
+OpenAI Dot independently rediscovered the reciprocal-scale argument, the concyclicity criterion and the quadratic sign test. Symbolic integer-coefficient expansion was used to cross-check the identities; the proof requires no computational search.
 
 # AI Reviewers
 
@@ -73,6 +73,4 @@ An independent OpenAI reviewer checked the original problem and the geometric, d
 
 Ismailescu, Dan, and Adam Vojdany. 2009. “Class Preserving Dissections of Convex Quadrilaterals.” *Forum Geometricorum* 9: 195–211. <https://www.researchgate.net/publication/252368426_Class_Preserving_Dissections_of_Convex_Quadrilaterals>.
 
-
-
-
+He, Zixuan. 2026. “The Orthodiagonal 2 × 2 Grid Criterion.” WRS Research, WRS-P001642, version 1, 3 December. <https://worldresearchstate.com/research/papers/WRS-P001642/v/1/>.

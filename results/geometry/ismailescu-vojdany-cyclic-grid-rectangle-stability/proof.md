@@ -1,6 +1,6 @@
 # Cyclic Grid Dissections and Quantitative Rectangle Stability (2009)
 
-In [Ismailescu and Vojdany, 2009, §4 item 1, p. 209](https://web.archive.org/web/20210926120838id_/https://forumgeom.fau.edu/FG2009volume9/FG200919.pdf#page=15), the authors ask whether a cyclic quadrilateral admitting a cyclic (m\times n) grid with a large odd product must be close to a rectangle, and request a quantitative relationship. [Choi, Ismailescu, Lee and Lee, 2019, p. 2](https://arxiv.org/pdf/1908.02251v1#page=2) repeat the question when both odd dimensions grow. Neither specifies a distance. Below we give the full feasibility criterion and separate normalized Hausdorff and angular conclusions.
+In [Ismailescu and Vojdany, 2009, §4 item 1, p. 209](https://web.archive.org/web/20210926120838id_/https://forumgeom.fau.edu/FG2009volume9/FG200919.pdf#page=15), the authors ask whether a cyclic quadrilateral admitting a cyclic (m\times n) grid with a large odd product must be close to a rectangle, and request a quantitative relationship. [Choi, Ismailescu, Lee and Lee, 2019, p. 2](https://arxiv.org/pdf/1908.02251v1#page=2) repeat the question when both odd dimensions grow. Neither specifies a distance. Below we retain our independently derived feasibility criterion and separate normalized Hausdorff and angular conclusions. [He (2026), Theorem 1, Proposition 2 and Theorem 3](https://worldresearchstate.com/research/papers/WRS-P002158/v/1/paper.pdf) had already proved the odd-grid criterion, trapezoid counterexamples and a conditional angular estimate on 3 December 2026.
 
 ## Theorems
 
@@ -94,7 +94,7 @@ Even both dimensions large does not force corner angles close to π/2. Given any
 
 ## Related work and scope
 
-The original paper's Theorems 5–7 give the even-grid restrictions and sufficient conditions for particular odd dimensions. The alternating-direction property is also known for planar circular strips, as in [Bobenko–Fairley, 2023 preprint, Proposition 4.12](https://arxiv.org/pdf/2312.04341v1#page=22), published in [Discrete & Computational Geometry 75 (2026), 241–290](https://doi.org/10.1007/s00454-025-00724-7). We include an elementary derivation but do not claim the property itself as new. The additional results here are the exact affine-iterate criterion and the uniform normalized Hausdorff estimate. The 2019 paper settles the distinct tangential question and repeats the cyclic question; there is no claim here concerning tangential grids or arbitrary angle-class grids. The original undefined metric is not silently assigned a meaning, and the literature comparison is scoped rather than a claim of exhaustive precedence.
+The original paper's Theorems 5–7 give the even-grid restrictions and sufficient conditions for particular odd dimensions. The alternating-direction property is also known for planar circular strips, as in [Bobenko–Fairley, 2023 preprint, Proposition 4.12](https://arxiv.org/pdf/2312.04341v1#page=22), published in [Discrete & Computational Geometry 75 (2026), 241–290](https://doi.org/10.1007/s00454-025-00724-7). We include an elementary derivation but do not claim the property itself as new. The exact affine-iterate criterion and trapezoid examples are independent rediscoveries of He’s 3 December 2026 results. The additional strengthening here is the uniform normalized Hausdorff estimate, without a lower bound on the four consecutive half-arcs; He’s quantitative angular estimate assumes such a bound. The original question did not prescribe a metric, so we do not claim first resolution of it. The 2019 paper settles the distinct tangential question and repeats the cyclic question; there is no claim here concerning tangential grids or arbitrary angle-class grids. The original undefined metric is not silently assigned a meaning, and the literature comparison is scoped rather than a claim of exhaustive precedence.
 
 ## AI Usage
 
@@ -103,3 +103,5 @@ OpenAI Dot developed the affine feasibility criterion, the quantitative stabilit
 ## AI Reviewers
 
 A separate OpenAI researcher independently checked the original 2009 and 2019 statements, the proof and related literature, including the prior circular-strip alternation result. No proof-assistant verification or human peer review is claimed.
+
+He, Zixuan. 2026. “Exact Odd-Grid Criteria and Degeneration in Rectangular Arc Packings.” WRS Research, WRS-P002158, version 1, 3 December. <https://doi.org/10.5281/zenodo.24796971>.

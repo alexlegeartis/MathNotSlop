@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Universal Consistency of the Henze--Visagie Normality Test (2019)},pdfauthor={Alexey Kravatskiy}}
+\title{Universal Consistency of the Henze--Visagie Normality Test (2019)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Henze and Visagie conjectured in 2019 that their normality test based on a differential equation for the empirical moment generating function is consistent against every nonnormal alternative. We prove that the test statistic grows at least linearly almost surely for every nonnormal sampling distribution with full affine span. The proof does not require the existence of any moments of the sampling distribution. A local Poincar\'e inequality, convexity of moment generating functions and convergence of probability laws under affine transformations are the main ingredients.
+\end{abstract}
+
+\section{The question}
+
+Let \(X_1,X_2,\ldots\) be independent identically distributed random vectors in \(\mathbb R^d\), \(d\geq1\), with common law \(\mu\). For a sample whose affine span is all of \(\mathbb R^d\), define the sample mean and covariance
+\[
+ \bar X_n=\frac1n\sum_{j=1}^nX_j,\qquad
+ S_n=\frac1n\sum_{j=1}^n(X_j-\bar X_n)(X_j-\bar X_n)^{\mathsf T}.
+\]
+The scaled residuals \(Y_{n,j}=S_n^{-1/2}(X_j-\bar X_n)\) use the positive definite symmetric inverse square root of \(S_n\). Their empirical distribution \(\nu_n=n^{-1}\sum_{j=1}^n\delta_{Y_{n,j}}\), where \(\delta_y\) denotes unit mass at \(y\), has mean zero and covariance \(I_d\). Write
+\[
+ M_n(t)=\int e^{t^{\mathsf T}y}\,d\nu_n(y)
+       =\frac1n\sum_{j=1}^n e^{t^{\mathsf T}Y_{n,j}}.
+\]
+For a fixed parameter \(\gamma>0\), the normality test of Henze and Visagie \cite[Eqs.~(4)--(6)]{hv} uses the nonnegative statistic
+\[
+ T_{n,\gamma}
+ =n\int_{\mathbb R^d}\|\nabla M_n(t)-tM_n(t)\|^2
+                      e^{-\gamma\|t\|^2}\,dt,
+\]
+where the norm is Euclidean. Each finite-sample integral is finite.
+
+The authors established consistency against alternatives whose moment generating function is finite in a neighborhood of the origin \cite[Theorem~3 and Remark~2]{hv}. They conjectured that \(T_{n,\gamma}\to\infty\) almost surely for every nonnormal alternative in Remark~3.2 of the January 2019 preprint (Eq.~(3.11), p.~10), and repeated the same conjecture in the published article (Remark~1, Eq.~(32), pp.~1118--1119). Their sampling distribution is assumed absolutely continuous with respect to Lebesgue measure. We obtain a stronger statement.
+
+\begin{theorem}
+Let the distribution \(\mu\) of the independent identically distributed observations be non-Gaussian and not supported on any affine hyperplane in \(\mathbb R^d\). Then, almost surely,
+\[
+ \boxed{\quad\liminf_{n\to\infty}\frac{T_{n,\gamma}}n>0
+                    \quad\text{for every }\gamma>0.\quad}
+\]
+In particular the test is universally consistent in the source's null-limit regime \(\gamma>2\).
+\end{theorem}
+
+The result includes distributions without a finite mean or covariance. Our proof does not assume convergence of the sample mean or covariance of the unscaled data. Instead, it shows that a small normalized differential residual forces the distribution of the scaled residuals to approach the standard Gaussian law. An affine convergence-of-types argument then identifies the original sampling distribution.
+
+\section{A deterministic transform lemma}
+
+\begin{lemma}
+Let \(\nu_k\) be finitely supported probability measures on \(\mathbb R^d\) with mean zero and covariance \(I_d\). Write \(M_k(t)=\int e^{t^{\mathsf T}y}\,d\nu_k(y)\). If
+\[
+ \int_{B_1}\|\nabla M_k(t)-tM_k(t)\|^2\,dt\longrightarrow0,
+\]
+where \(B_r=\{t:\|t\|<r\}\), then \(\nu_k\) converges weakly to \(N_d(0,I_d)\).
+\end{lemma}
+
+\begin{proof}
+Put \(\phi(t)=e^{\|t\|^2/2}\) and \(F_k=M_k/\phi\). Differentiation gives
+\[
+ \nabla F_k=\phi^{-1}(\nabla M_k-tM_k).
+\]
+Since \(\phi\geq1\), the \(L^2(B_1)\) norm of \(\nabla F_k\) tends to zero. Set \(c_k=|B_1|^{-1}\int_{B_1}F_k>0\), where \(|B_r|\) is the volume of \(B_r\). By the ordinary Poincar\'e inequality on the unit ball,
+\[
+ \|F_k-c_k\|_{L^2(B_1)}\longrightarrow0.
+\]
+Multiplying by the bounded function \(\phi\) on this ball gives
+\begin{equation}
+ \|M_k-c_k\phi\|_{L^2(B_1)}\longrightarrow0. \label{eq:poincare}
+\end{equation}
+We next use convexity to prove \(c_k\to1\), without evaluating an \(L^2\) limit at a point.
+
+For \(0<r\leq1\) let
+\[
+ a_r=\frac1{|B_r|}\int_{B_r}\phi(t)\,dt,\qquad
+ m_{k,r}=\frac1{|B_r|}\int_{B_r}M_k(t)\,dt.
+\]
+By \eqref{eq:poincare}, \(m_{k,r}=c_k a_r+o(1)\) for each fixed \(r\). The functions \(M_k\) are convex and \(M_k(0)=1\). Jensen's inequality and the midpoint inequality
+\(M_k(t/2)\leq(1+M_k(t))/2\) yield
+\[
+ 1\leq m_{k,r},\qquad 2m_{k,r/2}\leq1+m_{k,r}.
+\]
+At \(r=1\), \(2a_{1/2}-a_1\geq2-e^{1/2}>0\), so the second inequality bounds \(c_k\). Every subsequential limit \(c\) satisfies
+\(1\leq c a_r\) and \(c(2a_{r/2}-a_r)\leq1\) for each \(r\). Letting \(r\downarrow0\) gives \(c=1\). Consequently
+\begin{equation}
+ \|M_k-\phi\|_{L^2(B_1)}\longrightarrow0. \label{eq:mgf}
+\end{equation}
+
+For \(\|s\|\leq1/2\), Jensen's inequality over the ball \(s+B_{1/4}\) gives
+\[
+ M_k(s)\leq \frac1{|B_{1/4}|}\int_{s+B_{1/4}}M_k(t)\,dt
+           \leq \frac1{|B_{1/4}|}\int_{B_1}M_k(t)\,dt.
+\]
+The last quantity is bounded by a constant \(K\), uniformly in \(k\), by \eqref{eq:mgf} and positivity. Thus \(M_k(2t)\leq K\) for \(\|t\|<1/4\).
+
+The exact second moment \(\int\|y\|^2d\nu_k(y)=d\) ensures tightness. Along any weakly convergent subsequence \(\nu_k\Rightarrow\nu\), the bound on \(M_k(2t)\) gives uniform integrability of \(e^{t^{\mathsf T}y}\) whenever \(\|t\|<1/4\). Indeed, truncation above level \(L\) gives a discarded integral at most \(K/L\), both for \(\nu_k\) and for \(\nu\), the latter by weak lower semicontinuity of the integral of a nonnegative continuous function. Passing to the weak limit for the bounded continuous truncation and then taking \(L\to\infty\) proves
+\[
+ M_k(t)\longrightarrow M_\nu(t)=\int e^{t^{\mathsf T}y}\,d\nu(y),
+ \qquad \|t\|<1/4.
+\]
+The limiting moment generating function is finite and continuous there: finiteness on the open ball gives an integrable dominating sum of exponentials at the vertices of a sufficiently small cube around each interior point. By \eqref{eq:mgf}, a further subsequence converges to \(\phi\) almost everywhere in \(B_1\). Hence \(M_\nu=\phi\) almost everywhere in \(B_{1/4}\), and then everywhere there by continuity. The classical uniqueness theorem for moment generating functions finite in a neighborhood of zero identifies \(\nu=N_d(0,I_d)\). This can also be seen by applying univariate uniqueness to all projections and then the Cram\'er--Wold theorem. Every weak subsequential limit is the same Gaussian, completing the proof.
+\end{proof}
+
+\section{Affine convergence of types}
+
+The following elementary form of the classical convergence-of-types principle will be useful.
+
+\begin{lemma}
+Suppose \(\mu_k\Rightarrow\mu\) and the images of \(\mu_k\) under \(x\mapsto A_kx+b_k\) converge weakly to \(\nu\). If neither \(\mu\) nor \(\nu\) is supported on an affine hyperplane, then some subsequence of \(A_k,b_k\) converges to \(A,b\), where \(A\) is invertible and \(\nu\) is the image of \(\mu\) under \(x\mapsto Ax+b\).
+\end{lemma}
+
+\begin{proof}
+Choose affinely independent support points \(x_0,\ldots,x_d\) of \(\mu\) and small open balls \(U_i\) around them. The balls can be chosen so that for all \(z_i\in U_i\), the matrix with columns \(z_i-z_0\), \(1\leq i\leq d\), is invertible with inverse norm bounded by one fixed constant. By weak convergence, there is a fixed \(\delta>0\) such that \(\mu_k(U_i)>\delta\) for all sufficiently large \(k\) and all \(i\). Tightness of the image laws gives a radius \(R\) such that their mass outside the radius-\(R\) closed ball is less than \(\delta\). Consequently for every \(i\) there is \(z_{k,i}\in U_i\) with \(\|A_k z_{k,i}+b_k\|\leq R\).
+
+The matrix with columns \(A_k(z_{k,i}-z_{k,0})\) has all column norms bounded by \(2R\). Multiplying by the inverse of the matrix with columns \(z_{k,i}-z_{k,0}\) shows that \(A_k\) is bounded. The bound for \(z_{k,0}\) then gives boundedness of \(b_k\). Pass to a subsequence \(A_k\to A\), \(b_k\to b\). For every bounded continuous function \(h\), the functions \(h(A_kx+b_k)\) converge uniformly on compact sets to \(h(Ax+b)\). Tightness of \(\mu_k\), followed by weak convergence, gives convergence of their integrals. Hence \(\nu\) is the image of \(\mu\) under \(x\mapsto Ax+b\). The matrix \(A\) must be invertible, since otherwise \(\nu\) would be supported on a proper affine subspace.
+\end{proof}
+
+\section{Proof of the theorem}
+
+The raw empirical laws \(\mu_n=n^{-1}\sum_{j=1}^n\delta_{X_j}\) converge weakly to \(\mu\) almost surely by the empirical law of large numbers. Also, the sample eventually has full affine span almost surely: choose small positive-probability neighborhoods of \(d+1\) affinely independent support points as above, and note that an infinite independent sample almost surely visits each. Henceforth work on this probability-one event.
+
+For any \(\gamma>0\), if \(\liminf T_{n,\gamma}/n=0\), choose a subsequence \(n_k\) with \(T_{n_k,\gamma}/n_k\to0\). Since \(e^{-\gamma\|t\|^2}\geq e^{-\gamma}\) on \(B_1\), the local unweighted differential residual tends to zero. The first lemma applied to the scaled empirical laws gives
+\[
+ \nu_{n_k}\Rightarrow N_d(0,I_d).
+\]
+These measures are the images of \(\mu_{n_k}\) under the affine maps
+\[
+ x\longmapsto S_{n_k}^{-1/2}x-S_{n_k}^{-1/2}\bar X_{n_k}.
+\]
+The second lemma now shows that \(N_d(0,I_d)\) is an invertible affine image of \(\mu\). This forces \(\mu\) to be Gaussian, a contradiction. Nonnegativity of the normalized statistic proves the strictly positive lower limit. The argument is deterministic on the same initial probability-one event, so it holds there for every \(\gamma>0\).
+
+For \(\gamma>2\) the null weak-limit theorem in \cite[Theorem~1]{hv} makes the null statistics tight. Thus for any fixed nominal significance level their upper critical quantiles remain bounded, whereas under every stated alternative the statistics diverge almost surely. This proves consistency. We do not assert that the known null-limit calibration extends to \(\gamma\leq2\).
+
+\section{Relation to earlier work}
+The Gaussian differential characterization, test, null asymptotic theory, and finite-MGF consistency lower bound are due to Henze and Visagie \cite{hv}. The 2020 review of Ebner and Henze \cite[\S2.4]{eh} reports the same finite-MGF lower bound. Ebner, Henze and Strieder \cite{ehs} study a distinct Fourier analogue. Kubokawa \cite[\S3.2]{kub} subsequently attributes consistency of the univariate Henze--Visagie test to the original paper; the discussion does not supply an all-alternatives proof, and its concluding section notes the expectation-existence limitation of moment-generating-function arguments. The present contribution is an explicit proof of the unrestricted consistency conjecture for the differential statistic. The Poincar\'e and Jensen inequalities, uniqueness of moment generating functions, and affine convergence of types are classical ingredients.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, searched the related literature and prepared this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the exact original question, mathematical proof and available related literature. No human or Lean review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
