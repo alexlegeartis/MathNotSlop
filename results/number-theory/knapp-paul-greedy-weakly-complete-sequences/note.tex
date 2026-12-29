@@ -1,0 +1,134 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\title{The greedy weakly complete sequences of Knapp and Paul (2012)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Knapp and Paul conjectured in 2012 an explicit block formula for the greedy weakly complete sequence starting with $n,n+d$, where $1\le d<n$. We prove the conjecture by an invariant describing the entire set of subset sums after each complete block.
+\end{abstract}
+
+\section{The conjecture}
+Let $n\ge2$ and $1\le d<n$. Start an increasing sequence with $n,n+d$, and recursively append the least integer larger than the preceding term that is not a sum of distinct existing terms. For integer endpoints, write $[u,v]$ for the set of integers between $u$ and $v$, inclusive. Conjecture B of Knapp and Paul~\cite[pp.~16--17]{KnappPaul2012} asserts:\begin{slopquestion}
+``If a sequence defined by our method begins with $a_1=n$ and $a_2=n+d$, with $d<n$, then the elements of the sequence are exactly the elements of the set $\ldots$''
+\end{slopquestion}
+In equivalent notation, this predicted set is
+\[
+\{n\}\cup[n+d,2n+d-1]\cup\bigcup_{i\ge1}(a n^i-c+B),
+\]
+where $B=[0,n-1]\setminus\{d-1\}$ and
+\[
+ a=\frac{3n^2+(2d-3)n-4d+2}{2(n-1)},\qquad
+ c=\frac{n^2-n-2(d-1)}{2(n-1)}.
+\]
+The case $d=1$ was proved by Knapp and Paul~\cite[Theorem 2]{KnappPaul2012}. Fox and Knapp~\cite[Theorem 1]{FoxKnapp2013} proved the formula when $2\le d\le n-8$. We prove it uniformly for $2\le d<n$, completing Conjecture B. The distinct, more general Conjecture A is not at issue here.
+
+\section{An invariant for subset sums}
+Fix $2\le d<n$, and write $h=n+d-1$, $b=d-1$, and $e=n-d$. Then $b+e=n-1$. For a finite prefix $P$, let $T=\sum_{p\in P}p$ and let $R(P)$ be its set of subset sums, including the empty sum. We prove that, after the initial prefix $P_0=\{n\}\cup[n+d,2n+d-1]$ and after every completed subsequent block,
+\begin{equation}\label{eq:inv}
+R(P)=\{0,n\}\cup[h+1,T-h-1]\cup\{T-n,T\},
+\qquad T\ge2h+3.
+\end{equation}
+
+The first $n+1$ terms are precisely $P_0$, because the least sum of two distinct initial or subsequent members is $2n+d$. The sums of $m$ distinct terms of $J=[n+d,2n+d-1]$ fill $[L_m,U_m]$, with
+\[
+ L_m=m(n+d)+m(m-1)/2,\qquad
+ U_m=m(2n+d-1)-m(m-1)/2.
+\]
+Indeed, sorted subsets can be advanced one coordinate at a time from the smallest to the largest. Since $U_m-L_m=m(n-m)\ge n-1$ for $1\le m\le n-1$, including the optional term $n$ fills $[L_m,U_m+n]$. Adjacent such intervals touch or overlap for $1\le m\le n-2$, as
+\[
+ L_{m+1}-U_m-n-1=m^2+m(1-n)+d-1\le0.
+\]
+Their union starts at $h+1$ and ends at $T-h-1$. The cases $m=0,n$ supply the four isolated endpoints in \eqref{eq:inv}, and direct summation gives $T\ge2h+3$.
+
+Assume \eqref{eq:inv} holds and set $A=T-h$ and $S=\sum_{t\in B}t=n(n-1)/2-b$. The last term of the prefix is above $h$ and below $A$: this holds for $P_0$, and for each later prefix it follows from the update $A\mapsto nA+S$ below. All numbers from the end of the prefix to $A-1$ are represented. For $0\le j\le n-1$, complementation in $T$ shows that $A+j$ is represented exactly when $h-j=n$, or $j=b$. Since differences between block elements are less than $n$, no newly appended element can create a representation of another missing number in this range. Two new elements cannot be used either, since $A>h+1>n-1$. Thus the next block is exactly $A+B$.
+
+After appending it, the new total is $T'=T+(n-1)A+S$. Low gaps remain unchanged because $A>h+1$, and high gaps are their reflections in $T'$. It remains to fill $[h+1,T'-h-1]$.
+
+\section{Joining the intervals}
+For $0\le m\le n-1$, let $Q_m$ be the set of all sums of exactly $m$ distinct elements of $B$, and put $l_m=\min Q_m$, $u_m=\max Q_m$. The gaps between consecutive members of $Q_m$ are at most two: advancing a coordinate of a sorted $m$-subset uses the next available element of $B$ and increases its sum by one or two. Since the old central interval has at least two elements, its translations by all $m$-element sums of the new block fill
+\[
+ C_m=[mA+l_m+h+1,\ mA+u_m+T-h-1].
+\]
+The endpoints increase with $m$, and the first and last intervals have the desired extreme endpoints.
+
+The first possible gap, between $C_0$ and $C_1$, is $[A,A+h]$. For $0\le j\le n-1$, the integer $A+j$ is a new term unless $j=b$, in which case it equals the old sum $T-n$. For $0\le j\le b$, the integer $A+n+j$ is the sum of $n$ and a new term unless $j=b$, in which case it equals $T$. Reflection in $T'$ fills the last gap.
+
+For an integer $x$ in a gap between $C_m$ and $C_{m+1}$, with $1\le m\le n-3$, set
+\[
+ y=x-(m+1)A-l_{m+1},\qquad z=mA+u_m+T-x.
+\]
+Then $y,z\le h$ and $y+z=h+\delta$, where $\delta=u_m-l_{m+1}$. We will show $\delta\ge0$, so $y,z\ge0$. If one of $y,z$ equals $0$ or $n$, the required representation is immediate. Otherwise it suffices to find either
+\begin{align}
+ &l_{m+1}+r\in Q_{m+1},\quad y-r\in\{0,n\}, \label{eq:low}\\
+ &u_m-r\in Q_m,\quad z-r\in\{0,n\}. \label{eq:high}
+\end{align}
+In \eqref{eq:low}, use a new block sum and the old low sum $y-r$; in \eqref{eq:high}, use a new block sum and the old high sum $T-(z-r)$.
+
+Complementation of subsets of $B$ gives $Q_{n-1-j}=S-Q_j$. Thus the gap test is unchanged by replacing $m$ with $n-2-m$ and exchanging $y,z$. We may take $m\le(n-2)/2$. Summing the smallest and largest elements of $B$ gives
+\[
+ \delta=m(n-m-1)-\max(0,m+1-b)-\max(0,m-e).
+\]
+Both correction terms cannot be positive: that would force $b+e\le2m-1\le n-3$, contradicting $b+e=n-1$. Each is at most $m$.
+
+Suppose $m\ge2$ and $n\ge7$. Then $\delta\ge m(n-m-2)\ge2(n-4)\ge6$, so $y\ge6$. For $j=m+1$, the width $w=u_j-l_j$ satisfies
+\[
+ w\ge j(n-1-j)+1\ge3(n-4)+1.
+\]
+To see the first inequality, match the smallest $j$ and largest $j$ elements of $B$ in order. Each difference is at least $n-1-j$, and the index intervals together cross the omitted integer $b$, increasing at least one difference by one. The second inequality follows from $3\le j\le n/2$ and the concavity of $j(n-1-j)$. In particular $w-1\ge n+2$.
+
+Choose $r=y$ if $y\le n+1$, and $r=y-n$ otherwise. We have $1<r<w-1$. Fox and Knapp's Lemma 2~\cite[pp. 3--5]{FoxKnapp2013} states that for $2\le j\le n-3$ the only possible omissions from $[l_j,u_j]$ are $l_j+1$ and $u_j-1$. Hence \eqref{eq:low} holds.
+
+Suppose $m=1$ and $n\ge5$. If $b=1$, then $\delta=n-3$ and $z\ge n-3$. The only omitted upper displacement in $Q_1$ is $e=n-2$. If $z<n$ take $r=z$; the sole failure $z=e$ forces $y=n$, already treated. If $z>n$, necessarily $z=n+1$, and $r=z-n=1\ne e$ works.
+
+If $b\ge2$, then $\delta=n-2$. The same choices work except possibly when $z=n+e$: for $z<n$, the bound $z\ge n-2>e$ excludes failure; for $z>n$, the only possible failure is $z-n=e$. In that case $y=2b-1\ge3$. The width of $Q_2$ is $2n-5$ if $e=1$, and $2n-4$ otherwise. In the first case $y=u_2-l_2$; in the second $1<y<u_2-l_2-1$. Taking $r=y$ in \eqref{eq:low} therefore works by the same lemma.
+
+The remaining cases are $n=4,m=1$ and $n=6,m=2$. Table~\ref{tab:small} lists all $y$ with $y,z\in[1,h]\setminus\{n\}$, where $z=h+\delta-y$. Each entry gives a displacement in \eqref{eq:low}, unless prefixed with $U$, which indicates \eqref{eq:high}. All entries follow by summing the indicated number of distinct members of $B$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrll}
+$n$ & $b$ & $m$ & $\delta$ & $y$ & $r$\\
+\hline
+4&1&1&1&$1,3,5$&$1,3,U1$\\
+4&2&1&2&$2,3,5,6$&$2,3,U3,2$\\
+6&1&2&4&$4,7$&$4,7$\\
+6&2&2&5&$5,8$&$5,8$\\
+6&3&2&6&$7,8$&$7,8$\\
+6&4&2&5&$5,7,8,10$&$5,7,2,4$\\
+\end{tabular}
+\caption{The seventeen remaining interior-gap cases.}\label{tab:small}
+\end{table}
+ 
+For completeness, when $n=4$ the two rows have
+\[
+\begin{array}{c|c|c}
+b&Q_1&Q_2\\\hline
+1&\{0,2,3\}&\{2,3,5\}\\
+2&\{0,1,3\}&\{1,3,4\}.
+\end{array}
+\]
+When $n=6$, the four sets $Q_3$ for $b=1,2,3,4$ are respectively
+\[
+[5,12],\quad [4,12]\setminus\{11\},\quad
+[3,11]\setminus\{4\},\quad[3,10].
+\]
+The lower endpoint in each row is the minimum of the listed set, and the upper endpoint is its maximum.
+
+This proves \eqref{eq:inv} for the enlarged prefix.
+
+\section{The explicit formula}
+Let $A_i$ be the first term of block $i\ge1$. By \eqref{eq:inv},
+\[
+ A_1=\sum_{p\in P_0}p-h,\qquad A_{i+1}=nA_i+S.
+\]
+Solving the recurrence gives $A_i=a n^i-c$, where $c=S/(n-1)$ and $a=(A_1+c)/n$. Substituting the sum of $P_0$ gives precisely the coefficients of Conjecture B. This completes the proof.
+
+\section*{AI Usage}
+The research and preparation of this note were led by OpenAI Dot.
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the original proof and source and supplied the simplification of the interior-gap argument. The revised proof was independently checked.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
