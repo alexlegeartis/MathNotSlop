@@ -1,0 +1,148 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={A Direct Bijection for the Baxter--Pudwell Pattern Classes (2014)},pdfauthor={Alexey Kravatskiy}}
+\title{A Direct Bijection for the Baxter--Pudwell Pattern Classes (2014)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Baxter and Pudwell proved that ascent sequences avoiding \(021\) and \(102\) are equinumerous with permutations avoiding \(123\) and \(3241\), but asked for a direct combinatorial bijection. We give one by encoding a permutation by its successive maximum-insertion sites, classifying the resulting words into four forms, and mapping these forms to the increments and terminal zeros of an ascent sequence. The inverse is explicit. The common enumeration was already known.
+\end{abstract}
+
+\section{The question}
+
+An ascent sequence of length \(n\geq1\) is a sequence \(x=x_1\cdots x_n\) of nonnegative integers satisfying \(x_1=0\) and
+\[
+  x_i\leq 1+\#\{j:1\leq j<i-1,\ x_j<x_{j+1}\}
+  \qquad(2\leq i\leq n).
+\]
+The pattern of a subsequence records the relative order and equalities of its entries. A word avoids a pattern if it has no subsequence of that pattern. Let \(\mathcal A_n\) denote the ascent sequences avoiding \(021,102\), and \(\mathcal P_n\) the permutations of \([n]\) avoiding \(123,3241\). Both classes contain a single empty object when \(n=0\).
+
+Baxter and Pudwell \cite[Proposition 12 and the question following it, p.~16]{baxterpudwell2015} (\cite[p.~21]{baxterpudwell2014} in the first preprint) showed by generating trees that
+\[
+ |\mathcal A_n|=|\mathcal P_n|
+ =3\cdot 2^{n-1}-\binom{n+1}{2}-1\qquad(n\geq1).
+\]
+They asked for a direct combinatorial bijection; Egge \cite[p.~37]{egge2022} explicitly recalled this remaining question.
+
+\begin{theorem}
+For every \(n\geq0\), there is an explicit length-preserving bijection
+\[
+                 \mathcal P_n \longleftrightarrow \mathcal A_n .
+\]
+\end{theorem}
+
+\section{A normal form for ascent sequences}
+
+We recall a useful description of the first class, which also follows from Baril, Khalil and Vajnovszki \cite[Corollary 1 and Proposition 11, pp.~3, 7]{baril2021}.
+
+Since the first entry is zero, avoiding \(021\) is equivalent to the positive entries being weakly increasing. If \(\max x\leq1\), every binary word starting with zero works. Otherwise, the first positive is \(1\), by the ascent-sequence bound. There cannot be a zero between this first positive and the first occurrence of a value at least \(2\): that would give \(102\). Once a value at least \(2\) has occurred, no positive entry can follow a subsequent zero, for the earlier \(1\), that zero, and the later positive entry would give \(102\).
+
+Thus the entries before the terminal zeros form a weakly increasing sequence reaching at least \(2\). Its successive increases are at most \(1\). Indeed, starting from zero, if each earlier strict increase is exactly \(1\), the current maximum is the number of earlier ascents, and the ascent-sequence bound allows at most one more. Conversely, any such weakly increasing part followed by zeros satisfies the ascent bound and the two avoidance conditions.
+
+Consequently every nonbinary member of \(\mathcal A_n\) is uniquely specified by
+\[
+ b=0^{a-1}1\,0^{d-1}1w,\qquad
+ a,d\geq1,\quad t\geq0,\quad w\in\{0,1\}^*,
+ \qquad a+d+|w|+t=n-1.
+\]
+Here \(b=b_1\cdots b_k\) is the binary increment word of the initial weakly increasing part: the sequence is
+\begin{equation}
+ \bigl(0,b_1,b_1+b_2,\ldots,b_1+\cdots+b_k,
+       \underbrace{0,\ldots,0}_{t}\bigr).
+ \label{eq:normal}
+\end{equation}
+The two distinguished \(1\)'s are the first two in \(b\). The decomposition is unique because the last entry before the terminal zeros is positive.
+
+\section{Maximum-insertion words}
+
+For \(n\geq1\), each permutation in \(\mathcal P_n\) has a unique history of inserting the successive new maxima \(2,\ldots,n\), starting with \((1)\). A slot in a permutation \(\pi=\pi_1\cdots\pi_m\) is indexed by the number \(j\) of entries preceding the new maximum. Inserting a maximum cannot create \(123\) precisely when the prefix of length \(j\) is decreasing. In a new \(3241\), the new maximum must be the third term. If \(j\geq2\) and the prefix is decreasing, such a pattern occurs precisely when some suffix entry is smaller than \(\pi_2\): the largest possible second entry of a decreasing prefix pair is \(\pi_2\), and \(\pi_1,\pi_2\) witness the condition.
+
+Hence \(j=0,1\) are always allowed, and a slot \(j\geq2\) is allowed precisely when its prefix is decreasing and every suffix entry exceeds \(\pi_2\). This active-slot criterion also appears in the proof of the distinct Fishburn enumeration of The Omega Institute \cite{omega2026} (\href{https://github.com/the-omega-institute/trureturing/blob/9450ba74f4e40aaf5505fa6ac25628eeface1ac9/D5/S3/Combinatorics/Fishburn/FishburnTenElevenClassicalSites.lean\#L19}{archived proof}). There is at most one extra slot: if \(j<j'\) were both extra allowed slots, the longer decreasing prefix would force \(\pi_{j+1}<\pi_2\), contrary to the condition for \(j\).
+
+We label the first two slots \(0,1\), and label the unique extra slot, when it exists, \(2\). The history \(H\) is thus a word over \(\{0,1,2\}\) of length \(n-1\). The labels are unambiguous: to recover a permutation, simply perform the insertions in order, using the extra slot just characterized whenever the letter is \(2\).
+
+To determine which histories occur, introduce two predicates on the current permutation:
+\begin{itemize}
+ \item \(F\): its first \(\pi_1\) entries are \(\pi_1,\pi_1-1,\ldots,1\);
+ \item \(S\): the extra slot exists.
+\end{itemize}
+For \(m\geq2\) we use five states:
+\[
+\begin{array}{c|l}
+D&\text{the permutation is decreasing}\\
+A&\pi_1=1,\ \text{not decreasing}\\
+B&F,\ \pi_1\geq2,\ \text{not decreasing}\\
+C&S,\ \text{not }F\\
+E&\text{neither }F\text{ nor }S.
+\end{array}
+\]
+They partition the permutations in question. In particular, if \(F\) holds with \(\pi_1\geq2\), the slot after this initial segment is extra; if \(\pi_1=1\), there is no decreasing prefix of length \(2\).
+
+The state transitions under insertion are
+\begin{equation}
+\begin{array}{c|ccc}
+ &0&1&2\\ \hline
+D&D&E&B\\
+A&C&A&-\\
+B&C&E&B\\
+C&E&E&C\\
+E&E&E&-
+\end{array}
+\label{eq:states}
+\end{equation}
+and the singleton root has transitions \(0\to D\), \(1\to A\).
+
+To justify the table, consider the three possible insertions. Inserting at the front makes \(F\) true exactly when the old permutation was decreasing. It makes \(S\) true exactly when the old \(F\) held: the new second entry is the old first entry, so the extra slot must follow a decreasing prefix containing all old values below that entry. This is equivalent to \(F\) for the old permutation. Inserting at slot \(1\) makes the first two entries increasing, so \(S\) fails and \(F\) holds exactly when the first entry is \(1\). Finally, insertion at the extra slot preserves \(S\), since the same prefix remains decreasing and the new maximum satisfies the suffix condition. It preserves \(F\) as well: the old first entry and all smaller entries remain in order, and when \(F\) held the extra slot was after their entire initial segment. A larger new entry cannot create a missing initial segment. This third insertion cannot produce a decreasing permutation. These observations prove \eqref{eq:states}.
+
+All binary histories are legal. Every history containing a \(2\) has exactly one of the following forms, where \(a,d\geq1\), \(c\geq0\), and \(v\) is any binary word:
+\begin{equation}
+\begin{array}{rl}
+\mathrm{I}:&0^a2^d,\\
+\mathrm{II}:&0^a2^d1v,\\
+\mathrm{III}:&1^a0\,2^dv,\\
+\mathrm{IV}:&0^a2^d0\,2^cv.
+\end{array}
+\label{eq:histories}
+\end{equation}
+Indeed, a history beginning with \(0\) remains in state \(D\) while it reads zeros. To reach a \(2\) it cannot first use \(1\), which would enter the absorbing state \(E\). Its first \(2\) takes it to \(B\), where it may use more \(2\)'s. It may now stop, enter \(E\) by \(1\), or enter \(C\) by \(0\). In the last case it may use any number of further \(2\)'s before stopping or entering \(E\) by a binary letter. These give I, II and IV. A history beginning with \(1\) stays in \(A\) while it reads ones; it must next use \(0\) to reach \(C\), followed immediately by at least one \(2\) in order to contain a \(2\). After that run, any binary letter enters \(E\), giving III. The first letter and the maximal runs determine the case and all its parameters uniquely.
+
+\section{The bijection}
+
+If \(H\) is binary, associate to it the ascent sequence \(0H\). This pairs the binary histories with all binary members of \(\mathcal A_n\).
+
+Otherwise use its unique form in \eqref{eq:histories} and retain \(a,d\) in the ascent-sequence normal form. Determine the remaining parameters \(t,w\) by the table
+\[
+\begin{array}{c|cc}
+H&t&w\\ \hline
+0^a2^d&0&\text{empty word}\\
+0^a2^d1v&0&1v\\
+1^a0\,2^dv&0&0v\\
+0^a2^d0\,2^cv&c+1&v
+\end{array}
+\]
+and form the ascent sequence \eqref{eq:normal} with increment word \(b=0^{a-1}1\,0^{d-1}1w\).
+In each row, \(a+d+|w|+t=|H|\), so length is preserved.
+
+The inverse follows directly from the same table. From a nonbinary ascent sequence recover \(a,d,t,w\). If \(t\geq1\), take form IV with \(c=t-1\) and \(v=w\). If \(t=0\), take I when \(w\) is empty, II when \(w\) starts with \(1\), and III when \(w\) starts with \(0\); in II and III remove that first letter to obtain \(v\). The resulting history is legal by \eqref{eq:states}. Reading it as successive maximum insertions recovers the permutation uniquely. For binary sequences simply remove the first zero to recover the history. The two empty objects are paired, completing the proof for all lengths.
+
+For example, the history \(002201\) has form IV with \(a=d=2\), \(c=0\), \(v=1\). It corresponds to the increment word \(01011\) and one terminal zero, hence to the ascent sequence \((0,0,1,1,2,3,0)\).
+
+\section{Relation to earlier work}
+
+The known enumeration and the original question are due to Baxter and Pudwell \cite{baxterpudwell2014,baxterpudwell2015}, whose ascent-sequence and permutation generating trees have different numbers of labels. Baril, Khalil and Vajnovszki \cite[Corollary 1 and Proposition 11]{baril2021} give the ascent-sequence normal form through their enumeration of the same avoidance class as Catalan words. The active-insertion-site condition on the permutation side is explicitly proved in The Omega Institute's treatment \cite{omega2026} of Egge's distinct conjecture relating the classical permutation count to that of Fishburn permutations. Neither the known count nor these individual structural descriptions are claimed here as new.
+
+Liu, Kitaev and Zhang \cite[Theorem 3.4]{liu2026} identify the ascent-sequence class avoiding \(0102,0121\) with \(\mathcal A_n\) and use the previously known enumeration. The four-case transform between insertion histories and cumulative increments above gives a direct, reversible correspondence between the two particular classes asked for by Baxter and Pudwell. It requires no enumeration or ranking of the classes. The literature search located no earlier instance of this correspondence, but it does not establish absolute priority.
+
+\section*{AI Usage}
+OpenAI Dot developed the four-case bijection, checked its inverse and length preservation, located the original question and related literature, and prepared the note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently reviewed the original formulation, the avoidance conditions, the insertion-state transitions, and both directions of the bijection. This review identified the two earlier structural ingredients credited above. No formal proof-assistant verification of this bijection is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
