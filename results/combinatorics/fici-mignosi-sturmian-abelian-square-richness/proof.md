@@ -1,26 +1,26 @@
-An abelian square is a word whose two halves have the same letter counts. For a Sturmian word of irrational slope $\alpha$, let $\mathcal F_N$ be its set of distinct length-$N$ factors. If $\operatorname{AS}(w)$ counts the distinct abelian-square factors of $w$ of all lengths, define the factor average $$M_N(\alpha)=\frac{1}{N+1}\sum_{w\in\mathcal F_N}\operatorname{AS}(w).$$ Each distinct factor is weighted equally; this is not an average weighted by occurrence frequency.
+An abelian square is a nonempty word whose two halves have the same letter counts. For a Sturmian word of irrational slope $\alpha$, let $\mathcal F_N$ be its set of distinct length-$N$ factors. If $\operatorname{AS}(w)$ counts the distinct abelian-square factors of $w$ of all lengths, define the factor average $$M_N(\alpha)=\frac{1}{N+1}\sum_{w\in\mathcal F_N}\operatorname{AS}(w).$$ Each distinct factor is weighted equally; this is not an average weighted by occurrence frequency.
 
 
 
-**Theorem 1**. *Every Sturmian word is abelian-square-rich in the factor average. In fact, for every irrational $\alpha\in(0,1)$, $$\frac1{24}\ \le\ \liminf_{N\to\infty}\frac{M_N(\alpha)}{N^2}
+**Theorem 1**. *For every irrational $\alpha\in(0,1)$, the factor average is quadratic in the length (for lengths $N\ge2$). More precisely, $$\frac1{24}\ \le\ \liminf_{N\to\infty}\frac{M_N(\alpha)}{N^2}
  \ \le\ \limsup_{N\to\infty}\frac{M_N(\alpha)}{N^2}
  \ \le\ \frac18.$$ For every slope with unbounded partial quotients, the liminf equals $1/24$.*
 
 
 
-This answers the averaged part of the 2015 question of Fici and Mignosi (Fici and Mignosi 2015, 11). Fici, Mignosi and Shallit (Fici, Mignosi, and Shallit 2017, 17 of the preprint) proved that the minimum over all length-$N$ factors is quadratic in $N$ exactly for slopes with bounded partial quotients; they explicitly left the average for unbounded partial quotients open. Thus the results together separate the two notions. Fici’s 2014 question (Fici 2014) used the minimum, not the average.
+The averaged part of Fici and Mignosi’s 2015 question (Fici and Mignosi 2015, 11) was left open again by Fici, Mignosi and Shallit (2017, p. 17 of arXiv v3), who classified the distinct minimum-over-factors condition. He (2026, Theorem 1) answered the averaged question for all irrational slopes and proved the two inequalities above. We reproduce those inequalities for completeness and give the sharp liminf refinement. Fici’s 2014 question (Fici 2014) concerned the minimum, not the average.
 
 #### Counting extensions by endpoints.
 
 Use the lower mechanical word with intercept $x\in[0,1)$, whose $j$-th symbol is $\lfloor x+(j+1)\alpha\rfloor-\lfloor x+j\alpha\rfloor$ for $j\ge0$. For any length $L$, the $L+1$ circle intervals cut by $-i\alpha\bmod1$, $0\le i\le L$, give the factors bijectively: the counts of ones in successive prefixes are $\lfloor x+i\alpha\rfloor$, and at every interior cut at least one of these counts increases. Density of the irrational rotation gives the same language at every intercept. Upper mechanical words use the opposite endpoint convention and give the same language; see (Fici, Mignosi, and Shallit 2017, sec. 5).
 
-Take $\beta\in\mathcal F_L$ and $N\ge L$, and let $I_\beta$ be its circle interval, beginning at the cut $-i\alpha$. For every $0\le j\le N-L$, the condition that $\beta$ occur at offset $j$ is $x\in I_\beta-j\alpha$. The interval begins at the length-$N$ cut $-(i+j)\alpha$ and contains the elementary length-$N$ interval immediately to the right of that cut. The terminal endpoint is also a length-$N$ cut. This produces $N-L+1$ distinct intervals and hence as many distinct length-$N$ factors containing $\beta$. Overlap of translated occurrence intervals does not affect the argument.
+Take $\beta\in\mathcal F_L$ and $N\ge L$, and let $I_\beta$ be its circle interval, beginning at the cut $-i\alpha$. For every $0\le j\le N-L$, the condition that $\beta$ occur at offset $j$ is $x\in I_\beta-j\alpha$. The interval begins at the length-$N$ cut $-(i+j)\alpha$ and contains the elementary length-$N$ interval immediately to the right of that cut. The terminal endpoint is also a length-$N$ cut. This produces $N-L+1$ distinct intervals and hence as many distinct length-$N$ factors containing $\beta$. Overlap of translated occurrence intervals does not affect the argument. This is also the endpoint construction in He (2026, Proposition 2).
 
 #### Summation.
 
 Write $A_{2m}=\#\{\beta\in\mathcal F_{2m}:\beta\text{ is an abelian square}\}$ and put $\delta=\{m\alpha\}$. The two halves have equal numbers of ones exactly when $\lfloor x+2\delta\rfloor=2\lfloor x+\delta\rfloor$. The resulting phase interval is $[0,1-2\delta)$ if $\delta<1/2$, and $[2-2\delta,1)$ if $\delta>1/2$; see also (Fici, Mignosi, and Shallit 2017, Corollary 17). Its length is $f(\delta)=|1-2\delta|$. Qualitative equidistribution of the cut points gives discrepancy tending to zero uniformly over intervals, by approximation on a finite mesh. Therefore $$A_{2m}=(2m+1)\bigl(f(\{m\alpha\})+o(1)\bigr).$$ The Cesàro mean of $f(\{m\alpha\})$ is $1/2$. For either continuous weight used below, the weighted Riemann sum has the same limit as replacing those observations by $1/2$: this first follows for interval indicators by subtracting initial-segment sums, then by uniform step-function approximation. Hence $$\begin{aligned}\sum_{m\le N/2} A_{2m}&\sim N^2\int_0^{1/2} x\,dx=\frac{N^2}{8},\\
  \sum_{m\le N/2}\frac{N-2m+1}{N+1}A_{2m}
- &\sim N^2\int_0^{1/2} x(1-2x)\,dx=\frac{N^2}{24}.\end{aligned}$$ The unweighted sum bounds $M_N$ above. The weighted sum bounds it below by counting incidences with the extension result, proving the theorem.
+ &\sim N^2\int_0^{1/2} x(1-2x)\,dx=\frac{N^2}{24}.\end{aligned}$$ The unweighted sum bounds $M_N$ above. The weighted sum bounds it below by counting incidences with the extension result, recovering He’s bounds (2026, Theorem 1 and Proposition 3). The positive lower liminf gives a quadratic lower bound for sufficiently large $N$. For the remaining $N\ge2$, the slope admits a length-two square ($00$ or $11$), which occurs in a length-$N$ factor, so a positive slope-dependent lower coefficient works for every $N\ge2$. Necessarily $M_1=0$.
 
 #### Sharpness for unbounded partial quotients.
 
@@ -28,11 +28,11 @@ Choose consecutive convergent denominators $q,q'$ with $q'/q\to\infty$, and set 
 
 # Related Work
 
-Fici and Mignosi’s 2015 question is formulated in terms of the uniform factor average (Fici and Mignosi 2015). The later characterization of uniform richness in (Fici, Mignosi, and Shallit 2017) is a minimum-over-factors statement; the present factor-incidence estimates settle the distinct averaged question and identify the sharp liminf for unbounded partial quotients.
+He’s preprint, publicly registered on 10 December 2026, predates the original posting of this note on 22 December 2026. Theorem 1 and Propositions 2–3 of that preprint already establish the exact averaged conclusion posed by Fici and Mignosi and by Fici, Mignosi and Shallit, using the same left-endpoint incidence bound and fixed-slope equidistribution. Its final paragraph explicitly leaves optimality of the constants undecided. The additional conclusion here is the exact liminf $1/24$ for every slope with unbounded partial quotients, proved using clusters of cuts at convergent denominators. The earlier averaged conclusion and the two universal inequalities are therefore credited to He.
 
 # AI Usage
 
-OpenAI models developed the endpoint-to-factor incidence argument and applied qualitative equidistribution and clustering about rational convergents to obtain the asymptotic bounds. No finite computation is used.
+OpenAI models developed the argument in the original note, including the convergent-cluster proof of sharpness. A later literature check identified He’s earlier endpoint-incidence proof of the universal inequalities. No finite computation is used.
 
 # AI Reviewers
 
@@ -56,6 +56,4 @@ Fici, Gabriele, and Filippo Mignosi. 2015. “Words with the Maximum Number of A
 
 Fici, Gabriele, Filippo Mignosi, and Jeffrey Shallit. 2017. “Abelian-Square-Rich Words.” *Theoretical Computer Science* 684: 29–42. <https://doi.org/10.1016/j.tcs.2017.02.012>.
 
-
-
-
+He, Zixuan. 2026. [Quadratic average abelian-square richness at every Sturmian slope](https://worldresearchstate.com/research/papers/WRS-P005946/v/1/). WRS-P005946-v1, 10 December. [doi:10.5281/zenodo.25035197](https://doi.org/10.5281/zenodo.25035197).
