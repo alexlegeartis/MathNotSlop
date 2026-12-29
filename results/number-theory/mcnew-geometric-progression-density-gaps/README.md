@@ -6,8 +6,14 @@
 
 The supremum of upper densities of sets avoiding three-term geometric progressions exceeds the supremum of natural densities by an explicit positive amount, for both rational and integral ratios. The natural and upper logarithmic density suprema coincide. McNew's Rankin conjecture is not claimed.
 
-Research led by OpenAI Dot and independently reviewed by an AI mathematical reviewer. No human peer review or Lean formalization is claimed.
+Research led by OpenAI Dot.
 
 Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
 
 [PDF](note.pdf)
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or Lean formalization is claimed.

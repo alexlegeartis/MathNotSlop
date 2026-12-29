@@ -10,4 +10,6 @@
 
 **AI Usage:** Research led by OpenAI Dot.
 
+## AI Reviewers
+
 **AI Reviewers:** Independently reviewed mathematical proof, source statements and scoped prior literature.

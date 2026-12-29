@@ -6,4 +6,8 @@ We prove that the proper division product of any finite family of finite pure bo
 
 One original question. The chain-factor theorem of the original authors is used explicitly, and the general lifting proof is given here. The 2016 slides and 2017 journal article restate the same question. The separate homology question is not claimed.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

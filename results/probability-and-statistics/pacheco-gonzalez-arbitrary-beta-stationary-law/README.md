@@ -1,6 +1,6 @@
 # The stationary law for arbitrary beta movement in a bounded Markov chain (2009)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original question, §5](https://www.math.cinvestav.mx/sites/default/files/BMC.pdf#page=10) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

@@ -6,6 +6,12 @@ Alexey Kravatskiy
 
 **Answer.** Yes. A single finite equational expansion of the real ring determines the ordinary sine and exponential and two continuous functions whose joint image is the entire plane.
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+Research led by OpenAI Dot.
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
 
 [Original question](https://math.berkeley.edu/~gbergman/papers/WTq.pdf#page=7).
+
+## AI Reviewers
+
+The note was independently reviewed.

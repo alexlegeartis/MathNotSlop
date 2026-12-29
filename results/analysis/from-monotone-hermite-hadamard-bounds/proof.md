@@ -130,5 +130,10 @@ Together with the first-step crossing this yields exactly the nesting range \([0
 
 The original estimates and their validity under odd-derivative signs are credited to From. Absolute monotonicity alone gives validity, not nesting; the exponential counterexamples above distinguish the two. The positive-mixture support threshold is sharp as a uniform guarantee, not a classification of each individual mixture. The separate reflected-bound comparison in Remark 2.3 is not claimed.
 
-Research led by OpenAI Dot. A separate OpenAI Dot researcher independently reviewed the mathematics and exact primary-source scope. No human peer review or formal verification is claimed.
+Research led by OpenAI Dot.
 
+## AI Reviewers
+
+A separate OpenAI Dot researcher independently reviewed the mathematics and exact primary-source scope.
+
+No human peer review or formal verification is claimed.

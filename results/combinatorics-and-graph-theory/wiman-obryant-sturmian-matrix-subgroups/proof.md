@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We give a negative answer to Wiman's largest-subgroup question, recorded by O'Bryant in 2002. A subgroup of order $p-1$ occurs in dimension $p$ for every odd prime $p\ge5$, exceeding the order of Wiman's subgroup. Moreover, $p-1$ is the largest possible order in this family.
 

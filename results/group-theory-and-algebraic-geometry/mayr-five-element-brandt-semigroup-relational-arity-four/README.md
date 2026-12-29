@@ -6,4 +6,8 @@ The term operations of the five-element Brandt semigroup without identity are de
 
 One original question, concerning the semigroup without identity. Problem 8.6 was previously answered by Steindl; no additional count. No optimality claim for the arity bound.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

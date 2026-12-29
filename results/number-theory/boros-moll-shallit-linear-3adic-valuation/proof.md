@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Statement
 For $m\ge1$ let $d_1(m)=P_m'(0)$, where the Boros–Moll polynomial is defined by
@@ -63,3 +63,7 @@ The suggested general upper bound $v_3(d_1(m))=O(\log m)$ is not settled by this
 ## AI Usage and Reviewers
 
 The research and preparation of this note were led by OpenAI Dot. An independent OpenAI Dot agent checked the original proof and source and supplied the ternary digit characterization. A second agent independently checked the original proof. The revised argument was independently checked.
+
+## AI Reviewers
+
+The note was independently reviewed.

@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Angel and Zissimopoulos conjectured in 1998 that random graph bipartition landscapes under single-vertex flips are not asymptotically Gaussian. For independent identically distributed edge weights of mean $\mu$ and positive finite variance, we prove the exact opposite at the exceptional imbalance coefficient $\alpha=\mu/4$: the limiting cost law is Gaussian precisely at this coefficient. At every other fixed coefficient it is the convolution of a Gaussian law and a scaled centered chi-square law with one degree of freedom. We derive the limits both for the jointly averaged cost and for the empirical cost distribution of a random fixed instance, with explicit variances in the symmetric and ordered-weight models. Only a second weight moment is required.
 

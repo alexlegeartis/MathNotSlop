@@ -1,6 +1,6 @@
 # A counterexample to Raşa's shifted Bernstein log-convexity conjecture (2019)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original Conjecture 2, p. 188](https://studmath.uken.krakow.pl/article/download/7952/7192/#page=22) · [Journal Conjecture 6.2](https://doi.org/10.1007/s00025-019-1081-0) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

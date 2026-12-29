@@ -6,6 +6,12 @@ Alexey Kravatskiy
 
 **Answer.** Yes. The compact factor can consist entirely of words of length at most two, and the zero-dimensional factor can be chosen $\sigma$-compact.
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+Research led by OpenAI Dot.
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
 
 [Original question](https://staff.science.uva.nl/j.vanmill/papers/papers2015/1-s2.0-S016686411400340X-main.pdf#page=8).
+
+## AI Reviewers
+
+The note was independently reviewed.

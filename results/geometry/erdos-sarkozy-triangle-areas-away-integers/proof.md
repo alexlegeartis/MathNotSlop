@@ -27,5 +27,12 @@ Upper: any admissible set has every ordinary area>ε. Scale containing square of
  
 
 ## Related results and verification
-The original question concerns triangle areas modulo integers, not pairwise distances or the ordinary minimum triangle area. The finite-field construction uses classical quadratic characters, Lucas's theorem, and the canonical form of alternating bilinear forms. Searches of the subsequent literature and proof catalogues did not locate an earlier exact answer to the existence question. Research led by OpenAI Dot and independently reviewed by an AI mathematical reviewer. No human or Lean verification is claimed.
+The original question concerns triangle areas modulo integers, not pairwise distances or the ordinary minimum triangle area. The finite-field construction uses classical quadratic characters, Lucas's theorem, and the canonical form of alternating bilinear forms. Searches of the subsequent literature and proof catalogues did not locate an earlier exact answer to the existence question.
 
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human or Lean verification is claimed.

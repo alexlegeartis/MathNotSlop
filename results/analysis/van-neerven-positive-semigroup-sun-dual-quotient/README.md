@@ -1,6 +1,6 @@
 # A positive semigroup with a one-dimensional sun-dual quotient (1992)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original question (3), p. 119](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf#page=126) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

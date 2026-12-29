@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We answer the full meet-restricted question of Reiner as posed in [Dong, *Alexander duality for projections of polytopes*, Question 1 and Remark 28 (2002)](https://www.sciencedirect.com/science/article/pii/S0040938301000374). For a regular CW decomposition of a topological sphere of dimension D with n vertices, the non-face poset has homotopy type S^{n-D-3}. The proof uses a regular cellular cone operation, a homology-manifold link calculation and elementary simplicial collapses. It does not require the vertex links to be topological spheres. Dong's earlier polyhedral and PL cases and Alexander-dual reduction are explicitly credited.
 

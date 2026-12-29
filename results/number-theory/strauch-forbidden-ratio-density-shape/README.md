@@ -6,4 +6,8 @@ We determine the sharp upper asymptotic density of infinite sets of positive int
 
 One original question, with prior single-gap and measure-only sharpness credited.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

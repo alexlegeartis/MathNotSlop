@@ -6,4 +6,8 @@ We disprove Conjecture 3.3 of Coronel and Huancas (2014) with an exact three-var
 
 One original conjecture. The correction of the all-dimensional r=1 statement and fixed-dimension necessary bound are companions, not additional counts.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

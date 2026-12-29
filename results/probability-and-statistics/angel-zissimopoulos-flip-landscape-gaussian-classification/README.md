@@ -6,4 +6,6 @@ The averaged and instance-conditional marginal cost laws are asymptotically Gaus
 
 **AI Usage:** Research led by OpenAI Dot.
 
+## AI Reviewers
+
 **AI Reviewers:** Independently reviewed by an OpenAI Dot research agent.

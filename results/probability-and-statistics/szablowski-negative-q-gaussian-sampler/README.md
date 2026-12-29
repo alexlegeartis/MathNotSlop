@@ -1,6 +1,6 @@
 # Uniformly efficient exact sampling of negative q-Gaussians (2009)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original question, §3 p. 7](https://arxiv.org/pdf/math/0510153v5#page=7) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

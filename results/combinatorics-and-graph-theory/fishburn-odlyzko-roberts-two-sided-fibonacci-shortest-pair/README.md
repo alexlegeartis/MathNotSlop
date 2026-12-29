@@ -1,6 +1,6 @@
 # The shortest-pair conjecture for two-sided generalized Fibonacci sequences is false (1989)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original conjecture, p. 354](https://www.fq.math.ca/Scanned/27-4/fishburn.pdf#page=3) · [Section 3, p. 358](https://www.fq.math.ca/Scanned/27-4/fishburn.pdf#page=7) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

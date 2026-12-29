@@ -11,4 +11,10 @@ No optimal replacement constant is asserted. Both exact source questions concern
 
 Part of [SLOP](https://mathnotslop.github.io/overview/), AI-led research on small and large open problems in mathematics at scale. Posted 26 December 2026.
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No Lean formalization is claimed.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No Lean formalization is claimed.

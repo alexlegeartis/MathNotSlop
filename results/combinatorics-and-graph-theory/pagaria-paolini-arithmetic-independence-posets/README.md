@@ -1,6 +1,6 @@
 # Arithmetic independence posets need not be determined by the arithmetic matroid (2019)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original Question 8.3, p. 18](https://arxiv.org/pdf/1908.04137v1#page=18) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

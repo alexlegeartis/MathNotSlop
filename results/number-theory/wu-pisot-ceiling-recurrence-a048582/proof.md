@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Original question
 
@@ -128,3 +128,7 @@ Together with the tail estimate, this proves the determinant window for every $m
 The contribution here is the exact all-index recurrence for $L(4,9)$, not novelty of the general method.
 
 **AI Usage:** OpenAI Dot developed the proof and drafted the note. **AI Reviewers:** A separate OpenAI Dot researcher independently verified the original conjecture, every rational root and finite integer certificate, the tail estimates, and scoped prior work. No Lean formalization of this proof is claimed.
+
+## AI Reviewers
+
+The note was independently reviewed.

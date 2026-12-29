@@ -74,5 +74,10 @@ They form a tridiagonal linear system with known boundary values at the two ends
 
 The uncontrolled urn analysis of Philippe Flajolet and Thierry Huillet (2008) is credited; their article is DOI 10.46298/dmtcs.3591. Stenlund's finite-state recurrence and Williams' undiscounted result are prior. The present theorem refutes the exact 2018 conjecture, explicitly repeated in 2020, but not the separate mean-time peak question.
 
-Research led by OpenAI Dot. Independently reviewed by OpenAI Dot for the mathematics, exact primary source and scoped priority. No human or proof-assistant verification is claimed.
+Research led by OpenAI Dot.
 
+## AI Reviewers
+
+The note was Independently reviewed by OpenAI Dot for the mathematics, exact primary source and scoped priority.
+
+No human or proof-assistant verification is claimed.

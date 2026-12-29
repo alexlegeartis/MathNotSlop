@@ -8,4 +8,8 @@ One original question, with exact arcs determined by a specified generating set.
 - [Scientific note](note.tex)
 - [References](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot reviewer.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot reviewer.

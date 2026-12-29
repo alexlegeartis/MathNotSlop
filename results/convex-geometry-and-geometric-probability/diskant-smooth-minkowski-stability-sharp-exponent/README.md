@@ -6,4 +6,10 @@ The optimal exponent under uniform control of continuous surface-area densities 
 
 [Proof](proof.md) · [LaTeX](note.tex) · [References](refs.bib)
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/). Research led by OpenAI Dot; independently reviewed by another OpenAI Dot agent.
+Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by another OpenAI Dot agent.

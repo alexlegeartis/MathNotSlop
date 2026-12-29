@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 
 Leonid Kontorovich, *Measure Concentration of Strongly Mixing Processes with Applications*, Ph.D. thesis, Carnegie Mellon University, technical report CMU-ML-07-104, May 2007. Author's full thesis https://www.cs.bgu.ac.il/~karyeh/thesis.pdf . Exact original pages: printed 51 (PDF59), Conjecture 4.3.2 https://www.cs.bgu.ac.il/~karyeh/thesis.pdf#page=59; repeated in §6.2 printed 68 (PDF76), with another explicitly conjectured inequality (6.1) https://www.cs.bgu.ac.il/~karyeh/thesis.pdf#page=76. Source title page dated May 2007, §3.2.1 printed 23/PDF31 equations (3.13)–(3.16) define the mixing coefficients and matrix.

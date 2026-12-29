@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Archana, Chiranjeevi and Kannan asked whether the closure of the periodic points of a continuous self-map of a locally compact Hausdorff space can differ from the periodic-point set by a finite nonempty set. We construct a closed subset of the plane with a continuous self-map for which the periodic points are dense and exactly one point is nonperiodic. Finite disjoint unions realize every positive finite cardinality of the difference. We also show why the example cannot be a closed or proper map.
 

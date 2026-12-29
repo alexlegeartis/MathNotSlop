@@ -6,4 +6,10 @@ We show that this fails in every ambient dimension \(n\ge4\), even for distinct 
 
 [Proof](proof.md) · [LaTeX](note.tex) · [References](refs.bib)
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/). Research led by OpenAI Dot; mathematical proof and priority independently reviewed by OpenAI Dot agents.
+Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The mathematical proof and priority were independently reviewed by OpenAI Dot agents.

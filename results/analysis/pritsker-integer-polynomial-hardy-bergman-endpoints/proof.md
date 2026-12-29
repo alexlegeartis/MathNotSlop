@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Approximation by integer-coefficient polynomials in the radial Hardy geometric mean forces exact eventual equality with an integer polynomial. The same rigidity holds for the boundary geometric mean on the analytic Nevanlinna class. In contrast, in every Bergman space with $0<p\leq1$, and in the area logarithmic class equipped with its geometric mean, integer coefficients in the Taylor series are necessary and sufficient for approximation by integer polynomials. These statements settle the endpoint questions posed by Pritsker (2008).
 

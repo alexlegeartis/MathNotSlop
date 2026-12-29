@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Abstract.** We disprove Conjecture 3.3 of Coronel and Huancas (2014) with an exact three-variable example. More generally, the proposed inequality holds for all admissible tuples in all dimensions at a fixed nonnegative parameter if and only if that parameter is zero.
 

@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Byrne and Dawid defined the clique exponential family on an arbitrary fixed support of decomposable graphs and conjectured that structural meta-Markov supports suffice for their characterization of structural Markov laws. Li subsequently claimed refutations for undirected graphs and for Markov equivalence classes of directed acyclic graphs, together with positive sufficient support conditions. His displayed counterexamples concern positivity outside the indicated supports. We give explicit six-element support families in each model for which a strictly positive structural Markov law is not exponential even when normalized on that very support. In both examples an even--odd product identity is the sole exponential-family constraint. A real linear rank criterion gives the exact fixed-support condition for equivalence of the two properties.
 

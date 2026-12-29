@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We give an exact three-state counterexample to the eigenvector sign conjecture of Katehakis, Smit and Spieksma (2015). The counterexample has strictly positive rates at every allowed off-diagonal position and two nonreal eigenvalues. More generally, in dimension $m$ the maximum possible number of nonreal eigenvalues in their class is $m-1$ for odd $m$ and $m-2$ for even $m$.
 

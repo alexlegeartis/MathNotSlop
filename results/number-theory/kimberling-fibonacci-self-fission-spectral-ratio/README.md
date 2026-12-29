@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Kimberling asked whether the consecutive greatest-eigenvalue ratios of the Fibonacci self-fusion and self-fission matrices both tend to (3+√5)/2. The fusion limit follows from a symmetric-matrix estimate of Lee, Kim and Lee (2002). We prove the remaining self-fission limit by reversing and rescaling principal submatrices and establishing convergence to a positive rank-one operator in Hilbert–Schmidt norm. The same argument also recovers the fusion limit.
 

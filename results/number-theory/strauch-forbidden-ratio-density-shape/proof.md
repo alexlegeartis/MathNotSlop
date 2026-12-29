@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We determine the sharp upper asymptotic density of infinite sets of positive integers whose ratio sets have no accumulation point in a prescribed open subset of (0,1). The extremum equals the largest measure of a compact set avoiding the forbidden ratios, is attained, and is the decreasing limit of explicit finite graph independence bounds. A shape-dependent improvement of the earlier measure bound has an exact equality criterion.
 

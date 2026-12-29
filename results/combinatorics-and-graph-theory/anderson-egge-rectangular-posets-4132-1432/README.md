@@ -9,4 +9,10 @@ Full enumeration of the two named pattern families from §7, not the general omn
 - [LaTeX](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No human peer review or formalization is claimed.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or formalization is claimed.

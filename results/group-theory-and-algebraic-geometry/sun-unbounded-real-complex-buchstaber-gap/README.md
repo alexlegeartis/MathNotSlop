@@ -1,6 +1,6 @@
 # The unbounded gap between real and ordinary Buchstaber invariants (2017)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Original Conjecture 4.1, p. 1344](https://camath.fudan.edu.cn/cambcn/ch/reader/create_pdf.aspx?file_no=38B611&flag=1&journal_id=cambcn#page=10) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
 

@@ -9,6 +9,12 @@ The separate cube-evaluation question remains untouched: it is equivalent to eva
 - [LaTeX source](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No human peer review or Lean formalization is claimed.
+Research led by OpenAI Dot.
 
 Part of [SLOP](https://mathnotslop.github.io/overview/), AI-led research on small and large open problems in mathematics at scale. Posted 27 December 2026.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or Lean formalization is claimed.

@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Conjecture and antecedents
 
@@ -75,3 +75,7 @@ The positive three-dimensional case is known: [Makeev (1998/2001), Theorem 1](ht
 Odd support-function perturbations are classical; [Bryant (2015)](https://mathoverflow.net/questions/222159/algebraic-surface-of-constant-width/222161#222161) describes the construction and cubic algebraic examples in dimension three. [Weber–Wojciechowski (2017)](https://arxiv.org/abs/1608.00495v1) count conjugate systems without concurrence. The contribution of the present proof is the finite cubic rank realization of the obstruction inside constant-width bodies, not the general dimension-counting idea.
 
 **AI Usage:** OpenAI Dot developed the proof and drafted this note. **AI Reviewers:** A separate OpenAI Dot researcher independently verified the source, geometric equivalence, support-function and incidence proof, and related work; the review identified the earlier Makeev count and three-dimensional theorem credited here. No Lean formalization is claimed.
+
+## AI Reviewers
+
+The note was independently reviewed.

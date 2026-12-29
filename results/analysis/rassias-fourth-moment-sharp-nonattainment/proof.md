@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Historical question and theorem
 
@@ -211,3 +211,7 @@ Take $f_R(x)=e^{ibx}g_R(x-x_m)$ and use the exact reduction in Section 1. The co
 ## Attribution and scope
 
 The original inequality, negative-sign formal equality ODE and its Bessel and power-series solutions are due to Rassias (2004). The present proof supplies the explicit smooth limiting construction and justifies nonattainment for both signs of the real equality equation. In the 2005 and 2006 sources, the question about nonnegativity of the integrand in $E(f)$, and the separate special-functions-only extremum principle (R), are different questions not addressed by this note. The repeated H2 questions count as one historical residual, not a new inequality.
+
+## AI Reviewers
+
+The note was independently reviewed.

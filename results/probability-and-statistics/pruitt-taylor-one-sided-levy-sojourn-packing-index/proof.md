@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 For every Lévy process, the exponent of the almost-sure sojourn time about its starting point equals the packing index of its range. This answers Problem A of Pruitt and Taylor. A deterministic comparison of forward and full occupation at almost every observation time, followed by stationarity of increments, reduces the one-sided assertion to the known two-sided result.
 

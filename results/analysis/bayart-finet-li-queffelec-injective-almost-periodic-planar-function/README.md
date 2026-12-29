@@ -9,6 +9,12 @@ Bayart–Finet–Li–Queffélec, 2004 preprint §5(a), final 2008 p.67, repeate
 - [LaTeX](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No human peer review or formalization is claimed.
+Research led by OpenAI Dot.
 
 Part of [SLOP](https://mathnotslop.github.io/overview/). Posted 27 December 2026.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or formalization is claimed.

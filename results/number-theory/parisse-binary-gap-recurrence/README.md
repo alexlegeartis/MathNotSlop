@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We refute the specific scalar formula in [Parisse, Conjecture 1, Eq. (100), p. 81](https://crocodays.grad.hr/proc_ccd4/Parisse.pdf#page=27), published June 2023 in the proceedings of the 2022 Croatian Combinatorial Days. The corrected two-term recurrence holds for every parameter in the original class and also when δ=0. We additionally determine exactly which parameter choices make the original displayed coefficients valid for every binary expansion. The source's existing matrix-product theorem and earlier partial Stern-polynomial continuants are credited.
 

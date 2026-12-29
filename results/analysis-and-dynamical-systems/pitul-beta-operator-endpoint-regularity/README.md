@@ -6,4 +6,8 @@ Pițul asked whether a genuine beta operator preserves each space $C^r[0,1]$ for
 
 One historical question. Known beta kernels and Jacobi-weight shifts are credited; no maximal strip or absolute novelty claim.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

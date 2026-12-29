@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Glasner and Megrelishvili (2014), *Eventual nonsensitivity and tame dynamical systems*, Question 3.17, p. 15, arXiv:1405.2588v3](https://arxiv.org/pdf/1405.2588v3#page=15) ask whether the enveloping semigroup of a compact metrizable tame dynamical system must be weakly Radon–Nikodým (WRN). The question is retained in [arXiv:1405.2588v7, p. 15 (2016)](https://arxiv.org/pdf/1405.2588v7#page=15). Their definition of a dynamical S-system includes separately continuous unital actions of topological monoids, not only group actions; tameness of a compact metrizable system means that every element of its enveloping semigroup is Baire-one.
 

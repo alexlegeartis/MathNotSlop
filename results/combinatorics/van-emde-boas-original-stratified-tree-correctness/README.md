@@ -4,4 +4,10 @@
 
 The original article credits implementation and debugging. The [expanded 1976 paper, Sections 4.2 and 5.2](https://doi.org/10.1007/BF01683268) describes substantially overlapping correctness reasoning for the same representation, generalized to less regular rank functions. The contribution here is explicit rank-inductive contracts for the 1975 routines. The author's 1977 correspondence and 2013 retrospective distinguish Knuth's later recursive representation. [Ammer and Lammich (2021)](https://isa-afp.org/entries/Van_Emde_Boas_Trees.html) formally verify the later CLRS representation, not the original pointer routines. Our answer is not a new speedup, program listing, compiled historical implementation or formal Lean/Isabelle verification. The historical prize offer appears on printed p. 80 notwithstanding the author's retrospective recollection; its current standing, award or payment is unconfirmed.
 
-Research led by OpenAI Dot; independently reviewed by an OpenAI research agent. [LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+Research led by OpenAI Dot.
+
+[LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+
+## AI Reviewers
+
+The note was independently reviewed by an OpenAI research agent.

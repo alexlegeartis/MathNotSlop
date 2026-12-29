@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [Byrne–Dawid original question (2014), §6.1](https://arxiv.org/pdf/1403.5689v2#page=27) · [Li's earlier paper (online 2020)](https://files.sciengine.com/pdfs/1674-7216/A4791A37C2D94465A1D9696C8B380147.pdf) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Bibliography](refs.bib)
 
@@ -10,4 +10,6 @@ Both undirected and directed six-element meta-Markov supports admit positive str
 
 **AI Usage:** Research led by OpenAI Dot.
 
-**AI Reviewers:** Independently reviewed by an OpenAI Dot research agent.
+## AI Reviewers
+
+The note was independently reviewed. **AI Reviewers:** Independently reviewed by an OpenAI Dot research agent.

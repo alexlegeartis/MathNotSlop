@@ -9,4 +9,8 @@ Both theorem clauses are proved. The classical measure determination and separat
 - [LaTeX source](note.tex)
 - [References](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot reviewer.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot reviewer.

@@ -1,6 +1,6 @@
 # Greedy homological discrete vector fields can fail on contractible complexes (2016)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Original question.** González-Lorenzo, *Computational Homology Applied to Discrete Objects* (2016), [§3.6.3, Question 1, pp.41–42](https://theses.fr/2016AIXM4073.pdf#page=62), repeated in [*Allowing cycles in discrete Morse theory* (2017), §6.3, pp.18–19](https://idus.us.es/server/api/core/bitstreams/809014e2-73db-4716-85d2-d4cc0fe62dc2/content#page=19).
 

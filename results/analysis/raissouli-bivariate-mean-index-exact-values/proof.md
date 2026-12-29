@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Source:** Mustapha Raïssouli, [*Index of a bivariate mean and applications*](https://doi.org/10.1186/s13660-016-1156-3), J. Inequal. Appl. 2016:224, pp. 21–22, Problems 2 and 3. Problem 1 (p. 16) is discussed as a companion.
 

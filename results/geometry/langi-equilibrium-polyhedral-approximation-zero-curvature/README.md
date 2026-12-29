@@ -8,4 +8,10 @@
 
 [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
 
-Part of [SLOP](https://mathnotslop.github.io/overview/). Research led by OpenAI Dot, independently reviewed by a separate coordinating OpenAI Dot agent.
+Part of [SLOP](https://mathnotslop.github.io/overview/).
+
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate coordinating OpenAI Dot agent.

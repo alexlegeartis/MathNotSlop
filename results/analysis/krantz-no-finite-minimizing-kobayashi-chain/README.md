@@ -9,4 +9,10 @@ Krantz’s finite Kobayashi-chain realization conjecture, documented in Pang 199
 - [LaTeX](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No human peer review or formal kernel verification is claimed.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or formal kernel verification is claimed.

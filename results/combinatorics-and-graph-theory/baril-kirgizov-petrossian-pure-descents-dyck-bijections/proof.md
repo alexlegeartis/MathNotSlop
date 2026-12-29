@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We enumerate the two remaining families of pure-descent equivalence classes in the 2017–2018 question of Baril, Kirgizov and Petrossian. For 132-avoiding permutations we characterize the realizable partitions, obtain an explicit Dyck-path encoding, and derive an algebraic generating function. For 213-avoiding permutations we give an invertible recursive decomposition that proves their conjectured correspondence with Dyck paths whose peak heights avoid 0 modulo 3 and valley heights avoid 2 modulo 3.
 

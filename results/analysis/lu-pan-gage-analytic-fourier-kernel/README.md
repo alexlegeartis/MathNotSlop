@@ -1,6 +1,6 @@
 # A Fourier-kernel proof of the Gage inequality (2004)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Original question.** Lu and Pan, [*A Short Note on Gage's Isoperimetric Inequality* (2004), pp. 4–5](https://math.ecnu.edu.cn/preprint/2004-017.pdf#page=4), expressly request a mathematical-analysis proof of Gage's inequality in the periodic positive $C^2$ class.
 

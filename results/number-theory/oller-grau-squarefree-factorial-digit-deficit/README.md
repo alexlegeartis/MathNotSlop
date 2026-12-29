@@ -8,6 +8,10 @@ Alexey Kravatskiy
 
 [Original preprint](https://arxiv.org/pdf/1002.4175v1#page=13) · [Journal version](https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf#page=15)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
+
+## AI Reviewers
+
+The note was independently reviewed.

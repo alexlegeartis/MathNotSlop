@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 In [Wilson's doctoral thesis, §4.4.2, Open Problem 4.51, printed p. 118](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/16521/WilfWilsonPhDThesis.pdf?isAllowed=y&sequence=2#page=118), submitted in November 2018 and issued by the [University of St Andrews repository](https://hdl.handle.net/10023/16521) in June 2019, the author asks whether any pair of finite acyclic digraphs arises simultaneously as his two Green-class condensation graphs. The question is repeated in the appendix, p. 182.
 

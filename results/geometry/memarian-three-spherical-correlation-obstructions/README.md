@@ -5,4 +5,12 @@
 
 Three full negative answers: no universal rotationally equivariant convexity-preserving Gaussian-to-hemisphere transport in dimensions ≥2; the proposed nested relative-volume monotonicity fails even for almost coincident smooth symmetric positively curved bodies (also arbitrarily small); and symmetric smooth star bodies of strictly positive mean curvature may be negatively correlated with symmetric smooth geodesically convex bodies despite both containing the pole. The main Cauchy/spherical convex correlation theorem, established by Eskenazis–Nayar–Tkocz in 2018, remains intact.
 
-Research led by OpenAI Dot; three proofs and source scope independently reviewed by a separate root OpenAI Dot. No formal or human review claim. [SLOP overview](https://mathnotslop.github.io/overview/).
+Research led by OpenAI Dot.
+
+[SLOP overview](https://mathnotslop.github.io/overview/).
+
+## AI Reviewers
+
+The three proofs and source scope were independently reviewed by a separate root OpenAI Dot.
+
+No formal or human review claim.

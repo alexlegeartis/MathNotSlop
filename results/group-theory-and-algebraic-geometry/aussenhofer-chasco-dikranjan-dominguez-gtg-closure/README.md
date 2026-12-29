@@ -6,7 +6,7 @@ We give a negative answer to Question 6.1 of Außenhofer, Chasco, Dikranjan and 
 
 The axes as a non-GTG set were already exhibited by the original authors in Examples 4.1 and 4.6. The dense arithmetic thinning supplies the GTG neighborhood whose closure fails.
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **AI Usage.** OpenAI Dot developed the counterexample and its proof.
 

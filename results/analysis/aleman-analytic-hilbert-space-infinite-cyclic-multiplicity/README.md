@@ -9,4 +9,10 @@ Aleman’s Problem 5, August 2005 Oberwolfach Report 36/2005, printed p.2086. An
 - [LaTeX](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No formal verification is claimed.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No formal verification is claimed.

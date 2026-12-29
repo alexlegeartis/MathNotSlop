@@ -8,6 +8,10 @@ Alexey Kravatskiy
 
 [Original paper, Example 4](https://www.cs.ucr.edu/~neal/publication/Millar96New.pdf#page=9) · [1999 reprise](https://arxiv.org/pdf/math/0207175v1#page=22)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
+
+## AI Reviewers
+
+The note was independently reviewed.

@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Harrelson and Houdré, [A characterization of m-dependent stationary infinitely divisible sequences with applications to weak convergence](https://projecteuclid.org/journals/annals-of-probability/volume-31/issue-2/A-characterization-of-boldsymbolm-dependent-stationary-infinitely-divisible-sequences-with/10.1214/aop/1048516538.pdf#page=32), Annals of Probability 31 (2003), p. 880, ask for a characterization of the spectral measure of the codifference function of m-dependent stationary infinitely divisible sequences. The same question appears in the [author manuscript](https://houdre.math.gatech.edu/research/papers/id_mdeps.pdf#page=28), p. 28.
 

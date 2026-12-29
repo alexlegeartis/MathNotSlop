@@ -26,6 +26,14 @@ ABSTRACT_OPENING = re.compile(
 )
 
 
+# Review status belongs in AI Reviewers, not the first-page credit.
+REVIEW_IN_CREDIT = re.compile(
+    r"(?i)(?:\\slopcredit\{[^}\n]*independently reviewed|"
+    r"(?:Research led by|Assisted by) OpenAI Dot(?:;|,| and|\.)"
+    r"\s*[^.\n]*independently reviewed)"
+)
+
+
 # The original Merino–Mička–Mütze challenge is explicitly about code length.
 # Preserve only these reviewed statements of its requirement and result.
 CODE_LENGTH_PRIZE = "merino-micka-mutze-middle-levels-compact-gray-code"
@@ -42,6 +50,8 @@ def inspect(path):
     for match in ABSTRACT_OPENING.finditer(text):
         yield text.count("\n", 0, match.end()) + 1, "Conversational abstract opening; state the mathematical result directly."
     for n, line in enumerate(text.splitlines(), 1):
+        if REVIEW_IN_CREDIT.search(line):
+            yield n, "Review status in the AI credit line; move it to AI Reviewers."
         if IMPLEMENTATION.search(line) and not line.lstrip().startswith("%"):
             if path.parent.name == CODE_LENGTH_PRIZE and hashlib.sha256(line.strip().encode()).hexdigest() in REVIEWED_PRIZE_LINES:
                 continue

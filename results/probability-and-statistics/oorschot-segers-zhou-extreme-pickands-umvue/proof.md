@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 In Section 6, p. 23 of [Oorschot, Segers and Zhou (2022), *Tail inference using extreme U-statistics*, arXiv:2203.08505v1](https://arxiv.org/pdf/2203.08505v1#page=23), the authors ask whether their order-three extreme Pickands estimator is the uniformly minimum variance unbiased estimator (UMVUE) of the standard generalized Pareto shape parameter. The question also appears on [p. 1131 of the published paper](https://pure.eur.nl/ws/portalfiles/portal/155463217/23-EJS2129.pdf#page=20), [doi:10.1214/23-EJS2129](https://doi.org/10.1214/23-EJS2129).
 

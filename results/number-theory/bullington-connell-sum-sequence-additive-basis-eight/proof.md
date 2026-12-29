@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Original source.** Grady D. Bullington, “The Connell Sum Sequence”, Journal of Integer Sequences 10 (2007), Article 07.2.6, §5 p.9, https://cs.uwaterloo.ca/journals/JIS/VOL10/Bullington/bullington7.pdf#page=9. Published Jan23 2007. Source pp1–2 and Definition1.3 identify sequence C(n)=1,2,4,5,7,9,..., and partial sums A(n)=1,3,7,12,19,28,... (A122793). §5 asks whether there is a uniform finite bound on the number of these partial sums needed to express every positive integer, explicitly allowing repeated summands. The source notes 37 cannot be expressed with three. This is the full original existence question, not the unasked exact least order.
 

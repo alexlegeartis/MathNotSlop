@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Statement
 
@@ -88,3 +88,7 @@ Choose $l$ so $2^{1-l}<\varepsilon$, then $j>l$ with $H_j\cong H$. Embed $H$ in 
 - [Toledo (1984)](https://doi.org/10.1090/S0002-9947-1984-0728704-7) studies inducible periodic homeomorphisms on tree-like continua. [Lewis (1984)](https://topology.nipissingu.ca/tp/reprints/v09/tp09211.pdf#page=7) and [Lewis (1985)](https://www.math.uh.edu/~hjm/vol11-2.html) concern actions on the pseudo-arc; the 1985 full article is restricted, and its published mathematical review corroborates this scope. [Banič et al. (2026), p. 4](https://arxiv.org/pdf/2611.11671v1#page=4) explicitly credits Toledo's arc-preservation method in a different inverse-limit construction.
 
 Only Question 3.7 is counted; the all-finite-group strengthening is part of the same proof.
+
+## AI Reviewers
+
+The note was independently reviewed.

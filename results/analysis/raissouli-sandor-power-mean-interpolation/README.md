@@ -1,6 +1,6 @@
 # Sharp interpolation bounds for three power means (2016)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Status:** Complete characterization of the general parameter question, beyond the previously established subfamilies. For $p<r<q$, strict uniform interpolation bounds exist exactly if $q<0$ or $r>0$. The sharp thresholds are obtained from a finite stationary-root equation and two endpoint values, with all attainment conditions specified. The constant-ratio triple is uniquely $(0,1/2,1)$. Tian–Ha–Xing (2020), Kouba (2014), and other previous sharp subfamilies are explicitly credited. No claim for Problems 2–4.
 

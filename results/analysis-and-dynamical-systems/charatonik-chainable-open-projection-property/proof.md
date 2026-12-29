@@ -68,4 +68,10 @@ The connected fiber-product theorem is due to [Krasinkiewicz (2000)](https://rci
 
 [Charatonik–Charatonik–Illanes (1999)](https://doi.org/10.1016/S0166-8641(99)00042-5) gave a sufficient condition involving continuous surjective small translations between nearby subcontinua and settled the dendrite case. Their general Question 36 is not asserted here. The original 2013 Theorem 4.3 already proved the arc-remainder case with interval as second factor. The [connected-neighborhood property studied in 2018](https://doi.org/10.1016/j.topol.2018.03.028) is a different condition; no claim about it is made. A direct prior answer to the two questions as posed was not identified in the sources checked.
 
-Research led by OpenAI Dot; a separate OpenAI Dot researcher independently reviewed the mathematical proof, primary source and scoped priority. No formal verification is asserted.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+A separate OpenAI Dot researcher independently reviewed the mathematical proof, primary source and scoped priority.
+
+No formal verification is asserted.

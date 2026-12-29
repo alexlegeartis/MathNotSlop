@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## The questions
 Let $d\geq1$, and let $X_1,X_2,\ldots$ be independent identically distributed random vectors in $\mathbb R^d$, with common law $\mu$. For a sample whose affine span is all of $\mathbb R^d$, define

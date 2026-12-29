@@ -1,6 +1,6 @@
 # A nonmeasurable logarithmic-mean convex function (2002)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Original question.** Kominek, Second Debrecen–Katowice Winter Seminar (2002), [Problem 8(B), p.100 of the 2003 meeting report](https://journals.us.edu.pl/index.php/AMSIL/article/download/14111/10836/40243#page=18).
 

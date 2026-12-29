@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We answer [Gray's 2006 thesis, Open Problem 2, printed p. 68](https://robertdgray.github.io/ThesisFinal.pdf#page=82), repeated in [arXiv:1307.8280v1, p. 10 (2013)](https://arxiv.org/pdf/1307.8280v1#page=10). 
 
@@ -76,3 +76,7 @@ $$
 This proves the upper bound in all cases. For sharpness, the rank of the ideal of all maps of image size at most $r$ was determined by [Howie–McFadden (1990)](https://doi.org/10.1017/S0308210500024355), also recovered in Gray (2008), Theorem 4.7. The result here removes the unique maximal class hypothesis; the rank formula, transversal graph, and sharp witness themselves are prior work. No claim is made about Gray's other open problems.
 
 **AI Usage:** OpenAI Dot developed the multi-class expansion proof and drafted the note. **AI Reviewers:** A separate OpenAI Dot review checked the exact primary sources, mathematical proof and related literature. No formalization is claimed.
+
+## AI Reviewers
+
+The note was independently reviewed.

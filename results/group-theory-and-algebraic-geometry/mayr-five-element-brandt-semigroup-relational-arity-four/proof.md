@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 The term operations of the five-element Brandt semigroup without identity are determined by its compatible relations of arity at most four. This answers Problem 8.5 of Peter Mayr. The proof encodes nonzero evaluations by a partition of matrix-unit endpoints, then uses four simultaneous word-interpolation tests to force a directed walk realizing the entire partition.
 

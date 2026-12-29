@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Original question
 
@@ -87,3 +87,7 @@ The universal property, Dold–Thom's product theorem (including Moore's vanishi
 ## AI Usage and Reviewers
 
 OpenAI Dot developed and wrote the criterion and its proof. A separate OpenAI Dot researcher independently audited the exact source, the topology of the strict splitting, homology and cohomology steps, and the relevant prior work. No formal proof-assistant verification is claimed.
+
+## AI Reviewers
+
+The note was independently reviewed.

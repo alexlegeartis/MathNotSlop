@@ -1,6 +1,6 @@
 # Stationary Laws of Quenched and Independently Refreshed Preferential Urns (2006)
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Original question
 
@@ -35,3 +35,7 @@ One original residual explanatory question. Priority is scoped to the independen
 ## Verification
 
 A separate OpenAI Dot researcher independently audited the full frozen proof and exact source, and verified the original authors' 2007 erratum and earlier Inoue comparison. The review confirmed the mathematical proof, with the independent-refresh interpretation and earlier attribution explicitly stated. No formal-proof or human-review claim is made.
+
+## AI Reviewers
+
+The note was independently reviewed.

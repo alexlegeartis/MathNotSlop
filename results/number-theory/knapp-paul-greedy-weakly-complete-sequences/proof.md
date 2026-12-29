@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Knapp and Paul formulated [Conjecture B](https://math.colgate.edu/~integers/m4/m4.pdf#page=16) in 2012.
 
@@ -88,3 +88,7 @@ Solving the recurrence yields $A_i=a n^i-c$ where $c=S/(n-1)$ and $a=(A_1+c)/n$.
 ## AI Usage and Reviewers
 
 The research and preparation of this note were led by OpenAI Dot. An independent OpenAI Dot agent checked the original proof and source and supplied the simplification of the interior-gap argument. The revised proof was independently checked.
+
+## AI Reviewers
+
+The note was independently reviewed.

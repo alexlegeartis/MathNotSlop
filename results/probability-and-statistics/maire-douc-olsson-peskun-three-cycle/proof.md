@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Maire, Douc and Olsson proved that improving each of two alternating reversible Markov kernels in covariance order cannot increase the asymptotic variance. The same comparison can fail for three kernels, even under the stronger Peskun order and with strictly positive entries and positive semidefinite (PSD) kernels. We give explicit variance values, a positive definite perturbation, and a two-state companion.
 

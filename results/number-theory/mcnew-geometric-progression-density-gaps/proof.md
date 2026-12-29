@@ -23,5 +23,12 @@ The six integer GPs and fractional weights (1,2,4):1/4; (1,3,9):1/9; (1,6,36):1/
 For a fixed y and admissible smooth F, the set of numbers ms with gcd(m,P_y)=1, m squarefree, and s∈F avoids the required progressions. Its natural density is c_y · ∏_{p>y}(1−p^-2) · Σ_{s∈F}1/s. For each fixed s this follows by the squarefree sieve; the contribution of the tail is bounded by the convergent reciprocal sum of the omitted s. Taking a supremum yields D_R≥c_y W·∏_{p>y}(1−p^-2), whereas L_R≤c_y W≤1. Since the tail product tends to one, D_R=L_R. This does not identify Rankin's set as optimal.
 
 ## Related results and verification
-McNew's smooth-core optimization, sparse-block method and one-prime logarithmic result are credited. No earlier answer to the two exact questions was located in the later literature and public proof catalogues. Research led by OpenAI Dot and independently reviewed by an AI mathematical reviewer. No human peer review or Lean formalization is claimed.
+McNew's smooth-core optimization, sparse-block method and one-prime logarithmic result are credited. No earlier answer to the two exact questions was located in the later literature and public proof catalogues.
 
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No human peer review or Lean formalization is claimed.

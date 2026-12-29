@@ -6,4 +6,8 @@ Every finite congruence-simple semiring with a multiplicatively absorbing elemen
 
 One original finite conjecture. The commutative classification and other previously known cases are credited. No stronger classification with nilpotents is claimed.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

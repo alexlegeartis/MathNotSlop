@@ -3,7 +3,7 @@
 **Alexey Kravatskiy**  
 29 December 2026
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Question
 

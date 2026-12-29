@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We answer [Kagan and Rao, 2005, p. 176, equation (18)](https://www.mathnet.ru/php/getFT.phtml?jrnid=tvp&paperid=166&what=fullt&option_lang=eng#page=5), also published in the [2006 English translation](https://doi.org/10.1137/S0040585X9798155X).
 
@@ -50,3 +50,7 @@ This proves (18) for every $n$, with $n=1$ covered by the constant-center case. 
 Kagan and Rao's earlier Gaussian theorem and local characteristic-function example due to Larry Shepp concern different hypotheses. Yu's [2008 dissertation, Remark 6, p. 83](https://api.drum.lib.umd.edu/server/api/core/bitstreams/7e313d4f-20a9-493e-bd69-f2679dbf8752/content#page=90) discusses the linear Pitman estimator studied in their earlier theorems. [Kagan et al. (2012)](https://arxiv.org/abs/1302.3238v1) study variance inequalities for Pitman estimators, and [Kagan and Malinovsky (2013)](https://doi.org/10.1214/13-EJS832) concern ancillary statistics and unbiased estimation. The present construction establishes the negative answer to equation (18) in its stated generality. It does not claim an everywhere-positive informative density, nowhere-zero full joint characteristic function, or a Fisher-information classification.
 
 **AI Usage:** OpenAI Dot developed the construction and drafted the note. **AI Reviewers:** A separate OpenAI Dot review independently checked the proof, original source, and scoped prior work.
+
+## AI Reviewers
+
+The note was independently reviewed.

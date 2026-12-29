@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## The questions
 A continuous surjection $f:X\to X$ on a compact metric space is called turbulent if there exist compact sets $K,L$, each having more than one point, with $|K\cap L|\le1$ and
@@ -65,3 +65,7 @@ This is a continuous injection because intersection with the top fiber recovers 
 ## AI Usage and Reviewers
 
 The research and preparation of this note were led by OpenAI Dot. An independent OpenAI Dot agent checked the proofs, the original question statements, and the distinction from the 2022 disconnected example.
+
+## AI Reviewers
+
+The note was independently reviewed.

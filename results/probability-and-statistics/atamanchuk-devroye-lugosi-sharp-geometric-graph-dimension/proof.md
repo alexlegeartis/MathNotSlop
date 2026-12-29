@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Abstract
 The triangle-to-wedge dimension estimator of Atamanchuk, Devroye and Lugosi is consistent for every density in $L^3$ under their minimal radius condition $n^{3/2}r_n^d\to\infty$, $r_n\to0$. In each dimension $d\ge2$, a single fixed density belonging to every $L^p$ with $1\le p<3$ gives inconsistent dimension estimates along a subsequence at the admissible radius $r_n=n^{-4/(3d)}$. This establishes the conjectured inconsistency and the sharp universal moment threshold for the specified estimator.

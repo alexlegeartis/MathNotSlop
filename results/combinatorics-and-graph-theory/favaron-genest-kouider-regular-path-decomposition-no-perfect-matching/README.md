@@ -6,7 +6,7 @@ Alexey Kravatskiy
 
 For every odd degree $d\ge7$, there is a finite simple $d$-regular graph with an edge partition into paths of exactly $d$ edges but without a perfect matching. We prove a degree-raising lemma that preserves a Tutte obstruction, starting with the degree-five example in the original article. This answers Problem 3, not the general classification of regular graphs admitting these decompositions.
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **AI Usage.** OpenAI Dot developed the proof and prepared the exposition.
 

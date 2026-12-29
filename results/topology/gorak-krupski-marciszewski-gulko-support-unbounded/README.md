@@ -6,4 +6,8 @@ We construct a uniform homeomorphism of the pointwise function space $C_p(\mathb
 
 One linked original question family: Question 3.7 is expressly a particular case of Question 3.6. Stronger invertibility and norm estimates are companion properties, not additional questions.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

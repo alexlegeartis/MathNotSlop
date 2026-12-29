@@ -6,4 +6,8 @@ For every Lévy process, the exponent of the almost-sure sojourn time about its 
 
 One original question; earlier two-sided theorem and restricted 2011 results credited. No stronger gauge claim.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

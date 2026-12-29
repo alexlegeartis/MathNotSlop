@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 Every finite congruence-simple semiring with a multiplicatively absorbing element and no other nilpotent element is one of two specified two-element semirings, a finite field, or a flat extension of a finite group. This completes the classification conjectured by Kepka, Korbelář and Landsmann. The remaining noncommutative case follows by using a group in a minimal multiplicative ideal to separate elements with comparable additive order.
 

@@ -6,6 +6,12 @@ Alexey Kravatskiy
 
 **Answer.** Yes. A subset-sum interval invariant gives the complete block formula uniformly for d≥2, together with the previously proved d=1 case.
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+Research led by OpenAI Dot.
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
 
 [Original question](https://math.colgate.edu/~integers/m4/m4.pdf#page=16) · [Earlier partial proof](https://cs.uwaterloo.ca/journals/JIS/VOL16/Knapp/knapp5.pdf#page=2).
+
+## AI Reviewers
+
+The note was independently reviewed.

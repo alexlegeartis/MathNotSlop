@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 We answer the explicit yes/no question in Mynhardt–Roux (2016), Section 6, Problem 3: for every nontrivial finite tree, ir_b(T) ≤ ir(T). In fact we prove the stronger inequality ir_b(T) ≤ γ_b(T) ≤ ir(T) by constructing a dominating broadcast of cost at most the size of any maximal irredundant set. We do not classify equality.
 

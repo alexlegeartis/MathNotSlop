@@ -6,6 +6,12 @@ Alexey Kravatskiy
 
 **Answer.** Every rational metric dimension from $1$ to $n-1$ occurs for every $n\ge2$. The companion strict inequality with ordinary metric dimension is possible precisely for $n\ge4$.
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+Research led by OpenAI Dot.
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
 
 [Original question](https://cot.mathres.org/issues/COT201408.pdf#page=15).
+
+## AI Reviewers
+
+The note was independently reviewed.

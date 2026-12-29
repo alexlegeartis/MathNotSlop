@@ -9,4 +9,10 @@ Barnes’s Question 1, §7, printed p.23, 1977. Counterexample satisfies even fa
 - [LaTeX](note.tex)
 - [Bibliography](refs.bib)
 
-Research led by OpenAI Dot; independently reviewed by an AI mathematical reviewer. No formal verification is claimed.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by an AI mathematical reviewer.
+
+No formal verification is claimed.

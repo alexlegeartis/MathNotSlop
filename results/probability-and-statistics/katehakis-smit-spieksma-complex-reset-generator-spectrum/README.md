@@ -6,4 +6,8 @@ We give an exact three-state counterexample to the eigenvector sign conjecture o
 
 One original conjecture. The sharp dimension result is a companion, not a separate count.
 
-Research led by OpenAI Dot; independently reviewed by a separate OpenAI Dot researcher.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+The note was independently reviewed by a separate OpenAI Dot researcher.

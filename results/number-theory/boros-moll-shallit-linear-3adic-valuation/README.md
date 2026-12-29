@@ -6,6 +6,12 @@ Alexey Kravatskiy
 
 **Answer.** A complete ternary digit criterion identifies all zero indices, proves the proposed gaps, and gives explicit indices realizing every nonnegative valuation.
 
-Research led by OpenAI Dot; independently reviewed. [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
+Research led by OpenAI Dot.
+
+[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
 
 [Original question](https://cs.uwaterloo.ca/~shallit/Papers/boros-moll-shallit.pdf#page=11) · [arXiv version](https://arxiv.org/pdf/math/0308072v1#page=10).
+
+## AI Reviewers
+
+The note was independently reviewed.

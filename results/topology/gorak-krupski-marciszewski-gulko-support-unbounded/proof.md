@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Abstract.** We construct a uniform homeomorphism of the pointwise function space $C_p(\mathbb R)$ for which the union of the Gul'ko supports over a compact convergent sequence is not functionally bounded. Both the homeomorphism and its inverse are Lipschitz with constant two in the extended supremum distance. This answers Questions 3.6 and 3.7 of Górak, Krupski and Marciszewski (2017) negatively.
 

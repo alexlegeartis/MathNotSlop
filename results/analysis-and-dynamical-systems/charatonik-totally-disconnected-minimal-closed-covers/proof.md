@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 ## Historical question and result
 
@@ -138,3 +138,7 @@ For each $n$, neither the residual original family nor any $\mathcal D_m$ with $
 The equivalence of (1) and (2) is [Macías (1995), Theorem 5, p. 198](https://topology.nipissingu.ca/tp/reprints/v20/tp20012.pdf#page=9). Implications (2) to (3) to (4) to (5) are immediate (a connected metric subset containing two distinct points has an uncountable distance image). The theorem shows (5) implies (2). Thus every continuum in Question 8 is a finite graph, and conversely. For dendrites the answer is precisely finite trees. Since finite graphs are hereditarily locally connected, Question 6 has an affirmative answer. If finite graphs are defined to exclude a singleton, add the singleton as the vacuous exceptional case.
 
 Macías's earlier arguments used private regions and Whitney levels (Theorems 6–7). A dense set of size values alone need not force a connected subset. Here local Kelley continuity forces approximation to the entire limiting order arc. Wardle's generic continuity, Kato's related multifunction and Whitney continuity results, and Nadler's order-arc theorem are credited as prior. Example 5 of Charatonik and Charatonik already settles the other direction of the 1995 equivalence; the [preceding note on countability and hereditary local connectedness](https://github.com/alexlegeartis/MathNotSlop/blob/ff5983299d1137c3611491895d60bd3faf8cd0e5/results/analysis-and-dynamical-systems/charatonik-minimal-closed-covers-graphs/README.md) addresses distinct clauses of the source. The full unrestricted characterization, together with the linked Question 6 implication, is the one residual result here.
+
+## AI Reviewers
+
+The note was independently reviewed.

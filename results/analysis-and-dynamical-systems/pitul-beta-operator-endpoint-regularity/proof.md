@@ -2,7 +2,7 @@
 
 Alexey Kravatskiy
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **Abstract.** Pițul asked whether a genuine beta operator preserves each space $C^r[0,1]$ for positive integer $r$. We prove a stronger statement: if the input satisfies positive Hölder bounds at the two endpoints, its image extends holomorphically to an explicit strip containing the closed interval. A continuous input without this regularity can have an image with infinite one-sided derivative at an endpoint.
 

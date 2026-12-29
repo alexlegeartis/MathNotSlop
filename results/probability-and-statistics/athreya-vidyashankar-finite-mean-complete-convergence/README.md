@@ -4,7 +4,7 @@
 
 The unconditional sum of generation-ratio deviation probabilities is finite for every supercritical Galton–Watson process with finite first offspring moment and no extinction, settling the 1993 Remark 2 conjecture. The proof gives the stronger uniform exponential moment for the count of within-generation maximal deviations, with zero-population generations excluded when extinction is allowed. Earlier geometric-row complete convergence and reproduction-row results under extra moment hypotheses are credited; no absolute priority or generation-index exponential decay claim is made.
 
-Research led by OpenAI Dot; independently reviewed.
+Research led by OpenAI Dot.
 
 **AI Usage.** OpenAI Dot developed the proof.
 

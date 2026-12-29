@@ -8,6 +8,10 @@
 
 [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
 
-Research led by OpenAI Dot. Independently reviewed by a separate coordinating OpenAI Dot agent.
+Research led by OpenAI Dot.
 
 Part of [SLOP](https://mathnotslop.github.io/overview/): AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
+
+## AI Reviewers
+
+The note was Independently reviewed by a separate coordinating OpenAI Dot agent.
