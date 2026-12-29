@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsthm}
+\hypersetup{pdftitle={A seventh-order recurrence for the ceiling Pisot sequence L(4,9) (2016)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A seventh-order recurrence for the ceiling Pisot sequence $L(4,9)$ (2016)}
+\author{Alexey Kravatskiy}
+\date{29 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2016, Chai Wah Wu conjectured a seventh-order linear recurrence for the ceiling Pisot sequence $L(4,9)$. We prove the recurrence at every index by enclosing the roots of its characteristic polynomial in rational disks, bounding the decaying part of the linear sequence, and verifying a finite set of exact integer inequalities.
+\end{abstract}
+
+\section{The conjecture}
+
+The ceiling Pisot sequence $L(4,9)$ is defined by
+\[
+a_0=4,\qquad a_1=9,\qquad
+a_{n+2}=\left\lceil\frac{a_{n+1}^2}{a_n}\right\rceil
+\quad(n\ge0).
+\]
+Here the ceiling leaves an integer quotient unchanged. In the OEIS entry A048582, Wu proposed on July 25, 2016 the recurrence below and reported its validity for at least 760,000 terms \cite{wu2016}. The following day Sloane added a warning about extrapolating Pisot recurrences from finite data.
+
+\begin{slopquestion}
+Does $L(4,9)$ satisfy
+\[
+a_n=3a_{n-1}-2a_{n-2}+a_{n-3}+a_{n-4}
+      -2a_{n-5}+a_{n-6}-a_{n-7}
+\]
+for every $n\ge7$?
+\slopquestionsource{C.~W. Wu, \href{https://oeis.org/A048582/internal}{OEIS A048582}, formula field, July 25, 2016 \cite{wu2016}.}
+\end{slopquestion}
+
+\begin{theorem}
+The conjectured recurrence holds for every $n\ge7$.
+\end{theorem}
+
+\section{Proof}
+
+Let $(b_n)$ be the integer sequence defined by the conjectured linear recurrence with initial values
+\[
+b_0,\ldots,b_6=4,9,21,49,115,270,634.
+\]
+These agree with the first seven values of $L(4,9)$. To identify the two sequences, we will prove
+\begin{equation}\label{window}
+b_m>0,\qquad
+0\le D_m:=b_m b_{m+2}-b_{m+1}^2<b_m
+\quad(m\ge0).
+\end{equation}
+Dividing by $b_m$ then shows that $b_{m+2}$ is the ceiling of $b_{m+1}^2/b_m$.
+
+\subsection{Roots of the characteristic polynomial}
+
+The generating function of $(b_m)$ is $N(z)/q(z)$, where
+\begin{align*}
+q(z)&=1-3z+2z^2-z^3-z^4+2z^5-z^6+z^7,\\
+N(z)&=4-3z+2z^2-3z^4+z^5-2z^6.
+\end{align*}
+Write
+\begin{align*}
+Q(x)&=x^7q(1/x)=x^7-3x^6+2x^5-x^4-x^3+2x^2-x+1\\
+&=(x-1)(x^6-2x^5-x^3-2x^2-1),\\
+P(x)&=x^6N(1/x)=4x^6-3x^5+2x^4-3x^2+x-2.
+\end{align*}
+We enclose all seven roots of $Q$ by Rouché's theorem. For a complex number $w$, set $|w|_1=|\operatorname{Re}w|+|\operatorname{Im}w|$ and $|w|_*=\max(|\operatorname{Re}w|,|\operatorname{Im}w|)$. Put $h=1/1000$ and $T_j(c)=Q^{(j)}(c)/j!$. For each center $c$ in the following table, $U$ is the ceiling of
+\[
+10^6\left(|T_0(c)|_1+\sum_{j=2}^7|T_j(c)|_1h^j\right)
+\]
+and $V$ is the floor of $10^6h|T_1(c)|_*$. All entries follow by rational substitution.
+\begin{center}
+\begin{tabular}{r|r|r}
+$1000c$ & $U$ & $V$\\ \hline
+$-919$ & $936$ & $19043$\\
+$1000$ & $12$ & $5000$\\
+$2349$ & $50470$ & $133105$\\
+$-32\pm752i$ & $2076$ & $3197$\\
+$316\pm847i$ & $1474$ & $2892$
+\end{tabular}
+\end{center}
+On $|z-c|=h$ the constant and higher-order Taylor terms have total modulus less than that of the linear term $T_1(c)(z-c)$, since $U<V$. Thus each disk contains precisely one root, counted with multiplicity. The seven disks are disjoint, so these exhaust the roots and all roots are simple. Conjugation shows that the roots in the three real-centered disks are real; the one at $1$ is exactly $1$. Write $\lambda$ for the root in the disk centered at $2349/1000$. Then
+\[
+2.34<\lambda<2.36.
+\]
+The remaining five roots have modulus less than $0.93$, by the center moduli and the radius. Furthermore, the distance between any two roots exceeds $1/3$: the smallest distance between centers is $\sqrt{348^2+95^2}/1000>1/3+2h$.
+
+\subsection{The decaying remainder}
+
+Since the roots are simple, partial fractions give
+\begin{equation}\label{binet}
+b_m=\sum_{Q(r)=0}c_r r^m,\qquad c_r=\frac{P(r)}{Q'(r)}.
+\end{equation}
+Indeed, writing $q(z)=\prod_r(1-rz)$, the coefficient of $(1-rz)^{-1}$ in $N(z)/q(z)$ is
+\[
+\frac{N(1/r)}{\prod_{s\ne r}(1-s/r)}
+=\frac{r^6 N(1/r)}{Q'(r)}.
+\]
+At $r=1$, this coefficient is $1/5$. Let $A=c_\lambda$. The estimates $2<\lambda<3$ yield
+\[
+P(\lambda)=\lambda^5(4\lambda-3)+2\lambda^4-3\lambda^2+\lambda-2
+>32\cdot5-27-2=131.
+\]
+The factors of $Q'(\lambda)=\prod_{r\ne\lambda}(\lambda-r)$ are positive real numbers or conjugate pairs with positive products. Each has modulus less than $4$. Thus $0<Q'(\lambda)<4^6$ and
+\[
+A>\frac{131}{4096}>\frac1{40}.
+\]
+For the five remaining roots $r$, the modulus bound gives $|P(r)|\le15$ and the separation bound gives $|Q'(r)|>(1/3)^6$. Hence $|c_r|<10935$. Equation \eqref{binet} therefore takes the form
+\begin{equation}\label{remainder}
+b_m=A\lambda^m+\frac15+e_m,\qquad
+|e_m|<60000(0.93)^m.
+\end{equation}
+The integer inequality $60000\cdot 93^{220}<100^{219}$ implies $|e_m|<1/100$ for all $m\ge220$.
+
+\subsection{The ceiling inequality at large indices}
+
+Fix $m\ge220$, put $t=A\lambda^m>1$, and let $u_i=1/5+e_{m+i}$ for $i=0,1,2$. By \eqref{remainder}, $0.19<u_i<0.21$ and $b_{m+i}=\lambda^it+u_i$. In particular $b_m>0$. Expanding the determinant gives
+\[
+D_m=t(\lambda^2u_0-2\lambda u_1+u_2)+u_0u_2-u_1^2.
+\]
+Its coefficient of $t$ differs from $(\lambda-1)^2/5$ by at most
+\[
+\frac{(\lambda+1)^2}{100}<0.113.
+\]
+Since $2.34<\lambda<2.36$, this coefficient is strictly between $0.24$ and $0.49$. Also $|u_0u_2-u_1^2|<0.09$. All decimals used in these bounds are terminating rationals. We obtain
+\[
+D_m>0.24t-0.09>0,\qquad
+D_m<0.49t+0.09<t+0.19<b_m.
+\]
+This proves \eqref{window} for all $m\ge220$.
+
+\subsection{The finite integer certificate}
+
+For the remaining indices, start with the seven initial integers and use the proposed linear recurrence to obtain $b_7,\ldots,b_{221}$. For each block in the table below the middle columns are the exact minimum and maximum of the integers
+\[
+\left\lfloor\frac{1000(b_m b_{m+2}-b_{m+1}^2)}{b_m}\right\rfloor.
+\]
+The last column is a positive lower bound for $b_m$ throughout the block. The entries are obtained by integer multiplication, subtraction and division with remainder, using the specified recurrence.
+\begin{center}
+\begin{tabular}{r|rr|r}
+$m$ & minimum & maximum & lower bound on $b_m$\\ \hline
+$0$--$49$ & $0$ & $963$ & $4$\\
+$50$--$99$ & $359$ & $370$ & $1$\\
+$100$--$149$ & $364$ & $364$ & $1$\\
+$150$--$199$ & $364$ & $364$ & $1$\\
+$200$--$219$ & $364$ & $364$ & $1$
+\end{tabular}
+\end{center}
+Since each lower bound is positive and all the displayed quotients rounded down lie between $0$ and $999$, we have $0\le D_m<b_m$ in every remaining case. The lower inequality is allowed to be an equality: for instance, $D_1=9\cdot49-21^2=0$.
+
+Thus \eqref{window} holds for every nonnegative $m$. In particular,
+\[
+b_{m+2}-1<\frac{b_{m+1}^2}{b_m}\le b_{m+2}.
+\]
+The two initial values agree, and the ceiling recursion determines every subsequent term uniquely. It follows by induction that $a_m=b_m$ for every $m\ge0$, proving the theorem. \qed
+
+\section{Related results}
+
+Boyd \cite{boyd1993} studied generalized Pisot sequences with a floor and a fixed additive offset. Ekhad, Sloane and Zeilberger \cite{esz2016} developed the general strategy of comparing a proposed linear recurrence with the nonlinear rounding law by controlling characteristic roots and checking a finite prefix. Their analysis treats the nearest-integer and interior-offset rules and explicitly excludes the endpoints in Section~2. The ordinary ceiling rule is not the Shallit rule $\lfloor x\rfloor+1$ at integer quotients. In the sequence here, $a_3=49$, whereas the latter rule gives $50$ from the same first two updated values.
+
+Recent work establishes other ceiling Pisot recurrences using determinant inequalities. The Omega Institute's TrureTuring project \cite{omega2026} treated $L(6,7)$ and Kabiri \cite{kabiri2026four} proved fourth-order recurrences for four related sequences. Kabiri \cite{kabiri2026five} also proved fifth-order recurrences for $L(8,9)$ and $L(9,10)$, including a closely related partial-fraction spectral analysis of the limiting normalized determinants in Lemma~7 and Proposition~8. He \cite{he2026} determined exact first failures of different proposed floor and floor-plus-one recurrences from Boyd's chapter, again using determinant windows and root estimates.
+
+These results provide the methodological context for the present proof. The claim here is the specific all-index seventh-order recurrence for $L(4,9)$, not a new general method or a result for the other sequences.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and drafted this note.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot researcher independently verified the original conjecture, the rational root enclosures, every finite integer certificate and the tail estimates, and checked related work. No Lean formalization is claimed for this proof.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
