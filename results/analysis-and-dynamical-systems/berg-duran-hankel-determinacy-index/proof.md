@@ -5,10 +5,8 @@
  Let $\mu$ be a positive
 Hamburger determinate measure with infinite support and all moments
 finite. Write $$H_n=\left(\int t^{a+b}\,d\mu(t)\right)_{a,b=0}^{n-1},
- \qquad \lambda_{1,n}\le\cdots\le\lambda_{n,n}.$$ Berg and Durán [@bd
-Remark 3, p. 61] ask whether a uniform positive lower bound on
-$\lambda_{k,n}$ for some $k>1$ forces finite index of determinacy. We
-use their index at $i=\sqrt{-1}$, independent of this choice outside the
+ \qquad \lambda_{1,n}\le\cdots\le\lambda_{n,n}.$$ [Berg and Durán (2006), Remark 3, p. 61](https://idus.us.es/server/api/core/bitstreams/bdcb574c-e578-4295-a24b-49b48163f22e/content#page=8) ask whether a uniform positive lower bound on
+$\lambda_{k,n}$ for some $k>1$ forces finite index of determinacy. We use the determinacy index of [Berg and Durán (1995)](https://doi.org/10.1090/S0002-9947-1995-1308001-9) at $i=\sqrt{-1}$, independent of this choice outside the
 support: $$I=\operatorname{ind}(\mu)
  =\sup\{r\in\mathbb Z_{\ge0}:(1+t^2)^r\mu\text{ is determinate}\}.$$
 
@@ -19,8 +17,9 @@ exactly $N+1$ fixed-index eigenvalue sequences tend to zero. When
 $I=\infty$, every fixed-index sequence tends to zero.*
 :::
 
--2.8ex -0.8ex -.2ex 1.45ex .2exA compactness consequence of the
-eigenvalue bound Embed polynomials as their finitely supported
+## A compactness consequence of the eigenvalue bound
+
+Embed polynomials as their finitely supported
 coefficient vectors in $\ell^2$, denote its norm by $\|\cdot\|_2$, and
 write $q(p)=\int|p|^2d\mu$. Suppose $\lambda_{k,n}\ge c>0$ for all
 $n\ge k$.
@@ -41,9 +40,12 @@ coefficient norm. Pass to a weakly convergent subsequence; if it is not
 Cauchy, choose pairs of terms whose indices tend to infinity and
 differences have coefficient norms at least some $\delta>0$. The
 normalized differences are weakly null, with energy tending to zero (by
-the triangle inequality in $L^2(\mu)$), a contradiction. -2.8ex -0.8ex
--.2ex 1.45ex .2exThe converse Suppose $\nu=(1+t^2)^{k-1}\mu$ is
-determinate. By the characterization of Berg, Chen and Ismail [@bci],
+the triangle inequality in $L^2(\mu)$), a contradiction.
+
+## The converse
+
+Suppose $\nu=(1+t^2)^{k-1}\mu$ is
+determinate. By the characterization of [Berg, Chen and Ismail (2002)](https://arxiv.org/abs/math/9907110v1),
 its smallest Hankel eigenvalue tends to zero. Obtain polynomials $p_j$
 with coefficient norm one and $\int |p_j|^2d\nu\to0$. Since $\mu\le\nu$,
 the compactness argument yields a subsequence with strong coefficient
@@ -59,8 +61,11 @@ multipliers). Thus for large $j$ the Gram matrices of
 $p_j,tp_j,\ldots,t^{k-1}p_j$ are uniformly positive definite. Their span
 has maximum Rayleigh quotient tending to zero by the same energy
 Cauchy--Schwarz estimate, contradicting the positive $k$th eigenvalue
-bound. Hence $\nu$ is indeterminate and $I\le k-2$. -2.8ex -0.8ex -.2ex
-1.45ex .2exThe known forward implication If $I=N<\infty$,
+bound. Hence $\nu$ is indeterminate and $I\le k-2$.
+
+## The known forward implication
+
+If $I=N<\infty$,
 $\nu=(1+t^2)^{N+1}\mu$ is indeterminate. The Berg--Chen--Ismail
 criterion gives a positive uniform lower bound $c_\nu$ on its smallest
 Hankel eigenvalues. In a polynomial space of degree at most $n-1$,
@@ -73,8 +78,7 @@ $k$, and $\lambda_{1,n}\to0$ by the criterion, so the theorem follows.
 
 #### Scope.
 
-The new contribution is the converse compactness argument. The index
-definition and forward implication belong to the original paper, and the
+The new contribution is the converse compactness argument. The index definition is earlier work of Berg and Durán; the forward implication belongs to the original question paper, and the
 smallest-eigenvalue characterization is a known theorem. We do not claim
 decay rates for vanishing eigenvalues.
 

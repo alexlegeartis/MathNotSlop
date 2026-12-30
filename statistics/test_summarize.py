@@ -22,6 +22,11 @@ class TestLedger(unittest.TestCase):
             rows = list(load_events(root))
             self.assertEqual(rows, [prefix, second, third])
             self.assertEqual(summarize(rows, T), summarize([prefix, second, third], T))
+    def test_timestamp_override_applied_before_sort(self):
+        row=ev(1,"a","screen","considered")
+        row["timestamp_utc"]="2026-12-24T20:00Z (approximate:00Z"
+        out=summarize([row],T,overrides={"1":{"timestamp_utc":T,"timestamp_precision":"approximate_observation"}})
+        self.assertEqual(out["distinct_screened_questions"],1)
     def test_published_duplicate_and_retraction(self):
         events=[ev(1,"a","screen","considered"),ev(2,"a","attempt","candidate",attempt_id="a1"),
                 ev(3,"a","publish","published_full_new",publication_url="https://mathnotslop.github.io/notes/a/"),

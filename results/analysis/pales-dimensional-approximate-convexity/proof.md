@@ -34,6 +34,8 @@ To prove the lower bound write $\phi(x)=\ell(x,0)$. For horizontal step $w>0$, c
 
 Hyers–Ulam (Hyers and Ulam 1952) treats constant error, not the distance-dependent Lipschitz correction. Páles’s 2001 Wright-decomposition question uses a different two-inner-point inequality and is not refuted here.
 
+The later companion, [Note 856](https://mathnotslop.github.io/notes/pales-lipschitz-convex-perturbation-strip/), gives the same strip counterexample and refines the bounded-rectangle estimate: the leading constant is 1 in the $\ell^1$ metric.
+
 # AI Usage
 
 OpenAI Dot found the bilinear strip counterexample and its recession-slope proof. A separate geometry research pass supplied the bounded-rectangle estimates.

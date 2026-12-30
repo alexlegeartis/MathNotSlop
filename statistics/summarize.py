@@ -36,13 +36,14 @@ def summarize(events, cutoff, aliases=None, overrides=None):
     switch_joint = collections.Counter()
     raw_attempt_keys = set()
     invalid_switches = 0
-    for e in sorted(events, key=lambda x: instant(x["timestamp_utc"])):
+    # Apply explicit adjudicated corrections before chronological validation.
+    normalized = ({**e, **overrides.get(e["event_id"], {})} for e in events)
+    for e in sorted(normalized, key=lambda x: instant(x["timestamp_utc"])):
         if e["retrospective"] or not instant(BOUNDARY) <= instant(e["timestamp_utc"]) <= instant(cutoff):
             continue
         if e["event_id"] in ids:
             continue
         ids.add(e["event_id"])
-        e = {**e, **overrides.get(e["event_id"], {})}
         outcomes[e["outcome"]] += 1
         if e["stage"] == "switch":
             origin, target = e.get("from_question_key"), e.get("to_question_key")

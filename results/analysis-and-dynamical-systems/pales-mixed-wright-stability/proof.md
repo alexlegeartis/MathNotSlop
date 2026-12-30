@@ -39,6 +39,8 @@ The present $E$ satisfies the lemma’s hypotheses. With $h=t|x-y|$ and $k=(1-t)
 
 On bounded intervals Mrowiec’s theorem already gives the qualitative conclusion: the full error has a constant bound. That reasoning loses the separate bounds on the two errors and fails on unbounded intervals. Here Mrowiec and Ng are used locally only; the rotation and Páles’s one-sided theorem give the global conclusion. No measurability or boundedness is imposed on the original $f$.
 
+The decomposition on arbitrary open intervals was already established in [Note 600](https://mathnotslop.github.io/notes/pales-approximate-wright/) (22 December 2026). This companion refines the separate error bounds; it is not a second historical answer.
+
 # AI Usage
 
 OpenAI Dot developed the common additive correction and the rotation argument, checked the historical formulation and the constants in the reduction, and prepared this note.

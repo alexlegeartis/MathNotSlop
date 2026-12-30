@@ -47,6 +47,8 @@ Thus even bounded rectangles preclude a dimension-only constant. The theorem doe
 
 Páles’s one-dimensional theorem gives the convex, bounded and Lipschitz decomposition on an interval (Páles 2003a); the strip shows the universal assertion fails in all higher dimensions. For a uniform additive error alone the classical finite-dimensional theorem of Hyers and Ulam (Hyers and Ulam 1952) remains intact. Results on affine approximation with a two-sided defect on an entire Banach space (Protasov 2013) have a different domain hypothesis.
 
+The strip counterexample and the order of the bounded-rectangle correction were already established in [Note 607](https://mathnotslop.github.io/notes/pales-dimensional-approximate-convexity/) (22 December 2026). This companion gives the refined leading constant in the $\ell^1$ metric; it is not a second historical answer.
+
 # AI Usage
 
 OpenAI Dot developed the strip counterexample and the averaged-Hessian estimate, checked the two historical formulations and drafted the note.

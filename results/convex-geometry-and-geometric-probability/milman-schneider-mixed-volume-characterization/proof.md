@@ -1,25 +1,29 @@
-# Proof
 
 ## The conjecture
 
- Let $\mathcal K^n$ be all
-nonempty compact convex subsets of $\mathbb R^n$, including
-lower-dimensional ones. Milman--Schneider [@report; @ms] consider
-$F:(\mathcal K^n)^n\to\mathbb R$ with:
+ Let $n\ge2$ and let $\mathcal K^n$ be all nonempty compact convex subsets
+of $\mathbb R^n$, including lower-dimensional ones. The 2009 Oberwolfach
+report [Schneider, 2009, p. 2920](https://ems.press/content/serial-article-files/46255#page=70) conjectured a characterization of the functionals
+$F:(\mathcal K^n)^n\to\mathbb R$ which are separately Minkowski additive,
+inclusion-monotone, and vanish on degenerate tuples. A tuple is degenerate
+if no choice of one segment in each body gives linearly independent
+directions. The 2011 paper [Milman and Schneider, 2011, manuscript pp. 3–4](https://home.mathematik.uni-freiburg.de/rschnei/CharMixVol.rev.pdf) explicitly poses the
+characterization under a seemingly weaker vanishing hypothesis:
 
 -   (P1) Minkowski additivity in each argument;
 
 -   (P2) inclusion monotonicity in each argument;
 
--   (P5) vanishing whenever the tuple is degenerate, meaning one cannot
-    choose a segment in each body with all directions independent.
+-   (P5) $F(K_1,\ldots,K_n)=0$ whenever two arguments are parallel segments.
 
-Their Theorem 2 proves proportionality to mixed volume when all but one
-argument are centrally symmetric. They explicitly conjecture the
-unrestricted converse to the reflected-volume construction (end of their
-manuscript's p. 4, following the corollary to Theorem 2); the
-two-dimensional case is their Theorem 3. We use Theorem 2, not its
-proof.
+Their Lemma 1 gives translation invariance, nonnegativity, continuity,
+and positive homogeneity under (P1) and (P2) alone. Their Theorem 2 proves
+proportionality to mixed volume under (P1), (P2), (P5) when all but one
+argument are centrally symmetric. They conjecture the unrestricted
+converse to the reflected-volume construction (manuscript p. 4); the
+two-dimensional case is their Theorem 3. We prove the unrestricted
+characterization under the literal 2011 assumptions, which also implies
+the 2009 formulation.
 
 ::: theorem
 **Theorem 1**. *For $n\ge2$, every such $F$ has the form
@@ -33,9 +37,17 @@ $$F(K_1,\ldots,K_n)=
 
  Write
 $S=S^{n-1}$, $B$ for the unit ball and identify bodies with support
-functions. Degeneracy gives zero with a singleton argument, so
-additivity implies translation invariance. Translate the arguments to
-contain zero to obtain nonnegativity by monotonicity. Additivity and
+functions. We first explain the elementary consequence of (P1) and (P2)
+recorded in [Milman and Schneider, 2011, Lemma 1](https://home.mathematik.uni-freiburg.de/rschnei/CharMixVol.rev.pdf). Fix all slots except $i,j$ with $i\ne j$ and
+take a singleton $\{x\}$ in slot $i$. Additivity in slot $i$ gives
+$F(\ldots,\{-x\},\ldots)=-F(\ldots,\{x\},\ldots)$ since the singleton
+$\{0\}$ has value zero. If $A\subseteq C$ in slot $j$, monotonicity with
+the singleton $\{x\}$ and then with $\{-x\}$ forces equality of the two
+values for $A$ and $C$. Any two bodies lie in a common convex body, so
+the value is independent of slot $j$. Setting that slot to $\{0\}$ shows
+that every singleton in slot $i$ has value zero. This uses $n\ge2$.
+Thus additivity implies translation invariance. Translate the arguments
+to contain zero to obtain nonnegativity by monotonicity. Additivity and
 monotonicity give positive homogeneity by rational approximation. On
 tuples in a bounded ball, support functions at Hausdorff distance
 $\delta$ satisfy the two inclusions into the other's Minkowski sum with
@@ -57,7 +69,7 @@ on smooth $g_i\ge0$, since $R+g_i$ and $R$ are ordered convex supports
 for large $R$. It therefore represents a finite nonnegative measure
 $\nu_i$. Let $DK=K+(-K)$. The measure obtained by replacing all other
 bodies by $DK_j$ is a sum of $2^{n-1}$ nonnegative measures, including
-$\nu_i$. By Theorem 2 of [@ms], applied with slot $i$ arbitrary, this
+$\nu_i$. By Theorem 2 of [Milman and Schneider, 2011](https://home.mathematik.uni-freiburg.de/rschnei/CharMixVol.rev.pdf), applied with slot $i$ arbitrary, this
 yields $$0\le\nu_i\le \frac an S(DK_j:j\ne i;\cdot),
  \qquad a=F(B,\ldots,B)/|B|,
  \tag{1}$$ where $S(\cdot;\cdot)$ on the right is the mixed area
@@ -66,6 +78,21 @@ support functions extends to all smooth tests and gives equality of
 measures. The coefficient is common to each choice of slot by evaluating
 at balls. If $a=0$ the original $F$ is zero by the ball bound.
 
+For completeness, these same facts show that the stronger-looking 2009
+vanishing condition already follows from the literal 2011 axioms. Indeed,
+nonnegativity and expansion of each difference body give
+$0\le F(K_1,\ldots,K_n)\le
+F(K_1,DK_2,\ldots,DK_n)
+=aV(K_1,DK_2,\ldots,DK_n).$
+For each nonempty compact convex $K$, let $E_K=\operatorname{span}(K-K)$.
+Every nonzero direction in $E_K$ is the direction of a segment of $K$:
+a sufficiently short segment through a relative-interior point of $K$
+in that direction lies in $K$. Moreover, $E_{DK}=E_K$. Hence if
+$(K_1,\ldots,K_n)$ is degenerate, so is $(K_1,DK_2,\ldots,DK_n)$.
+The mixed-volume vanishing criterion recalled by Milman and Schneider
+[manuscript p. 3] gives $F(K_1,\ldots,K_n)=0$. This deduction requires
+no symmetry of the original bodies.
+
 We use a basic locality fact for mixed area measures: if one of the
 support functions is linear on an open neighborhood $W$, its mixed area
 measure with the others vanishes on $W$. To see this, smooth by rotation
@@ -73,7 +100,7 @@ convolution supported near the identity; on compact subsets of $W$ the
 linear support remains linear, so $Q=0$ and the smooth mixed-determinant
 density vanishes. Weak continuity of mixed area measures and uniform
 support convergence give the claim for the original bodies
-(see [@schneider]).
+(see (Schneider, 2014)).
 
 ## Locality on the projective diagonal
 
@@ -104,7 +131,10 @@ proves (2).
 
 By the Schwartz kernel theorem, the continuous multilinear functional on
 smooth tests defines a distribution $T$ on the product $S^n$, acting
-correctly on products. Its support is contained in
+correctly on products. This is the general distribution representation
+of continuous multilinear functions of convex bodies established by
+Goodey and Weil [Goodey and Weil, 1984, Theorem 2.1, p. 505](https://doi.org/10.1112/plms/s3-49.3.504); the above support-difference
+argument recalls the construction. Its support is contained in
 $$\mathcal D=\{(u_1,\ldots,u_n):u_j=\pm u_1\ (j\ge2)\}.$$ Indeed outside
 this set there exist slots $i,j$ with $u_j\ne\pm u_i$. Take a small
 product neighborhood with the $j$ neighborhood disjoint from the $i$ cap
@@ -183,10 +213,11 @@ the other bodies lie in $RB$. Smooth supports are Hausdorff dense by
 rotation convolution, so $G_\sigma$ extends uniquely and continuously to
 all nonempty convex compact sets. Monotonicity persists (use the same
 rotation smoothing for nested pairs), as do additivity
-and (5). A
-degenerate tuple remains degenerate after independent reflections,
-so (5) also gives
-(P5) for every component including lower-dimensional bodies.
+and (5). If two slots are parallel segments, independent reflections preserve
+that property. By the literal (P5) for $F$, bound (5) transfers (P5) to
+each component, including such lower-dimensional bodies. Equally, a
+degenerate tuple remains degenerate after independent reflections, so the
+already deduced 2009 vanishing property transfers as well.
 
 ## Reduction to the known characterization
 
@@ -204,25 +235,46 @@ diagonal support, nor $V$, by the smooth mixed area formula. Applying
 the restricted identity to these even replacements and summing proves
 $G_\sigma=c_\sigma V$ on all smooth tuples and, by continuity, all
 bodies. Substitution in (3) proves the theorem. Uniqueness follows since the
-reflected mixed-volume kernels are nonzero on their mutually disjoint
-sign diagonals (localize one nonnegative test and set all others equal
-to one near that cap). The converse was already noted in [@ms].
+reflected mixed-volume kernels are supported on their mutually disjoint
+sign diagonals and each is nonzero. Explicitly, on its associated
+ordinary diagonal take a nonnegative smooth test with positive integral
+supported in a small cap in the first slot and cutoffs that equal one
+near its support and vanish near the opposite cap in every other slot.
+The local smooth mixed-area density is then that for unit balls, making
+the evaluation strictly positive. Reflect the other cutoffs to isolate
+any desired sign diagonal. Each reflected mixed volume satisfies (P1),
+(P2), and literal (P5) as already noted in [Milman and Schneider, 2011](https://home.mathematik.uni-freiburg.de/rschnei/CharMixVol.rev.pdf); a nonnegative linear
+combination does also.
 
 #### Priority and scope.
 
-The conjecture appears already in the 2009 Oberwolfach report and is
-explicit in the 2011 paper. The argument uses their Theorem 2 and
-classical convex and distribution theory. A targeted search found no
-earlier unrestricted proof. No new claim concerning their other variants
-or the existing two-dimensional theorem is made.
+The 2009 and 2011 questions are linked, not separate new results.
+The bridge above resolves the difference between their printed
+hypotheses; the restricted characterization and the equivalence of the
+vanishing assumptions are consequences of Milman and Schneider's
+Theorem 2. The distribution representation is classical (Goodey and
+Weil [Goodey and Weil, 1984](https://doi.org/10.1112/plms/s3-49.3.504), following Weil's representation of mixed volume), and
+ordinary-diagonal support is familiar for polarizations of valuations;
+see Hofstätter and Knoerr [Hofstätter and Knoerr, 2026, Theorem 2.15 and Proposition 2.17](https://doi.org/10.1515/crelle-2026-0104),
+crediting Alesker's earlier Proposition 3.3. In the dual
+Brunn–Minkowski theory, Dulio, Gardner, and Peri [Dulio, Gardner, and Peri, 2016](https://arxiv.org/abs/1312.4072v1) similarly use
+diagonal concentration of a measure to characterize radial-additive
+functionals; Jiménez and Villanueva [Jiménez and Villanueva, 2015](https://doi.org/10.1016/j.jmaa.2015.01.068) use polymeasures for the dual
+case. The different addition operation does not supply the present
+positive sign-component decomposition. The contribution here is to
+force projective-diagonal localization for the unrestricted functional,
+prove positivity of each separated component, and use local even
+replacement to remove the symmetry hypothesis. A targeted priority
+search found no earlier proof of this unrestricted conclusion. No new
+claim is made for the known two-dimensional theorem or other variants.
 
-#### AI Usage.
+# AI Usage
 
 OpenAI Dot developed the localization and sign-component proof.
 
-#### AI Reviewers.
+# AI Reviewers
 
-Independent mathematical and primary-source review checked the original
-unrestricted axioms and restricted theorem, measure domination,
-distributional locality and separate positivity, and the continuous
-extension and degeneracy.
+The originally published proof was reviewed independently. A later
+postpublication audit identified the mismatch between the 2009
+all-degenerate and 2011 parallel-segment vanishing assumptions and
+supplied the explicit bridge above. A separate independent review checked the revised statement, the missing bridge, and every subsequent step of the proof.

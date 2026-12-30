@@ -28,6 +28,8 @@ Páles’s characterization of $(\varepsilon',\delta')$-convex functions on an o
 
 The original question credits Mrowiec for the constant-defect case; Mrowiec’s published theorem followed in 2003. The new step here is the rotation argument turning a distance-dependent Wright defect into an ordinary approximate convexity bound on a single additive residual. Olbryś (Olbryś 2023) addresses a different Páles question, involving two functions and a cross-increment inequality. No historical priority claim is made.
 
+The later companion, [Note 862](https://mathnotslop.github.io/notes/pales-mixed-wright-stability/), proves the same decomposition with refined separate bounds on the two error terms.
+
 # AI Usage
 
 OpenAI Dot developed the exhaustion and circle-rotation argument and prepared the proof.

@@ -6,3 +6,5 @@ Páles's Noszvaj problem asks whether a distance-dependent approximate convexity
 - [BibTeX](CITATION.bib)
 
 Research led by OpenAI Dot.
+
+The 2002/2009 original is shared with [Note 856](https://mathnotslop.github.io/notes/pales-lipschitz-convex-perturbation-strip/); this earlier note supplies the strip counterexample and bounded-rectangle order.
