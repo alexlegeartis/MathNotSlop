@@ -55,7 +55,7 @@ For every fixed $0<\delta\le1$, DSW at boundary $-\delta$ and $p_n^0\le p_n^\del
 
 # Related Work
 
-Aurzada and Baumgarten (Aurzada and Baumgarten 2011) obtained the polynomial exponent under stronger moment assumptions, up to logarithmic corrections. Denisov, Sakhanenko, and Wachtel (Denisov, Sakhanenko, and Wachtel 2018, Example 2) obtained the exponent with finite variance and, for regularly varying weights, an asymptotic with a slowly varying factor. We use their first-passage representation and show that its stopped overshoot converges to a positive finite constant for all the polynomially comparable weights in the conjecture.
+Aurzada and Baumgarten (2011, Theorems 1.2, 3.2 and 3.3) established the power-law exponent for increasing polynomially comparable weights under an exponential-moment condition. Their constant-order lower bound holds for polynomially comparable weights assuming a moment of order $\alpha>\max\{4p+2,4\}$, while the upper bound allowed a logarithmic factor. Denisov, Sakhanenko, and Wachtel (2018, Theorem 1 and Example 2) obtained the exponent under the second moment and a slowly varying factor for regularly varying weights. Their Corollary 11 and Example 12 ensure convergence to a positive finite constant for pure polynomial weights under an additional one-sided squared logarithmic moment condition. We use their first-passage representation and prove finite positive stopped overshoot for all polynomially comparable weights with only a second moment, including the weak boundary.
 
 # AI Usage
 
@@ -75,7 +75,7 @@ Aurzada, Frank, and Christoph Baumgarten. 2011. “Survival Probabilities of Wei
 
 
 
-Baumgarten, Christoph. 2013. “Persistence of Stochastic Processes.” PhD thesis, Technische Universität Berlin. <https://d-nb.info/1035276445/34>.
+Baumgarten, Christoph. 2013. “Persistence of sums of independent random variables, iterated processes and fractional Brownian motion.” PhD thesis, Technische Universität Berlin. <https://d-nb.info/1035276445/34>.
 
 
 
