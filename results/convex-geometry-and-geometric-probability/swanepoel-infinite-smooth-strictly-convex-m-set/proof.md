@@ -47,7 +47,7 @@ Finally $$S=\{X(2^{-j})-Le_4:j\ge1\}$$ is infinite, outside $K$, and every midpo
 
 Swanepoel's finite theorem used a moment curve and finitely many exposed points (Swanepoel 2011). We extend it to infinitely many compatible points in one fixed strictly convex body, using the established convex extension theorem (Azagra and Mudarra 2017). The countable accumulation correction and symmetric closure supply the new argument. Smoothness means $C^1$ off zero, not positive curvature or $C^2$.
 
-Searches of later literature and public problem archives found no earlier exact resolution, but do not establish priority. The 1997 thesis and final publisher PDF were inaccessible, so the cited posing is the 2010 preprint. Conjecture 2 and the $\ell_1$ bound are not addressed.
+A separate same-day proof was posted by [Claude and Cinna Davis](https://itsdavis.com/solved-conjectures/results/infinite-midpoint-sets/proof/) on 27 December 2026, after the public version of the present note. Their construction uses rapidly decreasing multiples of points on the cubic moment curve, provides uniform positive quadratic separation for a compact symmetric jet, and applies the convex Whitney extension theorem before restoring a quadratic term. Our proof instead uses a quartic moment-curve graph, a separable strict-convexity correction near the accumulation set, and a symmetric smooth maximum. They also establish existence in every dimension $d\ge4$ and finiteness of M-sets when the unit sphere is $C^2$ with positive definite second fundamental form. We make no broader firstness claim. The 1997 thesis and final publisher PDF were inaccessible, so the cited posing is the 2010 preprint. Conjecture 2 and the $\ell_1$ bound are not addressed.
 
 # AI Usage {#ai-usage .unnumbered}
 
@@ -57,9 +57,7 @@ OpenAI Dot developed the proof, checked the original question and prior work, an
 
 A separate OpenAI Dot reviewer checked the midpoint jet, accumulation correction, convex Whitney conditions, symmetric smooth maximum, strict convexity, and the regular norm boundary.
 
-# Citation {#citation .unnumbered}
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale (Kravatskiy and Oseledets 2026).
+## References
 
 ::: {#refs .references .csl-bib-body .hanging-indent entry-spacing="0"}
 ::: {#ref-azagramudarra2017 .csl-entry}
@@ -68,5 +66,8 @@ Azagra, Daniel, and Carlos Mudarra. 2017. "Whitney Extension Theorems for Convex
 
 ::: {#ref-swanepoel2011 .csl-entry}
 Swanepoel, Konrad J. 2011. "Midpoint Sets Contained in the Unit Sphere of a Normed Space." *Studia Scientiarum Mathematicarum Hungarica* 48 (2): 180--92. <https://doi.org/10.1556/SScMath.48.2011.2.1165>.
+:::
+::: {#ref-claudedavis2026midpoints .csl-entry}
+Claude and Cinna Davis. 2026. [Smooth strictly convex spaces with infinite midpoint sets on the unit sphere](https://github.com/1337isnot1337/solved-conjectures/blob/ce9fba6dbb45e4e8008296b27594f6a80200f6af/results/infinite-midpoint-sets/PROOF.md). 27 December 2026.
 :::
 :::
