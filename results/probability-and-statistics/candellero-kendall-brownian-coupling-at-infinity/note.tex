@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\title{Brownian coupling at infinity without a basis hypothesis (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a coupling of two Brownian motions started at arbitrary points of a real separable Banach space carrying a centered nondegenerate Gaussian measure. Both motions are Brownian for the same filtration, and the norm of their difference tends to zero almost surely as time tends to infinity. The construction answers a question of Candellero and Kendall from 2017 by performing successive reflections in covariance directions, with a summable bound on their excursions. No basis assumption is required.
+\end{abstract}
+
+\section{The question}
+Let \(W\) be a real separable Banach space, let \(\mu\) be a centered nondegenerate Gaussian probability measure on \(W\), and let \(H_\mu\) be its Cameron--Martin space. A coupling at infinity of two \(W\)-valued Brownian motions \(B,\widetilde B\) with covariance \(\mu\) per unit time means
+\[
+ \mathbb P\!\left(\lim_{t\to\infty}\|B(t)-\widetilde B(t)\|_W=0\right)=1.
+\]
+Question 18 of Candellero and Kendall \cite[p.\ 9]{ck2017} asks whether such a coupling exists for arbitrary starting points in every abstract Wiener space, or whether further geometric conditions are needed. The question numbering here refers to the 2017 preprint; the journal article appeared in 2018 \cite{ck2018}.
+
+Theorem 10 of \cite{ck2017} establishes that a successful finite-time coupling exists precisely when the initial difference belongs to \(H_\mu\). Remark 11 gives a coupling to within any single prescribed positive tolerance by approximating the initial difference with a Cameron--Martin vector. Theorem 13 and Corollary 16 obtain coupling at infinity by simultaneous reflections along orthogonal directions, with a corresponding expansion hypothesis. We use the classical reflection method \cite{lindvallrogers1986} in \emph{successive} time intervals. The excursions of these reflections are controlled in the Banach norm, not in the Cameron--Martin norm.
+
+\begin{theorem}
+Let \(B\) be a \(W\)-valued Brownian motion with \(B(0)=0\) and \(\mathcal L(B(1))=\mu\), and let \((\mathcal F_t)\) be its completed, right-continuous natural filtration. For every \(x\in W\) there exists a continuous \(W\)-valued Brownian motion \(\widetilde B\), started at \(x\) and adapted to \((\mathcal F_t)\), with the same covariance per unit time, such that
+\[
+ \lim_{t\to\infty}\|\widetilde B(t)-B(t)\|_W=0
+ \qquad \text{almost surely}.
+\]
+Moreover, the increments of both motions after any deterministic time \(s\) are independent of \(\mathcal F_s\).
+\end{theorem}
+Arbitrary pairs of starting points follow by translation.
+
+\section{Successive reflections}
+
+For \(\ell,m\in W^*\) define
+\[
+ Q\ell=\int_W y\,\ell(y)\,\mu(dy),\qquad
+ C(\ell,m)=m(Q\ell)=\int_W\ell(y)m(y)\,\mu(dy).
+\]
+The Bochner integral exists by the finite second moment of the Gaussian norm (Fernique's theorem; see \cite[Section 2]{ck2017}). Nondegeneracy means \(C(m,m)>0\) for \(m\ne0\). The linear space \(D=Q(W^*)\) is dense in \(W\): otherwise Hahn--Banach supplies a nonzero \(m\in W^*\) vanishing on \(D\), contradicting \(C(m,m)=m(Qm)>0\).
+
+Choose deterministic \(a_k\in D\), \(k\geq1\), with
+\[
+ \|x-a_k\|_W\leq 4^{-k},\qquad a_0=0.
+\]
+Put \(h_k=a_k-a_{k-1}\) and \(r_k=x-a_k\). In particular,
+\begin{equation}\label{eq:small}
+ \|h_k\|_W\leq 5\cdot4^{-k}\quad (k\geq2).
+\end{equation}
+For \(h_k\ne0\), take \(\ell_k\in W^*\) such that \(Q\ell_k=h_k\), and set
+\[
+ c_k=\sqrt{C(\ell_k,\ell_k)},\qquad
+ e_k=h_k/c_k,\qquad
+ \beta_k(t)=\ell_k(B(t))/c_k .
+\]
+Then \(c_k>0\), and \(\beta_k\) is a standard real Brownian motion for \((\mathcal F_t)\). For each \(m\in W^*\),
+\begin{equation}\label{eq:cov}
+ C(m,\ell_k)/c_k=m(e_k).
+\end{equation}
+
+Set \(T_0=0\), and recursively define
+\[
+ S_k=T_{k-1}+1,\qquad
+ T_k=\inf\{t\geq S_k:\ \beta_k(t)-\beta_k(S_k)=c_k/2\}
+\]
+when \(h_k\ne0\). If \(h_k=0\), put \(T_k=S_k\). These are stopping times; for every nonzero stage the strong Markov property gives \(T_k<\infty\) almost surely conditional on \(S_k<\infty\). Thus all the times are finite almost surely, and \(T_k\geq k\), so \(T_k\to\infty\). Define
+\begin{equation}\label{eq:reflection}
+ \widetilde B(t)=x+B(t)-2\sum_{k:h_k\ne0}e_k
+ \bigl(\beta_k(t\wedge T_k)-\beta_k(t\wedge S_k)\bigr).
+\end{equation}
+The sum is locally finite because \(S_k\geq k\). Consequently it gives a continuous adapted process. The increments are synchronous outside the reflection intervals. At each completed interval the difference changes by \(-h_k\), so
+\begin{equation}\label{eq:endpoints}
+ \widetilde B(T_k)-B(T_k)=r_k .
+\end{equation}
+
+\section{The Brownian marginal}
+For \(m\in W^*\) write \(M_m(t)=m(B(t))\) and
+\(\widetilde M_m(t)=m(\widetilde B(t)-x)\). The first martingales satisfy
+\[
+ [M_m,M_n]_t=tC(m,n),\qquad
+ [M_m,\beta_k]_t=t\,m(e_k),\qquad
+ [\beta_k]_t=t
+\]
+by \eqref{eq:cov}. Each \(\widetilde M_m\) is a continuous local martingale: the integrands \(1_{\{S_k<t\leq T_k\}}\) are predictable, and only finitely many occur on any bounded time interval. On a reflection interval, \eqref{eq:reflection} gives
+\[
+ d\widetilde M_m=dM_m-2m(e_k)\,d\beta_k .
+\]
+Therefore
+\begin{align*}
+ d[\widetilde M_m,\widetilde M_n]_t
+ &=\big(C(m,n)-2m(e_k)n(e_k)-2n(e_k)m(e_k)\\
+ &\hspace{3em}+4m(e_k)n(e_k)\big)\,dt
+ = C(m,n)\,dt .
+\end{align*}
+The same identity holds on synchronous intervals. For any finite list of continuous linear functionals, the corresponding vector of projected processes is thus Brownian for \((\mathcal F_t)\), by the finite-dimensional L\'evy characterization. For a singular covariance matrix one applies the characterization to a maximal independent sublist and takes the remaining linear combinations.
+
+Separability of \(W\) supplies a countable norming family in \(W^*\): take supporting unit functionals at points of a countable dense subset of the unit sphere. Their absolute values have supremum equal to the norm. This implies that the finite-dimensional cylinder sets from this family generate the Borel sigma-field of \(W\), since all open balls, and hence all open sets, belong to it. The projected Gaussian laws and independence from \(\mathcal F_s\) therefore imply that
+\[
+ \widetilde B(t)-\widetilde B(s)\ \sim\
+ (\sqrt{t-s}\,\mathrm{id})_\#\mu,\qquad t\geq s,
+\]
+independently of \(\mathcal F_s\). Together with continuity of paths this proves that \(\widetilde B\) has the required Brownian law on \(W\).
+
+\section{Convergence throughout the reflection intervals}
+It remains to control the distance during the intervals, not just at their endpoints. For \(h_k\ne0\), put
+\[
+ U_k(u)=\beta_k(S_k+u)-\beta_k(S_k),\qquad A_k=c_k/2.
+\]
+By the strong Markov property, \(U_k\) is a standard real Brownian motion until its first hit of \(A_k\). For \(b>0\), its probability of hitting \(-b\) before \(A_k\) is \(A_k/(A_k+b)\). This follows from optional stopping on exiting the bounded interval \((-b,A_k)\).
+
+Let \(\delta_k=2^{-k}\). By \eqref{eq:small}, \(\|h_k\|_W<\delta_k\) for all sufficiently large \(k\). The positive excursion before hitting \(A_k\) cannot exceed \(2\|e_k\|_W A_k=\|h_k\|_W\). A reflection excursion of norm larger than \(\delta_k\) must therefore first reach the negative scalar level \(-\delta_k/(2\|e_k\|_W)\). Hence
+\begin{align*}
+ &\mathbb P\!\left(\sup_{S_k\leq t\leq T_k}
+      \|2e_k(\beta_k(t)-\beta_k(S_k))\|_W>\delta_k\right)\\
+ &\qquad\leq \frac{A_k}{A_k+\delta_k/(2\|e_k\|_W)}
+ =\frac{\|h_k\|_W}{\|h_k\|_W+\delta_k}
+ \leq 5\cdot2^{-k}.
+\end{align*}
+Zero increments contribute no excursions. The probabilities are summable, so Borel--Cantelli gives, almost surely for all sufficiently large \(k\),
+\[
+ \sup_{S_k\leq t\leq T_k}\|\widetilde B(t)-B(t)\|_W
+ \leq\|r_{k-1}\|_W+\delta_k
+ \leq 4^{-(k-1)}+2^{-k}.
+\]
+During the waiting intervals the distance is \(\|r_{k-1}\|_W\). Since all intervals end in finite time and \(T_k\to\infty\), the displayed bounds prove convergence for all real times \(t\to\infty\), completing the proof.
+
+Both Brownian motions have independent future increments in the common filtration, so their natural filtrations are immersed in the joint filtration. No stronger time-homogeneous Markov property of the pair alone is asserted. The finite-time coupling result for Cameron--Martin displacements remains the sharper conclusion in that special case.
+
+\section*{AI Usage}
+OpenAI Dot carried out the mathematical investigation.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent checked the original question, the proof, and its relation to prior results.
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
