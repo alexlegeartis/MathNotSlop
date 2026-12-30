@@ -1,0 +1,134 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Every Markov chain satisfying the polynomial drift condition is tame (2006)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Every Markov chain satisfying the polynomial drift condition is tame (2006)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a discrete-time, aperiodic Harris-recurrent Markov chain satisfy the polynomial Foster--Lyapunov drift condition \(PV\leq V-cV^a+b1_C\) with \(0<a<1\). For any \(1-a<r<1\) and any \(0<\beta<1\), we construct an adaptive sampling scheme with scale \(W=V^r\) and pauses of order \(W^{(1-a)/r}\) that satisfies geometric drift with coefficient \(\beta\). The key step is to interpolate a stopped first-moment bound with a hitting-time tail bound. The strict condition on the drift coefficient in Connor and Kendall's definition of tameness is therefore attainable throughout the entire polynomial-drift range. This disproves their Conjecture~23.
+\end{abstract}
+
+\section{The question}
+
+Let \(X=(X_n)_{n\geq0}\) be a discrete-time, time-homogeneous, aperiodic Harris-recurrent Markov chain on a Polish space, with transition kernel \(P\). A measurable set \(C\) is small if there exist an integer \(m\geq1\), a constant \(\epsilon>0\), and a probability measure \(\nu\) such that \(P^m(x,A)\geq\epsilon\nu(A)\) for every \(x\in C\) and every measurable \(A\). Connor and Kendall's Condition PE is the existence of a finite measurable scale \(V\geq1\), a small set \(C\) with \(M=\sup_C V<\infty\), and constants \(0<a<1\), \(b,c>0\) such that
+\begin{equation}\label{eq:pe}
+PV\leq V-cV^a+b1_C.
+\end{equation}
+In their Definition~14, a chain is called \emph{tame} if for some finite measurable scale \(W\geq1\), a small sublevel set \(C'=\{W\leq D\}\), and a nondecreasing function
+\[
+F(z)=
+\begin{cases}
+1,&z\leq D,\\
+\lceil\lambda z^\delta\rceil,&z>D,
+\end{cases}
+\qquad \lambda>0,\quad 0\leq\delta<1,
+\]
+the sampled chain satisfies
+\begin{equation}\label{eq:tame}
+ P^{F(W(x))}W(x)\leq\beta W(x)+B1_{C'}(x),
+ \qquad
+ \log\beta<\frac{\log(1-\delta)}{\delta}.
+\end{equation}
+Here \(0<\beta<1\) and \(B<\infty\); we will use \(0<\delta<1\). A chain that is not tame is called wild. The scale \(W\) in this definition need not be the scale \(V\) in~\eqref{eq:pe}.
+
+Connor and Kendall \cite{ck2006,ck2007} pose the following conjecture.
+\begin{slopquestion}
+There exists a chain satisfying Condition PE which is wild.
+\slopquestionsource{Connor and Kendall, \href{https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/kendall/personal/ppt/446.pdf\#page=29}{Perfect simulation for a class of positive recurrent Markov chains}, revised November 2006, Conjecture~23; \href{https://arxiv.org/pdf/math/0601174v3\#page=27}{arXiv version 3} (2007), p.~27; journal version, p.~806.}
+\end{slopquestion}
+Connor's thesis \cite[Conjecture~5.36, p.~163]{connor2007thesis} reiterates the same question.
+
+\section{An arbitrary drift coefficient}
+
+\begin{theorem}\label{thm:main}
+Suppose that \(X\) satisfies~\eqref{eq:pe}. For every \(r\in(1-a,1)\) and \(\beta\in(0,1)\), there exist \(\lambda\geq1\), \(D<\infty\) and \(B<\infty\) such that, with \(W=V^r\), \(\delta=(1-a)/r\), \(C'=\{W\leq D\}\) and \(F\) as above, \(C'\) is small and the drift inequality in~\eqref{eq:tame} holds for every \(x\). In particular, every chain satisfying Condition PE is tame.
+\end{theorem}
+
+\begin{proof}
+Put \(q=1-a\) and let \(\tau=\inf\{n\geq0:X_n\in C\}\). For \(x\notin C\), Jensen's inequality and the concave tangent inequality for \(v\mapsto v^q\) give
+\[
+PV^q(x)\leq V(x)^q+qV(x)^{q-1}(PV(x)-V(x))
+\leq V(x)^q-cq .
+\]
+Iteration up to \(\tau\) yields
+\[
+\E_x[V(X_{n\wedge\tau})^q]+cq\,\E_x[n\wedge\tau]\leq V(x)^q.
+\]
+Letting \(n\to\infty\) in the time term gives
+\begin{equation}\label{eq:hit}
+\E_x\tau\leq\frac{V(x)^q}{cq}.
+\end{equation}
+This bound is also Connor and Kendall's Corollary~9. In addition, \(PV\leq V\) outside \(C\), so \(V(X_{n\wedge\tau})\) is a nonnegative supermartingale and
+\begin{equation}\label{eq:survive}
+ \E_x[V(X_n)1_{\{\tau>n\}}]\leq V(x).
+\end{equation}
+All stopped variables at finite deterministic \(n\) are integrable by~\eqref{eq:pe}. The global inequality \(PV\leq V+b\) also implies
+\begin{equation}\label{eq:global}
+ P^sV\leq V+bs\quad (s\geq0).
+\end{equation}
+
+Fix \(q<r<1\), put \(W=V^r\), \(\delta=q/r\), and choose \(\lambda\geq1\) so large that \((cq\lambda)^{-(1-r)}\leq\beta/2\). For \(x\notin C\), set \(t=\lceil\lambda V(x)^q\rceil\). By H\"older's inequality,~\eqref{eq:survive}, and the tail bound from~\eqref{eq:hit},
+\begin{align*}
+ \E_x[W(X_t)1_{\{\tau>t\}}]
+ &\leq \big(\E_x[V(X_t)1_{\{\tau>t\}}]\big)^r
+ \PP_x(\tau>t)^{1-r}\\
+ &\leq W(x)\left(\frac{V(x)^q}{cq\,t}\right)^{1-r}\\
+ &\leq \tfrac{\beta}{2}W(x).
+\end{align*}
+
+For the complementary event, condition on \(\tau=k\leq t\) and \(X_k\). By the strong Markov property, Jensen's inequality, and~\eqref{eq:global},
+\[
+\E_x[W(X_t)1_{\{\tau=k\}}]\leq
+\PP_x(\tau=k)(M+b(t-k))^r .
+\]
+Summing over \(k\) gives \(\E_x[W(X_t)1_{\{\tau\leq t\}}]\leq(M+bt)^r\). Since \(t\leq\lambda V(x)^q+1\),
+\[
+\frac{(M+bt)^r}{W(x)}
+\leq \left(\frac{M+b}{V(x)}+b\lambda V(x)^{q-1}\right)^r
+\longrightarrow 0
+\qquad (V(x)\to\infty).
+\]
+Choose \(D\geq M^r\), sufficiently large that the last ratio is at most \(\beta/2\) whenever \(W(x)>D\). Adding the two estimates proves \(P^tW(x)\leq\beta W(x)\) on that set. Notice that \(t=\lceil\lambda W(x)^\delta\rceil\) and \(0<\delta<1\).
+
+We verify that \(C'=\{W\leq D\}\) is small. By~\eqref{eq:hit}, with \(\tau=0\) on \(C\), the mean hitting time of \(C\) is bounded uniformly on \(C'\). Choose an integer \(N\geq1\) for which \(\inf_{x\in C'}\PP_x(\tau\leq N)\geq1/2\). If \(P^m(y,A)\geq\epsilon\nu(A)\) on \(C\), the Markov property gives, for \(0\leq k\leq N\),
+\[
+ P^{m+k}(x,A)\geq \epsilon\PP_x(\tau=k)\nu(A).
+\]
+Averaging these \(N+1\) inequalities proves a petite-set minorization:
+\[
+ \frac{1}{N+1}\sum_{k=0}^{N} P^{m+k}(x,A)
+ \geq \frac{\epsilon}{2(N+1)}\,\nu(A)
+ \qquad (x\in C').
+\]
+An irreducible aperiodic chain has every petite set small \cite[Theorem~5.5.7]{mt1993}, as recalled in the original article. Thus \(C'\) is small. This argument also applies if \(V\) is bounded on the entire space and \(D\) is chosen to include its whole range.
+
+On \(C'\) choose \(F=1\). Jensen's inequality gives \(PW(x)\leq(D^{1/r}+b)^r\) there, so \(B=(D^{1/r}+b)^r\) suffices to make the drift inequality global. The function \(F\) is nondecreasing since \(\lambda\geq1\). The sampling times defined successively by \(\theta_0=0\) and \(\theta_{j+1}=\theta_j+F(W(X_{\theta_j}))\) are finite stopping times; their state transition is exactly \(P^{F(W(x))}(x,\cdot)\).
+
+Finally choose \(\beta=\tfrac12(1-\delta)^{1/\delta}\). This satisfies the strict logarithmic inequality in~\eqref{eq:tame}, establishing tameness.
+\end{proof}
+
+\section{Related Work}
+
+Connor and Kendall \cite[Corollary~9 and Theorem~19]{ck2007} already provide the basic hitting-time bound and a stopped-to-unstopped comparison. Their Theorem~21 proves tameness with bounded upward jumps, and Theorem~22 proves it for \(a>3/4\). Importantly, the discussion following Theorem~22 (p.~803) already notes that every PE chain can be adaptively subsampled to achieve geometric drift; the additional tameness restriction on its sampling function and drift coefficient was not established throughout the range. Connor's thesis \cite[Theorem~5.28, Eq.~(5.44)]{connor2007thesis} lowers the threshold to approximately \(0.704\), using H\"older's inequality with an unconditional \(V^a\)-moment. Connor and Fort \cite[Proposition~4.2]{cf2009} further prove tameness for \(a>1/2\) using their complementary exponent and scale \(V^a\). Their general weighted-convergence criterion does not provide the required larger power in the remaining range from Condition PE alone.
+
+The distinction in our argument is the first moment of \(V\) on paths that have not yet hit the small set,~\eqref{eq:survive}. Interpolating this with~\eqref{eq:hit} allows every target power \(r\in(1-a,1)\) and an arbitrarily small \(\beta\) without a global \(V^r\)-moment assumption. It gives the strict pause and drift condition of Definition~14 for all \(a\in(0,1)\), not just an unconstrained geometric drift after subsampling.
+
+The general subgeometric convergence theory of Douc et al.\ \cite[Theorem~2.8]{dfms2004} provides weighted convergence from one-step drift. The state-dependent drift criteria of Zurkowski, Y\"uksel and Linder \cite[Theorem~III.6]{zyl2015} and Song and Chen \cite[Eq.~(1.3) and Theorems~2.1--2.5]{sc2025} instead derive rates of ergodicity from specified multistep or stopping-time drifts. In particular, the latter paper's discussion of tame chains assumes a state-dependent geometric drift and a relation between its scale and sampling time; its conclusions are algebraic ergodicity. These are distinct from deriving~\eqref{eq:tame} from~\eqref{eq:pe}.
+
+Connor and Kendall's correction \cite{ckcor2007} removes an incorrect assertion about subsampling at general stopping times and revises their domination argument, without changing Definition~14 or its sufficient conditions. Our estimates use finite deterministic times \(t\) for each initial state. They also give the corrected weak drift condition \(PW\leq W+b^r1_C\) by Jensen and subadditivity. The result concerns the classification of PE chains as tame: it is not a new construction or implementation of a perfect-simulation algorithm, nor an assertion about all chains merely having polynomial convergence.
+
+\section*{AI Usage}
+OpenAI Dot developed the stopped-moment interpolation and the proof of the tameness criterion.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently checked the exact original question, the complete probabilistic proof and its hypotheses, and the relevant prior results.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
