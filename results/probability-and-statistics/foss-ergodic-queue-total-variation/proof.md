@@ -4,6 +4,8 @@ For a first-come, first-served queue with $m$ identical servers, $W_n$ is the so
 
 > Does the law of $W_n$ converge in total variation to the minimal stationary workload law? *[Foss, Section 1.1, p. 2 (2009)](https://arxiv.org/pdf/0909.0462#page=2).*
 
+[He (2026), Theorem 1](https://worldresearchstate.com/research/papers/WRS-P001255/v/1/paper.pdf#page=2) had already given a negative answer for every $m\ge2$ using fixed-length blocks and a reflected workload carry. We use random cycle lengths to obtain exponential absolute regularity of the input. The waiting-time obstruction without a mixing requirement also follows from He’s construction.
+
 
 
 **Theorem 1**. *There is a stable $G/G/2$ FCFS queue driven by a stationary, exponentially absolutely regular input, with bounded strictly positive service and interarrival times, for which $$\sup_A\bigl|\mathbb P(W_n\in A)-\pi_{\min}(A)\bigr|=1
@@ -41,15 +43,15 @@ The set $$E=\{(a,2):a\in D\}\ \cup\
 
 # Related work
 
-Loynes (Loynes 1962, 516) showed that a subcritical multiserver queue can have multiple stationary regimes; Whitt (Whitt 1972, Examples 2.1–2.2) discusses this and failure of empty returns. Neither refutes convergence from empty to the *minimal* law. Here a finite-past correction persists and separates the supports. Regeneration of input does not reset workloads; results requiring suitable workload accessibility or renovation events (Foss and Konstantopoulos 2003) are unaffected. Inputs are not i.i.d.
+Loynes (Loynes 1962, 516) showed that a subcritical multiserver queue can have multiple stationary regimes; Whitt (Whitt 1972, Examples 2.1–2.2) discusses this and failure of empty returns. Neither refutes convergence from empty to the *minimal* law. [He (2026)](https://doi.org/10.5281/zenodo.24701175) refutes that convergence for stationary ergodic input; the finite-past reflected carry separates the supports. Our random-cycle construction replaces the fixed block phase with an exponentially absolutely regular input. Regeneration of input does not reset workloads; results requiring suitable workload accessibility or renovation events (Foss and Konstantopoulos 2003) are unaffected. Inputs are not i.i.d.
 
 # AI Usage
 
-OpenAI Dot developed the marked cycles, workload recursion, support separation and uniform mixing bound.
+OpenAI Dot independently developed the marked cycles, workload recursion, support separation and uniform mixing bound.
 
 # AI Reviewers
 
-An independent OpenAI research agent checked the original question, stationarity, strict load, mixing, minimality and all arrival phases.
+An independent OpenAI research agent checked the original question, stationarity, strict load, mixing, minimality and all arrival phases. A later review identified and checked He’s earlier counterexample.
 
 
 
@@ -75,6 +77,4 @@ Loynes, R. M. 1962. “The Stability of a Queue with Non-Independent Inter-Arriv
 
 Whitt, Ward. 1972. “Embedded Renewal Processes in the GI/G/s Queue.” *Journal of Applied Probability* 9 (3): 650–58. <https://doi.org/10.2307/3212333>.
 
-
-
-
+He, Zixuan. 2026. “Maximal Total-Variation Separation in Stable Stationary-Ergodic Multiserver Queues.” Preprint, December 1. <https://doi.org/10.5281/zenodo.24701175>.

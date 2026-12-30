@@ -1,6 +1,6 @@
 # The question
 
-Anstee and Sali (Anstee and Sali 2014, Problem 3.12, p. 8) ask for the
+In their September 2014 manuscript (Anstee and Sali 2014, Problem 3.12, p. 8), subsequently published in 2016 (doi:10.1556/012.2016.53.2.1335), Anstee and Sali ask for the
 order of $\operatorname{forb}(m,m^\alpha\cdot F_3)$, where $F_3$ has
 columns $(1,1,0,0)^\top$ and $(0,0,1,1)^\top$. Here
 $\operatorname{forb}(m,t\cdot F_3)$ is the largest number of distinct
@@ -50,8 +50,7 @@ support avoids $F_3$. Such a level is a sunflower with a common center
 and one-element petals, or the complement of such a sunflower. Indeed,
 choose two sets $R+a,R+b$. Any further set differing by one exchange
 from both contains $R$ or is $(R\setminus\{r\})\cup\{a,b\}$. A further
-set $R+c$ with $c\notin\{a,b\}$ cannot coexist with the latter type. The
-unweighted (Anstee and Lu 2013, Lemma 2.1) uses the same structure.
+set $R+c$ with $c\notin\{a,b\}$ cannot coexist with the latter type. The center-nesting and petal argument below is a weighted version of Anstee and Lu’s proof of Lemma 2.1 (Anstee and Lu 2013); retaining carry multiplicities removes an extra factor of $t$ in their unweighted support bound.
 
 The levels of mass below $3t$ contribute at most $3t(d+1)$. Assign each
 other level to a single sunflower or inverse sunflower type. In the

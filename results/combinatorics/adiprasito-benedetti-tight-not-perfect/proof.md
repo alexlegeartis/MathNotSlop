@@ -6,6 +6,8 @@ Adiprasito and Benedetti asked in their [2012 preprint, §4, Question 1](https:/
 
 A subset $X$ of Euclidean space is tight if $H_*(X\cap H)\to H_*(X)$ is injective for every affine halfspace $H$. A discrete Morse function is perfect if the number of critical cells in each dimension is the corresponding Betti number. The question uses $\mathbb F_2$ coefficients in both definitions; its setting includes manifolds with boundary.
 
+The general existence of such counterexamples is a consequence of earlier work. [Kühnel (1995), Section 3C, Lemma 3.22 and Theorems 3.23 and 3.27](https://doi.org/10.1007/BFb0096341) proves the homology decomposition for cubical power complexes (attributed there to Brehm), their tightness over every field, and tightness of full-dimensional polyhedral tubes of the same homotopy type. Applying this construction to odd torsion and using the discrete Morse inequalities over a different coefficient field gives the negative answer. The purpose here is to exhibit explicit finite complexes and a self-contained proof of their properties.
+
 
 
 **Theorem 1**. *There is a compact connected PL $13$-manifold with boundary $M\subset\mathbb R^{13}$ that is linearly triangulable and tight over every field. No triangulation of $M$ admits an $\mathbb F_2$-perfect discrete Morse function.*
@@ -51,15 +53,15 @@ Set $A=C_2$ (ten vertices), $B=\Sigma^2 C_3$ (seventeen vertices), and take $M_{
 
 # Related Work
 
-\(1\) is the standard real moment-angle homology decomposition; see Choi–Park (Choi and Park 2017) on torsion. We prove compatibility with height filtrations and preserve cap injections through thickening. Unlike Iriye–Kishimoto (Iriye and Kishimoto 2023), we need no tightness of the link $K$. The positive three-dimensional results and convex collapsibility questions of Adiprasito–Benedetti are unaffected.
+Both the homology decomposition (1) and the tightness and thickening results have antecedents in [Kühnel (1995), Section 3C](https://doi.org/10.1007/BFb0096341); see also [Banchoff–Kühnel (1997), Examples 2.5.5–2.5.7 and Proposition 2.6.2](https://doi.org/10.1017/9781009701815.003) and Choi–Park (Choi and Park 2017) on torsion. The height-filtration and box-thickening arguments above give a direct proof for the explicit examples. Unlike Iriye–Kishimoto (Iriye and Kishimoto 2023), we need no tightness of the link $K$. The positive three-dimensional results and convex collapsibility questions of Adiprasito–Benedetti are unaffected.
 
 # AI Usage
 
-OpenAI Dot developed the height filtration, box thickening and torsion obstruction, without computational search.
+OpenAI Dot independently developed the height-filtration proof, box construction and torsion argument for these examples.
 
 # AI Reviewers
 
-An independent OpenAI reviewer checked the source, both cap filtrations, local PL models and both coefficient obstructions.
+An independent OpenAI reviewer checked the source, both cap filtrations, local PL models and both coefficient obstructions. A later review identified and checked the prior work of Kühnel.
 
 
 
@@ -91,6 +93,6 @@ Forman, Robin. 1998. “Morse Theory for Cell Complexes.” *Advances in Mathema
 
 Iriye, Kouyemon, and Daisuke Kishimoto. 2023. “Golod and Tight 3-Manifolds.” *Algebraic & Geometric Topology* 23 (5). <https://msp.org/agt/2023/23-5/agt-v23-n5-p08-p.pdf>.
 
+Banchoff, Thomas F., and Wolfgang Kühnel. 1997. “Tight Submanifolds, Smooth and Polyhedral.” In *Tight and Taut Submanifolds*, MSRI Publications 32, 51–118. <https://doi.org/10.1017/9781009701815.003>.
 
-
-
+Kühnel, Wolfgang. 1995. *Tight Polyhedral Submanifolds and Tight Triangulations*. Lecture Notes in Mathematics 1612. Springer. <https://doi.org/10.1007/BFb0096341>.
