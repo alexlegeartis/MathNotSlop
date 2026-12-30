@@ -6,6 +6,9 @@ We answer the leader and extremes questions from [Răducan, Rădulescu, Rădules
 
 For independent coordinates, there is a leader property exactly when at most one coordinate lacks an upper endpoint atom. Thus the original unbounded integer conjecture holds, while unrestricted infinite supports require the endpoint qualification.
 
+
+The joint-extremes implication was also posed as [CAIM 2021, A1, p. 9](https://ibn.idsi.md/sites/default/files/imag_file/Conference%20on%20Applied%20and%20Industrial%20Mathematics_2021.pdf#page=9). [Note 946](https://mathnotslop.github.io/notes/zbaganu-raducan-sample-leaders/) gives an alternative proof of this implication and the independent-coordinate criterion, and separately answers the strict-inequality question from November 2022. The shared clauses are counted only once. The local tail criterion here is analytic, not a finite decision algorithm for an arbitrary input law.
+
 - [Proof PDF](note.pdf)
 - [LaTeX source](note.tex)
 - [Proof summary](proof.md)
