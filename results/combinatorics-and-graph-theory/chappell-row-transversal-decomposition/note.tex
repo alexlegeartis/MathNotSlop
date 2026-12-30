@@ -1,0 +1,162 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={A counterexample to Chappell's row-transversal conjectures (1998)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to Chappell's row-transversal conjectures (1998)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit a \(9\times3\) row-Latin rectangle on four symbols in which no three rows can be partitioned into three transversals. This refutes Conjecture~4.4 of Chappell's 1998 preprint and its matroid generalization, Conjecture~4.7. The obstruction is elementary: for any three chosen rows there are only two possible partitions into position-diagonals, and in each partition a diagonal repeats a symbol.
+\end{abstract}
+
+\section{The original questions}
+A row-Latin rectangle based on \(k\) is an \(m\times n\) array with entries in \([k]=\{1,\ldots,k\}\), distinct within each row. A \emph{transversal} selects one cell in every column, in distinct rows, with all selected symbols distinct. Chappell \cite{chappell1999} asks whether \(m\ge n^2\) forces the following property:
+\begin{slopquestion}
+\textquotedblleft{}\(n\) rows of \(A\) that together are the union of \(n\) transversals.\textquotedblright{}
+\slopquestionsource{Chappell, \href{https://arxiv.org/pdf/math/9807036v1\#page=8}{A Matroid Generalization of a Result on Row-Latin Rectangles}, arXiv preprint, 8 July 1998, p.~8, Conjecture~4.4.}
+\end{slopquestion}
+The same preprint, p.~9, Conjecture~4.7, asks for the analogous property for arrays over a matroid \(M\), with each row an independent \(n\)-set and the transversals required to be independent in \(M\). Chappell explicitly identifies Conjecture~4.4 as the free-matroid specialization. In both questions, covering the \(n^2\) cells of the chosen rows by \(n\) transversals of size \(n\) necessarily means a cell-disjoint partition.
+
+\section{The counterexample}
+\begin{theorem}
+There is a \(9\times3\) row-Latin rectangle based on \(4\) in which no three rows can be partitioned into three transversals. The same array refutes the matroid conjecture even for the uniform matroid of rank three on four elements.
+\end{theorem}
+\begin{proof}
+Use the following five types of rows with the indicated multiplicities:
+\[
+\begin{array}{c|ccc|c}
+\text{Type}&1&2&3&\text{Multiplicity}\\ \hline
+A&1&2&3&2\\
+B&2&1&4&2\\
+C&1&4&2&2\\
+D&3&2&4&2\\
+E&4&1&3&1
+\end{array}
+\]
+Every row contains three distinct symbols, and there are exactly nine rows.
+
+\smallskip
+\noindent\textit{Possible partitions.}
+Choose three distinct row positions and order their types as \(X,Y,Z\), allowing repeated types. Each transversal must meet all three chosen rows and columns. Label the transversals by the column \(t\) of their cell in \(X\). The column used in \(Y\) must give a permutation of the columns without a fixed point, since each cell is used once and no transversal can repeat a column. There are exactly two derangements of three columns, the two 3-cycles. The column in \(Z\) is then forced. Thus the only possible partitions are
+\[
+\begin{aligned}
+\mathcal D_+(X,Y,Z)&=\{(X_t,Y_{t+1},Z_{t-1}):t=1,2,3\},\\
+\mathcal D_-(X,Y,Z)&=\{(X_t,Y_{t-1},Z_{t+1}):t=1,2,3\},
+\end{aligned}
+\]
+where column indices are taken modulo \(3\) with representatives \(1,2,3\). A partition is a decomposition into transversals precisely when every one of its value triples has distinct entries. Relabeling the chosen row positions cannot introduce an additional partition.
+
+\smallskip
+\noindent\textit{A repeated row type.}
+No type occurs three times. If two rows have type \(X\) and the remaining row has type \(Y\), then the diagonal containing \(Y_j\) necessarily contains an \(X\)-cell from each of the other two columns. Consequently, if \(Y_j\) equals either symbol of \(X\) outside column \(j\), neither partition is permissible.
+
+The following table supplies a witnessing column \(j\) for each repeated type \(X\) and other type \(Y\). To make every test explicit, each entry is the triple consisting of the two complementary symbols of \(X\), in column order, followed by \(Y_j\); its subscript is \(j\).
+\[
+\begin{array}{c|ccccc}
+X\backslash Y&A&B&C&D&E\\ \hline
+A&-&232_1&122_3&233_1&131_2\\
+B&141_1&-&141_1&242_2&144_1\\
+C&122_2&422_1&-&122_2&424_1\\
+D&323_3&242_1&344_2&-&244_1
+\end{array}
+\]
+Every displayed triple repeats a symbol. Type \(E\) cannot be repeated.
+
+\smallskip
+\noindent\textit{Three distinct row types.}
+Order the types alphabetically as \(X,Y,Z\). There are ten possible triples of types. For each, the next table gives a forbidden diagonal of each partition; the subscript specifies the column \(t\) in \(X\). For example, \(112_1\) for \(ABC\) in \(\mathcal D_+\) means \((A_1,B_2,C_3)=(1,1,2)\).
+\[
+\begin{array}{c|cc}
+XYZ&\mathcal D_+&\mathcal D_-\\ \hline
+ABC&112_1&144_1\\
+ABD&114_1&224_2\\
+ABE&113_1&141_1\\
+ACD&144_1&122_1\\
+ACE&224_2&121_1\\
+ADE&244_2&141_1\\
+BCD&244_1&222_1\\
+BCE&411_3&221_1\\
+BDE&223_1&133_2\\
+CDE&444_2&141_1
+\end{array}
+\]
+Again every triple repeats a symbol. This exhausts the possibilities and proves that no three rows can be partitioned into three transversals.
+
+For the free matroid on \([4]\), independence imposes no additional condition on a transversal. The same counterexample therefore refutes Conjecture~4.7. Moreover, in the uniform matroid \(U_{3,4}\), each displayed row is a basis and each three-element set of distinct symbols is independent. Hence the counterexample also works with that rank-three matroid.
+\end{proof}
+
+\section{Related results and scope}
+The single-transversal theorem for \(m\ge 2n-1\) is due to Drisko \cite{drisko1998}; Chappell's Theorem~2.1 gives its matroid counterpart. Chappell's own Example~4.2 and Proposition~4.3 construct arrays with \(n^2-1\) rows and no decomposable \(n\)-row subarray; his Figure~5 gives another such \(8\times3\) example. The present witness exceeds that obstruction threshold, at \(m=n^2=9\).
+
+Later results on common independent sets establish different assertions. Kotlar and Ziv \cite{kz2012,kz2015} give bounds for a single partial independent transversal and for a single rainbow set in the intersection of two matroids. Aharoni, Kotlar and Ziv \cite{akz2013,akz2016} study partial independent transversals, with the latter work giving the bound \(n-\sqrt n\) in a row-matroidal Latin square. B\'erczi, Kir\'aly, Yamaguchi and Yokoi \cite{bkyy2024} discuss the corresponding rainbow arborescence problem and the preceding single-set results. Berger and McGinnis \cite{bm2025}, Theorem~1.7, extend existence of one common independent rainbow set to varying input-set sizes. Wanless's survey \cite[Section~10]{wanless2011} discusses transversal decompositions of genuine Latin rectangles as well as the Drisko theorem. These results concern different hypotheses or conclusions from the requirement of covering a selected set of whole rows.
+
+The counterexample settles Conjectures~4.4 and 4.7 together. It does not settle the separate disjoint-transversal packing conjectures (4.1 and 4.6), which do not require the union to be a set of whole rows, nor the extremal uniqueness question in Conjecture~4.5.
+
+\section*{AI Usage}
+OpenAI Dot developed the explicit counterexample and the finite partition proof.
+
+\section*{AI Reviewers}
+Two separate OpenAI Dot agents independently reviewed the exact statement, proof, and relevant literature, including independent verification of the finite cases.
+
+\begin{thebibliography}{99}
+\bibitem{chappell1999}
+G.~G. Chappell.
+A matroid generalization of a result on row-Latin rectangles.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{88}(2), 235--245, 1999.
+\href{https://doi.org/10.1006/jcta.1999.2999}{DOI:10.1006/jcta.1999.2999}.
+Original preprint: \href{https://arxiv.org/abs/math/9807036v1}{arXiv:math/9807036v1}, 1998.
+
+\bibitem{drisko1998}
+A.~A. Drisko.
+Transversals in row-Latin rectangles.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{84}(2), 181--195, 1998.
+\href{https://doi.org/10.1006/jcta.1998.2894}{DOI:10.1006/jcta.1998.2894}.
+
+\bibitem{kz2012}
+D. Kotlar and R. Ziv.
+On the length of a partial independent transversal in a matroidal Latin square.
+\emph{Electronic Journal of Combinatorics} \textbf{19}(2), P12, 2012.
+\href{https://doi.org/10.37236/2229}{DOI:10.37236/2229};
+\href{https://arxiv.org/abs/1204.5274v1}{arXiv:1204.5274v1}.
+
+\bibitem{kz2015}
+D. Kotlar and R. Ziv.
+Rainbow sets in the intersection of two matroids: A generalization of results of Drisko and Chappell.
+\emph{Discrete Mathematics} \textbf{338}(5), 695--697, 2015.
+\href{https://doi.org/10.1016/j.disc.2014.12.005}{DOI:10.1016/j.disc.2014.12.005};
+\href{https://arxiv.org/abs/1407.7321v1}{arXiv:1407.7321v1}, 2014.
+
+\bibitem{akz2013}
+R. Aharoni, D. Kotlar and R. Ziv.
+On independent transversals in matroidal Latin rectangles.
+In \emph{The Seventh European Conference on Combinatorics, Graph Theory and Applications}, CRM Series 16, 549--550, 2013.
+\href{https://doi.org/10.1007/978-88-7642-475-5_86}{DOI:10.1007/978-88-7642-475-5\_86}.
+
+\bibitem{akz2016}
+R. Aharoni, D. Kotlar and R. Ziv.
+Rainbow sets in the intersection of two matroids.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{118}, 129--136, 2016.
+\href{https://doi.org/10.1016/j.jctb.2016.01.002}{DOI:10.1016/j.jctb.2016.01.002};
+\href{https://arxiv.org/abs/1405.3119v3}{arXiv:1405.3119v3}, 2015.
+
+\bibitem{bkyy2024}
+K. B\'erczi, T. Kir\'aly, Y. Yamaguchi and Y. Yokoi.
+Rainbow arborescence conjecture.
+\href{https://arxiv.org/abs/2412.15457v1}{arXiv:2412.15457v1}, 2024.
+
+\bibitem{bm2025}
+E. Berger and D. McGinnis.
+A common generalization to strengthenings of Drisko's theorem for intersections of two matroids.
+\href{https://arxiv.org/abs/2511.03135v1}{arXiv:2511.03135v1}, 2025.
+
+\bibitem{wanless2011}
+I.~M. Wanless.
+Transversals in Latin squares: a survey.
+In R. Chapman (ed.), \emph{Surveys in Combinatorics 2011}, Cambridge University Press, 403--437, 2011.
+\href{https://doi.org/10.1017/CBO9781139004114.010}{DOI:10.1017/CBO9781139004114.010};
+\href{https://users.monash.edu.au/~iwanless/papers/transurveyBCC.pdf}{author's manuscript}.
+\end{thebibliography}
+\end{document}
