@@ -16,7 +16,7 @@ $$
 \min\{\mu(S_n),\mu(A_n)\}\gg\frac{n^{1/4}}{(\log n)^2}.
 $$
 
-The result gives a quantitative obstruction for every sufficiently large symmetric or alternating group, and refutes the three historically linked questions. Its main step is an application of the additive large sieve to the exact weighted-energy discrepancy of a partition's abacus. A qualitative argument follows from earlier coprime-core inequalities of Fayers, Olsson and Olsson–Stanton combined with valuation estimates. The growing-prime bound is the substantive contribution.
+The result gives a polynomial quantitative obstruction for every sufficiently large symmetric or alternating group. The three historically linked qualitative questions already have negative answers implied directly by [Fayers (2014), Theorem 4.2](https://arxiv.org/pdf/1308.3669v2#page=10), [Olsson (2009), Theorem 1](https://arxiv.org/pdf/0801.4884#page=1) and [Olsson–Stanton (2007), Theorem 4.1](https://doi.org/10.1007/s00010-006-2867-1), combined with classical valuation estimates and fixed primes. We have not identified an earlier paper explicitly stating those negative answers. The substantive contribution of this note is the much stronger polynomial lower bound, obtained by applying the additive large sieve to the exact weighted-energy discrepancy of a partition's abacus at a growing set of primes.
 
 No optimal rate is asserted. The prime-support problem and the numerical Gluck-type inequality $|G:F(G)|\le b(G)^3$ are distinct, and are not refuted by this result.
 

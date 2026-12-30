@@ -24,7 +24,7 @@ $$
 \min\{\mu(S_n),\mu(A_n)\}\ge C\frac{n^{1/4}}{(\log n)^2}.
 $$
 
-In particular no fixed number of factors suffices. Since $A_n$ is simple for $n\ge5$, $F(A_n)=1$, so this answers all three questions above negatively. We do not rely on the trivial small exceptions $S_2$ and $S_3$, where divisibility by the full group order is already impossible.
+In particular no fixed number of factors suffices. Since $A_n$ is simple for $n\ge5$, $F(A_n)=1$. The theorem gives a quantitative strengthening of all three negative answers; the qualitative obstruction already follows from the earlier core results, as explained in Section 4. We do not rely on the trivial small exceptions $S_2$ and $S_3$, where divisibility by the full group order is already impossible.
 
 Both minima are finite for $n\ge15$: [Barry–Ward (2005)](https://doi.org/10.1016/j.jalgebra.2005.04.028) constructed an irreducible $S_n$ character restricting irreducibly to $A_n$ whose degree is divisible by every prime at most $n$. Enough repetitions supply all prime valuations. This prime-support theorem is distinct from the present obstruction.
 
@@ -203,7 +203,7 @@ $$
 =(c+1)n-O_P(\log n),
 $$
 
-where $s_p(n)$ is the base-$p$ digit sum. This is impossible for all sufficiently large $n$, and the same index-two argument applies to $A_n$. Qualitative divergence is therefore a consequence of prior fixed-core inequalities combined with the choice of primes and valuation estimates. The substantive new estimate is the growing-prime bound (10), which gives the polynomial lower bound of the theorem.
+where $s_p(n)$ is the base-$p$ digit sum. This is impossible for all sufficiently large $n$, and the same index-two argument applies to $A_n$. Thus full qualitative divergence is a direct consequence of the earlier core results and the classical valuation estimates. For instance, one can also use (6) directly with $c+1$ sufficiently large fixed odd primes $P$ satisfying $\sum_{p\in P}1/(p-1)<1/(2c)$ and apply (11) at the prime moduli themselves: $c$ factors supply at most $(c+1/2)n+O_P(1)$ in the sum weighted by $p$, whereas $\sum_{p\in P}p\,v_p(n!)\ge(c+1)n-\sum_{p\in P}p$. We distinguish this prior implication from an explicit earlier publication of the negative answers, which we have not identified. The substantive new estimate is the growing-prime bound (10), which gives the polynomial lower bound of the theorem.
 
 ## Related work and scope
 
