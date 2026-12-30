@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Three dominant singularities in a critical killed branching walk (2013)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Three dominant singularities in a critical killed branching walk (2013)}
+\author{Alexey Kravatskiy}
+\date{30 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of absorbed particles in the critical binary nearest-neighbor branching random walk of Pemantle and Wilson has support exactly $\{3k+2:k\ge0\}$. Its probability generating function has radius of convergence one, and its only singularities on the unit circle are the three cube roots of unity. In particular, it is not analytic in any of the global Camembert regions proposed in Exercise~3.4 of the first edition, which is retained as Exercise~3.11 of the second edition. The proof combines the leaf-depth parity of the branching tree with an implicit-function argument on the unit circle.
+\end{abstract}
+
+\section{Original question}
+Start a branching random walk at the integer~$1$. Each particle at a positive site has two children, each independently stepping right with probability $p$ and left with probability $q=1-p$; particles hitting $0$ are absorbed and have no children. In the critical case $p=(2-\sqrt3)/4$, one has $16pq=1$. Let $X$ count the absorbed particles and let $\phi(z)=\mathbb{E}z^X$.
+
+The following question appears in Pemantle and Wilson's first edition \cite{pw2013}.
+\begin{slopquestion}
+\textquotedblleft{}Open problem: Is the generating function $\phi$ from Example 3.4.4 analytic in a Camembert region?\textquotedblright{}
+\slopquestionsource{Pemantle and Wilson, \href{https://www2.math.upenn.edu/~pemantle/ACSV.pdf\#page=84}{Exercise~3.4, author manuscript p.~70}; Chapter~3 of \cite{pw2013}.}
+\end{slopquestion}
+The second edition retains this question as Exercise~3.11 \cite{pwm2024}, in the December 2023 author manuscript, p.~85. Both editions define the region, for $R>0$ and $0<\varepsilon<\pi/2$, by
+\[
+ \Delta(R,\varepsilon)=\{z: |z|<R+\varepsilon,\ z\ne R,\
+             |\arg(z-R)|\ge\pi/2-\varepsilon\}.
+\]
+Here $R$ is the radius of convergence, and the region is global, not just a sector close to $R$.
+
+\section{Result and proof}
+\begin{theorem}
+The support of $X$ is exactly $\{3k+2:k\ge0\}$. The generating function $\phi$ has radius of convergence one and extends holomorphically across every point of the unit circle except the three cube roots of unity, each of which is singular. Consequently $\phi$ is not analytic in any $\Delta(1,\varepsilon)$.
+\end{theorem}
+
+\begin{proof}
+Let $\tau$ be the first time a single nearest-neighbor walk from $1$ reaches $0$. By the Catalan count,
+\[
+ \mathbb P(\tau=2j+1)=C_jp^jq^{j+1},
+ \qquad C_j=\frac1{j+1}\binom{2j}{j}.
+\]
+Indeed, the $2j$ steps before the final down step form a Dyck path after shifting the position by one. Negative drift ensures $\tau<\infty$ almost surely. Since $C_j=O(4^j(j+1)^{-3/2})$ and $16pq=1$, the preceding probability is $O(4^{-j}(j+1)^{-3/2})$.
+
+Write $L_d$ for the number of particles at positive sites at generation $d$. By summing over the $2^d$ possible binary addresses and using the single-walk survival probability, $\mathbb EL_d=2^d\mathbb P(\tau>d)$. Summing the displayed first-passage bound for $j\ge\lceil d/2\rceil$ gives
+\[
+ \mathbb E L_d=O((d+1)^{-3/2})\longrightarrow0.
+\]
+The events $\{L_d>0\}$ are decreasing because absorbed particles do not reproduce. Markov's inequality implies eventual extinction of the live particles almost surely, so the whole absorbed tree is finite. Similarly, by counting first hits at each generation and Tonelli's theorem,
+\begin{equation}\label{eq:moment}
+ a:=\mathbb E X
+ =2q\sum_{j\ge0} C_j(4pq)^j
+ =4q=\frac1{4p}>1.
+\end{equation}
+We used the Catalan generating function at $4pq=1/4$.
+
+Every leaf of the finite full binary tree is an absorbed particle, hence has odd depth. If these depths are $d_1,\ldots,d_X$, splitting a unit mass equally at each binary branch gives $\sum_i2^{-d_i}=1$. Let $D=\max_i d_i$, which is odd. After multiplying by $2^D$ and reducing modulo three, each term on the left is one because $D-d_i$ is even; the right side is two. Thus $X\equiv2\pmod3$.
+
+The tree with two immediately absorbed children has probability $q^2>0$. Replacing one terminal edge from $1$ to $0$ by an edge from $1$ to $2$, followed by two down edges to $1$ and then four down edges to $0$, adds three leaves. The resulting finite tree has positive probability, since all the finitely many prescribed steps have positive probabilities. Iteration gives every $3k+2$, proving the claimed support.
+
+The probability series converges uniformly and absolutely on the closed unit disk. Let $\omega=e^{2\pi i/3}$. The support identity gives
+\begin{equation}\label{eq:rotation}
+ \phi(\omega z)=\omega^2\phi(z),\qquad |z|\le1.
+\end{equation}
+The first-generation decomposition in the source yields
+\begin{equation}\label{eq:rec}
+ \phi(z)=[qz+p\phi(\phi(z))]^2,\qquad |z|<1.
+\end{equation}
+For the composition, a particle starting at $2$ first generates particles hitting $1$, whose number has law $X$ by translation; each such particle independently generates a further absorption count with that law. The finite-tree argument gives almost-sure finiteness at both stages. The first two children of the initial particle have independent absorption contributions, which gives the square in \eqref{eq:rec}.
+
+Suppose that $\phi$ extends holomorphically to a neighborhood of $1$. Its second derivative $b=\phi''(1)$ would be finite and nonnegative by its nonnegative Taylor coefficients and radial limits. Set $G(z)=qz+p\phi(\phi(z))$. Since $\phi(1)=1$ and $\phi'(1)=a$ by \eqref{eq:moment}, taking real radial limits of derivatives in \eqref{eq:rec} gives $G(1)=1$, $G'(1)=a/2$, and $G''(1)=p(a^2+a)b$. The second derivative identity for $\phi=G^2$ gives
+\[
+ b=\frac{a^2}{2}+2p(a^2+a)b.
+\]
+Using $4pa=1$, we obtain $(1-a)b/2=a^2/2$, contrary to $a>1$ and $b\ge0$. Thus $1$ is singular and the radius is one. The covariance \eqref{eq:rotation} makes $\omega$ and $\omega^2$ singular as well.
+
+For any $|\zeta|=1$ with $\zeta^3\ne1$, the terms of degrees two and five have positive coefficients and differing arguments, so the triangle inequality is strict: $w=\phi(\zeta)$ satisfies $|w|<1$. By continuity \eqref{eq:rec} holds at $\zeta$. Define
+\[
+ F(z,u)=u-[qz+p\phi(u)]^2,\qquad |u|<1.
+\]
+We have $F(\zeta,w)=0$. Moreover, using \eqref{eq:rec}, the nonnegative coefficients of $\phi'$, and \eqref{eq:moment},
+\begin{align*}
+ |1-\partial_uF(\zeta,w)|
+ &=2p\,|q\zeta+p\phi(w)|\,|\phi'(w)|\\
+ &\le 2p\sqrt{|w|}\,\phi'(|w|)\\
+ &\le \tfrac12\sqrt{|w|}<1.
+\end{align*}
+Thus $\partial_uF(\zeta,w)\ne0$. The holomorphic implicit-function theorem gives a local holomorphic solution at $\zeta$, unique among solutions near $w$. By continuity and \eqref{eq:rec}, it agrees with $\phi$ on the nearby interior of the disk. Hence every such $\zeta$ is regular.
+
+Both $\omega$ and $\omega^2$ lie strictly inside every $\Delta(1,\varepsilon)$: their moduli are one and $|\arg(\omega^j-1)|=5\pi/6$ for $j=1,2$. This proves the last assertion.
+\end{proof}
+
+\section{Related Work}
+The critical parameter is classical \cite{aldous1998,aldousbandy2005}; the latter source states it in Theorem~29. The functional equation \eqref{eq:rec} and the first moment were already recorded by Pemantle \cite{pemantle1999} and in both textbook editions. Pemantle's 1999 notes propose an all-integer local mass asymptotic, using a real-axis expansion (Corollary~3) and a coefficient-transfer argument without a period-three qualification. Aldous describes this argument as incomplete \cite{aldousweb}. The notes' terminology of total offspring is not identical to the textbook's explicit absorption count.
+
+Addario-Berry and Broutin \cite{addarioberrybroutin2011} prove critical moment results for the total number of \emph{living} particles. In the deterministic binary nearest-neighbor model, shifting the starting site and killing barrier by one identifies that count with the number $I$ of internal vertices of the finite full binary tree; consequently $I=X-1$. A\"id\'ekon's tail-order theorem \cite{aidekon2010} and the precise tail estimates of A\"id\'ekon, Hu and Zindy \cite{ahz2013} concern total progeny; the latter theorem has a nonlattice assumption. Their tail results do not establish the asserted all-integer local absorption masses or complex continuation of the specific $\phi$.
+
+The full supported progression and the three-singularity characterization settle the explicit textbook question. In particular, an asymptotic of strictly positive mass for every large integer is impossible here. The result does not settle local coefficient asymptotics along the allowed progression or $\Delta$-domain analyticity of the period-reduced generating function $\sum_{k\ge0}\mathbb P(X=3k+2)s^k$.
+
+\section*{AI Usage}
+OpenAI Dot led the mathematical derivation, literature research and preparation of this note.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the proof, source statements, scope and accessible related literature.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
