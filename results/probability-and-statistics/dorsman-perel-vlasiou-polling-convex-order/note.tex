@@ -1,0 +1,154 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Increasing convex order fails in three-station polling (2015–2016)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Increasing convex order fails in three-station polling (2015–2016)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In an infinite-supply polling system with three identical stations, the stationary server waiting time under earliest-completion routing need not be smaller in increasing convex order than under cyclic routing. We give an exact finite-state counterexample and show that its strict stop-loss inequality persists for explicitly specified continuous preparation and service distributions. This refutes the proposed general comparison of Dorsman, Perel and Vlasiou, while leaving their mean comparison intact.
+\end{abstract}
+
+\section{Original question}
+A single server serves one customer at a time at any of $N\ge2$ identical stations, each with an infinite supply of customers. Each customer requires a preparation time $B$ followed by a service time $A$. As soon as a service is completed, a fresh preparation begins at that station. Preparation times and service times are independent and identically distributed within each sequence, with the two sequences independent. Under cyclic routing $C$, the server visits stations in their cyclic order. Under dynamic routing $D$, the server selects the station whose preparation finishes first, possibly visiting the same station consecutively. Write $W^C,W^D$ for the stationary server waiting times just before a service.
+
+Dorsman, Perel and Vlasiou \cite[Section 5.1, p.~175]{dpv2016} ask:
+\begin{center}
+\begin{minipage}{0.88\linewidth}
+\centering
+``In other words, one might expect that
+$\mathbb{E}[\varphi(W^C)]\ge\mathbb{E}[\varphi(W^D)]$
+for any increasing convex function $\varphi$.''
+\end{minipage}
+\end{center}
+The same direction appears in Dorsman's 2015 thesis \cite[Section 11.3.1, p.~207]{dorsman2015}. The earlier 2013 EURANDOM report \cite[Section 5.1, p.~17]{dpv2013} prints the opposite direction, apparently a sign slip in view of its subsequent mean comparison. We address the corrected question. The authors establish the weaker comparison $\mathbb E W^C\ge\mathbb E W^D$ in their Section 5.2. Their general model in Section 2 assumes continuous $A,B$ of finite mean.
+
+\begin{theorem}
+Let $N=3$, $\varepsilon=10^{-15}$, and $A$ be uniform on $[1,1+\varepsilon]$. Independently, let $B$ be the mixture of the uniform distributions on $[1-\varepsilon,1]$, $[3,3+\varepsilon]$, and $[4,4+\varepsilon]$, with probabilities $1/100$, $3/100$, and $96/100$, respectively. Both waiting-time processes possess unique limiting stationary laws, and
+\[
+ \mathbb E(W^D-1)^+>\mathbb E(W^C-1)^+.
+\]
+Here $x^+=\max(x,0)$. In particular, the proposed increasing convex order fails.
+\end{theorem}
+
+\section{Embedded recursions}
+Immediately after a departure, retain the two other stations' residual preparation times $r,s\ge0$. The just-served station starts an independent new preparation of duration $b$. Under $C$ the pair is ordered by the next stations visited, so the next wait and residual pair after a service of duration $a$ are
+\[
+  w_C=r,\qquad
+  T_C((r,s);b,a)=((s-r-a)^+,(b-r-a)^+).
+\]
+Under $D$ keep the pair in nondecreasing order. If $u\le v\le z$ are the order statistics of $r,s,b$, then
+\[
+  w_D=u,\qquad
+  T_D((r,s);b,a)=((v-u-a)^+,(z-u-a)^+).
+\]
+If several stations are already prepared, all have zero residual preparation time, so the choice among them does not change the remaining residual multiset. The newly started preparation is sampled independently after each departure, which is equivalent to independent durations attached to the stations. These are the embedded recursions of the source \cite[Section 2, pp.~156--157]{dpv2016}.
+
+\section{Exact stationary calculation}
+First consider the discrete intermediate model $A_0=1$, and $B_0=1,3,4$ with probabilities $p=1/100$, $3/100$, $96/100$. In five successive steps with $B_0=1$, every old retained residual decreases by at least one per step or is removed, and every new retained residual is zero. Since all residuals are at most four, the state is $(0,0)$ after the five steps, regardless of its initial value. This reset event has probability $p^5$ in each disjoint block. Hence coupling common inputs yields uniqueness and convergence of the stationary law.
+
+The following tables give the state, the successor for each possible preparation mark, and its stationary weight. The sum of each set of weights is the normalizing constant. For every target state, adding the incoming weights multiplied by the respective integers $1,3,96$ gives exactly $100$ times the target weight. Thus each table is a direct integer balance certificate; no numerical approximation is needed.
+
+\paragraph{Cyclic routing.} Total weight $51400$.
+\begin{center}
+\begin{tabular}{c|ccc|r}
+State & $b=1$ & $b=3$ & $b=4$ & Weight\\
+\hline
+$(0,0)$ & $(0,0)$ & $(0,2)$ & $(0,3)$ & 559\\
+$(0,2)$ & $(1,0)$ & $(1,2)$ & $(1,3)$ & 7500\\
+$(0,3)$ & $(2,0)$ & $(2,2)$ & $(2,3)$ & 9600\\
+$(1,0)$ & $(0,0)$ & $(0,1)$ & $(0,2)$ & 147\\
+$(1,2)$ & $(0,0)$ & $(0,1)$ & $(0,2)$ & 7137\\
+$(1,3)$ & $(1,0)$ & $(1,1)$ & $(1,2)$ & 7200\\
+$(2,0)$ & $(0,0)$ & $(0,0)$ & $(0,1)$ & 96\\
+$(2,2)$ & $(0,0)$ & $(0,0)$ & $(0,1)$ & 288\\
+$(2,3)$ & $(0,0)$ & $(0,0)$ & $(0,1)$ & 9216\\
+$(0,1)$ & $(0,0)$ & $(0,2)$ & $(0,3)$ & 9441\\
+$(1,1)$ & $(0,0)$ & $(0,1)$ & $(0,2)$ & 216\\
+\end{tabular}
+\end{center}
+For example, the influx at $(0,0)$ equals
+\[
+ 559+147+7137+9441+216+4(96+288+9216)=55900.
+\]
+\paragraph{Dynamic routing.} Total weight $179761204$.
+\begin{center}
+\begin{tabular}{c|ccc|r}
+State & $b=1$ & $b=3$ & $b=4$ & Weight\\
+\hline
+$(0,0)$ & $(0,0)$ & $(0,2)$ & $(0,3)$ & 1668937\\
+$(0,2)$ & $(0,1)$ & $(1,2)$ & $(1,3)$ & 24750000\\
+$(0,3)$ & $(0,2)$ & $(2,2)$ & $(2,3)$ & 35289600\\
+$(0,1)$ & $(0,0)$ & $(0,2)$ & $(0,3)$ & 35091063\\
+$(1,2)$ & $(0,0)$ & $(0,1)$ & $(0,2)$ & 23552100\\
+$(1,3)$ & $(0,1)$ & $(1,1)$ & $(1,2)$ & 23760000\\
+$(2,2)$ & $(0,0)$ & $(0,0)$ & $(0,1)$ & 1058688\\
+$(2,3)$ & $(0,1)$ & $(0,0)$ & $(0,1)$ & 33878016\\
+$(1,1)$ & $(0,0)$ & $(0,1)$ & $(0,2)$ & 712800\\
+\end{tabular}
+\end{center}
+For example, the influx at $(0,0)$ equals
+\[
+\begin{aligned}
+ &1668937+35091063+23552100+712800\\
+ &\quad +4\cdot1058688+3\cdot33878016=166893700.
+ \end{aligned}
+\]
+Every displayed successor stays within the corresponding finite set. This verifies existence of an invariant law in each case, and the reset argument identifies it as the limiting stationary law.
+
+For both policies the stationary wait belongs to $\{0,1,2\}$. Under $C$, it is two exactly at the states $(2,0),(2,2),(2,3)$. Under $D$, it is two exactly when the pre-draw state is $(2,2)$ or $(2,3)$ and the fresh mark is at least three. Independence of that mark gives
+\[
+\begin{aligned}
+ \mathbb E(W_0^C-1)^+
+ &=\frac{96+288+9216}{51400}=\frac{48}{257},\\
+ \mathbb E(W_0^D-1)^+
+ &=\frac{99(1058688+33878016)}{100\cdot179761204}
+   =\frac{216170856}{1123507525}.
+\end{aligned}
+\]
+Their difference is
+\begin{equation}\label{gap}
+ \mathbb E(W_0^D-1)^+-\mathbb E(W_0^C-1)^+
+ =\frac{1627548792}{288741433925}>\frac1{200}.
+\end{equation}
+The mean comparison nevertheless holds: the tables give $\mathbb E W_0^C=339/514$ and $\mathbb E W_0^D=734680881/1123507525$, the former strictly greater.
+
+\section{Passage to continuous durations}
+Couple the discrete and continuous models by independent common preparation marks and auxiliary uniform draws. Write $A_\varepsilon,B_\varepsilon$ for the continuous durations of the theorem and $A_0,B_0$ for the discrete durations. Then $|A_\varepsilon-A_0|\le\varepsilon$ and $|B_\varepsilon-B_0|\le\varepsilon$. All residuals are bounded by $4+\varepsilon$. A low-mark preparation is at most one, and every service is at least one; hence five successive low marks reset both versions under either policy to $(0,0)$, as in the discrete case.
+
+Using a two-sided independent sequence of inputs, construct the state at any epoch by starting at $(0,0)$ at the last reset-block end before or at that epoch and applying the recursions. Such an end exists almost surely; earlier reset ends give the same state, and the prescription is translation equivariant. This proves stationarity. Coupling future inputs from any bounded state gives convergence and uniqueness, since the probability of avoiding a reset in $n$ steps is at most $(1-p^5)^{\lfloor n/5\rfloor}$.
+
+Let $K$ be the number of transitions since the last common reset end before or at a fixed epoch. Examine disjoint five-step blocks going backwards from that epoch; the number $J$ of failed blocks before the first successful block has geometric failure-count distribution with parameter $p^5$. Since $K\le5J$,
+\[
+   \mathbb E K\le5(1-p^5)p^{-5}<5p^{-5}.
+\]
+It remains to bound perturbations along the finite common history after the reset.
+
+Use absolute completion times as in the sample-path argument of \cite[Section 5.2, pp.~175--176, equations (13)--(17)]{dpv2016}. Start the departure clock $T$ at zero at reset and the two retained completion times also at zero. Add the new completion time $T+b$. Under $C$ select the first retained completion time and retain the other one and $T+b$ in cyclic order. Under $D$ sort all three completion times, select the smallest, and retain the other two. If $c$ is the selected completion time, then the wait equals $(c-T)^+$ and the next departure time is $\max(T,c)+a$. Times of completed preparations may be retained before the current clock; truncating them to the clock gives exactly the residual recursions above. In particular, selecting the earliest absolute completion time is valid even when several residuals vanish.
+
+If the two versions' departure times and retained completion coordinates differ in sup norm by at most $d$, their three completion coordinates after the new draw differ by at most $d+\varepsilon$. The order statistics, coordinate selection, and maximum are nonexpansive in sup norm. Consequently the new departure times differ by at most $d+2\varepsilon$ and so do the next state coordinates. At each step the waits differ by at most $2d+\varepsilon$ by the Lipschitz property of positive part. Since the coordinates agree at reset, after $k$ transitions the coordinate error is at most $2k\varepsilon$ and the next waits differ by at most $(4k+1)\varepsilon$.
+
+The stop-loss function $w\mapsto(w-1)^+$ is $1$-Lipschitz. Therefore in stationarity, for $j=C,D$,
+\[
+ \left|\mathbb E(W_\varepsilon^j-1)^+
+       -\mathbb E(W_0^j-1)^+\right|
+ \le(4\mathbb E K+1)\varepsilon
+ <(20p^{-5}+1)\varepsilon.
+\]
+At $p=1/100$ and $\varepsilon=10^{-15}$ the sum of these two error bounds is less than $0.000401$. This is strictly smaller than the gap in \eqref{gap}, proving the asserted strict inequality for the continuous model. \hfill$\square$
+
+\section{Related Work}
+The example refutes the corrected universal comparison for the general $N$-station problem with $N=3$ and continuous positive durations. It neither contradicts the mean inequality proved in \cite[Section 5.2]{dpv2016} nor makes any assertion about the distinct two-station question of Vlasiou and Adan \cite{va2005}, explicitly reposed in the survey of Litvak and Vlasiou \cite[p.~21 of the arXiv version]{lv2010}. In particular, the earlier numerical single-crossing observations and the conditional Karlin--Novikoff criterion for two stations do not give the present three-station comparison. The earlier cyclic-only conference model of Perel, Dorsman and Vlasiou \cite{pdv2013} did not formulate the dynamic comparison. Subsequent work on nested sessions \cite{hbmb2018} and on shortest-queue arrivals with longest-queue service \cite{ppy2020} concerns different models and performance quantities. The source's embedded recurrences and shared sample-path coupling are used explicitly here; the new result is the strict finite-state stop-loss reversal and its quantitative continuous realization.
+
+\section*{AI Usage}
+OpenAI Dot developed the counterexample, found the finite-state stationary laws, derived the perturbation bound, and prepared the exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, all transition and balance equations, the stationary coupling and perturbation argument, and relevant prior work.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
