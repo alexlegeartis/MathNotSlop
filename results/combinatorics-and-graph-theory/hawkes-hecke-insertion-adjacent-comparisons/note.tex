@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Hecke insertion preserving all adjacent comparisons (2020)},pdfauthor={Alexey Kravatskiy}}
+\title{Hecke insertion preserving all adjacent comparisons (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a reversible correction of Hecke insertion preserving the complete sequence of adjacent comparisons. For a fixed permutation, a word descent corresponds exactly to a downward move in the recording tableau, an ascent to a rightward move, and a repetition to two consecutive labels in the same cell. The construction answers Open Problem~72 of Hawkes, first posed in 2020 and stated explicitly in the 2024 journal article. It combines compression of consecutive equal letters with the classical Garsia--Milne subtraction principle. The resulting algorithm is nonlocal: it need not preserve insertion prefixes.
+\end{abstract}
+
+\section*{Question}
+Hawkes \cite[Remark~4.37]{hawkes2020} asked for a modification of ordinary Hecke insertion that would permit a direct treatment of mixed increasing and decreasing factorizations. The version of record \cite[Open Problem~72, p.~31]{hawkes2024} gives precise requirements.
+\begin{slopquestion}
+Can Hecke insertion be reformulated as a bijection from Hecke words for a fixed permutation to the usual insertion and standard set-valued recording tableau pairs such that
+\[
+a_i>a_{i+1}\ \Longleftrightarrow\ i+1\text{ is strictly below }i,
+\]
+\[
+a_i<a_{i+1}\ \Longleftrightarrow\ i+1\text{ is strictly to the right of }i?
+\]
+\slopquestionsource{Graham Hawkes, arXiv:2010.10493v1 (2020), Remark~4.37, p.~47; Electronic Journal of Combinatorics (2024), Open Problem~72, p.~31 \cite{hawkes2020,hawkes2024}.}
+\end{slopquestion}
+Ordinary Hecke insertion gives the first comparison but not the second \cite[Proposition~7, Lemma~8 and Remark~9]{hawkes2024}. Arroyo, Hamaker, Hawkes and Pan \cite[\S7.1]{ahhp2025} later discuss the same missing consecutive-repetition property in Type~A while asking related questions in Type~C.
+
+\begin{theorem}
+There is an explicit reversible Type~A insertion procedure satisfying both comparison biconditionals of Open Problem~72. It uses ordinary Hecke insertion and its inverse, compression and expansion of runs, and a recursive alternating-path correction.
+\end{theorem}
+
+\section{Definitions and the ordinary correspondence}
+Fix $w\in S_N$. Write $X_m(w)$ for the Hecke words $a=(a_1,\ldots,a_m)$ for $w$, using the generators $1,\ldots,N-1$ of the $0$-Hecke monoid. In particular its relations include $ii=i$.
+
+Let $Y_m(w)$ be the set of pairs $(P,Q)$ in the question. Here $P$ is a strictly increasing Young tableau whose row-reading word, read row by row from bottom to top and left to right within each row, is a Hecke word for $w$. The recording tableau $Q$ has the same Young diagram, contains each integer $1,\ldots,m$ exactly once, and has a nonempty set in every cell. All entries of a cell are smaller than all entries in its right and lower neighbors. Row numbers increase downward, column numbers to the right.
+
+The ordinary Hecke insertion of Buch, Kresch, Shimozono, Tamvakis and Yong \cite[Theorem~4]{bkssty2008}, in Hawkes's row convention, supplies mutually inverse algorithms
+\[
+H_m:X_m(w)\longrightarrow Y_m(w),\qquad H_m^{-1}.
+\]
+It preserves the descent set $D$: for a word this is the set of $i$ with $a_i>a_{i+1}$, and for a recording tableau it consists of $i$ for which $i+1$ occurs in a strictly lower row than $i$. Define the equality set $E$ by $a_i=a_{i+1}$ for words and by occupation of the same cell for recording tableaux.
+
+\paragraph{The three comparisons.}
+For consecutive labels $i,i+1$ in a standard set-valued tableau, exactly one of the following occurs: the labels are in the same cell, $i+1$ is strictly below $i$, or $i+1$ is strictly to the right of $i$.
+
+Indeed, suppose their cells are $(r,c)$ and $(s,t)$. A distinct weakly northwest second cell would force $i+1<i$ by the increasing cell order. If $s>r$ and $t>c$, then the Young diagram contains $(r,t)$; every entry of this nonempty cell would be strictly between $i$ and $i+1$, which is impossible. The other configurations give exactly one of the two strict coordinate comparisons or equality of the cells. Thus preservation of $D$ and $E$ is equivalent to preservation of all three comparisons.
+
+\section{Compression and expansion}
+Let $L=(L_1,\ldots,L_k)$ be the lengths of the maximal consecutive runs of equal letters of a word in $X_m(w)$. Compress each run to one letter, obtaining a word in $X_k(w)$ with no adjacent equal letters. The monoid product does not change, by idempotence. Put $b_0=0$ and $b_j=L_1+\cdots+L_j$. Descents occur at exactly those boundaries $b_j$ for which $j$ is a descent of the compressed word.
+
+Likewise, partition the label sequence $1,\ldots,m$ of $Q$ into maximal consecutive runs lying in a single cell, retaining their lengths $L$. Replace every label in run $j$ by the single label $j$, without changing $P$. The compressed recording tableau has $k$ labels, every cell remains nonempty, and its strict cell inequalities hold because distinct runs are relabeled in their original order and only labels in one cell are identified. No consecutive compressed labels share a cell. Descents occur at the same run boundaries as above.
+
+Conversely, from a compressed word or recording pair with no adjacent equal letters or same-cell consecutive labels, respectively, and any vector of positive lengths $L$, recover the original object by replacing letter $a_j$ by $L_j$ copies, or replacing recording label $j$ by the interval $\{b_{j-1}+1,\ldots,b_j\}$ in its cell. These operations are inverse to compression, preserve $w$, and preserve exactly the comparison at each boundary; all comparisons inside a run are equalities.
+
+\section{Corrected insertion and its inverse}
+Call a word or pair \emph{good} if its equality set is empty and \emph{bad} otherwise. We construct mutually inverse maps $F_m:X_m(w)\to Y_m(w)$ and $G_m=F_m^{-1}$ by induction on $m$, simultaneously for every $w$, preserving $D$ and $E$.
+
+For $m=0$ the correspondence is empty or the single empty object, according as $w\ne 1$ or $w=1$. For $m=1$, ordinary insertion works. Assume the assertion for all smaller lengths.
+
+\paragraph{Bad objects.}
+For a bad word, compress its equal-letter runs, retain $L$, apply $F_k$ to the compressed word, and expand its recording tableau according to $L$. Here $k<m$; the resulting shorter pair is good by induction. This defines a map $B_m$ from bad words to bad pairs. Its inverse compresses the same-cell runs of a bad recording tableau, applies $G_k$ (with $P$ unchanged during compression), and expands the resulting word according to $L$. By the compression argument, $B_m$ is a bijection and preserves $D$ and $E$.
+
+\paragraph{Good objects.}
+Starting with a good word $z$, apply ordinary insertion $H_m$. If its output is good, stop. Otherwise apply $B_m^{-1}$ to that bad pair and replace $z$ by the resulting word. Repeat. To invert the construction, start with a good pair, apply $H_m^{-1}$, and, whenever it gives a bad word, apply $B_m$ and repeat. On bad inputs use $B_m$ or $B_m^{-1}$ directly.
+
+\paragraph{Termination and invertibility.}
+Fix $m,w$ and a descent set $D$. Both fibers are finite: there are finitely many words of length $m$ in the given alphabet, and finitely many possible tableaux with at most $m$ cells, entries of $P$ in the generator alphabet and recording labels $1,\ldots,m$.
+
+On the bipartite graph of these word and tableau-pair fibers, use one edge of type $H_m$ for every ordinary insertion pair, and a second edge of type $B_m$ for every bad-word and bad-pair match, allowing parallel edges. Good vertices have degree one and bad vertices degree two. The component containing a good word is therefore a finite path. Its edges alternate between the two types. The first is an $H_m$ edge from word to pair; each subsequent visit to a word uses a $B_m$ edge, so that word is bad. The other degree-one endpoint is necessarily a good pair. This is precisely the forward algorithm just defined. Traversing the path in reverse gives its inverse. Each recursive call involves a strictly shorter length, so the complete procedure terminates.
+
+Consequently $F_m$ and $G_m$ are inverse on good objects, and $B_m$ and $B_m^{-1}$ are inverse on bad objects. All steps preserve the descent set; equality sets are empty on good objects and are retained by compression and expansion on bad objects. Induction proves the claim at every length. The three-comparison observation gives the two required biconditionals. \hfill$\square$
+
+\paragraph{Scope.}
+The algorithm uses the classical alternating subtraction of two explicit matchings; it does not enumerate the fibers or choose a matching by cardinality. A strictly increasing (respectively decreasing) contiguous block of a word corresponds directly to consecutive recording labels in strictly increasing columns (respectively rows). This supplies the two comparison requirements motivating Hawkes's question. It is not necessarily a single-pass local bumping procedure, and may revise earlier recording labels or the insertion tableau. We do not assert prefix compatibility, a running-time bound, or an analogue for shifted tableaux or Type~C insertion.
+
+\section{Related Work}
+Ordinary Hecke insertion and its descent property are the starting point \cite{bkssty2008,hawkes2024}. The alternating subtraction step is the Garsia--Milne principle \cite{garsiamilne1981}. Neither the general subtraction principle nor compression of repeated letters is new. Multiwords and related set-valued-tableau compression occur in Lam and Pylyavskyy \cite[\S3 and \S5.3]{lampylyavskyy2007}; Marberg uses deletion of repeated adjacent letters and related recording labels in shifted Hecke insertion \cite[proof of Theorem~4.4]{marberg2020}, and removal of consecutive same-block labels in defining minimal big multipermutations \cite[Definition~3.5]{marberg2024}. The new use here is the run-length preserving matching for the bad objects of ordinary Type~A Hecke insertion, which permits subtraction within each fixed descent fiber.
+
+Hawkes and Scrimshaw's factorization correspondence \cite[Proposition~3.20]{hawkescrimshaw2020} has a different, multiset-valued recording object. Huang, Shimozono and Yu \cite[Corollaries~5.9--5.10 and Remark~5.11]{huangshimozonoyu2024} give a row analogue preserving a strict column comparison. It does not preserve the full signature. For example, in their decreasing-tableau convention with input $1322$ (letter-complemented input $3122$ in the increasing convention), the first three insertions record cells $(1,1),(2,1),(1,2)$ and leave the decreasing tableau with rows $3,2$ and $1$. The last insertion of $2$ bumps the lower ejectable $1$ to the second row, where the shape is unchanged and the fourth label is recorded at $(2,1)$, by the cases in \cite[\S4]{huangshimozonoyu2024}. The adjacent letters are equal but their labels occupy distinct cells. Thus this variant supplies one orientation, not simultaneous comparison preservation.
+
+The Type~C questions in Arroyo et al.\ \cite[\S7]{ahhp2025} concern additional shifted constraints. Our result addresses the Type~A property mentioned there, not those broader questions.
+
+\section*{AI Usage}
+OpenAI Dot led the research, including the construction, proof, literature search and preparation of this note.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the original statements, the proof and the related literature. This is not a claim of formal verification or exhaustive priority clearance.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
