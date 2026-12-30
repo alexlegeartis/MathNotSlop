@@ -29,13 +29,15 @@ Finally, finitely many axis-parallel segments within the cube can connect the fi
 
 # Attainment in the square
 
+For the original class of measurable sets, this assertion already follows from the fractional attainment stated in [@ahkm2002 p. 586] and their threshold-rounding proof of Theorem 3.1 (p. 589): when $n=2$, the simplex thresholds are $t,1-t$, so an optimal fractional cover gives an integral cover of no greater width. Kellerer [@kellerer1984 Proposition 3.5, p. 425] explicitly proved attainment for Borel sets in two coordinates by the same rounding. We include the direct compactness argument, which also applies to an arbitrary subset of the square.
+
 Let a sequence of measurable integral covers have widths converging to $\tau(S)$. Their indicators lie in the unit ball of $L^2[0,1]\oplus L^2[0,1]$, up to a constant. Extract a weakly convergent subsequence. By Mazur's lemma convex combinations of tails converge strongly to a pair $(f_1,f_2)$, and a further subsequence converges almost everywhere in each coordinate. Reset both limits to one on their respective exceptional null sets. At every pair in $S$, either an exceptional coordinate is reset, or pointwise convergence and the inequality for each convex combination give $f_1(x_1)+f_2(x_2)\geq1$. Also $0\leq f_j\leq1$ and the sum of the integrals is $\tau(S)$.
 
 For $t\in[0,1]$ define $I_1(t)=\{f_1\geq t\}$ and $I_2(t)=\{f_2\geq1-t\}$. Every such pair covers $S$, and averaging their widths over uniform $t$ gives $\int f_1+\int f_2=\tau(S)$. Since each width is at least $\tau(S)$, almost every $t$ attains it. This proves the positive assertion. In dimension one, for measurable $S$, the set itself is a minimum.
 
 # Scope and prior work {#scope-and-prior-work .unnumbered}
 
-The fractional attainment fact is already stated in [@ahkm2002]; infinite hypergraph fractional matching and covering optima in a different cardinal/summed setting were treated in [@ah1992]. The rotation argument uses classical ergodicity and density of irrational rotations. The result concerns measurable coordinate sets as defined in the original paper, not single interval planks, and does not address its packed-convex conjectures.
+Fractional attainment and the planar case of the original question follow from the earlier results just described, and are not new here. Kellerer’s Example 3.4 [@kellerer1984 p. 425] gives a finite three-coordinate gap between integral and fractional covering costs, not failure to attain the integral infimum. Côté and Wang [@cotewang2026 Proposition 6] give the corresponding two-coordinate cover-value identity for closed sets in their study of upper copula capacities. Infinite hypergraph fractional matching and covering optima in a different cardinal/summed setting were treated in [@ah1992]. The impossibility of measurable two-coloring of the irrational-rotation graph, together with the existence of arbitrarily close measurable two-colorings, is classical; see Pikhurko [@pikhurko2021 Example 1.1 and §9]. The contribution here is the weighted six-cycle encoding of that obstruction into the coordinate-plank problem in dimension three, with the connected compact extension to every higher dimension and equal fractional and integral infima. The result concerns measurable coordinate sets as defined in the original paper, not single interval planks, and does not address its packed-convex conjectures.
 
 # AI Usage {#ai-usage .unnumbered}
 
@@ -43,4 +45,4 @@ OpenAI Dot developed the weighted cycle and rotation construction, the square at
 
 # AI Reviewers {#ai-reviewers .unnumbered}
 
-An independent OpenAI reviewer checked the original statement and the dimension classification, including the weight gap, approximation, connected extension, fractional equality, and threshold rounding.
+An independent OpenAI reviewer checked the original statement and the dimension classification, including the weight gap, approximation, connected extension, fractional equality, and threshold rounding. A subsequent independent review on 30 December 2026 rechecked the mathematics and the earlier planar and measurable-coloring results.

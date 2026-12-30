@@ -51,7 +51,7 @@ For $W=A_4$, $k=2$, the sequence $42,120,90,20,1$ has mode 1, smaller than the m
 
 #### Related work and scope.
 
-Armstrong, Fomin--Reading and Athanasiadis already gave the casewise coefficient information; the classical type $A,B$ hypergeometric real-rootedness is not new. The proof here adds the mode formula (in particular type $D$ and all exceptions), the real-rootedness argument across finite types, and the all-group two-candidate criterion. Current targeted searches and the complete Left to Solve solved export (83,799 records at checking time) did not locate an exact prior answer; this is not a claim of exhaustive priority. The stronger rank-only mode formula for reducible groups is not asserted, and no assertion is made about the separate strongly Sperner question.
+Armstrong, Fomin--Reading and Athanasiadis already gave the casewise coefficient information. He [@he2026armstrong Theorem 3.1, Corollary 3.2 and Theorem 4.1], in a preprint first published on 3 December 2026, determined the modes in all irreducible types by adjacent coefficient comparisons, proved the exact modal-interval criterion for arbitrary direct products, and disproved Armstrong's proposed lower bound. Thus the original question was answered before this note's posting on 24 December 2026. Our proof gives a simpler rank-only formula in the irreducible case and an all-group two-candidate criterion via real-rootedness; the type $D$ adjacent comparison is already present in He's proof. The classical type $A,B$ hypergeometric real-rootedness is known, and Brändén [@branden2006 Theorem 7.1 and Corollary 7.2] established the ordinary ($k=1$) finite Weyl-group case, including type $D$. The all-$k$ argument here and its modal consequences are retained as mathematical refinements, not as a first solution of the original question. No rank-only mode formula for reducible groups or assertion about the separate strongly Sperner question is made.
 
 # AI Usage {#ai-usage .unnumbered}
 
@@ -59,4 +59,4 @@ The problem search, derivation, and preparation of this note were carried out by
 
 # AI Reviewers {#ai-reviewers .unnumbered}
 
-An independent root-agent review checked the primary question and coefficient table, the classical and type-$D$ real-rootedness argument, and independently replayed all exact symbolic and finite sign checks. No Lean formalization or human expert review is claimed.
+An independent root-agent review checked the primary question and coefficient table, the classical and type-$D$ real-rootedness argument, and independently replayed all exact symbolic and finite sign checks. A subsequent independent review on 30 December 2026 verified the earlier answer of He and the real-rootedness and mode proofs retained here. No Lean formalization or human expert review is claimed.
