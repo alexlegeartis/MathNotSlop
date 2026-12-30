@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={q-Difference equations for eventually periodic partition ideals (1972)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{\(q\)-Difference equations for eventually periodic partition ideals (1972)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A partition ideal of finite order with a nonzero eventual translation period has a two-variable generating function satisfying a nontrivial linear homogeneous \(q\)-difference equation with polynomial coefficients. The key step is to use the finite minimal forbidden vectors of each local downset to encode even unbounded multiplicities by a finite alphabet with rational weights. This answers Problem~2 in Andrews's 1972 paper in its intended nonzero-period form. If period zero is allowed literally, a partition ideal supported on powers of two is a counterexample.
+\end{abstract}
+
+\section{The question}
+Write a partition as a finitely supported sequence \(f=(f_i)_{i\ge1}\) of nonnegative multiplicities. A partition ideal \(C\) is a lower set under coordinatewise domination. It has finite order \(k\) if every \(f\notin C\) has a restriction to a contiguous interval of \(k\) indices, set to zero outside that interval, which is not in \(C\). In the source the order is the least such positive integer.
+
+Andrews \cite{andrews1972}, p.~47, asks about
+\[
+ F_C(x,q)=\sum_{f\in C}x^{\sum_i f_i}q^{\sum_i if_i}.
+\]
+Suppose there are integers \(r,m\) such that whenever \(f\in C\) is supported on indices at least \(r\), both translated sequences \((f_{i-m})\) and \((f_{i+m})\) belong to \(C\). The source asks:
+\begin{slopquestion}
+\textquotedblleft{}Does [\(F_C(x,q)\)] satisfy a linear \(q\)-difference equation of finite order whose coefficients are polynomials in \(x\) and \(q\)?\textquotedblright{}
+\slopquestionsource{Andrews, \href{https://georgeandrews1.github.io/pdf/51.pdf\#page=38}{Partition Identities}, Adv. Math. 9 (1972), p.~47, closing Problem~2.}
+\end{slopquestion}
+The printed statement does not explicitly exclude \(m=0\). We first prove the intended assertion for \(m\ne0\), then address the zero-shift qualification. Negative \(m\) is equivalent to positive \(|m|\), since both translations are assumed.
+
+\section{The nonzero-period theorem}
+\begin{theorem}
+Under the above hypotheses with \(m\ne0\), \(F_C\) satisfies a nonzero scalar homogeneous \(q\)-difference equation with coefficients in \(\mathbb Q[x,q]\). More precisely, for a multiplicity threshold \(M\ge1\) specified below, there is such an equation of order at most \(|m|(M+1)^{k-1}\).
+\end{theorem}
+\begin{proof}
+The empty ideal is trivial. Assume \(C\) contains the empty partition, replace \(m\) by \(|m|\), extend sequences by zero at nonpositive indices, and increase \(r\) so that \(r\ge m+1\).
+
+\paragraph{Local tests.}
+For each \(j\ge1\), let \(D_j\subseteq\mathbb N_0^k\) be the downset of multiplicity vectors permitted on the interval \(j,\ldots,j+k-1\) with zero outside that interval. Ideal closure and the order assumption give
+\[
+ f\in C\quad\Longleftrightarrow\quad
+ (f_j,\ldots,f_{j+k-1})\in D_j\quad(j\ge1).
+\]
+Indeed, if \(f\notin C\), some such restricted sequence is not in \(C\). For \(j\ge r\), translating an allowed window at \(j\) to \(j+m\) and translating an allowed window at \(j+m\) back to \(j\) show that \(D_j=D_{j+m}\). Thus only finitely many distinct local downsets occur, including the exceptional initial ones.
+
+\paragraph{A finite alphabet without a bound on multiplicities.}
+The complement of a downset \(D_j\) is upward closed. By Dickson's lemma it has a finite set of minimal elements, and a vector is outside \(D_j\) exactly when it dominates one of these elements. To recall the lemma, any infinite sequence in \(\mathbb N_0\) has an infinite nondecreasing subsequence. Applying this successively to the \(k\) coordinates precludes an infinite antichain of minimal elements of \(\mathbb N_0^k\). Every element of an upward closed set dominates a minimal element by finite descent.
+
+Choose \(M\ge1\) at least as large as every coordinate of every minimal forbidden vector for the finitely many \(D_j\). With an empty forbidden list there is no restriction from that list. Put \(\tau(n)=\min(n,M)\). Then
+\[
+ a\in D_j \quad\Longleftrightarrow\quad
+ (\tau(a_0),\ldots,\tau(a_{k-1}))\in D_j .
+\]
+This holds because comparison with each minimal forbidden vector is unchanged by the cap. The symbol \(M\) represents all actual multiplicities \(M,M+1,\ldots\); the total weight charged at index \(i\) for symbol \(a\in\{0,\ldots,M\}\) is
+\[
+ w_i(a)=
+ \begin{cases}
+ (xq^i)^a,&a<M,\\
+ (xq^i)^M/(1-xq^i),&a=M.
+ \end{cases}
+\]
+In particular we have not truncated the enumerated partitions.
+
+\paragraph{Transfer through successive windows.}
+Store the last \(k-1\) capped symbols as a state, with \(d=(M+1)^{k-1}\) states; when \(k=1\) the state is empty. Start in the all-zero state. At index \(i\), append a symbol \(a\), moving to the state obtained by retaining the most recent \(k-1\) symbols. When \(i\ge k\), allow the move exactly when the completed window lies in \(D_{i-k+1}\); no full positive-index window is yet completed when \(i<k\). The weight is \(w_i(a)\). Let \(B_i(x,q)\) be the \(d\times d\) transition matrix, summing weights if distinct symbols realize the same transition.
+
+Let \(V_i(x,q)\) be the column whose entry for a specified entering state is the weighted sum of all finite-support sequences of actual counts at positions \(i,i+1,\ldots\) satisfying the completed-window tests from index \(i\) onward. It charges no weight for the entering state and tests no previously completed window. This also defines entries for unreachable states. The sum is well-defined coefficientwise because each \(q\)-degree permits only finitely many nonzero counts at positive indices. The zero tail must still pass windows crossing the last positive count; every entirely zero window is allowed. Grouping the first actual count by its capped symbol gives
+\[
+ V_i(x,q)=B_i(x,q)V_{i+1}(x,q),\qquad
+ F_C(x,q)=e_0^{\mathsf T}V_1(x,q),
+\]
+where \(e_0\) denotes the all-zero starting state.
+
+Put \(t=r+k-1\). For \(i\ge t\), the completed-window tests and all subsequent tests are \(m\)-periodic. Translation of a tail by \(m\) preserves the entering capped state and the local tests and multiplies the weight of each appended part by \(q^m\). Consequently \(V_{i+m}(x,q)=V_i(xq^m,q)\). Define
+\[
+ \begin{split}
+ V(x,q)&=V_t(x,q),\\
+ A(x,q)&=B_t(x,q)\cdots B_{t+m-1}(x,q),\\
+ P(x,q)&=e_0^{\mathsf T}B_1(x,q)\cdots B_{t-1}(x,q).
+ \end{split}
+\]
+We have
+\[
+ V(x,q)=A(x,q)V(xq^m,q),\qquad
+ F_C(x,q)=P(x,q)V(x,q).
+\]
+The finite prefix product handles the initial exceptional conditions, also those crossing the entry into the periodic tail.
+
+\paragraph{Elimination.}
+Work over \(\mathbb Q(x,q)\); the series and all finite negative shifts in \(x\) are in \(\mathbb Q((q))[[x]]\), with rational row identities interpreted in \(\mathbb Q((q))((x))\). Iterating the last vector identity gives
+\[
+ F_C(xq^{-jm},q)=R_j(x,q)V(x,q),\quad 0\le j\le d,
+\]
+where \(R_0=P(x,q)\) and, for \(j\ge1\),
+\[
+ R_j=P(xq^{-jm},q)
+       A(xq^{-jm},q)\cdots A(xq^{-m},q).
+\]
+The \(d+1\) rows lie in a \(d\)-dimensional vector space over \(\mathbb Q(x,q)\). Hence some nonzero rational linear combination vanishes. Clearing denominators, substituting \(xq^{dm}\) for \(x\), and multiplying by a power of \(q\) if necessary yields polynomials \(p_j(x,q)\), not all zero, with
+\[
+ \sum_{j=0}^{d}p_j(x,q) F_C(xq^{jm},q)=0.
+\]
+No inversion of \(A\) is required. The order as an equation in the unit \(q\)-shift is at most \(md\).
+\end{proof}
+
+\section{The zero-shift qualification}
+If the printed hypothesis allows \(m=0\), it is vacuous. Take the order-one ideal of partitions using only parts in \(S=\{2^n:n\ge0\}\), with unlimited multiplicities. Its generating series is
+\[
+ G(x,q)=\prod_{s\in S}(1-xq^s)^{-1}.
+\]
+Suppose \(\sum_{j=0}^J p_j(x,q)G(xq^j,q)=0\), where \(p_J\ne0\). Negative shifts, if permitted, can first be removed by substitution. Select \(0<q_0<1\) with \(p_J(x,q_0)\) not identically zero. Absolute convergence near \(x=0\) specializes the formal relation to an analytic one. Since \(\sum_{s\in S} q_0^s<\infty\), the reciprocal product is entire with distinct simple zeros precisely at \(x=q_0^{-s}\), and \(G(x,q_0)\) is meromorphic with simple poles there.
+
+Take arbitrarily large \(s\in S\) with no other element of \(S\) within distance \(J\). Also \(p_J(q_0^{-s-J},q_0)\ne0\) for all but finitely many such \(s\). At \(x=q_0^{-s-J}\), the \(J\)-th summand has a pole while the others are holomorphic: for \(j<J\) a pole would require \(s+J-j\in S\). This contradicts the meromorphic identity. Thus the literal zero-shift version is false. This example has no nonzero eventual period, so it leaves the preceding theorem intact.
+
+\section{Related work}
+Andrews's order-one product theorem and the theory of linked partition ideals are classical \cite{andrews1972,andrews1974,andrews1976}. In particular, the latter theory gives finite homogeneous \(q\)-difference equations for linked ideals with a finite set of actual small-part tails (Theorem~8.11 of \cite{andrews1976}). Chern and Li \cite{chernli2020} develop this framework, and Takigiku and Tsuchioka \cite{takigiku2024} allow regular forbidden languages over a finite alphabet of actual small-part partitions (Definition~3.8, Theorems~1.5 and 3.14 in their preprint). These results cover the bounded-multiplicity setting; we do not claim a new general finite-state elimination method.
+
+Bartholdi \cite{bartholdi2026}, \S3.2 and \S3.5, provides a more general holonomic framework for regular languages of partition-boundary words. His window lemma (Lemma~3.1) assumes bounded constrained multiplicities, while entirely unconstrained colours can be read without counting them. Once a regular boundary language is available, the pure \(x\)-shift equation for its normal symbol can be specialized in the largest-part marker at \(1\), after removing a common vanishing polynomial factor if necessary. Thus regular-language \(q\)-holonomicity itself is already known. The finite-order and periodic hypotheses here do not imply bounded multiplicities: for example, the ideal given by \(f_if_{i+1}=0\) allows arbitrarily many copies of one part but imposes a neighbouring constraint. The finite forbidden-vector argument above is what extends the construction to arbitrary such downsets. Equivalently, one can feed their boundary language to Bartholdi's framework by storing capped, rather than actual, multiplicities. The rational transfer gives an explicit order bound directly.
+
+Our result concerns the closing Problem~2 of \cite{andrews1972}; it does not classify the generating functions of all partition ideals or address the other closing problems.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite forbidden-pattern construction, transfer proof, and zero-shift counterexample.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot agent independently reviewed the original question, mathematical proof, and relevant literature.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -27,6 +27,7 @@ Only a complete solution of the original question, independently checked for mat
 - `retrospective.jsonl`: explicitly incomplete historical reconstruction.
 - `event.schema.json`: normalized event specification.
 - `summarize.py`: reproducible counts and ratios, excluding retrospective entries.
+- `significance.py`: daily current-rating distributions by displayed note date, and separately by first observed prospective verified full publication of each canonical question where the note is linked to the supplied catalogue snapshot. Run `python statistics/significance.py /path/to/catalogue.json` against a matching source snapshot. Missing publication links, undated entries and rating calibration are explicit limitations; do not infer compute-hour productivity from incomplete timing logs.
 
 Events use UTC timestamps and pseudonymous research lanes. Do not copy private chats, hidden instructions, raw working notes, credentials, or personal account data. Only bibliographic identifiers, concise mathematical outcomes, non-sensitive reasons and public note references enter the public dataset.
 
