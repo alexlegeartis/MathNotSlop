@@ -4,7 +4,7 @@
 
 **Question.** [Erdős (1979, p. 77)](https://www.numdam.org/item/AST_1979__61__73_0/) asked for a criterion for the multiples of an arbitrary sequence to have density one ([#691](https://www.erdosproblems.com/691)).
 
-**Scope.** Corollary 6 gives an alternative signed gcd-energy criterion. The size restriction on each least common multiple depends on the largest generator used to form it. [Howe, Huffman, Kohlmeyer and Kruer (November 2026), Theorem 1.1](https://hexagonmath.org/pdf/2611.00747v1) previously gave a criterion using divisor-closed families.
+**Scope and priority.** The underlying inverse-matrix union bound is due to [Gallot (1966)](https://doi.org/10.2307/3212139) and [Kounias (1968)](https://doi.org/10.1214/aoms/1177698049). The contribution here is the sharp uniform approximation error and the resulting generator-relative signed gcd-energy criterion, rather than the inverse-matrix bound itself. [Howe, Huffman, Kohlmeyer and Kruer (November 2026), Theorem 1.1](https://hexagonmath.org/pdf/2611.00747v1) had already given a criterion for Behrend sequences using divisor-closed families. Corollary 6 is an alternative answer to the historical question, not its first resolution.
 
 **Status:** Unconditional proof. Not formalized in Lean.
 

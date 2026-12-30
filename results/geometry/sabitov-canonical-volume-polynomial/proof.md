@@ -3,11 +3,11 @@
 For a fixed oriented triangulation $T$, assign the vertices variable positions $x_i\in\mathbb R^3$. Write $$L_{ij}=\|x_i-x_j\|^2,\qquad
  V(x)=\frac16\sum_{(i,j,k)\in T}\det(x_i,x_j,x_k),$$ where the sum uses each oriented triangle once. The latter is the generalized signed volume. Translating all positions does not change it: in the change of the determinant sum, each edge term cancels with the term from its other incident face. Sabitov proved that $V^2$ obeys a monic polynomial whose coefficients are polynomials in the squared edge lengths (Sabitov 1998). In genus zero Astrelin and Sabitov (Astrelin and Sabitov 1999) proved that the minimum relation degree, even allowing nonmonic relations, is attained by a unique monic polynomial, which divides every relation.
 
-Sabitov posed the positive-genus question by 2007 (Sabitov 2007), and it appeared in print as Problem 9 in 2010:
+Sabitov explicitly left existence and uniqueness of the canonical polynomial for positive genus open in 2004 (Sabitov 2004, p. 205, after Theorem 2). He returned to the question in 2007 (Sabitov 2007), and formulated it as Problem 9 in 2010:
 
 > “For polyhedra of arbitrary topological type, prove that such a canonical volume polynomial does exist and is unique.” *Sabitov, Problem 9 in Alexandrov et al. (Alexandrov et al. 2010)*
 
-In the notation $R=\mathbb Q[L_{ij}:ij\in E(T)]\subset\mathbb Q[x]$, an exact relation is a nonzero polynomial $P(Z)\in R[Z]$ such that $P(V(x)^2)$ is identically zero. Here $Z$ is a formal variable. The coefficient ring $R$ already identifies any two polynomials in edge variables that agree after substituting their squared-length expressions. Sabitov (Sabitov 2011, sec. 12, Remark 2) noted that without this identification mere edge identities destroy uniqueness. The example below shows a different obstruction inside $R$.
+In the notation $R=\mathbb Q[L_{ij}:ij\in E(T)]\subset\mathbb Q[x]$, an exact relation is a nonzero polynomial $P(Z)\in R[Z]$ such that $P(V(x)^2)$ is identically zero. Here $Z$ is a formal variable. The coefficient ring $R$ already identifies any two polynomials in edge variables that agree after substituting their squared-length expressions. Sabitov (Sabitov 2011, sec. 12, Remark 2) noted that without this identification mere edge identities destroy uniqueness. The example below shows a different obstruction inside $R$. The same existence question recurs in Sabitov (2011, sec. 12, Question 1). The counterexample does not address the broader task in his sec. 23, item 5, of finding a replacement definition or construction for positive genus.
 
 
 
@@ -63,7 +63,7 @@ Alexandrov, Victor, Hiroshi Maehara, Anatoliy D. Milka, Idzhad Kh. Sabitov, Bern
 
 
 
-Astrelin, Alexander V., and Idzhad Kh. Sabitov. 1999. “A Canonical Polynomial for the Volume of a Polyhedron.” *Russian Mathematical Surveys* 54 (2): 430–31. <https://doi.org/10.1070/RM1999V054N02ABEH000136>.
+Astrelin, A. V., and Idzhad Kh. Sabitov. 1999. “A Canonical Polynomial for the Volume of a Polyhedron.” *Russian Mathematical Surveys* 54 (2): 430–31. <https://doi.org/10.1070/RM1999V054N02ABEH000136>.
 
 
 
@@ -80,6 +80,8 @@ Sabitov, Idzhad Kh. 1998. “The Volume as a Metric Invariant of Polyhedra.” *
 
 
 
+
+———. 2004. “Solution of Polyhedra.” *Bulletin of the Brazilian Mathematical Society, New Series* 35 (2): 199–210. <https://doi.org/10.1007/s00574-004-0011-1>. [Full text, p. 205](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/em/docs/boletim/vol352/v35-2-a4-2004.pdf#page=7).
 
 ———. 2007. “Contribution A.13, Item 2, to the AIM Workshop Rigidity and Polyhedral Combinatorics.” <https://aimath.org/WWN/polyhedralcomb/polyhedralcomb.pdf#page=8>.
 

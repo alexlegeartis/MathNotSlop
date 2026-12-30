@@ -33,7 +33,7 @@
 \usepackage{slopnote}
 \begin{document}
 \begin{abstract}
-For a finite set $F\subseteq[1,N]\cap\N$, we approximate the density of the integers divisible by a member of $F$ using the gcd matrix on least common multiples of subfamilies of $F$ up to $N^u$. We prove that the worst additive error has logarithm $-u(\log u+\log\log u-1+o(1))$ as $u\to\infty$, uniformly over $N$ and $F$. The primes in $(\sqrt N,N]$ give a matching lower bound. We give a finite estimate with explicit constants and deduce a criterion for Behrend sequences in which each permitted least common multiple is bounded in terms of its own generators.
+For a finite set $F\subseteq[1,N]\cap\N$, we approximate the density of the integers divisible by a member of $F$ using the gcd matrix on least common multiples of subfamilies of $F$ up to $N^u$. We prove that the worst additive error has logarithm $-u(\log u+\log\log u-1+o(1))$ as $u\to\infty$, uniformly over $N$ and $F$. The primes in $(\sqrt N,N]$ give a matching lower bound. We give a finite estimate with explicit constants and deduce a criterion for Behrend sequences in which each permitted least common multiple is bounded in terms of its own generators. The underlying union bound is classical (Gallot–Kounias), and the Behrend-sequence criterion is an alternative to the earlier criterion of Howe, Huffman, Kohlmeyer and Kruer (November 2026).
 \end{abstract}
 \maketitle
 
@@ -63,7 +63,9 @@ One explicit estimate, with no asymptotic qualification, is $\Delta(256)<10^{-6}
 
 There is a distinction between removing the cutoff and controlling the error it incurs. With all least common multiples admitted, inclusion--exclusion gives the full indicator exactly. Our assertion concerns a finite matrix of order at most $N^u$, independently of the size of $\lcm F$. For fixed additive tolerance one may even take the order polynomial in $|F|$: discard generators larger than $2|F|/\varepsilon$, losing at most $\varepsilon/2$ by the union bound, and take $u$ such that $\Delta(u)\le\varepsilon/2$. The retained least common multiples can be listed by adjoining one generator at a time, retaining distinct values below the cutoff. No discarded value can re-enter at a later step. This gives a polynomial-size test, not a claim of practical running time at the displayed constant.
 
-Erd\H{o}s asked for conditions on $A$ characterizing $d(M_A)=1$ \cite[p.~77]{E79}. Davenport and Erd\H{o}s \cite{DE} give a criterion using the densities of finite prefixes; see also Hall and Tenenbaum \cite{HT} and Tenenbaum \cite{T}. Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} gave a different criterion in November 2026, using intersection with nested divisor-closed families. Section~\ref{sec:cor} gives an alternative answer to Erd\H{o}s's question by deducing a signed gcd-energy criterion from the finite estimate. It imposes a size restriction relative to the largest generator actually used, so appending unrelated larger generators cannot enlarge the allowed cutoff for a fixed subfamily.
+Erd\H{o}s asked for conditions on $A$ characterizing $d(M_A)=1$ \cite[p.~77]{E79}. Davenport and Erd\H{o}s \cite{DE} give a criterion using the densities of finite prefixes; see also Hall and Tenenbaum \cite{HT} and Tenenbaum \cite{T}. Howe, Huffman, Kohlmeyer and Kruer \cite[Theorem 1.1]{HHKK} had already answered the general question in November 2026, using intersection with nested divisor-closed families. Section~\ref{sec:cor} gives an alternative answer to Erd\H{o}s's question by deducing a signed gcd-energy criterion from the finite estimate. It imposes a size restriction relative to the largest generator actually used, so appending unrelated larger generators cannot enlarge the allowed cutoff for a fixed subfamily.
+
+
 
 \section{Projection and interpolation}
 Put $L_p=\lfloor\log N/\log p\rfloor$ for $p\le N$. On the finite product of the chains $\{0,\ldots,L_p\}$ take independent coordinates $\Z_p$ with
@@ -71,6 +73,8 @@ Put $L_p=\lfloor\log N/\log p\rfloor$ for $p\le N$. On the finite product of the
  \prob(\Z_p\ge k)=p^{-k}\quad(0\le k\le L_p).
 \]
 Thus $Z=\prod_{p\le N}p^{\Z_p}$ describes the prime valuations of an integer truncated at the indicated levels: this follows by taking the integer uniformly modulo $\prod_{p\le N}p^{L_p}$ and applying the Chinese remainder theorem. Put $f(z)=\bfone_{\exists a\in F:\ a\mid z}$ for any $z$ in this divisor lattice. We have $\E f(Z)=\delta(F)$.
+
+The quantity $R(D)$ is the Gallot--Kounias lower bound on the probability of a union \cite{Kounias,Gallot}. In fact, for the events $E_d=\{d\mid Z\}$, write $p_d=\prob(E_d)=1/d$ and $Q_{de}=\prob(E_d\cap E_e)=1/\lcm(d,e)$. Kounias's formula is $p^{\mathsf T}Q^{-1}p$ \cite[Theorem 1.1, Eq.~(5)]{Kounias}; diagonal rescaling makes this exactly $R(D)$. Lemma~\ref{lem:proj} records the corresponding projection error in the valuation model, for use in analyzing the effect of the cutoff.
 
 \begin{lemma}\label{lem:proj}
 For any subset $D$ of the nonempty-subfamily least common multiples, the squared distance in $L^2$ from $f$ to the span of $\{d\bfone_{d\mid Z}:d\in D\}$ is $\delta(F)-R(D)$.
@@ -307,7 +311,7 @@ For $J\le j<k\le K$ such that $N_j<N_k^{1/u_k}$, the variables $J_j,J_k$ depend 
 \begin{proof}[Proof of Corollary~\ref{cor:criterion}]
 Suppose first that $1\notin A$ and the weights exist. For any finite support $D$ of such weights let $V=\sum_{d\in D}w_d d\bfone_{d\mid Z}$ in a sufficiently large product model. Its mean is one, its second moment is at most two, and it vanishes outside $M_D$. Thus $\delta(D)\ge1/2$ by Cauchy--Schwarz. Also $M_D\subseteq M_A$. Repeating with $y$ larger than every prime already used produces arbitrarily many events on pairwise disjoint prime sets. These are independent by the Chinese remainder theorem. Therefore the lower density of $M_A$ is at least $1-2^{-k}$ for every $k$.
 
-Conversely, suppose $d(M_A)=1$, with $1\notin A$. For fixed $Y$, let $A_Y$ be the elements of $A$ with all prime factors exceeding $Y$. The set $M_{A_Y}$ still has density one. Indeed, among the positive integers coprime to $\prod_{p\le Y}p$ only such generators can contribute. More precisely, take finite prefixes of $A$ whose multiples have density arbitrarily close to one, using Davenport--Erd\H{o}s \cite{DE}. Conditional on avoiding those finitely many primes, an event of fixed positive probability, the omitted mass tends to zero. This conditional density for the retained generators equals their unconditional density by the Chinese remainder theorem.
+Conversely, suppose $d(M_A)=1$, with $1\notin A$. For fixed $Y$, let $A_Y$ be the elements of $A$ with all prime factors exceeding $Y$. The set $M_{A_Y}$ still has density one, a standard fact about Behrend sequences (see also Bettin \cite[proof of Proposition A.5]{BVB}). Indeed, among the positive integers coprime to $\prod_{p\le Y}p$ only such generators can contribute. More precisely, take finite prefixes of $A$ whose multiples have density arbitrarily close to one, using Davenport--Erd\H{o}s \cite{DE}. Conditional on avoiding those finitely many primes, an event of fixed positive probability, the omitted mass tends to zero. This conditional density for the retained generators equals their unconditional density by the Chinese remainder theorem.
 
 Fix $y$ and take $Y=N_{J-1}>y$ with $J$ arbitrarily large. Choose a finite $F\subseteq A_Y$ with $\delta(F)>1-1/J$. All its generators exceed $Y$. Lemma~\ref{lem:dyadic} gives a function $P=\sum_d \gamma_d d\bfone_{d\mid Z}$ supported on the allowed indices with $\|P-1\|_2=o(1)$. Thus $\E P\to1$ and $\E P^2\to1$. The weights $w_d=\gamma_d/\E P$ satisfy \eqref{eq:criterion} for large $J$. Both directions work with the stated replacement of the constant two.
 \end{proof}
@@ -328,14 +332,26 @@ For finitely supported weights on the generators themselves with sum one, let $s
 \]
 Here $\sum_{p\in P_j}z_p=m_j s_j$, and no positivity of the weights is needed. If only blocks $j\ge J$ occur, the last expression is at least $(6\sum_{j\ge J}1/m_j)^{-1}\to\infty$. The enlarged support in Corollary~\ref{cor:criterion} therefore matters, even with signed weights. This example makes no assertion about optimality of $c$.
 
+\section*{Related Work}
+The logarithmic scale in \eqref{eq:main} is familiar from the classical Dickman--de Bruijn estimate \cite[Eq.~(1.8)]{dB} and estimates for the linear sieve \cite[Eq.~(2.11)]{I}. Theorem~\ref{thm:main} concerns a different quantity: the supremum of the error of the truncated gcd-matrix bound over arbitrary finite generator sets and cutoffs $N$. Its uniform estimate, matching lower bound and generator-relative consequence are the focus of this note.
+
 \section*{AI Usage}
 OpenAI Dot developed and checked the argument and drafted the note for Math Not Slop. Alexey Kravatskiy directs the project and curates its results.
 
+\section*{AI Reviewers}
+An independent OpenAI Dot review on 30 December 2026 checked the proof, historical statement and related literature. The review identified the classical Gallot--Kounias attribution and recommended clarifying the scope of the quantitative result.
+
+\clearpage
 \begin{thebibliography}{99}
-\bibitem{DE} H. Davenport and P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1936-04.pdf}{On sequences of positive integers}, Acta Arith. \textbf{2} (1936), 147--151.
+\bibitem{DE} H. Davenport and P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1936-04.pdf}{On sequences of positive integers}, Acta Arith. \textbf{2} (1936), 147--151. \href{https://doi.org/10.4064/aa-2-1-147-151}{doi:10.4064/aa-2-1-147-151}.
 \bibitem{E79} P. Erd\H{o}s, \href{https://www.numdam.org/item/AST_1979__61__73_0/}{Some unconventional problems in number theory}, Ast\'erisque \textbf{61} (1979), 73--82.
 \bibitem{HT} R. R. Hall and G. Tenenbaum, \href{https://tenenb.perso.math.cnrs.fr/PPP/Behrend.pdf}{On Behrend sequences}, Math. Proc. Cambridge Philos. Soc. \textbf{112} (1992), 467--482.
-\bibitem{HHKK} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \href{https://hexagonmath.org/pdf/2611.00747v1}{A divisor-closed criterion for Behrend sequences}, Hexagon 2611.00747v1 (November 2026), Theorem 1.1.
-\bibitem{T} G. Tenenbaum, \href{https://arxiv.org/abs/1908.00488}{Some of Erd\H{o}s' unconventional problems in number theory, thirty-four years later}, arXiv:1908.00488 (2019), pp.~15--17.
+\bibitem{HHKK} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \href{https://hexagonmath.org/pdf/2611.00747v1}{A divisor-closed criterion for Behrend sequences}, Hexagon 2611.00747v1 (November 2026).
+\bibitem{T} G. Tenenbaum, \href{https://doi.org/10.1007/978-3-642-39286-3_23}{Some of Erd\H{o}s' unconventional problems in number theory, thirty-four years later}, \emph{Erd\H{o}s Centennial}, Bolyai Soc. Math. Stud. \textbf{25} (2013), 651--681; corrected version \href{https://arxiv.org/abs/1908.00488v1}{arXiv:1908.00488v1} (2019).
+\bibitem{Kounias} E. G. Kounias, \href{https://doi.org/10.1214/aoms/1177698049}{Bounds for the probability of a union, with applications}, Ann. Math. Statist. \textbf{39} (1968), 2154--2158.
+\bibitem{Gallot} S. Gallot, \href{https://doi.org/10.2307/3212139}{A bound for the maximum of a number of random variables}, J. Appl. Probab. \textbf{3} (1966), 556--558.
+\bibitem{dB} N. G. de Bruijn, \href{https://pure.tue.nl/ws/files/2416706/597496.pdf\#page=3}{The asymptotic behaviour of a function occurring in the theory of primes}, J. Indian Math. Soc. (N.S.) \textbf{15} (1951), 25--32.
+\bibitem{I} H. Iwaniec, \href{https://doi.org/10.4064/aa-36-2-171-202}{Rosser's sieve}, Acta Arith. \textbf{36} (1980), 171--202.
+\bibitem{BVB} T. Browning and M. Verzobio (with an appendix by S. Bettin), \href{https://doi.org/10.1112/mtk.12269}{Strong divisibility sequences and sieve methods}, Mathematika \textbf{70} (2024), e12269; \href{https://arxiv.org/abs/2402.19301}{arXiv:2402.19301}.
 \end{thebibliography}
 \end{document}

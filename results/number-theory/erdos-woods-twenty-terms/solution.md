@@ -4,11 +4,11 @@ Alexey Kravatskiy
 16 December 2026  
 Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).
 
-**Theorem.** If $x,y$ are positive integers and $\operatorname{rad}(x+i)=\operatorname{rad}(y+i)$ for $0\le i<20$, then $x=y$. Here $\operatorname{rad}(n)$ is the product of the distinct primes dividing $n$, with $\operatorname{rad}(1)=1$.
+**Theorem (conditional on the weighted Progressions theorem stated in OpenAI's manuscript of 14 December 2026).** If $x,y$ are positive integers and $\operatorname{rad}(x+i)=\operatorname{rad}(y+i)$ for $0\le i<20$, then $x=y$. Here $\operatorname{rad}(n)$ is the product of the distinct primes dividing $n$, with $\operatorname{rad}(1)=1$.
 
-Thus distinct starts can match for at most 19 terms. This is a sufficient length for the conjecture in [Woods’s 1981 thesis](https://web.stanford.edu/group/cslipublications/cslipublications/site/9781575867236.shtml), following [Erdős’s 1963 question](https://static.renyi.hu/~p_erdos/1963-14.pdf#page=46) about two consecutive terms. The result does not decide the stronger [three-term question](https://www.erdosproblems.com/850) or say that 20 is optimal.
+Thus distinct starts can match for at most 19 terms. This is a sufficient length under the stated external input for the conjecture in [Woods’s 1981 thesis](https://web.stanford.edu/group/cslipublications/cslipublications/site/9781575867236.shtml), following [Erdős’s 1963 question](https://static.renyi.hu/~p_erdos/1963-14.pdf#page=46) about two consecutive terms. The result does not decide the stronger [three-term question](https://www.erdosproblems.com/850) or say that 20 is optimal.
 
-[Balasubramanian, Shorey and Waldschmidt (1989), §4](https://doi.org/10.1007/BF01952052), and [Lebowitz-Lockard (2025), Theorem 4](https://arxiv.org/abs/2507.09899v1), give bounds depending on a starting integer. The 1989 paper also reports a bound of 20 matching terms from a version of Hall’s conjecture. The ordinary $abc$ conjecture implies finiteness of three-term exceptions by [Balasubramanian, Langevin, Shorey and Waldschmidt (1996), Proposition 1](https://doi.org/10.1007/BF01308722), and hence already implies existence of a sufficient length. [Shorey and Tijdeman (2016), Theorem 9.1](https://arxiv.org/pdf/1612.05438#page=13), exclude three matching terms under Baker’s stronger explicit $abc$ conjecture; [Althöfer and Müller (2026)](https://arxiv.org/abs/2612.20200v1) revisit that case. Here we use the weighted progression inequality to give an explicit length.
+[Balasubramanian, Shorey and Waldschmidt (1989), §4](https://doi.org/10.1007/BF01952052), and [Lebowitz-Lockard (2025), Theorem 4](https://arxiv.org/abs/2507.09899v1), give bounds depending on a starting integer. The 1989 paper also reports a bound of 20 matching terms from a version of Hall’s conjecture. The ordinary $abc$ conjecture implies finiteness of three-term exceptions (Langevin, as recalled in [Waldschmidt (2004), §2.1, Conjecture 2.2](https://arxiv.org/abs/math/0312440v2); see also [Balasubramanian, Langevin, Shorey and Waldschmidt (1996), Proposition 1, p. 297](https://doi.org/10.1007/BF01308722) with steps $d=d'=1$), and hence already implies existence of a sufficient length. OpenAI's [abc manuscript](https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026) was dated 11 December and publicly released 12 December 2026, before this note. Its qualitative consequence is not a new historical-question resolution here. [Shorey and Tijdeman (2016), Theorem 9.1](https://arxiv.org/pdf/1612.05438#page=13), exclude three matching terms under Baker’s stronger explicit $abc$ conjecture; [Althöfer and Müller (2026)](https://arxiv.org/abs/2612.20200v1) revisit that case. Here we use the announced weighted progression inequality to give the explicit length 20. The deduction and the exact residue certificate are checked below; the external inequality itself has not been independently verified in this review. [OpenAI's Lean scope statement](https://github.com/openai/math/blob/main/lean/docs/385.md) does not cover the main results of its powerful-progressions paper.
 
 ## 1. Lower bound for the later start
 
@@ -23,7 +23,7 @@ $$
 
 ## 2. The weighted inequality
 
-For $D=1$, parameter $b=\sqrt3$, and integer $N>1$, OpenAI’s [weighted Progressions theorem, 14 December 2026, pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13000-L13040) states
+For $D=1$, parameter $b=\sqrt3$, and integer $N>1$, OpenAI’s [weighted Progressions theorem, 14 December 2026, pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L13000-L13040) states the external input used in this reduction:
 $$
  A_0\log W_*(N)<C(v_2(N))+Y_0\log P_1(N)+K_0\log P_1(N^2-1).
 $$
@@ -78,9 +78,11 @@ This contradiction proves the theorem.
 
 The residue enumeration, exact inequalities, and primorial comparison are certified by exact arithmetic. The computation enumerates residue sets, not pairs of starting integers.
 
-## Subsequent Work (22 December 2026)
+## Related Work and Subsequent Results
 
-[justin, Hexagon 2612.04228v2 (19 December 2026)](https://hexagonmath.org/2612.04228v2) reports a stronger result: four consecutive positions suffice, even under one-sided prime-support containment. The manuscript derives the claimed radical bound using OpenAI’s independent-orders spectral height theorem and a separate finite computation. Its reported Lean checks do not cover the spectral derivation or execution of the search. If independently verified, this supersedes the block length 20 proved here. The present note records the earlier proof of 16 December, not a claim about the best current bound. Neither result settles the three-term question.
+The [18 December 2026 release of Luke Sernau's shorter Lean development](https://math.mit.edu/~drew/abc-lean/) of the Alpöge–Anonymous–Claude results includes the qualitative Erdős–Woods theorem (`erdos_woods`) and three-term finiteness (`erdos_woods_finite`), with independent machine checks reported by Andrew Sutherland. It does not give a sufficient length.
+
+[justin, Hexagon 2612.04228v2 (19 December 2026)](https://hexagonmath.org/2612.04228v2) reports a stronger result: four consecutive positions suffice, even under one-sided prime-support containment. The manuscript derives the claimed radical bound using OpenAI’s independent-orders spectral height theorem and a separate finite computation. Its reported Lean checks do not cover the spectral derivation or execution of the search. If independently verified, this supersedes the conditional block length 20 established by the reduction here. The present note records the earlier proof of 16 December, not a claim about the best current bound. Neither result settles the three-term question.
 
 ## AI Usage
 
