@@ -10,7 +10,7 @@ Let $\gamma=(\gamma_{m,n})_{m,n\ge0}$ be a complex moment sequence, represented 
 If every representing measure of $\gamma$ vanishes at zero, the map $$\mu\longmapsto\left(\int_{\mathbb C\setminus\{0\}} z^m\bar z^n\,d\mu\right)_{(m,n)\in\mathbb N_+}$$ is an affine bijection onto $\operatorname{PDE}(\gamma)$. Consequently, a complex moment sequence has a unique positive definite extension if and only if it is determinate and its unique representing measure vanishes at zero.
 :::
 
-The reverse implication is already [@css Theorem 6]. Their Proposition 5 states that if any representing measure has a positive atom at zero, there are infinitely many extensions. Their Eq. (2) and Lemma 2 state that an extension has a representing pair $(\mu,\nu)$, with $\mu$ on $\mathbb C\setminus\{0\}$ and $\nu$ on the unit circle, and $\mu+\nu(\mathbb T)\delta_0$ represents $\gamma$. The new step is injectivity under the hypothesis that all representing measures vanish at zero.
+The reverse implication is already [@css Theorem 6]. Their Proposition 5 states that if any representing measure has a positive atom at zero, there are infinitely many extensions. Their Eq. (2) and Lemma 2 state that an extension has a representing pair $(\mu,\nu)$, with $\mu$ on $\mathbb C\setminus\{0\}$ and $\nu$ on the unit circle, and $\mu+\nu(\mathbb T)\delta_0$ represents $\gamma$. Our proof establishes injectivity under the hypothesis that all representing measures vanish at zero.
 
 # Proof
 
@@ -26,7 +26,7 @@ For surjectivity, a representing pair $(\mu,\nu)$ of an extension gives the repr
 
 # Related Work
 
-The existence and representing-pair theory is classical; see [@css; @schmudgen]. The original authors established the implication under some algebraic support hypotheses and used equality of the angular projections. The all-degree signed radial conditional moment argument and the positive-functional step remove that restriction. A targeted search through December 2026 found related fiber theorems, not the same uniqueness implication.
+The existence and representing-pair theory is classical; see [@css; @schmudgen]. The original authors established the implication under some algebraic support hypotheses and used equality of the angular projections. The all-degree signed radial conditional moment argument and the positive-functional step remove that restriction. Zhao's preprint dated 7 December 2026 ([Zhao, 2026](https://doi.org/10.5281/zenodo.24914714)) states in its publicly registered abstract the same equivalence between uniqueness of the positive definite extension and determinacy with no atom at the origin. We have not been able to inspect Zhao's full proof or establish whether it also contains the affine-bijection statement above. We retain the argument given here as independently obtained; no priority claim for the equivalence is made.
 
 #### AI Usage.
 

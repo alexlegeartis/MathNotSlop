@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Orthant risk measures need not increase with the confidence level (2012)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Orthant risk measures need not increase with the confidence level (2012)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A bivariate positive loss vector with a Gaussian copula of correlation $-1/2$ provides a simultaneous counterexample to confidence-level monotonicity of the lower- and upper-orthant value-at-risk and conditional-tail-expectation vectors. The loss distribution has a strictly positive smooth density on the positive quadrant and moments of every positive order. The counterexample answers the elliptical-dependence question of Cousin and Di Bernardino and its later formulation for elliptical copulas.
+\end{abstract}
+
+\section{Original question}
+Cousin and Di Bernardino \cite{cdb2012} introduced lower-orthant multivariate value-at-risk and conditional-tail-expectation. On p.~30 of their 11 October 2012 preprint they ask, in the context of elliptical dependence,
+\begin{quote}
+whether components of our proposed measures are increasing with respect to the risk level for such dependence structures.
+\end{quote}
+They report supporting experiments with Gaussian copulas. Their April 2013 revision and published paper \cite{cdb2013} (preprint p.~22, journal p.~45) repeat the question for both orthant VaRs. The two CTEs are defined in \cite{cdb2014}; the author's presentation \cite{cousin2014}, slides 18--19 and 24, gives the definitions and the known Archimedean results. Cousin's 2015 habilitation \cite{cousin2015}, pp.~29--32, reviews all four measures and explicitly asks about other copula classes, including elliptical copulas.
+
+Write $F$ for the joint distribution function of a positive loss vector $X$ and $\bar F(x)=\mathbb P(X_1>x_1,X_2>x_2)$ for its survival function. Put $T=F(X)$ and $S=\bar F(X)$. For $0<\alpha<1$ the four vectors are
+\[
+\begin{aligned}
+ \underline{\mathrm{VaR}}_\alpha(X)&=\mathbb E[X\mid T=\alpha],
+ &\overline{\mathrm{VaR}}_\alpha(X)&=\mathbb E[X\mid S=1-\alpha],\\
+ \underline{\mathrm{CTE}}_\alpha(X)&=\mathbb E[X\mid T\ge\alpha],
+ &\overline{\mathrm{CTE}}_\alpha(X)&=\mathbb E[X\mid S\le1-\alpha].
+\end{aligned}
+\]
+The level conditional means in the VaR definitions are interpreted via densities or shrinking bands, as in the original papers. The question is whether each vector component is nondecreasing in $\alpha$ in the elliptical-copula class.
+
+\section{Counterexample}
+Let $\Phi$ and $\varphi$ be the standard normal distribution and density. Let $Z=(Z_1,Z_2)$ be standard bivariate normal with correlation $\rho=-1/2$. Define
+\[
+ p=\Phi(-6\sqrt2),\qquad c=\frac16-e^{-12/5},
+ \qquad \eta=\frac{pc}{2e^{1/2}},
+\]
+and
+\[
+ f(z)=\Phi(z-12)+\eta e^z,\qquad
+ g(z)=\Phi(z+12)+\eta e^z.
+\]
+The constants are positive: $e^{12/5}>1+12/5+(12/5)^2/2>6$.
+
+\begin{theorem}
+For $X=(f(Z_1),g(Z_2))$, the first components of the lower-orthant VaR and CTE are not nondecreasing in $\alpha$, and the second components of the upper-orthant VaR and CTE are not nondecreasing in $\alpha$. The vector $X$ has a strictly positive smooth density on $(0,\infty)^2$, a strictly increasing joint CDF in the interior in each coordinate, and finite moments of all positive orders. Its copula is Gaussian with correlation $-1/2$.
+\end{theorem}
+\begin{proof}
+Both marginal transformations have positive derivatives, limits $0$ and $+\infty$ at the respective endpoints, and smooth inverses; hence the density claim follows from the change of variables formula. They are bounded above by $1+\eta e^z$, so all positive moments are finite. The joint CDF is strictly increasing in each coordinate in the interior since its density is positive there. Copula invariance under strictly increasing marginal maps gives
+\[
+ T=F_Z(Z),\qquad S=F_Z(-Z),
+\]
+where $F_Z$ is the Gaussian joint CDF and the survival equality uses central symmetry. For an independent copy $Z'$,
+\[
+ \mathbb ET=\mathbb ES
+ =\mathbb P(Z_1-Z'_1\ge0,\ Z_2-Z'_2\ge0)=\frac16.
+\]
+Indeed, the two standardized differences have the joint distribution of $(U,-U/2+\sqrt3\,V/2)$ for independent standard normals $U,V$. The positive quadrant event is an angular sector of width $\pi/3$.
+
+\medskip
+\noindent\emph{Covariance signs.}
+Set $H(z)=\Phi(z-12)$ and let $G$ be another independent standard normal. The Gaussian variables $A=Z_1-G$ and $D=Z_2-Z'_2$ each have variance $2$ and covariance $-1/2$. Conditioning on $Z$ gives
+\[
+\begin{aligned}
+ \mathbb E H(Z_1)&=\mathbb P(A\ge12)=p,\\
+ \mathbb E[H(Z_1)T]
+ &=\mathbb P(A\ge12,Z_1-Z'_1\ge0,D\ge0)\\
+ &\le\mathbb P(A\ge12,D\ge0).
+\end{aligned}
+\]
+The conditional law of $D$ given $A=a$ is $N(-a/4,15/8)$. For $a\ge12$, its mean is at most $-3$. The Gaussian tail bound $\mathbb P(N(0,1)\ge u)\le e^{-u^2/2}$ at $u\ge0$ yields
+\[
+ \mathbb P(D\ge0\mid A=a)\le e^{-12/5}.
+\]
+It follows that $\mathrm{Cov}(H(Z_1),T)\le-pc<0$.
+
+For any $R\in[0,1]$ we have $|\mathrm{Cov}(e^{Z_i},R)|\le e^{1/2}$, since both $\mathbb E(e^{Z_i}R)$ and $\mathbb E e^{Z_i}\,\mathbb ER$ lie between $0$ and $e^{1/2}$. Consequently
+\begin{equation}
+ \mathrm{Cov}(X_1,T)\le-pc+\eta e^{1/2}=-pc/2<0. \label{eq:lower}
+\end{equation}
+By exchangeability and central symmetry,
+\[
+ \mathrm{Cov}(\Phi(Z_2+12),S)
+ =-\mathrm{Cov}(H(-Z_2),F_Z(-Z))
+ =-\mathrm{Cov}(H(Z_1),T)\ge pc.
+\]
+Thus
+\begin{equation}
+ \mathrm{Cov}(X_2,S)\ge pc-\eta e^{1/2}=pc/2>0. \label{eq:upper}
+\end{equation}
+
+\medskip
+\noindent\emph{VaR.}
+For an integrable $Y$, a bounded score $R$ and a version $m(r)=\mathbb E[Y\mid R=r]$, writing $R'$ for an independent copy of $R$ gives
+\[
+ \mathrm{Cov}(Y,R)
+ =\tfrac12\mathbb E[(m(R)-m(R'))(R-R')].
+\]
+This is nonnegative when $m$ is nondecreasing and nonpositive when $m$ is nonincreasing. Equation~\eqref{eq:lower} therefore excludes a nondecreasing first lower VaR component. Equation~\eqref{eq:upper} excludes a nonincreasing second upper conditional mean as a function of $S$, and hence a nondecreasing upper VaR as a function of $\alpha=1-S$.
+
+To check the level-set convention, note that
+\[
+ \partial_y F_Z(z,y)
+ =\varphi(y)\Phi\!\left(\frac{z-\rho y}{\sqrt{1-\rho^2}}\right)>0.
+\]
+The map $(z,y)\mapsto(z,F_Z(z,y))$ is a smooth bijection onto the region $0<t<\Phi(z)$ with positive Jacobian. Thus $(Z_1,T)$ has a positive density there and $T$ has a density positive and finite almost everywhere on $(0,1)$. Exchangeability, reflection and the marginal transformations give the corresponding density conclusions for each $(X_i,T)$ and $(X_i,S)$. If $b(t)$ is the score density and $a_i(t)$ the loss-weighted joint density integrated over the loss coordinate, both are integrable and $b>0$ almost everywhere. By Lebesgue differentiation, the density and shrinking-band conditional means agree with $a_i/b$ almost everywhere. No monotone version is possible by the covariance identities; the failure is not caused by choices on null-probability level sets.
+
+\medskip
+\noindent\emph{CTE.}
+Suppose $L(a)=\mathbb E[X_1\mid T\ge a]$ were nondecreasing. All threshold events have positive probability, and dominated convergence at $a\downarrow0$ gives $L(a)\ge\mathbb EX_1$. Since $0<T<1$ almost surely, Fubini's theorem gives
+\[
+ \mathrm{Cov}(X_1,T)
+ =\int_0^1\mathbb P(T\ge a)\bigl(L(a)-\mathbb EX_1\bigr)\,da\ge0,
+\]
+contrary to \eqref{eq:lower}. If the second upper CTE were nondecreasing in $\alpha$, then $V(a)=\mathbb E[X_2\mid S\le a]$ would be nonincreasing in $a$. Taking $a\uparrow1$ yields $V(a)\ge\mathbb EX_2$. Because $\int_0^1\mathbf1_{\{S\le a\}}\,da=1-S$,
+\[
+ \mathrm{Cov}(X_2,S)
+ =-\int_0^1\mathbb P(S\le a)\bigl(V(a)-\mathbb EX_2\bigr)\,da\le0,
+\]
+contrary to \eqref{eq:upper}. Both integral identities are justified by bounded scores and finite first moments.
+\end{proof}
+
+\section{Relation to previous work}
+The sufficient positive-dependence and Archimedean results are due to Cousin and Di Bernardino: see Proposition~2.8 and Corollaries~2.3, 3.2 and 3.3 in \cite{cdb2012}, and Proposition~2.9 and Corollary~2.5 in \cite{cdb2013}. Their quantile-transform formulas (12)--(13) in the 2013 preprint describe the marginal transformation of conditional means. H\"urlimann \cite{hurlimann2014} studies confidence monotonicity for Archimedean copulas. Molina Barreto \cite{molina2026}, equation (21) and Propositions~3--4, considers weighted scalar lower-CTE components, including a single component as a special case, and establishes the relevant monotonicity under Archimedean assumptions. The counterexample above is in a different, Gaussian-copula class. The standard Gaussian quadrant formula, copula invariance, and conditional covariance identities are not new.
+
+The result concerns the stated elliptical-copula question; it does not assert failure for every elliptical copula, for positive-correlation Gaussian copulas, or for loss distributions required to be themselves elliptically distributed with prescribed margins. It gives no characterization of all copulas satisfying monotonicity.
+
+\section*{AI Usage}
+OpenAI Dot developed the explicit Gaussian-copula construction, proved the covariance bounds and the four nonmonotonicity conclusions, and prepared the exposition.
+\section*{AI Reviewers}
+Two separate OpenAI Dot research agents independently checked the original formulations, all mathematical arguments and the relevant prior work; the second review was blinded to the first review's verdict. Neither identified a mathematical defect or an earlier exact answer in the examined literature.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
