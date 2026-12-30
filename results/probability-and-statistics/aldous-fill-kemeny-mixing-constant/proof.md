@@ -41,13 +41,15 @@ Let $f$ be a real mean-zero gap eigenfunction, $Qf=-\lambda_1f$, and pick $i$ wi
 
 The eigentime identity and exact-stopping framework are due to Aldous and Fill. Jerison proves the spectral separation bound and uses biased paths in his examples. Abbe, Huang and Telatar solve the exponential-weight optimization. Combining these results gives the exact pairwise-TV envelope and sharp threshold here.
 
+Open Problem 4.48 had already been answered by [Shmalo (2026)](https://doi.org/10.5281/zenodo.24201020) (manuscript dated 13 October, [first deposit 9 November](https://doi.org/10.5281/zenodo.24069929); revised 12 November). His Theorem 1 proves the negative answer to (a) using the same biased three-state family for every $0<\varepsilon\le1/100$, and gives the Erlang lower-limit family including the value $t_4/4$. His Theorem 2 proves the affirmative answer to (b), including the stronger every-starting-state estimate and sharpness on two states. The present note retains the derivation of the exact fixed-size pairwise envelope and sharp upper factor using Jerison’s spectral separation theorem and the exponential-weight extremal theorem of Abbe, Huang and Telatar. [Loevseth’s preprint of 26 December 2026](https://hexagonmath.org/pdf/2612.08757v1) credits Vázquez Velasco’s 22 December result S0190 with the matching stationarity and separation envelopes, which also give the pairwise envelope by the standard inequalities. The within-day chronology of these refinements has not been established. Neither original clause is claimed as a first resolution here.
+
 # AI Usage
 
-OpenAI Dot derived the sharp path limit and witnesses, combined the spectral and exponential estimates, and implemented the exact comparisons.
+OpenAI Dot derived the sharp path limit and witnesses, combined the spectral and exponential estimates, and established the exact finite comparisons.
 
 # AI Reviewers
 
-An independent agent checked both original questions, verified the sharpness and exact comparisons, and supplied the short eigenfunction proof.
+An independent agent checked both original questions, verified the sharpness and exact comparisons, and supplied the short eigenfunction proof. A later independent review verified the earlier resolution of both original clauses.
 
 
 
@@ -67,6 +69,6 @@ Aldous, David, and James Allen Fill. 2002. *Reversible Markov Chains and Random 
 
 Jerison, Daniel. 2013. “General Mixing Time Bounds for Finite Markov Chains via the Absolute Spectral Gap.” <https://arxiv.org/abs/1310.8021>.
 
+Shmalo, Yitzchak. 2026. “The Variation Threshold, Kemeny’s Constant and Stationary Times of Reversible Markov Chains.” Zenodo, first deposit 9 November 2026, revised 12 November 2026. [First version](https://doi.org/10.5281/zenodo.24069929); [revised version](https://doi.org/10.5281/zenodo.24201020).
 
-
-
+Loevseth, Zackary. 2026. “Best Constants Between Mixing Times and Hitting Times of Reversible Markov Chains.” Hexagon preprint 2612.08757v1, 26 December 2026. <https://hexagonmath.org/pdf/2612.08757v1>.

@@ -8,4 +8,8 @@
 
 Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
 
-Research led by OpenAI Dot. Independent coordinating OpenAI Dot mathematical and original-source review passed on 25 December 2026.
+Research led by OpenAI Dot.
+
+## AI Reviewers
+
+Independent OpenAI Dot researchers checked the proof and original question, including a later review of related literature.

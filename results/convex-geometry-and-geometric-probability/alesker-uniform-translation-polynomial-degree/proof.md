@@ -4,9 +4,9 @@
 
 > Is it true that the degrees of these polynomials are uniformly bounded for all K? (1999, §7, Question 1, p.1003.)
 
-Exact original source: S. Alesker, "Continuous rotation invariant valuations on convex sets," Ann. of Math. 149 (1999), 977–1005, §7 Question 1 p. 1003. https://arxiv.org/abs/math/9905204 and primary journal scan https://www2.math.ethz.ch/EMIS/journals/Annals/149_3/alesker.pdf#page=27 ; direct full-text transcription lines 1792–1797 https://studylib.net/doc/10640526/continuous-rotation-invariant-valuations-on-convex-sets . Let \(\varphi:\mathcal K^d\to\mathbb R\) be Hausdorff-continuous and a valuation, with each \(x\mapsto\varphi(K+x)\) a polynomial. Alesker asks whether their degrees are uniformly bounded in K; notes d=1 affirmative by Baire. We prove affirmative for every d, by a local determination principle for arbitrary continuous valuations, with no translation-invariance or smooth-valuation theory needed.
+The original question appears in S. Alesker, “Continuous rotation invariant valuations on convex sets,” *Annals of Mathematics* 149 (1999), 977–1005, [§7, Question 1, p. 1003](https://arxiv.org/pdf/math/9905204v1#page=27). Let $\varphi:\mathcal K^d\to\mathbb R$ be Hausdorff-continuous and a valuation, with each $x\mapsto\varphi(K+x)$ a polynomial. Alesker asks whether their degrees are uniformly bounded in $K$ and notes that for $d=1$ the answer follows by Baire’s theorem. We prove the affirmative answer for every $d$ by a local determination principle for arbitrary continuous valuations.
 
-Priority screen: actual GitHub main README blob 1e3525895e1fdf10ad0112858227b96182ffde39, length 714912 chars, no Alesker Q1 exact match. Fresh official whole LTS export 89125 rows no exact Alesker author, title, source-arXiv or pointwise/uniform translation-degree match. Exact primary, broad literature queries through 2026 (including recent Hofstätter–Knoerr 2026 "Localization of valuations and Alesker's irreducibility theorem," DOI 10.1515/crelle-2026-0104, arXiv:2510.25698, which explicitly assumes a uniform translation degree in its definition and proves a different support-localization theorem) yielded no exact prior Q1 proof. Alesker 2007 erratum (Ann Math166 p947–948) concerns quasi-smoothness and a separate monotonicity remark, not Q1. Do not claim solution of Q2 general polynomial valuation density. No absolute firstness claim. The proof does not assume that affine-smooth valuations are quasi-smooth.
+Alesker’s later smooth valuation theory, including *Theory of valuations on manifolds, I* ([arXiv:math/0503397](https://arxiv.org/abs/math/0503397)), and the localization results of Hofstätter and Knoerr ([arXiv:2510.25698v2](https://arxiv.org/abs/2510.25698v2)), concern polynomial valuations with a fixed uniform degree bound. The related support-function cutoff arguments do not give the local determination principle for arbitrary continuous valuations proved here. Alesker’s 2007 erratum concerns a separate smoothness theorem and monotonicity remark. The separate Question 2 on polynomial-density approximation is not addressed.
 
 ## The local determination principle
 
@@ -88,7 +88,13 @@ It vanishes on every translate of every K∈U by the defining polynomial degree 
 ## Additional observation (optional, not needed)
 The local principle applies to any continuous valuation regardless of pointwise polynomiality: values on all translates of any single full Hausdorff-open family determine it uniquely. It uses only support-function lattice identities, strongly convex support patch gluing with a slow logarithmic cutoff, and elementary additivity. Do not confuse this with smooth-valuation normal-cycle representation or known translation-invariant valuations' Minkowski polynomial structure.
 
-AI Usage: OpenAI Dot developed the proof, checked the literature, and prepared the note. AI Reviewers: Independent coordinating OpenAI Dot mathematical and original-source review passed on 25 December 2026.
+## AI Usage
+
+OpenAI Dot developed the proof and exposition.
+
+## AI Reviewers
+
+Independent OpenAI Dot researchers checked the mathematical proof, the original question and related literature.
 ## Related Work
 
 Alesker’s later valuations-on-manifolds framework and Hofstätter–Knoerr (2026) localization theorem address distinct settings and assume or develop uniform polynomiality. The original one-dimensional answer is credited. No exact later answer was identified; see note.tex for references.
