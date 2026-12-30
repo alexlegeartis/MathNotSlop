@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{The lower envelope of the eventwise \(L^1\) distortion model (2020)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the lower probability of every event in a finite-state neighbourhood defined by the sum of the absolute differences of all event probabilities. The optimizing distribution is obtained by capped equal decrements inside the event and equal increments outside it. An explicit finite interpolation formula then gives the lower probability at every radius, extending the small-radius formula of Montes, Miranda, and Destercke (2020). 
+\end{abstract}
+
+\section{The question}
+
+Let \(X=\{1,\ldots,n\}\), and let \(p=(p_i)_{i\in X}\) be a probability distribution. Write \(p(A)=\sum_{i\in A}p_i\).
+Montes, Miranda, and Destercke \cite[Section~4, Appendix~B.3]{mmd2020} considered the distance
+\[
+d(p,q)=\sum_{B\subseteq X}|p(B)-q(B)|.
+\]
+It is important that the sum runs over events, not only singletons. For \(\delta\geq0\), the corresponding lower probability is
+\[
+L_\delta(A)=\min\{q(A):q\text{ is a probability distribution},\ d(p,q)\leq\delta\}.
+\]
+Their Theorem~11 gives a formula when \(\delta\) is sufficiently small. Appendix~B.3 of the authors' manuscript (p.~36) asks for a closed expression for larger radii. We answer this event-probability question for all radii, allowing zero coordinates of \(p\).
+
+\section{The minimizing distribution}
+
+The cases \(A=\varnothing\), \(A=X\), and \(p(A)=0\) are immediate; their lower probabilities are \(0,1,0\), respectively, where the third case is for a proper event. Assume henceforth that \(A=\{1,\ldots,k\}\) with \(1\leq k<n\), that \(P=p(A)>0\), and put \(l=n-k\). Relabel the atoms in \(A\) so that their masses satisfy \(0\leq a_1\leq\cdots\leq a_k\).
+
+For \(0\leq t\leq P\), take \(\lambda\in[0,a_k]\) such that
+\(\sum_{i=1}^k\min(a_i,\lambda)=t\). Define \(z^*(t)\in\mathbb R^n\) by
+\begin{equation}\label{eq:z}
+z_i^*(t)=
+\begin{cases}
+-\min(a_i,\lambda),& i\in A,\\
+t/l,&i\notin A .
+\end{cases}
+\end{equation}
+The vector \(p+z^*(t)\) is a probability distribution with event mass \(P-t\). Define
+\[
+D(z)=\sum_{B\subseteq X}\left|\sum_{i\in B}z_i\right|,
+\qquad
+F(t)=D(z^*(t)).
+\]
+
+\begin{theorem}\label{thm:min}
+Among all probability distributions \(q\) with \(q(A)=P-t\), the distribution \(p+z^*(t)\) minimizes \(d(p,q)\).
+\end{theorem}
+\begin{proof}
+The function \(D\) is convex and invariant under coordinate permutations. Let \(z=q-p\) be any feasible change. If \(z_i<z_i^*\) for some \(i\in A\), feasibility \(z_i\geq-a_i\) implies \(z_i^*=-\lambda\). If the block differs from its target, there is also \(j\in A\) with \(z_j>z_j^*\geq-\lambda\), because the two block sums agree. Transfer the amount
+\[
+\epsilon=\min(z_i^*-z_i,z_j-z_j^*)>0
+\]
+from \(z_j\) to \(z_i\). The new pair satisfies \(z_i+\epsilon\leq-\lambda\leq z_j-\epsilon\), so it is a convex combination of the old pair and its transposition. Convexity and permutation invariance show that this operation cannot increase \(D\). Both coordinates move toward their feasible targets, and at least one deviation vanishes.
+
+Repeat until every coordinate of \(A\) attains its target. (If \(t=P\), they are already equal to \(-a_i\).) The same argument on \(X\setminus A\) balances its coordinates toward the common mean \(t/l\). After finitely many steps we reach \(z^*(t)\), proving \(D(z)\geq F(t)\).
+\end{proof}
+
+Since \(p\) itself is feasible at every radius, minimizing the event probability amounts to maximizing a decrease \(t\) in \([0,P]\) with \(F(t)\leq\delta\). The next section gives this maximum explicitly.
+
+\section{A finite formula for every radius}
+
+Put \(a_0=0\), \(S_j=\sum_{i=1}^{j}a_i\) (with \(S_0=0\)), and
+\[
+b_j=S_j+(k-j)a_j,\qquad 0\leq j\leq k .
+\]
+Then \(0=b_0\leq\cdots\leq b_k=P\). For \(b_j\leq t\leq b_{j+1}\), \(0\leq j<k\), we have \(\lambda=(t-S_j)/(k-j)\). The first \(j\) decrements in \eqref{eq:z} are capped by their atom masses.
+
+On this interval, for each \(C\subseteq\{1,\ldots,j\}\), \(0\leq u\leq k-j\), and \(0\leq v\leq l\), define
+\[
+M_{j,u,v}=\frac{v}{l}-\frac{u}{k-j},\qquad
+N_{j,C,u}=\frac{uS_j}{k-j}-\sum_{i\in C}a_i.
+\]
+Grouping the events according to their intersections with the capped, uncapped and complementary atoms gives
+\begin{equation}\label{eq:F}
+F(t)=
+\sum_{C\subseteq\{1,\ldots,j\}}
+\ \sum_{u=0}^{k-j}\sum_{v=0}^{l}
+\binom{k-j}{u}\binom{l}{v}
+|M_{j,u,v}t+N_{j,C,u}|.
+\end{equation}
+In particular, \(F\) is affine between consecutive points in the following finite list: the \(b_j\), and the roots \(-N_{j,C,u}/M_{j,u,v}\) with \(M_{j,u,v}\ne0\) lying strictly between \(b_j\) and \(b_{j+1}\). Sort the distinct points as
+\[
+0=\tau_0<\tau_1<\cdots<\tau_s=P,\qquad e_r=F(\tau_r),
+\]
+using \eqref{eq:F} to evaluate every \(e_r\).
+
+The function \(F\) is convex. Indeed, a convex combination of two minimizing vectors with decreases \(t_1,t_2\) is feasible for the corresponding convex combination of their decreases, and \(D\) is convex. Also \(F(0)=0\) and \(F(t)\geq2t\), since the terms for \(A\) and \(X\setminus A\) each contribute \(t\). Thus for \(0\leq t_1<t_2\leq P\),
+\[
+F(t_1)\leq(t_1/t_2)F(t_2)<F(t_2).
+\]
+The \(e_r\) are strictly increasing.
+
+\begin{theorem}\label{thm:formula}
+For every \(\delta\geq0\), the lower probability is
+\begin{equation}\label{eq:formula}
+L_\delta(A)=P-\sum_{r=0}^{s-1}(\tau_{r+1}-\tau_r)
+\frac{\min\{\max\{\delta-e_r,0\},\,e_{r+1}-e_r\}}
+{e_{r+1}-e_r}.
+\end{equation}
+A distribution attaining the lower probability is \(p+z^*(P-L_\delta(A))\).
+\end{theorem}
+\begin{proof}
+On each interval \([\tau_r,\tau_{r+1}]\), the strictly increasing \(F\) is linear in \(t\). The term in \eqref{eq:formula} is the length of the part of that interval for which \(F(t)\leq\delta\). By monotonicity those lengths sum to the largest feasible \(t\); Theorem~\ref{thm:min} then gives the result. No division by zero occurs, because duplicate breakpoints have been removed.
+\end{proof}
+
+The formula is a finite expression in the initial masses and radius, using arithmetic, comparisons, binomial coefficients and sorting; it requires neither an optimization problem nor a root search. There are
+\[
+\sum_{j=0}^{k-1}2^j(k-j+1)(l+1)
+=(l+1)(3\cdot 2^k-k-3)
+\]
+terms in the interval descriptions \eqref{eq:F}. Writing this number as \(N\), their coefficients and breakpoints can be computed by subset sums and sorted in \(O(n^2+N\log(N+1))\) arithmetic and comparison operations. A sweep over the roots, updating the slope by \(2|M_{j,u,v}|\) times its binomial weight at each sign change, obtains the endpoint values within the same bound. This counts arithmetic operations, not bit complexity. Rational inputs give rational outputs. 
+
+\section{Comparison with the small-radius formula}
+
+In the region \(0\leq t\leq ka_1\), all atoms of \(A\) are decreased by \(t/k\). Formula \eqref{eq:F} therefore reduces to \(F(t)=\varphi(n,k)t\), where
+\[
+\varphi(n,k)=\sum_{u=0}^k\sum_{v=0}^l
+\binom{k}{u}\binom{l}{v}\left|\frac{u}{k}-\frac{v}{l}\right|.
+\]
+This is exactly equation (16) of Montes, Miranda, and Destercke \cite{mmd2020}; their proof of Theorem~11, equations (21) and following, uses the uncapped equal redistribution. The new part is the constrained redistribution after one or more atom masses are exhausted, and the explicit inversion at every radius. In particular \(L_\delta(A)=P-\delta/\varphi(n,k)\) when \(\delta\leq ka_1\varphi(n,k)\).
+
+For the distribution in their Example~9, let \(p=(3/20,1/5,3/10,7/20)\), \(A=\{1,2\}\), and \(P=7/20\). Directly from \eqref{eq:z},
+\[
+F(t)=
+\begin{cases}
+6t,&0\leq t\leq3/10,\\
+8t-3/5,&3/10\leq t\leq7/20.
+\end{cases}
+\]
+For the second interval the singleton and triple contributions sum to \(4t\); the pairs \(A\) and \(X\setminus A\) give \(2t\), and the four mixed pairs give \(4(t/2-3/20)\). Consequently at \(\delta=21/10\) the largest decrease is \(27/80\), and the event lower probability is \(1/80\), whereas the clipped small-radius expression gives zero. This confirms the failure at the level of an actual event probability. The later paper of Destercke, Montes, and Miranda \cite[Section~8]{dmm2022} retains the small-radius assumption in its equation (31) and notes that event probabilities do not in general determine the credal set.
+
+The lower probability is vacuous (zero on every proper event) exactly when
+\(\delta\geq2^{n-1}(1-\min_i p_i)\). Indeed, vacuity for \(A=X\setminus\{i\}\) forces feasibility of the point mass at \(i\), and conversely all point masses suffice. Counting subsets shows that the distance from \(p\) to the point mass at \(i\) is \(2^{n-1}(1-p_i)\). This sharpens the sufficient bound \(2^{n-1}\) in the original Appendix~B.3. Neither the values on arbitrary gambles nor the extreme points of the credal set are asserted here.
+
+\section*{AI Usage}
+OpenAI Dot carried out the mathematical investigation.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent verified the original question, the constrained minimization, the interpolation formula, the example, and the relation to prior results.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
