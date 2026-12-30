@@ -1,0 +1,215 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Nonconvexity of Feller Coupling Operators (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Nonconvexity of Feller Coupling Operators (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The set of coupling operators of prescribed Feller generators need not be convex. We exhibit two rich Feller couplings of the same pair of planar Ornstein--Uhlenbeck processes, whose generators are closures on a common smooth tensor core, but whose mean has no Feller extension. Tangential noise makes the squared separation follow a scalar deterministic equation. At either endpoint the radial flow is unique and continuous in its initial condition, whereas the mean has a repelling square-root singularity that forces incompatible transition limits from the two sides. This answers Conjecture~11 of N{\"u}sken and Pavliotis (2018/2019).
+\end{abstract}
+
+\section{Original question}
+In their framework for coupled Markov chain Monte Carlo samplers, N{\"u}sken and Pavliotis~\cite{np19} prescribe one-particle Feller generators $L_i$. In Definition~6, a coupling operator $\Gamma$ is a linear operator on a domain of bounded measurable functions on the product space, annihilating the smooth compactly supported single-coordinate tests, such that $\sum_i L_i+\Gamma$, on the specified intersection of the tensor product of the marginal generator domains and $D(\Gamma)$, is closable and its closure generates a Feller process. Remark~7 explains the appropriate restriction to $C_0$ when single-coordinate tests require an extended generator. Their Assumption~1 is that the Feller processes are rich, meaning that their generator domains contain all smooth compactly supported tests, and Section~2.2 uses these tests as cores of the marginal generators. They denote the set of coupling operators by $\mathcal G$.
+\begin{slopquestion}
+Conjecture 11. The set $\mathcal G$ is convex.
+\slopquestionsource{\href{https://arxiv.org/pdf/1806.11026v1\#page=10}{N{\"u}sken and Pavliotis (2018), Conjecture 11, PDF p. 10}; \href{https://www.ma.imperial.ac.uk/~pavl/NuskenPavliotis2018.pdf\#page=11}{journal version (2019), p. 334}.}
+\end{slopquestion}
+As the authors point out, the difficulty is the generator property in the second condition. We construct two operators on the same natural domain for which precisely that property fails under averaging.
+
+\section{A pair of formal coupling operators}
+Fix two identical planar Ornstein--Uhlenbeck generators
+\[
+ Lf(x)=-x\cdot\nabla f(x)+\tfrac12\Delta f(x),
+ \qquad x\in\mathbb R^2.
+\]
+These have rich Feller semigroups and the usual smooth compact core. This also follows directly from their Gaussian semigroup
+$P_tg(x)=\mathbb E[g(e^{-t}x+\sqrt{(1-e^{-2t})/2}\,Z)]$, where $Z$ is standard planar Gaussian. Differentiating the resolvent of a smooth compact test under this formula gives bounded continuous first and second derivatives; its generator is $\lambda R_\lambda g-g$. Smooth expanding cutoffs converge in graph norm because the drift is linear and derivative cutoff terms are bounded in the outer annulus. Density of the resolvent range gives the core. The two marginals are ergodic, though joint ergodicity is not required for Conjecture~11.
+
+Write
+\[
+ m=(x+y)/2,\qquad d=(x-y)/2,\qquad s=|d|^2.
+\]
+For $d\ne0$, let $P(d)=I-dd^T/|d|^2$ be the orthogonal projection onto the tangent line to the circle through $d$. Take a smooth cutoff $0\le\chi\le1$ supported in $(1/8,3/8)$ and equal to one on $[3/16,5/16]$. Put
+\[
+ s_*=\tfrac14,\quad c=\tfrac18,\quad\varepsilon=\tfrac1{16},
+ \qquad h(s)=c\,\operatorname{sgn}(s-s_*)\sqrt{|s-s_*|},
+\]
+\[
+ b_\pm(s)=\chi(s)(2s+h(s)\pm\varepsilon),
+ \qquad b_0=(b_++b_-)/2.
+\]
+On the support of $\chi$, $1/4<2s<3/4$ and $|h(s)|<1/16$, so $0\le b_j(s)<7/8<1$ for $j=+,-,0$. The functions are continuous and identically zero near zero and outside a bounded interval; they are smooth except possibly at $s_*$. Define the bounded continuous covariance matrices
+\[
+ C^D_j(d)=b_j(|d|^2)P(d),\qquad C^M_j(d)=I-C^D_j(d),
+\]
+with $C^D_j(0)=0$. Both are nonnegative, and $C^M_j$ is uniformly positive definite. The formal joint operators are
+\begin{equation}\label{eq:A}
+ A_j=-m\cdot\nabla_m-d\cdot\nabla_d+
+ \tfrac12C^M_j(d):D^2_{mm}+\tfrac12C^D_j(d):D^2_{dd},
+\end{equation}
+where $U:V=\sum_{a,b}U_{ab}V_{ab}$. There is no mixed $(m,d)$ covariance. In the $(x,y)$ variables the marginal covariance is $C^M_j+C^D_j=I$ and the cross covariance is $C^M_j-C^D_j=I-2b_j(s)P(d)$; the drifts are $-x,-y$. Thus
+\begin{equation}\label{eq:Gamma}
+ A_j=L_x+L_y+\Gamma_j,\qquad
+ \Gamma_j=(I-2b_j(s)P(d)):D^2_{xy}.
+\end{equation}
+In particular the coupling terms vanish on single-coordinate tests and $\Gamma_0=(\Gamma_++\Gamma_-)/2$ on the common smooth tests.
+
+Since $C^D_jd=0$ and $\operatorname{tr}P=1$, the radial diffusion term has zero quadratic-variation rate on $s=|d|^2$, and the radial drift is
+\begin{equation}\label{eq:radial}
+ A_j\phi(s)=f_j(s)\phi'(s),\qquad f_j(s)=-2s+b_j(s).
+\end{equation}
+For $d\ne0$, write $d=\sqrt{s}\,e(\theta)$, where $e(\theta)=(\cos\theta,\sin\theta)$. Then
+\begin{equation}\label{eq:polar}
+ \begin{split}
+ A_j&=f_j(s)\partial_s+K_j(s),\\
+ K_j(s)&=-m\cdot\nabla_m+
+ \tfrac12(I-b_j(s)P(e(\theta))):D^2_{mm}
+ +\frac{b_j(s)}{2s}\partial_{\theta\theta}.
+ \end{split}
+\end{equation}
+The quotient $b_j(s)/s$ vanishes near zero. Indeed the contractions of the Hessians of $s$ and $\theta$ against the tangent projection are $2$ and $0$, respectively, the angular quadratic variation is $b_j(s)/s$, and the radial-angular quadratic variation is zero.
+
+\section{The endpoint Feller processes and a common core}
+
+\subsection{Existence and the Feller property}
+For $j=+,-$, the scalar ODE $s'=f_j(s)$ has a unique nonnegative global solution from each $s\ge0$. Near $s_*$, where $\chi=1$, its vector field is $h\pm\varepsilon$, bounded away from zero because $|h|\le1/32$ there on the plateau. Local uniqueness follows by separation of variables. Away from the cusp $f_j$ is smooth. Near zero and outside a bounded interval it is $-2s$. The linear-growth bound gives global existence; nonnegativity follows by uniqueness at zero and $s'\ge-2s$. Solutions depend continuously on their initial conditions on compact time intervals, by the integral equation, boundedness and equicontinuity, and uniqueness of subsequential limits. Denote the scalar flow by $s_t=\varphi^j_t(s)$.
+
+Let $W$ be real Brownian motion independent of planar Brownian motion $B$. For $s>0$ define
+\begin{align}
+ \Theta_t&=\theta+\int_0^t\sqrt{b_j(s_v)/s_v}\,dW_v,\qquad
+ D_t=\sqrt{s_t}\,e(\Theta_t),\label{eq:angle}\\
+ M_t&=e^{-t}m+\int_0^t e^{-(t-v)}
+ (I-b_j(s_v)P(e(\Theta_v)))^{1/2}\,dB_v.\label{eq:center}
+\end{align}
+For $s=0$ put $D_t=0$ and use the square root $I$ in the second formula. The same formula works near zero with constant angle and $D_t=e^{-t}d$. Coefficients in the stochastic integrals are bounded and continuous, and the choice of angle representative has no effect. It{\^o}'s formula gives
+\[
+ dD_t=-D_t\,dt+\sqrt{b_j(s_t)}\,e^\perp(\Theta_t)\,dW_t.
+\]
+Together with \eqref{eq:center} and the vanishing cross variation of the two martingale parts, this yields \eqref{eq:A} on smooth compact tests. The flow property of $s_t$, angular Brownian increments, and the linear $M$ equation give a time-homogeneous Markov process. The processes $M+D$ and $M-D$ each have drift minus their current position and continuous martingale part with quadratic covariation $tI$; L\'evy's characterization gives the specified OU marginal laws.
+
+Continuity in probability in the initial $(m,d)$ follows from the continuity of the scalar flow and It{\^o} isometry and dominated convergence for the stochastic integrals. Away from zero choose a continuous local lift of $\theta$; at zero $b_j=0$ in a neighborhood, with deterministic linear motion of $d$. The semigroup $S_t^j$ therefore preserves continuity. For $g\in C_0(\mathbb R^4)$ it also preserves vanishing at infinity: as the initial $(x,y)$ leaves compact sets, one of its OU marginals leaves compact sets in probability at a fixed time $t$. The assertion is uniform for $0\le t\le1$, using the explicit OU marginal laws. On a compact set of initial points, the bounded martingale covariances and linear drifts imply uniform convergence of the increments to zero in probability as $t\downarrow0$. Compact uniform continuity and the tail estimate give strong continuity on $C_0$. Thus $S_t^j$ is a Feller semigroup with generator $G_j$. For smooth compact $g$,
+\[
+ S_t^jg-g=\int_0^t S_v^j A_jg\,dv,
+\]
+by It{\^o}'s formula. Since $A_jg\in C_0$, it follows that $G_jg=A_jg$.
+
+\subsection{Graph density of the compact smooth tests}
+We prove that $C_c^\infty(\mathbb R^4)$ is a core for $G_j$, not merely a domain of an operator with a Feller extension.
+
+Fix $j=+,-$, $\lambda>0$, and $g\in C_c^\infty(\mathbb R^4)$. Put $u=R_\lambda g$ for the semigroup just constructed and $v=G_ju=\lambda u-g$. Both lie in $C_0$. For $s>0$ the first and second tangential derivatives of $u$ in $(\theta,m)$ are continuous locally, and $\nabla_m u$ is bounded globally. Indeed, writing $R_\theta$ for planar rotation, rotational equivariance of \eqref{eq:angle}--\eqref{eq:center} gives in law
+\[
+ (M_t,D_t)=
+ (e^{-t}m+R_\theta Z_t(s),
+ \sqrt{\varphi_t^j(s)}R_\theta e(\beta_t(s))),
+ \qquad
+ \beta_t(s)=\int_0^t\sqrt{b_j(s_v)/s_v}\,dW_v,
+\]
+where the joint law of $(Z_t(s),\beta_t(s))$ is independent of the initial angle and $m$. Conditional on $W$, $Z_t$ is centered Gaussian with covariance bounded by $I/2$. Also $s_t\le\max(s,1/2)$ since $s'\le1-2s$. Differentiation of the smooth $g$ followed by integration against $e^{-\lambda t}dt$ is justified by bounded derivatives of $g$ and these moment bounds. The continuity of the derivatives follows from stochastic continuity and the same bounds. Differentiation with respect to $m$ alone brings factors $e^{-t}$, giving $\|\nabla_m u\|_\infty\le\|\nabla_m g\|_\infty/(\lambda+1)$, and the second $m$ derivatives are bounded as well. Near zero, $D_t=e^{-t}d$ and the same differentiations in Cartesian coordinates apply.
+
+In the polar region put $w=v-K_j(s)u$, a continuous function. The following transport identity holds:
+\begin{equation}\label{eq:transport}
+ f_j(s)\partial_su=w.
+\end{equation}
+To see this, split the generator difference quotient $(S_t^ju-u)/t$ into the deterministic radial increment and the remaining tangential increment evaluated at the fixed final radial parameter $\varphi_t^j(s)$. For the latter, apply the tangential It{\^o} formula to $u(\varphi_t^j(s),\cdot)$, keeping its radial argument fixed while the short-time dynamics use the actual $s_v$. Continuity of its tangential derivatives and of the coefficients shows that its quotient tends to $K_j(s)u$. This can be done locally by stopping in a slightly larger compact neighborhood: bounded local angle variance and bounded $M$ noise with linear drift give short-time displacement moments of order $O(t^{p/2})$ for arbitrary finite $p$, so for bounded $u$ the contribution of the stop event is $o(t)$ when $p>2$. Since the full quotient tends to $v$ by the resolvent property, the right derivative along the deterministic flow is $w$. The right derivative is continuous along this flow, whence
+\[
+ u(\varphi_t^j(s),\theta,m)-u(s,\theta,m)
+ =\int_0^t w(\varphi_a^j(s),\theta,m)\,da.
+\]
+When $f_j(s)\ne0$, change variables by the scalar flow (or use separation of variables on a neighborhood) to obtain the ordinary continuous derivative $\partial_su=w/f_j$. This includes the cusp neighborhood. At a zero of $f_j$ the flow is constant, and $w=0$.
+
+On any compact interval away from the cusp, \eqref{eq:transport} holds distributionally as well. On each component of the open set $f_j\ne0$, integrate by parts; all internal boundary terms vanish since $f_j=0$ there and $u$ is continuous. The sum is absolutely convergent, by boundedness of $w,u,f'_j$ on the compact interval. On the zero set $w=0$ and $f'_j=0$ almost everywhere. Consequently for every compact smooth test $\eta$,
+\[
+ \int w\eta=-\int u(f_j\eta)'.
+\]
+The tangential variables may be parameters here. Near $d=0$, where $b_j=0$, the same argument with Cartesian flow $d\mapsto e^{-t}d$ gives $-d\cdot\nabla_du=v-(-m\cdot\nabla_m+\tfrac12\Delta_m)u$ continuously and distributionally. Alternatively, the representation there is smooth in $d$ by the explicit linear motion.
+
+Choose a smooth compact cutoff $\kappa_R$ which is a product of an $m$ cutoff and a radial $d$ cutoff, both equal to one for the norm at most $R$ and zero beyond $2R$, with derivatives of orders one and two bounded by $C/R$ and $C/R^2$. Then $u_R=\kappa_Ru$ has continuous differential image in the above distributional sense:
+\[
+ v_R=\kappa_Rv+(A_j\kappa_R)u+
+       (\nabla_m\kappa_R)^TC^M_j\nabla_mu.
+\]
+There is no $d$-diffusion cross term because $P(d)\nabla_d\kappa_R=0$. Linear drift and the cutoff derivative bounds give uniform boundedness of $A_j\kappa_R$, with derivative support escaping to infinity. Thus $u_R\to u$ and $v_R\to v$ uniformly by $u,v\in C_0$ and boundedness of $\nabla_m u$.
+
+For fixed $R$, split $u_R$ by a smooth radial partition of unity into a neighborhood of $d=0$ where $b_j=0$, a cusp annulus where $f_j\ne0$, and the remaining compact annulus away from both. The corresponding continuous differential images sum to $v_R$. The compactly supported pieces can be smoothed with graph convergence as follows.
+
+In the cusp annulus, the radial first derivative and all needed tangential derivatives are continuous. Convolution in $s,m$ and periodic convolution in $\theta$ approximate them uniformly, hence approximate the differential image uniformly by \eqref{eq:polar}; the support stays in a slightly larger annulus.
+
+In the remaining annulus, $a=f_j$ is smooth and Lipschitz on a slightly larger interval. For a continuous compactly supported $p$ with $a\partial_sp$ continuous distributionally, the radial mollifier $\rho_\delta$ satisfies
+\[
+ a\partial_s(p*\rho_\delta)-(a\partial_sp)*\rho_\delta\longrightarrow0
+ \quad\text{uniformly}.
+\]
+Indeed the left side equals
+\[
+ \int(a(s)-a(s-z))p(s-z)\rho_\delta'(z)\,dz+
+ \int a'(s-z)p(s-z)\rho_\delta(z)\,dz .
+\]
+This is zero for a constant $p$ by integration by parts; subtract $p(s)$ from $p(s-z)$ in both integrals. Lipschitz continuity of $a$ and the uniform bound on $\int|z|\,|\rho_\delta'(z)|\,dz$ show the result by uniform continuity of $p$. This works uniformly in the tangential variables. The needed tangential derivatives commute with radial convolution and converge uniformly. Further tangential convolution with the radial mollification fixed gives smooth functions and convergence of all terms in \eqref{eq:polar}. In particular the radial transport commutes with tangential convolution because $f_j$ depends only on $s$. These functions are smooth in Cartesian variables since the support lies in an annulus.
+
+Near zero, ordinary Cartesian convolution in $d,m$ gives the same conclusion: the first-order commutator for $-d\cdot\nabla_d$ follows componentwise from the displayed estimate and only the continuous $m$ derivatives enter the second-order term. The smoothed support can be kept where $b_j=0$.
+
+Summing the pieces and choosing a diagonal sequence of the cutoffs and mollifiers yields $u_\ell\in C_c^\infty$ such that $(u_\ell,A_ju_\ell)\to(u,v)$ in the uniform graph norm. Since $g$ ranges over the dense subspace $C_c^\infty$ and $R_\lambda$ maps $C_0$ continuously into $D(G_j)$ in graph norm, the resolvent vectors used above are graph dense in $D(G_j)$. The closed generator $G_j$ extends $A_j$, so the graph closure of $A_j$ on $C_c^\infty$ is precisely $G_j$.
+
+\subsection{The precise tensor domain}
+Let $\mathcal T$ be the algebraic span of $F(x)H(y)$ for $F,H\in C_c^\infty(\mathbb R^2)$. It is graph dense in the smooth compact core. Indeed put the support of a fixed compact smooth function in a product of boxes, extend by zero periodically in larger product boxes, and approximate in $C^2$ by finite trigonometric polynomials using rapid Fourier coefficient decay. Multiply by smooth product cutoffs equal to one on the support and supported in the interior of the periodic boxes. This gives finite sums of smooth compact tensors converging with all derivatives through order two on a fixed compact set. The differential coefficients are bounded there, so the approximation is also in graph norm. Real and imaginary parts give real tensor factors.
+
+For each endpoint define $\Gamma_j$ by \eqref{eq:Gamma} on the common linear domain
+\[
+ \mathcal D=\mathcal T+\{F(x)+H(y):F,H\in C_c^\infty(\mathbb R^2)\}
+ \subset\mathcal B_b(\mathbb R^4).
+\]
+Its values are bounded continuous functions and it annihilates the single-coordinate tests. The intersection $\mathcal D\cap C_0(\mathbb R^4)$ is exactly $\mathcal T$: if $F(x)+H(y)$ vanishes at infinity, let $x$ tend to infinity with $y$ fixed, then interchange the roles to obtain $H=F=0$. The intersection of the marginal-domain tensor product with the indicated restriction of $\mathcal D$ is precisely $\mathcal T$ because every smooth compact factor belongs to its one-particle generator domain. On this intersection $L_x+L_y+\Gamma_j=A_j$ has closure $G_j$ by the preceding core proof. Thus $\Gamma_+,\Gamma_-\in\mathcal G$ in the exact sense of Definition~6 and Remark~7.
+
+\section{The average has no Feller extension}
+
+\begin{theorem}
+The coupling operators $\Gamma_+$ and $\Gamma_-$ of the fixed planar OU marginals are in $\mathcal G$, but their mean $\Gamma_0$ is not. Hence $\mathcal G$ need not be convex.
+\end{theorem}
+\begin{proof}
+It remains to show that $A_0$ has no conservative Feller extension even on $\mathcal T$. Suppose it had one. Tensor graph approximation, which only used boundedness of the coefficients on compact sets, shows that its closed generator extends $A_0$ on $C_c^\infty$. The Feller process therefore satisfies the corresponding martingale problem on these tests.
+
+For clarity, the local second-order expression entails continuous paths. Let $U,V$ be bounded rational open balls with $\overline U\subset V$. A nonnegative smooth compact test supported away from $\overline U$ has $A_0F=0$ on $U$, so optional stopping at its first exit gives $\mathbb EF(Z_{t\wedge\tau_U})=0$ for a process starting in $U$. A countable family of such tests positive on sets exhausting $\mathbb R^4\setminus V$ excludes exits from $U$ by jumps to outside $V$. Any c\`adl\`ag jump between distinct finite states would be such an exit for suitable rational $U,V$ after a rational starting time sufficiently close to the jump. The Markov property and the countable family thus exclude all jumps. Localized coordinate and coordinate-product tests now give the drift and covariation in \eqref{eq:A}. In particular the two marginals are OU as before, and It{\^o}'s formula gives $s'=f_0(s)$ with no martingale component. Localization is harmless since the process is conservative with bounded covariance and linear drift. Conservativity is part of the $E$-valued Markov process convention in Definition~1 of \cite{np19}; a generator as required by their Definition~6 also has the prescribed conservative marginals by their Proposition~8.
+
+On the plateau $[3/16,5/16]$, the scalar equation is precisely
+\[
+ s'=h(s)=c\,\operatorname{sgn}(s-s_*)\sqrt{|s-s_*|}.
+\]
+Take $m=0$ and $d=\sqrt{s_*\pm\eta}(1,0)$ for $0<\eta<1/1024$. The two initial states converge to the same point. From a nonzero offset the scalar solution is unique on its side and in the plateau, and equals
+\[
+ s_t^\pm=s_*\pm(\sqrt\eta+ct/2)^2.
+\]
+For $0\le t\le1$ the displacement is at most $(1/32+1/16)^2=9/1024<1/16$, so the solution stays within the plateau and is the actual radial path on this interval. At time one its two limits as $\eta\downarrow0$ are $s_*-1/256$ and $s_*+1/256$.
+
+Choose $0\le q\le1$, smooth and compactly supported on $[0,\infty)$, equal to zero near the former limit and to one near the latter. Choose a smooth compact $0\le\psi(m)\le1$ equal to one on $|m|\le3$. Then $F(m,d)=\psi(m)q(|d|^2)$ belongs to $C_0(\mathbb R^4)$. For sufficiently small $\eta$, its time-one expectation from the minus initial state is zero; from the plus state it is at least $\mathbb P(|M_1|\le3)$. The OU marginal laws give
+\[
+ \mathbb E|M_1|^2\le
+ \tfrac12(\mathbb E|X_1|^2+\mathbb E|Y_1|^2)
+ =e^{-2}(s_*+\eta)+(1-e^{-2})<2.
+\]
+The latter probability is at least $1-2/9>0$. Thus the time-one semigroup cannot be continuous at the common limiting initial state, a contradiction. Therefore $\Gamma_0\notin\mathcal G$.
+\end{proof}
+
+The obstruction is stronger than nonuniqueness of a martingale problem: no choice of the evolution at the cusp can reconcile the two one-sided limits. It uses neither different operator domains at the endpoints nor a failure of nonnegative covariance.
+
+\section{Related work and scope}
+N{\"u}sken's 2018 thesis~\cite{thesis18} also discusses the coupling framework; its front matter identifies Chapters~9--16 as collaborative work with Pavliotis. We address the precisely stated conjecture in \cite{np19}. The operator marginality formulation of couplings appears in Chen~\cite{chen05}, Chapter~2, Definition~2.7, as also noted in Remark~9 of \cite{np19}. Chen's Conjecture~2.18 and Open Problem~2.19 concern extensions of the basic coupling theorem to diffusions and a representation for L\'evy coupling operators; we make no assertion about these separate problems.
+
+The construction of deterministic-distance couplings by tangential noise is also prior. Kendall~\cite[p.~69]{ken09} describes the perverse Brownian coupling with finite-variation distance (and notes the related radial construction of \'Emery). Pascu and Popescu~\cite{pp16,pp18} give deterministic-distance Brownian couplings, using vanishing radial quadratic variation; in particular Theorem~2 of \cite{pp18} characterizes deterministic distances in Euclidean space. Their distance constraints for Brownian motion are not a convexity theorem for autonomous Feller coupling generators. Here the common OU contraction allows radial velocities with both signs, and averaging produces the repelling singularity. The novelty of the construction lies in arranging two actual Feller endpoints with the same marginal generators and common core, with a mean for which no Feller evolution exists.
+
+The distinction between well-posed martingale problems and the Feller or graph-core properties is important; see, for example, K{\"u}hn~\cite{kuhn18}. Our direct resolvent and graph approximation argument verifies the generator condition rather than relying on a converse to a general martingale-problem characterization. N{\"u}sken and Pavliotis themselves discuss regularity of coupling covariance coefficients and the difficulty of characterizing $\mathcal G$ in Remark~21, pp.~339--340. Their Feller requirement is not essential for every example or application, but it is essential for their Conjecture~11.
+
+The result is confined to Conjecture~11. It does not settle their separate Conjecture~17 for the subset of ergodic couplings, or the questions of representing all coupling operators and minimizing estimator variance.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, searched the related literature and prepared this note.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the exact original question, the complete construction and generator-core argument, and the relevant prior work.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

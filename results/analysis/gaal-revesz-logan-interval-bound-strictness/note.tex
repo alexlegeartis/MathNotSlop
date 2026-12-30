@@ -1,0 +1,172 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Strictness of the Logan interval bound for doubly positive functions (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Strictness of the Logan interval bound for doubly positive functions (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the Logan upper bound for integrals of doubly positive functions over translated intervals is never sharp at a nonintegral interval length, when the denominator is the integral over $[-1,1]$. The gap is uniform over all translations and all continuous nonnegative positive definite functions for each fixed length. This resolves the sharpness question posed by Ga\'al and R\'ev\'esz in 2018. The argument analyzes near-equality in the tent-function bound: vague limits force an integer comb in the centered measure and a periodicity constraint in the translated measure.
+\end{abstract}
+
+\section*{Original question}
+For $T>0$, set
+\[
+ C(T)=\sup_{f\ne0,\ a\in\mathbb R}
+ \frac{\int_{a-T}^{a+T}f(x)\,dx}{\int_{-1}^{1}f(x)\,dx},
+\]
+where $f:\mathbb R\to[0,\infty)$ is continuous and positive definite (that is, every matrix $[f(x_i-x_j)]_{i,j}$ is positive semidefinite). Such functions are called doubly positive. They are even, and $f(0)>0$ unless $f=0$, so the denominator is positive.
+
+Logan \cite{logan1988} derived an upper bound in a more general coefficient-majorant problem. Efimov, Ga\'al and R\'ev\'esz \cite[Lemma~2.3, Eq.~(2.2), pp.~120--122]{egr2017} recovered it in the doubly positive setting. Ga\'al and R\'ev\'esz \cite[p.~3, Eq.~(2), paragraph following Conjecture~1]{gr2018} asked whether their estimate
+\[
+ B(T)=\frac{(\lfloor2T\rfloor+1)(\lfloor2T\rfloor+2)}
+                {2(\lfloor2T\rfloor+1-T)}
+\]
+\begin{quote}\centering
+\emph{can be improved or if it is sharp.}
+\end{quote}
+They singled out the noninteger values of $2T$ as the unresolved range. The revised paper \cite[Section~8, Eq.~(21)]{gr2022} retains the bound and proves the general duality conjecture, but omits this sharpness question.
+
+\begin{theorem}\label{main}
+For every $T>0$ with $2T\notin\mathbb Z$,
+\[
+                 \lfloor2T\rfloor+1\le C(T)<B(T).
+\]
+In particular there is a uniform positive deficit from the old bound for every such $T$. The lower estimate follows from the periodic spike construction of Efimov, Ga\'al and R\'ev\'esz; the strict upper inequality is the new conclusion.
+\end{theorem}
+
+\section*{Proof}
+Write $L=2T=m+r$ with $m=\lfloor L\rfloor$ and $0<r<1$, and put
+\[
+ \delta=\frac r{m+2},\qquad p=1-\delta,\qquad d=1+\delta,\qquad
+ \Lambda=\frac{m+1}{p}=B(T).
+\]
+Then $L=md+2\delta$. Normalize $f$ so that $\int_{-1}^1 f=1$. The numerator may be written as the integral over $I_a=[a-\delta,a+md+\delta]$.
+
+\subsection*{The tent-function certificate}
+Let $K(x)=(1-|x|)_+$, the convolution square of $\mathbf{1}_{[-1/2,1/2]}$, and write $g=f*K$. By Bochner's theorem, $g$ is positive definite, since convolution with $K$ multiplies the finite positive spectral measure of $f$ by the nonnegative Fourier transform of $K$. Thus
+\[
+                       0\le g(y)\le g(0)\le1.
+\]
+Define $S_a(x)=\sum_{j=0}^m K(x-a-jd)$. On either end segment of $I_a$ the nearest tent has height at least $p$. Between consecutive centers, their tents sum to at least $2-d=p$. Consequently $S_a\ge p\mathbf{1}_{I_a}$, also when $m=0$. Moreover,
+\[
+ S_a(x)-p\mathbf{1}_{I_a}(x)\ge\delta/2
+ \qquad (|x-a|\le\delta/2).
+\]
+Integration gives
+\begin{equation}\label{cert}
+ p\int_{I_a} f\le\sum_{j=0}^m g(a+jd)\le(m+1)g(0)\le m+1.
+\end{equation}
+This is the tent argument of \cite[Lemma~2.3]{egr2017} in convolution form. The same covering with three unit-spaced tents gives
+\begin{equation}\label{mass}
+ \sup_{c\in\mathbb R}\int_c^{c+2} f(x)\,dx\le3.
+\end{equation}
+
+\subsection*{Consequences of near-equality}
+Assume, for contradiction, $C(T)=\Lambda$. Choose normalized doubly positive functions $f_n$ and translations $a_n$ with $\int_{I_{a_n}}f_n\to\Lambda$. Let $g_n=f_n*K$. All inequalities in \eqref{cert} then become equalities asymptotically. In particular,
+\[
+ g_n(0)\longrightarrow1,\qquad g_n(a_n)\longrightarrow1,
+\]
+and the slack in the first inequality tends to zero. Hence
+\begin{equation}\label{small}
+ \int_{a_n-\delta/2}^{a_n+\delta/2}f_n(x)\,dx\to0,
+ \qquad
+ \int_{-1}^{1}|x|f_n(x)\,dx=1-g_n(0)\to0 .
+\end{equation}
+Introduce the nonnegative measures
+\[
+ d\mu_n(x)=f_n(x)\,dx,\qquad d\nu_n(x)=f_n(a_n+x)\,dx.
+\]
+By \eqref{mass}, both families are uniformly bounded on every interval of length two, regardless of its position. A diagonal compactness argument for continuous compactly supported tests gives, along a common subsequence, vague limits $\mu,\nu$ which are nonnegative Radon measures. They are translation-bounded on unit intervals as well, by testing against continuous cutoffs supported in intervals of length two. The measure $\mu$ is even. By \eqref{small} and normalization, testing on $(-1,1)$ yields
+\[
+               \mu|_{(-1,1)}=\delta_0,\qquad
+               \nu|_{(-\delta/2,\delta/2)}=0 .
+\]
+In particular $\mu(\{0\})=1$ and $\nu(\{0\})=0$.
+
+For any positive definite function $h$, positivity of its kernel and Cauchy--Schwarz give
+\begin{equation}\label{cs}
+ |h(y+a)-h(y)|^2
+       \le 2h(0)\bigl(h(0)-\operatorname{Re}h(a)\bigr).
+\end{equation}
+Applied to $g_n$, this implies that $g_n(a_n+y)-g_n(y)\to0$ uniformly in $y$. Since each translate of $K$ is a continuous compactly supported test, passage to the vague limits gives
+\begin{equation}\label{same}
+ q=\mu*K=\nu*K,\qquad q(0)=1,\qquad 0\le q\le1 .
+\end{equation}
+
+\subsection*{An integer comb}
+The function $b(t)=\mu(\{t\})$ is positive definite, without any continuity assertion. Indeed, for $\epsilon>0$ put $K_\epsilon(x)=K(x/\epsilon)$. The functions $\mu_n*K_\epsilon$ are positive definite by the same reasoning as above. Their pointwise limit $\mu*K_\epsilon$ is positive definite. As $\epsilon\downarrow0$, these converge pointwise to $b$, by dominated convergence on compact intervals. Positive definiteness passes to pointwise limits.
+
+This argument is a local form of the atomic-part phenomenon discussed in \cite[Lemma~9]{gr2022}; here the limiting measure need not be finite on the whole line. Since $b(0)=1$, we have $0\le b\le1$.
+
+The second distributional derivative of the tent is
+\[
+                    K''=\delta_{-1}-2\delta_0+\delta_1.
+\]
+Differentiating \eqref{same} and evaluating the resulting equality of locally finite signed measures at $\{0\}$ gives
+\[
+  2b(1)-2=\nu(\{-1\})+\nu(\{1\})\ge0.
+\]
+The left side is nonpositive, so $b(1)=1$. Inequality \eqref{cs} now implies that $b$ is $1$-periodic. In particular $\mu(\{k\})=1$ for every $k\in\mathbb Z$. The integer translates of the tent sum to one. By \eqref{same} and nonnegativity of $\mu$,
+\[
+              1\ge q(y)\ge\sum_{k\in\mathbb Z} K(y-k)=1 .
+\]
+It follows that $q\equiv1$.
+
+\subsection*{Periodicity of the translated limit}
+From $\nu*K=1$ we obtain
+\[
+             \nu*(\delta_{-1}-2\delta_0+\delta_1)=0.
+\]
+For every $\varphi\in C_c(\mathbb R)$, the sequence
+\[
+                  s_k=\int \varphi(x-k)\,d\nu(x),\qquad k\in\mathbb Z,
+\]
+has zero second differences. It is bounded by the translation-boundedness of $\nu$, so it is constant. Thus $\nu$ is invariant under translation by $1$.
+
+Using Tonelli's theorem, periodicity and $\int K=1$, we obtain
+\[
+ \begin{split}
+  1
+   &=\int_0^1(\nu*K)(x)\,dx\\
+   &=\int_{[0,1)}\sum_{k\in\mathbb Z}
+                      \int_0^1K(x-y-k)\,dx\,d\nu(y)
+    =\nu([0,1)).
+ \end{split}
+\]
+Every half-open unit interval has mass one. Hence every closed interval of length strictly less than $m+1$ has mass at most $m+1$.
+
+Let $I=[-\delta,md+\delta]$, the fixed translated numerator interval. Its length $m+r$ is strictly less than $m+1$. The compact-set inequality for vague convergence gives
+\[
+        \Lambda=\lim_n\nu_n(I)\le\nu(I)\le m+1 .
+\]
+The first inequality follows, for example, by majorizing $\mathbf{1}_I$ with continuous compactly supported cutoffs and then decreasing the cutoffs to $\mathbf{1}_I$. This is a contradiction because $\Lambda=(m+1)/p>m+1$.
+
+\subsection*{The lower bound}
+For completeness we give the periodic spike argument of \cite[Lemma~2.2]{egr2017} directly in this normalization. Choose $D>1$ so close to one that $mD<L$ (any $D>1$ suffices for $m=0$). Let $\epsilon>0$ be small enough that
+\[
+ \epsilon<\min\{1,D-1,(L-mD)/2\}.
+\]
+The $D$-periodic function
+\[
+ F_\epsilon(x)=\sum_{k\in\mathbb Z} K((x-kD)/\epsilon)
+\]
+is doubly positive: its Fourier coefficients are proportional to $\widehat K(2\pi j\epsilon/D)$, hence nonnegative, and decay quadratically. Only the central spike meets $[-1,1]$, but one interval of length $L$ contains the full spikes at $0,D,\ldots,mD$. Their equal areas give ratio at least $m+1$. Multiplying by $K(x/R)$ and letting $R\to\infty$ preserves the ratio asymptotically, and gives compactly supported doubly positive functions. This proves the lower bound and also shows that restricting to compact support does not obstruct it. The strict upper bound already holds in the entire continuous class. \hfill$\square$
+
+\section*{Related work and scope}
+The earlier enclosure and lower-spike mechanism are those of Logan \cite{logan1988} and Efimov, Ga\'al and R\'ev\'esz \cite[Lemmas~2.2--2.3]{egr2017}. The preceding lower-bound proof uses the spike construction, rather than the introductory small-$\ell$ sentence in \cite[p.~119]{egr2017}; their own concluding remarks on p.~123 discuss a counterexample at $\ell=1$. Ga\'al and R\'ev\'esz \cite[Theorem~3, Corollary~3, Theorem~4 and Section~8]{gr2022} establish the equality of several function-class constants and the relevant cone duality. These do not evaluate the explicit tent certificate. Virosztek \cite[Theorem~3.3]{virosztek2018} proves the analogous duality on centered discrete intervals.
+
+The covering estimate of Gorbachev and Tikhonov \cite[Theorem~1]{gt2019} treats doubling at the origin for symmetric convex bodies, while Gorbachev and Ivanov \cite[Theorem~1]{gi2018} study the centered weighted version on the half-line. The point here is not a new covering bound: it is the obstruction to asymptotic equality in the existing one, involving both centered and translated limits. The earlier more general coefficient-majorant setting, including the equal-length constant discussed by Montgomery and Tenenbaum \cite{mt2014}, is not treated here. We have not determined the exact value of $C(T)$ or asserted sharpness at integral values of $2T$.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument, examined the literature and prepared this note.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot researcher verified the proof, the precise source question and the related literature within the stated scope. No formalization or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
