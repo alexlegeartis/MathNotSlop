@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Weak orderability of feebly compact Hausdorff spaces with weak selections (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Weak orderability of feebly compact Hausdorff spaces with weak selections (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every feebly compact Hausdorff space admitting a continuous weak selection is weakly orderable. An open-set refinement argument proves productive feeble compactness without ambient regularity. Applying it to comparison rectangles separated by the coarser selection topology gives selection-local uniformity, which implies weak orderability. This answers Motooka's Question 4.2.
+\end{abstract}
+\section{The question and proof}
+Let $(X,\tau)$ be Hausdorff and feebly compact. A weak selection is a map $\sigma:\mathcal F_2(X)\to X$ satisfying $\sigma(F)\in F$ on the space of nonempty subsets of cardinality at most two, endowed with the Vietoris topology. Feeble compactness means that every locally finite family of nonempty open sets is finite. A space is weakly orderable when some linear order on its underlying set has order topology contained in $\tau$.
+
+Motooka proved weak orderability for countably compact Hausdorff spaces and suborderability for feebly compact regular spaces \cite[Theorems 1.5 and 4.1]{motooka2019}. Question 4.2, p.~128, asks:
+\begin{quote}
+Is every feebly compact space with a continuous weak selection weakly orderable?
+\end{quote}
+The same question appears as Question 4.7 of the 2019 Japanese exposition \cite{motookaRIMS}. We prove the assertion with no regularity assumption.
+
+Assume henceforth that $\sigma$ is a continuous weak selection. For distinct $a,b\in X$, write $a\prec b$ if $\sigma(\{a,b\})=a$. Exactly one of $a\prec b$ and $b\prec a$ holds; transitivity is not assumed. For subsets $A,B$, write $A\prec B$ when $a\prec b$ for all $a\in A,b\in B$. By continuity of $\sigma$ and Hausdorffness, whenever $a\prec b$ there exist disjoint open neighborhoods $P\ni a,Q\ni b$ with $P\prec Q$. Indeed, take disjoint neighborhoods of the two points and refine their product using continuity of $\sigma$ in a basic Vietoris neighborhood of $\{a,b\}$. In particular both strict rays with a fixed endpoint are open.
+
+A point clusters a sequence $(E_n)$ of sets if each neighborhood meets infinitely many $E_n$. Feeble compactness is equivalent to every sequence of nonempty open sets having a cluster point: a sequence without one would be locally finite and each member would occur only finitely many times, hence would give an infinite locally finite family. Conversely, enumerate a countable subfamily of an infinite locally finite family. If a sequence of nonempty open sets has a unique cluster point $x$, every open neighborhood of $x$ meets all sufficiently late members. Otherwise the subsequence of members missing the neighborhood would have a cluster point in its closed complement.
+
+\begin{lemma}
+For every sequence $(E_n)$ of nonempty open subsets of $X$, there exist strictly increasing indices $n_i$, nonempty open sets $W_i\subset E_{n_i}$, and $x\in X$ such that each neighborhood of $x$ meets all sufficiently late $W_i$.
+\end{lemma}
+\begin{proof}
+Maintain infinitely many indices $n$ and nonempty open refinements $E'_n\subset E_n$, initially $E'_n=E_n$. If the current sequence has a unique cluster point, enumerate the remaining indices increasingly and finish by the preceding observation, discarding any previously selected finitely many sets.
+
+Otherwise take distinct cluster points $a\prec b$ and disjoint neighborhoods $P\ni a,Q\ni b$ satisfying $P\prec Q$. Choose a current index $n_i$ for which $E'_{n_i}$ meets $P$, and set $W_i=E'_{n_i}\cap P$. Retain only indices $n>n_i$ for which $E'_n\cap Q\ne\varnothing$ and replace $E'_n$ by $E'_n\cap Q$. Infinitely many remain. All subsequent refinements lie in $Q$ and thus follow $W_i$ in the comparison relation.
+
+If the procedure continues indefinitely, $W_i\prec W_j$ for $i<j$. Suppose two distinct points $x\prec y$ cluster the resulting sequence. Choose neighborhoods $U\ni x,V\ni y$ with $U\prec V$. There exist $i<j$ and points $v\in W_i\cap V$, $u\in W_j\cap U$. Then $v\prec u$ by the construction, but $u\prec v$ by the choice of neighborhoods. This is impossible. Feeble compactness supplies a cluster point, so it is unique and the eventual-meeting property follows.
+\end{proof}
+
+This adapts the refinement of Garc\'ia-Ferreira and Sanchis \cite[Lemmas 2.1--2.2]{garciasanchis2004}. The distinction is that eventual meeting, not eventual inclusion, suffices; the conclusion gives sequential feeble compactness in the terminology of Alas, Mart\'inez-Cadena and Wilson \cite[Section 2]{alas2018}.
+
+\begin{lemma}
+For every feebly compact space $Y$, the product $X\times Y$ is feebly compact.
+\end{lemma}
+\begin{proof}
+Given a sequence of nonempty open subsets of $X\times Y$, choose nonempty rectangles $A_n\times B_n$ inside its members. Apply the first lemma to $(A_n)$, yielding $n_i,W_i$ and $x$. Some $y\in Y$ clusters $(B_{n_i})$. For every neighborhood rectangle $U\times V$ of $(x,y)$, infinitely many $B_{n_i}$ meet $V$ and all sufficiently late $W_i$ meet $U$. Hence infinitely many $W_i\times B_{n_i}$ meet $U\times V$. This proves the claim.
+\end{proof}
+
+\begin{lemma}
+Suppose $\tau'\subset\tau$ is a regular topology on $X$. For every $\tau'$-neighborhood $U$ of $x$ there exists a $\tau$-neighborhood $V\subset U$ of $x$ such that for every $p\notin U$, either $p\prec V$ or $V\prec p$.
+\end{lemma}
+\begin{proof}
+Suppose the conclusion fails. We may take $U$ open in $\tau'$, since validity for a smaller neighborhood would imply validity for the original one. By regularity choose $\tau'$-open $A,B$ with
+\[
+x\in A\subset\overline A^{\tau'}\subset B\subset\overline B^{\tau'}\subset U.
+\]
+Set $V_0=A$. Recursively choose $p_n\notin U$ and $y_n\in V_n$ whose comparison is opposite to that of $p_n$ and $x$. By comparison openness, choose nonempty $\tau$-open neighborhoods $P_n$ of $p_n$, $H_n$ of $y_n$, and $V_{n+1}$ of $x$ such that
+\[
+P_n\subset X\setminus\overline B^{\tau'},\qquad
+H_n\subset V_n,\qquad V_{n+1}\subset V_n .
+\]
+They can be chosen to satisfy either $P_n\prec H_n$ and $V_{n+1}\prec P_n$, or the reverse comparisons. To see the simultaneous choice, intersect the two comparison neighborhoods of $p_n$ and the specified open complement, and restrict the other neighborhoods to $V_n$. Pass to an infinite set $I$ of indices on which the direction is the same; reversing the relation throughout if necessary, take $P_n\prec H_n$ and $V_{n+1}\prec P_n$ for $n\in I$.
+
+The previous lemma implies that $X^2$ is feebly compact. Let $(u,v)$ cluster the sequence of rectangles $P_n\times H_n$, $n\in I$. We have $u\notin B$ and $v\in\overline A^\tau\subset\overline A^{\tau'}\subset B$, so $u\ne v$ and $v\notin P_n$ for any $n$. Since $P_n\prec H_n$, comparison openness implies $u\prec v$; the reverse relation would supply a neighborhood rectangle with every comparison reversed.
+
+Fix $n\in I$ and $p\in P_n$. For $m\in I$, $m>n$, we have $H_m\subset V_m\subset V_{n+1}$, so $H_m\prec p$. The point $v$ clusters these later $H_m$ and differs from $p$. Openness of the strict ray therefore gives $v\prec p$: if $p\prec v$, an open neighborhood of $v$ would miss the entire tail. Consequently $v\prec P_n$ for every $n\in I$. Since $u$ clusters the $P_n$ and $u\ne v$, the same reasoning yields $v\prec u$, contradicting $u\prec v$.
+\end{proof}
+
+\begin{theorem}
+Every feebly compact Hausdorff space admitting a continuous weak selection is weakly orderable.
+\end{theorem}
+\begin{proof}
+Let $\tau_\sigma$ be the topology generated by both strict rays. It is regular by Gutev and Nogura \cite[Corollary 2.3]{gutevnogura2005}; indeed it is Tychonoff \cite[Theorem 2.7]{hrusak2010}. Ray openness gives $\tau_\sigma\subset\tau$. The third lemma with $\tau'=\tau_\sigma$ proves precisely $(\tau_\sigma,\tau)$-local uniformity. Motooka and Yamauchi's characterization \cite[Theorem 3.1]{motookayamauchi2018}, also quoted in the question paper as Theorem 2.5, implies weak orderability. The empty and singleton cases are immediate.
+\end{proof}
+
+\section{Related work}
+The product theorem for Tychonoff spaces is due to Garc\'ia-Ferreira and Sanchis \cite[Theorem 2.3]{garciasanchis2004}. Artico, Marconi, Pelant, Rotter and Tkachenko \cite[Lemma 1.3]{artico2002} use comparison rectangles and regular shrinking to derive local uniformity. Motooka \cite[Lemma 3.1]{motooka2019} already combines a coarser regular topology with opposite comparisons in the countably compact case. Our use of eventual meetings, rather than eventual containment, removes regularity from the product argument. In the local-uniformity argument, the coarser regular topology separates the two cluster coordinates, while the finer topology provides comparison rectangles whose closures need not satisfy the nested-neighborhood constraints. These changes establish the missing general case. The ordering characterization itself is not new.
+
+Gutev's survey \cite{gutev2023} distinguishes the pseudocompact completely regular and countably compact cases. The present result concerns feeble compactness in arbitrary Hausdorff spaces; it does not assert that the original topology is regular or suborderable, nor that ordinary pseudocompactness in a nonregular space suffices.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and exposition.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, mathematical proof and related literature.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

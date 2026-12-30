@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\hypersetup{pdftitle={Certified evaluation of two sharp digamma suprema (2021)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Certified evaluation of two sharp digamma suprema (2021)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give exact convergent algebraic representations for both sharp digamma suprema in Bao, Wang and Qiu's Open Problem~3.5(1), together with a certified error bound, a unique-maximizer theorem, an exact parameter-shift relation and endpoint asymptotics. In particular, both constants can be evaluated to any prescribed accuracy by rational arithmetic for rational parameters. The representation does not require the optimization of a special function, but is not an elementary closed-form expression.
+\end{abstract}
+
+\section{Original question}
+Bao, Wang and Qiu \cite{bwq2022} ask in Open Problem~3.5(1) (arXiv:2112.13993v1, p.~21; version of record, p.~1043) for the values of sharp constants that determine parameter-monotonicity thresholds for hypergeometric functions. The 2021 preprint asks for $\lambda_3^*$; the published 2022 version asks also for $\overline\lambda_6$. The definitions in the published equations (2.16), (2.18) and Lemma~2.3(3),(6) are
+\[
+\begin{aligned}
+ \lambda_3^*(c)&=\sup_{0<a\le c/2} a[\psi(c-a)-\psi(a)],&
+ &c>1,\\
+ \overline\lambda_6(c)&=\sup_{0<a\le c/2} a[\psi(c+1-a)-\psi(a)],&
+ &c>0,
+\end{aligned}
+\]
+where $\psi=\Gamma'/\Gamma$ denotes the digamma function. The earlier case $0<c\le1$ of the first supremum is known to equal $1$. The separate part (2), on the elliptic remainder exponent $\overline\lambda_{10}$, has an existing answer \cite{trureturing} and is not considered here.
+
+\section{Exact representations and maximizers}
+Put
+\[
+ H_d(a)=a[\psi(d-a)-\psi(a)]\quad(0<a\le d/2),
+ \qquad H_d(0)=1,\qquad
+ \Lambda(d)=\max_{0\le a\le d/2} H_d(a).
+\]
+For $N\ge1$ define the rational function
+\[
+ R_{d,N}(a)=1-\frac{a}{d-a}
+ +\sum_{n=1}^N\frac{a(d-2a)}{(n+a)(n+d-a)}.
+\]
+Let
+\[
+ D_{d,N}(a)=
+ -\frac{d}{(d-a)^2}
+ +\sum_{n=1}^N
+ \left(\frac{n}{(n+a)^2}-\frac{n+d}{(n+d-a)^2}\right).
+\]
+If $D_{d,N}(0)\le0$ set $a_{d,N}=0$. Otherwise let $a_{d,N}$ be the unique root of $D_{d,N}$ in $(0,d/2)$. This is an algebraically specified root: multiplying the equation by its positive denominators gives a polynomial equation, and for algebraic $d$ the root is algebraic. Define $L_{d,N}=R_{d,N}(a_{d,N})$.
+
+\begin{theorem}
+For every $d>0$, $L_{d,N}$ is nondecreasing in $N$ and
+\[
+ \Lambda(d)=\lim_{N\to\infty} L_{d,N},\qquad
+ 0\le\Lambda(d)-L_{d,N}\le\frac{d^2}{8N}.
+\]
+The two requested constants are exactly
+\[
+ \lambda_3^*(c)=\Lambda(c)\quad(c>1),\qquad
+ \overline\lambda_6(c)=\Lambda(c+1)\quad(c>0).
+\]
+For $d\le1$, $\Lambda(d)=1$; for $d>1$, the maximum is greater than one and is attained at a unique interior point $u(d)$. Both $u$ and $\Lambda$ are real analytic on $(1,\infty)$, and $\Lambda$ is strictly increasing there.
+\end{theorem}
+\begin{proof}
+The classical digamma series \cite{dlmf}, also given in the original paper, yields
+\begin{equation}
+ H_d(a)=1-\frac{a}{d-a}
+ +\sum_{n=1}^{\infty}
+ \left(\frac{a}{n+a}-\frac{a}{n+d-a}\right). \label{eq:series}
+\end{equation}
+Every summand is nonnegative on $[0,d/2]$. It equals $a(d-2a)/[(n+a)(n+d-a)]$, and is at most $d^2/(8n^2)$. Thus the series converges uniformly up to the endpoints. The paired first derivatives are $n/(n+a)^2-(n+d)/(n+d-a)^2$, a summable $O_d(n^{-2})$ uniformly on the same interval. The second derivatives also converge uniformly, and
+\begin{equation}
+ H_d''(a)=-\frac{2d}{(d-a)^3}
+ -2\sum_{n=1}^\infty
+ \left(\frac{n}{(n+a)^3}+\frac{n+d}{(n+d-a)^3}\right)<0. \label{eq:concavity}
+\end{equation}
+The endpoint derivatives are $H_d'(0)=\psi(d)+\gamma$ and $H_d'(d/2)=-d\psi'(d/2)<0$, where $\gamma$ is Euler's constant. Since $\psi(1)=-\gamma$ and $\psi$ is strictly increasing, $\Lambda(d)=1$ if $d\le1$, with the supremum approached at zero in the original open-left interval. If $d>1$, strict concavity and the endpoint derivative signs give a unique interior maximizer $u(d)$ and $\Lambda(d)>1$. Analyticity follows from $H_d'(u(d))=0$, \eqref{eq:concavity} and the analytic implicit function theorem. For $d'>d>1$, evaluating $H_{d'}$ at $u(d)$ shows strict increase of $\Lambda$, by strict increase of $\psi$.
+
+For the second supremum, the range $0<a\le c/2$ truncates the interval for $H_{c+1}$. At $b=c/2>0$, the recurrence for the digamma function and its derivative gives
+\[
+ H_{c+1}'(b)
+ =\psi(b+1)-\psi(b)-b[\psi'(b+1)+\psi'(b)]
+ =\frac2b-2b\psi'(b)<0,
+\]
+because $\psi'(b)=\sum_{n\ge0}(n+b)^{-2}>b^{-2}$. The maximizer of $H_{c+1}$ therefore lies strictly to the left of $b$. This proves the claimed parameter-shift identity for the actual restricted supremum.
+
+The second derivative of $R_{d,N}$ is the truncation of \eqref{eq:concavity}, hence strictly negative, and its first derivative is $D_{d,N}$. At $d/2$ the latter equals $-\sum_{n=0}^N d/(n+d/2)^2<0$. These facts prove the asserted root selection and show that $L_{d,N}$ is the maximum of $R_{d,N}$ on the closed interval. In view of \eqref{eq:series},
+\[
+ 0\le H_d(a)-R_{d,N}(a)
+ \le\frac{d^2}{8}\sum_{n>N}\frac1{n^2}\le\frac{d^2}{8N}.
+\]
+Taking maxima yields the exact representation and error bound. Pointwise increase of the truncations implies increase of the lower approximants.
+\end{proof}
+
+\section{Explicit evaluation error}
+For every $d>0$, using $N=\lceil d^2\rceil 2^j$ gives an error at most $2^{-j}/8$. An exact polynomial-root solver is not required: the derivative $D_{d,N}$ is strictly decreasing with known endpoint signs. When $D_{d,N}(0)>0$, perform $k$ bisections on $[0,d/2]$ and let $b$ be the midpoint of the resulting bracket, stopping if the root is found exactly. Otherwise use $b=0$.
+
+Uniformly for $0\le a\le d/2$,
+\[
+ |R_{d,N}''(a)|\le 16/d^2+6\zeta(2)=16/d^2+\pi^2.
+\]
+Indeed, the first term in \eqref{eq:concavity} is bounded in absolute value by $16/d^2$, and the two terms in its sum are bounded by $n^{-2}$ and $2n^{-2}$, respectively. If the root is interior, its distance to $b$ is at most $d/2^{k+2}$. Taylor's theorem at the maximizing point gives
+\[
+ 0\le\Lambda(d)-R_{d,N}(b)
+ \le\frac{d^2}{8N}+\frac{16+\pi^2d^2}{2^{2k+5}}.
+\]
+The second term is unnecessary for the known endpoint maximum. For rational $d$, all the finite evaluations and sign comparisons are rational; replacing $\pi^2$ by $10$ gives a rational certified error. Also, \eqref{eq:concavity} implies $H_d''\le-2/d^2$, so for $d>1$ the maximizer error satisfies
+\[
+ |a_{d,N}-u(d)|\le\frac{d^2}{\sqrt{8N}}.
+\]
+This follows from strong concavity and the preceding tail bound, also when the truncated maximizer is zero.
+
+\section{Endpoint asymptotics}
+Let $\delta=d-1\downarrow0$. The recurrence $\psi(a)=\psi(1+a)-1/a$ gives an expression analytic at $(\delta,a)=(0,0)$:
+\[
+ H_{1+\delta}(a)=1+a[\psi(1+\delta-a)-\psi(1+a)].
+\]
+Since $\psi'(1)=\zeta(2)$, its derivative with respect to $a$ is
+$\zeta(2)(\delta-4a)+O((|\delta|+|a|)^2)$. Its second derivative at the origin is $-4\zeta(2)$. The implicit function theorem and strict concavity therefore give
+\[
+ u(1+\delta)=\frac{\delta}{4}+O(\delta^2),\qquad
+ \Lambda(1+\delta)=1+\frac{\pi^2}{48}\delta^2+O(\delta^3).
+\]
+The second expansion follows by substitution in the analytic expression above.
+
+For large $d$, let $t=a/d$. The positive-real asymptotic expansions
+\[
+ \psi(z)=\log z-\frac1{2z}+O(z^{-2}),\qquad
+ \psi'(z)=z^{-1}+O(z^{-2})
+\]
+are standard \cite{dlmf}. On a fixed compact subinterval of $(0,1/2)$ they imply, uniformly in $t$,
+\[
+\begin{aligned}
+ H_d(dt)&=d f(t)+g(t)+O(d^{-1}),\\
+ H_d'(dt)&=f'(t)+O(d^{-1}),\\
+ f(t)&=t\log\frac{1-t}{t},\qquad
+ g(t)=\frac12\left(1-\frac{t}{1-t}\right).
+\end{aligned}
+\]
+Here $f'(t)=\log((1-t)/t)-1/(1-t)$ and $f''(t)<0$ on this interval. If $w=W(e^{-1})$ is the positive solution of $we^w=e^{-1}$, the unique zero of $f'$ is $t_0=w/(1+w)$. At this point $f(t_0)=w$ and $g(t_0)=(1-w)/2$.
+
+Choose fixed $0<t_-<t_0<t_+<1/2$. For sufficiently large $d$, the derivative signs at $dt_-$ and $dt_+$ force $t_d=u(d)/d$ into $[t_-,t_+]$. The derivative estimate and the mean value theorem give $t_d=t_0+O(d^{-1})$, since $f''$ is bounded away from zero there. Using Taylor's theorem at $t_0$ in the value formula gives
+\[
+ \boxed{\quad u(d)=\frac{dw}{1+w}+O(1),\qquad
+ \Lambda(d)=dw+\frac{1-w}{2}+O(d^{-1}).\quad}
+\]
+The endpoint and large-parameter expansions for $\overline\lambda_6(c)$ follow by replacing $d$ with $c+1$.
+
+\section{Related work}
+The original Lemma~2.3(3) establishes $\Lambda(d)=1$ when $0<d\le1$ and the endpoint values; Lemma~2.3(6) gives the pointwise digamma relation for $\lambda_6$ and a lower bound of $1$ for its supremum. The unshifted supremum equality in the 2021 preprint was not retained in the 2022 published version; the parameter-shift argument above treats the fixed parameter and the different admissible intervals explicitly.
+
+Wen and Ma \cite{wenma2023}, Lemma~2.5 (p.~3745), reproduce the unknown sharp constant in a subsequent hypergeometric monotonicity theorem. Bao, Wang and Zhang \cite{bwz2022} study a distinct parameter path with $b$ fixed and $c=a+b$. The contribution here is an algebraic limit representation with certified error for both of the fixed-$c$ suprema, their unique maximizers and asymptotic behavior. It makes no claim to an elementary closed form or to the already separately addressed part (2).
+
+\section*{AI Usage}
+OpenAI Dot derived the strict-concavity argument, algebraic approximation, parameter-shift identity and asymptotic formulas, and prepared the exposition.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original problem, all mathematical arguments and relevant prior work.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
