@@ -45,19 +45,24 @@ For completeness, write the normalized ellipse inequality in each plane $P$ as $
 
 Auerbach, Mazur and Ulam proved the corresponding statement for *affine* equivalence (H. Auerbach, Mazur, and Ulam 1935). Süss’s projective version assumes a centrally symmetric body and sections through its center (Klee, n.d., K16, pp. 46–47). Grünbaum’s commentary discusses Auerbach’s 1940 paper and Fubini’s reservation about its application to that version. Auerbach’s stated projective theorem concerns transitivity on one boundary (Herman Auerbach 1940); the Thompson corollary mentioned in the commentary concerns transitivity of linear isometries (Thompson 1996, Corollary 3.3.5). These hypotheses are not the pairwise projective equivalences through an arbitrary interior point in Problem 84. Soltan explicitly records Problem 84 as open (Soltan 2019, Problem 6.1); Zawalski discusses it separately from the affine problem (Zawalski 2026, sec. 2.3).
 
+
+The use of symmetry groups of section models to reduce tangent-bundle structure groups goes back to [Gromov (1967), Lemma 2 and Proposition 2](https://doi.org/10.1070/IM1967v001n05ABEH000599); [Bor, Hernández-Lamoneda, Jiménez-Desantiago and Montejano (2021), Lemma 1.5 and §3.1](https://arxiv.org/abs/1905.05878v3) give an explicit linear-section bundle construction. [Burton (1979), Theorem 3](https://doi.org/10.2140/pjm.1979.81.303) proves the affine-equivalence analogue for even-dimensional sections through any interior point. For arbitrary projective equivalences the projective orbit need not be locally closed. In a related setting, [Nolte (2024), §4.3.1, Proposition 4.4](https://arxiv.org/abs/2304.01380v2) obtains continuous local equivalences on a nonempty open subset under a discrete-stabilizer hypothesis using Baire category. The moment-slice argument above instead applies locally throughout a locally connected parameter space, without that hypothesis.
+
+A later [preprint by Khrulev](https://doi.org/10.5281/zenodo.25732842), dated 29 December 2026 (Theorems 1.1 and 1.2), proves the same three-dimensional conclusion by a closely related lifting and compact-group argument and extends it to all even-dimensional sections. The initial version of the present note was posted on 22 December 2026.
+
 ## AI Usage
 
-OpenAI Dot developed the moment-slice lifting argument and the sphere-bundle obstruction, verified the reduction to an ellipsoid, reviewed earlier and recent sources, and drafted the note. No computer-assisted proof or Lean formalization is used.
+OpenAI Dot developed the moment-slice lifting argument and the sphere-bundle obstruction, verified the reduction to an ellipsoid, reviewed earlier and recent sources, and drafted the note.
 
 ## AI Reviewers
 
-Two independent OpenAI reviewers checked the local lifting argument. The independent checks also covered the clutching obstruction, the invariant projective chart and the reconstruction of the quadric from its plane sections.
+Two independent OpenAI reviewers checked the local lifting argument. The independent checks also covered the clutching obstruction, the invariant projective chart and the reconstruction of the quadric from its plane sections. A later independent review checked the source scope and the related literature.
 
 ## References
 
 Auerbach, Herman. 1940. “Sur Une Propriété Caractéristique de l’ellipsoïde.” *Studia Mathematica* 9: 17–22. <https://doi.org/10.4064/sm-9-1-17-22>.
 
-Auerbach, H., S. Mazur, and S. Ulam. 1935. “Sur Une Propriété Caractéristique de l’ellipsoïde.” *Monatshefte für Mathematik Und Physik* 42: 45–48.
+Auerbach, H., S. Mazur, and S. Ulam. 1935. “Sur Une Propriété Caractéristique de l’ellipsoïde.” *Monatshefte für Mathematik Und Physik* 42: 45–48. <https://doi.org/10.1007/bf01733278>.
 
 Iwasawa, Kenkichi. 1949. “On Some Types of Topological Groups.” *Annals of Mathematics* 50 (3): 507–58. <https://doi.org/10.2307/1969548>.
 
@@ -70,3 +75,13 @@ Soltan, Valeriu. 2019. “Characteristic Properties of Ellipsoids and Convex Qua
 Thompson, Anthony C. 1996. *Minkowski Geometry*. Cambridge University Press. <https://doi.org/10.1017/CBO9781107325845>.
 
 Zawalski, Bartłomiej. 2026. “On Flat Shadow Boundaries from Point Light Sources and the Characterization of Ellipsoids.” <https://arxiv.org/abs/2603.29130>.
+
+Gromov, M. L. 1967. “A Geometrical Conjecture of Banach.” *Mathematics of the USSR-Izvestiya* 1 (5): 1055–1064. <https://doi.org/10.1070/IM1967v001n05ABEH000599>.
+
+Bor, Gil, Luis Hernández-Lamoneda, Valentín Jiménez-Desantiago, and Luis Montejano. 2021. “On the Isometric Conjecture of Banach.” *Geometry & Topology* 25 (5): 2621–2642. <https://doi.org/10.2140/gt.2021.25.2621>; [arXiv:1905.05878v3](https://arxiv.org/abs/1905.05878v3).
+
+Burton, G. R. 1979. “Congruent Sections of a Convex Body.” *Pacific Journal of Mathematics* 81 (2): 303–316. <https://doi.org/10.2140/pjm.1979.81.303>.
+
+Nolte, Alexander. 2024. “Leaves of Foliated Projective Structures.” *Advances in Mathematics* 450: 109777. <https://doi.org/10.1016/j.aim.2024.109777>; [arXiv:2304.01380v2](https://arxiv.org/abs/2304.01380v2).
+
+Khrulev, Oleg. 2026. “Projectively equivalent even-dimensional sections characterize ellipsoids: Auerbach’s Problem 84 of the Scottish Book (1935).” Zenodo, version 3, 29 December 2026. <https://doi.org/10.5281/zenodo.25732842>.

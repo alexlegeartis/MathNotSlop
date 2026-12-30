@@ -31,3 +31,5 @@ OpenAI Dot developed the continuous local lifting argument and the sphere-bundle
 ## AI Reviewers
 
 Two independent OpenAI reviewers checked the moment slice. The independent checks also covered the clutching and compact-group steps and the final ellipsoid reconstruction.
+
+A [later preprint by Oleg Khrulev (29 December 2026)](https://doi.org/10.5281/zenodo.25732842) gives the same three-dimensional conclusion by a closely related argument and extends it to all even-dimensional sections. The initial version of this note was posted on 22 December 2026.

@@ -5,7 +5,7 @@ In 1989 Álvarez discussed the problem of obtaining better-than-exponential boun
 > “Is it possible to find” $C>0$ and $\mu\in\mathbb R$ such that $$\|e^{2\pi itK}\|_{\mathcal M}\le C(1+|t|)^\mu
 >              \qquad(t\in\mathbb R)?$$ *Álvarez, in Derrick, Problem 1, p. 24 (Derrick 1993).*
 
-Here the Euclidean algebra norm takes an infimum over representations $S=\operatorname{Op}(\rho)+R$ of the sum of finite symbol seminorms and remainder norms. The latter test $R$, $D_jR$, and $RD_j$ on the fixed conjugate $L^p$ range. The symbol contribution in Derrick’s display is printed with an inner infimum over derivative constants, rather than a sum or maximum. Our lower bound will use only the remainder norm, so it applies both to the natural norm in (Álvarez 1989, sec. 1) and to the literal printed quantity. Each fixed admissible symbol still has finite zeroth and first frequency-derivative bounds. The proof also applies to the Euclidean class in (Álvarez 1989, sec. 1), whose endpoint remainder norms use Sobolev regularity and whose symbol has finitely many components: one sums their finitely many seminorm bounds. The known $p=2$ and compact-manifold settings are not under consideration.
+Here the Euclidean algebra norm takes an infimum over representations $S=\operatorname{Op}(\rho)+R$ of the sum of finite symbol seminorms and remainder norms. The latter test $R$, $D_jR$, and $RD_j$ on the fixed conjugate $L^p$ range. The symbol contribution in Derrick’s display is printed with an inner infimum over derivative constants, rather than a sum or maximum. Our lower bound will use only the remainder norm, so it applies both to the natural norm in (Álvarez 1989, sec. 1) and to the literal printed quantity. Each fixed admissible symbol still has finite zeroth and first frequency-derivative bounds (the required derivative order is at least one). The proof also applies to the Euclidean class in (Álvarez 1989, sec. 1), whose endpoint remainder norms use Sobolev regularity and whose symbol has finitely many components: the maximum of their finitely many seminorm bounds is equivalent to their sum. The known $p=2$ and compact-manifold settings are not under consideration.
 
 # A regularizing counterexample
 
@@ -31,7 +31,7 @@ For a bounded matrix $T$ on the coordinates of a single copy, put $Q(T)=T-\opera
 
 # Related Work
 
-The nonreal $\ell^p$ spectrum of homogeneous-tree adjacency is classical; see (Figà-Talamanca and Nebbia 1991). The proof above needs only the radial recurrence. The point here is that the Euclidean remainder class admits this behavior, and that minimizing over all decompositions cannot remove it. Álvarez treats the compact-manifold case in (Álvarez 1989), and Álvarez and Hounie give a calculus for a single operator from a genuine smooth Hörmander symbol class in (Álvarez and Hounie 1996). The latter is not the algebra permitting arbitrary operator remainders with the derivative norm bounds used here. Álvarez explicitly revisited the Euclidean $L^p$ obstruction in (Álvarez 2000, 82, 86).
+The nonreal $\ell^p$ spectrum of homogeneous-tree adjacency is classical; see (Figà-Talamanca and Nebbia 1991, Chapter II). The exponential behavior on the homogeneous tree itself was known: [Setti (1998)](https://doi.org/10.1090/S0002-9947-98-02042-X) gives complex-time heat-operator norm estimates, including imaginary time. The proof above needs only the radial recurrence. The point here is that the Euclidean remainder class admits this behavior, and that minimizing over all decompositions cannot remove it. Álvarez treats the compact-manifold case in (Álvarez 1989), and Álvarez and Hounie give a calculus for a single operator from a genuine smooth Hörmander symbol class in (Álvarez and Hounie 1996). The latter is not the algebra permitting arbitrary operator remainders with the derivative norm bounds used here. Álvarez explicitly revisited the Euclidean $L^p$ obstruction in (Álvarez 2000, 82, 86).
 
 # AI Usage
 
@@ -39,7 +39,7 @@ OpenAI Dot developed the disjoint smooth bump realization and the decomposition-
 
 # AI Reviewers
 
-A separate OpenAI Dot research agent independently checked the original Álvarez and Derrick statements, the remainder norm conditions, the tree spectral argument, the compression bound, and related work. The independent reviewer also found the printed infimum issue and supplied the disjoint-copy strengthening.
+A separate OpenAI Dot research agent independently checked the original Álvarez and Derrick statements, the remainder norm conditions, the tree spectral argument, the compression bound, and related work. The independent reviewer also found the printed infimum issue and supplied the disjoint-copy strengthening. A later independent review checked the exact source scope and identified the earlier homogeneous-tree estimates.
 
 
 
@@ -57,7 +57,7 @@ A separate OpenAI Dot research agent independently checked the original Álvarez
 
 
 
-Álvarez, Josefina, and Jorge Hounie. 1996. “Functions of Pseudo-Differential Operators of Non-Positive Order.” *Journal of Functional Analysis* 141: 45–59.
+Álvarez, Josefina, and Jorge Hounie. 1996. “Functions of Pseudo-Differential Operators of Non-Positive Order.” *Journal of Functional Analysis* 141: 45–59. <https://doi.org/10.1006/jfan.1996.0121>.
 
 
 
@@ -69,8 +69,6 @@ Derrick, William R. 1993. “Open Problems in Singular Integral Theory.” *Jour
 
 
 
-Figà-Talamanca, Alessandro, and Claudio Nebbia. 1991. *Harmonic Analysis and Representation Theory for Groups Acting on Homogeneous Trees*. Cambridge University Press.
+Figà-Talamanca, Alessandro, and Claudio Nebbia. 1991. *Harmonic Analysis and Representation Theory for Groups Acting on Homogeneous Trees*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511662324>.
 
-
-
-
+Setti, Alberto G. 1998. “$L^p$ and Operator Norm Estimates for the Complex Time Heat Operator on Homogeneous Trees.” *Transactions of the American Mathematical Society* 350 (2): 743–768. <https://doi.org/10.1090/S0002-9947-98-02042-X>.
