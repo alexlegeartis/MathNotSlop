@@ -80,6 +80,6 @@ Rational interval evaluation of the displayed volume expression on this interval
 # References
 
 - [Akiyama and Nakamura, *Foldings of Regular Polygons to Convex Polyhedra I: Equilateral Triangles*](https://doi.org/10.1007/978-3-540-30540-8_4), 2005. This gives the classification of equilateral-triangle folds.
-- [Demaine, Demaine, Lubiw, and O'Rourke, *Enumerating Foldings and Unfoldings Between Polygons and Polytopes*](https://arxiv.org/abs/cs/0007019), in particular the gluing trees and Table 5 on equilateral triangles.
+- E. D. Demaine, M. L. Demaine, A. Lubiw, and J. O'Rourke, [*Examples, Counterexamples, and Enumeration Results for Foldings and Unfoldings between Polygons and Polytopes*](https://arxiv.org/abs/cs/0007019), Smith College Technical Report 069, 2000. See the gluing trees and Table 5 on equilateral triangles.
 - [Kano, Ruiz, and Urrutia, §3.3](https://www.matem.unam.mx/~urrutia/online_papers/Akiyama-Article.pdf#page=20), [DOI](https://doi.org/10.1007/s00373-007-0720-5), 2007. This records the conjecture for unit-area regular polygons.
 - [*The Maximum Volume Folded from a Square*](https://github.com/alexlegeartis/MathNotSlop/blob/090878afa5b1e89f9d72aace050337054703431c/results/geometry/unit-square-max-volume-fold/note.pdf). This gives the square comparison and the continuity argument for folded intrinsic metrics.

@@ -14,6 +14,15 @@ ratings=json.load(open(args.catalogue))['ratings'];allnotes={p.parent.name:p for
 source_commit=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
 manifest={'source_commit':source_commit,'catalogue_ratings':len(ratings),'notes_with_source':len(allnotes),'catalogue_sha256':hashlib.sha256(args.catalogue.read_bytes()).hexdigest()}
 (base/'manifest.json').write_text(json.dumps(manifest))
+# The seven top-level catalogue sections are editorial categories of citing notes,
+# not fields of the cited works. Keep unmapped notes visible as coverage limits.
+sections={};section=None
+for line in (root/'README.md').read_text(encoding='utf-8').splitlines():
+ if line.startswith('### '):section=line[4:].strip()
+ if section and line.startswith('| '):
+  for slug in re.findall(r'\]\((?:https://github\.com/alexlegeartis/(?:MathNotSlop|OpenSmallProblems)/(?:tree|blob)/[^/]+/)?results/[^/]+/([^/\s)]+)/?\)',line):
+   if slug in ratings:sections[slug]=section
+(base/'sections.json').write_text(json.dumps(sections,ensure_ascii=False))
 # Avoid matching the umbrella external citation files; only actual bibliography used by note.tex.
 decoder=LatexNodes2Text(math_mode='text',keep_comments=False)
 def group(s,i):
