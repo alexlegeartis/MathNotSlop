@@ -21,7 +21,7 @@ For every \(n\ge2\), the estimate \(\|D^\alpha f\|_0\le n^\alpha\|f\|_0\) for al
 \]
 For \(n=1\) every \(\alpha\ge0\) is admissible. In each admitted case \(n^\alpha\) is sharp. In each excluded case the single polynomial \(h(t)=4^n\cos^{2n}(t/2)\) violates the estimate.
 
-Sufficiency at positive integers is from [Arestov (1981/1982)](https://doi.org/10.1070/IM1982v018n01ABEH001375); sufficiency at every \(\alpha\ge2n-2\), all \(p\ge0\), is from [Leont'eva (2022)](https://doi.org/10.1016/j.jat.2022.105713). Sharpness follows by the monomial \(e^{int}\). The new proof establishes necessity.
+Sufficiency at positive integers is from [Arestov (1981/1982)](https://doi.org/10.1070/IM1982v018n01ABEH001375); sufficiency at every \(\alpha\ge2n-2\), all \(p\ge0\), is from [Leont'eva (2022)](https://doi.org/10.1016/j.jat.2022.105713). Sharpness follows by the monomial \(e^{int}\). The logarithmic-curvature proof establishes necessity for positive noninteger orders. The known zero-order case is included for completeness.
 
 ## A positive logarithmic curvature
 
@@ -61,7 +61,11 @@ For \(\alpha=0\), \(D^0h=h-c_0\), where \(c_0\) is the mean of \(h\), strictly b
 
 ## Related work and scope
 
-The original 2014 paper settled the case \(n=2\). Leont'eva (2023) credits conference announcements by Popov for \(n\le10\) and gives the corresponding Riesz and conjugate Riesz classifications. Her 2022 sufficiency theorem is not a new part of this result. The 2018 study of logarithmic asymptotics at fixed noninteger \(\alpha\) as \(n\to\infty\) also precedes this proof. The necessity proof above treats every degree and every excluded pure Weyl order. The result concerns the \(L_0\) constant (or simultaneous bound for all \(p\ge0\)), not the exact constant separately for each fixed \(p>0\). No absolute priority over all subsequent literature is asserted.
+The original 2014 paper settled the case \(n=2\). Its Theorem G (p. 24), Theorem 3 and Eqs. (2.14)–(2.18) (p. 26) also give the Szegő-composition reduction and the extremal polynomial \(h\) used here. [Leont'eva (2013), Theorem 1, Eq. (9)](https://www.mathnet.ru/eng/timm946) proves that the order-zero best constant is at least \(\tfrac14\binom{2n}{n}>1\) for every \(n\ge2\); the order-zero argument above is included for completeness. Her [2016 conference paper, Eq. (15), p. 174](https://www.ceur-ws.org/Vol-1662/appr1.pdf#page=5) explicitly identifies the same pure Weyl extremizer. Her [2018 paper, §2.2, Eqs. (2.1)–(2.6)](https://doi.org/10.1134/S0001434618070271) uses the Marchaud representation and integration by parts on this polynomial to obtain logarithmic asymptotics for fixed noninteger \(\alpha\) as \(n\to\infty\).
+
+[Popov (2021), p. 245](https://vzmsh.math-vsu.ru/files/vzmsh2021.pdf#page=245) announces the classical bound for the admitted orders and \(n\le10\), following earlier announcements for smaller degrees; Leont'eva (2023), p. 415, discusses these announcements in connection with Conjecture 2. Leont'eva's [separate 2022 paper, Theorem 1](https://doi.org/10.21538/0134-4889-2022-28-4-128-136) establishes a strict excess for some angle \(\theta\) when \(0\le\alpha<n\), not necessarily \(\theta=0\). Her 2023 work proves the Riesz and conjugate Riesz classifications, including a positive Mellin representation of the alternating moment sum (Lemma 2), signs of the Riesz derivative and its second derivative at \(\pi\) (Lemma 4), and the same two-zero argument at order zero (§4.1).
+
+The remaining pure Weyl necessity for positive noninteger orders is established here by combining three Marchaud moments using Cauchy–Schwarz to force strictly positive logarithmic curvature. The previously established extremal reduction, sufficiency, order-zero case, and special derivative classifications are not new parts of this result. The result concerns the \(L_0\) constant (or simultaneous bound for all \(p\ge0\)), not the exact constant separately for each fixed \(p>0\). No absolute priority over all subsequent literature is asserted.
 
 ## AI Usage
 

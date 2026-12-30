@@ -1,6 +1,6 @@
 # Sharp absolute inverse-LU bounds for tridiagonal matrices (1990)
 
-For every nonsingular real row-diagonally dominant tridiagonal matrix, the product of the entrywise absolute inverse LU factors is at most three times the absolute inverse, entrywise. The factor three is sharp. This resolves the 1990 tridiagonal conjecture of Higham, using a signed first-return expansion and a chain factorization.
+For every nonsingular real row-diagonally dominant tridiagonal matrix, the product of the entrywise absolute inverse LU factors is at most three times the absolute inverse, entrywise. The factor three is sharp. The 1990 tridiagonal conjecture of Higham was answered by Huang, Liu, and Zhu in 2014. This note gives a self-contained derivation of the sharp entrywise factor three, using a signed first-return expansion and a chain factorization.
 
 <div class="theorem">
 
@@ -30,11 +30,11 @@ For $A=\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)$, the lower an
 
 # Related work and scope
 
-Higham  already proved the factor $2n-1$, observed a sharp limiting lower factor of three in dimension two, and stated the conjecture. The present argument proves the optimal factor for the entire tridiagonal class. The later broader question for dense matrices in Higham’s book , Problem 15.8, is not asserted here. No exact earlier solution of the tridiagonal conjecture was identified in the current literature and catalogue check.
+[Higham (1990, p. 527)](https://doi.org/10.1137/0611036) proved the factor $2n-1$, exhibited a limiting ratio of three in dimension two, and conjectured a dimension-independent bound. [Huang, Liu, and Zhu (2014)](https://doi.org/10.1007/s10543-014-0481-5) subsequently answered this conjecture; their published abstract and Drahoslava Janovská’s contemporaneous [zbMATH review Zbl 1310.65032](https://zbmath.org/6363084) identify this earlier solution for nonsingular real row-diagonally dominant tridiagonal matrices. Positive diagonal entries may be assumed by row scaling, as in the proof above. The full 2014 article was not available for direct comparison, so we make no claim of novelty of the sharp entrywise constant or the proof method. The present argument records a self-contained derivation of that bound. The broader question for dense matrices in [Higham (2002), Problem 15.8](https://doi.org/10.1137/1.9780898718027), is not addressed here.
 
 ## AI Usage
 
-OpenAI Dot discovered the signed first-return variation bound and the tridiagonal chain reduction, verified the sharp example, and drafted the proof.
+OpenAI Dot derived the signed first-return variation bound and the tridiagonal chain reduction, verified the sharp example, and drafted the proof.
 
 ## AI Reviewers
 
