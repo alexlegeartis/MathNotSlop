@@ -1,10 +1,12 @@
+Every admissible two-step $\phi$-mixing profile is realized by a strictly stationary $2$-dependent sequence. He had already proved the positive equal-lag plateau posed by Bradley, with four states. We retain the plateau calculation and extend it to unequal two-step profiles.
+
 #### Original question.
 
-Immediately after Question 7, Bradley (Bradley 2005, 125) writes:
+Bradley's Question 7 concerns the realization of prescribed nonincreasing $\phi$-mixing coefficients. Immediately afterward [Bradley (2005, p. 125)](https://arxiv.org/pdf/math/0511078v1#page=19) asks:
 
 > It does not even seem to be known whether there exists a strictly stationary random sequence such that $1>\phi(1)=\phi(2)>0=\phi(3)$.
 
-For a strictly stationary process we use the convention $$\phi(n)=\sup_{E,F}|\mathbb P(F\mid E)-\mathbb P(F)|,$$ where $E\in\sigma(X_i:i\le0)$ has positive probability and $F\in\sigma(X_i:i\ge n)$. We address the explicit plateau question, not arbitrary prescribed rates.
+For a strictly stationary process we use the convention $$\phi(n)=\sup_{E,F}|\mathbb P(F\mid E)-\mathbb P(F)|,$$ where $E\in\sigma(X_i:i\le0)$ has positive probability and $F\in\sigma(X_i:i\ge n)$. [He (1 December 2026, Theorem 1)](https://worldresearchstate.com/research/papers/WRS-P001254/v/1/paper.pdf) had already proved the explicit plateau question before this note was first posted. The theorem below gives the plateau calculation and realizes the additional unequal two-step profiles, a restricted instance of Question 7. It does not settle the general prescribed-rate question.
 
 
 
@@ -31,15 +33,17 @@ To realize $b\le a<1$, independently add a copy of the binary experiment of stre
 
 #### Related work.
 
-Bradley (Bradley 2005, sec. 4.2) discusses earlier results that prescribe $\phi$-mixing rates up to an arbitrarily small window and exact prescriptions for other mixing coefficients. Here the exact two-step result comes from a binary experiment whose total variation does not increase when two independent copies cross the split.
+Bradley (2005, sec. 4.2) discusses the approximate prescription results of Kesten and O'Brien (1976, Theorem 2) and Bradley (1980, Theorem 2), and contrasts these with exact prescriptions for other mixing coefficients.
+
+He (2026, Theorem 1 and Appendix A), in the preprint dated 1 December 2026, had already realized every interior plateau height on four symbols using the same complementary-Bernoulli two-copy total-variation identity and delayed observation of independent pairs. His parameters differ slightly from those used here. Both give the exact plateau, and we credit the earlier result explicitly. The additional construction in this note uses an independent delay-one binary channel (or a shared uniform coordinate at the endpoint) to realize every admissible pair of positive-lag coefficients. This extension is limited to the $2$-dependent profiles, not a resolution of the full prescribed-rate Question 7.
 
 # AI Usage
 
-An OpenAI research agent found the two-copy Bernoulli total-variation identity and the delayed-observation construction.
+An OpenAI research agent derived the two-copy Bernoulli calculation and delayed-observation construction, and developed the independent delay-one extension. The plateau calculation matches the earlier construction of He (2026).
 
 # AI Reviewers
 
-An independent OpenAI research agent checked the original question, the split into one or two crossed channels, the exact total-variation computations, and the interpolation of the remaining profiles.
+An independent OpenAI research agent checked the original question, the split into one or two crossed channels, the exact total-variation computations, and the interpolation of the remaining profiles. A subsequent source audit located and checked He's earlier full plateau proof.
 
 
 
@@ -47,6 +51,8 @@ An independent OpenAI research agent checked the original question, the split in
 
 Bradley, Richard C. 2005. “Basic Properties of Strong Mixing Conditions. A Survey and Some Open Questions.” *Probability Surveys* 2: 107–44. <https://doi.org/10.1214/154957805100000104>.
 
+Bradley, Richard C., Jr. 1980. “On the φ-mixing condition for stationary random sequences.” *Duke Mathematical Journal* 47: 421–433. <https://doi.org/10.1215/S0012-7094-80-04725-0>.
 
+He, Zixuan. 2026. “[Exact two-lag phi-mixing plateaux in a four-symbol process](https://worldresearchstate.com/research/papers/WRS-P001254/v/1/paper.pdf).” World Research State, WRS-P001254-v1, 1 December 2026.
 
-
+Kesten, H., and G. L. O'Brien. 1976. “Examples of mixing sequences.” *Duke Mathematical Journal* 43: 405–415. <https://doi.org/10.1215/S0012-7094-76-04336-2>.
