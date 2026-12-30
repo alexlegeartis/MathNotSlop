@@ -4,7 +4,7 @@ Write $C_\varphi f=f\circ\varphi$ and $Sf(z)=zf(z)$ on $H^2(\mathbb D)$. In thei
 
 > If $\varphi$ is neither a rotation nor the identity map, then $C_\varphi$ is weakly asymptotically Toeplitz with asymptotic symbol $\equiv0$. *[Nazarov and Shapiro (2005), p. 8](https://joelshapiro.org/Pubvit/Downloads/Toeplitzness/toeplitzness.pdf#page=8)*
 
-They proved several cases and convergence in a weaker Cesàro sense (Nazarov and Shapiro 2007, 8). Shayya obtained additional results using a Fourier formulation (Shayya 2011); Čučković and Le still stated the unrestricted conjecture in 2014 (Čučković and Le 2014).
+They proved several cases and convergence in a weaker Cesàro sense (Nazarov and Shapiro 2007, 8). Shayya obtained additional results using a Fourier formulation (Shayya 2011); Čučković and Le still stated the unrestricted conjecture in 2014 (Čučković and Le 2014). Abi-Khuzam (2019, p. 1754, Eq. (1); published online 6 December 2018) explicitly records that pointwise convergence was still open even for the main diagonal, and proves quantitative decay bounds for arithmetic means of squared coefficients, uniformly in the diagonal offset and the starting index. These estimates are distinct from the ordinary weak operator limit proved here.
 
 
 
@@ -13,6 +13,8 @@ They proved several cases and convergence in a weaker Cesàro sense (Nazarov and
 
 
 # Fixed point and Herglotz representation
+
+The fixed-point equation and diagonal generating-function identity below are due to Abi-Khuzam and Shayya (2009), as explicitly recorded in Abi-Khuzam (2019), §3, p. 1759. We rederive them for completeness and then use the Herglotz representation to prove absolute continuity.
 
 Use $dm=dt/(2\pi)$ on the circle. First assume $\varphi(0)\ne0$. For $|w|<1$, let $a(w)$ be the unique root of $a=w\varphi(a)$ in $\mathbb D$. Rouché on every $|z|=\rho$ with $|w|<\rho<1$ gives one root counted with multiplicity, necessarily simple and satisfying $|a(w)|\le|w|$. Thus $a$ is holomorphic, $a(0)=0,\ a'(0)=\varphi(0)$, and $a(w)\ne0$ for $w\ne0$. Let $d_n=[z^n]\varphi(z)^n$, with $d_0=1$. Cauchy’s formula and a uniformly convergent geometric series on $|z|=\rho$ give $$F(w)=\sum_{n\ge0}d_n w^n
      =\frac{1}{2\pi i}\int_{|z|=\rho}\frac{dz}{z-w\varphi(z)}
@@ -30,7 +32,7 @@ Fix $\omega\in B$ and put $\psi=\omega\varphi$, $x_r=a(r\omega)$. Then $\psi(x_r
 When no interior fixed point exists, Denjoy–Wolff and the Julia–Carathéodory theorem give a boundary fixed point $\eta$ in the angular sense, with angular derivative $\kappa\in(0,1]$, and the Julia inequality. Rotate $\eta$ to $1$, conjugating $\psi$ by that rotation (its derivative at the boundary point remains $\kappa$) and still writing $x_r$ for the rotated fixed point. Then the Julia inequality at $x_r$, where $\psi(x_r)=x_r/r$, is $$|r-x_r|^2(1-|x_r|^2)
     \le \kappa\,|1-x_r|^2(r^2-|x_r|^2).$$ Here $|x_r|<r$ since the symbol maps into the open disk, so the inequality applies without zero denominators. Dropping $\kappa\le1$ on the right, expanding and cancelling $2(1-r)>0$ gives $\Re x_r\ge |x_r|^2(1+r)/(r+|x_r|^2)$. There is no interior cluster point (it would be an interior fixed point), so $|x_r|\to1$, and the inequality yields $x_r\to1$, i.e. convergence to $\eta$ before rotation. Thus $\eta=\Theta(\omega)$ from the angular lift. If $\kappa<1$, the same Julia inequality and $r^2-|x_r|^2\le1-|x_r|^2$ give $|r-x_r|\le\sqrt\kappa\,|1-x_r|$; hence $|1-x_r|\le (1-r)/(1-\sqrt\kappa)$. Since $1-|x_r|\ge1-r$, the approach is nontangential. Julia–Carathéodory then gives $\psi'(x_r)\to\kappa$ (before or after rotation); $F(r\omega)=1/(1-r\psi'(x_r))$ stays bounded. This is again impossible on B.
 
-So $\kappa=1$ on B. In original coordinates at $\eta=\Theta(\omega)$, the angular limits are $\omega\varphi(\eta)=\eta$ and $\omega\varphi'(\eta)=1$. The analytic function $f(z)=z\varphi'(z)-\varphi(z)$ therefore has angular limit zero at every point of $\Theta(B)$. If $\mu_s\ne0$, (\*) says that $\Theta(B)$ has positive Lebesgue measure. The Lusin–Privalov angular uniqueness theorem (Dolzhenko and Tumarkin 1985), for arbitrary analytic functions (not the false unrestricted statement with radial limits), forces $f\equiv0$, contradicting $f(0)=-\varphi(0)\ne0$. Thus $\mu\ll m$.
+So $\kappa=1$ on B. In original coordinates at $\eta=\Theta(\omega)$, the angular limits are $\omega\varphi(\eta)=\eta$ and $\omega\varphi'(\eta)=1$. The analytic function $f(z)=z\varphi'(z)-\varphi(z)$ therefore has angular limit zero at every point of $\Theta(B)$. If $\mu_s\ne0$, (\*) says that $\Theta(B)$ has positive Lebesgue measure. The Lusin–Privalov angular uniqueness theorem (Lusin and Priwaloff 1925, Chap. II, §§14–16; see also Dolzhenko and Tumarkin 1985), for arbitrary analytic functions (not the false unrestricted statement with radial limits), forces $f\equiv0$, contradicting $f(0)=-\varphi(0)\ne0$. Thus $\mu\ll m$.
 
 # From diagonal to every matrix coefficient
 
@@ -41,7 +43,7 @@ If $\varphi(0)=0$, then $v(z)=\varphi(z)/z$ is bounded by 1. For a nonrotation i
 
 # AI Usage
 
-OpenAI Dot developed the fixed-point Herglotz representation and the proof ruling out singular mass by angular transport.
+OpenAI Dot developed the proof ruling out singular mass by angular transport, using a Herglotz representation of the known fixed-point generating-function identity.
 
 # AI Reviewers
 
@@ -50,6 +52,10 @@ A separate AI reviewer checked the full argument, including the boundary derivat
 
 
 
+
+Abi-Khuzam, Faruk F. 2019. “Decay estimates for the arithmetic means of coefficients connected with composition operators.” *Analysis and Mathematical Physics* 9: 1753–1760. Published online 6 December 2018. <https://doi.org/10.1007/s13324-018-0272-2>.
+
+Lusin, N., and J. Priwaloff. 1925. “Sur l’unicité et la multiplicité des fonctions analytiques.” *Annales scientifiques de l’École Normale Supérieure*, 3e série, 42: 143–191. <https://doi.org/10.24033/asens.763>.
 
 Čučković, Željko, and Trieu Le. 2014. “Toeplitzness of Composition Operators in Several Variables.” *Complex Variables and Elliptic Equations* 59 (10): 1351–62. <https://doi.org/10.1080/17476933.2013.836189>.
 
