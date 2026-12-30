@@ -1,8 +1,14 @@
-# Questions
+# Wide quadrangles and figures in prescribed orientations (2017)
+
+Alexey Kravatskiy
+
+Research led by OpenAI Dot.
+
+## Questions
 
 Lassak asks for the largest equilateral triangle and square that fit “of any given direction of a side” in every planar convex body of unit minimum width (Lassak 2017, 23). This means each orientation separately, with translation allowed. He gives the two constants above as conjectures, and proposes the equilateral triangle as worst host in both cases. In a separate paragraph on the same page, he conjectures that his width example is optimal for quadrangles inscribed in the unit-width disk. The printed expression $(8/9)\sqrt3$ there is larger than the disk’s diameter; the decimal $0.7698$ and the construction on p. 24 both give $4/(3\sqrt3)$, which is the value we prove.
 
-# The widest quadrangle
+## The widest quadrangle
 
 Let $w(K)$ be the minimum over unit directions of the distance between the corresponding parallel support lines of $K$. A polygon attains its minimum width at a normal to a side: between consecutive side normals and their negatives the two support vertices are fixed, so the positive directional width is a function with second derivative equal to minus itself.
 
@@ -30,9 +36,9 @@ Equality in the two-$s$ case requires $a=b=u$. Equality in the first mixed case 
 
 By the disk reduction of Gritzmann and Lassak (Gritzmann and Lassak 1989, Theorem, part (2)), this also gives $\Lambda_4(\mathcal M^2)=4/(3\sqrt3)$ for the class $\mathcal M^2$ of centrally symmetric planar convex bodies.
 
-# Translation with the orientation fixed
+## Translation with the orientation fixed
 
-Write $h_K$ for the support function. Let $T$ be a fixed convex template containing the origin in its interior. The condition $x+sT\subset K$ is just $$x\cdot v\leq h_K(v)-s h_T(v)\qquad(v\in S^1).$$ By planar Helly and the alternative for linear inequalities, these inequalities have a common solution if and only if $$\label{eq:balance}
+Write $h_K$ for the support function. Let $T$ be a fixed convex template containing the origin in its interior. The condition $x+sT\subset K$ is just $$x\cdot v\leq h_K(v)-s h_T(v)\qquad(v\in S^1).$$ By planar Helly and the alternative for linear inequalities, these inequalities have a common solution if and only if $$
   \sum_i\alpha_i h_K(v_i)\ \geq\ s\sum_i\alpha_i h_T(v_i)$$ for every at-most-three-term balance $\sum_i\alpha_i v_i=0$, with $\alpha_i\geq0$ and $\sum_i\alpha_i=1$. Indeed the four coordinate halfplanes bound the feasible set, so finite intersection suffices, and Helly reduces each finite collection to triples. There are just two types of tests: opposite directions (to which any collinear balance reduces), or a positive spanning triple of noncollinear directions.
 
 A positive spanning triple selects the circumscribed triangle $S$ given by those three support lines. With edge lengths $\ell_i$, area $A$, and longest edge $L$, its balance weights are proportional to $\ell_i$, because rotating the directed boundary edges gives $\sum_i\ell_i v_i=0$. The signed area identity and the side-normal width criterion give $$\label{eq:triangle}
@@ -58,56 +64,23 @@ Finally, for the equilateral template to attain the universal worst value, $K$ m
 
 
 
-For the square $a=b=1$, the coefficient is $1/\sqrt{2+\sqrt3}=\sqrt{2-\sqrt3}$. Eggleston’s older bound $4-2\sqrt3$ permits the square’s orientation to be chosen after the host is given (Eggleston 1959). The equilateral-template lower bound above is a direct consequence of Blaschke’s inequality (Blaschke 1916), not a new inradius result.
+For the square $a=b=1$, the coefficient is $1/\sqrt{2+\sqrt3}=\sqrt{2-\sqrt3}$. Eggleston’s older bound $4-2\sqrt3$ permits the square’s orientation to be chosen after the host is given (Eggleston 1959). The equilateral-template lower bound above is a direct consequence of Blaschke’s inequality (Blaschke 1916), not a new inradius result. A [later note](https://mathnotslop.github.io/notes/lassak-rotatable-square-odd-polygon-width/) gives a separate proof of the same prescribed-square bound and a distinct odd-polygon improvement.
 
 #### Scope.
 
 The maximum and sharp guarantees use the usual compact convex body convention. If one admits nonclosed hosts but still asks for closed figures, the same constants are sharp suprema. All strictly smaller scales fit, by contraction from the closure about an interior point; open equilateral hosts fail at equality in the corresponding sharp orientations. We have not addressed the neighboring hexagon and octagon questions or the unrestricted-class value of $\Lambda_4$.
 
-# AI Usage
+## AI Usage
 
 OpenAI Dot developed the four-gap argument and cyclic equality analysis, and used a three-support translation test to derive and sharpen the prescribed-orientation rectangle bound. It checked the printed normalization against Lassak’s construction and gave the direct classical reduction for the equilateral template.
 
-# AI Reviewers
+## AI Reviewers
 
 An independent OpenAI reviewer checked the official source, all gap cases and equality, the Helly and linear-alternative tests, the rectangle determinant and sharpness, and the compact versus nonclosed scope.
 
+## References
 
-
-9 M. Lassak, *Approximation of convex bodies by polytopes with respect to minimal width and diameter*, Colloq. Math. 149 (2017), 21–32. [DOI](https://doi.org/10.4064/cm6856-7-2016); [original p. 23](https://www.impan.pl/shop/en/publication/transaction/download/product/92128#page=3).
-
-P. Gritzmann and M. Lassak, *Estimates for the minimal width of polytopes inscribed in convex bodies*, Discrete Comput. Geom. 4 (1989), 627–635. [DOI](https://doi.org/10.1007/BF02187752).
-
-H. G. Eggleston, *Squares contained in plane convex sets*, Quart. J. Math. 10 (1959), 261–269. [DOI](https://doi.org/10.1093/qmath/10.1.261).
-
-W. Blaschke, *Kreis und Kugel*, Veit, Leipzig, 1916.
-
-
-
-
-
-
-
-Blaschke, Wilhelm. 1916. *Kreis Und Kugel*. Leipzig: Veit.
-
-
-
-
-
-Eggleston, H. G. 1959. “Squares Contained in Plane Convex Sets.” *The Quarterly Journal of Mathematics* 10: 261–69. <https://doi.org/10.1093/qmath/10.1.261>.
-
-
-
-
-
-Gritzmann, Peter, and Marek Lassak. 1989. “Estimates for the Minimal Width of Polytopes Inscribed in Convex Bodies.” *Discrete & Computational Geometry* 4: 627–35. <https://doi.org/10.1007/BF02187752>.
-
-
-
-
-
-Lassak, Marek. 2017. “Approximation of Convex Bodies by Polytopes with Respect to Minimal Width and Diameter.” *Colloquium Mathematicum* 149 (1): 21–32. <https://doi.org/10.4064/cm6856-7-2016>.
-
-
-
-
+- M. Lassak, *Approximation of convex bodies by polytopes with respect to minimal width and diameter*, Colloquium Mathematicum 149 (2017), 21–32. [DOI](https://doi.org/10.4064/cm6856-7-2016), [arXiv:1703.10110v1](https://arxiv.org/abs/1703.10110v1).
+- P. Gritzmann and M. Lassak, *Estimates for the minimal width of polytopes inscribed in convex bodies*, Discrete & Computational Geometry 4 (1989), 627–635. [DOI](https://doi.org/10.1007/BF02187752).
+- H. G. Eggleston, *Squares contained in plane convex sets*, Quarterly Journal of Mathematics 10 (1959), 261–269. [DOI](https://doi.org/10.1093/qmath/10.1.261).
+- W. Blaschke, *Kreis und Kugel*, Veit, Leipzig, 1916.
