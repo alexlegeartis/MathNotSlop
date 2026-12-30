@@ -1,10 +1,12 @@
 # Two counterexamples to Granville’s quadratic-twist orbit conjecture (2007)
 
-**Posted by Alexey Kravatskiy.** Assisted by OpenAI Dot.
+Alexey Kravatskiy
+
+Research led by OpenAI Dot.
 
 ## Abstract
 
-Let $C_d$ be the smooth projective curve with affine model $dY^2=f(X)$, where $f\in\mathbb Z[X]$ has no repeated roots and $d$ is squarefree. For every genus $g\ge2$ we give a fixed monic $f$ for which infinitely many positive $d$ give at least two geometric automorphism orbits of nontrivial integral points, and another fixed monic $f$ for which infinitely many positive $d$ give at least three such orbits of nontrivial rational points. These disprove both clauses of Granville’s 2007 orbit conjecture. The integral construction uses a Pell sequence on the geometric-root family already considered by Granville. The rational construction uses a split fiber of $X^3-3X$, and its infinitude proof can be made elementary.
+Let $C_d$ be the smooth projective curve with affine model $dY^2=f(X)$, where $f\in\mathbb Z[X]$ has no repeated roots and $d$ is squarefree. For every genus $g\ge2$ we give a fixed monic $f$ for which infinitely many positive $d$ give at least two geometric automorphism orbits of nontrivial integral points, and another fixed monic $f$ for which infinitely many positive $d$ give at least three such orbits of nontrivial rational points. Both high-genus negative answers follow from earlier work: Granville’s geometric-root and Pell observations and Petersen’s 2006 squareclass construction. We retain explicit constructions in every genus. The integral construction uses a Pell sequence on the geometric-root family already considered by Granville. The rational construction uses a split fiber of $X^3-3X$, and its infinitude proof can be made elementary.
 
 ## 1. Original question and statement
 
@@ -18,8 +20,8 @@ The [zbMATH review, Zbl 1129.11028](https://portal.mardi4nfdi.de/wiki/Item:Q5428
 
 **Theorem.** For every integer $g\ge2$ both of the following hold.
 
-1. For the fixed monic squarefree polynomial $f_g^{\rm int}(X)=\prod_{i=1}^{2g+1}(X-2^i)$, infinitely many positive squarefree integers $d$ give two integral points with nonzero ordinates on $dY^2=f_g^{\rm int}(X)$ that lie in distinct orbits even under the full geometric automorphism group.
-2. There is a fixed monic squarefree polynomial $f_g^{\rm rat}\in\mathbb Z[X]$ of degree $2g+1$ or $2g+2$, given in §3, for which infinitely many positive squarefree $d$ give three rational points with nonzero ordinates on $dY^2=f_g^{\rm rat}(X)$ that lie in pairwise distinct orbits even under the full geometric automorphism group.
+1. For the fixed monic squarefree polynomial $f_g^{\mathrm{int}}(X)=\prod_{i=1}^{2g+1}(X-2^i)$, infinitely many positive squarefree integers $d$ give two integral points with nonzero ordinates on $dY^2=f_g^{\mathrm{int}}(X)$ that lie in distinct orbits even under the full geometric automorphism group.
+2. There is a fixed monic squarefree polynomial $f_g^{\mathrm{rat}}\in\mathbb Z[X]$ of degree $2g+1$ or $2g+2$, given in §3, for which infinitely many positive squarefree $d$ give three rational points with nonzero ordinates on $dY^2=f_g^{\mathrm{rat}}(X)$ that lie in pairwise distinct orbits even under the full geometric automorphism group.
 
 The two polynomials need not be the same. Separation under geometric automorphisms implies separation under the smaller groups of rational or integral-coordinate automorphisms in Granville’s formulation. The conjecture about the total number of twists having at least one nontrivial point is a different question.
 
@@ -60,7 +62,7 @@ Since $\deg f$ is odd, its branch set is $\{2,4,\dots,2^r,\infty\}$. Doubling do
 Put $\phi(X)=X^3-3X$. For each $m\ge1$ define the following three possibilities:
 $$
 \begin{array}{c|c|c}
-g& f_g^{\rm rat}(X)&\deg f_g^{\rm rat}\\\hline
+g& f_g^{\mathrm{rat}}(X)&\deg f_g^{\mathrm{rat}}\\
 3m-1 & 1+\phi(X)^{2m} &6m\\
 3m   & (X+2)(1+\phi(X)^{2m})&6m+1\\
 3m+1 & (\phi(X)+3)(1+\phi(X)^{2m})&6m+3.
@@ -92,6 +94,11 @@ The projective closure of (2) is a smooth conic. Over $\overline{\mathbb Q}$ its
 Faltings’s theorem shows that infinitely many twists occur, because the abscissas $x$ in (3) assume infinitely many values. The appendix gives an elementary alternative for this step.
 
 ## 4. Related work and exact scope
+
+The general high-genus integral answer follows from Granville’s own geometric-root and Pell observations: the equation $2(x-1)(x-2^r)=v^2$ has the nonzero seed $x=2^{r+1}-1$, $v=2(2^r-1)$, and his Pell assertion yields arbitrarily large integer solutions. The finite branch-stabilizer argument and fixed-twist finiteness then give the counterexample.
+
+[Petersen (2006), Lemmas 8.2–8.3 and Theorem 8.4](https://www.numdam.org/item/10.5802/jtnb.564.pdf#page=20) already gives the ingredients for the negative high-genus rational answer. In his construction with $\lambda=-2$, a monic polynomial has the special roots $0,1,-2$ and any number of full six-point rational orbits of the action of $S_3$ on the finite roots. The transformations $\sigma(T)=(4T-4)/(-5T-4)$ and $\eta(T)=(-T-2)/(1-4T)$ yield three values of the same squareclass whenever $30T+24=A^2$ and $-12T+3=B^2$. The equation $2A^2+5B^2=63$ has rational point $(3,3)$, hence infinitely many rational specializations. Choosing the generic root orbits disjoint from the orbit of infinity, the three pairwise comparison transformations send infinity to finite nonroots; they are not geometric branch-stabilizer transformations. Apart from finitely many specializations the three points therefore lie in distinct orbits. Clearing root denominators once and applying the fixed-twist finiteness argument yields infinitely many squarefree twist parameters. The genus of this family is unbounded. This is a consequence of Petersen’s earlier construction, not a claim that he explicitly formulated Granville’s later conjecture. Our split-cubic proof supplies explicit models in every genus with positive twist parameters.
+
 
 - Granville’s [author copy §7, p. 13, second bullet](https://dms.umontreal.ca/~andrew/PDF/hyperelliptics.pdf#page=13) already infers rational pairs with abscissas $u,2u$ from the geometric-root polynomial $\prod_{i=0}^{r-1}(X-2^i)$. Our integral model is $2^r$ times that polynomial at $X/2$. Granville also explicitly uses Pell solutions in [§2, pp. 6–7](https://dms.umontreal.ca/~andrew/PDF/hyperelliptics.pdf#page=6) for the sharpness of a height bound. The integral conclusion here comes by combining the geometric-root identity with the nonsplit Pell conic in odd degree, keeping both coordinates integral in a fixed model, and separating orbits. It is not a claim to have originated the geometric-root family or its rational relation. It also does not conflict with Granville’s finite-curve parameterization under Bombieri–Lang: these counterexample families are themselves supported on conics.
 - The last two proposed projects in [Granville’s §7, p. 13](https://dms.umontreal.ca/~andrew/PDF/hyperelliptics.pdf#page=13) discuss polynomial parametrizations of pairs and rational-function parametrizations of triples, respectively. The Pell pair does not disprove the narrower suggestion about polynomial parametrizations: using $s=V/(U+B)$ gives $U=B(1+2s^2)/(1-2s^2)$ and $V=2Bs/(1-2s^2)$, so the two abscissas are rational functions with two poles, evaluated at Pell specializations. By contrast, the split cubic directly contradicts the expectation for rational-function triples: for $f=1+\phi^{2m}$ the three points in (3), with common ordinate $Q^{-3m}$, lie on $F(t)Y^2=f(X)$ over $\mathbb Q(t)$, with $F$ as in the appendix. No two abscissas are related by a Möbius transformation, and the genera $3m-1$ are unbounded.
