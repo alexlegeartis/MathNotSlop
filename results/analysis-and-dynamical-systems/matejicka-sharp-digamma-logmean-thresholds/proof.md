@@ -1,4 +1,10 @@
-# The question
+# The two sharp digamma thresholds in Matejíčka’s problem (2018)
+
+Alexey Kravatskiy
+
+Research led by OpenAI Dot.
+
+## The question
 
 Write $\psi=(\log\Gamma)'$, $L=(b-a)/(\log b-\log a)$, and $$D(a,b)=(b-L)\psi(b)+(L-a)\psi(a)-(b-a)\psi(\sqrt{ab}).$$ In Open Problem 2, Matejíčka (Matejíčka 2018, sec. 3.5) asks:
 
@@ -33,7 +39,7 @@ Finally fix $h>0$. For $k>0$, strict log-convexity of $H$ gives strict increase 
 
 # Related Work
 
-Chu, Zhang and Tang (Chu, Zhang, and Tang 2008) conjectured the positive sign without a lower cutoff. Matejíčka (Matejíčka 2018) had already disproved this and recorded $b_0\ge0.4$, $b_1\le2$. The new conclusion concerns the optimal constants in the question posed after that refutation. Integral representations and convexity properties of polygamma functions are classical; for recent generalizations see (Zubil and Nantomah 2025). Neither trigamma convexity alone nor the earlier refutation is claimed here.
+Chu, Zhang and Tang (Chu, Zhang, and Tang 2008) conjectured the positive sign without a lower cutoff. Matejíčka (Matejíčka 2018) had already disproved this and recorded $b_0\ge0.4$, $b_1\le2$. [Alzer and Kwong (2023)](https://doi.org/10.1007/s10476-023-0206-6) determined the exact cutoff $b_1=x_*$ for the positive sign. The present convexity argument gives a different proof of that known cutoff, as well as a proof of the remaining cutoff $b_0=x_*$ and the fixed-shape sign transition. Integral representations and convexity properties of polygamma functions are classical; for recent generalizations see (Zubil and Nantomah 2025). Neither trigamma convexity alone nor the earlier refutation is claimed here.
 
 # AI Usage
 
@@ -41,11 +47,13 @@ OpenAI Dot developed the midpoint expansion, the two comparison inequalities, an
 
 # AI Reviewers
 
-A separate OpenAI Dot agent checked the integral convexities, limiting slopes, elementary ratio bounds, strict endpoint signs, sharpness, and fixed-shape monotonicity. No formal verification or human review is claimed.
+A separate OpenAI Dot agent checked the integral convexities, limiting slopes, elementary ratio bounds, strict endpoint signs, sharpness, and fixed-shape monotonicity.
 
 
 
 
+
+Alzer, H., and M. K. Kwong. 2023. “Mean Value Inequalities for the Digamma Function.” *Analysis Mathematica* 49: 1–17. <https://doi.org/10.1007/s10476-023-0206-6>.
 
 Chu, Y., X. Zhang, and X. Tang. 2008. “An Elementary Inequality for Psi Function.” *Bulletin of the Institute of Mathematics, Academia Sinica (New Series)* 3: 373–80.
 

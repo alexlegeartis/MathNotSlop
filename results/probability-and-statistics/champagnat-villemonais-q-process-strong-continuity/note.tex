@@ -1,0 +1,103 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdftitle={Strong continuity can fail under conditioning to survive forever (2014)},pdfauthor={Alexey Kravatskiy}}
+\title{Strong continuity can fail under conditioning to survive forever (2014)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A countable-state absorbing Markov chain satisfies the uniform quasi-stationarity assumptions of Champagnat and Villemonais, and its original semigroup is Feller on the compactification by the cemetery and strongly continuous on the killed space. Nevertheless, its conditioned Q-process has a uniform-norm discontinuity of size one for every positive time on a suitable indicator. This answers their Remark 3 (2014). In contrast, strong continuity on the entire bounded measurable-function space does transfer to the Q-process.
+\end{abstract}
+\section{Original question}
+Champagnat and Villemonais \cite[arXiv v2, Remark~3, p.~11]{cv2016} ask whether strong continuity of an absorbing Markov process's original semigroup $P_t$ implies that of its conditioned $Q$-process. Their first version \cite[arXiv v1, p.~10]{cv2016} asserted failure in general without giving an example; the revised version explicitly posed the question. Under their Assumption (A), the ground-state transform is
+\begin{equation}
+ Q_t f(x)=e^{\lambda_0t}\frac{P_t(\eta f)(x)}{\eta(x)},\qquad x\in E,
+ \label{transform}
+\end{equation}
+with bounded $\eta>0$ on $E$, $\eta(\partial)=0$, and $\lambda_0>0$. The source asks about uniform convergence when $\eta f$ belongs to the Banach space on which $P_t$ is strongly continuous.
+
+\section{An absorbing chain}
+Let $E=\{0,1,\dots\}$, with a distinct absorbing cemetery $\partial$. From state $0$ the process jumps to $\partial$ at rate $1$. From $n\ge1$ it jumps to $0$ at rate $1$ and to $\partial$ at rate $q_n-1$, where $q_n=n^2+2$. Write $a_n=q_n-1=n^2+1$. Every path has at most two jumps; the chain is nonexplosive, right continuous with left limits, and almost surely absorbed, but has positive survival probability from every living state at every finite time.
+
+Conditioning on the first jump yields
+\[
+ P_t(n,n)=e^{-q_nt},\qquad
+ P_t(n,0)=\int_0^t e^{-q_ns}e^{-(t-s)}\,ds
+ =\frac{e^{-t}-e^{-q_nt}}{a_n}.
+\]
+The only living-state transition from $0$ is $P_t(0,0)=e^{-t}$. The survival probabilities satisfy
+\[
+ S_n(t)=e^{-t}\left(e^{-a_nt}+\frac{1-e^{-a_nt}}{a_n}\right)\le e^{-t}=S_0(t).
+\]
+Choose the minorizing law $\nu=\delta_0$. At $t_0=1$, the conditional probability of state $0$ from $n\ge1$ is
+\[
+ \frac{e^{a_n}-1}{a_n+e^{a_n}-1}\ge\frac12,
+\]
+because $e^{a_n}\ge1+a_n$. From $0$ it is one. Thus Assumption (A1) holds with $c_1=1/2$, and the survival bound gives (A2) with $c_2=1$. The unique quasi-stationary law is $\delta_0$, with decay exponent $\lambda_0=1$. Proposition~2.3 of \cite{cv2016} identifies the ground state, here explicitly
+\[
+ \eta(0)=1,\qquad \eta(n)=a_n^{-1}\ (n\ge1),\qquad \eta(\partial)=0.
+\]
+Indeed $e^tS_n(t)-a_n^{-1}=(1-a_n^{-1})e^{-a_nt}$ tends uniformly to zero. Equation~\eqref{transform} now gives
+\[
+ Q_t(0,0)=1,\qquad Q_t(n,n)=e^{-a_nt},\qquad Q_t(n,0)=1-e^{-a_nt}
+ \quad(n\ge1).
+\]
+
+\section{Continuity before and after conditioning}
+On the discrete living state space, let $P_t$ act on $c_0=C_0(E)$ with functions extended by zero at $\partial$. For $g\in c_0$,
+\[
+ |P_tg(n)|\le |g(n)|+\frac{|g(0)|}{a_n},\qquad
+ |P_tg(n)-g(n)|\le2|g(n)|+\frac{|g(0)|}{a_n}.
+\]
+The right sides tend to zero uniformly in $t\ge0$. On finitely many remaining coordinates the transition formula gives convergence to the identity as $t\downarrow0$. This proves invariance and strong continuity on $c_0$. On the compact one-point compactification $E\cup\{\partial\}$, subtract the constant cemetery value from any continuous function and use the same argument. The original conservative semigroup is therefore Feller on this compact space.
+
+Take $f=\mathbf1_{\{0\}}$, with $\eta f=f$ extended by zero at $\partial$. This product belongs to each of the strongly continuous spaces just described. Yet
+\[
+ Q_tf(n)-f(n)=1-e^{-a_nt}\quad(n\ge1),
+ \qquad \|Q_tf-f\|_\infty=1\quad(t>0).
+\]
+The normalized difference in the original question has norm
+$\max\{e^{-t},1-e^{-t}\}$, tending to one as $t\downarrow0$. This directly answers the question negatively. Moreover, on the restrictions to $E$ of continuous functions on the compactification, namely the convergent sequences, $Q_t$ is invariant: for $g$ convergent, $Q_tg(n)\to g(0)$ when $t>0$. Thus the discontinuity persists even on an invariant Banach space, rather than merely arising from failure to preserve $c_0$.
+
+\section{The full bounded measurable space}
+There is a different conclusion when the original conservative Markov semigroup is strongly continuous on the entire space $B(S)$ of bounded measurable functions on $S=E\cup\{\partial\}$, with the uniform norm. Assume the source's kernel and absorption hypotheses. We give a direct kernel proof that in this case $Q$ is uniformly continuous on $B(E)$.
+
+First, $P$ is uniformly continuous in operator norm. Otherwise there are $\varepsilon>0$, times $t_j\downarrow0$ and states $x_j$ such that the signed countably additive measures
+\[
+ \nu_j=p(x_j;t_j,\cdot)-\delta_{x_j}
+\]
+remain at least $2\varepsilon$ from zero in total variation norm. After decreasing $\varepsilon$ if necessary, choose measurable $A_j$ containing $x_j$ with $p(x_j;t_j,A_j)\le1-\varepsilon$; this follows from the total variation formula for a probability measure minus a point mass, replacing a positive-difference set by its complement if necessary. For each fixed measurable $A$,
+\[
+ |\nu_j(A)|\le\|P_{t_j}\mathbf1_A-\mathbf1_A\|_\infty\longrightarrow0.
+\]
+The finite measure $\sum_j2^{-j}|\nu_j|$ dominates the sequence. By the Vitali--Hahn--Saks theorem \cite{ds1958}, the measures are uniformly countably additive; in particular $\sup_j|\nu_j(C_k)|\to0$ for every disjoint sequence of measurable sets $C_k$.
+
+Let $C_j$ be the atom containing $x_j$ of the sigma-field generated by the countably many sets $A_k$, obtained by intersecting the choices $A_k$ or $A_k^c$ containing $x_j$. It is measurable and contained in $A_j$, so $|\nu_j(C_j)|\ge\varepsilon$. These atoms are identical or disjoint. Infinitely many distinct atoms give a disjoint subsequence, contradicting uniform countable additivity. If only finitely many occur, one fixed atom repeats infinitely often, contradicting setwise convergence. Therefore $\epsilon_t=\|P_t-I\|\to0$.
+
+For $g\ge0$ bounded measurable, application of the operator bound to the indicators $\mathbf1_{\{g\ge b\}}$ for $0<b<g(x)$, followed by $b\uparrow g(x)$, gives
+\[
+ P_tg(x)\ge(1-\epsilon_t)g(x).
+\]
+For sufficiently small $t$, equation~\eqref{transform} and $\lambda_0>0$ imply $Q_tf\ge(1-\epsilon_t)f$ for every bounded measurable $f\ge0$ on $E$. Since $Q_t$ is Markov, the positive operator $R_t=Q_t-(1-\epsilon_t)I$ has norm $\epsilon_t$, its value on the constant one. Hence
+\[
+ \|Q_t-I\|\le2\epsilon_t\longrightarrow0.
+\]
+Both semigroups have bounded ordinary generators in this setting; differentiating \eqref{transform} pointwise yields
+\[
+ L_Qf=\lambda_0f+\eta^{-1}L_P(\eta f).
+\]
+This agrees with the weak-generator identity in \cite[Theorem~3.2]{cv2016}.
+
+\section{Related work and scope}
+The original transform formula and ground-state convergence are due to Champagnat and Villemonais \cite{cv2016}. Their earlier assertion of possible failure is explicitly acknowledged; the example here verifies all their standing assumptions and the requested Banach-space test. Their later studies \cite{cv2017,cv2019} concern long-time convergence and ergodicity. The full-space companion is consistent with the classical theorem of Lotz \cite{lotz1985}, since the bounded measurable-function space is a sigma-Dedekind-complete AM-space with unit, and hence is represented as a sigma-Dedekind-complete $C(K)$ space (see van Neerven \cite[p.~525]{vn1992}). The direct kernel argument above uses only the classical Vitali--Hahn--Saks theorem and positivity. We do not claim a new general norm-continuity theorem or answer the separate question in Remark~2(2).
+
+\section*{AI Usage}
+OpenAI Dot developed the proof and exposition.
+\section*{AI Reviewers}
+A separate OpenAI Dot research agent independently checked the original question, mathematical proof and related literature.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
