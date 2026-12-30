@@ -1,0 +1,219 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Character-degree products in symmetric and alternating groups (2006)},pdfauthor={Alexey Kravatskiy}}
+\title{Character-degree products in symmetric and alternating groups (2006)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\mu(G)$ be the least number of complex irreducible character degrees, allowing repetition, whose product is a multiple of the order of a finite group $G$. For the symmetric and alternating groups we prove
+\[
+ \min\{\mu(S_n),\mu(A_n)\}\gg\frac{n^{1/4}}{(\log n)^2}.
+\]
+The argument applies the additive large sieve to the signed occupancy discrepancy of the abacus of a partition, controlling its core sizes simultaneously at a growing set of primes. This gives a quantitative negative answer to questions of Moret\'o from 2006 and 2007 and refutes his 2022 question on divisibility of the Fitting-subgroup index by three character degrees. An elementary argument for the qualitative divergence also follows from earlier inequalities for coprime cores.
+\end{abstract}
+
+\section*{Original questions}
+
+In his 2006 paper on variations of the theorems of Jordan and Gluck, Moret\'o \cite[author manuscript, p.~5, following Lemma~2.5]{moreto2006} asks whether a fixed number $C$ of irreducible character degrees of an alternating group can be chosen so that their product is a multiple of the group order. He asks in particular whether $C=4$ is possible. In 2007 he formulates the corresponding question for symmetric groups \cite[p.~187, Question~3.2]{moreto2007}:
+\begin{quote}\centering
+\emph{Does there exist a constant $c$ such that for every integer $n$ there exist $\chi_1,\ldots,\chi_c\in\mathrm{Irr}(S_n)$ with $\chi_1(1)\cdots\chi_c(1)/n!$ an integer?}
+\end{quote}
+The author notes that a fixed number of factors suffices for the other families of finite simple groups, and that there is a corresponding result for solvable groups \cite{moreto2006,moretowolf2004}. A later survey \cite[arXiv v1, p.~14, Question~9.3]{moreto2023} poses a related question for arbitrary finite groups:
+\begin{quote}\centering
+\emph{Let $G$ be a finite group. Do there exist $\chi_1,\chi_2,\chi_3\in\mathrm{Irr}(G)$ such that $|G:F(G)|$ divides $\chi_1(1)\chi_2(1)\chi_3(1)$?}
+\end{quote}
+Here $F(G)$ is the Fitting subgroup. We address divisibility, which requires the full prime valuations of the index, rather than merely the set of its prime divisors.
+
+\begin{theorem}\label{main}
+For a finite group $G$, let $\mu(G)$ be the least number of ordinary complex irreducible character degrees whose product is divisible by $|G|$, allowing repeated degrees. Set $\mu(G)=\infty$ if no such product exists. There are absolute constants $C>0$ and $n_0$ such that for every integer $n\ge n_0$,
+\[
+ \min\{\mu(S_n),\mu(A_n)\}\ge
+ C\,\frac{n^{1/4}}{(\log n)^2}.
+\]
+In particular no fixed number of factors suffices for either family.
+\end{theorem}
+
+For $n\ge5$, the group $A_n$ is simple and $F(A_n)=1$. Thus Theorem~\ref{main} answers all three questions above negatively. The small symmetric groups $S_2$ and $S_3$ already have no product divisible by their order, but the theorem applies to all sufficiently large $n$ and does not rely on these exceptions. In fact, for $n\ge15$ both minima are finite: Barry and Ward \cite{barryward2005} constructed an irreducible character of $S_n$ whose restriction to $A_n$ is irreducible and whose degree is divisible by every prime at most $n$. Sufficiently many repetitions of this degree supply the full valuations. Their result concerns prime support, and our bound concerns the number of factors necessary to supply the valuations.
+
+\section*{Abacus identities and degree valuations}
+
+Let $\lambda=(\lambda_1,\lambda_2,\ldots)$ be a partition of $n$, with trailing zeroes. Write $\lambda'$ for its conjugate. Define its beta-set, the beta-set of the empty partition, and their signed discrepancy by
+\[
+ B=\{\lambda_i-i:i\ge1\},\qquad B_0=\{-1,-2,\ldots\},
+ \qquad f(k)=\mathbf1_B(k)-\mathbf1_{B_0}(k).
+\]
+The support of $f$ lies in $[-n,n-1]$. For $k\ge0$, its values are $0,1$; for $k<0$, they are $0,-1$. Comparing the first $T\ge n$ elements of the two decreasing beta-sets gives
+\begin{equation}\label{energy}
+ \sum_k f(k)=0,\qquad
+ \sum_k kf(k)=\sum_k |k|\,|f(k)|=n,\qquad
+ f(k)^2=|f(k)|.
+\end{equation}
+Conversely, a set differing finitely from $B_0$ with balanced discrepancy is the beta-set of a unique partition: its decreasing enumeration $b_i$ has $b_i=-i$ eventually, so $b_i+i$ is decreasing to zero and nonnegative.
+
+The complementary gaps of $B$ are $\gamma_j=j-1-\lambda_j'$ for $j\ge1$. Indeed the difference
+\[
+ (\lambda_i-i)-\gamma_j=\lambda_i-j+\lambda_j'-i+1
+\]
+is positive if $(i,j)$ is a cell and negative otherwise. The first $T$ beta numbers and the first $T$ gaps lie in $[-T,T-1]$, are disjoint, and therefore exhaust it; outside this interval their tails exhaust the integers. Thus a hook corresponds to an occupied position $b$ and vacant position $g<b$, with length $b-g$.
+
+For $m\ge1$ put
+\[
+ c_{m,r}=\sum_{k\equiv r\pmod m}f(k)
+ \quad(0\le r<m),\qquad \sum_r c_{m,r}=0.
+\]
+On each residue class, move a bead at $k$ down to a vacant position $k-m$ whenever possible. Each move preserves the charges $c_{m,r}$, reduces the size of the partition by $m$ by \eqref{energy}, and removes exactly one inversion on that runner. Termination follows from nonnegativity of the size. At termination the occupied positions on the $r$th runner are $r+mj$ with $j<c_{m,r}$, so the resulting $m$-core $K_m(\lambda)$ is unique. Write $k_m=|K_m(\lambda)|$. The signed arithmetic-progression sum, valid also for negative charges, gives
+\begin{equation}\label{coresize}
+ k_m=\sum_{r=0}^{m-1}\left(rc_{m,r}
+       +\frac m2c_{m,r}(c_{m,r}-1)\right)
+     =\frac m2\sum_r c_{m,r}^2+\sum_r rc_{m,r}.
+\end{equation}
+The number $H_m$ of hooks divisible by $m$ is the initial number of inversions on all runners. Since the final number is zero,
+\begin{equation}\label{hm}
+ H_m=\frac{n-k_m}{m}.
+\end{equation}
+In particular $0\le k_m\le n$ and $k_m\equiv n\bmod m$. If $m\mid M$, sliding beads by $M$ preserves the $m$-charges, whence $K_m(K_M(\lambda))=K_m(\lambda)$ and $k_m\le k_M$. These are classical abacus properties (see, for example, \cite[\S2]{fayers2014}).
+
+By the hook-length formula \cite{frame1954}, the irreducible degree corresponding to $\lambda$ is $d_\lambda=n!/\prod_h h$, where the product is over the hooks of $\lambda$. Legendre's formula and \eqref{hm} consequently give, for every prime $p$,
+\begin{equation}\label{valuation}
+ v_p(d_\lambda)
+ =\sum_{j\ge1}\left(\left\lfloor\frac n{p^j}\right\rfloor-H_{p^j}\right)
+ =\sum_{j\ge1}\frac{k_{p^j}-(n\bmod p^j)}{p^j}.
+\end{equation}
+The summands are nonnegative, and vanish when $p^j>n$. Using nesting for the first $J$ terms and $k_m\le n$ in the tail yields
+\begin{align}
+ (p-1)v_p(d_\lambda)&\le k_{p^J}+n/p^J
+ \quad(J\ge1),\label{tail1}\\
+ p\,v_p(d_\lambda)&\le k_p+n/(p-1).\label{tail2}
+\end{align}
+
+\section*{A simultaneous estimate from the large sieve}
+
+We prove the quantitative bound uniformly over all partitions of $n$. Put $Q=\lfloor n^{1/4}\rfloor$ and let $\mathcal P$ be the primes $Q/2<p\le Q$. For sufficiently large $n$ they are all odd. Define the finite frequency set and transform
+\[
+ \mathcal A=\{a/p:p\in\mathcal P,\ 1\le a\le p-1\},
+ \qquad T(\alpha)=\sum_k f(k)e^{2\pi i k\alpha}.
+\]
+On $\mathbb R/\mathbb Z$ any two distinct elements of $\mathcal A$ have distance at least $Q^{-2}$, because the fractions are reduced and their denominators are at most $Q$. For fixed $p$, the values $T(a/p)$ are the discrete Fourier transform of $(c_{p,r})_{r=0}^{p-1}$. Balance gives $T(0)=0$, so Parseval yields
+\begin{equation}\label{parseval}
+ \sum_{\alpha\in\mathcal A}|T(\alpha)|^2
+ =\sum_{p\in\mathcal P}p\sum_{r=0}^{p-1}c_{p,r}^2.
+\end{equation}
+
+The additive large sieve of Montgomery and Vaughan \cite[p.~119, Theorem~1, Eq.~(1.4)]{montgomeryvaughan1973} bounds, for any interval $I$ of $L$ consecutive integers and $\delta$-separated frequencies modulo one,
+\begin{equation}\label{sieve}
+ \sum_{\alpha\in\mathcal A}
+ \left|\sum_{k\in I}u_k e^{2\pi i k\alpha}\right|^2
+ \le (L+\delta^{-1})\sum_{k\in I}|u_k|^2.
+\end{equation}
+In our application $\delta=Q^{-2}$. To exploit the weighted energy \eqref{energy}, we localize the discrepancy. Set $L_0=\lceil\sqrt n\rceil$ and split $f$ into its part on $[-L_0,L_0]$ and its parts on the positive and negative shells
+\[
+ 2^jL_0<|k|\le 2^{j+1}L_0,\qquad j=0,1,\ldots,
+\]
+restricted to the support of $f$. There are $O(\log n)$ nonempty interval pieces.
+
+For the central piece, $Q^2\le L_0$ and $f(k)^2\le1$, so \eqref{sieve} bounds the squared transform norm in $\ell^2(\mathcal A)$ by
+\[
+ (2L_0+1+Q^2)(2L_0+1)=O(n).
+\]
+For a shell on either side with $U=2^jL_0$, let $E=\sum_{\rm shell}|k|\,|f(k)|$. The interval has length at most $U$, and
+\[
+ \sum_{\rm shell} f(k)^2\le E/U,\qquad Q^2\le U.
+\]
+Thus \eqref{sieve} bounds its squared transform norm by $2E$. The sum of the shell energies is at most $n$ by \eqref{energy}. Applying the triangle inequality and then Cauchy--Schwarz to the transforms of the $O(\log n)$ pieces gives
+\begin{equation}\label{logbound}
+ \sum_{\alpha\in\mathcal A}|T(\alpha)|^2=O(n\log n),
+\end{equation}
+with an absolute constant independent of $\lambda$.
+
+For $m\ge1$ define the centered runner statistic
+\[
+ D_m(r)=mc_{m,r}+r-\frac{m-1}{2}.
+\]
+It has normalized mean zero, and \eqref{coresize} gives the exact identity
+\begin{equation}\label{variance}
+ \frac1m\sum_{r=0}^{m-1}D_m(r)^2=2k_m+\frac{m^2-1}{12}.
+\end{equation}
+For $m=p$, use $(x+y)^2\le2x^2+2y^2$ in \eqref{variance}. Since the normalized sum of $(r-(p-1)/2)^2$ is $(p^2-1)/12$, we obtain
+\[
+ k_p\le p\sum_r c_{p,r}^2+\frac{p^2-1}{24}.
+\]
+Equations \eqref{parseval} and \eqref{logbound} now imply
+\[
+ \sum_{p\in\mathcal P}k_p
+ \le O(n\log n)+O(Q^3)=O(n\log n).
+\]
+By \eqref{tail2} and $\sum_{p\in\mathcal P}(p-1)^{-1}=O(1)$, there is an absolute constant $C_1$ such that every $\lambda\vdash n$ satisfies
+\begin{equation}\label{budget}
+ \sum_{p\in\mathcal P}p\,v_p(d_\lambda)\le C_1n\log n.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $d_{\lambda^{(1)}}\cdots d_{\lambda^{(c)}}$ is divisible by $n!$. Summing \eqref{budget} over the $c$ factors gives
+\[
+ c C_1n\log n
+ \ge\sum_{p\in\mathcal P}p\,v_p(n!)
+ \ge\sum_{p\in\mathcal P}p\left\lfloor\frac np\right\rfloor
+ \ge |\mathcal P|(n-Q).
+\]
+The prime number theorem gives $|\mathcal P|\asymp Q/\log Q$ as $n\to\infty$. Since $Q=o(n)$, the right-hand side forces $c\gg n^{1/4}/(\log n)^2$.
+
+For $A_n$, ordinary index-two Clifford theory ensures that each $\psi\in\mathrm{Irr}(A_n)$ is the restriction or a constituent of the restriction of some $\chi\in\mathrm{Irr}(S_n)$ with $\chi(1)=\psi(1)$ or $2\psi(1)$. In the invariant case $\psi$ extends since the quotient is cyclic; otherwise its induced character is irreducible. Hence $v_p(\psi(1))=v_p(\chi(1))$ for every odd $p$. As $|A_n|=n!/2$ and all $p\in\mathcal P$ are odd, precisely the same lower bound applies to products of $A_n$ degrees.
+\end{proof}
+
+\section*{An elementary argument and its antecedents}
+
+For comparison, the qualitative obstruction can be obtained from a simultaneous bound at fixed coprime moduli. Let $m_1,\ldots,m_s\ge2$ be pairwise coprime and $M=\prod_i m_i$. For a uniform residue $R\bmod M$ represented in $\{0,\ldots,M-1\}$, if $m\mid M$ then
+\[
+ \mathbb E[D_M(R)\mid R\bmod m]=D_m(R\bmod m).
+\]
+To see this, condition on $R\equiv r\bmod m$. Its representatives have mean $r+(M-m)/2$, and the $M$-runner charges in this residue sum to $c_{m,r}$. The conditional expectation of the charge term $Mc_{M,R}$ is thus $mc_{m,r}$.
+
+The zero-mean functions of the individual residues $R\bmod m_i$ are orthogonal by the Chinese remainder theorem. Applying Bessel's inequality to the projections of $D_M$ and using \eqref{variance} yields
+\begin{equation}\label{crt}
+ \sum_{i=1}^s k_{m_i}
+ \le k_M+\frac{M^2-1-\sum_i(m_i^2-1)}{24}
+ \le n+\frac{M^2-1}{24}.
+\end{equation}
+This inequality has a direct antecedent in work of Fayers \cite[arXiv v2, Theorem~4.2 and Proposition~5.1]{fayers2014}, Olsson \cite[Theorem~1]{olsson2009} and Olsson--Stanton \cite[Theorem~4.1]{olssonstanton2007}. Indeed for coprime $s,t$, Fayers's inequality on $s$-weights gives
+\[
+ k_t-k_s(K_t(\lambda))\le n-k_s.
+\]
+Olsson's result makes $K_s(K_t(\lambda))$ a simultaneous $(s,t)$-core; its size is at most $(s^2-1)(t^2-1)/24$ by Olsson--Stanton. Apply this inequality to $K_{st}(\lambda)$, whose $s$- and $t$-cores are unchanged by nesting. The resulting two-modulus inequality has right-hand side $k_{st}+(s^2-1)(t^2-1)/24$. Iterating over coprime moduli gives \eqref{crt} by telescoping. The conditional-expectation argument above is an alternative proof of this earlier bound.
+
+For fixed $c\ge1$, take a set $P$ of $c+1$ distinct odd primes and choose a fixed $J$ with $\sum_{p\in P}p^{-J}<1/(2c)$. Use \eqref{crt} for the moduli $p^J$, with product $M$ fixed independently of $n$. Equations \eqref{tail1} and \eqref{crt} imply that for each degree,
+\[
+ \sum_{p\in P}(p-1)v_p(d_\lambda)
+ \le n\left(1+\sum_{p\in P}p^{-J}\right)+\frac{M^2-1}{24}.
+\]
+Thus $c$ factors can supply at most $(c+1/2)n+O(1)$ in this weighted sum, whereas Legendre's formula requires
+\[
+ \sum_{p\in P}(p-1)v_p(n!)
+ =\sum_{p\in P}(n-s_p(n))
+ =(c+1)n-O_P(\log n),
+\]
+where $s_p(n)$ is the base-$p$ digit sum. This is impossible for all sufficiently large $n$. The same Clifford-theoretic observation as before applies to $A_n$. The qualitative divergence therefore follows from the earlier fixed-core inequalities together with the choice of primes and the valuation bound. The growing-prime estimate \eqref{budget} supplies the substantially stronger polynomial rate in Theorem~\ref{main}.
+
+\section*{Related work and scope}
+
+The use of several cores to distinguish character labels has been studied by Bessenrodt, Malle and Olsson \cite{bmo2006}. Fayers's later work on the minimum size of a partition with two prescribed cores \cite{fayers2023} addresses a different extremal problem. Neither the core identities, the fixed coprime-core inequality nor the additive large sieve itself is new. Our quantitative result comes from applying the sieve to the occupancy discrepancy, localized using its exact weighted energy, and then converting the simultaneous core-size bound into a restriction on character-degree products.
+
+Moret\'o's earlier results for other finite simple groups \cite{moreto2006} and the solvable-group result of Moret\'o and Wolf \cite{moretowolf2004} provided motivation for these questions. The improvements of Yang \cite{yang2018,yang2022} concern numerical bounds on the number of prime factors counted with multiplicity; they do not require a fixed product of degrees to cover every valuation of the group order. The nearby prime-support question, including the alternating-group result of Barry and Ward \cite{barryward2005}, is likewise distinct. The counterexample of McCarthy and Yang \cite{mccarthyyang2019} concerns Question~3.3, not Question~3.2, of Moret\'o's 2007 survey.
+
+In particular, failure of divisibility by three character degrees does not contradict the numerical inequality $|G:F(G)|\le b(G)^3$, where $b(G)$ denotes the largest irreducible degree. Theorem~\ref{main} does not give the optimal order of growth of $\mu(S_n)$ or $\mu(A_n)$.
+
+\section*{AI Usage}
+
+OpenAI Dot developed the proof, searched the related literature and prepared the note.
+
+\section*{AI Reviewers}
+
+Two independent OpenAI Dot researchers separately checked the mathematical argument, the exact source questions and the related literature within the stated scope. The second check was performed without access to the first review's verdict. No formalization or human review is claimed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

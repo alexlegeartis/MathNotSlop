@@ -1,0 +1,178 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Kirszbraun Graphs for the Hexagonal and Square-Octagon Lattices (2018)},pdfauthor={Alexey Kravatskiy}}
+\title{Kirszbraun Graphs for the Hexagonal and Square-Octagon Lattices (2018)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph is hexagonal-lattice Kirszbraun if and only if a fixed collection of arithmetic ball-intersection conditions, each involving at most six balls, holds. For the square-octagon lattice the corresponding bound is eight. The conditions depend only on the radii and distances between the ball centers and are explicit finite disjunctions of linear tests and congruences. They characterize both nonexpansive extensions and bipartition-preserving homomorphism extensions, including when the target is infinite. The key is a finite-witness theorem for isometric subgraphs of integer lattices. In particular, both properties of a finite target graph are decidable in polynomial time. This answers the joint question posed by Chandgotia, Pak and Tassy in 2018.
+\end{abstract}
+
+\section{Original question}
+
+For connected nonempty simple graphs $G,H$, with their shortest-path metrics, say that $H$ is $G$-Kirszbraun if every $1$-Lipschitz map from any subset of $G$ into $H$ extends to a $1$-Lipschitz map on $G$. For bipartite $G,H$ with specified partite classes, the bipartite version requires a class-preserving $1$-Lipschitz map to extend to a graph homomorphism. Chandgotia, Pak and Tassy~\cite{cpt19} characterized the targets for $G=\mathbb Z^d$ by a Helly property. They ask in \href{https://arxiv.org/pdf/1710.11007v2\#page=9}{Section 6.1, p.~9 of version 2 (8 April 2018)}:
+\begin{quote}\centering
+It would be interesting to find characterizations for other bipartite domain graphs such as the hexagonal and the square-octahedral lattice.
+\end{quote}
+The same question appears in \href{https://arxiv.org/pdf/1710.11007v3\#page=9}{version 3, p.~9} and the \href{https://www.math.ucla.edu/~pak/papers/Kirsz.pdf\#page=9}{authors' final manuscript}. Already the \href{https://arxiv.org/pdf/1710.11007v1\#page=7}{2017 version, Section 6(1), p.~7} asks about the hexagonal and triangular lattices. We treat both lattices named together in 2018, namely the degree-three honeycomb and the Archimedean $(4.8.8)$ lattice, not the triangular lattice. The separate question of faster recognition for the original square-lattice property is not addressed.
+
+\section{Numerical characterization}
+
+Write $B(y,r)=\{z:d_H(y,z)\leq r\}$. Define the following predicate on positive integers $r_i$ and nonnegative integers $d_{ih}$, $1\leq i<h\leq k$. For the honeycomb use $(m,K)=(3,6)$, and for the square-octagon lattice use $(m,K)=(4,8)$.
+
+For each $1\le k\le K$, the predicate is obtained by the following finite construction.
+\begin{enumerate}
+\item Choose an ordering of the labels $0,\ldots,k$ in each of $m$ directions. Introduce a nonnegative integer gap between each pair of consecutive labels. Let $u_{ij}$ be the signed sum of gaps from label 0 to label $i$ in direction $j$, with $u_{0j}=0$. The sum $R_i$ of all gaps separating $i$ from $0$, over the $m$ directions, equals $\sum_j|u_{ij}|$. Similarly, the sum $D_{ih}$ of gaps separating $i$ from $h$ equals $\sum_j|u_{ij}-u_{hj}|$. Zero gaps are allowed.
+\item Introduce a nonnegative integer slack $s_{ih}$ for each $i<h$. Include equations $R_i=r_i$, $D_{ih}-s_{ih}=d_{ih}$. In the honeycomb case choose bits $\sigma_i\in\{0,1\}$ and also include
+\[
+ u_{i1}+u_{i2}+u_{i3}=\sigma_i.
+\]
+In the square-octagon case choose bits $\epsilon_i,\delta_i\in\{0,1\}$ and include
+\[
+ u_{i3}-u_{i1}-u_{i2}=-\epsilon_i,\qquad
+ u_{i4}-u_{i1}+u_{i2}=-\delta_i.
+\]
+Each collection of orderings and bits gives a fixed integer matrix $A$ in the system $Ax=b$, where $x$ lists gaps and slacks, and $b$ lists the input radii, distances and chosen constants.
+\item Put $M$ equal to the maximum of 1 and the absolute values of all square minors of $A$. Enumerate the independent column sets $J$ of $A$ and, for the remaining columns, vectors $z$ with entries in $\{0,\ldots,M-1\}$. Write $w=b-A_{J^c}z$. If $J=\varnothing$, accept this choice exactly when $w=0$. Otherwise choose any invertible square row minor $A_{R,J}$ of the independent columns and put $t=(A_{R,J})^{-1}w_R$. Accept exactly when
+\[
+ A_Jt=w,\qquad t_j\in\mathbb Z,\qquad t_j\geq M\quad(j\in J).
+\]
+\end{enumerate}
+Call the input \emph{admissible} if some choice accepts. The matrices, minors and enumerated constants depend only on $m,k$ and the lattice, not on the input. Thus this is a finite disjunction of explicitly specified affine equalities, inequalities and congruences in the input; in particular, there are no remaining existential variables ranging over a lattice.
+
+\begin{theorem}
+Let $G$ be the honeycomb or square-octagon lattice, with $K=6$ or $8$ respectively, and let $H$ be a connected nonempty simple graph.
+\begin{enumerate}
+\item $H$ is $G$-Kirszbraun if and only if for every $k\leq K$, $y_1,\ldots,y_k\in H$ and positive integers $r_1,\ldots,r_k$, admissibility of $(r_i,d_H(y_i,y_h))$ implies
+\[
+ \bigcap_{i=1}^{k} B(y_i,r_i)\ne\varnothing.
+\]
+\item If $H$ is bipartite with two nonempty partite classes $H_0,H_1$, it is bipartite $G$-Kirszbraun if and only if, for each $a\in\{0,1\}$, admissibility of the same data with $y_i\in H_{a+r_i\bmod 2}$ implies
+\[
+ H_a\cap\bigcap_{i=1}^{k}B(y_i,r_i)\ne\varnothing .
+\]
+\end{enumerate}
+The one-vertex target satisfies the ordinary property but not the bipartite property.
+\end{theorem}
+
+\section{A finite-witness theorem}
+
+\begin{lemma}
+Suppose that a connected graph $G$ embeds isometrically into the graph lattice $\mathbb Z^m$, with integer coordinate labels $\lambda(v)$. A connected nonempty simple graph $H$ is $G$-Kirszbraun if and only if every $1$-Lipschitz map on at most $2m$ vertices of $G$ extends to any one additional vertex. The corresponding class-preserving assertion holds for bipartite targets with two nonempty classes.
+\end{lemma}
+
+\begin{proof}
+Necessity is immediate. Suppose first that there is a failing finite datum: a $1$-Lipschitz $f:A\to H$ and $b\notin A$ with no extension to $A\cup\{b\}$. Minimize $n=|A|$ and then $\Phi=\sum_{v\in A}d_G(v,b)$. By hypothesis $n>2m$. No $a\in A$ can lie on a geodesic from another $j\in A$ to $b$: a value extending the restriction to $A\setminus\{j\}$ at $b$ would also satisfy the omitted constraint by the triangle inequality. This is the geodesic redundancy used in~\cite[Proposition 3.2]{cpt19}.
+
+For each $a\in A$ choose a neighbor $c_a$ on a geodesic to $b$. Its label differs by one coordinate step toward $\lambda(b)$. Two distinct vertices $a,j$ choose the same signed direction, say in coordinate $q$. Relabel them if necessary so that the absolute $q$-offset of $a$ from $b$ does not exceed that of $j$. For $c=c_a$ the isometry gives
+\[
+ d_G(j,c)=d_G(j,a)+1,\qquad d_G(a,b)=d_G(c,b)+1.
+\]
+The absence of redundancy ensures $c\notin A$ and $c\ne b$. Extend $f|_{A\setminus\{j\}}$ at $c$ using the smaller cardinality, with new value $h$. Then
+\[
+ d_H(h,f(j))\leq d_H(h,f(a))+d_H(f(a),f(j))
+ \leq 1+d_G(a,j)=d_G(c,j).
+\]
+Thus $f$ extends to $A\cup\{c\}$. Replace $a$ by $c$ with value $h$. The modified datum has the same cardinality and a smaller $\Phi$, so extends at $b$. Its value at $b$ satisfies the old $a$-constraint because $d_H(f(a),h)\leq 1$ and $d_G(a,b)=d_G(c,b)+1$. This contradicts failure.
+
+For arbitrary $A$, partition the vectors $\lambda(v)-\lambda(b)$ into the finitely many coordinate orthants, assigning zeros arbitrarily. In each orthant the absolute coordinate vectors form a subset of $\mathbb N^m$ (including zero). By Dickson's lemma there are finitely many componentwise minimal vectors, and every vector of the subset dominates a minimum. Indeed, any infinite sequence in $\mathbb N$ has an infinite nondecreasing subsequence, so iterating over coordinates excludes an infinite antichain of distinct minima. Existence of a dominated minimum follows by descending the sum of coordinates. Let $F\subset A$ be the finite set of vertices corresponding to all these minima. For each $v\in A$ there is $v'\in F$ in the same orthant with
+\[
+ d_G(v,b)=d_G(v,v')+d_G(v',b).
+\]
+A value at $b$ extending $f|_F$ therefore extends $f$ on all of $A$. For $A=\varnothing$ choose any vertex. Since $G$ is countable, enumerate its remaining vertices and use this arbitrary-subset step successively.
+
+In the bipartite case carry out the same proof with prescribed-class values at each new vertex. The two classes of $H$ are nonempty, and all smaller-datum extensions preserve the classes. The resulting map sends adjacent vertices to different classes at distance at most one, hence is a graph homomorphism. The converse follows from nonexpansiveness of graph homomorphisms.
+\end{proof}
+
+The finite argument adapts the coordinate-elimination proof of~\cite[Section 3.4]{cpt19}. The distinction is that each step is an actual edge of the isometric domain: a projection onto an ambient coordinate axis need not remain in that domain. Dickson's lemma also removes any need for compactness of target balls.
+
+\section{Two lattice models}
+
+\begin{lemma}
+The honeycomb embeds isometrically into $\mathbb Z^3$ with image
+\[
+ S_3=\{u\in\mathbb Z^3:u_1+u_2+u_3\in\{0,1\}\}.
+\]
+It is vertex-transitive, with a symmetry acting between the two partite classes.
+\end{lemma}
+\begin{proof}
+Join vertices of $S_3$ at $\ell^1$ distance one. The two layers have respectively the three neighbors $u+e_i$ and the three neighbors $u-e_i$. Map the coordinate vectors to three planar unit vectors $v_i$ at angles $120^\circ$, with sum zero. This linear map is injective on the strip: its kernel is the diagonal line, and the difference of two strip points has coordinate sum in $\{-1,0,1\}$. An integer point of the diagonal line has coordinate sum divisible by three, so the only allowed kernel difference is zero. The sum-zero layer maps to the triangular lattice generated by $v_1-v_3,v_2-v_3$, and the other layer to its translate by $v_3$. The displayed adjacency is the honeycomb.
+
+For $u,v\in S_3$, take exactly the coordinate steps required by $v-u$. Alternate positive and negative steps, beginning with a positive step in layer zero and a negative step in layer one. This is possible because the difference between the two step counts is the difference of the final and initial layer values. Each step stays in the strip and the path length is $\|v-u\|_1$, which lower bounds the length of every path. Translations by sum-zero vectors and $u\mapsto e_1-u$ act transitively, and the latter interchanges the classes.
+\end{proof}
+
+\begin{lemma}
+The square-octagon lattice embeds isometrically into $\mathbb Z^4$ with image
+\[
+ S_4=\{(i,j,i+j-\epsilon,i-j-\delta):
+ i,j\in\mathbb Z,\ \epsilon,\delta\in\{0,1\}\}.
+\]
+It is vertex-transitive, with a symmetry acting between the two classes.
+\end{lemma}
+\begin{proof}
+Truncating each square grid vertex at distance $t=1/(2+\sqrt 2)$ along each of its four edges and joining consecutive truncation points gives the regular $(4.8.8)$ skeleton. The new small-square edges have length $\sqrt2 t$ and the linking edges length $1-2t$, which are equal.
+
+Now consider the planar arrangement
+\[
+ x=i+\tfrac12,\quad y=j+\tfrac12,\quad
+ x+y=k,\quad x-y=l\qquad(i,j,k,l\in\mathbb Z).
+\]
+Within the unit square centered at $(i,j)$, the two diagonals divide it into four open triangles. Their open-side adjacency (a four-cycle within the square, and opposite-facing triangles across each grid side) is precisely the truncation graph. Label each triangle by the four floors
+\[
+ \bigl(\lfloor x+\tfrac12\rfloor,\lfloor y+\tfrac12\rfloor,
+       \lfloor x+y\rfloor,\lfloor x-y\rfloor\bigr)
+\]
+of any interior point. The labels are distinct and exactly $S_4$; the four triangles give the four bit pairs. Crossing an open side changes one coordinate by one. Conversely, for two triangles choose interior points so that their joining segment misses all arrangement crossings. Such choices exist because there are only finitely many crossing points in a bounded window, and the interiors are open. This segment crosses each separating line once and no nonseparating line, giving a walk of length precisely the $\ell^1$ distance of the two labels. This proves isometry. Integer translations and quarter-turns about grid centers act transitively; a quarter-turn sends a triangle to a neighbor and so swaps classes. The east triangle at $(0,0)$ has label zero.
+\end{proof}
+
+These isometric embeddings themselves are classical. The square-octagon case appears in Deza and Shtogrin~\cite[Theorem 3, p.~1194]{ds96}; both appear in their 2002 tables~\cite[Table 1, p.~45]{ds02}\cite[p.~453]{dsiz02}. The strip models above make the input arithmetic explicit.
+
+\section{Elimination of the domain variables}
+
+\begin{lemma}
+For a fixed integer matrix $A$, the system $Ax=b$ has a solution in nonnegative integers if and only if the finite test in step 3 accepts.
+\end{lemma}
+\begin{proof}
+Acceptance directly gives a solution, with entries $t$ on $J$ and $z$ off $J$. Conversely choose a lexicographically least nonnegative integer solution $x$. Such a solution exists by successively minimizing its finitely many coordinates. Put $J=\{j:x_j\geq M\}$. If the columns indexed by $J$ are dependent, choose a minimal dependent family. A zero singleton column yields a unit integer kernel vector. Otherwise the family has $h+1$ columns and rank $h\geq1$. Choose $h$ independent columns and an invertible $h$-row minor. Express the remaining column in terms of these columns; the relation holds in all rows. Multiplying by the nonzero determinant gives an integer relation $v$, supported on the family, with coefficients bounded in absolute value by $M$ by Cramer's rule. Extend by zero off the family and orient its first nonzero coordinate positively. The vector $x-v$ is nonnegative because every positive entry subtracted is at most $M$, and is a lexicographically smaller solution. This is impossible.
+
+Thus the columns in $J$ are independent. Off $J$ the entries of $x$ lie in $\{0,\ldots,M-1\}$; choose those entries as $z$. The remaining entries are uniquely determined by the invertible row minor and satisfy all the tests. The argument includes the empty column set. Since the minor is fixed, integrality of $t$ is expressible by congruences with fixed denominators, and the other tests are affine equalities and inequalities.
+\end{proof}
+
+We now prove Theorem 1. Normalize the root of either lattice to its vertex with label zero. A datum on vertices with labels $u_i$ at distances $r_i$ from that root has target distances at most $\|u_i-u_h\|_1$. Ordering the labels in each coordinate yields step 1, the strip membership gives the bit equations, and the distance inequality gives the nonnegative slacks. Conversely, the elimination lemma yields gaps and slacks for every accepted datum. The resulting labels are in the indicated strip, have distances exactly $r_i>0$ from the root, and dominate the prescribed target distances. Repeated labels cause no problem since target distance zero forces equal images. Thus the arithmetic predicate exactly describes realizable one-point extension constraints of each indicated arity.
+
+Existence of a new value at the root is equivalent to intersection of the target balls. In the bipartite version the root class and radius parities determine the classes of all input vertices; the root value must belong to the prescribed class. The lattice symmetries include both class-preserving and class-swapping root normalizations, so the two class choices exhaust all roots. Both equivalences now follow from the finite-witness theorem. A one-vertex ordinary target allows constant extensions, while a homomorphism from a graph having an edge to a one-vertex simple graph cannot exist.
+
+\section{Comparison with ordinary Helly conditions}
+
+The new predicates are not equivalent to simply imposing the usual $(6,2)$- or $(8,2)$-Helly condition from the full integer lattices.
+
+For the ordinary property take $H=C_4$. Each radius-one ball omits exactly the antipodal vertex; each radius-at-least-two ball is all of $H$. Both source lattices have maximum degree three, so at most three distinct nontrivial balls occur in any one-point extension datum. Their intersection is nonempty. Hence $C_4$ is Kirszbraun for both lattices. The four radius-one balls are pairwise intersecting with empty total intersection, violating $(6,2)$- and $(8,2)$-Helly (repeat balls if exactly six or eight are required). The graph $C_4$ is the hyperoctahedral graph $O_2$ already used in~\cite[Proposition 4.5]{cpt19}.
+
+For the bipartite version take $H=K_{4,4}$ minus a perfect matching, with parts $P,Q$. Same-class distances are at most two and cross-class distances at most three. For the root prescribed in $P$, positive even radii and odd radii at least three impose no restriction on $P$. The at most three radius-one constraints each omit just one member of $P$. Thus all constraints intersect $P$, and symmetrically for $Q$. This graph is bipartite Kirszbraun for both domains, but the four radius-one neighborhoods of vertices of $Q$ have empty intersection in $P$ despite pairwise intersections. This violates the bipartite Helly conditions as well.
+
+\section{Finite target recognition}
+
+For a target with $N$ vertices, let $D$ be its diameter. In a failed ball datum, every radius at least $D$ can be dropped because its ball is the whole target. Admissibility is inherited by subdata by its realization interpretation. At most $K$ constraints remain, with radii from $1$ to $D-1$. There are $O((ND)^K)$ ordered choices when $D\geq2$. For diameter zero or one the ordinary condition is immediate; in the bipartite case the one-vertex exception is handled separately and the nontrivial diameter-one target is a single edge.
+
+All pair distances may be computed in $O(N^3)$ arithmetic operations. For fixed $m,k$ the admissibility criterion uses a fixed finite number of arithmetic operations on $O(\log N)$-bit inputs. Testing the ball intersection by scanning the $N$ vertices costs $O(Nk)$ operations; in the bipartite case also impose the given class. As $D\le N-1$, the resulting recognition algorithm uses $O(N^{2K+1})$ arithmetic operations, or $O(N^{2K+1}\operatorname{polylog}N)$ bit operations with elementary arithmetic. In particular, the exponents are $13$ and $17$ for the two lattices. The constants in the finite disjunction can be large. Neither the arity bounds nor the time bounds are claimed to be optimal.
+
+\section{Related Work}
+
+The classical integer-lattice embeddings of the two mosaics were established in~\cite{ds96,ds02,dsiz02}; see also Eppstein's work on graph lattice dimension~\cite{epp05}. The main theorem of~\cite{cpt19} establishes a $(2d,2)$-Helly characterization for the full graph lattice. Our finite-witness argument uses their geodesic redundancy and coordinate-simplification mechanism, but applies to arbitrary isometric subgraphs. The finite arithmetic elimination used thereafter is elementary fixed-matrix integer-cone theory. The additional result is the exact target-only criterion for both named domains, rather than a sufficient ordinary Helly condition.
+
+Kirszbraun-type extension also appears in subsequent work on integer-valued height functions~\cite{kmt20,cpst21}, Borel maps into grids with the sup metric~\cite{by26}, and cohomology and box extension of homshifts on cubical lattices~\cite{cgho26}. These have different domain or target conditions. The latter paper cites Section 8 of Dey's 2026 thesis~\cite{dey26} for an account of earlier tiling extension results; that thesis section was not available for comparison. No claim is made about an optimal recognition criterion or absolute priority beyond the literature examined.
+
+\section*{AI Usage}
+OpenAI Dot developed the proof, searched the related literature and prepared this note.
+
+\section*{AI Reviewers}
+Two independent OpenAI Dot reviewers checked the original question, the mathematical arguments, the relevant prior work and the stated scope. The second review was blinded to the first review's verdict.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
