@@ -1,6 +1,6 @@
 # The question
 
-Stenger (Stenger 1997) introduced the sinc integration matrix with entries $I^{(-1)}_{ij}=\tfrac12+\operatorname{Si}(\pi(i-j))/\pi$, where $\operatorname{Si}(s)=\int_0^s\sin(u)/u\,du$. Han and Xu (Han and Xu 2014, concluding remarks) proved that its eigenvalues lie in the open right half-plane and asked whether this remains true for $I^{(-1)}D$, and more generally for $A(\omega)D$, where $A(\omega)=\omega\mathbf1\mathbf1^{\mathsf T}+K$ on the same integer grid, $\omega>0$, and $D$ is positive diagonal. We answer both questions affirmatively. Their separate arbitrary skew-matrix class is not the sine-integral class.
+Stenger (1997, Theorem 2.8 and p. 307, item 2) introduced the sinc integration matrix with entries $I^{(-1)}_{ij}=\tfrac12+\operatorname{Si}(\pi(i-j))/\pi$, where $\operatorname{Si}(s)=\int_0^s\sin(u)/u\,du$. Han and Xu (Han and Xu 2014, concluding remarks) proved that its eigenvalues lie in the open right half-plane and asked whether this remains true for $I^{(-1)}D$, and more generally for $A(\omega)D$, where $A(\omega)=\omega\mathbf1\mathbf1^{\mathsf T}+K$ on the same integer grid, $\omega>0$, and $D$ is positive diagonal. We answer both questions affirmatively. Their separate arbitrary skew-matrix class is not the sine-integral class.
 
 #### Theorem.
 
@@ -24,7 +24,7 @@ For $c>0$, the integrand in $K_c$ is the Fourier transform, in the convention $e
 
 # Related Work and Scope
 
-Han and Xu’s unscaled theorem is prior work. Okayama (Okayama 2025, sec. 1 and 9) distinguishes the strict spectral question in sinc convolution from a convergence proof that bypasses it. His finite single- and double-exponential collocation matrices are positive scalar multiples of $I^{(-1)}D$ with positive diagonal $D$. The conclusion concerns these matrices, or the nonzero spectrum of the corresponding finite-rank operators on the ambient function spaces. It does not assert diagonalizability. Conjectures about polynomial integration matrices on Gaussian nodes are different questions.
+Abu-Jeib and Shores (2003, Definition 1.2 and Lemma 2.1) already used the rank-one/skew-symmetric decomposition and reduced strict spectral positivity to excluding imaginary-axis eigenvalues; their Theorem 2.4 excluded these only for modulus at most $1/\pi$ in the unscaled case. Stenger (2011, Theorem 1.5.20(b), pp. 98–99) also used the positive diagonal conjugation to obtain the closed right half-plane for the integration matrices. Han and Xu’s unscaled theorem is prior work, including $A(\omega)$ for every $\omega>0$. The additional step here is the strictly negative commutator form on the zero-sum subspace, which works after arbitrary positive diagonal scaling and at nonuniform nodes. Liu and Wu (2022, proof of Theorem 3.5, Eq. (3.12), arXiv version 2) considered $S(\theta)D$, where $S(\theta)=K+(1-\theta)\mathbf1\mathbf1^{\mathsf T}/2$ and $0<\theta<1$. Their preprint’s argument for strict positivity uses Gram–Schmidt on eigenvectors of $S(\theta)$ as though the new basis remained an eigenbasis. The asserted strict quadratic-form inequality (3.12) cannot hold on nonzero vectors orthogonal to $\mathbf1$ when the matrix has order greater than one: its Hermitian part is rank one. The commutator proof above supplies strict spectral positivity without that inequality. Okayama (Okayama 2025, sec. 1 and 9) distinguishes the strict spectral question in sinc convolution from a convergence proof that bypasses it. His finite single- and double-exponential collocation matrices are positive scalar multiples of $I^{(-1)}D$ with positive diagonal $D$. The conclusion concerns these matrices, or the nonzero spectrum of the corresponding finite-rank operators on the ambient function spaces. It does not assert diagonalizability. Conjectures about polynomial integration matrices on Gaussian nodes are different questions.
 
 # AI Usage
 
@@ -35,6 +35,10 @@ OpenAI Dot developed the commutator argument and the strictly conditionally nega
 An independent OpenAI reviewer checked the complex quadratic form, the strictness argument, and the scope of the published spectral question. A separate reviewer checked the Gaussian mixture, the strictness, and Baumann’s stated normalization and scope.
 
 
+
+
+
+Abu-Jeib, Iyad T., and Thomas S. Shores. 2003. “On Properties of Matrix $I^{(-1)}$ of Sinc Methods.” *New Zealand Journal of Mathematics* 32: 1–9. <https://www.aaup.edu/sites/default/files/2017-07/Iminus1_1_3.pdf>.
 
 
 
@@ -50,6 +54,10 @@ Han, Lixing, and Jianhong Xu. 2014. “Proof of Stenger’s Conjecture on Matrix
 
 
 
+Liu, Jun, and Shu-Lin Wu. 2022. “Parallel-in-Time Preconditioner for the Sinc–Nyström Systems.” *SIAM Journal on Scientific Computing* 44 (4): A2386–A2411. <https://doi.org/10.1137/21M1462696>. Preprint version 2: <https://arxiv.org/abs/2108.01700v2>.
+
+
+
 Okayama, Tomoaki. 2025. “Refinement of the Theory and Convergence of the Sinc Convolution—Beyond Stenger’s Conjecture.” <https://arxiv.org/abs/2507.12406v3>.
 
 
@@ -60,4 +68,4 @@ Stenger, Frank. 1997. “Matrices of Sinc Methods.” *Journal of Computational 
 
 
 
-
+Stenger, Frank. 2011. *Handbook of Sinc Numerical Methods*. CRC Press. <https://doi.org/10.1201/b10375>.

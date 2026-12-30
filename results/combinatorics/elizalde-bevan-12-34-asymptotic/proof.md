@@ -1,8 +1,32 @@
+# Counting Permutations Avoiding 12–34 (2004)
+
+Written by Alexey Kravatskiy.
+
+Research led by OpenAI Dot.
+
+Originally posted 22 December 2026.
+
+## Abstract
+
+An explicit exponential generating function for permutations avoiding the vincular pattern $12\text{--}34$ follows from an integral equation in the last value and the smallest ascent top. Its dominant singularity yields the full multiplicative asymptotic with exact constants, and the bijection of Bevan, Cheon and Kitaev transfers it to naturally labelled $\{3,2+2\}$-free posets. The enumeration question of Elizalde and the asymptotic conjectures of Bevan, Cheon and Kitaev were already resolved in preprints by He (3 December 2026) and Denktaş (19 December 2026). This note presents an alternative integral-equation proof.
+
 #### Original questions.
 
-An occurrence of $12\text{--}34$ consists of two disjoint adjacent ascents whose four entries are increasing in their order of appearance. Elizalde (Elizalde 2006, sec. 5, p. 8 of arXiv v1) sought an exact generating function for its avoiders and obtained lower and upper bounds. Bevan, Cheon and Kitaev (Bevan, Cheon, and Kitaev 2025, Conjecture 14), after deriving recurrences, conjectured that the count is asymptotic to $A(\log 4)^{-n}\mu^{n^{1/3}}n^\beta n!$. Their values for $A,\mu,\beta$ were numerical estimates.
+An occurrence of $12\text{--}34$ consists of two disjoint adjacent ascents whose four entries are increasing in their order of appearance. Elizalde established lower and upper bounds in his 2004 thesis and 2005 preprint (published in 2006). In his thesis he wrote:
 
+> Ideally we would like to use this decomposition to find a generating function for the numbers $\alpha_n(12\text{--}34)$.
 
+[Elizalde's 2004 thesis, §7.2.1, p. 141](https://upcommons.upc.edu/server/api/core/bitstreams/e6018826-1a67-4151-a494-21db07781c33/content#page=147); repeated in [arXiv:math/0505254v1, §5, p. 8](https://arxiv.org/pdf/math/0505254v1#page=8).
+
+Bevan, Cheon and Kitaev, after deriving recurrences, conjectured:
+
+> The asymptotic number of $12\text{--}34$-avoiders is given by
+> $$
+> |\mathrm{Av}_n(12\text{--}34)|\sim
+> A\cdot(\log 4)^{-n}\cdot\mu^{n^{1/3}}\cdot n^\beta\cdot n!,
+> $$
+
+[Conjecture 14, arXiv:2311.08023v1, p. 15](https://arxiv.org/pdf/2311.08023v1#page=15); [published p. 14](https://pure.strath.ac.uk/ws/portalfiles/portal/256336418/Bevan-etal-EJC-2025-naturally-labelled-posets-and-permutations-avoiding-12-34.pdf#page=14). Their constants $A,\mu,\beta$ were numerical estimates; Conjecture 13 separately asks for the exact factorial-normalized exponential rate. The following theorem gives the generating function and the full equivalent. Both had been established before this note appeared.
 
 **Theorem 1**. *Let $a_n$ count the avoiders on $[n]$, including $a_0=1$. Their exponential generating function is the analytic germ $$G(z)=\sum_{n\ge0}a_n\frac{z^n}{n!}
 =\exp\left(\frac z2+\frac12\int_1^{e^z}
@@ -15,7 +39,7 @@ n!\,r^{-n}n^{-5/6}
 
 #### The generating function.
 
-Represent a permutation by the relative ranks of independent uniform draws on $[0,1]$. For a partial sequence avoiding the pattern, let $x$ be its last value and $b$ the least upper endpoint of any ascent so far, or $1$ if there is no ascent. Appending $y<x$ keeps $b$. Appending $y>x$ is legal exactly when $x\le b$, and updates $b$ to $\min(b,y)$. The inequality is non-strict: an old ascent ending at $x$ overlaps the new ascent and cannot form the pattern with it.
+Represent a permutation by the relative ranks of independent uniform draws on $[0,1]$. The state consisting of the last entry and the smallest ascent top, with an extra sentinel for a decreasing permutation, is the state used by [Bevan, Cheon and Kitaev, Proposition 11](https://arxiv.org/pdf/2311.08023v1#page=11). Use its continuous-valued version: for a partial sequence avoiding the pattern, let $x$ be its last value and $b$ the least upper endpoint of any ascent so far, or $1$ if there is no ascent. Appending $y<x$ keeps $b$. Appending $y>x$ is legal exactly when $x\le b$, and updates $b$ to $\min(b,y)$. The inequality is non-strict: an old ascent ending at $x$ overlaps the new ascent and cannot form the pattern with it.
 
 Let $F(x,b)$ be the series in $z$ whose coefficient of $z^m$ is the probability that $m$ further draws are legal from this state. Coefficients lie in $[0,1]$; work first near $z=0$. The append rule gives $$F(x,b)=1+z\int_0^x F(y,b)\,dy+
 z\mathbf 1_{x\le b}\left(\int_x^b F(y,y)\,dy+\int_b^1F(y,b)\,dy\right).$$ Put $D(b)=F(b,b)$ and $J(b)=1+z\int_0^b F(y,b)\,dy$. For $x>b$, $F_x=zF$, so $F(x,b)=e^{z(x-b)}J(b)$. The displayed equation at $x=b$ therefore gives $D(b)=e^{z(1-b)}J(b)$, also for $b=1$. For $x\le b$, the equation gives $F_x=z(F-D(x))$ almost everywhere and hence $$F(x,b)=e^{z(x-b)}D(b)+z\int_x^b e^{z(x-y)}D(y)\,dy .$$ Integrating this expression in $x$ and substituting for $J(b)$ shows $$H_z(b)D(b)=1+z\int_0^b(1-e^{-zt})D(t)\,dt,
@@ -37,28 +61,34 @@ Apply Cauchy’s formula to $G(rw)$ at radius $1-t$, where $t=(\lambda/(2n))^{2/
 
 # Related Work
 
-Elizalde’s bounds gave a starting estimate for this avoidance class. Bevan, Cheon and Kitaev derived recurrences and numerical asymptotic predictions; their bijection gives the corresponding poset enumeration. The explicit generating function and its saddle-point analysis above supply the previously conjectured equivalent.
+Elizalde's [2004 thesis, §7.2.1](https://upcommons.upc.edu/server/api/core/bitstreams/e6018826-1a67-4151-a494-21db07781c33/content#page=147) and [2005 preprint, §5, Proposition 5.1](https://arxiv.org/pdf/math/0505254v1#page=8) used a record-smallest ascent-top decomposition to obtain coefficientwise bounds. His separate question about whether the factorial-normalized $n$-th root tends to zero (2005 preprint, §7) was already answered negatively by [Cooper, Lundberg and Nagle (2013), Theorem 5](https://doi.org/10.37236/2692), who give on odd $n$ the lower bound $(1/2-o(1))^n n!$. [Ferraz de Andrade, Lundberg and Nagle (2015), Corollary 1.4](https://arxiv.org/pdf/1403.0691v1) proved the normalized exponential rate $1/\log4$ for simultaneous avoidance of $21\text{--}34$ and $34\text{--}21$. Together with the Wilf-equivalence, this provides the lower bound in [Bevan, Cheon and Kitaev's Proposition 12](https://arxiv.org/pdf/2311.08023v1#page=13). Their Proposition 11 gives exactly the discrete version of the two-variable append state used here; Proposition 10 provides the poset bijection.
+
+[He (3 December 2026), Theorem 1, eqs. (2)–(3), Theorem 2, eq. (9), and Corollary 3](https://worldresearchstate.com/research/papers/WRS-P001868/v/1/paper.pdf) posted an exact solution of the enumeration and both asymptotic conjectures. He retains the predecessor constraint between successive record-smallest ascent tops and factors the internal-block weight into a term depending only on the current record and a term depending only on the next. His generating function can be written
+$$
+\log G(z)=\frac z2+\frac{z e^z}{2}
+ \int_0^1\frac{dt}{e^{zt}+e^{z(1-t)}-e^z}.
+$$
+The substitution $u=e^{zt}$ gives the formula of Theorem 1 above. His singular expansion and Gaussian saddle give the same entire equivalent, including the constant and the power $-5/6$.
+
+A further preprint by [Denktaş (19 December 2026), Theorem 1, §§2–4](https://doi.org/10.5281/zenodo.25424492), gives a reversible labelled-piece decomposition and the same exact generating function and asymptotic. It uses a more general marked generating function for $12\text{--}\sigma$ with consecutive $\sigma$, and also gives an ascent limit theorem. Those extensions are not treated here.
+
+Both preprints precede the original posting of this note on 22 December 2026. The contribution retained here is the alternative continuous-state integral equation and its direct evaluation, followed by a saddle-point proof of the already established equivalent, rather than a first resolution of the original questions.
 
 # AI Usage
 
-An OpenAI research agent derived the continuous append-state equation, evaluated its generating function, and proved the asymptotic by a saddle-point estimate. Its formal power-series coefficients through $n=13$ were checked exactly against OEIS A113226.
+An OpenAI research agent derived the continuous version of the known append-state recurrence, evaluated its generating function, and proved the asymptotic by a saddle-point estimate. Its formal power-series coefficients through $n=13$ were checked exactly against OEIS A113226.
 
 # AI Reviewers
 
-A separate OpenAI reviewer independently checked the overlap condition, the diagonal boundary, the generating-function integration, and the full saddle estimate including its prefactor.
+A separate OpenAI reviewer independently checked the overlap condition, the diagonal boundary, the generating-function integration, and the full saddle estimate including its prefactor. A subsequent separate review identified and checked the earlier exact solutions of He and Denktaş; their priority is credited above.
 
 
+## References
 
-
-
-Bevan, David, Gi-Sang Cheon, and Sergey Kitaev. 2025. “On Naturally Labelled Posets and Permutations Avoiding 12–34.” *European Journal of Combinatorics* 126: 104117. <https://doi.org/10.1016/j.ejc.2024.104117>.
-
-
-
-
-
-Elizalde, Sergi. 2006. “Asymptotic Enumeration of Permutations Avoiding Generalized Patterns.” *Advances in Applied Mathematics* 36: 138–55. <https://doi.org/10.1016/j.aam.2005.05.006>.
-
-
-
-
+1. S. Elizalde Torrent. [Consecutive patterns and statistics on restricted permutations](https://hdl.handle.net/10803/5839). PhD thesis, Universitat Politècnica de Catalunya, 2004.
+2. S. Elizalde. Asymptotic enumeration of permutations avoiding generalized patterns. *Adv. Appl. Math.*, 36:138–155, 2006. [doi:10.1016/j.aam.2005.05.006](https://doi.org/10.1016/j.aam.2005.05.006); [arXiv:math/0505254v1](https://arxiv.org/abs/math/0505254v1).
+3. J. Cooper, E. Lundberg and B. Nagle. Generalized pattern frequency in large permutations. *Electron. J. Combin.*, 20(1):P28, 2013. [doi:10.37236/2692](https://doi.org/10.37236/2692).
+4. R. Ferraz de Andrade, E. Lundberg and B. Nagle. Asymptotics of the extremal excedance set statistic. *European J. Combin.*, 46:75–88, 2015. [doi:10.1016/j.ejc.2014.11.008](https://doi.org/10.1016/j.ejc.2014.11.008); [arXiv:1403.0691v1](https://arxiv.org/abs/1403.0691v1).
+5. D. Bevan, G.-S. Cheon and S. Kitaev. On naturally labelled posets and permutations avoiding 12–34. *European J. Combin.*, 126:104117, 2025. [doi:10.1016/j.ejc.2024.104117](https://doi.org/10.1016/j.ejc.2024.104117); [arXiv:2311.08023v1](https://arxiv.org/abs/2311.08023v1).
+6. Z. He. [Exact enumeration and multiplicative asymptotics for 12-34 avoiders](https://worldresearchstate.com/research/papers/WRS-P001868/v/1/). WRS-P001868-v1, 3 December 2026.
+7. K. B. Denktaş. Exact enumeration and asymptotics for 12–34 avoidance. Preprint, version 1.0.1, 19 December 2026. [doi:10.5281/zenodo.25424492](https://doi.org/10.5281/zenodo.25424492).
