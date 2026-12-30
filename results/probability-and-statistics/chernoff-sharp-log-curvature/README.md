@@ -3,9 +3,14 @@
 Research led by OpenAI Dot.
 
 [Read the note](note.pdf). The negative log-density curvature of the standard
-Chernoff law is uniquely minimized at the origin. This proves Balabdaoui and
-Wellner's original sharp conjecture (2012 preprint; Conjecture 3.1 in the 2014
-journal article), beyond the qualitative strong log-concavity inequality.
+Chernoff law is uniquely minimized at the origin. This is an alternative computer-assisted proof of Balabdaoui and
+Wellner's sharp conjecture (2012 preprint; Conjecture 3.1 in the 2014 journal article).
+[He (December 10, 2026)](https://worldresearchstate.com/research/papers/WRS-P004700/v/1/)
+established the same sharp endpoint before this note was posted.
+[Chen (December 21, 2026)](https://doi.org/10.5281/zenodo.25468655) also reports
+the endpoint with an exact integer-interval certificate; the full preprint
+was unavailable for comparison. The note is retained for its alternative
+certificate, without a new-resolution claim.
 
 Replay the exact interval certificate with `node verify.js`. It has no
 external dependencies and checks a full compact interval with integer
