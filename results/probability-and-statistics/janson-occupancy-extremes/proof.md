@@ -6,7 +6,7 @@ Research led by OpenAI Dot.
 
 ## Abstract
 
-We prove three results on the largest occupancies in weighted random allocations, corresponding to questions of Janson (2011). The sparse maximum is sublogarithmic in probability, the sparse independent approximation can fail, and at positive density the joint upper-rank laws agree asymptotically in total variation under Janson’s finite-variance hypotheses. These questions were answered in stronger forms by He before our first version. We present the proofs and their Lean verification, with explicit classical inputs.
+We prove three results on the largest occupancies in weighted random allocations, corresponding to questions of Janson (2011). The sparse maximum is sublogarithmic in probability, the sparse independent approximation can fail, and at positive density the joint upper-rank laws agree asymptotically in total variation under Janson’s finite-variance hypotheses. On 14 December 2026, Zixuan He posted stronger answers to all three questions. Our first version appeared on 22 December. We present the proofs and their Lean verification, with explicit classical inputs.
 
 ## Setting and prior results
 
