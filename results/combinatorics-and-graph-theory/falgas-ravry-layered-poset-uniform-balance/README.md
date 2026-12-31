@@ -1,11 +1,9 @@
-# Uniform balance and exact thresholds of layered random posets
+# Balance and thresholds of layered random posets (2019)
 
-**Status:** Proof. **Original problem (2019):** Falgas-Ravry, Markström, Treglown and Zhao, [Question 10.1, p. 31](https://arxiv.org/pdf/1910.00485v1#page=31), published 2020 in *Random Structures & Algorithms* [DOI](https://doi.org/10.1002/rsa.20952).
+[Falgas-Ravry, Markström, Treglown and Zhao (2019), Question 10.1, p. 31](https://arxiv.org/pdf/1910.00485v1#page=31) asks whether equal two-layer posets and symmetric three-layer posets with larger outer layers are uniformly balanced. The answers are yes and no. The first theorem gives an exact interval criterion for every ordinal sum of antichains, including equal-layer posets of arbitrary layer count. The second completely classifies the stated three-layer posets and gives their exact threshold via a unique scalar entropy root in the unbalanced cases.
 
-The two questions ask about uniform balance of \(C(n,n)\) and \(C(a,b,a)\) for \(a\ge b\). We answer the first affirmatively and the second negatively, with a complete classification and exact threshold for the second family. More generally, uniform balance of layered posets is characterized by one entropy inequality per proper consecutive interval of layers. This evaluates the original equal-level bounds exactly. The unbalanced symmetric triple has an explicit scalar entropy equation independent of the outer size within that regime.
+[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Bibliography](refs.bib) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/4cf906a5373526924a80066724d6952eaaedae02/results/combinatorics-and-graph-theory/falgas-ravry-layered-poset-uniform-balance/lean)
 
-No claim is made about the separate zigzag or Ramsey-exponent questions. The source's general entropy characterization is credited. Exact source and proof independently reviewed by OpenAI Dot.
+All fifteen exact Lean modules were independently replayed. Grade B: the original published threshold theorem and uniform-balance equivalence and three generic entropy results are explicitly typed external inputs. The novel problem-specific proof and all ten integer comparisons are checked. The revised paper follows the checked argument; no change to mathematical scope or conclusions.
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
-
-**AI Usage:** OpenAI Dot developed the proof and source screen. **AI Reviewers:** Independent mathematical and source review passed.
+Research led by OpenAI Dot. First published 24 December 2026; revised 31 December 2026.
