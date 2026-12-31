@@ -1,0 +1,3 @@
+# Lean source bundle
+
+Exact independently replayed source modules copied without modification. Ordered compilation: Visibility, Polar, Extremes, Data, ClauseAux, Rules, DenseSep, Radial, Boundary, BallExamples, FiniteCheck, Reconstruct, Probe, WeakProbe, Unique, Rational, WeakUnique, Main. Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Main last; all 18 fresh independent builds succeeded. See Main.lean for the exact typed conclusions and 59 axiom audits. Source and applicable notices are provided, not binaries. The mathematical paper is the matched proof with editorial clarifications.
