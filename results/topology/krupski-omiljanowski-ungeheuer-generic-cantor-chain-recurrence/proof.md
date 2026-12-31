@@ -1,162 +1,130 @@
 # Generic Cantor Chain-Recurrent Sets on Cones over Zero-Dimensional Compacta (2013)
 
-Alexey Kravatskiy
-
-Research led by OpenAI Dot
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 30 December 2026; revised 31 December 2026
 
 ## Abstract
+We prove that a generic continuous self-map of the cone over any nonempty compact zero-dimensional metrizable space has a chain-recurrent set homeomorphic to the Cantor set. This answers both cases of Question 10.3 of Paweł Krupski, Krzysztof Omiljanowski and Konrad Ungeheuer (2013). The additional step is generic perfectness on compact metric spaces admitting arbitrarily small retractions onto perfect compact absolute neighborhood retracts. Strict trapping cycles on the retract persist for all sufficiently close maps of the ambient space. The known zero-dimensionality theorem then gives the Cantor conclusion for perfect finite-polyhedron retracts.
 
-For every nonempty compact zero-dimensional metrizable space $A$, a residual set of continuous self-maps of the cone over $A$ has a chain recurrent set homeomorphic to the Cantor set. We obtain generic perfectness by transferring strict trapping cycles from arbitrarily close perfect absolute neighborhood retracts to the ambient space, and use the known generic zero-dimensionality theorem. In particular, both the harmonic fan and the Cantor fan satisfy Question 10.3 of Krupski, Omiljanowski and Ungeheuer (2013).
+## The question
+Let $X$ be a nonempty compact metric space and $C(X,X)$ the space of all continuous self-maps with the uniform metric $d_\infty$. Write $\operatorname{CR}_X(f)$, or $\operatorname{CR}(f)$ when the space is clear, for the set of points $x$ for which, for every $\epsilon>0$, there is a finite chain $x=x_0,x_1,\ldots,x_m=x$ of positive length $m$ with $d(f(x_j),x_{j+1})<\epsilon$ for $0\le j<m$. A property is generic when it holds on a residual subset of $C(X,X)$, that is, a set containing a dense $G_\delta$.
 
-## Original question
+Paweł Krupski, Krzysztof Omiljanowski and Konrad Ungeheuer ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1)), Question 10.3 on [p. 22 of the 2013 preprint](https://arxiv.org/pdf/1312.7324v1#page=22), ask:
 
-Paweł Krupski, Krzysztof Omiljanowski and Konrad Ungeheuer, [*Chain recurrent sets of generic mappings on compact spaces*](https://arxiv.org/abs/1312.7324v1), first posed Question 10.3 on [p. 22 of arXiv:1312.7324v1](https://arxiv.org/pdf/1312.7324v1#page=22), dated 27 December 2013. The same question appears in the [journal version](https://doi.org/10.1016/j.topol.2016.01.015), *Topology and its Applications* **202** (2016), 251–268, p. 268:
+> “Let $X$ be the cone over the harmonic sequence (over the Cantor set $\mathcal C$). Is $\operatorname{CR}(f)\simeq\mathcal C$ for a generic $f$?”
 
-> Let $X$ be the cone over the harmonic sequence (over the Cantor set $\mathcal C$). Is $CR(f)\simeq\mathcal C$ for a generic $f$?
+Their Theorem 5.1 already covers generic zero-dimensionality for these cones. Their Theorem 6.6 proves generic perfectness on perfect compact ANRs or $n$-dimensional $LC^{n-1}$ spaces; Corollary 6.7 adds the Cantor conclusion given generic zero-dimensionality. An absolute neighborhood retract (ANR) here means a metric space which, whenever embedded as a closed subset of a metric space, is a retract of an open neighborhood. Both fans have points away from the apex at which local connectedness fails. We transfer the perfectness argument using small retractions instead of imposing an ANR condition on the ambient space.
 
-Here generic means residual in the space $C(X,X)$ of all continuous self-maps with its uniform topology. We answer both cases.
+## Perfectness under small retractions
+**Theorem 1.** Suppose that for every $\delta>0$ the space $X$ has a nonempty perfect compact ANR subspace $Y$ and a continuous retraction $r:X\to Y$ satisfying $d(r(x),x)<\delta$ for all $x\in X$. Then $\operatorname{CR}(f)$ is perfect for a generic $f\in C(X,X)$. If these subspaces can be chosen to be perfect finite polyhedra, then $\operatorname{CR}(f)$ is generically homeomorphic to the Cantor set.
 
-## Theorem
+*Proof.*
+We first recall the basic chain-recurrence facts, then construct strict cycles of disjoint traps on the retract. Pulling back these traps produces pairs of distinct chain-recurrent points near the finite net of the original chain-recurrent set. This persists in a whole open set of ambient maps.
 
-Let $X$ be a nonempty compact metric space such that, for every $\delta>0$, there is a retraction $r:X\to Y$ onto a nonempty perfect compact absolute neighborhood retract (ANR) $Y\subset X$ satisfying $\sup_x d(r(x),x)<\delta$. Then $CR(f)$ is perfect for a residual set of $f\in C(X,X)$.
+### Basic properties.
+The set $\operatorname{CR}(f)$ is nonempty and compact and depends upper semicontinuously on $f$ (see ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Fact 2.2, p. 3), which credits Block and Franke ([Block–Franke (1985)](https://doi.org/10.1017/S0143385700002972))). For nonemptiness, take a convergent subsequence of an orbit with limit $x$ and join two sufficiently late terms at indices $i<j$. Replace the first and last terms of this orbit segment by $x$. The first error is small by continuity and the last by convergence. If $j=i+1$, the single error is bounded by the sum of those two errors. This gives chains at $x$ of arbitrarily small error.
+For closedness and upper semicontinuity, given any prescribed error $\epsilon>0$, take a chain for $h$ at a nearby point $y$ with error less than $\epsilon/4$ and replace both endpoints by $x$. If $d(x,y)$, $d(f(x),f(y))$ and $d_\infty(h,f)$ are each less than $\epsilon/4$, all errors for $f$ are less than $\epsilon$, including length one. Thus a point not in $\operatorname{CR}(f)$ has a neighborhood disjoint from $\operatorname{CR}(h)$ for all sufficiently close $h$. In particular $\operatorname{CR}(f)$ is closed. Covering the compact complement of an open neighborhood of $\operatorname{CR}(f)$ by finitely many such neighborhoods proves upper semicontinuity.
 
-If the retracts can be chosen to be nonempty perfect finite polyhedra, then $CR(f)$ is homeomorphic to the Cantor set for a residual set of $f$. In particular, the latter assertion holds when $X$ is the cone over any nonempty compact zero-dimensional metrizable space.
-
-## Proof
-
-A point $x$ is chain recurrent for $f$ if, for every $\eta>0$, there is a positive-length sequence $x=x_0,\dots,x_\ell=x$ with $d(f(x_j),x_{j+1})<\eta$ for $0\le j<\ell$. Write $d_\infty$ for the uniform metric on maps.
-
-We recall two facts from Krupski–Omiljanowski–Ungeheuer, Fact 2.2 (credited to Block–Franke) and Lemma 2.4. First, $CR(f)$ is a nonempty compact set and is upper semicontinuous in $f$. Nonemptiness follows by taking a minimal nonempty closed forward-invariant subset, which exists by compactness, and observing that each point of this subset returns arbitrarily close to itself at positive times: each closed tail orbit is another such invariant subset. To see the closed-graph property, if $f_n\to f$ uniformly and $x_n\in CR(f_n)$ tends to $x$, replace both endpoints of a sufficiently small chain from $x_n$ to itself by $x$. Uniform continuity of $f$ and uniform convergence give arbitrarily small chains for $f$ at $x$, including chains of length one. Thus $x\in CR(f)$, and compactness of $X$ gives upper semicontinuity.
-
-Second, if $r:X\to Y$ is a retraction and $g:Y\to Y$, then
-
-
+For a continuous retraction $r:X\to Y$ onto a compact subspace and $g:Y\to Y$, we have
 $$
-CR_X(g\circ r)=CR_Y(g). \tag{1}
+ \operatorname{CR}_X(g\circ r)=\operatorname{CR}_Y(g).
+ \tag{1}
 $$
+A point outside the closed set $Y$ cannot be reached by the last step of arbitrarily small chains for $g\circ r$. For points in $Y$, applying the uniformly continuous retraction to the chains gives the forward inclusion; the reverse follows by inclusion. This is ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Lemma 2.4). Also $\operatorname{CR}(H^m)\subset\operatorname{CR}(H)$ for every $m\ge1$: insert $m-1$ exact orbit steps before the last approximate step of each chain for $H^m$.
 
+### Local trapping cycles.
+Let $Y$ be a perfect compact ANR, $g\in C(Y,Y)$, and $p_1,\ldots,p_k\in\operatorname{CR}_Y(g)$. Given $\tau,\lambda>0$, we construct $g_1$ within $\tau$ of $g$ and, for each $p_i$, two cycles of closed balls such that all balls are pairwise disjoint, $g_1$ maps each ball to the center of the next ball in its cycle, and the starting balls lie in $B_Y(p_i,\lambda)$.
 
-Indeed, points outside the closed set $Y$ cannot be chain recurrent for $g\circ r$, because the last step of a sufficiently small chain cannot reach such a point. Applying the uniformly continuous retraction to sufficiently small chains for $g\circ r$ gives arbitrarily small $g$-chains in $Y$. The reverse inclusion is immediate.
-
-### 1. Two trapping cycles on a retract
-
-Fix $\varepsilon>0$. We show that the set of maps $H$ such that every point of $CR(H)$ has a distinct point of $CR(H)$ at distance less than $\varepsilon$ contains a dense open subset of $C(X,X)$.
-
-Given $f\in C(X,X)$ and $\omega>0$, choose $\delta<\min(\omega/6,\varepsilon/12)$ so small that $d(a,b)<\delta$ implies $d(f(a),f(b))<\omega/6$. Take a $\delta$-small retraction $r$ onto a perfect compact ANR $Y$. Define $g=(r\circ f)|_Y$ and $F=g\circ r:X\to X$. Then $d_\infty(F,f)<\omega/3$. By (1), $CR_X(F)=CR_Y(g)$. Choose a finite $\varepsilon/4$-net $p_1,\dots,p_m$ of that nonempty compact set. Upper semicontinuity lets us choose $\tau>0$ such that, for every $H$ in the uniform ball $B(F,2\tau)$,
-
-
+By the close-extension theorem ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Lemma 6.4, p. 13), there is $\eta>0$ such that a continuous assignment on any closed subset of $Y$, within $\eta$ of $g$ there, extends to a map within $\tau$ of $g$. Choose $b>0$ so that points at distance less than $b$ have images under $g$ at distance less than $\eta/4$. Take
 $$
-H\in B(f,\omega),\qquad CR(H)\subseteq\bigcup_i B_X(p_i,\varepsilon/3). \tag{2}
+ 0<\sigma\le\min(\lambda/4,\eta/4,b/2).
 $$
+For each $i$, take a cyclic $\sigma$-chain $x_{i,0},\ldots,x_{i,m_i-1}$, with $x_{i,0}=p_i$; its last step returns to $p_i$. For each indexed position choose two centers $z_{i,j,s}$, $s=0,1$, within $\sigma$ of $x_{i,j}$, making all centers distinct. Every nonempty open ball in a perfect metric space is infinite, so these finitely many choices are possible even when chain points repeat. Write $a=(i,j,s)$ and $a^+=(i,j+1\bmod m_i,s)$.
 
-
-
-The following local perturbation follows the trapping-cycle idea of the original authors' Proposition 6.5, but is carried out only on the retract $Y$. Embed $Y$ isometrically as a closed subset of the Banach space $C(Y,\mathbb R)$ using the distance functions. The ANR property provides a retraction $R:O\to Y$ from an open neighborhood of $Y$. By compactness, there exists $\kappa>0$ such that
-
-
+Choose a common positive radius $\rho\le\min(\lambda/4,b/2)$ less than a third of every distance between distinct centers. Let $K_a$ be the closed ball of radius $\rho$ about $z_a$. These balls are disjoint, and the starting balls are contained in $B_Y(p_i,\lambda)$. Define a map $g_0$ on their closed union by $g_0|_{K_a}=z_{a^+}$. It is continuous since this is a finite union of disjoint closed pieces. For $y\in K_a$ we estimate the error by moving successively from $g(y)$ to $g(z_a)$, to $g(x_{i,j})$, to $x_{i,j+1\bmod m_i}$, and to $z_{a^+}$:
 $$
-y\in Y,\quad \lVert u-y\rVert<\kappa
-\quad\Longrightarrow\quad u\in O,\quad d(R(u),y)<\tau.
+ d(g(y),z_{a^+})<\eta/4+\eta/4+\sigma+\sigma\le\eta.
 $$
+The close-extension theorem gives $g_1$ with $d_\infty(g_1,g)<\tau$ and $g_1(K_a)=\{z_{a^+}\}$. This is the local trapping-cycle method of ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Proposition 6.5) in a form suited to the transfer below.
 
-
-
-For each $i$, take a positive-length $\kappa/4$-chain $x_{i,0}=p_i,\dots,x_{i,\ell_i}=p_i$ in $Y$. For each indexed position $j=0,\dots,\ell_i-1$ and each $s\in\{1,2\}$ choose points $z_{i,j,s}\in Y$, all pairwise distinct, with
-
-
+### Transfer to arbitrary nearby ambient maps.
+Fix $\epsilon>0$. We show that the maps for which each point of $\operatorname{CR}$ has another point of $\operatorname{CR}$ within distance $\epsilon$ contain a dense open subset of $C(X,X)$.
+Given $f\in C(X,X)$ and $\omega>0$, choose $0<\delta\le\min(\omega/8,\epsilon/12)$ so small that distances less than $\delta$ give image distances less than $\omega/4$ under $f$. Choose a retraction $r:X\to Y$ with displacement less than $\delta$ onto a perfect compact ANR and set
 $$
-d(z_{i,j,s},x_{i,j})<\min(\varepsilon/12,\kappa/4),\qquad
-d(g(z_{i,j,s}),g(x_{i,j}))<\kappa/4.
+ g=(r\circ f)|_Y,\qquad F=g\circ r.
 $$
-
-
-Every nonempty open neighborhood in the perfect space $Y$ contains infinitely many points, so these finitely many distinct choices exist even if a chain revisits the same point or passes through a branch point or an endpoint.
-
-Write $a=(i,j,s)$ and $a^+=(i,j+1\bmod\ell_i,s)$. The triangle inequality gives $d(g(z_a),z_{a^+})<3\kappa/4$. Choose pairwise disjoint relatively open metric balls $U_a$ about $z_a$ and smaller positive-radius closed balls $K_a\subset U_a$ centered at $z_a$ such that
-
-
+The triangle inequality gives $d_\infty(F,f)<\omega/2$, and (1) gives $\operatorname{CR}_X(F)=\operatorname{CR}_Y(g)$. Choose a finite $\epsilon/4$-net $p_i$ of $\operatorname{CR}_Y(g)$. By upper semicontinuity, for some $\eta>0$,
 $$
-d(g(y),z_{a^+})<\kappa\quad(y\in U_a),\qquad
-K_{i,0,s}\subset B_Y(p_i,\varepsilon/6).
+ d_\infty(H,F)<\eta\quad\Longrightarrow\quad
+ \operatorname{CR}(H)\subset\bigcup_i B_X(p_i,\epsilon/3).
+ \tag{2}
 $$
+Apply the local construction with $\tau=\min(\eta/3,\omega/6)$ and $\lambda=\epsilon/6$. Set $G=g_1\circ r$ and $L_a=r^{-1}(K_a)$. These sets are nonempty, pairwise disjoint and compact, and $G(L_a)=\{z_{a^+}\}$.
 
-
-Choose continuous functions $\lambda_a:Y\to[0,1]$ equal to one on $K_a$ and zero outside $U_a$, using a radial ramp. In the Banach space define
-
-
+By uniform continuity of $r$, there is $\nu>0$ such that for every $H\in C(X,X)$ with $d_\infty(H,G)<\nu$ and every $y\in L_a$ we have $d(r(H(y)),z_{a^+})<\rho$, since $r(G(y))=z_{a^+}$. Hence
 $$
-g_1(y)=R\big((1-\lambda_a(y))g(y)+\lambda_a(y)z_{a^+}\big)
-\quad(y\in U_a),
+ H(L_a)\subset r^{-1}(B_Y(z_{a^+},\rho))
+ \subset\operatorname{int}_X L_{a^+}.
+ \tag{3}
 $$
+These strict trapping inclusions hold for arbitrary nearby ambient maps, not just maps with range in $Y$. The uniform ball $\mathcal N=B(G,\min(\nu,\tau))$ lies in $B(f,\omega)$ and all its maps satisfy (2).
 
-
-and put $g_1=g$ outside their union. The input of $R$ is within $\kappa$ of $g(y)$, so this is well-defined and moves the image by less than $\tau$. The functions glue continuously as the bumps vanish at the boundaries of $U_a$. Hence $d_\infty(g_1,g)<\tau$, and
-
-
+Fix $H\in\mathcal N$. For each $i,s$, by (3) the iterate $H^{m_i}$ maps the nonempty compact set $L_{i,0,s}$ into itself. Its restriction there has a chain-recurrent point $q_{i,s}$. By inclusion and the iterate property, $q_{i,s}\in\operatorname{CR}_X(H)$. For each $i$ these two points are distinct. Their distances from $p_i$ are less than $\lambda+\delta$, by the starting-ball bound and the displacement of $r$. Now for any $x\in\operatorname{CR}(H)$ choose $i$ by (2). At least one of $q_{i,0},q_{i,1}$ differs from $x$, and its distance from $x$ is less than
 $$
-g_1(K_a)=\{z_{a^+}\}\subset\operatorname{int}_Y K_{a^+}. \tag{3}
+ \epsilon/3+\lambda+\delta\le 7\epsilon/12<\epsilon.
 $$
+Thus every uniform neighborhood contains an open neighborhood consisting entirely of maps with the desired property. Their union is open and dense. Intersect these open dense subsets for $\epsilon=2^{-n}$, $n\ge0$. The mapping space is complete and hence Baire, so the resulting set is a dense $G_\delta$. Its maps have nonempty compact chain-recurrent sets without isolated points.
 
+### Zero-dimensionality.
+Finite polyhedra are ANRs ([Guilbault (2016)](https://doi.org/10.1007/978-3-319-43674-6_3); Theorem 3.12.1 and Example 3.12.2, pp. 118–119). Perfect finite-polyhedron retracts therefore meet the hypotheses of the first part. Theorem 3.3 of ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1)) gives generic zero-dimensionality of the chain-recurrent set on each retract, and their Theorem 2.5 transfers that property to the ambient space. For compact metrizable spaces the covering-dimension-zero condition is equivalent to having a clopen basis ([Robinson (2010)](https://doi.org/10.1017/CBO9780511933912.003); Chapter 1).
+Intersecting the two residual sets, $\operatorname{CR}(f)$ is a nonempty perfect zero-dimensional compact metrizable space, hence is homeomorphic to the binary Cantor space by the classical Cantor characterization ([Kechris (1995)](https://doi.org/10.1007/978-1-4612-4190-4_7); Theorem 7.4, p. 36).
+□
 
+## The cone construction
+**Theorem 2.** Let $A$ be any nonempty compact zero-dimensional metrizable space. For a generic continuous self-map of the cone over $A$, the chain-recurrent set is homeomorphic to the Cantor set. In particular this holds for the harmonic fan and the Cantor fan.
 
-### 2. Pullback and persistence in the ambient mapping space
-
-Set $G=g_1\circ r$ and $L_a=r^{-1}(K_a)$. These are pairwise disjoint nonempty compact sets in $X$. Since $r$ fixes $Y$, (3) implies
-
-
+*Proof.*
+Write $q:A\times[0,1]\to X$ for the cone quotient identifying exactly $A\times\{0\}$ (reversing the height convention if necessary). The quotient is metrizable: realize it as the compact image of
 $$
-G(L_a)\subset r^{-1}(\operatorname{int}_Y K_{a^+})
-\subseteq\operatorname{int}_X L_{a^+}. \tag{4}
+ (a,t)\longmapsto (t,t\,d_A(a,\cdot))\in\mathbb R\times C(A,\mathbb R).
 $$
+The first coordinate and injectivity of distance functions show that exactly the bottom is identified. Compactness and the Hausdorff property identify the quotient with this image. We may use any compatible metric on $X$.
 
-
-This is the crucial strict inclusion: the compact image is contained in an open subset of the ambient space. All these finitely many inclusions therefore persist under sufficiently small uniform perturbations of $G$ by arbitrary maps from $X$ to itself. As $d_\infty(G,F)<\tau$, there is an open neighborhood $\mathcal N$ of $G$ inside $B(F,2\tau)$ where (4) continues to hold with $H$ in place of $G$. Also,
-
-
+For any $\gamma>0$, cover $A$ by finitely many clopen subsets of balls of radius $\gamma/2$. The nonempty cells of this cover, obtained by recording membership in the finitely many sets, give a finite clopen partition of mesh less than $\gamma$. Choose one representative per cell. Sending each point to its representative gives a continuous idempotent $p:A\to A$ of finite range with $d_A(p(a),a)<\gamma$. The formula
 $$
-L_{i,0,s}\subset B_X(p_i,\varepsilon/4),
+ r(q(a,t))=q(p(a),t)
 $$
+defines a continuous retraction. It respects the collapsed bottom, descends through the quotient, and is idempotent because $p$ is. Its displacement is arbitrarily small as $\gamma\to0$, by uniform continuity of $q$. Its image is a finite fan with branch set $p(A)$, hence a perfect finite polyhedron. More explicitly, it has an apex vertex $e_0$, a vertex $e_i$ per branch and edges $[e_0,e_i]$, with barycentric coordinates $(1-t)e_0+te_i$. This parametrization has precisely the cone's fibers and induces a homeomorphism by compactness. Every point lies on a copy of the interval and is nonisolated, even in the one-branch case.
 
+The preceding theorem applies. The harmonic sequence $\{0\}\cup\{1/n:n\ge1\}$ is compact and has a clopen basis obtained by choosing interval endpoints outside the sequence. Binary Cantor space $\{0,1\}^{\mathbb N}$ is compact metrizable with the finite-prefix cylinder clopen basis. This gives both cases of Question 10.3.
+□
 
-because the displacement of $r$ is less than $\varepsilon/12$.
+## Related work
+Illanes and Krupski ([Illanes–Krupski (2015)](https://doi.org/10.1007/s11784-015-0214-7)) study local fixed and periodic point properties, including the local periodic point property of the harmonic fan. Kościelniak, Mazur, Oprocha and Kubica ([Kościelniak–Mazur–Oprocha–Kubica (2020)](https://doi.org/10.1007/s12220-019-00280-6); Theorem 23) use arbitrarily close arc retractions for generic bi-shadowing on chainable continua. Kato ([Kato (2023)](https://arxiv.org/abs/2009.01482v1); Theorem 6.2 in the preprint) applies the known zero-dimensionality class to reconstruction of dynamical systems. Karasová and Vejnar ([Karasová–Vejnar (2026)](https://doi.org/10.3934/dcds.2026081)) study exact chaos and small perturbations on Peano continua, with local connectivity. None of these distinct statements supplies the ambient perfectness transfer (3). We do not assert generic density of periodic points or a solution of the separate Question 10.2.
 
-For $H\in\mathcal N$, the map $H^{\ell_i}$ sends each nonempty compact set $L_{i,0,s}$ into itself. Its restriction there has a chain recurrent point $q_{i,s}$. Expanding each chain step for $H^{\ell_i}$ into $\ell_i-1$ exact orbit steps and its last approximate step shows that $q_{i,s}\in CR_X(H)$. The two points $q_{i,1},q_{i,2}$ are distinct since the two compact sets are disjoint, and both are less than $\varepsilon/4$ from $p_i$.
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/91deaa6029e9cbabd64503edf9102115a75aa02f/results/topology/krupski-omiljanowski-ungeheuer-generic-cantor-chain-recurrence/lean) verifies the general perfectness and Cantor conclusions, the dense $G_\delta$ assertions, the actual compact metric cone models and both cases of Question 10.3. It proves the chain-recurrence facts, the local cycles, the ambient strict trapping transfer and the geometric retraction constructions. The five explicit previously established theorem inputs are the close-extension lemma of Krupski–Omiljanowski–Ungeheuer ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Lemma 6.4), the ANR property of finite polyhedra ([Guilbault (2016)](https://doi.org/10.1007/978-3-319-43674-6_3); Theorem 3.12.1, Example 3.12.2), the two zero-dimensionality results ([Krupski–Omiljanowski–Ungeheuer (2016; 2013 preprint)](https://arxiv.org/abs/1312.7324v1); Theorems 3.3 and 2.5), and the Cantor characterization ([Kechris (1995)](https://doi.org/10.1007/978-1-4612-4190-4_7); Theorem 7.4). The first suffices for the perfectness theorem. These prior results are supplied as explicit theorem arguments, not proved by the note's Lean code. Dimension zero is expressed by the equivalent clopen-basis condition. No novel transfer assertion is assumed.
 
-Every $x\in CR(H)$ lies within $\varepsilon/3$ of some $p_i$ by (2). At least one of $q_{i,1},q_{i,2}$ differs from $x$, and its distance from $x$ is at most the sum of those two bounds, less than $\varepsilon$. Thus every map in $\mathcal N\subseteq B(f,\omega)$ has the desired property. The union of the neighborhoods constructed for arbitrary $f,\omega$ is dense and open. Intersect these open dense subsets for $\varepsilon=1/n$, $n\ge1$. Since $C(X,X)$ is complete, the intersection is residual, and its maps have nonempty compact chain recurrent sets without isolated points. This proves the first assertion.
+The closedness of the chain-recurrent set also has a [separate Lean proof in Google DeepMind's formal-papers collection](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Dynamics/Topological/ChainRecurrence.lean#L392); we prove this basic fact anew. No earlier formalization of Question 10.3 itself was located.
 
-### 3. Zero-dimensionality and the two cones
+## AI Usage
+OpenAI Dot developed the proof, searched the related literature, prepared the note and formalized the revised argument in Lean.
 
-If the retracts are perfect finite polyhedra, Theorems 2.5 and 3.3 of Krupski–Omiljanowski–Ungeheuer give generic zero-dimensionality of $CR(f)$ on $X$. Intersect that dense $G_\delta$ with the residual set just established. A nonempty perfect zero-dimensional compact metrizable space is homeomorphic to the Cantor set.
+## AI Reviewers
+Separate OpenAI Dot researchers checked the mathematical argument, its source and related literature. An independent reviewer checked the exact scope and explicit external inputs and freshly replayed all thirteen Lean modules. No human expert review is claimed.
 
-Let $A$ be any nonempty compact zero-dimensional metrizable space and let $q:A\times[0,1]\to X$ be its cone quotient, identifying $A\times\{0\}$ to one point. For arbitrarily small $\delta>0$, choose a finite clopen partition $A=A_1\sqcup\cdots\sqcup A_k$ of sufficiently small mesh and a representative $a_i\in A_i$. Then
-
-
-$$
-r(q(a,t))=q(a_i,t),\qquad a\in A_i,
-$$
-
-
-is continuous: the underlying product map is continuous on the clopen pieces and descends through the quotient, including at the apex. It retracts onto the finite tree $q(\{a_1,\dots,a_k\}\times[0,1])$, a nonempty perfect polyhedron (an interval if $k=1$). The uniform continuity of $q$ guarantees $d_\infty(r,\operatorname{id}_X)<\delta$ for a sufficiently fine partition, using the given compatible metric on $X$. Both the harmonic sequence $\{0\}\cup\{1/n:n\ge1\}$ and the Cantor set satisfy the hypothesis on $A$. This completes the proof.
-
-## Related Work
-
-The original paper's [Theorems 2.5, 3.3 and 5.1](https://arxiv.org/pdf/1312.7324v1#page=4) establish generic zero-dimensionality by small retractions and include cones of suitable compacta. Its [Proposition 6.5, pp. 14–16](https://arxiv.org/pdf/1312.7324v1#page=14), Theorem 6.6 and Corollary 6.7 establish generic perfectness, and then Cantor chain recurrent sets, when the ambient space itself has the specified ANR or local-connectivity property. The two fans in Question 10.3 fail local connectedness at points away from the apex. A direct application of the original perfectness theorem does not cover them. The additional step in this note is (4), transferring strict trapping inclusions from the approximating ANR into the ambient mapping space. In contrast, merely approximating maps by maps whose chain recurrent sets are perfect would establish density, not residuality. The trap-generation construction, retraction identity, upper semicontinuity and generic zero-dimensionality used here are all prior ingredients.
-
-Illanes and Krupski, [*On local fixed or periodic point properties*](https://doi.org/10.1007/s11784-015-0214-7), arXiv:1401.0041v1 ([30 December 2013](https://arxiv.org/pdf/1401.0041v1#page=1)), establish local periodic point properties of the harmonic fan; the generic Cantor property in Question 10.3 is different. Kościelniak, Mazur, Oprocha and Kubica, [*Shadowing is generic on various one-dimensional continua with a special geometric structure*](https://doi.org/10.1007/s12220-019-00280-6), Theorem 23, develop a related small-arc-retraction approach to generic bi-shadowing on certain chainable continua. Kato's [trajectory reconstruction theorem](https://arxiv.org/abs/2009.01482) uses the known zero-dimensional chain-recurrence class. Karasová and Vejnar, [*Chaos on Peano continua*](https://doi.org/10.3934/dcds.2026081), investigate generic approximation by locally constant maps and exact Devaney chaos in the Peano setting, rather than perfectness on the non-locally-connected fans considered here. No claim is made about generic density of periodic points or the separate Question 10.2.
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/topology/krupski-omiljanowski-ungeheuer-generic-cantor-chain-recurrence/note.pdf) used Banach-space interpolation to perturb maps of the ANR retract. The revision uses the source's close-extension lemma instead and makes the cone models explicit, in agreement with the verified Lean proof. The mathematical conclusions are unchanged.
 
 ## References
 
-- P. Krupski, K. Omiljanowski and K. Ungeheuer, *Chain recurrent sets of generic mappings on compact spaces*, Topology and its Applications **202** (2016), 251–268, [DOI](https://doi.org/10.1016/j.topol.2016.01.015), [arXiv:1312.7324v1](https://arxiv.org/abs/1312.7324v1) (2013).
-- L. Block and J. E. Franke, *The chain recurrent set, attractors, and explosions*, Ergodic Theory and Dynamical Systems **5** (1985), 321–327, [DOI](https://doi.org/10.1017/S0143385700002972).
-- A. Illanes and P. Krupski, *On local fixed or periodic point properties*, Journal of Fixed Point Theory and Applications **17** (2015), 495–505, [DOI](https://doi.org/10.1007/s11784-015-0214-7), [arXiv:1401.0041v1](https://arxiv.org/abs/1401.0041v1).
-- P. Kościelniak, M. Mazur, P. Oprocha and Ł. Kubica, *Shadowing is generic on various one-dimensional continua with a special geometric structure*, Journal of Geometric Analysis **30** (2020), 1836–1864, [DOI](https://doi.org/10.1007/s12220-019-00280-6).
-- H. Kato, *Takens-type reconstruction theorems of one-sided dynamical systems*, Nonlinearity **36** (2023), 1571–1592, [DOI](https://doi.org/10.1088/1361-6544/acb396), [arXiv:2009.01482](https://arxiv.org/abs/2009.01482).
-- K. Karasová and B. Vejnar, *Chaos on Peano continua*, Discrete and Continuous Dynamical Systems **55** (2026), 132–149, [DOI](https://doi.org/10.3934/dcds.2026081), [arXiv:2509.01340](https://arxiv.org/abs/2509.01340).
-
-## AI Usage
-
-OpenAI Dot developed the proof, searched the related literature and prepared the note.
-
-## AI Reviewers
-
-An independent OpenAI Dot researcher verified the mathematical proof, the original question and the related literature within the stated scope.
+- Louis Block and John E. Franke. *The chain recurrent set, attractors, and explosions*. Ergodic Theory and Dynamical Systems, 5(3):321–327, 1985. [DOI](https://doi.org/10.1017/S0143385700002972)
+- Craig R. Guilbault. *Ends, Shapes, and Boundaries in Manifold Topology and Geometric Group Theory*. In M. W. Davis, J. Fowler, J.-F. Lafont and I. J. Leary (eds.), Topology and Geometric Group Theory, Springer Proceedings in Mathematics & Statistics 184, pp. 45–125, Springer, 2016. [DOI](https://doi.org/10.1007/978-3-319-43674-6_3)
+- Alejandro Illanes and Paweł Krupski. *On local fixed or periodic point properties*. Journal of Fixed Point Theory and Applications, 17:495–505, 2015. [DOI](https://doi.org/10.1007/s11784-015-0214-7) · [arXiv:1401.0041v1](https://arxiv.org/abs/1401.0041v1)
+- Klára Karasová and Benjamin Vejnar. *Chaos on Peano continua*. Discrete and Continuous Dynamical Systems, 55:132–149, 2026. [DOI](https://doi.org/10.3934/dcds.2026081) · [arXiv:2509.01340v1](https://arxiv.org/abs/2509.01340v1)
+- Hisao Kato. *Takens-type reconstruction theorems of one-sided dynamical systems on compact metric spaces*. Nonlinearity, 36:1571–1592, 2023. [DOI](https://doi.org/10.1088/1361-6544/acb396) · [arXiv:2009.01482v1](https://arxiv.org/abs/2009.01482v1)
+- Alexander S. Kechris. *Classical Descriptive Set Theory*. Graduate Texts in Mathematics 156, Springer, 1995. [DOI](https://doi.org/10.1007/978-1-4612-4190-4)
+- Piotr Kościelniak, Marcin Mazur, Piotr Oprocha and Łukasz Kubica. *Shadowing is generic on various one-dimensional continua with a special geometric structure*. Journal of Geometric Analysis, 30:1836–1864, 2020. [DOI](https://doi.org/10.1007/s12220-019-00280-6)
+- Paweł Krupski, Krzysztof Omiljanowski and Konrad Ungeheuer. *Chain recurrent sets of generic mappings on compact spaces*. Topology and its Applications, 202:251–268, 2016. [DOI](https://doi.org/10.1016/j.topol.2016.01.015) · [arXiv:1312.7324v1](https://arxiv.org/abs/1312.7324v1) (2013 formulation)
+- James C. Robinson. *Dimensions, Embeddings, and Attractors*. Cambridge Tracts in Mathematics 186, Cambridge University Press, 2010. [DOI](https://doi.org/10.1017/CBO9780511933912)
