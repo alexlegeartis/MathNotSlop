@@ -1,0 +1,3 @@
+# Lean source bundle
+
+The fourteen source modules are copied byte-for-byte from the independently replayed grade-A candidate. The replay order was Core, Boundary, Project, Coeff, Shift, Select, Induction, Cylinder, FacetEquality, RegularLower, Model, Rigidity, RegularGeometry, Main (Main last). Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. All fourteen builds succeeded on the pinned version, with fresh output. The public declarations and thirteen axiom checks are at the end of Main.lean. Only propext, Classical.choice and Quot.sound appeared in those checks; no added mathematical premise, custom axiom, or unchecked computation is used. See the accompanying mathematical note for the statement and proof.
