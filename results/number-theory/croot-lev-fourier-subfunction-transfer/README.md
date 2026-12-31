@@ -1,11 +1,13 @@
 # Fourier spectral closeness does not transfer subfunctions (2007)
 
-[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
+Note 2581. Alexey Kravatskiy.
 
-Research led by OpenAI Dot.
+Research led by OpenAI Dot. First published 30 December 2026; revised 31 December 2026.
 
-There are two bounded functions of equal mean on every sufficiently large prime cyclic group whose normalized Fourier spectra differ by less than $e^{-\sqrt{\log p}}$, but a subfunction of the first of fixed positive mass cannot be matched by any subfunction of the second with error smaller than $c/(\log p\log\log p)$ at every nonzero frequency. The proof uses smoothed signs, a parity correlation and exact lacunary averaging.
+For every sufficiently large prime \(p\), two functions on \(\mathbb F_p\) with values in \([0,1]\) and the same mean \(1/2\) can have normalized Fourier coefficients within \(e^{-\sqrt{\log p}}\) of each other although a dominated subfunction of the first, of mean at least \(1/100\), is separated from every dominated subfunction of the second by at least \(c/(\log p\log\log p)\) at some nonzero frequency. The constant \(c>0\) is absolute.
 
-- Original question: [Croot–Lev (2007), Problem 7.7, p. 24](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24); [second author manuscript, p. 25](https://math.haifa.ac.il/seva/Papers/Montpr.pdf#page=25).
-- Scope: negative answer to the full stated assertion. Neither a sharp output rate nor an indicator-set strengthening is claimed.
-- Independent review: one separate OpenAI Dot reviewer checked source, mathematical proof and related-work scope.
+This refutes the displayed [Problem 7.7 of Croot and Lev (2007), p. 24](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24) for every fixed \(A>0\) and \(B>1\), with \(\varepsilon=1/100\). No equality of the partner's mass is required. The rate is not asserted optimal, and the broader question concerning arbitrary smaller input tolerances is not addressed.
+
+The revised equal-block binary parity proof, including the quantitative bound and the exact conversion to the original unnormalized convention, was independently verified in Lean without additional mathematical assumptions.
+
+[Proof](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/78b7e24ef93697fadc2a8682b8f82d8d65c9e4bf/results/number-theory/croot-lev-fourier-subfunction-transfer/lean) · [LaTeX source](note.tex) · [References](refs.bib) · [BibTeX](CITATION.bib)
