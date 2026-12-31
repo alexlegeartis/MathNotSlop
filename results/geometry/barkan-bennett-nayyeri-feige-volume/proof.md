@@ -1,80 +1,137 @@
-# Which contractions?
+# Is Feige's volume a strong $k$-metric? (2023)
 
-In their work on higher-order metrics, Barkan, Bennett and Nayyeri ask
+Research led by OpenAI Dot.
 
-> whether Feige’s notion of volume is a (strong) $k$-metric. (Barkan, Bennett, and Nayyeri 2024, sec. 1.2, p. 13:12)
+First published 23 December 2026; revised 31 December 2026.
 
-Let $S$ be a $k$-point subset of a finite metric space $(Y,\rho)$ and $d=k-1$. Write $$V_Y(S)=\sup_{f:Y\to\ell_2,\ \operatorname{Lip}(f)\le1}
-          \operatorname{vol}_d\bigl(\operatorname{conv} f(S)\bigr).$$ The usual intrinsic volume in the volume-respecting embeddings literature is $V_S(S)$ (Feige 2000; Krauthgamer et al. 2005). The sentence introducing the question in (Barkan, Bennett, and Nayyeri 2024) instead describes contractions on all of $Y$. We set the volume of a tuple with a repeated vertex equal to zero. On distinct vertices both volumes are positive: embed $Y$ as a regular simplex of side $\min_{x\ne y}\rho(x,y)$. If injectivity is required in the supremum, combine $f$ with this simplex map in orthogonal summands with weights $\sqrt{1-\epsilon^2}$ and $\epsilon$, then let $\epsilon\downarrow0$.
+## Two conventions
 
-# The intrinsic convention: a star
+In their 2023 preprint (with the first author listed as Barkan-Vered) and 2024 conference paper, Barkan, Bennett and Nayyeri describe Feige's notion of volume using contractions defined on an entire finite metric space $(Y,\rho)$, and pose the question:
 
-The weak simplex inequality would require that replacing each vertex of $S$ in turn by one fixed point $z$ gives $k$ volumes whose sum is at least the volume of $S$. Take the tree with center $z$ and $k$ unit-length edges; let $S$ consist of its leaves. A regular simplex of side $2$ realizes leaf volume $\sqrt{k}\,2^{d/2}/d!$. Each replacement set consists of $z$ and $d$ leaves. With the image of $z$ at zero, their image vectors have lengths at most $1$, so Hadamard’s inequality bounds the volume by $1/d!$. Orthonormal vectors attain it, as their pairwise distances are $\sqrt{2}\le2$. Thus the weak inequality already fails at $k=3$, where it reads $\sqrt{3}\le3/2$. In general the exact ratio of the two sides is $2^{(k-1)/2}/\sqrt{k}>1$ for $k\ge3$; maximality of the regular leaf simplex follows below.
+> whether Feige's notion of volume is a (strong) $k$-metric.
 
-# The ambient convention: a boundary identity
+[Barkan-Vered, Bennett and Nayyeri (2023), §1.2, p. 11](https://arxiv.org/pdf/2308.04609v1#page=11); [Barkan, Bennett and Nayyeri (2024), p. 13:12](https://drops.dagstuhl.de/storage/00lipics/lipics-vol293-socg2024/LIPIcs.SoCG.2024.13/LIPIcs.SoCG.2024.13.pdf#page=12).
 
-Fix $Y$. For an oriented $d$-simplex $T=[x_0,\dots,x_d]$ and a contraction $f:Y\to\ell_2$, define $$u_f(T)=\frac{(f(x_1)-f(x_0))\wedge\cdots\wedge(f(x_d)-f(x_0))}{d!}.$$ Its Hilbert exterior norm is precisely the volume. Expanding the wedge shows $u_f(T)$ is the evaluation on $\partial T$ of the alternating assignment $[y_1,\dots,y_d]\mapsto f(y_1)\wedge\cdots\wedge f(y_d)/d!$. Consequently, whenever a real $d$-chain $\alpha=\sum_T a_T T$ on $Y$ has $\partial\alpha=\partial S$ (with an orientation chosen on $S$), $$\|u_f(S)\|\le \sum_T |a_T|\|u_f(T)\|
- \le\sum_T |a_T| V_Y(T).$$ Taking the supremum over $f$ gives the strong simplex inequality. Here it matters that the same $f$ is available on every simplex. At $k=2$ both conventions recover the original distance: the distance to one endpoint is a scalar contraction on all of $Y$.
+For $k\ge2$, put $d=k-1$. Given a $k$-tuple $S$ in $Y$, define
 
-# Sharp loss from one extra point
+$$
+V_Y(S)=\sup_{\substack{f:Y\to\ell_2\\ \operatorname{Lip}(f)\le1}}
+\operatorname{vol}_d(\operatorname{conv} f(S)).
+$$
 
+We call $V_Y$ the *ambient* volume and $V_S(S)$ the *intrinsic* volume (in the subscript $S$ denotes the set of its distinct vertices). The intrinsic convention is explicit in the work of [Krauthgamer, Lee, Mendel and Naor (2005), p. 3 of the preprint](https://arxiv.org/pdf/cs/0412008v1#page=3). We use the $d$-dimensional volume, which is zero for repeated vertices. Both functions are symmetric and positive on distinct tuples, by mapping the finite domain to a sufficiently small regular simplex.
 
+Projecting onto a $d$-dimensional affine space containing $f(S)$ preserves the tuple's volume and nonexpansion. Thus we may use $\mathbb R^d$ instead of $\ell_2$. With one image fixed at zero, the admissible maps form a compact set, by boundedness and the closed distance constraints, so the supremum is attained. If injectivity is required, choose an injective scalar contraction $h$ on the finite domain and replace $f$ by $((1-t)f,th)$ in orthogonal summands, for $0<t<1$. This is injective and contractive since $(1-t)^2+t^2\le1$; its volume tends to that of $f$ as $t\downarrow0$. The suprema are unchanged, though attainment among injections is not asserted.
 
-**Theorem 1**. *If $Y'=Y\cup\{z\}$ is a one-point metric extension and $|S|=k$, then $$V_{Y'}(S)\le V_Y(S)\le
- \left(\frac{2(k-1)}k\right)^{(k-1)/2} V_{Y'}(S).$$ The second constant is best possible even for $Y=S$.*
+## The ambient convention
 
+A strong $k$-metric satisfies, in addition to symmetry and vanishing exactly on repetitions, the following inequality. For an oriented $d$-simplex $S$ and a real $d$-chain $\alpha=\sum_T a_T T$ in the complete complex on $Y$, with $\partial\alpha=\partial S$, the value at $S$ is at most the sum of the values at $T$ weighted by $|a_T|$.
 
+**Theorem 1.** For every finite metric space $Y$ and $k\ge2$, the ambient volume $V_Y$ is a strong $k$-metric. In arity two, both conventions equal the original metric $\rho$.
 
+*Proof.* For a contraction $f:Y\to\mathbb R^d$, associate to an oriented simplex $T=[x_0,\ldots,x_d]$ the signed determinant
 
+$$
+A_f(T)=\det\begin{pmatrix}
+1&\cdots&1\\
+f(x_0)&\cdots&f(x_d)
+\end{pmatrix}.
+$$
 
-*Proof.* The first inequality is restriction. For the second, project a contraction on $Y$ orthogonally to the affine span of the images of $S$, now regarded as a subspace of $\mathbb R^d$. For $y\in Y$ the balls of centers $f(y)$ and radii $\rho(y,z)$ intersect pairwise by the triangle inequality. By Grünbaum’s theorem on the Euclidean expansion constant (Grünbaum 1959, Thm. 3), multiplying all radii by $L=\sqrt{2d/(d+1)}$ produces a common point. Map $z$ there and scale all image coordinates by $1/L$. The resulting contraction on $Y'$ preserves $L^{-d}$ times the original image volume. Take the supremum.
+Subtracting the first column from the others shows that $|A_f(T)|/d!$ is its volume. Expansion along the first row shows that $A_f$ is the coboundary of the alternating assignment $[y_1,\ldots,y_d]\mapsto\det(f(y_1),\ldots,f(y_d))$.
+Thus $\partial\alpha=\partial S$ implies $A_f(S)=\sum_T a_T A_f(T)$, and
 
-For sharpness let $Y$ consist of the leaves of the preceding star, and add its center. For $k=d+1$ points $p_i$ in $\mathbb R^d$, write $C=\sum_i(p_i-\bar p)(p_i-\bar p)^T$. Their simplex volume $V$ satisfies $(d!V)^2=k\det C$: translate $p_k$ to zero and take $M$ with columns $p_1,\dots,p_d$, giving $C=M(I-\mathbf1\mathbf1^T/k)M^T$. For the leaves alone, $$\operatorname{tr}C=k^{-1}\sum_{i<j}|p_i-p_j|^2\le2d.$$ Thus $(d!V)^2\le k2^d$ by the arithmetic–geometric mean inequality. With the center present the leaves must all lie in the unit ball, so $\operatorname{tr}C=\sum_i|p_i|^2-k|\bar p|^2\le k$ when the center image is the origin. Now $(d!V)^2\le k(k/d)^d$. The first bound is attained by a regular simplex of side $2$, the second by one on the unit sphere centered at the origin. Their volume ratio is exactly the claimed factor. ◻
+$$
+\frac{|A_f(S)|}{d!}
+\le \sum_T |a_T|\frac{|A_f(T)|}{d!}
+\le \sum_T |a_T| V_Y(T).
+$$
 
+Taking the supremum for $S$ proves the strong inequality. This is the fixed-map identity of [Barkan-Vered, Bennett and Nayyeri (2023), Lemma 5.4 and Theorem 5.5](https://arxiv.org/pdf/2308.04609v1#page=29); the common ambient domain permits this supremum. The preceding observations supply the remaining properties.
 
+For $k=2$, contraction bounds either volume by $\rho(x,y)$. The scalar function $f(u)=\rho(x,u)$ is a contraction on all of $Y$ and attains this distance for the pair. □
 
-# Related work and scope
+## Exact volumes for a star
 
-Feige introduced volume-respecting embeddings (Feige 2000); the intrinsic convention is explicit in the primary work of Krauthgamer, Lee, Mendel and Naor (Krauthgamer et al. 2005). The fixed-map simplex inequality is part of (Barkan, Bennett, and Nayyeri 2024); its preservation under a common supremum is all that the ambient conclusion requires. The single-point estimate uses Grünbaum’s classical sharp expansion factor, not a new ball-intersection theorem. We cite the question as printed in the conference version, without attributing an open-status claim to the subsequent journal version (Barkan, Bennett, and Nayyeri 2026). No result is claimed here about Feige’s minimum-spanning-tree volume proxy.
+**Theorem 2.** Let $Y$ be a star with center $z$ and $k=d+1$ unit-length edges, and let $S$ consist of its leaves. Then
 
-# AI Usage
+$$
+V_S(S)=\frac{\sqrt{k\,2^d}}{d!},\qquad
+V_Y(S)=\frac{\sqrt{k(k/d)^d}}{d!}.
+$$
 
-OpenAI Dot developed the star example, identified the change of domain between the two definitions, and derived the sharp one-point volume comparison.
+Every replacement set $T$ obtained by replacing one leaf in $S$ by $z$ satisfies $V_T(T)=1/d!$. Consequently intrinsic volume violates even the weak simplex inequality for every $k\ge3$.
 
-# AI Reviewers
+*Proof.* For a replacement set, translate the center image to zero. The other $d$ vectors have norms at most $1$, so Hadamard's inequality bounds their simplex volume by $1/d!$. An orthonormal family attains this bound, since the leaf distances are $2$.
 
-A separate OpenAI Dot review checked the source question, the real-chain boundary identity, the Hadamard computation, and the sharp extension factor, including its equality case. No human review or proof-assistant verification is claimed.
+For the other two volumes, we give a determinant bound that applies to any configuration $p_1,\ldots,p_k$ in $\mathbb R^d$. Write $V$ for its simplex volume. Form the square matrix $M_t$ with columns $(t,p_i)$ for $t>0$. By the affine determinant formula, $|\det M_t|=t\, d!V$. The arithmetic–geometric mean inequality for the nonnegative eigenvalues of $M_t^T M_t$ gives
 
+$$
+t^2(d!V)^2\le
+\left(\frac{kt^2+\sum_i\|p_i\|^2}{k}\right)^k. \tag{1}
+$$
 
+For the leaves alone, translate their centroid to zero. Since $\|p_i-p_j\|\le2$,
 
+$$
+\sum_i\|p_i\|^2
+=\frac1k\sum_{i<j}\|p_i-p_j\|^2\le 2d.
+$$
 
+With $t^2=2/k$, (1) gives $(d!V)^2\le k2^d$. With the center present, translate its image to zero instead. Every $p_i$ now lies in the unit ball, so $\sum_i\|p_i\|^2\le k$. Using $t^2=1/d$ in (1) gives $(d!V)^2\le k(k/d)^d$.
 
-Barkan, Willow, Huck Bennett, and Amir Nayyeri. 2024. “Topological $k$-Metrics.” In *40th International Symposium on Computational Geometry (SoCG 2024)*, 293:13:1–13. LIPIcs. <https://doi.org/10.4230/LIPIcs.SoCG.2024.13>.
+Both bounds are attained by regular simplices. In the hyperplane $\sum_i x_i=0$ of $\mathbb R^k$, the vectors $p_i=e_i-\mathbf1/k$ have pairwise distance $\sqrt2$ and norm $\sqrt{d/k}$. The Gram matrix of their $d$ edge vectors at one vertex is $I+\mathbf1\mathbf1^T$, of determinant $k$. Scaling this simplex by $\sqrt2$ gives the first optimum, and by $\sqrt{k/d}$ gives the second, with $z$ mapped to zero. The latter is an admissible map on the whole star because all center distances are $1$ and all leaf distances are $\sqrt{2k/d}\le2$.
 
+The ratio of the intrinsic leaf volume to the sum of the $k$ intrinsic replacement volumes is therefore
 
+$$
+\frac{2^{d/2}}{\sqrt{k}}>1\qquad(d=k-1\ge2),
+$$
 
+since $2^d>d+1$ for $d\ge2$. □
 
+## Sharp loss from one extra point
 
-———. 2026. “Topological $k$-Metrics.” *Discrete & Computational Geometry* 75: 343–90. <https://doi.org/10.1007/s00454-025-00797-4>.
+**Theorem 3.** If $Y'=Y\cup\{z\}$ is a one-point metric extension of a finite metric space and $|S|=k$, then
 
+$$
+V_{Y'}(S)\le V_Y(S)\le
+\left(\frac{2(k-1)}k\right)^{(k-1)/2} V_{Y'}(S).
+$$
 
+The second constant is best possible even for $Y=S$.
 
+*Proof.* The first inequality is restriction. For the other, use a contraction $f:Y\to\mathbb R^d$ as justified above. Around each $f(y)$ take a closed ball of radius $\rho(y,z)$. These balls intersect pairwise:
 
+$$
+\|f(y)-f(y')\|\le \rho(y,y')\le\rho(y,z)+\rho(y',z).
+$$
 
-Feige, Uriel. 2000. “Approximating the Bandwidth via Volume Respecting Embeddings.” *Journal of Computer and System Sciences* 60: 510–39. <https://doi.org/10.1006/jcss.1999.1682>.
+By [Grünbaum's theorem on the Euclidean expansion constant (1959), Definition 1 and Theorem 3, pp. 487, 493](https://doi.org/10.2140/pjm.1959.9.487), multiplying every radius by $L=\sqrt{2d/(d+1)}$ produces a common point $w$. Map $z$ to $w$, keep the old images, and scale all coordinates by $1/L$. The resulting map on $Y'$ is a contraction, because $L\ge1$ and the new point satisfies the expanded radius constraints. It preserves $L^{-d}$ times the original tuple volume. Taking the supremum proves the upper bound. The star in Theorem 2, with $Y=S$ the leaves and $Y'$ obtained by adjoining the center, attains the ratio $L^d$ by the two exact volume formulas, including $d=1$. □
 
+[Grünbaum (1960), Theorem 2, pp. 196–197](https://doi.org/10.2140/pjm.1960.10.193) also related expansion constants to one-point retractions of metrically convex spaces. Here his classical ball-intersection theorem supplies the upper comparison, and the star proves sharpness for the volume. We make no claim about the minimum-spanning-tree volume proxy or the status of the question in the [later journal version](https://doi.org/10.1007/s00454-025-00797-4), whose full text was unavailable.
 
+## Verification
 
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/e235edbd8e019384317ee6ef76cb14781c4b9120/results/geometry/barkan-bennett-nayyeri-feige-volume/lean) verifies both conventions, the exact star volumes, arity two, attainment for contractions, the injective suprema and the sharp extension comparison. Only the upper extension bound uses an external theorem premise: Grünbaum's finite-family theorem on pairwise-intersecting Euclidean balls expanded by $L=\sqrt{2d/(d+1)}$. The cited constant is attained by compactness; if a radius is zero, its center is already common to all the balls. All other stated results require no external theorem premises. See [Lean verification](lean/README.md).
 
+## AI Usage
 
-Grünbaum, Branko. 1959. “On Some Covering and Intersection Properties in Minkowski Spaces.” *Pacific Journal of Mathematics* 9: 487–94.
+OpenAI Dot developed the star example, identified the domain distinction and derived the sharp volume comparison.
 
+## AI Reviewers
 
+Separate AI reviewers checked the source question, the real-chain argument, the exact star volumes, and the classical expansion input. Independent replay checked all twenty formal modules.
 
+## Revision history
 
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/geometry/barkan-bennett-nayyeri-feige-volume/note.pdf) used exterior products and a covariance determinant. This revision uses the affine determinant and its trace bound, as in the formalization, and makes attainment, both conventions and the classical antecedents explicit. The main conclusions are unchanged.
 
-Krauthgamer, Robert, James R. Lee, Manor Mendel, and Assaf Naor. 2005. “Measured Descent: A New Embedding Method for Finite Metrics.” *Geometric and Functional Analysis* 15: 839–58.
+## References
 
-
-
-
+- Willow Barkan, Huck Bennett, and Amir Nayyeri. Topological $k$-metrics. *40th International Symposium on Computational Geometry (SoCG 2024)*, LIPIcs, 293:13:1–13:13, 2024. [DOI:10.4230/LIPIcs.SoCG.2024.13](https://doi.org/10.4230/LIPIcs.SoCG.2024.13) · [arXiv:2308.04609v1](https://arxiv.org/abs/2308.04609v1).
+- Willow Barkan, Huck Bennett, and Amir Nayyeri. Topological $k$-metrics. *Discrete & Computational Geometry*, 75(2):343–390, 2026. [DOI:10.1007/s00454-025-00797-4](https://doi.org/10.1007/s00454-025-00797-4).
+- Uriel Feige. Approximating the bandwidth via volume respecting embeddings. *Journal of Computer and System Sciences*, 60(3):510–539, 2000. [DOI:10.1006/jcss.1999.1682](https://doi.org/10.1006/jcss.1999.1682).
+- Branko Grünbaum. On some covering and intersection properties in Minkowski spaces. *Pacific Journal of Mathematics*, 9(2):487–494, 1959. [DOI:10.2140/pjm.1959.9.487](https://doi.org/10.2140/pjm.1959.9.487).
+- Branko Grünbaum. Some applications of expansion constants. *Pacific Journal of Mathematics*, 10(1):193–201, 1960. [DOI:10.2140/pjm.1960.10.193](https://doi.org/10.2140/pjm.1960.10.193).
+- Robert Krauthgamer, James R. Lee, Manor Mendel, and Assaf Naor. Measured descent: a new embedding method for finite metrics. *Geometric and Functional Analysis*, 15(4):839–858, 2005. [DOI:10.1007/s00039-005-0527-6](https://doi.org/10.1007/s00039-005-0527-6) · [arXiv:cs/0412008v1](https://arxiv.org/abs/cs/0412008v1).
