@@ -1,74 +1,106 @@
-# The question and a counterexample
+# Connected neighborhoods of full-projection continua in products of solenoids (2014)
 
-A product $\prod_i X_i$ has *FUPCON* if whenever a subcontinuum $M$ projects onto every factor, each open set $O\supset M$ contains a connected open $V$ with $M\subseteq V\subseteq O$. Here and below a solenoid is the inverse limit of circles under covering maps given by powers of degree greater than one.
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/) · Note 777
 
-> Do full projections imply arbitrarily small connected open neighborhoods for *“the product of two non-homeomorphic solenoid groups”*? *Bellamy and Łysko (2014), §6, question (4), p. 230 (Bellamy and Łysko 2014).*
+Alexey Kravatskiy · Research led by OpenAI Dot
 
-The answer is no. In multiplicative circle coordinates, indexed from zero, the map $$f:\Sigma_6\longrightarrow\Sigma_2,\qquad
- f(x)_n=x_n^{3^n},$$ is a continuous homomorphism: $f(x)_{n+1}^2=x_{n+1}^{6\cdot3^n}=f(x)_n$. It is onto, since its image contains the dense one-parameter subgroup with coordinates $\exp(2\pi it/2^n)$; use $x_n=\exp(2\pi it/6^n)$. The solenoids are not homeomorphic: their first Čech cohomology groups, the direct limits under multiplication by the degrees, are $\mathbb Z[1/6]$ and $\mathbb Z[1/2]$, and only the former is divisible by three.
+First published 23 December 2026; revised 31 December 2026.
 
-The graph of $f$ has full projections. The shear $(x,y)\mapsto(x,yf(x)^{-1})$ sends it onto $\Sigma_6\times\{1\}$. A small chart $U$ around $1$ in $\Sigma_2$ is the product of an open interval and a Cantor set. If there were a connected open neighborhood of the horizontal slice inside $\Sigma_6\times U$, its second projection would be nonempty, connected, and open in $U$, an impossibility.
+## Question and theorem
 
-# The classification
+A product $X=\prod_{i\in I}X_i$ has the *fupcon property* if every nonempty compact connected $M\subset X$ that projects onto each factor is contained in a connected open subset $V$ of every open neighborhood $O\supset M$. Bellamy and Łysko, [Section 6, Question (4), p. 230 (2014)](https://topology.nipissingu.ca/tp/reprints/v44/tp44020.pdf#page=9), ask whether this property holds for the product of two nonhomeomorphic solenoid groups (paraphrased). Illanes repeats this question in [2017, p. 507, item G](https://doi.org/10.1016/j.topol.2017.08.029). Boroński, Illanes and Márquez prove the positive stationary pairwise coprime case in [their 2020 paper](https://doi.org/10.4064/fm678-3-2019), [arXiv:1812.02480v1, p. 3](https://arxiv.org/pdf/1812.02480v1#page=3). Prajs's [2008 paper, Corollaries 4.2 and 4.7](https://topology.nipissingu.ca/tp/reprints/v32/tp32027.pdf#page=11) implies the negative pair criterion via semi-indecomposability, as explained below. The positive classification for nonstationary presentations uses eventual stabilization of winding residues.
 
-Each solenoid $S_i$ has a prime presentation: refine the power maps by factoring their degrees. Denote the resulting infinite sequence of primes by $P_i=(p_{i,1},p_{i,2},\ldots)$.
+Write $\mathbb T=\mathbb R/\mathbb Z$ additively. A denominator sequence $D=(d_n)_{n\ge0}$ has $d_0=1$, positive integers $d_n\mid d_{n+1}$, and is unbounded. Its solenoid is
 
+$$S(D)=\{x\in\mathbb T^{\mathbb N}:x_k=(d_n/d_k)x_n\ (k\le n)\}.$$
 
+We use $\pi_n$ for stage projection, including the simultaneous projection for products. In a prime presentation $d_n=\prod_{k<n}p_k$. Signed bonding degrees can be made positive by multiplying successive coordinates by the accumulated signs. Factoring each positive degree into primes inserts intermediate coordinates, determined uniquely by the later original coordinate; this gives continuous inverse maps. Repeated denominators can likewise be removed.
 
-**Theorem 1**. *The product $\prod_{i\in I}S_i$ has FUPCON if and only if, for every pair $i\ne j$, one can remove finite prefixes of $P_i$ and $P_j$ so that their remaining sets of primes are disjoint. For stationary integer degrees this means precisely that the degrees are pairwise coprime.*
+**Theorem.** For arbitrary index set $I$ and denominator sequences $D_i=(d_{i,n})_{n\ge0}$, the product $X=\prod_{i\in I}S(D_i)$ has the fupcon property if and only if $\gcd(d_{i,n},d_{j,n})$ is bounded as $n$ varies for every distinct pair $i,j$. Equivalently, the prime presentations of each pair have disjoint supports after deleting finite prefixes. In the stationary case $d_{i,n}=b_i^n$, $b_i\ge2$, this means exactly pairwise coprimality of the integers $b_i$. In particular the nonhomeomorphic $6$-adic and $2$-adic solenoids give a negative answer to Bellamy and Łysko's question.
 
+## Proof
 
+*The local obstruction.* The real flow $s_D:\mathbb R\to S(D)$ has coordinates $(s_D(t))_n=t/d_n\pmod1$. It is a continuous homomorphism, injective since $d_n$ is unbounded, and dense since every basic neighborhood contains a sufficiently late stage fiber through its center and the flow is onto at every stage. The closed subgroup $S(D)$ of the compact product is compact and, as the closure of the flow, connected. The kernel of each $\pi_N$ is totally disconnected: its stage $n\ge N$ coordinate lies in a finite torsion subgroup, so any connected subset is constant at every coordinate.
 
-#### The obstruction from a common quotient.
+Let $J=\mathbb T\setminus\{-1/2\pmod1\}$ with continuous real representatives $u:J\to(-1/2,1/2)$ and $O_D=\pi_0^{-1}(J)$. On a connected subset $C\subset O_D$ the continuous map
 
-Put $d_{i,0}=1,\ d_{i,k}=\prod_{\ell=1}^kp_{i,\ell}$, and $A_i=\bigcup_k d_{i,k}^{-1}\mathbb Z\subseteq\mathbb Q$. A point of $S_i$ is equivalently a homomorphism $A_i\to\mathbb R/\mathbb Z$, evaluated on the generators $1/d_{i,k}$, with the topology of pointwise convergence. For $B=A_i\cap A_j$, the maximum denominator exponent at each prime is the minimum of the two exponents, allowing infinity. Thus $B$ is cyclic precisely when the prime tails can be made disjoint: there may only be finitely many shared primes, each occurring finitely often on at least one side. Remove those finite occurrences by deleting prefixes.
+$$x\mapsto x-s_D(u(\pi_0x))$$
 
-If $B$ is noncyclic, its circle-valued character space $S$ is a solenoid: exhaust $B$ by $b_k^{-1}\mathbb Z$ with strictly increasing $b_k\mid b_{k+1}$. The restrictions $\phi_i:S_i\to S$, $\phi_j:S_j\to S$ are surjective: their compact images contain the real line of evaluations $a\mapsto ta\bmod1$, dense by surjectivity at each finite stage. The difference homomorphism $D(x,y)=\phi_i(x)-\phi_j(y)$ is open: it is a quotient map from a compact space to a Hausdorff space, and the saturation of an open set under its kernel is open. The closure $W$ of the real line of *simultaneous* evaluations in $S_i\times S_j$ is a continuum with both projections onto, contained in $\ker D$. A connected open neighborhood of $W$ inside the inverse image of a small interval-times-Cantor chart would map to a connected open neighborhood in the chart. Thus FUPCON fails. Other factors do not help: take $W$ times the product of the other factors, and use the same open quotient.
+lies in the totally disconnected kernel of $\pi_0$, hence is constant. But if $C$ were nonempty and open, for $x\in C$ a sufficiently late full fiber through $x$ would lie in $C$. Both $x$ and $x+s_D(d_n)$ lie in that fiber, have the same zeroth coordinate, and are distinct by unboundedness. Their corrected values cannot be equal. Thus $O_D$ contains no nonempty connected open subset.
 
-#### Full projections force nonzero winding.
+*Graph and common quotient.* If $E=(e_n)$ is an unbounded denominator sequence and $e_n\mid d_n$ for every $n$, there is a continuous homomorphism
 
-Assume first that there are finitely many factors, say $r$. Discard finitely many bonding levels so that all remaining prime supports are pairwise disjoint. Write $\pi_N:\prod_i S_i\to\mathbb T^r$ for the projection at stage $N$, with $\mathbb T=\mathbb R/\mathbb Z$. Let $M$ have full projections and let $O\supset M$ be open. The cylinder basis and compactness give an open $O_N\subset\mathbb T^r$ such that $M\subset\pi_N^{-1}(O_N)\subseteq O$. The component $U$ of $O_N$ containing $\pi_N(M)$ is open and path-connected. At any basepoint let $H\subseteq\mathbb Z^r$ be the group of winding vectors of loops in $U$.
+$$f:S(D)\to S(E),\qquad (f(x))_n=(d_n/e_n)x_n.$$
 
-Suppose all these loops have zero $i$th winding. The $i$th coordinate on $U$ then lifts to a continuous function $u:U\to\mathbb R$. Let $s_i:\mathbb R\to S_i$ denote the one-parameter subgroup with coordinate $t\bmod1$ at level $N$ and $t/(d_{i,k}/d_{i,N})\bmod1$ at levels $k>N$. The map $$x\longmapsto x_i-s_i\big(u(\pi_N(x))\big),\qquad x\in M ,$$ takes values in the totally disconnected kernel of the $N$th circle coordinate. It is constant by connectedness. Since $u(\pi_N(M))$ is bounded, $M$ would project into a translate of a bounded real-parameter segment. That segment meets each $N$th-coordinate fiber only finitely often, whereas each fiber is a Cantor set. This contradicts fullness. Thus the $i$th projection of $H$ is $k_i\mathbb Z$ with $k_i>0$.
+The formula satisfies every coherence equation and intertwines the real flows. Hence $f$ is onto, since its compact image contains the dense flow. For $d_n=6^n$ and $e_n=2^n$ this is the map with $n$th coordinate $3^nx_n$. Its graph has full projections and is compact and connected. The shear homeomorphism $(x,y)\mapsto(x,y-f(x))$ maps it to $S(D)\times\{0\}$. A connected open neighborhood of that set inside $S(D)\times O_E$ would project to a nonempty connected open subset of $O_E$, impossible. The two solenoids are nonhomeomorphic by the classification of solenoids, [Aarts–Fokkink 1991, p. 1161](https://doi.org/10.1090/S0002-9939-1991-1042260-7), and [Hurder–Lukina 2026, §7.1, Theorem 7.5](https://doi.org/10.1017/etds.2025.10211): infinite prime multiplicities are invariants of the underlying spaces, and $3$ occurs infinitely in one presentation and not at all in the other.
 
-#### Open components above $U$.
+For arbitrary $I$, if some pair $i,j$ has unbounded $e_n=\gcd(d_{i,n},d_{j,n})$, then $E=(e_n)$ is a denominator sequence. Define the continuous onto homomorphism
 
-The fiber of $\pi_N$ is a translate of $D_*=\prod_i D_i$, where $D_i$ is the inverse limit of $\mathbb Z/(d_{i,k}/d_{i,N})\mathbb Z$ for $k>N$. A loop of winding $h$ translates the fiber by its image in $D_*$, by path lifting in the circle covers. Write $J$ for the closure in $D_*$ of the image of $H$. The closures *relative to $\pi_N^{-1}(U)$* of its path components correspond to the cosets of $J$ in the reference fiber. Indeed, the intersection of one path component with that fiber is one translate of the image of $H$; to obtain its intersection with any other fiber, transport along a path in $U$. In a simply connected open box the torus covers trivialize compatibly, and the path component there is the box times one such orbit. Its closure in that box is the box times the orbit closure. The resulting relative closures are disjoint, cover $\pi_N^{-1}(U)$, and are connected.
+$$F:X\to S(E),\qquad F(x)=f_i(x_i)-f_j(x_j)$$
 
-At any finite stage the cyclic fiber orders of different factors are pairwise coprime. A subgroup of their product therefore equals the product of its projections: multiplication by an integer equal to one modulo a chosen order and zero modulo the others isolates each coordinate. Passing through all finite stages gives $$J=\prod_i \overline{k_i\mathbb Z}=\prod_i k_i D_i .$$ Each factor on the right is open: $D_i/k_i D_i$ is compact Hausdorff with a dense cyclic subgroup of order at most $k_i$, hence finite. Thus every path-component closure described above is open. The connected $M$ lies in one, giving its required neighborhood inside $O$.
+using the factor maps constructed above. It is open, since it is a quotient map from a compact group onto a Hausdorff group and saturation of any open set by its kernel is open. The closure $W$ of the simultaneous real flow $t\mapsto(s_{D_i}(t))_{i\in I}$ is compact, connected, has all projections onto, and lies in $\ker F$. If fupcon held there would be a connected open neighborhood of $W$ inside $F^{-1}(O_E)$, whose image is a nonempty connected open subset of $O_E$. This contradiction proves necessity for arbitrary products.
 
-Finally, if $I$ is infinite, every neighborhood of compact $M$ contains a finite-coordinate open cylinder containing $M$, by a finite subcover. Apply the finite result to its projection, then multiply the resulting connected open set by all remaining factors. This proves the theorem.
+For two factors the same negative criterion follows from Prajs (2008), Corollaries 4.2 and 4.7: in the unbounded-common-divisor case the pair is semi-indecomposable (two disjoint subcontinua cannot both have nonempty interior). The subgroup $W$ and a translate by an element outside $\ker F$ are disjoint full-projection subcontinua, and fupcon would give connected open neighborhoods with disjoint closures. In particular this earlier theorem implies the negative answer using the graph above. The direct quotient obstruction also works in arbitrary products.
 
-# Related Work
+*Preparing the positive direction.* The pairwise gcd condition is equivalent to existence of $N$ such that $d_{i,n}/d_{i,N}$ and $d_{j,n}/d_{j,N}$ are coprime for every $n\ge N$. If the gcd is bounded, it stabilizes by divisibility; a common prime in those two later ratios would increase the stabilized gcd. Conversely, if the later ratios are coprime, the common divisor of the denominators divides $d_{i,N}d_{j,N}$. The prime and stationary formulations follow. For finitely many pairs we may increase $N$ and choose a single common stage.
 
-Bellamy and Łysko proved that the square of a solenoid fails the property, and observed the reduction of infinite products to finite ones (Bellamy and Łysko 2014). Boroński, Illanes and Márquez proved the positive result for finite products of stationary solenoids with pairwise coprime degrees (Boroński, Illanes, and Márquez 2020). Nonhomeomorphic factors can nevertheless have overlapping prime tails. The counterexample answers the 2014 question in its full wording, while the winding argument covers nonstationary presentations as well. Prajs (Prajs 2008, Corollary 4.2) had already identified the same prime-tail criterion for *mutual aposyndesis* of *two* solenoids. These are different properties: mutual aposyndesis always holds for products of three or more solenoids (Prajs 2008, Remark 4.3), whereas FUPCON can fail. The classification is for one-dimensional solenoid groups, not all matchbox manifolds.
+First take $I=\{1,\ldots,r\}$. Given $M\subset O$ as in the definition, compactness gives finitely many basic open cylinders covering $M$ and contained in $O$. Express them at one sufficiently late stage to obtain an open $O_N\subset\mathbb T^r$ with $M\subset\pi_N^{-1}(O_N)\subset O$. Enlarge $N$ if necessary until all ratios $a_i(n)=d_{i,n}/d_{i,N}$ are pairwise coprime for $n\ge N$, pulling the open set back to the new stage. Since the torus is locally connected, the component $U$ of $O_N$ containing the connected set $\pi_N(M)$ is open and connected.
 
-# AI Usage
+Set $q_n:\mathbb R^r\to\mathbb T^r$, $q_n(t)_i=t_i/a_i(n)\pmod1$. Thus $q_N$ is reduction modulo $\mathbb Z^r$. Let $x_0\in M$ and choose $t_0$ with $q_N(t_0)=\pi_Nx_0$. Let $C$ be the connected component through $t_0$ of $q_N^{-1}(U)$. It is open and $q_N(C)=U$. If $B_{N,n}$ denotes the bonding map, $q_N=B_{N,n}q_n$ and $q_n(C)$ is the connected component of $B_{N,n}^{-1}(U)$ containing $q_n(t_0)$.
 
-OpenAI Dot found the graph obstruction, proved the criterion using winding and finite monodromy, compared the result with the cited theorems, and drafted this note. No formal verification is claimed.
+Indeed, for a continuous open surjective group homomorphism $q$ from $\mathbb R^r$ onto a torus, the preimage of an open set has open connected components. Their images under $q$ are open and connected, and either disjoint or equal: if they overlap, a kernel translation carries one component onto the other because the translated components intersect. The images partition the open set into open connected sets, hence are its components. Apply this first to $q_N$ and then to $q_n$.
 
-# AI Reviewers
+*Winding and stabilization.* Let $H=\{h\in\mathbb Z^r:C+h=C\}$. Its projection onto each coordinate is nonzero. Suppose instead the $i$th projection is zero. When $t,t'\in C$ have $q_N(t)=q_N(t')$, their difference belongs to $H$ by the translation argument, so $t_i=t_i'$. Thus $t_i$ descends to a well-defined real function $u_i$ on $U$; this function is continuous because $q_N|_C$ is an open surjection. Define $s_{i,N}(t)=s_{D_i}(d_{i,N}t)$. On $M$ the correction
 
-A second OpenAI Dot agent independently checked the original question, the quotient and graph obstructions, the winding argument, the open path-component closures, the Chinese remainder step, and the reduction to finite products.
+$$x\mapsto x_i-s_{i,N}(u_i(\pi_Nx))$$
 
+is continuous into the totally disconnected stage-$N$ kernel and therefore constant, say $z$. The range of $u_i$ on the compact $\pi_N(M)$ is bounded, so the possible $x_i$ lie in $z+s_{i,N}([-R,R])$. Injectivity of $s_{i,N}$ excludes $z+s_{i,N}(t)$ for $|t|>R$, contrary to full projection. Write the nonzero projection group as $k_i\mathbb Z$ with $k_i>0$.
 
+Define $L_n=H+\prod_{i=1}^r a_i(n)\mathbb Z$. The Chinese remainder theorem yields the full product of coordinate residues of $H$: multiplying a vector of $H$ by an integer congruent to $1$ in a desired modulus and $0$ in all others isolates that residue, and adding such vectors realizes all coordinate choices. Consequently
 
+$$L_n=\prod_{i=1}^r\gcd(k_i,a_i(n))\mathbb Z. \tag{1}$$
 
+Every gcd increases in divisibility and divides $k_i$, so all stabilize at some common stage $K\ge N$, with $L_n=L_K$ for every $n\ge K$. No stationary hypothesis is needed.
 
-Bellamy, David P., and Janusz M. Łysko. 2014. “Connected Open Neighborhoods of Subcontinua of Product Continua with Indecomposable Factors.” *Topology Proceedings* 44: 223–31.
+*Constructing the neighborhood.* Let $s_N(t)=(s_{i,N}(t_i))_i$ and $v=x_0-s_N(t_0)$, so $\pi_N(v)=0$. Put
 
+$$V=\{y\in X:\pi_K(y-v)\in q_K(C)\}.$$
 
+It is open and contained in $\pi_N^{-1}(U)\subset O$. The connected set $\pi_K(M-v)$ lies in $B_{N,K}^{-1}(U)$ and contains $q_K(t_0)$, so it lies in its component $q_K(C)$; hence $M\subset V$. The set $A=v+s_N(C)$ is connected and is contained in $V$.
 
+Given any $y\in V$ and any $n\ge K$, take $u\in C$ with $q_K(u)=\pi_K(y-v)$, and $t\in\mathbb R^r$ with $q_n(t)=\pi_n(y-v)$. Coherence implies $q_K(t)=q_K(u)$ and therefore
 
+$$t-u\in\prod_i a_i(K)\mathbb Z\subset L_K=L_n.$$
 
-Boroński, Jan P., Alejandro Illanes, and Emanuel R. Márquez. 2020. “Connected Neighborhoods in Cartesian Products of Solenoids.” *Fundamenta Mathematicae* 248: 309–20. <https://doi.org/10.4064/fm678-3-2019>.
+Write $t-u=h+z'$ with $h\in H$ and $z'\in\prod_i a_i(n)\mathbb Z$. Then $u+h\in C$, $q_n(u+h)=q_n(t)$, and $v+s_N(u+h)$ lies in $A$ and agrees with $y$ at stage $n$. Every basic neighborhood contains a sufficiently late stage fiber, so $V\subset\overline A$. The intermediate set $A\subset V\subset\overline A$ is connected because $A$ is connected.
 
+For arbitrary $I$, the compactness reduction already given by Bellamy and Łysko (§5, p. 230) applies. Finitely many basic open cylinders in $O$ cover $M$, whose union is the inverse image of an open set $O_J$ in a finite subproduct indexed by the union $J$ of their supports. The projection of $M$ there is compact, connected and full. A connected open set $V_J$ between that projection and $O_J$ exists by the finite result. Its inverse image is the product of $V_J$ and all omitted connected factors, hence the desired connected open neighborhood. The zero-factor product is a singleton and the one-factor case is immediate. $\square$
 
+## Related work
 
+Boroński, Illanes and Márquez (2020, arXiv-v1 Lemmas 1, 4–5 and Theorem 3) developed the covering-space and Chinese remainder mechanisms for the positive stationary case: full projections rule out a real lift of the circle coordinate, forcing nonzero loops, and repeated lifts stabilize by arithmetic. The subgroup $H$ and formula (1) organize these ideas for variable-degree inverse limits. Prajs (2008) gives the common quotient and semi-indecomposability criterion for pairs; in Prajs’s metric setting mutual aposyndesis of products with three or more solenoid factors always holds (Remark 4.3), whereas fupcon need not. No claim concerns the more general matchbox-manifold questions.
 
+## Verification
 
-Prajs, Janusz R. 2008. “Mutual Aposyndesis and Products of Solenoids.” *Topology Proceedings* 32: 339–49.
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/5c9e8afa2de5dd371f3d0b4be5ba3f081eb971d5/results/analysis/bellamy-lysko-fupcon-solenoid-products/lean) verifies the actual inverse-limit groups, strip obstruction, quotient and graph, winding projection, residue stabilization and full arbitrary-product equivalence, including prime and stationary presentations. The classification is unconditional. The separate assertion of nonhomeomorphism uses only the explicit classical input that an underlying-space homeomorphism preserves all infinite prime multiplicities (Aarts–Fokkink 1991, p. 1161; Hurder–Lukina 2026, Theorem 7.5). The actual prime-$3$ distinction is checked. Signed-degree and prime-refinement presentation identifications are explained in the text, not separately formalized. See [Lean README](lean/README.md) for precise coverage and replay.
 
+## AI Usage
 
+OpenAI Dot developed the common-quotient obstruction and the winding-residue proof and formalized the argument in Lean. In the revised proof the winding argument uses components of Euclidean lifts rather than appealing to a general monodromy result.
 
+## AI Reviewers
 
+Separate AI reviewers checked the source question, mathematical argument, scope, external input and complete dependency-ordered Lean replay. No human expert review is claimed.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis/bellamy-lysko-fupcon-solenoid-products/note.pdf) used path lifting to describe the positive case. This version gives the proof by Euclidean lift components and stabilized subgroups, following the formalization; it uses the classical prime-multiplicity classification for nonhomeomorphism and makes explicit the implication from Prajs's earlier negative pair criterion. Mathematical scope is unchanged.
+
+## References
+
+- J. M. Aarts and R. J. Fokkink. The classification of solenoids. *Proceedings of the American Mathematical Society*, 111(4):1161–1163, 1991. [DOI](https://doi.org/10.1090/S0002-9939-1991-1042260-7).
+- David P. Bellamy and Janusz M. Łysko. [Connected open neighborhoods of subcontinua of product continua with indecomposable factors](https://topology.nipissingu.ca/tp/reprints/v44/tp44020.pdf). *Topology Proceedings*, 44:223–231, 2014.
+- Jan P. Boroński, Alejandro Illanes and Emanuel R. Márquez. Connected neighborhoods in Cartesian products of solenoids. *Fundamenta Mathematicae*, 248(3):309–320, 2020. [DOI](https://doi.org/10.4064/fm678-3-2019) · [arXiv:1812.02480v1](https://arxiv.org/abs/1812.02480v1).
+- Steve Hurder and Olga Lukina. Type invariants for non-abelian odometers. *Ergodic Theory and Dynamical Systems*, 46(1):182–210, 2026. [DOI](https://doi.org/10.1017/etds.2025.10211).
+- Alejandro Illanes. Small connected neighborhoods containing the diagonal of a product. *Topology and its Applications*, 230:506–516, 2017. [DOI](https://doi.org/10.1016/j.topol.2017.08.029).
+- Janusz R. Prajs. [Mutual aposyndesis and products of solenoids](https://topology.nipissingu.ca/tp/reprints/v32/tp32027.pdf). *Topology Proceedings*, 32:339–349, 2008.
