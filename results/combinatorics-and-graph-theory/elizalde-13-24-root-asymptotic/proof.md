@@ -1,69 +1,176 @@
-# The question {#the-question .unnumbered}
+# An alternative proof of sharp root growth for 13–24 avoidance (2005)
 
-In the closing section of his 2005 preprint, Elizalde [@elizalde2006 Section 7, p. 13 of the preprint] wrote: "The other solid line in the plot corresponds to the pattern 13-24, for which we do not know the asymptotic behavior either." He [@he2026sharp, Theorem 1] determined its precise normalized root growth on 20 December 2026, before the original date of this note. We retain an alternative derivation. This is not the problem for $12\!-\!34$ or $1\!-\!23\!-\!4$, and makes no claim about the other patterns discussed there.
+Research led by OpenAI Dot. Alexey Kravatskiy. First published 24 December 2026; revised 31 December 2026.
 
-Let $A_n$ count permutations of \[n\] with no two adjacent ascents $x_i<x_{i+1}$ and $x_j<x_{j+1}$ at $i+1<j$ such that $x_i<x_j<x_{i+1}<x_{j+1}$. Then
+For a permutation $x_1,\ldots,x_n$ of $\{1,\ldots,n\}$, an occurrence of $13$–$24$ consists of positions $i,i+1,j,j+1$ with $i+1<j$ (thus $j=i+2$ is allowed) and $x_i<x_j<x_{i+1}<x_{j+1}$. Let $A_n$ be the number of avoiders. In his 2005 preprint, [Elizalde, §7, p. 13 (journal p. 154)](https://arxiv.org/pdf/math/0505254v1#page=13) asks about the remaining solid curve in Figure 3 (paraphrased):
 
-::: theorem
-$$\begin{gathered}
- \log A_n=n\log n-n\log\log n+(\log2-1)n+O(n\log\log n/\log n),\\
- \lim_{n\to\infty}\frac{\log n}{n} A_n^{1/n}=\frac2e.
-\end{gathered}$$
-:::
+> What is the asymptotic behavior of the avoidance counts for $13$–$24$, in particular the plotted ordinate $(A_n/n!)^{1/n}$?
 
-# Bounds for two rank orders {#bounds-for-two-rank-orders .unnumbered}
+[He, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P011052/v/1/) already determined the precise root growth and logarithmic remainder on 20 December 2026, before the first public date of this note. We retain a different upper-bound argument giving the same estimate.
 
-Let $g(d)$ be the probability that two independent uniform permutations $\alpha,\beta\in S_d$ have no $i<j$ with both $\alpha_i<\alpha_j$ and $\beta_i<\beta_j$. This is exactly ordered weak Bruhat comparability after reversing the values of $\beta$: the condition becomes $\operatorname{Inv}(d+1-\beta)\subseteq\operatorname{Inv}(\alpha)$ (inversion inclusion corresponds to weak order after taking inverse permutations). Boretsky et al. [@boretsky2026 Theorem 1.1 and Section 2.5] established $\log g(d)=-(1/2+o(1))d\log d$ via RSK and linear extensions. Elvey Price and Park [@elveypricepark2026] give the sharper linear-term asymptotic for the corresponding random antichain probability, and He [@he2026sharp, Section 2.2] already uses the following grid upper bound. We include the elementary estimates for completeness.
+**Theorem.** As $n\to\infty$,
 
-For the upper bound use $d$ independent uniform triples in $[0,1]^3$, sorted by the first coordinate; the other ranks are independent, so the event in $g(d)$ says no two points strictly increase in all three coordinates. Split the cube into $k^3$ cells with $k=\lceil\sqrt d\rceil$. The occupied cells have no two cell indices strictly increasing in every coordinate. Let $D$ be their coordinatewise weak downclosure in $[k]^3$. An occupied cell cannot have its successor by $(1,1,1)$ in $D$, since that would give another occupied cell strictly above it. Thus occupied cells lie among the top cells of the diagonal strings intersecting $D$. The number of strings is $k^3-(k-1)^3\le3k^2$, by their unique boundary representatives with a coordinate equal to 1. There are at most $4^{k^2}$ possible $D$, since each of its $k$ slices is an order ideal of $[k]^2$, of which there are $\binom{2k}{k}\le4^k$. For each $D$ the allowed union of cells has volume at most $3/k$. The union bound gives $g(d)\le4^{k^2}(3/k)^d\le C^d d^{-d/2}$.
+$$
+\log A_n=n\log n-n\log\log n+(\log 2-1)n+O(n\log\log n/\log n),
+$$
 
-For the lower bound a uniform $\alpha$ has longest increasing subsequence $h\le 3\sqrt d+1$ with probability at least $1/2$ for large $d$. Indeed the union bound for a subsequence of length $L=\lceil3\sqrt d\rceil$ is $\binom dL/L!\le(e^2 d/L^2)^L$, with the event impossible if $L>d$. Partition its permutation poset (index and value both increasing) by longest-chain ranks into $h$ antichains of sizes $s_i$. Assign $\beta$-values decreasing by rank with arbitrary order inside a rank. There are $\prod s_i!\ge\exp(d\log(d/h)-d)$ assignments by $t!\ge(t/e)^t$ and convexity $t\log t$. Divide by $d!\le d^d$. Adjust a numerical constant for finitely many small $d$. This proves $$C^{-d} d^{-d/2}\le g(d)\le C^d d^{-d/2}\quad(d\ge1).$$
+$$
+\lim_{n\to\infty}\frac{\log n}{n}A_n^{1/n}=\frac2e.
+$$
 
-# Many disjoint specified ascents {#many-disjoint-specified-ascents .unnumbered}
+In particular $(A_n/n!)^{1/n}=(2/\log n)(1+O(\log\log n/\log n))$.
 
-The dyadic decomposition in this section and its resulting bound also appear in He [@he2026sharp, Section 2.3]; our subsequent use of them with the singleton-gap encoding is different. A uniform permutation on any number of positions is obtained by ranking iid Uniform\[0,1\] variables. Fix $d$ disjoint adjacent position pairs in left-to-right order. We bound the probability that they are all ascending and no two of the specified pairs form a $13\!-\!24$ occurrence, by $C_1^d d^{-d/2}$.
+The two rank orders in a set of isolated ascents provide the lower construction. For the upper bound we need a way to handle long increasing runs without counting them directly: choose a maximal collection of disjoint adjacent ascents and use the gaps between these to locate all letters that are not endpoints of any ascent.
 
-Each increasing endpoint pair has a unique least enclosing dyadic value interval whose two halves separate the endpoints, outside a null set. For a dyadic node $v$ of depth $\ell$ the probability the first endpoint is in its left half and the second is in its right half is $p_v=2^{-2\ell-2}$, with total over all nodes $1/2$. Condition on that node for every one of the $d$ labeled pairs, so all orientations are ascending. Pairs from the same node $v$ have all their lower values below all their higher values; their relative low and high orders are independent uniformly random orders, independently across disjoint groups of pairs. Therefore avoidance within that group of size $d_v$ costs probability $g(d_v)$. Cross-group restrictions are discarded for this upper bound.
+## Proof
 
-Write $G(z)=\sum_{j\ge0}g(j)z^j/j!$ with $g(0)=1$. Summing assignments of labeled pairs gives the upper bound $d![z^d]\prod_v G(p_vz)$. Infinite products/coefficient sums can be interpreted by first using finitely many levels and increasing the cutoff, all coefficients nonnegative. For $z\ge0$, $$G(z)\le\sum_{j\ge0}\frac{(Cz)^j}{(j!)^{3/2}}
- \le\left(\sum_{j\ge0}\frac{((Cz)^{2/3})^j}{j!}\right)^{3/2}
- =\exp\bigl((3/2)(Cz)^{2/3}\bigr).$$ Here $j!\le j^j$, so the first inequality follows from the previous lemma. The geometric sum $\sum_v p_v^{2/3}=\sum_{\ell\ge0}2^\ell 2^{-(4\ell+4)/3}$ converges. Evaluate the product at $z=d^{3/2}$ and use $d!\le d^d$ to obtain $\exp(Kd)d^{-d/2}$, uniformly for all disjoint specified pairs.
+*Two established estimates.* For $r\ge1$ let $G_r$ count ordered pairs of permutations $\alpha,\beta\in S_r$ for which no $i<j$ have $\alpha_i<\alpha_j$ and $\beta_i<\beta_j$. Reversing the values of $\beta$ turns the condition into $\operatorname{Inv}(r+1-\beta)\subseteq\operatorname{Inv}(\alpha)$. By the inversion-set characterization of weak order (applied to the inverse permutations), $G_r/(r!)^2$ equals the probability of an ordered comparable pair in weak Bruhat order. We use
 
-# Singleton gap encoding and upper bound {#singleton-gap-encoding-and-upper-bound .unnumbered}
+$$
+\log G_r=\tfrac32r\log r+O(r).
+\tag{1}
+$$
 
-Split an avoider into its maximal increasing runs. Regard runs as blocks with mutually distinct letters and value hulls \[min,max\]. Two overlapping hulls have their relative block order preserved by any swaps of adjacent blocks with disjoint hulls. Conversely two orders with the same relative order of every overlapping pair are connected by such swaps: inductively bubble the first block of the target order forward past the disjoint blocks in its way. For a sequence of blocks, normalize by swapping adjacent blocks whose disjoint intervals are increasing left-to-right. Each swap decreases by one the number of increasing separated pairs. The only overlapping rewrite ambiguity is $I_1<I_2<I_3$ in strict interval separation, and both choices sort to the same reverse triple; disjoint swaps commute. Termination and local confluence (or induction on the decreasing measure) make the normal order unique in its swap class. It is exactly an order with a descent at every block boundary. The normal-form argument is credited to trureturing's proof [@trureturing2026] of the equivalence reposed by Beaton and Britt [@beatonbritt2026, Conjecture 6.1(2)]. The equivalence itself was proved much earlier by Kasraoui [@kasraoui2013, Corollary 1.7(c) of the preprint], by partially commutative monoids. Those equivalences do not determine the growth.
+For precision, [Boretsky et al., Theorem 2.10 and Propositions 3.1, 3.4](https://arxiv.org/abs/2601.21158v1) prove the requisite ordered-comparability estimate. The proof of Proposition 3.1 gives the lower probability bound $(1-o(1))\prod_{i=1}^{t}s_i!/r!$, where $t=\lceil3\sqrt r\rceil$ and the nonnegative integers $s_i$ sum to $r$ and differ by at most one. Since $\log(s!)\ge s\log s-s$ with $0\log0=0$, convexity gives
 
-Let $m$ be the number of letters in nonsingleton runs and $r$ their number. Delete singleton blocks and take the normalized order of the remaining blocks. This preserves whether there is a forbidden pair: within-block increasing adjacent pairs are the only ascents in the normal permutation; two arcs crossing in value use overlapping block hulls and their relative order is unchanged. Thus the core is a $13\!-\!24$-avoiding permutation on its $m$ letters, with those exact $r$ nontrivial runs. Given the core and the set of its letters, each deleted singleton $x$ has to specify its relative order only with the surviving blocks whose hulls contain $x$. They form a clique of overlapping hulls, so their order is fixed by the core, and there are at most $r+1$ cuts. Singleton hulls are pairwise disjoint. These data determine all overlapping-pair orders, hence the unique full normalization. The number with parameters $m,r$ is at most $\binom nm C_{m,r}(r+1)^{n-m}$, where $C_{m,r}$ is the number of standardized cores. For $m=0$ the permutation is decreasing and unique.
+$$
+\sum_i\log(s_i!)\ge r\log(r/t)-r\ge\tfrac12r\log r-(1+\log4)r.
+$$
 
-For each core choose one ascending adjacent pair in every run, so there are $r$ disjoint specified pairs. Alternatively use $\lceil m/3\rceil$ disjoint pairs: a run of length $s\ge2$ has $\lfloor s/2\rfloor\ge s/3$ disjoint adjacent pairs. Either way there are at most $2^m$ choices of starting positions. By the disjoint-pair bound, for an absolute $K$ and $m\ge2$ we have both bounds $$C_{m,r}\le m^m\exp(Km-\tfrac12 r\log r),
- \qquad C_{m,r}\le m^m\exp(Km-\tfrac16 m\log m).$$ Write $b_n=n\log n-n\log\log n$. The second bound gives, for the contribution $N_{n,m,r}$, $$\log N_{n,m,r}\le n\log(m+1)-\tfrac16m\log m+Km+
- m\log(en/m).$$ If $m\ge M n/\log n$ for a fixed sufficiently large $M$, the last three terms together are at most $-\frac17 m\log n$ for large $n$, uniformly in this range. With $y=(m+1)\log n/n$, the entire bound is $b_n+n(\log y-y/7)+O(\log n)$, at most $b_n+(\log2-2)n$ for $M$ large. We may focus on $m\le M n/\log n$, where $\log\binom nm=O(n\log\log n/\log n)$. For $r\le\eta n/\log n$ (fixed $\eta>0$ sufficiently small as a function of $M$), use $m\log m\le Mn$ and $(n-m)\log(r+1)\le n\log(r+1)$. The bound is $b_n+n(\log(\eta+o(1))+M)+o(n)$, again at most $b_n+(\log2-2)n$.
+Using $r!\le r^r$ and the eventual lower bound $1/2$ for the prefactor, the log probability is at least $-\frac12r\log r-O(r)$. Proposition 3.4 supplies the matching upper bound $-\frac12r\log r+O(r)$. Multiplying the probability by $(r!)^2$ and using Stirling's formula proves (1) with the stated $O(r)$, not merely $o(r\log r)$. The constant may be chosen uniformly for every $r\ge1$ by enlarging it for finitely many small $r$, since $G_r>0$.
 
-In the remaining range $\eta n/\log n<r\le m/2\le M n/(2\log n)$, we have $m^m\le(r+1)^m e^{O(m)}$. By the first bound, uniformly with $x=r\log n/n$ in a fixed compact interval, $$\begin{aligned}
- \log N_{n,m,r}&\le n\log(r+1)-\tfrac12r\log r+
- O(n\log\log n/\log n)\\
- &=b_n+n(\log x-x/2)+O(n\log\log n/\log n).
-\end{aligned}$$ The maximum of $\log x-x/2$ is $\log2-1$, at $x=2$. Sum over at most $(n+1)^2$ choices; resulting $O(\log n)$ is absorbed. This proves the theorem's upper bound.
+For $d\ge0$, let $B_d$ count orderings of the $2d$ ranks in labeled ordered pairs $(u_i,v_i)$, $1\le i\le d$, such that every $u_i<v_i$ and no $i<j$ satisfy $u_i<u_j<v_i<v_j$. [He, §2.3, (5)](https://worldresearchstate.com/research/papers/WRS-P011052/v/1/paper.pdf) establishes the corresponding probability bound for $2d$ independent continuous uniform variables:
 
-# Matching lower bound {#matching-lower-bound .unnumbered}
+$$
+\frac{B_d}{(2d)!}\le\frac{C_1^d}{\sqrt{d!}}\qquad(d\ge0)
+\tag{2}
+$$
 
-For $r=\lfloor2n/\log n\rfloor$, use the $r$ smallest and $r$ largest values for $r$ ordered adjacent ascending pairs, one low and one high in each. The remaining $n-2r$ middle values can independently go in any of the $r+1$ gaps, in decreasing order within a gap. All boundaries and within-gap pairs are descents, so the only ascents are the prescribed low-to-high pairs. A forbidden occurrence is exactly a pair of pair-indices where both low and high relative ranks increase. Thus the construction counts $(r!)^2g(r)(r+1)^{n-2r}$ distinct avoiders. The lower bound for $g(r)$ and Stirling yield $$\log A_n\ge n\log r-\tfrac12 r\log r-O(r+n/r)
- =b_n+(\log2-1)n-O(n\log\log n/\log n).$$ This completes the asymptotic.
+for an absolute $C_1\ge1$. The equivalence of the continuous and discrete formulations is exact: strict orderings partition the cube outside the null sets of ties, each is equally likely by coordinate permutation, and the event depends only on the ordering. The inequality is for labeled pairs in their given chronological order; neither pair orientation nor labels are quotiented out. He proves it by a dyadic value-interval decomposition before deriving the full avoidance estimate.
 
+*The lower construction.* For $r\le n/2$, arrange the $r$ smallest and $r$ largest values as $r$ adjacent low–high pairs. For each of the $n-2r$ middle values choose one of the $r+1$ gaps before, between or after these pairs, writing all values in each gap in decreasing order. All boundaries are descents and each gap is decreasing. Thus the designated pairs are the only ascents, and the forbidden pattern occurs exactly when the two orders of their low and high ranks rise together at two pair indices. The low and high orders and the gap choices are recoverable from the resulting permutation, giving
 
-# Related work and attribution
+$$A_n\ge G_r(r+1)^{n-2r}.\tag{3}$$
 
-He [@he2026sharp, Theorem 1] proves precisely the same estimate, with the same $O(n\log\log n/\log n)$ remainder after Stirling's formula, for the avoidance proportion depicted in Elizalde's Figure 3. His proof and ours share the three-dimensional grid antichain estimate, the dyadic grouping of endpoints, the leading optimization and a lower construction using isolated ascents. The difference is in controlling longer increasing runs: He uses an obstruction involving four common value bins to bound their interiors, whereas this note deletes singleton runs and encodes their insertion by cuts in a uniquely normalized block order. The proof here is therefore retained as an alternative derivation, not as the first resolution. He's simultaneous broader preprint [@he2026factorial] studies factorial-normalized growth for arbitrary vincular patterns and also implies the coarser growth scale for $13\!-\!24$. Both were published on 20 December 2026, before this note's original public date of 24 December.
+Put $L=\log n$ and $D=\log L$, and choose $r=\lfloor2n/L\rfloor$. For all sufficiently large $n$, $n/L\le r\le n/2$ and
 
-Loevseth [@loevseth2026], published on 26 December 2026, credits He for the sharp constant and gives a short proof of the coarser growth order. His new results concern fixed-descent enumeration via Davenport–Schinzel sequences and differential transcendence; we make no such claims. Kasraoui's earlier equivalence also transfers the sharp estimate to $24\!-\!13$.
+$$0\le \log(2n/L)-\log r\le1/r\le L/n.$$
 
-# AI Usage {#ai-usage .unnumbered}
+Let $K_0\ge0$ bound the remainder in (1) by $K_0r$. Using (3) and $\log(r+1)\ge\log r$, we obtain
 
-An OpenAI research agent derived the displayed argument before the earlier He preprints were identified, including the singleton-gap count. OpenAI Dot prepared the note and later corrected its attribution.
+$$
+\log A_n\ge n\log r-\tfrac12r\log r-K_0r.
+$$
 
-# AI Reviewers {#ai-reviewers .unnumbered}
+Since $\tfrac12r\log r\le n$ by $\log r\le L$ and $r\le2n/L$, and $\log(2n/L)=L-D+\log2$, we get
 
-An independent coordinating OpenAI Dot review checked the exact original passage, the grid and rank arguments, the dyadic product, the run encoding, and both quantitative bounds. No formal proof-assistant verification is claimed.
+$$\log A_n\ge n(L-D+\log2-1)-L-2K_0n/L.\tag{4}$$
 
-#### Part of SLOP.
+*The maximal disjoint-ascent encoding.* In an avoider, call a position active if it is the endpoint of at least one adjacent ascent. Choose a maximal set of pairwise disjoint ascent edges, using a fixed deterministic choice when necessary. Let $d$ be the number of selected edges and $m$ the number of active positions. The endpoints of selected edges are distinct, giving $2d\le m$. Every ascent edge shares an endpoint with a selected edge, by maximality. Thus every active position belongs to at least one of the four positions $j-1,j,j+1,j+2$ about some selected edge $(j,j+1)$. In particular
 
+$$2d\le m\le4d,\qquad m\le n.\tag{5}$$
+
+If $d=0$ there is no ascent, and the permutation is uniquely decreasing.
+
+Fix possible values of $m,d$ with $d>0$. Encode a permutation by these data:
+
+1. Its $m$ active positions, its $m$ active values, and the $d$ selected starting positions.
+2. The set of $2d$ values at selected endpoints, and their relative ordering in the $d$ labeled pairs from left to right.
+3. The values at the other $m-2d$ active positions in position order.
+4. For every inactive value, the number in $\{0,\ldots,d\}$ of selected starting positions strictly before its position.
+
+The selected pairs are disjoint ascents and cannot form a forbidden pair of pairs. Thus their rank arrangement is one of the $B_d$ possibilities in (2).
+
+The first three data recover the active letters and their exact positions. The inactive slots and their numbers of preceding selected starts are now known. We claim that any two inactive positions with the same number have no active position between them. Indeed, if positions $i<j$ are inactive and an active position between them is an endpoint of an ascent, that ascent lies entirely between $i$ and $j$, because neither $i$ nor $j$ is active. A selected edge shares an endpoint with the ascent, and it too lies entirely between $i$ and $j$. Its start changes the number of preceding selected starts, a contradiction. Therefore all inactive values assigned to slots with the same number occur in decreasing order: every consecutive edge between these slots is a descent. The last data recover this order and hence uniquely determine all inactive positions. The encoding is injective.
+
+Denote the number of avoiders with this profile by $N_{n,m,d}$. Counting the data, with overcounting allowed, gives
+
+$$
+N_{n,m,d}\le\binom nm^2\binom nd\binom n{2d}B_d\,n^{m-2d}(d+1)^{n-m}.
+\tag{6}
+$$
+
+There are at most $(n+1)^2$ possible profiles, including the single decreasing permutation.
+
+*Uniform upper estimate.* By (2), $\binom n{2d}(2d)!\le n^{2d}$ and $\log(d!)\ge d\log d-d$, an absolute $K\ge0$ satisfies
+
+$$
+\binom n{2d}B_d\le n^{2d}\exp(Kd-\tfrac12d\log d).
+$$
+
+Use $\binom nk\le(en/k)^k$ for the other binomial factors in (6). For a nonempty profile with $d>0$ this gives
+
+$$
+\begin{aligned}
+\log N_{n,m,d}\le{}&n\log(d+1)-\tfrac12d\log d+Kd\\
+&+2m(1+\log(n/m))+d(1+\log(n/d))\\
+&+m\log(n/(d+1)).
+\end{aligned}
+$$
+
+By (5), $m\le4d$, $\log(n/m)\le\log(n/d)$, and $d\le n$. Therefore
+
+$$
+\log N_{n,m,d}\le n\log(d+1)-\tfrac12d\log d+d(K+9+13\log(n/d)).
+\tag{7}
+$$
+
+This holds uniformly for all possible positive $d$. For sufficiently large $n$, put
+
+$$
+x=\frac{(d+1)L}{n},\qquad y=\frac{dL}{n},\qquad
+\epsilon=\frac{K+9+(27/2)D}{L},\qquad a=\tfrac12-\epsilon.
+$$
+
+Here $0\le\epsilon\le1/4$ eventually. Substituting $\log(d+1)=L-D+\log x$, $\log(n/d)=D-\log y$ and $dL=nx-L$ transforms the right-hand side of (7) exactly into
+
+$$
+n(L-D)+n(\log x-ax)+aL+\frac{27n}{2L}(-y\log y).
+$$
+
+For $x,y,a>0$ the elementary log inequalities give $\log x-ax\le-\log a-1$ and $-y\log y\le1$. Moreover $-\log a=\log2-\log(1-2\epsilon)\le\log2+4\epsilon$, using $2\epsilon/(1-2\epsilon)\le4\epsilon$. Since $aL\le L/2$, uniformly in $m,d$ the exponent is at most
+
+$$
+\begin{aligned}
+&n(L-D+\log2-1)+4n\epsilon+L/2+\frac{27n}{2L}\\
+&=n(L-D+\log2-1)+O(nD/L).
+\end{aligned}
+$$
+
+The term also dominates the logarithm zero of the single decreasing permutation for large $n$. Summing over the profiles adds at most $2\log(n+1)=O(nD/L)$ to the logarithm. Together with (4) this proves the required log expansion. Divide by $n$ and exponentiate to obtain the root limit. Stirling's formula gives the stated estimate for the ordinate $(A_n/n!)^{1/n}$, answering the question about the growth curve. $\square$
+
+## Related work
+
+[He, Theorem 1, §§2–4](https://worldresearchstate.com/research/papers/WRS-P011052/v/1/) earlier proved the exact normalized-root estimate, including the same logarithmic remainder. Both proofs use the rank-antichain estimate, the dyadic endpoint bound and the isolated-ascent lower construction. In his upper bound, a four-bin obstruction controls the interiors of longer increasing runs; here the maximal disjoint-ascent encoding replaces that step. This argument is retained as an alternative proof, not as the first resolution. His [companion paper](https://worldresearchstate.com/research/papers/WRS-P011071/v/1/), also published on 20 December 2026, gives the coarser scale for a broader class of vincular patterns. The antichain estimate itself has a finer linear-term asymptotic due to [Elvey Price and Park](https://arxiv.org/abs/2611.30371v1).
+
+[Loevseth, Theorem 3 and §6](https://hexagonmath.org/2612.08534v1), published 26 December 2026, credits He's sharp constant. His [Lean theorem](https://github.com/ZackaryLoevseth/ds-permutations-lean/blob/56ff5ccf5e88408f92ff5639aad1c9505dee6232/DS/Statements.lean#L80-L83), first committed that day, verifies the coarser two-sided bounds $(cn/\log n)^n\le A_n\le(Cn/\log n)^n$ for $n\ge2$, not the sharp constant or logarithmic remainder. This predates the present formalization. His fixed-descent and differential-transcendence results are separate.
+
+[Kasraoui, Corollary 1.7(c) of the preprint](https://arxiv.org/abs/1201.4317v1) proved the stronger Wilf equivalence of $13$–$24$ and $24$–$13$ well before the question was reposed by [Beaton and Britt, Conjecture 6.1(2)](https://arxiv.org/abs/2612.16039v1). A run-normalization proof of that equality is [formalized by trureturing](https://github.com/the-omega-institute/trureturing/blob/d2dd4123107e0746ea8e604258cd47185e586d69/D5/S3/Combinatorics/Permutation/BeatonBrittWilfEquivalence.lean#L629-L630). The earlier version of this note used its normalization in the upper bound; the present proof instead uses a disjoint-ascent encoding and does not require the equivalence. No result for the other curves in Elizalde's Figure 3 is asserted.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/7ca2beccc7251b50faeac2658c381470c6c4ab94/results/combinatorics-and-graph-theory/elizalde-13-24-root-asymptotic/lean) verifies the quantitative logarithmic estimate and normalized count-root limit for actual finite permutations, with two explicitly typed prior mathematical inputs: (1) from Boretsky et al. and (2) from He. Their proofs and the conversions of the published estimates to these input statements are not themselves formally checked. The lower construction, disjoint-ascent encoding, injectivity, profile count and global optimization are formally checked. The factorial-normalized curve then follows by Stirling's formula as shown above. All seventeen modules were independently replayed using Lean 4.33.1 and Mathlib.
+
+## AI Usage
+
+OpenAI Dot developed the alternative encodings, identified the earlier work and formalized the revised argument.
+
+## AI Reviewers
+
+Separate AI reviewers checked the source question, the proof, the two prior inputs and the formal scope. An independent Lean replay checked all seventeen modules and axiom reports.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/combinatorics-and-graph-theory/elizalde-13-24-root-asymptotic/note.pdf) corrected the attribution to He and used a singleton-gap encoding based on normalizing the order of increasing runs. This revision replaces that encoding by the checked maximal disjoint-ascent argument and records the two previously proved estimates used as formal inputs. The result and its attribution are unchanged.
+
+## References
+
+- Nicholas Beaton and Nathan Britt, *23-1-4 avoiding permutations and the powered Catalan numbers* (2026). [arXiv:2612.16039v1](https://arxiv.org/abs/2612.16039v1)
+- Jonathan Boretsky, Alvaro Cornejo, Reuven Hodges, Paul Horn, Nathan Lesnevich, Tyrrell McAllister, *Comparability in Bruhat orders* (2026). [arXiv:2601.21158v1](https://arxiv.org/abs/2601.21158v1)
+- Sergi Elizalde, *Asymptotic enumeration of permutations avoiding generalized patterns*, Advances in Applied Mathematics 36(2), 138–155 (2006). [DOI](https://doi.org/10.1016/j.aam.2005.05.006) · [arXiv:math/0505254v1](https://arxiv.org/abs/math/0505254v1)
+- Andrew Elvey Price and Minjae Park, *The limit shape of uniform random antichains in $[0,1]^d$* (2026). [arXiv:2611.30371v1](https://arxiv.org/abs/2611.30371v1)
+- Zixuan He, [*Computing factorial growth rates for vincular permutation patterns*](https://worldresearchstate.com/research/papers/WRS-P011071/v/1/), World Research State, WRS-P011071 v1 (2026).
+- Zixuan He, [*The normalised growth curve for 13–24 avoidance*](https://worldresearchstate.com/research/papers/WRS-P011052/v/1/), World Research State, WRS-P011052 v1 (2026).
+- Anisse Kasraoui, *New Wilf-equivalence results for vincular patterns*, European Journal of Combinatorics 34(2), 322–337 (2013). [DOI](https://doi.org/10.1016/j.ejc.2012.07.006) · [arXiv:1201.4317v1](https://arxiv.org/abs/1201.4317v1)
+- Zackary Loevseth, [*Permutations avoiding 13–24: Davenport–Schinzel degrees and differential transcendence*](https://hexagonmath.org/2612.08534v1), Hexagon 2612.08534v1 (2026).
+- [*The vincular patterns 13–24 and 24–13 are Wilf-equivalent*](https://www.trureturing.org/research/beaton-britt-vincular-wilf-equivalence/), trureturing (2026).
