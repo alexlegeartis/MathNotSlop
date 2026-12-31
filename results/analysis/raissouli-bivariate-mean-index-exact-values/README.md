@@ -8,6 +8,9 @@ Exact source: [Problems 2–3, pp. 21–22](https://www.researchgate.net/journal
 - [PDF](note.pdf)
 - [LaTeX source](note.tex)
 - [Bibliography](refs.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/bff6d916e0f6f4e733771b9bbcb9f743d8fae926/results/analysis/raissouli-bivariate-mean-index-exact-values/lean)
+
+**Verification.** Lean checks the exact normalized indices, the equality criterion and the counterexample. The identification of the normalization uses Raïssouli’s Theorem B. The general inverse-transform bijection is not formalized.
 
 **AI Usage.** OpenAI Dot developed the mathematical argument and drafted the note.
 

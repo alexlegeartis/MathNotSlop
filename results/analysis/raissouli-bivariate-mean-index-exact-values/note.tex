@@ -1,5 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\def\slopnotenumber{2301}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -7,12 +9,12 @@
 \title{Equality and exact stationary values for bivariate-mean indices (2016)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{}
+\date{First published 29 December 2026; revised 31 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Ra\"{\i}ssouli asked for the indices of three means $V,R_1,R_2$. We prove that $\operatorname{ind}(R_1)=1$ and characterize the two remaining indices exactly by elementary scalar equations, each with a unique positive root. The uniqueness proof in each case establishes the global, rather than merely local, optimum. As a companion, we identify the reciprocal index with a supremum norm, characterize equality in its triangle inequality, and explain how the source's own two-parameter family contradicts the proportionality conjecture.
+We prove, in answer to Ra\"{\i}ssouli's 2016 questions, that the integral mean $R_1$ has index $1$ and characterize the indices of the second Yang mean $V$ and the integral mean $R_2$ exactly by elementary scalar equations, each with a unique positive root. The uniqueness proof in each case establishes the global, rather than merely local, optimum. As a companion, we identify the reciprocal index with a supremum norm, characterize equality in its triangle inequality, and explain how the source's own two-parameter family contradicts the proportionality conjecture.
 \end{abstract}
 
 \section{The problems and the regularized functions}
@@ -38,31 +40,44 @@ Here $m^{-\sigma}$ is the inverse of the source's mean-transform
 \]
 with $h^\sigma(a,a)=a$, acting on continuous homogeneous symmetric means. Conversely, every continuous $F$ satisfying the displayed bounds defines a unique $\sigma$-regular mean by $m=(G F(A/G))^\sigma$~\cite[Lemma~2.3]{raissouli-index}.
 
+By the source's Theorem B, $m^{-\sigma}(a,b)=b f_m(\sqrt{b/a})$, where
+\[
+ f_m(x)=\frac{d}{dx}\frac{x-1}{m(x,1)}.
+\]
+Taking $a=e^{-t}$, $b=e^t$ gives $G=1$ and
+$F_m(\cosh t)=e^t f_m(e^t)$. This is the normalization used below; $\cosh t$ ranges over every $z\ge1$ for $t\ge0$.
+
 The index $\operatorname{ind}(m)$ is the supremum of all $q\geq0$ such that $F_m^p$ satisfies these bounds for every $p\in[0,q]$. Put
 \[
  w_m(t)=\frac{\log F_m(\cosh t)}{t}\quad(t>0).
 \]
-Since $\cosh t\pm\sqrt{\cosh^2 t-1}=e^{\pm t}$, the preceding condition is exactly $p|w_m(t)|\leq1$ for every $t>0$. Thus
+Since $\cosh t\pm\sqrt{\cosh^2 t-1}=e^{\pm t}$, the preceding condition is exactly $p|w_m(t)|\leq1$ for every $t>0$ (at $t=0$ the profile equals $1$). Thus
 \begin{equation}\label{eq:norm}
   \frac{1}{\operatorname{ind}(m)}
      =\sup_{t>0}|w_m(t)|,\qquad \frac1\infty=0.
 \end{equation}
 In particular $\operatorname{ind}(m)\geq1$.
 
-The formulas needed below are those of~\cite[Theorem~8.1(i), Proposition~8.4]{raissouli-index}, also collected by Chergui~\cite[Theorem~2.2]{chergui}:
+The regularized functions are known~\cite[Theorem~8.1(i), Proposition~8.4]{raissouli-index}; the integral-mean profiles are also given by Chergui~\cite[Theorem~2.2]{chergui}:
 \begin{equation}\label{eq:F}
  F_V(\cosh t)=\sqrt{\frac{1+\cosh t}{2\cosh t}},\qquad
  F_{R_1}(\cosh t)=\frac{\sinh t}{t},\qquad
  F_{R_2}(\cosh t)=\frac{\tanh t}{t}.
 \end{equation}
+All three profiles have value $1$ at $t=0$. We record their direct derivation from the literal means. For $x>0$ put $v(x)=(1-x)/\sqrt{2x}$. Then $(x-1)/V(x,1)=-\sqrt2\operatorname{arsinh}v(x)$, including $x=1$ by continuity. Since $v'(x)=-(x+1)/(2x\sqrt{2x})$, differentiating gives
+\[
+ x f_{V,\mathrm{gen}}(x)=\frac{\sqrt2(x+1)}{2\sqrt{2x}\sqrt{1+v(x)^2}}.
+\]
+Here $f_{V,\mathrm{gen}}$ denotes the generated function of $V$ (to distinguish it from the logarithmic function used below). This expression is positive and its square is $(x+1)^2/[2(x^2+1)]$. With $x=e^t$ this proves the formula for $V$.
+
+For $R_j$, extend $g_1(y)=\sinh(y)/y$ and $g_2(y)=\tanh(y)/y$ continuously by $g_j(0)=1$. They are even; the assignment at zero does not change $I_j$. We have $(x-1)/R_j(x,1)=-I_j(-\log x)$, also at $x=1$. The fundamental theorem of calculus gives $f_{R_j}(x)=g_j(\log x)/x$. Substitution proves the other two formulas.
 
 \section{A criterion for a unique optimum}
 \begin{lemma}\label{lem:min}
-Let $f:(0,\infty)\to(0,\infty)$ be twice continuously differentiable, with
-$f(t)=a t^2+O(t^4)$ and $f'(t)=2a t+O(t^3)$ as $t\downarrow0$, for $a>0$. Suppose there is a $c>0$ such that $f''>0$ on $(0,c)$ and $f''<0$ on $(c,\infty)$. If $f(t)-t f'(t)$ is eventually positive, then the equation $f(t)=t f'(t)$ has a unique positive solution $\tau$. The function $t/f(t)$ attains its unique global minimum at $\tau$, with value $1/f'(\tau)$.
+Let $f:(0,\infty)\to(0,\infty)$ be twice differentiable. Suppose $h(t)=f(t)-tf'(t)$ extends continuously to $0$ with $h(0)=0$, and there is a $c>0$ such that $f''>0$ on $(0,c)$ and $f''<0$ on $(c,\infty)$. If $h$ is positive at some point, then the equation $f(t)=t f'(t)$ has a unique positive solution $\tau$. The function $t/f(t)$ attains its unique global minimum at $\tau$, with value $1/f'(\tau)$.
 \end{lemma}
 \begin{proof}
-Set $h=f-tf'$. Then $h'=-tf''$, and $h(t)\to0$ as $t\downarrow0$. It strictly decreases up to $c$, has $h(c)<0$, and strictly increases thereafter. Eventual positivity gives a unique positive zero $\tau>c$. Since
+Set $h=f-tf'$. Then $h'=-tf''$, and $h(t)\to0$ as $t\downarrow0$. It strictly decreases up to $c$, has $h(c)<0$, and strictly increases thereafter. A positive value must therefore occur after $c$. The intermediate value theorem and strict increase give a unique positive zero $\tau>c$. Since
 \[
  \left(\frac{t}{f(t)}\right)'=\frac{h(t)}{f(t)^2},
 \]
@@ -102,14 +117,14 @@ Set $C=\cosh t$. Direct differentiation gives
  f_V'(t)=\frac{\sinh t}{2C(C+1)},\qquad
  f_V''(t)=\frac{(C+1)(1+C-C^2)}{2C^2(C+1)^2}.
 \]
-The sign of $f_V''$ changes from positive to negative exactly when $C$ crosses $(1+\sqrt5)/2$. At zero,
-$f_V(t)=t^2/8+O(t^4)$, with the corresponding differentiated expansion. At infinity $f_V(t)\to(\log2)/2$ while $t f_V'(t)\to0$. Lemma~\ref{lem:min} therefore applies. Its equation $f_V=t f_V'$ is~\eqref{eq:V-root}; its minimum value gives the asserted index of $V$.
+The sign of $f_V''$ changes from positive to negative exactly when $C$ crosses $(1+\sqrt5)/2$. The expression $h_V=f_V-tf'_V$ extends continuously to zero with value zero. For $t\ge1$ we have $f_V(t)\ge f_V(1)>0$, whereas
+$t f'_V(t)\le t/[2(C+1)]\le1/t$ using $\cosh t\ge1+t^2/2$. Thus $h_V$ is eventually positive. Lemma~\ref{lem:min} therefore applies. Its equation $f_V=t f_V'$ is~\eqref{eq:V-root}; its minimum value gives the asserted index of $V$.
 
-For $R_1$, the source bounds and~\eqref{eq:norm} show
+For $R_1$, put $S=\sinh t$. For $t>0$, $S>t$ and $S/t\le e^t$ (differentiate $te^t-\sinh t$ from zero). For $t\ge1$, $S\ge e^t/4$, so
 \[
- \frac{\log(\sinh t/t)}{t}\leq1.
+ 1-\frac{\log4+\log t}{t}\le\frac{\log(S/t)}t\le1.
 \]
-But $\log\sinh t=t-\log2+\log(1-e^{-2t})$, so the left side tends to $1$ as $t\to\infty$. The supremum is $1$, and the index is $1$.
+The left side tends to one, proving that the supremum is $1$ and the index is $1$.
 
 For $R_2$, put
 \[
@@ -120,22 +135,25 @@ Then $\operatorname{ind}(R_2)=\inf_{t>0}t/f_R(t)$. We have
  f_R'(t)=\frac1t-\frac2{\sinh(2t)},\qquad
  f_R''(t)=-\frac1{t^2}+\frac{4\cosh(2t)}{\sinh^2(2t)} .
 \]
-Here $f_R(t)=t^2/3+O(t^4)$ at zero, with the corresponding differentiated expansion. As $t\to\infty$ we have $f_R(t)=\log t+o(1)$ and $t f_R'(t)\to1$. It remains to check the curvature condition of Lemma~\ref{lem:min}.
+It remains to show that $s(u)=\sinh^2u-u^2\cosh u$ changes sign exactly once from negative to positive, since $f_R''(t)=-s(2t)/(t^2\sinh^2(2t))$. We obtain the change of sign by successive differentiation, without a series expansion.
 
-For $u=2t$, the sign of $f_R''(t)$ is opposite to that of
+For $u>0$ write $C=\cosh u$, $S=\sinh u$ and set
 \[
- S(u)=\sinh^2u-u^2\cosh u
- =\sum_{n\geq1}
-  \frac{2^{2n-1}-(2n)(2n-1)}{(2n)!}\,u^{2n}.
+ B=2uC-3S,\qquad A=u(C^2+1)-2SC,
+ \qquad g=2\log(S/u)-\log C.
 \]
-The first coefficient vanishes, the second is negative, and the third is positive. For $n\geq3$, the exponential term in its numerator grows by a factor $4$ at each step, while the quadratic term grows by a factor
+All extend continuously to zero with value zero. Since $B'=2uS-C$ and $B''=S+2uC>0$, the derivative $B'$ increases strictly from $-1$. At $u=2$ it is $3\sinh2-e^{-2}>0$, using $C-S=e^{-u}$ and $S>u$. Also $B(2)=4\cosh2-3\sinh2>0$. Thus $B$ decreases and then increases, with exactly one positive crossing.
+
+Using $C^2-S^2=1$ gives $A'=SB$. Therefore $A$ decreases and then increases; $A(3)>0$ because $S<C$ and $3(C^2+1)>2C^2$. It too has exactly one positive crossing. Finally
 \[
- \frac{(2n+2)(2n+1)}{(2n)(2n-1)}<4.
+ g'=\frac{2C}{S}-\frac2u-\frac{S}{C}=\frac{A}{uSC}.
 \]
-All coefficients from the third onward are consequently positive. Thus $S(u)/u^4$ is a negative constant plus a power series with strictly positive coefficients on all remaining even powers. It strictly increases on $u>0$ from a negative limit to $+\infty$, and has one positive zero. The requisite curvature change follows. The lemma now gives~\eqref{eq:R-root} and the stated exact minimum value.
+This derivative switches from negative to positive exactly once. For $u>4$ it exceeds $1/2$, because $C/S>1$, $S/C<1$ and $2/u<1/2$. By the mean value theorem $g$ becomes positive, with exactly one positive crossing. Since $g=\log(S^2/(u^2C))$, it has the same sign as $s(u)$.
+
+For the stationary lemma, $h_R(t)=f_R(t)-1+2t/\sinh(2t)$ extends continuously to zero with value zero: use $f_R(t)=\log(\cosh t/(\sinh t/t))$ and the derivative of sinh at zero. At $t=e^2$, $f_R(t)>\log t=2$ since $\tanh t<1$, so $h_R(t)>0$. Lemma~\ref{lem:min} yields the unique $\tau_R$ and the stated reciprocal of $f'_R(\tau_R)$.
 \end{proof}
 
-These are exact implicit values specified by unique roots, not expressions in elementary constants. They improve the original variational expression for $V$ by removing the global minimization. For each root, the proof gives a negative value of $h=f-tf'$ near zero and a positive value for large $t$. Rational endpoints with these signs can be located by interval estimates of the elementary functions. In refinement of the bracket, evaluate two distinct interior points with increasing precision; at least one is not the unique root, so a sign is eventually decided. Taking the two trisection points guarantees that the retained interval has at most two thirds the previous length. This gives convergent evaluation to any precision. For illustration, the indices of $V$ and $R_2$ are approximately $8.692509057$ and $2.688828535$, respectively.
+These are exact implicit values specified by unique roots, not expressions in elementary constants. They improve the original variational expression for $V$ by removing the global minimization. For each root, the proof gives a negative value of $h=f-tf'$ near zero and a positive value for large $t$. Rational endpoints with these signs can be located by interval estimates of the elementary functions. In refinement of the bracket, evaluate two distinct interior points with increasing precision; at least one is not the unique root, so a sign is eventually decided. Taking the two trisection points guarantees that the retained interval has at most two thirds the previous length. This gives convergent evaluation to any precision. 
 
 \section{Companion: equality in the reciprocal-index inequality}
 
@@ -157,11 +175,26 @@ Problem 1 of~\cite[p.~16]{raissouli-index} conjectures that equality requires $m
  F_{m_1}(z)=\left(\frac{2}{z+1}\right)^{1/3},
  \qquad F_{m_2}(z)=z^{-1/3}.
 \]
-Compatibility follows since the two exponents sum to at most $1$. As $t\to\infty$, both normalized logarithms tend to $-1/3$. They have norm exactly $1/3$ by the source's $\operatorname{ind}(A)=\operatorname{ind}(T)=1$ and the mean-power scaling rule, or directly from the admissible bounds. Their product therefore has reciprocal index $2/3$ and equality holds. If $m_2=m_1^{(q)}$, these equal nonzero norms force $q=1$, contrary to the distinct functions above. The general criterion clarifies the source-implied counterexample; this companion is not a separate historical claim.
+Compatibility follows since the two exponents sum to at most $1$. Their actual mean functions are the inverse-transform integrals from Lemma~2.3. To verify the profile identification directly, for continuous admissible $Z$ define
+\[
+ m_Z(a,b)=\frac{b-a}{\displaystyle\int_1^{b/a}
+  u^{-1}Z\left(\frac{u^2+1}{2u}\right)\,du}
+ \quad(a\ne b),\qquad m_Z(a,a)=a.
+\]
+Let $J_Z(v)$ denote the integral from $1$ to $v$ in this expression. Then $(x-1)/m_Z(x,1)=-J_Z(x^{-1})$. Differentiation gives $Z((x^2+1)/(2x))/x$ since the argument of $Z$ is unchanged by replacing $x$ with $x^{-1}$. Thus the generated profile at $t$ is $Z(\cosh t)$, including the two profiles above and their product. Write $C=\cosh t$. For $t>0$, both normalized logarithms are nonpositive and their absolute values are at most $1/3$, using $1\le (C+1)/2\le C\le e^t$. Both tend to $-1/3$ together since $C\ge e^t/2$ and $(C+1)/2\ge e^t/4$. Thus the individual indices are $3$ and the product index is $3/2$, with equality in (6.1). Were $m_2=m_1^{(q)}$, one would have $\log z=q\log((z+1)/2)$ for every $z>1$. At $z=3,7$ this would force $\log7=2\log3=\log9$, a contradiction. Conversely a nonnegative power relation for a compatible pair does give equality, since then $w_{m_2}=q w_{m_1}$. This example follows from the source's own profiles and is not a separate historical result.
 
-\paragraph{AI Usage.} OpenAI Dot developed the mathematical argument and drafted the note.
-\paragraph{AI Reviewers.} A separate OpenAI Dot research agent independently checked the mathematical derivation, original statements, and scoped prior literature, and recovered the source pages.
+\section*{Verification}
+The \slopformalization{bff6d916e0f6f4e733771b9bbcb9f743d8fae926}{analysis/raissouli-bivariate-mean-index-exact-values} proves the three exact indices and the uniqueness of the positive stationary roots, the reciprocal-index identity (including infinity), the compatible-pair equality criterion, and the explicit non-power example. It uses the generated-function normalization of Ra\"{\i}ssouli's Theorem B, as above; the earlier inverse-transform bijection itself is not formalized. The three profiles and the integral representation used in the example are derived in Lean. No additional mathematical assumptions are needed for the stated normalized results. Numerical approximations are not part of this verification.
 
-\bibliographystyle{plain}
+\section*{AI Usage}
+OpenAI Dot developed the argument and drafted the original note. A subsequent AI formalization used the elementary derivative-chain argument in place of the earlier series proof.
+
+\section*{AI Reviewers}
+A separate OpenAI Dot reviewer independently checked the original derivation. Another independent review checked the modified mathematical proof, source normalization, and all 18 Lean modules by fresh compilation.
+
+\section*{Revision history}
+Compared with the \slopprevious{1e431cd90d9cf9e2f42b0fee213ef8251fbc88b3}{analysis/raissouli-bivariate-mean-index-exact-values}{first published version}, the curvature proof for $R_2$ was simplified, the profile calculations were made explicit and a Lean formalization was added. The exact mathematical conclusions are unchanged.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
