@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Classification of Student convolution mixtures (2008)},pdfauthor={Alexey Kravatskiy}}
+\title{Classification of Student convolution mixtures (2008)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify when a positive real convolution power of a Student law is a mixture of Student laws at the fixed scale specified by Berg--Vignat in their formulation of Cufaro Petroni's conjecture. Apart from the original law and the Cauchy case, such a mixture exists exactly for integer convolution powers of Student laws with odd degrees of freedom. Allowing an arbitrary distribution over the degrees of freedom does not change this classification. The proof first forces the mixing measure onto a finite grid by successive large-argument asymptotics. Small-argument analytic continuation then rules out additional cases.
+\end{abstract}
+
+\section{Original question}
+For $\nu>0$ and $d\ge1$ let
+\[
+ f_{\nu,d}(x)=\frac{\Gamma(\nu+d/2)}
+                    {\pi^{d/2}\Gamma(\nu)}
+          (1+\|x\|^2)^{-\nu-d/2},
+ \qquad x\in\mathbb R^d.
+\]
+This spherical Student density has $2\nu$ degrees of freedom. Its characteristic function is $k_\nu(\|u\|)$, where
+\[
+ k_\nu(u)=\frac{2^{1-\nu}}{\Gamma(\nu)}u^\nu K_\nu(u),
+ \qquad u>0,\quad k_\nu(0)=1.
+\]
+Here $K_\nu$ is the modified Bessel function of the second kind. The law is infinitely divisible; $f_{\nu,d}^{*c}$ denotes its convolution power of any real order $c>0$. Thus its characteristic function is $k_\nu(\|u\|)^c$.
+
+In 2007 Cufaro Petroni proved a finite mixture of odd-degree Student laws at integer times for an initial Student law with three degrees of freedom, with scale equal to the time, and asked whether it extends to other times with possibly continuous mixing over the degrees of freedom \cite[Proposition 5.2 and Section 5.3, preprint pp.~18--20]{petroni}. His order parameter counts degrees of freedom, whereas our $\nu$ is half that number. Berg and Vignat gave the following precise formulation in 2008:
+\begin{slopquestion}
+\textquotedblleft{}Conjecture 1 extends to non-integer sampling times $c$ under the following form: for all $\nu_0>0$ and all $c>0$,\textquotedblright
+\[
+ f_{\nu_0,1}^{*c}(x)=
+ \int_{[\nu_0,\infty)}\frac1c f_{\nu,1}(x/c)\,Q(d\nu).
+\]
+\slopquestionsource{Berg and Vignat, Conjecture 3 \cite[p.~3]{bv2008}; integration written in probability-measure notation.}
+\end{slopquestion}
+Their Theorem 1 proves the positive integer-time odd-degree case, and their Theorem 3 excludes mixing on the odd-degrees grid at noninteger times when the initial law has odd degrees greater than one. They left the arbitrary degree mixture question unresolved. The scale here is fixed at $c$ in the density as written; we do not consider mixing simultaneously over scales and orders, nor replacing $c$ by an arbitrary scale.
+
+\section{Classification}
+\begin{theorem}
+For every $d\ge1$ and $\nu_0,c>0$, there exists a probability measure $Q$ on $(0,\infty)$ satisfying
+\begin{equation}
+ f_{\nu_0,d}^{*c}(x)
+ = \int_{(0,\infty)}c^{-d}f_{\nu,d}(x/c)\,Q(d\nu)
+ \label{eq:mixture}
+\end{equation}
+if and only if one of the following holds:
+\begin{enumerate}
+\item $c=1$;
+\item $\nu_0=1/2$;
+\item $\nu_0=m+1/2$ for an integer $m\ge1$ and $c$ is a positive integer.
+\end{enumerate}
+In the positive cases the mixing measure is unique and supported on the finite grid $\{\nu_0,\nu_0+1,\ldots,M\}$, where
+\[
+ M=\frac12+c\left(\nu_0-\frac12\right).
+\]
+Both endpoints of this grid have positive mass, or the singleton has mass one.
+\end{theorem}
+
+\begin{proof}
+For necessity it suffices to restrict the characteristic functions to a coordinate, so assume $d=1$. Fourier transformation of \eqref{eq:mixture} gives
+\begin{equation}
+ k_{\nu_0}(u)^c=\int_{(0,\infty)} k_\nu(cu)\,Q(d\nu),
+ \qquad u>0.
+ \label{eq:cf}
+\end{equation}
+The integrands are strictly positive. For every fixed $\nu>0$, the standard large-argument expansion of $K_\nu$ gives
+\begin{equation}
+ k_\nu(u)\sim D_\nu e^{-u}u^{\nu-1/2},
+ \qquad D_\nu=\frac{2^{1-\nu}\sqrt{\pi/2}}{\Gamma(\nu)}.
+ \label{eq:large}
+\end{equation}
+There is a full expansion in successive integer inverse powers of $u$ \cite[(10.40.2)]{dlmf}. Raising the positive leading expression at $\nu_0$ to the real power $c$ preserves such an expansion by Taylor's theorem at $1$.
+
+\subsection*{The mixing measure is finite atomic}
+Multiply \eqref{eq:cf} by $e^{cu}u^{1/2-M}$. The left side tends to $D_{\nu_0}^c$. For each fixed $\nu>M$, the normalized integrand tends to infinity by \eqref{eq:large}. Fatou's lemma implies that $Q((M,\infty))=0$. If $M\le0$, no such probability measure exists.
+
+We shall successively remove the possible atoms at $M,M-1,\ldots$. To justify the limits, let $L>0$. The integral representation of $K_\nu$ gives, for $t\ge1$ and $0<\nu\le L$,
+\begin{align*}
+ e^t\sqrt{t}K_\nu(t)
+ &=\sqrt{t}\int_0^\infty
+      e^{-t(\cosh v-1)}\cosh(\nu v)\,dv\\
+ &\le\int_0^\infty e^{-y^2/2+Ly}\,dy<\infty .
+\end{align*}
+We used $\cosh v-1\ge v^2/2$ and $y=\sqrt{t}v$ \cite[(10.32.9)]{dlmf}. Since $1/\Gamma(\nu)$ is bounded down to $\nu=0$, this yields the uniform estimate
+\begin{equation}
+ 0\le e^{cu}u^{1/2-L}k_\nu(cu)
+ \le C_{c,L} u^{\nu-L}\le C_{c,L}
+ \quad (0<\nu\le L)
+ \label{eq:uniform}
+\end{equation}
+for sufficiently large $u$. In particular dominated convergence in \eqref{eq:cf} gives
+\[
+ Q(\{M\})D_M c^{M-1/2}= D_{\nu_0}^c>0.
+\]
+
+Here is the induction, including zero atoms. For $j\ge0$, let $L_j=M-j$. Suppose $L_j>0$ and that the nonnegative residual measure $Q_j$, obtained after removing the atoms at $M,\ldots,M-j+1$, is supported on $(0,L_j]$. Its characteristic-function contribution $R_j(u)$ is the left side of \eqref{eq:cf} minus the already removed terms. At $j=0$ it has a full large-argument expansion of the form
+\[
+ R_0(u)=e^{-cu}u^{M-1/2}
+ \left(a_0+a_1/u+a_2/u^2+\cdots\right),
+ \quad a_0=D_{\nu_0}^c,
+\]
+in the asymptotic sense. Inductively the earlier coefficients have been cancelled, so
+\begin{equation}
+ R_j(u)=e^{-cu}u^{L_j-1/2}(b_j+O(u^{-1})),
+ \label{eq:residual}
+\end{equation}
+and the full expansion continues in integer inverse powers. By \eqref{eq:uniform} and dominated convergence,
+\[
+ b_j=Q_j(\{L_j\})D_{L_j}c^{L_j-1/2}.
+\]
+Remove this atom, even if its mass is zero. Its own full expansion cancels the leading term of \eqref{eq:residual}, and the new residual satisfies
+\[
+ R_{j+1}(u)=O(e^{-cu}u^{L_j-3/2}).
+\]
+Upon multiplication by $e^{cu}u^{3/2-L_j}$ the new residual is bounded, whereas every fixed $\nu>L_j-1$ has normalized integrand tending to infinity. Fatou's lemma forces $Q_{j+1}((L_j-1,\infty))=0$, establishing the induction. Once $L_j\le0$ the residual measure vanishes. Thus $Q$ is finite atomic on the positive part of the descending grid, and its weights are determined successively.
+
+Berg and Vignat's tail theorem \cite[Theorem 2]{bv2008} states, with $A_\nu=\Gamma(\nu+1/2)/(\sqrt{\pi}\Gamma(\nu))$, that
+\[
+ f_{\nu_0,1}^{*c}(x)\sim c A_{\nu_0}|x|^{-2\nu_0-1}.
+\]
+A component of order $\nu$ and scale $c$ has tail $c^{2\nu} A_\nu |x|^{-2\nu-1}$. Positivity and finite support now imply that the smallest charged order must be $\nu_0$. This compares continuous densities: the target has integrable characteristic function by \eqref{eq:large}, and the finite mixture is continuous. There is no need to exchange a tail limit with an arbitrary mixture.
+
+Consequently $J=M-\nu_0$ is a nonnegative integer and \eqref{eq:cf} takes the form
+\begin{equation}
+ H(u):=\sum_{j=0}^{J}p_j k_{\nu_0+j}(cu)
+      =k_{\nu_0}(u)^c,
+ \quad p_j\ge0,\quad \sum_{j=0}^J p_j=1 ,
+ \label{eq:grid}
+\end{equation}
+with both endpoint weights positive. This is the reduction allowing us to exclude arbitrary continuous degree mixing.
+
+\subsection*{Orders that are neither integers nor half-integers}
+For noninteger $\nu>0$, the power series for $I_{\pm\nu}$ and their connection with $K_\nu$ give, locally with a chosen logarithm of $z$,
+\begin{equation}
+ k_\nu(z)=A_\nu^*(z^2)+z^{2\nu}B_\nu^*(z^2),
+ \label{eq:noninteger}
+\end{equation}
+where the functions of $z^2$ are analytic near zero, and
+\[
+ A_\nu^*(0)=1,\qquad
+ B_\nu^*(0)=2^{-2\nu}\Gamma(-\nu)/\Gamma(\nu)\ne0.
+\]
+Indeed $K_\nu(z)=\pi(I_{-\nu}(z)-I_\nu(z))/(2\sin\pi\nu)$; expand the $I$ series and use the gamma reflection formula \cite[(10.25.2), (10.27.2)]{dlmf}.
+
+Suppose $\nu_0\notin\frac12\mathbb Z$. The grid in \eqref{eq:grid} consists of orders $\nu_0+j$, so $H(z)$ itself has the local form $A_*(z^2)+z^{2\nu_0}B_*(z^2)$ with analytic functions $A_*,B_*$. Scaling by $c$ and the powers $z^{2j}$ are absorbed in these functions. A counterclockwise half-turn around zero leaves the first term unchanged and multiplies the second by $\omega=e^{2\pi i\nu_0}$.
+
+Fix a sufficiently small $u>0$ and continue along one and two such half-turns from $u$. The generating factor $k_{\nu_0}(z)$ tends uniformly to $1$ along these arcs by \eqref{eq:noninteger}, so it stays in $|w-1|<1/2$. Its power $c$ therefore continues analytically via the logarithm near $1$, and the equality \eqref{eq:grid} continues along the arcs. No global branch of that power is required, and these complex values are analytic continuations, not the even characteristic function evaluated on negative reals.
+
+Let $H_\ell$ denote the continued value after $\ell=0,1,2$ half-turns, and define
+\[
+ A=A_{\nu_0}^*(u^2),\qquad
+ Y=u^{2\nu_0}B_{\nu_0}^*(u^2)/A.
+\]
+For small $u$, $A\to1$ and $Y\to0$, $Y\ne0$. The two continuation factors of $H$ imply
+$H_2-(1+\omega)H_1+\omega H_0=0$.
+On the other hand, by \eqref{eq:grid}, its continued values are $A^c(1+\omega^\ell Y)^c$. Thus
+\begin{equation}
+ 0=A^c\sum_{k\ge0}\binom{c}{k}Y^k
+     [\omega^{2k}-(1+\omega)\omega^k+\omega].
+ \label{eq:monodromy}
+\end{equation}
+The terms $k=0,1$ vanish. The bracket at $k=2$ is $(\omega^2-1)(\omega^2-\omega)\ne0$, since $\omega\ne1,-1$. The sum of the terms $k\ge3$ is $O(|Y|^3)$ by convergence of the binomial series and $|\omega|=1$. Divide \eqref{eq:monodromy} by $A^cY^2$ and let $u\downarrow0$. This forces $\binom{c}{2}=0$, hence $c=1$.
+
+\subsection*{Positive integer orders}
+If $\nu_0=m$ is a positive integer, the integer-order expansion of $K_m$ gives
+\[
+ k_m(z)=A_m^*(z^2)+z^{2m}\log z\,B_m^*(z^2)
+\]
+with $A_m^*(0)=1$ and
+\[
+ B_m^*(0)=\frac{(-1)^{m+1}2^{1-2m}}{\Gamma(m)m!}\ne0
+ \qquad\text{\cite[(10.31.1)]{dlmf}}.
+\]
+The term containing $\log 2$ is absorbed in $A_m^*$. All grid orders in \eqref{eq:grid} are integers, and multiplication of the argument by $c$ likewise adds only an analytic term containing $\log c$. Hence $H$ has the form $A_*(z^2)+z^{2m}\log z B_*(z^2)$; a half-turn increases $\log z$ by $\pi i$. Its second forward difference is zero: $H_2-2H_1+H_0=0$.
+
+Put $g=k_m(u)$ and $D=\pi i u^{2m}B_m^*(u^2)$, nonzero for sufficiently small $u>0$. The generating factor after $\ell$ half-turns is $g+\ell D$. It tends to $1$ uniformly along the arcs since $u^{2m}(|\log u|+2\pi)\to0$. Continuing the power by the logarithm near $1$ as before gives
+\begin{align*}
+ 0&=(g+2D)^c-2(g+D)^c+g^c\\
+  &=c(c-1)g^{c-2}D^2+O(|D|^3).
+\end{align*}
+The Taylor expansion and error constant are uniform as $g\to1$ and $D\to0$ for fixed $c$. Divide by $D^2$ and pass to the limit to obtain $c=1$.
+
+\subsection*{Half-integer orders and existence}
+If $\nu_0=m+1/2$, $m\ge1$ an integer, every grid order in \eqref{eq:grid} is a half-integer. Berg and Vignat \cite[(2) and Theorem 3]{bv2008} write $k_{\ell+1/2}(u)=e^{-u}q_\ell(u)$, where $q_\ell$ is a normalized Bessel polynomial of degree $\ell$ and $q_\ell(0)=1$. They rule out noninteger times for precisely such discrete mixtures. The new finite-grid reduction makes that argument applicable to arbitrary degree mixing. For completeness, \eqref{eq:grid} implies the polynomial relation
+\[
+ q_m(u)^c=P(u)=\sum_{j=0}^{J}p_jq_{m+j}(cu)
+\]
+on $u>0$. Differentiation gives $q_mP'=c q_m'P$ as a polynomial identity, without choosing a global branch of $q_m^c$. The nonconstant $q_m$ has a nonzero root $z_*$, which is simple: locally $K_{m+1/2}$ is a nonvanishing analytic factor times $q_m$, and uniqueness for the modified Bessel differential equation at the ordinary point $z_*\ne0$ excludes a simultaneous zero of the function and derivative. At that root write $q_m(z)=(z-z_*)q_1(z)$ and $P(z)=(z-z_*)^rP_1(z)$ with nonzero values $q_1(z_*)$ and $P_1(z_*)$. If $r=0$ the polynomial identity immediately contradicts $c>0$; if $r\ge1$ the leading coefficients give $r=c$. Thus $c$ is a positive integer.
+
+For $c=1$ take $Q=\delta_{\nu_0}$. For $\nu_0=1/2$ we have $k_{1/2}(u)=e^{-u}$, so for every $c>0$ take $Q=\delta_{1/2}$. Finally, if $\nu_0=m+1/2$, $m\ge1$, and $c=N\in\mathbb N$, the earlier theorem of Berg and Vignat \cite[Theorem 1]{bv2008} states that the density of $N^{-1}\sum_{i=1}^{N}X_i$ for independent $X_i$ of law $f_{\nu_0,d}$ is a convex combination of Student densities of orders $m+1/2,\ldots,Nm+1/2$. Rescaling by $N$ proves existence in every dimension. All these positive cases were known. The necessity and uniqueness arguments complete the classification.
+\end{proof}
+
+\section{Related Work}
+Walker and Saw \cite{walker1978} obtained earlier finite mixture constructions for odd degrees of freedom. Gir\'on and del Castillo \cite[Theorems 1--2, pp.~41--43]{giron2001} gave finite inverse-gamma convolution formulas for half-integer shapes and claimed positivity of the coefficients; Berg and Vignat \cite[p.~3, 2005 preprint]{bvlinear} noted that a positivity proof was missing. The Bessel polynomial linearization theorem of Berg and Vignat \cite[Theorem 2.6, arXiv version from 2005]{bvlinear} already gives the positive integer-time odd-degree case, preceding Cufaro Petroni. Atia and Zeng \cite[Theorem 1 and Corollaries 3, 5]{atiazeng} derived explicit single-sum linearization coefficients and convolution identities on the odd-degrees grid; Benabdallah and Atia \cite{atia2018} gave additional coefficient formulas and positivity results, and Atia \cite{atia2024} studied their recurrences, matrix linearization coefficients and inverse matrices. These refinements concern the positive polynomial construction, not the nonexistence of arbitrary-order mixtures. Cufaro Petroni's conjecture \cite{petroni} was reprised explicitly as Conjecture 3 in \cite{bv2008}. Berg and Vignat proved the positive integer-time odd-degree case and the exact tail asymptotic for every $\nu,c>0$. They also excluded noninteger times with mixtures on the odd-degree grid, but expressly left the arbitrary-order mixture unsettled. Our new contribution is the reduction from arbitrary mixing to a finite order grid and the exclusion of all non-half-integer orders at every time other than $1$. The Bessel expansions and the discrete polynomial obstruction are classical or already in their work.
+
+The equivalent inverse-gamma question uses common scale $c^2b$, since an inverse gamma with shape $\nu$ and scale $b$ has Laplace transform $k_\nu(2\sqrt{bs})$. This is a fixed-scale statement, not an obstruction to randomizing both shape and scale. The later exact formula of Berg and Vignat \cite[Eq. (2) and Theorem 3]{bv2010} for the sum of two Student vectors of arbitrary degrees uses a different family of densities, proportional to
+\[
+ \|x\|^{2n}(1+\|x\|^2)^{-\eta-n-d/2},
+\]
+rather than ordinary Student densities of common scale. That formula is compatible with the classification here. Podg\'orski and Wallin \cite[Lemmas 1--2 and Theorem 4/Corollary 1, author version]{pw2016} classified convolution-invariant subclasses of generalized inverse Gaussian mixing distributions and generalized hyperbolic laws, using related Bessel asymptotics. Their result concerns closure within a single distributional subclass, not arbitrary mixing over Student orders at a common scale. More recent work on simulation of Student--L\'evy processes \cite{massing2018}, parameter estimation \cite{li2024}, and moment-matching approximations for differences of Student variables \cite{mm2026} addresses numerical representations or approximations, not the exact fixed-scale mixture characterization.
+
+\section*{AI Usage}
+OpenAI Dot developed the finite-support argument and the local analytic-continuation obstructions, and examined the original problem and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot reviewer checked the fixed-scale formulation, the classification proof and the related literature.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

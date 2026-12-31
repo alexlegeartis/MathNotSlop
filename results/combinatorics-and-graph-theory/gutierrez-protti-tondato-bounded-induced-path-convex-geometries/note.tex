@@ -1,0 +1,113 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Recognition of bounded induced-path convex geometries (2022)},pdfauthor={Alexey Kravatskiy}}
+\title{Recognition of bounded induced-path convex geometries (2022)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite connected graph and integer $k\ge2$, the convexity defined by induced paths of length at most $k$ is a convex geometry if and only if the graph is chordal and this convexity coincides with full monophonic convexity. We give an ordinary graph-distance and clique-neighborhood test for the coincidence, using polynomially many breadth-first searches. This yields a polynomial-time recognition algorithm even when $k$ is part of the input. It answers the arbitrary-$k$ characterization question and the efficient recognition question for $k=3$ posed by Gutierrez, Protti, and Tondato.
+\end{abstract}
+
+\section{Original questions}
+Let $G$ be a finite connected simple undirected graph. A graph is chordal if it has no induced cycle of length at least four. A set of vertices is $\ell^k$-convex, for an integer $k\ge2$, if every induced path of length at most $k$ whose endpoints lie in the set is entirely contained in it. Length means the number of edges. The family of all such sets is denoted by $\mathcal L_k$. The $\mathcal L_k$-hull of a set is the smallest member of $\mathcal L_k$ containing it. We write $\mathcal M$ for monophonic convexity, the corresponding family defined using all induced paths without a length bound. In either convexity, a vertex of a convex set is extreme if deleting it leaves a convex set. A convexity is a convex geometry when every convex set is the hull of its extreme vertices in that convexity.
+
+Gutierrez, Protti, and Tondato \cite{gpt} characterize $\mathcal L_2$ and $\mathcal L_3$ convex geometries in their Theorems~1 and~2. They ask:
+\begin{slopquestion}
+\textquotedblleft{}Characterizing $\ell^k$-convex geometries for $k\ge4$ is an interesting open question.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/2203.05588v1\#page=17}{Gutierrez, Protti, and Tondato, Section~5, p.~17 of the preprint (2022)}.}
+\end{slopquestion}
+They also ask about
+\begin{slopquestion}
+\textquotedblleft{}Finding, if possible, an efficient recognition algorithm for $\ell^3$-convex geometries\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/2203.05588v1\#page=18}{Ibid., p.~18}.}
+\end{slopquestion}
+The latter question is formulated in terms of testing the solved-gem condition of their Theorem~2, under the hypotheses of chordality and diameter at most three. The subsequent survey \cite[Theorem~23 and following discussion]{survey} again leaves the arbitrary-$k$ characterization open.
+
+\section{Characterization}
+For vertices $a,b$ of $G$, construct a set $B_k(a,b)$ as follows. Begin with $C=\{a,b\}$. While there are distinct nonadjacent $x,y\in C$ at distance at most $k$ in the induced graph
+\[
+G[(V(G)\setminus C)\cup\{x,y\}],
+\]
+add the interior vertices of a shortest $x$--$y$ path in that graph to $C$. Stop when no such pair exists, and denote the terminal set by $B_k(a,b)$. If $a=b$, it is the singleton $\{a\}$. Write $B_\infty(a,b)$ for the same procedure with the length restriction omitted. We will prove that the terminal sets do not depend on the choices made.
+
+\begin{theorem}\label{thm:main}
+For every finite connected simple graph $G$ and integer $k\ge2$, the following are equivalent:
+\begin{enumerate}
+\item $\mathcal L_k$ is a convex geometry.
+\item $G$ is chordal and $\mathcal L_k=\mathcal M$.
+\item $G$ is chordal and, for every pair $a,b$, each component of $G-B_k(a,b)$ has a clique as its neighborhood in $B_k(a,b)$.
+\item $G$ is chordal and $B_k(a,b)=B_\infty(a,b)$ for every pair $a,b$.
+\end{enumerate}
+The condition in (3) is a polynomial-time graph-only recognition test, uniformly in $k$. The empty set and singletons count as cliques.
+\end{theorem}
+
+\begin{proof}
+\emph{The shortest-excursion procedure.}
+Every chosen shortest path is induced in $G$, since a chord would shorten it in the displayed induced graph. The endpoints are nonadjacent, so its interior is nonempty and outside $C$. Consequently, every expansion stays inside the $\mathcal L_k$-hull of the starting set.
+
+Conversely, if a set $C$ is not $\mathcal L_k$-convex, there is an induced path of length at most $k$ with endpoints in $C$ that leaves $C$. Take a maximal nonempty run of vertices outside $C$ on this path. Its flanking endpoints $x,y$ belong to $C$, are distinct and nonadjacent, since the path is induced and the run is nonempty. The corresponding subpath lies in $G[(V(G)\setminus C)\cup\{x,y\}]$ and has length at most $k$. Hence the procedure cannot stop at a nonconvex set. Each expansion strictly increases $C$, so it terminates. Its terminal set is convex and is contained in the hull of the starting set, and therefore equals that hull. The argument works from any initial set, not just a pair.
+
+With no length bound, exactly the same argument gives the $\mathcal M$-hull. For a graph on $n$ vertices, this is equivalent to using the cap $\max\{2,n-1\}$, because every induced path has at most $n-1$ edges.
+
+\smallskip
+\emph{Extreme vertices.}
+A vertex of an induced subgraph is simplicial if its neighbors in the subgraph form a clique. In an $\mathcal L_k$-convex set $S$, a nonsimplicial vertex $v$ has two nonadjacent neighbors in $S$. They are the endpoints of an induced path of length two through $v$. As $k\ge2$, deleting $v$ would violate convexity. Conversely, a simplicial vertex cannot be internal to an induced path in $G[S]$. Since every relevant path with endpoints in $S$ stays in $S$, deleting such a vertex preserves convexity. Thus the extreme vertices of $S$ are exactly the simplicial vertices of $G[S]$, as observed in the original paper \cite[p.~5 of the preprint]{gpt}. The same proof applies to $\mathcal M$-convex sets.
+
+\smallskip
+\emph{Necessity of coincidence.}
+Every $\mathcal M$-convex set is $\mathcal L_k$-convex. Suppose that $S$ is $\mathcal L_k$-convex but not $\mathcal M$-convex, and let $T$ be its $\mathcal M$-hull. Then $S\subsetneq T$, and $T$ is convex for both convexities. Every simplicial vertex of $G[T]$ belongs to $S$: otherwise deleting it would give a smaller $\mathcal M$-convex superset of $S$, contrary to the minimality of $T$.
+
+It follows that every $\mathcal L_k$-extreme vertex of $T$ lies in $S$. Their $\mathcal L_k$-hull is contained in $S$ and thus cannot equal $T$. This contradicts the defining property of a convex geometry. Therefore (1) implies $\mathcal L_k=\mathcal M$. The classical theorem of Farber and Jamison \cite{fj} states that $\mathcal M$ is a convex geometry exactly on chordal graphs. Applying it to the coincident convexity proves (1)$\Rightarrow$(2), and also (2)$\Rightarrow$(1).
+
+\smallskip
+\emph{Clique neighborhoods.}
+A set $C$ is $\mathcal M$-convex if and only if, for every connected component $D$ of $G-C$, the set $N_G(D)\cap C$ is a clique, where $N_G(D)$ denotes the vertices outside $D$ adjacent to a vertex in $D$. This is the known monophonic convexity criterion \cite[Section~2]{dps}.
+
+Indeed, if its neighborhood contains nonadjacent $x,y$, there is a path from $x$ to $y$ with interior in $D$. A shortest such path is induced, has at least one internal vertex, and leaves $C$. Conversely, any induced path from $C$ to $C$ that leaves $C$ has a maximal nonempty outside run inside a single component $D$; its flanking endpoints are nonadjacent members of $N_G(D)\cap C$.
+
+\smallskip
+\emph{Reduction to pairs.}
+Under (2), each pair hull $B_k(a,b)$ is $\mathcal M$-convex, giving (3). Conversely suppose that all pair hulls satisfy the clique-neighborhood criterion. For any $\mathcal L_k$-convex set $S$ and any $a,b\in S$, minimality gives
+\[
+B_k(a,b)\subseteq S.
+\]
+Because $B_k(a,b)$ is $\mathcal M$-convex, every induced $a$--$b$ path lies in it and hence in $S$. Since this holds for every pair, $S$ is $\mathcal M$-convex. Thus $\mathcal L_k=\mathcal M$, proving (3)$\Rightarrow$(2).
+
+Finally, $B_k(a,b)$ is $\mathcal M$-convex if and only if it equals $B_\infty(a,b)$. If it is $\mathcal M$-convex, the $\mathcal M$-hull of the pair lies inside it, while the $\mathcal L_k$-hull is always contained in the $\mathcal M$-hull. The converse follows because $B_\infty(a,b)$ is $\mathcal M$-convex. This proves the equivalence with (4).
+\end{proof}
+
+There is also a short direct argument for the chordal-graph input. If $G$ contains an induced cycle on at least four vertices, its monophonic hull has no simplicial vertices: each cycle vertex has two nonadjacent cycle neighbors, and every new internal vertex added by the shortest-excursion procedure retains two nonadjacent neighbors in the hull. Thus the nonempty hull is not generated by its extreme vertices. Conversely, if $G$ is chordal, take any $\mathcal M$-convex set $S$ and let $E$ be the simplicial vertices of $G[S]$. If the monophonic hull $U$ of $E$ in $G[S]$ were proper, a component $D$ outside $U$ would have a clique as its neighborhood in $U$. The chordal graph induced by $D$ and that neighborhood has a simplicial vertex in $D$: this is immediate if it is complete, and otherwise follows from Dirac's theorem of two nonadjacent simplicial vertices \cite{dirac}. Such a vertex is simplicial in $G[S]$ as well, a contradiction to $E\subseteq U$. Hence $U=S$, proving the required generation property. Paths in $G[S]$ are induced in $G$ and, by convexity of $S$, all induced paths with endpoints in $S$ lie in $G[S]$.
+
+\section{Recognition algorithm and certificates}
+First test chordality, then construct $B_k(a,b)$ for each unordered pair of vertices. For each terminal pair hull, find the components of its complement and test whether their neighborhoods in the hull are cliques. Accept precisely when all tests pass.
+
+To give a conservative runtime bound, let $n=|V(G)|$ and use an adjacency matrix. Chordality testing by successive elimination of simplicial vertices takes $O(n^4)$ time. Each pair hull uses at most $n$ successful expansions and one final unsuccessful scan. Each scan tests $O(n^2)$ candidate endpoint pairs, with a breadth-first search in the appropriate induced graph taking $O(n^2)$ time per pair. Thus each initial pair costs $O(n^5)$, and all pair hulls and clique-neighborhood tests together cost $O(n^7)$. The latter tests cost at most $O(n^3)$ per initial pair.
+
+This bound can be reduced to $O(n^6)$ by using one breadth-first search from each $x\in C$ with the other vertices of $C$ treated as absorbing terminals. It computes the required shortest distances to all possible other endpoints without using any of them as an internal vertex. These bounds are not claimed to be optimal. In all cases one may cap $k$ at $\max\{2,n-1\}$, so the algorithm is polynomial in the graph size and the binary input length of $k$.
+
+For a rejected chordal graph, a failing pair gives $S=B_k(a,b)$ and its strictly larger monophonic hull $T=B_\infty(a,b)$. By the necessity argument, $T$ is an explicit $\mathcal L_k$-convex set not generated by its extreme vertices. For a nonchordal graph, the monophonic hull of an induced cycle of length at least four gives such a certificate with an empty extreme set.
+
+For $k=3$, Theorem~\ref{thm:main} supplies a polynomial-time equivalent test for the source's solved-gem condition when $G$ is chordal and has diameter at most three. It also recovers the known necessary diameter bound: if two vertices are at distance greater than $k$, their bounded hull is just the pair, whereas their monophonic hull in a connected graph contains an induced path between them. The least admissible $k$ on a chordal graph can be found by binary search over $2,\ldots,\max\{2,n-1\}$, since $\mathcal L_k$ decreases monotonically toward $\mathcal M$ as $k$ increases.
+
+\section{Related Work}
+The results for $k=2,3$ and the necessary chordality and diameter conditions for general $k$ are due to Gutierrez, Protti, and Tondato \cite{gpt}. Their extreme-vertex observation and the characterization of chordal graphs by monophonic convex geometries \cite{fj} are the inputs to our coincidence argument. Determination of a path convexity by its pair hulls is a general feature of such convexities; see Dourado, Rautenbach, and Sch\"afer \cite{drs}. The clique-neighborhood test and the polynomial shortest-excursion method for \emph{unbounded} monophonic hulls are due to Dourado, Protti, and Szwarcfiter \cite[Section~2 and Theorem~4.1]{dps}.
+
+The bounded-induced-path family already appeared as a special case of the path-convexity framework of Thompson et al.\ \cite[Tables~4--5 of the preprint]{thompson}. Their Theorem~8 and Corollary~9 give polynomial convex-hull computation for fixed length bounds by path enumeration. The shortest-excursion test here instead permits a length cap supplied in binary and, combined with equality with monophonic convexity, yields polynomial recognition of convex geometries. It computes hulls, not single-step monophonic intervals or minimum hull numbers.
+
+Gutierrez and Tondato \cite[Theorem~7]{gt} obtain characterizations of chordal graphs through walk domination for induced paths and paths of length at most two or three. Walk domination asks for adjacency to vertices of another walk, or membership in it, rather than containment in its convex hull. Their results and the later walk-domination study of Chen, Ma, and Ye \cite{cmy} concern this distinct relationship.
+
+The survey of Dourado et al.\ \cite{survey} reiterates the arbitrary-$k$ question. Recent work on weighted monophonic-convex optimization \cite{zfs} deals with full monophonic convexity rather than recognition at a bounded path length. Ara\'ujo et al.\ \cite{adgpt} study recognition problems for oriented graphs and directed paths, a different setting from the undirected one here.
+
+\section*{AI Usage}
+OpenAI Dot developed the characterization and the shortest-excursion recognition algorithm, wrote the proof, and examined the original questions and related literature.
+
+\section*{AI Reviewers}
+An independent OpenAI Dot agent checked the frozen mathematical proof, the graph algorithm and its complexity, the original question scopes, and related work. The review also compared the criterion with direct enumeration on small graphs. This was an AI review, not a human peer review or a Lean formalization.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
