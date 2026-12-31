@@ -1,38 +1,54 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm}
+\def\slopnotenumber{2560}
+\usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \title{Noninjective Wachspress maps between convex octahedra (2023)}
 \author{Alexey Kravatskiy}
-\date{30 December 2026}
+\date{First published 30 December 2026; revised 31 December 2026}
 \slopcredit{Research led by OpenAI Dot}
+\hypersetup{pdftitle={Noninjective Wachspress maps between convex octahedra (2023)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 2560}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct two convex octahedra with rational vertex coordinates and a correspondence of their face lattices for which the Wachspress map has three distinct interior preimages of one interior point. A strict reversal along an axis is detected by a direct polar-volume computation. This refutes Winter's injectivity conjecture in dimension three. The polar cone-volume formula also yields an interval-product factorization, extending the counterexample to every dimension at least three.
+We disprove the injectivity conjecture for Wachspress maps recorded by Martin Winter in 2023. Two rational convex octahedra with corresponding face lattices have a Wachspress map with three distinct interior preimages of one interior point. An exact computation of polar cone volumes detects a reversal along an axis. A factorization of Wachspress coordinates on interval products extends the counterexample to every dimension at least three.
 \end{abstract}
 
-\begin{slopquestion}
-\textbf{Conjecture 5.11.} The Wachspress map $\phi:P\to Q$ is injective.\\
-Winter \cite{winter}, \href{https://arxiv.org/pdf/2302.14194v1\#page=25}{\S5.7, p.~25} (2023).
-\end{slopquestion}
-Here $P$ and $Q$ are combinatorially equivalent convex polytopes. The conjecture was posed in February 2023 and retained in the 2024 journal version. Winter \cite[Lemma 4.9]{winter} proves surjectivity; the remaining question is whether the map defines a canonical rational homeomorphism between realizations of a fixed combinatorial type. In dimension two the affirmative result is due to Floater and Kosinka \cite[Theorem 3]{floaterkosinka}.
+For a full-dimensional convex polytope $P\subset\mathbb R^n$ with vertices $p_i$ and $x\in\operatorname{int}P$, write
+\[
+ K_x=(P-x)^\circ=\{u:\langle p_i-x,u\rangle\le1\text{ for every }i\}.
+\]
+Let $F_i(x)$ be the facet of $K_x$ defined by equality in the inequality for $p_i$, and $C_i(x)=\operatorname{conv}(0,F_i(x))$. The Wachspress coordinate $\alpha_i(x)$ is the fraction
+\[
+ \alpha_i(x)=\frac{\operatorname{vol}_n C_i(x)}{\operatorname{vol}_n K_x}.
+\]
+This is the polar construction of Ju, Schaefer, Warren and Desbrun~\cite[Sections 3.1--3.2]{juetal}, also given by Winter~\cite[Section 3.3, equations (3.3)--(3.4)]{winter}. It applies whether or not a vertex of $P$ is simple. Indeed an exposing direction for $p_i$ has a strictly positive maximum after translating by the interior point $x$; scaling to make this maximum one gives a relatively open piece of $F_i(x)$. The cones cover $K_x$ by the radial segments to its boundary; two different cones meet only where two vertex functionals coincide, a set of zero $n$-volume. In particular the denominator is the sum of the cone volumes and is positive.
 
-\begin{theorem}
-There exist combinatorially equivalent convex octahedra $P,Q\subset\mathbb R^3$ with rational vertices such that their Wachspress map has at least three distinct interior preimages of one interior point of $Q$. In every dimension $d\ge3$, there are combinatorially equivalent full-dimensional convex $d$-polytopes whose Wachspress map is not injective.
+For combinatorially equivalent polytopes $P,Q$, label their vertices by a fixed correspondence of face lattices, writing $q_i$ for the vertex of $Q$ corresponding to $p_i$. The Wachspress map is $\phi(x)=\sum_i\alpha_i(x)q_i$~\cite[Definition 4.2]{winter}. Winter~\cite[Lemma 4.9]{winter} proves surjectivity (in dimension one the map is affine), and Floater and Kosinka~\cite[Theorem 3]{floaterkosinka} establish injectivity in dimension two. The remaining question is stated as follows:
+\begin{slopquestion}
+\textbf{Conjecture 5.11.} The Wachspress map $\phi:P\to Q$ is injective.
+\slopquestionsource{Winter, \href{https://arxiv.org/pdf/2302.14194v1\#page=25}{Section 5.7, p.~25} (2023)~\cite{winter}.}
+\end{slopquestion}
+Winter's May 2023 talk~\cite[slide 26]{wintertalk2023} attributes the conjecture to Floater; it is retained in Winter's 2024 journal article and his March 2024 talk~\cite[slide 20]{wintertalk2024}. We exhibit a failure on the interior, not just on the boundary.
+
+\begin{theorem}\label{main}
+There exist combinatorially equivalent rational convex octahedra $P,Q\subset\mathbb R^3$ whose Wachspress map has three distinct interior preimages of one interior point of $Q$. For every $n\ge3$ there are combinatorially equivalent rational full-dimensional convex $n$-polytopes with the same failure.
 \end{theorem}
 
-\section{The octahedra}
-Set $\eta=1/100$. Let $P$ be the convex hull of
+The idea is to select source vertices with a half-turn symmetry so that one line in the interior is mapped into a line of $Q$. The polar coordinates along this line can be computed exactly, and the reversal in their weighted average forces three preimages. We then preserve the example by adjoining interval factors.
+
+\begin{proof}
+\emph{The two octahedra.}
+Set $\eta=1/100$ and $H=1+\eta$. Let $P$ be the convex hull of
 \[
 \begin{array}{ll}
 a=(1,1,1),& b=(1,-1,-1),\\
 c=(-1,1,-1),&d=(-1,-1,1),\\
-e=(0,1+\eta,0),&f=(0,-1-\eta,0),
+e=(0,H,0),&f=(0,-H,0),
 \end{array}
 \]
-and let $Q$ have the correspondingly labelled vertices
+and $Q$ the convex hull of the correspondingly labelled points
 \[
 \begin{array}{ll}
 a'=(1,0,0),&b'=(0,1,0),\\
@@ -40,77 +56,66 @@ c'=(-1,0,0),&d'=(0,-1,1/4),\\
 e'=(0,0,1),&f'=(0,0,-1).
 \end{array}
 \]
-Their facets are exactly the eight triangles with apex $e$ or $f$ and an edge of the cycle $ab,bc,cd,da$, and the corresponding primed triangles, respectively.
+Both hulls contain a neighborhood of the origin. For $P$ the tetrahedron $abcd$ contains it in its interior, with barycentric coordinates $(1/4,1/4,1/4,1/4)$ there. For $Q$, a point $(x,y,z)$ with $|x|,|y|,|z|<1/8$ is represented by the following nonnegative coefficients at the six indicated vertices:
+\[
+\begin{array}{ll}
+ a':1/8+x/2,&c':1/8-x/2,\\
+ b':1/8+y/2,&d':1/8-y/2,\\
+ e':1/4+s/2,&f':1/4-s/2,
+\end{array}
+\qquad s=z-(1/8-y/2)/4.
+\]
+The coefficients sum to one and recover $(x,y,z)$, including the $1/4$ contribution in the third coordinate of $d'$. Thus both polytopes are full-dimensional, and the points $x_y=(0,y,0)$ for $|y|<H$ and $(0,0,h)$ for $|h|<1$ are interior to $P$ and $Q$, respectively, by the open segments joining the origin to their apices.
 
-Here is a direct verification. Use affine barycentric coordinates $t_a,t_b,t_c,t_d$ relative to the nondegenerate tetrahedron $abcd$ and put $\delta=\eta/2$. At $e$ the coordinates are $((1+\delta)/2,-\delta/2,(1+\delta)/2,-\delta/2)$; at $f$ the positive and negative entries are interchanged. For each cycle edge $uv$, write its two omitted vertices as $i\in\{a,c\}$ and $j\in\{b,d\}$. The affine forms
+We next verify their full face correspondence. The nonempty proper faces are exactly those with a nonempty set of labels containing at most one label from each of $(a,c),(b,d),(e,f)$. To see this, normalize a supporting direction $u=(X,Y,Z)$ to have maximum one; this is possible since the origin is interior. Put $U=X+Z$ and $V=X-Z$. For $P$ the inequalities on the six vertices are
 \[
- \delta t_i+(1+\delta)t_j,\qquad (1+\delta)t_i+\delta t_j
+ |U|\le1-Y,\qquad |V|\le1+Y,\qquad |Y|\le1/H.
 \]
-are nonnegative on the six vertices and vanish exactly on $\{e,u,v\}$ and $\{f,u,v\}$, respectively. These triples are noncollinear because the apices have nonzero barycentric coordinates at the omitted vertices. Thus the eight triangles are supporting facets, and all six points are vertices.
+Since $|Y|<1$, the two bounds in each of the first two pairs cannot both be tight, and the last pair also cannot both be tight. Conversely, for a prescribed nonempty allowed set of labels, choose $A,B,C\in\{-1,0,1\}$ for the three pairs, with $+1$ selecting the first label, $-1$ the second, and $0$ neither. The direction with
+\[
+ Y=C/H,\qquad U=A(1-Y),\qquad V=B(1+Y)
+\]
+has exactly the selected equalities and hence exposes that face. For $Q$ the inequalities are $|X|\le1$, $|Z|\le1$, $Z/4-1\le Y\le1$. The last interval has strictly positive length. Choose $X=A$, $Z=C$, and
+\[
+ Y=\begin{cases}1& B=1,\\ Z/4-1& B=-1,\\ Z/8& B=0.\end{cases}
+\]
+Again the equalities are exactly the selected labels. This also establishes that every singleton is an actual vertex of each polytope. A supported face of a finite convex hull is the hull of its maximizing vertices, because a convex combination attains the maximum precisely when every vertex of positive coefficient attains it. Thus the labels identify all faces, including the empty and full faces. The eight maximal proper faces consist of one vertex from each pair, so these are octahedra.
 
-For $Q$, the corresponding supporting inequalities, with one inequality for each choice of sign, are
+\emph{The polar cones on the axis.}
+At $x_y$, for $-1\le y\le1$, use coordinates $(U,V,Y)$ in the polar. The inverse coordinate change has absolute determinant $1/2$. Substituting each of the six translated vertices gives exactly
 \[
- \pm X+Y+Z\le1,\qquad
- \pm X-\tfrac34Y+Z\le1,\qquad
- \pm X+Y-Z\le1,\qquad
- \pm X-\tfrac54Y-Z\le1.
+ |U|\le A(Y):=1-(1-y)Y,\quad
+ |V|\le B(Y):=1+(1+y)Y,\quad -M\le Y\le L,
 \]
-Substitution gives equality at the specified facet vertices and strict inequality at the other three vertices. The triangles are noncollinear and again all six vertices are exposed. Both polytopes are full-dimensional. Since a three-dimensional convex polytope with six vertices has at most $2\cdot6-4=8$ facets by Euler's formula and $3F\le2E$, these are all the facets. The face lattices are therefore identified by the labels.
+where $L=(H-y)^{-1}$ and $M=(H+y)^{-1}$ depend on $y$. The endpoint widths are
+\[
+\begin{array}{c|cc}
+ &A&B\\\hline
+ Y=L&\eta L&(2+\eta)L\\
+ Y=-M&(2+\eta)M&\eta M.
+\end{array}
+\]
+In particular the widths are positive on the whole interval. We compute $w_i=3\operatorname{vol}_3 C_i(x_y)$ from the actual cones, so that $\alpha_i=w_i/W$ for $W=\sum_iw_i$.
 
-The origin is interior to $P$, being the tetrahedron's centroid, and interior to $Q$, being its convex combination with coefficients $1/8$ at each of $a',b',c',d'$ and $15/64,17/64$ at $e',f'$. Consequently $x_y=(0,y,0)$ lies in $\operatorname{int}P$ for $|y|<1+\eta$.
+For $a$ or $c$, the facet has $U=\pm A(Y)$, with the other coordinates ranging over the trapezoid $-M\le Y\le L$, $|V|\le B(Y)$. Its cone is the image of the pyramid of height one over this trapezoid: writing $(Y',V',r)=(rY,rV,r)$, $0\le r\le1$, the image is
+\[
+ Y=Y',\qquad V=V',\qquad U=\pm(r-(1-y)Y').
+\]
+This linear change has absolute determinant one in $(U,V,Y)$ and therefore $1/2$ in the original coordinates. The pyramid volume is one third its height times its base area, as follows by integrating the squared slice scale $r^2$. Multiplying its area $2\int_{-M}^L B(Y)\,dY$ by these factors gives $w_a=w_c=\int_{-M}^L B(Y)\,dY$. For $b,d$ the roles of the signed $U,V$ coordinates are interchanged and the corresponding base is $|U|\le A(Y)$, giving $w_b=w_d=\int_{-M}^L A(Y)\,dY$. For $e$ and $f$ the facet is an endpoint rectangle, at height $L$ or $-M$. Its base area in $(U,V)$ is $4AB$ and the same determinant and pyramid factors apply. We obtain the exact formulas
+\begin{align*}
+ w_a=w_c&=\frac{L+M}{2}\bigl((2+\eta)L+\eta M\bigr),\\
+ w_b=w_d&=\frac{L+M}{2}\bigl(\eta L+(2+\eta)M\bigr),\\
+ w_e&=2\eta(2+\eta)L^3,\qquad w_f=2\eta(2+\eta)M^3.
+\end{align*}
+They are all positive, so $W>0$. The equal opposite weights at $a,c$ and at $b,d$ cancel the first two target coordinates. Thus the actual Wachspress map satisfies
+\[
+ \phi(x_y)=(0,0,z(y)),\qquad
+ z(y)=\frac{w_b/4+w_e-w_f}{2w_a+2w_b+w_e+w_f}.
+\]
+The displayed rational expression is continuous on $[-1,1]$.
 
-\section{Polar-volume computation}
-For an interior point $x$ of an $n$-polytope with vertices $p_i$, write
-\[
- K_x(\mathbf c)=\{u:\langle p_i-x,u\rangle\le c_i\text{ for all }i\},\qquad
- w_i(x)=\left.\frac{\partial\,\operatorname{vol}_n K_x(\mathbf c)}{\partial c_i}\right|_{\mathbf c=\mathbf1}.
-\]
-The Wachspress coordinates are $\alpha_i(x)=w_i(x)/\sum_jw_j(x)$, and $\phi(x)=\sum_i\alpha_i(x)q_i$. The normal speed of a dual facet is $1/\|p_i-x\|$, so $w_i(x)$ equals $n$ times the volume of the cone from the origin to that facet. This is the polar construction of Ju, Schaefer, Warren and Desbrun \cite[\S3]{juetal}, also used in Winter's definitions \cite[(3.3)--(3.4), Definition 4.2]{winter}. It applies to nonsimple as well as simple vertices.
-
-At $x_y$, use coordinates $U=X+Z$ and $V=X-Z$ in the polar, with Jacobian $1/2$ in the original volume. The polar inequalities are
-\[
- |U|\le A(Y)=1-(1-y)Y,\qquad |V|\le B(Y)=1+(1+y)Y,\qquad -M_y\le Y\le L_y,
-\]
-where $L_y=(1+\eta-y)^{-1}$ and $M_y=(1+\eta+y)^{-1}$. We compute at $y=\pm s$, $s=1/2$. At $Y=L_y$ the widths $A,B$ are $\eta L_y,(2+\eta)L_y$, and at $Y=-M_y$ they are $(2+\eta)M_y,\eta M_y$. All are positive, so the rectangle fibers remain nonempty under small independent perturbations of each threshold.
-
-Changing the threshold for $a$ moves the upper $U$ bound at unit rate and gives volume derivative $\int_{-M_y}^{L_y}B(Y)\,dY$, since the $V$ width is $2B$ and the Jacobian is $1/2$. The analogous derivatives and the end-height derivatives give
-\[
-\begin{aligned}
- w_a=w_c&=\int_{-M_y}^{L_y}B(Y)\,dY,&
- w_b=w_d&=\int_{-M_y}^{L_y}A(Y)\,dY,\\
- w_e&=2\eta(2+\eta)L_y^3,&
- w_f&=2\eta(2+\eta)M_y^3 .
-\end{aligned}
-\]
-Indeed the polar cross-sectional area is $2AB$, and the end heights vary at rates $L_y$ and $M_y$, respectively. All six weights are positive.
-
-\section{A reversal along the axis}
-The half-turn $(X,Y,Z)\mapsto(-X,Y,-Z)$ fixes $P$ and $x_y$, swaps $a,c$ and $b,d$, and fixes $e,f$. Hence $\alpha_a(x_y)=\alpha_c(x_y)$ and $\alpha_b(x_y)=\alpha_d(x_y)$ by covariance of the polar-volume formula. Thus, for all $|y|<1+\eta$,
-\[
- \phi(x_y)=(0,0,z(y)),\qquad z(y)=\tfrac14\alpha_d(x_y)+\alpha_e(x_y)-\alpha_f(x_y).
-\]
-By the continuous extension and boundary support property of Wachspress coordinates \cite[Remark 3.7(i)]{winter}, $z(-1-\eta)=-1$ and $z(1+\eta)=1$.
-
-Let $W(y)=\sum_iw_i(y)$. The half-turn $(X,Y,Z)\mapsto(X,-Y,-Z)$ sends $x_s$ to $x_{-s}$ and interchanges $a,b$, $c,d$ and $e,f$, so $W(-s)=W(s)=W>0$. Put $L=L_s$ and $M=M_s$. Since $B(Y)-A(Y)=2Y$,
-\[
- w_a(s)-w_b(s)=L^2-M^2.
-\]
-We obtain
-\[
-\begin{aligned}
- W\bigl(z(-s)-z(s)\bigr)
- &=\tfrac14(w_a(s)-w_b(s))-2(w_e(s)-w_f(s))\\
- &=(L-M)\bigl[\tfrac14(L+M)-4\eta(2+\eta)(L^2+LM+M^2)\bigr]>0.
-\end{aligned}
-\]
-The last inequality follows from $L>M$, $19/10<L<2$, $3/5<M<2/3$, and
-\[
- \tfrac14(L+M)>\tfrac58,\qquad
- 4\eta(2+\eta)(L^2+LM+M^2)
- <\frac{201}{2500}(4+\tfrac43+\tfrac49)
- =\frac{10452}{22500}<\tfrac58.
-\]
-For completeness the exact polar-cone volumes at $y=-1/2$ are
+\emph{Three distinct preimages.}
+For clarity, the exact cone volumes (not the weights $w_i$) at $y=-1/2$ are
 \[
  \begin{array}{c|c}
  \text{vertices}&\text{volume for each}\\\hline
@@ -120,46 +125,59 @@ For completeness the exact polar-cone volumes at $y=-1/2$ are
  f&13400/132651
  \end{array}
 \]
-and the half-turn interchanges them at $y=1/2$. They give
+At $y=1/2$ the values swap $a$ with $b$, $c$ with $d$, and $e$ with $f$, as can also be seen from $L(-y)=M(y)$. The following four exact values result by substitution into the formula for $z$:
 \[
- z(-1/2)=\frac{3053957267}{43274784008},\qquad z(1/2)=\frac{2235608067}{43274784008}.
+\begin{array}{c|rcl}
+ y&&z(y)&\\\hline
+ -1&&-30442099/48967224&<1/16\\
+ -1/2&&3053957267/43274784008&>1/16\\
+ 1/2&&2235608067/43274784008&<1/16\\
+ 1&&32502701/48967224&>1/16.
+\end{array}
 \]
+All comparisons are strict by integer cross multiplication. The intermediate value theorem gives one point at level $1/16$ in each of $(-1,-1/2)$, $(-1/2,1/2)$, $(1/2,1)$. Since $1<H$, these three preimages belong to the interior of $P$. Their common image $(0,0,1/16)$ belongs to the interior of $Q$. This proves the three-dimensional claim without using a boundary extension of the coordinates.
 
-Each of these two values lies strictly between $-1$ and $1$, by positivity of the coordinates. Choose $h$ strictly between $z(s)$ and $z(-s)$. The intermediate value theorem applied on the three intervals $(-1-\eta,-s)$, $(-s,s)$, and $(s,1+\eta)$ gives three distinct interior preimages of $(0,0,h)$. The latter is interior to $Q$, lying on the open segment from $f'$ to $e'$ through its interior point $0$.
+\emph{Interval products.}
+Let $P_0,Q_0$ be corresponding full-dimensional $p$-polytopes, $p\ge1$, with matching vertices $u_i,v_i$ and $I=[-1,1]$. For every $x\in\operatorname{int} P_0$ and $-1<t<1$, we prove the identity
+\begin{equation}\label{product}
+ \phi_{P_0\times I,Q_0\times I}(x,t)=(\phi_{P_0,Q_0}(x),t).
+\end{equation}
+Write $a_i(u)=\langle u_i-x,u\rangle$, $m(u)=\max_i a_i(u)$, and $C_i$ for the actual cone of the polar of $P_0-x$. As $x$ is interior, $m(u)\ge0$, with equality only at $u=0$. Radial scaling gives the equivalent cone description $C_i=\{u:a_i(u)=m(u)\le1\}$. Similarly the translated product polar consists of $(u,s)$ with
+\[
+ m(u)+\max_{j=\pm1}(j-t)s\le1.
+\]
+The cone corresponding to $(i,j)$ is the subset where $a_i$ achieves the first maximum and $(j-t)s$ achieves the second. In particular $(j-t)s\ge0$. Put $r=1-(j-t)s$, which belongs to $[0,1]$. If $r>0$, the cone condition is precisely $u/r\in C_i$. For $r=0$, $m(u)=0$ forces $u=0$, and conversely this apex is in the cone. Thus this cone is exactly the pyramid over $C_i\times\{0\}$ of height $|b_j|$, with apex $(0,b_j)$ and $b_j=1/(j-t)$. Integrating the cross-sectional volume $r^p\operatorname{vol}_p C_i$ gives its $(p+1)$-volume
+\[
+ \frac{|b_j|}{p+1}\operatorname{vol}_p C_i.
+\]
+Normalizing the volumes therefore gives $\alpha_{(i,j)}(x,t)=\alpha_i^{P_0}(x)\beta_j(t)$, where
+\[
+ \beta_j(t)=\frac{|b_j|}{|b_-|+|b_+|},\qquad
+ \beta_\pm(t)=\frac{1\pm t}{2}.
+\]
+These identities imply~\eqref{product} on summing the weighted corresponding target vertices $(v_i,j)$. This identifies the genuine Wachspress coordinates, rather than only constructing some generalized barycentric coordinates on a product.
 
-\section{Interval products}
-\begin{lemma}
-Let $P_0,Q_0$ be combinatorially equivalent full-dimensional $p$-polytopes with matching vertices, and $I=[-1,1]$. For the matching vertices of their interval products, the Wachspress map satisfies
-\[
- \phi_{P_0\times I,Q_0\times I}(x,t)=(\phi_{P_0,Q_0}(x),t),\qquad (x,t)\in\operatorname{int}(P_0\times I).
-\]
-\end{lemma}
-\begin{proof}
-Put $A=(P_0-x)^\circ$ and $B=(I-t)^\circ=[b_-,b_+]$, where $b_j=(j-t)^{-1}$, $j=\pm1$. The polar of the primal product is the free sum
-\[
- ((P_0-x)\times(I-t))^\circ=\operatorname{conv}((A,0)\cup(0,B)).
-\]
-This follows because membership in the polar is equivalent to the sum of the two support functions of the primal factors being at most one, i.e., the sum of the gauges of their polars is at most one.
-
-If $F_i$ is the facet of $A$ dual to vertex $u_i-x$, the dual facet of the product vertex $(u_i-x,j-t)$ is $\operatorname{conv}((F_i,0),(0,b_j))$. Indeed equality in the vertex inequality of a convex combination in the free sum requires equality for every constituent of positive weight in the respective factor inequality. The cone belonging to this facet is the pyramid over $\operatorname{conv}(0,F_i)\times\{0\}$ with apex $(0,b_j)$; its volume is
-\[
- \frac{|b_j|}{p+1}\operatorname{vol}_p\operatorname{conv}(0,F_i).
-\]
-Normalizing the volumes gives product coordinates $\alpha_{(i,j)}(x,t)=\alpha_i^{P_0}(x)\beta_j(t)$, with $\beta_j(t)=|b_j|/(|b_-|+|b_+|)$ and $\beta_\pm(t)=(1\pm t)/2$. Thus the stated formula follows.
+Taking Cartesian products preserves the face correspondence, since maximizing a linear functional on a product amounts to maximizing its two factor functionals separately. It also preserves rationality of the vertex lists and full dimension. Iterating~\eqref{product} with each added coordinate zero preserves the three distinct interior preimages and their common interior image. This proves Theorem~\ref{main} in every dimension $n\ge3$.
 \end{proof}
-The general product construction for barycentric coordinate systems is discussed in Baumbach and Winter \cite[Example 2.4]{baumbachwinter}; the lemma identifies it for the actual Wachspress coordinates. Iterating the interval product of the two octahedra, and taking each added coordinate equal to zero, preserves the three distinct preimages. This proves the theorem in all dimensions $d\ge3$.
 
-\section{Related work}
-The higher-dimensional rational coordinates were introduced by Warren \cite{warren} and subsequently studied in \cite{juetal,warrenetal}. Floater and Kosinka's planar theorem \cite{floaterkosinka} distinguishes the positive Wachspress result from their counterexamples for mean-value mappings. Kosinka and Barto\v{n} \cite{kosinkabarton} obtained sufficient injectivity conditions for cube-like cages; their examples of potentially self-intersecting deformations, permitting nonplanar target faces, do not establish failure between convex polytopes with corresponding face lattices. The composite mean-value research of Schneider, Hormann and Floater \cite{schneideretal} concerns a different coordinate system and deformation procedure.
+\section*{Related Work}
+Generalized rational coordinates on polytopes were developed by Warren~\cite{warren} and by Ju et al.~\cite{juetal} and Warren et al.~\cite{warrenetal}. Floater and Kosinka~\cite{floaterkosinka} distinguish the positive planar Wachspress theorem from failures for planar mean-value mappings. Kosinka and Barto\v{n}~\cite[Theorem 5.2]{kosinkabarton} give sufficient injectivity conditions for cube-like cages; their setting allows nonplanar target faces, and their examples of potential self-intersection do not establish failure between convex polytopes with corresponding face lattices. The composite mean-value maps of Schneider, Hormann and Floater~\cite{schneideretal} use a different coordinate system and deformation procedure.
 
-The projective Wachspress map of Kohn and Ranestad \cite[Theorem 1.12]{kohnranestad} maps to coordinate space and has an inverse projection corresponding to the \emph{same} polytope. Here the projection instead uses a second polytope's vertices. The coordinate-valued map remains injective by linear precision. The theorem concerns only Winter's Conjecture 5.11, not his metric reconstruction conjectures or the injectivity problem under additional geometric restrictions.
+Kohn and Ranestad~\cite[Theorem 1.12]{kohnranestad} study the projective coordinate-valued Wachspress map, with inverse projection for the \emph{same} polytope under its stated arrangement conditions. Linear precision recovers a point from its coordinates on the original polytope; our map instead takes the weighted sum of a second polytope's vertices. Baumbach and Winter~\cite[Examples 2.3--2.4]{baumbachwinter} discuss the polar formula and the product construction for general barycentric coordinates. Equation~\eqref{product} checks that the actual Wachspress system has this factorization for interval products. Br\"user's 2026 counterexample~\cite{brueser2026} concerns a different conjecture, vanishing of the adjoint of a polycon, not injectivity of maps between convex polytopes. We address only Conjecture 5.11, not Winter's metric reconstruction questions or additional geometric restrictions on pairs of polytopes.
+
+\section*{Verification}
+The \slopformalization{8467052adffcbe2c965da61d0b9b8fdb21260459}{geometry/winter-wachspress-map-noninjective} verifies the labelled face correspondence and actual vertices, interior points, polar cones and their exact volumes, three preimages, the all-interior interval-product formula and the rational examples in every dimension at least three. It uses actual finite-dimensional Haar volume, including direct proofs of the relevant pyramid, strip and linear-image formulas. The twenty modules are independently replayed and the main theorems have no added mathematical hypotheses. The geometric polar-volume definition is the equivalent formula given by the source itself; the differentiating-of-thresholds description is not separately redefined in Lean. An earlier \href{https://github.com/lefttosolve2/open-math-agents/pull/148546}{Lean proof of Winter's Theorem 2.1} concerns congruence of simplices under metric comparisons, not this conjecture.
 
 \section*{AI Usage}
-OpenAI Dot led the research, including literature searches, construction of the counterexample, development of the proof and preparation of the note.
-
+OpenAI Dot developed the octahedral counterexample, the exact polar-volume argument, the product extension and the formalization.
 \section*{AI Reviewers}
-An independent OpenAI Dot research agent checked the exact original formulation, all mathematical steps, the polar volumes by a separate exact tetrahedral decomposition, and the relevant literature and publicly available priority records.
+Separate AI reviewers checked the source question, the full proof including exact cone volumes and the statement correspondence. An independent Lean replay checked all twenty modules.
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{geometry/winter-wachspress-map-noninjective}{previous version} gave the same polytopes and product extension. This revision uses explicit exposing directions, computes actual pyramid volumes and applies the intermediate value theorem entirely inside the polytopes, matching the formalized argument. It also clarifies historical attribution and records formal verification. The main conclusions are unchanged.
 
-\bibliographystyle{plain}
+\begingroup
+\interlinepenalty=10000
+\bibliographystyle{slopplain}
 \bibliography{refs}
+\endgroup
 \end{document}
