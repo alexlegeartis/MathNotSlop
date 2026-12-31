@@ -9,11 +9,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Bowman asked for efficient numerical evaluation of recursively defined reciprocal integrals. We give a dynamic quadrature algorithm with an explicit relative error bound and polynomial dependence on depth. For the requested example we certify \(185302<f_{1000}(10^{10})<185325\).
+Bowman asked for efficient numerical evaluation of recursively defined reciprocal integrals. We give a dynamic quadrature algorithm with an explicit relative error bound and polynomial dependence on depth. For the requested example we certify \(5.3143<f_{1000}(1010)<5.3150\).
 \end{abstract}
 \begin{slopquestion}
 \textit{Equivalent formulation of the original question.}\par
-Define \(f_0(x)=x\) and \(f_{j+1}(x)=\int_{j+1}^x dt/f_j(t)\) for \(x\ge j+1\). Find an efficient method of computing these functions, in particular \(f_{1000}(10^{10})\).
+Define \(f_0(x)=x\) and \(f_{j+1}(x)=\int_{j+1}^x dt/f_j(t)\) for \(x\ge j+1\). Find an efficient method of computing these functions, in particular \(f_{1000}(1010)\).
 \slopquestionsource{\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-1995.pdf\#page=10}{Bowman (1995), Problem 95:15, p.~10}~\cite{bowman1995}.}
 \end{slopquestion}
 
@@ -73,20 +73,21 @@ For \(\delta\le1/4\), \(\log((1+\eta)/(1-\eta))\le2\eta/(1-\eta)\le\delta^2\). H
 \section*{Numerical evaluation}
 Normalize each approximate function by its value at \(X\): write \(\widehat f_{j-1}=A_{j-1}h_{j-1}\) with \(h_{j-1}(X)=1\) (start with \(A_0=1\), \(h_0(x)=x\)). After interpolation of \(h_{j-1}\), compute cumulative trapezoids \(H_j\) of its reciprocal, set \(A_j=H_j(X)/A_{j-1}\) and \(h_j=H_j/H_j(X)\). Use binary mantissa and integer exponent for the scale \(A_j\). This is the same unnormalized algorithm in exact arithmetic.
 
-For \(N=1000,\ X=10^{10},\ M=4096\), all dyadic grid nodes and their differences are exactly representable in binary64, including clipping at the integer endpoint. Interpolation uses two separately computed positive distance ratios. Under IEEE round-to-nearest, every normal finite positive arithmetic operation incurs a factor \(1\pm u\), \(u=2^{-53}\). Interpolation uses at most three such factors on any additive contribution; reciprocal and trapezoid add at most three, a cumulative sum at most \(K\) for \(K\) grid points, and normalization and the mantissa division at most two more. Inversion reverses accumulated factors as before. Thus a conservative per-stage logarithmic rounding error bound is \(4(K+20)u\), using \(|\log(1\pm u)|\le2u\).
+For \(N=1000,\ X\in\{1010,10^{10}\},\ M=4096\), all dyadic grid nodes and their differences are exactly representable in binary64, including clipping at the integer endpoint. Interpolation uses two separately computed positive distance ratios. Under IEEE round-to-nearest, every normal finite positive arithmetic operation incurs a factor \(1\pm u\), \(u=2^{-53}\). Interpolation uses at most three such factors on any additive contribution; reciprocal and trapezoid add at most three, a cumulative sum at most \(K\) for \(K\) grid points, and normalization and the mantissa division at most two more. Inversion reverses accumulated factors as before. Thus a conservative per-stage logarithmic rounding error bound is \(4(K+20)u\), using \(|\log(1\pm u)|\le2u\).
 
 There is no underflow or overflow: inductively the total error is less than one, and normalized exact preceding functions satisfy \(f_{j-1}(x)/f_{j-1}(X)\ge(x-j+1)/(X-j+1)\) by concavity. Every current interpolation point has \(x\ge j\), hence its normalized value is at least \(10^{-10}\) before the bounded relative errors. Every positive grid interval is at least \(1/M\), and all coordinates are at most \(X\). These bounds imply that positive interpolation terms, quadrature sums, normalized values and mantissa operations lie between \(10^{-30}\) and \(10^{30}\); zero terms are exact. Mantissa extraction is exact, with the final exponent safely in range. This induction establishes validity of the rounding model without assuming normality in advance.
 
-For the numerical example, locate the previous-grid interval by binary search and interpolate by its two positive distance ratios. This costs \(O(NK\log K)\) operations; the theorem uses the linear merge instead. At each stage accumulate the trapezoids of the reciprocal, divide by the endpoint value, update the normalized scale by reciprocal multiplication, and extract the binary mantissa and exponent exactly. Starting with \(A_0=1,h_0(x)=x\), these are all operations in the numerical calculation, with \(N=1000,\ X=10^{10},\ M=4096\).
-The computed binary64 value is \(v=185313.43595798098\), with \(K=135842\). The total logarithmic error bound is
+For both numerical examples, locate the previous-grid interval by binary search and interpolate by its two positive distance ratios. This costs \(O(NK\log K)\) operations; the theorem uses the linear merge instead. At each stage accumulate the trapezoids of the reciprocal, divide by the endpoint value, update the normalized scale by reciprocal multiplication, and extract the binary mantissa and exponent exactly. Starting with \(A_0=1,h_0(x)=x\), these are all operations in each numerical calculation, with \(N=1000,\ X\in\{1010,10^{10}\},\ M=4096\).
+For each run, let \(v\) be the computed value and \(K\) the largest grid size. Put \(b=N/M^2+4N(K+20)2^{-53}\). Since \(1-b\le e^{-b}\) and \(e^b\le1/(1-b)\), the exact value lies between \(v(1-b)\) and \(v/(1-b)\).
+
+For Bowman's example, \(X=1010\), we obtain \(v=5.31465143906223\) and \(K=40849\). Exact rational bounds using the binary64 value give
 \[
- b=N/M^2+4N(K+20)2^{-53}<0.000059665.
+ 5.3143<v(1-b)\le f_{1000}(1010)\le v/(1-b)<5.3150.
 \]
-Since \(1-b\le e^{-b}\) and \(e^b\le1/(1-b)\), exact rational computation with the binary64 value \(v\) gives
+For comparison, at the larger argument \(X=10^{10}\), we obtain \(v=185313.43595798098\) and \(K=135842\), giving
 \[
- 185302<v(1-b)\le f_{1000}(10^{10})\le v/(1-b)<185325.
+ 185302<f_{1000}(10^{10})<185325.
 \]
-The two enclosure endpoints are approximately \(185302.38\) and \(185324.49\).
 
 \section*{Related work and scope}
 Linear interpolation and trapezoidal error estimates are classical. The essential improvement over nested quadrature is to cache each complete stage on a shifted geometric grid rather than reevaluating nested integrals at every quadrature node. The bounds above concern exact-real operation complexity and a separately certified finite-precision example; they are not claims of optimality or arbitrary-input bit complexity. We did not locate an earlier scope-matched treatment of Bowman's question in the contemporary archives and literature reviewed.
@@ -94,7 +95,7 @@ Linear interpolation and trapezoidal error estimates are classical. The essentia
 \section*{AI Usage}
 OpenAI Dot identified the source question, derived the interpolation and quadrature error bounds and implemented the numerical example.
 \section*{AI Reviewers}
-An independent mathematical review by the root agent of OpenAI Dot checked the precise original question, derivation and arithmetic model, and independently replayed the numerical example. No human peer review or formal verification is asserted.
+OpenAI Dot reviewed the derivation and arithmetic model. A subsequent check of the original problem corrected the requested argument from \(10^{10}\) to \(1010\). No human peer review or formal verification is asserted.
 
 \bibliographystyle{plain}
 \bibliography{refs}
