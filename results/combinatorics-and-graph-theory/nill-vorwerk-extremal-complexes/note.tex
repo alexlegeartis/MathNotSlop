@@ -1,52 +1,108 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\hypersetup{pdftitle={Extremal Simplicial Complexes for Every Parameter (Nill--Vorwerk, 2008)},pdfauthor={Alexey Kravatskiy}}
+\usepackage{xcolor}
+\def\slopnotenumber{409}
+\newcommand{\sloppath}{combinatorics-and-graph-theory/nill-vorwerk-extremal-complexes}
 \newtheorem{theorem}{Theorem}
-\title{Extremal Simplicial Complexes for Every Parameter\\(Nill--Vorwerk, 2008)}
-\author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\title{Extremal simplicial complexes for every parameter (2008)}
+\author{Alexey Kravatskiy}
+\date{First published 22 December 2026; revised 31 December 2026}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Nill and Vorwerk asked for which parameters an $(n,k)$-extremal simplicial complex exists. We give a finite example for every $n\ge1$ and $0\le k<n$ using a classical polynomial evaluation array.
+We prove that finite $(n,k)$-extremal simplicial complexes exist for all
+$n\ge1$ and $0\le k<n$, as asked by Nill and Vorwerk (2008).
+Bush's classical index-one array construction (1952) gives exactly $nq$
+vertices and $q^{k+1}$ facets for every prime power $q\ge n$.
 \end{abstract}
 
-A pure $(n-1)$-dimensional simplicial complex is \emph{$(n,k)$-extremal} if any two distinct facets meet in at most $k$ vertices and, for each facet $F$ and each $k$-element subset $G\subseteq F$, some other facet $F'$ satisfies $F\cap F'=G$. Nill and Vorwerk give examples for $k=1$ and $k=n-1$ and ask which parameters admit such a complex~\cite[Definition~5.4 and Question~5.7]{nillvorwerk}.
-
+A pure $(n-1)$-dimensional simplicial complex is \emph{$(n,k)$-extremal}
+if any two distinct facets meet in at most $k$ vertices and, for each
+facet $F$ and each $k$-element subset $G\subseteq F$, some other facet
+$F'$ satisfies $F\cap F'=G$.
+Nill and Vorwerk~\cite[Definition 5.4 and Examples 5.8--5.9]{nillvorwerk}
+give examples for $k=n-1$ and for $k=1$ and ask:
 \begin{slopquestion}
-\emph{\lq\lq For which $1\le n$ and $k\le n-1$ does some $(n,k)$-extremal simplicial complex $\Delta$ exist?\rq\rq}
-\slopquestionsource{\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/75/71/300\#page=13}{Nill and Vorwerk (2008), Question 5.7, p. 225}}
+For which $1\le n$ and $k\le n-1$ does some $(n,k)$-extremal simplicial
+complex $\Delta$ exist?
+\slopquestionsource{\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/75/71/300\#page=13}{Nill and Vorwerk (2008), Question 5.7, p.~225.}}
 \end{slopquestion}
 
+The answer follows directly from classical orthogonal arrays. In an
+index-one array of strength $k+1$ with $q\ge2$ symbols, each pattern on any
+$k+1$ columns occurs in exactly one row. Hence distinct rows agree
+on at most $k$ columns. A pattern on $k$ columns occurs in exactly $q$
+rows, so any other row sharing the pattern agrees on precisely those columns.
+Treating rows as facets of column--symbol pairs gives both extremality
+conditions. Bush~\cite[Section 3]{bush1952} constructed such arrays using
+finite-field polynomials; related polynomial evaluations occur in
+Reed and Solomon~\cite{reedsolomon1960}. We give the direct proof.
+
 \begin{theorem}
-For every $n\ge1$ and $0\le k<n$ there is a finite $(n,k)$-extremal simplicial complex. For every prime power $q\ge n$, one such complex has $nq$ vertices and $q^{k+1}$ facets.
+For every $n\ge1$ and $0\le k<n$ there is a finite $(n,k)$-extremal
+simplicial complex. For every prime power $q\ge n$, one such complex
+has $nq$ vertices and $q^{k+1}$ facets.
 \end{theorem}
 \begin{proof}
-Choose distinct $a_1,\ldots,a_n$ in $\mathbb F_q$. For each polynomial $f$ of degree at most $k$, including the zero polynomial, form the set
+Choose distinct $a_1,\ldots,a_n$ in the finite field $\mathbb F_q$.
+For each polynomial $f\in\mathbb F_q[X]$ of degree at most $k$, including
+zero, set
 \[
-F_f=\{(i,f(a_i)):1\le i\le n\}.
+ F_f=\{(i,f(a_i)):1\le i\le n\}.
 \]
-Take these sets as the facets. Distinct polynomials give distinct sets, because their nonzero difference has at most $k<n$ roots. Each facet has $n$ vertices, and the same root bound gives $|F_f\cap F_h|\le k$ whenever $f\ne h$. Constant polynomials show that every pair $(i,y)$ with $y\in\mathbb F_q$ occurs.
+Let the vertex set be $\{1,\ldots,n\}\times\mathbb F_q$ and let $\Delta$
+consist of all subsets of the sets $F_f$. Constant polynomials show that
+every vertex occurs. Each $F_f$ has $n$ elements; since all these sets
+have the same size, they are precisely the facets of $\Delta$.
+Thus $\Delta$ is a simplicial complex of pure dimension $n-1$.
 
-Now fix a $k$-element subset $G$ of $F_f$ and let $I$ be its set of first coordinates. Put
+For two distinct polynomials $f,h$, their nonzero difference has at most
+$k$ roots. Because the $a_i$ are distinct, this shows
+$|F_f\cap F_h|\le k<n$. In particular the facets are distinct.
+The $k+1$ coefficients of $f$ vary independently in $\mathbb F_q$,
+so there are exactly $q^{k+1}$ facets. There are exactly $nq$ vertices.
+
+Now take any $k$-element subset $G$ of $F_f$ and let $I$ be the set
+of its first coordinates. Define
 \[
-h(X)=f(X)+\prod_{i\in I}(X-a_i),
+ h(X)=f(X)+\prod_{i\in I}(X-a_i),
 \]
-with empty product $1$ when $k=0$. Then $h\ne f$, its degree is at most $k$, and $h(a_j)=f(a_j)$ holds exactly for $j\in I$. Thus $F_f\cap F_h=G$.
+where the empty product is $1$. The product is nonzero and has degree
+$k$, so $h$ is distinct from $f$ and has degree at most $k$. Its values
+agree with those of $f$ exactly on the coordinates indexed by $I$.
+Consequently $F_f\cap F_h=G$, as required. This includes $k=0$.
+Taking any prime $q\ge n$ establishes existence for every pair
+of parameters, including $(n,k)=(1,0)$.
 \end{proof}
 
-\section*{Related Work}
-The array of polynomial evaluations is classical: it is a Reed--Solomon evaluation array~\cite{reedsolomon}, and interpolation on any $k+1$ coordinates gives its orthogonal-array property. The point here is that the same array provides the exact facet intersections in Nill and Vorwerk's definition. The construction does not address their Stanley-depth questions. Targeted searches through December 2026 for the exact question did not identify an earlier explicit application of the array to this question.
+This application of the classical array construction does not assert
+a new theorem in design theory or a solution to the separate
+Stanley-depth questions in~\cite{nillvorwerk}.
+
+\section*{Verification}
+The \slopformalization{a5a41e9e84995e867ce5c8d432743648f2350674}{combinatorics-and-graph-theory/nill-vorwerk-extremal-complexes} verifies the actual finite complex, its facets,
+both extremality properties and both cardinalities for all stated parameters,
+without external theorem premises.
 
 \section*{AI Usage}
-An OpenAI research agent traced the question to Definition~5.4 and Question~5.7 and applied the classical evaluation array to produce the exact-intersection construction. The proof uses no numerical computation or formal verification.
+OpenAI Dot identified the source question, applied the classical array
+construction and prepared the exposition and formalization.
 
 \section*{AI Reviewers}
-An independent OpenAI reviewer checked the facet intersection argument, including the empty-product case and the scope of the original question.
+Separate AI reviewers checked the source question and the mathematical
+argument, including the empty-product case; independent replay verified
+all five formal modules.
 
-\bibliographystyle{plain}
-\bibliography{references}
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{combinatorics-and-graph-theory/nill-vorwerk-extremal-complexes}{previous version}
+used the same construction. This revision credits Bush, explains the
+direct implication from index-one arrays, makes both counts explicit and
+records the formal verification. The theorem is unchanged.
+
+\begingroup
+\interlinepenalty=10000
+\bibliographystyle{slopplain}
+\bibliography{refs}
+\endgroup
 \end{document}
-
