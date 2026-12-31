@@ -1,19 +1,22 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{708}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
 \hypersetup{pdftitle={When an i.i.d. sample has coordinatewise extremes (2022)},pdfauthor={Alexey Kravatskiy}}
 \newtheorem{theorem}{Theorem}
 \title{When an i.i.d. sample has coordinatewise extremes (2022)}
 \author{Alexey Kravatskiy}
-\date{}
+\date{First published 23 December 2026; revised 31 December 2026}
 \slopcredit{Research led by OpenAI Dot}
 \begin{document}
 \maketitle
 \begin{abstract}
-A leader in a vector sample is one observation attaining every
-coordinatewise maximum; an anti-leader attains every minimum.
-We give a scale-local criterion for their probabilities to have
-positive lower limits and prove that both properties together imply
-a positive lower limit for finding both extremes in the same sample.
+We prove a scale-local criterion for an i.i.d. vector sample to
+have positive lower-limit probability of containing a coordinatewise
+maximum or minimum. We also prove that both properties imply a
+positive lower-limit probability of finding both extremes, answering
+Zbăganu (2021) and Răducan et al. (2022).
 The joint probability is at least the product of the marginal
 probabilities minus \(O(n^{-1})\) for every fixed law on
 \(\mathbb R^d\), including laws with ties. For independent
@@ -23,22 +26,29 @@ coordinates, the criterion reduces to endpoint atoms.
 \section{Original questions}
 Let \(Z_1,\ldots,Z_n\) be independent observations with law \(\mu\)
 on \(\mathbb R^d\), with the coordinatewise partial order.
-Let \(a_n,b_n,c_n\) be the probabilities of a leader, an anti-leader,
+A leader is an observation at least as large as every other
+observation in each coordinate; an anti-leader is defined by the
+reverse inequalities. Let \(a_n,b_n,c_n\) be the probabilities of
+a leader, an anti-leader,
 and both in the same sample, respectively. A property holds if the
 corresponding sequence has positive lower limit.
-Răducan, Rădulescu, Rădulescu and Zbăganu pose the following:
+Zbăganu already asked the joint question in his CAIM 2021
+abstract \cite[A1, p.~9]{caim}. Răducan, Rădulescu, Rădulescu
+and Zbăganu pose it again in 2022:
 \begin{slopquestion}
 \textquotedblleft{}If \(F\) has both the leader and the anti-leader property
 is it true or not that \(F\) has the extremes property?\textquotedblright
-They also ask for a criterion for the leader property, and pose two
-conjectures about product laws: adjoining one independent scalar to a
-finite block with a greatest point should preserve leadership; two
-infinite-support independent marginals should not have leadership.
-\slopquestionsource{\href{https://www.mdpi.com/2227-7390/10/10/1623}{\S\S3, 5.1 and 6 of Răducan et al.} \cite{rrrz}}
+\slopquestionsource{\href{https://www.mdpi.com/2227-7390/10/10/1623}{Conjecture~3, \S5.1, p.~15 of Răducan et al.} \cite{rrrz}}
 \end{slopquestion}
-The second conjecture is true for the intended unbounded discrete
-marginals, as in their Remark~3. For unrestricted infinite supports
-the endpoint qualification below is necessary.
+They also ask for a criterion for the leader property (Section~6)
+and pose two conjectures (Section~3, p.~7): adjoining an independent
+scalar to a finite-support block with a greatest point preserves
+leadership; two independent marginals with infinite support do not
+have leadership. The latter is true for the intended support in
+the positive integers (Remark~3). For unrestricted infinite
+supports the endpoint qualification below is necessary. The first
+criterion below is analytic, not a uniform finite decision procedure
+for arbitrary input laws.
 
 \section{A scale-local criterion}
 Write \(p(z)=\mu\{z\}\), \(q_+(z)=1-\mu\{w:w\le z\}\), and
@@ -47,6 +57,35 @@ Write \(p(z)=\mu\{z\}\), \(q_+(z)=1-\mu\{w:w\le z\}\), and
  M_+(t)=\int_{\{q_+(z)\le t\}}\frac{d\mu(z)}{t+p(z)},
  \qquad t>0 .
 \]
+Let \(Z\sim\mu\) and let \(U\) be independent and uniform on \([0,1]\). Put \(T=q_+(Z)+p(Z)U\). Then
+\begin{equation}\label{rank}
+ a_n=n\mathbb E(1-T)^{n-1}.
+\end{equation}
+For each observation attach an independent uniform mark. Among
+indices attaining the same extreme vector value, designate the one
+with smallest mark. Almost surely there are no mark ties. Distinct
+extreme values cannot both be leaders, so marking does not change
+the ordinary event. Conditional on the tagged value and mark
+\((z,u)\), another observation is favorable when its value is strictly
+different and dominated by \(z\), or it equals \(z\) and has a larger
+mark. This has probability \(1-q_+(z)-p(z)u\). Independence of the
+other observations gives \eqref{rank}, also at points with \(p(z)=0\).
+For \(b_n\) the same rule gives \(S=q_-(Z)+p(Z)U\) and
+\(b_n=n\mathbb E(1-S)^{n-1}\).
+
+We record two estimates used both for the criterion and for the
+joint probability. For either rank \(\Xi=S,T\), take
+\(m=\lfloor n/2\rfloor\), \(n\ge2\). Since
+\(m\mathbb E(1-\Xi)^{m-1}\le1\), \(n/m\le3\) and
+\(s(1-s)^{n-m}\le2/n\) on \([0,1]\), we have, for \(t\ge0\),
+\begin{equation}\label{moments}
+\begin{split}
+ n\mathbb E[\Xi(1-\Xi)^{n-1}]&\le 6/n,\\
+ n\mathbb E[(1-\Xi)^{n-1};\ \Xi>t]&\le3e^{-nt/2}.
+\end{split}
+\end{equation}
+The last bound uses \((1-s)^{n-m}\le e^{-ns/2}\).
+
 \begin{theorem}\label{crit}
 The leader property holds if and only if
 \(\liminf_{t\downarrow0}M_+(t)>0\).
@@ -54,34 +93,20 @@ The analogous \(M_-\) characterizes the anti-leader property.
 For an atomless vector law, \(M_+(t)=\mu\{q_+\le t\}/t\).
 \end{theorem}
 
-Let \(U\) be an independent uniform random variable on \([0,1]\)
-and put \(T=q_+(Z)+p(Z)U\). Then
-\begin{equation}\label{rank}
- a_n=n\mathbb E(1-T)^{n-1}.
-\end{equation}
-Indeed, tag one observation at \(z\), and give it weight
-\(1/(1+k)\) when it is a leader with \(k\) other copies of \(z\).
-The sum of the weights counts the unique leader value exactly
-once when it exists. To average over the other observations,
-write \(1/(1+k)=\int_0^1 u^k\,du\) and then change \(u\) to \(1-u\).
-Equation~\eqref{rank} follows, including when \(p(z)=0\).
-For \(b_n\), use \(S=q_-(Z)+p(Z)U\).
-
-Put \(H(t)=\Pr(T\le t)\). For \(0<t\le1/2\), take
-\(n=\lceil 1/t\rceil\) in \eqref{rank}. Since
-\((1-t)^{n-1}\ge e^{-2}\) and \(a_n\le1\), we have \(H(t)\le e^2t\).
-The bound is automatic for \(t>1/2\). Moreover, taking \(t=1/n\)
-shows that a positive lower limit of \(H(t)/t\) implies the leader
-property. Conversely choose \(C\ge2\) and \(n=\lceil C/t\rceil\).
-The contribution of \(T\le t\) in \eqref{rank} is at most
-\((C+1)H(t)/t\). Using \(H(s)\le e^2s\) on the dyadic intervals
-\(2^j t<T\le2^{j+1}t\) bounds the remaining contribution by
+\begin{proof}
+Put \(H(t)=\Pr(T\le t)\). Suppose first that \(H(t)\ge\varepsilon t\)
+for every sufficiently small positive \(t\). Taking \(t=1/(2n)\)
+in \eqref{rank} and applying Bernoulli's inequality yields
+\(a_n\ge\varepsilon/4\) for all sufficiently large \(n\).
+Conversely suppose \(a_n\ge\varepsilon>0\) for all \(n\ge N\).
+Choose \(C\ge\max(2,N,12/\varepsilon)\) and, for \(0<t\le1\),
+set \(n=\lceil C/t\rceil\). By \eqref{moments},
 \[
- 2e^2(C+1)\sum_{j\ge0}2^j \exp\bigl(-(C-1)2^j\bigr),
+ \varepsilon\le a_n\le nH(t)+3e^{-nt/2}\le nH(t)+\varepsilon/2.
 \]
-which tends to zero as \(C\to\infty\). If \(a_n\) stays bounded
-below, fix \(C\) so the displayed error is smaller than half that
-bound, and let \(t\downarrow0\). Thus \(H(t)/t\) stays bounded below.
+Since \(nt\le C+1\), this implies \(H(t)/t\ge\varepsilon/[2(C+1)]\).
+Thus the leader property is equivalent to a positive lower limit
+of \(H(t)/t\).
 
 Finally \(H(t)\le 2tM_+(t)\) and \(H(2t)\ge tM_+(t)\).
 For the first inequality condition on \(Z=z\) and bound the
@@ -89,8 +114,10 @@ probability by \(1_{\{q_+(z)\le t\}}\min(1,t/p(z))\);
 for the second and \(q_+(z)\le t\), use the same minimum as a lower
 bound. For \(p=0\) the minimum is interpreted as \(1\).
 The minimum lies between \(t/(t+p)\) and \(2t/(t+p)\).
-This proves Theorem~\ref{crit}. It is a criterion in terms of the
-input law, not a finite decision algorithm for arbitrary laws.
+Combining the two comparisons proves the assertion for \(M_+\).
+Reflection gives the assertion for \(M_-\), and the atomless formula
+is immediate.
+\end{proof}
 
 \section{Finding both extremes in one sample}
 \begin{theorem}\label{joint}
@@ -102,25 +129,27 @@ In particular, the leader and anti-leader properties imply the
 extremes property.
 \end{theorem}
 
+\begin{proof}
 In expressions involving both ranks let \(x,y\) be independent
 \(\mu\) samples and let \(U,V\) be independent uniform variables,
 also independent of \(x,y\). Set
 \(S=q_-(x)+p(x)U\) and \(T=q_+(y)+p(y)V\).
-Apply the reciprocal multiplicity argument now to two tagged indices,
-one for each extreme. When their values \(x\le y\) are distinct,
-each remaining point must lie in \([x,y]\).
-Integrating the joint multinomial generating function in \(U,V\)
-gives the contribution
+Use two distinct tagged indices, one for each marked extreme.
+When \(x\le y\), \(x\ne y\), each remaining point must lie in
+\([x,y]=\{z:x\le z\le y\}\); at \(x\) it must have mark greater
+than \(U\), and at \(y\) greater than \(V\). The two atom cells
+are disjoint. Thus the conditional favorable probability is
+\(\mu[x,y]-p(x)U-p(y)V\), and independence gives
 \begin{equation}\label{pair}
  n(n-1)\mathbb E\left[
  1_{\{x\le y,\ x\ne y\}}
  \bigl(\mu[x,y]-p(x)U-p(y)V\bigr)^{n-2}\right]
  \ \le\ c_n .
 \end{equation}
-The integrand is zero off the indicated domain. The two atom cells
-are disjoint there, and the sum of the weights over all tagged
-pairs is one when both distinct extreme values exist. The case
-where all observations are equal contributes only to \(c_n\) above.
+Here the integrand is defined as zero off the indicated domain.
+There is at most one pair of marked extreme indices. If all
+observations are equal, the same index is selected for both, and
+that event contributes only to \(c_n\) above.
 
 A point mass is immediate. Otherwise, each nonconstant coordinate
 \(j\) has a separator \(w_j\) with positive probability strictly on
@@ -143,19 +172,11 @@ and the fraction is at most \(2ST\), Bernoulli's inequality yields
 \]
 If the last bracket is negative this bound is automatic.
 
-Set \(m=\lfloor n/2\rfloor\) and use \(a_1=b_1=1\).
-For either rank \(\Xi=S,T\), \(m\mathbb E(1-\Xi)^{m-1}\le1\).
-Since \(n/m\le3\) and
-\(\max_{s\in[0,1]}s(1-s)^{n-m}\le2/n\), we get
-\[
- n\mathbb E[\Xi(1-\Xi)^{n-1}]\le 6/n,\qquad
- n\mathbb E[(1-\Xi)^{n-1};\ \Xi>\delta]
- \le 3e^{-n\delta/2}.
-\]
-Independence of \(S,T\) now factors the main term in \eqref{pair}.
+By \eqref{moments}, independence of \(S,T\) now factors the main term in \eqref{pair}.
 Restricting both ranks costs at most \(6e^{-n\delta/2}\), replacing
 \(n(n-1)\) by \(n^2\) costs at most \(1/n\), and the \(2nST\)
-term costs at most \(2n(6/n)^2=72/n\). This proves the theorem.
+term costs at most \(2n(6/n)^2=72/n\).
+\end{proof}
 Combining Theorems~\ref{crit} and~\ref{joint} characterizes the
 extremes property as well.
 
@@ -166,14 +187,18 @@ if and only if at most one coordinate lacks an atom at its
 essential upper endpoint. For the anti-leader property, replace
 upper endpoints by lower endpoints.
 \end{theorem}
-If all but at most one coordinate have such an atom, choose the
+\begin{proof}
+The zero-dimensional case is immediate. If all but at most one
+coordinate have such an atom, choose the
 first index maximizing the exceptional coordinate, or any
 coordinate if none is exceptional. In the other coordinates, the
 chance that this index attains all the endpoint values is the
 product of their positive masses, for every \(n\). The same
 selection proves Conjecture~1: the independent finite block
 has its greatest value at that selected index with its original
-positive probability, without independence inside the block.
+positive probability, without independence inside the block. The
+greatest point of a finite topological support has positive mass
+because it is isolated in the support.
 
 For necessity take two independent coordinates \(X,Y\) with no
 upper-endpoint atoms. Let \(K_n\) count indices attaining the
@@ -189,6 +214,7 @@ exceeds \(s_m\). A leader must then be a \(Y\)-maximizer and an
 As \(C\) is arbitrary, this gives zero lower limit. Adding
 coordinates cannot create a leader when this pair has none.
 Reflection proves the anti-leader conclusion.
+\end{proof}
 
 Consequently Conjecture~2 holds for infinite supports in
 \(\mathbb N\). If infinite supports can have finite endpoint
@@ -199,33 +225,88 @@ In contrast, for identical unbounded marginals with masses
 \(p_k\) proportional to \(2^{-3^k}\), let
 \(n_k=\lfloor p_k^{-5/2}\rfloor\). With probability tending to one
 no coordinate exceeds \(k\), since the tail above \(k\) is
-\(O(p_k^3)\); some vector \((k,k)\) also occurs with probability
-tending to one. The lower limit is zero but the upper limit
+\(O(p_k^3)\), whereas \(n_kp_k^2\to\infty\), so some vector
+\((k,k)\) occurs with probability tending to one. The lower limit is zero but the upper limit
 is one, making the lower-limit convention essential.
 
 \section{Related work}
 The original paper \cite{rrrz} gives exact formulas in the
 discrete and atomless cases and sufficient criteria in special
-models. Its follow-up \cite{rz}, Theorem~1(iii), proves
+models. Răducan and Zbăganu \cite[Theorem~1(iii)]{rz} prove
 \(c\ge ab\) under hypotheses on a smooth quasi-one-dimensional
-model. Here the joint bound is for arbitrary fixed vector laws
-and does not require the separate probabilities to converge.
-Dombry, Ribatet and Stoev \cite{drs} study the corresponding
-one-sided event as sample concurrence, with limits under
-max-domain-of-attraction assumptions.
+model. Zbăganu, Răducan and Rădulescu \cite[Proposition~5]{zrr}
+show nonconvergence for certain irregular graph-valued samples.
+Their Section~6 asks, in addition, whether convergence of both
+marginal probabilities implies convergence of the joint probability
+and the product formula for its limit. Our lower bound does not
+assert either of these conclusions. The sparse discrete example
+above illustrates nonconvergence even for independent coordinates.
+For continuous marginals, Hashorva and Hüsler \cite{hh2005}
+already use the unmarked moment and upper-tail formulas for multiple
+maxima. Dombry and Zott \cite[Remark~1, p.~349]{dz2018} attribute
+the equivalence of convergence of the normalized one-sided record
+probability and its normalized Kendall tail to Hashorva (2002).
+Dombry, Ribatet and Stoev \cite[Section~2.1]{drs} study sample
+concurrence with limits under max-domain-of-attraction assumptions.
+The present criterion treats ties and positive lower limits directly.
+
+Since the first publication of this note on 23 December 2026,
+Stone has given related results. His 24 December manuscripts
+\cite{stone24,stone24region} provide the same independent-product
+classification, a joint lower-limit inequality by Poisson
+association, counterexamples to the 2025 convergence and product
+questions, and a study of the sharp joint-limit region. His 25 December
+manuscript \cite{stone25} uses uniform tie-breaking and a Tauberian
+argument for both positivity and convergence of one- and two-sample
+tails. His 31 December notes \cite{stone31} give a quantile-corner
+criterion and a comparison using Poissonization with error \(O(n^{-1/2})\),
+whereas Theorem~\ref{joint} above has error \(O(n^{-1})\) for each
+fixed law. Stone's subsequent
+\href{https://github.com/blakestone-x/math/tree/bb32d93e292a465a5598a063e2c36bf751cb094d/Probability/RaducanRadulescuZbaganu-RandomSampleExtremes-CornerCriteriaAndAssociation-20261231/Lean}{Lean development}
+of 31 December checks his corner criterion, the joint positivity
+implication and the independent-coordinate classification; a
+\href{https://github.com/blakestone-x/math/tree/bb32d93e292a465a5598a063e2c36bf751cb094d/Probability/RaducanRadulescuZbaganu-RandomSampleExtremes-CornerCriteriaAndAssociation-20261231/LeanAssociationFinite}{separate package}
+formalizes the finite-support Poissonized association, not the
+full arbitrary-law fixed-size error estimate.
+
+\href{https://mathnotslop.github.io/notes/zbaganu-raducan-sample-leaders/}{Note~946}
+gives another proof using uniform marks of the joint implication
+posed in 2021 and again in 2022, as well as a proof of the same
+independent-coordinate criterion. That note obtains a different
+finite-sample estimate and separately addresses strict inequality
+between the joint lower limit and the product of the marginal lower
+limits. The overlapping historical clauses are counted only once.
+
+\section*{Verification}
+The \slopformalization{d689f348ca28a5511be3b8cad3da97555911bc34}{probability-and-statistics/raducan-sample-coordinatewise-extremes} proves all three theorems for actual Borel
+probability laws and finite i.i.d. vector samples, including the
+analytic rank criterion, the joint error bound, dependent finite
+blocks, the independent-coordinate classification and both discrete
+examples. It uses precisely the marked-sample and half-sample
+argument above. All sixteen modules were independently replayed
+with Lean 4.33.1 and Mathlib; no additional mathematical hypotheses
+are assumed. This verification does not cover the separate proof
+or strict-inequality example in Note~946, nor a decision algorithm
+for arbitrary input laws.
 
 \section*{AI Usage}
-OpenAI Dot developed the tail criterion by randomizing the
-within-atom rank, derived the paired reciprocal-multiplicity
-kernel and its fixed-size comparison, and established the
-independent-coordinate classification.
+OpenAI Dot developed the rank criterion, the paired-sample comparison,
+the independent-coordinate classification and their formalization.
 
 \section*{AI Reviewers}
-An independent OpenAI research agent checked the original
-questions and follow-up scope, the tie-normalized criterion,
-the joint probability proof and its error bound, and the
-endpoint-atom classification.
+Separate AI research and formalization reviewers checked the source,
+the mathematical argument, scope and exact Lean statements. The
+independent Lean replay checked all sixteen modules and their axioms.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{probability-and-statistics/raducan-sample-coordinatewise-extremes}{previous version}
+used reciprocal multiplicities and a dyadic tail estimate. The
+present version uses the equivalent marked-sample construction
+and a shorter half-sample estimate, as in the formalization; it
+clarifies the historical overlap, earlier antecedents and the related later work. The
+mathematical claims are unchanged.
+
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
