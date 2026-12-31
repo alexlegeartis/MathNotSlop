@@ -1,8 +1,8 @@
 # Original questions
 
-Start a nearest-neighbor walk at $0$ on the cycle $\mathbb Z/r\mathbb Z$ and stop on its first return to $0$ after visiting all vertices. Evans and Pitman asked whether the occupation law is invariant under cyclic shifts. Having found unequal marginals on the symmetric cycles of sizes $3,4,5$, they wrote:
+Start a nearest-neighbor walk at $0$ on the cycle $\mathbb Z/r\mathbb Z$ and stop on its first return to $0$ after visiting all vertices. Evans and Pitman asked whether the occupation law is invariant under cyclic shifts. Their December 1995 report raised the question and treated sizes $3,4$. The 1997 article reported unequal marginals for symmetric cycles of sizes $3,4,5$ and explicitly conjectured the general case:
 
-> “We suspect, but are unable to prove, that the conclusion holds for the walk on $\mathbb Z_r$ for any $r$.” *[1995 preprint, p. 3](https://statistics.berkeley.edu/sites/default/files/tech-reports/444.pdf#page=3); exact wording in (Evans and Pitman 1997, 427)*
+> “We suspect, but are unable to prove, that the conclusion holds for the walk on $\mathbb Z_r$ for any $r$.” *[1997 article, p. 427](https://link.springer.com/content/pdf/10.1007/s004400050138.pdf#page=3); [1995 report, p. 3](https://statistics.berkeley.edu/sites/default/files/tech-reports/444.pdf#page=3)*
 
 The nontrivial cycle range is $r\ge3$; the two-state walk alternates, so its two occupation times have the same law.
 
@@ -81,7 +81,7 @@ Approximate $m$ weakly by convolution with periodic smooth approximate identitie
 
 # Related Work
 
-Pitman (Pitman 1996) proved rotation invariance at first winding and derived Eq. (87) for first return after cover. His evaluation Eq. (88) applies to measures on at most two points or constant density on one arc. Our proof uses his probabilistic reduction; the new step evaluates Eq. (87) for general measures. Evans and Pitman (Evans and Pitman 1997, sec. 4) computed unequal marginals in three small cycles and conjectured the general result. Their Proposition 1.1, and Marchal’s construction (Marchal 2000), concern other stationarizing times. A 2026 cyclic first-passage symmetry concerns sums of successive passage times rather than occupation at cover-and-return (Busiello, Liang, and Pigolotti 2026). Neither the Brownian argument nor the claim here covers Brownian motion with nonzero drift.
+Pitman (Pitman 1996) proved rotation invariance at first winding and derived Eq. (87) for first return after cover. His evaluation Eq. (88) applies to measures on at most two points or constant density on one arc. Our proof uses his probabilistic reduction; the new step evaluates Eq. (87) for general measures. Evans and Pitman (Evans and Pitman 1997, sec. 4) computed unequal marginals in three small cycles and conjectured the general result. Their Proposition 1.1, and Marchal’s construction (Marchal 1999), concern other stationarizing times. A 2026 cyclic first-passage symmetry concerns sums of successive passage times rather than occupation at cover-and-return (Busiello, Liang, and Pigolotti 2026). Neither the Brownian argument nor the claim here covers Brownian motion with nonzero drift.
 
 # AI Usage
 
@@ -107,7 +107,7 @@ Evans, Steven N., and Jim Pitman. 1997. “Stopped Markov Chains with Stationary
 
 
 
-Marchal, Philippe. 2000. “Cycles Hamiltoniens Aléatoires Et Mesures d’occupation Invariantes Par Une Action de Groupe.” *Comptes Rendus de l’Académie Des Sciences de Paris, Série I*. <https://doi.org/10.1016/S0764-4442(00)87493-5>.
+Marchal, Philippe. 1999. “Cycles Hamiltoniens Aléatoires Et Mesures d’occupation Invariantes Par Une Action de Groupe.” *Comptes Rendus de l’Académie des Sciences de Paris, Série I* 329 (10): 883–886. <https://doi.org/10.1016/S0764-4442(00)87493-5>.
 
 
 
