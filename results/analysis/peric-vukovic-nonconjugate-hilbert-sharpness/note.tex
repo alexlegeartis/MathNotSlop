@@ -1,80 +1,341 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\def\slopnotenumber{1011}
+\newcommand{\sloppath}{analysis/peric-vukovic-nonconjugate-hilbert-sharpness}
 \newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
 \title{Non-conjugate Hardy--Hilbert constants (2009)}
-\author{Alexey Kravatskiy}\date{}
+\author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\begin{document}\maketitle
+\date{First published 23 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={Non-conjugate Hardy--Hilbert constants (2009)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 1011}}
+\begin{document}
+\maketitle
 \begin{abstract}
-Perić and Vuković asked whether their Hardy--Hilbert constant for non-conjugate exponents is sharp. Peachey’s 2015 theorem already implies the negative answer. A logarithmic change of variables identifies the original bound as the ordinary Young convolution bound, so the sharp Young theorem gives a strictly smaller constant. The improvement factor is optimal uniformly over homogeneous kernels. We also show that the improved constant itself is sharp for a fixed kernel precisely when its logarithmic conjugate is Gaussian. The proof includes attainment of the fixed-kernel convolution norm.
+We reconstruct the negative answer to Peri\'c and Vukovi\'c's
+2009 question on non-conjugate Hardy--Hilbert constants, which
+already follows from Peachey's 2015 theorem. A logarithmic change of
+variables turns their inequality into Young's convolution inequality.
+The sharp Young factor is strictly smaller than one and optimal
+uniformly over admissible homogeneous kernels. Combining its equality
+criterion with Kalachev and Sadov's theorem on convolution maximizers
+identifies exactly the fixed kernels attaining this factor. In
+particular, the improved universal bound is still strict for the
+sum kernel \(K(x,y)=(x+y)^{-s}\).
 \end{abstract}
-\section{Question}
-For \(p,q>1\) with \(1/p+1/q>1\), put \(\lambda=1/p'+1/q'=2-1/p-1/q\in(0,1)\), where primes denote conjugates. Let \(K\ge0\), not identically zero almost everywhere, be homogeneous of degree \(-s\), \(s>0\). Write \(k(\alpha)=\int_0^\infty K(1,z)z^{-\alpha}\,dz\), finite for \(1-s<\alpha<1\). Take \(A_1\in((1-s)/p',1/p')\), \(A_2\in((1-s)/q',1/q')\). Perić and Vuković \cite[p.~536]{PV} asked:
-\begin{slopquestion}\emph{It remains an open problem if the constant \(L=k(q'A_2)^\lambda\) is the best possible one under condition \(p'A_1+q'A_2=2-s\), even if the kernel is \(K(x,y)=(x+y)^{-s}\)?}\end{slopquestion}
-The question concerns their inequality (28), equivalently (29):
-\[
- \int_0^\infty\!\!\int_0^\infty K(x,y)^\lambda f(x)g(y)\,dx\,dy
- \le L\|x^{(1-s)/q'+A_1-A_2}f\|_{L^p(dx)}
-        \|y^{(1-s)/p'+A_2-A_1}g\|_{L^q(dy)} .
-\]
-They trace the non-conjugate problem to Bonsall \cite{Bonsall}. The negative answer to the 2009 question already follows from Peachey’s 2015 sharp version of Bonsall’s inequality \cite[Theorem B2]{Peachey} by absorbing the weights into the homogeneous kernel. We record the reduction and a fixed-kernel attainment/equality argument; no first solution or exact numerical constant for the sum kernel is claimed.
 
-\section{Proof via reduction}
-Set \(r=1/\lambda\) and \(C_t=(t^{1/t}/(t')^{1/t'})^{1/2}\).
-\begin{theorem}
-Under the question's condition on \(A_1,A_2\), the actual optimal constant \(B(K)\) satisfies
+\section{The question}
+
+Let \(p,q>1\) satisfy \(1/p+1/q>1\). Primes on exponents denote
+H\"older conjugates. Put
 \[
- B(K)\le C_pC_qC_r L<L .
+  \lambda=1/p'+1/q'=2-1/p-1/q,\qquad r=1/\lambda.
 \]
-The factor \(C_pC_qC_r\) is optimal over homogeneous kernels, even symmetric kernels. For a fixed kernel equality in the first inequality holds exactly when
+Thus \(0<\lambda<1\) and \(1<p,q,r<\infty\).
+Let \(s>0\) and let \(K\ge0\) be a measurable kernel on the positive
+quadrant, homogeneous of degree \(-s\), not equal to zero almost everywhere.
+Assume that its moments
+\[
+ k(\alpha)=\int_0^\infty K(1,z)z^{-\alpha}\,dz
+\]
+exist and are finite for \(1-s<\alpha<1\). Choose
+\[
+ A_1\in\big((1-s)/p',1/p'\big),\quad
+ A_2\in\big((1-s)/q',1/q'\big),\qquad
+ p'A_1+q'A_2=2-s.
+\]
+In particular \(\alpha=q'A_2\) is in the moment interval.
+Write
+\[
+ w_x=(1-s)/q'+A_1-A_2,\qquad w_y=(1-s)/p'+A_2-A_1,\qquad
+ L=k(\alpha)^\lambda .
+\]
+Peri\'c and Vukovi\'c \cite[Theorem 5, p.~535]{PV}
+prove the following inequalities for nonnegative measurable functions
+with finite weighted norms (Lebesgue measure on the positive half-line):
+\begin{align}
+ \int_0^\infty\!\int_0^\infty K(x,y)^\lambda f(x)g(y)\,dx\,dy
+ &\le L\norm{x^{w_x}f}_p\norm{y^{w_y}g}_q, \label{eq:bil}\\
+ \left\lVert y^{-w_y}\int_0^\infty K(x,y)^\lambda f(x)\,dx\right\rVert_{q'}
+ &\le L\norm{x^{w_x}f}_p. \label{eq:op}
+\end{align}
+\begin{samepage}
+These are their (28) and (29) under the parameter relation.
+They ask on the last page whether \(L\) is
+\begin{slopquestion}
+\textquotedblleft the best possible one under condition
+\(p'A_1+q'A_2=2-s\), even if the kernel is
+\(K(x,y)=(x+y)^{-s}\)?\textquotedblright
+\slopquestionsource{\href{https://files.ele-math.com/articles/mia-12-41.pdf\#page=12}{Peri\'c and Vukovi\'c (2009), p.~536.}}
+\end{slopquestion}
+\end{samepage}
+The non-conjugate setting goes back to Bonsall \cite{Bonsall}.
+The negative answer was already implicit in Peachey
+\cite[Theorem B2, pp.~401--402]{Peachey}:
+absorb the weights into the degree-\(-1\) kernel
+\[
+ M(x,y)=K(x,y)x^{-w_x/\lambda}y^{-w_y/\lambda}.
+\]
+Indeed \(w_x+w_y=(1-s)\lambda\) and
+\(1/p'+w_y=\lambda q'A_2\), so
+\(\int_0^\infty M(1,z)z^{-1/(\lambda p')}\,dz=k(\alpha)\).
+The other moment in Peachey's theorem is the same by \(z\mapsto1/z\)
+and homogeneity. Applying his theorem to \(x^{w_x}f,y^{w_y}g\)
+gives the improved bound below. His discussion on p.~403 also
+establishes strict improvement when \(\lambda<1\).
+We give the reduction and derive the fixed-kernel criterion using
+published convolution results. No first solution of the historical
+question is claimed. If \(K=0\) almost everywhere, both least constants are zero.
+
+\section{Logarithmic reduction}
+
+For each \(t>1\) let
+\[
+ C_t=\left(\frac{t^{1/t}}{(t')^{1/t'}}\right)^{1/2}.
+\]
+Write \(B(K)\) for the least valid constant in \eqref{eq:bil}.
+\begin{theorem}
+Under the stated hypotheses,
+\[
+ 0<B(K)\le C_pC_qC_r L<L .
+\]
+The two inequalities \eqref{eq:bil} and \eqref{eq:op} have the same
+optimal constant \(B(K)\), and both attain it on nonnegative unit
+weighted inputs. The factor \(C_pC_qC_r\) is optimal uniformly over
+the admissible homogeneous kernels, even the symmetric ones. For a
+fixed kernel, \(B(K)=C_pC_qC_rL\)
+if and only if
 \[
  t\longmapsto [K(1,e^t)e^{(1-q'A_2)t}]^\lambda
 \]
-is a nonzero Gaussian almost everywhere.
+agrees almost everywhere with a positive Gaussian
+\(A\exp(-a(t-b)^2)\), \(A,a>0\), \(b\in\mathbb R\).
+For \(K(x,y)=(x+y)^{-s}\), one has \(B(K)<C_pC_qC_rL\).
 \end{theorem}
-\begin{proof}[Reduction and strict universal improvement]
-Put \(a_x=1/p+(1-s)/q'+A_1-A_2\) and \(a_y=1/q+(1-s)/p'+A_2-A_1\). For \(x=e^u,\ y=e^v\), set \(F(u)=e^{a_xu}f(e^u)\), \(G(v)=e^{a_yv}g(e^v)\). Their ordinary \(L^p,L^q\) norms equal the two weighted norms, and these transformations are onto. Homogeneity and \(a_x+a_y=2-s\lambda\) give the trilinear integral
+
+\begin{proof}
+Put \(a_x=1/p+w_x\), \(a_y=1/q+w_y\). The parameter relation gives
 \[
- \iint_{\mathbb R^2}F(u)G(v)h(v-u)\,du\,dv,\qquad
- h(t)=K(1,e^t)^\lambda e^{(1-a_y)t}.
+ a_x+a_y=2-s\lambda,\qquad 1-a_y=\lambda(1-\alpha).
 \]
-The imposed parameter relation gives \(1-a_y=\lambda(1-q'A_2)\); consequently \(\|h\|_r=k(q'A_2)^\lambda=L\). As \(1/p+1/q+1/r=2\), sharp Young \cite{Beckner,BL} gives the first upper bound.
-
-For strictness write \(a=1/p'\), \(b=1/q'\), \(c=1/r'\), all positive with sum one. Since \(a<(1-b)(1-c)\) and cyclically, multiplying the logarithms by their corresponding weights gives
+With \(x=e^u,\ y=e^v\), define
+\(F(u)=e^{a_xu}f(e^u)\), \(G(v)=e^{a_yv}g(e^v)\).
+The positive Jacobian gives
 \[
- \sum_{z\in\{a,b,c\}}z\log z
- <\sum_{z\in\{a,b,c\}}(1-z)\log(1-z).
+ \norm{F}_p=\norm{x^{w_x}f}_p,\qquad
+ \norm{G}_q=\norm{y^{w_y}g}_q .
 \]
-Their difference is \(\log(C_p C_q C_r)^2\); hence the factor is strictly below one.
-\end{proof}
+These transformations are onto the nonnegative \(L^p\) and \(L^q\)
+classes: the inverses are \(f(x)=x^{-a_x}F(\log x)\) and
+\(g(y)=y^{-a_y}G(\log y)\).
+Both substitutions preserve measurable functions and null sets
+on the respective domains.
 
-\section{Attainment for each fixed kernel}
-Here is why an optimal constant cannot approach the sharp Young bound without an actual maximizing pair. Let \(T F=h*F\) (reflection of the kernel if needed), \(B=\|T:L^p\to L^{q'}\|>0\). Since \(q'>p\), a nonnegative maximizing sequence \(F_n\) of norm one is nonvanishing after translation. Indeed take smooth compact \(h_0\) approximating \(h\) sufficiently well in \(L^r\). Young gives \(\|h_0*F_n\|_{q'}\ge B/2\) eventually, whereas \(\|h_0*F_n\|_p\le\|h_0\|_1\). Interpolation with \(L^\infty\) gives a positive lower bound on \(\|h_0*F_n\|_\infty\). Translate each \(F_n\) to put such a value at zero. Pass to a weak \(L^p\) limit \(F\); pairing with the reflected \(h_0\) shows \(F\ne0\).
-
-Convolution by \(h\) takes weak convergence of bounded \(L^p\) sequences to strong local \(L^{q'}\) convergence. For a smooth compact kernel this follows by uniform local equicontinuity, boundedness and pointwise convergence from weak convergence. For \(h\in L^r\) approximate in \(L^r\) and bound the error by Young. The same holds for \(T^*:L^q\to L^{p'}\). In particular \(TF_n\to TF\) almost everywhere on a subsequence.
-
-To obtain pointwise convergence of the inputs, choose the norming dual functions \(G_n=(TF_n/\|TF_n\|_{q'})^{q'-1}\), of \(L^q\) norm one. Then \(V_n=T^*G_n\) satisfies \(\|V_n\|_{p'}\to B\) and \(\int F_n V_n\to B\). The functions \(U_n=(V_n/\|V_n\|_{p'})^{p'-1}\) also have unit \(L^p\) norm and extremize the pairing with \(V_n/\|V_n\|_{p'}\). The norm of \((U_n+F_n)/2\) tends to one, so uniform convexity gives \(\|F_n-U_n\|_p\to0\). Select a weak limit of \(G_n\); local compactness of \(T^*\) gives almost-everywhere convergence of \(V_n\), then of \(U_n\), after passage to subsequences. The \(L^p\) difference gives almost-everywhere convergence of \(F_n\) on a further subsequence. Its pointwise limit equals \(F\), by boundedness in \(L^p\) and uniqueness of the weak limit.
-
-Let \(t=\|F\|_p^p\in(0,1]\). The Brezis--Lieb lemma \cite{BrezisLieb} on input and output, followed by the operator bound on the difference, gives
+Homogeneity gives \(K(e^u,e^v)=e^{-su}K(1,e^{v-u})\). Cancelling
+the exponential factors using \(a_x+a_y=2-s\lambda\), the left side
+of \eqref{eq:bil} becomes
+\begin{equation}
+ \int_{\mathbb R}\!\int_{\mathbb R}h(v-u)F(u)G(v)\,du\,dv,\qquad
+ h(t)=[K(1,e^t)e^{(1-\alpha)t}]^\lambda. \label{eq:tri}
+\end{equation}
+Since \(\lambda r=1\), the same substitution \(z=e^t\) shows
 \[
- B^{q'}\le B^{q'}\big[t^{q'/p}+(1-t)^{q'/p}\big].
+ \norm{h}_r^r=\int_{\mathbb R} K(1,e^t)e^{(1-\alpha)t}\,dt
+           =k(\alpha).
 \]
-The exponent \(q'/p>1\) excludes \(t\in(0,1)\); thus \(t=1\), \(F_n\to F\) in \(L^p\), and \(F\) attains \(B\). Norming the output gives a maximizing trilinear pair.
+In particular \(\norm{h}_r=L\). This norm is positive: if
+\(K(1,\cdot)=0\) almost everywhere, the substitution \(y=xz\)
+and homogeneity make every positive-\(x\) section zero almost
+everywhere in \(y\), hence \(K=0\) almost everywhere by Fubini.
+It is finite by the moment hypothesis.
 
-\section{Optimality over kernels}
-The equality theorem for sharp Young in strictly interior exponents identifies all nonnegative extremizers as compatible Gaussians \cite{BL,Lieb}. By attainment, if \(B(K)=C_p C_q C_r L\), then \(h\) must be Gaussian. Conversely, for any Gaussian \(h\) one can choose compatible Gaussian \(F,G\) and attain this bound. Such transformed kernels are admissible: for \(a>0\), take
+The least constant \(B(K)\) is the supremum of \eqref{eq:tri}
+over nonnegative \(F,G\) of unit norm, by scaling. The relation
+\(1/p+1/q+1/r=2\) permits the classical sharp Young inequality
+\cite{Beckner,BL}. Applied to convolution by \(h\) from \(L^p\)
+to \(L^{q'}\), it gives
+\begin{equation}
+ B(K)\le C_pC_qC_r L. \label{eq:sharp}
+\end{equation}
+For \eqref{eq:op}, the logarithmic output transformation is
+multiplication by \(e^{(1/q'-w_y)v}=e^{(1-a_y)v}\) of the
+unweighted integral at \(y=e^v\). Substituting \(x=e^u\) and
+cancelling exponents as above yields
+\[
+ e^{(1-a_y)v}\int_0^\infty K(x,e^v)^\lambda f(x)\,dx
+   = \int_{\mathbb R} h(v-u)F(u)\,du .
+\]
+Thus \eqref{eq:op} is precisely the bound on the convolution
+operator \(T:F\mapsto h*F\) from \(L^p\) to \(L^{q'}\). By
+H\"older duality its norm equals the supremum in
+\eqref{eq:tri}, and hence \(B(K)\).
+
+For strictness of the uniform factor, put
+\(a=1/p'\), \(b=1/q'\), \(c=1/r'\), all positive with
+\(a+b+c=1\). Since \(a=1-b-c<(1-b)(1-c)\), and cyclically,
+multiply the three logarithmic inequalities by \(a,b,c\)
+respectively and add. This gives
+\[
+ a\log a+b\log b+c\log c
+ <
+ (1-a)\log(1-a)+(1-b)\log(1-b)+(1-c)\log(1-c).
+\]
+The difference of the two sides equals \(2\log(C_pC_qC_r)\).
+Consequently \(0<C_pC_qC_r<1\), proving the strict improvement.
+
+\section{Attainment and the equality condition}
+
+The operator norm is positive: a strictly positive normalized
+Gaussian \(F\) has strictly positive convolution with the
+nonzero nonnegative \(h\), because translations and reflection
+preserve null sets. Young's inequality makes the output norm
+finite. By Kalachev and Sadov
+\cite[Theorem 1, p.~2 of the preprint]{KS}, a convolution
+operator with kernel in \(L^r\) attains its norm from \(L^p\)
+to \(L^{q'}\), provided all three exponents are strictly
+between \(1\) and \(\infty\) and \(1/p+1/r=1+1/q'\).
+Those conditions are satisfied here. Their theorem allows
+complex-valued functions; taking the modulus of a maximizing
+unit input cannot decrease its output norm for nonnegative \(h\),
+so we have a nonnegative maximizer \(F\).
+Put \(V=h*F\). The norming dual function
+\[
+ G=\left(V/\norm{V}_{q'}\right)^{q'-1}
+\]
+has \(L^q\) norm one and pairs with \(V\) to give
+\(\norm{V}_{q'}=B(K)>0\).
+The inverse logarithmic changes therefore give actual maximizing
+inputs in both original inequalities.
+
+Now if equality holds in \eqref{eq:sharp}, apply the equality
+theorem of Brascamp and Lieb \cite[Theorem 13, p.~168,
+(4.2)]{BL} to these nonzero convolution inputs.
+For strictly interior exponents, the nonnegative extremizers
+are compatible Gaussians; in particular \(h\) must be a positive
+Gaussian almost everywhere. Conversely, their equality family
+has convolution inputs with respective quadratic coefficients
+\(\gamma p'\), \(\gamma r'\), for arbitrary common
+\(\gamma>0\), centers, and positive amplitudes. For a prescribed
+\(h(t)=A\exp(-a(t-b)^2)\), take \(\gamma=a/r'\), choose
+the other input with quadratic coefficient \(\gamma p'\),
+normalize it in \(L^p\), and take its norming dual output
+as above. This attains \eqref{eq:sharp}.
+The passage to almost-everywhere representatives does not affect
+the convolutions or their norms, by translation invariance.
+This proves the claimed fixed-kernel equality criterion.
+
+\section{Uniform sharpness and the sum kernel}
+
+The equality family includes symmetric homogeneous kernels. For
+any \(a>0\), set
 \[
  K(x,y)=(xy)^{-s/2}
- \exp\big[-(a/\lambda)(\log(y/x))^2\big].
+         \exp\big[-(a/\lambda)(\log(y/x))^2\big].
 \]
-It is homogeneous, symmetric, and all required moments are finite. Its transformed kernel is Gaussian, possibly with nonzero center. For the specific kernel \(K(x,y)=(x+y)^{-s}\), the second derivative of \(\log h(t)\) is \(-s\lambda e^t/(1+e^t)^2\), not constant, so even the improved universal bound is strict.
+The kernel is symmetric and homogeneous of degree \(-s\). Its
+moment with exponent \(\beta\) is, after \(z=e^t\),
+\[
+ \int_{\mathbb R}\exp\big[-(a/\lambda)t^2+
+                         (1-\beta-s/2)t\big]\,dt .
+\]
+It is finite by completing the square, in particular throughout
+the required moment interval. Its transformed kernel is
+\[
+ h(t)=\exp[-at^2+\lambda(1-\alpha-s/2)t],
+\]
+a positive Gaussian after completing the square again. By the
+equality criterion, this kernel attains the universal factor.
+No smaller factor can work for the whole class, even imposing
+symmetry.
 
-The conjugate endpoint \(\lambda=1\) is different: ordinary Young with \(h\in L^1\) has sharp bound \(\|h\|_1\), approached by normalized indicators of the same increasingly long interval. This is the known conjugate case.
+For the special sum kernel \(K=(x+y)^{-s}\) the moment
+integrand after logarithmic substitution is
+\(\exp[-s\log(1+e^t)+(1-\beta)t]\).
+For \(t\le0\) it is at most \(e^{(1-\beta)t}\), and for
+\(t>0\) it is at most \(e^{(1-\beta-s)t}\). Both tails are
+integrable when \(1-s<\beta<1\).
+The transformed log profile is
+\[
+ \log h(t)=-s\lambda\log(1+e^t)+\lambda(1-\alpha)t.
+\]
+At \(t=-u\) with \(u\to+\infty\), the logarithmic term is bounded
+because \(0\le\log(1+e^{-u})\le\log 2\).
+Consequently \(\log h(-u)\) has at most linear growth in absolute
+value and cannot equal the strictly quadratic Gaussian logarithm
+\(\log A-a(-u-b)^2\) with \(a>0\). Any almost-everywhere equality
+of the positive continuous profiles would be equality everywhere.
+Thus
+\[
+ B((x+y)^{-s})< C_pC_qC_r L<L.
+\]
+The actual numerical optimum for the sum kernel is not determined
+here.
+\end{proof}
+
+\section{The conjugate endpoint}
+
+The endpoint \(\lambda=1\), \(1/p+1/q=1\), behaves differently.
+For any nonnegative \(h\in L^1(\mathbb R)\), Tonelli's theorem
+writes \eqref{eq:tri} as
+\[
+ \int_{\mathbb R} h(t)
+   \left(\int_{\mathbb R}F(v-t)G(v)\,dv\right)dt
+ \le \norm{h}_1
+\]
+on unit \(L^p,L^q\) inputs, by H\"older and translation invariance.
+For positive integers \(N\) let
+\(F_N=N^{-1/p}1_{[0,N]}\) and \(G_N=N^{-1/q}1_{[0,N]}\).
+Their norms are one and the inner overlap is
+\(\max(1-|t|/N,0)\), by intersecting the two translated intervals.
+It tends to one and is bounded by one; dominated convergence
+gives trilinear values tending to \(\norm{h}_1\).
+The endpoint bound is sharp, without a claim that the norm is
+attained. This interval argument is also given by Kalachev and
+Sadov \cite[\S5.1, I(B)1, p.~22 of the preprint]{KS}.
+
+\section*{Verification}
+The \slopformalization{04067772d09c66a0db49790e8a6b8edd318d8a33}{analysis/peric-vukovic-nonconjugate-hilbert-sharpness} verifies the actual two weighted
+inequalities, the logarithmic reduction and the optimal bound,
+strictness and Gaussian equality criterion, the symmetric
+witness, the strict sum-kernel bound, and the conjugate endpoint.
+It uses two explicit established inputs: the sharp Young theorem
+with its equality description of Beckner and Brascamp--Lieb, and
+ordinary Young boundedness together with Kalachev--Sadov's
+interior convolution maximizer theorem. Their application to
+the exponents and kernel is justified above. The real \(L^p\)
+representatives of the nonnegative extended-real integrals are
+also checked.
+The earlier Mathlib formalizations of convolution
+(\href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convolution.lean}{Floris van Doorn, 2022};
+\href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/LConvolution.lean}{David Ledvinka, 2025})
+provide general convolution operations and their properties.
+The cited sharp equality and maximizer theorems are not proved
+in this note's Lean formalization.
 
 \section*{AI Usage}
-OpenAI Dot independently reconstructed the logarithmic reduction and developed the fixed-kernel attainment and equality arguments; a subsequent priority review identified Peachey’s 2015 theorem as implying the original negative answer, and drafted the note. The sharp Young theorem is a classical input.
+OpenAI Dot developed the logarithmic transfer and the original
+compactness argument. Subsequent literature checking identified
+Peachey's answer and Kalachev and Sadov's earlier attainment
+theorem. The revision uses these established results and
+formalizes their application to the weighted inequalities.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot review checked the exact original weighted norms and parameters, the strict factor, local compactness, nonvanishing and splitting argument, and Gaussian equality criterion. No human or proof-assistant verification is claimed.
-\enlargethispage{2\baselineskip}
-\bibliographystyle{plain}\bibliography{refs}
+Separate AI reviewers checked the original and revised mathematical
+arguments, primary sources, the precise established mathematical
+inputs and the formal coverage. The reviewer of this revision
+rebuilt all seventeen Lean modules. No human expert review
+is claimed.
+
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{analysis/peric-vukovic-nonconjugate-hilbert-sharpness}{previous version}
+gave an independent compactness proof of fixed-kernel attainment.
+This revision credits the earlier Kalachev--Sadov theorem and
+uses it directly, includes the operator form explicitly, and
+replaces the derivative test for the sum kernel by its logarithmic
+growth. The mathematical conclusions and their scope are unchanged.
+
+\newpage
+\bibliographystyle{slopplain}
+\bibliography{refs}
 \end{document}

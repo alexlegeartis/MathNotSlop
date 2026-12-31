@@ -1,13 +1,13 @@
-# A proof of the Campi–Gronchi intrinsic-volume Loomis–Whitney conjecture
+# The intrinsic-volume Loomis–Whitney conjecture (2011)
 
-**Status:** Theorem, affirmative solution of Campi–Gronchi (2011), Eq. (27), and the explicitly numbered Campi–Gardner–Gronchi (2013) Problem 7.1, by the same mechanism.
+Note 1445. Alexey Kravatskiy.
 
-For every compact convex set K in R^n and 1≤m<n, its m-th intrinsic volume is at most 1/(n−m) times the sum of the m-th intrinsic volumes of its coordinate hyperplane projections. The proof uses classical linear shadow-system convexity together with Euler's identity. It extends to weighted tight frames, and equality for full-dimensional sets holds exactly for coordinate boxes. All lower-dimensional equality cases are identified. The inequality also proves the projection equilibrium condition and the stronger, sharp reverse Cauchy–Schwarz bound asked in Problem 7.1.
+Research led by OpenAI Dot. First published 25 December 2026; revised 31 December 2026.
 
-Primary sources: [Campi–Gronchi 2011, Eq. (27)](https://www3.diism.unisi.it/~campi/LWestimates3.PDF#page=13), [Campi–Gardner–Gronchi 2013 preprint §7](https://arxiv.org/pdf/1311.7076v2#page=24). Recent [Fradelizi et al., July 2026, §3.6](https://arxiv.org/html/2607.03582v1#S3.SS6) restates the general inequality as conjectural.
+For every nonempty compact convex set \(K\subset\mathbb R^n\) and \(1\le m<n\), its \(m\)th intrinsic volume is at most \(1/(n-m)\) times the sum of the \(m\)th intrinsic volumes of its coordinate hyperplane projections. The proof uses classical linear shadow-system convexity and Euler's identity; it extends to weighted tight frames. The note also gives all coordinate equality cases, the stronger sharp answer to Campi–Gardner–Gronchi's Problem 7.1, and an iterated coordinate subspace bound.
 
-AI-generated and independently AI-reviewed. No human referee or formal verification claimed.
+Primary sources: [Campi–Gronchi 2011, Eq. (27)](https://www3.diism.unisi.it/~campi/LWestimates3.PDF#page=13), [Campi–Gardner–Gronchi 2013 preprint Problem 7.1](https://arxiv.org/pdf/1311.7076v2#page=24).
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+**Correction, 31 December 2026.** The previous version wrongly asserted that every compact convex set has a coordinate box with matching projection data. The revision gives an explicit lower-dimensional counterexample and withdraws that claim and its dependent consequence. The main inequality, equilibrium condition, equality characterization and both corollaries do not depend on a matching box and remain unchanged. No accepted Lean verification of the revised note is claimed.
 
-[Proof](proof.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Shared SLOP citation](../../../CITATIONS.bib).
+[Proof](proof.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [References](refs.bib) · [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/convex-geometry-and-geometric-probability/campi-gronchi-intrinsic-volume-loomis-whitney/note.pdf)

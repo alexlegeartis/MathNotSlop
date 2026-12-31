@@ -1,48 +1,106 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
+\newcommand{\sloppath}{analysis/fochi-viola-equal-norm-condition}
 \title{The Equal-Norm Condition of Fochi and Viola (2013)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 22 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={The Equal-Norm Condition of Fochi and Viola (2013)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 637}}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-The equal-norm condition of Fochi and Viola does not characterize inner-product norms. In fact, every real normed space of dimension at least four satisfies it, with no smoothness or strict convexity hypothesis.
+We prove that every real normed space of dimension at least four satisfies the equal-norm condition of Fochi and Viola (2013). In particular, the four-dimensional sup norm refutes their proposed characterization of inner-product norms. A centrally symmetric convex lens and the Borsuk--Ulam theorem give the result without any smoothness, strict convexity or completeness assumption. The authors' own three-dimensional example shows that the universal dimension threshold is sharp.
 \end{abstract}
+
 \section{The question}
-Fochi and Viola \cite{fochi2013}, \S2 and the discussion after Theorem 3, ask whether their condition (C), equivalently (C$'$), characterizes inner-product spaces among real normed spaces of dimension at least three. In their equivalent formulation, for every $x,y$ with $\|x\|<\|y\|$ one seeks $z$ such that
-\[
-\|z\|=\|2x-z\|=\|y\|,\qquad
-\|y+z\|=\|y+2x-z\|,\qquad
-\|y-z\|=\|y-2x+z\|.
-\]
-\begin{theorem}
-Every real normed space of dimension at least four satisfies (C$'$). In particular, $\ell_\infty^4$ refutes the proposed characterization.
+Let \(X\) be a real normed space of dimension at least three. In their study of conditional functional equations, Fochi and Viola~\cite[\S2, pp.~2--3]{fochi2013} introduce a geometric condition (C), equivalently written as (C$'$): for every \(x,y\in X\) with \(\|x\|<\|y\|\), there exists \(z\in X\) such that
+\begin{equation}\label{eq:cprime}
+\begin{gathered}
+\|z\|=\|2x-z\|=\|y\|,\\
+\|y+z\|=\|y+(2x-z)\|,\qquad
+\|y-z\|=\|y-(2x-z)\|.
+\end{gathered}
+\end{equation}
+Condition (C) uses two vectors with sum \(2x\) in place of \(z\) and \(2x-z\). The authors show in Theorem~3 that every inner-product space satisfies (C). They ask whether the converse holds. Their 2011 conference abstract~\cite[p.~716]{fochi2011} had already announced related open problems about the structure of the underlying normed spaces.
+
+\begin{theorem}\label{thm:main}
+Every real normed space of algebraic dimension at least four satisfies (C$'$) and hence (C). In particular, \(\ell_\infty^4\) refutes the proposed characterization. Dimension four is the sharp universal threshold within the authors' range of dimensions at least three.
 \end{theorem}
+
+\section{An antipodal map on a convex lens}
 \begin{proof}
-It suffices to work in a four-dimensional subspace containing $x$ and $y$. First assume the norm strictly convex. Set $K=\{v:\|v\|\le\|y\|\}$. If $x=0$, the continuous odd function $z\mapsto\|y+z\|-\|y-z\|$ vanishes somewhere on the connected norm sphere $\partial K$; both required equalities then hold.
-
-Otherwise fix an auxiliary Euclidean structure and write $e=x/|x|$, where $|\cdot|$ denotes Euclidean length. Let $D$ be the orthogonal projection of $K$ to $e^\perp$. For $w\in D$, write its fiber as $w+[\ell(w),r(w)]e$. The lower endpoint is convex and the upper endpoint concave on $D$, hence continuous on its interior. On $\partial D$ each fiber is a singleton: a supporting hyperplane of $D$ lifts to a supporting hyperplane of $K$, and strict convexity precludes a segment in that hyperplane. Compactness of $K$ moreover gives continuity at these boundary points, since every convergent subsequence of either endpoint must give the same unique limit.
-
-The width $b=r-\ell$ is continuous, even and concave. It vanishes on $\partial D$, while $b(0)=2\|y\|/\|e\|>2|x|$. Thus $E=\{w\in D:b(w)\ge 2|x|\}$ is a centrally symmetric compact convex body with $0$ in its interior, lying in $\operatorname{int}D$. Its boundary is antipodally homeomorphic to $S^2$ by radial projection, and every $w\in\partial E$ satisfies $b(w)=2|x|$. For $z(w)=w+r(w)e$, both $z(w)$ and $2x-z(w)=z(-w)$ lie on $\partial K$: the second identity uses $r(-w)=-\ell(w)$ and the width equality. The map
+Fix \(x,y\) with \(\|x\|<r=\|y\|\). Instead of trying to find both witnesses on a prescribed norm sphere, let half their difference vary inside the centrally symmetric lens
 \[
-w\longmapsto
-\left(\|y+z(w)\|-\|y+z(-w)\|,\ 
-      \|y-z(w)\|-\|y-z(-w)\|\right)
+L=\{v\in X:\ \|x+v\|\le r,\ \|x-v\|\le r\}.
 \]
-is continuous and odd into $\mathbb R^2$. Borsuk--Ulam gives a zero.
+A boundary point of this lens will make at least one of the two norms equal to \(r\); we will use an antipodal map to make them equal to each other as well as to impose the two remaining equalities.
 
-For a general norm, apply the result to $\|v\|_\epsilon=\|v\|+\epsilon|v|$, a strictly convex norm, for positive $\epsilon$ tending to zero. The strict input inequality persists. Witnesses $z_\epsilon$ are bounded since $\|z_\epsilon\|\le\|y\|_\epsilon$; along a convergent subsequence the three identities pass to the limit. Finally $\ell_\infty^4$ fails the parallelogram law on the first two coordinate vectors.
+The set \(L\) is closed and convex. By the triangle inequality it contains the open ball centered at zero with radius \(r-\|x\|>0\), and it is contained in the closed ball centered at zero with radius \(r+\|x\|\). Write
+\[
+p(v)=\inf\{t>0:v\in tL\}
+\]
+for its Minkowski gauge. The inner and outer ball bounds give
+\begin{equation}\label{eq:gauge}
+\frac{\|v\|}{r+\|x\|}\le p(v)\le\frac{\|v\|}{r-\|x\|}.
+\end{equation}
+Central symmetry gives \(p(-v)=p(v)\), and scaling gives positive homogeneity. For \(a,b>0\) with \(v\in aL\) and \(w\in bL\), convexity yields \(v+w\in(a+b)L\); taking infima proves subadditivity. Consequently
+\[
+|p(v)-p(w)|\le p(v-w)\le\frac{\|v-w\|}{r-\|x\|},
+\]
+so \(p\) is continuous.
+
+For \(v\ne0\) define \(R(v)=v/p(v)\). This is continuous and odd away from zero, and \(p(R(v))=1\). A vector \(w\) of gauge one belongs to \(L\): take positive \(t_j\to1\) with \(w/t_j\in L\) and use closedness. It is not in the interior of \(L\), since otherwise \((1+\epsilon)w\in L\) for some \(\epsilon>0\), contrary to positive homogeneity. Thus \(\|x\pm R(v)\|\le r\) and at least one of these two norms is equal to \(r\). Indeed, if both were strict, continuity of the norm would put \(R(v)\) in the interior of \(L\).
+
+Choose four linearly independent vectors \(e_1,\ldots,e_4\) in \(X\). For \(u=(u_1,\ldots,u_4)\) on the ordinary Euclidean unit sphere \(S^3\subset\mathbb R^4\), put
+\[
+v(u)=\sum_{i=1}^4 u_i e_i,\qquad w(u)=R(v(u)).
+\]
+By independence \(v(u)\ne0\), so \(w\) is continuous and odd. The Borsuk--Ulam theorem states that a continuous map from \(S^3\) to \(\mathbb R^3\) takes equal values at some antipodal pair (Borsuk~\cite[Satz II]{borsuk1933}; Matou\v{s}ek~\cite[Theorem 2.1.1 (BU1a), p.~23]{matousek}). Apply it to
+\[
+u\longmapsto\bigl(\|x+w(u)\|,\ \|y+(x+w(u))\|,\ \|y-(x+w(u))\|\bigr).
+\]
+At the antipodal pair \(u,-u\) the first coordinate equality gives \(\|x+w(u)\|=\|x-w(u)\|\). Since at least one equals \(r\), both equal \(r\). The remaining two coordinates give
+\[
+\begin{aligned}
+\|y+(x+w(u))\|&=\|y+(x-w(u))\|,\\
+\|y-(x+w(u))\|&=\|y-(x-w(u))\|.
+\end{aligned}
+\]
+Putting \(z=x+w(u)\), and noting \(2x-z=x-w(u)\), gives precisely \eqref{eq:cprime}. No compactness of the ambient normed space is needed, and \(x=0\) requires no separate argument.
+
+\section{Counterexample and sharpness}
+In \(\ell_\infty^4\) take the first two coordinate vectors \(a,b\). All four norms \(\|a\|,\|b\|,\|a+b\|,\|a-b\|\) equal one, so the two sides of the parallelogram law are \(2\) and \(4\). Thus the given sup norm cannot be induced by an inner product, although it satisfies (C).
+
+For sharpness, use the example of Fochi and Viola~\cite[Example 2, pp.~2--3]{fochi2013}. In \(\ell_\infty^3\) take
+\[
+x=(-1/2,-1/2,-1/2),\qquad y=(1,-1,0).
+\]
+Suppose that \(z\) and \(z'=2x-z\) satisfy \eqref{eq:cprime}. Their norms must both be one, and their sum is \((-1,-1,-1)\). All coordinates of both vectors then lie in \([-1,0]\). Throughout this cube,
+\[
+\|y+z\|_\infty=1-z_2,\qquad \|y-z\|_\infty=1-z_1,
+\]
+with the analogous formulas for \(z'\), since the indicated coordinate dominates the other two in absolute value. Equality of both expressions for \(z,z'\) gives \(z_1=z'_1=z_2=z'_2=-1/2\). Their norms being one forces \(z_3=z'_3=-1\), contrary to \(z_3+z'_3=-1\). This proves the claimed sharpness, using the authors' earlier example.
 \end{proof}
-\paragraph{Scope and related work.}
-The universal dimension threshold is sharp: Fochi and Viola themselves give $\ell_\infty^3$ as a counterexample to (C) in Example 2. They also prove that inner-product norms satisfy (C), and that (C) implies their functional-equation conclusions. We answer the characterization question; we do not classify the three-dimensional spaces satisfying (C). The 2013 paper is the earliest verified source for the exact question here.
+
+We do not classify the individual three-dimensional norms satisfying (C), nor reprove the authors' results on conditional functional equations.
+
+\section*{Verification}
+The \slopformalization{04067772d09c66a0db49790e8a6b8edd318d8a33}{analysis/fochi-viola-equal-norm-condition} verifies the equivalence of (C) and (C$'$), the gauge and antipodal-map argument in all real normed spaces of algebraic dimension at least four, the failure of the parallelogram identity in \(\ell_\infty^4\), and the earlier three-dimensional sharpness example. The universal theorem and its applications take the classical dimension-three Borsuk--Ulam theorem as an explicit established theorem argument, in the antipodal equal-value form stated above. The sup-norm parallelogram and three-dimensional failure are verified without that argument.
+
+An earlier formalization of this classical input is Mario Ullrich's \href{https://github.com/mario-ullrich/Lean-ContMeasurements/blob/4905ab37892a2488a4d11b0a803a445778d9d9db/BasicResults/BorsukUlam.lean\#L433-L436}{odd-map Borsuk--Ulam theorem}, which gives a zero for a continuous odd map from a Euclidean sphere to a lower-dimensional Euclidean space. Applying it to the difference of the values at antipodal points gives the equal-value form. That development is not imported here; the formalization of the present result retains the explicit theorem argument.
+
 \section*{AI Usage}
-OpenAI Dot developed the fiber-width and antipodal-map construction, its strict-norm approximation, and this exposition.
+OpenAI Dot developed the original fiber-width and antipodal-map proof. During formalization it replaced that construction with the direct lens argument and verified the gauge, continuity and witness calculations.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot research agent checked the original formulation, the width-level topology and oddness, the limiting argument, the authors' three-dimensional example, and the later literature.
-\bibliographystyle{plain}
+A separate AI research agent checked the original proof and source question. A subsequent independent AI reviewer checked the replacement proof, the precise source condition and Borsuk--Ulam input, and replayed all four Lean modules. No human expert review is claimed.
+
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{analysis/fochi-viola-equal-norm-condition}{previous version} used strictly convex approximation and a projected fiber-width construction. The present direct lens proof avoids both, with unchanged mathematical conclusions.
+
+\clearpage
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
-
