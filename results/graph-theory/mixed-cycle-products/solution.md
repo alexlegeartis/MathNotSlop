@@ -28,7 +28,7 @@ $$
 
 Thus $N=a+b$, $q=a-b\le m$. For an integer $p\ge m$ write $\mathcal P(G,p)$ if mass at least $p$ suffices for one pebble and $a>p$ suffices for two. The second condition is the odd two-pebbling property when $p=\pi(G)$; we will also use it when $p$ is merely an upper bound.
 
-View the copies of $G$ as layers; a column fixes a vertex of $G$. A transfer of $t$ pebbles to a neighboring layer uses $t$ disjoint pairs in the sending layer and preserves the $G$-coordinate of each pair. It decreases $a$ there by $t$ and increases $a$ in the receiving layer by at least $\lfloor t/2\rfloor$. If $\mathcal P(G,p)$ holds, $a>p+t$ permits the transfer while retaining a solution for two pebbles, since $b\ge a-m$. Likewise $N\ge p+2t$ retains a solution for one, and $N\ge\pi_4(G)+2t$ retains a solution for four: in either case $b=(N-q)/2\ge t$.
+View the copies of $G$ as layers; a column fixes a vertex of $G$. A transfer of $t$ pebbles to a neighboring layer uses $t$ disjoint pairs in the sending layer and preserves the $G$-coordinate of each pair. It decreases $a$ there by $t$ and increases $a$ in the receiving layer by at least $(t-m)/2$: the mass rises by $t$ and the number of odd piles can fall by at most $m$. A stronger estimate holds when the arrivals in each column are even. Then the increase is exactly $t/2$. Such a transfer is possible for any even $t$ with $0\le t\le a(F)-2m$ in the sending layer: the number of disjoint groups of four there satisfies $2\sum_v\lfloor F(v)/4\rfloor\ge a(F)-2m$, by checking each pile modulo four. Send two pebbles from each of $t/2$ such groups. If $\mathcal P(G,p)$ holds, $a>p+t$ permits the transfer while retaining a solution for two pebbles, since $b\ge a-m$. Likewise $N\ge p+2t$ retains a solution for one, and $N\ge\pi_4(G)+2t$ retains a solution for four: in either case $b=(N-q)/2\ge t$.
 
 ## 2. Transfers along a path
 
@@ -113,10 +113,10 @@ $$
 If $a_V>P/2-J$, transfer $\max(0,P/2-p-J)$ pebbles from $V$ inward and keep two there. The $n-2$ remaining layers have enough to fill their column, so this solves the problem. Otherwise
 
 $$
-b_V=M_B-J-a_V\ge P/2-p+\delta\ge2\delta,
+b_V=M_B-J-a_V\ge P/2-p+\delta\ge p+\delta,
 $$
 
-since $P\ge4p$ and $\delta<p$. Send $2\delta$ pebbles from $V$ to $E$. Now $e$ has increased by at least $\delta$, hence exceeds $p$, and $A$ is untouched. This proves the first assertion.
+since $P\ge4p$. Send all $b_V$ available pairs from $V$ toward $E$. As $N_E\ge e>P-M_B=p-\delta$, the resulting mass at $E$ exceeds $2p$. Two disjoint groups of $p$ pebbles there supply a pair in the desired column, and $A$ is untouched. This proves the first assertion.
 
 For two outputs suppose $a_0+I_A+I_B+e>2P$, yet two are impossible. Then $a_0\le p$. Set $H=\max(0,p-N_0)\le p-a_0$. Lemma 3 applied with and without the opposite layer gives for $i=A,B$
 
@@ -126,7 +126,7 @@ $$
 
 If $I_A>P/2$, the interior $A$ supplies one output, so $I_B+e\le P$. But $I_A+a_0\le P$, a contradiction. Thus both $I_i\le P/2$.
 
-Set $t=e-(P-I_A)-1\ge P-a_0-I_B\ge0$. Layer $E$ can send $t$ pebbles to $B$ while still giving one output along $A$. Indeed, if a test of Lemma 3 on $A$ succeeds with $H=0$, layer $E$ is free and $b_E\ge e-p\ge t$. Otherwise apply the final assertion of Lemma 3 with $E$ last.
+Relabel the sides so that $I_B\ge I_A$. Set $t=e-(P-I_A)-1\ge P-a_0-I_B\ge0$. Layer $E$ can send $t$ pebbles to $B$ while still giving one output along $A$. Indeed, if a test of Lemma 3 on $A$ succeeds with $H=0$, layer $E$ is free and $b_E\ge e-p\ge t$. Otherwise apply the final assertion of Lemma 3 with $E$ last.
 
 If $a_0=0$, the new mass on $B$ is at least $I_B+t\ge P$. Two disjoint groups of mass $P/2$ each reach the nearest layer of $B$ in the target column by Lemma 2, giving another output. If $a_0\ge1$, the bound on $I_A+e$ gives
 
@@ -134,7 +134,11 @@ $$
 I_B\ge P+1-a_0-(L/2)H\ge 3a_0+1\ge a_0+2.
 $$
 
-Thus $t\ge P-2I_B+2$. The new sum on $B$ is at least $I_B+\lfloor t/2\rfloor>P/2$, enough for the second output by Lemma 3. ∎
+Thus the even integer $s=P-2I_B+2$ satisfies $2\le s\le t$. We can choose the transfers in pairs within columns. Indeed, $e\ge 2P+1-a_0-I_A-I_B$ gives
+$$
+ e-2m-s\ge P-a_0+I_B-I_A-2m-1\ge p-1\ge0.
+$$
+Use $s/2$ disjoint groups of four in $E$ to send $s$ pebbles to $B$. The budget $t$ ensures that $A$ still supplies one output. The new sum on $B$ is exactly $I_B+s/2=P/2+1$, enough for the second output by Lemma 3. ∎
 
 ## 4. Odd cycles of length at least seven
 
@@ -144,14 +148,14 @@ Here each of the sides $A,B$ has $n$ layers, with the two farthest layers adjace
 
 **Proof.** Assume failure. Again $H=\max(0,p-N_0)\le p-a_0$. Let $S_A,S_B$ be the sums of $a_i$ on the two sides. By Lemma 3 each is at most $P+(L/2)H$, and the sum in its first $n-1$ layers is at most $P/2+(L/4)H\le P$. At most one side exceeds $P$, since otherwise the sides give independent outputs with $H=0$. If neither exceeds $P$, the total is at most $(L+1)p\le fp$.
 
-So put $S_A=P+x$, $S_B=P-y$, with $x>0$ and $y\ge0$. If $x>p$, we can send $x-p$ pebbles from the far end of $A$ to that of $B$ while keeping an output from $A$. If an earlier test with $H=0$ succeeds, the last layer is free and has $a_n\ge x$, hence $b_n\ge x-p$. Otherwise the last assertion of Lemma 3 allows even $x-1$ transfers. Failure on $B$ implies $y\ge\lfloor(x-p)/2\rfloor$, also true when $x\le p$. Since $x\le(L/2)H$ and $H\le p$,
+So put $S_A=P+x$, $S_B=P-y$, with $x>0$ and $y\ge0$. If $x>p$, we can send $x-p$ pebbles from the far end of $A$ to that of $B$ while keeping an output from $A$. If an earlier test with $H=0$ succeeds, the last layer is free and has $a_n\ge x$, hence $b_n\ge x-p$. Otherwise the last assertion of Lemma 3 allows even $x-1$ transfers. The receiving layer gains at least $(x-p-m)/2$ in its ceiling sum, so failure on $B$ implies $y\ge(x-p-m)/2$, also true when $x\le p$. Since $x\le(L/2)H$ and $H\le p$,
 
 $$
-\sum_i a_i\le Lp+p-H+(x+p+1)/2
- \le (5L/4)p+(p+1)/2\le fp.
+\sum_i a_i\le Lp+p-H+(x+p+m)/2
+ \le (5L/4)p+(p+m)/2\le fp.
 $$
 
-The last inequality uses $f-5L/4=(L-4(-1)^n)/12\ge1$ for $n\ge3$. ∎
+The last inequality uses $m\le p$ and $f-5L/4=(L-4(-1)^n)/12\ge1$ for $n\ge3$. ∎
 
 **Lemma 6 (One output on an odd cycle).** For $n\ge3$, $\mathcal P(C_{2n+1}\square G,fp)$ holds if
 
@@ -310,3 +314,4 @@ OpenAI Dot developed the argument and assisted in checking the estimates and wri
 - [X] Z.-J. Xia, Y.-L. Pan and J.-M. Xu, [Pebbling numbers of the Cartesian product of cycles and graphs](https://ajc.maths.uq.edu.au/pdf/65/ajc_v65_p124.pdf), Australas. J. Combin. 65 (2016), 124–136, Theorem 2.2.
 - [K] A. Kravatskiy, [Pebbling Cartesian Powers of the Pentagon](https://github.com/alexlegeartis/MathNotSlop/tree/21446391ba35348f1c1e9389171fcdd34fed249a/results/graph-theory/chung-pentagon-powers), Math Not Slop (2026), Theorem 1.
 
+Correction (31 December 2026). The earlier transfer estimate overlooked arrivals in different odd piles. The proofs of Lemmas 4 and 5 now use total mass, paired transfers within columns, and the general parity bound. The statements are unchanged.

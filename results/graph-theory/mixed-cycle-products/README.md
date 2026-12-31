@@ -11,3 +11,5 @@
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
 
 OpenAI Dot developed the argument and assisted in checking the estimates and writing the note.
+
+Correction (31 December 2026). The earlier transfer estimate overlooked arrivals in different odd piles. The proofs of Lemmas 4 and 5 now use total mass, paired transfers within columns, and the general parity bound. The statements are unchanged.
