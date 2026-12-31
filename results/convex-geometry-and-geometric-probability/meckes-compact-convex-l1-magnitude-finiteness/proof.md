@@ -1,6 +1,6 @@
 # Finite magnitude with infinite first Holmes–Thompson intrinsic volume
 
-[Meckes 2022 Conjecture 1.5](https://arxiv.org/pdf/2206.02600#page=4). Known spherical bound from [Pendyala 2026](https://arxiv.org/abs/2610.13958); new compact convex construction. See [typeset proof](note.pdf).
+[Meckes 2022 Conjecture 1.5](https://arxiv.org/pdf/2206.02600#page=4). Known spherical bound from [Pendyala 2026](https://arxiv.org/abs/2610.13958); alternative compact convex construction to the earlier counterexample of [He, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P006993/v/1/). See [typeset proof](note.pdf).
 
 ## Theorem and proof
 
@@ -18,4 +18,8 @@ Convergence follows from finite weights and ||J(x)||=1; each term nonnegative, a
 `μ_1^{F_N}(K∩F_N)≥μ_1^{F_N}(C_N)=2 V'_1(C_N)=2(1+Σ_{i=1}^N1/i)→∞.`
 This uses the original exact normalization and ambient finite-dimensional section definition; C_N has codimension one but Cor2.4 includes arbitrary compact convex sets, and even in its affine hull the intrinsic first valuation is consistent. Taking sup yields μ_1^{L1}(K)=∞.
 
-All conditions of Conj1.5 met. Thus finite magnitude does not imply finite first Holmes–Thompson intrinsic volume. The other direction from Cor1.4 remains valid. Rescaling K by a positive constant leaves infinite μ_1 and makes magnitude arbitrarily close to one (upper exp(2t)). This is one original full yes/no conjecture; no characterization of all compact convex subsets of L1 claimed.
+All conditions of Conj1.5 met. Thus finite magnitude does not imply finite first Holmes–Thompson intrinsic volume. The other direction from Cor1.4 remains valid. Rescaling K by a positive constant leaves infinite μ_1 and makes magnitude arbitrarily close to one (upper exp(2t)). No characterization of all compact convex subsets of $L_1$ is claimed.
+
+## Related Work
+
+Pendyala, *Thirteen Results in Magnitude Theory* ([arXiv:2610.13958v1](https://arxiv.org/abs/2610.13958v1)), Theorem 3.1 and §5, developed the spherical magnitude estimate and finite-simplex examples used here. On 10 December 2026, Zixuan He, [*A compact convex L1 set with finite magnitude and infinite Holmes–Thompson width*, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P006993/v/1/) ([doi:10.5281/zenodo.25066236](https://doi.org/10.5281/zenodo.25066236)), already refuted the converse direction of Conjecture 1.5 using a product of simplices with summable masses and increasing block sizes. He additionally establishes the first intrinsic-volume formula by actual affine sections, the exact first variation, an all-scale product law and growth bounds for his construction. The single converging-vertex simplex above is an alternative construction giving the same negative answer, not the first resolution of the conjecture.

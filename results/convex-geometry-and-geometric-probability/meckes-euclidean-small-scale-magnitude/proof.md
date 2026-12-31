@@ -1,6 +1,6 @@
 # Ellipsoid rigidity of first-order Euclidean magnitude
 
-[Meckes 2019 Conjecture 5](https://arxiv.org/pdf/1904.08923#page=4). General first variation from [Pendyala 2026](https://arxiv.org/abs/2610.13958) and known ellipsoid energy [Carando et al.](https://arxiv.org/abs/1312.0678) credited. See [typeset proof](note.pdf).
+[Meckes 2019 Conjecture 5](https://arxiv.org/pdf/1904.08923#page=4). General first variation from [Pendyala 2026](https://arxiv.org/abs/2610.13958) and known ellipsoid energy [Carando et al.](https://arxiv.org/abs/1312.0678) credited. The full ellipsoid equality characterization was already proved by [He, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P005029/v/1/). This note gives an alternative proof. See [typeset proof](note.pdf).
 
 ## Theorem
 
@@ -40,3 +40,7 @@ For 0<r<1 let T_r=cos(r√(-Δ))δ_0 be the distributional solution at time r of
 ## Quantitative optional central cube witness
 
 From j=1 alone, Cauchy gives δ≥ inf_c∫[(a+b)/2−u·c]^2/w dρ. For an origin-symmetric body j=2 instead gives δ≥inf_Q∫[h²−u^TQ u]^2/(4∫_{−h}^{h}s²ds) dρ = (3/8)inf_Q∫[h²−u^TQ u]^2/h³ dρ. Nonzero for cubes because h_cube(u)=Σ|u_i|, whose square is not quadratic on the sphere (symmetries force Q scalar but h not constant). No explicit numerical constant needed; full strict rigidity.
+
+## Related Work
+
+The general first-variation formula is Pendyala's Theorem 3.1 ([arXiv:2610.13958v1](https://arxiv.org/abs/2610.13958v1)); the non-strict signed-energy bound by projection is due to Finch, Proposition 3.4 and Appendix A.8 ([arXiv:2611.31045v2](https://arxiv.org/abs/2611.31045v2)), also discussed by Roff and Willerton. Ellipsoid energy formulas were already established by Carando, Galicer and Pinasco. On 10 December 2026, Zixuan He, [*A finite moment deficit characterises ellipsoids in magnitude first variation*, Theorems 1–3](https://worldresearchstate.com/research/papers/WRS-P005029/v/1/), proved the full Euclidean equality classification and an explicit quantitative square deficit, extending the criterion to hypermetric norms with full-support generating measures. The rigidity argument above uses the same first- and second-moment compatibility mechanism. Its Poisson-cut proof of the known first-variation formula and the wave-equation approximation of ellipsoid equality give alternative arguments. The subsequent preprint by Keiho Matsumoto, [*A triangle counterexample to Meckes's conjecture on magnitude*](https://hexagonmath.org/2612.12610v1) (first listed 30 December 2026), also proves the Euclidean classification. The present note does not claim first resolution of Meckes's conjecture.
