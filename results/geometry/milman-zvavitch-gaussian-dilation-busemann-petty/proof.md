@@ -6,7 +6,7 @@ First published 23 December 2026; revised 31 December 2026
 
 ## Abstract
 
-We prove that the Gaussian dilation Busemann–Petty comparison fails in dimensions five and six, answering the question of Milman and Zvavitch (2006/2008). In fact a single comparison of radial perturbations, using three signed latitudes, gives counterexamples for every positive continuous nonincreasing radial density in every dimension at least five. The central-section order is exact under every common dilation and survives radial truncation. Thus the Gaussian comparison holds exactly in dimensions two through four among positive dimensions.
+We prove that the Gaussian dilation Busemann–Petty comparison fails in dimensions five and six, answering the question of V. Milman and Artem Zvavitch (2006/2008). In fact a single comparison of radial perturbations, using three signed latitudes, gives counterexamples for every positive continuous nonincreasing radial density in every dimension at least five. The central-section order is exact under every common dilation and survives radial truncation. Thus the Gaussian comparison holds exactly in dimensions two through four among positive dimensions.
 
 ## The question
 
@@ -185,21 +185,21 @@ Cylinder perturbations in the ordinary volume problem go back to Giannopoulos (1
 
 ## Verification
 
-The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/8605171482942c94f9a3f20bb0693945a9dc86cb/results/geometry/milman-zvavitch-gaussian-dilation-busemann-petty/lean) verifies the explicit three-latitude kernel, ordinary normalized smooth bumps and sign-separated radii, actual symmetric convex body and hyperplane representations, the finite-difference volume reversal, all weighted dilation and ordinary truncation comparisons, and the final small common-scale argument. It also checks the normalization and log-concavity of the Gaussian specialization, the reduction of the low-dimensional cases to the ordinary Gaussian theorem, and the dimension-one failure. It uses three established mathematical inputs: ordinary polar integration and angular coordinate-density formulas on the Euclidean spheres and their central equators (given in the proof), smooth positive-curvature approximation, radial power perturbation and positive-dilation preservation (Schneider 1993; Zvavitch 2005; the elementary curvature scaling rule), and the ordinary Gaussian Busemann–Petty theorem in dimensions two through four (Zvavitch 2004). They enter as explicit theorem arguments, not additional conjectural premises.
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/8605171482942c94f9a3f20bb0693945a9dc86cb/results/geometry/milman-zvavitch-gaussian-dilation-busemann-petty/lean) verifies the three-latitude kernel, normalized smooth bumps, sign-separated radii, actual bodies and hyperplanes, volume reversal, all dilation and truncation comparisons, the small common scale, Gaussian normalization and log-concavity, low-dimensional reduction and dimension-one failure. Its three established inputs are polar integration and angular density formulas (given above), smooth positive-curvature approximation, radial power perturbation and positive-dilation preservation (Schneider 1993; Zvavitch 2005; the elementary curvature scaling rule), and the ordinary Gaussian Busemann–Petty theorem in dimensions two through four (Zvavitch 2004). They enter as explicit theorem arguments, not additional conjectural premises.
 
-Mathlib already formalizes polar decomposition via [the measure-preserving unit-sphere product homeomorphism](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean#L138-L144). The present development retains the explicit polar and angular formula interface rather than deriving the entire interface from that earlier formalization. The earlier theorem is a classical input, not a solution of the dilation problem.
+Mathlib already formalizes polar decomposition via [the measure-preserving unit-sphere product homeomorphism](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean#L138-L144). We retain the explicit polar and angular formula interface rather than deriving it from this classical input; it does not solve the dilation problem.
 
 ## AI Usage
 
-OpenAI Dot developed the three-latitude construction, the exact nonlinear comparison for every dilation and the common small-scale reversal. In the revised proof it uses explicit coefficients, one-sided smoothing and a finite-difference volume estimate.
+OpenAI Dot developed the three-latitude construction, exact dilation comparison and small-scale reversal, and revised and formalized the proof.
 
 ## AI Reviewers
 
-A separate AI research reviewer checked the original kernel and smoothing argument, the weighted comparison, and the original question. A subsequent independent AI reviewer checked the replacement estimates, the exact classical inputs and geometric scope, and replayed all fifteen Lean modules. No human expert review is claimed.
+Independent AI reviewers checked the original and revised proofs, source scope and classical inputs, and replayed all fifteen Lean modules. No human expert review is claimed.
 
 ## Revision history
 
-The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/geometry/milman-zvavitch-gaussian-dilation-busemann-petty/note.pdf) used endpoint derivatives, two-sided smoothing and a derivative for the volume comparison. The present proof uses explicit inequalities, one-sided bumps and a finite-difference estimate instead, retaining the same construction. The original wording "dimensions at most four" is clarified to mean the conventional range $2\le n\le4$; the dimension-one comparison fails trivially. The original open dimensions five and six and all $n\ge5$ conclusions are unchanged.
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/geometry/milman-zvavitch-gaussian-dilation-busemann-petty/note.pdf) used derivatives and two-sided smoothing. This revision uses explicit inequalities and one-sided bumps, and clarifies the affirmative range $2\le n\le4$; dimension one fails trivially. All $n\ge5$ conclusions are unchanged.
 
 ## References
 
