@@ -1,195 +1,117 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\hypersetup{pdftitle={Bipartite Blocks Refute the Compulsive Gambler Conjecture},
-  pdfauthor={Alexey Kravatskiy}}
+\usepackage{xcolor}
+\def\slopnotenumber{1582}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Bipartite Blocks Refute the Compulsive Gambler Conjecture (2014)},pdfauthor={Alexey Kravatskiy}}
 \title{Bipartite Blocks Refute the Compulsive Gambler Conjecture (2014)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{26 December 2026}
-\newtheorem{theorem}{Theorem}
+\date{First published 26 December 2026; revised 31 December 2026}
+\AddToHook{env/abstract/end}{\rightskip=0pt plus 1.5em\relax\parfillskip=0pt plus .62\linewidth\relax\par}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Aldous, Lanoue and Salez conjectured that the maximal limiting
-density of ultimately solvent agents on connected \(r\)-regular
-graphs is asymptotic to \(2/r\).
-We refute this by connecting complete bipartite blocks.
-An exact integer recurrence for the twenty lowest initial ranks
-gives a density strictly greater than \(2.13/r\) asymptotically.
+We refute Aldous, Lanoue and Salez's 2014 conjecture that the largest asymptotic density of ultimately solvent agents on connected $r$-regular graphs is $2/r$. By connecting complete bipartite blocks and counting protected vertices of low initial rank, we obtain a normalized limiting lower bound greater than $2.1356$.
 \end{abstract}
 
-\section{Original question}
-In the standard compulsive gambler process \cite{als2014,als2015},
-every vertex of a graph initially holds one unit of money.
-Equal-rate independent Poisson meeting processes run along edges.
-When two solvent agents meet, one wins the other's entire fortune,
-with probability proportional to one's own fortune. Broke agents
-remain broke. Write \(\rho(G)\) for the expected number of
-ultimately solvent vertices divided by \(|V(G)|\), and set
+\section{The question}
+In the standard compulsive gambler (CG) process, the vertices of a connected simple graph each start with one unit of money. The edges carry independent Poisson meeting processes of rate one. When two solvent vertices meet, one takes their combined fortune, with probabilities proportional to their current fortunes. A vertex that loses its money remains broke. Let $T$ be the terminal set of solvent vertices, and put $\rho(G)=\mathbb E|T|/|V(G)|$. Aldous, Lanoue and Salez~\cite[Proposition~3.2]{als} define
 \[
  a^*(r)=\sup_{(G_{n,r})}\limsup_{n\to\infty}\rho(G_{n,r}),
 \]
-where the sequences consist of connected simple \(r\)-regular
-graphs on \(n\) vertices (admissible \(n\)).
-Immediately after Proposition~3.2, Aldous, Lanoue and Salez ask:
+where the supremum is over sequences of connected simple $r$-regular graphs on $n$ vertices, at admissible orders $n>r$ with $nr$ even. Their Corollary~3.5 gives a density asymptotic to $2/r$ for locally tree-like graphs. They ask whether this is optimal:
 \begin{slopquestion}
 \textquotedblleft{}We conjecture that in fact
-\(a^*(r)\sim 2/r\) as \(r\to\infty\).\textquotedblright
-\slopquestionsource{\href{https://arxiv.org/pdf/1406.1214v1\#page=14}
- {Aldous--Lanoue--Salez, p.~14 (2014)}}
+$a^*(r)\sim 2/r$ as $r\to\infty$, in other words that locally tree-like graphs are asymptotically extremal for this problem.\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1406.1214v1\#page=14}{Aldous--Lanoue--Salez, p.~14 (2014)}, repeated after Proposition~3.2, p.~12 of the published article.}
 \end{slopquestion}
-Their Proposition~3.2 establishes the lower bound
-\(a^*(r)\ge (2-o(1))/r\) using locally tree-like graphs.
-The conjecture is repeated on p.~12 of the published article.
 
-\section{Refutation}
-\begin{theorem}
-For the quantity above,
-\[
- \liminf_{r\to\infty}r\,a^*(r)
- \ge \frac{4468600519800}{2\cdot 2^{20}\cdot 10^6}
- > 2.13.
-\]
-Thus the conjecture is false.
+\begin{theorem}\label{main}
+For the standard equal-rate CG process,
+\begin{align*}
+ \liminf_{r\to\infty} r a^*(r)&\geq \frac{88606906433}{41489280000}\\
+ &=2.135657847834428\ldots\\
+ &>2.1356>2.
+\end{align*}
+In particular, $a^*(r)\sim 2/r$ is false. We do not determine the optimum, nor address the separate generating-function question of Section~3.2 of the source.
 \end{theorem}
-\begin{proof}
-\medskip\noindent\textbf{Priority elimination.}
-In the equivalent token construction of \cite[Corollary~2.5]{als2015},
-initially randomly permute distinct token ranks among the vertices,
-independently of the clocks. At a meeting of two solvent vertices,
-the owner of the smaller token wins all tokens. Each solvent
-vertex continues to hold its original token as its smallest:
-this is an immediate induction over meetings.
-Thus the status process can be viewed as an elimination process
-with fixed vertex priorities, deleting the larger rank at each
-meeting of two surviving vertices.
 
-In particular, suppose \(U\) is a set of vertices such that
-each vertex of \(U\) has smaller initial rank than every
-neighbor outside \(U\). Exterior meetings cannot delete a
-vertex of \(U\). Since other meetings affect its status only
-through surviving endpoints within \(U\), the status process
-on \(U\) agrees pathwise with elimination on the induced
-graph \(G[U]\) with its original clocks. This follows by
-induction over meetings on each bounded time interval,
-and then holds at absorption as well.
+\section{Protected vertices}\label{protected-vertices}
+A complete bipartite block allows several early-ranked vertices of the same colour to protect later vertices by eliminating their opponents first. We count only such sufficient survival events. Switching one edge per block preserves regularity, and at large degree a fixed prefix of the lowest ranks is unlikely to contain a connector. Its colour word is asymptotically fair. This reduces the problem to finite sums of survival probabilities.
 
-\medskip\noindent\textbf{A finite rank-word calculation.}
-Given a binary word \(w=(w_0,\ldots,w_{m-1})\), take a complete
-bipartite graph between positions of different bits. Use
-the word order as increasing initial rank and independent
-equal-rate edge meetings. Let \(g(w)\) be its mean
-terminal number of survivors, conditional on this rank word.
-Write \(a,b\) for the respective numbers of zeros and ones.
-For \(ab=0\), \(g(w)=m\). Otherwise the next active edge
-is uniform among the \(ab\) surviving cross pairs, by the
-strong Markov property of the Poisson clocks.
-If it joins positions \(i<j\), position \(j\) is deleted.
-The future process on the ordered remaining vertices again
-has equal meeting rates. Consequently
-\[
- g(w)=\frac{1}{ab}
- \sum_{\substack{0\le i<j<m\\w_i\ne w_j}}g(w\setminus j),
- \qquad ab>0.
-\]
-Here \(w\setminus j\) is the word with position \(j\) removed.
+Use the token construction of Aldous, Lanoue and Salez~\cite[Corollary~2.5, p.~8]{als} (Corollary~2.4, p.~9 of arXiv v1). Initially assign a uniformly random permutation of distinct tokens, independently of the meeting clocks. At a meeting of solvent vertices the vertex holding the lower-ranked token wins the two piles. By induction the minimum of any nonempty pile remains its owner's initial token: if \(a\) wins against \(b\), the minimum of the union is the smaller initial token of \(a\). Hence order the vertices by increasing initial rank and orient each graph edge from its lower to its higher endpoint. At the meeting, delete the higher endpoint if the lower endpoint is still present. A deleted vertex never returns; a repeated meeting of an edge already used cannot delete anyone, because the first meeting either eliminated one endpoint or found at least one endpoint broke. We can therefore examine only the independent first meeting clocks in increasing order.
 
-The following exact lower certificate uses integers only.
-Set \(S=10^6\), \(q(\varnothing)=0\), \(q(w)=mS\) if
-\(ab=0\), and otherwise
-\[
- q(w)=\left\lfloor
- \frac{\sum_{i<j:\,w_i\ne w_j}q(w\setminus j)}{ab}
- \right\rfloor .
-\]
-Induction on length gives \(q(w)\le Sg(w)\).
-For a fair independent binary word \(W_m\) of length \(m\),
-\[
- \mathbb E g(W_m)\ge \frac{1}{2^mS}
-       \sum_{w\in\{0,1\}^m}q(w).
-\]
-Evaluating the sum exactly with the recurrence gives
-\[
- \sum_{w\in\{0,1\}^{20}}q(w)=4468600519800,
- \qquad \mathbb E g(W_{20})>4.26.
-\]
-For a compact implementation, encode words by binary integers
-with the lowest rank at the least significant bit.
-For deletion of \(j\) with \(j\) fixed, its summand is repeated
-exactly as many times as there are earlier bits opposite
-to bit \(j\). This allows \(O(m2^m)\) arithmetic and
-\(O(2^m)\) memory through length \(m\).
-The conclusion uses the exact integer inequality, not
-estimated probabilities.
+Suppose a vertex \(y\) has the following protection property. For every edge from an earlier vertex \(i\) to \(y\), there is an edge from a known terminal survivor \(a\) to \(i\) whose clock precedes the \(i,y\) clock. Then \(y\) survives. Indeed, \(a\) is still present at its meeting with \(i\), so \(i\) cannot be present when it could delete \(y\).
 
-\medskip\noindent\textbf{Connected regular graphs.}
-For \(r\ge20\) and \(B\ge3\), take \(B\) disjoint copies of
-\(K_{r,r}\). In block \(i\), choose one distinguished edge
-\(a_ib_i\), delete it, and add \(a_ib_{i+1}\) with block indices
-read modulo \(B\). The resulting graph is connected, simple,
-and \(r\)-regular, on \(2rB\) vertices.
+We apply this to the first \(m\) ranks in a complete bipartite block, assuming none of these vertices is a connector to other blocks. Then every lower-rank neighbour of any chosen vertex is among the first \(m\). Let \(w_0,\dots,w_{m-1}\in\{0,1\}\) record their sides. If the word begins with exactly \(l\) copies of one colour \(c\), the vertices of that run all survive: no lower-ranked opponent can delete them. Call them the roots \(R\).
 
-Fix \(m=20\). Let \(U_i\) be the \(m\) vertices with lowest
-initial ranks within block \(i\). Let \(E_i\) be the event
-that neither of its distinguished endpoints is in \(U_i\).
-The local rank order is a uniform random permutation, so
-\[
- \mathbb P(E_i)=\frac{(2r-2)_m}{(2r)_m}\longrightarrow1,
-\]
-where \((v)_j=v(v-1)\cdots(v-j+1)\).
-On \(E_i\), each vertex of \(U_i\) has no exterior-block
-neighbor and has smaller rank than every vertex of the
-block outside \(U_i\). Priority elimination on \(U_i\)
-therefore agrees with the full graph, regardless of the
-remaining priorities and clocks. Write \(W_{r}\) for its
-word of bipartite colors in increasing rank order.
-Conditional on \(E_i\), it is a sample without replacement
-from \(r-1\) vertices of each color; every fixed word \(w\)
-with color counts \(a,b\) thus has probability
-\[
- \mathbb P(W_r=w\mid E_i)
- =\frac{(r-1)_a(r-1)_b}{(2r-2)_m}
- \longrightarrow 2^{-m}.
-\]
-It follows from the rank-word calculation that the expected
-terminal count in block \(i\) is bounded below by
-\(\mathbb P(E_i)\mathbb E[g(W_r)\mid E_i]\).
-This bound is uniform in \(B\) and requires no independence
-between different blocks. Summing and dividing by \(2rB\),
-then taking \(B\to\infty\), gives
-\[
- r\,a^*(r)\ge
- \tfrac12\mathbb P(E_i)\mathbb E[g(W_r)\mid E_i].
-\]
-The block sizes form a permissible subsequence; if a graph is
-required for every other admissible \(n\), any connected
-\(r\)-regular circulant at that size suffices for the limsup.
-Now let \(r\to\infty\), with \(m\) fixed. The finite-word
-convergence and integer certificate give the claimed bound.
-\end{proof}
+For a later vertex \(y\) of colour \(c\), require for each earlier opposite vertex \(i\) that the first edge to meet among the \(l\) edges from \(i\) to \(R\) and its edge to \(y\) is one of the edges toward \(R\). Each such race has probability \[
+ q_l=\frac{l}{l+1}.
+\] It ensures \(y\)'s survival by the protection property. For distinct opponents the sets of edges in these races are disjoint, since one endpoint always has the opposite colour and the other has colour \(c\). Thus the races are independent. If there are \(b\) earlier opponents, the sufficient event has probability \(q_l^b\). We call this the baseline event. It is not asserted to be necessary for survival.
 
-\section{Related Work}
-The token representation is due to the original authors,
-and their proof of Lemma~3.1 already connects complete-graph
-blocks by cyclic edge switches. We adapt this construction
-to complete bipartite blocks, where the small rank-word
-subsystem can retain more survivors than the locally
-tree-like constant allows.
-We do not determine the exact maximum of \(a^*(r)\);
-nor is the separate Galton--Watson generating-function
-question of Section~3.2 the subject of this note.
+To improve the baseline, the same argument permits an additional protected survivor to act as a new root. Suppose the initial run of length \(l\) is followed by \(k\ge1\) opposite vertices \(A\), followed by vertex \(J=l+k\) of colour \(c\). Require that \(J\)'s baseline event holds. Then \(J\) survives. For a further vertex \(y>J\) of colour \(c\), require that every \(i\in A\) meets \(R\) before both its edges to \(J\) and \(y\), and that every opposite vertex between \(J\) and \(y\) first meets a member of \(R\cup\{J\}\) before its edge to \(y\). This again protects \(y\).
+
+Let \(b\) count the opponents strictly between \(J\) and \(y\). Put \(p_l=l/(l+2)\). The improved event has probability \(p_l^kq_{l+1}^b\), since the first \(k\) opponent rows have two blocker edges and the later \(b\) rows have \(l+1\) possible killers.
+
+For the joint baseline event for \(J,y\), combine the two races in each row \(i\in A\): their intersection says that the first edge to meet among its edges to \(R,J,y\) is one toward \(R\). The later opponent rows are separate, so the joint baseline probability is \(p_l^kq_l^b\). This event is contained in the improved event. Subtracting it gives a gain event of probability
+\[
+ p_l^k(q_{l+1}^b-q_l^b).\tag{1}\label{eq:gain}
+\]
+On the improved event \(J\)'s baseline event is true, so the gain event is disjoint from the baseline event for \(y\). Both events guarantee survival. All statements apply to a finite prefix, even with arbitrary exterior clocks and ranks.
+
+\section{Average over finitely many colour positions}\label{average-over-finitely-many-colour-positions}
+
+Fix an integer \(N\ge0\), and take \(m=N+16\). First consider independent fair bits. We count finitely many positive contributions, using cutoffs sufficient for the required strict improvement. For the baseline retain initial run lengths \(1\le l\le11\). Count the \(l\) root vertices and estimate baseline survival for the \(N\) vertices at positions \(l+1+j\), \(0\le j<N\). Use only those of colour \(c\). For the gain additionally require \(1\le l\le5\), \(1\le k\le4\), and consider the \(N\) positions \(l+k+1+j\). The choice of \(m\) leaves enough positions for every target: even the largest baseline index is at most \(N+11\), and the largest gain index is at most \(N+9\). The initial run and its colour, and, when needed, the first return to that colour, are uniquely determined by the word. Within each family all counted vertices are distinct, roots are strictly earlier than the other targets, and a gain event and baseline event for the same vertex cannot coincide by \eqref{eq:gain}. Thus the sum of the root, baseline, and gain indicators is bounded by the actual number of terminal survivors. This also applies if the two target windows overlap or one ends earlier than the other.
+
+The probability of an initial run of length \(l\), allowing either initial colour, is \(2^{-l}\). Conditional on this run, a prospective baseline target has the required colour with probability \(1/2\), the opposite vertex immediately after the roots contributes a factor \(q_l\), and each of the \(j\) intervening bits contributes in expectation \[
+ t_l=\frac{1+q_l}{2}.
+\] Consequently the finite mean baseline contribution, including roots, is \[
+ B_N=\sum_{l=1}^{11}2^{-l}
+ \left(l+\frac{q_l}{2}\sum_{j=0}^{N-1}t_l^j\right).
+\] The two-run prefix (the \(l\) roots, \(k\) opponents, and \(J\) of the root colour) has probability \(2^{-l-k}\). Conditional on it, the target bit again has probability \(1/2\) of matching the roots. Averaging \eqref{eq:gain} over the intervening \(j\) bits yields \[
+ D_N=\sum_{l=1}^{5}\sum_{k=1}^{4}2^{-l-k}\frac{p_l^k}{2}
+          \sum_{j=0}^{N-1}\big(t_{l+1}^j-t_l^j\big).
+\] These are finite sums; in particular no statement about a process on an infinite ranked graph is required.
+
+As \(0<t_l<1\) and \(1/(1-t_l)=2(l+1)\), the geometric series gives \[
+ \lim_{N\to\infty} B_N=\sum_{l=1}^{11}2^{-l}\,2l=\frac{4083}{1024},
+ \qquad
+ \lim_{N\to\infty} D_N=\sum_{l=1}^{5}\sum_{k=1}^{4}2^{-l-k}\left(\frac{l}{l+2}\right)^k
+ =\frac{11783412241}{41489280000}.
+\] The second expression follows because the difference of the two limiting geometric sums is \(2(l+2)-2(l+1)=2\). The sum of these two exact rational numbers is \[
+ C=\frac{88606906433}{20744640000}.
+\] All inequalities and the final finite rational comparison are exact.
+
+\section{Transfer to connected regular graphs}\label{transfer-to-connected-regular-graphs}
+
+For degree \(r\ge2\) and \(B\ge3\), arrange \(B\) copies of \(K_{r,r}\) in a circle. In block \(i\), select one edge \(a_i b_i\), delete it, and add \(a_i b_{i+1}\) (cyclic indices). The vertices \(a_i,b_i\) are the connectors. This is a simple connected \(r\)-regular graph of order \(2rB\): every connector loses and gains exactly one incident edge, each complete bipartite block minus one edge remains connected because \(r\ge2\), and the switched edges join consecutive blocks. (The same construction works for \(B=1,2\), but large \(B\) is enough.) This is the bipartite version of the cyclic switching idea of Aldous, Lanoue and Salez~\cite[Lemma~3.1, pp.~10--11]{als}.
+
+Fix \(N\) and \(m=N+16\) with \(m\le2r\). The first \(m\) local ranks are uniform ordered samples without replacement from the \(2r\) vertices of each block, independently of clocks. A word with \(u\) zeros and \(v=m-u\) ones, together with the event that the prefix avoids its two connectors, has probability \[
+ \frac{(r-1)_{\underline u}(r-1)_{\underline v}}{(2r)_{\underline m}},       \tag{2}\label{eq:weight}
+\] where the underline denotes the falling factorial. Indeed, select distinct allowed labels in each colour's indicated positions, giving the numerator; there are \((2r)_{\underline m}\) ordered selections in total. For fixed \(m\), \eqref{eq:weight} tends to \(2^{-m}\) as \(r\to\infty\), by dividing each factorial by the corresponding power of \(r\). On this event the protection proof applies to the actual block in the switched graph. Let \(H_{r,N}\) denote the sum over the finitely many words of \eqref{eq:weight} times the conditional lower score from the preceding section, computed using the race probabilities for that word. Off the event of avoiding connectors use the lower bound zero. Then \(H_{r,N}\to B_N+D_N\). Linearity of expectation gives \[
+ \rho(G_{2rB,r})\ \ge\ \frac{H_{r,N}}{2r}
+\] for every such \(B\), with no independence assumption on block counts.
+
+For fixed \(r\), the block orders \(2rB\) tend to infinity. If the sequence in the source must be specified at every admissible order \(n>r\) with \(nr\) even, fill the other sizes by connected circulants: on \(\mathbb Z/n\mathbb Z\), join each vertex to its translates by \(\pm1,\ldots,\pm\lfloor r/2\rfloor\) and, for odd \(r\), to its antipode \(n/2\). The offsets are distinct and nonzero because \(n>r\), are closed under negation, and contain \(1\); the graph is simple, \(r\)-regular and connected. The limsup over all admissible \(n\) is at least the limsup over block orders. Hence \(r a^*(r)\ge H_{r,N}/2\) for every \(r\) large enough for the fixed \(m\).
+
+First take the lower limit as \(r\to\infty\) for this fixed finite prefix, then \(N\to\infty\). We obtain \(\liminf_{r\to\infty}r a^*(r)\ge C/2\), as stated. Neither interchange of random limits nor inter-block independence is used.
+\section*{Verification}
+The \slopformalization{3d8f14492e0c04ea462e3fda2c87d31e878de5f6}{probability-and-statistics/aldous-lanoue-salez-regular-compulsive-gambler} verifies Theorem~\ref{main}, with the standard CG token law and its finite probability consequences as explicit inputs. The hypotheses of the source token law~\cite[Lemma~2.4 and Corollary~2.5, pp.~7--8]{als} hold: a finite connected graph, one initial unit at each vertex, independent rate-one Poisson processes on edges, and a uniform initial token permutation independent of the clocks.
+
+The first meeting clocks have a uniform strict order, by continuity and exchangeability. Assigning independent clocks to unused unordered pairs leaves the true edge order unchanged. Within disjoint groups the earliest labels are independent and uniform, so a group with nonempty killer set $K$ and disjoint blocker set $B$ has a killer first with probability $|K|/(|K|+|B|)$. Restricting the uniform token order to a block gives a uniform permutation of its $2r$ labels; a specified ordered prefix of $m\leq2r$ distinct labels has probability $1/(2r)_{\underline m}$. The formal model takes the expected terminal density of each graph and these established laws as inputs; it does not reconstruct the continuous-time CG process in Lean.
+
+Lean proves the original-token invariant, repeated-edge inactivity, protection and distinctness of surviving targets, sizes and disjointness of clock groups, all gain probabilities, finite-word averages and avoidance sampling, regular graph construction and all-size completion, and the asymptotic inequalities. No survival estimate or extremal bound is assumed.
 
 \section*{AI Usage}
-OpenAI Dot developed the low-rank complete-bipartite
-construction, derived the exact word-deletion recurrence,
-and found and checked the finite integer lower certificate.
+OpenAI Dot developed the construction and formalized the protected-vertex argument.
 
 \section*{AI Reviewers}
-An independent OpenAI research agent checked the source,
-priority-autonomy and connected-block proof, and independently
-replayed the full integer recurrence.
+A separate OpenAI reviewer checked the model against the source, reviewed the proof and replayed all 21 Lean modules on the pinned toolchain. The audited theorems use only standard Lean axioms, relative to the explicit model input above.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{probability-and-statistics/aldous-lanoue-salez-regular-compulsive-gambler}{previous version} used a recurrence to compute the expected number of survivors among the 20 vertices with the lowest initial ranks in each block. We now estimate survival probabilities directly, improving the normalized lower bound from about $2.13079$ to $2.13566$. Lean verifies the new argument, not the previous calculation.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
