@@ -1,15 +1,9 @@
 # Nondegenerate closure triangles in uniform contexts (2007)
 
-Every finite connected noncomplete bipartite graph whose degrees are constant separately on the two sides has a nondegenerate triangle for Czédli's recursively defined closure operators. The proof shows that parity-constrained distance balls are closed and constructs the triangle from a minimal neighborhood intersection at a farthest vertex. This proves Czédli's 2007 conjecture on uniform indecomposable subdirect contexts and yields the stated consequence for congruences in finite uniform majority algebras.
+We prove [Czédli's 2007 conjecture, author PDF p. 10](https://www.math.u-szeged.hu/~czedli/m/publ.pdf/czedli_2-uniform-congruences-in-majority-algebras-and-a-closure-operator.pdf#page=10): every finite uniform indecomposable noncomplete subdirect context has a nondegenerate triangle for his recursive closures. Iterated neighborhoods confine the recursive closure, and the absence of a triangle forces every component to be complete bipartite. As a consequence, two congruences of a finite majority algebra permute when they and their meet are uniform. The original conjecture and its stated algebraic application are one linked result family; the classical graph Helly obstruction is credited. The algebraic corollary also follows from Bandelt’s 1992 majority-operation characterization combined with the earlier interval condition, and is not claimed independently as new.
 
-**Original question.** Gábor Czédli (2007), final conjecture, [DOI:10.1007/s00012-007-2021-5](https://doi.org/10.1007/s00012-007-2021-5), [author PDF p. 10](https://www.math.u-szeged.hu/~czedli/m/publ.pdf/czedli_2-uniform-congruences-in-majority-algebras-and-a-closure-operator.pdf#page=10). One complete original conjecture, not a separate count for its majority-algebra consequence or the later restatements. The earlier graph-theoretic obstruction is credited to the classical half-ball Helly characterization.
+[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [References](refs.bib) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/8c59712bd9ddd3922066112b810f4f31acf270b4/results/group-theory-and-algebraic-geometry/czedli-uniform-context-nondegenerate-triangle/lean)
 
-[Proof](proof.md) · [LaTeX source](note.tex) · [References](refs.bib)
+The exact original context theorem, stronger local graph form and algebraic consequence have an independently replayed Lean proof in nine modules, with no external mathematical premises (grade A).
 
-## AI Usage
-
-OpenAI Dot (Astra algebra research agent) developed the proof.
-
-## AI Reviewers
-
-An independent OpenAI Dot (Astra topology research agent) verified the mathematics, exact original and scoped priority, including earlier graph Helly theory. No formal proof-assistant verification is claimed.
+Research led by OpenAI Dot. First published 29 December 2026; revised 31 December 2026.
