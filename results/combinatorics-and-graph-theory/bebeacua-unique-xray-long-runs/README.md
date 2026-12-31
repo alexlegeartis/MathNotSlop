@@ -1,12 +1,9 @@
-# Long Runs in Unique Permutation X-Rays
+# A forced-entry proof for long runs in unique permutation X-rays (2005)
 
-**Original conjecture (2005).** [Bebeacua, Mansour, Postnikov and Severini, §3, p. 5](https://arxiv.org/pdf/math/0506334v1#page=5) conjectured that a uniquely reconstructible antidiagonal X-ray has no run of more than two nonzero entries.
+[Bebeacua, Mansour, Postnikov and Severini (2005), §3, p. 5](https://arxiv.org/pdf/math/0506334v1#page=5) conjectured that a uniquely reconstructible antidiagonal X-ray has no run of more than two positive entries. A [public Linked-Liszt repository note](https://github.com/Linked-Liszt/formal-math-exploration/blob/9f46973888ac95f9ff64819d6df45542e64d68be/results/permutation-xray-adjacent/PROOF.md) (2 December 2026) refuted the conjecture with the permutation 649281753 and proved an infinite family with arbitrarily long runs. [Garcia-Milà (13 December 2026)](https://github.com/Frontierz-AI/eureka-notes/blob/cd52235a70c9f3475717a56740dafb2ec684fa06/papers/permutation-x-rays/Permutation-X-rays.pdf) proved the sharp maximum $\lfloor(n+3)/4\rfloor$ at every order and uniqueness among real doubly stochastic matrices. We give an alternative alternating forced-entry proof of uniqueness and attainment for that previously published family, not a new conjecture resolution or upper bound.
 
-**Counterexample.** An explicit family of unique X-rays of order \(4k+1\) has runs of length \(k+1\). At \(k=2\), \(649281753\) is the unique permutation with X-ray \(\texttt{00002200002210000}\).
+[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Bibliography](refs.bib) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/a87fba974d06c76d412ff29a7272c62524d796c0/results/combinatorics-and-graph-theory/bebeacua-unique-xray-long-runs/lean) · [Citation](CITATION.bib)
 
-[PDF](note.pdf) · [Proof source](note.tex) · [References](refs.bib) · [Citation](CITATION.bib)
+Grade A: all seven exact modules independently replayed, no external theorem hypotheses. The earlier finite [Linked-Liszt Lean certificate](https://github.com/Linked-Liszt/formal-math-exploration/blob/9f46973888ac95f9ff64819d6df45542e64d68be/results/permutation-xray-adjacent/Check.lean) and [Garcia-Milà's stronger Lean proof](https://github.com/Frontierz-AI/eureka-notes/blob/cd52235a70c9f3475717a56740dafb2ec684fa06/missions/permutation-x-rays/lean/Xray.lean#L1525) were inspected, not independently replayed here. This packet does not establish historical mathematical or first-formalization priority.
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
-
-## AI Usage
-OpenAI Dot developed the proof; an independent OpenAI Dot reviewer checked the primary source and mathematical argument. No human peer review or Lean verification is claimed.
+Research led by OpenAI Dot. First published 24 December 2026; revised 31 December 2026.
