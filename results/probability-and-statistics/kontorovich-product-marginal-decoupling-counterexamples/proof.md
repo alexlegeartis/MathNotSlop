@@ -1,164 +1,156 @@
-# Original questions
+# Failure of Product-Marginal Decoupling for Short-Range Dependent Binary Sequences (2007)
 
-Alexey Kravatskiy
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 29 December 2026; revised 31 December 2026
 
-Research led by OpenAI Dot.
-
-
-Leonid Kontorovich, *Measure Concentration of Strongly Mixing Processes with Applications*, Ph.D. thesis, Carnegie Mellon University, technical report CMU-ML-07-104, May 2007. Author's full thesis https://www.cs.bgu.ac.il/~karyeh/thesis.pdf . Exact original pages: printed 51 (PDF59), Conjecture 4.3.2 https://www.cs.bgu.ac.il/~karyeh/thesis.pdf#page=59; repeated in §6.2 printed 68 (PDF76), with another explicitly conjectured inequality (6.1) https://www.cs.bgu.ac.il/~karyeh/thesis.pdf#page=76. Source title page dated May 2007, §3.2.1 printed 23/PDF31 equations (3.13)–(3.16) define the mixing coefficients and matrix.
-
-The first conjecture literally reads
+## Abstract
+Both product-marginal comparisons proposed by Kontorovich in 2007 fail even for full-support binary laws formed by independent copies of one fixed pair distribution. The mixing matrix has maximum row sum $3/2$ in every positive even dimension. A nonnegative $1$-Lipschitz function has expectation growing linearly under the dependent law but tending to zero under the product of its marginals. An event with dependent probability tending to one has product probability tending to zero, refuting the lower side of the proposed probability-ratio comparison. Its upper side holds with constant $2$.
 
 
+## The questions
+Let $\mu$ be a probability law on words of length $n$ over a finite alphabet $\Omega$, let $\nu$ be the product of its one-coordinate marginals, and write $\Delta_n$ for the mixing matrix defined below. In Conjecture 4.3.2 of his 2007 thesis, Leonid Kontorovich ([2007 thesis](https://www.academia.edu/3003469/Measure_Concentration_of_Strongly_Mixing_Processes_with_Applications); p. 51) asks whether
 $$
-\sum_{x\in\Omega^n}\mu(x)\varphi(x)
-     \le 1+\|\Delta_n(\mu)\|_\infty
-                  \sum_{x\in\Omega^n}\widetilde\mu(x)\varphi(x),
- \tag{C4.3.2}
+ \mathbb E_\mu\varphi\le 1+\|\Delta_n(\mu)\|_\infty\mathbb E_\nu\varphi
+\tag{1}
 $$
-
-
-where $\mu$ is arbitrary on $\Omega^n$, $\widetilde\mu$ is the independent product with the same coordinate marginals, and $\varphi:\Omega^n\to[0,\infty)$ is 1-Lipschitz for the unnormalized Hamming metric. The PDF layout establishes that the $1$ is **additive**, not a factor multiplying the product expectation. The source conjecture is repeated in §6.2 with the same expression.
-
-The immediately succeeding conjecture is, for an event $A\subseteq\Omega^n$ with $\mu(A)\ge1/2$,
-
-
+for every nonnegative $\varphi$ that is $1$-Lipschitz for the Hamming distance (the number of differing coordinates). The source specifies
+> “1-Lipschitz with respect to the unnormalized Hamming metric.”
+Here the $1$ in (1) is an additive term, not part of the multiplier. Section 6.2 restates this conjecture and also proposes, for every event $A$ with $\mu(A)\ge1/2$,
 $$
-(c_0\|\Delta_n(\mu)\|_\infty)^{-1}
- \le \frac{\widetilde\mu(A)}{\mu(A)}
- \le c_0\|\Delta_n(\mu)\|_\infty,
- \tag{6.1}
+ (c_0\|\Delta_n(\mu)\|_\infty)^{-1}\le\frac{\nu(A)}{\mu(A)}
+ \le c_0\|\Delta_n(\mu)\|_\infty .
+\tag{2}
 $$
+This is Eq. (6.1), p. 68 of [Kontorovich (2007)](https://www.academia.edu/3003469/Measure_Concentration_of_Strongly_Mixing_Processes_with_Applications), with a proposed universal $c_0\approx2$. The finite binary subclass suffices to refute both proposals. The report is listed in the [CMU dissertation catalogue](https://www.ml.cmu.edu/research/phd-dissertations).
 
-
-for a universal constant $c_0$ (the source suggests approximately 2).
-
-We disprove both for full-support binary laws whose mixing matrix has maximum row sum exactly $3/2$ in every even dimension. A single fixed law on a pair, independently repeated, suffices; no increasingly deterministic dependence is needed. This is a response to the stated general decoupling claims, not to the subsequent special application to Rademacher averages (Eq. 4.52), not a claim that the source's earlier concentration theorem fails, nor a proof about other conjectures in Chapter 6.
-
-## Mixing coefficients
-
-For a vector of random variables $X=(X_1,\dots,X_n)$ on $\Omega^n$, write $X_a^b=(X_a,\dots,X_b)$ and, for $i<j$, define
-
-
+## Mixing matrix and result
+Let $X=(X_1,\ldots,X_n)$ have law $\mu$, with $X_a^b=(X_a,\ldots,X_b)$. For $i<j$ define
 $$
-\bar\eta_{ij}
-  =\max_{y\in\Omega^{i-1},\,a,b\in\Omega}
-     \left\|\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=a)
-       -\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=b)\right\|_{\mathrm{TV}}.
+ \bar\eta_{ij}=\max_{y,a,b}
+ \left\|\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=a)
+       -\mathcal L(X_j^n\mid X_1^{i-1}=y,X_i=b)\right\|_{\mathrm{TV}},
 $$
-
-
-The norm is total variation of two probability measures, equal to one-half the sum of absolute differences of masses on a finite set. Every conditioning event below has positive mass. The upper triangular matrix $\Delta_n$ has unit diagonal, entries $\bar\eta_{ij}$ above the diagonal, and zero entries below it. Its $\ell^\infty$ operator norm is the largest row sum,
-
-
+where the maximum is over a common prefix $y\in\Omega^{i-1}$ and values $a,b\in\Omega$ with positive conditioning probability. Here $\mathcal L$ denotes law and total variation is half the sum of absolute differences of masses. For the full-support laws below every such conditioning event is positive. The mixing matrix $\Delta_n$ has unit diagonal, the entries $\bar\eta_{ij}$ above the diagonal, and zero entries below it. Its $\ell^\infty$ operator norm is the largest row sum:
 $$
-\|\Delta_n\|_\infty=\max_i (1+\sum_{j>i}\bar\eta_{ij}).
+ \|\Delta_n\|_\infty=\max_{1\le i\le n}\left(1+\sum_{j>i}\bar\eta_{ij}\right).
 $$
+These are the definitions in Eqs. (3.13)–(3.16), p. 23 of [Kontorovich (2007)](https://www.academia.edu/3003469/Measure_Concentration_of_Strongly_Mixing_Processes_with_Applications). The source omits the last row in the maximum, which makes no difference for $n\ge2$ because every row sum is at least one and the last is one. The independent-block property is already in Lemma 3.2.1(c), p. 24.
 
-
-These are thesis Eqs. (3.13)–(3.16). The source's Lemma 3.2.1(c), p. 24, already observes that the mixing matrix of independent blocks is block diagonal.
-
-## A fixed pair distribution
-
-For each integer $m\ge1$ set $n=2m$ and $\Omega=\{0,1\}$. Let the pairs $(X_{2r-1},X_{2r})$, $1\le r\le m$, be mutually independent, each with the probabilities
-
-
+**Theorem.**
+For each $m\ge1$, there exist a full-support law $\mu_m$ on $\{0,1\}^{2m}$, its product of marginals $\nu_m$, a nonnegative $1$-Lipschitz function $\varphi_m$, and an event $A_m$ such that $\|\Delta_{2m}(\mu_m)\|_\infty=3/2$ and
 $$
-\mathbb P(0,0)=\mathbb P(1,1)=3/8,\qquad
- \mathbb P(0,1)=\mathbb P(1,0)=1/8.
+\begin{aligned}
+ \mathbb E_{\mu_m}\varphi_m &\ge m/8,& \mathbb E_{\nu_m}\varphi_m&\le me^{-m/32},\\
+ \mu_m(A_m)&\ge1-e^{-m/32},&\nu_m(A_m)&\le e^{-m/32}.
+\end{aligned}
 $$
+The law $\mu_m$ consists of independent copies of the same pair distribution for all $m$. In particular (1) fails even if the additive term and multiplier are replaced by arbitrary finite functions of the mixing norm. No positive universal $c_0$ can satisfy the lower side of (2); its upper side alone holds with $c_0=2$.
 
 
-Let $\mu_m$ denote this joint law. It has full support, and every individual coordinate has the fair Bernoulli marginal. Therefore $\widetilde\mu_m$, as defined in the source, is the uniform product measure on $\{0,1\}^{2m}$.
+*Proof.*
+We construct a pair law with unchanged single-coordinate marginals but a different probability of agreement. Independent repetitions preserve a fixed mixing norm, while the agreement count separates the two joint laws.
 
-We calculate all its mixing coefficients exactly. When $i=2r-1$ and $j=i+1$, conditioning on $X_i=0$ or $1$ changes the probability that the other coordinate in its pair is one from $1/4$ to $3/4$. All later pairs are independent of these histories and have exactly the same distributions in both conditionings. Taking a product with an identical probability measure preserves total variation, as follows directly by summing absolute mass differences over both coordinates. Thus $\bar\eta_{2r-1,2r}=1/2$. If $i=2r-1$ and $j\ge i+2$, the entire suffix consists of later pairs, so its conditional law is unchanged and $\bar\eta_{ij}=0$. For even $i$, all suffix coordinates belong to later independent pairs for every $j>i$, so again all such coefficients vanish. Hence $\Delta_{2m}(\mu_m)$ is the direct sum of $m$ two-by-two blocks
-
-
+For $m\ge1$ put $n=2m$ and take $m$ independent binary pairs $(X_{2r-1},X_{2r})$, $1\le r\le m$, with probabilities
 $$
-\begin{pmatrix}1&1/2\\0&1\end{pmatrix},
- \qquad
- \|\Delta_{2m}(\mu_m)\|_\infty=3/2. \tag{1}
+ P(00)=P(11)=3/8,\qquad P(01)=P(10)=1/8.
+$$
+Write $\mu_m$ for their joint law. All word masses are positive and every coordinate is fair, so $\nu_m$ is uniform on the $2^{2m}$ binary words. The pair law is independent of $m$; marginalizing over any additional whole pairs recovers the shorter law.
+
+Conditioning on an odd coordinate $i=2r-1$ and changing its value from $0$ to $1$ changes the conditional probability of its paired even coordinate being $1$ from $1/4$ to $3/4$. Earlier histories and later pairs do not affect these probabilities. For two laws $u,v$ and the same independent probability factor $w$, total variation is preserved:
+$$
+ \tfrac12\sum_{x,y}|u(x)w(y)-v(x)w(y)|
+ =\tfrac12\sum_x|u(x)-v(x)|.
+$$
+It follows that $\bar\eta_{2r-1,2r}=1/2$, attained by changing the first bit with the preceding prefix fixed. If $j$ lies in a later pair than $i$, the entire suffix is independent of the conditioned prefix, including any partially retained later pair. Thus every other upper-triangular coefficient vanishes. The mixing matrix is the direct sum of $m$ copies of
+$$
+ \begin{pmatrix}1&1/2\\0&1\end{pmatrix},\qquad
+ \|\Delta_{2m}(\mu_m)\|_\infty=3/2.
+\tag{3}
 $$
 
-
-In particular these are restrictions of one infinite sequence with uniformly bounded $\eta$-mixing row norm. The blocks have the same fixed distribution for all $m$.
-
-## Refutation of the additive bound
-
-For $x\in\{0,1\}^{2m}$, let
-
-
+Set
 $$
-S_m(x)=\sum_{r=1}^m \mathbf{1}\{x_{2r-1}=x_{2r}\},
-   \qquad
-  \varphi_m(x)=(S_m(x)-5m/8)_+ ,
+ S_m(x)=\sum_{r=1}^m\mathbf 1_{\{x_{2r-1}=x_{2r}\}},\quad
+ \varphi_m(x)=(S_m(x)-5m/8)_+,\quad
+ A_m=\{x:S_m(x)\ge5m/8\},
 $$
+where $u_+=\max(u,0)$. Changing one bit changes only its own agreement indicator, by at most one. Taking the positive part after subtracting a constant preserves this bound. Hence $\varphi_m$ is nonnegative, $1$-Lipschitz for the Hamming distance, and $0\le\varphi_m\le m\mathbf 1_{A_m}$.
 
-
-where $u_+=\max(u,0)$. Flipping a single coordinate changes only its own pair's agreement indicator, by at most one; consequently $S_m$ is 1-Lipschitz for the unnormalized Hamming distance, by a sequence of single-coordinate flips. The positive-part operation after subtracting a constant is also 1-Lipschitz on the real line. Thus $\varphi_m$ satisfies the exact nonnegative Lipschitz requirement.
-
-Under $\mu_m$, the agreements are independent Bernoulli variables of parameter $3/4$; under $\widetilde\mu_m$, independent Bernoulli variables of parameter $1/2$. In particular $\mathbb E_{\mu_m}S_m=3m/4$. Because $u_+\ge u$,
-
-
+The agreement indicators are independent Bernoulli variables of parameter $3/4$ under $\mu_m$ and $1/2$ under $\nu_m$. Therefore
 $$
-\mathbb E_{\mu_m}\varphi_m\ge 3m/4-5m/8=m/8. \tag{2}
+ \mathbb E_{\mu_m}\varphi_m\ge\mathbb E_{\mu_m}S_m-5m/8=m/8.
 $$
-
-
-The function vanishes unless $S_m>5m/8$ and it is bounded by $m$. Hoeffding's inequality for sums of independent variables taking values in $[0,1]$ gives under $\widetilde\mu_m$
-
-
+In both cases the independent Bernoulli law with agreement parameter $p$ has moment-generating function
 $$
-\mathbb P(S_m\ge 5m/8)\le
-   \exp(-2m(1/8)^2)=e^{-m/32}.
+ \mathbb E_p e^{tS_m}=(1-p+pe^t)^m.
 $$
-
-
- In particular
-
-
+To estimate the probabilities we use the elementary inequalities
 $$
-\mathbb E_{\widetilde\mu_m}\varphi_m\le m e^{-m/32}. \tag{3}
+ \tfrac12+\tfrac12 e^{1/2}\le e^{9/32},\qquad
+ \tfrac14+\tfrac34 e^{-1/2}\le e^{-11/32}.
+\tag{4}
+$$
+Indeed let $T(x)=\sum_{k=0}^6x^k/k!$ and $R(x)=8|x|^7/(7!\cdot7)$. For $|x|\le1$ the exponential series gives
+$$
+ T(x)-R(x)\le e^x\le T(x)+R(x).
+$$
+The absolute tail from term $7$ is bounded by $|x|^7/7!$ times the geometric series with ratio $1/8$, giving $R(x)$. In each inequality (4), subtract the resulting upper bound for the left side from the lower bound for the right side. The two margins are, respectively,
+$$
+ \frac{64247780363}{151526446202880}>0,\qquad
+ \frac{637281518753}{151526446202880}>0.
 $$
 
-
-Together with (1), the right-hand side of (C4.3.2) is at most $1+(3/2)m e^{-m/32}$, tending to $1$; its left-hand side is at least $m/8$. The inequality therefore fails for all sufficiently large $m$. The same example rules out any bound replacing the source's additive term and multiplicative factor by finite functions only of $\|\Delta_n\|_\infty$, independent of dimension: that norm is always $3/2$.
-
-The initial observation that a rare event has radically different probabilities under $\mu$ and $\widetilde\mu$ alone would **not** refute this additive inequality if one used the event indicator as $\varphi$, since the indicator is bounded by one. The positive-part count in this proof is crucial, producing an order-$m$ expectation under $\mu_m$ while retaining the exact Lipschitz constant.
-
-## Refutation of the probability-ratio bound
-
-Set $A_m=\{S_m\ge5m/8\}$. The same bounds give
-
-
+Markov's inequality at $t=1/2$ gives
 $$
-\widetilde\mu_m(A_m)\le e^{-m/32},\qquad
-  \mu_m(A_m)\ge 1-e^{-m/32},
+ \nu_m(A_m)\le e^{-5m/16}(\tfrac12+\tfrac12e^{1/2})^m\le e^{-m/32}.
 $$
-
-
-where the second is Hoeffding's lower-tail bound for $S_m$ of mean $3m/4$. For all sufficiently large $m$, $\mu_m(A_m)\ge1/2$, and
-
-
+Applying it at $t=-1/2$ to the complementary event $S_m<5m/8$ gives
 $$
-\frac{\widetilde\mu_m(A_m)}{\mu_m(A_m)}
-       \le \frac{e^{-m/32}}{1-e^{-m/32}}\longrightarrow0.
+ 1-\mu_m(A_m)\le e^{5m/16}(\tfrac14+\tfrac34e^{-1/2})^m\le e^{-m/32}.
 $$
+Together these estimates yield
+$$
+ 0\le\mathbb E_{\nu_m}\varphi_m\le m\nu_m(A_m)\le me^{-m/32}\longrightarrow0.
+$$
+Thus the right side of (1) is at most $1+(3/2)me^{-m/32}$, tending to $1$, while its left side is at least $m/8$, tending to infinity. More generally, replacing its additive term and multiplier by any finite functions of the mixing norm gives two fixed constants $a,b$ by (3). Eventually $\mathbb E_{\nu_m}\varphi_m\le1$, so $a+b\mathbb E_{\nu_m}\varphi_m\le |a|+|b|$, which is still bounded.
 
+Eventually $\mu_m(A_m)\ge1/2$; for every $m>0$ its mass is positive and
+$$
+ 0\le\frac{\nu_m(A_m)}{\mu_m(A_m)}\le\frac{e^{-m/32}}{1-e^{-m/32}}
+ \longrightarrow0.
+$$
+This violates the lower bound in (2) for every positive $c_0$. Conversely, its upper side always holds with $c_0=2$, since $\nu(A)\le1$, $\mu(A)\ge1/2$, and the mixing norm is at least one.
+□
 
-Since $\|\Delta_{2m}(\mu_m)\|_\infty=3/2$ for every $m$, no fixed $c_0>0$ can satisfy the proposed lower bound. Thus (6.1) is false. Its upper bound alone is trivial with $c_0=2$, since $\widetilde\mu(A)\le1$, $\mu(A)\ge1/2$, and $\|\Delta_n\|_\infty\ge1$; we make no separate claim about that half. This is a linked counterexample to the same thesis's product-marginal decoupling proposal.
+The positive-part count is important: an event indicator cannot by itself violate (1), whose additive term already bounds every indicator.
 
-## Related work and scope
+## Related work
+Our fixed mixing norm uses the independent-block observation of Kontorovich ([2007 thesis](https://www.academia.edu/3003469/Measure_Concentration_of_Strongly_Mixing_Processes_with_Applications); Lemma 3.2.1(c)). The tail estimates are the classical Hoeffding bounds ([1963](https://doi.org/10.1080/01621459.1963.10500830)) for deviations of size $m/8$ in $m$ Bernoulli variables; the direct calculation above gives the same constants. Kontorovich and Ramanan ([2008](https://doi.org/10.1214/07-AOP384)), and Kontorovich and Raginsky ([2017](https://doi.org/10.1007/978-1-4939-7005-6_6)), establish concentration about the actual dependent expectation. Those results are not contradicted here. Kontorovich's construction of processes with prescribed mixing coefficients ([Kontorovich (2008)](https://doi.org/10.1016/j.spl.2008.04.016)) treats a different problem.
 
-These proofs use only independent pairs, the thesis's definition and a classical independent-sum large-deviation inequality. They do not supply a new general mixing theorem, claim to discover block independence, or contradict concentration around the true dependent expectation in the thesis's Theorem 3.3.1. The failure concerns comparison of expectations/probabilities under two different laws with identical one-dimensional marginals. In particular Eq. (4.52), its much more specialized proposed application to empirical Rademacher averages, is not asserted disproved by this test function, and the general nonproduct Talagrand convex-distance inequality (Eq. 6.3) is not resolved.
+Later maximal inequalities of Kontorovich ([2023, revised 2024](https://arxiv.org/abs/2302.14150v3); Propositions 1, 2 and 5) concern expectations of maxima of nonnegative random variables, or equivalently union probabilities for Bernoulli variables, rather than arbitrary Hamming-Lipschitz functions and events. The lower comparisons there use pairwise independence or control of positive covariances. Related work by Blanchard, Cohen and Kontorovich ([2024](https://proceedings.mlr.press/v247/blanchard24a.html); Theorem 1 and Proposition 10) compares empirical binomial processes to their product versions. These are distinct from the universal comparisons refuted here. Our conclusions do not settle the specialized Rademacher comparison (4.52) or the Talagrand-type inequality (6.3) of the thesis.
 
-L. Kontorovich and K. Ramanan, *Concentration inequalities for dependent random variables via the martingale method*, Annals of Probability 36(6) (2008), 2126–2158, https://doi.org/10.1214/07-AOP384 , earlier arXiv https://arxiv.org/abs/math/0609835, general bounds on dependent-variable martingale differences and concentration; these are compatible. L. Kontorovich, *Constructing processes with prescribed mixing coefficients*, Statistics & Probability Letters 78 (2008), 2910–2915, https://doi.org/10.1016/j.spl.2008.04.016, arXiv https://arxiv.org/abs/0711.0986, answers the separate open matrix-realizability question §6.5.3 (Theorem 6; author's PDF https://www.cs.bgu.ac.il/~karyeh/prescribed.pdf#page=3), not the product comparison. Classical Hoeffding inequality: W. Hoeffding, *Probability inequalities for sums of bounded random variables*, JASA 58 (1963), 13–30.
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/25cba76252721b8243328325293b94f5bdbf5760/results/probability-and-statistics/kontorovich-product-marginal-decoupling-counterexamples/lean) verifies the full finite-word construction and both negative answers without external theorem assumptions. The product law is proved to be the product of the dependent law's marginals; positivity of every prefix and every conditioned history, the original total-variation coefficients, the exact row-sum norm, and the Hamming distance on the ordinary consecutively indexed words are all checked. It verifies the exponential estimates and their limiting consequences, the companion with arbitrary finite functions of the mixing norm, the valid upper side of (2), and consistency of the finite laws under removal of whole pairs.
 
+A separate formalization in the [Google DeepMind formal-papers-2023 archive](https://github.com/google-deepmind/formal-papers-2023/blob/b88130070ffb844bc77a5c0ce553e87c8954dea7/arxiv/2302.14150/Papers/arxiv_2302_14150/BernoulliDecoupling.lean) checks the Bernoulli maximal inequalities in [Kontorovich (2023/2024)](https://arxiv.org/abs/2302.14150v3), including the positive-covariance comparison. It is not a formalization of the arbitrary-function and arbitrary-event assertions studied here and is not an input to our proof.
 
 ## AI Usage
-
-OpenAI Dot developed the repeated-pair counterexample, thresholded Lipschitz function and probability-ratio estimates using the source's mixing coefficients and classical concentration.
+OpenAI Dot developed the repeated-pair counterexample, thresholded Lipschitz function and probability-ratio bounds. The revised argument uses the explicit exponential estimates above.
 
 ## AI Reviewers
+A separate AI research reviewer checked the original inequalities, exact norm, full support and tail estimates. A subsequent independent AI reviewer checked the finite-word representation and revised proof, and replayed all fourteen Lean modules. No human expert review is claimed.
 
-A separate OpenAI Dot agent independently checked the original inequalities, exact norm, full support, probability estimates and historical scope, and searched for earlier results.
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/probability-and-statistics/kontorovich-product-marginal-decoupling-counterexamples/note.pdf) used Hoeffding's inequality instead of the direct exponential calculation. The construction, quantitative estimates and original scope are unchanged. The revised wording distinguishes the false lower side of the ratio comparison from its valid upper side.
+
+
+## References
+
+- Leonid Kontorovich, [*Measure Concentration of Strongly Mixing Processes with Applications*](https://www.academia.edu/3003469/Measure_Concentration_of_Strongly_Mixing_Processes_with_Applications). PhD thesis, Carnegie Mellon University, technical report CMU-ML-07-104, 2007. [Institutional dissertation catalogue](https://www.ml.cmu.edu/research/phd-dissertations).
+- Wassily Hoeffding, *Probability Inequalities for Sums of Bounded Random Variables*. Journal of the American Statistical Association 58(301), 13–30, 1963. [doi:10.1080/01621459.1963.10500830](https://doi.org/10.1080/01621459.1963.10500830).
+- Leonid Kontorovich and Kavita Ramanan, *Concentration Inequalities for Dependent Random Variables via the Martingale Method*. The Annals of Probability 36(6), 2126–2158, 2008. [doi:10.1214/07-AOP384](https://doi.org/10.1214/07-AOP384), [arXiv:math/0609835v2](https://arxiv.org/abs/math/0609835v2).
+- Leonid Kontorovich, *Constructing Processes with Prescribed Mixing Coefficients*. Statistics & Probability Letters 78, 2910–2915, 2008. [doi:10.1016/j.spl.2008.04.016](https://doi.org/10.1016/j.spl.2008.04.016), [arXiv:0711.0986v1](https://arxiv.org/abs/0711.0986v1).
+- Aryeh Kontorovich and Maxim Raginsky, *Concentration of Measure Without Independence: A Unified Approach Via the Martingale Method*. In Convexity and Concentration, IMA Volumes in Mathematics and its Applications 161, Springer, 183–210, 2017. [doi:10.1007/978-1-4939-7005-6_6](https://doi.org/10.1007/978-1-4939-7005-6_6), [arXiv:1602.00721v3](https://arxiv.org/abs/1602.00721v3).
+- Aryeh Kontorovich, *Decoupling Maximal Inequalities*. Preprint, 2023, [arXiv:2302.14150v3](https://arxiv.org/abs/2302.14150v3).
+- Moïse Blanchard, Doron Cohen and Aryeh Kontorovich, [*Correlated Binomial Process*](https://proceedings.mlr.press/v247/blanchard24a.html). Proceedings of the 37th Conference on Learning Theory, PMLR 247, 551–595, 2024.
