@@ -1,107 +1,227 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{xcolor}
+
 \newtheorem{theorem}{Theorem}
 \slopcredit{Research led by OpenAI Dot}
 \title{Dense non-openness of constant-width projections in every codimension (2006)}
 \author{Alexey Kravatskiy}
-\date{27 December 2026}
+\date{First published 27 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={Dense non-openness of constant-width projections in every codimension (2006)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 2019}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We answer Bazylevych's Question 2 on the openness of projections between Euclidean constant-width hyperspaces. For every $n>m\ge2$ and fixed positive width, points where orthogonal projection is not open form a dense set. A localized odd support-function perturbation arranges a planar arc of projected antipodal support points while keeping different exterior coordinates. Reuleaux polygon approximations give connected finite diameter chains in nearby projected bodies. All lifts of such chains must have a common exterior coordinate, contradicting convergence to the perturbed input.
+We prove the density of non-openness points of Euclidean constant-width orthogonal projection for every $n>m\ge2$ and every fixed positive width, answering the substantive fixed-width form of Lidiya Bazylevych's Question 2 (2006). A small odd support-function perturbation arranges an arc of projected antipodal support points in a translated two-plane, while the lifts of its endpoints have different exterior coordinates. Planar Reuleaux polygon approximation and diameter completion preserve a diameter chain whose lifts must share an exterior coordinate. This obstructs openness in every positive codimension.
 \end{abstract}
+
+For a Euclidean space $E$ and $d>0$, write $\mathcal W_d(E)$ for the space of compact convex bodies of width $d$, with the Hausdorff metric $d_H$. In the source convention, $K-K=d\overline B_E$, where $\overline B_E$ is the closed unit ball. Orthogonal projection preserves this condition. Bazylevych and Zarichnyi~\cite[Corollary~2.2 of the 2004 preprint]{bazylevychzarichnyi2006} stated non-openness of the projection from dimension three to two. Theorems~1--2 of Bazylevych~\cite{bazylevych2006} establish dense non-openness for the planar target, using Reuleaux polygon approximation and the diameter constraint on lifts. Her Question~2 asks for arbitrary target dimension.
+
 \begin{slopquestion}
-Question~2 on p.~228 of \cite{bazylevych2006} asks whether, for every $n>m\ge2$, the points of non-openness of $\operatorname{pr}:\mathrm{cw}_d(\mathbb R^n)\to\mathrm{cw}(\mathbb R^m)$ are dense in $\mathrm{cw}_d(\mathbb R^n)$. Projection preserves $d$, and we prove this even relative to the target of fixed width $d$.
-\slopquestionsource{Lidiya Bazylevych, \emph{Openness points of the projection map of convex bodies of constant width}, Visnyk Lviv Univ., Ser. Mech.-Math. 66 (2006), 225--229, \href{https://mathvisnyk.lnu.edu.ua/VLUsMath-66/VisnM-66-225.pdf\#page=4}{Question 2, p.~228}; received 3 July 2006, accepted 2 November 2006.}
+Let $n>m\ge2$. Is the set of points of non-openness of
+$\operatorname{pr}:\mathrm{cw}_d(\mathbb R^n)\to\mathrm{cw}(\mathbb R^m)$
+dense in $\mathrm{cw}_d(\mathbb R^n)$?
+\slopquestionsource{Lidiya Bazylevych, \href{https://mathvisnyk.lnu.edu.ua/VLUsMath-66/VisnM-66-225.pdf\#page=4}{Question 2 (paraphrased), p.~228} (2006)~\cite{bazylevych2006}.}
 \end{slopquestion}
 
-\section{The projection theorem}
-For a Euclidean space $E$ and $d>0$ let $\mathcal W_d(E)$ denote the compact convex bodies of constant width $d$, with their Hausdorff metric. Let $M\subset\mathbb R^n$ be an $m$-plane, $n>m\ge2$, and write $\pi$ for orthogonal projection. It preserves constant width. We prove that the set of points where
+The target in the printed question has no fixed-width subscript. If it literally permits all positive widths, then the projection is nowhere open simply because bodies of different widths approach a width-$d$ body by dilation. We prove the stronger, substantive statement with width fixed on both sides.
+
+\begin{theorem}
+Let $M$ be an $m$-dimensional linear subspace of $\mathbb R^n$, with $n>m\ge2$, and let $d>0$. The points at which orthogonal projection
 \[
-  \pi:\mathcal W_d(\mathbb R^n)\longrightarrow \mathcal W_d(M)
+ \pi:\mathcal W_d(\mathbb R^n)\longrightarrow\mathcal W_d(M)
 \]
-is not open is dense. This is stronger than the literal target notation in Question 2, which omits the fixed-width subscript on the target.
+is not open are dense in $\mathcal W_d(\mathbb R^n)$.
+\end{theorem}
 
-\section{A local perturbation of the projected support points}
-Fix $A_0\in\mathcal W_d(\mathbb R^n)$ and $\varepsilon>0$. Smooth strongly convex width-$d$ bodies are dense: average the support function against a smooth rotation approximate identity, then Minkowski-average with a small positive coefficient of the radius-$d/2$ ball. These operations preserve width and ensure a strictly positive spherical curvature form $\nabla^2_S h+h I$. Start with the homogeneous support function $H$ of such a body within $\varepsilon/2$ of $A_0$.
+\begin{proof}
+Put $Z=M^\perp$. We will approximate an arbitrary body by one whose projected support points along a normal arc lie in a translate of a two-plane. The corresponding support points before projection will not all have the same $Z$-coordinate. We then place nearby planar diameter chains in width-$d$ bodies in $M$, so that these bodies cannot have lifts sufficiently close to the perturbed body.
 
-Choose $u_0\in M\cap S^{n-1}$, and choose a unit vector $v\in M\cap u_0^\perp$ which is an eigenvector of the restriction of $D^2H(u_0)$ to $M\cap u_0^\perp$. Put
+\paragraph{Support points and their stability.}
+For a compact convex body $K$, let $h_K(x)=\max_{p\in K}\langle p,x\rangle$ be its homogeneous support function. The width condition is equivalent to
 \[
- L=\operatorname{span}(u_0,v),\quad W=M\cap L^\perp,\quad Z=M^\perp.
+ h_K(x)+h_K(-x)=d\|x\|,
 \]
-Choose a unit $z_1\in Z$. In the affine chart $u_0+tv+w+z$ with $w\in W,z\in Z$, put
+by the support function of the difference body. If $K$ has width $d$ and $u$ is a unit vector, choose maximizing points $p$ for $u$ and $q$ for $-u$. Then $\langle p-q,u\rangle=d$ and $\|p-q\|\le d$, so $p-q=du$. Fixing one of the two extrema proves uniqueness of the other. Write $p_K(u)$ for the unique support point. In particular,
+\begin{equation}
+ p_K(u)-p_K(-u)=du.
+ \label{eq:antipode}
+\end{equation}
+For $y\in K$, the inequality $\|y-(p_K(u)-du)\|^2\le d^2$ gives the useful squared gap
+\begin{equation}
+ \|y-p_K(u)\|^2
+ \le 2d\langle p_K(u)-y,u\rangle.
+ \label{eq:gap}
+\end{equation}
+It also proves continuity of the support point as a function of $u$: for unit $u'$ the support inequalities give
+$\langle p_K(u)-p_K(u'),u\rangle\le d\|u-u'\|$.
+
+We record two uniform consequences. Given $r>0$, define
+\begin{equation}
+ \omega(d,r)=\min\{r/2,r^2/(32d)\}.
+ \label{eq:omega}
+\end{equation}
+If $B,K$ have width $d$ and $d_H(B,K)<\omega(d,r)$, then
+$\|p_B(u)-p_K(u)\|<r$ for every unit $u$. Indeed, let $\eta=\omega(d,r)$. A point $y\in K$ within $\eta$ of $p_B(u)$ has support gap at most $2\eta$: the support values differ by at most $\eta$, by the Hausdorff bound. By~\eqref{eq:gap}, $\|y-p_K(u)\|^2\le4d\eta\le r^2/8$, and the triangle inequality gives the assertion.
+
+Similarly, suppose that $A,B$ are width-$d$ bodies in the ambient space, $d_H(A,B)<\omega(d,r)$, $u\in M$ is a unit vector, and $x\in B$ satisfies
 \[
- {\cal H}(t,w,z)=H(u_0+tv+w+z),\quad
- g(t)=D_w{\cal H}(t,0,0),\quad \Delta(t)=g(t)-g(0).
+ \|\pi x-p_{\pi A}(u)\|<\omega(d,r).
 \]
-The eigenvector property gives $g'(0)=0$, so for $|t|\le2b$ the function $\Delta$ and its first two derivatives are $O(b^2),O(b),O(1)$. Choose a smooth cutoff $\chi_b$ supported in the chart ball of radius $2b$ and equal to one on the ball of radius $b$. Replace the chart function by
+Then $\|x-p_A(u)\|<r$. To see this, choose $y\in A$ with $\|x-y\|<\eta$. Orthogonal projection is contractive, so the support gap of $y$ in direction $u$ is at most $2\eta$, since $\pi p_A(u)=p_{\pi A}(u)$ by uniqueness. The same squared-gap estimate proves the claim. These bounds require no smoothness.
+
+\paragraph{Constructing the normal arc.}
+Fix $A_0\in\mathcal W_d(\mathbb R^n)$ and $\varepsilon>0$. Start with a width-$d$ body $A_1$ within $\varepsilon/2$ of $A_0$, whose support function $H$ is $C^3$ off zero and has a strictly positive tangential Hessian bound
 \[
- {\cal H}_*={\cal H}-\chi_b\,w\cdot\Delta(t)
-              +\kappa\chi_b\,t(z\cdot z_1).
+ D^2H(x)[y,y]\ge c\|y\|^2
+ \quad(\|x\|=1,\ y\perp x)
 \]
-Extend the change homogeneously on the chart's positive hemisphere, oddly to its antipodal image, and by zero outside these two patches. Its spherical $C^2$ norm is $O(b)+O(|\kappa|)$: before multiplying by the cutoff the first perturbation is $O(b^3)$, its first and second derivatives are $O(b^2)$ and $O(b)$; the second has the corresponding bounds $O(|\kappa|b^2),O(|\kappa|b),O(|\kappa|)$. Cutoff derivatives of order $j$ are $O(b^{-j})$. The homogeneous chart factors have bounded derivatives.
+for some $c>0$. The classical approximation theorem of Grinberg and Zhang~\cite[Theorem~5.4, p.~96]{grinbergzhang1999} supplies such bodies. More explicitly, rotation convolution of the support function preserves the width identity; adding a small ball makes the spherical curvature matrix strictly positive. If the added radius is $a$, rescaling by $d/(d+2a)$ restores the width $d$ and tends to the identity. The restriction of the homogeneous Hessian to the unit-sphere tangent space is this curvature matrix, and its positive minimum over the compact unit tangent bundle gives $c$.
 
-Choose $\kappa$ sufficiently small and distinct from $-\partial_t\partial_{z_1}{\cal H}(0,0,0)$, then choose $b$ sufficiently small. The perturbed curvature form remains positive and the Hausdorff change is less than $\varepsilon/2$. Oddness preserves $H_*(x)+H_*(-x)=d|x|$. A smooth homogeneous function with this positive curvature form is convex: its Euclidean Hessian is nonnegative off zero, and convexity on lines through zero follows from continuity and the width identity. Thus $H_*$ is a support function of a body $A\in\mathcal W_d(\mathbb R^n)$ within $\varepsilon$ of $A_0$.
+Choose a unit $u\in M$. Let $B=D^2H(u)$ be the symmetric bilinear Hessian. On $M\cap u^\perp$ its compression is self-adjoint, so it admits a unit eigenvector $v$. This subspace is nonzero because $m\ge2$. Put $L=\operatorname{span}(u,v)$ and $W=M\cap L^\perp$. Then $B[v,w]=0$ for every $w\in W$. Choose a unit $z\in Z$.
 
-Let $C=\pi A$ and $R=\operatorname{pr}_L C$. For $u(t)=(u_0+tv)/|u_0+tv|$, $|t|<b$, denote the corresponding support points by $p_A(u),p_C(u),p_R(u)$. Every Euclidean constant-width body of width $d$ has diameter $d$ and is strictly convex: two points of one support face and a point of the opposite face cannot all be at distances at most $d$ unless the first two coincide. Furthermore its antipodal support points satisfy
+We modify the support function in the affine chart $u+w$ with $w\perp u$, replacing it near $w=0$ by the polynomial
+\begin{equation}
+ H(u)+DH(u)[w]+\tfrac12 B[w,w]
+      +\kappa\langle v,w\rangle\langle z,w\rangle,
+ \label{eq:jet}
+\end{equation}
+where $\kappa$ is small but $B[v,z]+\kappa\ne0$. The eigenvector makes the $W$-gradient constant along $w=tv$; the mixed term gives a nonzero slope in its $z$-coordinate. To retain convexity, we must realize this exact polynomial by an arbitrarily small global $C^2$ change.
+
+Write $T(w)=H(u)+DH(u)[w]+\tfrac12 B[w,w]$ and $e(w)=T(w)-H(u+w)$. On a sufficiently small ball $\|w\|\le a$ about $0$, Taylor's estimate gives, for some $K_0>0$,
 \[
- p(u)-p(-u)=du.
+ |e(w)|\le K_0\|w\|^3,\quad
+ \|De(w)\|\le K_0\|w\|^2,\quad
+ \|D^2e(w)\|\le K_0\|w\|.
 \]
-The vector between the support points projects to length $d$ on $u$ and has length at most $d$, proving the identity.
+Indeed, integrate the bound on $D^3H$ along the segment from $u$ to $u+w$ first for the Hessian, then for the gradient and value. The remainder and its first two derivatives vanish at zero. Take a smooth cutoff $\chi_b$, equal to one for $\|w\|\le b$ and zero for $\|w\|\ge2b$, with $0\le\chi_b\le1$ and derivative bounds $C_0/b$ and $C_0/b^2$, respectively, for a fixed $C_0\ge1$. This is a fixed smooth bump rescaled by $b$.
 
-The support point of $A$ is the homogeneous gradient; its orthogonal projections give the support points of $C,R$. In the small chart the $W$-gradient of the perturbed function at $(t,0,0)$ is $g(0)=w_0$, and its $Z$-gradient is $D_z{\cal H}(t,0,0)+\kappa t z_1$. The last function has a nonzero derivative in its $z_1$ component at zero. Choose $t_-<t_+$ in $(-b,b)$ with different $Z$-coordinates of the support points of $A$. On the closed normal arc $\Gamma=\{u(t):t_-\le t\le t_+\}$ and on its antipode we have
+Set $\rho=\min(\varepsilon/4,c/36)$, $\tau=\rho/(100(C_0+1))$, choose $\kappa\in\{\tau,-\tau\}$ with $B[v,z]+\kappa\ne0$, and choose $b>0$ with
 \[
- p_C(u)=p_R(u)+w_0.
- \tag{1}
+ b\le\min\{1/4,a/4,\tau/(K_0+1)\}.
 \]
-The antipodal identity above proves (1) on the opposite arc too.
-
-\section{A finite diameter chain in each approximating projection}
-By the classical density of planar Reuleaux polygons \cite{blaschke1915}, explicitly recalled in \cite[p.~227]{bazylevych2006}, choose Reuleaux polygons $R_j\subset L$ of width $d$ converging to $R$. Each has a finite pinching set $V_j$: every diameter has an endpoint in $V_j$. For each $q\in V_j$, the set of $u\in\Gamma$ for which $p_{R_j}(u)=q$ is a closed subinterval of $\Gamma$ or empty, being a normal cone intersected with this arc of length less than $\pi$. The same statement holds with $-u$. These finitely many intervals cover $\Gamma$, since $[p_{R_j}(u),p_{R_j}(-u)]$ is a diameter.
-
-Partition $\Gamma$ at their endpoints. Every successive partition subinterval is contained in at least one of the pinching intervals: an interior point belongs to one and there is no interval endpoint in the interior. Consequently the antipodal diameter pairs at the two ends of the subinterval share a pinching vertex. The set $D_j$ of endpoints of all partition-endpoint diameters has connected diameter graph, and contains both support points $p_{R_j}(u(t_-))$ and $p_{R_j}(u(t_+))$.
-
-Support points of $R_j$ converge uniformly to those of $R$ over the circle. Otherwise use convergent directions and a convergent subsequence of offending support points; Hausdorff convergence makes the limit a support point of $R$, necessarily the unique one. Set $F_j=D_j+w_0\subset M$. Its diameter is $d$, its diameter graph connected, and (1) shows
+Define the function on the ambient vector space
 \[
- \eta_j=\max_{x\in F_j}\operatorname{dist}(x,C)\to0.
+ f(w)=\chi_b(w)\big(e(w)+\kappa\langle v,w\rangle\langle z,w\rangle\big).
 \]
-In particular $F_j$ contains points $x_{j,\pm}\to p_C(u(t_\pm))$.
-
-\section{Completion and obstruction to lifting}
-Choose $c+rB_M\subset C$ with $r>0$. For every $p\in C$, $|p-c|\le d-r$, as follows by comparing $p$ with the point of the inscribed ball in the opposite direction. Choose $\delta_j>0$ tending to zero, less than one for sufficiently large $j$, with $\delta_jr\ge\eta_j$. Put
+It is understood to be zero off the cutoff support. Put $S=K_0b+|\kappa|\le2\tau$. For $\|w\|\le2b$, the function in parentheses and its first two derivatives have respective bounds $8Sb^2,4Sb,2S$. The product rule thus gives bounds
 \[
- C'_j=(1-\delta_j)C+\delta_j c,\qquad U_j=C'_j\cup F_j .
+ |f|\le8Sb^2,\quad
+ \|Df\|\le(4+8C_0)Sb,\quad
+ \|D^2f\|\le(2+16C_0)S.
 \]
-For $q\in F_j$ choose $p\in C$ with $|q-p|\le\eta_j$. Then for $y\in C$,
-\[
- |q-[(1-\delta_j)y+\delta_jc]|
- \le\eta_j+(1-\delta_j)|p-y|+\delta_j|p-c|
- \le d+\eta_j-\delta_jr\le d.
-\]
-Each of the two subsets has diameter at most $d$, and $F_j$ has a diameter of length $d$. Thus $U_j$ has diameter $d$. The classical Euclidean diameter-completion theorem (see \cite{eggleston1965}) yields $C_j\in\mathcal W_d(M)$ containing $U_j$. Every such completion converges to $C$. Indeed $C'_j\subset C_j$ and the width identities give, for unit $u\in M$,
-\[
- h_C(u)-\delta_j(h_C(u)-c\cdot u)\le h_{C_j}(u)
- \le h_C(u)+\delta_j(h_C(-u)+c\cdot u).
-\]
-The error is at most $\delta_jd$ uniformly.
+The same bounds hold outside the support, with zero there. They are all at most $20(C_0+1)S\le\rho$. In particular $f$ is $C^2$ everywhere and equals $e(w)+\kappa\langle v,w\rangle\langle z,w\rangle$ for $\|w\|\le b$.
 
-If $\pi$ were open at $A$, from $C_j\to C=\pi A$ one could choose lifts $A_j\in\mathcal W_d(\mathbb R^n)$ with $\pi A_j=C_j$ and $A_j\to A$ (choose lifts in successively smaller neighborhoods). But any length-$d$ diameter pair $x,y$ of the connected graph $F_j\subset C_j$ forces all its lifts $x',y'$ to have equal $Z$-coordinate:
+For $x$ in the ambient space let $\lambda(x)=\langle u,x\rangle$. Lift the change by the signed perspective
 \[
- d^2\ge |x'-y'|^2=d^2+|\operatorname{pr}_Z(x'-y')|^2 .
+ P(x)=
+ \begin{cases}
+ \lambda(x) f(x/\lambda(x)-u),&\lambda(x)\ne0,\\
+ 0,&\lambda(x)=0.
+ \end{cases}
 \]
-As each vertex has such a neighbor, its fiber is a singleton, and the graph gives a common exterior coordinate for the entire chain. In particular the lifts of $x_{j,-},x_{j,+}$ have the same $Z$-coordinate. Hausdorff convergence and uniqueness of the support point of $A$ in each of the directions $u(t_\pm)$ imply that these lifts converge to $p_A(u(t_-))$ and $p_A(u(t_+))$: every limit point belongs to $A$, projects to the indicated support point of $C$, and hence attains the corresponding support value. These limits had different $Z$-coordinates by construction, a contradiction.
+This is positively homogeneous and odd, because $x/\lambda(x)$ is unchanged by $x\mapsto-x$. It is $C^2$ off the origin: near a nonzero point of the equator $\lambda=0$ the chart argument has large norm, so $P$ vanishes locally. In the chart $x=u+w$, $w\perp u$, it equals $f(w)$.
 
-Thus $\pi$ is not open at $A$. Since $A$ was constructed within arbitrary $\varepsilon$ of arbitrary $A_0$, the non-openness points are dense.
+For clarity, we bound its ambient derivatives at every unit $x$. Where $\lambda(x)\ne0$, write $q=x/\lambda(x)$ and $J_x a=a-\lambda(a)q$ for a vector $a$. Differentiation gives
+\begin{align*}
+ DP(x)[a]&=\lambda(a)f(q-u)+Df(q-u)[J_x a],\\
+ D^2P(x)[a,b']&=\frac{D^2f(q-u)[J_x a,J_x b']}{\lambda(x)}.
+\end{align*}
+For the second identity, use $Dq(x)[b']=J_x b'/\lambda(x)$; the two first-derivative terms cancel. The formulas hold for either sign of $\lambda$. If $\|q-u\|\le1$, then $\|q\|\le2$, so $1/2\le|\lambda(x)|\le1$ and $\|J_x a\|\le3\|a\|$. For $\|q-u\|>1$ the cutoff vanishes on a neighborhood, since $2b\le1/2$; the equator case is zero as well. Hence on the whole unit sphere,
+\begin{equation}
+ |P|\le\rho,\qquad \|DP\|\le4\rho,\qquad \|D^2P\|\le18\rho.
+ \label{eq:globaljet}
+\end{equation}
 
-\section{Related Work}
-The original paper's Theorems 1--2 already handle the target dimension two using Reuleaux approximations and the obstruction from unequal exterior coordinates \cite{bazylevych2006}. The earlier work \cite{bazylevychzarichnyi2006} discusses non-openness, not the general dense set asked for here. We do not rely on its example. Our extension uses the local support-gradient perturbation to arrange the planar chain in a projection of arbitrary dimension, and retains that chain through diameter completion. No statement about Question 1, all non-openness points, or normed-space analogues is made.
+Set $G=H+P$. Its tangential Hessian is nonnegative by~\eqref{eq:globaljet} and $18\rho\le c/2$. Positive homogeneity makes the radial direction a null direction of the Hessian, by differentiating Euler's identity; the tangential bound therefore gives nonnegative Hessian in all directions away from zero (scale from the unit sphere). Oddness gives $G(x)+G(-x)=d\|x\|$. Thus $G$ is convex along every line avoiding zero, and on a line through zero the one-sided slopes are ordered by the last identity. Continuity at zero follows from homogeneity and boundedness on the sphere, so $G$ is convex everywhere.
+
+For completeness, put $A=\{p:\langle p,x\rangle\le G(x)\text{ for all }x\}$. This is a closed convex bounded set: boundedness follows by testing every unit direction, and for $x\ne0$, the gradient $\nabla G(x)$ belongs to $A$ by the convex supporting inequality and Euler's identity. It attains $G(x)$ at direction $x$, so $A$ is nonempty and has support function $G$. The width identity gives $A-A=d\overline B$, hence $A\in\mathcal W_d(\mathbb R^n)$. The support changes by at most $\rho$ on unit directions, so $d_H(A,A_1)\le\rho$: if a point is farther than $\rho$ from the other body, the unit direction from its nearest point in the other body gives a support-value difference greater than $\rho$. Thus $d_H(A,A_0)<\varepsilon$.
+
+Set $C=\pi A$, $R=\operatorname{pr}_L C$, and
+\[
+ u(t)=\frac{u+tv}{\|u+tv\|},\qquad 0\le t\le b/2.
+\]
+By construction $G(u+w)$ equals~\eqref{eq:jet} when $w\perp u$ and $\|w\|\le b$. For any $X\perp u$ the support-point inequality along $u+tv+sX$ at small positive and negative $s$ yields
+\[
+ \langle p_A(u(t)),X\rangle
+ =DH(u)[X]+t\big(B[v,X]+\kappa\langle z,X\rangle\big).
+\]
+Indeed the support point in direction $u(t)$ is also the maximizing point for $u+tv$; subtract the value at $s=0$, divide by $s$ on either side, and use the exact polynomial's directional derivative. For $X\in W$, this expression is independent of $t$. For $X=z$ its slope is nonzero. The projections of a support point in direction $u(t)$ onto $M$ and $L$ are their unique corresponding support points. Consequently, for a fixed $w_0\in W$,
+\begin{equation}
+ p_C(u(t))=p_R(u(t))+w_0
+ \quad(0\le t\le b/2).
+ \label{eq:flat}
+\end{equation}
+By~\eqref{eq:antipode}, the same identity holds for $-u(t)$. The exterior coordinates of $p_A(u(0))$ and $p_A(u(b/2))$ differ, as their $z$-components differ.
+
+\paragraph{Planar approximation and a diameter chain.}
+Let $I=[0,b/2]$. Bazylevych~\cite[p.~227]{bazylevych2006}, citing Blaschke~\cite{blaschke1915}, recalls that planar Reuleaux polygons of fixed width $d$ are dense in $\mathcal W_d(L)$. Such a polygon $R'$ has a finite pinching set $V_0$ of boundary points, meeting every diameter. Choose $R'$ as close as desired to $R$. For each $q_0\in V_0$, the sets
+\[
+ \{t\in I:p_{R'}(u(t))=q_0\},\qquad
+ \{t\in I:p_{R'}(-u(t))=q_0\}
+\]
+are closed by continuity of support points. Together they cover the connected interval $I$ by~\eqref{eq:antipode} and the pinching property.
+
+In any finite closed cover of a connected set, two points can be joined by a finite sequence of points such that successive points share a cover member. Indeed, the reachable set from the first point is the union of cover members that it meets: within any such member each point is reachable in one more step. No other member intersects it. Thus the reachable set and its complement are finite unions of closed sets, and connectedness gives the assertion. Apply this to $I$, connecting $0$ to $b/2$. The antipodal diameter pairs at two successive parameters share a pinching vertex and hence yield a finite path of diameter edges joining the two positive support points.
+
+Let $F\subset M$ consist of all points
+\[
+ p_{R'}(u(t))+w_0,\quad p_{R'}(-u(t))+w_0
+ \qquad(t\in I).
+\]
+It has diameter exactly $d$ and contains the finite path between
+$p=p_{R'}(u(0))+w_0$ and $q=p_{R'}(u(b/2))+w_0$. Every vertex has a diameter neighbor. Given $\eta>0$, choose $d_H(R',R)<\omega(d,\eta)$. The support-point stability following~\eqref{eq:omega}, together with~\eqref{eq:flat} and its antipodal version, shows that every point of $F$ is within $\eta$ of $C$, and $p,q$ are within $\eta$ of $p_C(u(0)),p_C(u(b/2))$, respectively. We use the entire endpoint set, not just its finite connecting path, in the next step.
+
+\paragraph{Diameter completion with Hausdorff control.}
+Pick any diameter pair $a_1,a_2$ in $C$ and set $c_0=(a_1+a_2)/2$. The parallelogram identity gives, for every $y\in C$,
+\[
+ \|y-c_0\|^2
+ =\tfrac12\big(\|y-a_1\|^2+\|y-a_2\|^2\big)-d^2/4
+ \le 3d^2/4.
+\]
+In particular $\|y-c_0\|\le9d/10$. For $0<\delta\le1$, shrink $C$ to
+$C_\delta=(1-\delta)C+\delta c_0$. Choose $\eta\le\delta d/10$ in the preceding construction. If $x\in F$ and $y\in C$, choose $x'\in C$ within $\eta$ of $x$; then
+\[
+ \begin{split}
+ \|x-((1-\delta)y+\delta c_0)\|
+ &\le\eta+(1-\delta)\|x'-y\|+\delta\|x'-c_0\|\\
+ &\le d+\eta-\delta d/10\le d.
+ \end{split}
+\]
+Thus $C_\delta\cup F$ has diameter exactly $d$: pairs within each subset have distance at most $d$, and $F$ contains a diameter pair. The classical Euclidean diameter-completion theorem gives a body $D\in\mathcal W_d(M)$ containing this union, by the P\'al--Lebesgue result and the equivalence of complete sets and constant-width bodies in Euclidean spaces; see~\cite{eggleston1965} and~\cite[introduction and Section~4.9]{hemartiniwu2023}.
+
+Every such $D$ satisfies
+\begin{equation}
+ d_H(D,C)\le\delta d.
+ \label{eq:completion}
+\end{equation}
+In one direction, each $y\in C$ is at distance at most $\delta d$ from its shrunken point in $D$. Conversely take $x\in D\setminus C$ with nearest point $y\in C$. For $u'=(x-y)/\|x-y\|$, the nearest-point variational inequality makes $y=p_C(u')$. The opposite support point is $y'=y-du'$ by~\eqref{eq:antipode}. Then $\|x-y'\|=\|x-y\|+d$. Its shrunken point in $C_\delta$ is within $\delta d$ of $y'$, and at most $d$ from $x$ because both belong to $D$. The triangle inequality gives $\|x-y\|\le\delta d$. This proves~\eqref{eq:completion}.
+
+\paragraph{The contradiction to openness.}
+Write $x_0=p_A(u(0))$ and $y_0=p_A(u(b/2))$, and let $r=\|\operatorname{pr}_Z(x_0-y_0)\|/3>0$. Suppose projection were open at $A$. For $e_0=\omega(d,r)>0$, there would exist $s_0>0$ such that every body within $s_0$ of $C$ has a width-$d$ lift within $e_0$ of $A$. Take $\delta=\min(1/2,s_0/(2d))$ and $\eta=\min(e_0/2,\delta d/20)$ above. By~\eqref{eq:completion}, the completion $D$ is within $s_0$ of $C$. Let $B$ be the resulting lift and choose $x,y\in B$ projecting to $p,q\in F$, respectively. For any diameter edge $p',q'$ in $F$, every pair of lifts $x',y'$ satisfies
+\[
+ d^2\ge\|x'-y'\|^2=d^2+\|\operatorname{pr}_Z(x'-y')\|^2 .
+\]
+So all lifts of the endpoints of that edge have the same exterior coordinate. The finite path of diameter edges gives
+$\operatorname{pr}_Z x=\operatorname{pr}_Z y$ (if the path has length zero, use a diameter neighbor). But the lift-stability estimate following~\eqref{eq:omega} applies at both endpoint directions, because $d_H(A,B)<e_0$ and the projected endpoint errors are less than $\eta\le e_0/2$. It yields $\|x-x_0\|<r$ and $\|y-y_0\|<r$. Hence the distance between the exterior coordinates of $x_0,y_0$ is less than $2r$, contradicting its definition as $3r$. The body $A$ is a non-openness point, arbitrarily close to $A_0$, as required.
+\end{proof}
+
+\section*{Relation to earlier work}
+The planar-target case and the diameter-edge obstruction come from Bazylevych's work~\cite{bazylevych2006}; the earlier non-openness statement of Bazylevych and Zarichnyi~\cite{bazylevychzarichnyi2006} is not a density theorem in arbitrary target dimension. Our extension combines the local support perturbation producing~\eqref{eq:flat} with the shifted planar chain and controlled diameter completion. We make no claim about Question~1, a characterization of all non-openness points, or analogous questions in general normed spaces.
+
+\section*{Verification}
+The \slopformalization{091c20fa2b84a4c8d4468b954843b3693c21cb5e}{convex-geometry-and-geometric-probability/bazylevych-dense-nonopenness-constant-width-projection} verifies the full theorem for actual finite-dimensional real inner-product spaces, including equivalence with the source difference-body condition, orthogonal projection and both target conventions. It proves the local Taylor patch, signed perspective derivative estimates, support-function criterion, finite closed-cover chain, completion Hausdorff bound and the lift obstruction. Exactly three established results are supplied as explicit theorem inputs: width-preserving smooth positive-curvature approximation~\cite{grinbergzhang1999}, Euclidean diameter-completion existence~\cite{eggleston1965,hemartiniwu2023}, and density of planar Reuleaux polygons with finite pinching sets~\cite{bazylevych2006,blaschke1915}. Their precise applications are checked; they are not reproved in Lean. No other nonstandard premises are assumed. The earlier Tau Ceti library already formalizes \href{https://github.com/TauCetiProject/TauCeti/blob/6c82dc346a050aea55607fb0893b6f43e66bc70a/TauCeti/Analysis/Convex/SupportFunction.lean\#L374}{support-function attainment} and the \href{https://github.com/TauCetiProject/TauCeti/blob/b704d89c385cea4afe743ccdd4e5dfa6dd391fbb/TauCeti/Analysis/Convex/Width.lean\#L153}{width--difference-body identity}; these are related formalized ingredients, not proofs of Question~2.
 
 \section*{AI Usage}
-The mathematical construction and proof were developed by OpenAI Dot in the SLOP autonomous research workflow. The primary-source comparison and priority screens used AI-assisted retrieval. The proof is not Lean-formalized. No human peer review or formal kernel verification is asserted.
-\section*{AI Reviewers}
-Independent OpenAI Dot review and root mathematical/source audit passed (27 December 2026). No human peer review is claimed.
+OpenAI Dot developed the support-function and chain construction, searched the related literature, prepared the exposition and formalized the revised proof in Lean.
 
-\bibliographystyle{plain}
+\section*{AI Reviewers}
+Separate OpenAI Dot reviewers checked the source question, mathematical proof and formal statements, and freshly replayed all thirty-one Lean modules, including checking the three external theorem inputs. No human expert review is claimed.
+
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{convex-geometry-and-geometric-probability/bazylevych-dense-nonopenness-constant-width-projection}{previous version} used cancellation of a varying transverse support gradient, a finite mesh of pinching intervals and a support-function estimate for completions. The revision uses the full Taylor patch, a finite closed-cover path and a diameter midpoint with quantitative support-point and Hausdorff estimates. It matches the Lean proof; the theorem is unchanged.
+
+\bibliographystyle{slopplain}
+\begingroup\interlinepenalty=10000
 \bibliography{refs}
+\endgroup
 \end{document}
