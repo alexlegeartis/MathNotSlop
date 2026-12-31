@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{slopnote}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Recurrence of non-backtracking walks with bounded degree-two chains (2017)},pdfauthor={Alexey Kravatskiy}}
+\title{Recurrence of non-backtracking walks with bounded degree-two chains (2017)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a connected graph of bounded degree with uniformly bounded paths of degree-two vertices, simple and ordinary non-backtracking random walks have the same recurrence type. This answers Question 1.11 of Hermon. After suppressing degree-two chains, we eliminate pairs of opposite oriented-edge hitting probabilities to obtain a harmonic function on an explicit reversible network with uniformly bounded positive conductances. The argument allows arbitrary junction degrees, leaves, loops and parallel edges in the reduced graph.
+\end{abstract}
+
+\section{Original question}
+Let $G$ be a locally finite connected simple graph. The ordinary non-backtracking random walk (NBRW) starts with a uniformly chosen neighbor, and subsequently chooses uniformly among neighbors different from the preceding vertex. At a leaf it is forced to reverse. A vertex is recurrent if the walk started there returns to it infinitely often almost surely.
+Hermon \cite[\S1.3, Question 1.11]{hermon2019} asks whether the usual simple random walk (SRW) and NBRW have equivalent transience properties under condition (1):
+\begin{slopquestion}
+\textquotedblleft{}Let $G$ be a connected graph of bounded degree satisfying condition (1). Is it the case that the SRW on $G$ is transient iff the NBRW on $G$ is transient?\textquotedblright
+\slopquestionsource{\href{https://arxiv.org/pdf/1707.01601v1\#page=6}{Hermon, arXiv:1707.01601v1 (2017), p.~6}; \href{https://arxiv.org/pdf/1707.01601v2\#page=7}{v2 (2018), p.~7, Question 1.11}.}
+\end{slopquestion}
+Condition (1) means that paths consisting of degree-two vertices have uniformly bounded length. Hermon's Theorem 1(i) already proves that SRW transience implies NBRW transience on connected graphs of bounded degree. We prove the converse in the stated class.
+
+\begin{theorem}
+Under condition (1), if SRW is recurrent then NBRW visits every vertex infinitely often almost surely from any starting directed edge. In particular Question 1.11 has an affirmative answer. Moreover, in the recurrent case every directed edge is recurrent for the NBRW edge chain.
+\end{theorem}
+
+\section{Suppression of degree-two chains}
+If $G$ has maximum degree at most two, condition (1) forces it to be a finite path or cycle (with the singleton case interpreted as stationary). The two walks are recurrent. Otherwise, suppress every maximal chain with internal vertices of degree two, allowing its endpoints to coincide. Each chain is finite, with uniformly bounded length: a chain without an endpoint would be a cycle component or would contain a ray of degree-two vertices. The resulting connected multigraph $H$ has vertex degrees one or at least three. Keep parallel edges and two distinct opposite arcs for every loop; a loop counts twice toward the degree. A step of NBRW on $H$ represents the deterministic traversal of a whole chain in $G$. On arrival at an endpoint, the uniform choice among incident arcs except the reverse of the incoming arc, with forced reversal at leaves, is exactly the original transition rule.
+
+Call the vertices of degree at least three \emph{junctions}, and let $J$ be the graph formed from $H$ by removing its leaves. It is connected, since a path between junctions has no leaf as an internal vertex. Replace each chain of length $\ell$ in $G$ by an edge of resistance $\ell$. By the electrical series law, recurrence is unchanged; deleting terminal leaves and ignoring loops also does not change it. For example, a unit flow to infinity on $J$ extends through each chain using the same current, and its energy changes by a factor between $1$ and the uniform length bound. Therefore the unit-conductance junction graph $J$ is recurrent whenever SRW on $G$ is recurrent \cite{doyle1984}. This includes the finite case.
+
+\section{Elimination of the incoming direction}
+Fix a target junction $b$. For an arc $a$, write $\bar a$ for the opposite arc, and let $h(a)$ be the probability of ever visiting $b$ starting with incoming arc $a$, allowing a visit at time zero. Thus $h(a)=1$ when the head of $a$ is $b$. For a junction $v\ne b$ of degree $d_v$, let
+\[
+ f(v)=\frac{1}{d_v}\sum_{a:\,\mathrm{tail}(a)=v}h(a),\qquad f(b)=1.
+\]
+At a non-target junction $w$ the transition rule gives, for any arc $a$ arriving there,
+\begin{equation}
+ (d_w-1)h(a)+h(\bar a)=d_w f(w).
+ \label{pair}
+\end{equation}
+For an arc $a:v\to w$ joining non-target junctions, the two equations for $a$ and $\bar a$ are invertible, since $(d_v-1)(d_w-1)>1$. In particular,
+\[
+ h(a)=\frac{(d_v-1)d_w f(w)-d_v f(v)}
+ {(d_v-1)(d_w-1)-1},
+\]
+so
+\begin{equation}
+ \frac{d_v}{d_v-1}\bigl(h(a)-f(v)\bigr)
+ =\frac{d_vd_w}{(d_v-1)(d_w-1)-1}
+ \bigl(f(w)-f(v)\bigr).
+ \label{conduct}
+\end{equation}
+For a loop at $v$ this contribution is zero. For an arc $a$ from $v\ne b$ to a leaf, forced reversal gives $h(a)=h(\bar a)$, and \eqref{pair} at $v$ implies $h(a)=f(v)$, again contributing zero. For an arc to $b$, its contribution on the left of \eqref{conduct} is $d_v(f(b)-f(v))/(d_v-1)$.
+
+Summing over the outgoing arcs of $v$ makes the left-hand side vanish by the definition of $f$. Thus $f$ is harmonic away from $b$ for a reversible random walk on $J$ with symmetric conductances
+\[
+ c(v,w)=
+ \begin{cases}
+ \dfrac{d_vd_w}{(d_v-1)(d_w-1)-1},&v,w\ne b,\\[6pt]
+ \dfrac{d_v}{d_v-1},&w=b,\ v\ne b,
+ \end{cases}
+\]
+where the second expression is extended symmetrically and parallel edges are counted separately. All these conductances are between $1$ and $3$. Accordingly this new network is recurrent. If $Z$ is its walk and $T_b$ is the hitting time of $b$, then by harmonicity
+\[
+ f(v)=\mathbb E_v f(Z_{n\wedge T_b}).
+\]
+Since $T_b<\infty$ almost surely and $0\le f\le 1$, dominated convergence gives $f(v)=f(b)=1$.
+
+It follows that all outgoing $h(a)$ from non-target junctions equal one. All arcs arriving at $b$ have $h=1$ by definition. For an arc leaving $b$ toward another junction, \eqref{pair} at that junction gives $h=1$, since its reverse arc has $h=1$. Arcs from $b$ to a leaf force reversal and return to $b$. Finally arcs leaving any other leaf have the same hitting probability as their reverse, by forced reversal at that leaf. Thus $h(a)=1$ for every arc of $H$.
+
+\section{Recurrence}
+The argument holds for every target junction $b$ and every initial arc. Repeated application of the strong Markov property gives infinitely many visits to each junction almost surely. Any original internal-chain vertex or leaf $x$ belongs to a chain with a junction endpoint $v$. Infinitely many arrivals at $v$ along this chain already entail infinitely many visits to $x$; otherwise, after some visit all further arrivals occur along other chains. Each such arrival gives a conditional probability at least $1/(\Delta(G)-1)$ of departing along the specified chain. The probability of failing at the first $m$ such opportunities is at most $(1-1/(\Delta(G)-1))^m$. Hence the chain, and $x$, are visited infinitely often almost surely.
+
+For directed-edge recurrence, let $e$ have tail $u$. If $u$ is a leaf, each visit to $u$ is followed by $e$. Otherwise there are infinitely many arrivals at $u$ either along $\bar e$ or along other edges. In the latter case the same conditional-trial argument gives infinitely many traversals of $e$. In the former, $\bar e$ is visited infinitely. For the edge-chain transition kernel $B$ one has $B(e,f)=B(\bar f,\bar e)$, including forced reversals at leaves. Reversing paths gives $B^n(e,e)=B^n(\bar e,\bar e)$ for every $n$. Therefore recurrence of $\bar e$ implies recurrence of $e$ by the usual return-sum criterion. In both alternatives, $e$ is recurrent. Combined with Hermon's known implication from SRW transience, this proves the theorem.
+
+\section{Related Work}
+Hermon \cite[Theorem 1(ii)]{hermon2019} obtained the reverse implication under a uniform nearby-cycle condition; his Example 1.12 shows why unbounded chains can break the equivalence. Jung and Markowsky \cite[Propositions 2--3]{jung2020} explicitly addressed Question 1.11 by suppressing degree-two chains, retaining loops and parallel edges, and using electrical networks, proving the cases where the remaining graph is regular or suitably biregular. Their suppression method is retained here; the new step is the positive symmetric hitting-function elimination \eqref{conduct}, which applies to arbitrary junction degrees with terminal leaves. The algebraic use of edge reversal is related to the weighted Ihara identity of Kempton \cite[Theorem 4]{kempton2016}. Fasino, Tonetto and Tudisco \cite[Theorem~4.1, equation~(15)]{fasino2023} give the edge-state equations for hitting probabilities, with hits recorded at the tail. The node2vec recurrence theorem of Avena, Bet, Schroeder and Stegehuis \cite[Theorem 3.10]{avena2026} assumes, in the zero-backtracking parameter case, minimum degree at least two, a symmetric stationary edge measure and a uniform nearby-cycle condition. The present argument concerns ordinary NBRW only, not the general node2vec process or the $k$-non-backtracking questions for $k>1$.
+
+For finite weighted graphs, Arrigo et al. \cite[Theorem~3.1 and Corollary~3.4]{arrigo2024weighted} reduce walk enumeration to vertex equations. Noferini and Quintana \cite[Theorems~5.3 and~5.7]{noferini2024generating} study convergence and extend Ihara's theorem to weighted digraphs. Here the absorbing boundary and leaf reversals give a network comparable to the infinite junction graph.
+
+\section*{AI Usage}
+OpenAI Dot developed the hitting-probability elimination and recurrence proof, and examined the original problem and related literature.
+
+\section*{AI Reviewers}
+Two OpenAI Dot reviewers independently checked the original question, the proof and the related literature.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
