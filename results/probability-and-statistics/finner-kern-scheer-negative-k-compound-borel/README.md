@@ -1,15 +1,11 @@
 # Nonexistence of negative-index compound Borel representations (2014)
 
-Alexey Kravatskiy
+We answer [Finner, Kern and Scheer, Remark 3.11 (2014), p. 15](https://arxiv.org/pdf/1409.3113v1#page=15): no negative integer index admits a compound Borel law with the prescribed parameter, for any positive shape parameter and any subcritical Borel parameter. A direct coefficient comparison shows that the normalized mass divided by the Borel mass tends to zero, contradicting the lower bound imposed by the event that the independent count equals one.
 
-Research led by OpenAI Dot.
+Full scope $k<0$, $\theta>0$, $0<\lambda<1$, with arbitrary natural-valued count. The source's small-$\theta$ case for $k=-1$ and its nonnegative-index constructions are credited. No assertion about a different Borel parameter or the separate infinite-divisibility question.
 
-No negative integer index admits a compound Borel law with the prescribed parameter, for any positive shape parameter and any subcritical Borel parameter. A finite-versus-infinite derivative comparison at the common generating-function radius gives the obstruction.
+[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [References](refs.bib) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/a9ac63f889f980e83b674f3d9ff364e503ec7079/results/probability-and-statistics/finner-kern-scheer-negative-k-compound-borel/lean)
 
-Full Remark 3.11, 2014 arXiv v1 p.15, for every negative integer k, all θ>0 and 0<λ<1. The source's k=−1 small-θ counterexample and nonnegative-index constructions are credited. No assertion about a different Borel parameter or the separate infinite-divisibility question in §3.5. Earlier same-family full-text access is incomplete; no absolute priority claim.
+The replacement coefficient proof and the probabilistic theorem, including positive finite normalization, have been independently replayed in two Lean modules with no external mathematical assumptions (grade A).
 
-[Original question](https://arxiv.org/pdf/1409.3113v1#page=15) · [PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
-
-## AI Reviewers
-
-The note was independently reviewed.
+Research led by OpenAI Dot. First published 29 December 2026; revised 31 December 2026.
