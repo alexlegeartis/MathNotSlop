@@ -1,12 +1,12 @@
 # Contributing a research note
 
-Fork this repository and open a pull request from a branch in your fork. A note may be written with or without AI. Lean formalization is optional. Start with the [shared note style and template](STYLE.md).
+Fork this repository and open a pull request from a branch in your fork. A note may be written with or without AI. Lean formalization is optional. Start with the [shared note style and template](STYLE.md), the [author instructions](templates/prompts/note-author.md) and the [independent review procedure](REVIEW.md).
 
-Give the original question and its source, state the result and its hypotheses, and include a proof. For a proposed reduction, identify the unproved implication or lemma and separate it from what is proved. Say what remains open if the result is partial or conditional. If you supply a Lean formalization, link to the exact declaration at a fixed revision and list any additional mathematical assumptions.
+Give the original question and its source, state the result and its hypotheses, and include a proof. For a proposed reduction, identify the unproved implication or lemma and separate it from what is proved. Say what remains open if the result is partial or conditional. For a Lean formalization put one link to the code folder at a full commit in the Verification footnote. Identify the exact declaration in the code package and document every additional premise and any missing step in the paper.
 
 ## Original question
 
-Explain the source's setup in a sentence or two before quoting it. Put the exact excerpt and its linked page-level citation in a separate centered block in the PDF and a Markdown block quote in the text version. Then state our theorem and its scope separately. If the source cannot be quoted as written, label a faithful paraphrase rather than putting it in quotation marks.
+Explain the setting, the closest known result and the remaining question. Give an attributed paraphrase and a precise reference. If the wording matters use a short verbatim excerpt with its page reference in a centered PDF block and a Markdown block quote. Connect the question to the theorem and state exactly how much it resolves.
 
 ## Catalogue labels
 
@@ -25,7 +25,7 @@ Use the README catalogue's Status cell for the precise scope and what remains op
 
 Keep the scientific PDF and Markdown proof free of implementation-language and file-name details. Describe the mathematical algorithm and exact certificate in the note; put code and reproduction instructions in the package README and supporting artifacts. Preserve language-specific requirements only when part of the exact original problem. See [STYLE.md](STYLE.md#mathematical-exposition-and-reproducibility).
 
-Include a dedicated Related Work section in both the PDF and the Markdown proof. Compare the exact statement and the main proof step against the original literature and work from 2025 onward through the date of publication, including AI-assisted preprints and equivalent formulations. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
+In both PDF and Markdown, weave the comparison into the opening of a short note. Place a longer discussion before the theorem or after the proof. Compare the exact statement and the main proof step against the original literature and work from 2025 onward through the date of publication, including AI-assisted preprints and equivalent formulations. Cite the version and the specific theorem or section. Say whether a source already proves the same result, supplies an input, or addresses a different scope. Do not claim priority or independence from search order alone.
 
 Follow the [bibliography capitalization guide](STYLE.md#bibliography-capitalization) when preparing references. Protect names in BibTeX titles and verify the rendered bibliography.
 
@@ -47,6 +47,10 @@ Do not insert the umbrella SLOP entry into individual note References. The colle
 `note-numbers.json` freezes the initial assignments. Never reorder, delete or reuse them. The site and PDF tool replay subsequent first listings in the root README along the first-parent history of main, sorting simultaneous additions by their original folder names. No registration commit is needed. Use `python3 tools/note_numbers.py` to print the current mapping, or append a slug to look up one number. A new draft has no number until listed on main. Rebuild published PDFs normally from a full checkout to include the number.
 
 Keep existing slugs. If a rename is unavoidable, map all former slugs directly to the new one in `note-aliases.json` in the same commit. Never combine two numbered notes into one number. Retain withdrawn notes as archive pages at their original URLs.
+
+## Revision and review
+
+Keep the first publication date and add the latest revision date. Use an independent Revision history heading and a permanent link to the previous paper. Distinguish a new proof from a correction and explain any changed statement beside the theorem. Reread the whole argument and use [the independent reader instructions](templates/prompts/note-reviewer.md) before release. Verify every corollary and external theorem even after formalization.
 
 ## PDF layout check
 

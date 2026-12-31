@@ -1,65 +1,80 @@
 # SLOP research-note style
 
-Use the [LaTeX template](templates/latex/note-template.tex) and [shared style package](templates/latex/slopnote.sty) for new notes. The style is for research notes, not a replacement for an external journal's or arXiv submission's requirements.
+Use this style for new notes and for a note being revised after formalization. See the [author prompt](templates/prompts/note-author.md), [independent reader prompt](templates/prompts/note-reviewer.md), [review procedure](REVIEW.md) and [worked example, Note 1571](results/convex-geometry-and-geometric-probability/edelsbrunner-pach-centrally-symmetric-cubic-voids/note.tex). Leave unrelated published sources intact.
 
 ## First page
 
-1. Start with **Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)**, once, on its own line **above** the title. The words “Part of” are not linked. LaTeX prints the line automatically; the site inserts it before the note heading.
-2. Use a short title describing the result, with the **original question year**. The date of publication, if supplied, belongs separately below the byline.
-3. List the human authors. Identify the poster separately when different or useful. Use **Research led by** for documented agent-led research and **Assisted by** when the tool helped with human-led work. Name the actual tool; add model and reasoning level when known. Do not infer the tool’s role from the presence of AI credit. For an OpenAI Dot-led note, the ordinary credit line is **Research led by OpenAI Dot**. Do not append “independently reviewed,” a review verdict, or a verification badge to the byline; describe documented review in the separate **AI Reviewers** section.
-4. Use a short abstract that says what was proved and, if needed, what was not. Open with a self-contained mathematical statement of the result, not a conversational “Yes.” or “No.” Include the scope and main mechanism when they help the reader. A mathematical quantifier such as “No nonzero operator …” is fine.
+The [shared package](templates/latex/slopnote.sty) prints **Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)** once above the title. Only the series name is linked. The builder supplies a space and **Note** with its permanent number for a listed paper. Never assign a number to a draft. Use a short descriptive title with the year of the original question.
 
-## Readable mathematical layout
+Give the human authors. Attribute the actual role of the tool on a separate line using **Research led by** or **Assisted by**. Add the model and reasoning level if recorded. Give the first publication date. On revision keep that date and add the latest revision date.
 
-- PDF: A4, 12 pt body and abstract, a regular-weight 17 pt title, a centered abstract heading with an inset abstract, and 12 pt section headings. Keep one-inch margins and slightly open leading. Use the same readable size for references, the quoted question, and its source. Avoid small-print blocks and manual negative spacing. Let content continue onto a new page rather than compressing it. If a short bibliography would otherwise split across pages, give it a fresh page without shrinking the type or moving the footer.
-- Web: use the note's prose styles, 19 px at the default browser font size on desktop and 18 px on narrow screens. Keep formulas within their containing block (allow horizontal scrolling for long displays).
-- Catalogue (root `README.md`): write mathematical expressions with indices, powers, operators, or nested delimiters as inline TeX in `$...$` (for example `$\exp(-I_q(t))$` or `$m^{-1}(1+O(m^{-1/2}))$`). Do not use caret-parentheses or raw underscore notation outside math delimiters. Check the rendered MathML in the catalogue card as well as the note.
-- Number theorems and equations when the text refers to them. Define notation before using it. Use a display for an equation that does not fit the text line. Keep the default footer and at least 12 PDF points of clear space above the page number.
+For proofs open the short abstract with “We prove …”. State the mathematical claim and its range, name the source authors and year, and disclose a partial result or an open assumption. A complete mathematical answer may have partial Lean coverage.
 
 ## From question to proof
 
-Explain the original setup in a sentence or two, then put a short **verbatim** quotation in a separate centered block and cite the exact source page and label. Use a Markdown block quote online. If the original words are unavailable, label a paraphrase and cite the source you actually used. State the new result separately, with full hypotheses and scope. Use **Related Work** to compare the exact statement and the decisive proof step against both the original literature and work from 2025 onward, including relevant AI-assisted results. Describe **AI Usage**, **AI Reviewers**, and Lean status separately where applicable.
+Define the object, give the closest previous result and state what the source still asks. Cite the exact page or problem. If the wording matters, quote a short passage verbatim using `slopquestion` and a Markdown block quote. Otherwise use an attributed paraphrase. Explain how the theorem answers the question in this particular case. For example, Note 1571 promises explicit bounds immediately after the central symmetry question. A restricted result should instead signal the restriction here.
+
+Put the proof or its motivating idea immediately after the theorem. In a short note integrate prior work into the opening. A longer comparison can precede the theorem or follow the proof. Compare both claim and mechanism, checking recent work since 2025 and equivalent formulations under [the research instructions](AGENTS.md).
 
 ## Mathematical exposition and reproducibility
 
-The note should be understandable to a researcher who has not seen the AI conversation, earlier versions, or the formalization. Define the full expression or mathematical object being studied before naming its parts. Define symbols, domains, and conventions on first use (including auxiliary sets and boundary cases); give an elementary example when a new operator is central. Explain the role of the main estimate before proving it, number equations that are reused, and make each transition explicit. Do not use words like “extraction,” “labels,” “coefficient,” or “nodes” without specifying which mathematical object they denote. Keep exposition corrections distinct from mathematical corrections in the review log.
+Read the whole argument in order. Explain why the idea works, what each auxiliary object does, which inequalities dictate the parameters, how each lemma advances the proof and how the last step recovers the claimed scope. Define domains, notation and conventions on first use. Explain a new operator with an example when useful. Number reused estimates. Use as few sections as the argument needs. A reader should be able to reconstruct the decisive steps without code, the chat or an earlier version.
 
-Write the research note (both `note.tex` and `proof.md`) as a scientific article. State finite enumerations, algorithms, recurrences, pruning rules, exact arithmetic and certificate results in mathematical terms, with enough detail to understand and verify the proof. Do not name implementation languages, libraries, executable file names, scripts, commands or runtime diagnostics in the scientific prose, abstract or AI declaration. Keep executable artifacts and instructions for reproducing them in the package README and supporting files. A statement that a computation is exact or that a formalization was checked is appropriate; do not disguise computational evidence as an analytic proof. If the original question expressly concerns an implementation language or a code-length requirement, preserve that exact requirement and the bibliographic source, but put the implementation and command-line instructions in supplementary material.
+Keep a clear proof. Simplify when a new lemma removes a complication. Replace a construction when it improves the argument, strengthens the result or fixes a defect. Preserve attribution and present one coherent proof. Describe any different formal route in Verification. For computations give the exact reduction, bounds, arithmetic and certificate argument. Put executable instructions, toolchain and diagnostics in the package README. Keep essential problem requirements verbatim where needed. Apply the same scientific standard to `note.tex` and `proof.md`.
 
-## Bibliography capitalization
+## After the proof
 
-Check names and mathematical notation against the original publication. In a BibTeX
-`title`, the outer delimiters alone do not protect capitals. Use an extra pair of
-braces around each name, acronym or case-sensitive expression, for example
+Use the following unnumbered headings at the same level, in order. Omit inapplicable sections.
 
-```bibtex
-title = {One application of {Ptolemy}'s theorem},
-```
-
-Protect the whole title with double
-braces when its exact capitalization is intentional. Check the final PDF for
-names already lowercased in imported metadata or hand-written references.
+- **Verification** states the exact coverage in prose. For the repository's code use `The \slopformalization{FULL-CODE-SHA}{AREA/SLUG} verifies …` once. This prints plain “Lean formalization” with a footnote linking the Lean directory at the full hash. Only a short address appears in print. State every additional theorem and justify it where used with precise citations. Name any missing step. Keep original hypotheses separate from external inputs. Follow [the two review decisions](REVIEW.md).
+- **AI Usage** describes actual contributions. **AI Reviewers** records the scope of a separate review, with known tool details and no implied human review.
+- **Revision history** names the change and links the prior PDF using `\slopprevious{FULL-PRIOR-SHA}{AREA/SLUG}{previous version}`. Use the actual prior path. A single revision is dated in the header. For multiple entries, give the newest first and date each at the end. Distinguish a replacement proof from a correction. For a corrected theorem, state the old and new scope beside the theorem too. Preserve access to the original.
+- **References** identify the scholarly works used. The note's own code belongs in Verification. The series imprint already establishes membership in SLOP.
 
 ## Bibliography content
 
-References identify publications; they do not narrate the research. Keep author
-names, titles, venues, publication dates, editions, article/page ranges,
-identifiers and source links. Put the particular page, theorem or problem
-cited in the corresponding sentence or original-question source block.
-A numbered problem or chapter that is itself the cited bibliographic item
-may be identified in its entry. Prize details, proof roles, prior-art
-comparisons and access limitations belong in the text, not in the reference
-entry. Preserve a source's genuine publication status, language and version.
-Use `tools/check_bibliography.py` to screen BibTeX entries for contextual
-commentary; warnings require editorial review rather than blind deletion.
-For electronic references, print a clickable DOI or exact arXiv identifier where one exists. Otherwise link the publication title directly to its stable source. Do not append generic link labels such as “Online version” or “Full text” simply to make a URL visible. Preserve meaningful version and edition details; do not duplicate the same identifier.
+Use one entry per work. Check authors, title, venue, volume, issue, pages or article number, publication year, status, edition and identifiers against the sources. Put theorem numbers, pinpoint pages and the role of each work in the argument. Never append generic labels such as “Online version”.
+
+**End the publication details with a period.** On the very next line, with no paragraph gap, print clickable DOI and versioned arXiv identifiers in body type. Separate them with `\quad`. No punctuation between the links or after the last one. Print a single identifier alone. When neither exists, link the title to a checked stable source if available. A long identifier requires visual review.
+
+For new or revised notes copy [note-template.tex](templates/latex/note-template.tex) and [refs.bib](templates/latex/refs.bib). With `\bibliographystyle{slopplain}` the repository builder reads a bare `doi`, `archivePrefix = {arXiv}`, a checked `eprint` including its version, and optional fallback `url`. Avoid repeating links in `note` or `howpublished`. The builder generates the BibTeX style privately from the installed plain style. Existing styles retain their behavior. Standalone distributions need the prepared style or a self-contained source.
+
+For a manual bibliography use `slopreferences` like `thebibliography`. The following command supplies the line break and links. Leave an absent argument empty.
+
+```tex
+\begin{slopreferences}{9}
+\bibitem{ep}
+Herbert Edelsbrunner and J{\'a}nos Pach.
+Maximum Betti numbers of {\v C}ech complexes.
+\emph{Discrete \& Computational Geometry}, 75(2):597--624, 2026.
+\slopids{10.1007/s00454-025-00796-5}{2310.14801v1}
+\end{slopreferences}
+```
+
+## Bibliography capitalization
+
+Protect names, acronyms and case-sensitive mathematics inside BibTeX titles, for example `title = {On {Ptolemy}'s theorem}`. Use double braces for literal full-title capitalization. Inspect the final PDF and fix the source of each title warning.
 
 ## No umbrella self-citation in individual notes
 
-The SLOP series imprint identifies a note as part of the collection. Do not add the umbrella paper (Kravatskiy and Oseledets, key `kravatskiy2026slop`) to that note's research bibliography or cite it solely for collection membership. Do not use a separate “Citation” section inside the research note to force this entry into References. Remove unused umbrella entries from `refs.bib` and any generated Markdown bibliography. The public external citation record in `CITATION.bib`, the shared `CITATIONS.bib`, and the website's citation buttons are correct; leave them intact. Genuine citations of separate previous results should identify those results precisely.
+Keep the umbrella key `kravatskiy2026slop` out of the research bibliography and proof. Leave external citation records, including `CITATION.bib` and `CITATIONS.bib`, intact. Cite actual separate research results where relevant.
 
-Run `python3 tools/check_note_citations.py path/to/note.tex`. The builder rejects umbrella self-citations in individual research notes.
+## Readable mathematical layout
+
+Use A4, one-inch margins, slightly open leading, regular 17 pt title and 12 pt body, abstract, headings, quotations and references. Keep a centered abstract heading and inset abstract. Leave at least 12 PDF points above page numbers. Move a short bibliography as a unit if necessary. Avoid manual negative spacing and smaller type. Inspect every rendered page, all link targets, wide displays, the imprint and the footer.
+
+On the web retain the same scope, links, credits and dates. Keep displayed mathematics within its container and use 19 px desktop and 18 px narrow-screen prose. Use inline TeX for mathematical expressions in the root catalogue and check its rendered MathML.
 
 ## Build and check
 
-From the repository root, run `python3 tools/build_note.py path/to/note.tex`. For notes with `\bibliography`, the builder runs BibTeX after the first LaTeX pass and then runs LaTeX twice more. With standard `plain`, `unsrt`, `alpha` and `abbrv`, it preserves the capitalization in the database and warns about entries whose titles would change under the original style. Add protective braces so direct BibTeX builds also work. Notes with inline bibliographies still use two LaTeX passes. The builder checks unresolved references, overfull boxes, the top imprint and footer clearance before replacing the output PDF. Include `slopnote.sty` alongside the TeX if distributing a self-contained source archive. Visually inspect the title, quote, wide displays, and footer on every rendered page. The automated check does not validate the mathematics.
+Run from a full checkout including the catalogue history. Set `n` to the actual note folder.
+
+```sh
+n=results/convex-geometry-and-geometric-probability/edelsbrunner-pach-centrally-symmetric-cubic-voids
+python3 tools/check_note_citations.py "$n/note.tex"
+python3 tools/check_bibliography.py "$n/refs.bib"
+python3 tools/check_note_exposition.py "$n"
+python3 tools/build_note.py "$n/note.tex"
+```
+
+For inline-only notes without a BibTeX file, omit the bibliography database check. Review every warning. The builder checks citations, compilation, the imprint, unresolved references, overfull boxes and footer clearance before replacing the PDF. Check the source page, mathematical claims, frozen code, link destinations, visual layout and catalogue separately. Record the review under [statistics/reviews](statistics/reviews/README.md).

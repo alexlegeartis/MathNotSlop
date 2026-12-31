@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{slopnote}[2026/12/20 SLOP research note typography]
+\ProvidesPackage{slopnote}[2026/12/31 SLOP research note typography]
 \RequirePackage{iftex}
 \ifPDFTeX
   \@ifpackageloaded{fontenc}{}{\RequirePackage[T1]{fontenc}}
@@ -18,7 +18,7 @@
 \newcommand{\slop@credit}{}
 \newcommand{\slopcredit}[1]{\gdef\slop@credit{#1}}
 \newcommand{\slop@title}{%
-  {\small\slopseries\ifdefined\slopnotenumber\enspace\textperiodcentered\enspace Note~\slopnotenumber\fi\par}%
+  {\small\slopseries\ifdefined\slopnotenumber\quad Note~\slopnotenumber\fi\par}%
   \vspace{0.82em}%
   {\normalfont\fontsize{17}{20}\selectfont\@title\par}%
   \vspace{0.72em}%
@@ -71,3 +71,44 @@
   \begin{center}\begin{minipage}{0.88\linewidth}\centering\normalsize
 }{\end{minipage}\end{center}}
 \newcommand{\slopquestionsource}[1]{\par\smallskip{\normalfont #1\par}}
+
+% Use these commands only for the corresponding evidence. The full IDs
+% produce the targets and the short printed label is derived from the pin.
+\ExplSyntaxOn
+\cs_new_protected:Npn \slop@pin #1 {
+  \regex_match:nnF { \A [0-9a-f]{40} \Z } {#1}
+    { \PackageError{slopnote}{Expected~a~full~Git~commit}{Supply~40~hex~digits.} }
+}
+\cs_new:Npn \slop@short #1 { \str_range:nnn {#1} {1} {12} }
+\cs_new_protected:Npn \slop@checkids #1#2 {
+  \tl_if_empty:nF {#1} {
+    \regex_match:nnF { \A 10\.[0-9]{4,9}/\S+ \Z } {#1}
+      { \PackageError{slopnote}{Invalid~DOI}{Use~a~bare~DOI.} }
+  }
+  \tl_if_empty:nF {#2} {
+    \regex_match:nnF { \A ( [0-9]{4}\.[0-9]{4,5} | [a-zA-Z.\-]+/[0-9]{7} ) v[1-9][0-9]* \Z } {#2}
+      { \PackageError{slopnote}{Invalid~arXiv~version}{Use~a~verified~versioned~identifier.} }
+  }
+}
+\ExplSyntaxOff
+\newcommand{\slop@github}{https://github.com/alexlegeartis/MathNotSlop}
+\newcommand{\slopformalization}[2]{%
+  \slop@pin{#1}Lean formalization\footnote{%
+    \textcolor[RGB]{12,73,110}{\href{\slop@github/tree/#1/results/#2/lean}%
+      {\texttt{github.com/alexlegeartis/MathNotSlop/tree/\slop@short{#1}}}}}}
+\newcommand{\slopprevious}[3]{%
+  \slop@pin{#1}\textcolor[RGB]{12,73,110}{%
+    \href{\slop@github/blob/#1/results/#2/note.pdf}{#3}}}
+
+% Inline bibliographies and slopplain share the same typography.
+\newenvironment{slopreferences}[1]{%
+  \normalsize\raggedright\setlength{\parskip}{0pt}%
+  \begin{thebibliography}{#1}%
+  \setlength{\itemsep}{5pt}\setlength{\parsep}{0pt}%
+}{\end{thebibliography}}
+\newcommand{\slopids}[2]{%
+  \slop@checkids{#1}{#2}%
+  \ifstrempty{#1#2}{}{\newline%
+    \ifstrempty{#1}{}{\mbox{\href{https://doi.org/#1}{doi:\detokenize{#1}}}%
+      \ifstrempty{#2}{}{\quad}}%
+    \ifstrempty{#2}{}{\mbox{\href{https://arxiv.org/abs/#2}{arXiv:#2}}}}}

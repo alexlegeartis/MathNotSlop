@@ -17,6 +17,51 @@ from check_note_citations import check_note
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def compact_style(bst):
+    """Extend a private copy of plain.bst only when the note opts in."""
+    def swap(old, new):
+        nonlocal bst
+        if bst.count(old) != 1:
+            raise ValueError("unrecognized plain.bst for slopplain: " + old)
+        bst = bst.replace(old, new)
+
+    swap("ENTRY\n  { address", "ENTRY\n  { address\n    doi\n    archiveprefix\n    eprint\n    url")
+    swap("FUNCTION {fin.entry}", r"""FUNCTION {slop.ids}
+{ archiveprefix empty$
+    'skip$
+    { archiveprefix "l" change.case$ "arxiv" =
+        'skip$
+        { "slopplain expects arXiv eprints in " cite$ * warning$ }
+      if$
+    }
+  if$
+  doi empty$ eprint empty$ + #2 =
+    'skip$
+    { "\slopids{" write$
+      doi empty$ 'skip$ { doi write$ } if$
+      "}{" write$
+      eprint empty$ 'skip$ { eprint write$ } if$
+      "}" write$ newline$
+    }
+  if$
+}
+
+FUNCTION {fin.entry}""")
+    swap("FUNCTION {fin.entry}\n{ add.period$\n  write$\n  newline$",
+         "FUNCTION {fin.entry}\n{ add.period$\n  write$\n  newline$\n  slop.ids")
+    swap("FUNCTION {format.title}", r"""FUNCTION {slop.title}
+{ doi empty$ eprint empty$ and url empty$ not and
+    { "\href{" url * "}{" * swap$ * "}" * }
+    'skip$
+  if$
+}
+
+FUNCTION {format.title}""")
+    swap('title "t" change.case$ }', 'title "t" change.case$ slop.title }')
+    swap('{ title emphasize', '{ title slop.title emphasize')
+    return bst.replace("{thebibliography}", "{slopreferences}")
+
+
 def run_bibtex(aux, directory, env):
     """Regenerate the bibliography in the build directory, preserving title case."""
     data = aux.read_text(encoding="utf-8")
@@ -33,12 +78,15 @@ def run_bibtex(aux, directory, env):
                         raise ValueError("replace generic bibliography link labels with DOI, arXiv identifier, or linked title")
 
     # Use BibTeX's own parser for nested braces, accents, math and macros.
-    # Only change the title formatter, never the style's sorting or name rules.
-    style = re.search(r"^\\bibstyle\{(plain|alpha|unsrt|abbrv)\}", data, re.M)
+    # Preserve sorting and name rules. Only slopplain adds compact links.
+    style = re.search(r"^\\bibstyle\{(slopplain|plain|alpha|unsrt|abbrv)\}", data, re.M)
+    compact = style is not None and style[1] == "slopplain"
     if style:
-        name = style[1]
+        name = "plain" if compact else style[1]
         path = subprocess.check_output(["kpsewhich", name + ".bst"], env=env, text=True).strip()
         bst = Path(path).read_text(encoding="utf-8")
+        if compact:
+            bst = compact_style(bst)
         original = 'title "t" change.case$'
         if bst.count(original) != 1:
             raise ValueError(f"Unrecognized title formatter in {path}")
@@ -48,7 +96,7 @@ def run_bibtex(aux, directory, env):
       if$
       title"""
         # Standard BibTeX styles require modified versions to have distinct names.
-        local = "slop-" + name
+        local = "slopplain" if compact else "slop-" + name
         (aux.parent / (local + ".bst")).write_text(
             bst.replace(original, keep_case), encoding="utf-8")
         data = data[:style.start(1)] + local + data[style.end(1):]
@@ -58,6 +106,10 @@ def run_bibtex(aux, directory, env):
     for key in ("BIBINPUTS", "BSTINPUTS"):
         search[key] = os.pathsep.join([".", str(directory), env.get(key, ""), ""])
     subprocess.run(["bibtex", aux.name], cwd=aux.parent, env=search, check=True)
+    if compact:
+        for line in aux.with_suffix(".blg").read_text(errors="replace").splitlines():
+            if "slopplain expects arXiv" in line:
+                raise ValueError(line)
     return True
 
 

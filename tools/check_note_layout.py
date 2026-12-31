@@ -23,10 +23,17 @@ def check(pdf, number=None):
             body = " ".join("".join(w.itertext()) for w in line.findall("{*}word"))
             lines.append((float(line.get("yMin")), float(line.get("yMax")),
                           (float(line.get("xMin")) + float(line.get("xMax"))) / 2, body))
-        imprint = re.escape(IMPRINT) + (rf" · Note {number}" if number else r"(?: · Note [1-9][0-9]*)?")
-        if index == 1 and (not lines or not re.fullmatch(imprint, min(lines)[3])
-                           or sum(line[3].startswith(IMPRINT) for line in lines) != 1):
-            raise ValueError("the first printed line must be the single SLOP imprint")
+        if index == 1:
+            # Poppler can split the series and number into different blocks
+            # at the quad. Join only fragments of the same printed line.
+            top = min((line[0] for line in lines), default=0)
+            row = sorted((line for line in lines if line[0] - top < 1),
+                         key=lambda line: line[2])
+            heading = " ".join(line[3] for line in row)
+            suffix = rf" Note {number}" if number else r"(?: Note [1-9][0-9]*)?"
+            if (not re.fullmatch(re.escape(IMPRINT) + suffix, heading)
+                    or sum(line[3].startswith(IMPRINT) for line in lines) != 1):
+                raise ValueError("the first printed line must be the single SLOP imprint")
         folios = [line for line in lines if line[3] == str(index)
                   and abs(line[2] - width/2) < 4 and line[0] > height - 55]
         if len(folios) != 1:

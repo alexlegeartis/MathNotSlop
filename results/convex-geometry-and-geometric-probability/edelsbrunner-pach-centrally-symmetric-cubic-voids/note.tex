@@ -1,94 +1,219 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\newcommand{\sloppath}{convex-geometry-and-geometric-probability/edelsbrunner-pach-centrally-symmetric-cubic-voids}
 \slopcredit{Research led by OpenAI Dot}
-\title{Cubic void complexity for centrally symmetric convex translates (2023)}
+\title{Cubic voids from translates of a centrally symmetric body (2023)}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\date{First published 26 December 2026; revised 31 December 2026}
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Cubic voids from translates of a centrally symmetric body (2023)},
+  pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 1571}}
+\AddToHook{env/abstract/end}{\rightskip=0pt plus 1.5em\relax\parfillskip=0pt plus .62\linewidth\relax\par}
 \begin{document}
 \maketitle
 \begin{abstract}
-There is a fixed centrally symmetric compact convex body in $\mathbb R^3$ whose $N$ translates can have $\Omega(N^3)$ bounded complementary components. This answers a question of Edelsbrunner and Pach. The construction uses tapered opposite supporting faces in the contact grid of Aronov, Cheong, Dobbins and Goaoc.
+We prove that there is a fixed centrally symmetric convex body $K\subset\mathbb R^3$ such that, for every $N\ge128$, some union of $N$ translates of $K$ has at least $N^3/128$ bounded complementary components. This answers a question of Edelsbrunner and Pach (2023).
 \end{abstract}
-\section{Question}
-Edelsbrunner and Pach~\cite{ep}, Introduction, ask whether the cubic void complexity already known for translates of a fixed convex body~\cite{acdg} can be attained with a centrally symmetric body. We answer this affirmatively, with the same body for every sufficiently large number of translates.
-\begin{theorem}
-There exists a compact, centrally symmetric convex body $K\subset\mathbb R^3$ with nonempty interior such that for each sufficiently large $N$ some union of $N$ translates of $K$ has $\Omega(N^3)$ bounded complementary components.
+
+
+\noindent A \emph{void} is a bounded connected component of the complement of a union.
+Aronov, Cheong, Dobbins and Goaoc~\cite{acdg} constructed a single convex body
+in $\mathbb R^3$ whose $N$ translates can enclose $\Omega(N^3)$ voids.
+Edelsbrunner and Pach~\cite[p.~598]{ep} asked whether one can also require
+central symmetry. We prove that this is possible and give explicit bounds.
+
+\begin{theorem}\label{main}
+There is a compact convex body $K\subset\mathbb R^3$ with nonempty interior,
+symmetric about $(0,-50,0)$, such that for every $N\ge128$ some $N$ distinct
+translates of $K$ enclose between $N^3/128$ and $N^3$ voids.
 \end{theorem}
-\section{The contact grid}
-Use the convergent paths of~\cite{acdg}, writing points as $(x,y,z)$:
-\[
- \gamma_k=\left(\sum_{r\le k}r^{-2},\sum_{r\le k}r^{-3},0\right),
- \quad \eta_j=\left(0,-\sum_{r\le j}r^{-2},\sum_{r\le j}r^{-3}\right).
-\]
-Empty sums vanish. Let $S=\sum_{r\ge1}r^{-2}<2$, $T=\sum_{r\ge1}r^{-3}<2$,
-$e_k=\gamma_{k+1}-\gamma_k$, $E_k=[\gamma_k,\gamma_{k+1}]$ and
-$t_j=1-(j+1)^{-3}$. For $j,k\ge1$ put $v_{jk}=\eta_j+\gamma_k+t_je_k$.
-Let $F$ be the closed convex hull of all $\gamma_k$ and $v_{jk}$; it is compact.
-Write $\pi$ for horizontal projection and $P_0=\pi F$ (identify $E_k$ with its horizontal copy as appropriate). Its coordinate ranges are contained in $[0,S]\times[-S,T]$. The normal $n_k=(-1/(k+1),1)$ exposes exactly $E_k$ in $P_0$: the increments of $\gamma$ have positive dot product before step $k+1$, zero at that step, and negative afterwards. The $\eta_j$ projections strictly lower the dot product.
 
-The three-dimensional normal $\nu_{jk}=(-1/(k+1),1,j+1/2)$ exposes exactly $v_{jk}$ in $F$. Indeed its increment on the $\eta$ path is $(j+1/2-r)/r^3$ at step $r$, so it uniquely selects row $j$; on the $\gamma$ path it selects $E_k$. Only one generator has both properties, since $0<t_j<1$ and the edge interiors are disjoint. The convergent limiting paths cannot add maximizers, by strict decrease after either maximum. Also $\nu_{jk}\cdot\eta_j>0$. 
+As in~\cite{acdg}, we use three families of translates. Call a triple
+\emph{mixed} if it has one member from each family. Every mixed triple
+will have nonempty intersection, and no fourth translate will meet
+\emph{any part} of that intersection. This gives cubically many maximal
+triangles in the nerve, while the number of edges is only quadratic.
 
-We need a fixed envelope in which all these contacts survive under central symmetrization. Set $b=(S,-4)$ and $P=\operatorname{conv}(P_0\cup(b-P_0))$. The reflected part has horizontal $y<-2$, $x\ge0$, hence strictly lower $n_k$ support. The $n_k$ exposed face of $P$ is still $E_k$. Set
-\[
- L=\operatorname{conv}\big(F\cup(P\times[-6,0])\big).
-\]
-The slab has $\nu_{jk}$ support $h_P(n_k)$, strictly less than $h_F(\nu_{jk})$. Thus
-\[
- L\cap(\eta_j+E_k)=\{v_{jk}\},                         \tag{1}
-\]
-identifying the horizontal segment with its zero-height lift before adding $\eta_j$.
-\section{Symmetric body with tapered supporting faces}
-Partition the positive even indices into successive disjoint blocks $I_m$ of $m$ indices for $m\ge2$. Set $J_m=\{4m,\ldots,5m-1\}$. For every $k\in I_m$, choose disjoint relatively open intervals $U_{jk}$ of $E_k$ around $\gamma_k+t_je_k$, $j\in J_m$, all with edge coordinate $t>1-1/(16m)$. These choices are possible since the $t_j$ are distinct and $t_j>1-1/(32m)$. By compactness and (1) there is $\delta_m>0$ such that for all $j\in J_m,k\in I_m$,
-\[
- (q,z)\in L-\eta_j,\quad q\in E_k,\quad |z|\le\delta_m
- \quad\Longrightarrow\quad q\in U_{jk}.               \tag{2}
-\]
-Otherwise a sequence with heights tending to zero and projected points outside $U_{jk}$ would contradict (1).
+To achieve this with central symmetry, we use two opposite faces of the same
+body. Where two translates touch, the faces confine $x$ to an interval
+that identifies the scale. A third translate selects a narrow strip
+inside that interval. The faces taper so rapidly that the height $z$
+then determines the remaining translate.
 
-Choose $0<H_m<\min(1/m,4\delta_m)$. Assign $h_k=H_m$ at the left endpoint of each active edge $k\in I_m$, and $h_{k+1}=0$ at its right endpoint; all other $h_k=0$. The active edges have disjoint endpoints, so these assignments are consistent. Let $e_z=(0,0,1)$ and define
-\[
- K_+=\overline{\operatorname{conv}}\big(F\cup(P_0\times\{0\})
- \cup\{\gamma_k-h_ke_z:k\ge0\}\big),\qquad
- K=\operatorname{conv}(K_+\cup(a-K_+)),
-\]
-where $a=(S,-4,-4)$. Then $K$ is centrally symmetric about $a/2$, compact and full-dimensional: $P_0$ contains three noncollinear path vertices and $v_{11}$ has positive height. Furthermore $K\subset L$: its reflected part has projection in $b-P_0$ and height in $[-4-T,-3]$.
+\section{One body for all scales}
+For $s=2^{-r}$, $r=0,1,\ldots$, put $D_s(x,y,z)=s^2-y-2sx$.
+The plane $D_s=0$ is tangent to the parabolic cylinder $y=-x^2$ along $x=s$.
+Let $G$ be cut out at all scales by
+\begin{equation}\label{faces}
+ D_s\ge0,\quad z\le D_s,\quad -z\le D_s+\tfrac18s^4(x-s),
+ \quad s|x-s+z-2|\le8(D_s+4-4z).
+\end{equation}
+On $D_s=0$ the first three inequalities give the taper
+$-s^4(x-s)/8\le z\le0$. The last inequality will select the strip.
+Indeed, on $D_s=4-4u$ its right side vanishes at $z=2-u$, forcing $x=s+u$.
 
-For active $k\in I_m$, the $n_k$ exposed face is exactly
+Reflect about $(0,-50,0)$ by $\sigma(x,y,z)=(-x,-100-y,-z)$ and set
 \[
- D_k=\{(\gamma_k+te_k,z):0\le t\le1,\;-H_m(1-t)\le z\le0\},       \tag{3}
+ K=G\cap\sigma(G)\cap([-4,4]\times[-110,10]\times[-4,4]).
 \]
-where the horizontal coordinates of $\gamma_k,e_k$ are used. The only exposed projected generators are the endpoints and the horizontal edge; the left endpoint also contributes the lowered vertex at $-H_m$, whereas the right one has height zero. The reflected part has strictly smaller support. This proves (3), including after closure. The opposite face is $a-D_k$. The body also contains the vertical segment from $v_{jk}$ down to its projection at height zero.
-\section{Cubic number of maximal triangles}
-Fix $m\ge2$ and write $H=H_m$, $a_i=-iH/(8m)$ for $1\le i\le m$. Take the $3m$ translates
-\[
- A_i=K+a_i e_z,\qquad B_j=K-\eta_j\ (j\in J_m),\qquad
- C_k=K+2\gamma_k+\tfrac54 e_k-a-\tfrac H4 e_z\ (k\in I_m).
-\]
-The opposite supporting face of $C_k$ lies in the supporting plane of $A_i$ along $E_k$ and equals
-\[
- D'_k=\{(\gamma_k+te_k,z):1/4\le t\le5/4,\;
-               -H/4\le z\le H(t-1/2)\}.              \tag{4}
-\]
-Indeed reflection sends original parameter $s$ to $5/4-s$, and reverses the height interval in (3). The bodies lie in opposite closed halfspaces, so
-$A_i\cap C_k=(D_k+a_ie_z)\cap D'_k$. Thus every common point projects to $E_k$ at height between $-H/4$ and $0$.
+Thus $K$ is a bounded intersection of closed halfspaces (the absolute value
+gives two). It is compact, convex and invariant under $\sigma$.
+In the box, $y\le-42$ gives $D_s\ge34$, enough for all of~\eqref{faces}.
+Thus the reflected inequalities hold automatically for $y\ge-58$,
+and $K$ contains a neighborhood of its center.
 
-Every triple $A_i,B_j,C_k$ intersects at
-$p_{ijk}=\gamma_k+t_je_k+a_ie_z$: it lies on the top edge of $A_i$, in (4), and on the translated vertical segment below $v_{jk}$, which extends down at least to height $-1$. Each triple is maximal in the nerve. Indeed a further $C_\ell$ is excluded by disjointness of the projected active edges. A further $B_{j'}$ is excluded by (2), because $H/4<\delta_m$ and the $U_{jk}$ are disjoint. Finally, at any projected point in $U_{jk}$, the vertical face interval of $A_i$ has length $H(1-t)<H/(16m)$ while the $a_i$ are spaced $H/(8m)$, so a second $A_{i'}$ is excluded. All translates are distinct: $A_i$ have purely vertical shifts, $B_j$ horizontal $y$ shifts between $1$ and $S$, and $C_k$ horizontal $y$ shifts at least $4$ with strictly increasing $x$ shifts.
-\section{Homology and voids}
-Let $\mathcal N$ be the nerve and $W$ the real chain span of its $m^3$ maximal triangles. No three-simplex has any of these triangles as a face. Consequently $W\cap\operatorname{im}\partial_3=0$ and
-\[
- \beta_2(\mathcal N)\ge\dim(W\cap\ker\partial_2)
-           \ge m^3-\binom{3m}{2}.
-\]
-The nerve theorem and Alexander duality identify this Betti number with the number of bounded complementary components of the union. The required local contractibility holds because sufficiently close to any point of this finite union only members containing that point meet a sufficiently small ball, and the intersection in the ball is star-shaped. Compactness gives one component containing infinity. Thus we have cubic complexity for $3m$ translates of a single body; add at most two distant translates to reach any intermediate $N$. The usual cubic upper bound is known~\cite{acdg} and follows also from the nerve's number of triangles.
-
-The contact paths and unrestricted cubic construction are due to~\cite{acdg}; our additional mechanism is the tapered triangular face with its centrally reflected opposite, using a fixed compact envelope to separate contacts before choosing the scales. No smoothness or strict convexity is claimed.
 \newpage
+The next lemma gives a test for membership in $K$ at a single scale.
+
+\begin{lemma}\label{test}
+Let $s=2^{-r}$ as above and let $0\le u\le s/8$, $0\le d\le4$, $-4\le z\le d$.
+Then
+\[
+ P_s(u,d,z)=(s+u,-s^2-2su-d,z)
+\]
+lies in $K$ if $-z\le d+s^4u/8$ and $|u+z-2|\le8(d+4-4z)$.
+\end{lemma}
+\begin{proof}
+The point lies in the box with $y\ge-58$. For any scale $t$,
+\[
+ D_t(P_s(u,d,z))=d+E,\qquad E=(s-t)^2+2(s-t)u.
+\]
+We must allow for both the shift of the strip and the change in the taper.
+\[
+ 8E\ge t|s-t|,\qquad 8E+t^4(s+u-t)\ge s^4u.
+\]
+Both are equalities for $t=s$. If $t\le s/2$, then $8E\ge2s^2$,
+$t^4(s+u-t)\ge0$ and $t|s-t|,s^4u\le s^2$.
+In the remaining case $t\ge2s$. Put $v=t-s\ge t/2$. Since $2u\le v/4$,
+we have $8E\ge6v^2\ge3tv$, while $t^4v\le tv$ and $s^4u\le tv$.
+
+In particular $E\ge0$, so $D_t\ge d\ge z$. The second estimate gives
+$-z\le D_t+t^4(s+u-t)/8$. For the last inequality in~\eqref{faces} use
+$t|s-t+u+z-2|\le8E+|u+z-2|$.
+\end{proof}
+
+\section{Placing the translates}
+Fix $N\ge128$. We prepare $N$ candidates in each family and later select
+$N$ in total. For $0\le i,j,k<N$, use scales $s_k=R\,2^{-k}$, horizontal
+positions $u_j=j\delta$ and heights $z_i=-ib$. Choose $R=2^{-n}$ with
+$n\ge N$ and $NR\le1/100$, so $R^2\le s_k\le R$.
+
+Let $H$ be the total depth available for the contacts.
+At every scale $s=s_k$ we want the positions to fit inside the taper,
+and the $N$ heights to fit within that depth.
+\begin{equation}\label{fit}
+ N\delta\le s/16,\qquad Nb\le H\le s^5/128.
+\end{equation}
+In a mixed intersection we shall have $|x-s-u_j|\le33H/s$. A bound
+below $\delta/2$ determines $j$ and gives $x-s<N\delta$. The taper
+there must be thinner than the spacing $b$ of the heights. Thus we want
+\begin{equation}\label{resolve}
+ 33H/s<\delta/2,\qquad s^4N\delta/8<b.
+\end{equation}
+Since $s\ge R^2$, we may take $H$ of order $R^{10}$ and $\delta$ of order
+$H/R^2$. The bound $s\le R$ then leaves room for $b$ of order $R^3\delta$. Specifically, set
+\[
+ \delta=R^8/100,\qquad H=R^2\delta/100,\qquad b=R^3\delta/20.
+\]
+Indeed $N\delta\le R^7/10^4$, $H=R^{10}/10^4$ and $Nb/H=5NR$.
+The two ratios in~\eqref{resolve} satisfy $33H/(s\delta)\le33/100$ and $s^4N\delta/(8b)\le5NR/2$.
+
+For $s=s_k$, define $A_i,B_j,C_k$ by translating $K$ by the respective vectors
+\[
+ \alpha_i=(0,0,z_i),\quad \beta_j=(0,4-4u_j,-2+u_j),\quad
+ \gamma_k=(17s/8,100-9s^2/4,-H).
+\]
+The second coordinates separate the families. The shifts within each family are distinct.
+
+
+\newpage
+\begin{lemma}\label{triples}
+For $s=s_k$, the point $P_s(u_j,0,z_i)$ lies in $A_i\cap B_j\cap C_k$.
+Every point of this intersection determines $k$, $j$ and $i$ uniquely.
+\end{lemma}
+\begin{proof}
+Subtracting $\alpha_i,\beta_j,\gamma_k$ from the proposed point gives, respectively,
+\[
+ P_s(u_j,0,0),\quad P_s(u_j,4-4u_j,2-u_j+z_i),\quad
+ \sigma P_s(s/8-u_j,0,-H-z_i).
+\]
+Apply Lemma~\ref{test} and~\eqref{fit}. For the middle point the last
+test reads $|z_i|\le-32z_i$. For the reflected point the available depth
+is $s^4(s/8-u_j)/8\ge s^5/128\ge H$.
+
+Now take \emph{any} point $p=(x,y,z)$ in the intersection.
+Since $D_s(p-\alpha_i)=D_s(p)$ and $D_s(\sigma(p-\gamma_k))=-D_s(p)$
+are both nonnegative, $D_s(p)=0$. The two tapers therefore give
+\[
+ 0\le z_i-z\le s^4(x-s)/8,\qquad
+ 0\le H+z\le s^4(s+s/8-x)/8.
+\]
+Hence $s\le x\le9s/8$ and $-H\le z\le z_i\le0$.
+These intervals for $x$ are disjoint across scales, fixing $k$.
+
+Next $D_s(p-\beta_j)=4-4u_j$. The last inequality in~\eqref{faces} becomes
+$s|x-s-u_j+z|\le-32z$. Since $-H\le z\le0$, we get $|x-s-u_j|\le 33H/s<\delta/2$ by~\eqref{resolve}.
+Thus $j$ is unique and $x-s<(N-1)\delta+\delta/2<N\delta$.
+Finally $z_i$ lies in $[z,z+s^4(x-s)/8]$, an interval of length
+less than $b$ by~\eqref{resolve}. This fixes $i$.
+\end{proof}
+
+\section{Counting voids}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $m=\lfloor N/3\rfloor$. Use $A_i$ for $i<m$, $B_j$ for
+$m\le j<2m$ and $C_k$ for $2m\le k<N$. The nerve $\mathcal N$
+has one vertex per translate and a simplex for each subfamily with
+nonempty intersection. Every mixed triple gives a triangle. If a fourth
+translate met the intersection, replacing the member of its family would
+give two mixed triples through the same point, contrary to Lemma~\ref{triples}.
+
+Take the $m^3$ mixed triangles with $k<3m$. Each assignment of bits to
+them, extended by zero, is a $2$-cocycle over $\mathbb F_2$, since no
+tetrahedron contains any of them. These cocycles form a space of
+dimension $m^3$. The space of coboundaries has dimension at most the
+number of edges, and the degree-two cochain space has dimension at most $N^3$.
+Thus
+\[
+ m^3-N^2\le\dim H^2(\mathcal N;\mathbb F_2)\le N^3.
+\]
+Write $U$ for the union of the chosen translates. It is compact and locally
+contractible. A sufficiently small ball about any point of $U$ misses
+all translates not containing that point, so its intersection with $U$
+is star-shaped. The nerve theorem for closed convex covers
+\mbox{\cite[Theorem~3.9]{bauer}} and Alexander duality~\mbox{\cite[Theorem~3.1]{kalisnik}} give
+\[
+ H^2(\mathcal N;\mathbb F_2)\cong H^2(U;\mathbb F_2)
+ \cong \widetilde H_0(\mathbb R^3\setminus U;\mathbb F_2).
+\]
+The components of the open complement are path connected. Exactly one
+is unbounded, since the exterior of a ball containing $U$ is connected.
+Thus reduced $H_0$ has dimension $h$, the number of voids. Compare
+\mbox{\cite[\S5, Lemma~7]{acdg}}, where the coefficients are real and the
+unbounded component is included.
+
+Since $m\ge N/4$ and $N\ge128$, we have $N^3/128\le N^3/64-N^2\le h\le N^3$.
+\end{proof}
+
+
+\newpage
+\section*{Verification}
+The \slopformalization{7bd2a456c9232c18fdf99132f87a8909026c0a8a}{\sloppath} verifies the construction and both bounds in Theorem~\ref{main}.
+Its only external mathematical input is the void-count formula derived above
+from the nerve theorem and Alexander duality. For any finite family of
+nonempty compact convex sets in $\mathbb R^3$, the union has finitely many
+voids, say $h$. Choosing a basis of $H^2(\mathcal N;\mathbb F_2)$ identifies
+the classes of $2$-cocycles modulo coboundaries with the $h$-bit strings.
+Lean obtains both bounds by counting bit strings.
+
 \section*{AI Usage}
-OpenAI Dot developed the centrally symmetric construction, checked the original question and compared the earlier unrestricted construction. No numerical or formal proof assistant was used.
+OpenAI Dot developed the construction, wrote the proof and formalized it in Lean.
 \section*{AI Reviewers}
-Independent OpenAI Dot review verified support faces, scale selection, triple intersections, and the nerve argument.
-\bibliographystyle{plain}
+An independent AI reviewer compared the formal statement with the original question and checked the use of both topological theorems.
+\section*{Revision history}
+We replaced the \slopprevious{27cb6dcf39eda737018e4a1293ba92a6de3f259c}{\sloppath}{original convex hull construction} with an intersection of halfspaces, made the bounds explicit and added a Lean formalization.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
