@@ -1,26 +1,31 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{2310}
+\usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
 \hypersetup{pdftitle={The extreme Pickands estimator is not UMVUE (2022)},pdfauthor={Alexey Kravatskiy}}
 \title{The extreme Pickands estimator is not UMVUE (2022)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{}
+\date{First published 29 December 2026; revised 31 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Oorschot, Segers and Zhou asked whether their extreme Pickands estimator is a uniformly minimum variance unbiased estimator of the shape parameter of the standard generalized Pareto distribution. We construct a degree-two U-statistic that is unbiased for every real shape parameter and has strictly smaller variance for sufficiently large positive shape, at every fixed sample size $n\geq3$. The variance difference divided by the square of the shape converges to an explicit positive rational function of $n$. For $n=3$ the variance comparison is strict at every shape parameter. The construction uses the known lower endpoint of the standard model.
+We prove that the extreme Pickands estimator of Oorschot, Segers and Zhou (2022) is not uniformly minimum variance unbiased for the shape of the standard generalized Pareto distribution. A degree-two U-statistic is unbiased for every real shape parameter and has strictly smaller variance for sufficiently large positive shape at every fixed sample size $n\geq3$. The variance difference divided by the square of the shape converges to an explicit positive rational function of $n$. For $n=3$ the variance comparison is strict at every shape parameter. The construction uses the known lower endpoint of the standard model.
 \end{abstract}
-
-\section{The question}
 
 For $\gamma\in\mathbb R$, let $\operatorname{GP}(\gamma)$ denote the standard generalized Pareto distribution with survival function
 \[
  \mathbb P(Z>x)=(1+\gamma x)^{-1/\gamma},
  \qquad x>0,\quad 1+\gamma x>0,
 \]
-with survival function $e^{-x}$ for $\gamma=0$ and zero beyond the upper endpoint when $\gamma<0$. The lower endpoint is known to be zero. In Section~6 of their 2022 preprint \cite[p.~23]{osz2022}, Oorschot, Segers and Zhou ask whether the extreme Pickands estimator $U^3_{n,*}$ is the uniformly minimum variance unbiased estimator (UMVUE) of $\gamma$ in this model. The same question, with notation $U^3_{n,P}$, appears in the published article \cite[p.~1131]{osz2023}.
+with survival function $e^{-x}$ for $\gamma=0$ and zero beyond the upper endpoint when $\gamma<0$. The lower endpoint is known to be zero. Oorschot, Segers and Zhou found in simulations that the order-three extreme Pickands estimator had the smallest variance among their estimators of degrees $m\geq3$. They ask whether this optimality extends to all unbiased estimators of $\gamma$ in the standard model:
+\begin{slopquestion}
+Is the order-three extreme Pickands estimator uniformly minimum variance unbiased for $\gamma$ in the standard $\operatorname{GP}(\gamma)$ family?
+\slopquestionsource{Oorschot, Segers and Zhou, \href{https://arxiv.org/pdf/2203.08505v1\#page=23}{Section~6, p.~23} (2022 preprint; paraphrased); journal version \cite[p.~1131]{osz}.}
+\end{slopquestion}
+The estimator is denoted by $U^3_{n,*}$ in the preprint and by $U^3_{n,P}$ in the journal version.
 
 For three distinct observations $y_1>y_2>y_3$, their symmetric kernel is
 \begin{equation}\label{eq:k}
@@ -28,7 +33,7 @@ For three distinct observations $y_1>y_2>y_3$, their symmetric kernel is
  =2\log\frac{y_1-y_2}{y_2-y_3}
  -\log\frac{y_1-y_3}{y_2-y_3}.
 \end{equation}
-This expression is also the three-sample instance of McRobie's earlier location- and scale-invariant elemental estimators \cite[Eq.~(1), with $I=1,J=3$]{mcrobie2013}. The unbiasedness of the extreme Pickands kernel and its threshold-stability law are established by Oorschot, Segers and Zhou \cite[Lemmas~2.1--2.2, Eq.~(4.2), Corollary~4.2]{osz2022}. Their earlier identity for the shifted two-observation kernel already implies its unbiasedness. The point here is to average this two-observation expression over \emph{all} observation pairs and compare the resulting variances. Unlike the three-observation kernel, it uses the known lower endpoint and is not location invariant. Thus the comparison is different from optimization among McRobie's location- and scale-invariant estimators.
+This expression is also the three-sample instance of McRobie's earlier location- and scale-invariant elemental estimators \cite[Eq.~(1), with $I=1,J=3$]{mcrobie2013}. The unbiasedness of the extreme Pickands kernel and its threshold-stability law are established by Oorschot, Segers and Zhou \cite[preprint v1, Lemmas~2.1--2.2, Eq.~(4.2), Corollary~4.2]{osz}. Their earlier identity for the shifted two-observation kernel already implies its unbiasedness. The point here is to average this two-observation expression over \emph{all} observation pairs and compare the resulting variances. Unlike the three-observation kernel, it uses the known lower endpoint and is not location invariant. Thus the comparison is different from optimization among McRobie's location- and scale-invariant estimators.
 
 For distinct $x,y>0$, set
 \[
@@ -39,7 +44,7 @@ Let $Z_1,\ldots,Z_n$ be independent $\operatorname{GP}(\gamma)$ observations. De
  V_n=\binom n2^{-1}\sum_{i<j}h(Z_i,Z_j),\qquad
  U_n=\binom n3^{-1}\sum_{i<j<k}K(Z_i,Z_j,Z_k),
 \end{equation}
-where $K$ is evaluated after arranging its three arguments in decreasing order. In this notation $U_n=U^3_{n,*}$. Arbitrary values may be assigned to $h$ and $K$ on ties or zero arguments, events having probability zero for every $\gamma$.
+where $K$ is evaluated after arranging its three arguments in decreasing order. In this notation $U_n=U^3_{n,*}$. Arbitrary measurable values may be assigned to both kernels on ties, and to $h$ when an argument is zero. These events have probability zero in the sample. We use \eqref{eq:k} for $K$ also on distinct triples containing zero.
 
 \begin{theorem}
 For every fixed integer $n\geq3$, both $V_n$ and $U_n$ have finite variance and expectation $\gamma$ for every $\gamma\in\mathbb R$. Moreover,
@@ -55,7 +60,10 @@ In particular, $U_n$ is not UMVUE for any $n\geq3$. When $n=3$, one has
 \]
 \end{theorem}
 
-\section{Unbiasedness and square integrability}
+\begin{proof}
+We first prove global unbiasedness of the competing estimator and then compare variances under a common exponential coupling. This coupling reduces the large positive shape limit to weighted sums of independent spacings.
+
+\emph{Unbiasedness and square integrability.}
 
 Let $E_1,\ldots,E_n$ be independent exponential variables of rate one. Put
 \[
@@ -91,7 +99,7 @@ For three independent exponentials, subtract the minimum from the two others. By
 \[
  K(Z_1,Z_2,Z_3)\ \stackrel{d}{=}\ h(Z_1,Z_2).
 \]
-This is the special case of the threshold-stability law from \cite{osz2022,osz2023}. In particular $\mathbb E_\gamma U_n=\gamma$.
+This is the special case of the threshold-stability law from \cite{osz}. In particular $\mathbb E_\gamma U_n=\gamma$.
 
 For $n=3$, let $H_1,H_2,H_3$ be the three pairwise evaluations of $h$. Each has the second moment of $K$ by the preceding distributional identity, and
 \[
@@ -100,7 +108,7 @@ For $n=3$, let $H_1,H_2,H_3$ be the three pairwise evaluations of $h$. Each has 
 \]
 The right-hand side is positive almost surely: if $0<x<y<z$, then $h(x,z)>h(x,y)$ because the derivative of $2\log(r-1)-\log r$ for $r>1$ is $(r+1)/(r(r-1))>0$. Taking expectations and subtracting the common squared expectation $\gamma^2$ proves the strict variance comparison for $n=3$.
 
-\section{Large positive shape}
+\emph{Large positive shape.}
 
 We couple the GP samples for different positive $\gamma$ by using the same exponential sample. For $0<u<v$, write $L_\gamma(s)=\log(1-e^{-\gamma s})$. Then
 \begin{align*}
@@ -130,14 +138,12 @@ Both statements have error $O(\gamma^{-1})$ in $L^2$ for a fixed sample size. De
 \]
 It remains to compare the variances of these two limits.
 
-\section{The limiting variance difference}
-
 Let $E_{1:n}<\cdots<E_{n:n}$ be the ordered exponential sample, set $E_{0:n}=0$, and write
 \[
  D_j=E_{j:n}-E_{j-1:n},\qquad
  F_j=(n-j+1)D_j,\quad 1\leq j\leq n.
 \]
-The $F_j$ are independent rate-one exponentials. Indeed the order density $n!\exp(-\sum_j E_{j:n})$ on the increasing region transforms into
+The $F_j$ are independent rate-one exponentials by R{\'e}nyi's spacing representation \cite[p.~194, Eqs.~(1.7)--(1.9)]{renyi1953}. Indeed the order density $n!\exp(-\sum_j E_{j:n})$ on the increasing region transforms into
 $\prod_{j=1}^n(n-j+1)e^{-(n-j+1)D_j}$.
 
 For $j\geq2$, a pair gap contains $D_j$ exactly when one observation is below rank $j$ and one is at or above that rank. There are $(j-1)(n-j+1)$ such pairs. The gap between the largest two observations of a triple contains $D_j$ exactly when two observations are below rank $j$ and one is at or above that rank. There are $\binom{j-1}{2}(n-j+1)$ such triples. Therefore
@@ -159,15 +165,24 @@ To obtain the second sum, count ordered pairs of two-subsets of an $r$-element s
  \binom r2^2=\binom r2+6\binom r3+6\binom r4.
 \]
 Summing yields $\binom n3+6\binom n4+6\binom n5$, with binomial coefficients of impossible sizes equal to zero. Subtracting the limiting variances proves \eqref{eq:gap} by $L^2$ convergence. The limit is positive for every $n\geq3$, so at each fixed $n$ the globally unbiased $V_n$ has strictly smaller variance for all sufficiently large positive $\gamma$. This answers the question negatively.
+\end{proof}
 
 The argument also applies if a positive common scale is unknown, because both estimators are scale invariant. It does not address an unknown lower endpoint, and it neither identifies a UMVUE nor asserts the strict variance comparison for every shape when $n>3$.
 
+\section*{Verification}
+The \slopformalization{0ebf801c2382e77fd2c838085dce389e882ff1bb}{probability-and-statistics/oorschot-segers-zhou-extreme-pickands-umvue} verifies the theorem, conditional only on classical exponential-law facts, in the actual finite-product probability model, including unbiasedness for every real shape, the exact variance-gap limit, its strict positivity, the uniform minimum variance refutation, the stronger three-observation comparison and the common-scale extension. The formal proof assumes only the following established probability facts about the exponential distribution: its probability normalization, survival function, positivity, moment and logarithmic second-moment integrability; the finite-product coordinate laws, absence of ties and coordinatewise pushforward; the minimum, spacing and ordered excess laws for two and three observations; the independent normalized ordered spacings of R{\'e}nyi; and the variance formula for arbitrary weighted sums of independent unit-rate exponentials. These inputs are explicit hypotheses of the formal theorems, not additional mathematical restrictions on the generalized Pareto family.
+
+For the rate-$a$ law, integration of $ae^{-as}$ on $s>0$ gives total mass one, survival $e^{-as}$, first moment $1/a$ and second moment $2/a^2$. The logarithmic second moment is finite since $\int_0^1\log^2 s\,ds=2$ and $\log s\leq s$ for $s\geq1$. Product laws follow on measurable rectangles; the absence of ties follows from the density. The spacing density calculation above also gives the two- and three-observation laws, and independence gives the weighted variance formula for every choice of deterministic weights. The kernel identities, finite-sample and limiting variance comparisons, and $L^2$ continuity of variance are proved in Lean. All fourteen modules were independently replayed with Lean 4.33.1 and Mathlib.
+
 \section*{AI Usage}
-OpenAI Dot developed the argument and prepared the exposition.
+OpenAI Dot developed the argument, formalization and exposition.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot reviewer independently checked the original question, the complete mathematical proof, and relevant prior work. McRobie's antecedent elemental kernel was identified during that review.
+A separate OpenAI Dot reviewer checked the original question, complete mathematical proof and relevant prior work, and identified McRobie's antecedent kernel. An independent formalization reviewer checked the theorem statements, the external probability facts and the replay of all fourteen modules.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{probability-and-statistics/oorschot-segers-zhou-extreme-pickands-umvue}{previous version} gave the same mathematical argument and conclusions. This revision adds the formal verification and its explicit classical inputs, and clarifies the source and spacing representation.
+
+\bibliographystyle{slopplain}
+{\interlinepenalty=10000\bibliography{refs}}
 \end{document}
