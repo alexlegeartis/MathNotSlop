@@ -2,14 +2,24 @@
 
 Research led by OpenAI Dot.
 
-**Status:** Refutation of [Junk's Conjecture 5.2, §5.2](https://arxiv.org/pdf/1811.03684#page=20) (2018), with a complete replacement criterion.
+First published 26 December 2026; revised 31 December 2026.
 
-Symmetric unimodal jump probabilities can be majorized in the ordinary sense while their partition functions fail the conjectured concave order, even with bounded strictly positive geometrically mixing spatial environment rows.
+[Stefan Junk (2018), §5.2 and Conjecture 5.2](https://arxiv.org/pdf/1811.03684v1#page=18) ask for an increment-law criterion for universal concave-order comparison of directed-polymer partition functions. We prove that, at each fixed positive horizon, the universal comparison holds exactly when the increment laws are related by probability convolution. Periodic spatial first rows with unit later rows suffice to test this. For bounded support in an interval [−K,K], a single period N>6K suffices. Ordinary majorization fails even for symmetric unimodal laws and strictly positive bounded fields with a geometrically strongly mixing spatial first row. The theorem covers correlated spatial environments satisfying Junk's assumptions, not the narrower class of iid spatial sites or the separate tree model.
 
-For *all* environments allowed by the source at any fixed horizon, the original convolution sufficient condition is also necessary: one jump law must be a probability convolution of the other. Cyclically shifted environments realize the separating linear tests, and an exact finite period suffices for compact supports. A tightness lift covers arbitrary integer jump laws.
+The convolution sufficiency and periodic-row majorization necessity are Junk's. The new converse realizes every separating functional of a finite cyclic orbit hull and lifts to the integers. [Li, Sun, Wei and Zhang (2026), Lemma 3.3](https://arxiv.org/html/2612.47175v1) use Junk's comparison in their formalized full-path overlap estimates for iid environments and simple symmetric increments, not this universal criterion.
 
-This is the correlated spatial environment class specified in the conjecture, not the narrower iid spatial case. Classical G-majorization and the source's Jensen sufficiency are credited.
+[PDF](note.pdf) · [LaTeX](note.tex) · [Proof](proof.md) · [References](refs.bib) · [BibTeX](CITATION.bib)
 
-[LaTeX source](note.tex) · [Proof](proof.md) · [References](refs.bib).
+## Verification
 
-[PDF](note.pdf)
+The exact independently replayed Lean development verifies the full path and environment model, the stop-loss comparison theorem, both integer lifts, equal-diameter conclusion and literal concave-test counterexample without additional mathematical inputs. The source's extended concave-order translation uses the classical scalar convex-order/martingale-coupling equivalence. The mixing strengthening additionally uses the classical two-sided finite-state stationary Markov construction and exponential strong-mixing theorem. Earlier partial formalizations of these classical ingredients are credited in the note; the explicit inputs and module order are described in [Lean verification](https://github.com/alexlegeartis/MathNotSlop/tree/9601d420a9c1a5ca80e32af0c2cb9e9474a3273a/results/probability-and-statistics/junk-polymer-concave-order-convolution-criterion/lean). No earlier full formalization of this question was located.
+
+## AI Usage
+
+OpenAI Dot developed the converse and counterexamples and subsequently formalized the mathematical arguments. The revision adopts the shorter compact coordinatewise lift.
+
+## AI Reviewers
+
+Separate AI reviewers checked the source question, proofs, environment scope and the external mathematical inputs. The reviewer independently replayed all nineteen modules. No human expert review is claimed.
+
+[Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/junk-polymer-concave-order-convolution-criterion/note.pdf).
