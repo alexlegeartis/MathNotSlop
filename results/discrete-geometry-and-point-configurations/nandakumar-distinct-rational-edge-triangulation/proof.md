@@ -1,45 +1,130 @@
-# The question
+# A nearly equilateral triangulation with distinct rational edge lengths (2020)
 
-Nandakumar's 2020 MathOverflow question [@nandakumar] asks for a triangulation of the whole Euclidean plane with distinct rational edge lengths between $1$ and some fixed rational $R>1$. He explicitly requires the tiling to be edge-to-edge, so each edge belongs to exactly two triangles. The two posted answers give an infinite strip and an incomplete hexagonal construction. We settle the basic question, not the suggested further equal-area, equal-perimeter, or integer-length variants.
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 24 December 2026; revised 31 December 2026
 
-::: theorem
-**Theorem 1**. *For every real $R>1$, there is a locally finite edge-to-edge triangulation of $\mathbb R^2$ with rational-coordinate vertices, in which all edges have distinct rational lengths in $(1,R)$. It may be chosen as the image of an equilateral tessellation by a piecewise affine bi-Lipschitz homeomorphism arbitrarily close to the identity.*
-:::
+**Abstract.** We prove, in answer to a 2020 question of Nandakumar, that for every $R>1$ the Euclidean plane admits an edge-to-edge triangulation with rational-coordinate vertices and pairwise distinct rational edge lengths in $(1,R)$. It can be obtained from an equilateral tessellation by a piecewise affine bi-Lipschitz homeomorphism arbitrarily close to the identity. The construction combines an ordering of the triangular lattice with three earlier neighbors at most, the rational-distance density theorem of Corvaja, Turchet and Zannier, and a uniformly small affine interpolation.
 
-# Proof
+In his 2020 MathOverflow question [Nandakumar](https://mathoverflow.net/questions/351047/triangulating-the-plane-using-edges-of-unique-rational-lengths), Nandakumar asks for a decomposition of the whole plane into triangles with uniformly bounded, distinct rational edge lengths, subject to the condition that each edge belongs to exactly two triangles and no other vertex lies on that edge. He clarifies the edge-to-edge terminology in 2022.
 
-#### Three anchors.
+> Can the plane be triangulated edge-to-edge with different rational lengths for all its edges, between $1$ and some fixed rational $R>1$?
 
-By Corvaja, Turchet and Zannier [@ctz Theorem 1.1 of the preprint], for any three noncollinear rational-coordinate points $p_1,p_2,p_3$, the set of points at rational distances from all three is dense in $\mathbb R^2$. The quadratic form in their theorem has rational coefficients and represents $1$, because the two differences between the anchors form a $\mathbb Q$-basis of $\mathbb Q^2$. Every such point has rational coordinates: subtracting its squared-distance equations gives two independent linear equations with rational coefficients and right-hand sides. For at most two prescribed rational anchors, add dummy rational anchors to obtain a noncollinear triple.
+*Nandakumar, [MathOverflow 351047](https://mathoverflow.net/questions/351047/triangulating-the-plane-using-edges-of-unique-rational-lengths) (2020; paraphrased).*
 
-#### A shell order.
+The posted approaches there give an infinite strip and an incomplete hexagonal construction. We resolve the basic question, not the further constraints on equal areas, equal perimeters or integer lengths.
 
-Fix $1<L<R$. Write the vertices of the equilateral triangular tessellation of side $L$ as $v_{ij}=i(L,0)+j(L/2,\sqrt3 L/2)$, with $i,j\in\mathbb Z$. Neighbor differences are the six vectors $\pm(1,0),\pm(0,1),\pm(1,-1)$ in index coordinates. The shell $$\max\{|i|,|j|,|i+j|\}=r$$ is a hexagonal cycle of $6r$ vertices for $r\ge1$. At a corner there is one inward neighbor, two same-shell neighbors, and three outward neighbors. At any other shell vertex these counts are $2,2,2$. This follows by symmetry from the side $i=r$, $-r<j<0$, whose two inward neighbors are $(r-1,j),(r-1,j+1)$, and the corner $(r,0)$, whose sole inward neighbor is $(r-1,0)$.
+**Theorem 1**. *For every real $R>1$ and $\eta>0$, there is a locally finite, edge-to-edge triangulation of $\mathbb R^2$ with rational-coordinate vertices and all edge lengths different, rational, and in $(1,R)$. It is the image of an equilateral tessellation under a piecewise affine bi-Lipschitz homeomorphism $F$ with $\|F(x)-x\|_2<\eta$ for every $x\in\mathbb R^2$. No three distinct vertices are collinear.*
 
-Enumerate the origin first and the positive shells in increasing order. On each shell, proceed cyclically from the vertex just after a corner, finishing at that corner. Except for the last corner, there is at most one earlier same-shell neighbor; the last corner has two earlier same-shell neighbors but only one inward neighbor. Thus every vertex has at most three earlier neighbors.
+The central issue is not rationality of the original lattice, but how many previously fixed neighbors constrain the next new vertex. The order below ensures that at most three such neighbors are prescribed. Uniformly small perturbations then preserve the whole triangulation, rather than only a succession of finite patches.
 
-#### Choosing the vertices.
+*Proof.* *The three-anchor input.* By [Corvaja–Turchet–Zannier, Theorem 1 in the journal version; Theorem 1.1 in the preprint](https://doi.org/10.1007/s10711-025-01019-0), if $a,b,c$ are noncollinear points of $\mathbb Q^2$, points at rational Euclidean distances from all three are dense in $\mathbb R^2$. Indeed, the equivalent density criterion in their theorem is that the quadratic form
 
-Take $$0<\varepsilon<\min\{L/8,(L-1)/2,(R-L)/2\}.$$ Choose the perturbed vertices in the shell order. Every chosen vertex is rational and within distance $\varepsilon$ of its original location. Require distinct chosen vertices, no three collinear, and all currently assigned edge lengths rational and mutually distinct. These conditions can be maintained inductively. The at-most-three earlier neighbors of the next vertex are noncollinear if three, and can be padded to a noncollinear rational triple otherwise. By the three-anchor result, points at rational distances from the necessary neighbors and with rational coordinates are dense. Only finitely many closed nowhere dense sets must be avoided: previous vertices, lines through pairs of previous vertices, circles centered at earlier neighbors with radii equal to already assigned edge lengths, and perpendicular bisectors of pairs of earlier neighbors. Their complement in the new vertex's open $\varepsilon$-ball contains a nonempty open set. Choose a rational-distance point there.
+$$
+(s,t)\longmapsto\|s(a-c)+t(b-c)\|_2^2
+$$
 
-Every edge is assigned once, at its later vertex. All final edge lengths are rational and distinct, and each lies in $(L-2\varepsilon,L+2\varepsilon)\subset(1,R)$.
+is defined over $\mathbb Q$ and represents a nonzero square. This holds since $a-c,b-c$ form a rational basis of $\mathbb Q^2$, giving a rational representation of $(1,0)$ and hence a value $1$.
 
-#### The global tessellation.
+Any point $x$ with those three rational distances has rational coordinates: subtracting the squared distance to $c$ from the other two squared-distance equations yields a nonsingular linear system for $x$ over $\mathbb Q$ (cf. [Geelen–Guo–McKinnon, Theorem 2.2](https://doi.org/10.1002/jgt.20304)). For fewer than three distinct prescribed rational anchors, add rational dummy anchors completing a noncollinear triple. Thus the rational-coordinate points at rational distances from the prescribed anchors are dense in all four cases, from zero to three anchors.
 
-Extend the vertex assignment affinely on each triangle to a continuous map $F=\mathrm{id}+d$. On each original triangle with vertices $v_0,v_1,v_2$, the linear part of $d$ is the product of the difference matrix $$[d(v_1)-d(v_0)\quad d(v_2)-d(v_0)]$$ and the inverse of $[v_1-v_0\quad v_2-v_0]$. The first factor has operator norm at most $2\sqrt2\varepsilon$ by its Frobenius norm. The second has norm $\sqrt2/L$ by the Gram eigenvalues $L^2/2,3L^2/2$. Hence $d$ has Lipschitz constant at most $4\varepsilon/L<1$ on each triangle, and globally by cutting any segment at its finitely many triangle crossings.
+*An order with at most three earlier neighbors.* Set $L=(1+R)/2$. Index the equilateral lattice vertices by $v=(i,j)\in\mathbb Z^2$, with physical positions
 
-It follows that $F$ is bi-Lipschitz onto its image. For each $y\in\mathbb R^2$, the map $x\mapsto y-d(x)$ is a contraction on the complete plane, so it has a fixed point and $F(x)=y$. This proves surjectivity and makes $F$ a global homeomorphism. Its affine image of each triangle is nondegenerate; all intersections and edge incidences are preserved, and the images cover the plane. The tessellation is locally finite by the homeomorphism and local finiteness of the original one. Taking $\varepsilon$ arbitrarily small gives the claimed closeness.
+$$
+T_Lv=L(i+j/2,\sqrt 3\,j/2).
+$$
 
-# Antecedents
+The six neighbor differences are $\pm(1,0),\pm(0,1),\pm(1,-1)$. Order $v$ by increasing $Q(v)=i^2+ij+j^2$, breaking ties by any fixed injective code of $\mathbb Z^2$ in $\mathbb N$. Each sublevel of $Q$ is finite, since $Q(i,j)\ge (i^2+j^2)/2$, so every vertex has finitely many predecessors and this is an enumeration. For each of the three opposite pairs of neighbor directions $w,-w$, we have $Q(w)=1$ and
 
-The arithmetic input is classical for the particular shell order used here. Berry [@berry] proved the density assertion when the squared distances between the three noncollinear anchors are rational and at least one of those distances is rational. In our order a predecessor triple always contains an earlier edge: the two inward neighbors of a noncorner are adjacent; at the last corner its inward neighbor is adjacent to both same-shell neighbors. With fewer than three prescribed anchors one can choose a dummy rational anchor a nonzero rational horizontal or vertical displacement from an actual anchor, off the line through the prescribed pair if necessary, and complete the triple. Geelen, Guo and McKinnon [@ggm Lemma 3.1] used Berry's theorem and rational-coordinate subtraction to perturb finite graphs of bounded degree. The later theorem of Corvaja--Turchet--Zannier removes the need to find the earlier rational edge.
+$$
+Q(v+w)+Q(v-w)=2Q(v)+2.
+$$
 
-The contribution here is the infinite shell construction with avoidance of all previous lengths, together with a global uniform perturbation estimate ensuring an exact tiling rather than just arbitrarily large finite drawings. No claim is made about pairwise rational distances between all vertices or general finite planar graphs. Targeted searches of the literature, the live question and the Left to Solve solved export (83,688 rows checked on 24 December 2026) found no earlier full answer to the stated bounded edge-to-edge problem.
+Consequently both $v+w$ and $v-w$ cannot precede $v$. Each vertex has at most three earlier neighbors.
 
-# AI Usage {#ai-usage .unnumbered}
+*Choosing the vertices.* For perturbations use the max norm $\|\cdot\|_\infty$ while all edge lengths are measured in the Euclidean norm. Choose
 
-OpenAI Dot (Astra 6.2 Ultra) developed the shell construction and proof, located the arithmetic antecedents, and checked the original question and priority sources.
+$$
+0<\varepsilon\le\min\{(L-1)/8,(R-L)/8,L/96,\eta/32\}.
+\tag{1}
+$$
 
-# AI Reviewers {#ai-reviewers .unnumbered}
+Working through the enumeration, choose rational $p_v$ with $\|p_v-T_Lv\|_\infty<\varepsilon$. Maintain distinct vertices, no three collinear, and pairwise different rational lengths on all already assigned edges. At the next vertex the earlier neighbors give at most three distinct rational anchors, noncollinear if there are three. The three-anchor input gives a dense set of candidate points. We only need to exclude a finite union of closed sets with empty interior: old vertices, lines through pairs of old vertices, circles centered at earlier neighbors with radii equal to old edge lengths, and perpendicular bisectors of pairs of earlier neighbors. Each exclusion enforces one of the conditions, including distinct lengths of two edges assigned at the same vertex. The complement meets the open $\varepsilon$-ball about $T_Lv$ in a nonempty open set, so a candidate exists there.
 
-A separate OpenAI Dot review independently verified the source question, the real-density theorem, the shell order, the finite avoidance argument and the global piecewise affine contraction estimate.
+Continuing inductively assigns every edge exactly once, at its later endpoint. Hence every resulting edge length is rational and all lengths of different edges are distinct. Its Euclidean length differs from $L$ by less than $4\varepsilon$ by the triangle inequality and $\|z\|_2\le2\|z\|_\infty$. By (1), all resulting lengths belong to $(1,R)$.
+
+*A global interpolation.* Work in the index plane, in which the unit square at $v$ is divided along the diagonal from $v+(1,0)$ to $v+(0,1)$. The invertible linear map $T_L$ above transforms this standard grid triangulation into the equilateral tessellation of side $L$. Put
+
+$$
+d_v=T_L^{-1}p_v-v,\qquad C=4\varepsilon/L.
+$$
+
+The inverse formula $T_L^{-1}(x,y)=(x/L-y/(L\sqrt3),2y/(L\sqrt3))$ gives $\|d_v\|_\infty\le C$; also $\|T_L\|_\infty\le2L$. For $x\in\mathbb R^2$ and $v=(i,j)$, define the continuous function
+
+$$
+h_v(x)=\max\{0,1-\max(|x_1-i|,|x_2-j|,|x_1+x_2-i-j|)\}.
+$$
+
+These functions are nonnegative and $2$-Lipschitz for the max norm. On the lower triangle in a unit square, writing $x=v+(a,b)$ with $a,b\ge0$, $a+b\le1$, their only possibly nonzero values are $1-a-b,a,b$ at $v,v+(1,0),v+(0,1)$, respectively. On the upper triangle, where $0\le a,b\le1$ and $a+b\ge1$, the values at $v+(1,0),v+(0,1),v+(1,1)$ are $1-b,1-a,a+b-1$. These are the barycentric weights. Every other lattice vertex outside the square has some coordinate difference of absolute value at least one, so its function vanishes there; the unused corner also has zero weight. Thus each point has at most three nonzero weights, summing to one, and their barycentric formulas agree on common faces.
+
+Define
+
+$$
+D(x)=\sum_{v\in\mathbb Z^2}h_v(x)d_v,\qquad G(x)=x+D(x).
+$$
+
+Each sum has finite support. Its barycentric formulas show that $G$ is affine on every closed triangle and maps a vertex $v$ to $T_L^{-1}p_v$. The sum-to-one identity gives $\|D(x)\|_\infty\le C$. For arbitrary points $x,y$, at most six weights contribute to $D(x)-D(y)$. Thus their uniform Lipschitz bound gives
+
+$$
+\|D(x)-D(y)\|_\infty\le12C\|x-y\|_\infty.
+$$
+
+By (1), $k=12C\le 1/2<1$. In particular,
+
+$$
+(1-k)\|x-y\|_\infty\le\|G(x)-G(y)\|_\infty
+ \le(1+k)\|x-y\|_\infty.
+$$
+
+For any $y\in\mathbb R^2$ the map $x\mapsto y-D(x)$ is a contraction on the complete max-norm plane. Its fixed point satisfies $G(x)=y$. Hence $G$ is surjective, injective and bi-Lipschitz, with continuous inverse. The conjugate $F=T_L G T_L^{-1}$ is the required piecewise affine bi-Lipschitz homeomorphism in the Euclidean plane; the two norms are equivalent. Moreover, for any $x$ we have
+
+$$
+\|F(x)-x\|_2\le 2\|T_L\|_\infty C\le16\varepsilon<\eta.
+$$
+
+The closed grid triangles cover the plane, with intersections exactly the common faces; all vertices and edges are their actual corners and sides. Each square diagonal belongs to its two triangles, and each grid side belongs to one triangle in each neighboring square. Each bounded region intersects only finitely many squares, giving local finiteness. Since $F$ is a homeomorphism and maps every triangle and each of its faces affinely to their vertex hulls, it preserves all these properties, including disjoint interiors, exact common faces, no extra vertex on a side, and exactly two triangles containing each full edge. In particular every image triangle is nondegenerate. Its vertices and edges are precisely those constructed above, so all arithmetic and length requirements hold. Taking, for instance, $R=2$ answers the original existential question. ◻
+
+## Related work
+
+[Berry](https://doi.org/10.4064/aa-62-4-391-398) proved density of rational-distance points for three noncollinear anchors with rational squared pairwise distances, if at least one pair has rational distance. [Geelen–Guo–McKinnon, Theorems 2.1–2.2, Lemma 3.2 and Theorem 3.3](https://doi.org/10.1002/jgt.20304) used this and rational-coordinate recovery for finite graphs of maximum degree three. [Dubickas](https://doi.org/10.1007/s00009-011-0112-1) obtained at least $3n-6$ rational pairwise distances near every configuration of $n\ge3$ points; [Benediktovich](https://doi.org/10.1016/j.disc.2013.06.018) treats finite $3$-trees and certain degree-four graphs. The later density theorem [Corvaja–Turchet–Zannier](https://doi.org/10.1007/s10711-025-01019-0) allows arbitrary noncollinear rational anchors, avoiding the extra rational-side requirement.
+
+[Kintali’s preprint, Theorem 1](https://hexagonmath.org/2612.03660v1) states the integral-drawing result for finite planar graphs; this does not impose bounded, mutually distinct lengths on a whole-plane triangulation. [Zhou, Section 1](https://aixiv.online/abs/2612.13127v1) likewise uses [Corvaja–Turchet–Zannier](https://doi.org/10.1007/s10711-025-01019-0) to approximate drawings of finite $3$-degenerate graphs by rational-coordinate drawings with rational edge lengths; the negative density assertions there are conditional. Here the order is infinite with finite predecessor sets, the exclusions make all edge lengths distinct, and the interpolation gives a single uniform bound and the complete geometric tiling. We do not claim pairwise rational distances for all vertices or a result for general finite planar graphs.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/84649311f816069b87606001c49839f656fb28bf/results/discrete-geometry-and-point-configurations/nandakumar-distinct-rational-edge-triangulation/lean) verifies the theorem for actual Euclidean distances, including all geometric incidences, exact common faces, local finiteness, disjoint interiors, and the arbitrarily small piecewise affine bi-Lipschitz homeomorphism. The one explicit external mathematical input is the established rational three-anchor density theorem of Corvaja, Turchet and Zannier [Corvaja–Turchet–Zannier, Theorem 1; preprint Theorem 1.1](https://doi.org/10.1007/s10711-025-01019-0). Rational-coordinate recovery, dummy anchors, finite avoidance, well-founded placement, the exact barycentric interpolation and global contraction argument are all checked internally. The proof of the external density theorem itself is not included. The twelve modules were independently replayed using Lean 4.33.1 and Mathlib.
+
+## AI Usage
+
+OpenAI Dot (Astra 6.2 Ultra) developed the construction and proof, located the arithmetic antecedents, and checked the original question and priority sources. OpenAI Dot subsequently formalized and refined the proof.
+
+## AI Reviewers
+
+Separate AI reviewers checked the source question, the mathematical proof, the precise prior result and the formal scope. An independent Lean replay verified all twelve modules and axiom reports.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/discrete-geometry-and-point-configurations/nandakumar-distinct-rational-edge-triangulation/note.pdf) used a hexagonal shell ordering and a local affine displacement estimate. This revision uses the checked quadratic order and global barycentric interpolation, and records the exact external density input. The mathematical conclusions are unchanged.
+
+## References
+
+1. Vladimir I. Benediktovich. On rational approximation of a geometric graph. *Discrete Mathematics* 313(20):2061–2064, 2013. [doi:10.1016/j.disc.2013.06.018](https://doi.org/10.1016/j.disc.2013.06.018).
+2. T. G. Berry. Points at rational distance from the vertices of a triangle. *Acta Arithmetica* 62(4):391–398, 1992. [doi:10.4064/aa-62-4-391-398](https://doi.org/10.4064/aa-62-4-391-398).
+3. Pietro Corvaja, Amos Turchet and Umberto Zannier. Rational distances from given rational points in the plane. *Geometriae Dedicata* 219(4):59, 2025. [doi:10.1007/s10711-025-01019-0](https://doi.org/10.1007/s10711-025-01019-0), [arXiv:2403.02030v2](https://arxiv.org/abs/2403.02030v2).
+4. Artūras Dubickas. On some rational triangles. *Mediterranean Journal of Mathematics* 9:95–103, 2012. [doi:10.1007/s00009-011-0112-1](https://doi.org/10.1007/s00009-011-0112-1).
+5. Jim Geelen, Anjie Guo and David McKinnon. Straight line embeddings of cubic planar graphs with integer edge lengths. *Journal of Graph Theory* 58(3):270–274, 2008. [doi:10.1002/jgt.20304](https://doi.org/10.1002/jgt.20304).
+6. Shiva Kintali. [Every planar graph has an integral drawing](https://hexagonmath.org/2612.03660v1). Hexagon 2612.03660v1, 2026.
+7. R. Nandakumar. [Triangulating the plane using edges of unique rational lengths](https://mathoverflow.net/questions/351047/triangulating-the-plane-using-edges-of-unique-rational-lengths). MathOverflow question 351047, 2020.
+8. Yuxuan Zhou. [Rational-distance approximation in the plane and extremal graphs](https://aixiv.online/abs/2612.13127v1). aiXiv 2612.13127v1, 2026.
+
+[BibTeX database](refs.bib).
