@@ -1,104 +1,152 @@
-# Ma (2014) and Ma–Feng (2015): all intermediate affine, geominimal and generalized Santaló inequalities fail
+# Intermediate affine, geominimal and Santaló inequalities fail (Ma, 2014; Ma–Feng, 2015)
 
-Root mathematical and source review PASS on December 26, 2026. Research led by OpenAI Dot. Three explicit conjectures, one common mechanism, no claim of absolute priority.
+Alexey Kravatskiy. Research led by OpenAI Dot.
 
-## Exact original questions
+First published 26 December 2026; revised 31 December 2026.
 
-- Tongyi Ma, *The ith p-geominimal surface area*, Journal of Inequalities and Applications 2014, article 356, September24 2014, DOI10.1186/1029-242X-2014-356. Official open-access primary https://link.springer.com/article/10.1186/1029-242X-2014-356 , last two Conjectures4.13 and4.14, Eqs(4.3),(4.4). For every centroid-zero convex body K∈K_c^n, i∈{0,…,n−1}, p≥1, conjecture
-    (G) G_{p,i}(K)^{n-i} ≤ n^{n-i} ω_n^p W_i(K)^{n-p-i},
-    (S) W_i(K) \widetilde W_i(K^*) ≤ ω_n².
-  In both, equality conjectured for i=0 exactly ellipsoids, for all i>0 exactly balls (naturally centered). The author explicitly identifies i=0 as classical Lutwak and Blaschke–Santaló cases.
-- Tongyi Ma and Yibin Feng, *The ith p-affine surface area*, Journal of Inequalities and Applications 2015, article187, June11 2015, DOI10.1186/s13660-015-0703-7. Official source p25 Conjecture5.8, Eq(5.9): https://journalofinequalitiesandapplications.springeropen.com/counter/pdf/10.1186/s13660-015-0703-7#page=25 . For K∈F_{i,o}^n (origin-interior, positive continuous ith curvature function), i∈{0,…,n−1}, p≥1, conjecture
-    (A) Ω_p^{(i)}(K)^{n+p-i} ≤ n^{n+p-i} ω_n^{2p} W_i(K)^{n-p-i},
-  the same equality claims. They identify i0 as Lutwak; their quoted Theorem1.1 actually assumes centroid zero, unlike literal Conj5.8. Our principal counterexamples are centrally symmetric, so the inconsistency does not affect the substantive i>0 refutations.
+## Original questions
 
-**Results:** For every n≥2 and every 1≤i≤n−1, the inequality (S) is false even on smooth strictly convex origin-symmetric bodies arbitrarily close to the ball. For every p≥1, (A) and (G) are likewise false in all of these indices, except i=n−1,p=1: at that endpoint both inequalities are identities for every body in the relevant class, falsifying claimed equality rigidity. In fact for each fixed n a single sufficiently small centered degree-two support perturbation of a ball violates all these nonexceptional inequalities for **all** p≥1 simultaneously. The i0 centered statements are classical, and literal 2015 i0,p>1 without centering fails for any translated unit ball still containing 0; i0,p1 is translation-invariant classical affine isoperimetry. No claim of actual optimal constants.
+[Ma (2014), Conjectures 4.13 and 4.14, p. 24][ma2014] and [Ma–Feng (2015), Conjecture 5.8, p. 25][mafeng2015] ask (paraphrased):
 
-## Priority
+> For $n\ge2$, $0\le i<n$, $p\ge1$, do the three inequalities
+> 
+> $$G_{p,i}(K)^{n-i}\le n^{n-i}\kappa_n^p W_i(K)^{n-p-i},\qquad W_i(K)\widetilde W_i(K^*)\le\kappa_n^2,$$
+> $$\Omega_p^{(i)}(K)^{n+p-i}\le n^{n+p-i}\kappa_n^{2p}W_i(K)^{n-p-i}$$
+> hold, with equality at positive indices precisely for balls? The first two assume centroid zero; the third assumes origin interior and positive continuous $i$th curvature.
 
-Actual main README e074dbd3d3f3a5ca088575cbf315517dc8115286 (857781 chars) and committed aggregate exact authors/title/DOIs, including 2014 companion queries, found no matching earlier in-project note/attempt. Fresh full official LTS 93,617 and VibeMathed 1,546 rows had no exact match. Targeted 2026, named Conjs4.13,4.14,5.8, titles, DOI, generalized Santaló product, aiXiv, Zenodo, EulerSolve, ProbXiv, TrueTuring/Omega mdbook and Hexagon searches found both primary papers, later unrelated pure-dual Santaló inequalities, no exact refutation of all positive indices. The elementary last index reciprocal/mean-width comparison is classical in substance; credit Cauchy/Jensen. Do not claim firstness for individual endpoint.
+The answer is negative for every positive index and parameter, except the affine and geominimal identities at the final index and parameter one (where the asserted equality rigidity still fails). We use one support perturbation simultaneously in all positive indices and all $p\ge1$ in each dimension.
 
-## Definitions and source consistency
+## Normalization
 
-Write m=n−i, N=n−1, k=m−1. B is unit ball, κ=ω_n=|B|, σ is spherical probability (unnormalized area element dS=nκ dσ). For smooth positively curved K with support h, set H_h=∇²_S h+h I on tangent spaces. Use the explicit standard mixed-area definition in Ma–Feng 2015 §2.2 p5, immediately preceding Eq(2.3):
-    S_i(K)=S(K[n−i−1],B[i]),
-    W_i(K)=V(K[n−i],B[i])=(1/n)∫ h dS_i.
-The mixed-area density is
-    F_h=dS_i(K)/dS=e_k(H_h)/binom(N,k),
-where e_k is elementary symmetric polynomial, e_0=1. Indeed compare the coefficient of t^i in det(H_h+tI) with the mixed-area expansion of K+tB. Thus
-    W_i(K)=κ E[h F_h],
-    \widetilde W_i(K*)=κ E[h^(−m)].
-Here ρ(K*,u)=1/h_K(u); dual quermass definition gives latter identity.
+Let $B$ be the Euclidean unit ball, $\kappa_n=|B|$, $N=n-1$, $k=N-i$, $m=k+1=n-i$. The support function of $K$ is $h$, $K^*$ is its polar and $\mathbb E$ is expectation under normalized spherical area $\sigma$ on $S^{n-1}$. On a smooth body with a positive support curvature tensor $H_h=\nabla_S^2h+hI$, put
 
-Note that the printed source's Eq(2.4) on p5 incorrectly asserts dS_i/dS(K)=h^(−i), inconsistent with its own standard mixed-area definition (e.g. S_{n−1}=spherical area). It is not used. We adhere to the explicit mixed-area and quermass definitions, obtain the density by classical determinant polarization, and independently verify the relevant integral formula rather than depending on that incorrect identity. Source 2015 Eq(2.6),(2.7), Theorem1.4 Eq(1.8) and Prop5.7 explicitly give f_{p,i}=h^(1−p)f_i and Ω formula. For Q a star body with continuous positive radial ρ, its extended W_{p,i}(K,Q*) is (1/n)∫ρ^(−p)h^(1−p)F_h dS. Indeed for convex Q this follows from ρ^{-1}=h_{Q*} and the Firey first variation. For general star Q this is the literal source extension. The infimal definition of Ω (2015 Eq1.7) and Hölder establish directly
-    Ω_p^{(i)}(K)=nκ E[(h^(1−p)F_h)^a],   a=m/(m+p).
-In detail let F=h^(1−p)F_h>0. Hölder gives
-    (∫F^a dS)^(1/a) ≤ (∫ Fρ^(−p) dS)(∫ρ^m dS)^(p/m),
-equality at ρ∝F^(1/(m+p)), which is a valid continuous positive radial function. The source definition exactly matches the factors n and κ after replacing unnormalized dS by nκ dσ.
+$$F_h=\frac{e_k(H_h)}{\binom Nk},$$
 
-The comparison
-    Ω_p^{(i)}(K)^(m+p) ≤ (nκ)^p G_{p,i}(K)^m
-is source Ma 2014 Theorem1.5 Eq(1.8) and Ma–Feng 2015 Remark3.13 Eq(3.8), and also immediate by restriction of the infimum from star Q to polars of convex Q. It reduces violation of (G) to violation of (A).
+where $e_k$ is the elementary symmetric polynomial, $e_0=1$. The density is that of the standard mixed area measure $S(K[k],B[i];\cdot)$ relative to spherical area, by comparing the coefficients in the mixed-area expansion of $K+tB$ and $\det(H_h+tI)$ (see [Schneider, Chs. 2, 4–5][schneider]). The mixed-volume integral and polar radial function $1/h$ then give
 
-## Main calculation
+$$W_i(K)=\kappa_n\mathbb E[hF_h],\qquad \widetilde W_i(K^*)=\kappa_n\mathbb E[h^{-m}],\tag{1}$$
+$$\Omega_p^{(i)}(K)=n\kappa_n\mathbb E[(h^{1-p}F_h)^{m/(m+p)}].\tag{2}$$
 
-For n≥3 choose any nonzero degree-two spherical harmonic f, for example f(u)=u_1²−u_2²; it is even, E f=0, Δ_S f=−λ f, λ=2n. Set h=1+ε f. For sufficiently small ε, h>0 and H_h=I+ε Q>0 with Q=∇²_S f+fI, so it is the support function of an origin-symmetric smooth positively curved body K_ε. Let d=N−λ=−(n+1), s=k d/N, v=E f²>0. Trace Q=d f and expanding the normalized e_k gives
-    F_h = 1+ε s f+ε² B_f+O(ε³),
-    B_f=k(k−1)/(2N(N−1))[(tr Q)²−tr(Q²)].
-For k=0,1 take B_f=0. The coefficient formula follows by diagonalizing Q and expanding the sum of products of k of the N diagonal entries. The spherical Bochner identity (Ric=(N−1)g) gives
-    E||∇² f||²=(λ²−(N−1)λ)v.
-Consequently
-    E tr(Q²)=[λ²−(N+1)λ+N]v,
-    E[(tr Q)²−tr(Q²)]=(N−1)(N−λ)v=(N−1)d v,
-    E B_f=(k−1)s v/2
-(the latter also holds for k=0 or1).
-It follows that
-    W_i(K_ε)/κ=1+ ε² m s v/2+O(ε³).
-All Taylor expansions are uniform in u because h and H_h range in a small compact positive neighborhood, for each fixed n,i,p.
+Use the explicit mixed-area definition before [Ma–Feng, Eq. (2.3)][mafeng2015], their Eq. (2.7) and Theorem 1.4, not the subsequent printed Eq. (2.4), whose formula $dS_i/dS(K)=h^{-i}$ is incompatible with standard mixed area measures in general. To see the normalization directly from the infimum, put $J=h^{1-p}F_h>0$, $a=m/(m+p)$. Hölder gives
 
-For (S), dual quermass expansion is
-    \widetilde W_i(K_ε*)/κ=1+ ε² m(m+1)v/2+O(ε³).
-Therefore
-    W_i \widetilde W_i(K_ε*)/κ² = 1+ ε² m(m+1+s)v/2+O(ε³)
-       = 1+ ε² m i v/(n−1)+O(ε³).
-Here m+1+s=m+1−(m−1)(n+1)/(n−1)=2i/(n−1). This is strictly larger than one for each i>0.
+$$(\mathbb E J^a)^{1/a}\le (\mathbb E J\rho^{-p})(\mathbb E\rho^m)^{p/m},$$
 
-For (A), put
-    R_p(K)=Ω_p^{(i)}(K)^(m+p)/(n^(m+p)κ^(2p)W_i(K)^(m−p)).
-In normalized quantities log R_p=(m+p)log E[(h^(1−p)F_h)^a]−(m−p)log(W_i/κ).
-Expand the first expectation to order two. Its ε-linear term vanishes by E f=0. The ε² coefficient divided by v is
-    a[(k−1)s/2 +(1−p)s +p(p−1)/2] + a(a−1)(s+1−p)²/2.
-Multiplying by m+p, using (m+p)a=m and subtracting the W contribution (m−p)m s/2, gives
-    log R_p(K_ε) = (mp/2) ε² v t(1−t/(m+p))+O(ε³),
-    t=p−1−s=p−1+(m−1)(n+1)/(n−1).
-For 1≤m≤n−1, p≥1, t≥0, zero only for p=m=1. Also
-    m+p−t=m+1+s=2i/(n−1)>0.
-Thus every nonexceptional i>0,p≥1 violates (A) strictly for sufficiently small nonzero ε. This includes p=1 for all 1≤i≤n−2. Source inequality comparing Ω and G proves (G) fails at the very same examples.
+with equality at $\rho$ proportional to $J^{1/(m+p)}$, a positive continuous radial function. This proves (2) from the star-body infimum in Ma–Feng Eq. (1.7). Restricting that infimum to polars of origin-interior convex bodies gives the established comparison [Ma, Theorem 1.5][ma2014]
 
-### One perturbation works for all p simultaneously
+$$\Omega_p^{(i)}(K)^{m+p}\le(n\kappa_n)^pG_{p,i}(K)^m.\tag{3}$$
 
-The preceding expansions alone choose ε depending on p. For fixed n,i with m≥2 choose ε sufficiently small just for p=1. The source Prop4.9 already shows R_p^(1/p) nondecreasing. To avoid any dependency on the printed source errors, here is an independent short verification. Write D=h F_h, E D=W_i/κ, Z=h^(m+1)F_h, dν=D dσ/E D and β=p/(m+p). Then
-    (h^(1−p)F_h)^{m/(m+p)} = D Z^(−β)
-and exactly
-    R_p(K)^(1/p)=(E D)^2 (E_ν Z^(−β))^(1/β).
-This is a fixed positive multiple of a power mean of Z^(−1) under a probability measure. Since β increases with p, the expression is nondecreasing. Thus R_p>1 for all p≥1 on that one K. For a fixed n there are only finitely many i, so choose a common sufficiently small ε for all 1≤i≤n−2, and also (S) all i. The last index works on any nonconstant h by direct inequalities below.
+## Theorem
 
-For completeness degree ℓ instead of 2 yields same formula with s=(m−1)(N−ℓ(ℓ+n−2))/N. Large even ℓ makes log ratio negative for any fixed m≥2,p, so the ball is a saddle in positive intermediate indices; a universal reversed inequality is not established (indeed fails for m≥2). This optional observation is not necessary to resolve any source conjecture.
+For each $n\ge2$ and every sufficiently small $\varepsilon>0$, there is a smooth origin-symmetric nonball $K_\varepsilon$, within Hausdorff distance $\varepsilon$ of $B$, such that the proposed Santaló upper bound is strictly reversed for every $1\le i<n$. On the same body both the affine and geominimal upper bounds are strictly reversed for all $1\le i<n$ and all real $p\ge1$ except $i=n-1,p=1$, where both quantities are identically $n\kappa_n$ on every origin-interior convex body. At $i=n-1$ the Santaló bound is globally reversed, as is the affine bound for $p>1$, with equality precisely at origin-centered balls. The centered classical index-zero bounds remain valid; the literal uncentered 2015 affine bound fails at index zero on translated balls for $p>1$.
 
-## Endpoint and lower index
+### Proof
 
-For i=n−1, m=1, F_h=1 on every body (since the mixed area measure uses no copies of K), W_i=κ E h. Thus (S) is globally reversed by Cauchy:
-    W_{n−1}(K)\widetilde W_{n−1}(K*)/κ²=E h E(1/h)≥1,
-strict unless h constant. For p>1 put a_p=(p−1)/(p+1)>0; the affine ratio is
-    R_p(K)=(E h^(−a_p))^(p+1)(E h)^(p−1)≥1
-by strict Jensen; equality iff h constant. At p=1, Ω=nκ exactly, R_1=1 for all. Under source Ma 2014 Eq(1.6) (m=p=1) and the standard W_{1,n−1}(K,Q)=κ E h_Q,
-    κ G_{1,n−1}(K)=inf_{Q∈K_o^n} [nκ E h_Q · κ E(1/h_Q)] = nκ²,
-because Cauchy gives ≥ and Q=B attains. Therefore endpoint G_{1,n−1}=nκ, again all bodies, defeating equality rigidity. This handles n=2 without using Bochner denominators.
+**The support perturbation.** Define $f(u)=u_1^2-u_2^2$, $g(u)=u_1^2+u_2^2$ and $A=\operatorname{diag}(1,-1,0,\ldots,0)$, so $f(u)=\langle Au,u\rangle$. Let $h(u)=1+\varepsilon f(u)$ and define $K_\varepsilon$ as the intersection of the half-spaces $\langle x,u\rangle\le h(u)$ over all unit $u$. If $|\varepsilon|<1/3$, the point
 
-For i=0 the centered classes in 2014, and the natural centered reading in 2015, are exactly the classical Lutwak p-geominimal/affine and Blaschke–Santaló inequalities, equality centered ellipsoids. Literal 2015 Conj5.8 asks F_{0,o}^n, unlike its own Theorem1.1 K_c^n. Let K=B+a with 0<|a|<1. Then W_0=κ, h=1+a·u, F_h=det H_h=1. If p>1, exponent (1−p)n/(n+p)<0 and Jensen applied to h of mean one gives Ω/(nκ)>1, strictly refuting the uncentered literal i0 clause. At p=1 affine surface area is translation invariant and the standard inequality holds for all K, equality all ellipsoids containing the origin (not necessarily centered). Our main theorem for i>0 does not exploit that wording issue at all.
+$$x(u)=(1-\varepsilon f(u))u+2\varepsilon Au$$
 
-## Scope
+satisfies every defining inequality, because for unit $w$,
 
-All three explicitly posed yes/no conjectures fully negated for the intermediate indices, with complete parameter classification and endpoint equality exception. The two 2014 conjectures use centroid-zero bodies, the 2015 one asks origin interior and positive continuous curvature. Examples are smooth and origin-symmetric, so satisfy both. No claim of sharp replacement constants. Ma's separate conjecture about the exact equality class E_i (2015 §3.5) is not counted here; the conjectured exact ellipsoid class has additional issues not needed for this work.
+$$h(w)-\langle w,x(u)\rangle=(1-\langle w,u\rangle)(1-\varepsilon f(u))+\varepsilon f(w-u)\ge (1-\langle w,u\rangle)(1-3|\varepsilon|).$$
 
-Final expanded official LTS screen: 93,617 solved rows and VibeMathed 1,546 rows, no relevant exact match of either paper, DOI, conjecture or generalized Santaló product. One regex hit in Vibe was an unrelated Patterson cubic Gauss sum Conjecture 4.13. Source gate passed.
+Here $f$ extends to the ambient quadratic form, $|f(z)|\le|z|^2$ and $|w-u|^2=2(1-\langle w,u\rangle)$. Equality at $w=u$ proves actual support attainment. The inclusions $(1-|\varepsilon|)B\subseteq K_\varepsilon\subseteq(1+|\varepsilon|)B$ give compactness, origin interior and the distance bound. Evenness of $h$ implies central symmetry and centroid zero, while nonconstant even support rules out any ball. For a tangent unit vector $z$, the second derivative of $f(u\cos t+z\sin t)$ at zero is $2(f(z)-f(u))$. Adding $h(u)$ to the spherical Hessian of $h$ gives the tangent tensor
+
+$$H_h=(1-\varepsilon f)I+2\varepsilon(aa^{\mathsf T}-bb^{\mathsf T}),\tag{4}$$
+
+where $a=e_1-u_1u$, $b=e_2-u_2u$. Since $|z_1^2-z_2^2|\le |z|^2$, it is positive definite with eigenvalues at least $1-3|\varepsilon|$. The smooth support with positive curvature tensor defines a smooth strictly convex body, with all the required mixed densities positive.
+
+**Rank-two curvature coefficients.** For $1\le i<n-1$, we have $1\le k<N$, $N\ge2$. The trace of $aa^{\mathsf T}-bb^{\mathsf T}$ is $-f$. Its Gram determinant is $(1-u_1^2)(1-u_2^2)-u_1^2u_2^2=1-g$. For an indeterminate $X$, put $r=1+(1-\varepsilon f)X$. The identity $\det(I+UV)=\det(I+VU)$ (by block elimination) gives
+
+$$\det(I+XH_h)=r^N-2\varepsilon f X r^{N-1}-4\varepsilon^2(1-g)X^2r^{N-2}.$$
+
+Take the coefficient of $X^k$ and divide by $\binom Nk$:
+
+$$F_h=(1-\varepsilon f)^k-\frac{2k}{N}\varepsilon f(1-\varepsilon f)^{k-1}+\frac{4k(k-1)}{N(N-1)}\varepsilon^2(g-1)(1-\varepsilon f)^{k-2},$$
+
+omitting the last term for $k=1$. With $s=-k(1+2/N)$ and $v=\mathbb E f^2$, the uniform expansion is
+
+$$F_h=1+\varepsilon sf+\varepsilon^2 B_f+O(\varepsilon^3),\quad B_f=k(k-1)(1/2+2/N)f^2+\frac{4k(k-1)}{N(N-1)}(g-1).$$
+
+The spherical moments [Folland][folland] give $\mathbb E f=0$, $\mathbb E g=2/n$ and $v=4/[n(n+2)]$. Indeed, by symmetry $\mathbb E u_j^2=1/n$; by a rotation through $\pi/4$ in a coordinate plane $\mathbb E u_1^4=3\mathbb E u_1^2u_2^2$, and expanding $(\sum_j u_j^2)^2=1$ determines these fourth moments. Substitution gives $\mathbb E B_f=(k-1)sv/2$. Consequently (1) gives
+
+$$\frac{W_i(K_\varepsilon)}{\kappa_n}=1+\frac{ms}{2}\varepsilon^2v+O(\varepsilon^3),\qquad \frac{\widetilde W_i(K_\varepsilon^*)}{\kappa_n}=1+\frac{m(m+1)}2\varepsilon^2v+O(\varepsilon^3).$$
+
+Since $m+1+s=2i/N$,
+
+$$\frac{W_i(K_\varepsilon)\widetilde W_i(K_\varepsilon^*)}{\kappa_n^2}=1+\frac{mi}{N}\varepsilon^2v+O(\varepsilon^3).\tag{5}$$
+
+The second-order coefficient is strictly positive.
+
+**Affine and geominimal bounds.** Define
+
+$$R_p(K)=\frac{\Omega_p^{(i)}(K)^{m+p}}{n^{m+p}\kappa_n^{2p}W_i(K)^{m-p}}.$$
+
+For $a=m/(m+p)$, Taylor expansion in (2) gives
+
+$$\frac{\Omega_p^{(i)}(K_\varepsilon)}{n\kappa_n}=1+\varepsilon^2v\left[a\left(\frac{(k-1)s}{2}+(1-p)s+\frac{p(p-1)}{2}\right)+\frac{a(a-1)}2(s+1-p)^2\right]+O(\varepsilon^3).$$
+
+Remainders are uniform in $u$ for fixed parameters since the support and curvature are in a compact positive neighborhood of one. Raising to $m+p$ and multiplying by $(W_i/\kappa_n)^{p-m}$ gives, with $t=p-1-s$,
+
+$$R_p(K_\varepsilon)=1+\frac{mp}{2}t\left(1-\frac{t}{m+p}\right)\varepsilon^2v+O(\varepsilon^3).\tag{6}$$
+
+Here $t>0$ for $k\ge1$, $p\ge1$, and $m+p-t=2i/N>0$. Thus $R_p>1$ for small nonzero $\varepsilon$, and (3) transfers strict failure to the geominimal bound.
+
+A single perturbation works for all $p\ge1$. For any positive $h,F_h$ put $D=hF_h$, $Z=h^{m+1}F_h$, $d\nu=D\,d\sigma/\mathbb E D$, $\beta=p/(m+p)$. Then $(h^{1-p}F_h)^{1-\beta}=D Z^{-\beta}$ and
+
+$$R_p(K)^{1/p}=(\mathbb E D)^2\left(\int Z^{-\beta}\,d\nu\right)^{1/\beta}.$$
+
+Power-mean monotonicity (cf. [Ma–Feng, Proposition 4.9][mafeng2015]) gives monotonicity in $p$. Hence checking (6) at $p=1$ is enough; finitely many $i$ allow one positive threshold for $\varepsilon$ giving (5) and (6) for all $1\le i<n-1$ and all real $p\ge1$.
+
+**Final index.** At $i=n-1$, $F_h=1$ because no copies of $K$ remain in the mixed area measure, even for nonsmooth bodies. We have $W_{n-1}=\kappa_n\mathbb E h$ and $\widetilde W_{n-1}(K^*)=\kappa_n\mathbb E h^{-1}$. Cauchy–Schwarz gives $\mathbb E h\mathbb E h^{-1}\ge1$ with equality iff $h$ is constant; full spherical support and continuity turn almost-everywhere constancy into constancy. If $p>1$, put $b=(p-1)/(p+1)>0$. Strict convexity of $x^{-b}$ gives
+
+$$R_p(K)=(\mathbb E h^{-b})^{p+1}(\mathbb E h)^{p-1}\ge1,$$
+
+strict unless $h$ is constant. By (3), strict failure transfers to geominimal area. At $p=1$, (2) gives $\Omega_1^{(n-1)}(K)=n\kappa_n$. By [Ma, Eq. (1.6)][ma2014],
+
+$$\kappa_n G_{1,n-1}(K)=\inf_{Q\in\mathcal K_o^n} n\kappa_n^2(\mathbb E h_Q)(\mathbb E h_Q^{-1})=n\kappa_n^2,$$
+
+where the class $\mathcal K_o^n$ consists of convex bodies containing the origin in their interiors. The ball attains the infimum. Both proposed equality characterizations fail, since the nonball $K_\varepsilon$ is also an equality case. This covers $n=2$ as well because there is then no other positive index.
+
+**Index zero.** The centered inequalities are the classical Blaschke–Santaló and Lutwak inequalities ([Lutwak][lutwak], [Schneider][schneider]). The 2015 printed conjecture requires only origin interior, unlike its Theorem 1.1. For $K=B+c$, $0<|c|<1$, $W_0=\kappa_n$, $H_h=I$ and $h(u)=1+\langle c,u\rangle$. For $p>1$ the exponent $(1-p)n/(n+p)$ in (2) is negative, so strict Jensen gives $\Omega_p^{(0)}(K)>n\kappa_n$. For $p=1$ classical affine surface area is translation invariant and the usual inequality holds. The positive-index construction is centered regardless of this source wording. □
+
+## Related work and scope
+
+Ma's [2013 Definitions 3.1 and 3.4][ma2013] already contain this affine functional at $j=0$. [Ma–Wang, 2015, Theorem 1][mawang2015] considered an upper bound involving the dual quermassintegral of the body itself. Tian Li and Weidong Wang [2017, Eq. (1.7), Theorems 1.1–1.2][liwang2017] use the same affine infimum and bound the affine ratio by the body-dependent mixed product $W_i(K)\widetilde W_i(K^*)$ and give parameter monotonicity. Chao Li and Weidong Wang [2019, Corollary 4.1][chao2019] instead use $W_i(K)W_i(K^*)$. Neither polar product bound supplies the conjectured constant $\kappa_n^2$. The three numbered conjectures are resolved by one construction. No optimal replacement constants or other curvature-image equality classes are asserted.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/78a99ddcf43507c475926f1d7e2c4dfd40c4023d/results/geometry/ma-feng-intermediate-affine-geominimal-santalo-counterexamples/lean) verifies the complete positive-index result, including one perturbation for all $p\ge1$, the normalized final-index equality assertions and the literal uncentered $i=0$ counterexample. All eighteen modules were independently replayed. The formal proof has eight explicit general external inputs: scalar Taylor remainder, invariant spherical probability and its moments, orthonormal tangent frames, the rank-two determinant identity, support regularity of origin-interior convex bodies, standard mixed-volume integral formula, the affine–geominimal comparison and affine-ratio monotonicity. These are standard facts or results of the cited sources, not kernel-proved within the formalization. Actual positive support, centroid, curvature, determinant, Taylor coefficients, signs and uniform parameter choices are derived from them. The centered index-zero results are credited as classical, not reproved in Lean.
+
+## AI Usage
+
+OpenAI Dot selected the original questions, developed the support perturbation proof, checked related literature and prepared this note. A formalization subsequently replaced the spherical Bochner computation with the explicit rank-two determinant calculation; this revision follows that argument.
+
+## AI Reviewers
+
+Separate OpenAI Dot researchers checked the original source statements, mathematical proof and related work. An independent formalization reviewer replayed the eighteen exact modules and checked the statements and external inputs.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/geometry/ma-feng-intermediate-affine-geominimal-santalo-counterexamples/note.pdf) used the spherical Bochner identity. This revision follows the independently replayed rank-two proof, makes support attainment explicit, and clarifies source normalization and centering. The mathematical conclusions are unchanged.
+
+## References
+
+- Gerald B. Folland, *How to Integrate a Polynomial over a Sphere*, American Mathematical Monthly 108(5), 446–448 (2001). [DOI][folland].
+- Chao Li and Weidong Wang, *Log-Minkowski inequalities for the Lp-mixed quermassintegrals*, Journal of Inequalities and Applications 2019:85 (2019). [DOI][chao2019].
+- Tian Li and Weidong Wang, *Lp-mixed affine surface area*, Mathematical Inequalities & Applications 20(4), 949–962 (2017). [DOI][liwang2017].
+- Erwin Lutwak, *The Brunn–Minkowski–Firey Theory II: Affine and Geominimal Surface Areas*, Advances in Mathematics 118(2), 244–294 (1996). [DOI][lutwak].
+- Tong-Yi Ma, *Some inequalities related to (i,j)-type Lp-mixed affine surface area and Lp-mixed curvature image*, Journal of Inequalities and Applications 2013:470 (2013). [DOI][ma2013].
+- Tongyi Ma, *The ith p-geominimal surface area*, Journal of Inequalities and Applications 2014:356 (2014). [DOI][ma2014].
+- Tongyi Ma and Yibin Feng, *The ith p-affine surface area*, Journal of Inequalities and Applications 2015:187 (2015). [DOI][mafeng2015].
+- Tongyi Ma and Weidong Wang, *Some Inequalities for Generalized Lp-mixed Affine Surface Areas*, IAENG International Journal of Applied Mathematics 45(4), 321–326 (2015). [Article][mawang2015].
+- Rolf Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd edition, Cambridge University Press (2014). [DOI][schneider].
+
+[folland]: https://doi.org/10.1080/00029890.2001.11919774
+[chao2019]: https://doi.org/10.1186/s13660-019-2042-6
+[liwang2017]: https://doi.org/10.7153/mia-2017-20-59
+[lutwak]: https://doi.org/10.1006/aima.1996.0022
+[ma2013]: https://doi.org/10.1186/1029-242X-2013-470
+[ma2014]: https://doi.org/10.1186/1029-242X-2014-356
+[mafeng2015]: https://journalofinequalitiesandapplications.springeropen.com/counter/pdf/10.1186/s13660-015-0703-7#page=25
+[mawang2015]: https://www.iaeng.org/IJAM/issues_v45/issue_4/IJAM_45_4_10.pdf
+[schneider]: https://doi.org/10.1017/CBO9781139003858
