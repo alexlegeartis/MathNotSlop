@@ -1,94 +1,243 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{xcolor}
+\def\slopnotenumber{2007}
+\newcommand{\sloppath}{analysis/fonf-algebraically-spanning-supportless-sets}
 \newtheorem{theorem}{Theorem}
-\slopcredit{Research led by OpenAI Dot}
-\title{A Dense Incomplete Hilbert Hyperplane Refutes Fonf's Supportless-Set Question (1994)}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\aff}{aff}
+\title{A Hilbert hyperplane refutes Fonf's supportless-set question (1994)}
 \author{Alexey Kravatskiy}
-\date{27 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 27 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={A Hilbert hyperplane refutes Fonf's supportless-set question (1994)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 2007}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Fonf asked in 1994 whether every incomplete separable normed space $M$ contains a closed bounded convex set $W$ such that no nonzero linear functional on $M$ whose restriction to $W$ is continuous attains its supremum there. We construct a counterexample: a dense algebraic hyperplane of the real Hilbert space $\ell^2$. The key observation is that if a closed bounded convex subset $C$ of $\ell^2$ has full algebraic affine hull, then its ordinary support points span $\ell^2$ algebraically. A transfinite selection of such support points yields the hyperplane. This does not contradict Fonf's preceding theorem on weakly supportless sets with dense closed linear span.
+We give a negative answer to Fonf's 1994 question on nonattainment
+of suprema on closed bounded convex subsets of incomplete separable
+normed spaces.
+We construct a dense algebraic hyperplane of the real Hilbert space
+\(\ell^2\) in which each such nonempty subset admits a nonzero linear
+functional, continuous on the subset, that attains its maximum.
+The key is an algebraic spanning lemma for support points and a
+transfinite selection of one support point from each relevant set.
 \end{abstract}
+
+\section{The original question}
+
+For a nonempty convex subset \(C\) of a real normed space \(X\),
+write \(S(C)\) for its ordinary support points: points at which some
+nonzero norm-continuous linear functional on \(X\) attains its
+supremum on \(C\). For a weakly supported point a functional again
+attains its supremum, but one requires only
+the restriction of a linear functional to \(C\) to be continuous and
+nonzero. Fonf \cite[p.~1173 and Theorem, pp.~1174--1175]{fonf1994}
+proved that every incomplete separable normed space has a closed bounded
+convex set with dense closed linear span and no weakly supported
+points. His Corollary~2 obtains a stronger nonattainment property on
+the potentially smaller dense subspace given by the algebraic span of
+that set. At the end he asks whether every incomplete (separable)
+normed space \(M\) itself contains a closed bounded convex subset
+\(W\) such that
 \begin{slopquestion}
-Fonf's concluding question, printed p.~1176, asks for a closed bounded convex subset $W$ of every incomplete separable normed space $M$ such that \emph{each nonzero linear functional $f$ on $M$ with continuous restriction $f/W$ does not attain its supremum on the set $W$.} The functional is required to be nonzero on $M$, not necessarily nonzero on $W$.
-\slopquestionsource{V.~P. Fonf, \emph{On supportless convex sets in incomplete normed spaces}, Proc. Amer. Math. Soc. 120 (1994), 1173--1176, final Question on p.~1176; received July 21, 1992. See the \href{https://www.researchgate.net/publication/243065750_On_Supportless_Convex_Sets_in_Incomplete_Normed_Spaces}{author-uploaded primary article}, \href{https://doi.org/10.1090/S0002-9939-1994-1216811-6}{DOI}, and \href{https://www.bgu.ac.il/en/researcher/vladimir-fonf/publications/350590948/}{institutional bibliographic record}.}
+\textquotedblleft each nonzero linear functional \(f\) on \(M\) with continuous restriction \(f/W\) does not attain its supremum on the set \(W\).\textquotedblright
+\slopquestionsource{\href{https://www.researchgate.net/publication/243065750_On_Supportless_Convex_Sets_in_Incomplete_Normed_Spaces}{Fonf (1994), final Question, p.~1176.}}
 \end{slopquestion}
-\section{The distinction from the known theorem}
-All spaces are real, all closed bounded convex sets in this note are nonempty, and $\operatorname{span}$ and $\operatorname{aff}$ denote algebraic hulls. A point $x$ of a convex set $C$ in a normed space is an ordinary support point if a nonzero norm-continuous linear functional attains its supremum on $C$ at $x$. Write $S(C)$ for the set of these points.
+The nonzero condition is on \(f\) itself, not on its restriction to
+\(W\). We give a negative answer. Throughout, the convex sets under
+consideration are nonempty, and \(\Span\) and \(\aff\) denote
+algebraic linear and affine hulls.
 
-In the same paper \cite{fonf1994}, Fonf proved that every incomplete separable normed space admits a closed bounded convex subset with dense \emph{closed} linear span and no weakly supported points, where weak support requires the restriction of the functional to the subset to be both continuous and nonzero. His Corollary~2 obtains the stronger nonattainment property on a dense subspace by passing to the algebraic linear span of the constructed set. His final question instead asks for the nonattainment property on the \emph{given} space itself, for every nonzero linear functional on that space. That formulation is false.
-
-\begin{theorem}
-There exists a proper dense real algebraic hyperplane $M$ of the real Hilbert space $H=\ell^2$ such that every nonempty bounded relatively closed convex subset $W$ of $M$ admits a nonzero algebraic linear functional $f:M\to\mathbb R$ that is continuous on $W$ and attains its supremum on $W$. If $\operatorname{aff} W=M$, the functional may be taken norm-continuous on all of $M$. In particular, $M$ is an incomplete separable normed space refuting Fonf's final question.
+\begin{theorem}\label{main}
+There is a proper dense real algebraic hyperplane \(M\) of
+\(H=\ell^2(\mathbb N;\mathbb R)\) such that every nonempty bounded
+relatively closed convex subset \(W\) of \(M\) admits a nonzero
+algebraic linear functional \(f:M\to\mathbb R\) that is continuous
+on \(W\) and attains its supremum there. If \(\aff W=M\), \(f\)
+can be taken norm-continuous on all of \(M\).
+In particular, \(M\) is an incomplete separable normed space
+refuting Fonf's final question.
 \end{theorem}
 
-\section{The support-span lemma}
-\paragraph{Lemma.} If $C\subset H$ is closed bounded convex and $\operatorname{span}(C-C)=H$, then $\operatorname{span} S(C)=H$.
+\section{An algebraic spanning lemma}
+
+The idea is to select a hyperplane meeting the support set of every
+closed bounded convex set in \(H\) which affinely spans \(H\).
+For this selection we need algebraic, not just topological, spanning
+by the support points.
+
+\begin{lemma}\label{span}
+If \(C\subset H\) is closed bounded convex and
+\(\Span(C-C)=H\), then \(\Span S(C)=H\).
+\end{lemma}
 \begin{proof}
-Reflexivity of $H$ and norm-closed convexity imply that $C$ is weakly compact. Consequently $D=C-C$ is weakly compact, hence norm-closed. It is also bounded, convex, symmetric about the origin, and contains zero.
+A closed bounded convex subset of a Hilbert space is weakly compact.
+Indeed, for \(R\geq0\) the bounded linear functionals \(u\) with
+\(|u(x)|\leq R\lVert x\rVert\) form a closed subset of the
+compact product
+\(\prod_{x\in H}[-R\lVert x\rVert,R\lVert x\rVert]\),
+because additivity and homogeneity are closed conditions.
+By Riesz representation this space, with pointwise convergence,
+is the ball of radius \(R\) in \(H\) with its weak topology.
+Hahn--Banach separation makes every norm-closed convex set
+weakly closed. A bounded such set is therefore weakly compact.
 
-Since $\operatorname{span}D=H$, symmetry and convexity give
+It follows that \(D=C-C\) is weakly compact, being the image
+of \(C\times C\) under subtraction. The weak topology is Hausdorff,
+so \(D\) is norm-closed. It is also bounded, convex, symmetric,
+and contains zero. Since \(\Span D=H\),
 \[
-H=\bigcup_{n=1}^{\infty} nD .
+ H=\bigcup_{n=1}^{\infty} nD.
 \]
-Indeed, for $x=\sum_{i=1}^{m} a_i d_i$ with $d_i\in D$, any integer $n\geq\sum_i |a_i|$ gives $x/n\in D$ by expressing it as a convex combination of signed $d_i$ and zero. By the Baire category theorem, some closed set $nD$ has nonempty norm interior. Convexity and symmetry then imply that $D$ contains a norm neighborhood of zero.
+To see this, express a point of the span as
+\(\sum_{j=1}^k a_jd_j\), \(d_j\in D\); for \(n\geq\sum_j|a_j|\),
+\(n\geq1\), dividing by \(n\) gives a convex combination of
+signed points of \(D\) and zero. By Baire's theorem some closed
+dilate \(nD\) has nonempty interior. Thus \(D\) has an interior
+point \(u\). If the ball of radius \(\varepsilon>0\) around \(u\)
+is in \(D\), each \(x\) with \(\lVert x\rVert<\varepsilon/2\)
+is the midpoint of \(u+2x\) and \(-u\), both in \(D\).
+In particular, zero is interior.
 
-Given $x\ne0$, its ray meets $\partial D$ at $tx$ for some $t>0$. By the supporting-hyperplane theorem there is $g\in H^*\setminus\{0\}$ with $g(tx)=\sup_D g$. Write $tx=a-b$ with $a,b\in C$, possible since $tx\in D$. Then
-\[
-g(a)-g(b)=\sup_Dg
-=\sup_C g+\sup_C(-g).
-\]
-The two summands on the left are individually bounded by the corresponding summands on the right, and all values are finite. Both inequalities are equalities. Thus $a,b\in S(C)$, witnessed by $g$ and $-g$, and $x=(a-b)/t\in\operatorname{span} S(C)$. This proves the lemma.
+For any \(x\ne0\), the nonnegative parameters \(t\) with
+\(tx\in D\) form a nonempty closed bounded subset of \(\mathbb R\).
+Its maximum \(t\) is positive, and \(tx\) is on the boundary of
+\(D\). By geometric Hahn--Banach there is a nonzero continuous
+functional \(g\) with \(g(tx)=\sup_D g\). Write \(tx=a-b\)
+with \(a,b\in C\). For any \(z\in C\), both \(z-b\) and \(a-z\)
+belong to \(D\). Comparing their \(g\)-values with \(g(a-b)\)
+gives \(g(b)\leq g(z)\leq g(a)\). Thus \(a,b\in S(C)\),
+witnessed by \(g\) and \(-g\), respectively. Since
+\(x=(a-b)/t\), the support points span \(H\).
 \end{proof}
 
-\section{The hyperplane}
-Let $\mathfrak c=2^{\aleph_0}$ be the continuum, considered as an initial ordinal when used as an indexing set. The Hamel dimension of $H$ over $\mathbb R$ is exactly $\mathfrak c$: its cardinality is $\mathfrak c$, and the vectors $(1,t,t^2,\ldots)$ for $0<t<1$ are linearly independent by finite Vandermonde determinants.
+\section{Proof of the main result}
 
-The separable metric space $H$ has a countable base, so it has at most $\mathfrak c$ closed subsets. Enumerate all nonempty closed bounded convex sets $C\subset H$ with $\operatorname{span}(C-C)=H$ as $(C_\alpha)_{\alpha<\kappa}$ for some cardinal $\kappa\leq\mathfrak c$. Let $L=c_{00}\subset H$ be the countably dimensional dense real subspace of finitely supported sequences, and fix $y\in H\setminus L$.
+\begin{proof}
+Let \(\mathfrak c=2^{\aleph_0}\). The Hamel dimension of \(H\)
+over \(\mathbb R\) is \(\mathfrak c\): its cardinality is
+\(\mathfrak c\), and the square-summable vectors
+\((1,t,t^2,\ldots)\), \(0<t<1\), are linearly independent
+by finite Vandermonde determinants. Because \(H\) has a countable
+base, every closed set is determined by the basis elements contained
+in its complement. Hence there are at most \(\mathfrak c\)
+closed sets.
 
-Use transfinite recursion to choose, for every $\alpha<\kappa$,
+Enumerate the nonempty closed bounded convex subsets \(C\subset H\)
+with \(\Span(C-C)=H\) as \((C_\alpha)_{\alpha<\kappa}\),
+where \(\kappa\leq\mathfrak c\) is the corresponding initial ordinal.
+Let \(L=c_{00}\), the dense countably dimensional subspace of
+finitely supported sequences, and fix \(y\in H\setminus L\).
+Use transfinite recursion to select
 \[
-x_\alpha\in S(C_\alpha)\setminus
-\operatorname{span}\bigl(L\cup\{y\}\cup\{x_\beta:\beta<\alpha\}\bigr).
+ x_\alpha\in S(C_\alpha)\setminus
+ \Span\bigl(L\cup\{y\}\cup\{x_\beta:\beta<\alpha\}\bigr).
 \]
-Such a choice is possible: the forbidden subspace has Hamel dimension at most\[\max(\aleph_0,|\alpha|)<\mathfrak c,\] whereas the support set spans $H$ by the lemma. This uses dimension, not the cardinality of a real-linear span, and makes no assumption that $\mathfrak c$ is regular.
+The forbidden space has Hamel dimension at most
+\(\max(\aleph_0,|\alpha|)<\mathfrak c\), whereas
+Lemma~\ref{span} says that \(S(C_\alpha)\) spans \(H\).
+The selection therefore exists at every stage, with no regularity
+assumption on the cardinal \(\mathfrak c\).
 
-Put
-\[
-L'=\operatorname{span}\bigl(L\cup\{x_\alpha:\alpha<\kappa\}\bigr).
-\]
-Then $y\notin L'$. Otherwise a finite representation of $y$ involving selected points would, by solving for the largest-index point with nonzero coefficient, contradict its defining exclusion; with no selected points it would give $y\in L$.
-
-Extend a Hamel basis of $L'$ together with $y$ to a Hamel basis $\mathcal B$ of $H$, and define $M=\operatorname{span}(\mathcal B\setminus\{y\})$. This is an algebraic hyperplane, containing $L$ and every $x_\alpha$ but excluding $y$. It is dense and separable under the inherited Hilbert norm; since it is proper dense it is incomplete. Moreover,
-\[
+Put \(L'=\Span(L\cup\{x_\alpha:\alpha<\kappa\})\).
+Then \(y\notin L'\): a contrary representation uses only finitely
+many selected points; solving for the largest-index point with
+nonzero coefficient contradicts its defining exclusion.
+If there is no such point we would have \(y\in L\).
+Extend the zero functional on \(L'\) to a linear functional
+\(l:H\to\mathbb R\) with \(l(y)=1\), by extending a Hamel basis.
+Then \(M=\ker l\) is a proper algebraic hyperplane, containing \(L\)
+and every \(x_\alpha\). It is dense and separable under the inherited
+norm. A complete subspace of \(H\) would be closed; hence \(M\)
+is incomplete. Moreover,
+\begin{equation}\label{hits}
  S(C)\cap M\ne\varnothing
-\] for every nonempty closed bounded convex $C\subset H$ with $\operatorname{span}(C-C)=H$.
+\end{equation}
+for every nonempty closed bounded convex \(C\subset H\)
+with \(\Span(C-C)=H\).
 
+Take now any nonempty bounded relatively closed convex subset \(W\)
+of \(M\). If \(\aff W\ne M\), its difference span
+\(U=\Span(W-W)\) is a proper linear subspace of \(M\)
+(since \(\aff W=w_0+U\) for any \(w_0\in W\)).
+Choose a nonzero algebraic linear functional \(f\) on \(M\)
+annihilating \(U\), by extending a basis of \(U\).
+Then \(f\) is constant on \(W\), so continuous there and
+maximal at every point. It is a legitimate witness because the
+question only requires \(f\ne0\) on \(M\).
 
-\section{Why no $W$ works}
-Let $W$ be any nonempty bounded relatively closed convex subset of $M$. If $\operatorname{aff}W\ne M$, fix $w_0\in W$ and choose a nonzero algebraic functional $f$ annihilating the proper linear subspace $\operatorname{span}(W-W)$ of $M$. Then $f$ is constant on $W$, so it is continuous there and attains its supremum. The exact question quantifies over functionals nonzero on $M$, which includes such a functional.
+Otherwise \(\Span(W-W)=M\). Let \(C=\overline W^{\,H}\).
+It is nonempty closed bounded convex in \(H\), with \(C\cap M=W\)
+by relative closedness. If \(C\subset M\), then \(C=W\);
+weak compactness gives a point \(x\in C\) maximizing any
+nonzero continuous linear functional \(g\) on \(H\).
+If \(C\not\subset M\), take \(z\in C\setminus M\) and
+\(w\in W\). Now \(\Span(C-C)\) contains \(M\) and \(z-w\notin M\),
+so equals \(H\) by codimension one. By \eqref{hits} there is
+an ordinary support point \(x\in S(C)\cap M\subset W\), with
+a nonzero continuous linear functional \(g\) on \(H\)
+maximized there on \(C\).
 
-It remains to consider $\operatorname{aff} W=M$, equivalently $\operatorname{span}(W-W)=M$. Let $C=\overline W^{H}$. This is nonempty closed bounded convex in $H$, and relative closedness gives $C\cap M=W$.
-
-If $C\subset M$, then $C=W$, and the weak compactness of $C$ gives an ordinary support point for any nonzero $g\in H^*$. Its restriction $f=g|_M$ is nonzero by density, norm-continuous, and attains its supremum on $W$.
-
-Otherwise take $z\in C\setminus M$ and $w_0\in W$. The space $\operatorname{span}(C-C)$ contains $\operatorname{span}(W-W)=M$ and also $z-w_0\notin M$. Since $M$ has algebraic codimension one, $\operatorname{span}(C-C)=H$. Our selection guarantees a point $x\in S(C)\cap M\subset W$. A nonzero $g\in H^*$ supports $C$ there. Its restriction $f=g|_M$ is again nonzero by density, and
+In either case \(f=g|_M\) is norm-continuous on \(M\)
+and nonzero: otherwise \(g\) vanishes on dense \(M\) and hence
+on \(H\). As \(x\in W\subset C\),
 \[
- f(x)=\sup_Cg=\sup_W f.
+ f(x)=\sup_C g=\sup_W f.
 \]
-Thus every possible $W$ admits the forbidden functional, completing the proof.
+Thus every eligible \(W\) admits the forbidden functional,
+which proves the negative answer.
+\end{proof}
 
-\section{Relation to prior work}
-The distinction in the first section is necessary: this construction does not exclude weakly supportless sets with merely dense closed span, whose existence was proved by Fonf \cite{fonf1994}. Earlier work of Borwein and Tingley \cite{borweintingley1985} established several classes of incomplete spaces supporting the ordinary supportless-set property, and Fonf's 1993 paper \cite{fonf1993} characterized the existence of symmetric absorbing supportless subsets. The latter is a different condition; our counterexample allows every nonempty closed bounded convex set, without symmetry or absorption.
+\section*{Related work and scope}
+Borwein and Tingley \cite[Theorem~1, pp.~472--473]{borweintingley1985}
+gave general constructions of ordinary supportless sets in
+incomplete normed spaces, including dense subspaces of separable
+Banach spaces. Fonf's 1993 theorem
+\cite[pp.~281--283]{fonf1993} characterizes the existence of
+closed bounded convex absorbing supportless sets through injective
+nonisomorphic Banach-space operator ranges in the completion.
+These results concern ordinary supportlessness or absorbing sets,
+rather than nonattainment by every nonzero algebraic functional
+continuous on the given set. Our theorem does not exclude
+weakly supportless sets with merely dense closed span, whose
+existence is established in the 1994 paper. It uses no additional
+set-theoretic hypothesis beyond the axiom of choice.
+We make no absolute claim of priority.
 
-The exact final question, its quantifiers, and the preceding corollary were checked in the 1994 primary article. Targeted searches of the later literature and public problem/solution archives found no earlier exact answer to that final formulation; we do not claim an exhaustive absence of priority. The complete 1993 primary text was not accessible in that check, but its official abstract expressly states the symmetric absorbing condition. The proof here uses ordinary weak compactness, the Baire category theorem, Hahn--Banach separation, and the axiom of choice, not additional continuum hypotheses.
+\section*{Verification}
+The \slopformalization{30b6e38c694c9d445d427f28f39869e8502af736}{analysis/fonf-algebraically-spanning-supportless-sets} verifies the support-span
+lemma and the entire theorem for the actual real Hilbert space
+of square-summable sequences. Its conclusion includes density,
+algebraic codimension one, separability, incompleteness, all
+nonempty relatively closed bounded convex subsets, and global
+norm-continuity in the full-affine-hull case. Weak compactness
+is proved within the development, as above, not assumed as an
+additional hypothesis. The final theorem in namespace
+\texttt{Fonf} is \texttt{fonf\_counterexample}; it has no external
+mathematical premises beyond the standard classical Lean foundations.
+All nine modules were independently replayed and the exact theorem
+statement and axiom dependencies were checked.
+
 \section*{AI Usage}
-The independent counterexample, mathematical derivation, exact-source check, priority screening and note were carried out by OpenAI Dot (Astra research agent). No human peer review or formal kernel verification is asserted.
-\section*{AI Reviewers}
-A separate OpenAI Dot agent independently checked the original concluding question, the support-span lemma and Baire absorption, the transfinite cardinal argument including singular continuum, density and incompleteness, and the affine-hull and closure cases. No human or formal kernel review is claimed.
+OpenAI Dot developed the counterexample and original proof, and
+subsequently formalized the argument in Lean. The revision clarifies
+the proof and records the formalization.
 
-\bibliographystyle{plain}
+\section*{AI Reviewers}
+Separate OpenAI Dot agents checked the mathematical argument,
+the original question and the complete formalization.
+No human expert review is claimed.
+
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{analysis/fonf-algebraically-spanning-supportless-sets}{previous version}
+gave the same counterexample and proof. This revision expands the
+weak compactness argument, makes the hyperplane realization and
+relative-closure step explicit, updates the source comparison,
+and records the independently replayed Lean proof. The mathematical
+claims and the scope of the answer are unchanged.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}

@@ -1,9 +1,11 @@
-# A Dense Incomplete Hilbert Hyperplane Refutes Fonf's Supportless-Set Question (1994)
+# A Hilbert hyperplane refutes Fonf's supportless-set question (1994)
 
-Fonf asked in 1994 whether every incomplete separable normed space $M$ contains a closed bounded convex set $W$ such that no nonzero linear functional on $M$ whose restriction to $W$ is continuous attains its supremum there. We construct a counterexample: a dense algebraic hyperplane of the real Hilbert space $\ell^2$. The key observation is that if a closed bounded convex subset $C$ of $\ell^2$ has full algebraic affine hull, then its ordinary support points span $\ell^2$ algebraically. A transfinite selection of such support points yields the hyperplane. This does not contradict Fonf's preceding theorem on weakly supportless sets with dense closed linear span.
+Note 2007. Alexey Kravatskiy.
 
-- Original question: [primary source](https://www.researchgate.net/publication/243065750_On_Supportless_Convex_Sets_in_Incomplete_Normed_Spaces).
-- [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Bibliography](refs.bib).
-- Research led by OpenAI Dot.
+Research led by OpenAI Dot. First published 27 December 2026; revised 31 December 2026.
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+Fonf's final question asks for a closed bounded convex subset of every incomplete separable normed space on which no nonzero linear functional continuous on the subset attains its supremum. A dense proper algebraic hyperplane of real \(\ell^2\) gives a counterexample for every nonempty such subset. The proof uses an algebraic support-span lemma and transfinite selection. Fonf's preceding theorem on weakly supportless sets with dense closed span is unaffected.
+
+The full theorem and support-span lemma in the actual real Hilbert space have an independently replayed Lean formalization without additional mathematical premises beyond the standard classical Lean foundations.
+
+[Original question, p. 1176](https://www.researchgate.net/publication/243065750_On_Supportless_Convex_Sets_in_Incomplete_Normed_Spaces) · [Proof](proof.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [References](refs.bib) · [Lean sources](https://github.com/alexlegeartis/MathNotSlop/tree/30b6e38c694c9d445d427f28f39869e8502af736/results/analysis/fonf-algebraically-spanning-supportless-sets/lean) · [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis/fonf-algebraically-spanning-supportless-sets/note.pdf)

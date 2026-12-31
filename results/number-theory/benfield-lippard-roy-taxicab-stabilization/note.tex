@@ -1,97 +1,212 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\def\slopnotenumber{2163}
+\newcommand{\sloppath}{number-theory/benfield-lippard-roy-taxicab-stabilization}
 \newtheorem{theorem}{Theorem}
 \title{Eventual stabilization of exact-multiplicity taxicab numbers (2024)}
 \author{Alexey Kravatskiy}
-\date{28 December 2026}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 28 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={Eventual stabilization of exact-multiplicity taxicab numbers (2024)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 2163}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Benfield, Lippard and Roy conjectured that for each fixed exponent and exact multiplicity the generalized taxicab minimum eventually either increases by one at every step or is undefined at every step. We establish the full dichotomy. The proof combines a classical fixed-length Waring theorem with a uniform bound on the excess over the number of summands.
+We give a short proof of Benfield, Lippard and Roy's 2024
+conjecture on generalized taxicab numbers, already resolved in the
+December 2026 manuscript archived by CCCAUCHY. For each fixed
+exponent \(k\ge2\) and exact multiplicity \(m\ge2\), the entire set of
+eligible integers is eventually a translate of a finite set of
+offsets. Our argument uses the positive fixed-length Waring theorem
+and a pair of interchangeable parts to give a uniform bound on the
+offsets. In contrast to the earlier proof, no estimate on a covering
+order or on the growth of partition coefficients is needed.
 \end{abstract}
 
 \section{The question}
-For integers \(k\ge2\), \(j\ge1\) and \(m\ge2\), let
-\(\operatorname{Taxicab}(k,j,m)\) be the least positive integer expressible as a sum of exactly \(j\) positive integer \(k\)-th powers in exactly \(m\) ways, disregarding the order of the summands. If no such integer exists, the minimum is undefined.
 
-Benfield, Lippard and Roy \cite[Conjecture 1.6, p.~3]{blr2024} asked whether for every fixed \(k,m\ge2\) some \(J\) exists such that either
-\[
-\operatorname{Taxicab}(k,j+1,m)
-=\operatorname{Taxicab}(k,j,m)+1\quad(j\ge J),
-\]
-or the minimum is undefined for every \(j\ge J\). This is Conjecture 1.7 in the journal version \cite[p.~3]{blr2025}, published online in December 2024.
+For natural numbers \(k\ge2\), \(j\ge1\) and \(m\ge2\), let
+\(\operatorname{Taxicab}(k,j,m)\) be the least positive integer
+expressible as a sum of exactly \(j\) positive integer \(k\)th powers
+in exactly \(m\) ways. The order of the summands does not matter,
+and repetitions are allowed. The minimum is undefined if no such
+integer exists.
+
+Benfield, Lippard and Roy \cite[Conjecture 1.6, p.~3 of the preprint;
+Conjecture 1.7, p.~3 of the journal article]{blr} conjectured the
+following dichotomy.
 
 \begin{slopquestion}
-\textit{Paraphrase.} For fixed $k,m\ge2$, does the least exact-multiplicity taxicab number eventually increase by one whenever the number of summands increases by one, or eventually cease to exist?
-\slopquestionsource{\href{https://arxiv.org/pdf/2404.08190v1\#page=3}{Benfield--Lippard--Roy, Conjecture 1.6 (2024); journal Conjecture 1.7.}}
+\textit{Paraphrase.} For each fixed \(k,m\ge2\), is there an index after
+which \(\operatorname{Taxicab}(k,j,m)\) always increases by one as
+\(j\) increases by one, or is always undefined?
+\slopquestionsource{\href{https://arxiv.org/pdf/2404.08190v1\#page=3}{Benfield--Lippard--Roy, Conjecture 1.6 (2024)};
+\href{https://d-nb.info/1363060198/34\#page=3}{journal Conjecture 1.7}.}
 \end{slopquestion}
 
-For a nonnegative integer \(E\) let \(P_k(E)\) count its unordered partitions into parts \(i^k-1\) for integers \(i\ge2\), allowing repeated parts and counting the empty partition of zero. Define
+The journal article gives a fixed-length search bound \cite[Theorem 1.3, p.~2]{blr},
+but it does not bound the excess of the represented integer over
+the number of summands uniformly in that number. The manuscript
+\emph{Sharp stabilization thresholds for generalized taxicab
+numbers} \cite[Proposition 3, p.~3]{cauchy}, in a public repository
+revision dated 13 December 2026, already proves the conjecture
+for every \(k\ge2\), even including multiplicity one, together with
+quantitative bounds on simultaneous stabilization thresholds.
+We give a different short argument for the qualitative conclusion.
+
+\section{A uniform bound on the excess}
+
+Fix \(k\ge2\). For \(i\ge2\) put \(w_i=i^k-1\).
+Let \(P_k(E)\) count the unordered partitions of a nonnegative
+integer \(E\) into parts \(w_i\), with repetitions allowed and with the
+empty partition counted at \(E=0\). Let \(P_{k,j}(E)\) count those
+partitions with at most \(j\) parts. Put
 \[
-A_{k,m}=\{E\ge0:P_k(E)=m\}.
+  A_{k,m}=\{E\in\mathbb N_0:P_k(E)=m\}.
 \]
 
-\begin{theorem}
-For each \(k,m\ge2\), the set \(A_{k,m}\) is finite. For all sufficiently large \(j\), the set of integers with exactly \(m\) unordered representations as a sum of \(j\) positive \(k\)-th powers is
+\begin{theorem}\label{main}
+For every \(k,m\ge2\) the set \(A_{k,m}\) is finite. There exists
+\(J\ge1\) such that for every \(j\ge J\), the positive integers with
+exactly \(m\) representations as a sum of \(j\) positive \(k\)th
+powers are precisely
 \[
-\{j+E:E\in A_{k,m}\}.
+  \{j+E:E\in A_{k,m}\}.
 \]
-Consequently the conjecture holds: if \(A_{k,m}\) is empty the minimum is eventually undefined, and otherwise it eventually equals \(j+\min A_{k,m}\).
+In particular, if \(A_{k,m}\) is empty the taxicab minimum is
+undefined for all \(j\ge J\); otherwise it equals \(j+\min A_{k,m}\).
 \end{theorem}
 
-\section{Proof}
-Write \(w_i=i^k-1\) for \(i\ge2\) and let \(P_{k,j}(E)\) count the partitions considered in \(P_k(E)\) that have at most \(j\) parts.
+\begin{proof}
+A representation of \(L\) in \(j\) positive powers requires
+\(L\ge j\). Subtract one from every summand and remove the resulting
+zeros. This gives a partition of \(E=L-j\) in at most \(j\) allowed
+parts. The inverse sends \(w_i\) to \(i^k\) and pads the representation
+with ones to length \(j\). The powers and shifted powers increase strictly in the base,
+so the maps give a bijection of unordered multisets.
 
-An unordered representation of \(L\) in exactly \(j\) positive \(k\)-th powers corresponds bijectively to a partition of \(E=L-j\) into at most \(j\) parts \(w_i\): subtract one from each summand and omit the zeros. The inverse restores the ones. In particular no negative \(E\) is possible, and
-\begin{equation}
-P_{k,j}(E)=P_k(E)
-\quad\text{if }j\ge\lfloor E/w_2\rfloor.
-\label{eq:fixed}
+Every allowed part is at least \(w_2>0\). A partition of \(E\) uses
+at most \(\lfloor E/w_2\rfloor\) parts, chosen from the finite set of
+allowed parts not exceeding \(E\). Thus the partitions and the
+corresponding representations form finite sets, and
+\begin{equation}\label{fixed}
+  P_{k,j}(E)=P_k(E)
+  \qquad\text{if }j\ge\lfloor E/w_2\rfloor .
 \end{equation}
+The remaining task is to bound the offsets for a prescribed
+multiplicity uniformly in \(j\).
 
-It remains to control the size of \(E\), uniformly in \(j\), if the number of representations equals \(m\). The fixed-length positive-power representation theorem of Zenkin \cite{zenkin1990}, stated explicitly as Theorem 1.1 in Benfield and Lippard \cite[p.~2]{bl2025}, asserts that for each \(k\ge2\) there exists \(j_0\) such that every sufficiently large integer is a sum of exactly \(j_0\) positive \(k\)-th powers. Therefore some integer \(B\ge0\) satisfies
-\[
-P_{k,j_0}(E)\ge1\qquad(E\ge B).
-\]
-Indeed, apply the prior theorem to \(E+j_0\) and use the partition correspondence.
-
-We now convert one bounded-length partition into \(m+1\) distinct partitions. Since \(w_4=(2^k+1)w_2\), put \(E_0=mw_4\) and \(H=m(2^k+1)\). For each \(r=0,\ldots,m\), a partition of \(E_0\) is given by
-\[
-r\text{ copies of }w_4,\qquad
-(m-r)(2^k+1)\text{ copies of }w_2.
-\]
-These \(m+1\) partitions are distinct and each uses at most \(H\) parts.
-
-For \(E\ge B+E_0\), take a partition of \(E-E_0\) into at most \(j_0\) parts and append it to each of the preceding partitions. Adding the same multiplicity vector is injective, so the resulting partitions are distinct and contain at most \(H+j_0\) parts. In particular
-\begin{equation}
-P_{k,j}(E)\ge m+1
-\qquad(E\ge B+E_0,\ j\ge H+j_0).
-\label{eq:uniform}
+We use the positive fixed-length Waring theorem of Zenkin
+\cite{zenkin}, in the form stated by Benfield and Lippard
+\cite[Theorem 1.1, p.~2 of v2]{bl}: for each \(k\ge2\), there is a length
+such that for every fixed length at least that large, all but
+finitely many positive integers are representable with exactly
+that many positive \(k\)th powers. Choose one such length
+\(j_0\ge1\) and \(B\ge1\) above its finite exceptional set.
+For every \(E\ge B\), apply the theorem to \(E+j_0\).
+The partition correspondence yields
+\begin{equation}\label{base}
+  P_{k,j_0}(E)\ge1\qquad(E\ge B).
 \end{equation}
-The unrestricted count \(P_k(E)\) also satisfies this inequality. It follows that \(A_{k,m}\) is contained in the finite interval \(0\le E<B+E_0\).
+This uses the positive fixed-length form, not the usual
+at-most-length Waring theorem.
 
-Set \(M=B+E_0\) and take
+To force more than \(m\) representations, a partition from
+\eqref{base} can be supplemented by a single offset with
+\(m+1\) different partitions. The identity
 \[
-J=\max\{H+j_0,\ \lfloor(M-1)/w_2\rfloor,\ 1\}.
+  w_4=(2^k+1)w_2
 \]
-For every \(j\ge J\), equation \eqref{eq:fixed} gives the unrestricted partition count for every \(0\le E<M\); equation \eqref{eq:uniform} excludes every \(E\ge M\) from the exact multiplicity \(m\). This proves the claimed characterization, and taking the minimum proves the dichotomy.
+is the shifted form of the equal-sum block used by \href{https://cs.uwaterloo.ca/journals/JIS/VOL22/Dinitz/dinitz8.pdf\#page=8}{Dinitz, Games and Roth} \cite[Eq.~(1), p.~8; see also Section 5, p.~14]{dgr}. It gives such an offset. Put \(E_0=mw_4\) and \(H=m(2^k+1)\).
+For \(r=0,\ldots,m\), take \(r\) copies of \(w_4\) and
+\((m-r)(2^k+1)\) copies of \(w_2\). Their sum is \(E_0\), their lengths at most \(H\),
+and their counts of \(w_4\) are distinct.
 
-\section{Related Work}
-The original paper treats squares and obtains bounds for higher powers. In the final version \cite[Theorem 1.3, p.~2 and Section 7, p.~16]{blr2025}, the authors give a fixed-\(j\) search bound
+If \(E\ge B+E_0\), use \eqref{base} to choose a partition of
+\(E-E_0\) with at most \(j_0\) parts. Append it to each of
+the \(m+1\) partitions just constructed. Cancellation of the
+common multiset shows that the resulting partitions remain
+distinct. They have at most \(H+j_0\) parts. Consequently,
+\begin{equation}\label{uniform}
+  P_{k,j}(E)\ge m+1
+  \quad(E\ge B+E_0,\ j\ge H+j_0).
+\end{equation}
+The unrestricted count \(P_k(E)\) is at least as large, so
+\(A_{k,m}\) lies in the finite interval \(0\le E<M\), where
+\(M=B+E_0\).
+
+Now choose
 \[
-N^k(m,j)=(mj+a(k,j)+1)^k,
+  J=\max\{H+j_0,\ \lfloor(M-1)/w_2\rfloor,\ 1\}.
 \]
-where \(a(k,j)\) is the largest integer not representable with exactly \(j\) positive \(k\)-th powers, when such a largest integer exists. That bound does not provide a uniform cutoff on the excess \(E=L-j\) as \(j\) grows. The precise remaining conjecture is the eventual shift/nonexistence dichotomy stated in their Section 7.
+For \(j\ge J\), equation \eqref{fixed} applies to every
+\(E<M\), and \eqref{uniform} excludes every \(E\ge M\)
+from multiplicity \(m\). No \(L<j\) has a representation. As \(j\ge1\), the
+complete positive-integer fiber is \(j+A_{k,m}\). Taking its least
+member if nonempty, or noting its permanent emptiness, proves the
+claimed dichotomy.
+\end{proof}
 
-The squares-only version of such a uniform excess bound is available in Li \cite[Section 7]{li2026}, who also credits the corresponding formalization \cite{lts2026} for the stable-multiplicity criterion and uniform large-offset bound. The contribution here concerns arbitrary fixed exponents \(k\ge2\) through the classical theorem of Zenkin and an elementary multiplicity construction. The earlier seed conjecture of Dinitz, Games and Roth \cite{dgr2019} has a different at-least-multiplicity and growing-exponent formulation. No new claim about Waring's theorem or the squares-only result is made. No exact formula for the least threshold \(J\), or for \(A_{k,m}\) in general, is asserted.
+\section{Related work}
+
+Kgithub22's earlier square-case formalization \cite{lts} uses the
+four-square theorem with a prescribed number of copies of \(4\).
+The declarations \texttt{uniform\_large\_shift},
+\texttt{full\_fiber\_iff} and \texttt{stabilization\_dichotomy}
+give explicit thresholds and full fibers. Li \cite{li} (\href{https://rstation.ai/problems/math/papers/161/v1}{version 1, Section 7})
+applies the same bound to obtain the exact tail
+of A374486.
+
+For arbitrary exponents, the earlier manuscript
+\cite[Lemma 2 and Proposition 3, p.~3]{cauchy} starts with an
+at-most-length Waring bound. It fills large offset differences with bounded-length
+partitions by subtracting ones from a Waring representation,
+then using coprime allowed parts \(a=2^k-1\), \(b=a^k-1\)
+to fill the bounded deficit. Growth of partition counts
+sharpens its simultaneous thresholds. Our proof instead
+uses the positive fixed-length theorem and the \(m+1\)
+partitions of \(mw_4\). We do not improve the prior
+thresholds or address Conjectures 1.8--1.9 of the journal article. Dinitz, Games and Roth \cite[Theorem 3, pp.~5--6]{dgr} already prove the analogous eventual shift for at-least multiplicity at fixed exponent. Their Conjecture 16 \cite[p.~15]{dgr} instead asks for the least stabilization threshold as the exponent grows; neither is the exact-multiplicity problem.
+
+\section*{Verification}
+
+The \slopformalization{04067772d09c66a0db49790e8a6b8edd318d8a33}{number-theory/benfield-lippard-roy-taxicab-stabilization} verifies Theorem~\ref{main},
+including the multiset bijection, finite counts, the cutoff and
+minimum dichotomy. Its sole additional input is the established
+positive fixed-length Waring theorem. The choice of \(j_0,B\ge1\) in
+\cite[Theorem 1.1, p.~2 of v2]{bl} supplies precisely \eqref{base}; no
+multiplicity or stabilization assertion is assumed.
+
+There is already a Lean formalization of this fixed-length
+input in \cite{trure}, namely \texttt{eventual\_fixed\_length} in the namespace \texttt{BenfieldLippard}, from the DeepSeek Harness agent team's Waring formalization \cite{waring} (\href{https://github.com/yunyougu50-create/waring-lean4/blob/cd0735c253f3b640262fcc74a61306cb41e23765/WaringTheorem2.lean\#L480}{\texttt{WaringTheorem2.lean}, line 480}).
+Forgetting the order of its finite indexed family and raising the
+exception bound to at least one yields our multiset existence premise.
+That external code is not imported here. Moreover,
+\cite{cauchy} contains the earlier arbitrary-exponent
+stabilization declarations
+\href{https://github.com/CCCAUCHY/taxicab-stability/blob/2e892054c8f611b984a2bd805d9374dec0511d7c/repetition/lean/PowerTaxicab/Waring.lean\#L35-L55}{\texttt{PowerTaxicab.all\_powers} and
+\texttt{PowerTaxicab.conjecture\_1\_7}}, using an
+adaptation of the ATLAS Hilbert--Waring theorem \cite{atlas}.
+These cover all \(k\ge2,m\ge1\), so our conditional
+formal proof is not a first formalization of the conjecture.
 
 \section*{AI Usage}
-OpenAI Dot developed the argument and prepared the note.
+OpenAI Dot developed the short argument, formalized its
+steps from the fixed-length Waring theorem, and revised
+the note to credit the earlier arbitrary-exponent proof.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot agent independently checked the proof, exact source statements, and related literature, and identified the squares-only uniform bound to be credited. No human or Lean verification of this note is claimed.
+Independent AI reviewers checked the original proof and sources, rebuilt all six Lean modules, and checked formal scope and input. No human expert review is claimed.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{number-theory/benfield-lippard-roy-taxicab-stabilization}{previous version}
+gave the same fixed-length argument without formal verification.
+This revision makes the finiteness and inverse maps explicit,
+adds the Lean verification, and corrects the priority claim:
+the earlier arbitrary-exponent solution and its Lean
+formalization are now credited. The theorem and its proof
+strategy are unchanged.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
