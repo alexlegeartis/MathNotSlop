@@ -9,3 +9,5 @@ Write one argument a mathematician can follow without Lean or earlier drafts. Us
 Check the statement, proof, corollaries, boundary cases and exact citations. For each external theorem explain why the hypotheses hold and how the required conclusion follows. Distinguish the original hypotheses, known external results and open gaps. Report any suspected false premise immediately. Preserve the old version and identify every affected claim.
 
 Synchronize the paper, Markdown, bibliography and the single catalogue entry as applicable. Use one immutable formalization link in a footnote and a separate permanent link to the previous paper in Revision history. Run the documented checks and inspect every page. Freeze the candidate before independent reading. Return the files, precise statement, changes, source locations, formal coverage and outstanding questions. Do not publish or schedule work.
+
+The first paragraph after the abstract starts flush with the body margin. The shared style supplies the vertical gap and suppresses only the opening indent. Do not insert manual spacing or indentation commands at that transition. Check the rendered first page.

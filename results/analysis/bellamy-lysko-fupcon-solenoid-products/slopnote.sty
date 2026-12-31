@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{slopnote}[2026/12/31 SLOP research note typography]
+\ProvidesPackage{slopnote}[2027/01/01 SLOP research note typography]
 \RequirePackage{iftex}
 \ifPDFTeX
   \@ifpackageloaded{fontenc}{}{\RequirePackage[T1]{fontenc}}
@@ -65,7 +65,19 @@
     \slop@abstractbegin
   }{\end{list}\egroup\ifx\@setabstract\relax\@setabstracta\fi}%
 }{%
-  \renewenvironment{abstract}{\slop@abstractbegin}{\end{list}\par\medskip}%
+  \renewenvironment{abstract}{\slop@abstractbegin}{\end{list}\par}%
+}
+% The first body line belongs to the main text, not the inset abstract.
+% Use the larger of this gap and any following heading/list spacing.
+\newcommand{\slop@bodyopening}{%
+  \par\addvspace{1.15\baselineskip}%
+  \AddToHookNext{para/begin}{\OmitIndent}}
+\@ifclassloaded{amsart}{%
+  % AMS stores the abstract until the title is printed.
+  \AddToHook{cmd/maketitle/after}{\AddToHookNext{para/begin}{\OmitIndent}}%
+  \AddToHook{env/abstract/after}{\ifx\@setabstract\relax\slop@bodyopening\fi}%
+}{%
+  \AddToHook{env/abstract/after}{\slop@bodyopening}%
 }
 \newenvironment{slopquestion}{%
   \begin{center}\begin{minipage}{0.88\linewidth}\centering\normalsize

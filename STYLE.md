@@ -61,7 +61,7 @@ Keep the umbrella key `kravatskiy2026slop` out of the research bibliography and 
 
 ## Readable mathematical layout
 
-Use A4, one-inch margins, slightly open leading, regular 17 pt title and 12 pt body, abstract, headings, quotations and references. Keep a centered abstract heading and inset abstract. Leave at least 12 PDF points above page numbers. Move a short bibliography as a unit if necessary. Avoid manual negative spacing and smaller type. Inspect every rendered page, all link targets, wide displays, the imprint and the footer.
+Use A4, one-inch margins, slightly open leading, regular 17 pt title and 12 pt body, abstract, headings, quotations and references. Keep a centered abstract heading and inset abstract. The first paragraph after the abstract starts flush with the body margin. The shared style supplies the vertical gap and suppresses only the opening indent. Do not insert manual spacing or indentation commands at that transition. Check the rendered first page. Leave at least 12 PDF points above page numbers. Move a short bibliography as a unit if necessary. Avoid manual negative spacing and smaller type. Inspect every rendered page, all link targets, wide displays, the imprint and the footer.
 
 On the web retain the same scope, links, credits and dates. Keep displayed mathematics within its container and use 19 px desktop and 18 px narrow-screen prose. Use inline TeX for mathematical expressions in the root catalogue and check its rendered MathML.
 
