@@ -16,16 +16,16 @@ Research led by OpenAI Dot.
 
 ## Related Work
 
-The 1988 paper proves the endpoint cases and gives the regular-simplex lower bound. [Tinarrage (2026), §4.5, Corollary 2](https://arxiv.org/html/2606.25854v1#S4.SS5) gives the exact answer for at most \(\lfloor(d+1)/2\rfloor\) vertices in the face. The new induction gives the remaining range and the pointwise factor; it does not assert an equal-weight approximation or a non-Euclidean extension.
+The 1988 paper proves the endpoint cases and gives the regular-simplex lower bound. [Tinarrage (2026), §4.5, Corollary 2](https://arxiv.org/html/2606.25854v1#S4.SS5) gives the exact answer for at most \(\lfloor(d+1)/2\rfloor\) vertices in the face. For even $d$, the same numerical bound also follows at the adjacent size $d/2+1$. The new induction gives the remaining range and the pointwise factor; it does not assert an equal-weight approximation or a non-Euclidean extension.
 
-[Proof PDF](note.pdf) · [TeX source](note.tex) · [References](refs.bib) · [Citation](CITATION.bib)
+[Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/d1234dd23fe09bca77f86cfd424bdf932a546b51/results/geometry/barany-furedi-sharp-simplex-cylinders/lean) · [Proof PDF](note.pdf) · [TeX source](note.tex) · [References](refs.bib) · [Citation](CITATION.bib)
 
 ## AI Usage
 
-OpenAI Dot developed the estimates and induction, checked primary and related sources, and drafted the note.
+OpenAI Dot developed the deletion estimate and shifted-point induction and formalized the proof in Lean.
 
 ## AI Reviewers
 
-An independent OpenAI reviewer checked the projection, induction and equality arguments, and the exact reduction to the original cylinder statement.
+Independent OpenAI reviewers checked both proofs and the sources. The reviewer of this revision rebuilt all fourteen Lean modules.
 
 [Proof](proof.md)

@@ -1,178 +1,204 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\hypersetup{pdftitle={The Sharp Radius for Simplex Cylinders},
-  pdfauthor={Alexey Kravatskiy}}
+\usepackage{xcolor}
+\def\slopnotenumber{935}
+\newcommand{\sloppath}{geometry/barany-furedi-sharp-simplex-cylinders}
 \newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
 \title{The Sharp Radius for Simplex Cylinders (1988)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 31 December 2026}
+\hypersetup{pdftitle={The Sharp Radius for Simplex Cylinders (1988)},pdfauthor={Alexey Kravatskiy},pdfsubject={SLOP, Note 935}}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-We prove B\'ar\'any and F\"uredi's sharp cylinder-radius conjecture. If
-$X$ is contained in the Euclidean unit ball in $\mathbb R^d$, every
-point of $\operatorname{conv}X$ projects orthogonally into the convex
-hull of $r$ points of $X$ at distance at most
-$\sqrt{(d-r+1)/(dr)}$. The conjectured constant is sharp, and the proof
-gives a stronger bound depending on the point's distance from the
-center of the unit ball.
+We prove B\'ar\'any and F\"uredi's sharp cylinder-radius conjecture (1988). If $X$ is contained in the Euclidean unit ball in $\mathbb R^d$, $1\le r\le d$ and $X$ has at least $r$ points, every point of $\operatorname{conv}X$ projects orthogonally into the convex hull of $r$ distinct points of $X$ at distance at most $\sqrt{(d-r+1)/(dr)}$. The bound is optimal. We also obtain a pointwise estimate, its rigidity for full-dimensional simplices at intermediate face dimensions, and the Euclidean result asked by Bezdek and L\'angi (2019).
 \end{abstract}
 
 \section{The conjecture}
-For a compact convex set $F$ and $\zeta>0$, its $\zeta$-cylinder
-consists of the points whose orthogonal projection onto
-$\operatorname{aff}F$ belongs to $F$ and is at distance at most
-$\zeta$. B\'ar\'any and F\"uredi covered the convex hull of a set
-$X$ in the unit ball by cylinders over the convex hulls of its
-$r$-element subsets, with $1\le r\le d$. They then asked, using $k$
-for the number of points rather than the face dimension:
-\begin{center}
-\begin{minipage}{0.85\linewidth}
-\centering
-\textquotedblleft We conjecture that the smallest value of $\zeta$ for which
-Lemma~2 holds is $((d-k+1)/(dk))^{1/2}$.\textquotedblright
+The $\zeta$-cylinder over a nonempty compact convex set $F$ consists of points whose orthogonal projection onto $\operatorname{aff}F$ lies in $F$ at distance at most $\zeta$. B\'ar\'any and F\"uredi~\cite[p.~655, Lemma~2]{barany-furedi} cover the convex hull of any set $X$ in the unit ball by such cylinders over the hulls of its $r$-element subsets. Their intermediate bound is $\sqrt{(d-r+1)/(d(r-1))}$ for $1<r<d$; the endpoints and the regular-simplex lower bound are known. Using $k$ for the number of vertices, they ask:
+\begin{slopquestion}
+\textquotedblleft We conjecture that the smallest value of $\zeta$ for which Lemma~2 holds is $((d-k+1)/(dk))^{1/2}$.\textquotedblright
+\slopquestionsource{\href{https://www.renyi.hu/~barany/cikkek/29.pdf\#page=6}{B\'ar\'any and F\"uredi, Remark after Lemma~2, p.~655 (1988).}}
+\end{slopquestion}
 
-\smallskip
-\href{https://www.renyi.hu/~barany/cikkek/29.pdf#page=6}
-{B\'ar\'any and F\"uredi, Remark after Lemma~2, p.~655 (1988).}
-\end{minipage}
-\end{center}
-We prove this statement for all $X$ with at least $r$ points. With
-$k=r-1$, the equivalent simplex-skeleton bound is Open Problem~5
-of Bezdek and L\'angi \cite[Open Problem~5, pp.~259--260]{bezdek-langi}.
-The spherical and hyperbolic versions are not addressed here.
+Bollob\'as~\cite[p.~157]{bollobas} restates the sharp bound after Lemma~2.4 and observes that during the successive facet projections the smaller simplices lie in smaller balls. With face dimension $k=r-1$, Bezdek and L\'angi's Open Problem~5~\cite[\S1.4]{bezdek-langi} asks the corresponding extremum for a ball whose center is in the simplex and whose interior avoids its $k$-skeleton.
 
-\begin{theorem}\label{thm:main}
-Let $S$ be an $n$-dimensional simplex in a Euclidean unit ball,
-and let $S^{(k)}$ be the union of its $k$-faces. If $0\le k\le n$
-and $x\in S$, then
-\[
-  \operatorname{dist}(x,S^{(k)})^2
-  \le A_{n,k}(1-|x|^2),\qquad
-  A_{n,k}=\frac{n-k}{n(k+1)}.
-\]
-For $1\le k<n$ and a full-dimensional simplex, equality at a
-positive distance holds exactly when $S$ is a regular
-sphere-inscribed simplex and $x=0$.
+Tinarrage~\cite[\S4.5, Corollary~2]{tinarrage} proves the sharp cylinder bound for $r\le\lfloor(d+1)/2\rfloor$ via equal-weight approximation and a projection improvement. When $d$ is even the numerical estimate also agrees at the adjacent size $r=d/2+1$: the two middle integers give the same product $r(d+1-r)$ in his estimate. Our induction covers all sizes by controlling the distance to a facet together with the allowance for descent.
+
+\begin{theorem}\label{main}
+Let $S$ be an $n$-dimensional simplex, $n\ge1$, with vertices in the closed ball $\norm{v}^2\le R$ centered at the origin of a finite-dimensional real inner-product space. Write $S^{(k)}$ for the union of its $k$-faces. For $x\in S$ and $0\le k\le n$,
+\begin{equation}\label{pointwise}
+ \operatorname{dist}(x,S^{(k)})^2\le A_{n,k}(R-\norm{x}^2),
+ \qquad A_{n,k}=\frac{n-k}{n(k+1)}.
+\end{equation}
+The constant is sharp. If $R=1$, $1\le k<n$ and the simplex has the full dimension of the ambient space, equality at a positive distance holds precisely when $x=0$ and $S$ is a regular simplex inscribed in the unit sphere. A singleton has distance zero to itself.
 \end{theorem}
 
-\section{Proof of the estimate}
-For an affine subspace $E$, let $o_E$ be the orthogonal projection
-of the ambient ball center onto $E$. The squared radius of the
-section is $R_E^2=1-|o_E|^2$, and the identity
-\[
- R_E^2-|y-o_E|^2=1-|y|^2 \qquad (y\in E)
-\]
-lets us use a centered unit ball in the affine span after scaling.
-It also preserves the residual factor on any subface used in the induction.
+\section{Deletion and orthogonal projection}
+We prove the estimate for an arbitrary set of $n+1$ distinct points $v_0,\dots,v_n$, not necessarily affinely independent. Let $S$ denote their hull and replace $S^{(k)}$ by the union of hulls of subsets with at most $k+1$ vertices. For a simplex this is exactly its $k$-skeleton. Denote by $S_i$ the hull after deleting $v_i$.
 
-Let $x=\sum_{i=0}^n t_i v_i$ in the relative interior of $S$. The
-variance identity gives $\sum_i t_i|x-v_i|^2\le 1-|x|^2$, which proves
-the case $k=0$ (including zero weights). Let $\rho$ be the distance to the
-relative boundary. Deleting $v_i$ and renormalizing the remaining weights
-gives a point $q_i$ on the opposite facet with
-\[
- \rho\le |x-q_i|=\frac{t_i}{1-t_i}|x-v_i|.
-\]
-Consequently,
-\[
- 1-|x|^2\ge
- \rho^2\sum_i\frac{(1-t_i)^2}{t_i}
- =\rho^2\left(\sum_i\frac1{t_i}-2(n+1)+1\right)
- \ge n^2\rho^2.
-\]
-This holds also on the relative boundary, where $\rho=0$, and proves
-the case $k=n-1$.
+For a barycentric representation $x=\sum_i t_i v_i$ with $t_i\ge0$ and $\sum_i t_i=1$, expansion of squared norms gives
+\begin{equation}\label{variance}
+ \sum_i t_i\norm{v_i-x}^2
+ =\sum_i t_i\norm{v_i}^2-\norm{x}^2\le R-\norm{x}^2.
+\end{equation}
+This shows that the residual on the right is nonnegative, and that some vertex has squared distance at most that residual. Thus \eqref{pointwise} holds for $k=0$.
 
-For fixed $k\ge1$, induct on $n$, with $k=n$ trivial. Use the affine
-span as the ambient space for the induction step. A boundary point
-is handled by applying the estimate on any containing facet. For an
-interior point $x$, put
+For $n\ge1$, some deletion hull contains a point $y$ with
+\begin{equation}\label{deletion}
+ \norm{x-y}^2\le\frac{R-\norm{x}^2}{n^2}.
+\end{equation}
+Indeed, if a weight vanishes then $x\in S_i$ and we take $y=x$. Otherwise deleting $v_i$ and renormalizing gives
 \[
- c=A_{n-1,k},\quad a=1-c,\quad b=x/a,\quad C=c+a/n^2=A_{n,k}.
+ y_i=\frac{x-t_i v_i}{1-t_i}\in S_i,\qquad
+ \frac{(1-t_i)^2}{t_i}\norm{x-y_i}^2=t_i\norm{v_i-x}^2.
 \]
-For a trial point $u$ on a facet define
-\[
- F(u)=|x-u|^2+c(1-|u|^2)
-     =a|u-b|^2+c(1-|x|^2/a).
-\]
-We choose a facet and take $q$ to be the nearest point to the
-\emph{original} point $x$ on that facet.
+The sum of the coefficients is at least $n^2$, by the identity
+\begin{equation}\label{gap}
+ \sum_i\frac{(1-t_i)^2}{t_i}-n^2
+ =\sum_i\frac{((n+1)t_i-1)^2}{t_i}\ge0.
+\end{equation}
+Taking the least squared distance among the $y_i$ and using \eqref{variance} proves \eqref{deletion}. The exact gap will also be useful in determining equality.
 
-If $b$ is interior, let $y$ be a closest boundary point to $b$ and
-choose a facet containing $y$. Its projection $q$ of $x$ satisfies
-$|y-x|^2\ge |q-x|^2+|q-y|^2$. Expanding both distances to $b$ gives
+Let $q$ be a nearest point to $x$ in a deletion hull. It exists by compactness, and for every $y$ in that hull,
+\begin{equation}\label{projection}
+ \begin{split}
+ \langle x-q,y-q\rangle&\le0,\\
+ \norm{x-q}^2+\norm{q-y}^2&\le\norm{x-y}^2.
+ \end{split}
+\end{equation}
+For the first inequality compare $q$ with $q+\varepsilon(y-q)$ for small positive $\varepsilon$; the second follows by expanding the squared distance. If $q$ is represented by barycentric weights in the deletion hull, averaging the first inequality over those weights gives zero. Every term with positive weight must therefore be zero. In particular $x-q$ is perpendicular to the directions in the affine hull of the positively weighted vertices.
+
+\section{Choosing the facet and descending}
+Fix $k\ge1$ and induct on $n$. The case $k=n$ has zero distance. For $k<n$, direct calculation gives
+\begin{equation}\label{coeff}
+ c=A_{n-1,k},\qquad a=1-c>0,\qquad
+ C=c+\frac{a}{n^2}=A_{n,k}.
+\end{equation}
+Here $0\le c<1$, and $A_{n,k}$ is strictly increasing in $n$ for fixed positive $k$. If $x$ is already in a deletion hull, the induction hypothesis there suffices. We may therefore take every weight in a barycentric representation of $x$ to be positive.
+
+Suppose $q$ is the projection of $x$ onto a deletion hull. We will apply induction to the positively weighted support of $q$. By \eqref{projection} the displacement during the subsequent descent is perpendicular to $x-q$. The cost to control before descent is consequently
 \[
- |q-b|^2-|y-b|^2
- \le -|q-y|^2+2|q-y|\,|x-b|\le |x-b|^2.
+ F(u)=\norm{x-u}^2+c(R-\norm{u}^2)
 \]
-Use the boundary estimate at $b$ and $|x-b|=c|x|/a$ to get
+for a trial point $u$ in the affine span of $S$. To choose a deletion hull for which $F(q)$ is small, complete the square on this affine span. Let $L=\operatorname{span}\{v_i-x:0\le i\le n\}$ and let $w$ be the orthogonal projection of $x$ onto $L$. Since $u-x\in L$, its inner product with $x$ equals its inner product with $w$. The appropriate shifted point is
+\[
+ b=x+\frac{c}{a}w.
+\]
+Expansion, using $\langle x,w\rangle=\norm{w}^2$, gives
+\begin{equation}\label{square}
+ \begin{split}
+ F(u)&=a\norm{u-b}^2+c(R-\norm{x}^2)-\frac{c^2}{a}\norm{w}^2,\\
+ \norm{b}^2&=\norm{x}^2+
+       \left(\frac{2c}{a}+\frac{c^2}{a^2}\right)\norm{w}^2,\\
+ a\norm{x-b}^2&=\frac{c^2}{a}\norm{w}^2.
+ \end{split}
+\end{equation}
+These identities preserve the radial residual in the ambient space without recentering each face.
+
+Choose real affine coefficients $u_i$ for $b$ with sum one. Such coefficients exist because $b-x\in L$: if $b-x=\sum_i h_i(v_i-x)$, set $u_i=(1-\sum_j h_j)t_i+h_i$.
+
+If every $u_i$ is nonnegative, then $b\in S$. By \eqref{deletion}, choose a deletion hull and a point $y$ in it with $\norm{y-b}^2\le(R-\norm{b}^2)/n^2$. Let $q$ be the projection of the original point $x$ onto that hull. From \eqref{projection},
 \begin{align*}
- F(q)
- &\le F(y)+a|x-b|^2\\
- &\le C-\left(c+\frac1{a n^2}\right)|x|^2
- \le C(1-|x|^2).
+ \norm{q-b}^2-\norm{y-b}^2
+ &\le-\norm{q-y}^2+2\langle q-y,x-b\rangle\\
+ &\le\norm{x-b}^2.
 \end{align*}
-If $b$ is not interior, let $y=x+t(b-x)$ be the first boundary point
-on $[x,b]$, with $0<t\le1$, and choose a facet containing it.
-The projection inequality $(x-q)\cdot(y-q)\le0$ yields
-$(q-x)\cdot(b-x)\ge |q-x|^2/t$. It follows that
-$|q-b|\le|x-b|$, so $F(q)\le F(x)=c(1-|x|^2)$.
+The last step is the nonnegativity of $\norm{q-y-(x-b)}^2$. Applying \eqref{square} now cancels the last term of $F(q)$:
+\begin{equation}\label{inside}
+ \begin{split}
+ F(q)&\le c(R-\norm{x}^2)+\frac{a}{n^2}(R-\norm{b}^2)\\
+ &\le C(R-\norm{x}^2).
+ \end{split}
+\end{equation}
+The second inequality is strict if $c>0$ and $w\ne0$.
 
-Let $T$ be the smallest face containing $q$. The vector $x-q$ is
-perpendicular to $\operatorname{aff}T$, as $q$ is in its relative
-interior. If $\dim T\le k$, use $z=q$. Otherwise, the induction
-hypothesis gives $z\in T^{(k)}$ with $|q-z|^2\le c(1-|q|^2)$,
-since $A_{\dim T,k}\le c$. Thus in both cases $z\in S^{(k)}$, and
-Pythagoras gives $|x-z|^2\le F(q)$. The use of $b$ selects the facet;
-the separate projection of $x$ makes this last step orthogonal.
+If some $u_i<0$, interpolate the coefficients of $x$ and $b$. The first zero occurs at
+\[
+ t=\min_{i:u_i<0}\frac{t_i}{t_i-u_i}\in(0,1).
+\]
+Thus $y=x+t(b-x)$ lies in a deletion hull. This uses the chosen barycentric coefficients, and does not require independence of the vertices. Again project $x$, not $b$, onto the deletion hull. The first inequality of \eqref{projection} with this $y$ gives
+\[
+ \norm{q-x}^2\le t\langle q-x,b-x\rangle
+ \le\langle q-x,b-x\rangle.
+\]
+For the last inequality, the inner product is nonnegative by the first. Expansion gives $\norm{q-b}^2\le\norm{x-b}^2$; hence
+\begin{equation}\label{outside}
+ F(q)\le F(x)=c(R-\norm{x}^2)\le C(R-\norm{x}^2).
+\end{equation}
+This last inequality is strict when the residual is positive.
 
-\section{Sharpness and the cylinder condition}
-For $1\le k<n-1$, the displayed estimate is strict at $x\ne0$
-when the distance is positive: a boundary point uses a smaller
-coefficient, the exterior case uses $c<C$, and the interior case
-has $a<1$. At $x=0$ equality requires equality in the facet estimate.
-In the base case $k=n-1$ that same facet estimate gives the equality
-conditions directly. They force every vertex to be on the sphere,
-all $t_i$ equal, and each $q_i$ to be a closest boundary point.
-The vector $q_i-x=-(v_i-x)/n$ is then perpendicular to the opposite
-facet. Hence the equal-length vectors $v_i-x$ have equal off-diagonal
-inner products, so $S$ is regular with center $x$. Its vertices are
-on the unit sphere, whence $x=0$. For a regular unit simplex, the
-squared norm of an average with weights $s_i$ supported on at most
-$k+1$ vertices is
-$(1+1/n)\sum_i s_i^2-1/n$, with minimum $A_{n,k}$.
-For $k=0$, sphere-vertex simplices containing $0$ attain the uniform
-radius $1$ without needing to be regular.
+In either case, express $q$ by barycentric weights in the selected deletion hull. Let $T$ be the hull of the positively weighted vertices, of which there are at most $n$. If $T$ has at most $k+1$ vertices, take $z=q$. Otherwise, writing $m+1$ for the number of its vertices, we have $k\le m<n$. By induction on that smaller set there exists $z$ in a hull of at most $k+1$ of its vertices such that
+\[
+ \norm{q-z}^2\le A_{m,k}(R-\norm{q}^2)\le c(R-\norm{q}^2).
+\]
+The same bound holds when $z=q$. Since $x-q$ is perpendicular to the directions in $T$, Pythagoras and \eqref{inside}--\eqref{outside} yield
+\[
+ \norm{x-z}^2=\norm{x-q}^2+\norm{q-z}^2
+ \le F(q)\le C(R-\norm{x}^2).
+\]
+This completes the induction. The shifted point $b$ selects the deletion hull; the separate projection of $x$ makes the descent orthogonal.
 
-Take a closest $z\in S^{(k)}$ to $x$. If $z=x$ any containing $k$-face
-works. Otherwise its smallest face must have dimension $k$: if it
-had dimension less than $k$, then each segment $[z,v_i]$ would lie
-in $S^{(k)}$, forcing $(x-z)\cdot(v_i-z)\le0$ for all $i$. Averaging
-with the barycentric weights of $x$ would give $|x-z|^2\le0$.
-Thus $z$ is the orthogonal projection of $x$ onto the affine hull
-of the $k$-face containing it in relative interior.
+\section{Equality and sharpness}
+Suppose $R=1$, $1\le k<n$, the simplex has the full dimension of its ambient space, and equality holds at positive distance in \eqref{pointwise}. Its residual is positive by \eqref{pointwise}.
 
-For general $X\subset B^d$, choose an affinely independent
-Carath\'eodory representation of $x$ with at most $d+1$ points.
-If it has at least $r=k+1$ points, apply the simplex bound and
-$A_{n,k}\le A_{d,k}$ (the single-point case is immediate).
-Otherwise enlarge the representation to $r$ distinct points of $X$,
-whose convex hull already contains $x$.
-This proves the exact original cylinder bound for all $X$ in its
-scope.
+For $k<n-1$ we have $c>0$ and $w=x$, since $L$ is the whole ambient space. The strict estimates in \eqref{inside}, \eqref{outside} and the decrease of the coefficient on a deletion hull show that equality requires $x=0$. Every deletion hull must then be at squared distance at least $1/n^2$ from zero. Indeed, for any nearest point $q$ of zero in any deletion hull, the descent argument just given produces a point of the $k$-skeleton of squared norm at most $F(q)=c+a\norm{q}^2$. This cannot be less than $C=c+a/n^2$. For $k=n-1$, every deletion hull itself lies in the skeleton, so equality in \eqref{pointwise} directly gives the lower bound $(1-\norm{x}^2)/n^2$ on its squared distance from $x$.
 
-\section{Related Work}
-The endpoints $r=1,d$ and regular-simplex lower bound are due to B\'ar\'any and F\"uredi \cite[p.~655]{barany-furedi}. Tinarrage \cite[\S4.5, Corollary~2]{tinarrage} proves the radius up to $r=\lfloor(d+1)/2\rfloor$ via equal-weight approximation; the same numerical estimate and projection argument extend to the adjacent odd-parity size. His projection argument uses the direction-of-improvement observation above. Our induction covers the remaining sizes and pointwise radial factor, not his stronger equal-weight claim or the separate ellipsoidal question. No full predecessor was located.
+In both cases equality thus holds in \eqref{deletion}. All barycentric weights of $x$ are positive, since a zero weight would place it in a deletion hull, violating the positive lower bound. The inequalities in \eqref{variance}--\eqref{gap} are now equalities: each $t_i=1/(n+1)$, all $\norm{v_i}^2=1$, and every renormalized point $y_i$ minimizes the distance to $x$ in its deletion hull. From the displacement identity in the proof of \eqref{deletion},
+\[
+ \norm{v_i-x}^2=1-\norm{x}^2,\qquad
+ \langle x,v_i-x\rangle=0
+\]
+for every $i$. Full dimensionality implies $x=0$, including the case $k=n-1$. We have $y_i=-v_i/n$, with positive weights at every other vertex. The orthogonality from \eqref{projection} yields, for $j\ne i$,
+\[
+ 0=\langle -y_i,v_j-y_i\rangle
+   =\frac{1}{n}\left(\langle v_i,v_j\rangle+\frac{1}{n}\right).
+\]
+The off-diagonal inner products are all $-1/n$, so the simplex is regular and inscribed in the unit sphere.
+
+Conversely, suppose the simplex is regular, inscribed in the unit sphere and contains zero. If $g$ is the common off-diagonal entry of its Gram matrix, taking inner products of a barycentric representation of zero with each vertex gives $(1-g)t_i=-g$. Summation yields $g=-1/n$. For any point $z$ with weights $s_i$ supported on $m\le k+1$ vertices we obtain
+\begin{equation}\label{regular}
+ \norm{z}^2=(1+1/n)\sum_i s_i^2-1/n
+ \ge (1+1/n)/m-1/n\ge A_{n,k}.
+\end{equation}
+Here $\sum_i(s_i-1/m)^2\ge0$ on the support. Equal weights on $k+1$ vertices give equality.
+
+For completeness, a regular simplex with this Gram matrix exists in $\mathbb R^n$ for every $n\ge1$. With the standard orthonormal basis $e_i$, put
+\[
+ u=\sum_{i=1}^{n}e_i,\qquad h=1/\sqrt n,\qquad
+ a_0=\sqrt{(n+1)/n},\qquad b_0=(h-a_0)/n.
+\]
+Use the $n+1$ vertices $-hu$ and $a_0e_i+b_0u$, $1\le i\le n$. The identities $nh^2=1$, $na_0^2=n+1$ and $a_0+nb_0=h$ imply $2a_0b_0+nb_0^2=-1/n$ and $-h(a_0+nb_0)=-1/n$. Hence the Gram matrix has diagonal one and off-diagonal $-1/n$. Their sum is zero. A linear relation with coefficient sum zero has inner product $(1+1/n)t_i$ with vertex $i$, and therefore each coefficient $t_i$ vanishes. The vertices are affinely independent and form a full-dimensional simplex. Thus \eqref{regular} attains the claimed bound in every dimension and at every level. Scaling gives the sharp constant for positive $R$; the zero-radius case is vacuous for a positive-dimensional simplex. At $k=0$, even a nonregular simplex with unit vertices containing zero attains the uniform radius $1$. At $k=n$ the distance is always zero.
+
+\section{The cylinder condition}
+The skeleton is a finite union of compact convex hulls. Let $z$ be a nearest point of the skeleton to $x$. If $z=x$, any containing $k$-face works. Otherwise choose a barycentric representation of $z$ on at most $k+1$ vertices with positive weights. If the support had fewer than $k+1$ vertices, adjoining any $v_i$ would still give a hull in the skeleton. Minimizing along $[z,v_i]$ would give $\langle x-z,v_i-z\rangle\le0$ for every $i$. Averaging by the barycentric weights of $x$ yields $\norm{x-z}^2\le0$, a contradiction. So the support has exactly $k+1$ vertices. By minimization in its hull and positivity of its weights, \eqref{projection} gives perpendicularity to its affine span. Thus $z$ is indeed the orthogonal projection of $x$ onto that affine span, as required for the cylinder.
+
+For arbitrary $X$ in the unit ball in $\mathbb R^d$, use a Carath\'eodory representation of $x\in\operatorname{conv}X$ by at most $d+1$ affinely independent points of $X$. If it uses at most $r$ points, enlarge the chosen set to $r$ distinct points of $X$; its hull already contains $x$. Otherwise its hull has dimension $n$ with $r\le n\le d$. Apply Theorem~\ref{main} and the preceding projection argument with $k=r-1$. Since $A_{n,k}\le A_{d,k}$ and $1-\norm{x}^2\le1$, we obtain squared projection distance at most
+\[
+ A_{d,r-1}=\frac{d-r+1}{dr}.
+\]
+The regular $d$-simplex and its center show that no smaller radius works, by \eqref{regular}. This proves the exact cylinder-radius conjecture of B\'ar\'any and F\"uredi.
+
+In the Euclidean Open Problem~5, an open ball centered in an $n$-simplex in the unit ball and disjoint from its $k$-skeleton has radius at most $\sqrt{A_{n,k}}$.
+
+The centered regular simplex attains it. If the simplex lies in a proper affine subspace of a $d$-ball, monotonicity of $A_{n,k}$ in $n$ gives the ambient bound $\sqrt{A_{d,k}}$; if $k$ reaches the simplex's dimension, we take the skeleton to be the entire simplex, and the bound on the avoiding radius is zero. We make no assertion about spherical or hyperbolic analogues, Tinarrage's stronger equal-weight approximation, or the separate ellipsoid question.
+
+\section*{Verification}
+The \slopformalization{d1234dd23fe09bca77f86cfd424bdf932a546b51}{\sloppath} verifies the finite-hull estimate, equality characterization in Theorem~\ref{main}, regular-simplex construction, sharp cylinder radius with orthogonal projection, and Euclidean skeleton bound and attainment. Singletons and endpoint levels are included. There are no additional mathematical assumptions.
 
 \section*{AI Usage}
-OpenAI Dot derived the facet estimate and induction, checked the sources, and wrote the note.
+OpenAI Dot developed the deletion estimate and shifted-point induction and formalized the proof in Lean.
 
 \section*{AI Reviewers}
-A separate OpenAI reviewer checked the projection comparison, induction, rigidity and original cylinder statement.
+Independent OpenAI reviewers checked both proofs and the sources. The reviewer of this revision rebuilt all fourteen Lean modules.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+Compared with the \slopprevious{bc6f75495c16fa93eac99e3a1ee4d7e813b6401d}{\sloppath}{first published version}, we simplify the shift, extend the estimate to finite hulls and give an explicit regular simplex. We also add Bollob\'as's antecedent, correct the locator for Open Problem~5 and clarify Tinarrage's range. The sharp radius is unchanged.
+
+\begin{samepage}
+\bibliographystyle{slopplain}
 \bibliography{refs}
+\end{samepage}
 \end{document}
