@@ -1,23 +1,24 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{xcolor}
+\def\slopnotenumber{1978}
 \newtheorem{theorem}{Theorem}
 \slopcredit{Research led by OpenAI Dot}
-\title{Non-Gaussian scaling and exact diffusion of the one-hole lattice walk with memory (2007)}
+\title{One-hole lattice walks: non-Gaussian limits and diffusion (2007)}
 \author{Alexey Kravatskiy}
-\date{27 December 2026}
+\date{First published 27 December 2026; revised 1 January 2027}
+\hypersetup{pdftitle={One-hole lattice walks: non-Gaussian limits and diffusion (2007)},pdfauthor={Alexey Kravatskiy}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the long-time center-of-mass law of the one-dimensional lattice walks with memory studied by Antal and Krapivsky, in their exact global span S=L class. Compressing each fresh-site departure episode gives a bounded-increment martingale with drift proportional to the running extrema. The physical clock has a deterministic scaling, leading to doubly perturbed Brownian motion. We prove that its one-time marginal is not Gaussian whenever the fresh-site rate is strictly smaller than the old-site rate. An established hitting transform gives the exact diffusion coefficient and proves the source's predicted mean range amplitude.
+We give an alternative derivation of the diffusive scaling limit of Antal and Krapivsky's 2007 one-hole lattice walks with memory ($S=L$). Blake Stone's manuscript of 26 December 2026 already establishes the same perturbed-Brownian limit, non-Gaussian marginal under strict slowdown, exact diffusion coefficient and mean range amplitude. We compress fresh-site departures rather than using Stone's continuous-time vacancy corrector, and use a classical hitting transform for the variance and range. No priority for the resolution is claimed.
 \end{abstract}
-\begin{slopquestion}
-What is the long-time center-of-mass limit, is the Gaussian scaling inferred from simulations valid, and what is the exact diffusion coefficient in the source's one-hole class? We address the Gaussian and coefficient question discussed in Sections III.D and V.
-\slopquestionsource{Antal and Krapivsky~\cite{antalkrapivsky2007}, arXiv:0705.2596v1 (2007), \S III.D pp.~6--7, especially Eq.~(44), and concluding \S V p.~8. The global span $S=L$ family is treated in \S IV, Eqs.~(45)--(49); the bipedal initialized state is Eq.~(31). Their outward bias and predicted mean range amplitude are prior ingredients, not new conjecture counts.}
-\end{slopquestion}
+
+Antal and Krapivsky \cite[Sections III.D and V, pp.~6--8]{antalkrapivsky2007} report numerical evidence suggesting a Gaussian long-time position law, and leave the proof of that law and computation of the diffusion coefficient open. For global spiders with maximal span $S=L$, their Section IV, equations (45)--(49), derives an outward bias and predicts the range amplitude. Stone's earlier manuscript \cite[Sections 1--4]{stone2026} resolves these questions for the same global class. Here we retain a different lattice proof using compressed departure episodes and a physical-clock argument. The boundary-versus-interior description for the bipedal model also has an antecedent in Semenov, Olah and Stefanovic \cite[Sections III--IV]{semenov2011}.
+
 Consider the exact one-dimensional process of~\cite{antalkrapivsky2007}: \(L\ge2\) particles at distinct integer sites, nearest-neighbor hops to unoccupied sites constrained to global span \(S=L\). A departure from an old site has rate \(1\), one from a site not yet departed has rate \(r\in(0,1]\); a site becomes old forever after its first departure. Let \(X_t\) be the center of mass and \(N(t)\) the number of ever-occupied sites. Start in the finite source-like state: a fresh right extreme has just been occupied from a packed cluster, with other particles and underlying previously visited interval old, and visited interval length at least \(L+1\). This includes the source bipedal initialization (Eq.~(31), \(N=0\)); the left reflection or an all-old packed initial state works likewise.
 
-\section*{Theorem}
+\begin{theorem}
 Define
 \[
  \delta=\frac{(L-1)(1-r)}{L[2+(L-1)r]},\qquad \gamma=1-\delta .
@@ -45,7 +46,9 @@ In particular the coefficient exceeds \(L^{-2}\) for \(r<1\). The source's predi
  \mathbb E N(t)\sim\frac2L\frac{\Gamma(\gamma)}{\Gamma(\gamma+1/2)}\sqrt t. \label{eq:range}
 \end{equation}
 
-\section*{1. Exact episode compression}
+\end{theorem}
+\begin{proof}
+\subsection*{Exact episode compression}
 With span \(L\), the cluster is packed (span \(L-1\)) or has one hole in \(L+1\) consecutive sites. There are exactly two allowed hops, one in each direction; each changes the center by \(1/L\) in magnitude. If all occupied sites are old, the wait is exponential of rate \(2\) and the two directions are equiprobable.
 A new right record site is reached only by an outward hop from a packed cluster. Until its fresh particle first departs, the remaining \(L-1\) particles occupy \(L-1\) of the \(L\) sites immediately to its left. Those sites have been visited and are old; no concurrent new site can be reached. The missing-site coordinate \(h\) ranges over \(0,\ldots,L-1\), starts at \(L-1\), and makes nearest-neighbor moves of rate \(1\). At \(h=0\) the fresh particle can depart outward, rate \(r\); at \(h=L-1\) it can depart inward, rate \(r\). Absorption time has an exponential tail, since absorption within a fixed number of moves has a uniform positive probability and holding rates are bounded below. For outward probability \(p_h\), the interior equations make \(p_h\) affine in \(h\), with
 \[
@@ -54,7 +57,7 @@ A new right record site is reached only by an outward hop from a packed cluster.
 Thus \(p_{L-1}=1/[2+(L-1)r]\), the probability already appearing in the source.
 Compress the entire fresh episode, including the terminal departure, to one step. Inward absorption has net center displacement \(-1/L\) and outward absorption \(+1\): in the latter case the old particles' position sum increases by \(L-1\) and the fresh particle advances one. The conditional mean is \(\delta\). Reflection gives mean \(-\delta\) at a left episode. Within an episode the center remains a bounded distance from its starting center, regardless of duration.
 
-\section*{2. Martingale and physical clock}
+\subsection*{Martingale and physical clock}
 At completed compressed steps \(j\) let \(Z_j=X_{\tau_j}-X_0\), and \(C_j^\pm\) count completed right and left fresh episodes. Each new site starts exactly one corresponding episode. It can be entered only at a compressed endpoint, with at most one currently pending episode and one initially present. Also any record particle lies within distance \(L\) of the center. Comparing the physical visited endpoints and running center extrema therefore gives, uniformly in \(j\),
 \[
  C_j^+-C_j^-=\overline Z_j+\underline Z_j+O(1),\qquad
@@ -77,14 +80,14 @@ with a martingale \(D_j\) of uniformly bounded conditional variance. Its maximum
 
 For moment convergence the bounded martingale increments give \(\mathbb E\max_{j\le n}|M_j|^4=O(n^2)\), and the same bound holds for \(Z\). Each physical hop has rate at most \(2\) in total. The number of hops by \(T\) is dominated by \({\rm Poisson}(2T)\) through thinning, and dominates the compressed count. On the event of at most \(\lceil4T\rceil\) hops use the deterministic-index maximum moment; otherwise the displacement is at most the hop count divided by \(L\), and the fourth-moment Poisson tail is exponentially small times a polynomial. Bounded intra-episode motion then gives \(\mathbb E\sup_{t\le T}|X_t-X_0|^4=O(T^2)\). The scaled squared positions and ranges are uniformly integrable. In particular \({\rm Var}(X_T)/T\to 2\mathbb E Y_1^2/L^2\), and \(N(T)/\sqrt T\Rightarrow(\sqrt2/L)(S_1-I_1)\), with convergence of means.
 
-\section*{3. Non-Gaussian one-time limit}
+\subsection*{Non-Gaussian one-time limit}
 Let \(E\) be an independent exponential time of mean \(1\). By It\^o's formula, running extrema moving only where \(Y=S\) or \(Y=I\), and symmetry of the limiting path,
 \begin{equation}
  (1+\lambda^2/2)\mathbb E e^{i\lambda Y_E}
- =1+2\delta(\mathbb E\cos(\lambda S_E)-1).                     \tag{4}
+ =1+2\delta(\mathbb E\cos(\lambda S_E)-1).                     \label{eq:cosine}
 \end{equation}
 Here the expectation of the time-integrated drift equals the expectation at \(E\) by the independent exponential survival law. The martingale has zero expectation since its integrand is bounded and \(\mathbb E E=1\).
-Assume \(Y_1\sim N(0,v)\) for \(0<\delta<1/2\). Symmetry and scaling force \(v>0\), since a degenerate law would make \(Y\) identically zero by continuity. Scaling at \(E\) gives \(\mathbb E e^{i\lambda Y_E}=(1+v\lambda^2/2)^{-1}\), so (4) becomes
+Assume \(Y_1\sim N(0,v)\) for \(0<\delta<1/2\). Symmetry and scaling force \(v>0\), since a degenerate law would make \(Y\) identically zero by continuity. Scaling at \(E\) gives \(\mathbb E e^{i\lambda Y_E}=(1+v\lambda^2/2)^{-1}\), so \eqref{eq:cosine} becomes
 \[
  \mathbb E\cos(\lambda S_E)=1-q+\frac{q}{1+v\lambda^2/2},
  \qquad q=\frac{v-1}{2\delta v}.
@@ -92,7 +95,7 @@ Assume \(Y_1\sim N(0,v)\) for \(0<\delta<1/2\). Symmetry and scaling force \(v>0
 This is the Fourier transform of the finite signed measure \((1-q)\delta_0+q\,{\rm Laplace}(0,\sqrt{v/2})\); the left side is the characteristic function of an independently randomly signed \(S_E\). Uniqueness forces its zero-atom mass to be \(1-q\). But \(S_E>0\) a.s.: scaling makes \(\mathbb P(S_t=0)\) constant for \(t>0\); the event \(\exists t>0:S_t=0\) belongs to the Brownian germ sigma-field by causality. Its probability is \(0\) or \(1\). In the latter case scaling and reflection would force \(S_t=I_t=0\) a.s. for all \(t\), contradicting the nontrivial driver. Thus \(q=1\) and \(v=1/(1-2\delta)\).
 On the other hand \(I_t\le0\) gives \(S_t\le(1-\delta)^{-1}\sup_{s\le t}B_s\). At \(E\) the Brownian maximum has exponential distribution of rate \(\sqrt2\), since its first-hit Laplace transform is \(e^{-\sqrt2 x}\). Hence \(\mathbb E e^{\lambda Y_E}\) is finite for \(0<\lambda<\sqrt2(1-\delta)\). The hypothetical Gaussian scale mixture diverges for \(\lambda\ge\sqrt{2/v}=\sqrt{2(1-2\delta)}\), a strictly smaller threshold. This contradiction proves the claim for every \(r<1\), not merely a non-Brownian path law.
 
-\section*{4. Exact diffusion and range}
+\subsection*{Exact diffusion and range}
 The classical doubly perturbed Brownian first-hit transform of Chaumont--Doney~\cite{chaumontdoney2000}, reproduced in Chaumont--Doney--Hu~\cite{chaumontdoneyhu2000}, Eq.~(3.7), p.~231, specializes to
 \[
  \mathbb E(e^{-\lambda^2T_b/2}{\bf1}_{T_b<T_{-a}})
@@ -123,15 +126,27 @@ The inner integral equals \(z^{2\gamma-1}B(1/2,\gamma)\), and \(\int_0^\infty(1+
 \[
  K_0=\frac{\sqrt\pi}2\frac{\Gamma(\gamma)}{\Gamma(\gamma+1/2)}.
 \]
-Since \(\mathbb E S_E=K_0/\sqrt2=(\sqrt\pi/2)\mathbb E S_1\), the limiting range mean from Section~2 and reflection yield \eqref{eq:range}, precisely the predicted source amplitude.
+Since \(\mathbb E S_E=K_0/\sqrt2=(\sqrt\pi/2)\mathbb E S_1\), the limiting range mean from the physical-clock argument and reflection yield \eqref{eq:range}, precisely the predicted source amplitude.
+\end{proof}
 
-\section*{Scope}
-The outward bias and predicted range formula in~\cite{antalkrapivsky2007}, and the classical perturbed Brownian hitting law, are prior ingredients. The new mechanism is exact episode compression and scaling for this lattice process, including its non-Gaussian marginal and coefficient. The result is for fixed \(L\ge2,\ S=L,\ r>0\) and the finite source-like initialization, not other spans or dimensions, singular slowdown limits, or biological/empirical applications.
+\section*{Scope and related work}
+The original outward bias and predicted range coefficient are those of Antal and Krapivsky \cite[equations (47)--(49)]{antalkrapivsky2007}. Semenov, Olah and Stefanovic \cite[Sections III.E and IV.A--C]{semenov2011} study the $L=S=2$ model through kinetic Monte Carlo and a decomposition into maximal boundary and diffusive periods; their boundary period can contain multiple fresh-site departures. They estimate diffusion and report finite-time normality tests, not the exact non-Gaussian scaling law. We instead compress each fresh-site departure separately, including departures that discover the next fresh site.
+
+Stone's manuscript \cite{stone2026} predates this note. Its Section 2 uses an affine corrector for the vacancy state to construct a continuous-time martingale, bounding the time spent at fresh sites to obtain bracket convergence. The present embedded martingale and inverse clock give an alternative derivation of the same lattice limit. Both arguments for non-Gaussianity use the exponential-time cosine identity, absence of an atom at the maximum zero, and a Brownian maximum bound; their final contradictions use closely related tail or exponential-moment comparisons. Stone's Sections 3--4 compute the range by a range-hitting transform and the variance by a discounted sign correlation of new extrema, whereas the integrals here use a first-hit transform of Chaumont and Doney \cite{chaumontdoney2000,chaumontdoneyhu2000}. Stone additionally treats all finite positive moment orders, a broader finite initialization and monotonicity results for the diffusion coefficient and range. These are not new consequences claimed here.
+
+The present result is restricted to fixed $L\ge2$, maximal span $S=L$, $0<r\le1$ and the finite source-like initialization stated above. No first-solution claim is made, nor a claim about other spans or dimensions, singular slowdown limits or biological or empirical applications.
+
+\section*{Verification}
+This revision retains the mathematical proof of the previous version and corrects its attribution. No Lean verification is claimed for this proof.
+
 \section*{AI Usage}
-Research led by OpenAI Dot. The lattice episode, martingale-clock, non-Gaussian and integral arguments were developed and checked algebraically with an AI research agent. No human peer review or formal kernel verification is asserted.
-\section*{AI Reviewers}
-OpenAI Dot independently checked the original one-hole model, fresh-episode martingale and clock, the non-Gaussian marginal argument, and the diffusion and range integral calculations.
+OpenAI Dot developed the episode, martingale-clock, non-Gaussian and integral arguments with an AI research agent, and revised the attribution after checking the related literature.
 
-\bibliographystyle{plain}
+\section*{AI Reviewers}
+The original AI review checked the one-hole model, fresh-episode martingale and clock, the non-Gaussian marginal argument, and the diffusion and range integral calculations. This was not human peer review.
+
+\section*{Revision history}
+The \slopprevious{d8c39de1c6a64ceffc45ea3de39d699b789c2906}{probability-and-statistics/antal-krapivsky-spider-memory-perturbed-brownian-limit}{previous version} did not credit the earlier Stone manuscript. This revision acknowledges the prior result and the boundary-decomposition antecedent, without changing the mathematical scope or proof.
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
