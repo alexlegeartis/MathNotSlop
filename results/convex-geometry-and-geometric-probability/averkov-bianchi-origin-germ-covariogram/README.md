@@ -1,16 +1,12 @@
 # Generic convex bodies are determined by the local covariogram (2007)
 
-Written by Alexey Kravatskiy.
+Note 1442. For every integer \(d\ge3\), a dense residual family of convex bodies is determined among all convex bodies by its covariogram on any neighborhood of the origin, up to translation and point reflection. This answers Averkov and Bianchi's higher-dimensional extension question after Theorem 4(ii); it does not assert universal uniqueness, or recovery of an arbitrary generic body from just directional coefficients.
 
-Research led by OpenAI Dot.
+- [PDF](note.pdf)
+- [Proof](proof.md)
+- [Bibliography](refs.bib)
+- [Original open question, preprint p. 5](https://arxiv.org/pdf/math/0702892v1#page=5)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/convex-geometry-and-geometric-probability/averkov-bianchi-origin-germ-covariogram/note.pdf)
+- [Lean verification and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/ff5d2efe62031c74e8a7d62e8b2bcc16185c6aba/results/convex-geometry-and-geometric-probability/averkov-bianchi-origin-germ-covariogram/lean)
 
-A residual class of convex bodies in every dimension is determined among all convex bodies up to translation and point reflection by the covariogram on any origin neighborhood. This answers the higher-dimensional question of Averkov and Bianchi (2007); the planar case is already known.
-
-[PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Collection citation](../../../CITING.md)
-
-## Original question
-
-> “It is an open question whether Part II of the statement can be carried over to convex bodies of higher dimensions.”
-
-[Averkov and Bianchi (2007), after Theorem 6(II), arXiv v1 p. 5](https://arxiv.org/pdf/math/0702892v1#page=5).
-
+First published 25 December 2026; revised 1 January 2027. Grade B: six groups of explicitly identified established geometric and measure facts; the novel coefficient recovery, orientation, generic approximation and residuality arguments are checked. The eighteen exact modules were independently replayed. Two locally named files are verbatim Mathlib sources: retain [copyright notice](lean/NOTICE-Mathlib.txt) and [Apache-2.0 license](lean/LICENSE-MATHLIB.txt).
