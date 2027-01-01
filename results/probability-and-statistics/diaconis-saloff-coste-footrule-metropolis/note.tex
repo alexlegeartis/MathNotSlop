@@ -1,103 +1,95 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\hypersetup{pdftitle={Quadratic lower bound for footrule Metropolis mixing (1995)},pdfauthor={Alexey Kravatskiy}}
+\usepackage{xcolor}
+\def\slopnotenumber{694}
 \newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Quadratic lower bound for footrule Metropolis mixing (1995)},pdfauthor={Alexey Kravatskiy}}
 \title{Quadratic lower bound for footrule Metropolis mixing (1995)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-For Spearman's footrule, the random-transposition Metropolis chain at any
-fixed \(0<\theta<1\) is still at total variation distance tending to one
-after \(o(n^2)\) steps from identity. This refutes the sufficiency of
-\(n\log n\) steps conjectured by Diaconis and Saloff-Coste.
+We prove that the random-transposition Metropolis chain with Spearman's footrule and fixed \(0<\theta<1\) has total variation distance tending to one at every subquadratic proposal time from the identity. This refutes the \(n\log n\) sufficiency conjecture of Diaconis and Saloff-Coste (1995). The proof tracks a fixed prefix, unlike Wang's subsequent quadratic lower bound by a drift argument.
 \end{abstract}
 
-\section{Original question}
-Diaconis and Saloff-Coste study probability weights proportional to
-\(\theta^{d(\sigma,\sigma_0)}\) under a random-transposition Metropolis
-chain. Following their theorem for the Cayley metric, they write:
-\begin{slopquestion}
-\textquotedblleft{}We conjecture that order \(n\log n\) steps are necessary
-and suffice for any reasonable metric\textquotedblright
-\slopquestionsource{Diaconis and Saloff-Coste, Remark~3 after Theorem~2.1, \href{https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/ConvergeRates/DiaconisMetropWhatDoWeKnow.pdf\#page=3}{p.~114} \cite{dsc95}}
-\end{slopquestion}
-Journal Remark~3 \cite[p.~22]{dsc98} explicitly names the footrule (2.2b). The conference footrule is (2.2a) on p.~113, misnumbered in Remark~3.
+Diaconis and Saloff-Coste \cite[Remark 3 after Theorem 2.1, p.~114]{dsc95} conjecture that order \(n\log n\) random-transposition Metropolis steps suffice for reasonable permutation metrics, as for the Cayley metric. Their journal version explicitly names the unnormalized footrule \cite[Eq.~(2.2b), Remark 3, pp.~21--22]{dsc98}; Diaconis repeats the question \cite[\S 5.4, p.~200]{icm}. The footrule is Eq.~(2.2a) of the conference version.
 
-Take the center and starting state to be the identity permutation on
-\([n]=\{1,\ldots,n\}\). The footrule energy and target law are
+For the identity center, let \(\sigma\in S_n\), and define
 \[
- D(\sigma)=\sum_{i=1}^{n}|\sigma(i)-i|,
- \qquad
- \pi_{\theta,n}(\sigma)=Z_{\theta,n}^{-1}\theta^{D(\sigma)}
- \quad(0<\theta<1).
+D(\sigma)=\sum_{i=1}^n|\sigma(i)-i|,\qquad
+\pi(\sigma)=\frac{\theta^{D(\sigma)}}{\sum_{\tau\in S_n}\theta^{D(\tau)}}.
 \]
-Each step proposes swapping two independent uniform positions, equivalently two uniform labels. Accept with probability \(\min\{1,\theta^{D(\sigma')-D(\sigma)}\}\); equal positions stay put. The symmetric proposal gives detailed balance since the stationary flow equals the proposal probability times the smaller stationary weight. Time counts all proposals.
+Each raw proposal chooses two independent uniform positions \(i,j\), with equal positions giving a hold. Accept the swapped permutation \(\tau\) with probability \(a(\sigma,\tau)=\min(1,\theta^{D(\tau)-D(\sigma)})\); otherwise hold. Choosing uniform labels gives the same kernel by the bijection \((i,j)\mapsto(\sigma(i),\sigma(j))\). Each position-swap is an involution, and
+\[
+\theta^{D(\sigma)}a(\sigma,\tau)=\min\{\theta^{D(\sigma)},\theta^{D(\tau)}\}.
+\]
+This gives detailed balance with \(\pi\); each unordered distinct pair has proposal probability \(2/n^2\). Since all transpositions have positive acceptance and generate \(S_n\), and equal proposals give self-loops, the chain is irreducible and aperiodic. Standard finite-chain theory gives convergence to the unique stationary law (cf. \cite[Lemma~1]{dsc98}).
 
-\section{A fixed prefix}
 \begin{theorem}
-Let \(d_{\mathrm{id}}(t)\) be the total variation distance to
-\(\pi_{\theta,n}\) after \(t\) steps from identity. Write \(r=\theta^2\).
-For each even \(m\) with \(2\le m\le n\),
+For the distribution \(p_t\) after \(t\) proposals from the identity, write \(d_{\mathrm{id}}(t)=\max_A|p_t(A)-\pi(A)|\). With \(r=\theta^2\), for every integer \(t\ge0\) and even \(2\le m\le n\),
 \[
- d_{\mathrm{id}}(t)\ge
- 1-(1+r)^{-m/2}
- -\frac{t}{n^2}\left(\frac{2mr}{1-r}+\frac{4r}{(1-r)^2}\right).
+ d_{\mathrm{id}}(t)\ge 1-(1+r)^{-m/2}-\frac{t}{n^2}\left(\frac{2mr}{1-r}+\frac{4r}{(1-r)^2}\right).
 \]
-Thus for each fixed \(\theta\) the identity-start \(1/4\)-mixing time is
-\(\Omega_\theta(n^2)\). In fact \(d_{\mathrm{id}}(t_n)\to1\) whenever
-\(t_n=o(n^2)\).
+In particular, for each fixed \(\theta\), the identity-start \(1/4\)-mixing time is \(\Omega_\theta(n^2)\), and \(d_{\mathrm{id}}(t_n)\to1\) whenever \(t_n=o(n^2)\).
 \end{theorem}
 
 \begin{proof}
-Let \(A_m=\{\sigma:\sigma(i)=i \text{ for }1\le i\le m\}\).
-For each subset \(S\) of the \(m/2\) adjacent pairs
-\((1,2),(3,4),\ldots,(m-1,m)\), swap the entries at the pairs in \(S\).
-The resulting images of \(A_m\) are disjoint, since the first \(m\) entries
-identify \(S\); each swap map is injective. The energy rises by
-\(2|S|\), so the sum of the masses of these images is
-\(\pi_{\theta,n}(A_m)(1+r)^{m/2}\). In particular,
-\[
- \pi_{\theta,n}(A_m)\le(1+r)^{-m/2}.
-\]
+The point is to track a fixed number of the first positions. They are unlikely to remain all fixed at equilibrium, yet changes to such a prefix from a state fixing it are rare. Let \(A_m=\{\sigma:\sigma(i)=i\text{ for }1\le i\le m\}\). The identity belongs to every \(A_m\).
 
-Next bound the probability of leaving \(A_m\) from any \(\sigma\in A_m\).
-A suffix swap does not leave. For \(i<j\le m\) the energy rises by
-\(2(j-i)\), so the sum of acceptances over these unordered pairs is at
-most \(m\sum_{k\ge1}r^k=mr/(1-r)\). If \(i\le m<j\), put \(v=\sigma(j)\).
-The contribution of the two positions changes by
+Let \(W(A)=\sum_{\sigma\in A}\theta^{D(\sigma)}\). For \(2k\le n\), interchange the entries at positions \(2k-1,2k\) in each \(\sigma\in A_{2k}\). This is an injective map; its image lies within \(A_{2k-2}\) but is disjoint from \(A_{2k}\). Since the two entries were fixed, each of their energy contributions increases by one, so \(D\) increases by exactly two, and the total weight of the image is \(rW(A_{2k})\). Consequently
 \[
- (v-i)+(j-i)-|v-j|=2(\min(v,j)-i).
+(1+r)W(A_{2k})\le W(A_{2k-2}).
 \]
-The acceptance probability is then at most \(r^{v-i}+r^{j-i}\).
-The values \(v\) range over the suffix, just as \(j\) does. Hence the sum
-of the cross-prefix acceptances is at most
+Iterating from \(W(A_0)=W(S_n)\) and dividing by the partition function gives
 \[
- 2\sum_{i\le m<j}r^{j-i}
- \le 2\sum_{a\ge0}\sum_{b\ge1}r^{a+b}
- =\frac{2r}{(1-r)^2}.
+\pi(A_m)\le(1+r)^{-m/2}.\tag{1}
 \]
-Each unordered pair is proposed with probability \(2/n^2\). Conditional
-on no previous exit, the one-step exit probability is therefore bounded
-by \(C_m/n^2\), with \(C_m=2mr/(1-r)+4r/(1-r)^2\).
-Since the chain starts in \(A_m\), its probability to be in \(A_m\) at
-time \(t\) is at least \(1-tC_m/n^2\). Testing this event gives the
-stated bound.
+This yields the disjoint-toggle estimate without enumerating all toggle subsets.
 
-Fix even \(m\) with \((1+r)^{-m/2}\le1/4\): distance stays at least \(1/2\) up to \(n^2/(4C_m)\). For \(t_n=o(n^2)\), the liminf is at least \(1-(1+r)^{-m/2}\) for every fixed even \(m\); let \(m\) increase.
+Fix any \(\sigma\in A_m\). Equal-position proposals and swaps entirely within the suffix do not leave the event. If \(i<j\le m\), energy increases by \(2(j-i)\) and acceptance is \(r^{j-i}\). Their sum over unordered pairs is at most
+\[
+\sum_{i=1}^m\sum_{j=i+1}^m r^{j-i}\le m\frac{r}{1-r}.
+\]
+For a cross-prefix pair \(i\le m<j\), write \(v=\sigma(j)>m\). On permutations fixing the prefix, both the position and its label lie in the suffix. Only positions \(i,j\) contribute to the energy change. Their change is
+\[
+(v-i)+(j-i)-|v-j|=2(\min(v,j)-i).
+\]
+The acceptance is therefore \(r^{\min(v,j)-i}\le r^{v-i}+r^{j-i}\). For each \(i\), the suffix labels \(v\) occur exactly once as \(j\) ranges over the suffix, so the two sums agree after reindexing. Hence the total acceptance of these unordered pairs is bounded by
+\[
+2\sum_{i=1}^m\sum_{j=m+1}^n r^{j-i}
+=2\left(\sum_{i=1}^m r^{m-i}\right)\left(\sum_{j=m+1}^n r^{j-m}\right)
+\le\frac{2r}{(1-r)^2}.
+\]
+Multiplying both unordered-pair estimates by \(2/n^2\), the one-step exit probability from any state in \(A_m\) is at most \(b=C_m/n^2\), where \(C_m=2mr/(1-r)+4r/(1-r)^2\).
+
+The initial law \(p_0\) is the identity point mass. All states in \(A_m\) have conditional probability at least \(1-b\) of staying in \(A_m\) on the next step. Entry from the complement is nonnegative, so
+\[
+p_{t+1}(A_m)\ge (1-b)p_t(A_m)\ge p_t(A_m)-b.
+\]
+Since \(0\le p_t(A_m)\le1\), induction gives \(p_t(A_m)\ge1-tb\); this remains valid when the lower bound is negative. Testing total variation on \(A_m\) and applying (1) proves the stated inequality.
+
+Fix \(\theta\in(0,1)\) and hence \(r\), then take an integer \(k\) so large that \((1+r)^{-k}\le1/4\), and put \(m=2k\). Then for all \(n\ge m\) and \(t\le n^2/(4C_m)\), the distance is at least \(1/2\), proving the quadratic lower bound. Now suppose \(t_n/n^2\to0\). For each \(\varepsilon>0\), first choose a fixed even \(m\) large enough that \((1+r)^{-m/2}<\varepsilon/2\). For all sufficiently large \(n\), both \(n\ge m\) and \(t_n C_m/n^2<\varepsilon/2\). Total variation is at most one. This proves convergence to one. In particular for every fixed \(C>0\), any integer proposal sequence bounded by \(C n\log n\) is subquadratic (since \(\log n/n\to0\)). This refutes sufficiency of the conjectured order, without asserting a matching upper bound or cutoff.
+
 \end{proof}
 
-\section*{Related Work}
-The Cayley result \cite{dsc95,dsc98} uses another energy. Zhong's footrule lower bound \cite[\S3.4, Theorem~3.7]{zhong} uses \(\beta=-\log\theta\) of order \(1/n\); here \(\beta>0\) is fixed. No matching upper bound or cutoff is claimed.
+\section*{Related work and scope}
+Zhong \cite[\S 3.4, Theorem 3.7, arXiv v1]{zhong} obtains an order \(n\log n\) lower bound for the footrule Metropolis chain at an inverse temperature of order \(1/n\); here \(\beta=-\log\theta>0\) is fixed. His hit-and-run algorithm is distinct.
+
+Wang \cite[first theorem and section on cut-load dynamics]{wang}, in a preprint dated 30 December 2026, proves the same fixed-parameter quadratic obstruction via cut-load drift, a bound on accepted moves and adjacent-label orientation counts. His argument also implies convergence of the distance to one at subquadratic times. He additionally studies other temperature regimes, cutoff and equilibrium spectra. This note uses the fixed-prefix mechanism instead. The first repository addition of this note is dated 23 December, before the observed repository and DOI records of Wang's manuscript. These are document dates, not evidence about the respective discovery dates. We make no firstness claim. The result is not a bound for \(\theta=1\), changing \(\theta\), the accepted-move clock, other metrics or a matching upper bound.
+
+\section*{Verification}
+The \slopformalization{d275ed73d196775909ed047b75b8713bc942b6f4}{probability-and-statistics/diaconis-saloff-coste-footrule-metropolis} uses actual finite permutations, the unnormalized footrule, normalized Gibbs weights, the raw ordered-pair accept/reject transition kernel and actual iterated identity-start probability laws. The label- and position-proposal kernels are equal by a bijection. Lean proves detailed balance, stationarity, the prefix mass and exit estimates with exact constants, the total variation bound, quadratic obstruction and subquadratic limit, including any \(O(n\log n)\) proposal sequence. There are no additional mathematical theorem premises. The elementary irreducible/aperiodic convergence statement explains the usual mixing-time definition; the lower bound does not require that convergence theorem. All eleven modules were independently replayed and the fifteen Main axiom reports contain only standard Lean axioms.
 
 \section*{AI Usage}
-OpenAI Dot developed the fixed-prefix and disjoint-toggle proof and checked both original versions.
+OpenAI Dot developed the fixed-prefix argument, refined its exposition and formalized the revised proof. Alexey Kravatskiy directed and curated the work.
 
 \section*{AI Reviewers}
-An independent AI reviewer checked the fixed parameter, energy changes, proposals, stationary mass and total variation bounds.
+Independent AI review covered the sources, proof, formal correspondence and replay. No human peer review is claimed.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+The \slopprevious{dc0474c0c5d5474086cb303dbaaf653d35a1be64}{probability-and-statistics/diaconis-saloff-coste-footrule-metropolis}{previous version} used simultaneous disjoint toggles and a first-exit union bound. We retain the mechanism, replace them by adjacent-pair induction and an additive law recurrence, add the subsequent Wang reference and formal verification. The bound is unchanged.
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
