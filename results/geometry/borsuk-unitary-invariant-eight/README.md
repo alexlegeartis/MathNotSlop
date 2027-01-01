@@ -1,12 +1,14 @@
-# Borsuk Covers for Unitary-Invariant Sets in Eight Dimensions
+# Borsuk covers for unitary-invariant sets in eight dimensions (1933)
 
-**Area:** Discrete geometry.  
-**Problem:** Can a unitary-invariant set of traceless Hermitian three-by-three matrices be an eight-dimensional Borsuk counterexample?  
-**Result:** No: every bounded set of positive diameter in this class admits nine pieces of strictly smaller diameter. The unique diametrical completion of the complex projector plane has Borsuk number nine, and the proof gives a margin that also rules out small-diameter non-invariant extensions of the whole plane.  
-**Status:** Complete for unitary-invariant sets. The unrestricted eight-dimensional question remains open.
+Note 28. Restricted result for the 1933 Borsuk partition question, not a resolution in all of \(\mathbb R^8\). Every bounded positive-diameter unitary-conjugation-invariant subset of traceless Hermitian \(3\times3\) matrices has a smaller-diameter partition into at most nine pieces. The complex projector plane \(X\) has a unique diametrical completion \(K\), with \(b(K)=9\) and a nine-piece compact cover of squared diameter at most \(2-1/3200\). Every superset in this space of the whole \(X\) of squared diameter at most \(2+1/10000\) has a nine-piece smaller-diameter partition.
 
-Alexey Kravatskiy · 6 December 2026
+The known \(b(X)=9\), qualitative caps, and single-spectrum orbit results are credited to the preceding work of [acprk, R23](https://github.com/acprk/openai-math-remarks/blob/ec0efe368bb0dd10b36ffbf4a997e4faf823d4f1/remarks/R23-cp2-borsuk-nine/note.tex), [Myeongjin Kang](https://doi.org/10.5281/zenodo.23432031), and [Alex Chengyu Li](https://doi.org/10.5281/zenodo.24791487). Li's [prior Lean](https://github.com/crabsatellite/borsuk-number-complex-projective-plane/blob/df10a69de73d6096cea0226d450c7e512f9bdcf4/BorsukCP2Main.lean#L77) is not imported or replayed. The present arguments concern arbitrary unions of complete orbits rather than just individual fixed spectra, and the particular completion and near-extension assertions.
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex)
+- [PDF](note.pdf)
+- [Proof](solution.md)
+- [Bibliography](refs.bib)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/geometry/borsuk-unitary-invariant-eight/note.pdf)
+- [Original question, p. 190](https://matwbn.icm.edu.pl/ksiazki/fm/fm20/fm20117.pdf#page=8)
+- [Lean verification and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/78bad7f45631456caa5da2db9a7271366550d377/results/geometry/borsuk-unitary-invariant-eight/lean)
 
-The proof gives a self-contained analytic cover for the invariant-set theorem. The explicit numerical margin for the completion uses [the nine-cap cover of the complex projector plane](https://github.com/acprk/openai-math-remarks/blob/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R23-cp2-borsuk-nine/README.md#statement-before--after). The completion argument requires no additional computation.
+First published 6 December 2026; revised 1 January 2027. Grade B, the complete checked principal mathematical scope depends on the explicit classical Hermitian spectral and basis-extension results plus the two earlier R23 assertions for the stated quantitative/exact lower bounds. The qualitative analytic nine-cap existence is unconditional. No new historical solution count.
