@@ -1,15 +1,18 @@
-# The Logarithmic Threshold for Sparse Euclidean Tours (2005)
+# The logarithmic threshold for sparse Euclidean tours (2005)
 
-Research led by OpenAI Dot.
+Note 364. Research led by OpenAI Dot. First published 22 December 2026; revised 1 January 2027.
 
-**Status:** Proof of Aldous–Krikun Open Problem 5 and an exact limit throughout the logarithmic window.
+We answer Aldous and Krikun's Open Problem 5 for unit-intensity Poisson samples and fixed-size uniform samples in dimension $d\ge2$. For $m\to\infty$ and a vanishing visited fraction, the minimum average tour length tends to $c(0+)$ if and only if $m/\log V\to\infty$. At each fixed positive logarithmic multiple $q$, the limiting average cost $a_q$ is the unique root $a_qJ(0,1/a_q)=1/q$ in $(0,c(0+))$; as $q\downarrow0$, $q\log a_q\to-1/d$. The sublogarithmic limit is zero. At each fixed positive subcritical average cost $a$, the largest cheap-tour size divided by $\log V$ tends to $1/[aJ(0,1/a)]$. All these limits are in probability.
 
-For the shortest cycle through `m` out of `n` independent uniform points in a cube of volume `n`, the average edge length converges to the Aldous–Krikun constant above the logarithmic scale. At `m ~ q log n`, its limit is given by the upper-tail rate of an anchored Poisson tour. The proof uses Verges's anchored large-deviation theorem and a comparison between one anchor and many disjoint possible tour locations. It does not address the separate variance and monotonicity questions.
+- [Proof](proof.md)
+- [PDF](note.pdf)
+- [Original question, ALEA 2006, p. 92](https://alea.impa.br/articles/v1/01-05.pdf#page=4), [arXiv:math/0509492v1, p. 6](https://arxiv.org/pdf/math/0509492v1#page=6)
+- [Verges's rate theorem](https://arxiv.org/abs/2503.01484v1)
+- [Lean files](lean/)
+- [Reproduction and exact coverage](https://github.com/alexlegeartis/MathNotSlop/tree/145c7967c84536296894dd49d38af90c3484dc00/results/probability-and-statistics/aldous-krikun-log-tour-window/lean)
+- [BibTeX](CITATION.bib)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/e87dd4b4ef5fc4dafec8fa65afea7a3fcfa3f9ad/results/probability-and-statistics/aldous-krikun-log-tour-window/note.pdf)
 
-[Original question](https://arxiv.org/pdf/math/0509492#page=6) · [Verges (2025)](https://arxiv.org/abs/2503.01484)
+The rate-function argument in the first recorded version of 22 December 2026 gives the exact fixed logarithmic window and leading maximum-size constant. [Blake Stone's later manuscript](https://github.com/blakestone-x/math/tree/148109a208886d46b8925d31c63c4e98a62a4059/Papers/Aldous-Krikun-OpenProblem5-Sharp-Logarithmic-Sparse-Euclidean-Tours-20261226) recorded on 26 December gives stronger almost-sure endpoint/order conclusions using concentration, but expressly leaves the exact fixed-window result and maximum-size constant open. These dates and scopes imply no claim about dependence or independence.
 
-Files: `note.pdf` (proof), `note.tex` (source), `refs.bib` (references), `slopnote.sty` (style), and `CITATION.bib` (project citation). Build with `latexmk -pdf note.tex`.
-
-## AI Usage
-
-OpenAI Dot transferred Verges's anchored-path large-deviation rate to tours and derived the logarithmic threshold by comparing disjoint Poisson boxes and then coupling to a sample of exactly n points.
+The Lean development verifies the explicit geometric and probabilistic-cut argument relative to eight established input packages (see reproduction). It does not construct an all-space Poisson process internally. Earlier Stat-Lean proofs of point-process ingredients are linked and distinguished there; they are not imported.
