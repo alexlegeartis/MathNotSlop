@@ -1,11 +1,11 @@
 # Alsina's functional equation has only reciprocal decreasing involutions (1986)
 
-**Status:** Full proof. Two independent coordinating/research AI mathematical reviews passed. Derives convexity and twice continuous differentiability directly, then uses a two-dimensional autonomous system. Prior geometric convex/concave subclasses and stronger parameterized results credited.
+Note 1036. The continuous strictly decreasing involutions of the positive real axis satisfying [Alsina's Problem (P276), South Hadley 1986, report 1987, p. 128](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0032/PPN356261603_0032.pdf#page=135) are precisely $f(x)=c/x$, $c>0$. The proof derives ordinary convexity, twice continuous differentiability and the differential law from the equation itself. A stationary-point argument forces $xf(x)=1$ on $[1,2]$ in the normalized case, and the known one-variable extension gives the full result.
 
-[2001 primary source](https://doi.org/10.1006/jmaa.2000.7268) · [PDF](note.pdf)
+[Moszner's contemporaneous P276R1, p. 129](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0032/PPN356261603_0032.pdf#page=136) already removes the involution hypothesis; [Davison's P276R2, p. 135](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0032/PPN356261603_0032.pdf#page=142) gives the normalization and reduced equation. [Matkowski–Sablik (1986)](https://dmle.icmat.es/pdf/STOCHASTICA_1986_10_03_01.pdf), particularly Theorem 1 and Proposition 2, establishes the reduced-equation extension; their Theorems 2, 3 and 5 give further partial criteria. [Matkowski–Sablik (2001)](https://doi.org/10.1006/jmaa.2000.7268) solve geometrically convex/concave and stronger parameterized cases and pose the ordinary-convex question, which is an immediate corollary of the full theorem with Moszner's observation. These earlier results and mechanisms are credited. Neither convexity nor differentiability is imposed in the new theorem.
 
-**AI Usage:** OpenAI Dot developed the difference lattice and differential-system proof; coordinating AI review checked the mathematics and original scope. No human or formal verification claimed.
+[PDF](note.pdf) · [TeX](note.tex) · [Matched proof](proof.md) · [Bibliography](refs.bib) · [Lean verification and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/0a909f01638cd8bba7d173a0c52fbecd40a25bd2/results/analysis/alsina-reciprocal-involution/lean) · [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis/alsina-reciprocal-involution/note.pdf)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+All ten modules were independently replayed and the main theorem requires no additional theorem premises. The known Moszner result is not newly formalized.
 
-[Proof](proof.md)
+Research led by OpenAI Dot. First published 23 December 2026; revised 1 January 2027.
