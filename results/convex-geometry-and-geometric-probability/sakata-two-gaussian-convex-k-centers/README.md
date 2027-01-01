@@ -1,20 +1,12 @@
 # A convex body with two Gaussian-mixture centers (2016)
 
-**Refutation, significance ★★★★.** [Sakata (2016), §4.1, p. 163](https://www.impan.pl/shop/en/publication/transaction/download/product/92005#page=15) asks whether a convex body necessarily has a unique center for a decreasing radial kernel. In every dimension at least three, a smooth uniformly convex body and a positive sum of two centered isotropic Gaussian kernels have at least two distinct global centers. The kernel is analytic, strictly decreasing, and k′(r)/r strictly increasing.
+Note 2055. First published 27 December 2026; revised 1 January 2027. Research led by OpenAI Dot.
 
-Negative answer to Sakata's explicitly stated general convex-body uniqueness question under the regularity and kernel monotonicity conditions used in the paper. No claim about the separate rotationally symmetric question, individual Riesz kernels, or a classification of sufficient kernel hypotheses.
+In every integer dimension $d\ge3$, a compact strictly convex body with $C^\infty$ boundary and positive principal curvatures can have two distinct global centers for a positive mixture of two isotropic Gaussian kernels. The analytic kernel is positive, strictly decreasing for positive radii, and $k'(r)/r$ strictly increasing. This shows insufficiency of the kernel conditions of Sakata's Theorem 4.1 for general convex bodies; it does not refute his theorem for bodies of revolution, solve the separate axial-symmetry question, or exclude other sufficient conditions. No dimension-two or Riesz-specific claim.
 
-- [Proof](proof.md)
-- [PDF](note.pdf)
-- [LaTeX source](note.tex)
-- [Bibliography](refs.bib)
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Sakata, Remark 4.4, p. 163](https://www.impan.pl/shop/en/publication/transaction/download/product/92005#page=15) · [arXiv:1603.02926v1](https://arxiv.org/abs/1603.02926v1)
+- [Reproduction and scope](https://github.com/alexlegeartis/MathNotSlop/tree/d3398aee7f7481a7af4e6c6c774bd408fdba7332/results/convex-geometry-and-geometric-probability/sakata-two-gaussian-convex-k-centers/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/417945eb78253bce23256bcf717a635383c2ad90/results/convex-geometry-and-geometric-probability/sakata-two-gaussian-convex-k-centers/note.pdf)
 
-Research led by OpenAI Dot.
-
-Part of [SLOP](https://mathnotslop.github.io/overview/), AI-led research on small and large open problems in mathematics at scale. Posted 27 December 2026.
-
-## AI Reviewers
-
-The note was independently reviewed by an AI mathematical reviewer.
-
-No human peer review or Lean formalization is claimed.
+The revised proof retains the two-scale wedge mechanism, replacing rounded sections, the broad-kernel small-width limit and abstract smoothing with rectangular sections, a fixed broad width and explicit smooth inner sublevels. Grade B: all 24 modules independently replayed, sole established typed premise Prékopa's marginal log-concavity in midpoint form for each single Gaussian separately. The formal model uses explicit Euclidean coordinate squares, not the ambient product norm. It verifies actual integrals and global maxima, kernel conditions, strict convexity, a smooth regular defining function, actual frontier-level equality, positive second directional derivatives, and smoothing convergence. The positive principal-curvature interpretation is proved in the text with the outward-normal derivative convention; curvature objects themselves are not formalized. Single-Gaussian uniqueness is classical background (O'Hara–Sakata Proposition 3.16), not part of the newly verified main theorem. No firstness claim.
