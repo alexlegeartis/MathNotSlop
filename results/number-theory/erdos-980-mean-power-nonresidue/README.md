@@ -1,15 +1,12 @@
-# The mean least power nonresidue over all eligible primes (Erdős, 1961)
+# The mean least power nonresidue over all eligible primes (1961)
 
-Written by Alexey Kravatskiy.
-Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning).  
-Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).
+Note 341. For each fixed exponent at least two, the mean of the least power nonresidue over all primes possessing one is finite and positive. The note treats the version of Erdős's question that counts every eligible prime, rather than Elliott's narrower convention. It establishes the analogous mean and convergent series on each fixed reduced progression for moments between zero and two. Barban's 1966 announcement and Elliott's 1967 restricted theorem, with earlier Lean formalizations, are explicitly credited. No claim to a first resolution of the restricted theorem.
 
-**Original question:** Paul Erdős, [1961, p. 11, equation (4)](https://www.renyi.hu/~p_erdos/1961-23.pdf#page=2), restated in English in [1965, p. 232, equation (79)](https://www.renyi.hu/~p_erdos/1965-17.pdf#page=38).
+- [Complete note (PDF)](note.pdf)
+- [Matched proof](solution.md)
+- [Bibliography](refs.bib)
+- [Original question](https://www.renyi.hu/~p_erdos/1961-23.pdf#page=2) and [English restatement](https://www.renyi.hu/~p_erdos/1965-17.pdf#page=38)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/number-theory/erdos-980-mean-power-nonresidue/note.pdf)
+- [Lean formalization (Grade B) and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/3bf278c2100a75c8f04366fc43f1075fb5f4e1aa/results/number-theory/erdos-980-mean-power-nonresidue/lean)
 
-**Proof via reduction.** The least $k$th power nonresidue has a finite positive mean for every fixed $k\ge2$, summing over **all** primes with $\gcd(k,p-1)>1$. Elliott's 1967 result sets the function to zero when $p\not\equiv1\pmod k$; those omitted classes can contribute for composite $k$. The proof uses Elliott's bounded second moment and classical Chebotarev and gives an explicit convergent series for every fixed progression. No GRH or new formalization is used.
-
-[Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
-
-**AI Usage.** OpenAI Dot (Astra 6.3, Max reasoning) derived the proof, checked the sources, and prepared the note.
-
-**AI Reviewers.** A separate OpenAI Dot review checked the exact source scope, field degrees and finite pattern densities, and Elliott's tail argument.
+First published 16 December 2026; revised 1 January 2027. The central analytic mean theorem, exact finite density formulas, two examples and the real-cutoff version are verified in Lean using nine explicit established classical inputs. This verification is not a Mathlib-only proof of the classical inputs.

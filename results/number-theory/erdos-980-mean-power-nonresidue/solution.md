@@ -1,105 +1,179 @@
-# The mean least power nonresidue over all eligible primes (Erdős, 1961)
+# The mean least power nonresidue over all eligible primes (1961)
 
-**Alexey Kravatskiy**  
-Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning).  
-Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/).
+Alexey Kravatskiy
 
-## Original question and scope
+Assisted by OpenAI Dot (GPT-6.3 Astra, Max reasoning)
 
-In “Számelméleti megjegyzések I,” Mat. Lapok (1961), pp. 10–17, p. 11, equation (4), Erdős asked for an asymptotic for the sum of the least $k$th power nonresidue over primes, for each fixed $k\ge2$; he gave $k=2$ in equation (3). The [primary Hungarian scan](https://www.renyi.hu/~p_erdos/1961-23.pdf#page=2) calls $n_k(p)$ the smallest positive $k$th power nonresidue and does not specify a progression restriction. He repeats the question in English in *Some recent advances and current problems in number theory* (1965), p. 232:
+First published 16 December 2026; revised 1 January 2027
 
+## Abstract
+We prove Erdős's (1961) fixed-exponent mean-value formula for the least power nonresidue when every prime having a nonresidue is counted. Elliott's earlier theorem uses a narrower prime convention, different for composite exponents. We establish the mean on every fixed reduced progression for moments of order strictly between zero and two, using Elliott's second moment and exact finite-pattern densities from Kummer theory and Chebotarev.
+
+Fix an integer $k\ge2$. For a prime $p$, let $n_k(p)$ be the least positive integer whose residue is nonzero and is not a $k$th power modulo $p$, and take $n_k(p)=0$ if none exists. By cyclicity, a nonresidue exists exactly when $\gcd(k,p-1)>1$; call these primes eligible. Erdős [5, p. 11, (4)] asked for a mean-value formula for every fixed $k$, following his result for $k=2$. In his English restatement he writes:
 > Very likely, if $n_k(p)$ denotes the least $k$th power nonresidue of $p$, one has
->
 > $$
-> \sum_{p<x}n_k(p)=c_k\frac{x}{\log x}+o\!\left(\frac{x}{\log x}\right).
+>   \sum_{p<x}n_k(p)=c_k\frac{x}{\log x}
+>       +o\!\left(\frac{x}{\log x}\right).
 > $$
->
-> [Erdős (1965), p. 232, equation (79)](https://www.renyi.hu/~p_erdos/1965-17.pdf#page=38).
+> [Erdős (1965), p. 232, (79)](https://www.renyi.hu/~p_erdos/1965-17.pdf#page=38) [6].
 
-Elliott, [Acta Arith. 13 (1967), 131–149, Theorem 1](https://bibliotekanauki.pl/articles/1394225.pdf#page=1), DOI [10.4064/aa-13-2-131-149](https://doi.org/10.4064/aa-13-2-131-149), explicitly sets that function to zero when $p\not\equiv1\bmod k$. Thus his theorem, as stated and credited by the catalogue, includes all primes having a nonresidue for prime $k$, but not for composite $k$. The [scope note for #980](https://erdosproblems.ai/wiki/problems/integer_sequences/E0980) explicitly distinguishes the literal all-eligible-primes variant, not covered by the accepted restricted claim. Here we prove the all-eligible version.
+The two source formulas do not specify a value when no nonresidue exists. Elliott [3, p. 131, Theorem 1] proved the formula with the convention that $n_k(p)$ is zero unless $p\equiv1\pmod k$. For prime $k$ the conventions agree. For composite $k$, the extra classes with $\gcd(k,p-1)>1$ can contribute. We address this all-eligible interpretation, distinguished from Elliott's already established result in the [formulation note for Erdős Problem 980](https://erdosproblems.ai/wiki/problems/integer_sequences/E0980).
 
-**Theorem.** For every $k\ge2$, define $n_k(p)$ for primes with $\gcd(k,p-1)>1$ as the least positive nonzero $k$th power nonresidue modulo $p$, and set $n_k(p)=0$ elsewhere. Then
+**Theorem 1.** For every fixed integer $k\ge2$ there is a positive finite constant $C_k$ such that
 $$
-  \sum_{p\le x}n_k(p)=C_k\operatorname{Li}(x)+o_k(x/\log x),\qquad C_k>0.
+  \sum_{p\le x}n_k(p)=C_k\frac{x}{\log x}+o_k\!\left(\frac{x}{\log x}\right).
 $$
-In fact, for every fixed $M$ divisible by $k$ and $a\bmod M$ coprime to $M$, the same asymptotic holds on $p\equiv a\bmod M$ with explicitly computable $C_{k,M,a}$, positive when $\gcd(k,a-1)>1$, and zero otherwise. The result is unconditional using classical Elliott moments and ordinary Chebotarev; no 2026 theorem is required. The method gives the same conclusion for $n_k(p)^s$, $0<s<2$, using Elliott’s second moment. The main exponent is $s=1$.
+More generally, let $M$ be a fixed multiple of $k$, let $a$ be a reduced class modulo $M$, and let $0<s<2$. Then
+$$
+  \sum_{\substack{p\le x\\p\equiv a\pmod M}}n_k(p)^s
+  =C_{k,M,a}(s)\frac{x}{\log x}
+       +o_{k,M,a,s}\!\left(\frac{x}{\log x}\right).
+$$
+The constant is positive exactly when $\gcd(k,a-1)>1$, and zero otherwise. In the positive case it is given by the convergent series (4) below. No generalized Riemann hypothesis is used.
 
-## 1. Finite patterns (including the exact congruence dependence)
+**Proof.** The main point is to separate the finite distribution from the large-value tail. On each fixed reduced class the effective exponent is constant. Elliott's second moment can then control the tail on that class, even though his theorem with exponent $k$ may have omitted it.
 
-Write $d=\gcd(k,a-1)$. For primes of this progression, $\gcd(k,p-1)=d$, so the group of nonzero $k$th powers equals the group of $d$th powers, by cyclicity. For the proof of finite patterns take $d>1$, any distinct rational primes $q_1,\ldots,q_j$, $F=\mathbb Q(\zeta_M)$, and
-$$
- L=F(q_1^{1/d},\ldots,q_j^{1/d}),
-$$
-with positive real radicals in the chosen embedding. Both $F/\mathbb Q$ and $L/\mathbb Q$ are Galois: $L$ is the compositum with a splitting field, since $\zeta_d\in F$. Write $\sigma_a(\zeta_M)=\zeta_M^a$. Any lift $\gamma\in\operatorname{Gal}(L/\mathbb Q)$ of $\sigma_a$ fixes $\zeta_d$ as $d\mid a-1$. Its action on the positive radicals is given by a vector $t\in(\mathbb Z/d)^j$:
-$$
- \gamma(q_i^{1/d})=\zeta_d^{t_i}q_i^{1/d}.
-$$
-The map from lifts to vectors is injective because these elements generate $L/F$; it is nonempty because restriction to $F$ is onto.
+**Finite patterns.**
+Choose the reduced representative $1\le a<M$ and put $d=\gcd(k,a-1)$. For primes $p\equiv a\pmod M$, cyclicity gives equality of the sets of $k$th and $d$th powers, since $\gcd(k,p-1)=d$. If $d=1$, every contribution is zero. Assume from now on that $d>1$.
 
-For positive squarefree $m$, let $D(m)$ be the fundamental discriminant of $\mathbb Q(\sqrt m)$, with $D(1)=1$ and $\chi_1=1$. For even $d$ put
+For any distinct rational primes $q_1,\ldots,q_j$, consider the fields
 $$
- V_M=\left\{e\in\mathbb F_2^j:D\!\left(\prod_iq_i^{e_i}\right)\mid M\right\},
+  F=\mathbb Q(\zeta_M),\qquad L=F(q_1^{1/d},\ldots,q_j^{1/d}),
 $$
-a subspace because its squareclasses are exactly the selected squareclasses having roots in $F$. For odd $d$ put $V_M=\{0\}$. The set of lift vectors is exactly
-$$
- T_{a}(d,M;q_1,\ldots,q_j)
- =\begin{cases}
- (\mathbb Z/d)^j & d\text{ odd},\$$2pt]
- \{t:(-1)^{\sum_i e_i t_i}=\chi_{D(\prod_i q_i^{e_i})}(a)\ \forall e\in V_M\} & d\text{ even}.
- \end{cases} \tag{1}
-$$
-It always has cardinality $d^j/|V_M|$.
+where $\zeta_M$ is a primitive $M$th root of unity and the radicals have their positive real values. The field $L$ is the compositum of $F$ and the splitting fields of the rational binomials $X^d-q_i$, because $d\mid M$ implies $\zeta_d\in F$. Thus $L/\mathbb Q$ is finite Galois.
 
-Proof: by the standard Kummer degree formula, $[L:F]$ is the order of the subgroup generated by the $q_i$ in $F^\times/F^{\times d}$, i.e. $d^j$ divided by the number of relations $u=(u_i)\bmod d$ for which $r=\prod q_i^{u_i}\in F^{\times d}$. Since $F$ contains $\zeta_d$, its positive real $d$th root $\alpha$ then belongs to $F$. The field $\mathbb Q(\alpha)$ is a real subfield of the abelian extension $F/\mathbb Q$, hence normal and totally real. Its conjugates solve $X^d=r$, so when $d$ is odd its degree is one, and when $d$ is even its degree is at most two with $\alpha^2\in\mathbb Q$. Unique prime factorization then forces each $u_i=0$ in the odd case, or $u_i=(d/2)e_i\bmod d$ in the even case. Conversely, in the latter case the positive root is rational times $\sqrt{\prod q_i^{e_i}}$; this belongs to $F$ exactly when its positive fundamental discriminant divides $M$, by the primitive quadratic Dirichlet character / conductor description of quadratic cyclotomic subfields. This identifies the relations with $V_M$.
+For positive squarefree $b$, let $D(b)$ be the fundamental discriminant of $\mathbb Q(\sqrt b)$, and let $\chi_{D(b)}$ be its quadratic character. Take $D(1)=1$ and $\chi_1=1$. If $d$ is even put
+$$
+ V_M=\left\{e\in\mathbb F_2^j:
+           D\!\left(\prod_iq_i^{e_i}\right)\mid M\right\}.
+$$
+This is a linear subspace: the condition says that the corresponding squareclass has its square root in $F$, and such classes form a subgroup of the squareclass group. When $d$ is odd put $V_M=\{0\}$.
 
-When $d$ is even, applying $\gamma$ to $\prod_i(q_i^{1/d})^{(d/2)e_i}=\sqrt{\prod_iq_i^{e_i}}$ gives each constraint in (1). The equations for a basis of $V_M$ have full rank in the parity vector (the parity map $\mathbb Z/d\to\mathbb Z/2$ is onto), so they admit exactly $d^j/|V_M|$ vectors. That equals the size of the lift coset; there are no other constraints. For odd $d$, the size argument gives all vectors directly.
+Restriction of automorphisms from $L$ to $F$ is surjective, by the extension theorem and normality. Set $\sigma_a(\zeta_M)=\zeta_M^a$. Every lift $\gamma$ of $\sigma_a$ fixes $\zeta_d$, since $d\mid a-1$, and acts on the radicals as
+$$
+  \gamma(q_i^{1/d})=\zeta_d^{t_i}q_i^{1/d},\qquad
+  t\in(\mathbb Z/d)^j.
+$$
+The vector determines the lift, as the radicals generate $L$ over $F$.
 
-Outside the finite primes dividing $M\prod_i q_i$, the condition that $q_i$ be a $d$th power modulo $p\equiv a\bmod M$ says precisely $t_i=0$ for Frobenius in $L/\mathbb Q$. Indeed $\mathbb F_p$ contains all $d$th roots of unity, so one root of $X^d-q_i$ lies in $\mathbb F_p$ if and only if all do; the reductions of its roots are distinct. These zero/nonzero conditions are stable under conjugation, equivalently under choice of prime above $p$. Chebotarev therefore gives for any pattern of prescribed zero and nonzero coordinates the normalized density
+We identify the possible vectors by the Kummer degree formula [9, Theorem 5.29]. It gives $[L:F]$ as the order of the subgroup of $F^\times/F^{\times d}$ generated by the $q_i$, or equivalently $d^j$ divided by the number of relations
 $$
-  \frac{\#\{t\in T_a:\ t\text{ has the pattern}\}}{\varphi(M)\,|T_a|}. \tag{2}
+        (u_i)\bmod d:\qquad \prod_i q_i^{u_i}\in F^{\times d}.
 $$
-This is a finite rational computation using only $M,a,d$ and the given primes.
+Choose $0\le u_i<d$. In such a relation, the positive real $d$th root $\alpha$ of the product belongs to $F$ because $F$ contains all $d$th roots of unity. The field $\mathbb Q(\alpha)$ is a real subfield of the abelian Galois extension $F/\mathbb Q$, hence is normal and totally real. The conjugates of $\alpha$ are real roots of the same binomial. For odd $d$ there is only one possible real root, so $\alpha\in\mathbb Q$; for even $d$ the possible roots are $\alpha,-\alpha$, so $\alpha^2\in\mathbb Q$. Comparing rational prime valuations forces every $u_i=0$ in the odd case, and $u_i=(d/2)e_i$ with $e_i\in\{0,1\}$ in the even case.
 
-## 2. Mean, tails and explicit examples
+In the latter case the positive root is $\sqrt{\prod_iq_i^{e_i}}$, which belongs to $F$ exactly when $D(\prod_iq_i^{e_i})\mid M$, by the conductor criterion for quadratic cyclotomic subfields [2, Section 3, Theorem 3.4]. The empty squareclass is trivial. Thus the number of relations is $|V_M|$, and
+$$
+                          [L:F]=\frac{d^j}{|V_M|}.
+$$
+In the even case, applying $\gamma$ to the product
+$$
+      \prod_i(q_i^{1/d})^{(d/2)e_i}
+          =\sqrt{\prod_iq_i^{e_i}}
+$$
+gives the equations
+$$
+       (-1)^{\sum_i e_i t_i}=\chi_{D(\prod_iq_i^{e_i})}(a),
+                     \qquad e\in V_M,
+\tag{1}
+$$
+using the quadratic character action [2, Section 3]. A basis of $V_M$ gives independent equations on the parity vector in $\mathbb F_2^j$. The equations are consistent because a lift exists, and their solution set has size $d^j/|V_M|$, since each parity vector has $(d/2)^j$ lifts. This equals the size of the lift coset. The vector description is injective, so these conditions are exact. For odd $d$ the same count gives all of $(\mathbb Z/d)^j$. Write $T_a$ for the resulting set of vectors.
 
-Let $q_j$ now denote the $j$th prime in increasing order and $D_j^-$ the density of $p\equiv a\bmod M$ with $n_k(p)>q_j$, taking $D_0^-=1/\varphi(M)$ for $d>1$. The least positive nonresidue is prime: if it were composite, all its smaller prime factors would be residues, and their product a residue. Thus $n_k(p)>q_j$ is precisely the all-zero pattern (outside finitely many $p\le q_j$), and for $j\ge1$
+For all but finitely many primes $p\equiv a\pmod M$, Frobenius fixes a root of $X^d-q_i$ exactly when $q_i$ is a $d$th power in $\mathbb F_p$. Here the cyclotomic restriction is $\sigma_a$ and $\mathbb F_p$ contains every $d$th root of unity. Exclude ramified primes and those dividing $d\prod_iq_i$, so that distinct roots remain distinct after reduction. As $\zeta_d$ is fixed, either every root is fixed or none is fixed; this is exactly $t_i=0$ or $t_i\ne0$. All root conditions and the cyclotomic restriction are invariant under conjugation. The ordinary Chebotarev density theorem in its polynomial-root form [8, pp. 3–4] gives the density relative to all primes of any prescribed pattern:
 $$
- D_j^-={|V_M|\over\varphi(M)d^j}\,
-  {\bf1}\{\chi_{D(\prod q_i^{e_i})}(a)=1\text{ for every } e\in V_M\}. \tag{3}
+   \frac{\#\{t\in T_a:\ t\text{ obeys the pattern}\}}
+        {\varphi(M)|T_a|}.
+\tag{2}
 $$
-In particular $0\le D_j^-\le 2^{\omega(M)}/(\varphi(M)d^j)$, because only primes dividing $M$ can occur in an allowed squareclass. The density of $n_k(p)=q_j$ in the progression is $D_{j-1}^--D_j^-$, and the proposed constant is
-$$
- C_{k,M,a}(s)=\sum_{j\ge1}q_j^s(D_{j-1}^--D_j^-).
- \tag{4}
-$$
-This converges geometrically up to the polynomial growth of $q_j$ and yields certified numerical approximations via [Rosser–Schoenfeld, equation (3.13)](https://doi.org/10.1215/ijm/1255631807) and the simple bound $q_j\le2(j+1)^2$. It is positive because the probabilities telescope to $1/\varphi(M)>0$ and $q_j^s\ge2^s$.
+The denominator uses $[F:\mathbb Q]=\varphi(M)$, and the lift coset has cardinality $[L:F]$.
 
-For completeness, the needed uniform integrability does not assume Chebotarev uniform in $j$. Let $E_d(p)$ be Elliott’s convention, equal to $n_d(p)$ when $p\equiv1\bmod d$ and zero otherwise. Elliott’s Theorem 1 at moment $2$ gives $\sum_{p\le x} E_d(p)^2\ll_d x/\log x$ (the maximum admissible moment in the theorem is strictly larger than $2$ for every $d\ge2$; Murata's [1991 account, p. 256](https://www.numdam.org/article/AST_1991__198-199-200__253_0.pdf#page=5) prints $4\exp(1-1/d)$). On $p\equiv a\bmod M$, $p\equiv1\bmod d$ and $n_k(p)=E_d(p)$. Hence for $0<s<2$ and $Y\ge2$,
+**The mean.**
+Let $q_j$ now be the $j$th prime in increasing order ($j\ge1$). The least positive nonresidue is prime, since the product of power residues is a power residue; also zero and one are residues. Let $B_j$ be the density of $p\equiv a\pmod M$ with $n_k(p)>q_j$, relative to all primes. This is the all-zero pattern in (2). By the prime number theorem in arithmetic progressions [7, Theorem 4.12], $B_0=1/\varphi(M)$; for $j\ge1$,
 $$
- \frac{\log x}{x}\!\sum_{\substack{p\le x,\ p\equiv a\bmod M\\n_k(p)>Y}}
- n_k(p)^s \ \ll_d Y^{s-2}.
+ B_j=\frac{|V_M|}{\varphi(M)d^j}
+  \mathbf1\!\left\{
+   \chi_{D(\prod_iq_i^{e_i})}(a)=1\text{ for every }e\in V_M
+             \right\},
+\tag{3}
 $$
-Here the estimate holds uniformly in $Y$ once $x$ is large. Take $x\to\infty$ in the finite sum $n_k(p)\le Y$ using (2), and then $Y\to\infty$. This proves $C_{k,M,a}(s)$ is the actual mean. If $d=1$ the function is zero on the progression by definition. For $M=k$, summing over reduced classes accounts for all primes except the finite set dividing $k$, and the class $a=1$ guarantees $C_k=C_{k,k}(1)>0$.
-
-Example $k=4,\ M=4$: the positive quadratic subfield obstruction is absent. The two classes $a=1,3$ have $d=4,2$, respectively. Thus the literal all-prime constant is
+where $V_M$ uses the first $j$ primes. Only primes dividing $M$ can occur in an allowed squareclass, so
 $$
- C_4=\frac12\left(3\sum_{j\ge1}\frac{q_j}{4^j}+\sum_{j\ge1}\frac{q_j}{2^j}\right).
+             0\le B_j\le\frac{2^{\omega(M)}}{\varphi(M)d^j},
 $$
-The second term is not in Elliott’s restricted sum. At $k=M=8$, $\sqrt2$ is present, and in classes $3,5\bmod8$ every positive even power is a square while $2$ is a nonresidue; the formula forces $n_8(p)=2$. Crucially, one must test products of ramified primes, not just individual quadratic fields: for example $\sqrt{21}\in\mathbb Q(\zeta_{42})$ even though $\sqrt3,\sqrt7\notin\mathbb Q(\zeta_{42})$. Thus the first two generators 3 and 7 (if selected as a finite pattern) make one parity relation over that cyclotomic field. This exact formula does not depend on the abbreviated degree table in Elliott's original paper or his [1968 corrigendum](https://doi.org/10.4064/aa-14-4-437), which notes that its analytic argument only needs bounded correction.
+with $\omega(M)$ the number of distinct prime divisors. The atom densities at $q_j$ are $B_{j-1}-B_j\ge0$, with sum $1/\varphi(M)$ by telescoping. Define
+$$
+ C_{k,M,a}(s)=\sum_{j\ge1}q_j^s(B_{j-1}-B_j).
+\tag{4}
+$$
+The series converges: the classical estimate of Rosser and Schoenfeld [11, (3.13), p. 69] gives $q_j\le2(j+1)^2$, a sufficient polynomial bound, while $B_{j-1}$ is bounded by a geometrically decreasing sequence. Positivity follows because the coefficient sum is $1/\varphi(M)>0$ and all $q_j^s\ge2^s$.
 
-## Related Work and provenance
+It remains to show that this series is the actual mean, rather than only the limit of finite truncations. Let $E_d(p)$ be Elliott's least $d$th power nonresidue, set to zero unless $p\equiv1\pmod d$. His Theorem 1 [3], with the corrections in [4], applies to the second moment (its exponent bound is $4e^{1-1/d}>2$ for every $d\ge2$), giving
+$$
+                 \sum_{p\le x}E_d(p)^2\ll_d x/\log x.
+$$
+On the chosen progression, $d\mid p-1$ and $n_k(p)=E_d(p)$, so for $Y\ge2$ and $0<s<2$,
+$$
+ \frac{\log x}{x}
+ \sum_{\substack{p\le x,\ p\equiv a\pmod M\\n_k(p)>Y}}
+          n_k(p)^s
+ \le
+ \frac{\log x}{x}Y^{s-2}\sum_{p\le x}E_d(p)^2
+ \ll_d Y^{s-2}.
+$$
+This estimate is uniform in $Y$ for sufficiently large $x$. For fixed $Y$, (2) gives convergence of the normalized finite sum over $n_k(p)\le Y$ to the corresponding partial series in (4). Let $x\to\infty$ and then $Y\to\infty$. The two tails tend to zero by the displayed bound and convergence of the series. This proves the claimed progression mean, without a uniform Chebotarev estimate in $j$. For $d=1$ the constant is zero.
 
-- P. Erdős, [1961 original, p. 11, (4)](https://www.renyi.hu/~p_erdos/1961-23.pdf#page=2); [1965 English restatement, p. 232, (79)](https://www.renyi.hu/~p_erdos/1965-17.pdf#page=38). No scope change or priority claim.
-- P. D. T. A. Elliott, [1967 Theorem 1](https://doi.org/10.4064/aa-13-2-131-149), and [1968 corrigendum](https://doi.org/10.4064/aa-14-4-437); his restriction $p\equiv1\bmod k$ is on the first PDF page. This is the entire analytic input beyond classical Chebotarev. Our proof isolates the higher-moment bound from the exact finite distribution.
-- A. Uyar’s [merged 2026 Lean density step](https://aliuyar.dev/math/erdos-980-elliott-nonresidues-lean4/) visibly states $p\equiv1\bmod k$; it describes the two prior restricted formalizations. Neither formalizes the all-eligible theorem above; this note should not carry a Lean tag. The [problem scope ledger](https://erdosproblems.ai/wiki/problems/integer_sequences/E0980) specifically flags the unaccounted composite-exponent classes.
-- P. Pollack, [*The smallest inert prime in a cyclic number field of prime degree*](https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2013/0020/0001/MRL-2013-0020-0001-a013.pdf#page=1), Math. Res. Lett. 20 (2013), 163–179, explicitly restates Elliott’s zero convention and then studies the different all-conductors family. That paper does not claim (3) or the broader all-prime Erdős reading. Elliott's [1968 follow-up](https://doi.org/10.4064/aa-14-2-153-162) also explicitly keeps the restriction for its nonresidue theorem.
-- Searches on exact composite-exponent, $\gcd(k,p-1)$, fixed-residue progression, and original serial numbers found no matching recent manuscript in arXiv, aiXiv, Hexagon, the 2026 Lean links, or public MathNotSlop. This is a scoped search, not evidence that the short deduction has never been noticed.
+Finally take $M=k$ and $s=1$, summing the progression means over all reduced classes. The finitely many primes dividing $k$ contribute a fixed amount, negligible after normalization. The class $a=1$ is eligible and has strictly positive constant, so their sum $C_k$ is finite and positive. The normalization is unchanged if $p<x$ is used instead of $p\le x$, by sandwiching the nonnegative sums at $x-1$ and $x$. Equivalently one may write the main term as $C_k\operatorname{Li}(x)$ since $\operatorname{Li}(x)\sim x/\log x$.
+∎
 
+## Examples
+For $k=M=4$, the two reduced classes have $d=4$ and $d=2$, respectively. There are no nontrivial positive squareclasses of discriminant dividing $4$. Equation (3) therefore gives
+$$
+    C_4=\frac12\left(3\sum_{j\ge1}\frac{q_j}{4^j}
+                            +\sum_{j\ge1}\frac{q_j}{2^j}\right).
+$$
+The second term comes from primes $3\pmod4$, which are absent from Elliott's restricted sum. The squareclass equations test products, not just individual quadratic fields. For example $\sqrt{21}\in\mathbb Q(\zeta_{42})$, while neither $\sqrt3$ nor $\sqrt7$ belongs to that field: their discriminants are respectively $21$, $12$ and $28$, and only $21$ divides $42$. Thus the bases $3,7$ jointly give a parity relation at $M=d=42$.
+
+## Related work and scope
+Elliott [3, 4] proves the mean-value theorem on the class $p\equiv1\pmod k$, including higher moments. Elliott (p. 131) also credits Barban [1, pp. 61–62] with stating the general mean asymptotic without proof. Barban announces an unconditional result by similar methods, without specifying the prime convention or providing the proof. Neither the earlier announcement nor Elliott's restricted theorem is claimed as new here. Pollack [10, p. 163] restates the restricted convention before studying the different averaging family of cyclic fields of prime degree ordered by conductor. The present theorem combines Elliott's analytic bound with exact densities in the formerly omitted fixed classes. We make no claim to a first resolution of the restricted interpretation, or priority for the classical ingredients.
+
+The [August 2026 Lean proof in the plby repository](https://github.com/plby/lean-proofs/blob/0933f2eaf38927ab07ca56524df85645df6c653e/src/latest/ErdosProblems/Erdos980.lean) treats Elliott's restricted theorem. The Left to Solve formalization of that theorem is credited to LordMike with Uyar and mattdorman. Uyar [12] treats the fixed-pattern density step (merged [PR 45676](https://github.com/lefttosolve2/open-math-agents/pull/45676), November 2026); the tail step is [PR 33126](https://github.com/lefttosolve2/open-math-agents/pull/33126). These prior formalizations concern Elliott's restricted prime sum, not the all-eligible theorem with the explicit family of constants above. We do not import or claim to have replayed them.
+
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/3bf278c2100a75c8f04366fc43f1075fb5f4e1aa/results/number-theory/erdos-980-mean-power-nonresidue/lean) verifies the actual prime-field definitions, equality of power sets on each eligible progression, the radical relation classification, finite lift-vector counts, and the precise pattern densities and series. It verifies the geometric density bound, the mean for every fixed reduced progression and moment $0<s<2$, and the positive all-prime first moment with real cutoffs. The examples above are also verified. The normalization $p<x$ and the alternative $\operatorname{Li}(x)$ expression use the elementary bridges stated at the end of the proof; Rosser and Schoenfeld's prime estimate is a paper-level auxiliary observation, not a separate formalized assertion.
+
+The full formal statement uses nine explicitly typed established inputs: the Kummer pairing, normality and finiteness of the generated splitting field, extension of automorphisms, the Galois group cardinality formula in a tower, the quadratic conductor criterion and quadratic character action, ordinary Chebotarev for simultaneous polynomial-root conditions with a cyclotomic restriction, Elliott's restricted second moment, and the prime number theorem in progressions. They are the general results cited and applied above, not assumptions of the selected radical relations, lift counts or target mean. Thus the verification has classical external inputs. All thirty-three modules passed independent replay in Lean 4.33.1 with Mathlib, with no new axioms or admitted proofs.
 
 ## AI Usage
-
-OpenAI Dot (Astra 6.3, Max reasoning) derived the proof, checked the source scope, and drafted the note.
+OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the original analytic reduction, checked the source conventions and drafted the argument. The proof was subsequently formalized and the exposition and citations revised.
 
 ## AI Reviewers
+Separate AI review checked the source and mathematical proof, the precise established theorem interfaces and the independently replayed Lean modules. This is AI review, not human peer review.
 
-A separate OpenAI Dot review checked the source formulation, exact Kummer and Chebotarev counts, and the argument for convergence of the mean. This proof has not been formalized in Lean.
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/number-theory/erdos-980-mean-power-nonresidue/note.pdf) proved the same results. This revision makes the source convention explicit, uses the normalization of the checked real-cutoff theorem, clarifies the use of classical inputs and the uniform-integrability step, and records the formalization and prior Lean work. The mathematical mean-value conclusions are unchanged.
+
+## References
+
+[1] M. B. Barban, ["The 'large sieve' method and its applications in the theory of numbers"](https://doi.org/10.1070/RM1966v021n01ABEH004146), Russian Mathematical Surveys 21(1), 49–103 (1966).
+
+[2] Brian Conrad, [Quadratic characters associated to quadratic fields](https://math.stanford.edu/~conrad/248APage/handouts/quadchar.pdf).
+
+[3] P. D. T. A. Elliott, [A problem of Erdős concerning power residue sums](https://doi.org/10.4064/aa-13-2-131-149), Acta Arithmetica 13(2), 131–149 (1967).
+
+[4] P. D. T. A. Elliott, [Corrigendum to the paper A problem of Erdős concerning power residue sums](https://doi.org/10.4064/aa-14-4-437), Acta Arithmetica 14(4), 437 (1968).
+
+[5] Pál Erdős, [Számelméleti megjegyzések I](https://www.renyi.hu/~p_erdos/1961-23.pdf), Matematikai Lapok 12, 10–17 (1961).
+
+[6] Paul Erdős, [Some recent advances and current problems in number theory](https://www.renyi.hu/~p_erdos/1965-17.pdf), Lectures on Modern Mathematics III, Wiley, 196–244 (1965).
+
+[7] K. S. Kedlaya, [Notes on analytic number theory](https://kskedlaya.org/ant/chap-primes-in-ap.html).
+
+[8] H. W. Lenstra, [The Chebotarev Density Theorem](https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf).
+
+[9] J. S. Milne, [Fields and Galois Theory](https://absinthe.tuxfamily.org/openmathdep/algebra_abstract/Fields_and_Galois_Theory-Milne.pdf), version 4.40 (2013).
+
+[10] Paul Pollack, [The smallest inert prime in a cyclic number field of prime degree](https://doi.org/10.4310/MRL.2013.v20.n1.a13), Mathematical Research Letters 20(1), 163–179 (2013).
+
+[11] J. Barkley Rosser and Lowell Schoenfeld, [Approximate formulas for some functions of prime numbers](https://doi.org/10.1215/ijm/1255631807), Illinois Journal of Mathematics 6(1), 64–94 (1962).
+
+[12] Ali Uyar, [Fixed-pattern prime densities via the prime ideal theorem: the density step of Elliott's theorem (Erdős Problem 980) in Lean 4](https://doi.org/10.5281/zenodo.24765145), Zenodo (2026).
