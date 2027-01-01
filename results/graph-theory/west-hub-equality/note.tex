@@ -1,74 +1,109 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{461}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
 \title{When the Hub Number Equals the Connected Hub Number (2007)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 22 December 2026; revised 1 January 2027}
+\hypersetup{pdftitle={When the Hub Number Equals the Connected Hub Number (2007)},pdfauthor={Alexey Kravatskiy}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We characterize the connected graphs whose minimum hub sets are all disconnected. In every such graph each minimum hub consists of two or three induced paths with degree-two internal vertices. An exact criterion tests whether joining these paths can preserve their size: it suffices to inspect deletions of at most two consecutive vertices per path, together with a test for a single path of the original order.
+We prove a structural characterization of the finite connected graphs whose minimum hub sets are all disconnected, answering Problem~1 posed by Hamburger, Vandell and Walsh at REGS 2007. In such a graph every minimum hub has two or three induced path components with degree-two internal vertices. Two finite tests determine whether joining these paths can preserve their total size. It suffices to inspect deletions of at most two consecutive vertices per path and then to test individual paths of the original total order. This gives a polynomial-time recognition method without computing either optimum.
 \end{abstract}
 
-\section*{Original question}
+Throughout, graphs are finite, nonempty, connected and simple. A \emph{hub} in a graph $G$ is a vertex set $U$ such that any two distinct vertices outside $U$ are joined by a path whose internal vertices belong to $U$. Write $h(G)$ for the minimum hub cardinality, $h_c(G)$ for the minimum connected hub cardinality, and $\gamma_c(G)$ for the minimum connected dominating set cardinality. A complete graph has $h=h_c=0$ under Walsh's convention \cite[Corollary 3.2]{walsh}. The question of Hamburger, Vandell and Walsh was presented by West at REGS 2007:
 \begin{slopquestion}
 Characterize the graphs for which $h(G)=h_c(G)$.
-\slopquestionsource{\href{https://dwest.web.illinois.edu/regs/hubno.html}{Hamburger, Vandell and Walsh, presented by West, REGS 2007, Problem 1}.}
+\slopquestionsource{\href{https://dwest.web.illinois.edu/regs/hubno.html}{Hub Number (2006), Problem 1, REGS 2007}.}
 \end{slopquestion}
-In a finite connected simple graph $G$, a \emph{hub} is a set $U$ such that any two vertices outside $U$ are adjacent or have a path with all internal vertices in $U$. The minimum size is $h(G)$, and the minimum over connected hubs is $h_c(G)$. We give the empty hub of a complete graph the convention $h(G)=h_c(G)=0$. Write $\gamma_c(G)$ for the minimum size of a connected dominating set. Call a nonempty induced path a \emph{thread} if its internal vertices have degree two in $G$. Singletons and edges count as threads.
+The earlier term \emph{weak connecting set}, attributed to Newman-Wolfe, Dutton and Brigham \cite{newman} by Mathad and Puneeth \cite[p.~753]{mathad}, denotes the same object. Walsh \cite[Corollary 3.2, Theorems 3.4--3.7 and 4.6]{walsh} characterized equality at zero and one and obtained equality for several graph families and in the extremal diameter case.
 
-\section*{Related Work}
-Walsh introduced the hub numbers \cite{walsh2006}. Grauman et al.\ proved $h\le h_c\le\gamma_c\le h+1$ and characterized the gap between $h_c$ and $\gamma_c$ when $h_c\ge4$ \cite[Theorems 2.1 and 3.3]{grauman2008}. Johnson, Slater and Walsh also studied that comparison \cite{johnson2011}. The REGS question \cite{regs2007} instead compares $h$ with $h_c$. Our proof uses the augmentation method of Grauman et al.; the new step is the restriction on the incidence patterns of the components of a minimum hub.
+Grauman et al.\ \cite[Theorems 2.1, 3.3 and 3.4]{grauman} proved
+\[
+ h\le h_c\le\gamma_c\le h+1
+\]
+and gave polynomial-time recognition of $h_c=\gamma_c$. Johnson, Slater and Walsh \cite{johnson} also characterized that comparison. Liu, Wang, Wang and Yen \cite[\S\S2--3]{liu} gave sufficient conditions for equality on general graphs and established $h=h_c$ on the class of co-comparability graphs. Here we consider all connected graphs. A \emph{thread} is a nonempty induced path all of whose internal vertices have degree two in $G$; a singleton or an edge is allowed. The connected-hub path restriction used below occurs in the proof of \cite[Theorem 3.3]{grauman}. A frontier-counting version of their augmentation argument lets us control the components of a disconnected hub and gives the following exact criterion.
 
+\begin{samepage}
 \begin{theorem}
-The inequality $h(G)<h_c(G)$ holds if and only if $G$ has a hub $U$ whose induced components are two or three threads, and both of these tests fail:
+The inequality $h(G)<h_c(G)$ holds if and only if there is a hub $U$ having two or three components in $G[U]$, each a thread, for which both tests below fail.
 \begin{enumerate}
-\item From each thread, delete an interval of at most two vertices, possibly empty. Can one add vertices outside $U$, no more in total than were deleted, to obtain a connected dominating set?
-\item Is there a thread of order $|U|$ which itself is a hub?
+\item Delete one interval of at most two vertices, possibly empty, from each component thread. Can at most as many vertices of $V(G)\setminus U$ be added as were deleted, so that the resulting set is connected and dominating?
+\item Is there a thread of order $|U|$ which is itself a hub?
 \end{enumerate}
-In particular, each minimum hub in a graph with $h<h_c$ consists of two or three threads.
+Moreover, if $h<h_c$, every minimum hub is of this form. Three components can be necessary, and the criterion permits polynomial-time recognition of equality.
 \end{theorem}
+\end{samepage}
 
-\section*{Proof}
-For a hub $U$ with components $P_1,\ldots,P_r$ and a vertex $v\notin U$, let $S_v$ be the set of indices $i$ for which $v$ has a neighbor in $P_i$. The hub condition means that nonadjacent exterior vertices have intersecting index sets.
+\begin{proof}
+\emph{The frontier bound.} The frontier of a nonempty connected vertex set \(S\) is
+\[
+B(S)=\{z\notin S:\text{\(z\) has a neighbor in \(S\)}\}.
+\]
+Suppose \(S\) does not dominate. By connectivity there is an edge from \(S\cup B(S)\) to its complement. Its endpoint \(x\) on the first side must belong to \(B(S)\), since a neighbor of \(S\) is already in \(S\cup B(S)\). Let \(y\) be its other endpoint. Replacing \(S\) by \(S\cup\{x\}\) preserves connectivity, removes only \(x\) from its old frontier, and adds \(y\) to the frontier. Repeating this operation until the set dominates gives a connected dominating set \(D\) with
+\[
+|D|\le |V(G)|-|B(S)|.
+\tag{1}\label{eq:frontier}
+\]
+In particular, for a given hub \(U\), if the exterior vertices of a connected set \(S\) are exactly \(A=S\setminus U\) and every other exterior vertex is on its frontier, it suffices to find \(|A|\) frontier vertices inside \(U\) to obtain \(|D|\le |U|\).
 
-\paragraph{Augmenting a hub.}
-For a proper hub, start with an exterior vertex $v$ and retain all components it meets. In each remaining component choose a vertex $x_i$ with an exterior neighbor $w_i$. Add $w_i$ and remove a nonroot leaf of a spanning tree of the component rooted at $x_i$. For a singleton, remove its only vertex and retain $w_i$. The retained components first give paths from every exterior vertex to $v$ with internal vertices in the new set. Each remaining component is now joined to one of those exterior vertices by its chosen attachment. The resulting set is connected and dominating, and has size at most $|U|+1$. Removed leaves are dominated by their retained parents, or by $w_i$ for singletons. This is the augmentation used in \cite[Theorem 2.1]{grauman2008}. A minimum hub can be chosen proper, since omitting one vertex always gives a hub. Since every connected dominating set is a connected hub, we obtain the stated chain.
+\emph{Augmenting a hub.} Write \(X=V(G)\setminus U\). For \(v\in X\), let \(S_v\) be the family of components of \(G[U]\) touched by \(v\) (having a neighbor of \(v\)). The hub condition means that two distinct nonadjacent exterior vertices share a touched component. Conversely, a shared component supplies the required path. Consider the connected set
+\[
+T_v=\{v\}\ \cup\bigcup_{C\in S_v} C .
+\]
+Every other exterior vertex is on the frontier of \(T_v\): it is either adjacent to \(v\), or touches a component in \(S_v\). By \eqref{eq:frontier} there is a connected dominating set of size at most \(|U|+1\). If \(X\) is empty, the same statement is immediate by taking \(D=U\). Since every connected dominating set is a connected hub, we recover the known inequalities
+\[
+h\le h_c\le\gamma_c\le h+1.
+\tag{2}\label{eq:chain}
+\]
+Call a hub \emph{hard} when no connected dominating set of size at most \(|U|\) exists. By \eqref{eq:chain} a hard hub is necessarily proper and has \(|U|=h=\gamma_c-1\). Throughout the next steps assume \(U\) is hard and disconnected, so that there are at least two components. Every component has an exterior neighbor because \(U\ne V(G)\) and \(G\) is connected.
 
-Now suppose $U$ is disconnected and $\gamma_c(G)=|U|+1$. Attaching two components missed by $v$ through the same vertex $w$ would save one added vertex, contradicting $\gamma_c(G)>|U|$. Thus
-\begin{equation}
-|S_w\setminus S_v|\le1 \qquad (v,w\notin U).
-\label{eq:one-sided}
-\end{equation}
-No component can be met by every exterior vertex. Otherwise choose $v$ meeting another component. Keep the universal component and prune one nonroot leaf (or a singleton) from that other component while augmenting as before. The universal component maintains all exterior connections and domination, so this again makes a connected dominating set of size at most $|U|$.
+\emph{Counting the components.} If \(w\ne v\) touches two components missed by \(v\), note that \(w\) is already on the frontier of \(T_v\). The connected set \(T_v\cup\{w\}\) keeps all exterior vertices other than \(v,w\) on its frontier, and gains at least two frontier vertices inside the two missed components. The bound \eqref{eq:frontier} contradicts hardness. Thus
+\[
+|S_w\setminus S_v|\le 1\quad(v,w\in X).
+\tag{3}\label{eq:contact}
+\]
+Suppose some \(v\) touches at least three components. Remove one of those components from \(T_v\), leaving at least two retained components. Every exterior vertex other than \(v\) still touches a retained component by \eqref{eq:contact}. A neighbor of \(v\) in the removed component now furnishes one additional frontier vertex in \(U\). The bound \eqref{eq:frontier} is again a contradiction, so every \(S_v\) has size at most two.
 
-Every component $P_i$ is therefore missed by some $v$. For any attachment vertex $x_i$ in $P_i$ and any spanning tree rooted there, if two nonroot leaves were available we could prune both and add just one exterior neighbor in the augmentation. This saves one vertex. Hence every such tree has at most one nonroot leaf. If a component had a vertex of degree at least three, its three incident edges could be extended to a spanning tree with at least three leaves, impossible for any root. Thus a component is a path, a singleton, or a cycle. In a cycle there is a spanning path with the attachment root internal, again impossible. In a path, every attachment root must be an endpoint. This proves that the components are threads.
+No component can be touched by every exterior vertex. If \(C\) were universal, choose \(v\) touching a different component \(C'\). The connected set \(\{v\}\cup C\) has all other exterior vertices on its frontier, and also a neighbor of \(v\) in \(C'\), again contradicting \eqref{eq:frontier}. When the component exterior neighborhoods of a minimum hub are pairwise disjoint, equality already follows from \cite[Lemma 2.2]{liu}. We exclude this case directly: suppose all \(S_v\) have size at most one. Choose \(v,w\) touching distinct components. Their contact sets are disjoint singletons, so the hub condition forces adjacency. Any other exterior vertex is adjacent to at least one of \(v,w\): nonadjacency to both would force it to touch both distinct components. The connected set \(\{v,w\}\) then has all other exterior vertices on its frontier and one neighbor in each of the two components, contradicting \eqref{eq:frontier}.
 
-\paragraph{The incidence patterns.}
-The family $\{S_v:v\notin U\}$ has empty intersection, and its union is all $r$ indices because $G$ is connected. We claim that either all its members have size at most one, or all miss at most one index. If there is an empty or full member this follows immediately from \eqref{eq:one-sided}. Otherwise the member sizes are equal or differ by one. In the mixed case every smaller member is contained in every larger member. A unique smaller member would give nonempty intersection. Two distinct smaller members therefore have union equal to every larger member, so the larger member is the full union and every member misses at most one index.
+We can now bound the number of components without classifying general set systems. There is a contact pair \(\{a,b\}\). Since neither \(a\) nor \(b\) is universal, some contact set \(B\) omits \(a\) and some contact set \(C\) omits \(b\). By \eqref{eq:contact}, \(b\in B\) and \(a\in C\). If \(B=\{b\}\), then \eqref{eq:contact} and \(b\notin C\) imply \(C=\{a\}\), and conversely. Every contact set meets \(\{a,b\}\); if it also contained an element outside that pair, it would differ in at least two elements from one of the opposite singletons. Hence all contacts are contained in the pair. In the remaining case \(B=\{b,c\}\) for \(c\notin\{a,b\}\), and \(C=\{a,c\}\) by \eqref{eq:contact}. Every contact meets all three pairs \(\{a,b\},\{b,c\},\{a,c\}\). A set of size at most two having a point outside the triple cannot do so, since the intersection of the three pairs is empty. All contacts therefore lie in \(\{a,b,c\}\). Each component is touched, so \(G[U]\) has two or three components.
 
-In the equal-size case, take distinct members $A,B$, and write $I=A\cap B$ and $J=A\cup B$. Every member either contains $I$ or is contained in $J$: if it omits an element of $I$, it must contain both elements of $J\setminus I$ by \eqref{eq:one-sided}, and then its size allows no element outside $J$. A member containing $I$ and extending outside $J$ and a member inside $J$ missing an element of $I$ cannot coexist, because their one-sided difference has size at least two. Thus either all members contain $I$, or all are contained in $J$. The empty-intersection or full-union condition yields the claim.
+\emph{The form of the components.} It remains to show that they are threads. Let \(P\) be a component and \(r\in P\) an attachment vertex, i.e. a vertex with an exterior neighbor \(w\). Choose \(v\in X\) missing \(P\), possible by the absence of universal components. In particular \(v\ne w\). For any connected \(Q\subseteq P\) containing \(r\), the set \(T_v\cup\{w\}\cup Q\) is connected: \(w\) is on the frontier of \(T_v\), and it has a neighbor \(r\) in \(Q\). All exterior vertices except \(v,w\) lie on its frontier. The frontier inside \(P\setminus Q\) therefore has at most one vertex, or \eqref{eq:frontier} would yield a connected dominating set of size at most \(|U|\).
 
-The first possibility, $|S_v|\le1$, is impossible. Choose exterior vertices $v,w$ meeting different components. They are adjacent, and every exterior vertex is adjacent to at least one of them, or is one of them. Use these two vertices as attachments to their components, pruning one vertex from each as above. In each other component prune one vertex and add one exterior attachment. Those other attachments are adjacent to $v$. The result is connected and dominating with size at most $|U|$, a contradiction.
+Here is the elementary consequence of this rooted frontier condition. In a finite connected graph \(P\), suppose every connected subset containing \(r\) has at most one frontier vertex in \(P\). If \(P\) is a singleton, it is a path. Otherwise \(r\) has exactly one neighbor \(s\) in \(P\), by applying the condition to \(\{r\}\) and using connectivity. Deleting \(r\) leaves a connected graph: no simple path between remaining vertices can pass through a vertex of degree one. Every connected subset of \(P\setminus\{r\}\) containing \(s\) satisfies the same frontier bound there, because adjoining \(r\) gives a connected subset containing \(r\) with the same frontier in the remainder. Induction shows that \(P\setminus\{r\}\) is an induced path starting at \(s\), and hence \(P\) is an induced path starting at \(r\). Apply this to any attachment vertex. No internal path vertex can be an attachment, since its two path neighbors violate the frontier bound for the singleton consisting of that vertex. There are no edges between distinct components of \(G[U]\). Thus internal path vertices have exactly two neighbors in \(G\), which proves the thread claim.
 
-We are left with the case in which every exterior vertex misses at most one component. If $r\ge4$, start with any exterior $v$. If $v$ meets all components, prune one vertex in one component. Every exterior vertex still meets an unchanged component. If $v$ misses $P_i$, augment there using an exterior attachment and prune one vertex in any other component that $v$ meets. There are at least two unchanged components, both met by $v$, and every exterior vertex meets at least one of them. They maintain domination and the connections to $v$ even after pruning. Both constructions give a connected dominating set of size at most $|U|$. Consequently $r\in\{2,3\}$.
+We also require the connected version: if a hard hub \(W\) is nonempty and connected, it is a thread. It cannot dominate, so there is \(y\notin W\) with no neighbor in \(W\). The hub condition forces \(y\) to be adjacent to every other exterior vertex. For any attachment vertex \(r\in W\) with exterior neighbor \(x\), we have \(x\ne y\). For a connected subset \(Q\subseteq W\) containing \(r\), the set \(\{x,y\}\cup Q\) is connected and all other exterior vertices are on its frontier. The same count \eqref{eq:frontier} forces the rooted frontier inside \(W\setminus Q\) to have size at most one. Since \(W\) is nonempty, proper and connected, it has an attachment vertex. The preceding rooted argument proves the connected version.
 
-\paragraph{The two tests.}
-Take a hub $U$ whose induced components are two or three threads. A connected dominating set $D$ of size at most $|U|$ must contain an exterior vertex: a set lying only in $U$ would be confined to one component and fail to dominate another. Thus any component of the intersection of $D$ with a thread reaches a thread endpoint, since no internal vertex has an exterior neighbor. The omitted vertices of that thread form one interval. An interval of three or more would have an internal vertex with both neighbors omitted, contradicting domination. Hence the first test asks exactly whether $\gamma_c(G)\le |U|$.
+\emph{The two tests.} To finish the equivalence, let \(U\) be any hub with two or three thread components. A connected dominating set \(D\) cannot be contained in \(U\), since a connected subset of \(U\) lies in one component and cannot dominate another. In the linear order along a thread, no retained vertex can lie between two omitted ones. Indeed, the part of \(D\) between two such omitted vertices could not be connected in \(G[D]\) to a vertex outside that interval: internal thread vertices have no neighbors except their consecutive path neighbors. Hence the omitted vertices form one interval, possibly empty. If it has length at least three, its middle internal vertex is not dominated, because the two neighbors are also omitted. The interval has length at most two. In addition,
+\[
+|D|\le |U|\quad\Longleftrightarrow\quad |D\setminus U|\le |U\setminus D|.
+\]
+Consequently the first test succeeds exactly when there is a connected dominating set of size at most \(|U|\).
 
-If the first test fails, the chain gives $\gamma_c(G)=|U|+1$ and $h(G)=|U|$. A connected hub $W$ of size $|U|$ would not dominate. A vertex $y$ undominated by $W$ is adjacent to every other vertex outside $W$ by the hub property. Choose any exterior neighbor $x$ of $W$ and root a spanning tree of $G[W]$ at a neighbor of $x$ in $W$. Two nonroot leaves could be removed and replaced by $x,y$ to yield a connected dominating set of size $|W|$. As in the preceding spanning-tree argument, the impossibility of this replacement shows that $W$ is a thread. Thus the second test, after the first fails, asks exactly whether $h_c(G)=h(G)$. Conversely, if $h<h_c$, every minimum hub is disconnected and satisfies $\gamma_c=h+1$, so by the component analysis it is a candidate and both tests fail. This completes the characterization.
+If the first test fails, \(U\) is hard, hence \(|U|=h=\gamma_c-1\) by \eqref{eq:chain}. A connected hub of size \(|U|\), if one exists, is also hard, and is nonempty because \(U\) has at least two components. It must be a thread by the connected version of the argument. Conversely, a thread which is a hub of order \(|U|\) is such a connected hub. Thus the second test, when the first fails, succeeds exactly when \(h_c=h\). If both fail, \(h<h_c\). Conversely, if \(h<h_c\), every minimum hub is nonempty, disconnected, and hard by \eqref{eq:chain}; the component theorem applies, and neither test can succeed. This proves the equivalence.
 
-\paragraph{Sharpness of three threads.}
-Take independent centers $c_1,c_2,c_3$ and independent classes $A_1,A_2,A_3$ of size at least two, with each vertex of $A_i$ adjacent precisely to the other two centers. The three centers form a hub, and this is the only hub of size at most three. With no selected center, two exterior leaves have no path through the selected vertices. With only $c_j$ selected, any exterior leaf in $A_j$ has no selected neighbor and cannot reach another exterior leaf. If all of $A_j$ is selected, those leaves use both remaining places and neither joins $c_j$. Then a missing center $c_i$ cannot reach an exterior leaf in $A_i$, since that leaf's only selected neighbor is $c_j$. With $c_j,c_k$ selected and $c_i$ missing, the path from $c_i$ to an exterior vertex of $A_i$ requires a selected leaf outside $A_i$. But exterior leaves of $A_j$ and $A_k$ can communicate only if the two selected centers are joined by a selected leaf of $A_i$. Thus the minimum hub has three components, and $h=3<h_c=4$.
+\emph{Sharpness.} Walsh \cite[p.~118]{walsh} gives the 3-cube as a graph with \(h=3<h_c=4\). To show that three components are in fact necessary in our characterization, take three independent center vertices \(c_1,c_2,c_3\) and an independent union of leaf classes \(A_1,A_2,A_3\), each of size at least two. A leaf in \(A_i\) is adjacent to the other two centers, and to no other vertices. This graph is connected, and the three centers form a hub: distinct leaves have a common neighboring center. They are the only hub of size at most three. To see this, note that at least three leaves remain exterior for any set of size at most three, and every exterior leaf of a hub must therefore have a selected neighboring center, to reach another exterior leaf. This rules out a set with no center. With only one selected center \(c_j\), every leaf of \(A_j\) must be selected. The size bound then forces the set to consist of \(c_j\) and the two leaves of \(A_j\). These selected vertices are independent. If \(i\ne j\), the missing center \(c_i\) cannot reach an exterior leaf of \(A_i\) via that independent set: its selected neighbors are leaves, whereas that leaf's sole selected neighbor is \(c_j\). With two selected centers \(c_j,c_k\) and missing center \(c_i\), every class has an exterior leaf, since at most one leaf is selected. A path from \(c_i\) to an exterior leaf of \(A_i\) requires a selected leaf of a different class. But a path between exterior leaves in \(A_j,A_k\) requires the selected centers to be joined by a selected leaf in \(A_i\). A single selected leaf cannot meet both requirements. Thus all three centers must be selected. They form a disconnected minimum hub with three singleton components, and \eqref{eq:chain} yields \(h=3<h_c=4\).
 
-\paragraph{Recognition.}
-A thread of order at least two is enumerated by choosing a directed first edge and an ending position while following the unique continuation at each degree-two internal vertex; retain only induced paths. Thus the path families are polynomial in number. The first test involves at most six deleted and six added vertices, and the second ranges only over individual threads. This gives a polynomial-time recognition test for the equality, without computing either optimum.
+\emph{Recognition.} Finally, put \(n=|V(G)|\) and suppose that the graph is given explicitly, for instance by its adjacency matrix. Enumerate threads by choosing a starting vertex, a second vertex (for a singleton it may repeat the first), and a length between one and \(n\). At each step follow the neighbor of the current vertex other than the preceding vertex, taking the first available in a fixed ordering of \(V(G)\) and rejecting an incomplete sequence. Retain only sequences without repetitions whose edges are exactly the consecutive pairs, and for which each internal vertex has no neighbor outside the sequence. Every thread appears: at each internal vertex the next neighbor is uniquely determined. There are at most \(n^3\) thread candidates and at most \(n^9\) unions of three candidates, allowing repeats to include the two-component case. For each such union, check that it is a hub and has the required thread components. There are at most six omitted vertices and six added vertices to examine in the first test; all subsets of size at most six are represented by six entries from \(V(G)\) together with a blank symbol, so there are at most \((n+1)^6\) possibilities of each kind. It is equivalent to test all these small edits, retaining the addition/deletion size budget and checking connected domination: the interval restriction holds automatically for a successful edit by the preceding argument. The second test ranges over the individual thread candidates. Connectedness and domination are tested by ordinary graph traversal and adjacency checks. To test the hub property, find the induced components and check the contact condition for every exterior pair. All enumerations and tests have polynomial size. The equality criterion therefore recognizes \(h=h_c\) in polynomial time.
+\end{proof}
+
+\section*{Verification}
+The \slopformalization{2406d1f2db77d62e357df9df42e49398286a5f47}{graph-theory/west-hub-equality} verifies the equivalence and minimum-hub assertion, sharp family and soundness, completeness and cardinality bounds of the candidate enumerations. It uses actual graph paths, induced connectivity, degrees and attained minima on arbitrary finite connected simple graphs, including the complete-graph convention. Polynomial running time uses ordinary traversal costs; no certified executable or machine-level time bound is claimed. All 17 modules were independently replayed successfully. The 18 reported declarations use only standard Lean axioms, with no additional mathematical assumptions.
 
 \section*{AI Usage}
-OpenAI Dot derived the contact-set restriction and bounded-path characterization, wrote the proof, and compared its formulation with the earlier hub-number literature.
+OpenAI Dot developed the component restriction and bounded-path criterion, simplified the proof by frontier counting, and implemented the Lean formalization. Alexey Kravatskiy directed and curated the work.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot analysis independently checked the full 2007 scope, simultaneous pruning and singleton cases, the incidence-family classification, and both directions of the two-test characterization.
-\bibliographystyle{plain}
+Separate AI reviewers checked the source question, mathematical proof, literature and formal correspondence, and independently replayed Lean. This is not human peer review.
+
+\section*{Revision history}
+The \slopprevious{4fa237fe6921d0857005c51b4dde756928ca0791}{graph-theory/west-hub-equality}{previous version} used spanning-tree pruning and a broader contact-family argument. We use frontier counting, direct contact pairs and rooted induction to match the formal proof. The conclusions are unchanged; earlier terminology and restricted-class results are now credited.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
