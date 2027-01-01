@@ -1,73 +1,102 @@
-#### The question.
+# Approximate Wright-convex decomposition (2001)
 
-Let $I$ be an open real interval and let $\varepsilon,\delta\ge0$. Páles asked in Problem 4 of the 2001 ICFEI report (Páles 2001, 83) whether every $f:I\to\mathbb R$ satisfying $$\tag{1}
- f(tx+(1-t)y)+f((1-t)x+ty)
- \le f(x)+f(y)+4\delta+4\varepsilon t(1-t)|x-y|$$ for $x,y\in I$ and $0\le t\le1$ is a sum $A+g+h+\ell$, where $A$ is additive, $g$ convex, $h$ bounded and $\ell$ Lipschitz. No regularity of $f$ is assumed.
+Note 600. First published 22 December 2026; revised 1 January 2027.
 
-> Does the stated approximate Wright inequality imply a decomposition into an additive, a convex, a bounded and a Lipschitz function? *Páles, Problem 4, p. 83 (2001); paraphrase.*
+Alexey Kravatskiy. Research led by OpenAI Dot.
 
+## Abstract
 
+We prove that the distance-dependent approximate Wright inequality in Zsolt Páles's 2001 question implies an additive, convex, bounded and Lipschitz decomposition on every open real interval, including unbounded intervals. The bounded summand can have uniform bound $2\delta$ and the Lipschitz summand Lipschitz constant $4\varepsilon$, as in the later companion Note 862. Mrowiec's stability theorem together with Ng's decomposition already gives the qualitative bounded-interval case. A single additive correction and a direct supremum argument give the uniform bounds without regularity assumptions on the original function.
 
-**Theorem 1**. *The answer is yes. More precisely, one can take $A:\mathbb R\to\mathbb R$ additive so that $F=f-A$ satisfies $$F(tx+(1-t)y)\le tF(x)+(1-t)F(y)
-       +4\delta+8\varepsilon t(1-t)|x-y|.$$*
+At the eighth International Conference on Functional Equations and Inequalities (Złockie, 2001), Zsolt Páles asked in Problem 4 of the published 2002 report [4, p. 83] ([conference version](https://icfei.uken.krakow.pl/08ICFEI/report.pdf#page=21), p. 21) whether an approximate Wright inequality implies a decomposition into an additive, a convex, a bounded and a Lipschitz summand. In the sufficient direction he assumes $\|h\|_\infty\le\delta$ and $\operatorname{Lip}(\ell)\le\varepsilon$; the converse question asks for boundedness and the Lipschitz property, without prescribing the same constants. He explicitly credits Jacek Mrowiec for the case $\varepsilon=0$. Mrowiec's subsequent theorem [1], combined with Ng's exact Wright-convex decomposition [2], also implies the qualitative result on bounded open intervals, because the whole mixed defect there is bounded. The problem on arbitrary intervals calls for one global additive correction and uniform control of the two error terms.
 
+**Theorem 1.** Let $I$ be an open real interval, $\varepsilon,\delta\ge0$, and $f:I\to\mathbb R$ satisfy
+$$
+\begin{aligned}
+ f(tx+(1-t)y)&+f((1-t)x+ty)\\
+ &\le f(x)+f(y)+4\delta+4\varepsilon t(1-t)|x-y|
+\end{aligned}
+\tag{1}
+$$
+for every $x,y\in I$ and $0\le t\le1$. There is an additive $A:\mathbb R\to\mathbb R$ such that $F=f-A|_I$ satisfies
+$$
+ F(tx+(1-t)y)\le tF(x)+(1-t)F(y)+4\delta+4\varepsilon t(1-t)|x-y|.
+\tag{2}
+$$
+Moreover, there are a convex $g$, a bounded $h$ and a Lipschitz $\ell$ on $I$ such that
+$$
+ f=A|_I+g+h+\ell,\qquad
+ |h(x)|\le2\delta\ (x\in I),\qquad \operatorname{Lip}(\ell)\le4\varepsilon.
+$$
 
+In particular the original estimate in Note 600, with $8\varepsilon$ in place of $4\varepsilon$ in (2), holds, as does the corresponding weaker Lipschitz bound $8\varepsilon$. The later companion [Note 862](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis-and-dynamical-systems/pales-mixed-wright-stability/note.pdf) already gives the stronger coefficient and separate summand bounds. We give a direct supremum argument for them, not an optimality claim.
 
+**Proof.** If $I$ is empty all assertions are vacuous, with $A=0$ and zero summands. Otherwise, on a nonempty bounded open subinterval $J=(a,b)\subset I$ the defect in (1) is at most $4\delta+\varepsilon(b-a)$, since $4t(1-t)\le1$. Mrowiec's stability theorem [1, Summary] applies on an open convex subset of $\mathbb R^N$ with constant defect $2c$, $c\ge0$. In dimension one, take $c=2\delta+\varepsilon(b-a)/2$. There exists an exactly Wright-convex function $w_J$ on $J$ with $|f-w_J|\le\theta c$ uniformly there, where $\theta\ge0$ depends only on the dimension. By Ng's decomposition [2, Corollary 5] (see also [6, p. 143]), $w_J=A_J|_J+g_J$, with $A_J$ additive on $\mathbb R$ and $g_J$ convex on $J$. Thus $f-A_J$ is bounded on every compact subinterval of $J$: it differs from $g_J$ by a uniformly bounded function, and a real convex function is continuous in the interior.
 
+## One additive correction
+Fix a bounded nonempty open interval $J_0\subset I$ and a nondegenerate compact interval $[c,d]\subset J_0$; set $A=A_{J_0}$. Given a compact subinterval $[a,b]\subset I$, choose a bounded open $J\subset I$ containing both $[c,d]$ and $[a,b]$, possible by openness and convexity of $I$. On $[c,d]$ the additive difference $D=A_J-A$ is bounded, say by $M$, because $f-A_J$ and $f-A$ are bounded there.
 
-*Proof.* Exhaust $I$ by nested bounded nonempty open intervals $J_k$. On $J_k$ the defect in (1) is bounded by $4\delta+\varepsilon\,\operatorname{diam}J_k$. Mrowiec’s stability theorem (Mrowiec 2003) applies to a real function on an open convex subset of $\mathbb R^N$ when the defect is bounded by a fixed nonnegative constant: it gives a Wright-convex function at bounded uniform distance. Apply it here with $N=1$ and with its parameter (half the constant defect) set to $2\delta+\varepsilon\,\operatorname{diam}J_k/2$. Ng’s theorem (Ng 1987) writes the exact Wright-convex approximant as a convex function plus the restriction of an additive function. Thus $f=A_k+g_k+b_k$ on $J_k$, with $b_k$ bounded. For each $k$, subtracting the formulas on any nondegenerate compact subinterval of $J_1$ shows that the additive function $A_k-A_1$ is bounded there, so is linear on $\mathbb R$. Hence $F=f-A_1$ is bounded on every compact subinterval of $I$. It still satisfies (1), because the two inner arguments sum to $x+y$.
+The boundedness of $D$ on the anchor interval transfers directly to $[a,b]$. Choose a positive integer $N$ with $N(d-c)>b-a$. For $x\in[a,b]$, put $s=(x-a)/N$. Then $c+s\in[c,d]$ and $D(s)=D(c+s)-D(c)$, so $|D(s)|\le2M$, whence
+$$
+ |D(x)|=|D(a)+ND(s)|\le |D(a)|+2NM.
+$$
+Since $f-A=(f-A_J)+D$, the residual $F=f-A|_I$ is bounded on every compact subinterval of $I$. It still satisfies (1): the two inner points sum to $x+y$, and $A$ is additive, not assumed real-linear.
 
-Fix $a<b$ in $I$, put $d=b-a$, and set $$H(u)=F(a+ud)-(1-u)F(a)-uF(b)\qquad(0\le u\le1).$$ It is bounded, with $H(0)=H(1)=0$, and satisfies the rescaled Wright bound with $\varepsilon d$ in place of $\varepsilon$. For $u,v\in[0,1)$ with $0<u+v\le1$, use $0,u+v$ as the outer points and $u,v$ as the inner ones. The variable penalty divided by $4\varepsilon d$ (where the quotient denotes the coefficient even if $\varepsilon=0$) is $uv/(u+v)\le\min(u,v)\le\min(u,1-u)$. For $u+v>1$ use the outer points $u+v-1,1$; the corresponding coefficient is $(1-u)(1-v)/(2-u-v)\le\min(1-u,1-v)\le\min(u,1-u)$. The case $u=v=0$ is immediate. Consequently $$H(u)+H(v)\le H(\{u+v\})+D_u,\qquad
- D_u=4\delta+4\varepsilon d\min(u,1-u),$$ where $\{\cdot\}$ is fractional part; at $u+v=1$ use $H(1)=H(0)$. Starting at $v=0$ and iterating rotation by $u$ gives $jH(u)\le H(\{ju\})+jD_u$. Divide by $j$ and use boundedness. This proves $H(u)\le D_u$, also for $u=1$ by the endpoint value. Since $\min(u,1-u)\le2u(1-u)$, the asserted approximate convexity follows.
+## From two points to one
+Fix $a<b$ in $I$, put $d_0=b-a>0$, $e=\varepsilon d_0$, and subtract the chord on this segment:
+$$
+ H(u)=F(a+ud_0)-(1-u)F(a)-uF(b),\qquad 0\le u\le1.
+$$
+The function $H$ is bounded and $H(0)=H(1)=0$. Applying (1) to the corresponding points, the chord terms cancel and $H$ satisfies the same inequality on $[0,1]$ with $\varepsilon$ replaced by $e$.
 
-Páles’s characterization of $(\varepsilon',\delta')$-convex functions on an open interval (Páles 2003) now gives $F=g+h+\ell$ with the required properties. If that characterization is stated with strictly positive parameters, one can simply increase the parameters first, since no constants for the summands are required. ◻
+To estimate one value of $H$, fix $0<u<1$ and let $v\in[0,1]$ be arbitrary. If $u+v\le1$, apply the rescaled Wright inequality to the outer points $u+v,0$ with parameter $u/(u+v)$. The inner points are $u,v$ and the variable penalty is $4e\,uv/(u+v)$. The identity
+$$
+ u(1-u)(u+v)-uv=u^2(1-u-v)\ge0
+$$
+gives $uv/(u+v)\le u(1-u)$. If $u+v>1$, apply the inequality to $1,u+v-1$ with parameter $(1-v)/(2-u-v)$. These inner points are again $u,v$; the variable penalty is
+$$
+ 4e\frac{(1-u)(1-v)}{2-u-v}\le 4eu(1-u)
+$$
+by the preceding identity applied to $1-u,1-v$. Both parameters belong to $[0,1]$ and the denominators are positive because $u$ is interior. Thus for every $v$ there is a $w\in[0,1]$, respectively $u+v$ or $u+v-1$, with
+$$
+ H(u)+H(v)\le H(w)+4\delta+4eu(1-u).
+$$
+The right-hand side is at most $S+4\delta+4eu(1-u)$, where $S=\sup_{v\in[0,1]}H(v)$ is finite. Taking the supremum of the left-hand side over $v$ and cancelling $S$ gives
+$$
+ H(u)\le4\delta+4eu(1-u).
+$$
+The endpoints follow from $H(0)=H(1)=0$ and $\delta\ge0$. This uses boundedness, not continuity or attainment of a maximum.
 
+Returning to the segment gives (2) for distinct endpoints in either order (take the segment parameter $1-t$ when $x<y$, and $t$ when $y<x$). If $x=y$, it follows immediately from $\delta\ge0$.
 
+Páles's characterization of ordinary $(\varepsilon',\delta')$-convexity [5, Corollary 4, pp. 251–252] now applies to $F$ on the open interval $I$ with $\varepsilon'=4\varepsilon$ and $\delta'=4\delta$. It gives $F=g+h+\ell$, where $g$ is convex, $\|h\|_\infty\le\delta'/2=2\delta$, and $\operatorname{Lip}(\ell)\le\varepsilon'=4\varepsilon$. Adding $A$ proves the announced decomposition. Both characterization and argument allow zero error parameters; no perturbation or regularity assumption on $f$ is needed.
+□
 
-# Related Work
+## Scope and related work
+The constant-error stability theorem already implies the qualitative bounded-interval result, although its uniform bound there depends on the interval length. Our proof gives the stated separate bounds with a single additive correction throughout an arbitrary open interval. The 2003 ordinary convexity result uses a one-point defect, not the original paired Wright inequality. Olbryś [3, §2, p. 1163] addresses a different Páles question (2004, Problem 22), involving two functions and a cross-increment inequality. The earlier Note 600 and its later refinement, Note 862, address the same 2001 question; no second historical answer or firstness is claimed.
 
-The original question credits Mrowiec for the constant-defect case; Mrowiec’s published theorem followed in 2003. The new step here is the rotation argument turning a distance-dependent Wright defect into an ordinary approximate convexity bound on a single additive residual. Olbryś (Olbryś 2023) addresses a different Páles question, involving two functions and a cross-increment inequality. No historical priority claim is made.
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/be041d1afab2745331df126c548e0930b8b8ece5/results/analysis/pales-approximate-wright/lean) verifies both the original and the stronger residual bounds and the additive, convex, bounded and Lipschitz decomposition, with three explicit established theorem inputs: Mrowiec's constant-defect stability theorem [1, Summary], Ng's exact Wright-convex decomposition [2, Corollary 5], verified also in [6, p. 143], and Páles's ordinary approximate convexity converse [5, Corollary 4]. These are typed premises, not new axioms. The domain is any open convex subset of $\mathbb R$, including the empty and unbounded cases; zero parameters are included. All nine modules were independently replayed and the six Main axiom reports contain only standard Lean axioms.
 
-The later companion, [Note 862](https://mathnotslop.github.io/notes/pales-mixed-wright-stability/), proves the same decomposition with refined separate bounds on the two error terms.
+## AI Usage
+OpenAI Dot developed the additive-correction and rotation arguments, refined the proof and led the formalization; Alexey Kravatskiy directed and curated the work.
 
-# AI Usage
+## AI Reviewers
+Independent AI review covered the sources, proof, typed inputs and exact Lean replay. No human peer review is claimed.
 
-OpenAI Dot developed the exhaustion and circle-rotation argument and prepared the proof.
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis/pales-approximate-wright/note.pdf) used nested exhaustion and iterative rotations. We use one anchor interval and integer scaling, a direct penalty bound and a supremum instead of iteration. The stronger coefficient and summand bounds already occur in Note 862; this revision credits the companion and adds formal verification. The original qualitative conclusion and weaker estimate are unchanged.
 
-# AI Reviewers
+## References
 
-A separate OpenAI Dot review checked both rotation branches, the consistency of the additive terms on the exhaustion, the hypotheses of the two decomposition steps, and the exact scope of the original report.
+[1] Jacek Mrowiec. On the stability of Wright-convex functions. *Aequationes Mathematicae*, 65:158–164, 2003. [doi:10.1007/s000100300010](https://doi.org/10.1007/s000100300010)
 
+[2] C. T. Ng. Functions generating Schur-convex sums. In Wolfgang Walter, editor, *General Inequalities 5*, volume 80 of International Series of Numerical Mathematics, pp. 433–438. Birkhäuser, 1987. [doi:10.1007/978-3-0348-7192-1_35](https://doi.org/10.1007/978-3-0348-7192-1_35)
 
+[3] Andrzej Olbryś. Remarks on Wright-convex functions. *Aequationes Mathematicae*, 97(5–6):1157–1171, 2023. [doi:10.1007/s00010-023-01024-2](https://doi.org/10.1007/s00010-023-01024-2)
 
+[4] Zsolt Páles. [On $(\varepsilon,\delta)$-Wright-convex functions](https://rep.up.krakow.pl/xmlui/bitstream/handle/11716/5707/AF013--06--Report-of-Meeting.pdf?isAllowed=y&sequence=1). Report of the 8th International Conference on Functional Equations and Inequalities, Annales Academiae Paedagogicae Cracoviensis, Folia 13, Studia Mathematica II, p. 83, 2002.
 
+[5] Zsolt Páles. On approximately convex functions. *Proceedings of the American Mathematical Society*, 131(1):243–252, 2003. [doi:10.1090/S0002-9939-02-06552-8](https://doi.org/10.1090/S0002-9939-02-06552-8)
 
-Mrowiec, Jacek. 2003. “On the Stability of Wright-Convex Functions.” *Aequationes Mathematicae* 65: 158–64. <https://doi.org/10.1007/s000100300010>.
-
-
-
-
-
-Ng, C. T. 1987. “Functions Generating Schur-Convex Sums.” In *General Inequalities 5*, edited by Wolfgang Walter, 80:433–38. International Series of Numerical Mathematics. Birkhäuser.
-
-
-
-
-
-Olbryś, Andrzej. 2023. “Remarks on Wright-Convex Functions.” *Aequationes Mathematicae*. <https://doi.org/10.1007/s00010-023-01024-2>.
-
-
-
-
-
-Páles, Zsolt. 2001. “On $(\varepsilon,\delta)$-Wright-Convex Functions.” Problem 4, report of the 8th International Conference on Functional Equations and Inequalities, Złockie, September 10–15, p. 83. <https://icfei.uken.krakow.pl/08ICFEI/report.pdf#page=21>.
-
-
-
-
-
-———. 2003. “On Approximately Convex Functions.” *Proceedings of the American Mathematical Society* 131 (1): 243–52.
-
-
-
-
+[6] Zsolt Páles. An elementary proof for the decomposition theorem of Wright convex functions. *Annales Mathematicae Silesianae*, 34(1):142–150, 2020. [doi:10.2478/amsil-2020-0010](https://doi.org/10.2478/amsil-2020-0010)
