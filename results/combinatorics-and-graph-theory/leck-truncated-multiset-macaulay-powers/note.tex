@@ -1,42 +1,85 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\geometry{top=0.85in,bottom=0.85in,left=1in,right=1in}
-\slopcredit{Research led by OpenAI Dot}
-\title{Cartesian Powers of Truncated Multiset Lattices Need Not Be Macaulay}
+\usepackage{xcolor}
+\def\slopnotenumber{1182}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdftitle={Cartesian powers of truncated multiset lattices need not be Macaulay (2001)},pdfauthor={Alexey Kravatskiy}}
+\title{Cartesian powers of truncated multiset lattices\\need not be Macaulay (2001)}
 \author{Alexey Kravatskiy}
-\date{24 December 2026}
-\begin{document}\maketitle
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 24 December 2026; revised 1 January 2027}
+\begin{document}
+\maketitle
 \begin{abstract}
-We disprove the universal conjecture in Leck's 2001 preprint (Problem 10). The rank-$k$ singleton minimizing the next-rank upward shadow can never minimize the top-rank upward shadow when $2\le k\le n-2$. A related obstruction applies to powers when $k=n-1$. Already the fourfold product of three-element chains with its all-positive filter removed is not Macaulay.
+We prove that Leck's conjectured multiset extension of his theorem on truncated Boolean lattices fails. Let \(P(n,k)\) be the poset of integer vectors in \([0,k]^n\) having at least one zero, with coordinatewise order. For \(2\le k\le n-2\), no positive Cartesian power of \(P(n,k)\) is Macaulay; for \(k=n-1\ge2\), the same holds for powers of exponent at least two. The obstruction is that the same singleton cannot minimize its next-rank and top-rank upward shadows.
 \end{abstract}
-\section{Leck's question}
-Let $P(n,k)=[0,k]^n\setminus F(1_n)$, where $[0,k]$ is an integer chain, ordered coordinatewise, and $F(1_n)$ is the all-positive filter. Leck \cite[Problem 10, p.~11]{leck} asks whether all Cartesian powers $P(n,k)^m$ are Macaulay, proposing this as a multiset extension of the preceding Boolean theorem. The source is the Rostock preprint from October 2001; its journal version appeared in 2003. We refute the universal yes/no conjecture rather than classify every parameter pair.
-\par
-A Macaulay order has the property that each rank's initial segments minimize their lower one-step shadows at a fixed cardinality, and those shadows are again initial segments. We use only this definition.
-\section{Simultaneous shadow minimizers}
-\paragraph{Lemma.} In a finite graded Macaulay poset, a last element of any given rank must minimize the number of supersets separately in every higher rank.
-\paragraph{Proof.} Repeated application of one-step shadow minimality and nesting of initial segments shows that the lower shadow into any earlier rank of an initial segment is an initial segment of minimum cardinality. For $r<s$ and a subset $A$ of rank $r$, let $Y$ be all elements of rank $s$ not above $A$. Its rank-$r$ lower shadow is disjoint from $A$, so has size at most $|P_r|-|A|$. Replace $Y$ by the initial segment of the same cardinality; its lower shadow is an initial segment of no greater size. It is disjoint from the final rank-$r$ segment of size $|A|$. Hence that final segment has no larger upward shadow in rank $s$ than $A$. Apply this to singletons, with the same last element for every $s$.
-\section{Two families of counterexamples}
-\paragraph{Theorem.} The following hold.
-\begin{enumerate}
-\item If $2\le k\le n-2$, then $P(n,k)^m$ is not Macaulay for any $m\ge1$.
-\item If $k=n-1\ge2$ and $m\ge2$, then $P(n,k)^m$ is not Macaulay.
-\end{enumerate}
-\paragraph{Proof.} A point has $mn$ coordinates grouped into $m$ blocks. An immediate upward move is possible at a coordinate unless it is saturated at $k$ or it is the sole zero of its block. Top elements in each block have one zero and all other entries $k$. Thus if the block support sizes are $s_j$, the number of top supersets is
+
+Let \(P(n,k)=[0,k]^n\setminus F(1_n)\), where \([0,k]\) is the integer chain, the order is coordinatewise, and \(F(1_n)\) is the principal filter of \((1,\ldots,1)\). Equivalently, every vector in \(P(n,k)\) has at least one zero. In his 2001 preprint, Leck proposes this construction as a multiset extension of his Boolean theorem. Denoting this poset by \(P\), he asks:
+\begin{slopquestion}
+Decide whether the cartesian power \(P^m\) is a Macaulay poset for all \(m\ge1\).
+\slopquestionsource{Uwe Leck, \href{https://www.math.uni-rostock.de/math/pub/preprints/preprint/2001/pre01_06.pdf\#page=11}{Problem 10, p.~11} (2001); journal version \cite{leck}.}
+\end{slopquestion}
+We refute the universal affirmative conjecture rather than classify all the remaining parameters.
+
+\begin{theorem}
+If \(2\le k\le n-2\), then \(P(n,k)^m\) is not Macaulay for every \(m\ge1\). If \(k=n-1\ge2\), then \(P(n,k)^m\) is not Macaulay for every \(m\ge2\). In particular, \(P(4,2)\) itself (one factor) is a counterexample.
+\end{theorem}
+
+Recall Leck's definition \cite[preprint p.~2, conditions (2)--(3)]{leck}: a Macaulay order is an auxiliary total order such that within each rank its initial segments minimize the lower one-step shadow at every prescribed cardinality, and those shadows are again initial segments in the preceding rank. A shadow here consists of the comparable elements in the indicated rank. We first derive the necessary condition that will be violated.
+
+\begin{lemma}
+In a finite ranked Macaulay poset, the last element of any given nonempty rank minimizes the number of its supersets in every higher rank simultaneously.
+\end{lemma}
+\begin{proof}
+Iterating the one-step property shows that the lower shadow into any earlier rank of an initial segment is initial and has minimum cardinality. Indeed, if an initial segment \(I\) and a set \(A\) in the same rank satisfy \(|I|\le |A|\), select an equal-cardinality subset of \(A\). The one-step shadow of \(I\) is initial and no larger than the shadow of that subset, hence no larger than the shadow of \(A\). Apply this in each successive lower rank; ranked intervals permit every intermediate rank.
+
+Fix levels \(r<s\), a point \(x\) in level \(r\), and the last point \(z\) in level \(r\). Let \(B\) be the set of points of level \(s\) not above \(x\). Its lower shadow in level \(r\) omits \(x\), so has size strictly less than the whole level. Replace \(B\) by the initial segment of the same size. Its lower shadow in level \(r\) is initial and no larger; it therefore omits \(z\). Consequently the replacement is a subset of the points of level \(s\) not above \(z\). Taking complements proves the required inequality, with the same \(z\) for all \(s\).
+\end{proof}
+This is the elementary iterated singleton case of Macaulay duality; see Leck \cite[preprint Proposition~1, p.~3]{leck} and the later account of Bezrukov's dual lemma \cite[Lemma~2.2.4, p.~9]{kuz}. Leck himself uses a last-element argument in the truncated Boolean theorem (preprint p.~10).
+
+\begin{proof}[Proof of Theorem 1]
+A point \(x\) of \(P(n,k)^m\) has \(mn\) integer coordinates arranged in \(m\) blocks of size \(n\), each with at least one zero. The rank \(r(x)\) is the sum of its entries. Every coordinatewise interval admits steps increasing one coordinate by one: intermediate vectors below its upper endpoint retain a zero in every block. Thus the usual sum of the entries is the rank, and the upward one-step shadow is obtained precisely by legal single-coordinate increments.
+
+An increment is blocked exactly when its coordinate is already saturated at \(k\), or it is the sole zero of its block. Distinct legal increments give distinct upward neighbors. Let \(s_j\) be the number of nonzero entries in block \(j\), and \(S=\sum_j s_j\). The maximum rank is \(R_{\max}=m(n-1)k\). Because \(k>0\) in the theorem, a top-rank point has exactly one zero in each block and \(k\) at all other coordinates. Such a point lies above \(x\) precisely when the chosen zero in every block was a zero of \(x\). Consequently the number of top-rank supersets of \(x\) is
+\begin{equation}
+ U_{\max}(x)=\prod_{j=1}^m(n-s_j).
+\end{equation}
+There are two useful consequences of the support count. First, \(S\le r(x)\); more precisely, \(r(x)-S\) is the number of units above the first unit in all nonzero coordinates. A saturated coordinate thus gives
+\begin{equation}
+ S\le r(x)-(k-1).
+\end{equation}
+Second, for \(S\le n\),
+\begin{equation}
+ \prod_{j=1}^m(n-s_j)\ge (n-S)n^{m-1}.
+\end{equation}
+For \(m=1\) this is equality. For further factors use \((n-a)(n-b)=n(n-a-b)+ab\ge n(n-a-b)\) when \(a+b\le n\), taking \(a\) to be the accumulated support and \(b\) the next support. Inductively all partial supports are at most \(n\), proving (3). Equivalently, (3) is the elementary union bound on the forbidden choices of zeros.
+
+\medskip\par\textit{The range \(2\le k\le n-2\), \(m\ge1\).} Work at rank \(k\), which is strictly below \(R_{\max}\). No block has a sole zero: such a block would already contribute at least \(n-1>k\) to the rank. The vector with one coordinate \(k\) and all others zero blocks the saturated coordinate, and hence has only \(mn-1\) immediate upward neighbors. In contrast, a vector without a saturated coordinate has all \(mn\) increments available. Any immediate-shadow minimizer must therefore have a saturated coordinate. By (2) it satisfies \(S\le1\), so (1)--(3) give a top-rank shadow of size at least \((n-1)n^{m-1}\).
+
+But the rank-\(k\) vector with \((k-1,1,0,\ldots,0)\) in one block and zeros in all other blocks is legal because \(k\ge2\) and \(n\ge4\). It has top-rank shadow \((n-2)n^{m-1}\), strictly smaller than the preceding bound. Thus an immediate-shadow minimizer cannot also minimize the top-rank shadow, contradicting Lemma~1.
+
+\medskip\par\textit{The range \(k=n-1\ge2\), \(m\ge2\).} Use rank \(R=2n-3\), again strictly below \(R_{\max}\). At this rank there cannot be two blocks with a sole zero, because their support would be at least \(2(n-1)>R\). In the absence of a saturated coordinate there is therefore at most one blocked increment. On the other hand, the vector with entries
 \[
- \prod_{j=1}^m(n-s_j).
+ (k,\underbrace{1,\ldots,1}_{n-2},0)
 \]
-\par
-For $2\le k\le n-2$, consider rank $k$. A pure vector $ke_i$ has immediate upward degree $mn-1$. Every non-pure vector has no saturated coordinate and no block with a sole zero, so its degree is $mn$. These pure vectors are the only immediate minimizers, yet they have $(n-1)n^{m-1}$ top supersets. The rank-$k$ vector with coordinates $(k-1,1,0,\ldots,0)$ in one block and all others zero has only $(n-2)n^{m-1}$. No simultaneous singleton minimizer exists, contradicting the lemma. In particular $n=4,k=2,m=1$ is a counterexample.
-\par
-For $k=n-1\ge2$, $m\ge2$, use rank $R=2n-3$. Support profiles satisfy $0\le s_j\le n-1$ and $\sum s_j\le R$. The product $\prod(n-s_j)$ is minimized over this relaxation only by permutations of $(n-1,n-2,0,\ldots,0)$. Indeed the sum must be $R$, since otherwise increasing a nonsaturated support lowers the product. For $0<a\le b<n-1$, moving one support unit from $a$ to $b$ lowers their pair product, as
-\[
- (n-a+1)(n-b-1)-(n-a)(n-b)=a-b-1<0.
-\]
-So the minimum is attained only at the stated profile, which is realized by all ones on the support. Every actual top-shadow minimizer therefore has this profile and all nonzero entries one. It has one block with a sole zero, no saturated entries, and immediate degree $mn-1$. But the same-rank vector $(k,1,\ldots,1,0)$ in one block, with $n-2$ ones, has one saturated coordinate and one sole zero and degree $mn-2$. Again the lemma is contradicted.
-\section{Scope and prior work}
-The singleton lemma is an elementary consequence of the Macaulay duality discussed in \cite[Lemma 2.2.4]{kuz}, credited there to Bezrukov (1994). The negative result concerns precisely the multiset extension conjectured by Leck. The positive Boolean case $k=1$ and two-chain spider case $n=2$ mentioned directly after Problem 10 are unaffected. We make no classification claim for $k\ge n$ or for the remaining boundary cases. No equivalent counterexample was located in the checked literature.
-\paragraph{AI Usage.} OpenAI Dot (Astra 6.2) developed the incompatible shadow-minimizer argument and checked its relation to the original conjecture.
-\paragraph{AI Reviewers.} Independent root AI review checked the primary statement and both full counting arguments. No external or formal verification.
-{\small\bibliographystyle{plain}\bibliography{refs}}
+in its first block and zeros elsewhere has rank \(R\); the saturated coordinate and sole zero are distinct, so at least two increments are blocked. Thus it has at most \(mn-2\) immediate upward neighbors. Any immediate-shadow minimizer must have some saturated coordinate. By (2), its total support is at most \(R-(k-1)=n-1\). Equations (1) and (3) imply that its top-rank shadow is at least \(n^{m-1}\).
+
+A competing point of the same rank is obtained by taking \(n-1\) ones in the first block, \(n-2\) ones in the second block, and all remaining coordinates zero. It has a zero in every block, rank \(R\), and by (1) top-rank shadow exactly \(2n^{m-2}\), strictly less than \(n^{m-1}\) because \(n>2\), \(m\ge2\). Once again simultaneous minimization is impossible. This proves the second claim.
+\end{proof}
+
+\section*{Related work and scope}
+The Boolean case \(k=1\), settled by Leck's preceding theorem, and the case \(n=2\), where the factor is a two-legged spider and powers are Macaulay by Bezrukov and Els\"asser \cite{spider}, are not contradicted. Nor do we classify \(k\ge n\) or the remaining boundary cases. Kuzmanovski's discussion of Leck rings \cite[\S4.5]{kuz} concerns the binary case only; its Problem~6.9 concerns removing whole degree levels rather than the principal all-positive filter used here. Beall et al. \cite[Example~6.1, p.~31]{beall} also use incompatible extremal positions in the auxiliary order to disprove the Macaulay property, for a different poset obtained by gluing two rectangles. Our incompatible singleton shadows concern the repeated truncated multiset factors specifically. No absolute priority claim is made.
+
+\section*{Verification}
+The \slopformalization{be30162da1b3c23b8c6ae250124e71e7a3cd82a5}{combinatorics-and-graph-theory/leck-truncated-multiset-macaulay-powers} verifies the actual finite posets and their Cartesian product, ranks, covering relation, arbitrary auxiliary total orders satisfying the Macaulay conditions, iterated shadow lemma and both incompatible-minimizer constructions. It includes both full parameter ranges, the explicit \(P(4,2)\) counterexample and refutation of the universal conjecture. No additional mathematical premises are needed. All nine modules were independently replayed and the sixteen Main axiom reports contain only standard Lean axioms. The earlier positive results are cited for context, not re-proved in Lean.
+
+\section*{AI Usage}
+OpenAI Dot developed the incompatible-shadow argument, formalized the revised proof and checked the sources. Alexey Kravatskiy directed and curated the work.
+\section*{AI Reviewers}
+Independent AI reviewers checked the sources, proof and formal correspondence and replayed the Lean modules. This is AI verification, not human peer review.
+\section*{Revision history}
+The \slopprevious{2083e8943db20a1e3b879c413a84ec98174e5659}{combinatorics-and-graph-theory/leck-truncated-multiset-macaulay-powers}{previous version} classified minimizers of a relaxed support product in the second range. We replace this step with a direct support bound for immediate-shadow minimizers, expand the iterated shadow argument and add formal verification. The results are unchanged.
+\bibliographystyle{slopplain}
+\bibliography{refs}
 \end{document}
