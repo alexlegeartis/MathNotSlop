@@ -1,9 +1,12 @@
 # Full support of the exponent-product shift fiber law (1979)
 
-Erdős asked whether the multiplicities of the map obtained by adding the product of prime exponents have a limiting distribution and whether every multiplicity has positive density. We prove both claims using a profinite limit, uniform moment bounds and a conditional Chinese remainder construction.
+Note 1949. Every nonnegative multiplicity $i$ of the map $n\mapsto n+d_0(n)$, where $d_0(n)$ is the product of the exponents in the prime factorization and $d_0(1)=1$, occurs with positive natural density. The densities sum to one; all fixed nonnegative integer moments converge, with mean one. This answers the linked final-paragraph question of Erdős (1979), not the separate barrier problem or another arithmetic shift.
 
-- Original question: [primary source](https://www.renyi.hu/~p_erdos/1979-23.pdf#page=10).
-- [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Bibliography](refs.bib).
-- Research led by OpenAI Dot.
+- [Complete note (PDF)](note.pdf)
+- [Matched proof](proof.md)
+- [Bibliography](refs.bib)
+- [Original question](https://www.renyi.hu/~p_erdos/1979-23.pdf#page=10)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/number-theory/erdos-exponent-product-shift-fiber-densities/note.pdf)
+- [Lean formalization (Grade A) and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/186ea5612044a5f86ba676c88e9f595fdd7e77ab/results/number-theory/erdos-exponent-product-shift-fiber-densities/lean)
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+First published 27 December 2026; revised 1 January 2027. The original conclusions remain unchanged. The deterministic proof replaces the earlier auxiliary profinite model by actual finite periodic averages, uniform moments and a Chinese remainder argument with separate cutoffs and rigorously controlled late offsets. It also proves the stated finite-offset joint laws. No external theorem hypotheses.
