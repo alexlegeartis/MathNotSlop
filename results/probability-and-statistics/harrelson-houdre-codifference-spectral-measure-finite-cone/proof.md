@@ -1,254 +1,181 @@
-# Original question
+# Codifference spectral measures of finitely dependent infinitely divisible sequences (2003)
 
-Alexey Kravatskiy
+Alexey Kravatskiy. Research led by OpenAI Dot.
 
-Research led by OpenAI Dot.
+First published 29 December 2026; revised 1 January 2027.
 
-Harrelson and Houdré, [A characterization of m-dependent stationary infinitely divisible sequences with applications to weak convergence](https://projecteuclid.org/journals/annals-of-probability/volume-31/issue-2/A-characterization-of-boldsymbolm-dependent-stationary-infinitely-divisible-sequences-with/10.1214/aop/1048516538.pdf#page=32), Annals of Probability 31 (2003), p. 880, ask for a characterization of the spectral measure of the codifference function of m-dependent stationary infinitely divisible sequences. The same question appears in the [author manuscript](https://houdre.math.gatech.edu/research/papers/id_mdeps.pdf#page=28), p. 28.
+## Abstract
 
-## Statement of the classification
+We prove that a finite positive measure on the circle occurs as the codifference spectral measure of an $m$-dependent stationary real infinitely divisible sequence if and only if it has a density that is a nonnegative sum of at most $2m+1$ squared moduli of specified polynomials of degree at most $m$. This answers a question of Harrelson and Houdré (2003), gives a finite algebraic feasibility criterion, and yields a realization by a Gaussian and finite compound Poisson generator. For $m\ge2$ an explicit nonnegative trigonometric polynomial of degree two cannot occur.
 
+Harrelson and Houdré [4, §4, p. 880] ask for a characterization of the codifference spectral measure of $m$-dependent stationary infinitely divisible sequences. The question also appears on [p. 28 of their manuscript](https://houdre.math.gatech.edu/research/papers/id_mdeps.pdf#page=28) dated 1 March 2001. Their moving-average representation already supplies an integral of squared polynomials; the difficulty is to characterize the entire cone by a finite test. The relevant spectral measure is that of the codifference, not the covariance of a process assumed to have a second moment.
 
-A two-sided real stationary sequence $X=(X_j)_{j\in\mathbb Z}$ is infinitely divisible if every finite-dimensional marginal is infinitely divisible. It is $m$-dependent if random vectors with finite sets of indices separated by a distance strictly greater than $m$ are independent. This is dependence range *at most* $m$, as in the source.
+Let $m\ge0$ be an integer, and let $X=(X_j)_{j\in\mathbb Z}$ be a stationary real sequence with infinitely divisible finite-dimensional laws. In [4] the definition of $m$-dependence concerns two finite ordered blocks whose last and first indices are more than $m$ apart. We will also cover the stronger condition that any two finite index sets with pairwise distance more than $m$ give independent subvectors. These versions have exactly the same admissible spectra: the representation theorem of [4] applies to the former, and the sequences produced by our converse satisfy the latter.
 
-For jointly infinitely divisible real random variables $A,B$, define
-
-
-$$
-\operatorname{Cod}(A,B)=\log\mathbb E e^{i(A-B)}
-                     -\log\mathbb E e^{iA}
-                     -\log\mathbb E e^{-iB}.
-$$
-
-
-Each logarithm is the value of the unique continuous characteristic exponent starting from zero at the origin of the corresponding parameter space, not an arbitrary pointwise complex logarithm. Write $c_h=\operatorname{Cod}(X_0,X_h)$. This is a Hermitian positive-definite function on $\mathbb Z$, as Rosiński–Żak (1997) showed; the representation below independently confirms that fact in the $m$-dependent case. Its finite positive spectral measure $\mu$ on the unit circle $\mathbb T=\{z\in\mathbb C:|z|=1\}$ is defined by
-
+For jointly infinitely divisible $A,B$, put
 
 $$
-c_h=\int_{\mathbb T} z^h\,\mu(dz),\qquad h\in\mathbb Z.
+\operatorname{Cod}(A,B)=\log\mathbb{E}e^{i(A-B)}
+      -\log\mathbb{E}e^{iA}-\log\mathbb{E}e^{-iB}.
 $$
 
-
-Use normalized Haar measure $d\lambda(z)=d\theta/(2\pi)$, where $z=e^{i\theta}$. All Fourier signs below follow this convention.
-
-For a vector $v=(v_0,\ldots,v_m)\in\mathbb C^{m+1}$ define
-
+The logarithms are values of the continuous characteristic exponent normalized at the origin. Each finite-dimensional infinitely divisible marginal has a normalized continuous logarithm of its characteristic function [7, p. 20 and Theorem 1.2]. On any common real line of tests the difference between two such continuous logarithms takes values in $2\pi i\mathbb{Z}$ and is zero at the origin, hence is identically zero. Thus their restrictions agree whenever the same finitely supported test is represented in different finite-dimensional coordinates, and define the normalized exponent of every finitely supported test. The same argument gives the exponent's invariance under shifts of a stationary law and conjugation under negation of the test. By the classical codifference identity [5, Eq. (2.3), Proposition 2], $c_h=\operatorname{Cod}(X_0,X_h)$ is Hermitian and positive definite. Our Fourier convention for a finite positive measure is
 
 $$
-Q_v(z)=\left|\sum_{k=0}^m v_k z^k\right|^2,\qquad z\in\mathbb T.
+c_h=\int_{\mathbb T}z^h\,\mu(dz),\qquad h\in\mathbb Z,
+ \qquad \mathbb T=\{z:|z|=1\}.
 $$
 
-
-Call a vector $w=(w_0,\ldots,w_m)$ *circular* if
-
+Write $\lambda$ for normalized Haar measure. For $v=(v_0,\dots,v_m)\in\mathbb C^{m+1}$ define
 
 $$
-|1+w_k|=1 \quad (0\le k\le m).
+Q_v(z)=\left|\sum_{k=0}^m v_kz^k\right|^2,\quad
+ M(v)=\sum_{k=0}^m|v_k|^2,\quad
+ R_h(v)=\sum_{k=0}^{m-h}v_k\overline{v_{k+h}}\quad(0\le h\le m).
 $$
 
+Set $R_h(v)=0$ for $h>m$. A vector is called circular if $|1+v_k|=1$ for every $k$, equivalently $2\operatorname{Re}v_k+|v_k|^2=0$.
 
-Equivalently each $w_k=e^{ix_k}-1$ for some real $x_k$, or each satisfies the explicit quadratic equation $2\operatorname{Re}w_k+|w_k|^2=0$.
-
-**Theorem.** A finite positive Borel measure $\mu$ on $\mathbb T$ is the codifference spectral measure of an $m$-dependent stationary real infinitely divisible sequence if and only if it has density $p$ with respect to $\lambda$, where
-
+**Theorem 1**. *A finite positive Borel measure $\mu$ on $\mathbb T$ occurs for a sequence as above if and only if $\mu=p\,d\lambda$, where*
 
 $$
-p(z)=\sum_{\ell=1}^{L}t_\ell Q_{v^{(\ell)}}(z),
+p=\sum_{\ell=1}^{L}t_\ell Q_{v^{(\ell)}},
  \qquad 0\le L\le 2m+1,\quad t_\ell\ge0,
- \tag{T}
+ \tag{1}
 $$
 
+*and each $v^{(\ell)}$ is real or circular. Every such measure is realized by a moving average generated by a real Gaussian vector plus a compound Poisson vector with at most $2m+1$ nonzero jump vectors. If an admissible continuous density satisfies $p(1)=0$, it is even: $p(z)=p(\bar z)$. Every nonnegative even trigonometric polynomial of degree at most $m$ is admissible. For $m\ge2$, the nonnegative polynomial $p_*(z)=|(z-1)(z-i)|^2$ is not admissible.*
 
-and, independently for each term, the vector $v^{(\ell)}$ is real or circular. The empty sum gives the zero measure. Thus $p$ is a real nonnegative trigonometric polynomial of degree at most $m$. Its coefficientwise feasibility is an explicit finite semialgebraic criterion, involving only the supplied Fourier data and a bounded number of real parameters; no unknown random process, consistent family of marginals or Lévy measure is part of the test.
-
-Every admissible measure already occurs for a sequence generated by a vector that is a sum of a Gaussian vector and a compound Poisson vector with at most $2m+1$ distinct nonzero jump vectors.
-
-For $m\ge2$ the admissible cone is strictly smaller than the cone of nonnegative trigonometric polynomials of degree at most $m$. Indeed
-
-
-$$
-p_*(z)=|(z-1)(z-i)|^2
- \tag{P}
-$$
-
-
-is not admissible. It is real and nonnegative on $\mathbb T$ and has degree two. More generally, if an admissible $p$ has $p(1)=0$, it is even in angle: $p(z)=p(\bar z)$. The converse for this face holds in the sense that any nonnegative even trigonometric polynomial of degree at most $m$ is admissible by the familiar Gaussian construction, whether or not its value at 1 vanishes.
-
-## Integral representation
-
-Harrelson–Houdré's own Theorem 2.1 is the essential antecedent. It states that any such sequence is equal in finite-dimensional law to
-
+*Proof.* By Theorem 2.1 of [4] every sequence in the question has the same finite-dimensional laws as
 
 $$
 X_j=\sum_{k=0}^m \xi_{j-k}^{\,k},
 $$
 
-
-where the vectors $\xi_r=(\xi_r^0,\ldots,\xi_r^m)$, $r\in\mathbb Z$, are independent and identically distributed copies of a single real $(m+1)$-dimensional infinitely divisible vector $\xi$. Conversely this construction always has the stated stationarity, infinite divisibility and dependence range.
-
-Let $\xi$ have real Gaussian covariance matrix $G=(G_{k\ell})_{k,\ell=0}^m$ (positive semidefinite) and Lévy measure $\nu$ on $\mathbb R^{m+1}\setminus\{0\}$. It satisfies $\int(1\wedge\|x\|^2)\nu(dx)<\infty$, where $\|\cdot\|$ is Euclidean norm. Its drift will cancel.
-
-Write $w(x)_k=e^{ix_k}-1$. Applying the Lévy–Khintchine exponent to the three parameters $e_k-e_\ell,e_k,-e_\ell$, where $e_k$ are the coordinate vectors, gives
-
+where $\xi_r=(\xi_r^0,\ldots,\xi_r^m)$ are independent copies of one real infinitely divisible vector $\xi$. The theorem assumes the weaker ordered-block dependence specified above. The normalized exponents of independent sums add. Write the Gaussian covariance of $\xi$ as $\sum_s a^{(s)}(a^{(s)})^{\mathsf T}$, with $a^{(s)}$ real, using a real Gram decomposition of a positive semidefinite matrix. Let $\nu$ be the Lévy measure of $\xi$. Put $w_k(x)=e^{ix_k}-1$, which is circular. In the Lévy--Khintchine formula, the drift and the linear compensation terms cancel in the difference of the exponents at the three tests $e_k-e_l,e_k,-e_l$. The Gaussian quadratic form and the remaining exponential terms give
 
 $$
-\operatorname{Cod}(\xi^k,\xi^\ell)
- = G_{k\ell}+\int w(x)_k\,\overline{w(x)_\ell}\,\nu(dx).
- \tag{1}
-$$
-
-
-The Gaussian part follows by expanding the quadratic exponent; the linear drift and all linear compensation terms in the Lévy integral cancel. The integrand is exactly $e^{i(x_k-x_\ell)}-e^{ix_k}-e^{-ix_\ell}+1$. It is absolutely integrable, since
-
-
-$$
-\sum_k|w(x)_k|^2\le
- \max(1,4(m+1))\,(1\wedge\|x\|^2)
-$$
-
-
-and the individual cross-products are at most half the sum of the two squared moduli. Formula (1) is the classical codifference identity of [Rosiński–Żak (1997)](https://doi.org/10.1023/A:1022690230759), Eq. (2.3), here applied to components of the generator. Harrelson–Houdré already use precisely this shared-generator calculation in their proof of Theorem 3.2, published Eq. (3.4), p. 875 (author Eq. (3.2), p. 23); in that displayed expression the second exponential appears with a plus sign where the defining logarithm requires the negative sign. We use the definition and the Lévy–Khintchine derivation above. This is not a second claimed original question.
-
-The normalized logarithms add when independent vectors are summed. In $X_0$ and $X_h$ for $0\le h\le m$, the common generator $\xi_{-k}$ contributes coordinates $k$ and $k+h$, respectively, for $0\le k\le m-h$. Terms drawn from distinct generators contribute zero codifference by independence. Thus
-
-
-$$
-c_h=\sum_{k=0}^{m-h}\left(
- G_{k,k+h}+\int w(x)_k\overline{w(x)_{k+h}}\nu(dx)
- \right) \qquad (0\le h\le m).
+\operatorname{Cod}(\xi^k,\xi^l)
+   = \sum_s a^{(s)}_ka^{(s)}_l
+       + \int w_k(x)\overline{w_l(x)}\,\nu(dx).
  \tag{2}
 $$
 
+The product identity in (2) is obtained by expanding $(e^{ix_k}-1)(e^{-ix_l}-1)$. It is integrable: with the maximum coordinate norm, $M(w(x))\le4(m+1)(1\wedge\|x\|^2)$, and a coordinate product is bounded in absolute value by $M(w(x))$. The maximum norm and the Euclidean norm give equivalent Lévy integrability conditions. We have used only the usual Lévy--Khintchine formula [6, Theorem 8.1] and not any characterization of codifference spectra. The coefficient identity is classical [5], and the shared-generator calculation is due to Harrelson and Houdré [4, proof of Theorem 3.2, Eq. (3.4), or Eq. (3.2) of their manuscript, p. 23]. We correct the sign of the printed exponent in the second factor to agree with the definition of codifference.
 
-For $h>m$ the coordinates are independent so $c_h=0$, and $c_{-h}=\overline{c_h}$ by stationarity and conjugation of the characteristic exponent.
-
-Choose a real decomposition $G=\sum_{j=1}^r a^{(j)}(a^{(j)})^{\mathsf T}$, possible by the spectral decomposition of a real positive semidefinite matrix, with nonzero real vectors $a^{(j)}$. Then (2) yields exactly the spectral density
-
+For $h\ge0$, the contributions that do not cancel are exactly those in which $X_0$ and $X_h$ share a generator, namely the coordinates $k,k+h$ of $\xi_{-k}$. Therefore
 
 $$
-p(z)=\sum_{j=1}^r Q_{a^{(j)}}(z)
-           +\int Q_{w(x)}(z)\,\nu(dx).
+c_h=\sum_s R_h(a^{(s)})+\int R_h(w(x))\,\nu(dx).
  \tag{3}
 $$
 
+For $h>m$ both terms vanish. At negative $h$ the moments are prescribed by $c_{-h}=\overline{c_h}$. For every $v$, orthogonality of the powers of $z$ under $\lambda$ gives $\int Q_v\,d\lambda=M(v)$ and $\int z^hQ_v\,d\lambda=R_h(v)$ for $h\ge0$. Thus (3) is the Fourier data of the sum of Gaussian squared polynomials and the Lévy integral of circular squared polynomials. To obtain a finite test, we must bound the number of such terms without putting a bound on the number of jumps in $\nu$.
 
-Indeed the coefficient of $z^{-h}$ in $Q_v$ is
-$\sum_{k=0}^{m-h}v_k\overline{v_{k+h}}$. Its $h$-th Fourier moment under our convention is this coefficient. Integrating a finite polynomial coefficientwise is justified by $|Q_{w(x)}(z)|\le(m+1)\|w(x)\|^2$, using the integrability above. Equation (3) is a real nonnegative trigonometric polynomial of degree at most $m$, and its finite Fourier moments are $c_h$ for all integers $h$. Uniqueness of a finite measure given all its Fourier coefficients (trigonometric polynomials are dense in continuous functions on the circle) identifies $p\,d\lambda$ with the spectral measure in question.
+### Compactifying the normalized rays
 
-The known representation (3) is not by itself the final classification: it requires the unknown arbitrary Lévy measure. The next step removes that infinite-dimensional unknown exactly, with a universal finite bound on the number of terms.
-
-## Compact normalized cone and finite compression
-
-For every vector $v$, Parseval's elementary finite orthogonality identity gives
-
+Consider the coefficient vector $D(v)=(R_1(v),\ldots,R_m(v))\in\mathbb C^m$ and normalize every nonzero ray by its mass $M(v)$. All normalized rays have constant Fourier moment one. The normalized set of nonzero real and circular rays is compact, including the limits when circular vectors tend to zero. A useful way to see the last fact without a limiting argument is the following closed chart. Let
 
 $$
-\int_{\mathbb T}Q_v(z)\lambda(dz)=\sum_k |v_k|^2=\|v\|^2.
+\rho(u)=-2\sum_{k=0}^m\operatorname{Re}u_k,\quad
+ E=\{u:M(u)=1,\ \rho(u)\ge0,\
+          2\operatorname{Re}u_k+\rho(u)|u_k|^2=0\ \ \forall k\}.
 $$
 
-
-If $p$ is zero, (T) holds with no terms. Otherwise let
-
+The normalized coefficient set is exactly
 
 $$
-B=\int_{\mathbb T}p(z)\lambda(dz)=
-     \sum_{j=1}^r\|a^{(j)}\|^2+\int\|w(x)\|^2\nu(dx)>0.
-$$
-
-
-Consider the following subset of the real vector space of real-valued trigonometric polynomials of degree at most $m$:
-
-
-$$
-K=
- \{ Q_a:\ a\in\mathbb R^{m+1},\ \|a\|=1\}
- \ \cup\
- \left\{ Q_w/\|w\|^2: w\text{ circular},\ w\ne0\right\}.
+K=D\big(\{u\in\mathbb R^{m+1}:M(u)=1\}\cup E\big).
  \tag{4}
 $$
 
+For a nonzero circular $w$, put $s=\sqrt{M(w)}$, $u=w/s$. Summing the circular equations and using $M(u)=1$ gives $\rho(u)=s$, and the individual equations are those defining $E$. Conversely, if $u\in E$ and $\rho(u)>0$, then $w=\rho(u)u$ is circular and $D(u)=D(w)/M(w)$. If $\rho(u)=0$, all the coordinates of $u$ are purely imaginary, so $u=ia$ for a real unit vector $a$; then $D(u)=D(a)$. This proves (4). Both sets in the union are closed, and all their coordinates have modulus at most one. They are compact in the finite-dimensional vector space, and $D$ is continuous; hence $K$ is compact.
 
-Every member has constant Fourier coefficient one. We verify explicitly that $K$ is compact in the finite-dimensional coefficient topology.
+### Compression into finitely many rays
 
-The real unit sphere is compact and its image under the polynomial map $a\mapsto Q_a$ is compact. The circular vectors lie in a product of compact circles. Let $w^{(n)}$ be a sequence of nonzero circular vectors and select a subsequence converging to a circular $w$. If $w\ne0$, continuity gives the corresponding point of the second set of (4). If $w=0$, take a further subsequence so that $u^{(n)}=w^{(n)}/\|w^{(n)}\|$ converges to a complex unit vector $u$. The circle equation gives
-
-
-$$
-\operatorname{Re}u_k^{(n)}
- =-\frac{|w_k^{(n)}|^2}{2\|w^{(n)}\|},
- \qquad
- |\operatorname{Re}u_k^{(n)}|\le\frac{\|w^{(n)}\|}{2}\longrightarrow0.
-$$
-
-
-Hence $u=i a$ for a real unit vector $a$, and $Q_{u^{(n)}}\to Q_{ia}=Q_a$, in the first set of (4). Every sequence in $K$ therefore has a convergent subsequence with limit in $K$. In particular the Gaussian terms are precisely sufficient to retain the potentially missing limits at infinitesimal jumps.
-
-Let $\operatorname{conv}K$ denote the convex hull. The ambient real vector space has dimension $2m+1$, because a real trigonometric polynomial has one real constant coefficient and $m$ complex coefficients related to their negatives by conjugation. All of $K$ lies in the affine hyperplane with constant coefficient one, of dimension $2m$. Carathéodory's theorem in this hyperplane says that every element of $\operatorname{conv}K$ is a convex combination of at most $2m+1$ elements of $K$. In particular $\operatorname{conv}K$ is compact: pad to $2m+1$ slots with zero weights, take the image of the product of the compact simplex with $K^{2m+1}$.
-
-Now divide (3) by $B$. The Gaussian contributions are members of $K$ weighted by $\|a^{(j)}\|^2/B$. Give the remaining part the finite measure $\|w(x)\|^2\nu(dx)/B$ restricted to $w(x)\ne0$, and push it forward under the measurable map $x\mapsto Q_{w(x)}/\|w(x)\|^2$ into $K$. The total mass of these weights and this pushforward is one. Consequently $p/B$ is the barycenter of a probability measure supported on $K$, and belongs to $\operatorname{conv}K$. For completeness, if the barycenter were outside that closed convex set, strict separation by a real linear functional in this finite-dimensional space would contradict the fact that its expected value is bounded by the supremum of that functional on $K$.
-
-Apply Carathéodory and multiply by $B$. Every real unit vector term has coefficient $B$ times its convex weight; every circular term $Q_w/\|w\|^2$ has coefficient $B$ times the weight divided by the positive number $\|w\|^2$. These are finite nonnegative numbers. This gives (T), with at most $2m+1$ terms, for the actual spectral measure itself and not just an approximation.
-
-## Sufficiency and explicit finite test
-
-Conversely assume a polynomial has the representation (T). Discard zero terms. For each real-vector term $tQ_v$, include in an independent Gaussian generator a centered real normal vector with covariance $t vv^{\mathsf T}$, for example $\sqrt t\,Zv$ for a standard scalar Gaussian $Z$. For each circular-vector term $tQ_w$, choose real $x=(x_0,\ldots,x_m)$ satisfying $e^{ix_k}=1+w_k$. Such choices exist by the defining unit-circle equation, and $x\ne0$ when $w\ne0$. Include an independent compound Poisson vector $N x$, where $N$ has Poisson mean $t$. This vector has Lévy measure $t\delta_x$ and some deterministic drift in the chosen truncation convention; drift does not affect (1). All the Gaussian and Poisson pieces can be summed into a single infinitely divisible generator vector $\xi$; its Lévy measure is finite atomic with at most $2m+1$ atoms. Take independent copies $\xi_j$ over all integer times and define $X_j=\sum_{k=0}^m\xi_{j-k}^k$. Separate index sets at distance greater than $m$ involve disjoint collections of generators, hence are independent. Shift invariance of the independent copies gives stationarity, and every finite-dimensional marginal is a linear combination of finitely many independent infinitely divisible vectors, so is infinitely divisible. The derivation of (3) now gives exactly the desired density. The zero density is realized by the zero process.
-
-Here is the algebraic test explicitly in terms of measures. A candidate finite measure must be absolutely continuous with a real trigonometric polynomial density of degree at most $m$, equivalently its Fourier coefficients outside $[-m,m]$ must vanish. Given its coefficients $c_0,\ldots,c_m$, set $c_{-h}=\overline{c_h}$. For each of $2m+1$ slots introduce a real nonnegative weight $t_\ell$ and complex variables $v_{\ell k}=a_{\ell k}+i b_{\ell k}$ for $0\le k\le m$, with all $a_{\ell k},b_{\ell k}$ real. In every slot impose one of these two finite polynomial constraint families:
-
+Let
 
 $$
-b_{\ell k}=0\quad\text{for all }k,
- \qquad\text{or}\qquad
- 2a_{\ell k}+a_{\ell k}^2+b_{\ell k}^2=0\quad\text{for all }k.
+B=\sum_s M(a^{(s)})+\int M(w(x))\,\nu(dx)=c_0.
 $$
 
+If $B=0$, all terms contribute zero: the mass of every real ray is zero, and $M(w)=0$ almost everywhere for the Lévy measure. Accordingly $c_h=0$ for every $h$, and the empty sum is the required representation.
 
-Impose as well the following $m+1$ coefficient equalities, with real and imaginary parts read separately:
+Suppose $B>0$. The nonzero real vectors contribute normalized coefficient vectors $D(a)/M(a)$ with weights $M(a)/B$. For the circular vectors, use the finite measure with density $M(w(x))/B$ with respect to $\nu$, and map $x$ to $D(w(x))/M(w(x))$ when the denominator is nonzero. Assign the value zero to the normalized map when $w=0$; zero is in $K$, represented by the real vector $(1,0,\ldots,0)$, and those points carry zero weight. These definitions make the map measurable and bounded with values in $K$. The two contributions together have total weight one. By (3), $(c_1,\ldots,c_m)/B$ is their barycenter.
 
+Because $\mathbb C^m$ has real dimension $2m$, Carathéodory's theorem expresses every finite convex combination in $K$ using at most $2m+1$ points. The resulting convex hull is compact: pad weights with zeros to exactly $2m+1$ slots, and take the continuous image of $K^{2m+1}$ times its compact standard simplex. The barycenter therefore belongs to this hull: otherwise a strict linear separator would contradict its bounds averaged over $K$. Thus the barycenter is a convex combination of at most $2m+1$ normalized rays. Multiplying by $B$ and absorbing each normalization factor into its nonnegative weight yields (1) with the moments (3). Negative moments agree by conjugation. Two finite measures on the circle with all Fourier moments equal are equal [2, p. 459]. This both establishes existence of the finite positive spectral measure for each sequence and identifies it with (1).
 
-$$
-c_h=\sum_{\ell=1}^{2m+1}t_\ell
-           \sum_{k=0}^{m-h}
-               v_{\ell k}\overline{v_{\ell,k+h}},
- \qquad 0\le h\le m.
-$$
+### Realization and obstruction
 
+Conversely, start with (1). For a real term $tQ_v$, use the centered Gaussian vector with covariance $t vv^{\mathsf T}$; for a circular term, choose real $x_k$ so $e^{ix_k}=1+v_k$, and use the vector $Nx$ for an independent Poisson variable $N$ of mean $t$. If its rate is zero or its jump vector is zero we may omit that term. Finite independent sums of these vectors exist and have normalized exponent equal to the sum of their Gaussian and Poisson exponents (the finite-triplet case of [6, Theorem 8.1]). Their sum is a real infinitely divisible vector $\xi$ with at most $2m+1$ nonzero Poisson jump vectors. In the sequence generated by independent copies of $\xi$, shift invariance gives stationarity, and the generator indices for distinct groups whose every pair of indices is more than $m$ apart are disjoint, giving the stronger independence condition. All finite-dimensional marginals are infinitely divisible. Its exponents have the prescribed form, so (2) and (3) recover exactly all the moments of (1). The zero measure is included by using all zero weights.
 
-The equality for $h=0$ is real. This is a finite system of polynomial equalities, weak inequalities and finite disjunctions; zero weights allow padding. It is exactly equivalent to (T), with no infinite divisibility condition left to check. For algebraic input coefficients it is a decidable real-algebraic feasibility problem by the standard quantifier elimination theorem for real closed fields. We claim no efficient runtime. This criterion supplies explicit finite parameters and a realization even when the original process has an infinite Lévy measure.
-
-## The proper cone and an example
-
-If $p(1)=0$, every nonnegative summand in (T) with positive weight must vanish at $z=1$. For a nonzero circular vector $w$,
-
+If a continuous density $p$ of an admissible measure vanishes at $1$, it agrees pointwise with the continuous version (1), since Haar measure has full support and two continuous versions of a density agree almost everywhere. Each summand of positive weight in (1) must vanish at $1$. If a circular vector $w\ne0$, summing its defining equations yields
 
 $$
-\operatorname{Re}\sum_{k=0}^m w_k
-       =-\tfrac12\sum_{k=0}^m|w_k|^2 <0.
+\operatorname{Re}\sum_k w_k=-\tfrac12 M(w)<0,
 $$
 
+so $Q_w(1)>0$. Every contributing term must therefore be real, and the squared modulus of a polynomial with real coefficients is even on the circle. Conversely a nonnegative even trigonometric polynomial of degree at most $m$ is a nonnegative cosine polynomial. The real form of Fejér--Riesz factorization ([4, §2]; attributed to Szegő in [3, Theorem 4]) gives a polynomial with real coefficients of degree at most $m$ whose squared modulus is the given polynomial; an identically zero polynomial uses zero coefficients. It is a single permitted term in (1). Finally $p_*$ has degree two and is nonnegative, with $p_*(1)=p_*(i)=0$ and $p_*(-i)=8$. It is not even and cannot occur for any $m\ge2$. ◻
 
-Thus $Q_w(1)>0$; no circular-vector term in a representation of $p$ can be nonzero. All remaining terms are real-vector terms, for which $Q_a(z)=Q_a(\bar z)$ since $a$ has real coefficients. Hence $p$ is even in angle. The same conclusion follows directly from (3).
+## Exact finite feasibility
 
-For the converse even subclass, if $p$ is any real nonnegative even trigonometric polynomial of degree at most $m$, its Fourier coefficients form a real positive-definite sequence $c_h$ supported on $[-m,m]$. Indeed for every finite real scalar sequence $(d_j)$ the associated quadratic form is the integral of a squared trigonometric polynomial against $p\,d\lambda$ and is nonnegative. The finite covariance matrices therefore define a consistent family of centered real Gaussian distributions, including possibly singular ones. The Kolmogorov extension theorem supplies a stationary real Gaussian sequence; covariances between index sets separated by more than $m$ vanish, hence the jointly Gaussian vectors are independent. Gaussian distributions are infinitely divisible and the codifference equals the covariance by the quadratic characteristic exponent. This is the known Gaussian subclass, not a novelty claim.
+First require $c_h=0$ for $|h|>m$. For clarity, this condition on a finite positive measure is equivalent to its having a nonnegative real trigonometric-polynomial density of degree at most $m$. One direction follows by orthogonality. For the other, form
 
-Example (P) has zero value both at $z=1$ and $z=i$, but $p_*(-i)=|-i-1|^2|-i-i|^2=2\cdot4=8$. It is not even in angle, hence cannot be admissible for any finite $m$, despite its degree two and ordinary nonnegativity. This also establishes strictness of the cone for every $m\ge2$, independently of any question about its extreme rays.
+$$
+p(z)=\sum_{j=-m}^m c_j z^{-j}.
+$$
 
+It is real by conjugate symmetry, and its Fourier integrals under $\lambda$ equal those of $\mu$. With $p_+=\max(p,0)$, $p_-=\max(-p,0)$, Fourier uniqueness gives $\mu+p_-\,d\lambda=p_+\,d\lambda$. If $p$ were negative at any point, its open negative set would have positive Haar measure, $p_+$ would vanish there, and the integral of $p_-$ there would be positive. This contradicts the measure equality. Hence $p\ge0$ everywhere and $\mu=p\,d\lambda$.
+
+For the supplied moments $c_0,\ldots,c_m$, write $v_{\ell k}=a_{\ell k}+i b_{\ell k}$ with $a_{\ell k},b_{\ell k}\in\mathbb R$, use $2m+1$ slots, and impose the following conditions:
+
+$$
+\begin{split}
+ t_\ell&\ge0,\\
+ (\forall k,\ b_{\ell k}=0)\quad &\text{or}\quad
+       (\forall k,\ 2a_{\ell k}+a_{\ell k}^2+b_{\ell k}^2=0),\\
+ \operatorname{Re}c_h&=\sum_\ell t_\ell\sum_{k=0}^{m-h}
+       (a_{\ell k}a_{\ell,k+h}+b_{\ell k}b_{\ell,k+h}),\\
+ \operatorname{Im}c_h&=\sum_\ell t_\ell\sum_{k=0}^{m-h}
+       (b_{\ell k}a_{\ell,k+h}-a_{\ell k}b_{\ell,k+h}) .
+ \end{split}
+ \tag{5}
+$$
+
+The first two lines are for every slot and the last two are for all $0\le h\le m$. These equations use the Fourier convention stated above. They are finite polynomial conditions; the conjunction of the known tail condition and (5) is precisely (1), by equality of all Fourier moments. For algebraic input moments, encode each real and imaginary component by a rational polynomial and a rational isolating interval, adding its polynomial equation and interval inequalities to (5). The resulting existential sentence has rational coefficients and finitely many variables. Quantifier elimination over real closed fields [1, §2.5.2, Theorem 2.27 in arXiv v1] decides its truth. This is a finite decision after the Fourier tail condition has been established; no algorithm for testing an arbitrary infinite sequence of black-box moment values, or any complexity bound, is claimed.
 
 ## Related work and scope
 
-The finite moving-average representation and shared-generator identity are established inputs of Harrelson–Houdré and Rosiński–Żak. Their ergodic and mixing criteria, and Roy's later Poissonian spectral approach, address different questions. The characterization uses classical finite-dimensional convex geometry to replace an arbitrary Lévy measure by an explicit bounded collection of algebraic parameters. In particular the real Gaussian subclass consists of even densities; the larger cone of nonnegative trigonometric polynomials allows arbitrary Hermitian Fourier data. We do not infer independence from zero codifference, characterize all process laws with the same codifference, or address the adjacent mixing and multidimensional-field questions.
+The representation theorem and codifference identities above are earlier results. The new steps are the compact normalized chart, finite compression and the obstruction to an arbitrary nonnegative polynomial density. Rosiński and Żak [5, Proposition 3] require a condition on marginal Lévy atoms in $2\pi\mathbb Z$ for their independence criterion. The fixed-frequency independence implication in the neighboring discussion on p. 880 of [4] needs such an additional hypothesis: for instance, $X_j=2\pi N$ for all $j$, with a nondegenerate Poisson variable $N$, gives zero codifferences but is dependent. The hypothesis here is actual independence of separated blocks. We do not address general stationary processes or multidimensional fields.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/ad14e4d0af65e5e82ee8e3ed3b7edc63a1633cb7/results/probability-and-statistics/harrelson-houdre-codifference-spectral-measure-finite-cone/lean) verifies the theorem for actual probability laws on real sequences, including the source's ordered-block condition and the stronger separation condition. It checks all Fourier identities, finite compression, realization, the obstruction and the finite polynomial reduction. Seven established inputs remain explicit: the moving-average representation [4, Theorem 2.1], the normalized exponent, Lévy--Khintchine formula and finite Gaussian/Poisson realization [6, Theorem 8.1], [7, Theorem 1.2], Fourier uniqueness [2, p. 459], real Fejér--Riesz factorization [3, Theorem 4], and the correctness interface for a real-field decision procedure [1, Theorem 2.27 in arXiv v1]. The formal reduction does not implement quantifier elimination or prove its effectiveness. Separate prior Lean developments cover the [multivariate Lévy--Khintchine formula](https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2602.10926/Papers/arxiv_2602_10926/ConstCoeffLevyKhintchine.lean#L723) with Euclidean truncation (including the normalized log at line 802), and [Fejér--Riesz factorization](https://github.com/google-deepmind/formal-papers-2022/blob/3945eb921d3385b07ded8c4eca6bd2645f624f10/arxiv/2206.02826/Papers/arxiv_2206_02826/FejerRiesz.lean#L399) with a real-coefficient clause. These are ingredient results; the adapters to our coordinate and Fourier conventions are not imported here. Twenty-eight modules were independently replayed and the twenty-four main axiom reports use only standard Lean axioms.
 
 ## AI Usage
 
-OpenAI Dot developed the normalized compact-cone argument, finite algebraic criterion and realization, and obstruction at frequency zero, using the established representation and codifference identities.
+OpenAI Dot developed the finite-cone characterization, the finite decision reduction and the Lean formalization. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
 
-Two separate OpenAI Dot agents independently checked the original question, the characteristic-exponent and Fourier conventions, compactification, finite compression and converse realization, and searched for earlier results. The second review was blind to the first verdict and reviewed the same immutable mathematical version. No human or formal verification is asserted.
+Separate AI reviewers checked the source question, mathematical proof, established inputs and formal coverage, independently replaying twenty-eight modules. This is not human peer review.
+
+## Revision history
+
+The closed normalized chart replaces the earlier limiting argument. We make the ordered-block source hypothesis explicit, use real Fejér--Riesz factorization for the even class, and give the exact polynomial feasibility reduction and its limits. The finite-cone characterization is unchanged. [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/2d736814ebe5bf53bc05a548b8a93b30bb133edf/results/probability-and-statistics/harrelson-houdre-codifference-spectral-measure-finite-cone/note.pdf).
 
 ## References
 
-- Harrelson, D., and C. Houdré. [A characterization of m-dependent stationary infinitely divisible sequences with applications to weak convergence](https://projecteuclid.org/journals/annals-of-probability/volume-31/issue-2/A-characterization-of-boldsymbolm-dependent-stationary-infinitely-divisible-sequences-with/10.1214/aop/1048516538.pdf#page=32). Annals of Probability 31 (2003), 849–881. [DOI](https://doi.org/10.1214/aop/1048516538).
-- Rosiński, J., and T. Żak. [The equivalence of ergodicity and weak mixing for infinitely divisible processes](https://doi.org/10.1023/A:1022690230759). Journal of Theoretical Probability 10 (1997), 73–86.
-- Rosiński, J., and T. Żak. [Simple conditions for mixing of infinitely divisible processes](https://doi.org/10.1016/0304-4149(95)00083-6). Stochastic Processes and their Applications 61 (1996), 277–288.
-- Roy, E. [Ergodic properties of Poissonian ID processes](https://arxiv.org/abs/0707.3746). Annals of Probability 35 (2007), 551–576. [DOI](https://doi.org/10.1214/009117906000000692).
+[1] Saugata Basu. Algorithms in real algebraic geometry: a survey. *Panoramas et Synthèses*, 51:107–153, 2017. [arXiv:1409.1534v1](https://arxiv.org/abs/1409.1534v1).
+
+[2] Ole Fredrik Brevig. Two footnotes to the F. & M. Riesz theorem. *Annales Fennici Mathematici*, 50(2):459–466, 2025. [doi:10.54330/afm.163565](https://doi.org/10.54330/afm.163565) · [arXiv:2407.06843v2](https://arxiv.org/abs/2407.06843v2).
+
+[3] Dimitar K. Dimitrov. [Extremal positive trigonometric polynomials](https://www.dcce.ibilce.unesp.br/~dimitrov/papers/main.pdf). In Borislav Bojanov, editor, *Approximation Theory: A Volume Dedicated to Blagovest Sendov*, pp. 1–24, Darba, Sofia, 2002.
+
+[4] D. Harrelson and C. Houdré. A characterization of $m$-dependent stationary infinitely divisible sequences with applications to weak convergence. *Annals of Probability*, 31(2):849–881, 2003. [doi:10.1214/aop/1048516538](https://doi.org/10.1214/aop/1048516538).
+
+[5] Jan Rosiński and Tomasz Żak. The equivalence of ergodicity and weak mixing for infinitely divisible processes. *Journal of Theoretical Probability*, 10(1):73–86, 1997. [doi:10.1023/A:1022690230759](https://doi.org/10.1023/A:1022690230759).
+
+[6] Ken-iti Sato. *Lévy Processes and Infinitely Divisible Distributions*. Cambridge Studies in Advanced Mathematics 68, Cambridge University Press, 1999.
+
+[7] Ken-iti Sato. [Stochastic integrals with respect to Lévy processes and infinitely divisible distributions](https://ksato.jp/pdf/suga386.pdf). *Sugaku Expositions*, 27(1):19–42, 2014.
