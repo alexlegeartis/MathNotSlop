@@ -1,77 +1,179 @@
-# Original conjecture
+# An alternative Larman-point counterexample (2023)
 
-A point $p\in\operatorname{int}K$ is a *Larman point* if every affine hyperplane section through $p$ has a reflection symmetry in an $(n-2)$-plane. It is a *revolution point* if the reflecting plane can always be chosen to contain $p$. Conjecture 2 of Alfonseca, Cordier, Jerónimo-Castro and Morales-Amaya (María Angeles Alfonseca et al. 2023; M. Angeles Alfonseca et al. 2024) asks whether, for $n\ge3$, a Larman point that is not a revolution point forces one of two global shapes:
+Note 470. Alexey Kravatskiy. Research led by OpenAI Dot. First published 22 December 2026; revised 1 January 2027.
 
-> Then either $K$ is an ellipsoid or $K$ is a body of revolution. *Alfonseca et al. (2023), Conjecture 2, p. 3. (María Angeles Alfonseca et al. 2023)*
+## Abstract
 
-This is the conclusion on page 3 of both arXiv versions; we use the interior-point formulation in version 2. A body of revolution here has Euclidean ball sections perpendicular to its axis, centered on the axis (María Angeles Alfonseca et al. 2023, Remark 2).
+We give a smooth, positively curved quartic convex body in $\mathbb R^4$ whose interior points are all Larman points, but which is neither an ellipsoid nor a body of revolution. Patton (24 November 2026) had established a stronger negative answer in every dimension $n\ge4$, and a separate earlier Lean proof used a nonsmooth body. Our direct classification of all mirrors of one section distinguishes a non-revolution point and an explicit noncentral revolution point. The dimension-four statements are checked in Lean.
 
+Conjecture 2 of Alfonseca, Cordier, Jerónimo-Castro and Morales-Amaya [1, arXiv v1, p. 3] concerns the symmetries of sections of a convex body $K\subset\mathbb R^n$, $n\ge3$. A point $p\in\operatorname{int}K$ is a *Larman point* if each affine hyperplane section through $p$ is invariant under reflection in an $(n-2)$-dimensional affine plane within the section. It is a *revolution point* if the reflecting plane can always be chosen to contain $p$. We use the interior-point formulation of the [revised preprint, v2, Definitions 1--2, p. 3](https://arxiv.org/pdf/2307.09585v2#page=3) (2025); the earlier version allows $p\in\mathbb R^n$.
 
+> Does the existence of a Larman point that is not a revolution point force $K$ to be an ellipsoid or a body of revolution?
+>
+> [Alfonseca, Cordier, Jerónimo-Castro and Morales-Amaya, Conjecture 2, p. 3 (2023), paraphrased](https://arxiv.org/pdf/2307.09585v1#page=3).
 
-**Theorem 1**. *Let $A=\operatorname{span}(e_1,e_2)$ and $B=\operatorname{span}(e_3,e_4)$, and put $$a=x_1^2+x_2^2,\qquad b=x_3^2+x_4^2,\qquad
- K=\{x\in\mathbb R^4:\ a+b+a^2\le1\}.$$ The body $K$ is centrally symmetric, smooth and positively curved. Every interior point is a Larman point. The point $p=(1,1,1,1)/8$ is not a revolution point, whereas $q=(1,0,0,0)/8$ is a noncentral revolution point. The body $K$ is neither an ellipsoid nor a body of revolution.*
+Patton [3, Theorem 1] refuted this conjecture for every $n\ge4$ with positively curved analytic bodies, even excluding affine-conjugate line-axis revolution. We describe an alternative in dimension four using a nonhomogeneous equation and a direct one-section calculation. No three-dimensional assertion is made.
 
+**Theorem 1.** In $\mathbb R^4$, write $A=\operatorname{span}(e_1,e_2)$, $B=\operatorname{span}(e_3,e_4)$, $a=x_1^2+x_2^2$, $b=x_3^2+x_4^2$, and set
 
+$$
+F(x)=a+b+a^2,\qquad K=\{x:F(x)\le1\}.
+$$
 
-# Proof
+The centrally symmetric convex body $K$ has smooth, positively curved boundary. Every interior point is a Larman point. The point $p=(1,1,1,1)/8$ is not a revolution point, whereas $q=(1,0,0,0)/8$ is a noncentral revolution point. The body is neither an ellipsoid nor a body of revolution.
 
-Write $F=a+b+a^2$. The Hessian of $F$ is at least $2I$, since $a^2$ is convex. The level $F=1$ is compact and regular: for $x\ne0$, its radial derivative satisfies $x\cdot\nabla F(x)=2(a+b)+4a^2>0$. The second fundamental form on the tangent space is the restriction of $\nabla^2F/\|\nabla
-F\|$, so the boundary has positive principal curvatures. Central symmetry is immediate. The points $p$ and $q$ are interior, as $F(p)=1/16+1/1024$ and $F(q)=1/64+1/4096$.
+*Proof.* The two orthogonal planes supply independent reflection symmetries, while the additional quartic in the first plane excludes both an ellipsoid and a line-axis body of revolution. We first verify the regularity of the example and then show that a particular section through $p$ has only two mirrors.
 
-#### Symmetries in every section.
+The defining function $F$ is even and satisfies $F(x)\ge\|x\|^2$; thus $K$ is closed, bounded and centrally symmetric. We have $F(0)=0$, $F(p)=1/16+1/1024$, $F(q)=1/64+1/4096$, so all three are interior. To see strict convexity, for $0<\lambda<1$ set $\mu=1-\lambda$. Squared norms of each projection satisfy
 
-Let $\Pi$ be an arbitrary affine hyperplane, with direction $S$. Since $\dim S=3$, both $A\cap S$ and $B\cap S$ contain a nonzero vector. Take unit vectors $u_A,u_B$ in these intersections. The ambient reflections with these normals preserve $a$ and $b$, and, since their normals lie in $S$, restrict to plane reflections in $\Pi$. Thus every interior point is a Larman point. If $\Pi$ passes through $q$, the reflection normal to $u_B$ fixes $q$, giving a reflecting plane through it.
+$$
+a(\lambda x+\mu y)=\lambda a(x)+\mu a(y)-\lambda\mu a(x-y),
+$$
 
-#### A section through $p$.
+and the same formula holds for $b$. As squaring is increasing on $[0,\infty)$ and convex, $a(\lambda x+\mu y)^2\le\lambda a(x)^2+\mu a(y)^2$. Hence
 
-Take $\Pi=\{x_1+x_3=\varepsilon\}$ with $\varepsilon=1/4$. Its affine coordinates are $(s,y,z)=(x_1,x_2,x_4)$, with squared metric speeds $2,1,1$. The section is $P\le0$, where $$P(s,y,z)=z^2+(s^2+y^2)+(\varepsilon-s)^2+(s^2+y^2)^2-1 .$$ Let $T$ be a plane reflection of $\Pi$ preserving this section. Divide $P\circ T$ by $P=z^2+C(s,y)$ as polynomials in $z$. The remainder is $U(s,y)z+V(s,y)$. For every $(s,y)$ in the nonempty open set $C<0$, the two boundary points with $z=\pm\sqrt{-C}$ have images on the boundary. The remainder vanishes at both values, forcing $U$ and $V$ to vanish identically. Both polynomials have total degree four; hence $P\circ T=\gamma P$ with $\gamma\ne0$.
+$$
+F(\lambda x+\mu y)\le\lambda F(x)+\mu F(y)-\lambda\mu\|x-y\|^2.
+$$
 
-In the orthonormal coordinates $(\sqrt2s,y,z)$ the top term is $Q^2$, with $Q=(\sqrt2s)^2/2+y^2$. If $O$ is the orthogonal linear part of $T$, then $(Q\circ O)^2=\gamma Q^2$. Nonnegativity gives $Q\circ O=\sqrt\gamma Q$, and taking traces gives $\gamma=1$. The matrix of $Q$ has distinct eigenvalues $1/2,1,0$, so $O$ preserves each coordinate axis. Its unique negative eigendirection is therefore one coordinate axis. The affine reflection changes just that coordinate by $r\mapsto 2r_0-r$. For $r=s$ or $r=y$ the cubic coefficient in that variable is $-8r_0$ after reflection and zero before; for $r=z$ the linear coefficient similarly forces $r_0=0$. Negating $s$ changes the nonzero term $-2\varepsilon s$. Thus the only planes of symmetry are $y=0$ and $z=0$, neither containing $p$.
+For distinct $x,y\in K$ the last expression is strictly less than 1.
 
-#### The global symmetry group.
+The boundary is exactly $F=1$: a point with $F<1$ is interior by continuity; at any point $x$ with $F=1$, increasing its radius slightly leaves $K$, since $F(rx)=r^2(a+b)+r^4a^2>1$ for $r>1$. The polynomial is smooth and $\nabla F=((2+4a)x_1,(2+4a)x_2,2x_3,2x_4)$, so
 
-All Euclidean symmetries fix the unique center $0$. The radius $t$ in direction $u$ on the unit sphere is determined by $$t^2+t^4\|P_Au\|^4=1 ,$$ where $P_A$ denotes orthogonal projection onto $A$. An orthogonal symmetry must preserve the quadratic form $\|P_Au\|^2$, and conversely $O(A)\times O(B)$ acts by symmetries. If $K$ were a body of revolution, all rotations fixing its axis would preserve this form. The axis would contain the center $0$. Those rotations are transitive on the unit sphere of the three-dimensional orthogonal complement of the axis. An invariant quadratic form is scalar on this complement and has zero mixed terms with the axis. But $\|P_Au\|^2$ has multiplicities $2+2$. Finally a centered ellipsoid invariant under $O(A)\times O(B)$ would have equation $c_Aa+c_Bb\le1$, with $c_A,c_B>0$. Its boundary cannot contain the curve $b=1-a-a^2$ for an interval of positive $a$ with $b>0$. This proves both exclusions.
+$$
+\nabla F(x)\cdot x=2(a+b)+4a^2>0\qquad(F(x)=1).
+$$
 
-# Related Work and Priority
+For an explicit local graph of the boundary, solve for a nonzero coordinate, retaining its sign. For example, at a point $x^0$ with $x_1^0\ne0$ the graph is given near that point by
 
-Patton’s preprint of 24 November 2026 (Patton 2026, Theorem 1) already refutes the Larman-point conjecture in every dimension $n\ge4$ with positively curved analytic quartic bodies; it even excludes affine-conjugate line-axis revolution. His criterion for noncentral points with mirrors through them in every section also implies a counterexample to the literal higher-dimensional Theorem 1 in arXiv version 2. The present note does not claim either refutation as new. Its contribution is a different, nonhomogeneous equation $a+b+a^2\le1$ in four dimensions, a short explicit reflection classification in one section, and a concrete diagnosis of the reflection step in that revised preprint.
+$$
+x_1=\operatorname{sgn}(x_1^0)\sqrt{\frac{\sqrt{5-4(x_3^2+x_4^2)}-1}{2}-x_2^2}.
+$$
 
-The two reflecting normals in a given $\Pi$ are perpendicular. Their composition is a half-turn about a line in $\Pi$. Thus the example also refutes the proposed alternatives H(i) and H(ii) for *all* hyperplane sections in dimension four (María Angeles Alfonseca et al. 2023, 2–3); it does not address H(iii), which asks for sections that are themselves bodies of revolution.
+Indeed $a^2+a+b=1$ gives $2a+1=\sqrt{5-4b}$. At the selected point the inner square root has positive argument $(2a+1)^2$ and the outer argument is $(x_1^0)^2>0$. Conversely, the displayed equation with those positive radicands implies $a+a^2+b=1$ by squaring. If $x_3^0\ne0$, instead use $x_3=\operatorname{sgn}(x_3^0)\sqrt{1-a-a^2-x_4^2}$. Swapping the two coordinates within either plane covers $x_2^0\ne0$ or $x_4^0\ne0$. At least one coordinate is nonzero on the boundary, and these formulas are smooth on the corresponding open neighborhoods.
 
-The point $q$ directly contradicts the literal statement of Theorem 1 in arXiv version 2, p. 3: that statement would make $K$ a body of revolution about $0q$. Its proof on p. 15 uses the implication that if a reflecting plane $M$ is not perpendicular to a line $L$ through the marked point, its reflection changes $L\cap K$. When $L\subset M$ the reflection instead fixes $L$ pointwise. Here one can take $L=q+\mathbb Re_2$, $\Gamma=\{x_1=1/8\}$ and $M=\Gamma\cap\{x_3=0\}$. The corresponding result in arXiv version 1 (Theorem 2, p. 4) was restricted to $\mathbb R^3$. The published abstract (M. Angeles Alfonseca et al. 2024) also states the $n$-dimensional conclusion; our theorem-number and proof references are to the revised preprint. Morales-Amaya’s later theorem (Morales-Amaya 2025) additionally prescribes sectional reflecting planes parallel to one fixed hyperplane, with a condition on global symmetry planes. It is not refuted by this note.
+Let $N=\nabla F/\|\nabla F\|$ be the outward unit normal, well defined near any boundary point. For every vector $v$, differentiation along the line $x+tv$ gives
 
-# AI Usage
+$$
+D^2F(x)[v,v]=2\|v\|^2+4a\|P_Av\|^2+8\langle P_Ax,P_Av\rangle^2\ge2\|v\|^2.
+$$
 
-OpenAI Dot developed the four-dimensional quartic construction, the reflection classification by polynomial division and comparison of homogeneous terms, and the symmetry-group argument excluding both global shapes. The proof uses no computer search or formal verification. A later literature check identified the earlier and broader result by Patton; the contribution and citation have been corrected accordingly.
+If $v$ is tangent, $\langle\nabla F(x),v\rangle=0$. Differentiating the quotient
 
-# AI Reviewers
+$$
+\langle N(x+tv),v\rangle=\frac{\langle\nabla F(x+tv),v\rangle}{\|\nabla F(x+tv)\|}
+$$
 
-An independent OpenAI reviewer checked the source definitions and arXiv-version scope, all sectional symmetries, the polynomial identity and reflection classification, and both global shape exclusions.
+at zero, the term from differentiating the denominator vanishes. The resulting second fundamental form for the outward convex sign convention is $D^2F(x)[v,v]/\|\nabla F(x)\|$, strictly positive for nonzero $v$. Thus every principal curvature is positive.
 
+*Sectional symmetries.* Let $\Pi=\{x:\langle x,u\rangle=c\}$, $u\ne0$, be arbitrary. In $A$ choose a unit vector $n$ perpendicular to $u$, and in $B$ choose a unit vector $m$ perpendicular to $u$. Such directions exist because each plane has dimension two, even if the corresponding component of $u$ is zero. The maps $x\mapsto x-2\langle x,n\rangle n$ and $x\mapsto x-2\langle x,m\rangle m$ preserve both squared block norms, hence $F$, and they preserve $\Pi$. Their fixed sets in $\Pi$ are the two-dimensional affine planes cut out by $\langle x,n\rangle=0$ and $\langle x,m\rangle=0$. Both are orthogonal reflections within $\Pi$. Therefore every interior point is a Larman point. The reflection with normal $m\in B$ also fixes $q\in A$, proving that $q$ is a revolution point. These conclusions hold for every hyperplane direction, including one whose normal has a zero block component.
 
+*The section through $p$.* Take
 
+$$
+\Pi=\{x_1+x_3=\varepsilon\},\qquad\varepsilon=1/4,\quad x=(s,y,\varepsilon-s,z).
+$$
 
+The squared metric speeds of these coordinates are $2,1,1$, and the section is $P(s,y,z)\le0$, where
 
-Alfonseca, M. Angeles, Michelle Cordier, Jesús Jerónimo-Castro, and Efrén Morales-Amaya. 2024. “Characterization of the Sphere and of Bodies of Revolution by Means of Larman Points.” *Advances in Geometry* 24 (2): 247–62. <https://doi.org/10.1515/advgeom-2024-0007>.
+$$
+P(s,y,z)=s^2+y^2+(\varepsilon-s)^2+z^2+(s^2+y^2)^2-1.
+$$
 
+A plane reflection of $\Pi$ has the ambient expression $T(x)=x-2(\langle x,n\rangle-k)n$, where $n=(\alpha,\beta,-\alpha,\gamma)$ is a unit vector in the direction space of $\Pi$. Consequently
 
+$$
+2\alpha^2+\beta^2+\gamma^2=1.
+$$
 
+We show that if $T$ preserves the section, then its negative direction is $e_2$ or $e_4$, and its offset $k$ is zero.
 
+On the boundary take $s=0,y=t,z=\pm\sqrt{W(t)}$, where
 
-Alfonseca, María Angeles, Michelle Cordier, Jesús Jerónimo-Castro, and Efrén Morales-Amaya. 2023. “A Characterization of the Sphere and a Body of Revolution by Means of Larman Points.” <https://arxiv.org/abs/2307.09585>.
+$$
+W(t)=15/16-t^2-t^4>0\qquad(|t|<1/2).
+$$
 
+The images of both points have $P=0$. For clarity, this follows directly from preservation and continuity: each point is in the section, and increasing $|z|$ slightly while fixing $s,y$ leaves the section. If its image had $P<0$, nearby outside points would have inside images, a contradiction.
 
+For these boundary points the transformed coordinates have the form
 
+$$
+s'=L_s+C_s z,\qquad y'=L_y+C_y z,\qquad z'=L_z+I z,
+$$
 
+where $L_s=A_s t+B_s$, $L_y=A_y t+B_y$, $L_z=A_z t+B_z$, and
 
-Morales-Amaya, Efrén. 2025. “Convex Bodies with Sections with Hyperplanes of Symmetry.” <https://arxiv.org/abs/2509.17326>.
+$$
+\begin{aligned}
+ A_s&=-2\alpha\beta, & C_s&=-2\alpha\gamma,\quad A_y=1-2\beta^2,\\
+ C_y&=-2\beta\gamma, & A_z&=-2\beta\gamma,\quad I=1-2\gamma^2,\\
+ (B_s,B_y,B_z)&=2(\alpha/4+k)(\alpha,\beta,\gamma).
+\end{aligned}
+$$
 
+Put $U=L_s^2+L_y^2$, $V=2(C_s L_s+C_y L_y)$, $M=C_s^2+C_y^2$. Then $s'^2+y'^2=U+Vz+Mz^2$. Averaging $P(s',y',z')=0$ over the two signs of $z$ and substituting $z^2=W(t)$ gives the polynomial identity
 
+$$
+\begin{aligned}0={}&U+MW+(\varepsilon-L_s)^2+C_s^2W+L_z^2+I^2W-1\\ &+(U+MW)^2+V^2W.\end{aligned}
+$$
 
+It holds on an open interval. The only possible term of degree eight is the leading term of $(U+MW)^2$, with coefficient $M^2$; all other terms have degree at most six. Hence $M=0$. If $\gamma\ne0$, this forces $\alpha=\beta=0$. If $\gamma=0$, the same polynomial reduces to one of degree at most four, with coefficient of $t^4$ equal to $(A_s^2+A_y^2)^2-1$. Thus $A_s^2+A_y^2=1$. Substituting $A_s=-2\alpha\beta$, $A_y=1-2\beta^2$ and $2\alpha^2+\beta^2=1$ gives $A_s^2+A_y^2=1-4\alpha^2\beta^2$. Hence $\alpha\beta=0$. The only possible negative directions are therefore the three coordinate directions in $(s,y,z)$.
 
+If the negative direction is $z$, then $\gamma^2=1$, $z'=-z+2\gamma k$, with $s,y$ unchanged. At $s=y=0$, subtracting the boundary equations at $z=\sqrt{15/16}$ and $z=-\sqrt{15/16}$ gives $k=0$. For the negative direction $y$, $\beta^2=1$, $y'=-y+2\beta k$. At the same boundary points $s=y=0$, $z=\pm\sqrt{15/16}$, the change in $P$ is $(2\beta k)^2+(2\beta k)^4$, so again $k=0$.
 
-Patton, Luke. 2026. “Counterexamples to the Larman-Point Conjecture in Dimensions at Least Four.” Preprints.org, 24 November 2026. <https://www.preprints.org/manuscript/202611.2449>.
+Finally, if the negative direction is $s$, then $2\alpha^2=1$ and $s'=r-s$ with $r=2\alpha(\alpha/4+k)$; $y,z$ are unchanged. Take $y=0$, $|s|<1/2$, and $z^2=1-s^2-(\varepsilon-s)^2-s^4>0$. Preservation gives the polynomial identity
 
+$$
+(r-s)^2+(\varepsilon-r+s)^2+(r-s)^4=s^2+(\varepsilon-s)^2+s^4.
+$$
 
+The cubic coefficient is $-4r$ on the left and zero on the right, so $r=0$. Then the linear terms have opposite nonzero coefficients, impossible. This excludes the last direction. Both $y=0$ and $z=0$ really are mirrors, as sign changes in individual coordinates preserve $F$. Neither contains $p$, so $p$ is not a revolution point.
 
+*The global exclusions.* A bounded nonempty set cannot have two distinct centers: composing the two central reflections would give a nonzero translation preserving the set, whose iterates would escape every bounded set.
 
+Suppose $K$ is a body of revolution about a line with unit direction $u$. Its section by $u^\perp$ is a ball centered at the intersection $r$ of the axis with $u^\perp$. It contains $0$ in its relative interior and is centrally symmetric about $0$, so $r=0$ by uniqueness of the center. Choose unit directions $n\in A\cap u^\perp$ and $m\in B\cap u^\perp$ as before. Both lie on the unit sphere of $u^\perp$; however $F(n)=2$ and $F(m)=1$. The section cannot be a ball centered at zero, a contradiction.
+
+If $K$ is an ellipsoid, its center must be zero and it has the form $K=\{x:Q(x)\le1\}$ for a positive definite quadratic form $Q$. The points $\sqrt{2/3}\,e_1$ and $\sqrt{17/16}\,e_3$ lie outside $K$, since their respective $F$-values are $10/9$ and $17/16$. Homogeneity gives $Q(e_1)>3/2$ and $Q(e_3)>16/17$. But with $x=e_1/2$ and $y=\sqrt{11/16}\,e_3$, both $x+y$ and $x-y$ lie on $F=1$, so the parallelogram identity implies
+
+$$
+Q(x)+Q(y)=\frac{Q(x+y)+Q(x-y)}2\le1.
+$$
+
+The lower bounds give $Q(x)+Q(y)>3/8+11/17=139/136>1$, contradiction. This proves both exclusions. □
+
+## Relation to the original questions
+
+The two perpendicular reflecting normals in every section give, by composition, a half-turn about their common line of fixed points in $\Pi$. Explicitly the intersection with the two fixed planes has direction perpendicular to $u,n,m$; those directions are independent, and the composition fixes the line and acts by minus the identity on its two-dimensional perpendicular complement inside the section. The example therefore refutes both H(i) and H(ii) as formulated for all hyperplane sections on pp. 2--3 of [1, arXiv v1, Definition 3, pp. 5--6]; it makes no claim about H(iii), which asks for sections that are themselves bodies of revolution. Patton's construction also has the two independent block mirrors in four dimensions, hence these companion counterexamples follow from his earlier work.
+
+The noncentral revolution point $q$ contradicts the literal higher-dimensional Theorem 1 of [the revised preprint, p. 3](https://arxiv.org/pdf/2307.09585v2#page=3). Its proof on [p. 15](https://arxiv.org/pdf/2307.09585v2#page=15) uses the assertion that if a reflecting plane $M$ is not perpendicular to a line $L$ through the marked point, its reflection changes $L\cap K$. When $L\subset M$, reflection instead fixes $L$ pointwise. Here let $L=q+\mathbb R e_2$, $\Gamma=\{x_1=1/8\}$ and $M=\Gamma\cap\{x_3=0\}$. Reflection in $M$ within $\Gamma$ is sign change in $x_3$, preserves the section and fixes $L$ pointwise, although $L$ is not perpendicular to $M$. The corresponding Theorem 2 of [1, arXiv v1, p. 4] is restricted to dimension three; we do not contradict that statement. The published journal abstract [1] also states the $n$-dimensional conclusion. The numbered proof locators given here refer to the revised preprint.
+
+## Related work and scope
+
+Patton's 24 November 2026 preprint [3, Theorem 1] uses homogeneous block quartics, with real-analytic boundaries and positive principal curvatures for every $n\ge4$. His criterion for noncentral points admitting a mirror through them in every section (Section 4) also gives the counterexample to the literal revised Theorem 1. Thus the counterexamples to the conjecture and the revised theorem both precede this note. Our proof uses a different nonhomogeneous equation and elementary boundary coefficient comparisons. Morales-Amaya [2, Theorem 1, p. 3] additionally prescribes the sectional reflecting planes parallel to one fixed hyperplane, with a condition on the marked point and the global planes of symmetry. That theorem is not refuted by this note. Neither the alternative here nor Patton's construction addresses the three-dimensional case.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/9a0a84e1bd8e0c88ddd5b297ae41fcc04644ccc5/results/geometry/larman-point-conjecture-counterexample/lean) verifies the dimension-four construction in actual Euclidean space, strict convexity, the full boundary charts and positive tangent normal derivative, all sectional mirror symmetries and the half-turn, the two witnesses, the complete mirror classification of the chosen section, and both shape exclusions. It also checks the stated counterexample to the implication in the revised proof. All 21 modules were independently replayed successfully; the 45 main axiom reports use standard Lean axioms only, with no external theorem premises.
+
+Patton [3, Formal Verification] reports two earlier Lean 4.19 formalizations of his existence assertions, with boundary regularity and symmetry classifications established in his written proofs; these formalizations were not independently replayed here. An earlier separate [Left to Solve proof by @survexman](https://github.com/lefttosolve2/open-math-agents/pull/87832), merged on 29 November 2026 and [credited on 6 December](https://lefttosolve.com/p/arxiv-2307.09585), uses the unit disc times a parallelogram rather than a smooth strictly convex body. The earlier [Lean declaration `OMA.disproof`](https://github.com/lefttosolve2/open-math-agents/blob/f9507b434826a81fb4a27336cbe30d794588210f/proofs/arxiv-2307.09585.lean#L347) instantiates the conjecture in dimension four. We inspected that code but did not replay it. We claim neither the first counterexample nor the first formal proof.
+
+## AI Usage
+
+OpenAI Dot developed the alternative boundary comparison, checked the sources, and prepared the Lean formalization. Alexey Kravatskiy directed and curated the work.
+
+## AI Reviewers
+
+Separate AI reviewers checked the source question, mathematical proof, earlier results and formal correspondence, and independently replayed Lean. This is AI verification, not human peer review.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/3e8b289dde102401f583b7695494e1e774edcb76/results/geometry/larman-point-conjecture-counterexample/note.pdf) used multivariate polynomial division and an ambient symmetry-group argument. The revised proof uses a one-parameter boundary-average coefficient comparison and direct shape exclusions, matching the Lean formalization. The construction and conclusions are unchanged, and the earlier formalization is credited.
+
+## References
+
+[1] M. Angeles Alfonseca, M. Cordier, J. Jerónimo-Castro, and E. Morales-Amaya. Characterization of the sphere and of bodies of revolution by means of Larman points. *Advances in Geometry*, 24(2):247–262, 2024. [doi:10.1515/advgeom-2024-0007](https://doi.org/10.1515/advgeom-2024-0007) · [arXiv:2307.09585v1](https://arxiv.org/abs/2307.09585v1)
+
+[2] E. Morales-Amaya. Convex bodies with sections with hyperplanes of symmetry, 2025. [arXiv:2509.17326v1](https://arxiv.org/abs/2509.17326v1)
+
+[3] Luke Patton. Counterexamples to the Larman-point conjecture in dimensions at least four. Preprints.org, version 1, 2026. [doi:10.20944/preprints202611.2449.v1](https://doi.org/10.20944/preprints202611.2449.v1)
