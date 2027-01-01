@@ -1,11 +1,9 @@
-# Retracts characterize almost zero-dimensionality (2005)
+# Note 2357 — Retracts characterize almost zero-dimensionality (2005)
 
-A separable metrizable space is almost zero-dimensional if and only if its nonempty $C$-sets are precisely its retracts. In the converse direction, every first-countable, clopen-separated space that is not almost zero-dimensional has a countably infinite, discrete $C$-set that is not a retract. This answers Question 5.3 of Abry, Dijkstra and van Mill (2005).
+A separable metrizable space is almost zero-dimensional (AZD) if and only if its nonempty C-sets are precisely its nonempty retracts. In every first-countable, clopen-separated non-AZD space there is a countably infinite, discrete C-set which is not a retract. This universal obstruction and the negative answer to Question 5.3 require no additional theorem inputs in Lean; the full characterization takes the known forward theorem as its sole explicit premise.
 
-**Original question.** Mohammad Abry, Jan J. Dijkstra and Jan van Mill, [Sums of almost zero-dimensional spaces, Question 5.3, p. 8 (2005)](https://staff.science.uva.nl/j.vanmill/papers/papers2005/AZD.pdf#page=8). The question was repeated as [Question 2.5.3, p. 37, in Abry's 2007 thesis](https://research.vu.nl/ws/portalfiles/portal/42181274/complete%20dissertation.pdf#page=48). The forward implication is due to Dijkstra and van Mill; the new direction is proved by constructing a discrete nonretract $C$-set from the failure of AZD.
-
-- [Full proof](proof.md)
-- [LaTeX source](note.tex)
-- [Bibliography](refs.bib)
-
-OpenAI Dot led the mathematical derivation, source search and preparation of this note. An independent OpenAI Dot agent checked the mathematical argument, the exact 2005 and 2007 source statements, and relevant earlier literature. No mathematical defect was found. This note does not claim a formal proof-assistant verification.
+- [Paper (PDF)](note.pdf), [matched proof (Markdown)](proof.md), [TeX](note.tex) and [bibliography](refs.bib).
+- [Original Question 5.3, Abry–Dijkstra–van Mill (2005), p. 8](https://staff.science.uva.nl/j.vanmill/papers/papers2005/AZD.pdf#page=8).
+- [Lean verification and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/080d941942a43e50f6f4d93e1a14b3e5a9ba336b/results/topology/abry-dijkstra-van-mill-azd-retractions/lean): unconditional verification of the new converse and stronger universal obstruction; B for the complete biconditional, with one explicitly stated classical theorem input.
+- First published 29 December 2026; revised 1 January 2027. [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/topology/abry-dijkstra-van-mill-azd-retractions/note.pdf).
+- [Related concrete separation counterexample in earlier Lean](https://github.com/lefttosolve2/open-math-agents/blob/909ce8686890899b96bf429d84615a76122fe46e/proofs/mo-348728.lean#L571), not the universal theorem here. The underlying [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/d5de25a04d83378e5800e27bcdbd12aa5355a5b0/statements/mo-348728.lean#L29) matches Lipham’s 2019 question, and the [registry](https://lefttosolve.com/p/mo-348728) reports statement review pending. The 2005 Example 3.6 and Proposition 5.2 also already provide a concrete negative instance.
