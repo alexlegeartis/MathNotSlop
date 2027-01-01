@@ -1,83 +1,115 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{425}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Z}{\mathbb Z}
-\title{Fair Tilings by Incongruent Hexagons (2022)}
+\title{Fair tilings by incongruent hexagons (2022)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 22 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-We construct a vertex-to-vertex tiling of the plane by pairwise incongruent convex hexagons of equal area and equal perimeter. The tiling can be made arbitrarily close to the regular honeycomb in uniform absolute displacement of corresponding vertices. This answers both hexagon questions of Frettlöh and Richter.
+Zixuan He (10 December 2026) answered both hexagon questions of Frettl\"oh and Richter (2022) by constructing vertex-to-vertex fair tilings by pairwise incongruent strictly convex hexagons arbitrarily close to the regular honeycomb. We reconstruct his finite-cluster proof and give a Lean formalization with four explicit established inputs, including his exact finite rank test. This revision replaces the earlier Fourier argument in this note.
 \end{abstract}
 
-\section{Original question}
+A tiling is fair if its cells all have the same area and perimeter; congruence includes reflections. Frettl\"oh \cite[arXiv v1 (2016), Section 3, p.~4]{f16} already listed fair hexagon existence as open, even though Theorem 5 gave an equal-area tiling without a common-perimeter constraint. Frettl\"oh and Richter \cite[Section 1, p.~13; arXiv v1, p.~2]{fr} repeated the question and asked for proximity:
 \begin{slopquestion}
-Can the plane be tiled by pairwise incongruent convex hexagons of equal area and perimeter, with every corresponding vertex arbitrarily close to its location in the regular honeycomb?
-\slopquestionsource{Paraphrase of \href{https://arxiv.org/pdf/2202.01674v1\#page=2}{Frettl\"oh and Richter (2022), p.~2}; published in 2025, p.~13.}
+Does a fair tiling by mutually incongruent convex hexagons exist, with or without vertex-to-vertex incidence? Can such tilings approach the regular honeycomb arbitrarily closely?
+\slopquestionsource{\href{https://arxiv.org/pdf/2202.01674v1\#page=2}{Frettl\"oh and Richter, Section 1, p.~2 (2022), paraphrased}.}
 \end{slopquestion}
-Frettlöh and Richter ask whether fair tilings by incongruent convex hexagons exist, and whether such tilings can be made arbitrarily close to the regular hexagonal tiling \cite[p.~2]{frettloeh2022fair}. Here \emph{fair} means that all tiles have a common area and a common perimeter; closeness means absolute displacement of corresponding vertices, with no tilewise alignment. The manuscript dates to 2022 and the journal article appeared in 2025.
+Their closeness compares corresponding vertices by Euclidean distance in the same fixed plane, without aligning each tile separately. Their seven-cell cluster deformation already preserves areas and distinguishes marked side figures, but does not impose a common hexagon perimeter \cite[Section 2, Lemma 2.1]{fr}. In his 10 December 2026 paper, preceding the first edition of this note (22 December), He \cite[Theorem 1, pp.~3--4]{he} proved both assertions, including vertex-to-vertex incidence and the reference area. We present the same finite-cluster construction, with unit-side normalization.
 
-\begin{theorem}
-For every $\varepsilon>0$, there is a vertex-to-vertex tiling of $\R^2$ by convex hexagons, all pairwise incongruent and having identical area and identical perimeter, with the combinatorics of the unit-side regular honeycomb and every matched vertex displaced by less than $\varepsilon$. The common area is $3\sqrt3/2$.
+\begin{theorem}[He]
+For every $\varepsilon>0$ there is a vertex-to-vertex tiling of the plane by pairwise incongruent strictly convex hexagons of common area $3\sqrt3/2$ and a common perimeter. Its combinatorics are those of the unit-side regular honeycomb, and every corresponding vertex moves by less than $\varepsilon$ in Euclidean distance.
 \end{theorem}
 
-\section{A periodic base}
-Take the successive directed sides of the regular hexagon to be $x,y,z,-x,-y,-z$, where $x=(1,0)$, $z=(-1/2,\sqrt3/2)$ and $y=x+z$. Color the honeycomb vertices black and white alternately. Move every black vertex by $u$ and every white vertex by $-u$. Every tile remains a translate of one centrally symmetric hexagon, with sides $X=x-2u$, $Y=y+2u$, $Z=z-2u$ and their negatives. The original translation lattice is unchanged. Its two basis vectors may be taken to be the differences of the three cell centers meeting at a black vertex, because these centers form an elementary triangle of the triangular lattice. Write this lattice as $\Z^2$; each fundamental cell contains one black and one white vertex.
+\begin{proof}
+The main idea is to find an exact family of equal-area, equal-perimeter deformations in a finite cluster, with its boundary fixed. Translated copies partition the honeycomb. We can therefore choose their deformations independently, provided that each new cluster's hexagons are distinguished from one another and from all earlier hexagons.
 
-Uniformly small additional vertex displacements give genuine tilings. To see this, triangulate each base tile using its center, send the center to the average of the moved vertices, and interpolate affinely on triangles. The resulting map is $\operatorname{id}+g$ with $g$ globally Lipschitz of constant less than one for sufficiently small displacement. Indeed all base triangles belong to finitely many translation classes and thus the affine derivatives of $g$ are uniformly small; splitting line segments at triangle boundaries proves the global bound. Bijectivity then follows by the contraction theorem applied to $x\mapsto y-g(x)$ for each $y$. Strict convexity of the moved hexagons persists in the same uniform neighborhood.
-
-On the flat torus of period $L$ in both lattice directions, let $F_L$ consist of deviations from the base area and perimeter for each of the $L^2$ faces, omitting one area equation. The torus area is fixed, so the omitted equation is automatic if the others hold. The domain has $4L^2$ real displacement coordinates, and $F_L$ is real analytic in the small neighborhood above.
-
-\section{Full rank on odd tori}
-Let $a_i,p_i$ ($i=0,1,2$) denote the area and perimeter gradients at the three black vertices, in cyclic order. For the directed incoming and outgoing sides $e_-,e_+$, these gradients are $\pm J(e_-+e_+)/2$ with a common area sign and $\widehat e_--\widehat e_+$, respectively; $J$ is the counterclockwise quarter-turn and hats denote unit vectors. Write $e=\sum_i p_i$. We choose $u$ arbitrarily small such that $X,Y,Z$ have distinct lengths, $e\ne0$, and the triples $(\det(e,a_i))_i$ and $(\det(e,p_i))_i$ are not proportional.
-
-For the choice, take $2u=(0,t\sqrt3/2)$, $0\le t\le1$. The three sides never vanish on this path. At $t=1$ the sides are $(1,-\sqrt3/2)$, $(1/2,\sqrt3)$, and $(-1/2,0)$, of distinct lengths. Set $r=2/\sqrt7$, $s=\sqrt3/\sqrt7$, $h=1/\sqrt{13}$, and $v=2\sqrt3/\sqrt{13}$. The three unit directions are $(r,-s),(h,v),(-1,0)$, and
+\textit{The periodic base.} Work in coordinates $(x,y)$ with physical realization $D(x,y)=(x/2,\sqrt3\, y/2)$. The reference hexagon has vertices, in counterclockwise order,
 \[
-e=2(1+h-r,v+s),\qquad p_0=e/2-\widehat Y,\qquad p_1=e/2+\widehat X.
+\begin{gathered}
+v_0=(2,0),\quad v_1=(1,1),\quad v_2=(-1,1),\\
+v_3=(-2,0),\quad v_4=(-1,-1),\quad v_5=(1,-1).
+\end{gathered}
 \]
-The first two area gradients, after a common signed factor of two, are $(\sqrt3/2,3/2)$ and $(-\sqrt3,0)$. Their determinants against $e$ have signs $-,+$, since they are $3-3h-(9/2)r$ and $2\sqrt3(v+s)$. Meanwhile the perimeter determinants are $-2[(1-r)v-sh]<0$ and $-2[(1+h-r)s+(v+s)r]<0$; for the first use $r<4/5$. Hence the two-coordinate minor is nonzero at $t=1$, and analyticity gives nonzero minor and distinct lengths at suitable $t>0$ arbitrarily close to zero. This argument uses no convexity at $t=1$. At the chosen small $t$, the $a_i$ still span $\R^2$, as they do at $0$, and $\sum_i a_i=0$.
+Indices on a boundary are taken modulo six. Its translates have centers $b(i,j)=(3i,i+2j)$, $(i,j)\in\mathbb Z^2$. Under $D$ all sides have length one and consecutive directed sides make an angle of $\pi/3$. In the coordinate plane the hexagon is exactly the convex region $|y|\le1$, $|x+y|\le2$, $|x-y|\le2$. To see the reverse inclusion in the convex hull description, fix $y$ and write the two points $(\pm(2-|y|),y)$ on the sloped sides as convex combinations of their endpoints; the horizontal segment between them fills the required section.
 
-At a character $(z,w)$ on the $L$-torus, the black blocks of the Fourier-transformed area and perimeter rows are, up to a common unit phase,
+These regions cover the plane: choose integers $i,j$ nearest to $x/3$ and $(y-i)/2$, respectively. The residual coordinates $(r,s)$ satisfy $|r|\le3/2$ and $|s|\le1$. If $|r|+|s|\le2$, the selected hexagon contains the point. Otherwise both residuals are nonzero. Change $i$ by $\operatorname{sign}(r)$ and choose the adjacent vertical row of opposite parity toward $s$. The new absolute residuals are $3-|r|$ and $1-|s|$, whose sum is less than $2$. Two distinct cells can meet only if their center difference is $(0,\pm2)$ or $(\pm3,\pm1)$: the horizontal difference is a multiple of $3$ of absolute value at most $4$, and the vertical difference has absolute value at most $2$ and the same parity as the horizontal index difference. At each of these six offsets, the defining inequalities give exactly the common full side. The interiors are disjoint, since strict inequalities in both cells would require all of the center differences in the three supporting linear forms to have absolute values strictly less than $2$, $4$ and $4$, respectively, incompatible with a nonzero lattice difference. Thus this is a regular honeycomb in physical coordinates, with three cells at each vertex.
+
+For $t>0$, move every vertex whose coordinate $x$ is congruent to $2$ modulo $3$ by $t(1/10,1/5)$, keeping the others fixed. The resulting reference remains periodic with the same lattice. In coordinate metric $H=\operatorname{diag}(1,3)$ its perimeter is denoted by $p(t)$; the physical perimeter is $p(t)/2$. Direct substitution of the six vertices in the signed shoelace formula gives the coordinate area $6$, unchanged for all $t$. Since $\det D=\sqrt3/4$, the physical area is $3\sqrt3/2$. For sufficiently small $t$ the displaced vertices are still in counterclockwise strictly convex order, as is also ensured by the geometric stability argument below.
+
+\textit{Independent clusters.} As in He's construction \cite[Section 3]{he}, take the cluster
 \[
- A=a_0+za_1+wa_2,\qquad P=p_0+zp_1+wp_2.
+C=\{(i,j):\max(|i|,|j|,|i+j|)\le2\}.
 \]
-The white blocks are their negative conjugates up to another common unit phase: central inversion interchanges colors, negates corresponding gradients, and sends the black lattice offsets to an affine translate of their negatives. For odd $L$, a nontrivial character has $(1,z,w)\notin\R^3$. Thus $A\ne0$: otherwise the coefficients lie in the complexification of a one-dimensional real kernel, and their first coordinate forces them to be real. Proportionality of the full rows would give $P=\lambda A$ with $\lambda$ real, by comparing the white blocks. But the vectors $p_i-\lambda a_i$ span $\R^2$. If collinear, their sum $e\ne0$ would force all their determinants against $e$ to vanish, contrary to our minor. The same real-kernel argument then rules out $P=\lambda A$. The trivial character has rank one, with $A=0$, $P=e\ne0$. Thus the full real rank is $2L^2-1$ and the only dependence is the sum of area equations. In particular $DF_L$ is surjective at zero.
-
-\section{Separating two faces}
-The infinite linearization on the lattice has a $2$-by-$4$ matrix over $\R[X^{\pm1},Y^{\pm1}]$. A nonzero kernel vector over its fraction field, with denominators cleared, gives a nonzero finitely supported infinitesimal displacement satisfying every linearized constraint. Some squared vertex-pair distance in some cell has nonzero derivative. Otherwise the velocity on each hexagon is an infinitesimal rigid motion: use any three noncollinear vertices and then the distances to those vertices. Motions on adjacent faces agree because they have two distinct common vertices, so the entire velocity would be a single rigid motion and could not be nonzero with finite support.
-
-For every label pair $p$ let $f_p(t)$ be its squared-distance derivative in cell $t$ under that compactly supported displacement. All these functions are supported in one finite box, and some $f_p$ is not zero. On every sufficiently large odd torus, periodization introduces no overlap. A nonzero periodized $f_p$ has no nontrivial translation symmetry: in at least one coordinate a nonzero translation has odd order $m\ge3$, and an orbit's $m$ equally spaced residues cannot lie in an interval of width less than $L/2$, whereas the support box can be taken narrower than $L/2$ in both coordinates.
-
-The only possible label matchings for a congruence near the base are the identity and the cyclic half-turn: the length word is $xyzxyz$ with three distinct length values, whose dihedral stabilizer consists of exactly these two maps. This remains a restriction in a uniform small neighborhood by assigning disjoint intervals to the three lengths. For cells separated by $b\ne0$ and one such matching $\sigma$, let $G_p$ be the differences of their squared vertex-pair distances under this matching. If every $dG_p$ vanished on $\ker DF_L$ at zero, testing translations of the periodized motion would yield
+It has $19$ cells. The residues $i+8j$ modulo $19$ are distinct on $C$ and hence exhaust $\mathbb Z/19\mathbb Z$. Explicitly, in lexicographic order the residues are
 \[
-     f_p(t)=f_{\sigma(p)}(t+b)\quad\text{for all }p,t.
+17,6,14,10,18,7,15,3,11,0,8,16,4,12,1,9,5,13,2.
 \]
-Repeating gives $f_p(t)=f_p(t+2b)$, which contradicts the support argument since $L$ is odd. Thus some $dG_p$ is nonzero on the tangent space for each pair and matching.
+Let $A=\ker((i,j)\mapsto i+8j\bmod19)$. Every cell index has a unique representation $a+c$ with $a\in A$ and $c\in C$. Thus the translates $C+a$ partition the cell indices.
 
-\section{Passing to the plane}
-Choose increasing odd periods $L_j$ with $L_j\mid L_{j+1}$, all above the support threshold, and increasing finite cell windows $W_j$ exhausting $\Z^2$ and injectively represented on the respective tori. Call a periodic solution good if, on its own and every future torus after replication, $DF_L$ is surjective and for each pair of distinct cells and each allowed matching some $dG_p$ is nonzero on $\ker DF_L$. These are countably many analytic nonvanishing tests. For rank use $\det(MM^{\mathsf T})$, with $M=DF_L$. For the marker test use the sum over $p$ of squared norms of $Q\nabla G_p$, where
+There are $24$ vertices incident to three cells of $C$. They are the following points in the unshifted coordinates:
 \[
-Q=\det(MM^{\mathsf T})I-M^{\mathsf T}\operatorname{adj}(MM^{\mathsf T})M.
+\begin{gathered}
+(-5,\pm1),\quad(-4,-2),(-4,0),(-4,2),\\
+(-2,-2),(-2,0),(-2,2),\quad(-1,-3),(-1,-1),(-1,1),(-1,3),\\
+(1,-3),(1,-1),(1,1),(1,3),\quad(2,-2),(2,0),(2,2),\\
+(4,-2),(4,0),(4,2),\quad(5,\pm1).
+\end{gathered}
 \]
-At full rank this is a nonzero scalar times orthogonal projection onto $\ker M$. Replication is linear; all tests thus pull back analytically. The base is good by the previous sections.
+For each point of this list, substitution in $b(i,j)+v_k$ identifies all its three occurrences in $C$. There are no additional occurrences outside $C$: for an integer point $z$ and a specified label $k$, the cell coordinates must be $i=(z_x-(v_k)_x)/3$ and $j=(z_y-(v_k)_y-i)/2$, if these are integers. Consequently the movable points in different translated clusters are disjoint, and moving any of them affects only cells in its own cluster. Every nonmovable vertex is kept at the periodic base.
 
-Replicate a good solution to the next period. By the analytic implicit function theorem it is the center of a connected analytic chart of the corresponding level manifold. Each goodness test is nonzero at the center, so its nonvanishing set is open dense in the chart. For each pair in the next window and each possible matching choose a marker with nonzero derivative on the tangent at the center; its nonvanishing is also open dense. Baire's theorem supplies a good solution arbitrarily close to the center satisfying all these separations. Start on $L_1$ from the base.
+For the movable vertices of one cluster, write $w\in\mathbb R^{48}$ for the coordinate displacements from the base. Define $F_t(w)\in\mathbb R^{37}$ to consist of the doubled coordinate areas of the first $18$ cells and the $19$ perimeters in metric $H$. Keeping $F_t$ fixed therefore keeps all perimeters and the first $18$ areas fixed. It also keeps the last area fixed: every oriented edge with a movable endpoint has its reversed copy in another cell of the same cluster, and their determinant contributions to the sum of doubled areas cancel. Edges with no movable endpoint do not change. This proves the total-area identity for arbitrary $w$, not just infinitesimally.
 
-After stage $j$ choose $\eta_j>0$, with $\eta_{j+1}<\eta_j/2$, so that any field within sup distance $2\eta_j$ preserves the strict separations in $W_j$. At each next stage require the sup increment to be less than $\eta_j/2$. Subsequent total movement past stage $j$ is less than $\eta_j$, so the uniform limit preserves all separations. Each area and perimeter remains equal to its base value by continuity. The uniform smallness argument gives an actual convex tiling on the plane. The base moves each original vertex by $\|u\|$ and does not change the original translation lattice; both $\|u\|$ and the total later movement can be arbitrarily small. The common area is the original period area per cell. The common perimeter is that of the perturbed base; no assertion that it equals six is needed.
+\textit{A local curve.} For cell $c$ and edge $k$, let $E_{c,k}(w)$ be its length in metric $H$. A congruence of strictly convex hexagons preserves cyclic edge order, either with or without reversal. In particular it induces an edge correspondence $k\mapsto a\pm k$ modulo $6$. It is enough to find a single unequal pair of edge lengths for each of the $12$ correspondences; edge lengths need not determine the entire tile.
 
-\section*{Related Work}
-The cited article constructs fair incongruent pentagonal tilings, gives references to the corresponding triangle and quadrilateral results, and discusses an equal-area-only perturbation of the regular honeycomb. The two hexagon questions require simultaneous perimeter preservation and pairwise incongruence. Here the odd-period rank calculation supplies local freedom at each finite stage, and the analytic induction preserves strict separations in the infinite tiling.
+We use He's local rank test \cite[Section 3 and Appendix A]{he}. For arbitrarily small positive $t$ the derivative $M=DF_t(0)$ is surjective, and the following two properties hold:
+\begin{enumerate}
+\item Every cell $c$ has a marked edge $k(c)$ whose derivative is nonzero on $\ker M$.
+\item For every two different cells $c,d\in C$ and every dihedral edge correspondence $\sigma$, some edge $k$ has the derivative of $E_{c,k}-E_{d,\sigma(k)}$ nonzero on $\ker M$.
+\end{enumerate}
+These statements apply to exactly the coordinate lists, displacement $t(1/10,1/5)$, metric $H$ and $37$-row constraint map just defined. The test at $t=1$ works over the field of order $10099$, reducing the square roots of the three scaled squared edge lengths $313,373,553$ to $302,3405,1633$. The doubled-area blocks at a vertex with neighbors $p,q$ are $(q_y-p_y,p_x-q_x)$, and the edge-length blocks are $\pm Hz/\sqrt{z^THz}$. Row reduction gives rank $37$, a nonzero edge residual for every cell, and a nonzero difference residual for every one of the $12\binom{19}{2}=2052$ comparisons. These exact rank and augmented-rank counts have also been independently reproduced outside Lean. Reversing the matching and the sign of a probe gives the opposite ordered pair.
+
+The squareclasses are independent over $\mathbb Q$ (the radicands are pairwise coprime and squarefree) and the substitutions respect the square-root relations in the localized coefficient ring; nonzero modular minors therefore witness nonzero real minors. Along the base path there are no zero edges on an open interval containing $[0,1]$: the original $H$-length is $2$ and the edge-vector change has $H$-length at most $t\sqrt{0.13}$ for $0\le t\le1$. Thus each chosen minor is analytic on such an interval. Its nonzero value at $1$ implies that it does not vanish at sufficiently small positive $t$. The finite list of tests allows one common choice of $t$. This is the established finite rank result being used, not an assumption that the tiling exists.
+
+Fix such a $t$. The finite list of linear probe derivatives restricts to nonzero forms on $\ker M$. A finite union of proper linear subspaces cannot fill a real vector space: inductively, given a direction good for the preceding tests and a direction good for the next one, a line between them has only finitely many forbidden parameter values. Hence some $v\in\ker M$ is nonzero under every probe.
+
+There is an exact local curve through $w=0$ with derivative $v$ and $F_t$ constant. Choose a linear right inverse $R$ of $M$ and put
+\[
+G(w)=w+R(F_t(w)-F_t(0)-Mw).
+\]
+Its derivative at zero is the identity. The local inverse function theorem applies because the length and area functions are analytic near zero. If $\gamma(s)=G^{-1}(sv)$ on a neighborhood of zero, then $\gamma(0)=0$, $\gamma'(0)=v$, and
+\[
+MG(\gamma(s))=F_t(\gamma(s))-F_t(0)=sMv=0.
+\]
+Thus the constraints hold exactly. Each selected probe composed with $\gamma$ has a nonzero derivative at zero and is strictly differentiable there; the inverse function theorem in one variable gives injectivity on a sufficiently small neighborhood. Intersect the finitely many such neighborhoods and shrink further so that every movable displacement is less than any specified positive bound. Remove the finitely many parameter values at which a selected within-cluster difference vanishes. The remaining set $U$ is infinite, every cell's marked length is injective on $U$, and all cells within each resulting cluster are pairwise incongruent.
+
+\textit{Independent choices.} Enumerate the cluster anchors $A$ by an injection into the natural numbers. Choose a parameter for each successive natural-number stage from $U$, avoiding the earlier values of every edge length for each marked edge of the new cluster. The forbidden set is finite at that stage because the earlier cells and edges form a finite list, and each marked length is injective on $U$. The same chosen parameters may be restricted to the actual anchor indices, whether or not the injection is onto. For distinct clusters, the later marked edge now differs from every edge of the earlier cluster. It follows that no dihedral matching between their edge lists can be length-preserving. Within a cluster we already excluded all such matchings.
+
+Apply the resulting deformation of the movable points to each translated cluster, giving each shared vertex a single position. The locally fixed constraints and the area cancellation identity give every displaced hexagon area $3\sqrt3/2$ and common physical perimeter $p(t)/2$, which need not equal $6$. No limiting argument is needed to preserve these equalities or the strict differences because the cluster interiors are independent. In the raw coordinates, choose $t<\varepsilon/2$ and the supremum of all additional local coordinate displacements less than $\varepsilon/2$ (and reduce both further for the uniform geometric tolerance below). The base motion has coordinate max norm at most $t$, and the Euclidean norm of $D(z)$ is at most the max norm of $z$, since $(1/2)^2+(\sqrt3/2)^2=1$. Thus the displacement is uniformly less than $\varepsilon$ in the fixed physical plane.
+
+\textit{Returning to a tiling.} It remains to justify the actual tiling rather than just the vertex constraints. We use He's uniform mesh stability argument \cite[Section 5, pp.~5--6]{he}. Fan-triangulate every reference cell from the mean of its vertices. For a shared vertex give it the chosen displacement, give each fan center the mean of those six displacements, and interpolate affinely on the triangles. The interpolants agree on common sides. There are finitely many reference triangle shapes up to translation, so the resulting displacement function $g$ has Lipschitz constant bounded by a fixed constant times the uniform vertex displacement. This also follows for the max norm on the physical coordinate pair, by equivalence with the Euclidean norm. Indeed on every individual triangle the barycentric gradients are uniformly bounded, and subdividing any segment crossing the locally finite mesh at its triangle boundaries extends the bound globally. By taking the original $t$ and all local motions sufficiently small, obtain a global bound $K<1$. Strict convexity and cyclic ordering of the moved vertices persist uniformly because every non-endpoint vertex of each reference hexagon lies strictly on the interior side of each directed edge and there are only finitely many reference shapes; the perturbed mean is still interior. Thus the affinely mapped fan triangles fill exactly the convex hull of its six vertices and common boundary edges map to whole corresponding segments.
+
+The map $x\mapsto x+g(x)$ is a homeomorphism of the entire plane: injectivity and Lipschitz continuity of its inverse follow from the lower bound $(1-K)\|x-y\|$, and any target $y$ is in its image by the contraction mapping theorem for $x\mapsto y-g(x)$. It carries the reference cells onto the displaced convex hulls and preserves their whole-plane union, intersections and disjoint interiors. The supporting-side inequalities imply that each labelled vertex is extreme (it is the unique common zero of the two neighboring supporting forms on the polygon), and that the intersection of the polygon with each supporting line is exactly the corresponding closed side. In particular, the tiles really are six-sided strictly convex polygons. The classical shoelace formula \cite[Section 2.5, (2.47)--(2.48)]{badarin} identifies the signed coordinate areas with their physical Lebesgue areas; the common perimeter is the sum of the six physical lengths. Any Euclidean congruence would identify the extreme vertices and maximal boundary segments, hence induce an automorphism of the six-cycle of sides, which is dihedral \cite[Theorem 2.1(ii)]{beeler}. This is excluded by the chosen edge tests. The homeomorphism and vertex labels give the stated combinatorics and the actual absolute displacement bound.
+\end{proof}
+
+The unit normalization answers both hexagon questions; a similarity sends it to any specified regular honeycomb by rescaling the displacement tolerance and area. He's earlier Theorem 1 includes this normalization change. His Theorem 2 concerns vertex-to-vertex pentagons and is not part of this note.
+
+\section*{Verification}
+The \slopformalization{8e040c3561866bf61810df95640a7cfa4e9baa07}{geometry/fair-hexagonal-tiling} reconstructs He's finite-cluster route, not the original Fourier argument. For every $\varepsilon>0$ it verifies actual Euclidean convex hulls with six distinct extreme vertices, the whole-plane tiling and full-side incidence, equal Lebesgue area and perimeter, incongruence under arbitrary plane isometries, and the unit-honeycomb displacement bound. It uses four explicit established inputs: He's local rank and analytic transport test \cite[Section 3, Appendix A]{he}; the existence of the small Lipschitz fan interpolation with the geometric properties from his Section 5; the classical shoelace area formula \cite{badarin}; and the dihedral edge correspondence under congruence \cite{he,beeler}. The finite rank test was independently reproduced by exact modular computation outside Lean; neither this computation nor analytic transport is claimed kernel-verified, and the fan interpolation existence is a separate premise. The level curve, finite exclusions, area cancellation, global assembly, homeomorphism and actual geometric conclusions are proved within Lean with these inputs. The $25$ modules were independently replayed successfully; ten main axiom reports use only standard Lean axioms. The four established results remain explicit theorem premises.
 
 \section*{AI Usage}
-An OpenAI research agent derived the two-color periodic deformation, the odd-period Fourier rank proof, and the compact infinitesimal separation and analytic induction. An exploratory numerical test of the base deformation was replaced by the exact radical calculation shown above; the proof requires no computer certificate.
+OpenAI Dot reconstructed He's finite-cluster argument, reproduced the rank computation outside Lean and prepared the formalization. Alexey Kravatskiy directed and curated the work.
 
 \section*{AI Reviewers}
-A separate OpenAI research agent independently checked the gradient signs, Fourier conjugation and odd-period argument, compact separation and reflection exclusion, analytic Baire step, and absolute vertex-displacement bound.
+Separate AI reviewers checked the mathematical construction and source and priority correspondence, reproduced the finite rank test, and independently replayed Lean. This is AI verification, not human peer review.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+\section*{Revision history}
+The \slopprevious{4df101e3a3502d000633ee29fbd1005cf6b9cd27}{geometry/fair-hexagonal-tiling}{previous version} used an odd-period torus, a Fourier rank argument and a Baire construction. The revised note explicitly credits He's earlier full result and presents a matched formal reconstruction of his independent-cluster construction. The earlier argument has not been verified by this formalization. No separate historical solution is claimed.
+
+\bibliographystyle{slopplain}
+{\interlinepenalty=10000\bibliography{refs}}
 \end{document}
