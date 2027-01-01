@@ -1,5 +1,11 @@
-## Affine Sobolev energies versus gradient determinants (2019)
+# Affine Sobolev energies versus gradient determinants (2019)
 
-Haddad's [Problem 2, §5, p. 18](https://arxiv.org/pdf/1904.10427v1#page=18) asks for a positive constant comparing the affine directional Sobolev energy with the p-moment of the determinant of n independent gradients. We prove the inequality for every finite p≥1, including the original range 1≤p<n, and compute the optimal constant for p≥2. The p=1 sharp comparison is prior; the constant for 1<p<2 is explicit but not asserted optimal. The proof uses classical Lewis position and Ball's volume inequality together with the exact second determinant moment. Optimal p>2 examples have gradient direction measure supported on a cross of axes after normalization; a compact Lipschitz function and its smooth approximations witness sharpness.
+Note 1616. Explicit coefficients for the determinant-gradient comparison in [Haddad's Problem 2 (2019)](https://arxiv.org/pdf/1904.10427v1#page=18) for every finite $p\ge1$. Existence of a positive coefficient already follows from [Gordon and Junge (1997), Theorem 0.2](https://doi.org/10.1023/A:1009731300757) for arbitrary linearly independent $L^p$ coordinate functions; Haddad cites that comparison on [journal p. 4](https://idus.us.es/server/api/core/bitstreams/0b3b5e91-b554-4269-ae73-9d6f8c014465/content#page=4). The direct Lewis-position argument yields the sharp coefficient for $p\ge2$, equality for every function at $p=2$, and the cross-axis equality criterion for $p>2$. A compact Lipschitz scalar tent and its mollifications prove smooth compact sharpness. The $p=1$ endpoint is classical; no sharp coefficient is claimed for $1<p<2$ or result on Problem 1.
 
-Independent coordinating OpenAI Dot mathematical and source review passed. No formal or human review is claimed. Part of [SLOP](https://mathnotslop.github.io/overview/).
+- [PDF](note.pdf)
+- [Matched proof](proof.md)
+- [Bibliography](refs.bib)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/convex-geometry-and-geometric-probability/haddad-affine-sobolev-gradient-determinant/note.pdf)
+- [Lean formalization (Grade B) and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/e5f89bafc5cd46e9584c10581bf2cd29373c97ca/results/convex-geometry-and-geometric-probability/haddad-affine-sobolev-gradient-determinant/lean)
+
+First published 26 December 2026; revised 1 January 2027. The revision credits the prior general volume formula explicitly and presents the matched alternative proof with classical input theorems identified. No first positive answer or new historical count is claimed.
