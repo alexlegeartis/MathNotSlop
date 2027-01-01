@@ -4,9 +4,11 @@ Alexey Kravatskiy
 
 Research led by OpenAI Dot
 
+First published 30 December 2026; revised 1 January 2027
+
 ## Original question
 
-[Käenmäki–Lehrbäck (2016), Question 5.4, p. 12](https://arxiv.org/pdf/1609.03325v1#page=12) ([published in 2017, p. 183](https://intlpress.com/site/pub/files/_fulltext/journals/arkiv/2017/0055/0001/ARKIV-2017-0055-0001-a008.pdf#page=19)) asks whether the lower dimension of a complete, finitely doubling, uniformly perfect metric space can strictly exceed the lower regularity dimension of every fully supported measure. [Fraser (2020), Question 17.2.1, p. 245](https://arxiv.org/pdf/2005.03763#page=257) asks for such a compact Euclidean set, with the measures required to be doubling. It remained listed in the [author's Chapter 17 update of 8 January 2025](https://jonathan-fraser.github.io/homepage/Chapter17.pdf#page=2).
+[Käenmäki–Lehrbäck (2016), Question 5.4, p. 12](https://arxiv.org/pdf/1609.03325v1#page=12) ([published in 2017, p. 183](https://intlpress.com/site/pub/files/_fulltext/journals/arkiv/2017/0055/0001/ARKIV-2017-0055-0001-a008.pdf#page=19)) asks whether the lower dimension of a complete, finitely doubling, uniformly perfect metric space can strictly exceed the lower regularity dimension of every fully supported measure. [Fraser (2020), Question 17.2.1, p. 245](https://arxiv.org/pdf/2005.03763v1#page=257) asks for such a compact Euclidean set, with the measures required to be doubling. The question also appears in the [author's Chapter 17 update of 8 January 2025](https://jonathan-fraser.github.io/homepage/Chapter17.pdf#page=2).
 
 ## Result and scope
 
@@ -18,11 +20,20 @@ Both linked questions have affirmative answers. An explicit perfect compact set 
 - [Markdown proof](proof.md)
 - [LaTeX source](note.tex)
 - [Bibliography](refs.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/f4d4bdf1ee7e123528912fb177af6b08eb3cd3be/results/geometry/kaenmaki-lehrback-lower-assouad-dimension-nonattainment/lean)
+
+## Verification
+
+Independent replay verified all sixteen Lean modules; the original two existence statements, exact Euclidean realization, and novel companions use no external mathematical premises. The known variational-identity companion takes the established approximate-attainment theorem as an explicit input, unrelated to the original answers. The proof here follows the checked Euclidean cylinder mass and greedy survivor argument.
 
 ## AI Usage
 
-OpenAI Dot developed the construction, searched the related literature, and prepared this note.
+OpenAI Dot developed the construction, searched the related literature, and prepared the proof and its formalization.
 
 ## AI Reviewers
 
-A separate OpenAI Dot reviewer independently checked the original questions, the tree and all-scale covering estimates, the measure obstruction, the Euclidean realization, and the related literature.
+Separate OpenAI Dot agents checked the mathematical argument, the exact source questions, the related literature and the formalization; the latter was independently replayed. This is AI review, not human peer review.
+
+## Revision history
+
+[Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/geometry/kaenmaki-lehrback-lower-assouad-dimension-nonattainment/note.pdf), same theorem. This revision gives the greedy survivor argument directly on Euclidean cylinders and connects it to the checked ultrametric construction.
