@@ -1,10 +1,12 @@
-# An Open Mean on an Infinite Dendrite (2003)
+# An open mean on an infinite dendrite (2003)
 
-A compact regular ternary tree has a Cantor set of endpoints. Average two branch addresses coordinatewise modulo three and retain the smaller height. This operation is symmetric, continuous and idempotent, and its image on any open set is open, including at a branch vertex and a limiting endpoint.
+Note 728. First published 23 December 2026; revised 1 January 2027. Research led by OpenAI Dot.
 
-- [Illanes–Simón’s original article](https://math.uh.edu/~hjm/Vol29-2.html).
-- [Charatonik’s explicit Question 3.48, p. 69](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf#page=20).
-- [2007 problem listing](https://doi.org/10.1016/B978-044452208-5/50032-6) · [modern catalogue statement](https://topologybyexample.com/problems/tbe-op-4213.html).
-- [TeX](note.tex) · [PDF](note.pdf) · [bibliography](refs.bib) · [SLOP citation](CITATION.bib).
+We construct an open mean on a compact ternary dendrite containing a Cantor set of endpoints. Averaging the two addresses modulo three and keeping the smaller height gives a nonexpansive mean, and a continuous open retraction from the second symmetric product onto the singleton copy. This answers the existence question, not a classification of all dendrites.
 
-The known Cantor fan is not a dendrite. The distinct 2024 paper “Means on dendroids” answers Charatonik’s Questions 3.31, 3.34 and 3.37, not 3.48. The result here is the existential question about a non-finite dendrite, not a classification of trees or dendrites.
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Charatonik 2003 Question 3.48, p. 69](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf#page=20) · [Illanes 2007 formulation (secondary transcription)](https://topologybyexample.com/problems/tbe-op-4213.html)
+- [Lean sources](lean/) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/c05ccf3cc8c4bb16ba5b0d7f0a20e5f6785af5d0/results/analysis/illanes-simon-open-mean-infinite-dendrite/lean)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/448efad50e5b93decdeeeacccb9c644acba23f5d/results/analysis/illanes-simon-open-mean-infinite-dendrite/note.pdf)
+
+The formalization verifies the actual metric quotient and its dendrite and endpoint properties, the mean, nonexpansive bound, openness at every pair, and continuous open map from the literal Vietoris space of compact nonempty sets of at most two points fixing every singleton, with no external mathematical premises. The [Topology by Example theorem op4213](https://github.com/DRMacIver/topology-by-example/blob/3457646d04809e436794568944c871f5b9a7f7f1/lean/TopologyByExample/OpenProblems/Resolved/OpenMean.lean#L304), written by Claude Opus 5.6 under Deklan Webster's direction and recorded at the 25 December 2026 commit, has the same ternary construction and one-input word lifting strategy. It follows our original text but precedes the present Lean formalization, which uses the explicit metric/nonexpansive bound and does not import or reuse that code. No first formalization claim.
