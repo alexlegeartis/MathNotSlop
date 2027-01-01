@@ -1,120 +1,201 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{xcolor}
+\def\slopnotenumber{1783}
 \newtheorem{theorem}{Theorem}
-\slopcredit{Research led by OpenAI Dot}
-\title{Two difference-equation questions of Stevi\'c (2007): asymptotic increments and generic nontriviality}
+\title{Two difference-equation questions of Stevi{\'c} (2007): asymptotic increments and generic nontriviality}
 \author{Alexey Kravatskiy}
-\date{26 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 26 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a critical nonlinear recurrence we prove a five-term asymptotic expansion for every positive solution, resolving a question of Stevi\'c. A stable recurrence for successive increments controls the actual error, rather than only a formal expansion. We also prove his conjecture on nontrivial solutions of a generalized Putnam equation: almost every positive initialization is nontrivial forever, by a birational state transition.
+We prove a controlled five-term asymptotic expansion for every positive solution of Stevi{\'c}'s critical recurrence (Open Problem 7.1, 2007). We also give a birational proof of generalized Putnam nontriviality (Conjecture 8.2): almost every positive initialization avoids unity forever under both index conventions. Szalkai (2008) stated a more general avoidance result, but its proof has a gap.
 \end{abstract}
-\begin{slopquestion}
-Open Problem 7.1 asks to find asymptotics of unbounded positive solutions of equation (7.2). Conjecture 8.2 asks whether equation (8.4) has a solution which is not eventually equal to unity.
-\slopquestionsource{\href{https://doi.org/10.1155/2007/56813}{Stevi\'c, pp.16--18, 2007}; \cite{stevic2007}.}
-\end{slopquestion}
 
-\section{A five-term expansion (Open Problem 7.1)}
-Consider
+Stevi{\'c} \cite[pp. 16--18]{stevic} proposed a five-term asymptotic form with positive coefficients for a critical power recurrence and asked for nontrivial solutions of a generalized Putnam equation. We treat both questions.
+
+\section*{A five-term expansion (Open Problem 7.1)}
+
+Open Problem 7.1 in \cite[p. 16]{stevic} asks for actual asymptotics of some unbounded solutions of the recurrence
 \[
- x_{n+1}=1+x_n^{1+r}/x_{n-1}^r,\qquad
- x_{-1},x_0>0,\quad 0<r<1.
+x_{n+1}=1+\frac{x_n^{1+r}}{x_{n-1}^r},\qquad x_{-1},x_0>0,\quad 0<r<1.
 \]
-Define \(A=1/(1-r)\), \(C_2=r(1+r)/2\), \(C_3=r(1+r)(r-1)/6\), and \(B=C_2 A^2\).
-\begin{theorem}
-Every such solution is eventually increasing, diverges, and for some real constant \(C\) has the expansion
+Write
 \[
- x_n=An+B\log n+C+
- \frac{(B^2/A)\log n+B/2-D-E}{n}
- +O(\log^2n/n^2),
+A=\frac1{1-r},\quad C_2=\frac{r(1+r)}2,\quad
+C_3^*=\frac{r(1+r)(2+r)}6,\quad B=C_2 A^2,\quad D=-B^2/A.
 \]
-where \(D=-B^2/A\) and \(E=A[B+C_2(2B-C+A)+C_3 A]\).
-For \(r=1/2\) it becomes
+For a real constant \(C\), put \(E=A[B+C_2(2B-C)+C_3^*A]\) and \(L=B/2-D-E\).
+
+\begin{theorem} Every positive initialization gives a solution, which is eventually increasing and tends to infinity. For some \(C\) it satisfies
 \[
- x_n=2n+\tfrac32\log n+C+
- \frac{\tfrac98\log n+\tfrac34C-\tfrac{37}{8}}{n}
- +O(\log^2n/n^2).
+x_n=An+B\log n+C+\frac{-D\log n+L}{n}
++O\!\left(\frac{\log^2n}{n^2}\right).
 \]
-A sufficiently large fixed time shift produces a solution with all five coefficients strictly positive, as envisaged in the source.
+Here \(r\) is fixed. At \(r=1/2\) this is
+\[
+x_n=2n+\frac32\log n+C+
+\frac{\frac98\log n+\frac34 C-\frac{37}{8}}n
++O\!\left(\frac{\log^2 n}{n^2}\right).
+\]
+A sufficiently large fixed time shift produces a solution with all five coefficients strictly positive. This is the five-term form (7.3) proposed in the source.
+
 \end{theorem}
-\begin{proof}
-Put \(d_n=x_n-x_{n-1}\). If all increments stayed negative eventually, the sequence would decrease to \(L\ge1\) (all \(x_n>1\) for \(n\ge1\)). The limit equation is impossible, \(L=1+L\). Once \(d_n\ge0\), the next increment
-\[
- d_{n+1}=1+x_n[(x_n/x_{n-1})^r-1]\ge1.
-\]
-Thus the sequence is eventually increasing, \(x_n\ge n-O(1)\). On this tail \(u_n=x_n/x_{n-1}\ge1\) and \(u_{n+1}=1/x_n+u_n^r\); a large constant \(M\) with \(M^r+1\le M\) bounds all \(u_n\). The limit superior satisfies \(L'\le(L')^r\), so \(u_n\to1\), in line with \cite{stevicratio2007}. Concavity of \(u^r\) on \([1,\infty)\) yields \(d_{n+1}\le1+ru_n d_n\). Since \(ru_n\) is eventually bounded above by a constant strictly less than 1, the increments are bounded.
 
-Expanding \(x_{n-1}[(1+d_n/x_{n-1})^{1+r}-(1+d_n/x_{n-1})]\) gives
-\[
- d_{n+1}=1+rd_n+C_2d_n^2/x_{n-1}+C_3d_n^3/x_{n-1}^2+O(n^{-3}). \tag{1}
-\]
-We repeatedly use the elementary fact that \(e_{n+1}=re_n+O(\log^p n/n^q)\), \(p\ge0,q>0\), implies \(e_n=O(\log^p n/n^q)\). Iterate, split the sum at \(n/2\), and bound the earlier part by \(O(nr^{n/2})\) and the later part by the geometric series times \(O(\log^p n/n^q)\).
+The key is to view the increments as the solution of a stable, forced recurrence. Accurate increment estimates can then be summed with control of the tail.
 
-Subtract \(A=1+rA\) in (1). The forcing is \(O(1/n)\), so \(d_n=A+O(1/n)\) and \(x_n=An+O(\log n)\). Substituting these into (1) gives forcing \(C_2A/n+O(\log n/n^2)\). The comparison sequence \(A+B/n\) has the same forcing to this accuracy because \((1-r)B=C_2A\). Thus
+\begin{proof} The recurrence determines a positive solution by induction. Put \(d_n=x_n-x_{n-1}\) and \(u_n=x_n/x_{n-1}\). If no increment is ever nonnegative, the sequence decreases to a limit \(L_0\ge1\), since every term after the initial pair exceeds one. Passing to the recurrence gives \(L_0=1+L_0\), a contradiction. Once \(d_n\ge0\), the identity
 \[
- d_n=A+B/n+O(\log n/n^2).
+d_{n+1}=1+x_n(u_n^r-1)
 \]
-Summing yields existence of \(C=\lim_n(x_n-An-B\log n)\) and \(x_n=An+B\log n+C+O(\log n/n)\). Expanding the rational expressions now gives
+gives \(d_{n+1}\ge1\), and hence \(x_n\ge n-O(1)\). On this tail \(u_n\ge1\), and \(u_{n+1}=u_n^r+1/x_n\). Concavity yields
+\[
+0\le u_{n+1}-1\le r(u_n-1)+1/x_n.
+\]
+
+We use two elementary stability estimates. Set \(W_{p,q}(n)=(\log n)^p/n^q\) for the nonnegative integer exponents used below. These weights are eventually positive and \(W_{p,q}(n+1)/W_{p,q}(n)\to1\). If \(|e_{n+1}|\le a|e_n|+C_0 W_{p,q}(n)\) eventually, with \(0\le a<1\), then \(e_n=O(W_{p,q}(n))\). Indeed, choose \(a'\) strictly between \(a\) and 1; eventually \(W_{p,q}(n+1)\ge a'W_{p,q}(n)\). Choose a constant \(K\) covering the initial tail value and with \(K(a'-a)\ge C_0\); induction gives \(|e_n|\le K W_{p,q}(n)\). The second estimate is a tail bound: if \(|f_{n+1}-f_n|\le C_0 W_{p,q+1}(n)\) and
+\[
+W_{p,q+1}(n)\le 4(W_{p,q}(n)-W_{p,q}(n+1))
+\]
+eventually, with \(q>0\), then \(f_n\to c\) and \(f_n-c=O(W_{p,q}(n))\). Telescoping between \(n\) and \(m>n\) bounds \(|f_m-f_n|\) by \(4C_0(W_{p,q}(n)-W_{p,q}(m))\); the weight tends to zero, proving the Cauchy criterion and the claimed tail. We need this only for \((p,q)=(1,1),(2,2)\). The first follows from \(n(\log(n+1)-\log n)\le1\), \(\log n\ge2\) and \(n+1\le2n\):
+\[
+\frac{\log n}{n}-\frac{\log(n+1)}{n+1}
+\ge \frac{\log n-1}{n(n+1)}\ge\frac{\log n}{4n^2}.
+\]
+Multiplying by the sum of the two nonnegative weights \(\log n/n+\log(n+1)/(n+1)\) proves the second.
+
+The recurrence for \(u_n-1\) and the first stability estimate give \(u_n-1=O(1/n)\), so \(u_n\to1\). Also concavity gives \(d_{n+1}\le1+ru_n d_n\). On a sufficiently late tail \(ru_n\) is bounded above by a fixed \(a<1\), so the same estimate with the constant weight gives \(d_n=O(1)\).
+
+Use \(u_n=(1-d_n/x_n)^{-1}\) in the exact increment identity. The cubic expansion
+\[
+(1-z)^{-r}=1+rz+C_2z^2+C_3^*z^3+O(z^4)
+\]
+holds near zero. For completeness, if \(P_r(z)=1+rz+C_2z^2+C_3^*z^3\), the derivative of \(1-(1-z)^rP_r(z)\) is
+\[
+(1-z)^{r-1}\frac{r(1+r)(2+r)(3+r)}6 z^3.
+\]
+The mean-value estimate on the interval between zero and \(z\), followed by multiplication by the bounded \((1-z)^{-r}\), proves the claimed remainder. Since \(d_n=O(1)\) and \(x_n\ge n-O(1)\), we obtain
+\[
+d_{n+1}=1+rd_n+C_2 d_n^2/x_n+C_3^*d_n^3/x_n^2+O(n^{-3}). \tag{1}
+\]
+
+Subtract \(A=1+rA\) in (1). The forcing is \(O(1/n)\), so \(d_n=A+O(1/n)\). This yields \(x_n=An+O(\log n)\): the increment of \(\log n\) is at least \(1/(n+1)\), so comparison and telescoping give the bound directly. Then
+\[
+x_n^{-1}-(An)^{-1}=O(\log n/n^2),\qquad
+d_n^2/x_n=A/n+O(\log n/n^2).
+\]
+The first formula follows by subtracting reciprocals, and the second by writing \(d_n^2=A^2+(d_n-A)(d_n+A)\). As \((1-r)B=C_2A\), the comparison sequence \(w_n^{(1)}=A+B/n\) has the same forcing in (1) up to \(O(\log n/n^2)\): indeed \(1/(n+1)-1/n=O(n^{-2})\). Stability gives
+\[
+d_n=w_n^{(1)}+O(\log n/n^2).
+\]
+The increments of \(x_n-An-B\log n\) are now \(O(\log n/n^2)\), since \(\log(n+1)-\log n=1/n+O(n^{-2})\). Applying the tail estimate with \((p,q)=(1,1)\) yields a constant \(C\) and
+\[
+x_n=An+B\log n+C+O(\log n/n). \tag{2}
+\]
+
+For the next comparison put \(U_n=x_n-An\), \(S_n=B\log n+C\), \(v_n=(An)^{-1}\), and \(p_n=x_n^{-1}\). The exact identity
+\[
+p_n-v_n+U_nv_n^2=U_n^2v_n^2p_n
+\]
+and (2) give \(p_n=v_n-S_nv_n^2+O(\log^2n/n^3)\). Similarly
+\(d_n^2=A^2+2AB/n+O(\log n/n^2)\). Multiplying these expressions (or separating the two constant terms and the product of the errors) gives
 \[
 \begin{aligned}
- d_n^2/x_{n-1}
-  &=A/n+[-B\log n+2B-C+A]/n^2+O(\log^2n/n^3),\\
- d_n^3/x_{n-1}^2&=A/n^2+O(\log n/n^3).
+d_n^2/x_n&=A/n+(-B\log n+2B-C)/n^2+O(\log^2 n/n^3),\\
+d_n^3/x_n^2&=A/n^2+O(\log n/n^3).
 \end{aligned}
 \]
-Compare (1) with \(w_n=A+B/n+(D\log n+E)/n^2\), for which
-\[
- w_{n+1}-1-rw_n=(1-r)B/n+
- [(1-r)D\log n+(1-r)E-B]/n^2+O(\log n/n^3).
-\]
-Matching coefficients gives the displayed \(D,E\), and the elementary stable recurrence estimate gives \(d_n-w_n=O(\log^2 n/n^3)\).
+For the second identity subtract \(A^3v_n^2\), use \(d_n^3-A^3=O(1/n)\), and factor \(p_n^2-v_n^2=(p_n-v_n)(p_n+v_n)\).
 
-Finally, since \(\sum_j|d_j-A-B/j|<\infty\), use \(H_n=\log n+\gamma+1/(2n)+O(n^{-2})\) and sum the increment tails. Integral comparison gives \(\sum_{j>n}\log(j)/j^2=(\log n+1)/n+O(\log n/n^2)\), \(\sum_{j>n}1/j^2=1/n+O(n^{-2})\), and the remainder tail \(O(\log^2 n/n^2)\). This yields the five stated terms. The \(r=1/2\) expression is substitution. Under a fixed shift \(n\mapsto n+m\), the constant \(C\) increases by \(Am\) and the constant coefficient in the numerator of the \(1/n\) term increases by \(Bm\). Since \(A,B,B^2/A>0\), a sufficiently large shift has all five positive coefficients.
+Take \(w_n=A+B/n+(D\log n+E)/n^2\). The elementary reciprocal shift and log increment bounds give
+\[
+w_{n+1}-w_n=-B/n^2+O(\log n/n^3).
+\]
+In fact \(1/(n+1)-1/n+1/n^2=1/(n^2(n+1))\), the difference of the squared reciprocals is \(O(n^{-3})\), and \(\log(n+1)-\log n=O(n^{-1})\). The identities
+\[
+(1-r)D=-C_2B,\qquad
+(1-r)E=B+C_2(2B-C)+C_3^* A
+\]
+match the forcing in (1). Thus stability gives \(d_n=w_n+O(\log^2 n/n^3)\).
+
+Finally let \(g_n=An+B\log n+C+(-D\log n+L)/n\). The derivative of \(\log(1+t)-t+t^2/2\) is \(t^2/(1+t)\); the mean-value theorem bounds the absolute remainder by \(t^3\) for \(t\ge0\). With \(t=1/n\) and the reciprocal shift identity this gives
+\[
+g_{n+1}-g_n=A+B/n+
+\frac{D\log n+E-B}{n^2}+O(\log n/n^3)
+=w_{n+1}+O(\log n/n^3),
+\]
+where the constant in the numerator is \(-B/2-D-L=E-B\). Consequently the increments of \(x_n-g_n\) are \(O(\log^2 n/n^3)\). This difference tends to zero by (2). The second tail estimate, with \((p,q)=(2,2)\), proves the theorem.
+
+The specialization at \(r=1/2\) follows by substitution. For a fixed integer shift \(m\ge0\), \(\log(n+m)=\log n+m/n+O(n^{-2})\) and \(1/(n+m)=1/n+O(n^{-2})\) (iterate the single-step identities a fixed number of times). Hence the constant coefficient increases by \(Am\) and the constant numerator coefficient by \(Bm\); equivalently \(L(r,C+Am)=L(r,C)+Bm\). Since \(A,B,-D>0\), take \(m\) sufficiently large that \(C+Am,L+Bm>0\). The shifted sequence still solves the same recurrence.
 \end{proof}
-The source's Remark 7.2 states that its formal coefficient approach did not establish the actual asymptotic. The displayed \(r=1/2\) leading coefficients and earlier ratio-convergence theorem \cite{stevicratio2007} are prior results. The actual five-term formula with controlled remainder holds for every positive initialization, for fixed \(r\); no all-orders or \(r\uparrow1\) uniformity is asserted.
 
-\section{Generic nontriviality (Conjecture 8.2)}
-For \(k\ge0\), \(j<l\), \(s<t\) in \(\{0,\ldots,k+1\}\), \(s+t<j+l\), and \(A_0\ge0\), consider the generalized Putnam recurrence
+Stevi{\'c}'s article \cite[Theorems 2.4 and 2.7, pp. 5, 7]{ratio} establishes divergence for initially increasing solutions and the ratio limit for divergent positive solutions at \(0<r<1\). This article was accepted in November 2007, after the April acceptance of \cite{stevic}. The reference [34] in Section 7 of \cite{stevic} is to the different equal-exponent recurrence \cite{equal}, not \cite{ratio}. The source's \(r=1/2\) leading coefficient calculations and its Remark 7.2 explicitly distinguish formal asymptotics from an actual solution with the stated expansion. Here the remainder is controlled for every positive initialization and fixed \(r\); neither all-orders nor uniform-in-\(r\) estimates are asserted.
+
+\section*{Generic nontriviality (Conjecture 8.2)}
+
+For \(k\ge0\), \(j<l\), \(s<t\) in \(\{0,\ldots,k+1\}\), \(s+t<j+l\), and \(A_0\ge0\), consider
 \[
- x_{n+1}
- =\frac{\sum_{i\in H\setminus\{j,l\}}x_{n-i}+x_{n-j}x_{n-l}+A_0}
-        {\sum_{i\in H\setminus\{s,t\}}x_{n-i}+x_{n-s}x_{n-t}+A_0}.
- \tag{2}
+x_{n+1}=\frac{A_0+\sum_{i\in H\setminus\{j,l\}}x_{n-i}+x_{n-j}x_{n-l}}
+{A_0+\sum_{i\in H\setminus\{s,t\}}x_{n-i}+x_{n-s}x_{n-t}}. \tag{3}
 \]
-We allow both the printed base index \(H=\{0,\ldots,k\}\) and the natural intended \(H=\{0,\ldots,k+1\}\). The parameter order ensures distinct product pairs.
-\begin{theorem}
-For either base index convention, Lebesgue-almost every positive initial vector, in a dense \(G_\delta\) set, produces a positive solution with no term equal to 1.
+Allow either the literally printed \(H=\{0,\ldots,k\}\) in \cite[Eq. (8.4), p. 18]{stevic} or the full range \(H=\{0,\ldots,k+1\}\). The initial values \(x_{-k-1},\ldots,x_0\) are positive. When \(k=0\) the strict condition on the sums admits no distinct pair choices; the assertion is then vacuous.
+
+\begin{slopquestion}
+Does (8.4) admit a solution that is not eventually equal to one?
+\slopquestionsource{\href{https://downloads.hindawi.com/journals/ddns/2007/056813.pdf\#page=18}{Stevi{\'c}, Conjecture 8.2, p. 18 (2007), paraphrased}}
+\end{slopquestion}
+The conclusion claimed in the more general forbidden-sequence theorem of Szalkai \cite[Theorems 2.9 and 3.2]{szalkai} includes this avoidance problem. Its proof, however, invokes Lemma 3.3, which claims finiteness of the zeros of a multivariate polynomial outside finite coordinate exception sets. The polynomial \(x+y\) has infinitely many zeros outside any such sets. We give an independent birational proof for the present family.
+
+\begin{theorem} There is a dense \(G_\delta\) set of full Lebesgue measure in \(\mathbb R^{k+2}\) such that every positive initialization in it gives a positive solution of (3) with no term equal to one. In particular such initializations exist; their intersection with the positive orthant is relatively dense and of full measure there.
+
 \end{theorem}
-\begin{proof}
-Write the right side as \(F(u)=N(u)/Q(u)\), in lag variables \(u_i=x_{n-i}\). Both polynomials are positive on the positive orthant. Let \(h=k+1\), or \(h=k\) if the literal smaller base is used and neither pair contains \(k+1\). Thus \(h\) is the oldest effective lag. Both polynomials are affine in \(u_h\):
-\[
- N=N_1u_h+N_0,\qquad Q=Q_1u_h+Q_0.
-\]
-We show \(\Delta=N_1Q_0-N_0Q_1\) is a nonzero polynomial in the younger variables.
 
-If \(h\in H\), then the base includes all effective lags and
-\[
- N-Q=(u_j-1)(u_l-1)-(u_s-1)(u_t-1)\ne0
-\]
-as a polynomial. If neither pair contains \(h\), \(N_1=Q_1=1\), giving \(\Delta=-(N-Q)\ne0\). Otherwise choose one pair with \(h\), put its partner unequal to 1 and positive, and set all other younger lags to 1. The other pair is distinct, so its deviation product is zero. At \(u_h=1\) the fraction is 1, whereas at positive \(u_h\ne1\) it is not 1. Hence it genuinely depends on \(u_h\), proving \(\Delta\ne0\).
+Solving the state transition for the oldest effective lag makes algebraic independence invariant, so generic initial values can never reach the rational constant one.
 
-If \(h\notin H\), it must appear in at least one pair. If it appears in exactly one, one of \(N_1,Q_1\) is a nonzero younger variable and the other zero; the remaining independent numerator or denominator is nonzero, proving the claim. If it appears in both with distinct partners \(i,i'\), write \(S_0=A_0+\sum_{q=0}^{k}u_q\) and obtain \(N=u_i u_h+S_0-u_i\), \(Q=u_{i'}u_h+S_0-u_{i'}\). Then \(\Delta=(u_i-u_{i'})S_0\ne0\).
-
-The state transition \(u\mapsto(F(u),u_0,\ldots,u_{h-1})\) has the rational inverse
+\begin{proof} Denote the numerator and denominator by \(N\) and \(Q\); both are positive for positive lag variables. Write \(h\) for the oldest effective lag: \(h=k+1\) unless the smaller base is used and neither pair uses \(k+1\), in which case \(h=k\). On the effective state let \(z=u_h\), let \(v_i=u_i\) for \(0\le i<h\), and put \(T=A_0+\sum_{i<h}v_i\). Write \(b=1\) if the oldest effective variable is in the base sum, and \(b=0\) otherwise. Every younger variable is in the base. For any unordered distinct pair \(P\), the corresponding polynomial is \(a_P z+c_P\), with exact coefficients
 \[
- u_h=\frac{N_0-FQ_0}{FQ_1-N_1},\qquad FQ_1-N_1=-\Delta/Q.
+(a_P,c_P)=
+\begin{cases}
+(v_i,T-v_i),& P=\{h,i\},\\
+(b,T-v_i-v_j+v_iv_j),&P=\{i,j\},\ i,j<h.
+\end{cases}
 \]
-Take the coordinates initially algebraically independent over the countable field \(\mathbb Q(A_0)\). The nonzero polynomial \(\Delta\) cannot vanish, and the successor coordinates generate the same field over \(\mathbb Q(A_0)\) by the forward and inverse rational formulas. Its transcendence degree is \(h+1\), so all successor coordinates remain algebraically independent. Induction excludes every term equal to 1. The algebraically independent vectors form a dense \(G_\delta\) set of full Lebesgue measure, as only countably many nonzero polynomial zero sets over a countable field are excluded. This remains true if an unused oldest coordinate is appended. The argument in fact needs only distinct pairs.
+The two pairs are distinct by the hypothesis on their sums. Let
+\(\Delta=a_Pc_{P'}-c_Pa_{P'}\).
+To see that this is a nonzero polynomial in the younger variables, it suffices to find one evaluation at which it is nonzero.
+
+If neither pair uses the oldest, then \(b=1\). Assign 2 to the two younger variables of the first pair and 1 to all others. The first constant term is \(T\), the second is \(T-1\) (at least one of its variables is outside the first pair), and both leading coefficients equal 1. Thus \(\Delta=-1\).
+
+Otherwise arrange, exchanging the two pairs if necessary, that the first uses the oldest. Give value 2 to its younger partner and 1 to all others. Here \(T\ge2\). The first polynomial is \(2z+T-2\). If the other also uses the oldest, its partner is different and its polynomial is \(z+T-1\), so the determinant is \(T\). If it does not, it is \(bz+T-1\), since its two younger indices are distinct and at least one has value 1. The determinant is \(2(T-1)-b(T-2)>0\) for \(b=0,1\). This proves nonvanishing in every case.
+
+Put \(a=a_P,c=a_{P'},d=c_{P'},e=c_P\). If the current state is algebraically independent over a field containing \(A_0\), then the nonzero determinant polynomial cannot vanish on its younger coordinates. The fraction \(y=(az+e)/(cz+d)\) is defined, and
+\[
+a-yc=\Delta/(cz+d)\ne0,\qquad
+z=(yd-e)/(a-yc). \tag{4}
+\]
+Write \(K\) for the countable real subfield generated by \(A_0\) (it is countable because elements are obtained by finite sums, differences, products and inverses starting from \(0,1,A_0\)). Suppose the younger variables and the oldest \(z\) are algebraically independent over \(K\). Then \(z\) is transcendental over the field generated by the younger variables and \(K\). The four coefficients in (4) belong to that field. If \(y\) were algebraic over it, (4) would make \(z\) algebraic as well, a contradiction. Therefore replacing the oldest by \(y\) preserves algebraic independence. Reordering the coordinates into \((y,u_0,\ldots,u_{h-1})\) also preserves independence. Induction shows that no effective coordinate ever equals 1. If \(H\) is the smaller base and the unused oldest coordinate is appended, the effective initial coordinates are still algebraically independent (a subfamily), and their transition is unaffected by the unused coordinate. The extra coordinate initially is not one and subsequently is a previous effective coordinate. Hence every term remains positive and different from one for both conventions.
+
+To finish, the algebraically independent vectors over \(K\) have full measure and form a dense \(G_\delta\). The zero-set fact is classical; Mityagin \cite[Proposition 0]{mityagin} gives its general real-analytic form. For the polynomial case the following direct proof suffices. If \(P\) is a nonzero real polynomial on \(\mathbb R^d\), choose \(u\) with \(P(u)\ne0\), possible over the infinite field \(\mathbb R\). For each \(x\), the polynomial in one variable \(t\mapsto P(u+tx)\) is nonzero by its value at zero, and so has only finitely many roots. Fubini gives that for almost every \(t\), \(P(u+tx)\ne0\) for almost every \(x\). Choose such \(t\ne0\). The invertible affine map \(x\mapsto u+tx\) and its inverse preserve Lebesgue null sets, proving that the zero set of \(P\) is null. It is also closed by continuity. The coefficient map from \(K\) into \(\mathbb R\) is injective, so each nonzero polynomial over \(K\) is still nonzero over \(\mathbb R\). There are countably many polynomials in finitely many variables over this countable field. Intersect their open conull nonzero sets; the intersection is a conull \(G_\delta\), hence dense since every nonempty open set has positive Lebesgue measure. Its intersection with the open positive orthant is relatively dense, and in particular nonempty. This proves the theorem.
 \end{proof}
-Yang's known convergence result \cite{yang2006} for the intended equation is compatible with generic solutions approaching but never attaining unity. The source's narrower equation (8.1) already has nontrivial solutions, with stronger asymptotics in \cite{stevic2008}; we do not claim these as new. We make no convergence claim for the possibly misprinted smaller base convention, and no new rate assertion.
+
+As reported in \cite[Section 8]{stevic}, the convergence result of Yang \cite{yang} for generalized Putnam equations is compatible with approaching unity without ever attaining it. Earlier nontrivial solutions of the narrower equation (8.1) are already given in \cite[Theorem 8.1]{stevic} and \cite{stevic08}. We assert no convergence or convergence-rate result for the smaller printed base.
+
+
+\section*{Verification}
+The \slopformalization{0fe57628aa07d4d3e7e938b628228565c95b42cc}{analysis/stevic-difference-equation-increment-expansion-and-putnam-birationality} verifies both theorems without additional mathematical hypotheses, including the positive initializations, eventual monotonicity and divergence, the five-term expansion with actual remainder, the indexing shift and the all-positive coefficient construction. It also checks the nonvanishing determinants, preservation of algebraic independence, the actual rational recurrence for both base-sum conventions and the dense conull set of initial values. The proof of polynomial zero-set nullity uses line restriction and Fubini, not an external theorem input. All twenty-six modules were independently replayed and the thirteen reported conclusions use only standard Lean axioms.
+
+The multivariate-polynomial extensionality modules are taken from Mathlib, with one import relocated. The general polynomial zero-set nullity theorem has also been formalized separately in \href{https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/MeasureTheory/Constructions/PolynomialZeroSet.lean\#L113}{PaperLib} and \href{https://github.com/TauCetiProject/TauCeti/blob/1c761abf339ca65af9ac3885da14b8ddf178363e/TauCeti/MeasureTheory/Measure/MvPolynomialZeroLocus.lean\#L108}{Tau Ceti}; neither development is imported to establish the recurrence results here.
 
 \section*{AI Usage}
-Research, proof construction and exposition led by OpenAI Dot. No numerical experiment or formal proof checker was used.
-\section*{AI Reviewers}
-An independent coordinating Dot agent verified the stable increment expansion and error, and the rational inverse for both base-index conventions. This is AI review, not human or formal verification.
+OpenAI Dot developed the two arguments, searched the related literature and prepared the Lean formalization. Alexey Kravatskiy directed and curated the work.
 
-\bibliographystyle{plain}
+\section*{AI Reviewers}
+Separate AI reviewers checked the source questions, proof, formal statements and dependencies, independently replaying the modules. This is not human peer review.
+
+\section*{Revision history}
+The same increment argument now uses a cubic expansion at the current iterate and explicit telescoping bounds; the nontriviality proof gives uniform determinant witnesses and a direct polynomial-null-set argument. The conclusions are unchanged, and the earlier forbidden-sequence result and its proof gap are identified. \slopprevious{0516e3a8385ecdca4fb5ad12744fa6ed235f3b32}{analysis/stevic-difference-equation-increment-expansion-and-putnam-birationality}{Previous version}.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
