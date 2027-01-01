@@ -1,100 +1,174 @@
-# Question and counterexample
+# Incomparable parallel exponential systems and prescribed crossings (2019)
 
-$P_\lambda(t)=\prod_i(1-e^{-\lambda_i t})$ for the maximum of independent exponential lifetimes with rates $\lambda_i>0$. $\lambda\prec\theta$ here means the vectors have equal sums and $\sum_{i=1}^k\lambda_i\ge\sum_{i=1}^k\theta_i$ for each $k$, both sorted increasingly. $X_\lambda\preceq_* X_\theta$ means $R(t)=P_\theta^{-1}(P_\lambda(t))/t$ is nondecreasing. All CDFs are strictly increasing on positive times.
+Alexey Kravatskiy  
+Research led by OpenAI Dot
 
-> *Numerical experiments suggest that $X\le_*Y$ may hold whenever $(\lambda_1,\ldots,\lambda_n)\prec(\theta_1,\ldots,\theta_n)$.* (Arab, Hadjikyriakou, and Oliveira 2019, Remark 13, p. 7)
+First published 23 December 2026; revised 1 January 2027.
 
-The journal version refers specifically to systems with more than three component types (Arab, Hadjikyriakou, and Oliveira 2021, Remark 3.3).
+We prove that majorization-ordered independent exponential maxima can be incomparable in star-transform order in every dimension at least three, extending the earlier negative example of Kochar and Xu (2011) and addressing the subsequent question of Arab, Hadjikyriakou and Oliveira (2019). In dimension four this incomparability persists under small equal-total perturbations with all rates distinct. We construct scaled distribution functions with any prescribed finite pattern of strict signs, and characterize when the star ordering holds for every corresponding subsystem, including arbitrary independent replications.
 
+## The question
 
+Let $X_\lambda$ denote the maximum of independent exponential lifetimes with rates $\lambda_i>0$, $i=1,\ldots,n$. Its distribution function on $[0,\infty)$ is
 
-**Theorem 1**. *For every $n\ge3$ there are $\lambda\prec\theta$ whose maxima are incomparable in star-transform order. This happens on a relatively open set of equal-total four-component pairs with all eight rates distinct.*
+$$P_\lambda(t)=\prod_{i=1}^n(1-e^{-\lambda_i t}).$$
 
+Use the increasing arrangement of the rates. The majorization $\lambda\prec\theta$ means that the totals agree and every proper lower-prefix sum of $\lambda$ is at least the corresponding sum of $\theta$. We call the majorization strict if both vectors are strictly increasing and every proper lower-prefix inequality is strict. The star-transform order $X_\lambda\preceq_* X_\theta$ means that
 
+$$R(t)=\frac{P_\theta^{-1}(P_\lambda(t))}{t},\qquad t>0,$$
 
+is nondecreasing. All these distribution functions are continuous and strictly increasing from zero to one, so the inverse is well defined on $(0,1)$.
 
+Kochar and Xu [4, Remark 3.2 and ensuing discussion, p. 347] proposed a general majorization comparison in the stronger convex-transform order. Arab, Hadjikyriakou and Oliveira [1, arXiv v1, Remark 13, p. 7] revisited this question for systems with more than two components:
 
-*Proof.* Write $A=\prod_i\lambda_i,\ B=\prod_i\theta_i,\ S=\sum_i\lambda_i=\sum_i\theta_i,\ c=(A/B)^{1/n}$. At the lower end $P_\lambda(t)=A t^n(1-St/2+O(t^2))$. Comparing coefficients (the positive analytic nth root has nonzero first derivative, so the analytic inverse exists) gives $$R(t)=c+\frac{S}{2n}c(c-1)t+O(t^2).$$ At infinity $1-P_\lambda(t)\sim m_\lambda e^{-\lambda_1t}$, with $m_\lambda$ the multiplicity of the least rate, hence $R(\infty)=\lambda_1/\theta_1$. Nontrivial majorization and strict concavity of log imply $c>1$, so $R$ increases initially. If $\lambda_1/\theta_1<c$, it cannot be nondecreasing either. The reverse star order would mean $R$ is nonincreasing (reciprocal after the increasing change $u=P_\theta^{-1}P_\lambda(t)$), so the laws are incomparable. For $n=3$ take $(1,3,4)\prec(1,2,5)$; append equal rates larger than 5 on each side for every $n>3$. A strict example with all eight rate values distinct and every proper majorization inequality strict is $$(101,300,399,500)\prec(100,200,400,600).$$ There $A/B>5/4>(101/100)^4$. Strict inequalities persist on an open set relative to equal sums. Thus no equality of minimum rates, or of any corresponding rates, is responsible for the failure. ◻
+> Does $\lambda\prec\theta$ imply $X_\lambda\preceq_* X_\theta$ for independent exponential maxima?
+>
+> [Arab, Hadjikyriakou and Oliveira (2019), Remark 13, p. 7](https://arxiv.org/pdf/1901.03238v1#page=7) (paraphrased).
 
+The published version [1, Remark 3.3, p. 353] mentions systems with more than three component types. However, Kochar and Xu [5, Example 3.1, pp. 279–280] had already shown a counterexample to the star-order implication itself: the rate triple $(1,2,9)$ majorizes $(1,5,6)$, but its maximum has smaller coefficient of variation, excluding the proposed order. Their Theorem 3.1 gives positive comparisons in models with only two component types. The results below extend the negative example to incomparability, robust distinct-rate examples, and arbitrarily many crossing signs, rather than claiming the first refutation. Failure of the stronger convex-transform order alone would not have sufficed.
 
+For $c>0$, write
 
-# Crossings at separated time scales
+$$D_c(t)=P_\lambda(t)-P_\theta(ct).$$
 
+By strict monotonicity of $P_\theta$, $D_c(t)\ge0$ is equivalent to $R(t)\ge c$. Thus $X_\lambda\preceq_*X_\theta$ holds if and only if, for every $c>0$ and $0<s\le t$, $D_c(s)\ge0$ implies $D_c(t)\ge0$. This includes the case of equality at $s$: conversely, apply the implication with $c=R(s)>0$ to conclude $R(t)\ge R(s)$. Interchanging the vectors replaces the scale by $1/c$ and the times by $cs,ct$. Consequently a strict transition from positive to negative rules out the stated order, and a strict transition from negative to positive rules out the reverse order.
 
+## An endpoint obstruction
 
-**Theorem 2**. *For any $k\ge2$ and signs $\sigma_1,\ldots,\sigma_k\in\{-1,+1\}$ there are two strictly majorization-ordered vectors of $k+1$ different integer rates each, and a single scale $c=8$, such that $\operatorname{sign}(P_\lambda(t_j)-P_\theta(c t_j))=\sigma_j$ at decreasing positive $t_1>\cdots>t_k$.*
+**Theorem 1.** For every $n\ge3$ there are vectors $\lambda\prec\theta$ whose maxima are incomparable in star-transform order. In dimension four there is a relatively open set of such equal-total pairs with strictly increasing rate vectors, strictly unequal proper prefix sums, and all eight rates distinct.
 
+**Proof.** Write $A=\prod_i\lambda_i$, $B=\prod_i\theta_i$ and $S=\sum_i\lambda_i=\sum_i\theta_i$. Suppose that $A>B$ and, with $c=(A/B)^{1/n}$, that a rate $\lambda_i$ satisfies $\lambda_i<cb$, where $b>0$ is a lower bound for all the rates of $\theta$. We show incomparability from these two strict conditions.
 
+The polynomial-order vanishing of the distribution functions at zero can be removed before comparing them. Set
 
+$$f_a(t)=\frac{1-e^{-at}}{at}\quad(t\ne0),\qquad f_a(0)=1.$$
 
+The Taylor expansion of the exponential gives $f_a'(0)=-a/2$; only this first derivative is needed. In particular, with $N_\lambda(t)=\prod_i f_{\lambda_i}(t)$, we have $N_\lambda(0)=1$ and $N_\lambda'(0)=-S/2$. For positive $t$,
 
-*Proof.* Set $\theta_i=T^i$, choose $r_1=c2^{\sigma_1}$, $r_i=c2^{\sigma_i-\sigma_{i-1}}$ for $2\le i\le k$, and $\lambda_i=r_i\theta_i$ for $i\le k$. Set $\lambda_{k+1}=\theta_{k+1}-\sum_{i\le k}(r_i-1)\theta_i$. For large integer $T$ all vectors positive and strictly sorted, every proper prefix sum of $\lambda$ exceeds that of $\theta$, and their totals are equal. At $t_j=T^{-(j+1/2)}$ the first $j$ factors are in the linear regime and all later factors tend to one as $T\to\infty$, including the balancing final rate. Therefore the CDF ratio tends to $\prod_{i\le j}r_i/c^j=2^{\sigma_j}$. One fixed sufficiently large $T$ works for all $j$. ◻
+$$D_c(t)=t^n G_c(t),\qquad G_c(t)=A N_\lambda(t)-c^n B N_\theta(ct).$$
 
+The scale $c$ cancels the leading term: $G_c(0)=A-c^nB=0$. Since $c>1$ and $S>0$,
 
+$$G_c'(0)=\frac{AS(c-1)}2>0.$$
 
-This realizes arbitrarily many reversals of scaled CDF comparison, so the one-crossing proof in two dimensions fails without any uniform replacement bound independent of number of components.
+Hence $D_c(s)>0$ at some positive (indeed all sufficiently small) $s$.
 
-# When every subsystem is ordered
+For large times, the product bounds give
 
-Pair components in increasing order $\lambda_1\le\cdots\le\lambda_n,\ \theta_1\le\cdots\le\theta_n$.
+$$P_\lambda(t)\le1-e^{-\lambda_i t},\qquad P_\theta(ct)\ge1-ne^{-cbt}.$$
 
+The upper bound follows by dropping all other factors, which lie in $(0,1)$, and the lower bound follows from $\prod_j(1-u_j)\ge 1-\sum_j u_j$ for $0\le u_j\le1$. Because $cb-\lambda_i>0$, one can choose $t>s$ so that $e^{(cb-\lambda_i)t}>n$. This gives $P_\lambda(t)<P_\theta(ct)$ and rules out the forward star order.
 
+For the reverse order, keep the positive sign at the fixed time $s$. Continuity in the scale gives a slightly larger $d>c$ with $D_d(s)>0$. Now $G_d(0)=A-d^nB<0$, and so $D_d(r)<0$ at some $0<r<s$. This is the forbidden transition for the reverse order. Thus neither comparison holds. Notice that an inverse Taylor expansion or an exact tail asymptotic is not needed.
 
-**Theorem 3**. *The following are equivalent:*
+Take $(1,3,4)\prec(1,2,5)$ for $n=3$. For any $n>3$ append $n-3$ copies of the rate $6$ to both vectors. Their totals are equal, the lower-prefix inequalities hold, and $A/B=12/10>1$ for every $n$. The least rates on both sides are $1$, so $1<c$. This proves the assertion in every dimension. The same obstruction also establishes incomparability for the earlier Kochar–Xu example itself: take $\lambda=(1,5,6)$ and $\theta=(1,2,9)$, with equal totals $12$, products $30$ and $18$, and least rates both $1$.
 
-1.  *$\theta_i/\lambda_i$ is nondecreasing in $i$.*
+For the strict four-component example take
 
-2.  *$X_\lambda\preceq_* X_\theta$ holds on every corresponding subcollection, allowing any positive replication counts of its components (independent copies).*
+$$ (101,300,399,500)\prec(100,200,400,600).$$
 
-3.  *It holds for every adjacent two-component subsystem with one copy each.*
+Both totals are $1300$, and the proper lower-prefix pairs for $\lambda$ and $\theta$ are $(101,100)$, $(401,300)$ and $(800,700)$. The products are $A=6\,044\,850\,000$ and $B=4\,800\,000\,000$, so that
 
+$$\frac AB>\frac54>\left(\frac{101}{100}\right)^4.$$
 
+Thus $101<100c$ and the obstruction applies with $b=100$. All eight values are distinct. To see the asserted relative openness, the conditions on positivity, increasing rates, cross-vector inequalities and proper prefix sums are finitely many strict continuous conditions. Likewise $A>B$ and $\lambda_1^4B<\theta_1^4A$ are strict polynomial inequalities. They persist on an ambient open neighborhood of this pair. Restricting that neighborhood to the hyperplane of equal totals supplies the same obstruction for every pair in a nonempty relatively open set. $\square$
 
-All are scale invariant, with no additive equal-sum hypothesis. They are not claimed necessary for a particular whole-system comparison without deletion.
+## Prescribed comparisons at separated scales
 
+**Theorem 2.** For any integer $k\ge2$ and signs $\sigma_0,\ldots,\sigma_{k-1}\in\{-1,1\}$, there are strictly majorization-ordered vectors $\lambda\prec\theta$ of $k+1$ distinct positive integer rates each, and a single scale $c=8$, such that the sign of $D_8(t_j)$ equals $\sigma_j$ at decreasing times $t_0>\cdots>t_{k-1}>0$.
 
+**Proof.** Index the $k+1$ rates by $i=0,\ldots,k$. We separate them geometrically so that, at each chosen time, earlier factors are near their linear approximation and later factors are near one. Set $n=k+1$, $T=128n$, and
 
-*Proof.* For (1) $\Rightarrow$ (2), interpolate $\beta_i(s)=\lambda_i\exp(s v_i)$, $v_i=\log(\theta_i/\lambda_i)$, $0\le s\le1$. For any selection and multiplicities $w_i$, the quantile $x_s(p)$ obeys $\sum_i w_i\log(1-\exp(-\beta_i(s)x_s))=\log p$. Differentiating gives $$\partial_s\log x_s(p)=-\sum_i \pi_i v_i,\qquad
- \pi_i=\frac{w_i a(\beta_i(s)x_s)}{\sum_jw_j a(\beta_j(s)x_s)},\qquad a(z)=\frac{z}{e^z-1}.$$ As $x$ increases the derivative of $\sum\pi_i v_i$ with respect to $\log x$ equals $\operatorname{Cov}_{\pi}(v_i,b(\beta_i(s)x))$ where $b(z)=z a'(z)/a(z)=1-z/(1-e^{-z})$ is decreasing: $e^z>1+z$. The interpolated rates remain sorted, since each is the geometric interpolation of sorted endpoints. The covariance of oppositely sorted lists is nonpositive. Hence $\partial_s\log x_s(p)$ is nondecreasing in $p$. Integration gives nondecreasing $x_1(p)/x_0(p)$. The implication (2) $\Rightarrow$ (3) is immediate. Under (3), the endpoint necessity $\sqrt{\lambda_i\lambda_{i+1}/(\theta_i\theta_{i+1})}\le\lambda_i/\theta_i$ on each pair gives (1). ◻
+$$\theta_i=T^{2(i+1)},\qquad t_j=T^{-2(j+1)-1}.$$
 
+To obtain the requested cumulative comparisons, put $u_0=1$, $u_{j+1}=2^{\sigma_j}$ for $0\le j<k$, and $r_i=8u_{i+1}/u_i$ for $i<k$. Each $r_i$ is an integer between $2$ and $32$. Define
 
+$$\lambda_i=r_i\theta_i\quad(i<k),\qquad \lambda_k=\theta_k-\sum_{i<k}(r_i-1)\theta_i.$$
 
-# Related Work
+The final rate balances the totals without affecting the desired early factors. More precisely, the subtracted excess is nonnegative and at most $31kT^{2k}\le T^{2(k+1)}/2=\theta_k/2$. All rates are therefore positive integers, and $\theta_i/2\le\lambda_i\le32\theta_i$ for all $i$. Since $T^2>64$, both vectors are strictly increasing. Each proper prefix of $\lambda$ strictly exceeds the corresponding prefix of $\theta$ (all its multiplier factors $r_i$ exceed one). The totals agree by construction.
 
-Kochar and Xu (Kochar and Xu 2011) gave positive comparisons in two-type multiple-outlier models. Arab, Hadjikyriakou and Oliveira (Arab, Hadjikyriakou, and Oliveira 2021) studied the stronger convex-transform order; failure of convex ordering alone does not disprove star ordering. Arab, Hadjikyriakou, Oliveira and Santos (Arab et al. 2023) explicitly extended directional quantile criteria to several parameters. We credit them with the positive sufficiency above, not merely with its differential method: multiply $\theta$ by $b$ with $v=b\theta-\lambda>0$ coordinatewise and take the segment $\lambda+s v$. Their wedge condition in Corollary 18 is $v_i\lambda_j-\lambda_i v_j\le0$ for $i<j$, exactly (1); the wedge is constant along this segment. Scaling leaves star ordering unaffected, and ties follow by continuity or by the covariance proof. The adjacent-pair argument supplies the converse for the deletion-stable property. It is the general majorization comparison that fails, even with arbitrarily many changes of sign at a fixed scale. No conclusion concerning nonmaximum order statistics is asserted here.
+To make the comparisons rigorous at this finite $T$, use
 
-# AI Usage
+$$\frac{x}{1+x}\le1-e^{-x}\le x\qquad(x>0),$$
 
-OpenAI Dot developed the endpoint obstruction, checked the numerical witness by rational arithmetic, and constructed the rate vectors with prescribed crossings. Dot derived the subsystem argument independently and compared its sufficient direction against the published directional result.
+which follows from $e^x\ge1+x$ and $e^{-x}\ge1-x$. For a rate family $a_i$ satisfying $\theta_i/2\le a_i\le32\theta_i$, at time $t_j$ set
 
-# AI Reviewers
+$$I_j(a)=\prod_{i\le j}a_i t_j.$$
 
-A separate Dot research agent checked the original question, both endpoint formulas, the covariance argument and the sign-pattern construction, and requested the additional comparison with (Arab et al. 2023). No human review or machine-checked formalization is claimed.
+This is the idealized product, replacing each later factor by one. For $i\le j$ we have $a_i t_j\le32/T\le1/(4n)$, and for $i>j$ we have $a_i t_j\ge T/2\ge4n$. The displayed scalar inequalities show that the actual factor lies between $(1-1/(4n))$ times its idealized value and that value. Multiplying these estimates and using $(1-1/(4n))^n\ge1-n/(4n)=3/4$ gives
 
+$$\frac34 I_j(a)\le P_a(t_j)\le I_j(a).$$
 
+The estimate applies both to $a=\lambda$ and to $a=8\theta$. The idealized ratio exactly telescopes:
 
+$$\frac{I_j(\lambda)}{I_j(8\theta)}=\prod_{i=0}^j\frac{r_i}{8}=u_{j+1}=2^{\sigma_j}.$$
 
+Here the denominator is positive. If $\sigma_j=1$, then $P_\lambda(t_j)\ge(3/2)I_j(8\theta)>P_{8\theta}(t_j)$. If $\sigma_j=-1$, then $P_\lambda(t_j)\le(1/2)I_j(8\theta)<P_{8\theta}(t_j)$. Since $P_{8\theta}(t)=P_\theta(8t)$, these are the required signs. $\square$
 
-Arab, Idir, Milto Hadjikyriakou, and Paulo Eduardo Oliveira. 2019. “On a Conjecture about the Comparability of Parallel Systems with Respect to Convex Transform Order.” <https://arxiv.org/abs/1901.03238>.
+Alternating signs give as many reversals as desired. Continuity supplies at least one zero in each gap between successive sample times, and these gaps are disjoint. In particular, there can be no sign-variation bound uniform over the number of components. A pattern $+,-,+$ at three decreasing times also directly yields incomparable, strictly majorized integer-rate examples in every dimension $n\ge4$.
 
+## When every corresponding subsystem is ordered
 
+**Theorem 3.** Suppose $0<\lambda_1\le\cdots\le\lambda_n$ and $0<\theta_1\le\cdots\le\theta_n$. The following properties are equivalent:
 
+1. The ratios $\theta_i/\lambda_i$ are nondecreasing.
+2. The star order $X_\lambda\preceq_*X_\theta$ holds for every nonempty corresponding subsystem, allowing arbitrary finite independent replications of its chosen components.
+3. The same order holds for each pair of adjacent components with one copy each.
 
+There is no equal-total requirement in this theorem, and the criterion is not asserted necessary for a particular whole-system comparison without deletion.
 
-———. 2021. “On a Conjecture about the Comparability of Parallel Systems with Respect to the Convex Transform Order.” *Probability and Mathematical Statistics* 41 (2). <https://doi.org/10.37190/0208-4147.41.2.8>.
+**Proof.** First suppose (1). Fix any nonempty selection with replications, any scale $c>0$, and times $0<s\le t$. Write $a_i=\lambda_i$ and $b_i=c\theta_i$ for the rates in the selected system; repeated indices simply repeat terms. In the rest of this argument, the products refer to this selected list. Because the rate ratios are nondecreasing, if $b_i\le a_i$ and $a_j<b_j$, then the original index of $i$ precedes that of $j$, whence $a_i\le a_j$. Thus the intervals $[b_i,a_i]$ for positive contributions lie to the left of the intervals $[a_j,b_j]$ for negative contributions. Equality of rates causes no difficulty.
 
+Set
 
+$$L_t(r)=\log(1-e^{-rt}),\qquad K(t,r)=\partial_r L_t(r)=\frac{t}{e^{rt}-1}.$$
 
+The kernel ratio $K(t,r)/K(s,r)$ is nonincreasing in $r>0$. Indeed the logarithmic derivative, multiplied by $r$, of $(e^{rs}-1)/(e^{rt}-1)$ is $B(rs)-B(rt)$, where $B(z)=z/(1-e^{-z})$. Differentiation gives
 
+$$B'(z)=\frac{1-(1+z)e^{-z}}{(1-e^{-z})^2}\ge0$$
 
-Arab, Idir, Milto Hadjikyriakou, Paulo Eduardo Oliveira, and Beatriz Santos. 2023. “Star-Shaped Order for Distributions Characterized by Several Parameters and Some Applications.” *Probability in the Engineering and Informational Sciences* 37 (1): 49–59. <https://doi.org/10.1017/S0269964821000449>.
+from $e^z\ge1+z$. Since $s\le t$, this proves the kernel-ratio monotonicity.
 
+If no selected index satisfies $b_i\le a_i$, then $P_\lambda(s)<P_{c\theta}(s)$, so there is no nonnegative comparison to propagate. Otherwise choose the separator $q=\max\{a_i:b_i\le a_i\}$. All positive-contribution intervals lie below $q$, and all negative-contribution intervals lie above $q$. Put $h=K(t,q)/K(s,q)>0$ and consider $J(r)=L_t(r)-h L_s(r)$. Its derivative is nonnegative below $q$ and nonpositive above $q$. Hence $J(a_i)-J(b_i)\ge0$ for every selected index, with either orientation of its rate interval. Adding and using the product formula for the CDFs gives
 
+$$\log P_\lambda(t)-\log P_{c\theta}(t)\ge h\,[\log P_\lambda(s)-\log P_{c\theta}(s)].$$
 
+In particular $P_\lambda(s)\ge P_\theta(cs)$ implies $P_\lambda(t)\ge P_\theta(ct)$. The sign characterization proved above establishes the star order on this selected system. The selection and replications were arbitrary, giving (2).
 
+Property (2) immediately implies (3). For the converse fix an adjacent pair. If its ratios were reversed, then the numbers $a=\lambda_i/\theta_i$ and $b=\lambda_{i+1}/\theta_{i+1}$ would satisfy $0<a<b$. Choose $c$ strictly between $a$ and $\sqrt{ab}$. The normalized difference $G_c$ of the two-component CDFs at zero has positive value
 
-Kochar, Subhash, and Maochao Xu. 2011. “On the Skewness of Order Statistics in Multiple-Outlier Models.” *Journal of Applied Probability* 48 (1).
+$$\lambda_i\lambda_{i+1}-c^2\theta_i\theta_{i+1}>0.$$
 
+Thus the scaled CDF comparison is positive for sufficiently small positive times. Yet $\lambda_i<c\theta_i$, and the tail bound in the proof of Theorem 1, applied with the lower rate $\theta_i$, makes the comparison negative at sufficiently large times. This contradicts star ordering of the pair. Every adjacent ratio must therefore be in the required order, giving (1). $\square$
 
+## Related work
 
+The positive sufficient direction was established previously by Arab, Hadjikyriakou, Oliveira and Santos [3, Corollary 18]. Their directional condition for exponential maxima compares parameters along a positive direction $v$ and requires $v_i\lambda_j-\lambda_i v_j\le0$ for $i<j$. To see its implication here for strictly sorted rates, scale $\theta$ by a sufficiently large positive factor $b$ and set $v=b\theta-\lambda>0$ coordinatewise. The condition reduces to the ordering of the ratios in (1), and the wedge remains constant on the segment from $\lambda$ to $b\theta$. Star order is invariant under scaling, so their result gives the positive comparison. Their conference paper [2, Proposition 2(1), p. 5] also states this rate-ratio condition for independent Weibull maxima; the common shape parameter one gives the exponential case, with ties permitted. Applying the positive comparison to any selection with replications gives the sufficient half of Theorem 3. The converse comes from the adjacent-pair argument. The classical single-crossing characterization itself is recorded in [2, Theorem 1(1), p. 4]. Our argument proves it directly, including the boundary of equality. The contribution here is the stronger, explicit incomparability and crossing constructions and the characterization of deletion-stable order, not the first negative example or the positive sufficient criterion. No statement about nonmaximum order statistics is made.
 
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/2a6d7d23b657108e739e0a2ab7da4bf2d10bcd0c/results/probability-and-statistics/arab-hadjikyriakou-oliveira-star-order-parallel-systems/lean) uses the actual product distribution functions and their quantile functions, the nondecreasing-ratio definition of star order, and the increasing-prefix convention for majorization. The independent exponential model supplies the product formula by independence. The formal development verifies all three theorems, the relatively open four-component conclusion, the alternating-sign consequences, and the two-direction failure for the earlier Kochar–Xu example. All nineteen modules were independently replayed in Lean 4.33.1 with Mathlib; all twenty-five axiom reports contain only propext, Classical.choice and Quot.sound. No additional mathematical hypothesis is assumed in the formal theorems. [Build order](lean/README.md).
+
+## AI Usage
+
+OpenAI Dot developed the original arguments and the formalization. The endpoint argument now uses normalized first derivatives and strict signs rather than an inverse-quantile expansion. The crossing construction uses an explicit integer grid with finite error bounds, and the subsystem proof separates the rate intervals and compares two logarithmic kernels.
+
+## AI Reviewers
+
+Separate AI reviewers checked the source question, mathematical proof, prior comparisons and formal scope and independently replayed all nineteen Lean modules. This is not human peer review.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/arab-hadjikyriakou-oliveira-star-order-parallel-systems/note.pdf) gave the same incomparability, crossing and subsystem results. The present revision supplies the matched formalized proofs and credits Kochar and Xu's earlier broad counterexample explicitly. The three theorems are unchanged; we also verify incomparability on Kochar and Xu's own rate triple. The earlier implication had already been refuted, and the positive ratio criterion was known.
+
+## References
+
+[1] I. Arab, M. Hadjikyriakou and P. E. Oliveira. On a conjecture about the comparability of parallel systems with respect to the convex transform order. *Probability and Mathematical Statistics*, 41(2):347–358, 2021. [DOI:10.37190/0208-4147.41.2.8](https://doi.org/10.37190/0208-4147.41.2.8) · [arXiv:1901.03238v1](https://arxiv.org/abs/1901.03238v1).
+
+[2] I. Arab, M. Hadjikyriakou, P. E. Oliveira and B. Santos. [Different ordering behavior with respect to two closely related stochastic orders](https://www.eysm2021.panteion.gr/files/Proceedings_EYSM_2021.pdf#page=13). *22nd European Young Statisticians Meeting, Proceedings*, Panteion University of Social and Political Sciences, pp. 3–7, 2021.
+
+[3] I. Arab, M. Hadjikyriakou, P. E. Oliveira and B. Santos. Star-shaped order for distributions characterized by several parameters and some applications. *Probability in the Engineering and Informational Sciences*, 37(1):49–59, 2023. [DOI:10.1017/S0269964821000449](https://doi.org/10.1017/S0269964821000449).
+
+[4] S. Kochar and M. Xu. Comparisons of parallel systems according to the convex transform order. *Journal of Applied Probability*, 46(2):342–352, 2009. [DOI:10.1239/jap/1245676091](https://doi.org/10.1239/jap/1245676091).
+
+[5] S. Kochar and M. Xu. On the skewness of order statistics in multiple-outlier models. *Journal of Applied Probability*, 48(1):271–284, 2011. [DOI:10.1239/jap/1300198149](https://doi.org/10.1239/jap/1300198149).
