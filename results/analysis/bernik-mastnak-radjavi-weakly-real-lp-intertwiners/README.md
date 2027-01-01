@@ -1,34 +1,12 @@
 # Weakly real semigroups without real intertwiners on $L^p$ (2007)
 
-Alexey Kravatskiy
+Note 2438. First published 30 December 2026; revised 1 January 2027. Research led by OpenAI Dot.
 
-Research led by OpenAI Dot
+For every finite $1\le p<\infty$, $p\ne2$, there is an irreducible weakly real semigroup of operators of rank at most one with real spectra on $L^p([0,1],\mathbb C)$, admitting no bounded complex-linear injective intertwiner with a real collection, even without requiring dense range. The closed weak real form is isomorphic over $\mathbb R$ to $\ell^p$; every nonzero separating invariant real subspace is its nonzero scalar multiple. Thus both forward formulations of Bernik–Mastnak–Radjavi Proposition 2.7(2) fail on these $L^p$ spaces, answering their Question 2.8 negatively. No separate decision of part (1) or case $p=\infty$ is asserted.
 
-## Original question
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Original manuscript (2007), Question 2.8, p. 5](https://cs.smu.ca/~mmastnak/papers/realsemi.pdf#page=5) · [Journal publication (2008)](https://doi.org/10.1016/j.jmaa.2008.08.002)
+- [Lean sources](lean/) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/4dd7e1bab96aaf1a405928920e6617cf235cd3ac/results/analysis/bernik-mastnak-radjavi-weakly-real-lp-intertwiners/lean)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/7afca1ab8fbf6dea4fd1c8109904be37afda65c9/results/analysis/bernik-mastnak-radjavi-weakly-real-lp-intertwiners/note.pdf)
 
-Janez Bernik, Mitja Mastnak and Heydar Radjavi, [*Realizing irreducible semigroups and real algebras of compact operators*](https://doi.org/10.1016/j.jmaa.2008.08.002), Journal of Mathematical Analysis and Applications 348(2) (2008), 692–707. Question 2.8 of their [2007 author manuscript, p. 5](https://cs.smu.ca/~mmastnak/papers/realsemi.pdf#page=5), following Proposition 2.7, asks:
-
-> Does the result hold for $L^p$ spaces.
-
-Proposition 2.7(2) characterizes weakly real operator collections on complex Hilbert spaces by injective dense-range intertwining with real collections, equivalently by invariance of the image of the standard real subspace.
-
-## Result and scope
-
-For every $1\le p<\infty$ with $p\ne2$, there is an irreducible weakly real semigroup of operators of rank at most one with real spectra on $L^p([0,1],\mathbb C)$ that cannot be intertwined with a real collection by any bounded complex-linear injection. The semigroup preserves a closed weak real form isomorphic to real $\ell^p$. Every nonzero separating invariant real subspace is a nonzero scalar multiple of that form. Since standard real $L^p[0,1]$ does not embed isomorphically into real $\ell^p$ when $p\ne2$, both intertwiner formulations fail, even without requiring dense range.
-
-This answers the general extension question negatively. The source's rank-one construction and scalar-containment lemma are credited, along with its Hilbert-space transfer and the classical Banach-space ingredients. No claim is made for $p=\infty$ or other directions of Proposition 2.7.
-
-## Proof
-
-- [Research note](note.pdf)
-- [Markdown proof](proof.md)
-- [LaTeX source](note.tex)
-- [Bibliography](refs.bib)
-
-## AI Usage
-
-OpenAI Dot developed the proof, searched the related literature and prepared the note.
-
-## AI Reviewers
-
-An independent OpenAI Dot researcher verified the mathematical proof, the exact original question and the related literature within the stated scope. No formalization or human review is claimed.
+The revised proof reuses the known BMR rank-one mechanism and employs a weak real form of the wrong real Banach-space type. The Lean formalization verifies the actual model and all conclusions given four explicit established Banach-space results: the disjoint complemented-sequence theorem, the Ovsepian–Pełczyński biorthogonal-system theorem, the Rademacher embedding, and total incomparability of the sequence spaces. Those four theorems are not re-proved in Lean. The former Haar/block proof is not asserted to have been Lean-verified.
