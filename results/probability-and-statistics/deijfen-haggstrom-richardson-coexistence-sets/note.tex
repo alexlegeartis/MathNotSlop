@@ -1,96 +1,158 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\title{Which Richardson coexistence sets can occur? (2006)}
-\author{Alexey Kravatskiy}
-\date{}
-\slopcredit{Research led by OpenAI Dot}
-\hypersetup{pdftitle={Which Richardson coexistence sets can occur? (2006)},pdfauthor={Alexey Kravatskiy}}
+\def\slopnotenumber{807}
+\usepackage{xcolor,amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
+\title{Which Richardson coexistence sets can occur? (2005)}
+\author{Alexey Kravatskiy}
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Every countable set of infection-rate ratios can be the coexistence set of a two-type Richardson model, answering a question of Deijfen and H\"aggstr\"om. More generally, the possible sets are exactly unions of a relatively open set and a countable set. They can all be realized on connected graphs of maximum degree three.
+We prove that every union of a relatively open and a countable subset of $[1,\infty)$ is the coexistence set of a connected graph of maximum degree three for the two-type Richardson model. This answers Deijfen and H\"aggstr\"om's 2005 question about countable sets with accumulation points and attains their necessary condition for coexistence sets on bounded-degree graphs. We use their spine and bridge races with a schedule that eliminates finitely many remaining incompatible sides after the main spine's color stabilizes.
 \end{abstract}
 
-\section{Original question}
-In the two-type Richardson model, a vacant vertex acquires a type at rate equal to that type's infection rate times its number of neighbors of that type. An infected vertex never changes type. Normalize the rates to $1$ and $\lambda\ge1$. Write $\mathrm{Coex}(G)$ for the set of $\lambda$ for which, from some finite seed configuration, both types occupy infinitely many vertices with positive probability.
+In the two-type Richardson model, a vacant vertex acquires type $i$ at rate $\lambda_i$ times the number of its neighbors of type $i$, and retains that type forever. Normalize the two rates to $1$ and $\lambda\ge1$. For a countable connected graph $G$ of bounded degree, let $\operatorname{Coex}(G)$ be the set of $\lambda\ge1$ for which some deterministic finite initial configuration gives positive probability that the final vertex sets of both types are infinite. Both types must initially be present for coexistence; we allow arbitrary finite, not necessarily singleton, seed sets as in \cite[p.~333]{DH}.
 
-Deijfen and H\"aggstr\"om constructed graphs realizing countably infinite sets without finite accumulation points. About that restriction they wrote:
+Deijfen and H\"aggstr\"om \cite[Propositions 2.1--2.2 and Theorems 3.1--3.2]{DH} realized any finite set, intervals with various endpoint conventions, and countably infinite sets without finite accumulation points.
 \begin{slopquestion}
-\textquotedblleft{}we do not know whether it can simply be removed.\textquotedblright
-\slopquestionsource{\href{https://projecteuclid.org/journals/electronic-journal-of-probability/volume-11/issue-none/Nonmonotonic-Coexistence-Regions-for-the-Two-Type-Richardson-Model-on/10.1214/EJP.v11-321.pdf\#page=15}{Deijfen and H\"aggstr\"om, \S4, p.~341} \cite{DH}}
+Can the restriction on accumulation points in the construction of countable coexistence sets be removed?
+\slopquestionsource{Deijfen and H\"aggstr\"om, Section 4, \href{https://www.math.chalmers.se/Math/Research/Preprints/2005/45.pdf\#page=18}{p.~14 (2005 preprint)}, \href{https://gup.ub.gu.se/file/54427\#page=12}{p.~342 (2006 journal)}, paraphrased.}
 \end{slopquestion}
+Their Theorem 4.1 also restricts coexistence sets by a countability condition on the boundary. We construct all the sets permitted by that condition, on graphs of uniformly bounded degree.
 
-\section{Result and proof}
 \begin{theorem}
-For every relatively open $O\subset[1,\infty)$ and countable $C\subset[1,\infty)$ there is a countable connected simple graph $G$ of maximum degree three with $\mathrm{Coex}(G)=O\cup C$. Conversely every coexistence set on a connected bounded-degree graph is of this form.
+For every relatively open $O\subset[1,\infty)$ and countable $C\subset[1,\infty)$, there is a countable connected simple graph $G$ of maximum degree at most three such that
+\[
+\operatorname{Coex}(G)=O\cup C.
+\]
+Conversely, every coexistence set of a countable connected simple bounded-degree graph is of this form. In particular every countable set of allowed rates, including sets with arbitrary finite accumulation points, is realized.
 \end{theorem}
 
-The converse is Theorem~4.1 of \cite{DH}: the part of $\mathrm{Coex}(G)$ on its boundary is countable. We prove sufficiency.
+\begin{proof}
+The converse is a direct consequence of \cite[Theorem 4.1, pp.~342--343]{DH}: the intersection of $\operatorname{Coex}(G)$ with its boundary is countable. Write $S=\operatorname{Coex}(G)$, $O=\operatorname{int}(S)$, $C=S\setminus O$. The source uses the ambient real boundary, so $C\subset S\cap\partial S$ is countable and $O$ is in particular relatively open in $[1,\infty)$.
 
-\subsection*{Bands and the graph}
-Write $O\cap(1,\infty)$ as a countable union of bounded open intervals with left endpoint at least one, and use singleton sets for the points of $C$, also treating $1$ as a singleton if it lies in $O$. Enumerate these sets, called bands, in any order. For an interval band $(a_i,c_i)$ use
+We now prove realization. Express $O=U\cap[1,\infty)$ for some open $U\subset\mathbb R$. Cover $O\setminus\{1\}$ by the bounded rational-endpoint intervals contained in $U$ with left endpoint at least one; such an interval can surround every point $x>1$ of $O$. Add singletons for $C$ and for $1$ if $1\in O$. The union of these bands is exactly $O\cup C$. If there are no bands, the one-way infinite ray suffices: for any finite nonempty seed set, every infection beyond its last initially infected vertex has the color of that vertex. Otherwise the earliest vertex of opposite color beyond that point would have to inherit from an earlier vertex of that color on the tail or cross the last seed. Thus one color occupies at most a finite prefix.
+
+Otherwise enumerate the bands by $i=1,2,\ldots$ (repeating bands if the collection is finite). For a singleton $\{a_i\}$ put $\alpha_i=a_i$, $\beta_i=0$, $\sigma_i=1$. For an interval $(a_i,c_i)$ put
 \[
- \beta_i=\frac{c_i-a_i}{1+a_i},\qquad
- \alpha_i=a_i(1+\beta_i)=c_i-\beta_i,\qquad \sigma_i=-1 .
+\beta_i=\frac{c_i-a_i}{1+a_i},\qquad
+\alpha_i=a_i(1+\beta_i)=c_i-\beta_i,\qquad \sigma_i=-1.
 \]
-In particular $\alpha_i\ge1+\beta_i$. For a singleton $\{\alpha_i\}$ put $\beta_i=0,\ \sigma_i=1$. If there are no bands, a ray has empty coexistence set.
+In both cases $\beta_i\ge0$ and $\alpha_i\ge1+\beta_i$. The interval endpoints in these parameters are $\alpha_i/(1+\beta_i)$ and $\alpha_i+\beta_i$. These are the endpoint formulas of \cite[Proposition 2.2 and its variations, pp.~337--338]{DH}; the signed correction in the bridge length below is also their idea. Set $\alpha_0=1$ for the main spine.
 
-Start from one vertex on the main spine. At every stage $n$ extend the main and all existing side spines from their old endpoints by paths of lengths $b_n$ and $\lceil\alpha_i b_n\rceil$, respectively. New paths have disjoint new interiors. In each round of three stages:
-\begin{enumerate}
-\item Birth one side spine if any bands remain, starting its first path of length $\lceil\alpha_i b_n\rceil$ at the \emph{old main endpoint}.
-\item Test one existing side $i$ by a bridge from the new main endpoint to its new endpoint, of length $\lceil\beta_i b_n+\sigma_i b_n^{7/8}\rceil$.
-\item Add neither a new side nor a bridge.
-\end{enumerate}
-Choose any schedule that tests each side infinitely often. For example, in round $k$ choose the side $1+v_2(k)$, capped at the number of bands if finite, where $v_2(k)$ is the exponent of two in $k$. The bridge lengths are positive for sufficiently large $b_n$. Let $G_n$ be the graph through stage $n$ and $F_n$ its spine endpoints. All paths into later stages from $G_n$ use $F_n$. A main endpoint incident to a bridge does not also spawn a new side at the next stage. Thus the maximum degree is three.
+\emph{The graph.} We retain the sparse spine and bridge races of \cite[Sections 2--3]{DH}. The key modification is to test one side at a time and to let every new side be born from the old main. After the main's color stabilizes, this makes the set of mismatching sides finite and nonincreasing, so the rate need not be uniformly separated from all prescribed bands.
 
-\subsection*{Good layers and the races}
-Give each undirected edge an independent rate-one exponential mark, activated at the first infection of one endpoint and divided by its type's rate. This is the Richardson process by memorylessness. Bounded degree gives nonexplosion by comparison of the total rate with a linear pure-birth rate. For a path let $W$ denote its raw mark sum.
-
-Take the deterministic $b_n$ large enough that the following event $E_n$ has probability at least $1-2^{-n-3}$: the total raw mark sum in $G_{n-1}$ is at most $b_n^{1/2}$; and every new path, including the bridge if present, has mark sum within $b_n^{3/4}$ of its length. This is possible by Markov's inequality for the old graph and Chebyshev's inequality for each of the finitely many new paths, whose lengths are $O_n(b_n)$. Also take $b_n\ge16$ and impose
+At frontier $n\ge0$, there is one main endpoint (index 0) and side endpoints indexed from $1$ to $A(n)=\lfloor(n+2)/3\rfloor$. Begin with just the main endpoint at level 0. For every transition $n\to n+1$, extend the main and each existing side by a vertical path to its endpoint at the next level. If $n=3r$, also create side $A(n+1)=r+1$, with its first vertical path starting at the old main endpoint. If $n=3r+1$, join the new main endpoint and the endpoint of side $i_r=1+\pi_1(\operatorname{unpair}(r))$ by a bridge. Here $\operatorname{unpair}$ is the inverse of the bijection
 \[
- b_n/(2n)> b_n^{1/2},\qquad
- b_n^{7/8}/(2n)>10b_n^{3/4}.
+\operatorname{pair}(a,b)=
+\begin{cases}
+ b^2+a,&a<b,\\
+ a^2+a+b,&a\ge b
+\end{cases}
+\quad (a,b\in\mathbb N_0).
 \]
-If the tested side has $\alpha_i>1$, impose $(\alpha_i-1)b_n>10b_n^{3/4}$. The requirements are finite at each stage. Almost surely all sufficiently late stages are good, and the event that all stages after a specified level are good has positive probability.
+In particular $i_r\le r+1$, and every fixed side $i$ is tested at the rounds $\operatorname{pair}(i-1,j)$ for all $j\ge0$, hence arbitrarily late. If $n=3r+2$, there is neither a birth nor a bridge.
 
-Consider a stage $n>\lambda$ with seeds in $G_{n-1}$ and with $E_n,E_{n+1}$ both occurring. Every vertex of $G_{n-1}$ is infected by time $b_n^{1/2}$: infection of either type traverses each edge of any old path in at most its raw time unless the next vertex already has a type. The first hit of $F_n$ must traverse a whole new vertical path, taking at least $b_n/(2n)$. The same argument at stage $n+1$ rules out earlier infection of $F_{n+1}$ before $G_n$ is fully infected. A route through later stages between two points of $F_n$ would have to visit $F_{n+1}$, since new vertical paths have no links before their endpoints. Hence the future does not affect the races at $F_n$. Untested endpoints inherit their parental colors; this includes a newborn side, whose parent is the old main endpoint.
+All paths have disjoint new interiors. Call each such path a segment, and its stage $n$ the transition in which it was introduced. For a large real number $x_n\ge n+4$ to be chosen, the integer lengths of the vertical segments at stage $n$ are $\lceil\alpha_i x_n^8\rceil$, and the unique bridge, if present, has length $\lceil\beta_i x_n^8+\sigma_i x_n^7\rceil$. Require $\beta_i x_n\ge2$ when the tested band is an interval. This makes all lengths at least two; the interiors are distinct, so the graph is simple. Each old noninitial endpoint has its incoming and outgoing vertical paths. The main at a birth has the extra newborn path; a bridge contributes one extra edge at both its endpoints. No main endpoint acquires both extras, since a bridge ends at level $3r+2$ and a birth starts at level $3r$. Interior vertices have degree two. Vertical parental paths give connectedness, and the graph is countable. Each prefix through frontier $n$ has finitely many actual vertices and edges, including bridges ending at levels at most $n$. Every path from that prefix to its complement passes through a frontier-$n$ terminal.
 
-Write $t=b_n$. If the old main and the tested side have rates $r_0,r_i$, their potential direct arrival times are
+\emph{Clocks and good stages.} We use the standard edge-mark construction of the Richardson process \cite[pp.~333--334, Proposition 2.1]{DH}, with the following explicit rate convention. Assign independent $\operatorname{Exp}(1)$ marks $X_e$ to undirected edges; a countable product measure exists by \cite[Theorem 2.1.21]{Durrett}. A mark is exposed when the first endpoint is infected. Its scheduled arrival time is the activation time plus its mark divided by the infecting type's rate. On p.~333 of \cite{DH} the rate is printed as a multiplier and activation time is omitted; division agrees with their equations (2)--(3) and the infection intensities.
+
+Discard clocks whose other endpoint is already infected. Conditional on the infection history (elapsed survival times, not scheduled future marks), the active residual times are independent exponentials by memorylessness, and unactivated marks remain independent. Taking the earliest pending arrival therefore gives the stated continuous-time transition rates. With $k$ occupied vertices the total rate is at most $3\lambda k$ (or $d\lambda k$ for a graph of degree bound $d$). This comparison gives nonexplosion: the holding times can be bounded below using independent exponential variables of rates $d\lambda k$; their centered sum converges almost surely since the variances are summable, while the mean harmonic sum diverges. If the total rate vanishes, there are no further events. Every vertex is eventually infected, by following a finite path from a seed. Individual vertex-color events are measurable, since the finite active-clock minima and successive updates in a fixed countable enumeration are measurable; the events are countable unions over infection steps.
+
+Write $T(v)$ and $c(v)$ for the infection time and color, and $r(1)=1$, $r(2)=\lambda$. On the probability-one valid outcomes, the following relations hold:
 \[
- u=t/r_0+O(t^{3/4}),\qquad v=\alpha_i t/r_i+O(t^{3/4}).
+T(v)\le T(u)+X_e/r(c(u))\qquad(e=uv),
+\tag{1}
 \]
-The bridge mark sum is $w=\beta_i t+\sigma_i t^{7/8}+O(t^{3/4})$. Each error is at most $2t^{3/4}$. The first terminal receives its own parent's color. The other terminal receives that same color if the first infection crosses the bridge before its own direct arrival, and its own parent's color otherwise. There are no other routes.
+in both orientations, and at every nonseed $v$ there is an actual predecessor $u$ on an incident edge with $c(v)=c(u)$ and equality in (1). Marks are positive and early infection sets finite. These are the only process properties used in the deterministic argument.
 
-If main has type 1 and the tested side type 2, both keep their colors if $u+w>v$ and $v+w/\lambda>u$. The leading coefficients of these differences, divided by $t$, are
+Write $W_s$ for the sum of the marks of the edges in segment $s$, and $L_s$ for its length. At stage $n$, let $Q_n$ be the number of old prefix edges, or equivalently the sum of lengths of all segments of stage less than $n$. For each new segment $s$ set $\gamma_s=\alpha_i$ for a vertical path and $\gamma_s=\beta_i+1$ for a bridge. Put $K_n=\sum_{s\,\mathrm{new}}(\gamma_s+1)$, which depends on $n$ and the bands, not the scale $x_n$. For $x_n\ge4$ with the required bridge-length condition, $L_s\le(\gamma_s+1)x_n^8$ for every new segment. Define the good event $E_n$ by
 \[
- 1+\beta_i-\alpha_i/\lambda,\qquad
- (\alpha_i+\beta_i)/\lambda-1.
+\sum_{s\,\mathrm{old}}W_s\le \frac{x_n^4}{2(n+1)},
+\qquad |W_s-L_s|\le x_n^6\quad(s\,\mathrm{new}).
+\tag{2}
 \]
-At either zero coefficient the sign for all sufficiently late tests is $\sigma_i$, from the $t^{7/8}$ term. Thus a fixed side preserves both colors at its sufficiently late tests exactly when $\lambda$ lies in its band. Outside that band a test makes the two colors agree.
+The old sum has mean $Q_n$. Markov's inequality \cite[Theorem 1.6.4]{Durrett} bounds the failure probability of the first condition by $2(n+1)Q_n/x_n^4$. Each segment of length $L_s$ has variance $L_s$ by independence on its distinct edges. Chebyshev's inequality \cite[Theorem 1.6.4 and Section 2.2]{Durrett} bounds its failure probability by $L_s/x_n^{12}$. The union of these failures has probability at most $K_n/x_n^4$. 
 
-If main has type 2, a type-1 side cannot take it at any sufficiently late good test, uniformly over the tested sides: for $\lambda>1$ the direct time gap is at least $(1-1/\lambda)t$ up to the stated errors. At $\lambda=1$ outside the desired set all $\alpha_i>1$, and the extra condition imposed on $b_n$ ensures the same conclusion. Further, for any fixed type-1 side, the type-2 main takes it at a sufficiently late test when the parameter is outside all bands. Indeed its crossing advantage is
+Here is an explicit recursive scale. Set $\varepsilon_n=2^{-n-3}$ and $b=1+\pi_1(\operatorname{unpair}(\lfloor n/3\rfloor))$, even at a stage without a bridge. Define
+\begin{align*}
+x_n={}&n+5+\frac{4(n+1)Q_n}{\varepsilon_n}
+          +\frac{2K_n}{\varepsilon_n}\\
+ &+\begin{cases}2/\beta_b,&\beta_b>0,\\0,&\beta_b=0,\end{cases}
+  +\begin{cases}10/(\alpha_b-1),&\alpha_b>1,\\0,&\alpha_b=1.\end{cases}
+\end{align*}
+All summands are nonnegative and $Q_n$ uses only earlier scales. Then $x_n\ge n+4$, $\beta_b x_n\ge2$ when necessary, and $\alpha_b-1>10/x_n^2$ if $\alpha_b>1$. Since $x_n^4\ge x_n$, the two bounds on failures above are each at most $\varepsilon_n/2$. As $\sum_n\varepsilon_n=1/4$, all stages are good with probability at least $3/4$, and the first Borel--Cantelli lemma gives that almost surely all sufficiently late stages are good. No independence of the good events is used. The same deterministic scales serve every rate and seed configuration.
+
+\emph{Isolating a race.} We show why good events give local races in the full infinite graph, without assuming them as a property of the process. By (1), the absolute time difference along an edge is at most its raw mark, since both rates are at least one. Summing along a segment bounds the difference between its two terminal times by its raw sum, and similarly for partial paths. Every old terminal is joined to the original main endpoint by at most $n$ segments in the prefix; an interior vertex is reached from one such terminal by one extra partial segment. Thus the absolute time difference from the original endpoint for every old vertex is at most $(n+1)W_{\rm old}$, where $W_{\rm old}=\sum_{s\,\mathrm{old}}W_s$. If all seeds lie in that prefix, comparison to any seed (time zero) shows that $E_n$ implies every old vertex is infected by time $2(n+1)W_{\rm old}\le x_n^4$.
+
+A seed-free segment can be treated as a single edge with raw length $W_s$. In fact, trace an interior vertex's actual predecessor backwards. Because the interior has degree two and no seeds, and times strictly decrease at predecessors, the chain cannot reverse and must end at one of the two terminals. It has that terminal's color and starting time plus the relevant partial raw sum divided by its rate. To prove the direct crossing bound from terminal $u$ to terminal $v$, suppose $T(v)>T(u)+W_s/r(c(u))$. Step along the segment from $u$: induction using (1) shows that the $k$th vertex is infected by $T(u)$ plus the partial raw sum through $k$, divided by $r(c(u))$. At every interior step it cannot have inherited from $v$, since it was infected before $T(v)$; hence it has color $c(u)$, which permits the next application of (1). The final step contradicts the assumed time of $v$. We have proved
 \[
- v-(u+w/\lambda)=
- \left(\alpha_i-\frac{1+\beta_i}{\lambda}\right)t
- -\frac{\sigma_i}{\lambda}t^{7/8}+O(t^{3/4}).
+T(v)\le T(u)+W_s/r(c(u))
+\tag{3}
 \]
-The leading coefficient is positive unless $\lambda=1$ and $\alpha_i=1+\beta_i$. In the excluded set this equality can occur only for an open interval with left endpoint one, so $\sigma_i=-1$ makes the advantage positive.
+in both directions. Moreover, if the infection of a terminal comes through a seed-free segment, its actual predecessor chain traverses the whole segment from the other terminal, with equality in (3). These statements do not require any restriction on the other incident segments.
 
-\subsection*{The coexistence set}
-If $\lambda$ lies in the band of side $i$, seed all the endpoints at a sufficiently late level, placing type 2 only on side $i$ and type 1 on all the rest. On the positive-probability event of good stages thereafter, the matching side and the main keep their different colors forever. Other sides all have type 1, including those subsequently born. This gives coexistence.
+For $n\ge\lambda-4$, event $E_n$ implies that every new vertical sum is at least $x_n^8-x_n^6-1>\lambda x_n^4$. Indeed $x_n\ge4$, $\lambda\le x_n$, and $x_n^8\ge16x_n^6$. Consider a specified terminal beyond level $n$ and choose the earliest infected terminal beyond level $n$ among those infected no later than it. Finite early infection sets make this choice possible. Its actual compressed predecessor cannot be a future terminal, or a terminal at its own level, because the predecessor is earlier. It must come through a whole new vertical segment of stage $n$. Its arrival time thus exceeds $x_n^4$. All old vertices precede future terminals.
 
-Now let $\lambda$ be outside every band, start from any finite seeds, and work after a level from which all stages are good and the type-2 main is permanent if it appears. If the main ever has type 2 thereafter, all new sides have type 2. Only finitely many older sides can retain type 1, and each is removed by a sufficiently late test. If the main stays type 1, any new side is type 1 and no side can acquire type 2 from the main. Only finitely many older sides can have type 2, and each loses it at a sufficiently late test, since the alternative of turning the main type 2 is excluded in this case. Thus some frontier is almost surely monochromatic. As that frontier separates all seeds from later vertices, the other type has finite range. This proves exclusion for every finite seed configuration.
+Applying the same argument to $E_{n+1}$ ensures all terminals of frontier $n+1$ precede any terminal in the future. Their actual terminal predecessors can only be the previous parental terminal, or, for the two tested terminals, the other end of the unique bridge. Untested terminals inherit their parental color; a newborn inherits the old main. If the two tested parents have the same color, both new terminals have that same color: both cannot inherit through the bridge in opposite directions, since each predecessor must be earlier.
 
-\section{Related Work}
-The basic sparse-spine races and bridge corrections are in Deijfen and H\"aggstr\"om \cite[\S2]{DH}. Their simultaneous-bridge construction realizes discrete countable sets, and their Theorem~4.1 supplies the necessity for the classification here. In the new construction, the main spine supplies every newborn side and only one side is tested at a time; a type that does not take the main spine cannot move to newly introduced sides. This removes the need to keep an excluded rate uniformly separated from all prescribed rates. The hyperbolic competing-growth model in Candellero and Stauffer \cite{CS} instead uses dormant random seeds. No result is claimed here for the original lattice conjecture or for transitive graphs.
+\emph{Signs of the tested race.} At a stage $n=3r+1$, write $i=i_r$, $t=x_n^8$, and $\delta=1/x_n$. Let $(u,v,w)$ be the two potential vertical arrival times and the raw bridge sum, all divided by $t$. The old main and side have rates $r_0$ and $r_i$, respectively. By (2), the old time bound, and the rounding error at most one,
+\[
+ |u-1/r_0|\le2\delta^2,\quad
+ |v-\alpha_i/r_i|\le2\delta^2,\quad
+ |w-(\beta_i+\sigma_i\delta)|\le2\delta^2.
+\tag{4}
+\]
+For example, unnormalized vertical error is at most $x_n^4+(x_n^6+1)/r_i\le2x_n^6$, since $r_i\ge1$ and $x_n\ge4$. The bridge estimate is immediate.
+
+The predecessor description gives three possible outcomes: each terminal inherits its own parent (times $u,v$), the main is reached directly and crosses to the side (times $u,u+w/r_0$), or the side is reached directly and crosses to the main (times $v+w/r_i,v$). Crossing both ways is impossible by $w>0$. By (3), if $u+w/r_0<v$ then only the main-cross outcome is possible; similarly for the reversed inequality. If $v<u+w/r_0$ and $u<v+w/r_i$, then both keep their colors. All relevant later comparisons are strict; no tie convention is needed.
+
+Suppose first that the main carries type 1 and the tested side type 2. By (4), the two differences needed to keep both colors are
+\begin{align*}
+ u+w-v&=1+\beta_i-\alpha_i/\lambda+\sigma_i\delta+E_1,\\
+ v+w/\lambda-u&=(\alpha_i+\beta_i)/\lambda-1+(\sigma_i/\lambda)\delta+E_2,
+\end{align*}
+where $|E_1|,|E_2|\le6\delta^2$. For a fixed side and $\lambda$, the sign is eventually determined by the constant if nonzero, or by the linear correction if the constant vanishes. For intervals both signs are positive exactly for rates strictly inside the open band; at either boundary the corresponding correction is negative. For singleton bands, both constants vanish at $\lambda=\alpha_i$ and the positive corrections preserve both colors there; away from this rate one constant is negative. These statements hold for all sufficiently late tests of the particular band because $\delta\to0$ as the stage number increases.
+
+If the main already carries type 2 while the side carries type 1, the potential direct time gap satisfies
+\[
+v-u\ge\alpha_i-1/\lambda-4\delta^2\ge1-1/\lambda-4\delta^2.
+\]
+For $\lambda>1$ this is positive at all sufficiently late good tests uniformly in $i$. For $\lambda=1$ outside the target, every $\alpha_i>1$: equality implies $\beta_i=0$ and the singleton $\{1\}$. Our scale condition $\alpha_i-1>10\delta^2$ again makes the gap positive. Thus outside the target the main cannot lose type 2 at sufficiently late good tests.
+
+For a fixed side with reverse colors, the advantage for the main to cross onto that side is
+\[
+v-(u+w/\lambda)=\alpha_i-(1+\beta_i)/\lambda
+                    -(\sigma_i/\lambda)\delta+E_3,
+\]
+where $|E_3|\le6\delta^2$. The constant is nonnegative, and if it is zero then $\lambda=1$ and $\alpha_i=1+\beta_i$. Outside the bands this can happen only for an interval with left endpoint 1. Its correction is $-\sigma_i\delta/\lambda=\delta>0$. Hence a fixed type-1 side is eventually taken by the type-2 main at a sufficiently late test outside the target.
+
+\emph{Membership and exclusion.} If $\lambda$ belongs to band $i$, choose a deterministic frontier $N$ past the thresholds for the two favorable strict signs for this fixed $i$, with $A(N)\ge i$ and $N\ge\lambda-4$. Seed exactly its endpoints, with type 2 on side $i$ and type 1 on every other terminal. On the positive-probability all-good event intersected with the probability-one valid outcomes, the main and that side preserve their types at every subsequent test of $i$, and at untested stages inherit their colors. Tests of other sides only join parents of the same type 1, and new sides are born with type 1. Induction therefore gives the pattern at every frontier. Distinct levels give infinitely many occupied vertices of both types.
+
+Conversely, let $\lambda$ be outside every band, and take any finite nonempty initial configuration. Almost surely there is an $N$ after which the seeds lie in the prefix, $n\ge\lambda-4$, all stages are good, and a type-2 main can never revert to type 1. Consequently its color stabilizes at some later frontier $M$. Only finitely many side indices are present at $M$. Across a stage at which the main retains its color, a mismatching new terminal can only have come from an already mismatching old terminal on that very side: an untested endpoint inherits, a birth inherits the main, and equal parental colors produce equal tested colors. No new mismatch is created. Each fixed mismatching side has an arbitrarily late test; the sign comparisons just proved force that side to match the main then (if the main is type 1, the only other outcome would turn the main type 2, contradicting stability). Each of the finitely many mismatching sides is therefore removed by some finite stage. Every terminal of a later frontier has the same color.
+
+The other color cannot occur beyond this frontier: otherwise choose an earliest offending vertex in the future, using finiteness of every early infection set. Its predecessor is either an earlier offending vertex in the future or a terminal of the monochromatic frontier, both impossible. Thus the other color occupies at most a finite prefix. The coexistence event has probability zero for every finite initial configuration. A color can occur only if it initially has a seed (its earliest infection must be a seed, by the same predecessor argument), so allowing configurations with only one initial type does not change $\operatorname{Coex}(G)$. This completes the proof.
+\end{proof}
+
+\section*{Related work and scope}
+The earlier individual band constructions \cite[Propositions 2.1--2.2]{DH} thus extend to arbitrary combinations, attaining their Theorem 4.1 within degree three. Amir, Elboim and Kozma \cite[Theorem 1 and Remark 1.1]{AEK} state noncoexistence for unequal rates on $\mathbb Z^2$, relying on a strict-convexity result for exponential first-passage percolation that they report as unverified. Candellero and Stauffer \cite{CS} instead study competing growth with infinitely many dormant random seeds on hyperbolic graphs. Our theorem concerns neither the lattice conjecture nor the restriction to transitive graphs.
+
+\section*{Verification}
+The \slopformalization{c90bc957f43c510b95117b74bcf4337722ddab97}{probability-and-statistics/deijfen-haggstrom-richardson-coexistence-sets} verifies the degree-three simple connected graph, both seed quantifiers, deterministic clock comparisons, scales, concentration, Borel--Cantelli, event measurability and the full classification. Two established results remain explicit theorem premises: the generic Richardson construction with its exponential product law, finite-sum Markov and Chebyshev bounds, almost-sure valid nonexplosive runs and measurable vertex-color events, as described above; and Deijfen and H\"aggstr\"om's Theorem 4.1 for the converse only. The process is not internally constructed; no graph-specific race or concentration premise is assumed. All 26 modules were independently replayed successfully; the eight main axiom reports list only standard Lean axioms.
+
+Earlier generic Lean ingredients include \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/Independence/InfinitePi.lean\#L127}{independence on product spaces} and \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/Moments/Variance.lean\#L422}{variance of an independent sum} in Mathlib, and Tau Ceti's September 2026 \href{https://github.com/TauCetiProject/TauCeti/blob/8f9858476fcc1a6d0d8b88f2527ae3ae9b87e451/TauCeti/Probability/Distributions/Exponential/Basic.lean\#L138}{exponential moments} and \href{https://github.com/TauCetiProject/TauCeti/blob/8f9858476fcc1a6d0d8b88f2527ae3ae9b87e451/TauCeti/Probability/Distributions/Exponential/Basic.lean\#L202}{tail and memorylessness} theorems. These are generic ingredients, not the two-type process or its classification; no adapter discharging the full input is replayed.
 
 \section*{AI Usage}
-OpenAI Dot developed the single-side testing and main-spine birth rule, established the good-layer comparison, and wrote the inverse classification proof.
+OpenAI Dot developed the graph schedule and proof, prepared the Lean formalization and checked the sources. Alexey Kravatskiy directed and curated the work.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot review verified the exact original wording and prior obstruction, the two-layer argument excluding future shortcuts, the signed bridge comparisons at both endpoints, main-spine permanence and the finite-side elimination.
+Separate AI reviewers checked sources, mathematics and formal correspondence and independently replayed Lean. This is AI verification, not human peer review.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{probability-and-statistics/deijfen-haggstrom-richardson-coexistence-sets}{previous version} gave a variable-layer argument with implicit scales and abbreviated race isolation. We specify the schedule, scales and edge-clock comparison to match Lean, credit the 2005 source, and clarify the conditional history. The theorem is unchanged.
+
+\bibliographystyle{slopplain}
+{\interlinepenalty=10000\bibliography{refs}}
 \end{document}
