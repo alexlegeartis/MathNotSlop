@@ -1,0 +1,126 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{slopnote}[2027/01/01 SLOP research note typography]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \@ifpackageloaded{fontenc}{}{\RequirePackage[T1]{fontenc}}
+  \RequirePackage{lmodern}
+\fi
+\RequirePackage{amsmath,amssymb,amsthm}
+\@ifpackageloaded{geometry}{}{\RequirePackage{geometry}}
+\geometry{a4paper,margin=1in,footskip=30pt}
+\@ifpackageloaded{microtype}{}{\RequirePackage{microtype}}
+\RequirePackage{etoolbox}
+\@ifpackageloaded{hyperref}{}{\RequirePackage[hidelinks]{hyperref}}
+
+% Use a 12pt class. Keep native AMS metadata/thanks and article footnotes.
+\AtBeginDocument{\linespread{1.05}\selectfont\raggedbottom\pagestyle{plain}}
+\newcommand{\slopseries}{Part of \href{https://mathnotslop.github.io/}{SLOP: Solving Small and Large Open Problems}}
+\newcommand{\slop@credit}{}
+\newcommand{\slopcredit}[1]{\gdef\slop@credit{#1}}
+\newcommand{\slop@title}{%
+  {\small\slopseries\ifdefined\slopnotenumber\quad Note~\slopnotenumber\fi\par}%
+  \vspace{0.82em}%
+  {\normalfont\fontsize{17}{20}\selectfont\@title\par}%
+  \vspace{0.72em}%
+}
+\newcommand{\slop@details}{%
+  \ifdefempty{\slop@credit}{}{\vspace{0.25em}{\small\slop@credit\par}}%
+  \ifdefempty{\@date}{}{\vspace{0.25em}{\small\@date\par}}%
+}
+\@ifclassloaded{amsart}{%
+  \let\ps@firstpage\ps@plain
+  \renewcommand{\@settitle}{%
+    \topskip10pt\relax
+    \begingroup\centering\slop@title
+    \ifx\@empty\authors\else
+      {\normalsize\author@andify\authors\authors
+       \ifx\@empty\contribs\else, \@setcontribs\fi\par}%
+    \fi
+    \slop@details\endgroup}%
+  \renewcommand{\@setauthors}{}%
+  \patchcmd{\@adminfootnotes}{\ifx\@empty\@date\else \@footnotetext{\@setdate}\fi}{}{ }{\PackageError{slopnote}{Could not move the AMS date to the byline}{}}
+}{%
+  \renewcommand{\@maketitle}{%
+    \newpage\null\vspace*{-\topskip}%
+    \begingroup\centering\slop@title
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}%
+    \slop@details\endgroup\par\vspace{1.05em}}%
+}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.8ex \@plus -0.8ex \@minus -.2ex}%
+  {1.45ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -0.7ex \@minus -.2ex}%
+  {1ex \@plus .15ex}{\normalfont\normalsize\bfseries}}
+\newcommand{\slop@abstractbegin}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\listparindent}{\parindent}}%
+  \item\relax\normalsize
+  {\centering\textbf{\abstractname}\par}\nobreak\smallskip\noindent\ignorespaces}
+\@ifclassloaded{amsart}{%
+  \renewenvironment{abstract}{%
+    \global\setbox\abstractbox=\vtop\bgroup\normalfont
+    \slop@abstractbegin
+  }{\end{list}\egroup\ifx\@setabstract\relax\@setabstracta\fi}%
+}{%
+  \renewenvironment{abstract}{\slop@abstractbegin}{\end{list}\par}%
+}
+% The first body line belongs to the main text, not the inset abstract.
+% Use the larger of this gap and any following heading/list spacing.
+\newcommand{\slop@bodyopening}{%
+  \par\addvspace{1.15\baselineskip}%
+  \AddToHookNext{para/begin}{\OmitIndent}}
+\@ifclassloaded{amsart}{%
+  % AMS stores the abstract until the title is printed.
+  \AddToHook{cmd/maketitle/after}{\AddToHookNext{para/begin}{\OmitIndent}}%
+  \AddToHook{env/abstract/after}{\ifx\@setabstract\relax\slop@bodyopening\fi}%
+}{%
+  \AddToHook{env/abstract/after}{\slop@bodyopening}%
+}
+\newenvironment{slopquestion}{%
+  \begin{center}\begin{minipage}{0.88\linewidth}\centering\normalsize
+}{\end{minipage}\end{center}}
+\newcommand{\slopquestionsource}[1]{\par\smallskip{\normalfont #1\par}}
+
+% Use these commands only for the corresponding evidence. The full IDs
+% produce the targets and the short printed label is derived from the pin.
+\ExplSyntaxOn
+\cs_new_protected:Npn \slop@pin #1 {
+  \regex_match:nnF { \A [0-9a-f]{40} \Z } {#1}
+    { \PackageError{slopnote}{Expected~a~full~Git~commit}{Supply~40~hex~digits.} }
+}
+\cs_new:Npn \slop@short #1 { \str_range:nnn {#1} {1} {12} }
+\cs_new_protected:Npn \slop@checkids #1#2 {
+  \tl_if_empty:nF {#1} {
+    \regex_match:nnF { \A 10\.[0-9]{4,9}/\S+ \Z } {#1}
+      { \PackageError{slopnote}{Invalid~DOI}{Use~a~bare~DOI.} }
+  }
+  \tl_if_empty:nF {#2} {
+    \regex_match:nnF { \A ( [0-9]{4}\.[0-9]{4,5} | [a-zA-Z.\-]+/[0-9]{7} ) v[1-9][0-9]* \Z } {#2}
+      { \PackageError{slopnote}{Invalid~arXiv~version}{Use~a~verified~versioned~identifier.} }
+  }
+}
+\ExplSyntaxOff
+\newcommand{\slop@github}{https://github.com/alexlegeartis/MathNotSlop}
+\newcommand{\slopformalization}[2]{%
+  \slop@pin{#1}Lean formalization\footnote{%
+    \textcolor[RGB]{12,73,110}{\href{\slop@github/tree/#1/results/#2/lean}%
+      {\texttt{github.com/alexlegeartis/MathNotSlop/tree/\slop@short{#1}}}}}}
+\newcommand{\slopprevious}[3]{%
+  \slop@pin{#1}\textcolor[RGB]{12,73,110}{%
+    \href{\slop@github/blob/#1/results/#2/note.pdf}{#3}}}
+
+% Inline bibliographies and slopplain share the same typography.
+\newenvironment{slopreferences}[1]{%
+  \normalsize\raggedright\setlength{\parskip}{0pt}%
+  \begin{thebibliography}{#1}%
+  \setlength{\itemsep}{5pt}\setlength{\parsep}{0pt}%
+}{\end{thebibliography}}
+\newcommand{\slopids}[2]{%
+  \slop@checkids{#1}{#2}%
+  \ifstrempty{#1#2}{}{\newline%
+    \ifstrempty{#1}{}{\mbox{\href{https://doi.org/#1}{doi:\detokenize{#1}}}%
+      \ifstrempty{#2}{}{\quad}}%
+    \ifstrempty{#2}{}{\mbox{\href{https://arxiv.org/abs/#2}{arXiv:#2}}}}}
