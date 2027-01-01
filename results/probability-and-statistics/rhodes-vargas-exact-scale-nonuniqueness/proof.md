@@ -1,162 +1,150 @@
 # Nonuniqueness of isotropic random measures with exact scale invariance (2009/2010)
 
-Alexey Kravatskiy
+Note 2568 · Alexey Kravatskiy · Research led by OpenAI Dot
 
-Research led by OpenAI Dot
+First published 30 December 2026; revised 1 January 2027.
 
-The law of a common scalar multiplier in local exact stochastic scaling does not determine a homogeneous isotropic random measure, even up to multiplication by independent nonzero random factors. For each subcritical parameter in an elementary second-moment range, we construct two planar random measures from one-dimensional Gaussian multiplicative chaos. One has a local direction of translation invariance, whereas the other has none. Their scaling laws have the same lognormal multiplier. This gives a negative answer to the unicity problem of Rhodes and Vargas.
+## Abstract
 
-## Original question
-Let $(\nu_t)_{t\ge0}$ be a convolution semigroup of probability measures on $\mathbb R$, normalized by $\int e^x\,\nu_t(dx)=1$. Set $\psi(q)=\log\int e^{qx}\,\nu_1(dx)$ in the Laplace-exponent convention of Rhodes and Vargas. Suppose that $\psi(1+\varepsilon)<d\varepsilon$ for some $\varepsilon>0$. A random Radon measure $M$ on $\mathbb R^d$ is a solution of their local exact scaling equation if there is $T>0$ such that, for every $0<\lambda<1$,
-$$
- (M(\lambda A))_{A\subset B(0,T)}
- \stackrel{\mathrm{law}}{=}
- \lambda^d e^{\Omega_\lambda}(M(A))_{A\subset B(0,T)},
- \tag{1}
-$$
-where the Borel sets $A$ range over the ball, and $\Omega_\lambda\sim\nu_{\log(1/\lambda)}$ is independent of the measure on the right. Equality is joint in the sets $A$. Homogeneity and isotropy here mean invariance *in law* under each translation and each orthogonal transformation, as in [Rhodes–Vargas (2010), Proposition 2.8, p. 246](https://emis.de/ft/42735#page=2).
+We prove that exact local scaling with a common scalar multiplier does not determine a homogeneous isotropic random measure, even up to independent nontrivial scalar factors. For every $0<\gamma<1$, two randomly rotated products of one-dimensional Gaussian chaoses have the same lognormal multiplier. One has a Lebesgue coordinate; both coordinates of the other are singular. Their laws cannot be identified by such factors. This answers the unicity problem of Rhodes and Vargas (2010), posed in 2009.
 
-Rhodes and Vargas [Rhodes–Vargas (2010), Open problem 1, p. 242](https://emis.de/ft/42735#page=2) ask whether two nontrivial homogeneous and isotropic solutions $M,M'$ of (1) with the same $\nu_t$ and $T$ are equivalent up to independent scalar factors. Specifically, they ask for
+Let $(\nu_t)_{t\ge0}$ be a convolution family of probability measures on $\mathbb R$ with $\int e^x\,\nu_t(dx)=1$. Write $\psi(q)=\log\int e^{qx}\nu_1(dx)$ in the Laplace-exponent convention of Rhodes and Vargas. Suppose $\psi(1+\varepsilon)<d\varepsilon$ for some $\varepsilon>0$. The exact stochastic scaling relation in their paper [8, p. 242, (1)] is
 
-> a non negative and non trivial (i.e. different from 0) random variable
+$$(M(\lambda A))_{A\subset B(0,T)}
+\stackrel{\mathrm{law}}{=}
+\lambda^d e^{\Omega_\lambda}(M(A))_{A\subset B(0,T)},
+\qquad 0<\lambda<1,\tag{1}$$
 
-for each of the two measures. Such factors $Y,Y'$ must be independent of $M,M'$ respectively and satisfy
-$$
- (Y M(A))_{A\subset B(0,T)}
-   \stackrel{\mathrm{law}}{=}(Y'M'(A))_{A\subset B(0,T)}. \tag{2}
-$$
-The problem was posed in their June 2009 preprint [Rhodes–Vargas (2009), p. 2](https://hal.science/hal-00394758v1/document); the published formulation explicitly prescribes the common multiplier law and excludes the vacuous choice of zero factors. We answer the latter, nontrivial formulation.
+for all Borel subsets of the ball jointly, where $\Omega_\lambda\sim\nu_{\log(1/\lambda)}$ is independent of the measure on the right. Homogeneity and isotropy mean invariance *in law* under each translation and orthogonal transformation [8, Proposition 2.8, p. 246].
 
-**Theorem.** For every $0<\gamma<1$, consider the convolution semigroup
-$$
- \nu_t=N(-\gamma^2t/2,\gamma^2t)\quad(t>0),\qquad \nu_0=\delta_0.
-$$
-There exist homogeneous isotropic random Radon measures $M,M'$ on $\mathbb R^2$, nonzero almost surely and with mean Lebesgue measure, which satisfy (1) with this common semigroup and $T=1/4$. For these measures, (2) is impossible for any nonnegative, non-identically-zero, finite scalar random variables $Y,Y'$ independent of their respective measures.
+For nontrivial solutions $M,M'$ with the same $T$ and multiplier family, the source asks for nonnegative, non-identically-zero random variables $Y,Y'$, independent of $M,M'$ respectively, satisfying
 
-## Proof
-### A one-dimensional chaos
-We use the lognormal case of the cone construction of Bacry and Muzy [Bacry–Muzy (2003), preprint, Sections 3.2 and 5.3, Theorem 4](https://arxiv.org/pdf/cond-mat/0207094v1), and give the needed properties in the $L^2$ range. Let $W$ be independently scattered centered Gaussian white noise on $\mathbb R\times(0,\infty)$, with control measure $dy\,ds/s^2$. For $0<\ell\le1$, put
-$$
- C_\ell(x)=\{(y,s):s\ge\ell,\ |y-x|\le\tfrac12\min(s,1)\},
- \qquad X_\ell(x)=W(C_\ell(x)).
-$$
-The covariance at separation $r=|x-x'|$ is the control measure of the overlap of the two cones:
-$$
-\begin{split}
- g_\ell(r)&=\int_\ell^\infty(\min(s,1)-r)_+\frac{ds}{s^2}\\
- &=\begin{cases}
- \log(1/\ell)+1-r/\ell,&0\le r\le\ell,\\
- \log(1/r),&\ell\le r\le1,\\
- 0,&r\ge1 .
- \end{cases}
-\end{split}
-$$
-In particular $v_\ell=g_\ell(0)=\log(1/\ell)+1$. For each fixed $\ell$, the Gaussian process has a continuous version by Kolmogorov's criterion, since its increment variance is at most $2|x-x'|/\ell$.
+$$(YM(A))_{A\subset B(0,T)}
+\stackrel{\mathrm{law}}{=}
+(Y'M'(A))_{A\subset B(0,T)}.\tag{2}$$
 
-For $0<\alpha<1$, let
-$$
- \mu_{\alpha,\ell}(dx)=
-     \exp\{\alpha X_\ell(x)-\alpha^2v_\ell/2\}\,dx .
-$$
-If $\mathcal F_\ell$ is the sigma-field generated by the noise at heights $s\ge\ell$, the difference $X_{\ell'}-X_\ell$ for $\ell'<\ell$ is independent of $\mathcal F_\ell$ and has variance $v_{\ell'}-v_\ell$ at each point. Thus, by Gaussian normalization and Fubini, each bounded compactly supported test integral $\mu_{\alpha,\ell}(f)$ is a martingale as $\ell$ decreases, with mean $\int f(x)\,dx$. For any bounded interval $I$,
-$$
- \mathbb E[\mu_{\alpha,\ell}(I)^2]
-   =\int_{I^2}e^{\alpha^2g_\ell(|x-y|)}\,dx\,dy
-   \le \int_{I^2}\max(1,|x-y|^{-\alpha^2})\,dx\,dy<\infty .
-$$
-Indeed $g_\ell(r)\le\log^+(1/r)$ for $r>0$, using $1-u\le-\log u$ on $(0,1]$. The bound is uniform in $\ell$, and also bounds second moments of test integrals supported in $I$, up to the factor $\|f\|_\infty^2$.
+The [June 2009 preprint](https://hal.science/hal-00394758v1), p. 2, did not explicitly require a common multiplier or exclude zero factors. We answer the published Open problem 1 [8, p. 242].
 
-Let $\ell_n=e^{-n}$. Martingale convergence on a countable dense family of continuous compactly supported tests and cutoff tests gives a common almost-sure and $L^2$ limit. The bounded cutoff masses extend the limiting positive linear functional to all continuous compactly supported tests. It therefore defines a random Radon measure $\mu_\alpha$, the almost-sure vague limit along $\ell_n$, with $\mathbb E\mu_\alpha=dx$. For each fixed test $f$, convergence in $L^2$ also holds as $\ell\downarrow0$ without restricting to this sequence: for $\ell_{n+1}\le\ell\le\ell_n$, the squared $L^2$ difference from the integral at $\ell_n$ is bounded by the difference of the second moments at the two endpoint scales, which tends to zero. Stationarity and reflection invariance of $\mu_\alpha$ follow from the corresponding Gaussian covariance symmetries.
+**Theorem 1.** For every $0<\gamma<1$, put
 
-In fact every nonempty open interval has positive $\mu_\alpha$ mass almost surely. For each $m$, remove the noise at heights $s\ge\ell_m$. The remaining lower-strip chaos has a Radon limit by the same $L^2$ bound, measurable with respect to the noise below $\ell_m$. The original limit is this lower-strip measure multiplied by the continuous, strictly positive density $\exp\{\alpha X_{\ell_m}(x)-\alpha^2v_{\ell_m}/2\}$: this follows from vague convergence of both regularized measures, with the density fixed along all smaller cutoffs. The event that a fixed bounded open interval has zero mass is therefore, up to null events, measurable with respect to the noise below every $\ell_m$. The vertical strips are independent, so their tail sigma-field is trivial. The event cannot have probability one by $\mathbb E\mu_\alpha=dx$, and hence has probability zero. A countable base of intervals gives the assertion.
+$$\nu_t=N(-\gamma^2t/2,\gamma^2t)\quad(t>0),\qquad \nu_0=\delta_0,$$
 
-On any interval $I$ of diameter at most $1$, the covariance identity
-$$
-             g_{\lambda\ell}(\lambda r)=\log(1/\lambda)+g_\ell(r),
-             \qquad 0\le r\le1,
-$$
-holds for $0<\lambda<1$. With $t=\log(1/\lambda)$, the process $X_{\lambda\ell}(\lambda x)$ on $I$ thus has the law of $X_\ell(x)+N_\lambda$, where $N_\lambda\sim N(0,t)$ is independent of $X_\ell$. The variance normalization and the change of variable give the joint identity of the regularized measures
-$$
- (\mu_{\alpha,\lambda\ell}(\lambda A))_{A\subset I}
- \stackrel{\mathrm{law}}{=}
- \lambda e^{\alpha N_\lambda-\alpha^2t/2}
-     (\mu_{\alpha,\ell}(A))_{A\subset I}.
-$$
-Passing to the limit for finite collections of continuous tests and using a countable determining class yields
-$$
- (\mu_\alpha(\lambda A))_{A\subset I}
- \stackrel{\mathrm{law}}{=}
- \lambda e^{\Omega_\lambda^{(\alpha)}}(\mu_\alpha(A))_{A\subset I},
- \qquad \Omega_\lambda^{(\alpha)}\sim N(-\alpha^2t/2,\alpha^2t).
- \tag{3}
-$$
-The scalar is independent of the measure, by realizing it on an independent probability space when passing to the limit. The equality extends from open to closed intervals since deterministic endpoints have zero mass almost surely.
+where the second argument is variance. There are homogeneous isotropic random Radon measures $M,M'$ on $\mathbb R^2$, nonzero almost surely and with mean Lebesgue measure, which satisfy (1) with this common multiplier family and $T=1/4$. For these measures, (2) is impossible for any finite nonnegative independent factors with $Y'$ not identically zero, even if $Y$ is allowed to be identically zero.
 
-We will also need that $\mu_\alpha$ is singular with respect to Lebesgue measure. For a bounded interval $I$ of positive length, consider the size-biased probability
-$$
- Q_I(E)=|I|^{-1}\mathbb E\int_I\mathbf{1}_E(\omega,x)\,\mu_\alpha(\omega,dx).
-$$
-Its restriction to $\mathcal F_{\ell_n}\otimes\mathcal B(I)$ is obtained from $\mathbb P\otimes(dx/|I|)$ by the density $\exp\{\alpha X_{\ell_n}(x)-\alpha^2v_{\ell_n}/2\}$. To see this, the $L^1$ martingale limit first gives the conditional expectation identity for continuous compactly supported tests. Multiplication by $\mathcal F_{\ell_n}$-event indicators, equality of Radon measures on Borel sets, and a monotone-class argument then give the asserted identity on the product sigma-field. Gaussian tilting shows that $X_{\ell_n}(x)$ has distribution $N(\alpha v_{\ell_n},v_{\ell_n})$ under $Q_I$, whereas its distribution under $\mathbb P\otimes(dx/|I|)$ is $N(0,v_{\ell_n})$. Since $v_{\ell_n}=n+1$, the probabilities of deviating in the normalized variable $X_{\ell_n}(x)/v_{\ell_n}$ by more than any fixed $h>0$ from the respective means are bounded by $2e^{-h^2(n+1)/2}$. Borel–Cantelli gives
-$$
-  \frac{X_{\ell_n}(x)}{v_{\ell_n}}\longrightarrow
-       \begin{cases}
-       \alpha,& Q_I\text{-almost surely},\\
-       0,&(\mathbb P\otimes dx)\text{-almost everywhere on }I.
-       \end{cases}
-$$
-Using countably many intervals, the random Borel set
-$$
- S_\alpha(\omega)=\{x:\lim_n X_{\ell_n}(\omega,x)/v_{\ell_n}=\alpha\}
-$$
-has Lebesgue measure zero and carries $\mu_\alpha$ almost surely. This is the size-biased singularity argument for multiplicative chaos [Kahane (1985), Section 6](https://labmath.uqam.ca/~annales/volumes/09-2/PDF/105-150.pdf); see also [Rhodes–Vargas (2014)](https://arxiv.org/pdf/1305.6221v1).
 
-### Two planar laws with the same scaling multiplier
-Take the required chaos measures independently. Let $Q,Q'$ be Haar-distributed matrices in $O(2)$, independent of all chaos measures, and denote pushforward by a subscript $\#$:
-$$
- M=Q_\#(\mu_\gamma\otimes dx),\qquad
- M'=Q'_\#(\mu_{\gamma/\sqrt2}^{(1)}
-                \otimes\mu_{\gamma/\sqrt2}^{(2)}).
- \tag{4}
-$$
-Here the superscripts distinguish independent copies, and $dx$ on the first right-hand side is one-dimensional Lebesgue measure. Both products are measurable random Radon measures: rectangular masses are products of the marginal masses and determine the product, while continuous compactly supported tests can be approximated by finite sums of products of one-dimensional tests. Rotation also acts measurably on Radon measures. Both measures have mean planar Lebesgue measure, and both are nonzero almost surely. Conditional on a fixed rotation they are stationary in law, by stationarity of the factors and independence in the second product. Averaging over the Haar rotation makes their laws isotropic.
 
-Put $B=B(0,T)$, $T=1/4$, and $I=[-T,T]$. Applying (3) on each independent coordinate gives a joint scaling law for each product on $I^2$. In the first product, Lebesgue measure contributes the additional factor $\lambda$. In the second, the two Gaussian logmultipliers are independent of one another and of both coordinate measures; their sum has law $N(-\gamma^2t/2,\gamma^2t)$. Hence the two products have the same scaling law with overall factor $\lambda^2e^{\Omega_\lambda}$, $\Omega_\lambda\sim\nu_t$. These are identities in law of random measures on $I^2$, since the joint identities on the factors determine the product.
+**Proof.**
 
-Restriction to $B$ and the rotations preserve the identity: an orthogonal matrix commutes with dilation and maps $B$ onto itself, and the independent rotations can be taken independently of the scalar. Deterministic boundaries have zero mean mass. Thus (1) holds for each $M,M'$. Finally $\psi(q)=\gamma^2(q^2-q)/2$, so $\psi(2)=\gamma^2<2=d$ verifies the nondegeneracy condition with $\varepsilon=1$.
+### One-dimensional inputs
 
-### A property invariant under positive scalar multiplication
-For a Radon measure $\rho$ on $B$, say that it has a local translation direction if
-$$
- \exists v\in\mathbb R^2,\ |v|=1:\quad
-  \int_B v\cdot\nabla f\,d\rho=0
-       \qquad\text{for all }f\in C_c^\infty(B). \tag{5}
-$$
-This is a Borel property of $\rho$. Choose an exhaustion of $B$ by compact inner balls and a countable family of smooth tests dense in $C^1$ norm within each of the corresponding compact-support spaces. For each test $f_i$, the vector $a_i(\rho)=\int\nabla f_i\,d\rho$ is continuous in the vague topology. By local finiteness the conditions for the countable family extend to all tests. Existence of a unit vector perpendicular to all $a_i(\rho)$ is equivalent to all determinants $\det(a_i(\rho),a_j(\rho))$ vanishing. This is a countable intersection of Borel conditions. Property (5) is invariant under multiplication by a positive finite scalar, and holds for the zero measure.
+For $0<\alpha<1$, let $\mu_\alpha$ be the lognormal Bacry–Muzy cone chaos of integral scale one [3]. On $\mathbb R\times(0,\infty)$ take Gaussian white noise with control measure $dy\,ds/s^2$. Let $X_\ell(x)$ be the noise integrated over the cone $s\ge\ell$, $|y-x|\le\min(s,1)/2$. For $0<\ell\le1$, its covariance at separation $r=|x-x'|$ is
 
-For $\mu_\gamma\otimes dx$ the property holds with $v=(0,1)$, by integrating the second coordinate of the gradient of a test function against Lebesgue measure. Rotation transforms this direction by the same orthogonal matrix. Thus $YM|_B$ has property (5) almost surely for every permitted $Y$.
+$$g_\ell(r)=\int_\ell^\infty(\min(s,1)-r)_+\,\frac{ds}{s^2}
+=\begin{cases}
+\log(1/\ell)+1-r/\ell,&0\le r\le\ell,\\
+\log(1/r),&\ell\le r\le1,\\
+0,&r\ge1.
+\end{cases}$$
 
-In contrast, let $\rho=\mu_1\otimes\mu_2$ be any product of Radon measures carried by respective Borel Lebesgue-null sets $S_1,S_2$. Let $B_0=B(0,T/2)$ and assume $\rho(B_0)>0$. If (5) holds for a unit vector $v$, choose $j$ with $v_j\ne0$, and put $E=B_0\cap\{x:x_j\in S_j\}$. Then $\rho(E)=\rho(B_0)>0$.
+For $\ell>1$ the same integral gives $g_\ell(r)=(1-r)_+/\ell$. The chaos is the limit as $\ell\downarrow0$ of $\exp(\alpha X_\ell(x)-\alpha^2g_\ell(0)/2)\,dx$. Bacry and Muzy [3, Theorems 1 and 2 (preprint p. 8)] give an almost-sure Radon limit for this cone construction, with mean interval length if $\zeta(1+\varepsilon)>1$. Here $\zeta(q)=q-\alpha^2(q^2-q)/2$, so this moment condition holds for a sufficiently small $\varepsilon>0$ whenever $\alpha^2<2$. We use only $\alpha^2<1$, where the second-moment density is bounded by $\max(1,r^{-\alpha^2})$, locally integrable in one dimension. The finite-cutoff measures are positive martingales along decreasing cutoffs. The covariance depends only on the separation, giving stationarity; uniqueness of locally finite Borel measures then gives mean $dx$ on all Borel sets.
 
-Condition (5) implies that for every $f\in C_c^\infty(B_0)$ the integral $\int f(x+sv)\,d\rho(x)$ is constant for $|s|<T/4$. The shifted supports lie within a common compact subset of $B$ and differentiation under the integral gives zero by (5) for the shifted test. Equality on smooth tests gives equality of the restricted Radon measures. Consequently,
-$$
-                  \rho(E+sv)=\rho(E)\qquad (|s|<T/4)
-$$
-for every Borel $E\subset B_0$. But for $\delta=T/8$, Tonelli's theorem gives
-$$
- \int_{-\delta}^{\delta}\rho(E+sv)\,ds
- =\int_B\int_{-\delta}^{\delta}\mathbf{1}_E(x-sv)\,ds\,d\rho(x)=0.
-$$
-For each $x$, the inner integrand can be nonzero only when $x_j-sv_j\in S_j$, a Lebesgue-null set of $s$ because $v_j\ne0$. All the shifted sets lie in $B$. This contradicts the strictly positive integral $2\delta\rho(E)$, showing that no such $v$ exists.
+The chaos charges every nonempty open interval almost surely. This is the standard full-support argument [9, pp. 327–328, Eq. (2.8)]: deleting the noise above any fixed positive height multiplies the remaining-strip chaos by a continuous strictly positive function on bounded sets. The event that an interval has mass zero therefore belongs, up to null events, to the tail sigma-field of the independent vertical strips. This field is trivial; the mean mass is the interval length, so the zero-mass event has probability zero. Apply this to a countable base of intervals.
 
-The assertion is rotation invariant by the chain rule, since the two concentric balls are rotation invariant. It follows that $M'$ fails (5) on the event $M'(B_0)>0$, which has positive probability (indeed, probability one) by the properties of the factors. If $Y'$ is independent of $M'$ and non-identically-zero, the event $Y'>0,\ M'(B_0)>0$ has positive probability. Property (5) fails for $Y'M'|_B$ on this event, whereas it holds almost surely for $YM|_B$. Equality in law (2) is therefore impossible. This also covers factors which are zero with positive probability or have no finite moments. $\square$
+The measure is also singular to Lebesgue measure. Indeed the standard thick-point theorem [9, Theorems 4.1 and 4.2, p. 340] with $q=1$ gives a full-mass carrier of Hausdorff dimension $1-\alpha^2/2<1$. The conditions of that theorem hold for the cones above: their limiting logarithmic covariance is $\log^+(1/r)$, their increments in decreasing cutoff are independent at each fixed $x$, and the covariance of two different cutoffs $\eta<\ell$ is $g_\ell(r)$. The displayed formula bounds this covariance above and below by $\log^+(1/(r+\ell))$ up to an absolute constant, as required in [9, (4.2)]. The spatial increment variance is at most $2|x-x'|/\ell$, which verifies the smooth-approximation condition [9, Definition 3.4]. On compact sets of positive cutoffs the variance of a field increment in $(\ell,x)$ is bounded by a constant times $|\ell-\ell'|+|x-x'|$, by the control measure of the symmetric difference of the cones. Gaussian higher moments and Kolmogorov's criterion give joint continuity there. The all-cutoff formula also gives the bounds for $\ell>1$; the Radon limit for all $\alpha^2<2$ is the existence theorem just cited. Thus every approximation hypothesis of the thick-point theorem holds. The result can be applied on each bounded interval; countably many intervals and Borel null supersets give a Borel null carrier of $\mu_\alpha$ on the whole line almost surely.
 
-## Relation to earlier work
-The one-dimensional chaos, its exact scaling and its singularity are classical [Kahane (1985)](https://labmath.uqam.ca/~annales/volumes/09-2/PDF/105-150.pdf); [Bacry–Muzy (2003)](https://arxiv.org/pdf/cond-mat/0207094v1). In their multidimensional construction, Rhodes and Vargas [Rhodes–Vargas (2010), Definition 2.4, p. 246](https://emis.de/ft/42735#page=2) use independently scattered noise on the product of the orthogonal group with the half-plane, integrating noise across orientations. The different construction in (4) takes a *single* random orientation of an entire product measure. Its local geometric property survives multiplication by scalars, even though its scalar scaling law is the same as that of the other measure.
+Put $I=[-1/4,1/4]$. The one-dimensional law on $I$ is
 
-Allez's thesis [Allez (2012), p. 13](https://theses.hal.science/tel-00780270/document) asks the broader question of classifying all stationary exactly scale-invariant random measures. Allez, Rhodes and Vargas [Allez–Rhodes–Vargas (2013), Proposition 3 and Theorem 4](https://doi.org/10.1007/s00440-012-0412-9), and Rhodes, Sohier and Vargas [Rhodes–Sohier–Vargas (2014), Theorem 16](https://arxiv.org/pdf/1201.5219v2), classify measures under appropriate global star-scale invariance hypotheses. Star-scale invariance involves a spatial field of multipliers, rather than the single local multiplier in (1). In particular, Proposition 3 of [Allez–Rhodes–Vargas (2013)](https://doi.org/10.1007/s00440-012-0412-9) distinguishes these notions even for Gaussian chaos with a specified local logarithmic covariance. Rhodes and Vargas [Rhodes–Vargas (2014), Section 2.3.2](https://arxiv.org/pdf/1305.6221v1) further ask how exact scale invariance determines the covariance kernel of its associated Gaussian field. Our examples are isotropic in law after a random rotation, not assumed to be ergodic or the chaos of a fixed isotropic Gaussian field. Thus the counterexample answers Open problem 1, but does not classify ergodic solutions, treat every multiplier semigroup or dimension, or answer the distinct covariance-kernel question.
+$$(\mu_\alpha(\lambda A))_{A\subset I}
+\stackrel{\mathrm{law}}{=}
+\lambda e^{Z_\alpha}(\mu_\alpha(A))_{A\subset I},\qquad
+Z_\alpha\sim N(-\alpha^2t/2,\alpha^2t),\quad
+t=\log(1/\lambda),\tag{3}$$
+
+with the scalar independent of the measure. This is the joint scaling of [9, Theorem 2.16, p. 331, Eq. (2.14)] at integral scale one (see also [3, Theorem 4 and §5.3, preprint]). In particular $I$ lies in the open ball of radius $1/2$ in dimension one. To see the normalization directly from this construction, notice that for $0\le r\le1$, $g_{\lambda\ell}(\lambda r)=t+g_\ell(r)$. Hence the scaled cutoff Gaussian field on $I$ is equal in law to the original cutoff field plus an independent $N(0,t)$ scalar. The normalization of the exponential and the Jacobian $\lambda$ give (3) at the cutoffs. The Radon limit gives the identity in law of measures (the deterministic interval endpoints have zero mass almost surely by the mean measure). The value at $\lambda=1$ is the identity with $Z_\alpha=0$.
+
+For $\alpha=0$ set $\mu_0=dx$. It obeys all the same local scaling, mean, full-support and stationarity assertions, with deterministic $Z_0=0$.
+
+### Two solutions
+
+Take independent chaos measures and independent Haar orthogonal matrices $Q,R\in O(2)$, each independent of its own factors. Define
+
+$$M=Q_\#(\mu_\gamma\otimes dx),\qquad
+M'=R_\#(\mu^{(1)}_{\gamma/\sqrt2}\otimes\mu^{(2)}_{\gamma/\sqrt2}).\tag{4}$$
+
+Products are locally finite Radon measures. Product evaluation is measurable, first on rectangles for finite restrictions, then by a monotone class and compact exhaustion. The corresponding parameter-dependent section argument gives joint measurability of the orthogonal pushforward.
+
+Both products have mean planar Lebesgue measure: on rectangles, independence makes expectation of a product equal the product of expectations, and the rectangle evaluations determine the measure. Orthogonal pushforward preserves Lebesgue measure. The unrotated products are stationary since the factors are stationary and independent. For a fixed orientation $Q$, translation by $a$ of the rotated product corresponds to translation by $Q^{-1}a$ of the product. Thus the rotated measures are also stationary in law. Left invariance of normalized Haar probability on the compact group $O(2)$ [4, Theorem 2.10] gives isotropy. Both measures charge the ball $B=B(0,1/4)$ almost surely, since $B$ contains $(-1/8,1/8)^2$, both factors have full support, and $B$ is rotation invariant.
+
+We now apply (3) independently in the two coordinates. For a product with parameters $\alpha,\beta$, its restriction to $I^2$ satisfies the joint law with scalar $\lambda^2e^{Z_\alpha+Z_\beta}$, because the two independent one-dimensional identities determine the law of the product. The logarithm has mean $-(\alpha^2+\beta^2)t/2$ and variance $(\alpha^2+\beta^2)t$, by addition of independent Gaussians. The pair of logmultipliers is independent of both measures on the right. For the first product of (4), $(\alpha,\beta)=(\gamma,0)$; for the second, both equal $\gamma/\sqrt2$. In each case $\alpha^2+\beta^2=\gamma^2$.
+
+Since $B\subset I^2$ and orthogonal maps commute with dilation and preserve $B$, restriction to $B$ and rotation preserve the joint law; the rotation on the right can be chosen independently of the scalar. Thus (1) holds for each measure in (4), with the identical prescribed $\nu_t$. The Gaussian convolution rule [6, p. 90] gives the convolution property in [8, Eq. (2)]. Completing the square in the ordinary Gaussian density gives $\int e^x\nu_t(dx)=1$ and
+
+$$\psi(q)=\frac{\gamma^2}{2}(q^2-q).$$
+
+In particular $\psi(2)=\gamma^2<2$, so the source nondegeneracy condition holds with $d=2,\varepsilon=1$.
+
+### Why independent scalar factors cannot identify the laws
+
+We distinguish the laws without recovering the random orientations. Let $\mu$ be any positive Radon measure on $\mathbb R$, and let $\nu_1,\nu_2$ be positive Radon measures, each of full support and each carried by a Borel Lebesgue-null set $S_1,S_2$. For any two orthogonal matrices $Q,R$ and finite constants $c\ge0,d>0$, we claim
+
+$$c\,Q_\#(\mu\otimes dx)|_B\ne
+d\,R_\#(\nu_1\otimes\nu_2)|_B.\tag{5}$$
+
+Write $Qe_2$ for the direction of the Lebesgue coordinate of the first product. At least one coordinate $j\in\{1,2\}$ of $R^{-1}Qe_2$ is nonzero, since this vector has unit length. Consider the Borel set
+
+$$E=\{z\in B:(R^{-1}z)_j\in S_j\}.$$
+
+The measure on the right in (5) gives full mass to $E$ within $B$, since the $j$th factor is carried by $S_j$. This mass is strictly positive by full support and the rectangle contained in $B$.
+
+On the other hand, for fixed $x$ in the first product, the condition $(R^{-1}Q(x,y))_j\in S_j$ has the form $a x+b y\in S_j$ with $b\ne0$. Its set of $y$ has one-dimensional Lebesgue measure zero, since an invertible affine map preserves null sets. Tonelli's theorem therefore implies that the left measure in (5) gives zero mass to $E$, regardless of $c$. This proves the claimed incompatibility.
+
+To use (5) for a comparison of distributions, suppose that (2) held. Give the spaces of locally finite Borel measures on the line and plane their evaluation sigma-fields. They are standard Borel spaces by the vague-topology theorem [6, Theorem A2.3(i),(iv), p. 564]; the Borel field of that Polish topology is exactly the evaluation sigma-field. Therefore equality of the jointly indexed values on Borel subsets of $B$ is equality in law of the restricted random measures. Finite products of these spaces, $O(2)$ and the nonnegative real line are again standard Borel. The latent variables consisting of the scalar, the orthogonal orientation and the coordinate measures in each of (4) take values in such spaces.
+
+Apply the transfer theorem [6, Theorem 6.10 and Corollary 6.11, pp. 112–113] to couple the two latent tuples so that the resulting scaled restricted measures agree almost surely, preserving each tuple's marginal distribution. Explicitly, with the first tuple sampled on its marginal space, disintegrate the second tuple conditionally on its resulting measure, and sample that conditional distribution using the first resulting measure and an independent uniform random variable. The measurable diagonal gives almost-sure equality; no moment hypothesis on the scalar factors is needed. Sampling each scalar independently of its entire latent construction is harmless because its joint law with the assembled planar measure is the prescribed product law.
+
+Under the coupling, the Lebesgue factor of the first product is unchanged, and the second product still has two singular full-support factors almost surely. Moreover, $Y'>0$ has positive probability: the second tuple's marginal distribution is unchanged. On the intersection of this event with the probability-one support and singularity events, (5) precludes the asserted equality of the observed measures. This contradiction proves the theorem.
+$\square$
+
+## Related work
+
+The one-dimensional chaos, its exact scaling, full support and singularity are classical [3, 5, 9]. Rhodes and Vargas' multidimensional construction [8, Definition 2.4, p. 246] integrates independently scattered noise across orientations in the orthogonal group. Our construction instead assigns a single random orientation to an entire product measure. Its local geometric obstruction survives scalar multiplication despite the common scalar scaling law.
+
+Allez's thesis [1, p. 13] asks the broader classification question for all stationary exactly scale-invariant random measures. Allez, Rhodes and Vargas [2, Theorems 1 and 2 (arXiv v3: Theorems 4 and 10)], and Rhodes, Sohier and Vargas [7, Theorem 16], classify measures under appropriate global star-scale invariance hypotheses. Star-scale invariance involves a spatial field of multipliers, rather than a single common local scalar in (1). In particular, Allez, Rhodes and Vargas [2, Proposition 3, p. 757] (arXiv v3: Proposition 9, p. 6) distinguishes these notions even for Gaussian chaos with a specified local logarithmic covariance. Rhodes and Vargas [9, p. 332, immediately after Eq. (2.16)] also ask how exact scale invariance determines a covariance kernel of an associated Gaussian field. Our examples use one random orientation; ergodicity and a fixed isotropic Gaussian field are not required. The general classification, fixed-covariance question, and other multiplier families or dimensions are not addressed.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/de3afe83af202b000aaa87b2807d401b5cf619d4/results/probability-and-statistics/rhodes-vargas-exact-scale-nonuniqueness/lean) verifies the complete two-dimensional result: actual Radon measures and measurable products and pushforwards, mean Lebesgue measure, homogeneity and isotropy, positivity on the ball, normalized Gaussian multiplier and the joint exact scaling law. It checks the null-carrier separation and the passage from equality of jointly indexed evaluations to equality of laws of restricted measures, for finite nonnegative independent factors, provided the right factor is not identically zero. Five established inputs remain explicit: the one-dimensional chaos properties [3, 5, 9], ordinary Gaussian probability, addition and exponential moments [6, p. 90], Haar existence on $O(2)$ [4, Theorem 2.10], the standard Borel theorem for Radon measure spaces [6, Theorem A2.3(i),(iv)], and the general equal-law coupling theorem [6, Theorem 6.10 and Corollary 6.11]. The classical cone limit and its one-dimensional properties are not constructed in Lean.
+
+Related library results include Mathlib's [Gaussian formulas](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/Distributions/Gaussian/Real.lean#L495), [Haar measure](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Haar/Basic.lean#L583) and [conditional distribution](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/Kernel/CondDistrib.lean#L64), and PaperLib's [regularized-chaos results](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/SpinGlassConformalKPZ/GaussianMultiplicativeChaos.lean#L337) with first and second moments of regularized chaos and the radial $L^2$ threshold. These give classical ingredients, not the full one-dimensional input or the equivalence obstruction. They do not discharge the explicit inputs as stated here; the Haar library is used separately for invariance of Lebesgue measure. All twenty modules were independently replayed and the twenty-three reported conclusions use only standard Lean axioms.
 
 ## AI Usage
-OpenAI Dot developed the argument, examined the literature and prepared this note.
+
+OpenAI Dot developed the original product construction, the geometric separation and formalization. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
-An independent OpenAI Dot researcher verified the proof, the precise source question and the related literature within the stated scope. No formalization or human review is claimed.
+
+Separate AI reviewers checked the source question, mathematical proof, established inputs, formal coverage and prior results. This is not human peer review.
+
+## Revision history
+
+The same randomly rotated products are distinguished by a shorter deterministic null-carrier comparison and a general equal-law coupling, replacing the earlier local-translation argument. The exact source hypotheses and the five classical inputs are now explicit. The conclusion is unchanged. [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/6fa2e0de02db7fa7024dcdeea5fccb5affad9a5a/results/probability-and-statistics/rhodes-vargas-exact-scale-nonuniqueness/note.pdf).
+
+## References
+
+**[1]** Romain Allez. [The theory of Gaussian multiplicative chaos](https://theses.hal.science/tel-00780270). PhD thesis, Université Paris-Dauphine, 2012.
+
+**[2]** Romain Allez, Rémi Rhodes and Vincent Vargas. Lognormal $\star$-scale invariant random measures. *Probability Theory and Related Fields*, 155(3–4):751–788, 2013. [doi:10.1007/s00440-012-0412-9](https://doi.org/10.1007/s00440-012-0412-9) · [arXiv:1102.1895v3](https://arxiv.org/abs/1102.1895v3).
+
+**[3]** Emmanuel Bacry and Jean-François Muzy. Log-infinitely divisible multifractal processes. *Communications in Mathematical Physics*, 236(3):449–475, 2003. [doi:10.1007/s00220-003-0827-3](https://doi.org/10.1007/s00220-003-0827-3) · [arXiv:cond-mat/0207094v1](https://arxiv.org/abs/cond-mat/0207094v1).
+
+**[4]** Gerald B. Folland. *A Course in Abstract Harmonic Analysis*. Second edition. CRC Press, 2016. [doi:10.1201/b19172](https://doi.org/10.1201/b19172).
+
+**[5]** Jean-Pierre Kahane. [Sur le chaos multiplicatif](https://labmath.uqam.ca/~annales/volumes/09-2/PDF/105-150.pdf). *Annales des Sciences Mathématiques du Québec*, 9(2):105–150, 1985.
+
+**[6]** Olav Kallenberg. *Foundations of Modern Probability*. Second edition. Springer, 2002. [doi:10.1007/978-1-4757-4015-8](https://doi.org/10.1007/978-1-4757-4015-8).
+
+**[7]** Rémi Rhodes, Julien Sohier and Vincent Vargas. Lévy multiplicative chaos and star scale invariant random measures. *The Annals of Probability*, 42(2):689–724, 2014. [doi:10.1214/12-AOP810](https://doi.org/10.1214/12-AOP810) · [arXiv:1201.5219v2](https://arxiv.org/abs/1201.5219v2).
+
+**[8]** Rémi Rhodes and Vincent Vargas. Multidimensional multifractal random measures. *Electronic Journal of Probability*, 15:241–258, 2010. [doi:10.1214/EJP.v15-746](https://doi.org/10.1214/EJP.v15-746).
+
+**[9]** Rémi Rhodes and Vincent Vargas. Gaussian multiplicative chaos and applications: A review. *Probability Surveys*, 11:315–392, 2014. [doi:10.1214/13-PS218](https://doi.org/10.1214/13-PS218) · [arXiv:1305.6221v1](https://arxiv.org/abs/1305.6221v1).
