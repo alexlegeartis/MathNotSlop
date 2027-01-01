@@ -1,65 +1,241 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\def\slopnotenumber{890}
 \newtheorem{theorem}{Theorem}
-\title{Which $Z$-entropies are Lesche stable? Tempesta's 2016 question}
+\title{Which \(Z\)-entropies are Lesche stable? Tempesta's 2016 question}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 1 January 2027}
+\hypersetup{pdftitle={Which Z-entropies are Lesche stable? Tempesta's 2016 question},pdfauthor={Alexey Kravatskiy}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A $Z$-entropy applies a group logarithm to a power sum. Below order one, dimension-free stability holds precisely when that logarithm gains a fixed multiplicative factor under some fixed dilation at infinity. Above order one, it holds precisely when the logarithm is bounded below at zero. In every unstable case, however small a positive perturbation is allowed, its normalized entropy change can approach the full range.
+We prove necessary and sufficient conditions for the dimension-uniform Lesche stability of Tempesta's \(Z\)-entropies (2016). Below order one, stability is equivalent to a positive dilation growth condition on the group logarithm at infinity and implies a power modulus. Above order one, it is equivalent to finiteness of the logarithm's lower endpoint. In every unstable case the normalized modulus equals one at all positive distances. The same classification holds for spectral \(Z\)-entropies of density matrices.
 \end{abstract}
-\section{Question and answer}
-Tempesta \cite[\S11, p.~15]{tempesta} asks:
+
+In Definitions 4.1 and 6.2 of his 2016 paper, Tempesta \cite{tempesta} associates a \(Z\)-entropy to a continuous, strictly increasing, strictly concave group logarithm \(L:(0,\infty)\to\mathbb R\), normalized by \(L(1)=0\), and a real order \(\alpha>0\), \(\alpha\ne1\). On a probability vector \(p=(p_i)_{i=1}^W\), it is
+\[
+ P(p)=\sum_i p_i^\alpha,\qquad Z(p)=\frac{L(P(p))}{1-\alpha}.
+\]
+In Section 11, Tempesta asks:
+
 \begin{slopquestion}
-\emph{An open problem is to establish whether the $Z$-entropies are Lesche stable.}
+An open problem is to establish whether the \(Z\)-entropies are Lesche stable.
+\slopquestionsource{\href{https://royalsocietypublishing.org/doi/pdf/10.1098/rspa.2016.0143\#page=15}{Tempesta, \S11, p.~15 (2016)}}
 \end{slopquestion}
-On probabilities $p=(p_i)_{i=1}^W$, write
+He conjectures behavior like R{\'e}nyi entropy. We give criteria directly in terms of \(L\), without an analyticity restriction.
+
+Write \(u_W=(1/W,\ldots,1/W)\), and let \(t(p,q)=\frac12\sum_i|p_i-q_i|\) be total variation. Jensen's inequality and \(0\le p_i\le1\) give
 \[
- P(p)=\sum_{i=1}^Wp_i^\alpha,\qquad
- Z(p)=\frac{L(P(p))}{1-\alpha}\qquad(0<\alpha\ne1).
+ 1\le P(p)\le W^{1-\alpha}\quad(0<\alpha<1),\qquad
+ W^{1-\alpha}\le P(p)\le1\quad(\alpha>1).
 \]
-Here $L$ is the continuous, strictly increasing, strictly concave group logarithm on $(0,\infty)$ with $L(1)=0$ \cite[Definitions 4.1 and 6.2]{tempesta}. Let $t$ denote total variation, half the $\ell^1$ distance. The Lesche modulus $\Omega(t)$ is the supremum of $|Z(p)-Z(q)|/Z(u_W)$ over $W\ge2$ and all pairs at distance at most $t$, where $u_W$ is uniform. Jensen's inequality gives $Z(u_W)=\max Z$ and $Z(e_1)=\min Z=0$. Stability means $\Omega(t)\to0$ as $t\downarrow0$.
-\begin{theorem}
-For $0<\alpha<1$, put $h(x)=L(1+x)$. Stability is equivalent to either of the following conditions:
+For \(W\ge2\), \(Z(u_W)>0\) is the maximum; a point mass has entropy zero. Set
 \[
- \exists A>1:\quad\liminf_{x\to\infty}\frac{h(Ax)}{h(x)}>1,
+ \Omega(t)=\sup_{\substack{W\ge2,\ p,q\\t(p,q)\le t}}
+ \frac{|Z(p)-Z(q)|}{Z(u_W)}
+ =\sup_{\substack{W\ge2,\ p,q\\t(p,q)\le t}}
+ \frac{|L(P(p))-L(P(q))|}{|L(W^{1-\alpha})|}.
+\]
+It lies between zero and one; Lesche stability is precisely \(\lim_{t\downarrow0}\Omega(t)=0\).
+
+\begin{theorem} For \(0<\alpha<1\), put \(h(x)=L(1+x)\), \(x\ge0\). Stability is equivalent to each of
+\[
+ \exists A>1:\ \liminf_{x\to\infty}\frac{h(Ax)}{h(x)}>1,
  \qquad
- \liminf_{x\to\infty}\frac{xh'_+(x)}{h(x)}>0 .
+ \liminf_{x\to\infty}\frac{xh'_+(x)}{h(x)}>0.
 \]
-When stable, $\Omega(t)\le C t^b$ for some $C,b>0$. For $\alpha>1$, stability is equivalent to $L(0+)>-\infty$. In either regime failure implies $\Omega(t)=1$ for every $0<t\le1$.
+When stable, \(\Omega(t)\le C t^b\) for some \(C,b>0\) and \(0\le t\le1\). For \(\alpha>1\), stability is equivalent to \(L(0+)>-\infty\). In either regime failure implies \(\Omega(t)=1\) at every \(0<t\le1\).
+
 \end{theorem}
 
-\section{The large-power-sum regime}
-Suppose $0<\alpha<1$ and put $x_W=W^{1-\alpha}-1$. By subadditivity of the power $\alpha$ and Jensen applied to the positive coordinate gains of total mass at most $t$,
+\begin{proof}
+
+The largest power sum diverges below order one and the smallest tends to zero above order one as dimension increases. A ratio under dilation of \(h\) governs the first regime; an ordinary compact-interval continuity modulus suffices in the second precisely when the lower endpoint is finite.
+
+\subsection*{Below order one: comparison of moduli}
+
+The function \(h\) is increasing and concave, with \(h(0)=0\) and \(h(x)>0\) for \(x>0\). Concavity gives
 \[
- |P(p)-P(q)|\le W^{1-\alpha}t^\alpha .
+ h(sx)\ge s h(x)\quad(0\le s\le1),
+ \qquad h(Ax)\le A h(x)\quad(A\ge1).
+\tag{1}
 \]
-Since $h$ is concave, increasing and zero at zero, $h(v+s)-h(v)\le h(s)$ for $v,s\ge0$. The normalized change is therefore at most $h((1+x_W)t^\alpha)/h(x_W)$.
-
-Under the dilation condition one can choose $r>1$ with $h(Ax)\ge rh(x)$ for \emph{all} $x>0$. Indeed the ratio is everywhere strictly greater than one, and tends to $A$ at zero because $0<L'_+(1)<\infty$. Iteration gives $h(sx)/h(x)\le r s^{\log_A r}$ for $0<s\le1$. Since $(1+x_W)/x_W$ is uniformly bounded, the power estimate follows. Concavity gives $h(Ax)-h(x)\le(A-1)xh'_+(x)$; conversely a positive lower bound on $xh'_+(x)/h(x)$ gives positive increase by integrating $(\log h)'$ on $[x,Ax]$.
-
-If the dilation condition fails, fix $0<t<1$ and $A>t^{-\alpha}$. Choose $x_j\to\infty$ with $h(Ax_j)/h(x_j)\to1$. Let $W=W_j$ be least with $x_W\ge Ax_j$; then $x_W/(Ax_j)\to1$ and concavity gives $h(x_W)/h(x_j)\to1$. Move mass $t$ from $e_1$ equally to the other coordinates. The new power sum minus one is $(1-t)^\alpha+t^\alpha(W-1)^{1-\alpha}-1\ge x_j$ eventually. Its normalized entropy is at least $h(x_j)/h(x_W)\to1$.
-
-In fact the whole small-$t$ modulus is comparable to $R(t^\alpha)$, with\[R(s)=\sup_{x>0}h(sx)/h(x).\] The upper bound follows from the power-sum estimate and concavity. For the lower bound put $D=(W-1)^{1-\alpha}$. Then $D\ge1$ and $D\ge x_W$. Since $(1-t)^\alpha\ge1-t$, the preceding spike has power sum minus one at least $t^\alpha D-t\ge t^\alpha x_W/2$ for all sufficiently small $t$. This bounds $\Omega(t)$ below by half the supremum on the grid $x_W$. The grid has bounded consecutive ratios. Monotonicity and concavity thus compare its supremum with that over $x\ge x_2$. For $x<x_2$, the inequalities $h(sx)\le h'_+(0)sx$ and $h(x)\ge xh(x_2)/x_2$ bound the ratio by a constant times $s$, already no greater than a constant times the grid supremum.
-
-\section{The small-power-sum regime}
-For $\alpha>1$ put $F(z)=L(z^\alpha)$. If $L(0+)$ is finite, extend $F$ continuously to $[0,1]$ and let $\omega_F$ denote its ordinary modulus of continuity. Then
+When \(v+w>0\), applying the first inequality with \(s=v/(v+w)\) and \(s=w/(v+w)\) gives \(h(v+w)\le h(v)+h(w)\). It follows that
 \[
- \frac{\omega_F(t)}{|L(0+)|}\le\Omega(t)\le
- \frac{\omega_F(t)}{|L(2^{1-\alpha})|}.
+ |h(v)-h(w)|\le h(|v-w|)\quad(v,w\ge0).
+\tag{2}
 \]
-Indeed $\big|\|p\|_\alpha-\|q\|_\alpha\big|\le t$ by adjoining the positive coordinate gains to the smaller vector and using the triangle inequality. Here $L(P(p))=F(\|p\|_\alpha)$. For the reverse bound compare $(u,(1-u)/(W-1),\ldots)$ with the analogous vector for $v$. Their total variation is $|u-v|$ and their norms tend to $u,v$ as $W\to\infty$.
-If instead $L(0+)=-\infty$, compare $u_W$ with $(1-t)u_W+te_1$. The latter has power sum at least $t^\alpha$, while $P(u_W)=W^{1-\alpha}\to0$. Their distance is less than $t$ and their normalized change tends to one.
+For \(a,b\ge0\), \( (a+b)^\alpha\le a^\alpha+b^\alpha\). For probability vectors let \(g_i=(p_i-q_i)_+\). Then \(p_i\le q_i+g_i\) and \(\sum_i g_i=t(p,q)\), since the signed differences sum to zero. By subadditivity of the power and Jensen,
+\[
+ P(p)-P(q)\le\sum_i g_i^\alpha\le W^{1-\alpha}t(p,q)^\alpha.
+\]
+Interchanging \(p,q\) bounds the absolute difference.
 
-\section{Examples and related work}
-The ordinary logarithm fails both tests, recovering Lesche's instability theorem for R\'enyi entropy \cite{lesche}. The group logarithm $(x^\kappa-1)/\kappa$ with $0<\kappa<1$ passes both. The Kaniadakis logarithm $(x^\kappa-x^{-\kappa})/(2\kappa)$ with $0<\kappa<1$ passes only the low-order test. The results also hold for the spectral $Z$-entropy of density matrices with trace distance: ordered eigenvalue lists contract trace distance, and diagonal states realize every classical pair. Hanson and Datta \cite{hd} give sharp fixed-dimensional continuity bounds for a concave family that includes the low-order case. Our question concerns a single normalized bound uniform over all dimensions; the criteria read it directly from $L$. Results about sums of one-coordinate entropies need not apply to a nonlinear function of a power sum.
+Put \(x_W=W^{1-\alpha}-1>0\) and \(K=2+1/x_2\). Since \(x_W\ge x_2\), \(1+x_W\le Kx_W\). By (1)--(2), when the distance is at most \(t\), the normalized entropy difference is at most
+\[
+ \frac{h((1+x_W)t^\alpha)}{h(x_W)}
+ \le K\frac{h(t^\alpha x_W)}{h(x_W)}.
+\tag{3}
+\]
+Define the full dilation modulus
+\[
+ R(s)=\sup_{x>0}\frac{h(sx)}{h(x)},\qquad 0\le s\le1.
+\]
+By (1) and monotonicity \(s\le R(s)\le1\). Equation (3) gives \(\Omega(t)\le K R(t^\alpha)\).
+
+For the reverse comparison use the point mass and the vector
+\[
+ q=(1-t,t/(W-1),\ldots,t/(W-1)).
+\]
+Their distance is exactly \(t\). Set \(\delta_\alpha=(1/2)^{1/(1-\alpha)}\). For \(0<t\le\delta_\alpha\) we have \(t\le t^\alpha/2\). Also
+\((W-1)^{1-\alpha}\ge x_W\), by subadditivity of positive powers of order \(1-\alpha\), and \((W-1)^{1-\alpha}\ge1\). Hence
+\[
+ P(q)-1\ge t^\alpha(W-1)^{1-\alpha}-t
+ \ge \tfrac12 t^\alpha x_W .
+\]
+Equations (1) and monotonicity show
+\[
+ \frac{h(t^\alpha x_W)}{h(x_W)}\le2\Omega(t).
+\tag{4}
+\]
+
+The grid \(x_W\) controls the continuous ratio up to a constant. For \(x\ge x_2\), take
+\[
+ W=\left\lceil(1+x)^{1/(1-\alpha)}\right\rceil .
+\]
+Then \(W\ge2\), \(x\le x_W\le Kx\): the unrounded inverse-power coordinate is at least two, its ceiling is at most twice that value, and \(2^{1-\alpha}\le2\). For \(0<s\le1\) this gives
+\[
+ \frac{h(sx)}{h(x)}\le K\frac{h(sx_W)}{h(x_W)}.
+\tag{5}
+\]
+For small \(x\), concavity of \(L\) on the positive reals supplies a useful upper linear bound valid for all \(x\ge0\). The secant slope from \(1\) to \(1+x\) does not exceed the slope from \(1/2\) to \(1\), so \(h(x)\le C_0x\) with \(C_0=-2L(1/2)>0\). On \(0<x\le x_2\), concavity of \(h\) also gives \(h(x)\ge xh(x_2)/x_2\). Thus the ratio \(h(sx)/h(x)\) is at most \(C_0x_2s/h(x_2)\); by (1), \(s\le h(sx_2)/h(x_2)\). Combining this with (4)--(5), we obtain for \(0<t\le\delta_\alpha\),
+\[
+ B^{-1} R(t^\alpha)\le\Omega(t)\le K R(t^\alpha),
+ \qquad
+ B=\max\{2K,\,2C_0 x_2/h(x_2)\}>0 .
+\tag{6}
+\]
+
+\subsection*{Below order one: growth, stability and maximal instability}
+
+Suppose \(h(Ax)\ge r h(x)\) for some \(A,r>1\) and every \(x\ge M>0\). This bound can be made global by reducing \(r\). Indeed set \(Z_0=2+AM\), \(D=L(Z_0)-L(1+AM)>0\). For \(0<x\le M\), the secant slope on \([1+x,1+Ax]\) is at least that on \([1+Ax,Z_0]\), which is at least \(D/Z_0\). Therefore
+\[
+ h(Ax)-h(x)\ge (A-1)xD/Z_0
+ \ge \frac{(A-1)D}{Z_0 C_0}\,h(x).
+\]
+Together with the original tail bound this gives \(h(Ax)\ge r' h(x)\) for all \(x>0\), with \(r'>1\). Relabel \(r'\) as \(r\).
+
+If \(b_0=\log r/\log A>0\), iterating this inequality gives \(h(A^{-j}x)\le r^{-j}h(x)\). Choose \(j\) with \(A^{-j-1}<s\le A^{-j}\); then \(A^{-j}\le As\), so
+\[
+ R(s)\le r\,s^{b_0}.
+\tag{7}
+\]
+By (3), \(\Omega(t)\le Kr\,t^{\alpha b_0}\) on \(0\le t\le1\); the bound at zero follows from equality of probabilities. This proves stability under the first condition.
+
+To compare the two growth tests, use the standard one-sided derivatives of a concave function. At any positive \(x<y\), \(h'_+(y)\le (h(y)-h(x))/(y-x)\le h'_+(x)\). If \(h(Ax)\ge rh(x)\) on a tail, the upper secant bound gives \(x h'_+(x)\ge(r-1)h(x)/(A-1)\) there. Conversely, if \(x h'_+(x)\ge c h(x)\) on a tail for \(c>0\), the lower secant bound at \(2x\) gives
+\[
+ h(2x)-h(x)\ge xh'_+(2x)\ge \tfrac c2 h(2x)\ge\tfrac c2 h(x).
+\]
+This is the first condition with \(A=2\). The two tail inequalities are exactly the stated strict liminf conditions.
+
+Finally, suppose the first condition fails. Fix \(0<t\le1\), set \(\tau=\min\{t,\delta_\alpha\}>0\), \(s=\tau^\alpha>0\), and choose \(A\ge\max\{2,2K/s\}\). For every \(r>1\), failure gives an \(x\ge x_2\) with \(h(Ax)<r h(x)\). Take a grid point bracketing \(2x/s\) as above. Then \(s x_W/2\ge x\) and \(x_W\le A x\). The spike at distance \(\tau\le t\) used in (4) has normalized entropy at least
+\[
+ \frac{h(sx_W/2)}{h(x_W)}\ge\frac{h(x)}{h(Ax)}>\frac1r.
+\]
+As \(r\downarrow1\), this proves \(\Omega(t)=1\). In particular stability fails. This proves the low-order equivalences and estimates.
+
+\subsection*{Above order one: a compact-interval modulus}
+
+For \(\alpha>1\), let \(N(p)=P(p)^{1/\alpha}\) be the usual \(\ell^\alpha\) norm. The positive coordinate gain argument used before, now with Minkowski's inequality, gives
+\[
+ N(p)\le N(q)+\|g\|_\alpha\le N(q)+t(p,q).
+\]
+Here the last bound is the \(\ell^\alpha\) versus \(\ell^1\) inequality. Interchanging \(p,q\) proves
+\[
+ |N(p)-N(q)|\le t(p,q).
+\tag{8}
+\]
+
+Since \(L\) is increasing, its lower endpoint \(c=L(0+)=\inf_{x>0}L(x)\) is either finite or \(-\infty\). When finite, \(c<0\), so \(F(z)=L(z^\alpha)\), extended by \(F(0)=c\), is continuous on \([0,1]\). Let \(\omega_F(t)=\sup\{|F(u)-F(v)|:u,v\in[0,1],\ |u-v|\le t\}\). Since \(N(p),N(q)\in[0,1]\) and \(W^{1-\alpha}\le2^{1-\alpha}\), (8) yields
+\[
+ \Omega(t)\le\frac{\omega_F(t)}{|L(2^{1-\alpha})|}.
+\tag{9}
+\]
+This tends to zero by uniform continuity.
+
+For the converse estimate, fix \(u,v\in[0,1]\) with \(|u-v|\le t\). Take the two vectors with first coordinates \(u,v\) and constant remaining coordinates \((1-u)/(W-1),(1-v)/(W-1)\). They have distance \(|u-v|\) and their power sums are
+\[
+ u^\alpha+(1-u)^\alpha(W-1)^{1-\alpha},
+ \qquad v^\alpha+(1-v)^\alpha(W-1)^{1-\alpha}.
+\]
+Their \(\ell^\alpha\) norms tend to \(u,v\). Since the magnitude of the denominator in the normalized entropy change is at most \(|c|\), each difference of the corresponding \(F\)-values is bounded by \(|c|\Omega(t)\). Passing to the limit and taking the supremum gives the exact comparison
+\[
+ \frac{\omega_F(t)}{|c|}\le \Omega(t)
+ \le\frac{\omega_F(t)}{|L(2^{1-\alpha})|}.
+\tag{10}
+\]
+
+If \(L(0+)=-\infty\), fix \(0<t\le1\) and compare the uniform vector with the vector having first coordinate \(t\) and remaining coordinates \((1-t)/(W-1)\). Their distance is \(|t-1/W|\le t\) for all sufficiently large \(W\). The latter's power sum is at least \(t^\alpha>0\) and at most one; the uniform power sum tends to zero. Thus their normalized difference is
+\[
+ 1-\frac{|L(P(q))|}{|L(W^{1-\alpha})|}
+ \ge 1-\frac{|L(t^\alpha)|}{|L(W^{1-\alpha})|}\longrightarrow1.
+\]
+Consequently \(\Omega(t)=1\), so stability fails. This proves the high-order equivalence and quantitative bounds.
+\end{proof}
+
+\section*{Examples and relation to previous work}
+
+For the ordinary logarithm, the lower endpoint is \(-\infty\) and \(h(Ax)=\log(1+Ax)\le\log(1+x)+\log A\). Thus neither stability criterion holds, recovering the classical instability theorem for R{\'e}nyi entropy \cite{lesche}.
+
+For \(0<\kappa<1\), the power group logarithm \(L(x)=(x^\kappa-1)/\kappa\) is strictly increasing and strictly concave. It is bounded below by \(-1/\kappa\). Moreover \(h'(x)=(1+x)^{\kappa-1}\), hence for \(x\ge1\),
+\[
+ x h'(x)\ge\tfrac12(1+x)^\kappa\ge\tfrac{\kappa}{2}h(x).
+\]
+It passes both criteria. For the Kaniadakis logarithm \(L(x)=(x^\kappa-x^{-\kappa})/(2\kappa)\), also strictly increasing and strictly concave for \(0<\kappa<1\), the low-order test holds since
+\[
+ h'(x)=\tfrac12\big[(1+x)^{\kappa-1}+(1+x)^{-\kappa-1}\big],
+ \qquad xh'(x)\ge \tfrac{\kappa}{2}h(x)\quad(x\ge1).
+\]
+But its lower endpoint is \(-\infty\), so it fails the high-order criterion. Here both logarithms are applied to the power sum, not summed separately over coordinates.
+
+The non-trace-form Sharma--Mittal entropy \cite[Eq. (12)]{abs} is
+\[
+ S_{q,r}(p)=\frac{(\sum_i p_i^q)^{(1-r)/(1-q)}-1}{1-r}.
+\]
+Whenever \(q>0,\ q\ne1\), and \(r=1-\kappa(1-q)\) with \(0<\kappa<1\), this is exactly the power-log example above; it is stable for both orders. For example, \(q=1/2,r=3/4\) gives \(\kappa=1/2\), with neither parameter at a R{\'e}nyi or Tsallis limit. Under the dimension-uniform Lesche definition in this note, the unqualified instability statement in \cite[p. 4]{abs} cannot apply to this common parameter range: their Eq. (12) is the same entropy, and Eqs. (19)--(20), applied to all ordered pairs, use the same normalized difference with twice our distance. Their tolerance quantifier is unusually stated and uniformity in dimension is not spelled out. The comparison concerns the conventional dimension-uniform interpretation of those equations, not their separate thermodynamic or relative-entropy claims. Ili{\'c}, Korbel, Gupta and Scarfone \cite[arXiv v1, p. 11]{ilic} note that stability of this non-trace-form family still needed clarification. We consider only the subfamily satisfying Tempesta's strict-concavity hypothesis on the logarithm.
+
+Rastegin \cite[Eqs. (5), (8) and Section IV]{rastegin} studies the power-log family as unified entropies, using \(s=\kappa\) in his notation, and allowing other real exponents \(s\). His Eq. (38) gives stability in the thermodynamic limit for \(q>1,s\ge1\) (outside the strictly concave positive-power range considered above). His Eqs. (39)--(44) already use Lesche's spikes to prove maximal failure for \(s<0\), for both \(0<q<1\) and \(q>1\). These earlier results concern the power-log family; our criteria cover arbitrary group logarithms under the stated hypotheses, including \(0<s<1\).
+
+Ardil \cite[Theorem 11, Eq. (23), and Theorem 36, pp.~641--642]{ardil} also classifies the normalized Sharma--Mittal family. For \(\beta=q\ne1\) his criterion is \(\kappa=(1-r)/(1-q)>0\), with power moduli and maximal-failure spike examples in the unstable cases. This covers the power-log subfamily and its logarithmic limit, not arbitrary group logarithms.
+
+Hanson and Datta \cite[Theorem 3.1, Eq. (5), p. 4]{hd} prove a stronger sharp fixed-dimensional continuity bound for concave \((h,\phi)\)-entropies, including the low-order \(Z\)-entropy, with outer function \(L/(1-\alpha)\) and inner function \(p^\alpha\). Only power sums at least one occur; the outer function can be extended below one by its supporting line of positive right slope there if needed. For \(0<t<1-1/W\) equality occurs at the point mass and the spike used in (4), and beyond that distance the full range is attained. Thus the exact low-order fixed-dimensional value and its maximizer are known; our elementary estimates do not require that theorem. The present question is the uniformity over all dimensions, characterized by the dilation and derivative criteria, the maximal failure for general logarithms, and the separate high-order endpoint condition. Stability of trace-form sums of one-coordinate entropies does not imply stability for nonlinear functions of power sums.
+
+\section*{Spectral entropy}
+
+The same modulus holds for density matrices. In dimension \(W\), let \(p,q\) be the ordered eigenvalue lists of density matrices \(\rho,\sigma\). By the Lidskii--Mirsky--Wielandt bound \cite[Theorem 1.1 and Eq. (1.2), p. 378]{lmw} with \(k=W\),
+\[
+ \sum_i|p_i-q_i|\le\sum_i|\lambda_i(\rho-\sigma)|=\|\rho-\sigma\|_1 .
+\]
+Here the difference is Hermitian, whose singular values are the absolute eigenvalues. Hence spectral normalized changes at trace distance \(\tfrac12\|\rho-\sigma\|_1\le t\) are included among the classical changes at total variation at most \(t\).
+
+Conversely any two classical probability vectors are realized by the diagonal density matrices with those entries. Their entropy values are unchanged by ordering, and the trace distance between the diagonal matrices equals the total variation of the original vectors. Therefore the sets of attainable normalized changes, not merely their upper bounds, coincide for every \(t\). Taking suprema shows that all of the preceding stability criteria and estimates apply unchanged to spectral \(Z\)-entropies.
+
+\section*{Verification}
+The \slopformalization{c647015cbf00ea79304b6e3cc10774099300e882}{analysis-and-dynamical-systems/tempesta-lesche-stability-z-entropies} verifies the entire classical theorem without additional hypotheses: maxima and normalization, both modulus comparisons, the literal liminf tests and right derivative, endpoint limits, and the three logarithm examples. For actual complex Hermitian positive semidefinite trace-one matrices, the sole explicit input is the Lidskii--Mirsky--Wielandt bound \cite[Eq. (1.2)]{lmw}. The eigenvalue probabilities, diagonal spectra with multiplicities and diagonal distance identity are checked.
+
+The stronger weak-submajorization inequality and the Hermitian singular-value multiset identity have separately been formalized in \href{https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/Matrix/WielandtMirsky.lean\#L945}{PaperLib} and \href{https://github.com/TauCetiProject/TauCeti/blob/6638e13fff1a583313badad272849def9887c779/TauCeti/Analysis/Matrix/SingularValues.lean\#L383}{Tau Ceti}, respectively. Their full sums give the spectral bound; neither is imported to discharge the explicit input. All twenty-one modules were independently replayed and the thirty reported conclusions use only standard Lean axioms.
 
 \section*{AI Usage}
-OpenAI Dot developed the two endpoint criteria, the concentration examples and the dimension-free modulus comparisons.
+OpenAI Dot developed the original endpoint criteria, the concentration examples and quantitative comparisons, and the formalization. Alexey Kravatskiy directed and curated the work.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot research pass checked Tempesta's question and definitions against the published paper, and verified the proofs in both regimes and the quantitative modulus estimates. No human or proof-assistant verification is claimed.
-\bibliographystyle{plain}
+Separate AI reviewers checked the source question, mathematical proof, established spectral input, formal coverage and prior results. This is not human peer review.
+
+\section*{Revision history}
+The argument now uses secants, a multiplicative grid, a continuous endpoint extension and a detailed spectral transfer. The conclusion is unchanged; the continuity and power-log comparisons are expanded. \slopprevious{60f3b9d4185ce86d7e1257dbfd122801cf6d7b82}{analysis-and-dynamical-systems/tempesta-lesche-stability-z-entropies}{Previous version}.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
