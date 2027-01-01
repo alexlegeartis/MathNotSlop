@@ -1,9 +1,12 @@
 # Quantitative random Steiner symmetrization under open-support laws (2012)
 
-[2012 original, §6 p. 21](https://arxiv.org/pdf/1211.1785v1#page=21) · [2014 published reprise, p. 619](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EDBD3042F41BB072DC2EF468D0E4BC99/S000186780000728Xa.pdf/random-symmetrizations-of-convex-bodies.pdf#page=17) · [DOI](https://doi.org/10.1239/aap/1409319551) · [PDF](note.pdf) · [Proof](proof.md) · [TeX](note.tex) · [Cite](CITATION.bib)
+Note 2100. A quantitative almost-sure Hausdorff convergence schedule for iid random Steiner symmetrization of convex bodies when the direction law has support containing a nonempty open set. The bounds depend explicitly on the law’s small-ball masses on a cap and imply a power rate with logarithmic factor if those masses are bounded below by a power. No uniform power law without that additional condition, exponential, optimality or nonconvex set claims.
 
-For i.i.d. random Steiner directions whose distribution has support containing an open spherical cap, we prove an explicit one-step inertia decrease in terms of the cap's small-ball mass function. This gives a law-dependent almost-sure Hausdorff convergence speed, including for singular distributions; a power lower bound on the mass function gives a specified nonoptimal power-type rate. The implicit compactness-based drift and uniform-law estimates of Burchard–Fortier are credited.
+- [PDF](note.pdf)
+- [Proof](proof.md)
+- [Bibliography](refs.bib)
+- [Original open question, preprint p. 21](https://arxiv.org/pdf/1211.1785v1#page=21)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/geometry/coupier-davydov-open-support-random-steiner-rate/note.pdf)
+- [Lean verification and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/b7422b84aba1930b305657475ffb1cb9f8d7270c/results/geometry/coupier-davydov-open-support-random-steiner-rate/lean)
 
-This answers the second open question in §6 of Coupier–Davydov (2012), repeated in 2014. It does not treat the adjacent exponential-rate, arbitrary compact or measurable-set, Steiner–Minkowski comparison or deterministic-sequence questions. No law-independent power rate or sharpness is claimed.
-
-**AI credit.** OpenAI Dot developed the proof. A separate OpenAI researcher independently checked the mathematics, visually inspected both original question pages, and reviewed the scoped priority evidence. No human peer review or formal proof-assistant verification is claimed.
+First published 28 December 2026; revised 1 January 2027. Grade B with three explicit established geometric inputs; the novel quantitative estimates and all probability/rate arguments were verified. Twenty-seven exact modules independently replayed. Prior PaperLib support/Hausdorff identity, joint continuity, near-ball inverse estimate, classical Steiner ingredients and qualitative rounding, and Tau Ceti qualitative convergence are credited; neither development is imported or replayed. ConvexBodyLocal.lean is verbatim Mathlib; retain its [notice](lean/NOTICE-Mathlib.txt) and [Apache-2.0 license](lean/LICENSE-MATHLIB.txt).
