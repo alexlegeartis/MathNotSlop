@@ -1,211 +1,175 @@
-# Nonidentifiability in Optimal Atomic Potential Discretization (2004)
+# Nonidentifiability in optimal atomic potential discretization (2004)
 
-Alexey Kravatskiy
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/) · Note 2573
 
-Research led by OpenAI Dot
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 30 December 2026; revised 1 January 2027
 
 ## Abstract
 
-Optimal atomic approximation of a Newtonian potential on the unit sphere does not identify the Green equilibrium distribution of the source support. In every dimension $n\geq2$, a continuum of positive measures supported on smooth surfaces with nonempty boundary has identical exterior potentials but pairwise distinct Green equilibrium distributions. Their optimal errors with at most $N$ positive atoms are attained, remain strictly positive for every finite $N$, and tend to zero; the actual numbers of atoms in optimal measures tend to infinity. A second construction has the unique optimizer $\delta_0$ for every $N$, although its source is a smooth surface measure with nonempty boundary. This refutes Baratchart's question from 2004 in its published generality. Both constructions use disconnected supports.
+We prove that optimal positive atomic approximations to boundary potentials need not recover the Green equilibrium of the generating support. In every $n\ge2$, a continuum of smooth sources has identical exterior potentials but distinct Green equilibria, with attained positive fitting errors tending to zero and growing node counts. Another source has a unique exact optimizer at every positive budget, which cannot recover its Green equilibrium. Our disconnected supports with boundary answer Baratchart's Tech-04 question.
 
-## Original question
+For the open unit ball $B\subset\mathbb R^n$, $n\ge2$, use $e_2(x)=-\log|x|$ and $e_n(x)=|x|^{2-n}$ for $n>2$. Write $p_\mu(x)=\int e_n(x-y)\,d\mu(y)$.
+Let $\mathcal A_N$ denote probabilities supported on at most $N\ge1$ points in $B$. For $F\in C(\partial B)$, define the fitting error and unweighted count (zero weights are discarded):
+$$
+ E_N(F)=\inf_{\nu\in\mathcal A_N}\|p_\nu-F\|_{C(\partial B)},\qquad
+ \xi_\nu=\frac{1}{|\operatorname{supp}\nu|}\sum_{y\in\operatorname{supp}\nu}\delta_y.
+$$
+At the Tech-04 workshop in 2004, Laurent Baratchart asked whether, for a probability $\mu$ with smooth positive density on a compact smooth $(n-1)$-submanifold with boundary in $B$, and optimizers $\nu_N$ for $F=p_\mu|_{\partial B}$, the count $\xi_{\nu_N}$
 
-Let $B=\{x\in\mathbb R^n:|x|<1\}$, where $n\geq2$. We use the fundamental kernels
-$$
- e_n(z)=
- \begin{cases}
-  \log(1/|z|),& n=2,\\
-  |z|^{2-n},&n\geq3,
- \end{cases}
- \qquad
- p_\mu(x)=\int e_n(x-y)\,d\mu(y).
-$$
-Changing the positive normalization of the kernel does not change the minimizers. In a distributional sense, $-\Delta e_n=c_n\delta_0$ for a constant $c_n>0$.
+> converges weak-* as $N\to\infty$ to the Green equilibrium distribution of $\operatorname{supp}\mu$ in $B$?
+> *[Baratchart, §2, p. 511 in [2] (2006)](https://emis.de/ft/18860#page=1), paraphrased.*
 
-For a compactly supported probability measure $\mu$ in $B$, let $\mathcal A_N$ be the set of probability measures in $B$ carried by at most $N$ points. For a continuous boundary function $F$ define
-$$
- E_N(F)=\inf_{\nu\in\mathcal A_N}
-              \|p_\nu-F\|_{C(\partial B)}.
-$$
-At the Constructive Functions Tech-04 workshop in 2004, Laurent Baratchart posed the following question, published in 2006 in [Baratchart et al. (2006)](https://emis.de/ft/18860#page=1) (Section 2, p. 511). The source $\mu$ is required to have smooth, nonvanishing density relative to surface area on a smooth compact $(n-1)$-dimensional submanifold with boundary in $B$. For an optimal atomic probability $\mu_N$ fitting $F=p_\mu|_{\partial B}$, write its unweighted counting measure as
-$$
- \xi_N=\frac{1}{m_N}\sum_{y\in\operatorname{supp}\mu_N}\delta_y,
- \qquad m_N=|\operatorname{supp}\mu_N|\leq N .
-$$
-The question asks whether this measure
-
-> "converges weak-* as $N$ goes to infinity, to the Green equilibrium distribution of $\operatorname{supp}\mu$ with respect to the unit ball of $\mathbb R^n$?"
->
-> [Baratchart, Section 2, p. 511 (2006)](https://emis.de/ft/18860#page=1)
-
-The fitting points need not belong to $\operatorname{supp}\mu$. Neither connectedness of the source support nor connectedness of its complement is imposed. We will use a sphere and a disjoint disk; the sphere is a closed component, and the disk gives the full source manifold a nonempty boundary.
-
-For a compact set $K\subset B$ of positive Green capacity, its Green equilibrium distribution is the probability measure on $K$ minimizing
-$$
- I_G(\lambda)=\iint G_B(x,y)\,d\lambda(x)\,d\lambda(y),
-$$
-where $G_B$ is the Dirichlet Green kernel of $B$ with the normalization of $e_n$.
-
-## A continuum of indistinguishable sources
+Density refers to intrinsic surface area. Neither connectedness nor nonseparation is required, and fitting nodes need not lie on the source. A Green equilibrium on $K\subset B$ minimizes $I_G(\lambda)=\iint G(x,y)\,d\lambda(x)d\lambda(y)$ over probabilities carried by $K$, with $G$ the Dirichlet Green kernel of $B$.
 
 **Theorem 1.**
-For every $n\geq2$ there is a family $(\mu_r)_{1/4<r<1/2}$ of source probabilities satisfying Baratchart's hypotheses, with supports $K_r$, such that:
+For every $n\ge2$, a continuum of admissible sources has identical exterior potentials and pairwise distinct Green equilibria for every choice of an equilibrium on each support. Their common $E_N(F)$ is attained and positive for each $N\ge1$, tends to zero, and forces the actual support size of every exact minimizing sequence to diverge. For any one such sequence, convergence of its counting measures to the generating Green equilibrium can hold for at most one source in the continuum.
 
-- All $p_{\mu_r}$ have the same continuous boundary values $F$.
-- $E_N(F)$ is attained and is strictly positive for every $N$, and $E_N(F)\to0$. For every sequence of minimizers $\nu_N$, the cardinalities $|\operatorname{supp}\nu_N|$ tend to infinity.
-- The Green equilibrium distributions of the sets $K_r$ are pairwise distinct.
+There is also an admissible source with unique optimizer $\delta_0$ at each positive budget; the counting measures do not converge to any Green equilibrium of its support. Both constructions have disconnected smooth supports with nonempty manifold boundary.
 
-Consequently, for any fixed sequence of optimal atomic probabilities for $F$, at most one member of the family can have the Green equilibrium limit asserted in the question.
+**Proof.**
+*Classical potential facts.*
 
-*Proof.*
+We use standard normalized surface area, the mean-value property and Poisson representation in all dimensions under consideration [1, Theorem 1.4, equation (1.15), Theorem 1.17]. The fundamental solution has $-\Delta e_n=c_n\delta_0$ with $c_n>0$. For any finite compactly supported measure, its potential is locally integrable in ambient Lebesgue measure, continuous and harmonic off its compact support. Local integrability follows by Fubini from the locally integrable kernel (bounded displacement on a compact domain); derivatives off the support are taken under the integral, with the denominator bounded away from zero uniformly locally. The distributional identity follows by testing the fundamental-solution identity against translated compactly supported smooth functions and integrating over the measure. See [12, §§2.6–2.7] and [15, §2.2].
 
-*Identical boundary potentials.*
-Let
+In particular, suppose two probabilities are carried by a common compact $C\subset B$ of Lebesgue measure zero and with connected complement. If their potentials agree on $\partial B$, they agree as measures. Indeed, their difference is harmonic on $\{|x|>1\}$, continuous up to its boundary, zero on $\partial B$, and tends to zero at infinity because the Newtonian kernel decays for $n>2$. For $n=2$, subtract $-\log|x|$ from each probability potential: the residual integrands are $-\log(|x-y|/|x|)$, tending uniformly to zero for $y\in C$. The bounded-domain maximum principle applied to annuli and then the limit of their outer radii gives zero throughout the exterior. Real analyticity and connectedness extend the identity to $C^c$ [1, Theorems 1.9, 1.27–1.28]. The nullity of $C$ and local integrability give equality as distributions, and applying $-\Delta$ gives equality of the two measures. 
+
+The Dirichlet Green kernel of $B$, in the normalization of $e_n$, is
 $$
- A=\{(3/4,z):z\in\mathbb R^{n-1},\ |z|\leq 1/128\}
+G(x,y)= e_n(x-y)-H_y(x),\qquad H_y(x)=e_n(q(x,y)),\quad
+q(x,y)=\sqrt{1-2\langle x,y\rangle+|x|^2|y|^2},
 $$
-and let $\rho$ be normalized surface area on this flat disk. Write $S_r=\{x:|x|=r\}$ and let $\sigma_r$ be normalized surface area on $S_r$. Set
+where the notation $e_n(q)$ uses the radial scalar kernel. Give $G(x,x)$ the value $+\infty$. The formula is Kelvin inversion: for $y\ne0$, $q=|y|\,|x-y/|y|^2|$; for $y=0$, $q=1$. This verifies both the harmonic correction and its prescribed boundary values [15, §2.2.3, Definition 2.5, p. 33]. On $B\times B$ the correction is continuous; $G\ge0$, since $q^2-|x-y|^2=(1-|x|^2)(1-|y|^2)>0$ and the radial kernel decreases strictly. Thus $G$ is symmetric and lower semicontinuous, including the diagonal.
+
+The area measure on either a positive-radius sphere or a positive-radius flat closed disk is a finite positive multiple of the corresponding $(n-1)$-Hausdorff measure, and has full support. To see the required small-ball estimate, cover a sphere by finitely many graph charts on which the coordinate projection and its inverse are Lipschitz; for a disk, use the affine Euclidean isometry. Each chart bounds the area of its intersection with a radius-$s$ ball by $O(s^{n-1})$; positive area in every relative neighborhood follows from the same charts, including half-ball neighborhoods at the disk boundary. These standard chart estimates give the probability normalization and finite Green energy of the normalized surface measure when the surface is compactly contained in $B$: the Newtonian singular energy is finite by the layer-cake estimate
+$\int |x-y|^{-t}d\lambda(y)=t\int_0^\infty \lambda(B(x,s))s^{-t-1}ds$ with $t=n-2<n-1$; for $n=2$, the logarithmic singularity is bounded above locally by a constant times $|x-y|^{-1/2}$. The correction is bounded on each compact subset of $B\times B$. See [13, §4.3, §§8.1–8.2]. The normalization is independent of the conventional Hausdorff factor.
+
+For a compact $C\subset B$ carrying a finite-energy probability, the probabilities carried by $C$ are weakly compact, and the nonnegative lower-semicontinuous kernel yields lower semicontinuity of the energy. Indeed, on $C\times C$ take the increasing continuous truncations $\min(G,M)$, approximate arbitrary continuous functions on $C\times C$ by finite sums of products of continuous functions, and apply monotone convergence. Consequently a minimum is attained with finite energy. The same compactness and truncation argument appears for logarithmic energy with an external field in [14, Lemma 15, §5.2.2]. Here we have applied it to the Green kernel in every dimension.
+
+*A continuum of indistinguishable sources.*
+
+For $1/4<r<1/2$, let $S_r$ be the sphere of radius $r$ centered at 0, and let
 $$
- K_r=S_r\cup A,\qquad
- \mu_r=\tfrac12\sigma_r+\tfrac12\rho.
+A=\{(3/4,z):|z|\le1/128\},\quad K_r=S_r\cup A,\qquad
+\mu_r=\tfrac12\sigma_r+\tfrac12\rho,
 $$
-For $1/4<r<1/2$, the union is disjoint and compact in $B$. Its two smooth components have strictly positive constant densities, and its manifold boundary is $\partial A$.
-
-For $|x|\geq1$, the function $y\mapsto e_n(x-y)$ is harmonic on a neighborhood of the closed ball of radius $r$. The mean-value property gives $p_{\sigma_r}(x)=e_n(x)$. Hence the exterior potentials all equal
+where $\sigma_r,\rho$ are normalized surface areas on $S_r,A$, respectively. The two components are disjoint, compactly contained in $B$, with positive constant densities relative to their areas; the manifold boundary of their union is the disk boundary. The spherical mean-value property gives, for $|x|\ge1$,
 $$
- F(x)=\tfrac12e_n(x)+\tfrac12p_\rho(x),\qquad |x|\geq1.
+p_{\mu_r}(x)=\tfrac12 e_n(x)+\tfrac12p_\rho(x)=F(x),
 $$
-We also use $F$ for the restriction of this function to $\partial B$.
+independent of $r$. In particular $F$ is continuous on $\partial B$.
 
-*Attainment in the open ball.*
-Consider a minimizing sequence
+We first verify that the infimum in the fitting problem is attained for every $N\ge1$, in fact for any continuous $F$. A feasible error bound exists by using the atom at 0 and continuity on the compact boundary. Pad the weights of a minimizing sequence to length $N$ by inserting zero weights,
+$\nu_j=\sum_{i=1}^N a_{ij}\delta_{y_{ij}}$, and choose a convergent subsequence of weight vectors and positions in the compact simplex times $\overline B^N$. Write $a_i,y_i$ for the limits. No $y_i\in\partial B$ can have $a_i>0$: at the fixed point $y_i$ that term tends to $+\infty$ whereas all terms have kernel at least $-\log2$, so the uniform errors would be unbounded. Adding $\log2$ to each kernel makes every summand nonnegative, and the added sum is exactly $\log2$. This uses the probability normalization.
+
+Discard zero weights (equivalently, move their nodes to 0) and merge coincident nodes, obtaining an admissible atom measure $\nu$. At every boundary point except the finitely many limiting locations, all kernels are continuous in their arguments and all weighted sums converge pointwise. There $|p_\nu-F|\le E_N(F)$. The excluded finite set has dense complement in the sphere since $n\ge2$; continuity gives the inequality on the whole boundary. This proves attainment in the open ball.
+
+Now put $\eta=\tfrac12\delta_0+\tfrac12\rho$. Its boundary potential is $F$. A finite atomic fit of zero error would therefore have the same boundary potential as $\eta$. Let $C=A\cup\{0\}\cup\operatorname{supp}\nu$. This compact union lies in $B$ and is Lebesgue-null. Its complement is connected: the two open halfspaces bounded by $x_1=3/4$, with the finitely many forbidden points deleted, are connected. One precise way to see this is to apply a homeomorphism $(t,z)\mapsto(3/4\pm\exp(t),z)$ from Euclidean space to each halfspace. Euclidean space of dimension at least two remains path connected after deleting finitely many points. Add a common point of the hyperplane outside the disk and the finite forbidden set to both halfspaces; this point is in both closures. Their union is connected and its closure contains the whole complement, which is therefore connected. The previously established classical exterior uniqueness statement implies $\nu=\eta$. But the normalized disk area assigns zero mass to every finite set. This contradicts finite support. Hence $E_N(F)>0$.
+
+To show $E_N(F)\to0$, fix $r=3/8$ and $\varepsilon>0$. The kernel $(x,y)\mapsto e_n(x-y)$ is uniformly continuous on $\partial B\times K_r$, where the two sets are separated. Choose a finite $\delta/2$-net $y_1,\ldots,y_M$ in $K_r$ for a sufficiently small $\delta>0$. Put $b_i(y)=(\delta-|y-y_i|)_+$, $s(y)=\sum_i b_i(y)$. The weights $\phi_i(y)=b_i(y)/s(y)$ are continuous on a neighborhood of $K_r$, nonnegative and sum to one on $K_r$. Outside this neighborhood the weights may be assigned the totalized quotient value. The atomic probability $\sum_i(\int\phi_i\,d\mu_r)\delta_{y_i}$ then has error at most $\varepsilon$, since whenever $\phi_i(y)>0$, the kernels at $y_i$ and $y$ differ by at most $\varepsilon$, uniformly for $x\in\partial B$. Integrating the finite sum proves the assertion. Monotonicity in the budget now gives $E_N(F)\to0$. The actual support counts of *any* sequence of exact minimizers diverge: if some arbitrarily large budgets used at most $M\ge1$ points, their errors would be at least $E_M(F)>0$.
+
+It remains to distinguish the Green equilibrium distributions on the different source supports. The choice of a small disk at distance $3/4$ makes its internal Green interaction uniformly stronger than its interaction with the spheres. For $x\in B,\ y\in A$, the Cauchy–Schwarz inequality gives
 $$
- \nu_k=\sum_{i=1}^{N}a_{i,k}\delta_{y_{i,k}},
- \quad a_{i,k}\geq0,\quad\sum_{i=1}^Na_{i,k}=1,\quad y_{i,k}\in B.
+1-|y|\ \le q(x,y)\le 1+|y|.
 $$
-Zero weights may be inserted if there are fewer than $N$ atoms. Taking a subsequence, assume that all $a_{i,k}\to a_i$ and $y_{i,k}\to y_i\in\overline B$. If $a_i>0$ and $y_i\in\partial B$, then $a_{i,k}e_n(y_i-y_{i,k})\to+\infty$. The other terms cannot cancel this divergence: the kernels at boundary points are bounded below by $0$ for $n\geq3$ and by $-\log2$ for $n=2$. This contradicts the bounded errors of the minimizing sequence.
-
-Thus every location with positive limiting weight belongs to $B$. Discard zero limiting weights and merge coincident locations to obtain $\nu\in\mathcal A_N$. Away from the finite set of discarded limiting boundary locations, $p_{\nu_k}$ converges pointwise on $\partial B$ to $p_\nu$. Consequently $|p_\nu-F|\leq E_N(F)$ there. Both functions are continuous and this set is dense in $\partial B$, so the inequality holds everywhere. The infimum is attained.
-
-*Strictly positive errors.*
-Suppose that a finite atomic probability $\nu\in\mathcal A_N$ gave zero error. By the common-potential identity, its boundary potential agrees with that of
+As $|y|<4/5$, this lies between $1/5$ and $2$. Meanwhile $|x-y|\le1/64$ on $A\times A$, and $|u-y|\ge1/4$ for $u\in S_r,\ y\in A$. By monotonicity of the scalar kernels,
 $$
- \eta=\tfrac12\delta_0+\tfrac12\rho.
+\begin{array}{ll}
+G(x,y)\ge\log(64/5)>\log8\ge G(u,y), & n=2,\\
+G(x,y)\ge64^{n-2}-5^{n-2}>4^{n-2}\ge G(u,y), & n>2 .
+\end{array}
+\tag{1}
 $$
-The difference $p_\nu-p_\eta$ is harmonic in the exterior of $\overline B$, continuous up to its boundary, zero on $\partial B$, and tends to zero at infinity. For $n=2$, the last property follows because both measures have mass one, so the common leading logarithmic term cancels. The exterior maximum principle gives equality of the potentials throughout the exterior.
+The lower bound also holds on the diagonal, where $G=+\infty$. For $n>2$, the strict gap follows from $64^k>5^k+4^k$ for integers $k\ge1$; for example $64^k\ge 2\cdot 5^k>5^k+4^k$.
 
-A flat compact $(n-1)$-disk does not disconnect $\mathbb R^n$: paths between the two sides of its hyperplane can cross that hyperplane outside the disk. In dimension $n\geq2$, removing finitely many additional points from a connected open subset preserves path connectedness, by local detours around those points. Thus
+Let $\lambda_r$ be any Green equilibrium probability on $K_r$. Existence and finite energy follow by taking $\sigma_r$ as trial probability. Suppose $\lambda_r(S_r)=0$, so $\lambda_r$ is carried by $A$. With $I=I_G(\lambda_r)$, $S=I_G(\sigma_r)$ and $J=\iint G\,d\sigma_r\,d\lambda_r$, the uniform strict gap (1) gives $0\le J<I<\infty$, while $S<\infty$. For $0<t<1$, the admissible trial probability $(1-t)\lambda_r+t\sigma_r$ has energy $I+2t(J-I)+t^2(S-2J+I)$, by bilinearity and symmetry. It is smaller than $I$ for sufficiently small $t>0$; explicitly $t=(I-J)/(I-J+|S-2J+I|+1)$ works. This contradicts minimality. Thus every such equilibrium gives $S_r$ positive mass. If $s\ne r$, then $S_r\cap K_s=\varnothing$, so every equilibrium on $K_s$ assigns $S_r$ zero mass. They are pairwise distinct.
+
+All radii have the same fitting problem, with positive errors at every finite budget and growing actual support counts. Fix any common sequence of exact minimizers. Its unweighted counting measures cannot converge weak-* to two different probability measures: continuous compactly supported test functions distinguish finite Radon measures. Therefore at most one radius in the continuum can have the asserted equilibrium limit for this sequence. In particular every rule choosing optimizers solely from the observed boundary function fails for some admissible source. The argument does not assert existence of a limit for the sequence.
+
+*A source having a unique optimizer.*
+
+The preceding construction leaves open whether every source might admit *some* favorable optimizer selection. To exclude even this interpretation, put $r=1/2$, let $D=\{(0,z):|z|\le1/4\}$ and write $\rho_D$ for its normalized area. For $y\in D,\ z\in S_r$, the Poisson density relative to $\sigma_r$ is
 $$
- \Omega=\mathbb R^n\setminus
-    \bigl(A\cup\{0\}\cup\operatorname{supp}\nu\bigr)
+k_y(z)=\frac{(r^2-|y|^2)r^{n-2}}{|z-y|^n}.
 $$
-is connected. Both potentials are harmonic on $\Omega$; unique continuation makes them equal throughout $\Omega$. The excluded set has Lebesgue measure zero and both potentials are locally integrable, since the fundamental kernels are locally integrable and the measures are finite with compact support. They are therefore equal as distributions. Applying $-\Delta$ gives $\nu=\eta$, which is impossible since $\rho$ is nonatomic. This proves $E_N(F)>0$.
-
-For each fixed $r$, partition $K_r$ into finitely many measurable cells of diameter at most $\delta$ and replace the measure on each positive-mass cell by an atom of the same mass at a point of the cell. The kernel is uniformly continuous on $\partial B\times K_r$, so these finite atomic potentials converge uniformly to $F$ as $\delta\to0$. Since $\mathcal A_N\subset\mathcal A_{N+1}$, it follows that $E_N(F)\to0$. If some subsequence of exact minimizers used at most $M$ distinct points, its errors would be at least $E_M(F)>0$. Hence the number of atoms tends to infinity.
-
-*Distinct Green equilibrium distributions.*
-Write
+It integrates to one and $0\le k_y(z)\le2^n$, since $|z-y|\ge r/2$. Its average $Q(z)=\int_Dk_y(z)d\rho_D(y)$ has integral one against $\sigma_r$ by Fubini. It is smooth on $D^c$: on each compact subset the derivatives of all orders in $z$ are uniformly bounded on the product with $D$, so differentiation under the integral applies. Set $\epsilon=2^{-(n+1)}$ and define the measure using two nonnegative densities,
 $$
- G_B(x,y)=e_n(x-y)-H_y(x),
+d\mu_0=(1-\epsilon Q)\,d\sigma_r+\epsilon\,d\rho_D.
 $$
-where $H_y$ is the harmonic function in $B$ with boundary values $e_n(\zeta-y)$ for $\zeta\in\partial B$. The Green kernel is nonnegative, symmetric, and lower semicontinuous (with value $+\infty$ on the diagonal). Its singularity is integrable against surface area on a smooth $(n-1)$-dimensional compact manifold: near each point the surface area of a radius-$s$ ball is $O(s^{n-1})$. In particular, $\sigma_r$ has finite Green energy. Weak compactness of the probabilities on $K_r$ and lower semicontinuity of the kernel give a minimum-energy probability $\lambda_r$, of finite energy.
-
-For $y\in A$ we have $|y|<4/5$, so $1/5<|\zeta-y|<2$ on the unit sphere. The maximum principle yields, for $x\in B$,
+Since $0\le Q\le2^n$ on $S_r$, the sphere density is at least $1/2$, and on the disk the density is the strictly positive constant $\epsilon$. The total mass equals $(1-\epsilon)+\epsilon=1$. The measure has full support $S_r\cup D$, a smooth compact manifold with nonempty boundary. For $x\in\partial B$ the function $y\mapsto e_n(x-y)$ is harmonic throughout a neighborhood of $\overline{B(0,r)}$. Its Poisson integral and Fubini (the integrands are continuous on the compact $D\times S_r$) give
 $$
- \begin{cases}
- -\log2\leq H_y(x)\leq\log5,&n=2,\\
- 0\leq H_y(x)\leq 5^{n-2},&n\geq3.
- \end{cases}
+\int_{S_r}Q(z)e_n(x-z)d\sigma_r(z)=\int_D e_n(x-y)d\rho_D(y).
 $$
-The disk $A$ has diameter $1/64$, whereas $|u-y|\geq1/4$ whenever $u\in S_r$ and $y\in A$. Therefore for $x,y\in A$ and $u\in S_r$,
-$$
-\begin{aligned}
- G_B(x,y)&\geq\log(64/5)>\log8\geq G_B(u,y)
-       &&(n=2),\\
- G_B(x,y)&\geq64^{n-2}-5^{n-2}>4^{n-2}\geq G_B(u,y)
-       &&(n\geq3).
-\end{aligned}
-$$
-These bounds are uniform on the indicated sets. The strict lower-to-upper gap shows that a minimum-energy probability on $K_r$ cannot be supported entirely on $A$. Indeed, if $\lambda_r(S_r)=0$, then
-$$
- J=\iint G_B(u,y)\,d\sigma_r(u)\,d\lambda_r(y)
-      < I_G(\lambda_r).
-$$
-For $0<t<1$, the probability $(1-t)\lambda_r+t\sigma_r$ has energy
-$$
-\begin{aligned}
- I_G(\lambda_r)&+2t\bigl(J-I_G(\lambda_r)\bigr)\\
- &+t^2\bigl(I_G(\sigma_r)-2J+I_G(\lambda_r)\bigr).
-\end{aligned}
-$$
-Both energies and $J$ are finite, and the linear coefficient is negative. Sufficiently small $t>0$ decreases the energy, a contradiction. Thus $\lambda_r(S_r)>0$.
+The spherical mean-value identity then yields $p_{\mu_0}(x)=e_n(x)$.
 
-If $s\ne r$, then $S_r\cap K_s=\varnothing$, so $\lambda_s(S_r)=0$. This proves that the Green equilibrium distributions are pairwise distinct.
+The atom $\delta_0$ is admissible and fits exactly at every positive budget. Any optimizer therefore has zero error. Apply the same exterior uniqueness statement to it and $\delta_0$, this time on the compact null union $D\cup\{0\}\cup\operatorname{supp}\nu$. Including the disk is harmless; its complement is connected by the previous halfspace argument. Thus every optimizer equals $\delta_0$, and its counting measure equals $\delta_0$. But this atom has infinite Green energy by the diagonal convention, whereas the trial measure $\sigma_r$ has finite energy. There is a finite-energy equilibrium on $S_r\cup D$, and none is $\delta_0$. Uniqueness of weak-* limits gives the claimed failure for every selection of optimizers, even if a sequence is allowed an arbitrary initial term at budget zero.
 
-*Failure of the limit.*
-The minimization problem depends only on the common function $F$, rather than on $r$. Fix any sequence of exact minimizers $\nu_N$ of that problem. Its normalized counting measures cannot converge weak-* to two distinct probabilities. Therefore at most one radius can have the asserted Green equilibrium limit for this sequence. All other radii refute the universal assertion, despite strictly positive finite-order errors and the unbounded number of distinct fitting points.
+Both examples satisfy the published hypotheses. Neither addresses the additional requirement that the support be connected or nonseparating.
 
-∎
+$\square$
 
-In particular, no rule that chooses optimal discretizations solely from the observed boundary function can guarantee the asserted limit for every source satisfying the published hypotheses. The theorem does not determine the actual limit, if any, of the common optimal counting measures.
+## Related work and scope
 
-## An explicit unique optimizer
+The ambiguity of inverse potential data is classical; the first example makes the ambiguity persist when exact fits at finite order are impossible, while the second shows that choosing optimizers differently cannot answer the question positively. Baratchart, Leblond, Mandréa and Saff [5] study meromorphic approximants of planar crack data; Baratchart, Mandréa, Saff and Wielonsky [7, pp. 1–2, Theorems 6.4 and 7.4] relate their poles to Green equilibrium on a hyperbolic geodesic arc for suitably restricted cracks, and formulate the broader question of optimal discretization of a potential. The method uses overdetermined boundary data and meromorphic approximation of the complexified Dirichlet–Neumann solution. Baratchart, Leblond and Marmorat [6, Theorem 4.3] use two-dimensional meromorphic approximation to locate branch points from point sources in a ball. These are different fitting problems.
 
-The next example refutes even the interpretation that each source might admit *some* sequence of optimizers with the asserted limit.
+Baratchart and Yattselev [11, Theorem 2.1] establish Green-equilibrium limits of poles for certain complex Cauchy transforms; Baratchart, Stahl and Yattselev [8, 9] study rational pole distributions on minimal-capacity analytic-continuation cuts. Such cuts are not arbitrary generating positive supports. Baratchart, Villalobos Guillén and Hardin [10] study vector-valued inverse sources in divergence form, and later work [3, 4] treats total-variation-regularized problems with prescribed supports. The latter uniqueness theorem uses slender supports, which for compact sets have zero ambient volume and connected complement; this does not apply to our separating spheres. None of these distinct results implies the convergence of unweighted optimal scalar node counts to a generating support's equilibrium.
 
-**Theorem 2.**
-For every $n\geq2$, there is a probability $\mu$ satisfying Baratchart's smoothness and nonempty-boundary assumptions such that $\delta_0$ is the unique optimizer in $\mathcal A_N$ for every $N\geq1$, but $\delta_0$ is not the Green equilibrium distribution of $\operatorname{supp}\mu$.
+## Verification
 
-*Proof.*
-
-Let $r=1/2$ and let $D$ be the centered closed $(n-1)$-disk of radius $r/2$ in the hyperplane $x_1=0$. Denote its normalized area by $\rho_D$. This disk is disjoint from $S_r$.
-
-For $y\in D$, let $\omega_y^r$ be harmonic measure of the radius-$r$ ball at $y$. Its Poisson density relative to normalized surface area $\sigma_r$ on $S_r$ is
-$$
- k_y(\zeta)=\frac{(r^2-|y|^2)r^{n-2}}{|\zeta-y|^n},
- \qquad \zeta\in S_r.
-$$
-It integrates to one and is bounded by $2^n$, because $|\zeta-y|\geq r/2$. Let $\theta=\int_D\omega_y^r\,d\rho_D(y)$. The measure $\theta$ has smooth positive density on $S_r$, bounded by $2^n$; smoothness follows by differentiating the kernel, whose denominator stays uniformly away from zero.
-
-Put $\varepsilon=2^{-n-1}$ and define
-$$
- \mu=\sigma_r-\varepsilon\theta+\varepsilon\rho_D .
-$$
-This is a probability, with density at least $1/2$ relative to $\sigma_r$ on the sphere and strictly positive constant density on the disk. Its support $S_r\cup D$ is a smooth compact manifold with nonempty boundary.
-
-For $x\in\partial B$, the function $y\mapsto e_n(x-y)$ is harmonic throughout the radius-$r$ ball. The harmonic-measure representation gives $p_\theta(x)=p_{\rho_D}(x)$, while the mean-value property gives $p_{\sigma_r}(x)=e_n(x)$. Consequently $p_\mu=p_{\delta_0}$ on $\partial B$, and $\delta_0$ gives optimal error zero for every $N$.
-
-If a finite atomic probability $\nu$ had the same boundary potential, the exterior maximum principle followed by unique continuation off the finitely many source points would again give equality of locally integrable potentials as distributions. Taking $-\Delta$ yields $\nu=\delta_0$. This proves uniqueness. The Green equilibrium on $S_r\cup D$ has finite energy by the trial probability $\sigma_r$, whereas $\delta_0$ has infinite Green energy. Therefore the counting measures, all equal to $\delta_0$, do not converge to that equilibrium.
-
-∎
-
-Theorem 1 is the nondegenerate obstruction; Theorem 2 shows that ambiguity in selecting minimizers cannot repair the original assertion. Neither theorem addresses an additional requirement of connected or nonseparating source support.
-
-## Related Work
-
-The mean-value identity for spherical shells, Poisson balayage, uniqueness for finite atomic sources, and the energy-variation principle are classical potential theory. General nonuniqueness of inverse potential problems is also classical. The specific issue here is whether the unweighted counting measures of optimal positive atomic probabilities must recover the Green equilibrium of the generating smooth surface. The two constructions distinguish that question from mere nonuniqueness of inverse data: one has no exact fit at any finite order and its equilibrium target varies over a continuum, while the other has a unique optimizer and nonempty manifold boundary.
-
-[Baratchart, Leblond, Mandréa and Saff (1999)](https://doi.org/10.1088/0266-5611/15/1/012) studied meromorphic approximation for planar cracks. [Baratchart, Mandréa, Saff and Wielonsky (2006)](https://doi.org/10.1016/j.matpur.2005.12.001) (Section 6) relate poles of meromorphic approximants of complexified crack data to Green equilibrium on a hyperbolic geodesic arc. [Baratchart, Leblond and Marmorat (2006)](https://www-sop.inria.fr/members/Juliette.Leblond/Papiers/pp41-53.pdf) (Theorem 4.3) use two-dimensional meromorphic approximation to locate branch points arising from finite point sources in a three-dimensional ball. Those problems use analytic continuation and derivative or overdetermined data, rather than the positive scalar boundary-potential fitting problem considered here.
-
-[Baratchart and Yattselev (2009)](https://arxiv.org/abs/0806.4681v1) (Theorem 2.1) prove Green-equilibrium convergence of the poles for meromorphic approximation of certain complex Cauchy transforms supported on a real segment. [Baratchart, Stahl and Yattselev (2012)](https://arxiv.org/abs/1108.4363v1) identify the limiting pole distribution of best rational approximants using a compact cut of minimum Green capacity. Their later result [Baratchart–Stahl–Yattselev (2024)](https://arxiv.org/abs/2405.16308v1) (Theorems 2.1 and 2.3) treats $n$th-root optimal rational approximation to functions with finitely branching or polar singularities. The minimal analytic-continuation cut in those problems is not an arbitrary generating positive measure's support.
-
-[Baratchart, Villalobos Guillén and Hardin (2021)](https://arxiv.org/abs/2006.09072v2), p. 4, already emphasize noninjectivity and geometric restrictions for the inverse problem in divergence form. Recent work of Baratchart, Hardin and Villalobos Guillén ([2025/2026](https://arxiv.org/abs/2505.00710v2), [2026](https://arxiv.org/abs/2610.11719v2)) treats total-variation-regularized inverse problems for vector-valued measures with prescribed supports. Their 2026 uniqueness result uses, among other conditions, slenderness of the support, which for compact sets means Lebesgue-null with connected complement. This explicitly excludes the separating sphere components used here, and concerns a different forward operator and objective. These works do not assert the scalar node-count convergence of Baratchart's original question.
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/4585f04e45274c615f4d9f1e82e599bf5616828d/results/analysis-and-dynamical-systems/baratchart-potential-discretization-nonidentifiability/lean) verifies both counterexamples in every $n\ge2$, with the actual Euclidean potential and Green kernel, normalized Hausdorff area on the sphere and disk, positive finite atomic probabilities and literal uniform error, and normalized counts of distinct positive-weight nodes. It checks minimizer attainment in the open ball, positive errors tending to zero, divergence of support counts, positive sphere mass for every equilibrium, the distinctness and weak-limit obstruction, and uniqueness of the exact optimizer. It uses four explicit established classical inputs: surface-area mass, support and finite-energy bounds [13]; potential continuity and integrability, exterior harmonic continuation, distributional injectivity and the shell formula [1, 12]; finite-energy equilibrium existence by the compactness and truncation argument above (cf. [14]); and the Poisson formula and smoothness of its averaged kernel [1]. The general uniqueness reduction from nullity and connectedness is proved, not assumed for the optimizers. The generic theory does not assume the new pair constructions. All 23 modules were independently replayed successfully; nine main axiom reports list only standard Lean axioms, with the classical inputs explicit.
+Earlier Tau Ceti developments already formalize the [harmonic mean-value identity](https://github.com/TauCetiProject/TauCeti/blob/bffd1073b45b05a8e858ecf92550e72089305f6d/TauCeti/Analysis/InnerProductSpace/Harmonic/MeanValue/Basic.lean#L278), the [distributional identity for compactly supported finite-measure potentials](https://github.com/TauCetiProject/TauCeti/blob/1767590b65755555f36f41565b777a04c37ce41f/TauCeti/Analysis/PDE/FundamentalSolution/Euclidean/KernelDistributionalLaplacian.lean#L86), and [Poisson representation on the unit ball](https://github.com/TauCetiProject/TauCeti/blob/3e429535558ac9ddb0767c2b108f32911fa3b564/TauCeti/Analysis/PDE/PoissonIntegral/Ball.lean#L483). They also treat the off-diagonal [Newtonian](https://github.com/TauCetiProject/TauCeti/blob/3e429535558ac9ddb0767c2b108f32911fa3b564/TauCeti/Analysis/PDE/GreenFunction/Ball.lean#L335) and [planar Green kernels](https://github.com/TauCetiProject/TauCeti/blob/ba689b6d650534046830d3ee113efe7f4c77dcae/TauCeti/Analysis/PDE/GreenFunction/Planar.lean#L58). These generic results, up to normalization, are not imported here and do not supply the counterexamples.
 
 ## AI Usage
-OpenAI Dot developed the constructions, searched the related literature, and prepared this note.
+
+OpenAI Dot developed the constructions, formalized the arguments and checked the sources. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
-A separate OpenAI Dot reviewer independently checked the original formulation, the existence of exact minimizers, the potential-theoretic and Green-energy arguments, and the related literature. This is AI review, not human peer review or formal verification.
+
+Separate AI reviewers checked the source question, mathematics, literature and formal correspondence, and independently replayed Lean. This is AI verification, not human peer review.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis-and-dynamical-systems/baratchart-potential-discretization-nonidentifiability/note.pdf) gave these two counterexamples. The revised argument uses the Kelvin formula, continuous finite-net weights, explicit uniqueness and energy estimates, and positive Poisson densities to match Lean. Both conclusions and the source scope are unchanged.
 
 ## References
 
-1. L. Baratchart, A. Martínez-Finkelshtein, D. Jimenez, D. S. Lubinsky, H. N. Mhaskar, I. Pritsker, M. Putinar, N. Stylianopoulos, V. Totik, P. Varju, and Y. Xu. [Open problems in constructive function theory](https://emis.de/ft/18860). *Electronic Transactions on Numerical Analysis* 25 (2006), 511–525.
-2. L. Baratchart, J. Leblond, F. Mandréa, and E. B. Saff. How can the meromorphic approximation help to solve some 2D inverse problems for the Laplacian? *Inverse Problems* 15 (1999), 79–90. [DOI:10.1088/0266-5611/15/1/012](https://doi.org/10.1088/0266-5611/15/1/012).
-3. L. Baratchart, F. Mandréa, E. B. Saff, and F. Wielonsky. 2-D inverse problems for the Laplacian: a meromorphic approximation approach. *Journal de Mathématiques Pures et Appliquées* 86 (2006), 1–41. [DOI:10.1016/j.matpur.2005.12.001](https://doi.org/10.1016/j.matpur.2005.12.001).
-4. L. Baratchart, J. Leblond, and J.-P. Marmorat. [Inverse source problem in a 3D ball from best meromorphic approximation on 2D slices](https://www-sop.inria.fr/members/Juliette.Leblond/Papiers/pp41-53.pdf). *Electronic Transactions on Numerical Analysis* 25 (2006), 41–53.
-5. L. Baratchart and M. L. Yattselev. Meromorphic approximants to complex Cauchy transforms with polar singularities. *Sbornik: Mathematics* 200 (2009), 1261–1297. [DOI:10.1070/SM2009v200n09ABEH004037](https://doi.org/10.1070/SM2009v200n09ABEH004037), [arXiv:0806.4681v1](https://arxiv.org/abs/0806.4681v1).
-6. L. Baratchart, H. Stahl, and M. Yattselev. Weighted extremal domains and best rational approximation. *Advances in Mathematics* 229 (2012), 357–407. [DOI:10.1016/j.aim.2011.09.005](https://doi.org/10.1016/j.aim.2011.09.005), [arXiv:1108.4363v1](https://arxiv.org/abs/1108.4363v1).
-7. L. Baratchart, H. Stahl, and M. Yattselev. $n$-th root optimal rational approximants to functions with polar singular set (2024). [arXiv:2405.16308v1](https://arxiv.org/abs/2405.16308v1).
-8. L. Baratchart, C. Villalobos Guillén, and D. P. Hardin. Divergence-free measures in the plane and inverse potential problems in divergence form (2021). [arXiv:2006.09072v2](https://arxiv.org/abs/2006.09072v2).
-9. L. Baratchart, D. P. Hardin, and C. Villalobos Guillén. Notes on the discretization of TV-norm regularized inverse potential problems (2026). [arXiv:2505.00710v2](https://arxiv.org/abs/2505.00710v2).
-10. L. Baratchart, D. P. Hardin, and C. Villalobos Guillén. Uniqueness for TV-regularized inverse problems with source in divergence form (2026). [arXiv:2610.11719v2](https://arxiv.org/abs/2610.11719v2).
+[1] Sheldon Axler, Paul Bourdon, and Wade Ramey. *Harmonic Function Theory*, volume 137 of *Graduate Texts in Mathematics*. Springer, 2nd edition, 2001.  
+[doi:10.1007/978-1-4757-8137-3](https://doi.org/10.1007/978-1-4757-8137-3)
+
+[2] L. Baratchart, A. Martínez-Finkelshtein, D. Jimenez, D. S. Lubinsky, H. N. Mhaskar, I. Pritsker, M. Putinar, N. Stylianopoulos, V. Totik, P. Varju, and Y. Xu. [Open problems in constructive function theory](https://emis.de/ft/18860). *Electronic Transactions on Numerical Analysis*, 25:511–525, 2006.
+
+[3] Laurent Baratchart, Douglas P. Hardin, and Cristóbal Villalobos Guillén. Notes on the discretization of TV-norm regularized inverse potential problems, 2026.  
+[arXiv:2505.00710v2](https://arxiv.org/abs/2505.00710v2)
+
+[4] Laurent Baratchart, Douglas P. Hardin, and Cristóbal Villalobos Guillén. Uniqueness for TV-regularized inverse problems with source in divergence form, 2026.  
+[arXiv:2610.11719v2](https://arxiv.org/abs/2610.11719v2)
+
+[5] Laurent Baratchart, Juliette Leblond, F. Mandréa, and Edward B. Saff. How can the meromorphic approximation help to solve some 2D inverse problems for the Laplacian? *Inverse Problems*, 15(1):79–90, 1999.  
+[doi:10.1088/0266-5611/15/1/012](https://doi.org/10.1088/0266-5611/15/1/012)
+
+[6] Laurent Baratchart, Juliette Leblond, and J.-P. Marmorat. [Inverse source problem in a 3D ball from best meromorphic approximation on 2D slices](https://www-sop.inria.fr/members/Juliette.Leblond/Papiers/pp41-53.pdf). *Electronic Transactions on Numerical Analysis*, 25:41–53, 2006.
+
+[7] Laurent Baratchart, F. Mandréa, Edward B. Saff, and Franck Wielonsky. 2-D inverse problems for the Laplacian: a meromorphic approximation approach. *Journal de Mathématiques Pures et Appliquées*, 86(1):1–41, 2006.  
+[doi:10.1016/j.matpur.2005.12.001](https://doi.org/10.1016/j.matpur.2005.12.001)
+
+[8] Laurent Baratchart, Herbert Stahl, and Maxim Yattselev. Weighted extremal domains and best rational approximation. *Advances in Mathematics*, 229(1):357–407, 2012.  
+[doi:10.1016/j.aim.2011.09.005](https://doi.org/10.1016/j.aim.2011.09.005) · [arXiv:1108.4363v1](https://arxiv.org/abs/1108.4363v1)
+
+[9] Laurent Baratchart, Herbert Stahl, and Maxim Yattselev. $n$-th root optimal rational approximants to functions with polar singular set, 2024.  
+[arXiv:2405.16308v1](https://arxiv.org/abs/2405.16308v1)
+
+[10] Laurent Baratchart, Cristóbal Villalobos Guillén, and Douglas P. Hardin. Inverse potential problems in divergence form for measures in the plane. *ESAIM: Control, Optimisation and Calculus of Variations*, 27:87, 2021.  
+[doi:10.1051/cocv/2021082](https://doi.org/10.1051/cocv/2021082) · [arXiv:2006.09072v2](https://arxiv.org/abs/2006.09072v2)
+
+[11] Laurent Baratchart and Maxim L. Yattselev. Meromorphic approximants to complex Cauchy transforms with polar singularities. *Sbornik: Mathematics*, 200(9):1261–1297, 2009.  
+[doi:10.1070/SM2009v200n09ABEH004037](https://doi.org/10.1070/SM2009v200n09ABEH004037) · [arXiv:0806.4681v1](https://arxiv.org/abs/0806.4681v1)
+
+[12] John K. Hunter. [Notes on Partial Differential Equations](https://math.ucdavis.edu/~hunter/pdes/pde_notes.pdf). University of California, Davis, 2014.
+
+[13] Pertti Mattila. *Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability*, volume 44 of *Cambridge Studies in Advanced Mathematics*. Cambridge University Press, 1995.  
+[doi:10.1017/CBO9780511623813](https://doi.org/10.1017/CBO9780511623813)
+
+[14] Govind Menon. [Lectures on Random Matrix Theory](https://www.dam.brown.edu/people/menon/publications/notes/rmt-notes.pdf), 2015.
+
+[15] Baisheng Yan. [MTH 849 – Partial Differential Equations](https://users.math.msu.edu/users/yanb/849-full-note.pdf). Michigan State University, course notes.
