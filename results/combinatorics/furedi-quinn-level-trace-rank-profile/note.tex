@@ -1,126 +1,136 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{xcolor}
+\def\slopnotenumber{2048}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\slopcredit{Research led by OpenAI Dot}
-\title{The Rank Profile of Level-Trace Extremal Families: F\"uredi--Quinn's Conjecture (1984)}
+\hypersetup{pdftitle={The rank profile of level-trace extremal families (1984)},pdfauthor={Alexey Kravatskiy}}
+\title{The rank profile of level-trace\\extremal families (1984)}
 \author{Alexey Kravatskiy}
-\date{27 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 27 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove F\"uredi and Quinn's conjecture that all maximum families of subsets forbidding a complete level as a trace have the same number of sets in each rank. The proof passes to the complement, where a missing trace is a coordinate cube with its bottom corner in a prescribed rank. Euler characteristics of coordinate-face restrictions give an invertible system for the rank polynomial. We also obtain an explicit binomial expression for this polynomial.
+We prove Zolt\'an F\"uredi and F. Quinn's conjecture (1984) that all maximum finite set families avoiding a complete level as a trace have the same number of sets in each rank. In the complementary family, every coordinate cube of largest dimension has its bottom corner in one fixed rank. Euler characteristics of coordinate-face restrictions and finite Boolean-lattice inversion determine the rank polynomial explicitly. The known rank numbers of the original ordered model therefore hold for every maximum family.
 \end{abstract}
 
-\begin{slopquestion}
-Do all maximum families avoiding a complete level as a trace have the same rank sizes as the extremal family constructed by F\"uredi and Quinn?
-\slopquestionsource{F\"uredi--Quinn, Conjecture 1, p.~196 (1984)~\cite{furediquinn1984}.}
-\end{slopquestion}
-\section{Historical problem}
-For a family $\mathcal F\subseteq 2^{[n]}$ and $S\subseteq[n]$, the trace on $S$ is $\{F\cap S:F\in\mathcal F\}$. Fix $1\le t\le n$ and $0\le \ell\le t$. A family avoids $K_\ell^t$ as a trace if, for every $t$-set $S$, not all $\ell$-subsets of $S$ occur in this trace. The Sauer bound gives $|\mathcal F|\le \sum_{i=0}^{t-1}\binom ni$, and F\"uredi and Quinn \cite{furediquinn1984} constructed a family $\mathcal F(n,t,\ell)$ attaining it.
-
-Conjecture~1 on p.~196 of their paper asks whether, for every $K_\ell^t$-extremal family $\mathcal F$, its $j$-element level has size $|\mathcal F(n,t,\ell)_j|$. The journal's issue catalogue and the first author's bibliography date the paper to 1984, although the scan's first-page footer says 1983. The authors prove the cases $\ell=1,t-1$ and note the trivial endpoint cases. The question was repeated by F\"uredi and Pach \cite[Conjecture~5.2]{furedipach1994}, and again discussed in Bousquet's thesis \cite[p.~74]{bousquet2013}. We resolve this rank-profile question, not the separate problem of classifying all extremizers.
+Let $X=[n]$, let $0\le \ell\le t\le n$, and write $\mathcal F|_S=\{F\cap S:F\in\mathcal F\}$ for the trace of a family $\mathcal F\subseteq 2^X$ on $S$. We say that $\mathcal F$ avoids $K_\ell^t$ if every $t$-set $S$ has at least one $\ell$-subset missing from $\mathcal F|_S$. F\"uredi and Quinn constructed families of maximum possible cardinality $\sum_{i<t}\binom ni$ and asked whether every maximum family has exactly the same number of sets of each cardinality as their ordered construction $\mathcal F(n,t,\ell)$ \cite[Conjecture 1, p.~196]{furediquinn1984}. They proved the cases $\ell=1,t-1$ (for $t=3,\ell=2$ crediting Anstee on p.~197), besides the trivial endpoints. The question was repeated by F\"uredi and Pach \cite[Conjecture 5.2]{furedipach1994} and discussed by Bousquet \cite[p.~74]{bousquet2013}. We determine the rank polynomial of every maximum family, not a classification of extremizers.
 
 \begin{theorem}
-Let $\mathcal F$ avoid $K_\ell^t$ and have cardinality $\sum_{i=0}^{t-1}\binom ni$. Put $r=n-t$ and $U=2^{[n]}\setminus\mathcal F$. Then
+Suppose $\mathcal F$ is maximum among families avoiding $K_\ell^t$, put $r=n-t$, and let $U=2^X\setminus\mathcal F$. Then
 \[
  P_{n,r,\ell}(z):=\sum_{a\in U}z^{|a|}
-   = z^\ell \sum_{k=0}^{r}(z-1)^k
-       \sum_{j=0}^{r-k}\binom nj\binom{n-j-\ell}{k}.
+ = z^\ell\sum_{k=0}^r(z-1)^k\sum_{j=0}^{r-k}\binom nj\binom{n-j-\ell}{k}.
 \]
-Thus $\sum_{a\in\mathcal F}z^{|a|}=(1+z)^n-P_{n,r,\ell}(z)$, independent of the extremal family.
-\end{theorem}
+In particular $\sum_{a\in\mathcal F}z^{|a|}=(1+z)^n-P_{n,r,\ell}(z)$ is independent of the maximum family, and agrees coefficient by coefficient with the original F\"uredi--Quinn construction.
 
-\section{Cubical preliminaries}
-For a family $U\subseteq 2^X$, let $\operatorname{sh}(U)$ consist of sets $S$ on which every trace occurs. Let $\operatorname{st}(U)$ consist of sets $S$ for which there is a full coordinate cube $a+2^S\subseteq U$, with $a\subseteq X\setminus S$ and $+$ denoting disjoint union. We have the sandwich inequalities
+\end{theorem}
+\begin{proof}
+\textit{Coordinate cubes and extremality.}
+
+For $U\subseteq 2^X$, say that $D$ is \emph{shattered} if every subset of $D$ occurs as a trace, and that it is \emph{strongly shattered} if a coordinate cube $a+2^D$ is contained in $U$, for some $a\subseteq X\setminus D$. Here $+$ denotes disjoint union. Write $\operatorname{sh}(U)$ and $\operatorname{st}(U)$ for these two collections. The sandwich inequalities are
 \[
  |\operatorname{st}(U)|\le |U|\le |\operatorname{sh}(U)|.
 \]
-Call a family lower-extremal when $|\operatorname{st}(U)|=|U|$; then all three quantities are equal. These are standard shattering-extremality facts \cite{bollobasradcliffe1995,meszarosronyai2013,chalopin2018}. The following short proof also gives the closure and Euler characteristic facts we require.
+We call $U$ lower-extremal if equality holds on the left. The following inductive argument recalls the standard consequences needed for the Euler count.
 
-\begin{lemma}
-If $U$ is lower-extremal, then $\operatorname{st}(U)=\operatorname{sh}(U)$, every coordinate-face restriction is lower-extremal, and the finite cubical complex of all coordinate cubes contained in a nonempty $U$ has Euler characteristic $1$.
-\end{lemma}
-\begin{proof}
-Pick $x\in X$ and let $A,B\subseteq 2^{X\setminus\{x\}}$ be the slices with $x$ absent and present, respectively. Write $I=A\cap B$, $W=A\cup B$. Separating sets with and without $x$ gives
+Choose a coordinate $x$ and let $A,B$ be the slices with $x$ absent or present, deleting $x$ from the latter. Put $I=A\cap B$ and $W=A\cup B$. Separating directions according to whether $x$ is free gives
 \[
-\begin{split}
-|\operatorname{st}(U)|&=|\operatorname{st}(A)\cup\operatorname{st}(B)|
-                       +|\operatorname{st}(I)|,\\
-|\operatorname{sh}(U)|&=|\operatorname{sh}(W)|
-                       +|\operatorname{sh}(A)\cap\operatorname{sh}(B)|.
-\end{split}
+\begin{aligned}
+ |\operatorname{st}(U)|&=|\operatorname{st}(A)\cup\operatorname{st}(B)|+|\operatorname{st}(I)|,\\
+ |\operatorname{sh}(U)|&=|\operatorname{sh}(W)|+|\operatorname{sh}(A)\cap\operatorname{sh}(B)|.
+\end{aligned}
 \]
-Since $\operatorname{st}(I)\subseteq\operatorname{st}(A)\cap\operatorname{st}(B)$ and $\operatorname{sh}(I)\subseteq\operatorname{sh}(A)\cap\operatorname{sh}(B)$, induction on $|X|$ proves the sandwich inequalities (the empty ground set and empty families cause no exception).
+Indeed, a cube whose support contains $x$ projects to a cube in both slices, and a cube whose support omits $x$ lies in one slice. For ordinary shattering the quantifiers give shattering of the union of the slices for a support omitting $x$, and the intersection of the shattering collections when $x$ is included. The containments $\operatorname{st}(I)\subseteq\operatorname{st}(A)\cap\operatorname{st}(B)$ and $\operatorname{sh}(W)\supseteq\operatorname{sh}(A)\cup\operatorname{sh}(B)$, together with the two identities, give the sandwich inequalities by induction.
 
-If $U$ is lower-extremal, the first identity forces lower-extremality of $A,B$ and $\operatorname{st}(I)=\operatorname{st}(A)\cap\operatorname{st}(B)$. By induction $\operatorname{st}(A)=\operatorname{sh}(A)$ and similarly for $B$. Therefore
+If $U$ is lower-extremal, the first identity forces the slices to be lower-extremal and
 \[
- \operatorname{st}(I)\subseteq\operatorname{sh}(I)
- \subseteq\operatorname{sh}(A)\cap\operatorname{sh}(B)=\operatorname{st}(I).
+ \operatorname{st}(I)=\operatorname{st}(A)\cap\operatorname{st}(B).
 \]
-The sandwich inequalities show $I$ is lower-extremal. Also
-$|\operatorname{st}(W)|\ge|\operatorname{st}(A)\cup\operatorname{st}(B)|=|A|+|B|-|I|=|W|$,
-so $W$ is lower-extremal. The second identity gives $|\operatorname{sh}(U)|=|W|+|I|=|U|$, hence equality of the two collections. Repeated slicing establishes the restriction assertion.
+By induction the strongly and ordinarily shattered collections coincide on $A,B$. Hence $\operatorname{sh}(I)\subseteq\operatorname{st}(I)$, which forces lower-extremality of $I$ by the sandwich inequalities. Also $|\operatorname{st}(W)|\ge|\operatorname{st}(A)\cup\operatorname{st}(B)|=|A|+|B|-|I|=|W|$, so $W$ is lower-extremal. The second identity then gives $|\operatorname{sh}(U)|=|W|+|I|=|U|$, proving $\operatorname{sh}(U)=\operatorname{st}(U)$. Empty families and the single vertex on the empty ground set give the base cases.
 
-Let $\chi(U)$ denote the alternating count of its coordinate cubes, including vertices; put $\chi(\varnothing)=0$. Cells with $x$ free correspond to the cubes in $I$ with their dimension increased by one. Thus $\chi(U)=\chi(A)+\chi(B)-\chi(I)$. If $A,B$ are both nonempty, their strongly shattered sets contain the empty set, whence $I\ne\varnothing$. Induction now gives $1+1-1=1$. If just one slice is nonempty, the same count is $1$. The initial nonempty family on the empty ground set is a single vertex.
+For a missing trace on $X\setminus D$ of cardinality $\ell$, where $|D|=r$, its bottom $a$ satisfies $a+2^D\subseteq U$. Conversely, such a cube with $|a|=\ell$ gives a missing trace, since any $F$ with trace $a$ on $X\setminus D$ would be a member of that cube. Thus $U$ has one such cube for every $r$-element free set, and by restricting cubes it strongly shatters all sets of size at most $r$. The lower sandwich inequality yields
+\[
+ |U|\ge \sum_{i=0}^r\binom ni,
+ \qquad |\mathcal F|\le \sum_{i<t}\binom ni.
+\]
+
+The original ordered-pattern model attains the bound. Interpret subsets as binary words; let $U_*$ consist of words containing the subsequence of $\ell$ ones followed by $t-\ell$ zeros. Fixing this pattern on any $t$-set in the ground order gives the required cube. The number of words containing $p$ ones followed by $q$ zeros equals the number of words with at least $p+q$ ones. For $p=0$ use bit complementation; for $p>0$ split by the first bit. A first zero cannot participate, whereas a first one may serve as the first selected one, leaving $p-1$ ones followed by $q$ zeros. Both counts satisfy the same recursions on length and empty-word cases. Thus $|U_*|=\sum_{i=t}^n\binom ni=\sum_{i=0}^r\binom ni$.
+
+Its complement is the F\"uredi--Quinn model: for $\ell>0$ and rank at least $\ell$, the prohibited subsequence exists exactly when at least $t-\ell$ zeros follow the $\ell$-th one. Its absence is the original cut condition \cite[p.~196]{furediquinn1984}, also written in \cite[p.~15]{meszarosronyai2013}; all words of rank less than $\ell$ are included. The shorthand cut condition in \cite[Example 5.1]{furedipach1994} uses the selected $\ell$-th one, not a later unselected cut. Indeed, $n=4,t=3,\ell=1,E=\{1\}$ would incorrectly pass the cut at 4 despite the forbidden trace $100$ on $\{1,2,3\}$. When $\ell=0$ the pattern is $t$ zeros; when $\ell=t$ it is $t$ ones. For $t=0$ the only avoiding family is empty.
+
+Consequently any complement $U$ of a maximum family has
+\[
+ \operatorname{st}(U)=\operatorname{sh}(U)=\{D\subseteq X:|D|\le r\},
+ \qquad |U|=\sum_{i=0}^r\binom ni. \tag{1}
+\]
+Every chosen top cube has ranks between $\ell$ and $\ell+r$; restricting $U$ to these ranks therefore still strongly shatters all sets of size at most $r$, and the lower sandwich inequality forces this restriction to be all of $U$. Thus every vertex of $U$ has rank in that interval. There is exactly one cube with each $r$-element free set: if two different fixed patterns on its complement occurred, a coordinate where their bottom corners differ would be shattered together with the whole free set, contradicting (1).
+
+For any $D\subseteq X$, set $U_D=\{a\subseteq X\setminus D:a+2^D\subseteq U\}$, so $U_\varnothing=U$. Two disjoint free sets compose: $(U_D)_S=U_{D\cup S}$. Indeed, putting every subset of $D$ on top of every subset of $S$ gives exactly all subsets of $D\cup S$; the bottom corner is disjoint from both. For $D=\{x\}$, the origin family is precisely the intersection of the two slices. Hence arbitrary origin families are lower-extremal by the slice-intersection property. For $|D|\le r$, a free set $S\subseteq X\setminus D$ is strongly shattered by $U_D$ exactly when $D\cup S$ is strongly shattered by $U$, by the composition identity. By (1),
+\[
+ \operatorname{st}(U_D)=\{S\subseteq X\setminus D:|S|\le r-|D|\},\qquad
+ |U_D|=\sum_{i=0}^{r-|D|}\binom{n-|D|}{i}.
+\]
+For every free set of size $r-|D|$, the top cube on $D\cup S$ supplies in $U_D$ a cube with free set $S$ and bottom rank $\ell$. Thus $U_D$ inherits all the hypotheses in (1), with $n,r$ decreased by $|D|$ and $\ell$ unchanged. In particular its vertex ranks lie in $[\ell,\ell+r-|D|]$. For $|D|>r$ there is no such cube at all, so $U_D=\varnothing$.
+
+\medskip\par\textit{Euler moments and finite inversion.}
+
+For a family of vertices $V\subseteq2^X$, count all its coordinate cubes with alternating signs:
+\[
+ \chi(V)=\sum_{D\subseteq X}(-1)^{|D|}|V_D|.
+\]
+It is the Euler characteristic of its finite cubical complex, including the vertices. If $V$ is lower-extremal and nonempty then $\chi(V)=1$. To see this, the same coordinate slices give $\chi(V)=\chi(A)+\chi(B)-\chi(I)$. Cubes not involving the coordinate are counted in their slice, and a free-coordinate cube corresponds to a cube in $I$ of one dimension less. All three of the slice families are lower-extremal. If both slices are nonempty, their strongly shattered sets contain the empty set, whence $\operatorname{st}(I)$ contains the empty set by the equality above. Thus $I\ne\varnothing$. Induction gives $1+1-1=1$; if just one slice is nonempty the count is also 1, and $\chi(\varnothing)=0$.
+
+Fixing any number of coordinates to one preserves lower-extremality. Indeed, deleting a fixed coordinate gives the slice with that coordinate present, which is lower-extremal, and inserting a coordinate present in every vertex does not affect the strongly shattered collection or the number of vertices. Apply this one coordinate at a time.
+
+For $0\le k\le r$, restrict $U$ to each face with a $k$-set $S$ of coordinates fixed to one. The restriction is nonempty because $S$ is shattered, and its Euler characteristic is one. When we sum their $\binom nk$ Euler characteristics, a cube on free set $D$ with bottom $a\in U_D$ contributes in precisely the $\binom{|a|}{k}$ faces with $S\subseteq a$. Therefore
+\[
+ \sum_{D\subseteq X}(-1)^{|D|}\sum_{a\in U_D}\binom{|a|}{k}=\binom nk.
+ \tag{2}
+\]
+All bottom ranks are at least $\ell$, so use their shifted moments
+\[
+ M_k(D)=\sum_{a\in U_D}\binom{|a|-\ell}{k}.
+\]
+By Vandermonde's identity, $\binom{|a|}{k}=\sum_{i=0}^k\binom\ell{k-i}\binom{|a|-\ell}{i}$. Substitute this in (2). The same expansion of $\binom nk$ uses $\binom{n-\ell}i$ on the right. Induction on $k$ cancels the terms with $i<k$; the coefficient at $i=k$ is one. We obtain
+\[
+ \sum_{D\subseteq X}(-1)^{|D|}M_k(D)=\binom{n-\ell}{k}\quad(0\le k\le r).
+ \tag{3}
+\]
+
+Apply (3) to every origin family $U_T$, using its inherited parameters and the composition law. For $|T|\le r-k$ this gives
+\[
+ \sum_{S\subseteq X\setminus T}(-1)^{|S|}M_k(T\cup S)=\binom{n-|T|-\ell}{k}.
+ \tag{4}
+\]
+For $|T|>r-k$ the left side is zero since every such origin family is empty or has shifted rank strictly less than $k$. Sum (4), with zero in the other cases, over all $T\subseteq X$. The total coefficient of $M_k(D)$ on the left is $\sum_{T\subseteq D}(-1)^{|D\setminus T|}$, equal to one for $D=\varnothing$ and zero otherwise. This finite Boolean-lattice inversion gives the explicit shifted moments:
+\[
+ M_k(\varnothing)=\sum_{j=0}^{r-k}\binom nj\binom{n-j-\ell}{k}.
+ \tag{5}
+\]
+Equivalently, the cancellation in the inversion can be proved by splitting both subset sums according to whether they contain the first coordinate; the extra terms cancel in pairs.
+
+Finally $z^{|a|}=z^\ell\sum_{k=0}^r\binom{|a|-\ell}{k}(z-1)^k$, by the rank bound and the binomial theorem. Sum over $a\in U$ and insert (5). This is the formula of the theorem, as a polynomial identity (indeed valid in any commutative ring). Every rank of $U$ is its coefficient at the corresponding power of $z$; subtracting these coefficients from the Boolean lattice counts gives the ranks of $\mathcal F$. Since the expression is independent of the choice of maximum family, they agree with the F\"uredi--Quinn model. This proves their full conjecture, including the endpoint cases.
+
 \end{proof}
 
-\section{The complement as a maximum cubical family}
-For each $r$-set $T$, the missing trace of size $\ell$ on $[n]\setminus T$ is precisely a cube $a+2^T\subseteq U$ with $|a|=\ell$. Such cubes exist for every $T$. Since $|U|=\sum_{i=0}^r\binom ni$, the sandwich inequalities and the lemma give
-\[
- \operatorname{st}(U)=\operatorname{sh}(U)=\{T:|T|\le r\}.
-\]
-The union of one chosen top cube for each $r$-set already strongly shatters every set of size at most $r$. Its size is at least $|U|$, hence it is all of $U$. In particular all ranks of $U$ belong to $[\ell,\ell+r]$. Each free $r$-set $T$ has exactly one cube: two distinct fixed patterns on its complement would differ in some coordinate $x$ and shatter $T\cup\{x\}$.
+\section*{Related work and scope}
 
-For $T\subseteq[n]$ of cardinality $j\le r$, define the cube-origin family
-\[
- U_T=\{a\subseteq[n]\setminus T:a+2^T\subseteq U\}.
-\]
-A shattered set of $U_T$ together with the disjoint set $T$ is shattered by $U$. Thus $U_T$ has VC dimension at most $r-j$. For every $(r-j)$-set $S$ disjoint from $T$, take the top cube with free set $S\cup T$ in $U$. Its projection yields a cube in $U_T$ with free set $S$ and bottom rank $\ell$. By the sandwich inequalities,
-\[
- |U_T|=\sum_{i=0}^{r-j}\binom{n-j}{i},
-\]
-and its VC dimension is $r-j$. The same argument applies to any family with this cardinality and a top cube of bottom rank $\ell$ in every top free direction. Consequently all these cube-origin families inherit exactly the hypothesis at lower dimension.
+F\"uredi and Quinn proved the sharp cardinality bound and gave the ordered model and its rank numbers; the conjecture concerns independence from the choice of maximum family. The \href{https://combinatorialpress.com/ars/vol18/}{official issue catalogue} dates their article 1984, though the scan footer says 1983.
 
-\section{Euler moments and inversion}
-Induct on $r$ for families with the property just established, uniformly over $n,\ell$. For $r=0$ the family is one vertex of rank $\ell$. For $r\ge1$, the rank polynomial of every $U_T$ with nonempty $T$ depends by induction only on $n-|T|,r-|T|,\ell$.
+Bollob\'as and Radcliffe \cite[\S1, Theorem 2]{bollobasradcliffe1995} establish the sandwich equality characterization and attribute the reverse Sauer inequality to Bollob\'as, Leader and Radcliffe \cite{blr1989}. Kusch and M\'esz\'aros \cite[Lemma 1.8]{kusch2020} characterize unique minimal missing trace patterns of shattering-extremal families (hence top-cube bottom uniqueness in the maximum case). M\'esz\'aros and R\'onyai \cite[p.~15]{meszarosronyai2013} discuss elimination orders in the ordered model; Moran \cite[Theorems 3.10, 3.14]{moran2012} gives shattering-equivalence and restriction theory.
 
-Fix $0\le k\le r$. For each $k$-set $S$, restrict $U$ to the coordinate face fixing all coordinates of $S$ to $1$. This restriction is nonempty because $S$ is shattered, and its Euler characteristic is $1$ by the lemma. Sum these $\binom nk$ Euler characteristics. A cell of dimension $j$ and free set $T$ is indexed by a bottom corner $a\in U_T$. It lies wholly in the chosen coordinate face exactly when $S\subseteq a$, so it is counted $\binom{|a|}{k}$ times. Taking $U_\varnothing=U$, we obtain
-\begin{equation}
- \binom nk =
- \sum_{a\in U}\binom{|a|}{k}+
- \sum_{j=1}^{r}(-1)^j\sum_{|T|=j}\sum_{a\in U_T}\binom{|a|}{k}.
- \label{eq:moments}
-\end{equation}
-The latter sums are already determined by induction. Hence the $r+1$ binomial moments of the rank distribution of $U$ are fixed. As the distribution is supported on the $r+1$ consecutive ranks $\ell,\ldots,\ell+r$, these moments determine every coefficient: $\binom{x}{k}$, $0\le k\le r$, form a basis for polynomials of degree at most $r$, including each Lagrange interpolation polynomial for these ranks. This proves the claimed independence and in particular equality with the rank profile of the original construction.
+Chalopin et al. \cite[Theorems 3.1, 3.2, 3.5 and Corollary 3.3, pp.~4--5]{chalopin2018} give restriction, reduction and maximal-cube uniqueness, and discuss contractibility and prove collapsibility (Proposition 4.12, p.~12). These ingredients and the classical model are prior. Our direct finite proofs exploit the common bottom rank via shifted Euler moments and explicit Boolean inversion, not a new shattering-equivalence or Euler theorem. We neither classify all extremizers nor settle the general elimination problem.
 
-For the formula, denote $P_{n,r,\ell}$ by $P_{n,r}$ temporarily. Equation~\eqref{eq:moments} gives the first $r+1$ Taylor coefficients at $z=1$ of
-\[
- \sum_{j=0}^r(-1)^j\binom nj P_{n-j,r-j}(z)
-       \equiv z^n\pmod{(z-1)^{r+1}}.
-\]
-Write $P_{n,r}=z^\ell Q_{n,r}$ with $\deg Q_{n,r}\le r$. Divide by $z^\ell$, a unit at $z=1$, and use the degree bound to turn the congruence into a polynomial identity:
-\[
- \sum_{j=0}^r(-1)^j\binom nj Q_{n-j,r-j}(z)
- = R_{n,r}(z):=\sum_{k=0}^r\binom{n-\ell}{k}(z-1)^k.
-\]
-Finite binomial inversion along $n-r=t$ gives
-\[
- Q_{n,r}(z)=\sum_{j=0}^r\binom nj R_{n-j,r-j}(z)
- =\sum_{k=0}^r (z-1)^k\sum_{j=0}^{r-k}\binom nj\binom{n-j-\ell}{k}.
-\]
-For completeness, composing the two triangular transforms gives the coefficient
-\[\binom nh\sum_{j=0}^h(-1)^j\binom hj,\]
-which is zero for $h>0$ and one for $h=0$. This proves the theorem. The case $t=0$ of the source is trivial, with only the empty family avoiding the level on the empty set.
-
-\section{Related Work}
-The extremal cardinality and the original model construction are due to F\"uredi--Quinn, and the elementary shattering lemmas and cubical Euler property are established in the shattering-extremal literature. M\'esz\'aros--R\'onyai \cite{meszarosronyai2013} treat the explicit model and elimination questions; Chalopin et al.\ \cite{chalopin2018} prove stronger topological properties of ample complexes. The new argument uses the constant bottom rank of the top cubes to derive the Euler moment identity and the rank-profile independence. Neither an exact description of every extremizer nor a solution of a uniform trace problem is asserted.
+\section*{Verification}
+The \slopformalization{f9567f85a1be982f491178e987a9e5aad3b6b5cb}{combinatorics/furedi-quinn-level-trace-rank-profile} verifies actual forbidden traces, the sharp size and selected-cut model, cube and origin reductions, Euler moments, inversion and the rank polynomial over any commutative ring. All maximum families have the same literal rank sizes as the printed model for $0\le\ell\le t\le n$. All 17 modules were independently replayed, with 16 standard-only Main axiom reports and no additional mathematical premises.
 
 \section*{AI Usage}
-The mathematical argument and manuscript were developed with OpenAI Dot.
+OpenAI Dot developed the rank-profile argument, refined the proof and formalized it. Alexey Kravatskiy directed and curated the work.
 \section*{AI Reviewers}
-An independent OpenAI Dot reviewer checked the shattering and Euler inductions, rank-moment inversion, original source, 1994 reprise and 2013 discussion. No human peer review or Lean formalization is claimed.
-\bibliographystyle{plain}
+Independent AI reviewers checked sources, proof and formal correspondence, and replayed the Lean modules. No human peer review is claimed.
+\section*{Revision history}
+The \slopprevious{43b47c9b2d4a42da8ceeb522f18ce8b115cef7c1}{combinatorics/furedi-quinn-level-trace-rank-profile}{previous version} used the common-bottom Euler argument with Taylor congruences. We use a Vandermonde shift and Boolean inversion, justify the selected-cut model and add formal verification. The result is unchanged.
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}

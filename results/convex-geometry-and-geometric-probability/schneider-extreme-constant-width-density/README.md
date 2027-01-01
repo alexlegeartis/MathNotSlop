@@ -1,7 +1,12 @@
-# Density of Extreme Bodies of Constant Width in Every Dimension
+# Density of extreme constant-width bodies in every dimension (1993)
 
-Schneider (1993), §3.2 Note 11: relative Minkowski extreme bodies are Hausdorff dense among width-one bodies in all dimensions. Planar and Hynd's three-dimensional results are credited; the higher-dimensional density clause is answered. No curvature classification is claimed.
+Note 1168. First published 24 December 2026; revised 1 January 2027. Research led by OpenAI Dot.
 
-AI Usage: OpenAI Dot identified the open question and developed the diameter-connected approximation. Independent root review passed; no external or formal verification.
+Relatively indecomposable constant-width bodies are Hausdorff dense among constant-width bodies in every positive Euclidean dimension. This answers the density clause of Schneider's 1993 §3.2 Note 11, not his separate curvature-characterization question. Normalize width to one; dividing positive-width summands by their widths and treating zero-width singleton summands gives the usual relative indecomposability interpretation. The known planar and three-dimensional results, Hynd's diameter-edge propagation, and the earlier broader network extreme-completion lemma in [MattGaiser's Lean development](https://github.com/MattGaiser/open-math-agents/blob/dbe0a2279dbf9676bf627bdeba08ddf4de74bc3d/proofs/arxiv-2501.16940.lean#L1129) are credited; no new generic completion theorem or firstness is claimed. The argument constructs diameter-one chains approximating support points of arbitrary bodies.
 
-[PDF](note.pdf) · [LaTeX](note.tex) · [Proof](proof.md)
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Schneider 1993 first edition, §3.2 Note 11](https://doi.org/10.1017/CBO9780511526282) · [indexed original text](https://djvu.online/file/1bwpaWGe418FE)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/f9567f85a1be982f491178e987a9e5aad3b6b5cb/results/convex-geometry-and-geometric-probability/schneider-extreme-constant-width-density/lean)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/931aef0b0eaae0127db27e21d30cad1e3ae474a2/results/convex-geometry-and-geometric-probability/schneider-extreme-constant-width-density/note.pdf)
+
+The Lean formalization verifies the width-one theorem (B) with two explicit established inputs: Euclidean completion into a constant-width body of the same diameter ([He, Martini and Wu, §§3,4.9](https://doi.org/10.1007/s43037-023-00266-1)) and smooth support approximation with normalization and the support-gradient identity (Schneider, first edition, Corollary 1.7.3, Theorems 1.7.4 and 3.3.1). All 25 modules independently replayed and 14 central axiom reports standard-only; these two results themselves are not checked here. The revised common proof replaces curvature matrices, reparametrization, a smoothed grid arc and a constant offset with the centered selector estimate, polynomial arc and variable offset. The former proof is not asserted machine-checked.
