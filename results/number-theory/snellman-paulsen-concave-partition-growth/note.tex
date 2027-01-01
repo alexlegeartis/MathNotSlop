@@ -1,163 +1,193 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\usepackage{amsthm}
-\hypersetup{pdftitle={The growth of concave integer partitions (2003)},pdfauthor={Alexey Kravatskiy}}
+\def\slopnotenumber{2340}
+\usepackage{xcolor,amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
 \title{The growth of concave integer partitions (2003)}
 \author{Alexey Kravatskiy}
-\date{29 December 2026}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 29 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Let $p_c(n)$ be the number of concave partitions of $n$, equivalently the number of integrally closed Artinian monomial ideals of colength $n$ in two variables. We prove that $\log p_c(n)\asymp n^{1/3}(\log n)^{2/3}$. Thus the growth is faster than the order $n^{1/3}$ conjectured by Snellman and Paulsen in 2003. The upper bound follows from counting lattice vectors in dyadic slope bands, while the lower bound is obtained by independently choosing primitive vectors in a collection of separated bands.
+The order $\log p_c(n)\asymp n^{1/3}(\log n)^{2/3}$ for concave integer partitions, contrary to the cube-root growth proposed by Snellman and Paulsen, was already established in the Lean study by \texttt{richcfno1} on 20 December 2026. A separate written result of \texttt{RyGuy108} on 28 December reports a sharper leading constant. We give an alternative proof of the order, using a symmetric cost for positive lattice edge vectors, coordinate-budget set counting and a disjoint primitive-vector construction.
 \end{abstract}
 
-\section{The conjecture}
-
-A partition $\lambda$ is a weakly decreasing sequence of nonnegative integers $(\lambda_i)_{i\ge1}$ with finite sum $n$. Write its Ferrers diagram and complementary lattice ideal as
+A partition is a nonincreasing sequence \(\lambda=(\lambda_1,\lambda_2,\ldots)\) of nonnegative integers with finite sum. Put
 \[
-D_\lambda=\{(x,y)\in\mathbb Z_{\ge0}^2:x<\lambda_{y+1}\},
-\qquad I_\lambda=\mathbb Z_{\ge0}^2\setminus D_\lambda.
+ F_\lambda=\{(x,y)\in\mathbb Z_{\ge0}^2:x<\lambda_{y+1}\},
+ \qquad I_\lambda=\mathbb Z_{\ge0}^2\setminus F_\lambda.
 \]
-Following Snellman and Paulsen \cite{snellmanpaulsen2004}, call $\lambda$ concave if $I_\lambda$ is integrally closed. By their Theorem~2.1, this is equivalent to $I_\lambda=P\cap\mathbb Z^2$, where $P=\operatorname{conv}(I_\lambda)$ is the convex hull of the complementary lattice ideal. Rational and real convex hulls have the same lattice points here. Let $p_c(n)$ denote the number of such partitions, listed as \href{https://oeis.org/A084913}{OEIS A084913}. The authors posed the following asymptotic conjecture.
-
+By \cite[Theorem 2.1, p.~3]{sp}, concavity is equivalent to \(I_\lambda=\operatorname{conv}(I_\lambda)\cap\mathbb Z_{\ge0}^2\). Equivalently, by \cite[Lemma 2.1, (4)]{sp}, for every \(1\le i<j<k\),
+\[
+ \lambda_j<1+\frac{k-j}{k-i}\lambda_i+
+                   \frac{j-i}{k-i}\lambda_k.                 \tag{1}
+\]
+The 2003 preprint suggests the cube-root growth order on p.~9 after (29); the journal version states the conjecture on p.~9 after (30).
 \begin{slopquestion}
-Does $\log p_c(n)$ grow on the order of $n^{1/3}$?
-\slopquestionsource{Snellman and Paulsen \cite{snellmanpaulsen2004}, \href{https://arxiv.org/pdf/math/0309065v1\#page=9}{arXiv:math/0309065v1, p.~9 (2003)}, and \href{https://cs.uwaterloo.ca/journals/JIS/VOL7/Snellman/snellman2.pdf\#page=9}{journal version, p.~9 (2004)}, after (30).}
+Does $\log p_c(n)$ grow at the order $n^{1/3}$?
+\slopquestionsource{\href{https://arxiv.org/pdf/math/0309065v1\#page=9}{Snellman and Paulsen, p.~9 (2003 preprint), paraphrased}; \cite[p.~9]{sp} (2004 journal).}
 \end{slopquestion}
+The order was determined in the earlier Lean study \cite{rich}; an even sharper constant was reported in \cite{ry}. Our proof concerns the order, not merely the weaker statement $\log\log p_c(n)/\log n\to 1/3$, which is consistent with our result.
+
+Two established counting facts will be used.
+
+\emph{Lattice-block encoding.} Concave partitions correspond bijectively to finite sets \(S\) of pairs \(v=(a,b)\in\mathbb Z_{>0}^2\) of distinct ratios \(a/b\). Order them by increasing ratio, start at \((0,\sum b)\), and concatenate the edge vectors \((a,-b)\). After transposing the Ferrers coordinates, the integer parts are the column heights strictly beneath this chain; the empty set gives the empty partition. This is precisely the two-variable block factorization of Crispin Quiñonez \cite[\S3.2, Definition 3.5, Proposition 3.6 and Theorem 3.8, (3.3)]{crispin02}. The positive primitive block factors in that theorem may repeat: \(r\) copies of the primitive \((a_0,b_0)\) give the single edge \((ra_0,rb_0)\). Conversely a positive edge splits into \(\gcd(a,b)\) copies of its primitive direction. This gives the stated bijection with distinct ratios. The published version \cite[Theorem 2.9, (2.6)--(2.7), p.~372]{crispin10} states the same factorization and translates. Equation (3.3) places each block at the cumulative preceding horizontal width and the following vertical height. Finite colength gives pure powers of the two variables in the ideal, so no additional common monomial factor is present.
+
+\emph{Bounded-coordinate set count.} For integers \(A,B\ge1\), let \(N(A,B)\) be the number of finite sets of positive integer pairs whose coordinate sums are at most \(A,B\), respectively. Bárány and Pach \cite[Theorem 2, p.~296]{barany} proved
+\[
+  N(A,B)\le \exp\{C_1(AB)^{1/3}\}
+                                                               \tag{2}
+\]
+with an absolute constant \(C_1>0\). If either budget vanishes, only the empty set is possible. The theorem applies to sets of merged edge vectors directly.
 
 \begin{theorem}
-There exist absolute constants $c,C>0$ such that for every sufficiently large integer $n$,
+There exist absolute constants \(c,C>0\) such that, for every sufficiently large integer \(n\),
 \[
-c\,n^{1/3}(\log n)^{2/3}
-\le \log p_c(n)
-\le C\,n^{1/3}(\log n)^{2/3}.
+  c\,n^{1/3}(\log n)^{2/3}
+  \le \log p_c(n)
+  \le C\,n^{1/3}(\log n)^{2/3}.                               \tag{3}
 \]
-In particular $\log p_c(n)/n^{1/3}\to\infty$.
+Consequently \(\log p_c(n)/n^{1/3}\to\infty\).
+
 \end{theorem}
 
-\section{Encoding by lattice vectors}
+\begin{proof}
+\emph{Colength and a symmetric cost.}
 
-Consider a nonempty concave partition. Since its lattice ideal is upward closed, $P$ is the convex hull of its finitely many minimal lattice elements plus the nonnegative quadrant. The lower boundary consists of a finite convex polygonal chain from $(0,Y)$ to $(X,0)$ and two unbounded coordinate-parallel rays. Here $X,Y\in\{1,\ldots,n\}$ are the first coordinates at which the axes meet the ideal; the diagram contains all $X$ points on the horizontal axis before $(X,0)$ and all $Y$ points on the vertical axis before $(0,Y)$.
-
-After merging collinear edges, write the successive finite edge vectors as
+Write \(v_i=(a_i,b_i)\) for the merged edge vectors in increasing slope-ratio order. Define
 \[
-(a_1,-b_1),\ldots,(a_r,-b_r),\qquad
-a_i,b_i\in\mathbb Z_{>0},\quad
-\frac{a_1}{b_1}<\cdots<\frac{a_r}{b_r}.
+  D(a,b)=\sum_{x=0}^{a-1}\left\lceil\frac{b(a-x)}a\right\rceil.
 \]
-Their horizontal and vertical increments are strictly positive in magnitude: a vertical segment can occur only on the unbounded boundary at the left endpoint, while a horizontal segment at positive height would prevent any later decrease by convexity. These vectors uniquely determine the ideal. Conversely, every finite collection of positive integer pairs with distinct ratios $a/b$ determines such an ideal. Sort by increasing ratio, start at $(0,\sum_i b_i)$ and concatenate the directed edges. The epigraph of the resulting convex nonincreasing chain (extended by zero beyond its axis intercept) lies in the nonnegative quadrant and is upward closed. Its finite vertices are lattice points and the rays are generated by lattice points. Thus it is the convex hull of its own lattice points; its finite complementary lattice set is a concave partition. The empty collection gives the empty partition. This encoding is a geometric form of the known unique factorization of integrally closed monomial ideals into fraction blocks \cite{crispin2002,crispin2010,snellman2026}.
-
-Let $h(x)$ denote the height of the chain over $0\le x\le X$. Its area beneath the chain is
+The height at the right endpoint of edge \(i\) is \(\sum_{j>i}b_j\). Hence its integer columns contribute \(D(a_i,b_i)+a_i\sum_{j>i}b_j\). Each integer column belongs to exactly one half-open edge interval, and columns after the final edge have height zero. In particular the colength is
 \[
-U=\sum_{i=1}^r\frac{a_i b_i}{2}
-+\sum_{1\le i<j\le r}a_i b_j,
+  n(S)=\sum_i D(a_i,b_i)+\sum_{i<j}a_i b_j.                   \tag{4}
 \]
-because the height at the right end of edge $i$ is $\sum_{j>i}b_j$. The number of lattice points strictly below the chain is
+For \(0\le x<a\), the quantity inside each ceiling is positive and at most \(b\); at \(x=0\) its value is \(b\). Thus \(D(a,b)\ge a,b\) and \(D(a,b)\le ab\). For the lower bound \(2D(a,b)\ge ab\), pair the column indexed by \(x\) with that indexed by \(a-1-x\). The sum of their unrounded heights is \(b(a+1)/a\ge b\). Each sum of two ceilings is at least \(b\); summing over \(0\le x<a\) yields
 \[
-n=\sum_{x=0}^{X-1}\lceil h(x)\rceil .
+  \frac{ab}{2}\le D(a,b)\le ab.                             \tag{5}
 \]
-Monotonicity of $h$ gives $U\le n\le U+X+Y$. Also, on the half-open horizontal interval of edge $i$, the ceiling of the height is bounded above by the integer height at its left endpoint. Hence
-\begin{equation}
-n\le\sum_{i=1}^r a_i\sum_{j\ge i}b_j.
-\label{eq:size}
-\end{equation}
 
-\section{Upper bound}
-
-Place each edge in the unique band $k\in\mathbb Z$ for which $2^k\le a_i/b_i<2^{k+1}$. In band $k$, put
+It is useful to measure the cost of a set by
 \[
-A_k=\sum_{i:\,2^k\le a_i/b_i<2^{k+1}} a_i,\qquad
-B_k=\sum_{i:\,2^k\le a_i/b_i<2^{k+1}} b_i .
+  E(S)=\sum_{v,w\in S}\min(a_v b_w,a_w b_v).
 \]
-There are at most $M=2\lceil\log_2 n\rceil+2$ possible bands, since $1/n\le a_i/b_i\le n$. For two edges $i<j$ in the same band we have $a_j b_i<2a_i b_j$. Consequently $a_i b_j\ge(a_i b_j+a_j b_i)/3$. Using also $a_i b_i/2\ge a_i b_i/3$ and discarding the positive cross-band terms in $U$, we obtain
-\begin{equation}
-\sum_k A_k B_k\le 3U\le3n .
-\label{eq:bandcost}
-\end{equation}
-
-For given positive integers $A,B$, we bound the number of multisets of positive integer pairs with coordinate sums exactly $A,B$. This overcounts the possible collections of edges of a band. For $u,v>0$ their weighted generating product is
+Since the slopes are distinct and in increasing ratio order, \(E(S)=\sum_i a_i b_i+2\sum_{i<j}a_i b_j\). In particular
 \[
-G(u,v)=\prod_{a,b\ge1}(1-e^{-ua-vb})^{-1}.
+  n(S)\le E(S)\le 2n(S),\qquad
+  \sum_{v\in S}a_v,\ \sum_{v\in S}b_v\le n(S).               \tag{6}
 \]
-Its coefficients are nonnegative, so the count is at most $e^{uA+vB}G(u,v)$. Expanding the logarithm and using $e^t-1\ge t$, we get
+The cost is nondecreasing under inclusion of sets. This symmetric formula avoids any dependence on the order when estimating the cost of all subsets of a pool of vectors.
+
+\emph{Upper bound.}
+
+For \(n\ge1\), place each positive pair \((a,b)\) of a partition of \(n\) in its unique integer band \(k\) with \(2^k\le a/b<2^{k+1}\). By (6), the ratios lie in \([1/n,n]\), so all occupied bands are among the integers \(-K,\ldots,K\), \(K=\lfloor\log_2 n\rfloor+1\). Put \(M=2K+1\), and write \(S_k\) for the set in band \(k\), with coordinate sums \(A_k,B_k\).
+
+For two vectors \(v,w\in S_k\) the larger of \(a_v b_w,a_w b_v\) is at most twice the smaller. Summing
 \[
-\log G(u,v)
-=\sum_{\ell\ge1}\frac{1}{\ell(e^{\ell u}-1)(e^{\ell v}-1)}
-\le\frac{\zeta(3)}{uv}.
+  a_vb_w+a_wb_v\le3\min(a_vb_w,a_wb_v)
 \]
-In particular the product converges. Choosing $u=(AB)^{1/3}/A$ and $v=(AB)^{1/3}/B$ yields the bound
+over ordered pairs in \(S_k\), then summing in \(k\), yields
 \[
-\exp\bigl((2+\zeta(3))(AB)^{1/3}\bigr).
+  2\sum_k A_kB_k \le 3\sum_k E(S_k)\le 3E(S)\le 6n.
 \]
-The closely related bounded-coordinate lattice-vector set count was established by Bárány and Pach \cite[Theorem~2]{barany1992}; the estimate above is a direct multiset version.
-
-An empty band has one choice. For fixed totals, the vector collections in the bands determine the partition by concatenation in slope order. By Hölder's inequality and \eqref{eq:bandcost},
+The middle inequality holds because the ordered pairs counted in distinct bands are disjoint subsets of \(S\times S\). Thus \(\sum_k A_k B_k\le3n\). Hölder's inequality with exponents \(3\) and \(3/2\) gives
 \[
-\sum_k(A_kB_k)^{1/3}
-\le M^{2/3}\biggl(\sum_k A_kB_k\biggr)^{1/3}
-\le M^{2/3}(3n)^{1/3}.
+  \sum_k(A_kB_k)^{1/3}\le M^{2/3}(3n)^{1/3}.                \tag{7}
 \]
-Each of the $2M$ totals is an integer between $0$ and $n$, giving at most $(n+1)^{2M}$ choices. Therefore
+
+Each total is an integer between 0 and \(n\), so there are at most \((n+1)^{2M}\) total vectors. For any one total vector obeying the product bound, the band sets have at most \(\prod_k N(A_k,B_k)\) choices (with value 1 for an empty-axis budget); they determine the entire edge set and hence the partition. Using (2) and (7),
 \[
-\log p_c(n)\le
-2M\log(n+1)+(2+\zeta(3))M^{2/3}(3n)^{1/3}.
+  \log p_c(n)\le 2M\log(n+1)+C_1 M^{2/3}(3n)^{1/3}.         \tag{8}
 \]
-Since $M=O(\log n)$, the right-hand side is $O(n^{1/3}(\log n)^{2/3})$.
+For example, when \(n\ge4\), \(M\le7\log n\), \(\log(n+1)\le2\log n\), and \(\log n\ge1\). The elementary bound \(\log n\le6n^{1/6}\), obtained from \(\log t\le t\) at \(t=n^{1/6}\), implies \(28(\log n)^2\le1008 n^{1/3}(\log n)^{2/3}\). Substituting these into (8) proves the upper bound in (3), with \(C=1008+C_1\,7^{2/3}3^{1/3}\).
 
-\section{Lower bound}
+\emph{A uniform supply of primitive vectors.}
 
-For an integer $L\ge1$, set $Q=2^{4L}$. For each $j=1,\ldots,L$, define
+We first show that for any integers \(A,B\ge4096\) the rectangle
 \[
-A_j^*=Q2^j,\qquad B_j^*=Q2^{-j},\qquad
-R_j=(A_j^*/2,A_j^*]\times(B_j^*/2,B_j^*].
+  R=(A/2,A]\times(B/2,B]
 \]
-Both side parameters are even integers. Let $V_j$ be the set of positive lattice vectors $(a,b)\in R_j$ with $\gcd(a,b)=1$. All ratios in $R_j$ are strictly between $2^{2j-1}$ and $2^{2j+1}$, so no two bands have a common ratio. Within one band, distinct primitive vectors also have distinct ratios.
+contains at least \(AB/32\) integer pairs with coprime coordinates. Its number of integer pairs is
+\((A-\lfloor A/2\rfloor)(B-\lfloor B/2\rfloor)\ge AB/4\).
 
-Each rectangle contains $A_j^*B_j^*/4=Q^2/4$ integer pairs. A nonprimitive vector has a common divisor $d$ with $2\le d\le B_j^*$. For fixed $d$ there are at most $(A_j^*/(2d)+1)(B_j^*/(2d)+1)$ pairs divisible by $d$ in both coordinates. Summation bounds the number of nonprimitive vectors by
+For \(d\ge1\), the number of multiples of \(d\) in \((A/2,A]\) is
+\(\lfloor A/d\rfloor-\lfloor\lfloor A/d\rfloor/2\rfloor\), hence at most \(A/(2d)+1/2\) and at most \(A/d\). When \(d\le64\), \(A\ge4096\) gives the sharper bound \((33/64)A/d\); the same estimates hold for \(B\). Set
 \[
-\frac{Q^2}{4}\sum_{d\ge2}\frac1{d^2}
-+\frac{A_j^*+B_j^*}{2}(1+\log B_j^*)+B_j^*.
+  f_d=\begin{cases}33/64,&d\le64,\\1,&d>64.\end{cases}
 \]
-The series is at most $1/4+\int_2^\infty t^{-2}\,dt=3/4$. Moreover $A_j^*\le Q^{5/4}$ and $B_j^*\le Q$. The error terms are $o(Q^2)$ uniformly in $j$, whence $|V_j|\ge Q^2/32$ for all sufficiently large $L$.
-
-Choose an arbitrary subset of $\bigcup_{j=1}^L V_j$ and order it by increasing ratio. The encoding of Section~2 gives distinct concave partitions for distinct subsets. The total horizontal and vertical increments of the chosen vectors in rectangle $R_j$ are bounded above by $Q^3 2^j$ and $Q^3 2^{-j}$, respectively, because each rectangle contains at most $Q^2$ vectors. Equation \eqref{eq:size} therefore gives the uniform bound
+The union of pairs whose two coordinates are divisible by some \(d\ge2\) contains every nonprimitive pair (one can take its gcd). The union bound therefore gives at most \(AB\sum_{d=2}^{A} f_d^2/d^2\) nonprimitive pairs. The elementary divisor estimate is uniform in the aspect ratio:
 \[
-n\le
-\sum_{1\le i\le j\le L}(Q^3 2^i)(Q^3 2^{-j})
-<2LQ^6.
+  \sum_{d=2}^{A}\frac{f_d^2}{d^2}
+  \le (33/64)^2\left(\frac34-\frac1{64}\right)+\frac1{64}
+  < \frac7{32}.
 \]
-Set $N_L=4LQ^6$. Counting over all possible masses up to $N_L$ yields
-\begin{equation}
-\sum_{m=0}^{N_L}p_c(m)\ge 2^{LQ^2/32}.
-\label{eq:cum}
-\end{equation}
+Indeed \(1/2^2=1/4\), and \(1/d^2\le1/(d-1)-1/d\) for \(d>2\); the two ranges telescope. Subtracting from \(AB/4\) proves the claim.
 
-To turn this into a pointwise lower bound, note that $p_c(m)$ is nondecreasing. Indeed, the characterization in \cite[Lemma~2.1, (4)]{snellmanpaulsen2004} states that a partition is concave precisely when
+\emph{Lower bound.}
+
+For \(L\ge4\) put \(Q=2^{4L}\) and for \(j=1,\ldots,L\) put
 \[
-\lambda_j<1+\frac{k-j}{k-i}\lambda_i
-+\frac{j-i}{k-i}\lambda_k\qquad(1\le i<j<k).
+  \begin{gathered}
+  A_j=2^{4L+j},\qquad B_j=2^{4L-j},\\
+  V_j=\{(a,b)\in\mathbb Z^2:(a,b)\in(A_j/2,A_j]\times(B_j/2,B_j],
+                           \ \gcd(a,b)=1\}.
+  \end{gathered}
 \]
-Increasing the first part by one preserves all these inequalities and the partition order; whenever $\lambda_1$ appears, it has a positive coefficient on the right. For each fixed mass this operation is injective, including the empty partition at mass zero. The same addable-cell property also follows from \cite[Proposition~5.3]{galvan2023}. Thus the left side of \eqref{eq:cum} is at most $(N_L+1)p_c(N_L)$. Taking logarithms gives
+Both side parameters are at least 4096. Since \(A_jB_j=Q^2\), the preceding estimate and the rectangle's cardinality give
 \[
-\log p_c(N_L)\ge \frac{\log 2}{32}LQ^2-\log(N_L+1)
-\ge c_0 LQ^2
+  Q^2/32\le |V_j|\le Q^2.                                  \tag{9}
 \]
-for a constant $c_0>0$ and all sufficiently large $L$.
+The rectangles are disjoint (their first-coordinate intervals are disjoint). Distinct positive primitive pairs have distinct ratios: equality of cross products and coprimality force each first coordinate to divide the other, then the second coordinates agree as well. Thus every subset of \(V=\bigcup_j V_j\) is a valid edge set and determines a distinct concave partition.
 
-For arbitrary large $n$, take the largest $L$ for which $N_L\le n$. As $N_{L+1}/N_L=2^{24}(L+1)/L\le2^{25}$, we have $N_L\ge2^{-25}n$ and $L\asymp\log n$. Using monotonicity once more and $LQ^2=4^{-1/3}N_L^{1/3}L^{2/3}$ proves the lower bound in the theorem.
+We bound the mass of even the full set \(V\). For \(v\in V_i,w\in V_j\),
+\[
+  \min(a_vb_w,a_wb_v)\le\min(A_i B_j,A_j B_i)
+  =Q^2\,2^{-|i-j|}.
+\]
+This dyadic row has sum at most \(3Q^2\) over \(j=1,\ldots,L\), since the two geometric tails each sum to at most 1 times \(Q^2\). By (9),
+\[
+  E(V)\le Q^4\sum_{i,j=1}^L\min(A_i B_j,A_j B_i)
+          \le3LQ^6.
+\]
+Consequently every subset has mass at most \(N_L=4LQ^6\), by (6). The \(2^{|V|}\) distinct partitions they produce have masses between 0 and \(N_L\), so
+\[
+  \sum_{m=0}^{N_L} p_c(m)\ge 2^{LQ^2/32}.                   \tag{10}
+\]
 
-\section{Relation to earlier work}
+The count is nondecreasing: adding one to the first part increases the mass by one, keeps the partition order, and preserves every inequality (1), since the first part can occur only on the right. This operation is injective at each fixed mass, also at mass zero. In particular \(p_c(n)>0\) for all \(n\). Equation (10) gives
+\[
+  \log p_c(N_L)\ge (LQ^2/32)\log 2-\log(N_L+1).              \tag{11}
+\]
+For completeness, \(N_{L+1}=4(L+1)16^6Q^6\le 2^{27}LQ^6\) for \(L\ge1\), and \(\log N_{L+1}\le60L\); the latter follows by writing out the logarithm and using \(\log2<0.7\), \(\log4\le3\), \(\log(L+1)\le L\). Since \(N_L+1\le N_{L+1}\) and \(Q\ge256\) for \(L\ge2\), (11) gives \(\log p_c(N_L)\ge LQ^2/128\) for all \(L\ge4\).
 
-Snellman and Paulsen already identified the smaller class of super-concave partitions with partitions into triangular numbers. Almkvist \cite[Section~7]{almkvist2006} derived asymptotics for this triangular-number generating function, referring to the class as concave partitions. This is not the unrestricted class counted by $p_c(n)$. The lattice-chain encoding, its cross terms in the colength, and the per-band vector counting estimate likewise have antecedents \cite{crispin2002,crispin2010,snellman2026,barany1992}.
+For sufficiently large \(n\) choose the largest \(L\) with \(N_L\le n\). It exists as \(N_L\to\infty\), and \(n<N_{L+1}\). The estimates just obtained show
+\[
+ n(\log n)^2\le 2^{27}LQ^6(60L)^2
+                  \le (10000\,LQ^2)^3 .
+\]
+Thus \(n^{1/3}(\log n)^{2/3}\le10000\,LQ^2\). Monotonicity then gives the lower bound in (3), for example with \(c=1/1280000\). Division by \(n^{1/3}>0\) and the divergence of \((\log n)^{2/3}\) prove the final assertion. \end{proof}
 
-Galván \cite[Proposition~5.2]{galvan2023} characterized the same unrestricted concave class geometrically. His Remark~5.5 gives a lower bound $\exp(c n^{1/3})$ and his Conjecture~5.1, on p.~79, proposes an upper bound $\exp(C n^{1/3}\log n)$. The later article \cite[Theorem~8.5]{galvan2024} gives bounds of this type for convex partitions and a lower bound for concave ones. The present theorem proves the proposed concave upper bound and identifies the sharp logarithmic order, including a factor $(\log n)^{2/3}$ absent from the 2003 conjecture. The 2026 workshop report \cite[p.~114]{oberwolfach2026} mentions ongoing work on these classes. No leading constant, exact generating function, or asymptotic result for convex partitions is asserted here.
+\section*{Related work and scope}
 
-\paragraph{AI Usage.} OpenAI Dot developed the proof and drafted this note.
-\paragraph{AI Reviewers.} A separate OpenAI Dot researcher independently verified the original sources, all estimates in both directions, the fixed-mass injection, and relevant prior results.
+The triangular-number product in Snellman and Paulsen \cite{sp} counts their super-concave class. Almkvist \cite[\S7]{almkvist} gives asymptotics for this product under the label “concave partitions,” not for the unrestricted \(p_c(n)\). The geometric equivalence and addable-cell characterization in Galván's 2023 thesis \cite[Propositions 5.2--5.3]{thesis} concern the unrestricted class; his Remark 5.5 gives an exponential cube-root lower bound and Conjecture 5.1, p. 79, proposes an upper bound of order \(\exp(O(n^{1/3}\log n))\). His 2024 article \cite[Theorem 8.5]{galvan} gives that type of upper bound for convex partitions and a cube-root exponential lower bound for concave ones. Galván's workshop report (joint work with Elizalde) \cite[\S4, p.~114]{owr} mentions the broader investigation of the classes.
 
-\bibliographystyle{plain}
+The November 2026 explanatory article on Snellman's blog \cite{blog}, explicitly bylined Claude, also discusses the primitive-block colength and cross-term formula. The two-variable factorization itself is due to Crispin Quiñonez \cite{crispin02,crispin10}.
+
+More directly, the \texttt{richcfno1/formal-math-studies} study \cite{rich} gives two-sided bounds of order \(n^{1/3}(\log n)^{2/3}\) already in its 20 December 2026 addition. Its stated bounds are \(2^{-41}n(1+\log n)^2\le(\log p_c(n))^3\le19^3n(1+\log n)^2\) for \(n\ge16\). The pinned formal statements and reported kernel audit include the original count, two-sided bounds and divergence. Our note first appeared on 29 December 2026. We make no priority or first-formalization claim. The earlier proof also uses the ceiling-pair estimate and minimum cross terms in disjoint primitive rectangles. Our upper bound instead uses bounded-coordinate set counting and our lower bound uses cumulative counting rather than padding. The separate \texttt{RyGuy108/conjecture-lab} text \cite{ry} dated 28 December 2026 reports the stronger limit of the logarithm divided by the scale in (3) as \((9\zeta(3)/\pi^2)^{1/3}\). Its written proof and subsequent review are not part of our verification; we do not claim that constant. The 2004 generating-function conjecture is separate from the growth question.
+
+\section*{Verification}
+The \slopformalization{5ef0610773bbe74fa3afbba53efaea2d2ca02e1e}{number-theory/snellman-paulsen-concave-partition-growth} verifies (3) and the divergence of $\log p_c(n)/n^{1/3}$ for concave partitions. It uses the lattice-block bijection from \cite{crispin02,crispin10,sp}, and the bounded-coordinate set count (2) from \cite{barany}. Only the bijection is needed for divergence. Lean checks the colength identity, cost and band bounds, primitive-vector count, injection and interpolation. All 15 modules passed independent replay; five axiom checks reported only standard Lean axioms. The earlier Lean study \cite{rich} is not imported or independently replayed here; it already established the same order and the divergent ratio. No first formalization is claimed.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument, formalized it and checked the sources. Alexey Kravatskiy directed and curated the work.
+
+\section*{AI Reviewers}
+AI reviewers checked the sources, proof and Lean correspondence. No human peer review.
+
+\section*{Revision history}
+The \slopprevious{bc8883435b0dda53fa61e5663bf3bf695575f2a0}{number-theory/snellman-paulsen-concave-partition-growth}{previous version} used area estimates and a multiset product for the band count. The revision uses the exact symmetric discrete cost, the earlier bounded-coordinate set theorem and an elementary finite-divisor estimate to match Lean, and credits the earlier exact result and stronger claimed constant. The mathematical order and divergence conclusions are unchanged.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
