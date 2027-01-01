@@ -1,45 +1,118 @@
-# All signed length-two-pattern descent–major-index polynomials by a two-extrema recurrence
+# Signed pattern-avoiding major index by two extrema (2017)
 
-Root independent mathematical and source PASS. Ordinary SLOP, no prize. One separately stated whole 2017 research programme, not three additional inversion questions.
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 26 December 2026; revised 1 January 2027.  
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/), Note 1687.
 
-## Exact source and scope
+## Abstract
 
-Naiomi T. Cameron and Kendra Killpatrick, *Inversion Generating Functions for Signed Pattern Avoiding Permutations*, Electronic Journal of Combinatorics 24(1), P1.39 (2017), https://doi.org/10.37236/6545 . Primary PDF https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i1p39/pdf/#page=11 , §5, final page. Exact source statement: “Our goal is to develop recurrence relations for the major index statistic on $B_n(\Sigma)$ for all sets $\Sigma$ with $|\Sigma|=2$.” This is separate from the missing inversion polynomials. Source definitions pp1–3, visually verified bars and last-position descent convention. Signed word contains each absolute label 1,…,n exactly once, with sign chosen independently; pattern order is absolute-value order and signs must match. Their descent statistic uses 1<2<…<n<−n<…<−1 and a final descent at n iff the last letter is barred. Write d(b)=number of these descents and M(b)=sum of their indices. Do not confuse this major index with flag-major or Coxeter length.
+We prove that the joint descent–major-index generating polynomial of signed permutations avoiding any pair of length-two signed patterns can be computed by a common recurrence with at most two extrema in its state. This answers Cameron and Killpatrick's (2017) question about major-index recurrences for all such pairs. The algorithm uses $O(n^7)$ integer coefficient operations and $O(n^4)$ coefficient storage, without enumerating the signed permutations.
 
-Current MathNotSlop main b59cb0c063e9b5f58e0c9a926d516bc15078f6ce README includes the separate published result on missing inversion polynomials (https://github.com/alexlegeartis/MathNotSlop/tree/main/results/combinatorics-and-graph-theory/cameron-killpatrick-signed-inversion-polynomials); its README explicitly disclaims the separate major-index programme. Our initial inversion insertion avenue independently re-encountered the same method before checking main, and is abandoned as duplicate; new P-partition extrema recurrence addresses the other original question only. No new count for inversion.
+A signed permutation on $[n]=\{1,\ldots,n\}$ is a word containing each absolute label exactly once, with either sign. Let $B_n(\Sigma)$ be the set of such words avoiding a set $\Sigma$ of length-two signed patterns: a forbidden occurrence is an ordered pair of positions with the stipulated relative order of absolute labels and the stipulated signs. We use the signed order
 
-## Theorem
+$$1<\cdots<n<-n<\cdots<-1.$$
 
-For every subset S of the eight length-two signed patterns (and hence all 28 two-element subsets), an initialized recurrence yields the joint polynomial J_n(u,q)=sum over b in B_n(S) of u^{d(b)} q^{M(b)}. For |S|=2 the recurrence needs at most two extrema of bounded nonnegative integer heights and no tracking of the permutations or descent sets themselves. The coefficient arithmetic bound to compute the entire joint polynomial is O(n^7) integer additions/subtractions and O(n^4) coefficient storage; tighter depending on number of distinct necessary extrema. Thus this is a finite polynomial-state recurrence, not a restatement of the factorial-size enumeration. For n=0 define J_0=1.
+A descent of a word $b$ is a position $i<n$ with $b_i>b_{i+1}$ in this order, or the position $n$ if the last letter is negative. Write $d(b)$ for the number of descents and $M(b)$ for the sum of their positions. These are the statistics in Cameron and Killpatrick [1, p. 2], following Simion [4, p. 9, (22)].
 
-### Step 1: bounded signed P-partition encoding
+Simion [4, Theorem 4, p. 22, (52)] gave the joint descent–major-index distribution for $B_n(\{21,\overline{2}\,\overline{1}\})$. Cameron and Killpatrick [1, Section 3] treated this and additional major-index cases. They asked for a general method covering every pair of patterns.
 
-For each absolute value a=1,…,n choose sign s_a∈{+,−} and integer height h_a in [0,m], with h_a≥1 if s_a=−. Sort the signed objects by decreasing height and, among equal heights, by the source total order. This uniquely obtains signed permutation b. Conversely, for a fixed b, the admissible heights in positions i=1,…,n form a weakly descending sequence g_1≥…≥g_n≥0, g_1≤m, with g_i>g_{i+1} at each descent i<n and g_n>0 if descent at n. The equivalence of the last condition and all barred heights positive follows: among any zero-height objects, positives precede barred ones in the tie order, so a barred zero-height object exists iff the last object is barred with height zero. Internal ties are exactly the adjacent ascent blocks, so no additional conditions are needed.
+> Can recurrence relations for the major index on $B_n(\Sigma)$ be developed for every set $\Sigma$ of two length-two signed patterns? [Cameron and Killpatrick, Section 5, p. 11 (2017)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i1p39/pdf/#page=11) [1] (paraphrased).
 
-Let A_{n,m}(q) be the sum of q^{sum_a h_a} over height/sign assignments whose sorted permutation avoids S. Put g_{n+1}=0, D_i(b)=1 if descent at i (including n), and e_i=g_i−g_{i+1}−D_i≥0, 1≤i≤n. Also e_0=m−g_1≥0. Given b, all such nonnegative gap vectors correspond bijectively to assignments counted over all m. Then m=d(b)+sum_{i=0}^n e_i and sum_i g_i=M(b)+sum_{i=1}^n i e_i. Formal power series summation gives
+We address this major-index question, not the separate inversion questions. Instead of storing a growing word, we assign integer heights to its letters, use the signed $P$-partition identity to recover the joint polynomial and compress the height constraints to at most two coordinates.
 
-sum_{m≥0} u^m A_{n,m}(q) = J_n(u,q)/prod_{i=0}^n(1−u q^i).
+**Theorem 1.** For any subset $\Sigma$ of the eight length-two signed patterns, there is an initialized recurrence for
 
-Since deg_u J_n≤n, it suffices to compute m=0,…,n, multiply their truncated u-series by the displayed product, and retain coefficients up to u^n. This simultaneously gives the full descent–major polynomial, and J_n(1,q) is the original desired polynomial. No infinite limiting computation required. This is the classical P-partition standardization/gap argument; its useful new application is the following small-state recurrence.
+$$J_n(u,q)=\sum_{b\in B_n(\Sigma)}u^{d(b)}q^{M(b)},\qquad J_0=1.$$
 
-### Step 2: extrema recurrence for A_{n,m}
+It uses $r\le\min(4,|\Sigma|)$ extrema per state. For $|\Sigma|=2$, it computes $J_n$ and $J_n(1,q)$ using at most $14(n+1)^7$ integer coefficient additions or subtractions and $11(n+1)^4$ coefficient slots. The integers used have $O(n\log(n+1))$ bits for $n\ge1$.
 
-Process absolute labels in increasing order. Patterns are denoted 12(s,t) (smaller label of sign s before larger label of sign t) and 21(t,s) (larger label of sign t before smaller label of sign s). Let s be an old sign, t the sign of the newly appended larger label a, and x the new height. For any previous absolute label c<a of sign s, with height h, the smaller label c appears before a in the sorted word iff h>x or (h=x and s=+). Reason: on ties, every positive smaller absolute label precedes either sign of the larger one, while every negative smaller absolute label follows either sign of the larger.
+*Proof.* Fix $n\ge1$. For each label $a=1,\dots,n$, choose a sign and a height $h_a\in\{0,\ldots,m\}$, requiring $h_a\ge1$ for negative signs. Sort the signed letters by decreasing height and break ties by the signed order above. Let $A_{n,m}(q)$ count such assignments for which the sorted word belongs to $B_n(\Sigma)$, with weight $q^{\sum_a h_a}$. The first step is to express $J_n$ in terms of these height counts.
 
-Thus to avoid 12(s,t) when the newly processed label has sign t, require x≥max_{old sign s} h + 1_{s=+}; to avoid 21(t,s) require x≤min_{old sign s} h − 1_{s=−}. If no previous label of sign s exists, its respective constraint is vacuous. All constraints are necessary and sufficient, because every new potentially forbidden length-two pair comprises the new larger label and a previously processed smaller label; their relative order never changes when later labels are added.
+For a fixed signed word $b$, its position heights $g_1,\ldots,g_n$ must weakly decrease from at most $m$ to at least zero, with strict descent gaps. The terminal descent, when present, requires $g_n>0$. These conditions are sufficient: every equal-height block is increasing in the signed order, and in a zero-height block a negative letter would force the last letter to be negative with height zero. Thus all negative heights are positive exactly when the terminal requirement holds.
 
-Store only extrema requested by S: a maximum for each 12(s,t) and a minimum for each 21(t,s), identified by old sign and min/max. Repeated requests share the same state coordinate. Use one sentinel for absence, and initialize all extrema absent at stage zero with weight polynomial 1; other states have weight 0. For each current state and each possible new sign t, test all relevant constraints against the extrema; for every admissible x∈{0,…,m} if positive or {1,…,m} if negative, update all stored extrema of sign t to include x (set from absent; otherwise min or max), leave other extrema unchanged, and add q^x times the old polynomial to the resulting state polynomial. This is an explicit recurrence with finite boundaries. After n stages sum the polynomial over states to get A_{n,m}. Induction on processed labels proves exactness by the pair tests and unique sign/height tuple generation. The recurrence handles two mutually incompatible constraints automatically by an empty feasible x interval. It also handles n=0,m=0 and missing signs without special case.
+Let $g_{n+1}=0$, and put $D_i=1$ if position $i$ is a descent of $b$ and $D_i=0$ otherwise. Set
 
-For r distinct required extrema, state count ≤(m+2)^r (r≤|S|, r≤4). At any stage coefficient degree ≤nm and there are at most 2(m+1) transitions per state. Thus two-state-layer dense coefficient arrays cost O((m+2)^r(nm+1)) words and O(n(m+2)^r (m+1)(nm+1)) additions for fixed m. Summing m=0,…,n gives O(n^{r+5}) arithmetic, O(n^{r+2}+n^3) storage including the output and all bounded-series coefficients; for two forbidden patterns r≤2, O(n^7) and O(n^4). Denominator multiplication by n+1 monomials with downward updates in the u-index uses O(n^4) further additions/subtractions (n+1 factors × O(n^3) bivariate coefficient grid). All integer coefficients before multiplication are bounded by (2n+2)^n, and intermediate absolute coefficients are at most 2^{n+1}(2n+2)^n; bit lengths O(n log(n+1)). No practical runtime superiority or optimal complexity asserted.
+$$e_0=m-g_1,\qquad e_i=g_i-g_{i+1}-D_i\quad(1\le i\le n).$$
 
-Optional extensions: any set of length-two signed patterns, including all eight, is covered; track count of barred entries with an additional marker z^1 for barred sign per transition to get the joint distribution with sign count, and extract parity for D_n. This parity marker concerns the same B-type statistic restricted to D_n, not any differently defined D-type statistic.
+The nonnegative integer vector $(e_0,\ldots,e_n)$ is equivalent to the allowed heights and $m$: reconstruct $g_i=\sum_{j=i}^n(e_j+D_j)$ and $m=g_1+e_0$. Consequently,
 
-## Exact finite diagnostic
+$$m=d(b)+\sum_{i=0}^n e_i,\qquad \sum_{i=1}^n g_i=M(b)+\sum_{i=1}^n i e_i.$$
 
-Independent exact integer calculations of (i) signed exhaustive permutation enumeration using the source total order rank(a)=a for positive a and rank(−a)=2n+1−a, and (ii) compressed-extrema bounded-height joint polynomial recurrence with denominator subtraction all matched for each of the 28 two-pattern sets and n=0,…,5 (168 complete polynomial comparisons). Example n=3, S={12,1 barred2}: J=5u q²+2u q³+7u²q³+6u²q⁴+3u²q⁵+u³q⁶. Earlier major-only variant clipped at D=n(n+1)/2 also matched 140 complete polynomial comparisons n=0,…,4 after correcting an initial *diagnostic* erroneous reversal of the negative rank order. No numerical experiment required by proof.
+Each gap independently contributes $(1-uq^i)^{-1}$ to the formal series, including $i=0$. Summing first over gaps and then over avoiding words proves
 
-## Priority and provenance
+$$J_n(u,q)=\prod_{i=0}^n(1-uq^i)\sum_{m\ge0}u^m A_{n,m}(q).\tag{1}$$
 
-Classical P-partition theory explicitly credited (Stanley, Enumerative Combinatorics vol.1; signed variants Victor Reiner, Signed permutation statistics, EJC 14 (1993), 553–567 as source bibliography; Reiner's signed P-partitions and Chow/Gessel signed major-index work, https://people.brandeis.edu/~gessel/homepage/papers/chow.pdf; relevant signed foundations Kyle Petersen thesis https://people.brandeis.edu/~gessel/homepage/students/petersenthesis.pdf). Simion 2000 EJC7(2) R9 supplies known enumeration and particular major-index cases; Cameron–Killpatrick provide known additional cases. Do not claim novelty of standardization, geometric gap product, or known individual formulas. Precise distinct contribution is the universal recurrence with at most two sign-conditioned extrema, plus the joint polynomials, which expressly fulfills source's remaining major-index request.
+This is the bounded signed $P$-partition identity, applied to the restricted words (see Reiner [3, Propositions 3.4 and 3.6(2), pp. 336–338]; see also Stanley [5, Chapter 3]). Since $\deg_u J_n\le n$, only the height bounds $0\le m\le n$ need to be counted, and the product can be clipped at degree $n$ in $u$ after each factor. There is no infinite computation or evaluation of a rational function at a pole.
 
-Modern literature author/title/DOI and exact major-index programme searches found the 2017 primary paper and 2021 presentation of the same work, no exact later recurrence. Main as above; full LTS /api/solved 91,433 rows, no Killpatrick match. Direct ProbXiv search returned 0 for 'Cameron Killpatrick signed major index', 1 for Killpatrick alone (different problem, consecutive pattern inversion polynomials). Broader signed pattern returned unrelated sign-pattern records. Direct DataCite combined search 0; exact-title/shorter retry timed out, so incomplete. aiXiv direct served app shell with query echo only, indexed exact author/topic searches returned no matching paper; EulerSolve direct timed out twice, indexed search no matching exact result. Hexagon indexed author/topic no exact result. Archive limitations explicitly prevent absolute priority certification. No external contact, no Git, no publication. Independently conceived underlying P-partition recurrence before close P-partition prior lookup; priority credit as above. Parent already informed scope and existing inversion overlap.
+It remains to compute $A_{n,m}$. Examine absolute labels in increasing order. Write $12(s,t)$ for the pattern consisting of the smaller letter of sign $s$ followed by the larger of sign $t$, and $21(t,s)$ for the reversed order, where $s,t\in\{+,-\}$. A previously examined smaller label of sign $s$ and height $h$ precedes a new larger label of height $x$ if and only if $h>x$, or $h=x$ and $s=+$. This is independent of the new sign: at equal heights, the smaller positive letter comes first and the smaller negative letter comes last.
+
+For each forbidden $12(s,t)$ and a new label of sign $t$, require
+
+$$x\ge \max_{\text{old sign }s}h+\mathbf{1}_{\{s=+\}},\tag{2}$$
+
+and for each forbidden $21(t,s)$ require
+
+$$x\le \min_{\text{old sign }s}h-\mathbf{1}_{\{s=-\}}.\tag{3}$$
+
+A constraint involving an absent old sign is vacuous. These conditions are necessary and sufficient because every new pair consists of the new larger label and one previously examined label, and future insertions do not change relative order. In particular, storing the respective maxima and minima for the old labels of each sign is enough to check all future pairs.
+
+Let the requested coordinates be the distinct sign–extremum pairs in (2) and (3), merging repeated requests. There are $r\le\min(4,|\Sigma|)$ coordinates. Each takes values $0,\ldots,m$ or a special absent symbol $\bot$. A state $\sigma$ consists just of these coordinates. For a state and an admissible new sign–height pair $(t,x)$ satisfying the relevant inequalities, let $T(\sigma,t,x)$ update each stored extremum of sign $t$ by taking the maximum or minimum with $x$ (or setting it to $x$ if absent). The other coordinates are unchanged.
+
+Define $F_{k,m}(\sigma;q)$ as the weight polynomial in state $\sigma$ after $k$ labels, starting with $F_{0,m}$ equal to 1 at the all-absent state and 0 elsewhere. The recurrence is
+
+$$F_{k+1,m}(\tau;q)=\sum_{\sigma}\ \sum_{\substack{(t,x)\text{ admissible at }\sigma\\T(\sigma,t,x)=\tau}} q^x F_{k,m}(\sigma;q),\qquad A_{n,m}=\sum_{\sigma}F_{n,m}(\sigma;q).\tag{4}$$
+
+The possible heights are $0,\ldots,m$ for a positive sign and $1,\ldots,m$ for a negative sign. Each valid history of $k+1$ label assignments uniquely arises from its first $k$ assignments and one admissible choice for the new label, by (2) and (3). Its weight is multiplied by $q^x$. Induction therefore proves (4) counts exactly the assignments defining $A_{n,m}$. When $n=0$, all $A_{0,m}=1$, and (1) gives $J_0=1$.
+
+For the complexity, use dense coefficient arrays. For fixed $m$, each of the $(m+2)^r$ possible states has at most $2(m+1)$ choices and polynomial degree at most $nm$ throughout the recurrence. Iterate over each old state and choice once and add the shifted coefficients directly to the updated state; multiplication by $q^x$ requires no coefficient multiplications. Two successive layers use at most $2(m+2)^r(nm+1)$ slots. The $n$ transitions require no more than
+
+$$n(m+2)^r\,2(m+1)(nm+1)\tag{5}$$
+
+coefficient additions, and the terminal sum requires $(m+2)^r(nm+1)$ more. Thus the general arithmetic and storage bounds for all $m\le n$ are $O(n^{r+5})$ and $O(n^{r+2}+n^3)$, respectively, including the recovery polynomial. In particular, for $r\le2$ and $m\le n$, we have
+
+$$(m+2)^r\le4(n+1)^2,\qquad nm+1\le(n+1)^2.$$
+
+Summing (5) over $m=0,\ldots,n$ costs at most $8(n+1)^7$ additions; terminal sums cost at most $4(n+1)^5$.
+
+In (1), the $u^j$ coefficient initially has $q$-degree at most $nj$, and multiplication by any factor $1-uq^i$ with $0\le i\le n$ preserves this bound: the shifted contribution comes from $u^{j-1}$, with its $q$-degree increased by at most $n$. After clipping at $u^n$, the entire rectangular array has $(n+1)(n^2+1)$ slots. Each of the $n+1$ binomial factors needs at most one shifted subtraction per cell; the total is at most $(n+1)^4$. Evaluating at $u=1$ costs at most $(n+1)^3$ further additions. Combining these estimates gives $14(n+1)^7$ operations. Keeping the two stage arrays and three such grids costs at most $8(n+1)^4+3(n+1)^3\le11(n+1)^4$ coefficient slots. State comparisons and indexing are not charged as coefficient operations.
+
+All coefficients accumulated before recovery are nonnegative and at most $(2(n+1))^n$, the number of possible histories with the unbarred and barred choices both bounded by $n+1$. Every binomial factor can at most double the maximum absolute coefficient. Hence all intermediate absolute coefficients are at most $2^{n+1}(2(n+1))^n$. After evaluation at $u=1$, the coefficients count avoiding words and are at most $2^n n!\le(2(n+1))^n$; partial sums of these nonnegative coefficients obey the same bound. The bit-length claim follows, completing the proof. ◻
+
+The same recurrence tracks the number of negative letters: insert an additional factor $z$ whenever $t=-$. The gap identity and denominator are unchanged, since this mark depends only on the word, not its heights. For the resulting joint polynomial $J_n(u,q,z)$, the even-barred major-index polynomial is
+
+$$\frac{J_n(1,q,1)+J_n(1,q,-1)}2.$$
+
+This is the stated $B$-type statistic restricted to the subgroup $D_n$ (evenly many negative letters), not a differently defined type-$D$ statistic. The cost bounds in the theorem concern the unmarked polynomial.
+
+## Related work and scope
+
+Reiner's signed $P$-partition standardization and bounded-height generating identity [3, Propositions 3.4 and 3.6] already give the geometric-series factor for signed-poset linear extensions, including a single signed word. His signed permutation statistics [2, Section 2, pp. 554–555] are the foundation for the order and terminal descent convention used here. The contribution is the common extrema recurrence (4) for arbitrary length-two signed pattern restrictions, not the geometric gap identity or the earlier individual formulas. In particular, Simion's joint distribution for $\{21,\overline{2}\,\overline{1}\}$ and Cameron and Killpatrick's results in Section 3 are prior. The present method covers all 28 pairs without reducing the major index by the reversal, barring or complementation symmetries of unweighted enumeration. We do not claim optimal complexity or new closed forms.
+
+## Verification
+
+The independently replayed [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/26fa206e192851fddddde33badb891296a76d69d/results/combinatorics/cameron-killpatrick-signed-major-index-extrema/lean) verifies the signed-word and height bijections, the extrema state recurrence and its implementation by one update per admissible choice, the gap correspondence, coefficientwise polynomial recovery, the operation, storage and bit-length bounds, and the optional sign marker and parity projection. It uses no external mathematical hypotheses beyond Mathlib. All thirteen modules were independently replayed. A separate exact enumeration of all 28 pairs at $n=0,\ldots,5$ agreed with the recurrence in all 168 comparisons. The universal proof does not depend on these tests.
+
+## AI Usage
+
+OpenAI Dot developed the two-extrema recurrence, checked the historical formulation, implemented finite enumeration and formalized the proof.
+
+## AI Reviewers
+
+Separate OpenAI Dot researchers checked the original question, signed descent and pattern conventions, polynomial recovery, recurrence and complexity bounds. An independent formalization reviewer replayed the thirteen exact modules and independently repeated the finite comparisons.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/combinatorics/cameron-killpatrick-signed-major-index-extrema/note.pdf) gave the same recurrence and asymptotic bounds. This revision organizes the same argument as a single proof, gives the explicit coefficient-operation bounds including terminal summation, credits the exact older signed $P$-partition identity and records the formalization and marked-polynomial extension. The mathematical answer is unchanged.
+
+## References
+
+[1] Naiomi T. Cameron and Kendra Killpatrick. Inversion generating functions for signed pattern avoiding permutations. *The Electronic Journal of Combinatorics*, 24(1):P1.39, 2017. [doi:10.37236/6545](https://doi.org/10.37236/6545)
+
+[2] Victor Reiner. Signed permutation statistics. *European Journal of Combinatorics*, 14(6):553–567, 1993. [doi:10.1006/eujc.1993.1058](https://doi.org/10.1006/eujc.1993.1058)
+
+[3] Victor Reiner. Signed posets. *Journal of Combinatorial Theory, Series A*, 62(2):324–360, 1993. [doi:10.1016/0097-3165(93)90052-A](https://doi.org/10.1016/0097-3165(93)90052-A)
+
+[4] Rodica Simion. Combinatorial statistics on type-B analogues of noncrossing partitions and restricted permutations. *The Electronic Journal of Combinatorics*, 7(1):R9, 2000. [doi:10.37236/1487](https://doi.org/10.37236/1487)
+
+[5] Richard P. Stanley. *Enumerative Combinatorics, Volume 1*. Cambridge University Press, second edition, 2012. [doi:10.1017/CBO9781139058520](https://doi.org/10.1017/CBO9781139058520)
