@@ -1,106 +1,278 @@
 # No semi-Kelley intermediate hyperspace for the doubled spiral (2021)
 
-Alexey Kravatskiy
+Alexey Kravatskiy  
+Research led by OpenAI Dot  
+First published 29 December 2026; revised 1 January 2027.  
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/), Note 2264.
 
-## Original questions and definitions
+## Abstract
 
-[Chacón-Tirado and López (2021), Questions 4.4 and 4.7, p. 256](https://www.fcfm.buap.mx/assets/docs/publicaciones/articulos/mat/ChaconTirado-et_al-2021.pdf#page=17), [DOI 10.25071/a3aeb521](https://doi.org/10.25071/a3aeb521), ask whether every Kelley continuum X admits a semi-Kelley continuum H(X) with C(X) ⊆ H(X) ⊆ 2^X, and whether the full hyperspace 2^X of the specified 2017 example is semi-Kelley. Theorem 4.2 of their paper had established that existence of such an intermediate semi-Kelley space implies that X is Kelley.
+We prove that the answers to Questions 4.4 and 4.7 of Chacón-Tirado and López (2021) are negative: for the doubled-spiral Kelley continuum $X$ of Castañeda-Alvarado and Vidal-Escobar, no continuum between its subcontinuum hyperspace $C(X)$ and its full hyperspace $2^X$ is semi-Kelley. A continuous angular center traps connected families of arbitrary compact sets in one winding class, giving two incomparable maximal limit continua that persist in every intermediate hyperspace.
 
-Here a continuum is a nondegenerate compact connected Hausdorff space. The Vietoris hyperspace 2^X consists of nonempty closed sets, and C(X) of connected members, including singletons. A compact metric continuum is Kelley if, for every sequence p_j→p and subcontinuum A containing p, there are subcontinua A_j containing p_j converging to A in the Hausdorff metric.
+A continuum is a nondegenerate compact connected Hausdorff space. Write $2^X$ for its Vietoris hyperspace of nonempty closed subsets and $C(X)$ for the connected members, including singletons. A compact metric continuum $X$ has the property of Kelley if, whenever $p_j\to p$ in $X$ and $A\in C(X)$ contains $p$, there exist $A_j\in C(X)$ containing $p_j$ and converging to $A$ in the Hausdorff metric.
 
-The [source's Definitions 3.1 and 3.15, pp. 246 and 250](https://www.fcfm.buap.mx/assets/docs/publicaciones/articulos/mat/ChaconTirado-et_al-2021.pdf#page=7) use the following exact criterion. For any open U⊂C(Y), let F(U)={D∈C(Y): D⊆E for some E∈U}. A subcontinuum M⊆K∈C(Y) is a Hausdorff maximal limit continuum in K if, for each L∈C(Y) with M⊊L⊆K, some open neighborhood U of L in C(Y) has F(U) not a neighborhood of M. The continuum Y is semi-Kelley when any two such maximal limit continua in a single K are comparable by inclusion.
+Chacón-Tirado and López [2, p. 256] asked the following two questions.
 
-## Theorem
+> Does every Kelley continuum $X$ admit a semi-Kelley continuum $H$ with $C(X)\subseteq H\subseteq 2^X$? Is $2^X$ semi-Kelley for the particular continuum $X$ of Castañeda-Alvarado and Vidal-Escobar [1, Example 2.1]? [Chacón-Tirado and López (2021), Questions 4.4 and 4.7, p. 256](https://www.fcfm.buap.mx/assets/docs/publicaciones/articulos/mat/ChaconTirado-et_al-2021.pdf#page=17) [2] (paraphrased).
 
-Let X be exactly the continuum in Castañeda-Alvarado–Vidal-Escobar 2017 Example2.1. Then X has the property of Kelley, and **every** continuum Y satisfying C(X) ⊆ Y ⊆ 2^X, with the inherited Vietoris topology, fails the property of semi-Kelley. In particular this holds also for either endpoint. Thus the counterexample works regardless of whether the source's inclusion signs are interpreted strictly or non-strictly.
+Their Theorem 4.2 establishes the converse implication: a semi-Kelley intermediate continuum can exist only if $X$ is Kelley.
 
-## Proof
+We recall their exact definition of semi-Kelley. Let $Y$ be a continuum. For $U\subset C(Y)$ open, put
 
-Write points in polar coordinates, and angles modulo 2π unless an unwrapped parameter is explicitly used. The continuum of [Castañeda-Alvarado and Vidal-Escobar, Example 2.1, p. 361](https://cmuc.karlin.mff.cuni.cz/pdf/cmuc1703/castaned.pdf#page=3) consists of:
-- limit circles R={r=1} and S={r=3};
-- outer-side circles R_m={r=1+1/(2πm)} and S_m={r=3−1/(2πm)}, m≥1;
-- four spirals P_R(t)=(1+1/t,t), I_R(t)=(1−1/t,t), P_S(t)=(3−1/t,t), I_S(t)=(3+1/t,t), t≥2π, where P denotes the spiral toward the intervening annulus, I the opposite spiral;
-- the joining arc Λ between p_1=(1+1/(2π),0) and q_1=(3−1/(2π),0), whose radial coordinate varies between the endpoint radii, meeting the two copies only at these endpoints. Explicitly it is the source's polar arc r=3−1/(2π)+(1−2π)φ/(2π²), 0≤φ≤2π. All other components of the first copy have radius ≤1+1/(2π), and all of the second have radius ≥3−1/(2π).
-This is precisely that example, whose Kelley property is established in [Theorem 2.2(1), pp. 363–364](https://cmuc.karlin.mff.cuni.cz/pdf/cmuc1703/castaned.pdf#page=5) of the 2017 paper. Reflection of the radial coordinate r↦4−r interchanges the R and S structures. The joining arc need not be invariant; its only properties used below are those just stated.
+$$
+F(U)=\{D\in C(Y): D\subseteq E
+                         \ \text{for some } E\in U\}.
+$$
 
-Use the Euclidean metric on X, the induced Hausdorff metric d_H on 2^X and its restriction to Y, and the next Hausdorff metric D_H on C(Y). All are compact metric where appropriate. Denote by θ:X→S¹ the ordinary continuous angular map (no origin belongs to X). Equip S¹ with angular distance in [0,π]. Fix ℓ=π/6 and η=ℓ/10. The argument works with any positive ℓ sufficiently less than π.
+A subcontinuum $M\subseteq K$ of a subcontinuum $K$ of $Y$ is a *Hausdorff maximal limit continuum in $K$* if, for every $L\in C(Y)$ with $M\subsetneq L\subseteq K$, there is an open neighborhood $U$ of $L$ in $C(Y)$ for which $F(U)$ is not a neighborhood of $M$ in $C(Y)$. The continuum $Y$ is semi-Kelley if any two Hausdorff maximal limit continua in any one $K\in C(Y)$ are comparable by inclusion [2, pp. 245--246 and 250, Definitions 3.1 and 3.15].
 
-### 1. A continuum of small arcs
+**Theorem 1.**
 
-Let M_R be the continuum of all circular arcs of R whose angle intervals are [a,a+ℓ], 0≤a≤2π−ℓ. It is the continuous image of that closed interval in C(X); it is nondegenerate and has no element crossing angle 0 in its interior.
+Let $X$ be the continuum of Castañeda-Alvarado and Vidal-Escobar [1, Example 2.1]. Then $X$ is Kelley and every continuum $Y$ with
 
-For every m define the families A_m and B_m, each parametrized by 0≤a≤2π−ℓ:
-A_m(a) = {(1+1/(2πm), v): a≤v≤a+ℓ};
-B_m(a) = {P_R(t): 2πm+a≤t≤2πm+a+ℓ}.
-Both are compact connected families of subcontinua of X. Their angular projections are precisely the length-ℓ arcs in the parameter interval. They converge uniformly in a to the corresponding M_R(a) as m→∞.
+$$
+C(X)\subseteq Y\subseteq 2^X
+$$
 
-At a=0, A_m(0) and B_m(0) meet at p_m=(1+1/(2πm),0). At a=2π−ℓ, B_m(a) and A_{m+1}(a) meet at p_{m+1}. For each pair E,F just listed, join E to F in C(X) through their union using a path of subcontinua: add increasing initial portions of F starting from the shared endpoint while retaining E, then shrink E toward that endpoint while retaining F. (These are ordinary arc-parameter restrictions, all continuous in d_H.) Every member lies in E∪F and contains at least one of E,F. Its angular projection is exactly the same interval [0,ℓ] or [2π−ℓ,2π] shared by the two endpoint arcs. No connectedness beyond this pairwise construction is assumed.
+fails the property of semi-Kelley.
 
-Let K_R be the closure of the union of all A_m,B_m and these two joining paths for every m. The union is connected: the successive chain A_1→B_1→A_2→B_2→... connects its families. Its closure is compact connected in C(X). Finite portions of the chain are compact. As m→∞, all the A_m and B_m converge uniformly to the corresponding limit family, and each joining path converges uniformly to the common endpoint arc of M_R because its points lie in E∪F and contain E or F. Thus the closure adds exactly M_R. Every member in K_R projects by θ onto an angular interval [a,a+ℓ] in [0,2π]; every member not in M_R lies entirely at radii strictly greater than 1. In particular K_R∩2^R=M_R.
+In particular the result covers strict intermediate hyperspaces as well as both endpoints. It answers Questions 4.4 and 4.7 negatively.
 
-Repeat at S, replacing 1+1/t by 3−1/t, to obtain K_S with limit M_S (= identical angular arc family on S) and K_S∩2^S=M_S. Every member of K_S lies at radius near 3 (≥3−1/(2π)); all family projections have same form [a,a+ℓ].
+## The doubled spiral and a continuum of small arcs
 
-A_1(0) at R and its counterpart A'_1(0) at S contain p_1 and q_1 respectively. Their union with Λ is a continuum J in the closed intervening annulus 1+1/(2π)≤r≤3−1/(2π). Join these two member continua to one another via J using order arcs, or explicitly via paths expanding along Λ and the two terminal arcs and then shrinking in reverse. This gives a compact connected family K_0 contained in C(J) intersecting K_R and K_S. The standard order-arc theorem (also stated in [the 2021 source, Theorem 2.2, pp. 243–244](https://www.fcfm.buap.mx/assets/docs/publicaciones/articulos/mat/ChaconTirado-et_al-2021.pdf#page=4)) suffices: for nested compact metric continua, the hyperspace has a continuous inclusion-increasing arc between them. We only need existence for these finite unions of arcs.
+In polar coordinates $(r,\varphi)$ with angles understood modulo $2\pi$, the specified example [1, p. 361] consists of the following circles, four spirals, and joining arc. Put
 
-Set K=K_R∪K_0∪K_S. This is a compact connected nondegenerate subset of C(X), hence a subcontinuum of any intermediate Y. All elements of K_0 lie at distance bounded positively from both R and S in X. K∩2^R=M_R and K∩2^S=M_S. In particular M_R,M_S are disjoint subcontinua of K. Moreover K\K_R⊂K_0∪K_S, whose members all lie radially bounded away from R; analogous statement at S.
+$$
+\begin{aligned}
+ R&=\{r=1\}, & S&=\{r=3\},\\
+ R_m&=\{r=1+(2\pi m)^{-1}\}, & S_m&=\{r=3-(2\pi m)^{-1}\}
+\end{aligned}
+\qquad(m\geq1).
+$$
 
-### 2. An angular center for arbitrary compact sets
+For an unwrapped parameter $t\geq2\pi$ define
 
-An elementary lemma in angular distance. If E is a nonempty compact subset of S¹ having Hausdorff distance less than η from some full angular arc [a,a+ℓ] with 0≤a≤2π−ℓ, then there is a unique shortest closed circular arc containing E, of length at most ℓ+2η<π. To see it, lift E into the real interval [a−η,a+ℓ+η], of length less than π. Its minimum u and maximum v satisfy |u−a|≤η and |v−(a+ℓ)|≤η (closeness to the two endpoints). Therefore v−u≥ℓ−2η>0. The arc [u,v] is the unique shortest enclosing arc: u,v themselves lie in E, and the shorter circular arc between them is uniquely determined since their separation is strictly between 0 and π. Its midpoint c modulo 2π satisfies
-a+ℓ/2−η ≤ c ≤ a+ℓ/2+η
-in this lift. In particular the midpoint has a unique representative c(E) in [ℓ/2−η,2π−ℓ/2+η] ⊂ (0,2π).
+$$
+\begin{array}{ll}
+ P_R(t)=(1+1/t,t), & I_R(t)=(1-1/t,t),\\
+ P_S(t)=(3-1/t,t), & I_S(t)=(3+1/t,t).
+\end{array}
+$$
 
-The midpoint depends continuously on E within the indicated class of compacta. Indeed, around any E use a fixed open coordinate arc of length less than π containing its unique shortest arc, enlarging slightly if necessary. All sufficiently close E' in the class lie in that coordinate arc; their extrema in the coordinate are continuous in Hausdorff distance, and the midpoint representative avoids the cut angle 0. This proves continuity also if the angle support itself straddles the cut. For every e∈E the circular distance from e to c(E) is at most (ℓ+2η)/2<π/2. This lemma applies to disconnected E just as to intervals.
+The joining arc $\Lambda$ is given by
 
-### 3. Clopen winding classes near K on the inner R spiral
+$$
+r=3-\frac{1}{2\pi}+\frac{1-2\pi}{2\pi^2}\varphi,
+ \qquad 0\leq\varphi\leq2\pi.
+$$
 
-Choose a positive number ε<1/(8π). For large integers n the compact interval of the inner spiral
-J_n={I_R(t): 2πn−π ≤ t ≤ 2π(n+1)+π}
-lies at Euclidean distance less than ε from R, since its radial difference is 1/t. Take n so large that the lower endpoint exceeds 2π. Its relative interior (the open t interval) is open in X: radius r<1 in X consists solely of I_R, and on that spiral t=1/(1−r) is a continuous coordinate. The same assertion holds with r>3 for I_S.
+We write $X$ for the union of all these sets. Thus $\Lambda$ joins $q_1=(3-1/(2\pi),0)$ to $p_1=(1+1/(2\pi),0)$ and is contained in the closed annulus with those two radii. Its interior meets neither spiral-and-circle structure. The radial reflection $r\mapsto4-r$ interchanges those two structures. Theorem 2.2(1) of [1] proves that this $X$ is Kelley; we use that result.
 
-Choose δ>0 sufficiently small, once for all n, so that:
-(i) δ<1/(8π), and if d_H(B,A)<δ then the angular projections satisfy d_H(θ[B],θ[A])<η; this follows from uniform continuity of θ on compact X;
-(ii) for a compact B contained in J_n for all sufficiently large n, any A∈K with d_H(A,B)<δ lies in K_R. This follows from the uniform radial gap ≥1/(2π) between R and all members of K_0 ∪ K_S, and from B⊂J_n within ε of R. The analogous condition holds for S. Thus for all such B in the open neighborhood
-V={B∈2^X: inf_{A∈K} d_H(B,A)<δ}
-the center c(θ[B]) of §2 is well-defined and continuous in B among B⊂J_n. Write c(B) for this number.
+Equip $X$ with Euclidean distance, $2^X$ with the induced Hausdorff distance $d_{\mathrm H}$, and $C(Y)$ with the Hausdorff distance $D_{\mathrm H}$ induced by $d_{\mathrm H}|_Y$. These metrics generate the corresponding Vietoris topologies. Write $\theta:X\to S^1$ for the continuous angle map, and give $S^1$ its angular distance in $[0,\pi]$. Fix
 
-For every large n define the following subset of V:
-W_n={B∈V: B⊂J_n and, for every point b∈B, |t(b)−2πn−c(B)|<π}.
-This requirement says all points of B have the same winding integer n relative to the center of their angular support. No connectedness requirement is imposed on B.
+$$
+\ell=\pi/6,\qquad \eta=\ell/10.
+$$
 
-**W_n is both closed and open relative to V.** First, every b∈B∈W_n has |t(b)−2πn−c(B)|≤(ℓ+2η)/2<π/2, by the angular-support lemma and the selected unique real lift inside (−π,π). Since 0<c(B)<2π, the entire B lies in the relative interior of J_n, in fact with uniform slack from the band endpoints. Suppose B_j∈W_n converges in d_H to B∈V. Each B_j⊂J_n, which is compact, so B⊂J_n. The angular-center continuity and continuity of t on J_n give for every b∈B the same inequality ≤(ℓ+2η)/2 (choose approximating b_j∈B_j); hence B∈W_n. This proves relative closedness.
+For $a\in[0,2\pi-\ell]$, let $M_R(a)$ be the circular arc of $R$ with angular interval $[a,a+\ell]$. The family
 
-For openness at B∈W_n, the compactum B lies in the open interior of J_n in X. Any sufficiently Hausdorff-close B' lies in that interior, and if B'∈V its angular center is well-defined and close to c(B). The coordinate t is uniformly continuous on J_n. Thus for all b'∈B' the strict inequalities |t(b')−2πn−c(B')|<π persist, using the earlier uniform π/2 slack. This proves openness. Importantly, the proof never treats B as a connected set or as an arc; only the connectedness of a subsequent family of such compacta is needed.
+$$
+M_R=\{M_R(a):0\leq a\leq2\pi-\ell\}
+$$
 
-Now define
-M_{R,n}={ {I_R(t): 2πn+a≤t≤2πn+a+ℓ} : 0≤a≤2π−ℓ }.
-This is a nondegenerate compact connected family in C(X). Its members converge uniformly to the corresponding M_R(a), so D_H(M_{R,n},M_R)→0. For every sufficiently large n it is contained in V, and each of its members lies in J_n and has center c=a+ℓ/2 with |t−2πn−c|≤ℓ/2<π. Hence M_{R,n}⊂W_n.
+is a nondegenerate subcontinuum of $C(X)$. Define two similar families $A_m$ and $B_m$, with the same parameter interval:
 
-Every connected subset D of V meeting M_{R,n} is contained in W_n: otherwise the nonempty intersection D∩W_n and its complement in D give a separation. In particular every subcontinuum of Y contained in V and containing M_{R,n} is trapped on the bounded nth inner spiral strip. For all its members B we have B⊂J_n, so
-d_H(B,θ_R[B]) ≤ sup_{t≥2πn−π} 1/t →0
-uniformly, where θ_R maps each point to the point of R with the same angle. The map is used only for this distance estimate. Thus any limit of such trapped families lies in 2^R (each individual limit element does). The analogous construction at S gives disjoint families M_{S,n}→M_S and likewise a clopen trap converging toward 2^S.
+$$
+\begin{aligned}
+ A_m(a)&=\{(1+1/(2\pi m),v):a\leq v\leq a+\ell\},\\
+ B_m(a)&=\{P_R(t):2\pi m+a\leq t\leq2\pi m+a+\ell\}.
+\end{aligned}
+$$
 
-### 4. Exact Hausdorff maximality in each intermediate Y
+Each is a compact connected family of subcontinua, and both converge uniformly in $a$ to $M_R(a)$. All members have the same angular projections as the corresponding members of $M_R$.
 
-Fix any continuum Y with C(X)⊆Y⊆2^X. Every M_{R,n} and K is a subcontinuum of Y. Let L be a subcontinuum of K strictly containing M_R. It contains some B∈L\M_R. Since K∩2^R=M_R, B is not contained in R; choose b∈B\R, and let d=dist(b,R)>0.
+Let $p_m=(1+1/(2\pi m),0)$. There are two links between successive families:
 
-Let U be the open D_H-ball in C(Y) about L, of radius less than min(δ/2,d/4). If D∈U then every member of D is within δ/2 of some member of L⊂K, hence D⊂V. Also there is a member B'∈D with d_H(B,B')<d/4. For sufficiently large n, if such D contained M_{R,n}, connectedness and the clopen trap imply every member of D, including B', lies entirely in J_n; all points in J_n have distance <d/4 from R. But b has distance d from R, so dist(b,B')>3d/4, contrary to d_H(B,B')<d/4. Consequently, for every sufficiently large n, no D∈U contains M_{R,n}. Since M_{R,n}→M_R in C(Y), the set F(U) in Definition 3.1 is not a neighborhood of M_R. This proves directly that M_R is a Hausdorff maximal limit continuum in K. 
+$$
+A_m(0)\cap B_m(0)=\{p_m\},\qquad
+ B_m(2\pi-\ell)\cap A_{m+1}(2\pi-\ell)=\{p_{m+1}\}.
+$$
 
-The same proof with S gives M_S Hausdorff maximal in K. They are nonempty disjoint, hence incomparable. Definition 3.15 proves Y not semi-Kelley. The proof holds unchanged if Y=C(X), if Y=2^X, or any intermediate continuum, proving the theorem and both precise original negative answers.
+For either linked pair $E,F$, connect the two points $E,F$ of $C(X)$ by the following path. First enlarge $E$ by adding increasing subarcs of $F$ from the common endpoint, until reaching $E\cup F$. Then shrink $E$ to the common endpoint, retaining all of $F$. Every intermediate continuum is contained in $E\cup F$ and contains one of the full arcs $E,F$. The path is Hausdorff continuous and its angular projection is constant: $[0,\ell]$ for the first link and $[2\pi-\ell,2\pi]$ for the second.
 
+Let $K_R$ be the closure in $C(X)$ of the union of the families $A_m,B_m$ and all their links. The chain
+
+$$
+A_1\longrightarrow B_1\longrightarrow
+                    A_2\longrightarrow B_2\longrightarrow\cdots
+$$
+
+makes the union connected. The closure adds exactly $M_R$: each finite portion is compact, and as $m\to\infty$ the families converge uniformly to the corresponding members of $M_R$ while the links converge uniformly to its endpoint members. For the latter assertion, every member of a link has the specified full angular interval and lies within the union of the two arcs, whose radial differences from $R$ tend uniformly to zero. Hence $K_R$ is a continuum and
+
+$$
+K_R\cap 2^R=M_R.
+\tag{1}
+$$
+
+Every member of $K_R$ projects by $\theta$ onto some $[a,a+\ell]$, $0\leq a\leq2\pi-\ell$.
+
+Repeat this construction with $S,S_m,P_S$ to get $K_S$ and $M_S$, where $K_S\cap 2^S=M_S$. Connect $A_1(0)$ to the joining arc $\Lambda$ by the same grow-and-shrink path as before, using their common endpoint $p_1$. Similarly connect the counterpart on $S_1$ to $\Lambda$ at $q_1$. Both paths contain the point $\Lambda$ of $C(X)$, so their union is a compact connected family $K_0$, every member of which is contained in the closed annulus between radii $1+1/(2\pi)$ and $3-1/(2\pi)$.
+
+Set
+
+$$
+K=K_R\cup K_0\cup K_S .
+\tag{2}
+$$
+
+By construction $K$ is a subcontinuum of $C(X)$, hence also of any $Y$ in Theorem 1. Its two subcontinua $M_R,M_S$ are disjoint, and
+
+$$
+K\cap2^R=M_R,\qquad K\cap2^S=M_S .
+$$
+
+Moreover, every member of $K_0\cup K_S$ has all its points at distance at least $1/(2\pi)$ from $R$. The analogous separation holds at $S$.
+
+## An angular center for compact sets
+
+**Lemma 1.**
+
+Let $E\subset S^1$ be nonempty and compact, and suppose its angular Hausdorff distance from some full arc $[a,a+\ell]$, with $0\leq a\leq2\pi-\ell$, is less than $\eta$. Then the shortest closed circular arc containing $E$ is unique and has length at most $\ell+2\eta$. The midpoint of that arc has a unique representative
+
+$$
+c(E)\in [\ell/2-\eta,2\pi-\ell/2+\eta]\subset(0,2\pi).
+$$
+
+On the class of compact sets in this assertion, $c(E)$ is continuous in the Hausdorff metric.
+
+*Proof.* Lift $E$ to the real coordinate interval $[a-\eta,a+\ell+\eta]$, of length less than $\pi$. Its extrema $u,v$ obey
+
+$$
+|u-a|\leq\eta,\qquad |v-a-\ell|\leq\eta.
+$$
+
+Indeed, all its points are within $\eta$ of the full arc and its points approach each endpoint within $\eta$. In particular $0<\ell-2\eta\leq v-u\leq\ell+2\eta<\pi$. Any circular arc containing $E$ must contain these two extrema. The unique shorter arc from $u$ to $v$ already contains all of $E$, so it is the unique shortest enclosing arc. Its midpoint lies within $\eta$ of $a+\ell/2$, which proves the asserted range of its representative.
+
+Around any fixed $E$ in the class, choose an open coordinate arc of length less than $\pi$ containing the shortest enclosing arc in its interior. All sufficiently Hausdorff-close compact sets $E'$ lie in this coordinate arc. Their coordinate extrema vary continuously, as does their midpoint modulo $2\pi$. The specified midpoint representative stays away from $0$ and $2\pi$, hence also varies continuously as a real number. This applies even when the point sets themselves straddle the cut at angle zero. □
+
+In particular, for every $e\in E$ its angular distance from $c(E)$ is at most $(\ell+2\eta)/2<\pi/2$. Notice that the lemma makes no assumption that $E$ is connected.
+
+## A clopen winding class
+
+We treat the inner spiral $I_R$; the argument for $I_S$ is the radial reflection of this one. For each sufficiently large positive integer $n$ take the compact spiral strip
+
+$$
+J_n=\{I_R(t):2\pi n-\pi\leq t\leq 2\pi(n+1)+\pi\}.
+$$
+
+Its open parameter interval is open in $X$, since the part of $X$ of radius less than $1$ belongs only to $I_R$, and $t=1/(1-r)$ is a continuous coordinate there. All points of $J_n$ lie within distance $(2\pi n-\pi)^{-1}$ of $R$.
+
+Choose $0<\delta<1/(8\pi)$ so small that
+
+$$
+d_{\mathrm H}(A,B)<\delta \quad\Longrightarrow\quad
+    d_{\mathrm H}^{S^1}(\theta[A],\theta[B])<\eta
+$$
+
+for nonempty compact sets $A,B\subset X$. Such a choice is possible by uniform continuity of $\theta$. Let
+
+$$
+V=\{B\in2^X:d_{\mathrm H}(B,A)<\delta
+                         \text{ for some } A\in K\}.
+$$
+
+For all large $n$, if $B\subseteq J_n$ and $B\in V$, a member $A\in K$ with $d_{\mathrm H}(A,B)<\delta$ must belong to $K_R$. Indeed, all points of $B$ have distance less than $1/(8\pi)$ from $R$, whereas all points of every member of $K_0\cup K_S$ have distance at least $1/(2\pi)$ from $R$. The angular center $c(B):=c(\theta[B])$ from Lemma 1 is therefore well-defined and continuous on the subspace of such $B$.
+
+Define
+
+$$
+W_n=\{B\in V: B\subseteq J_n,\ 
+                  |t(b)-2\pi n-c(B)|<\pi\ \text{for every }b\in B\}.
+\tag{3}
+$$
+
+Here $t(b)$ is the unwrapped coordinate of $b$ on $I_R$. Thus all elements $b$ of any member $B$ of $W_n$ have the same winding integer relative to the center of the angular support of $B$.
+
+**Lemma 2.**
+
+For every sufficiently large $n$, the set $W_n$ is both open and closed relative to $V$.
+
+*Proof.* For $B\in W_n$, the signed difference in (3) is in $(-\pi,\pi)$, so its absolute value equals the angular distance from $\theta(b)$ to $c(B)$. Lemma 1 improves the inequality to
+
+$$
+|t(b)-2\pi n-c(B)|\leq (\ell+2\eta)/2<\pi/2 .
+\tag{4}
+$$
+
+Since $0<c(B)<2\pi$, all points of $B$ lie in the open parameter interval of $J_n$.
+
+If $B_j\in W_n$ converge to $B\in V$, compactness of $J_n$ gives $B\subseteq J_n$. Continuity of the center and of $t$ on $J_n$, together with (4), proves that the same improved inequality holds for every $b\in B$: approximate $b$ by points of $B_j$ and pass to the limit. In particular $B\in W_n$, giving relative closedness.
+
+For openness, fix $B\in W_n$. Compactness of $B$ inside the open parameter interval of $J_n$ implies that every sufficiently Hausdorff-close $B'\in V$ is contained in that interval. The coordinate $t$ is uniformly continuous on $J_n$, and the center is continuous there on the indicated class of compact sets. The strict inequality in (3) therefore persists for every $b'\in B'$ by the uniform slack in (4). Thus $W_n$ is relatively open. □
+
+Define another family of subcontinua, now on the opposite spiral:
+
+$$
+M_{R,n}=\bigl\{\{I_R(t):2\pi n+a\leq t\leq2\pi n+a+\ell\}
+                           :0\leq a\leq2\pi-\ell\bigr\}.
+$$
+
+It is a compact connected family in $C(X)$ and converges to $M_R$ in $D_{\mathrm H}$, by uniform radial convergence. For all sufficiently large $n$, it lies in $V$ and in $W_n$, since the center of each indicated arc is $a+\ell/2$. Lemma 2 implies that
+
+$$
+\text{every connected subset }D\subseteq V
+          \text{ meeting }M_{R,n}\text{ is contained in }W_n .
+\tag{5}
+$$
+
+In particular every such continuum meeting $M_{R,n}$ is trapped on the bounded $n$th strip and all its individual members are contained in $J_n$. This is the step that allows disconnected members of $2^X$: we impose connectedness on the family $D$, not on its individual compact sets. The reflected families $M_{S,n}\to M_S$ have the same property with strips converging toward $S$.
+
+## Maximality in every intermediate hyperspace
+
+*Proof of Theorem 1.* Fix a continuum $Y$ with $C(X)\subseteq Y\subseteq2^X$. The families $M_R$, $M_{R,n}$, $M_S$, $M_{S,n}$ and $K$ are all subcontinua of $Y$.
+
+Let $L\in C(Y)$ with $M_R\subsetneq L\subseteq K$. There is an element $B\in L\setminus M_R$. Since $K\cap2^R=M_R$, pick a point $b\in B\setminus R$ and put $d=\operatorname{dist}(b,R)>0$. Let $U$ be the open $D_{\mathrm H}$-ball about $L$ in $C(Y)$ of radius less than $\min(\delta/2,d/4)$. If $D\in U$, two facts follow: every member of $D$ is within $\delta$ of some member of $K$, so $D\subset V$; and some member $B'\in D$ satisfies $d_{\mathrm H}(B',B)<d/4$.
+
+For all sufficiently large $n$, suppose that $D$ also contains $M_{R,n}$. Since $D$ is connected and $M_{R,n}\subseteq W_n$, (5) gives $D\subseteq W_n$. Every point of each of its members then has distance less than $d/4$ from $R$. This applies to the member $B'$ and gives $\operatorname{dist}(b,B')\geq 3d/4$, contradicting $d_{\mathrm H}(B',B)<d/4$.
+
+Thus, for every sufficiently large $n$, no $D\in U$ contains $M_{R,n}$. Because $M_{R,n}\to M_R$ in $C(Y)$, the set $F(U)$ is not a neighborhood of $M_R$. This proves that $M_R$ is a Hausdorff maximal limit continuum in $K$, according to the definition above. The reflected argument shows that $M_S$ is another one. They are nonempty and disjoint, so they are not comparable by inclusion. Hence $Y$ is not semi-Kelley. □
 
 ## Related work and scope
 
-The circle-and-spiral construction is credited to the Charatoniks' [*Property of Kelley for the cartesian products and hyperspaces* (2008; electronically published 25 September 2007)](https://doi.org/10.1090/S0002-9939-07-08650-9). The article concerns ordinary Kelley failure, and [the institutional record](https://scholarsmine.mst.edu/math_stat_facwork/647/) confirms its abstract. The full binary was not accessible; the indexed primary text and the explicit reference [4] at the start of [the 2017 Example 2.1](https://cmuc.karlin.mff.cuni.cz/pdf/cmuc1703/castaned.pdf#page=3) establish the attribution.
+The circle-and-spiral geometry originates in the work of J. J. and W. J. Charatonik [4], electronically published in 2007, which concerns failure of the ordinary Kelley property for products and hyperspaces. Castañeda-Alvarado and Vidal-Escobar explicitly use this precursor in their 2017 Example 2.1. Their Theorem 2.2 proves the Kelley property of the specified $X$ and the failure of semi-Kelley for $C(X)$, for $X\times[0,1]$, and for small Whitney levels. The chain of arc families simplifies their Whitney-level construction by using fixed angular lengths.
 
-The Charatoniks' [1998 Example 4.3, pp. 81–82](http://topology.nipissingu.ca/tp/reprints/v23/tp23106.pdf#page=15) already supplies a different Kelley continuum whose full hyperspace is not semi-Kelley; its witnesses are disconnected pairs from oppositely winding spirals and need not lie in every intermediate hyperspace containing C(X). [Castañeda-Alvarado and Vidal-Escobar (2017), Theorem 2.2](https://cmuc.karlin.mff.cuni.cz/pdf/cmuc1703/castaned.pdf#page=5) supply the exact doubled example, its Kelley property, its non-semi-Kelley subcontinuum hyperspace, and the earlier Whitney-level chain. [Illanes (2021), Theorem 2.1](https://doi.org/10.4064/cm8053-11-2019) gives an equivalent non-semi-Kelley criterion via components of closures of neighborhoods; the proof above uses the original Hausdorff maximal-limit-continuum definition directly.
+An earlier example of the Charatoniks [3, Example 4.3, pp. 81--82] already gives a different Kelley continuum whose $2^X$ is not semi-Kelley. In that construction the witnesses in the full hyperspace are disconnected pairs from oppositely winding spirals, and they need not belong to an arbitrary intermediate hyperspace containing $C(X)$. The existence of some Kelley continuum with non-semi-Kelley full hyperspace is therefore not new. Illanes [5, Theorem 2.1] gives a general equivalent criterion for failure of semi-Kelley using components of the closure of a neighborhood. The proof here uses the definition in [2] directly.
 
-The contribution is the clopen winding trap on all nonempty compact sets, with witness families in C(X). It resolves the one linked Q4.4/Q4.7 family for the specified 2017 continuum, including both endpoints and every intermediate continuum. It does not settle the general Questions 4.5 or 4.6 or claim priority for a Kelley continuum whose full hyperspace is not semi-Kelley in general.
+The contribution is the clopen winding class of arbitrary compact sets, with witness families entirely in $C(X)$, for the *specified* 2017 example. This gives one counterexample simultaneously for every intermediate continuum and answers both questions on p. 256 of [2]. The more general implication questions 4.5 and 4.6 in that paper are not settled by this example. Lucas Wiman and Claude, in the [Topology by Example formalization](https://github.com/DRMacIver/topology-by-example/blob/2d12be5b6ff849c62dff873fc34ffec5d8d9a1bd/lean/TopologyByExample/OpenProblems/Solutions/KelleySpiral/Product.lean) (9 December 2026), treat the doubled spiral with a straight joining arc and a clopen strip obstruction for its product with an interval. Their result addresses the earlier product question rather than these hyperspace questions. They also [formalize the Kelley property of their model](https://github.com/DRMacIver/topology-by-example/blob/2d12be5b6ff849c62dff873fc34ffec5d8d9a1bd/lean/TopologyByExample/OpenProblems/Solutions/KelleySpiral/Kelley.lean#L74). We inspected these sources but did not replay them. The difference here is the angular center on arbitrary compact subsets, not the original spiral geometry.
+
+## Verification
+
+The independently replayed [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/4f442e78e592cddc861e846127f94a5d5877fbfd/results/analysis-and-dynamical-systems/chacon-tirado-lopez-semi-kelley-intermediate-hyperspaces/lean) verifies the exact Euclidean realization, the Vietoris hyperspaces and inclusion transport, all connected arc families and the clopen winding trap (using turns rather than radians), and the negative conclusion for every intermediate hyperspace. The sole established input is the Kelley property of the specified example, [1, Theorem 2.2(1), p. 363], expressed as the sequential Kelley property and related to the open-neighborhood definition in the formalization. Question 4.7 and the failure of semi-Kelley for every intermediate hyperspace are checked without that input. All seventeen modules were independently replayed.
 
 ## AI Usage
 
-An OpenAI research agent derived the fixed-angle chain and clopen winding-class argument, checked the historical questions, and investigated the related literature.
+OpenAI Dot derived the fixed-angle chain and clopen winding-class argument, checked the historical questions, and investigated the related literature.
 
 ## AI Reviewers
 
-Two independent OpenAI Dot agents checked the mathematical proof, precise source formulations and geometry, and relevant literature. The second review was blind to the first review's verdict. No Lean formalization is claimed.
+Two independent OpenAI Dot agents checked the complete proof, the precise primary-source definitions and geometry, and relevant prior work; the second review was conducted without access to the first review's verdict. An independent formalization reviewer also replayed all seventeen exact Lean modules and checked the sole explicit classical theorem input.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/b8686af6b61832360890a8defcd80aa909639fab/results/analysis-and-dynamical-systems/chacon-tirado-lopez-semi-kelley-intermediate-hyperspaces/note.pdf) used order arcs to construct the middle bridge. We now use the same explicit grow-and-shrink links as in the other parts of the construction and record the precise formal verification and prior scope. The conclusions are unchanged.
+
+## References
+
+[1] Enrique Castañeda-Alvarado and Ivon Vidal-Escobar. Property of being semi-Kelley for the cartesian products and hyperspaces. *Commentationes Mathematicae Universitatis Carolinae*, 58(3):359–369, 2017.  
+[doi:10.14712/1213-7243.2015.217](https://doi.org/10.14712/1213-7243.2015.217)
+
+[2] Mauricio Chacón-Tirado and María de J. López. The property of semi-Kelley for Hausdorff continua. *Topology Proceedings*, 58:241–263, 2021.  
+[doi:10.25071/a3aeb521](https://doi.org/10.25071/a3aeb521)
+
+[3] Janusz J. Charatonik and Włodzimierz J. Charatonik. [A weaker form of the property of Kelley](https://topology.nipissingu.ca/tp/reprints/v23/tp23106.pdf). *Topology Proceedings*, 23:69–99, 1998.
+
+[4] Janusz J. Charatonik and Włodzimierz J. Charatonik. Property of Kelley for the cartesian products and hyperspaces. *Proceedings of the American Mathematical Society*, 136(1):341–346, 2008.  
+[doi:10.1090/S0002-9939-07-08650-9](https://doi.org/10.1090/S0002-9939-07-08650-9)
+
+[5] Alejandro Illanes. Semi-Kelley continua. *Colloquium Mathematicum*, 163(1):53–69, 2021.  
+[doi:10.4064/cm8053-11-2019](https://doi.org/10.4064/cm8053-11-2019)
