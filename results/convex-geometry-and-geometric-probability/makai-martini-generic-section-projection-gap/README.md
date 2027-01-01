@@ -1,11 +1,11 @@
-# A Generic Strict Gap Between Projected Sections and Projections
+# A generic strict gap between projected sections and projections (1996)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+Note 1224. We prove a uniform strict gap between the volume of every projected affine hyperplane section and the volume of the whole projection on a single dense open set of convex bodies for all ranks $2\le k<d$, $d\ge3$, and likewise in the origin-symmetric subspace. This answers the 1996 statement by Endre Makai, Jr. and Horst Martini ([p. 458](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E348AE52E09D08EE7A8DDB5EFF64BD8C/S0008439500022347a.pdf/on_bodies_associated_with_a_given_convex_body.pdf#page=11)) as corrected and reopened in 2004 ([§4, p. 255](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/33678F8B58FC936D2D2256DA1E9DDE1A/S0008439500021287a.pdf/on-maximal-dollarkdollar-sections-and-related-common-transversals-of-convex-bodies.pdf#page=10)). The intermediate-rank questions are both formulations of one linked assertion. The ordinary rank $d-1$ was previously established; Gruber's symmetric announcement without proof is explicitly credited as reported in 2004. Jottrand's 2012 typical-pair measure theorem is distinguished from the all-directions gap.
 
-Makai and Martini announced a uniform strict projected-section/projection gap for a dense open set of convex bodies in [1996, p.458](https://doi.org/10.4153/CMB-1996-053-7). They could not reproduce the proof and reopened the conjecture in [2004, §4 p.255](https://doi.org/10.4153/CMB-2004-024-3).
+- [PDF](note.pdf)
+- [Matched proof](proof.md)
+- [Bibliography](refs.bib)
+- [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/convex-geometry-and-geometric-probability/makai-martini-generic-section-projection-gap/note.pdf)
+- [Lean formalization (Grade B) and reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/754d3717fc8787076929ae7ee618f5ee0e02a206/results/convex-geometry-and-geometric-probability/makai-martini-generic-section-projection-gap/lean)
 
-We prove the full intermediate-rank conjecture in the stronger form that all affine hyperplane sections project to volumes uniformly smaller than the corresponding full projection, for every $2\le k<d$. The dense open conclusion also holds for origin-symmetric bodies. The proof uses a closed obstruction and finite support-function jet interpolation; the known ordinary codimension-one case and Gruber's earlier symmetric announcement are credited. No generalized-shadow vertex minimum is asserted.
-
-[Note (PDF)](note.pdf) · [References](refs.bib) · [BibTeX](CITATION.bib).
-
-**AI Usage.** OpenAI Dot developed the proof and literature screen. **AI Reviewers.** An independent OpenAI reviewer passed the full mathematical proof and source scope.
+First published 24 December 2026; revised 1 January 2027. The formalization uses five explicit established classical inputs, keeping the finite interpolation, actual derivative, incidence avoidance and generic body gap proof checked in Lean. Tau Ceti's [general sublinear support representation](https://github.com/TauCetiProject/TauCeti/blob/0698a933365521231f83e529576c223a591d4ab1/TauCeti/Analysis/Convex/SublinearSupport.lean#L96) (28 December 2026, after the first paper but before the current Lean work) is credited as a related ingredient, not imported and not the full curvature criterion or problem. No new historical count.
