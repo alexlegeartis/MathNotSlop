@@ -1,120 +1,143 @@
 # A positive semigroup with a one-dimensional sun-dual quotient (1992)
 
-**Abstract.** Van Neerven asked whether the dual of a Banach lattice, modulo the subspace on which the adjoint of a positive strongly continuous semigroup is strongly continuous, must be either zero or nonseparable. We give a counterexample on the space of convergent sequences using the classical pure death process with entrance at infinity. Its sun-dual consists exactly of the measures assigning zero mass to infinity, so the quotient has dimension one. The semigroup is positive, contractive and preserves constants.
+Note 2232. Alexey Kravatskiy. Research led by OpenAI Dot.
 
-## The question
+First published 29 December 2026; revised 1 January 2027.
 
-Let $E$ be a Banach lattice and $T=(T(t))_{t\ge0}$ a positive strongly continuous semigroup of bounded linear operators on $E$. Following van Neerven ([van Neerven (1992)](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf), Section 1.3, p. 11), its sun-dual is the closed subspace
+**Abstract.** We prove that the sun-dual quotient dichotomy proposed by van Neerven (1992) fails even for positive, constant-preserving contraction semigroups. On the Banach lattice of convergent sequences we construct a strongly continuous semigroup whose sun-dual is precisely the functionals assigning zero mass to infinity. The quotient is one-dimensional and isometric to the scalar field. Our positive averaging operator uses tail indicators, related to van Neerven's summing semigroup.
+
+Let $E$ be a Banach lattice and $T=(T(t))_{t\ge0}$ a positive strongly continuous semigroup on $E$. Its sun-dual is the subspace on which the adjoint is strongly continuous at zero [3, §1.3, p. 11]:
+
 $$
-E^\odot=\{\mu\in E^*: \lim_{t\downarrow0}\|T(t)^*\mu-\mu\|=0\}.
+ E^\odot=\{\mu\in E^*: \lim_{t\downarrow0}\|T(t)^*\mu-\mu\|=0\}.
 $$
-It is the space of strong continuity of the adjoint at time zero. In his dissertation, van Neerven asks:
+
+Van Neerven gives examples of one-dimensional quotients without the positivity assumption, including the summing semigroup on $c_0$ [3, Example 2.3.3, p. 35; Proposition 6.2.1, p. 72]. His dissertation asks, for positive semigroups on Banach lattices,
 
 > Is $E^*/E^\odot$ always either zero or nonseparable?
+>
+> Van Neerven, [Open Problem (3), p. 119](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf#page=126) (1992).
 
-This is Open Problem (3), ([van Neerven (1992)](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf), p. 119), [PDF p. 126](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf#page=126). The first five problems in this section concern positive semigroups on Banach lattices. The author notes the lack of a positive counterexample to the proposed dichotomy.
+We adapt the summing-basis idea so positive averaging preserves constants and removes the mass at infinity at positive times.
 
-**Theorem.**
-Let $K=\mathbb N\cup\{\infty\}$ be the one-point compactification of the positive integers. There exists a positive, constant-preserving, strongly continuous contraction semigroup on $E=C(K)$ such that, under the canonical isometric identification $E^*=\ell^1(K)$,
-$$
- E^\odot=\ell^1(\mathbb N),\qquad E^*/E^\odot\cong\mathbb R.
-$$
-Here $\ell^1(\mathbb N)$ denotes the measures assigning zero mass to $\infty$. Over the complex scalars the same construction gives quotient $\mathbb C$.
+**Theorem 1.**
+Let $K=\mathbb N\cup\{\infty\}$ be the one-point compactification of the nonnegative integers. There is a positive, constant-preserving, strongly continuous contraction semigroup on $E=C(K,\mathbb R)$ with the canonical isometric identification
 
+$$
+ E^*=\ell^1(K),\qquad E^\odot=\ell^1(\mathbb N),\qquad E^*/E^\odot\cong\mathbb R
+$$
 
-## An entrance process on a compact countable space
+isometrically. Over complex scalars the same construction gives quotient $\mathbb C$. All adjoint orbits are continuous at positive times and the quotient operators vanish there. The real lattice is not $\sigma$-Dedekind complete.
 
-The probabilistic ingredient is the block-counting pure death process in Kingman's coalescent ([Kingman (1982)](https://doi.org/10.1016/0304-4149(82)90011-4), pp. 239, 244–246). We use it on the compact state space $K$.
+**Proof.**
+*The semigroup.* Denote the tail indicator of $\{N,N+1,\ldots,\infty\}$ by $e_N$, and put $s_n=e_n-e_{n+1}$, the indicator of the singleton $\{n\}$. They are continuous. We seek $T(t)e_N=e^{-tN}e_N$, so tail decay detects the adjoint's mass at infinity. For $q\in[0,1]$, define at a finite state $m$ (with $q^0=1$)
 
-At each finite state $n\ge2$ take the jump rate $\lambda_n=n(n-1)/2$ to $n-1$; state $1$ is absorbing. Let the random variables $H_n$, $n\ge2$, be mutually independent exponential holding times of means $1/\lambda_n$. Since
 $$
- \sum_{n=2}^\infty \mathbb E H_n=\sum_{n=2}^\infty\frac{2}{n(n-1)}=2,
+(A_q f)(m)=\sum_{k<m}(q^k-q^{k+1})f(k)+q^mf(m).
 $$
-the sum of the $H_n$ is finite almost surely, and each $H_n$ is strictly positive almost surely.
 
-Starting at a finite state $m$, let $X_m(t)$ visit the states $m,m-1,\ldots,1$ successively, spending time $H_n$ at state $n\ge2$ and remaining at $1$ thereafter. Its arrival time at $k\le m$ is
-$$
- A_{m,k}=\sum_{j=k+1}^{m}H_j.
-$$
-In particular $A_{m,m}=0$. For the entrance from infinity define
-$$
- A_{\infty,k}=\sum_{j=k+1}^{\infty}H_j.
-$$
-These times decrease strictly to zero as $k$ increases. Set $X_\infty(0)=\infty$. For $t>0$, let $X_\infty(t)=k\ge2$ when $A_{\infty,k}\le t<A_{\infty,k-1}$, and let $X_\infty(t)=1$ when $t\ge A_{\infty,1}$. Thus the state is finite at every positive time, with right-continuous paths; at time zero, right continuity holds in the compactification topology. All random variables used here are defined by measurable comparisons with the arrival times.
+The nonnegative weights sum to one. If $q<1$, the expression tends as $m\to\infty$ to the absolutely convergent sum $\sum_{k\ge0}(q^k-q^{k+1})f(k)$. For $q=1$ it tends to $f(\infty)$. Define $(A_qf)(\infty)$ by this limit. Thus $A_q$ is a bounded linear operator on $C(K)$, positive for real scalars, constant-preserving and contractive, by the weights and passage to the limit.
 
-For $f\in C(K)$ set
-$$
- (T(t)f)(x)=\mathbb E[f(X_x(t))],\qquad x\in K.
-$$
-These operators are positive, contractive and preserve constants. We check the continuity and semigroup properties directly.
+The finite-coordinate formula satisfies
 
-**Continuity in the initial state.**
-For a finite $m$ put $d_m=A_{\infty,m}$. The arrival times show, on the same probability space, that
 $$
- X_m(t)=X_\infty(t+d_m),\qquad t\ge0.
+(A_q f)(0)=f(0),\qquad
+(A_q f)(m+1)-(A_q f)(m)=q^{m+1}(f(m+1)-f(m)).
 $$
-Since $d_m\to0$ almost surely, right continuity gives $X_m(t)\to X_\infty(t)$ for each fixed $t>0$. Bounded convergence then gives
-$T(t)f(m)\to T(t)f(\infty)$. The finite states are isolated; hence $T(t)f$ is continuous on $K$. At $t=0$ this follows from $T(0)=I$.
 
-**The semigroup law.**
-From a finite initial state the process is a finite-state Markov chain: memorylessness of a holding time and independence of the subsequent holding times imply its Markov property. In particular
-$$
- T(s+t)f(m)=\bigl(T(s)T(t)f\bigr)(m)
- \quad(m\in\mathbb N;\ s,t\ge0).
-$$
-Both sides are continuous on $K$, and $\mathbb N$ is dense in $K$. The equality therefore holds also at $\infty$.
+Consequently $A_qA_r f$ and $A_{qr}f$ have the same initial value and successive differences. They agree at every finite coordinate, and hence at infinity by continuity. Also $A_1=I$. Taking $q=e^{-t}$ now gives a semigroup $T(t)=A_{e^{-t}}$, $t\ge0$, of positive constant-preserving contractions. The same difference identity gives $A_qe_N=q^Ne_N$; in particular $e_0=1$.
 
-**Strong continuity.**
-Given $f\in C(K)$ and $\varepsilon>0$, choose $N\ge2$ such that $|f(n)-f(\infty)|<\varepsilon$ when $n>N$. For a starting state $m>N$ or $m=\infty$, the process remains in this tail until it reaches $N$. Reaching $N$ by time $t$ requires $H_{N+1}\le t$. On the complementary event, the value of $f$ changes from its initial value by at most $2\varepsilon$. It follows that
-$$
- |T(t)f(m)-f(m)|
- \le 2\varepsilon+2\|f\|_\infty(1-e^{-\lambda_{N+1}t})
- \qquad(m>N\text{ or }m=\infty).
-$$
-For $2\le m\le N$ the first jump occurs by time $t$ with probability $1-e^{-\lambda_m t}$, while $1$ never moves. Accordingly, the supremum of $|T(t)f(m)-f(m)|$ over $1\le m\le N$ tends to zero as $t\downarrow0$. Letting first $t\downarrow0$, and then $\varepsilon\downarrow0$, yields
-$$
- \|T(t)f-f\|_\infty\longrightarrow0.
-$$
-The contraction and semigroup properties extend strong continuity to every $t\ge0$. Thus $T$ is a positive strongly continuous contraction semigroup on $C(K)$.
+For every $f\in C(K)$, its truncation
 
-## The sun-dual
+$$
+f^{(N)}=\sum_{n<N} f(n)s_n+f(\infty)e_N
+$$
 
-The Riesz representation theorem identifies $C(K)^*$ with the finite regular Borel measures on $K$, equipped with total variation norm. As $K$ is countable, each such measure has a unique representation
-$$
- \mu=a_\infty\delta_\infty+\sum_{n=1}^{\infty}a_n\delta_n,
- \qquad
- \|\mu\|=|a_\infty|+\sum_{n=1}^\infty |a_n|.
-$$
-Here $\delta_x$ is the unit point mass at $x$.
+agrees with $f$ before $N$ and takes the constant value $f(\infty)$ thereafter. It converges uniformly to $f$, because $f(n)\to f(\infty)$. Each tail has a norm-continuous orbit, and $s_n=e_n-e_{n+1}$, so every $f^{(N)}$ does also. The uniform contraction estimate
 
-By the definition of $T(t)$, $T(t)^*\delta_x$ is the distribution of $X_x(t)$. For $n\ge2$ the probability of remaining at $n$ until time $t$ is $e^{-\lambda_n t}$, so
 $$
- \|T(t)^*\delta_n-\delta_n\|=2(1-e^{-\lambda_n t})\longrightarrow0.
+\|T(t)f-T(u)f\|
+ \le 2\|f-f^{(N)}\|+\|T(t)f^{(N)}-T(u)f^{(N)}\|
 $$
-For $n=1$ the difference is zero. Every finitely supported measure on $\mathbb N$ consequently belongs to $E^\odot$. The space $E^\odot$ is norm-closed: for $\mu_j\to\mu$ with $\mu_j\in E^\odot$,
-$$
- \|T(t)^*\mu-\mu\|
- \le 2\|\mu-\mu_j\|+\|T(t)^*\mu_j-\mu_j\|.
-$$
-Finite support is dense in $\ell^1(\mathbb N)$, whence $\ell^1(\mathbb N)\subset E^\odot$.
 
-Conversely, no finite initial state can reach $\infty$, and the entrance process $X_\infty(t)$ is finite for every $t>0$ almost surely. Therefore $T(t)^*\mu$ has zero mass at $\infty$ for every finite signed or complex measure $\mu$ and every $t>0$. In the above representation, if $a_\infty\ne0$, then
+proves strong continuity at every time, including zero.
+
+*The dual and its norm.* Although the usual Riesz representation theorem also applies, the countable space here admits a direct argument. Let $\delta_x$ denote point evaluation, of norm one. For $\mu\in E^*$ put $a_n=\mu(s_n)$. For finitely many indices $n<N$, choose the real sign or complex conjugate unit phase $u_n=\overline{a_n}/|a_n|$ if $a_n\ne0$, and $u_n=1$ otherwise. Then $\|\sum_{n<N}u_ns_n\|\le1$, and applying $\mu$ gives $\sum_{n<N}|a_n|\le\|\mu\|$. It follows that $\sum_{n\ge0}|a_n|<\infty$. Define
+
 $$
- \|T(t)^*\mu-\mu\|\ \ge\ |a_\infty|>0
- \qquad(t>0).
+a_\infty=\mu(1)-\sum_{n\ge0}a_n.
 $$
-This excludes $\mu$ from $E^\odot$. Hence $E^\odot=\ell^1(\mathbb N)$, and the continuous functional $\mu\mapsto\mu(\{\infty\})$ identifies the quotient isometrically with the scalar field. This proves the theorem and gives a negative answer to Open Problem (3).
 
-## Related results and scope
+Since $\mu(e_N)=\mu(1)-\sum_{n<N}a_n$, we have both $\mu(e_N)\to a_\infty$ and $|a_\infty|\le\|\mu\|$.
 
-The pure death process is classical; the conclusion here is the identification of its Feller semigroup's sun-dual, not a new stochastic process. Van Neerven's 1993 dichotomy theorem and survey ([van Neerven (1993)](https://doi.org/10.1090/S0002-9939-1993-1203994-6); [van Neerven (1993, survey)](https://ir.cwi.nl/pub/18228/18228B.pdf)) distinguish strong continuity at zero from strong continuity at positive times. Our example is consistent with those results: $T(t)^*E^*\subset E^\odot$ for every $t>0$. For any $\mu\in E^*$ and $t_0>0$, the orbit near $t_0$ is the strongly continuous orbit obtained from $T(t_0/2)^*\mu\in E^\odot$. The induced quotient operators vanish at all positive times, even though the quotient itself is nonzero.
+Applying $\mu$ to $f^{(N)}$ and letting $N\to\infty$ yields
 
-The Banach lattice $C(K)$ is the space $c$ of convergent sequences, not $c_0$. It is not $\sigma$-Dedekind complete: the indicators of successively larger finite subsets of the even integers form an increasing order-bounded sequence with no supremum in $c$. Thus ([van Neerven–de Pagter (1994)](https://www.numdam.org/article/CM_1994__90_1_99_0.pdf), Corollary 2.2) does not imply that the adjoint is strongly continuous at zero here. Theorems in the same paper about groups or lattice homomorphisms are also consistent with this example. In the general study of continuity in total variation of Markov semigroups, see ([Hille–Worm (2009)](https://doi.org/10.1007/s00233-009-9176-7)) and ([Worm (2010)](https://math.leidenuniv.nl/scripties/WormThesis.pdf), Chapter 4, Theorem 4.4.10). Those results characterize strong-continuity subspaces in a broader setting. The present note addresses the exact quotient dichotomy on a Banach lattice.
+$$
+\mu=a_\infty\delta_\infty+\sum_{n\ge0}a_n\delta_n.
+$$
 
-The original dissertation is directly available. The corresponding 1992 monograph ([van Neerven (1992, monograph)](https://doi.org/10.1007/BFb0085008)) has different pagination, and its complete chapter on positive semigroups was not accessible for comparison. No absolute priority claim is made.
+The sum converges in dual norm, because $\|\delta_n\|=1$. This formula also proves uniqueness: evaluate at $s_n$ to recover $a_n$, then at $1$ to recover $a_\infty$. Conversely, any absolutely summable sequence $(a_n)$ and scalar $a_\infty$ define a continuous functional by this sum. For its finite truncation $\nu_N=a_\infty\delta_\infty+\sum_{n<N}a_n\delta_n$, the triangle inequality gives $\|\nu_N\|\le |a_\infty|+\sum_{n<N}|a_n|$. Equality follows by evaluating $\nu_N$ on the continuous function of norm one that takes the corresponding conjugate phases at $0,\ldots,N-1$ and is constantly the phase of $a_\infty$ elsewhere. Passing to the norm limit proves
+
+$$
+\|\mu\|=|a_\infty|+\sum_{n\ge0}|a_n|.
+$$
+
+This identifies $E^*$ isometrically with $\ell^1(K)$.
+
+*The sun-dual.* Let $L(\mu)=a_\infty=\lim_N\mu(e_N)$. This is a linear functional of norm one on $E^*$, with $L(\delta_\infty)=1$ and $L(\delta_n)=0$ for finite $n$. If $t>0$, then
+
+$$
+L(T(t)^*\mu)=\lim_{N\to\infty}\mu(T(t)e_N)
+=\lim_{N\to\infty}e^{-tN}\mu(e_N)=0.
+$$
+
+If $\mu\in E^\odot$, continuity of $L$ therefore gives $L(\mu)=0$. Conversely, for a finite state $m$,
+
+$$
+T(t)^*\delta_m=\sum_{k<m}(e^{-tk}-e^{-t(k+1)})\delta_k+e^{-tm}\delta_m.
+$$
+
+This is norm-continuous in $t$, and the same is true of every finite linear combination of such point evaluations. The adjoints are contractions. For $L(\mu)=0$, the atomic representation approximates $\mu$ in norm by those finite combinations; the same uniform approximation inequality as for $T(t)$ proves that $t\mapsto T(t)^*\mu$ is norm-continuous for every $t\ge0$. We have shown
+
+$$
+E^\odot=\ker L=\ell^1(\mathbb N).
+$$
+
+The quotient is isometric to the scalar field: all representatives of $[\mu]$ have the same mass $L(\mu)$, and hence norm at least $|L(\mu)|$; the representative $L(\mu)\delta_\infty$ realizes this norm. The map $[\mu]\mapsto L(\mu)$ is linear, onto, and norm-preserving. In the real case the quotient is a nonzero separable space. This refutes the proposed dichotomy.
+
+*Positive times and order completeness.* The above calculation shows $T(t)^*E^*\subset E^\odot$ at every $t>0$. Accordingly, all adjoint orbits are strongly continuous at each $t_0>0$: near $t_0$ the orbit is the continuous orbit of $T(t_0/2)^*\mu$, evaluated at time $t-t_0/2$. The induced quotient operators vanish at every positive time although the quotient itself is nonzero.
+
+The lattice $c=C(K,\mathbb R)$ is not $\sigma$-Dedekind complete. Indeed, the countable set of even singleton indicators $s_{2n}$ is bounded above by $1$. If its supremum $g$ existed, then $g(2n)\ge1$ for all $n$, but $g\le1-s_{2n+1}$, another upper bound, gives $g(2n+1)\le0$ for all $n$. This contradicts convergence of $g(n)$. Equivalently, the finite partial sums of these disjoint indicators form an increasing order-bounded sequence without a supremum: their upper bounds coincide with those of the indicators, by pointwise order and disjointness.
+
+□
+
+## Related work and scope
+Van Neerven's summing semigroup $S(t)$ on $c_0$ satisfies $S(t)y_N=e^{-(N-1)t}y_N$ for the initial-block basis $y_N$ of length $N$ [3, Example 2.3.3, p. 35]. Proposition 6.2.1 shows that its sun-dual has codimension one, but it is not positive in the usual coordinate order: $S(t)(y_N-y_{N-1})$ has negative earlier coordinates for $N\ge2$ and $t>0$. Modulo constants the map $f\mapsto(f(\infty)-f(n))_{n\ge0}$ identifies $C(K)/\mathbb R1$ linearly with $c_0$ (using index shift) and sends each $e_N$, $N\ge1$, to $y_N$. Our eigenvalues show that the induced action there is $e^{-t}S(t)$. The extra constant coordinate and positive averaging formula give the desired positivity on $c$.
+
+The 1993 dichotomy [4, Corollaries 0.2–0.3, p. 766] concerns the quotient by positive-time continuity and the orbits in the sun-dual quotient, not that quotient itself. The 1994 result [5, Corollary 2.2, p. 104] assumes both $\sigma$-Dedekind completeness and order-continuous dual norm. Our example fails the first although $\ell^1(K)$ has order-continuous norm.
+
+The positive-time conclusion agrees with [3, Theorem 8.2.6, p. 106] and [5, Corollary 3.14 and following discussion, p. 112]. For regular, strongly stochastically continuous Markov semigroups, Hille and Worm [1, Theorem 5.6, p. 593; Corollary 5.8, p. 594] give the total-variation criterion. Here finite point masses are absolutely continuous with respect to their images and mass at infinity disappears; the criterion yields the same sun-dual.
+
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/9b7cac6252c86af0105ffc1fbb7f54dcdccc59df/results/analysis/van-neerven-positive-semigroup-sun-dual-quotient/lean) verifies the actual semigroup, atomic dual norm, sun-dual and quotient, complex analogue, positive-time continuity and order-completeness obstruction. Nine modules were independently replayed; fourteen Main axiom reports are standard-only. No additional premises or claim of firstness.
 
 ## AI Usage
-OpenAI Dot developed the application of the entrance process and the proof.
+OpenAI Dot developed and formalized the argument and checked the sources. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
-A separate OpenAI Dot researcher independently verified the mathematical proof, exact dissertation question, and scoped prior work. No human peer review or proof-assistant verification is claimed.
+Independent AI reviewers checked the sources, proof and formal correspondence and replayed Lean. This is AI verification, not human peer review.
+
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/8103b36d90d412d71788a64fe368a7bff6e4ac4f/results/analysis/van-neerven-positive-semigroup-sun-dual-quotient/note.pdf) used Kingman's pure-death process [2], not Lean-verified here. We replace it by the deterministic semigroup and direct dual argument, with unchanged conclusions.
+
+## References
+
+[1] Sander C. Hille and Daniël T. H. Worm. Continuity properties of Markov semigroups and their restrictions to invariant $L^1$-spaces. *Semigroup Forum* 79(3):575–600, 2009. [DOI](https://doi.org/10.1007/s00233-009-9176-7)
+
+[2] J. F. C. Kingman. The coalescent. *Stochastic Processes and their Applications* 13(3):235–248, 1982. [DOI](https://doi.org/10.1016/0304-4149(82)90011-4)
+
+[3] J. M. A. M. van Neerven. [The adjoint of a semigroup of linear operators](https://ir.cwi.nl/pub/29008/Thesis_J_van_Neerven.pdf). PhD thesis, Rijksuniversiteit Leiden, 1992.
+
+[4] J. M. A. M. van Neerven. A dichotomy theorem for the adjoint of a semigroup of operators. *Proceedings of the American Mathematical Society* 119(3):765–774, 1993. [DOI](https://doi.org/10.1090/S0002-9939-1993-1203994-6)
+
+[5] J. M. A. M. van Neerven and B. de Pagter. [The adjoint of a positive semigroup](https://www.numdam.org/article/CM_1994__90_1_99_0.pdf). *Compositio Mathematica* 90(1):99–118, 1994.

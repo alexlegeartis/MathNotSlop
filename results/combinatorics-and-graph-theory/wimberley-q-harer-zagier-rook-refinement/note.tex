@@ -1,65 +1,141 @@
 \documentclass[12pt,a4paper]{article}
+\usepackage{xcolor,amsmath,amssymb,amsthm}
 \usepackage{slopnote}
-\slopcredit{Research led by OpenAI Dot}
+\def\slopnotenumber{1277}
 \newtheorem{theorem}{Theorem}
-\title{Rook placements by occupied initial columns:\\a refinement of Wimberley's \(q\)-Harer--Zagier identity}
+\title{A rook-placement refinement of Wimberley's\\ \(q\)-Harer--Zagier identity (2013)}
 \author{Alexey Kravatskiy}
-\date{24 December 2026}
+\slopcredit{Research led by OpenAI Dot}
+\date{First published 24 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a weighted combinatorial recurrence proof of Wimberley's \(q\)-rook identity. Every summand counts the placements with the corresponding exact number of occupied initial columns, and the same method evaluates arbitrary rectangular boards.
+We prove a product formula for weighted rook placements with a prescribed number of occupied initial columns. A recurrence for arbitrary rectangular Ferrers boards either decreases the width bound when its last column is absent from the shape or deletes the last row. For square boards its individual terms are precisely the summands in Wimberley's 2013 conjectured identity, whose sum Stanton had already evaluated.
 \end{abstract}
-\section*{Historical question and scope}
-Conjecture 5.2 in Wimberley's MIT report dated February 2013 \cite{wimberley2013}, restated as equations (5.3)--(5.4) in the 2014 revision \cite{wimberley2014}, is the sum of (2) over \(k\). Remark 5.5 in the revision credits Dennis Stanton with a full basic-hypergeometric proof and notes that a combinatorial proof was not known. Wimberley explicitly evaluates the \(k=n\) case in Proposition 5.9; Proposition 5.6 treats \(s=0\). We give the separate weighted count for each actual \(k\) and arbitrary left-extended rectangles. This is not a new proof claim for the conjecture's historical status, nor a direct bijection to the factored right-hand side.
-Write \([j]_q=(1-q^j)/(1-q)\), use the associated \(q\)-factorial and Gaussian binomial conventions, and read all expressions polynomially.
-\begin{theorem}\label{thm}
-Fix nonnegative integers \(r,t,s\). Take Ferrers boards with weakly increasing row lengths \(s\le\mu_1\le\cdots\le\mu_r\le s+t\), and place one rook in each row and at most one in each column. Set
-\[
- W_{r,t,s,k}(q)=\sum_{(\mu,C)}q^{\operatorname{inv}(C)+|\mu|-\binom{r+1}{2}},
-\]
-where the sum is restricted to placements with exactly \(k\) rooks in columns \(1,\ldots,s\); \(\operatorname{inv}\) is the Garsia--Remmel uncancelled-square statistic used by Wimberley.
-Put \(b=r-k,\ a=t-b,\ c=k,\ N=r+t=a+2b+c\), and set \(T_j=\prod_{i=1}^j(1+q^i)\). Then \(W_{r,t,s,k}=0\) unless \(0\le k\le\min(r,s)\) and \(a\ge0\). In the feasible range,
-\[
- W_{r,t,s,k}(q)=q^{r(s-k)+\binom{k}{2}}
- \frac{[s]_q!}{[s-k]_q!}\,
- \frac{[N]_q!}{[a]_q![c]_q!\prod_{i=1}^b[2i]_q}
- \frac{T_{a+b+c}T_b}{T_{a+b}T_{b+c}}.                  \tag{1}
-\]
-For \(r=t=n\) this is exactly the \(k\)-th summand of Wimberley's equation (5.4):
-\[
- q^{n(s-k)+\binom{k}{2}} [2n-1]_q!!
- \begin{bmatrix}s\\k\end{bmatrix}_q\!
- \begin{bmatrix}n\\k\end{bmatrix}_q\prod_{i=1}^k(1+q^{n+i}).    \tag{2}
-\]
+
+Wimberley's 2013 report \cite[Conjecture 5.2, \href{https://math.mit.edu/documents/spur/2012Wimberley.pdf\#page=16}{p.~16}, Eqs.~(5.3)--(5.4)]{wimberley2013} proposes a \(q\)-rook identity. His 2014 preprint \cite[\href{https://arxiv.org/pdf/1412.3182v1\#page=16}{p.~16}, Remark 5.5]{wimberley2014} credits Dennis Stanton's basic-hypergeometric proof (private communication, 2013, [15] there), and still seeks a combinatorial proof. Propositions 5.6 and 5.9 treat \(s=0\) and \(k=n\). We count separately by actual occupied initial columns, also for rectangles. We do not claim first proof of the sum or a direct bijection to its product factors.
+
+Write \([j]=1+q+\cdots+q^{j-1}\), \([j]!=\prod_{i=1}^j[i]\), and \(T_j=\prod_{i=1}^j(1+q^i)\). Empty sums and products are \(0\) and \(1\), respectively. All polynomial identities below use these conventions, including \(q=1\).
+
+\begin{theorem}
+For nonnegative integers \(r,t,s,k\), take Ferrers boards with \(r\) weakly increasing row lengths \(s\le\mu_1\le\cdots\le\mu_r\le s+t\) (top to bottom). Place exactly one rook in each row, and at most one in each column. Let
+\[ W_{r,t,s,k}(q)=\sum_{(\mu,C)}q^{\operatorname{inv}(C)+|\mu|-\binom{r+1}{2}}\]
+over board-placement pairs having exactly \(k\) rooks in columns \(1,\ldots,s\). Here \(|\mu|=\sum_i\mu_i\), and \(\operatorname{inv}(C)\) counts squares left after deleting each rook and the squares to its left in its row and below it in its column, as in \cite[\S 4, Figure 11, p. 13]{wimberley2014}. 
+
+There are no such placements unless \(k\le r\), \(k\le s\), and \(r-k\le t\). In the feasible range put \(a=t-(r-k)\), \(b=r-k\), \(c=k\), and \(N=a+2b+c\). Then
+
+\begin{equation}\label{eq:1}
+W_{r,t,s,k}(q)=q^{r(s-k)+\binom{k}{2}}\frac{[s]!}{[s-k]!}
+\frac{[N]!}{[a]![c]!\prod_{i=1}^b[2i]}
+\frac{T_{a+b+c}T_b}{T_{a+b}T_{b+c}}.\end{equation}
+
+The right side denotes a polynomial, not literal division at zero denominators. For \(r=t=n\) this simplifies to
+
+\begin{equation}\label{eq:2}
+q^{n(s-k)+\binom{k}{2}}[2n-1]_q!!
+\begin{bmatrix}s\\k\end{bmatrix}_q
+\begin{bmatrix}n\\k\end{bmatrix}_q\prod_{i=1}^k(1+q^{n+i}).\end{equation}
+
+Here the Gaussian binomial is zero outside its usual nonnegative range, and \([2n-1]_q!!=\prod_{i=1}^{n}[2i-1]\) (the empty product for \(n=0\) equals \(1\)). If \(k>\min(n,s)\), the summand is defined as zero before evaluating any powers, so no negative exponent at \(q=0\) is needed.
+
 \end{theorem}
+
 \begin{proof}
-Read the rows in increasing-length order. Start with \(s\) available old columns. Before each row, open new columns (in their order) until the board has the requisite length. Now close the column chosen by the rook, removing it from the list. After the last row open any remaining new columns up to column \(s+t\). The word of \(t\) openings and \(r\) closings, together with the choices, reconstructs the board and all rooks. If a row has \(h\) available columns and \(d\) of them are to the right of its rook, its weight is \(q^{h-1+d}\): \(h-1=\mu_i-i\), and the uncancelled squares in that row are those \(d\) positions.
+Write \(W(a,b,c)=W_{b+c,a+b,s,c}(q)\) with \(s\) fixed. The board width bound is \(w=s+a+b\), and there are \(b\) rooks in the new columns and \(c\) in the old ones. Thus \(a\) is the number of unoccupied new columns among the possible columns \(s+1,\ldots,w\), whether or not those columns occur in the board.
 
-At a prefix let \(A\) be the number of available new columns, \(B\) the number of new columns already closed, and \(C\) the number of old columns already closed. An opening has weight \(1\). A new closing separates a factor \(q^{s-C}\), with remaining weight \(q^{A-1+d}\), where \(0\le d<A\). An old closing has weight \(q^{2A}\) times \(q^{s-C-1+d_{\rm old}}\), where \(0\le d_{\rm old}<s-C\). These old-column ranks can be chosen independently, since the number of old columns remaining depends only on \(C\) and the new-column order is unaffected. Summed over all old choices they contribute
-\[
- q^{\sum_{C=0}^{k-1}(s-C-1)}[s]_q!/[s-k]_q!.
-\]
-From the new closings, \(\sum_{\rm new}(s-C)=(s-k)b+\sum_{\rm old}B\): each pair of a new and an old closing contributes once according to their order. Move the factors \(q^B\) to old closings. The total prefactor is \(q^{r(s-k)+\binom{k}{2}}[s]_q!/[s-k]_q!\). What remains is a weight sum \(E(a,b,c)\) for paths of these three types with weights \(1,q^{A-1}[A]_q,q^{2A+B}\), respectively.
+In row \(i\) the \(i-1\) earlier rooks use distinct columns among the \(\mu_i\) columns, and the current rook requires at least one more. There are exactly \(\mu_i-i+1\) available columns before the current rook is placed. Its row contributes the weight \(q^{\mu_i-i+d}\), where \(d\) is the number of those available columns strictly to its right. Indeed, the squares in columns used by earlier rooks are cancelled, and the available squares to the left of the current rook and the rook square itself are also cancelled. Summing these row exponents gives the stated uncancelled-square weight, since \(\sum_{i=1}^r i=\binom{r+1}{2}\). The exponents are nonnegative; counting rows and the two kinds of columns proves feasibility.
 
-Using the last step gives \(E(0,0,0)=1\), \(E=0\) for negative indices, and otherwise
+Consider a state \(a+2b+c>0\). Split the placements into three disjoint sets.
+\begin{itemize}
+\item If the last row has length less than \(w\), or there are no rows, the rightmost possible new column occurs in no row. Decreasing the available width by one identifies these placements with \(W(a-1,b,c)\). This case is possible only for \(a>0\): the \(b\) new rooks already require at least \(b\) new columns; when there are no rows, \(a>0\) follows from the state condition.
+\item Otherwise the last row has length \(w\). If its rook is in a new column, removing that row leaves a placement counted by \(W(a+1,b-1,c)\). Conversely every such placement and every available new column gives a unique placement in this case. The number of available new columns is \(a+1\). As the chosen column runs through them, its available-column rank from the right is \(0,\ldots,a\), once each. The new row contributes in total \(q^{a+s-c}[a+1]\) times the weight of the previous placement, since \(\mu_i-i=w-(b+c)=a+s-c\).
+\item If the last rook is in an old column, removal gives \(W(a,b,c-1)\). There are \(s-c+1\) available old columns and \(a\) available new columns. Each available old column therefore has rank \(a+d_{\rm old}\), with \(d_{\rm old}\) running once through \(0,\ldots,s-c\). Its total contribution is \(q^{2a+s-c}[s-c+1]\) times the weight of the previous placement.
+\end{itemize}
+This is an exact partition on actual board-placement pairs. With absent (negative-index) terms set to zero it gives
+
+\begin{equation}\label{eq:3}
+\begin{aligned}
+W(a,b,c)={}&W(a-1,b,c)\\
+ &+q^{2a+s-c}[s-c+1]W(a,b,c-1)\\
+ &+q^{a+s-c}[a+1]W(a+1,b-1,c),
+\end{aligned}
+\end{equation}
+starting at \(W(0,0,0)=1\). Each predecessor reduces \(a+2b+c\) by one.
+
+For \(0<q<1\) all required factorials are positive. Separate the factor
 \[
- E(a,b,c)=E(a-1,b,c)+q^{2a+b}E(a,b,c-1)+q^a[a+1]_q E(a+1,b-1,c).
+ P(b,c)=q^{(b+c)(s-c)+\binom c2}[s]!/[s-c]!,\qquad E=W/P.
 \]
-This determines \(E\) by induction on \(a+2b+c\). Let \(F\) denote the product of the last two fractions in (1). Put \(x=q^a,y=q^c,z=q^b\). The ratios of the three proposed recurrence terms to \(F(a,b,c)\) are
+For \(c>0\) the old row factor in \eqref{eq:3} transforms by
 \[
- \frac{(1-x)(1+xz)}{(1-xyz^2)(1+xyz)},\quad
- \frac{x^2z(1-y)(1+yz)}{(1-xyz^2)(1+xyz)},\quad
- \frac{x(1-z)(1+yz)}{1-xyz^2}.
+ q^{2a+s-c}[s-c+1]P(b,c-1)=P(b,c)q^{2a+b}.
 \]
-An out-of-range term vanishes through its numerator. The ratios sum to \(1\) after multiplication by their common denominator and expansion. Thus \(E=F\), also at special \(q\) by polynomial continuation. For the square case, \(a=c=k,b=n-k\). Substituting \(\prod_{i=1}^{b}[2i]_q=[b]_q!T_b\) and \([2n]_q!=[2n-1]_q!![n]_q!T_n\) gives (2).
+This follows from the factorial ratio and the exponent identity
+\[
+ \begin{aligned}
+ &(b+c-1)(s-c+1)+\binom{c-1}{2}+(s-c)\\
+ &\qquad=(b+c)(s-c)+\binom c2+b.
+ \end{aligned}
+\]
+For \(b>0\), one fewer new rook gives
+\[
+ q^{a+s-c}[a+1]P(b-1,c)=P(b,c)q^a[a+1].
+\]
+Consequently
+\begin{equation}\label{eq:4}
+\begin{aligned}
+ E(a,b,c)={}&E(a-1,b,c)+q^{2a+b}E(a,b,c-1)\\
+ &+q^a[a+1]E(a+1,b-1,c),
+\end{aligned}
+\end{equation}
+and \(E(0,0,0)=1\).
+
+Let \(F\) be the product of the last two fractions in \eqref{eq:1}. For \(N>0\) put \(x=q^a,y=q^c,z=q^b\). Directly from the products, the three proposed terms in \eqref{eq:4}, divided by \(F(a,b,c)\), are
+
+\[
+\frac{(1-x)(1+xz)}{(1-xyz^2)(1+xyz)},\quad
+\frac{x^2z(1-y)(1+yz)}{(1-xyz^2)(1+xyz)},\quad
+\frac{x(1-z)(1+yz)}{1-xyz^2}.
+\]
+
+The appropriate numerator vanishes when its predecessor would have a negative index. The sum is \(1\), since
+
+\[
+\begin{aligned}
+&(1-x)(1+xz)+x^2z(1-y)(1+yz)\\
+&\qquad+x(1-z)(1+yz)(1+xyz)\\
+&=(1-xyz^2)(1+xyz).
+\end{aligned}
+\]
+
+Also \(F(0,0,0)=1\). Induction on \(N\) proves \(E=F\), hence \eqref{eq:1} on \(0<q<1\). Multiplying \eqref{eq:1} by its product denominator gives a polynomial identity there, and therefore everywhere. The denominator is not the zero polynomial, since it is strictly positive on that interval.
+
+In the square case \(a=c=k\) and \(b=n-k\). Using \(\prod_{i=1}^b[2i]=[b]!T_b\) and \([2n]!=[2n-1]_q!![n]!T_n\), the remaining ratio is \(T_{n+k}/T_n=\prod_{i=1}^k(1+q^{n+i})\). Combining the factorials gives \eqref{eq:2}. The Gaussian binomials \(B(n,k)=\bigl[\begin{smallmatrix}n\\k\end{smallmatrix}\bigr]_q\) are the polynomials determined by \(B(n,0)=1\), \(B(0,k+1)=0\) and \(B(n+1,k+1)=B(n,k)+q^{k+1}B(n,k+1)\); the factorial formula on \(0<q<1\) follows from \([k+1]+q^{k+1}[n-k]=[n+1]\) whenever \(k\le n\). Thus \eqref{eq:2} is a polynomial identity including the infeasible values, where a Gaussian factor is zero.
+
+To recover the historical identity let \(Y(n,s)\) be the set of all boards with \(n\) rows of lengths from \(s\) to \(s+n\). For a fixed board, the rank of the rook from the right among the available columns has every value \(0,\ldots,\mu_i-i\) once, irrespective of earlier rook choices. If some \(\mu_i<i\), the first violation has \(\mu_i=i-1\) and contributes \([0]=0\), so there is no placement and the board term is defined as zero before evaluating negative powers. Consequently
+\[
+ \sum_{\mu\in Y(n,s)}\prod_{i=1}^{n}q^{\mu_i-i}[\mu_i-i+1]
+ =\sum_{k=0}^{\min(n,s)} W_{n,n,s,k}(q).
+\]
+Replacing each \(W\) by \eqref{eq:2} gives exactly Wimberley's (5.3)--(5.4). At \(q=1\), Pascal recursion gives the ordinary binomials. The count is \((2n-1)!!\binom{s}{k}\binom{n}{k}2^k\), already obtained for exactly \(k\) by Kerov \cite[\href{https://www.mathnet.ru/eng/znsl471}{1997 Russian original}, p.~142, Eq.~(5.1)]{kerov}.
 \end{proof}
+
 \section*{Relation to earlier work}
-The board-to-boundary correspondence is Kerov's, as explained in \cite[Section 2]{wimberley2014}; the row weighting is that of Garsia and Remmel \cite{garsiaremmel}. The residual recurrence can also be read as a normal-ordering recurrence for \(DU=q^2UD+Q,\ QU=qUQ,\ DQ=qQD\). Mansour, Oussi and Schork give normal-order coefficient sums for the encompassing two-parameter algebra \cite{mos}. Their separately evaluated Blumen specialization uses the swapped parameter relation and does not supply (1).
+The word \emph{above} in Wimberley \cite[\S5, p.~16]{wimberley2014} conflicts with Figure 11 and Eq.~(4.7); we follow the figure. The row statistic is Garsia--Remmel's \cite{garsiaremmel}, and the boundary correspondence is Kerov's \cite{kerov} (see \cite[\S2]{wimberley2014}). Recurrence \eqref{eq:4} gives the coefficients of \(U^aQ^bD^c\) in \((U+D)^N\) when \(DU=q^2UD+Q,\ QU=qUQ,\ DQ=qQD\). Indeed, \(DU^a=q^{2a}U^aD+q^{a-1}[a]U^{a-1}Q\) for \(a\ge1\) by induction. Moving \(D\) past \(Q^b\) supplies \(q^b\), the contraction from \(a+1\) supplies \(q^a[a+1]\), and the \(U\) term increments \(a\).
+Mansour, Oussi and Schork \cite[Theorem 3.3, Eqs.~(23)--(24), \S3.4.3, Eqs.~(69)--(71)]{mos} give general coefficient sums: take \(X=D,Y=U,Z_p=Q\), with their \(p=q\), other parameter \(q^2\), and \(s=0,h=1\). Their evaluated specialization (75)--(79), following Blumen \cite[Lemma 1; arXiv v1, Lemma 2.1]{blumen}, instead sets \(p\) to the square of the other parameter, reversing the relation here. Blumen's Lemma 2 (arXiv v1, Lemma 2.2) expands a different three-generator binomial with a squared middle generator. The general recurrence and earlier sum are known; no firstness is claimed.
+
+\section*{Verification}
+The \slopformalization{9b7cac6252c86af0105ffc1fbb7f54dcdccc59df}{combinatorics-and-graph-theory/wimberley-q-harer-zagier-rook-refinement} verifies the actual board-placement enumeration, feasibility, the rectangular polynomial identity with nonzero denominator polynomial, the square refinement, both historical sum equalities, and the specialization at \(q=1\), including empty and infeasible cases. The proof checks row ranks, the three-way partition and the product recurrence with no additional mathematical premises. All eighteen modules were independently replayed and the thirteen Main axiom reports contain only standard Lean axioms. The normal-ordering comparison above is contextual mathematics, not an additional claim of formalization.
+
 \section*{AI Usage}
-OpenAI Dot derived the old/new-column weight separation, the recurrence and its product evaluation. Exact integer checks independently enumerated small Ferrers board placements by \(k\) and compared the formula with a separate path transfer. The proof does not rely on these checks.
+OpenAI Dot developed the argument, formalized it and checked the sources. Alexey Kravatskiy directed and curated the work.
+
 \section*{AI Reviewers}
-An independent OpenAI Dot reviewer checked Wimberley's original statement and earlier-proof credit, the recurrence evaluation and the scope of the termwise refinement. No formal proof-assistant verification is claimed.
-\bibliographystyle{plain}
+Independent AI reviewers checked the sources, the proof and formal correspondence and replayed Lean. This is AI verification, not human peer review.
+
+\section*{Revision history}
+The \slopprevious{fe5361994a2d89131a8307d82a07c5bfc8eed3cb}{combinatorics-and-graph-theory/wimberley-q-harer-zagier-rook-refinement}{previous version} obtained the same recurrence through opening and closing columns in a boundary word. We instead split actual boards by their final row, clarify the source convention, the polynomial evaluations and earlier algebraic results, and add formal verification. The results are unchanged.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
