@@ -1,89 +1,97 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{2199}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
 \hypersetup{pdftitle={A lower bound on the embedding dimension of finite subset spaces (1931/2012)},pdfauthor={Alexey Kravatskiy}}
 \title{A lower bound on the embedding dimension of finite subset spaces (1931/2012)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{28 December 2026}
+\date{First published 28 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $F_n([0,1])$ be the Hausdorff space of nonempty subsets of the interval having at most $n$ points. We prove that its Euclidean embedding dimension is at least $n+\lfloor(n-1)/3\rfloor$. In particular, it does not embed in $\mathbb R^{n+1}$ for any $n\ge7$. This refutes the universal embedding question attributed to Borsuk and Ulam and restated by Illanes. The proof places a sparse cone of two-point configurations inside the hyperspace and applies the Borsuk--Ulam theorem.
+We prove that the Euclidean embedding dimension of the space $F_n([0,1])$ of nonempty subsets of the interval having at most $n$ points is at least $n+\lfloor(n-1)/3\rfloor$. In particular, it does not embed in $\mathbb R^{n+1}$ for any $n\ge7$. This refutes the universal embedding question attributed to Borsuk and Ulam (1931) and restated by Illanes (2012). The proof couples independent cluster centers to a global bound on the number of two-point splits and applies the Borsuk--Ulam theorem.
 \end{abstract}
 
-\section*{Question}
-For a metric space $X$, write $F_n(X)$ for the space of nonempty finite subsets of $X$ of cardinality at most $n$, with the Hausdorff metric. Multiplicities are discarded. Illanes \cite[p.~53, Question 13.1]{illanes2013}, in a paper electronically published in April 2012, asks:
+For a metric space $X$, write $F_n(X)$ for the space of nonempty finite subsets of $X$ of cardinality at most $n$, with the Hausdorff metric. Multiplicities are discarded. Borsuk and Ulam \cite{borsukul1931} showed that $F_n([0,1])$ does not embed in $\mathbb R^n$ for $n\ge4$ (see Kovalev \cite[arXiv v1, p.~1]{kovalev2015}). Illanes \cite[p.~53, Question 13.1]{illanes2013}, in a survey electronically published in April 2012, records that $F_4([0,1])$ embeds in $\mathbb R^5$ and asks:
 \begin{slopquestion}
 Is $F_n([0,1])$ embeddable in $\mathbb R^{n+1}$ for every $n\ge5$?
-\slopquestionsource{Illanes (2012/13), Question~13.1, p.~53~\cite{illanes2013}; attributed to Borsuk and Ulam (1931).}\end{slopquestion}
-Illanes attributes the question to the last paragraph of Borsuk and Ulam \cite{borsukul1931}. Kovalev \cite[p.~1]{kovalev2012} independently reports the same historical question and states that an embedding in $\mathbb R^{n+1}$ remains conjectural. We answer the universal question negatively.
+\slopquestionsource{\href{https://topology.nipissingu.ca/tp/reprints/v41/tp41004.pdf\#page=16}{Illanes (2012/13), Question 13.1, p.~53}~\cite{illanes2013}; attributed to Borsuk and Ulam (1931).}
+\end{slopquestion}
+Illanes attributes the question to the last paragraph of the 1931 paper. Haratomi \cite[p.~103]{haratomi1932} already attributes the general question to Borsuk and Ulam and proves the embedding for $n=4$. Kovalev's December 2012 preprint \cite[arXiv v1, p.~1]{kovalev2015} independently reports the same question. The exact wording in 1931 was not accessible for comparison. Kovalev's Theorem 1.1 moreover gives a bi-Lipschitz embedding of $F_n(\mathbb R)$ in finite-dimensional Euclidean space, so the least embedding dimension of $F_n([0,1])$ is well defined by restriction.
 
 \begin{theorem}
-For every integer $n\ge1$, the least Euclidean embedding dimension $e_n$ of $F_n([0,1])$ satisfies
+For every integer $n\ge1$, if $F_n([0,1])$ admits a continuous injection into $\mathbb R^d$, then
 \[
-e_n\ \ge\ n+\left\lfloor\frac{n-1}{3}\right\rfloor .
+ d\ge n+\left\lfloor\frac{n-1}{3}\right\rfloor.
 \]
-In particular, $e_n>n+1$ for every $n\ge7$.
+In particular its least Euclidean embedding dimension $e_n$ obeys the same bound, and $e_n>n+1$ for every $n\ge7$. The lower bound also holds for $F_n(\mathbb R)$.
 \end{theorem}
+\begin{proof}
+The idea is to move $k$ disjoint clusters independently, while allowing only $r$ of them to split into two points. The resulting space retains a $k$-dimensional cube of centers and a sparse cone of splitting directions. To construct an antipode-separating map, we choose the splitting directions using a median.
 
-\section*{Proof}
-Put $r=\lfloor(n-1)/3\rfloor$ and $k=n-r$, so that $k\ge2r+1$. Choose centers $c_i=i/(k+1)$ for $1\le i\le k$ and put $\varepsilon=1/(10(k+1))$. The intervals
+Put $r=\lfloor(n-1)/3\rfloor$ and $k=n-r$, so that $k\ge 2r+1$. Choose $c_i=i/(k+1)$ for $1\le i\le k$ and $\varepsilon=1/(10(k+1))$. The intervals
 \[
-J_i=[c_i-3\varepsilon,c_i+3\varepsilon]
+ J_i=[c_i-3\varepsilon,c_i+3\varepsilon]
 \]
-are mutually disjoint and contained in $(0,1)$.
+are mutually disjoint and lie in $(0,1)$, because the center spacing is $10\varepsilon$.
 
-Let $H=\{z\in\mathbb R^{2r+1}:\sum_i z_i=0\}$, a vector space of dimension $2r$. Write $m(z)$ for the median of the $2r+1$ coordinates of $z$ and define
+Let $H=\{z\in\mathbb R^{2r+1}:\sum_i z_i=0\}$. Write $m(z)$ for the median entry of $z$, with ties allowed. The median is odd and continuous: changing all entries by at most $\delta$ changes every order statistic by at most $\delta$, as follows by comparing the numbers of entries below each threshold. Define
 \[
-g_i(z)=
-\begin{cases}
-\max\{z_i-m(z),0\}, &1\le i\le 2r+1,\\
-0,&2r+1<i\le k.
-\end{cases}
+ g_i(z)=\begin{cases}
+ \max\{z_i-m(z),0\},&1\le i\le 2r+1,\\
+ 0,&2r+1<i\le k .
+ \end{cases}
 \]
-The median is continuous and satisfies $m(-z)=-m(z)$. At most $r$ coordinates of $g(z)$ are positive. Moreover, $g(z)$ and $g(-z)$ have disjoint supports. If $g(z)=g(-z)$, both are zero, so every coordinate of $z$ is equal to its median. Since $z\in H$, this forces $z=0$.
+At most $r$ entries are strictly above the median, so at most $r$ of the $g_i$ are positive. Since $m(-z)=-m(z)$, $g(z)$ and $g(-z)$ have disjoint supports. Equality of these two vectors forces both to be zero, hence every coordinate of $z$ equals its median, and $z=0$ by the zero-sum condition.
 
-On the unit sphere of $\mathbb R^k\times H$, define
+Take the Euclidean unit sphere in $\mathbb R^k\times\mathbb R^{2r}$, of dimension $k+2r-1$. For a point $(w,y)$ on this sphere set
 \[
-\begin{split}
-A(w,z)&=\bigcup_{i=1}^{k} A_i(w,z),\\
-A_i(w,z)&=\{c_i+\varepsilon w_i-\varepsilon g_i(z),\
-c_i+\varepsilon w_i+\varepsilon g_i(z)\}.
-\end{split}
+ z_j=\frac{y_j}{2r+1}\ (1\le j\le 2r),\qquad
+ z_{2r+1}=-\frac{\sum_{j=1}^{2r}y_j}{2r+1}.
 \]
-Because $|w_i|\le1$ and $0\le g_i(z)\le2$, each $A_i(w,z)$ lies in $J_i$. It is a singleton if $g_i(z)=0$ and has two points otherwise. Therefore $A(w,z)$ has at least $k$ and at most $k+r=n$ points. The resulting map
+This is a continuous odd linear map from the $y$-coordinates to $H$ with trivial kernel. Each $|w_i|\le1$ and each $|z_j|\le1$, including the last coordinate. If $r=0$, the $y$-tuple is empty and $z$ is the single zero entry. Now put
 \[
-A:S^{k+2r-1}\longrightarrow F_n([0,1])
+ \begin{split}
+ A(w,y)&=\bigcup_{i=1}^{k} A_i(w,y),\\
+ A_i(w,y)&=\{c_i+\varepsilon w_i-\varepsilon g_i(z),\,
+                  c_i+\varepsilon w_i+\varepsilon g_i(z)\}.
+ \end{split}
 \]
-is continuous: matching the two displayed values for each index gives
+Because $0\le g_i(z)\le2$, each $A_i$ lies in its own $J_i$. It is a singleton if $g_i(z)=0$ and has two points otherwise. Thus $A$ has at least $k$ and at most $k+r=n$ points. Matching the lower and upper endpoints within each labeled cluster gives
 \[
-d_H(A(w,z),A(w',z'))\le
-\varepsilon\max_i\bigl(|w_i-w_i'|+|g_i(z)-g_i(z')|\bigr).
+ d_H(A(w,y),A(w',y'))\le
+ \varepsilon\max_i\bigl(|w_i-w_i'|+|g_i(z)-g_i(z')|\bigr),
 \]
-The inequality remains valid when the two values coincide.
+where $z'$ is obtained from $y'$ by the same map. Both directed Hausdorff bounds follow by matching each displayed value with its counterpart, also when the two values coincide. Consequently $A:S^{k+2r-1}\to F_n([0,1])$ is continuous for the actual Hausdorff metric.
 
-Suppose that $A(w,z)=A(-w,-z)$. Intersecting with $J_i$ recovers $A_i$ on either side. Its midpoint, defined as $(\min A_i+\max A_i)/2$, is both $c_i+\varepsilon w_i$ and $c_i-\varepsilon w_i$. Thus $w=0$. Its half-diameter is both $\varepsilon g_i(z)$ and $\varepsilon g_i(-z)$, so $g(z)=g(-z)$. The preceding argument then gives $z=0$. This contradicts the unit norm of $(w,z)$.
+Suppose $A(w,y)=A(-w,-y)$. Intersecting with $J_i$ recovers $A_i$ separately on each side. Its midpoint, defined as $(\min A_i+\max A_i)/2$, is both $c_i+\varepsilon w_i$ and $c_i-\varepsilon w_i$. Hence $w=0$. Its half-diameter is both $\varepsilon g_i(z)$ and $\varepsilon g_i(-z)$, so $g(z)=g(-z)$ and the median argument gives $z=0$, hence $y=0$. This contradicts the unit norm. Thus $A$ separates every antipodal pair.
 
-Consequently $A$ separates every antipodal pair. An embedding of $F_n([0,1])$ in $\mathbb R^d$ with $d\le k+2r-1$ would, after composition with $A$ and the usual linear inclusion into $\mathbb R^{k+2r-1}$, give a continuous map from $S^{k+2r-1}$ to $\mathbb R^{k+2r-1}$ having no antipodal coincidence. This contradicts the Borsuk--Ulam theorem \cite{borsuk1933}. Hence
+If a continuous injection $f:F_n([0,1])\to\mathbb R^d$ existed with $d\le k+2r-1$, compose $A$ with $f$ and the usual injective coordinate inclusion into $\mathbb R^{k+2r-1}$. The resulting continuous map from $S^{k+2r-1}$ would have no antipodal coincidence. This contradicts the Borsuk--Ulam theorem \cite{borsuk1933,su1997}. When $k+2r-1=0$ the same assertion follows directly because the codomain is a single point. Hence
 \[
-d\ge k+2r=n+r .
+ d\ge k+2r=n+r.
 \]
-For $n\ge7$, $r\ge2$, proving the negative answer. \hfill$\square$
+For $n\ge7$, $r\ge2$, proving the negative answer. The inclusion $F_n([0,1])\subset F_n(\mathbb R)$ is isometric, since the Hausdorff distance uses the same point-pair distances; restricting a continuous injection gives the same lower bound on the line.
+\end{proof}
 
 \section*{Related work and scope}
-The general obstruction from antipode-separating maps, including sparse cones over simplex skeletons and their products with cubes, is established by Volovikov and Shchepin \cite[Lemma 1.5, Theorems 1.2, 2.1--2.2, and Corollary 2.1]{volovikovshchepin2005}. The median construction is an elementary version of this mechanism. The contribution here is its application to finite subset spaces: the independent center variables are coupled to a global bound of $r$ possible two-point splits.
+The abstract sparse-cone obstruction is due to Volovikov and Shchepin \cite[Lemma 1.5, Theorems 1.2, 2.1--2.2, and Corollary 2.1]{volovikovshchepin2005}. More precisely, for $r\ge1$, let $\Delta_{2r}^{r-1}$ be the $(r-1)$-skeleton of the simplex with $2r+1$ vertices. Its cone can be realized by nonnegative vectors in $\mathbb R^{2r+1}$ with at most $r$ positive entries and sum at most one. Taking these vectors as the split sizes and $w\in[-1,1]^k$ in the same cluster formula embeds the product of this cone and a $k$-cube into $F_n([0,1])$: the cardinality bound and recovery of midpoints and half-diameters prove continuity and injectivity, and the domain is compact. Their Theorem 2.1 gives embedding dimension $2r$ for the cone, and their product principle adds the $k$ cube dimensions. This yields exactly our lower bound. For $r=0$ the cube of centers alone suffices. Our proof gives a direct median-coordinate version of that sparse-cone antipodal construction in this application; the general embedding obstruction is not new.
 
-Casta\~neda-Alvarado and S\'anchez-Mart\'inez \cite[Proposition 4.3]{castaneda2015} embed products of disjoint subcontinua into symmetric products. Corona-V\'azquez et al.\ \cite{corona2018} study analogous product embeddings for finite graphs. The present construction instead allows a varying number of points and incorporates a common cardinality budget across the clusters. Kovalev \cite{kovalev2015} proves the existence of finite-dimensional bi-Lipschitz embeddings of the finite subset spaces of the line, so the least dimension $e_n$ is well defined.
+Casta\~neda-Alvarado and S\'anchez-Mart\'inez \cite[Proposition 4.3, p.~203]{castaneda2015} embed products of disjoint homeomorphic subcontinua into symmetric products. Corona-V\'azquez et al.\ \cite{corona2018} study product embeddings for finite graphs. The present application permits a varying number of points and a common cardinality budget across clusters. The bound improves the classical $n+1$ lower bound when $n\ge7$, but does not determine $e_n$ exactly or decide embeddability in $\mathbb R^{n+1}$ for the individual cases $n=5,6$. Illanes's later chapter on hyperspace models \cite{illanes2025} was not available in full for comparison. No assertion of exhaustive priority is made.
 
-The lower bound excludes the desired embedding for all $n\ge7$, but does not determine $e_n$ exactly or settle the individual cases $n=5,6$. It also excludes embeddings of $F_n(\mathbb R)$ into $\mathbb R^{n+1}$ for $n\ge7$, by restriction. The wording of the original 1931 problem is attributed through Illanes and Kovalev's directly accessible 2012 restatements; the 1931 full text was inaccessible. We found no earlier exact finite-subset-space bound in the sources examined. This is a scoped priority check, not a claim of exhaustive firstness.
+\section*{Verification}
+The \slopformalization{596d9a5416f279a821498f30a0a6e89c290f380f}{analysis/illanes-finite-subset-space-embedding-obstruction} verifies the actual finite-subset Hausdorff space, median and cluster construction, antipodal separation on the explicitly parameterized sphere, continuity and the embedding obstruction from the Borsuk--Ulam theorem, including the zero-dimensional boundary case. The latter theorem \cite{borsuk1933,su1997} is an explicitly typed established input; Kovalev's finite-dimensional embedding theorem \cite[arXiv v1, Theorem 1.1]{kovalev2015} is a second typed input used only to define the least embedding dimension. Both implications, with those inputs, were checked in five independently replayed modules. No claim is made that the two input theorems are themselves proved by this formalization. Mario Ullrich's earlier \href{https://github.com/mario-ullrich/Lean-ContMeasurements/blob/4905ab37892a2488a4d11b0a803a445778d9d9db/BasicResults/BorsukUlam.lean\#L462}{\texttt{borsukUlam}} declaration gives the odd-map form of the first input (2026). It implies the coincidence form by taking the odd difference of the two opposite values on the sphere and extending it by zero off the sphere. We inspected that source but did not import or replay it here.
 
 \section*{AI Usage}
-OpenAI Dot developed the finite-cluster construction, proved the lower bound, checked the historical formulation and related literature, and prepared the exposition.
+OpenAI Dot developed the finite-cluster proof, checked the historical formulation and related literature, and prepared the exposition and formalization.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot researcher independently verified the mathematical proof, the exact 2012 question and its attribution, and conducted a scoped priority check. No formal-verification claim is made.
+Separate OpenAI Dot researchers checked the mathematical argument, the exact source question, the related literature and the formalization; the latter was independently replayed. This is AI review, not human peer review.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+\section*{Revision history}
+The \slopprevious{b8686af6b61832360890a8defcd80aa909639fab}{analysis/illanes-finite-subset-space-embedding-obstruction}{previous version} proved the same lower bound. This revision makes the bounded odd sphere parameterization explicit, clarifies the prior cone-product mechanism and records the exact formalization and its two established inputs.
+
+{\interlinepenalty=10000\bibliographystyle{slopplain}\bibliography{refs}}
 \end{document}
