@@ -1,91 +1,189 @@
-# Local spectra of unilateral weighted shifts: exact Dunford criterion and two counterexamples (2003–2004)
+# Local spectra of unilateral weighted shifts (2003)
 
-[PDF](note.pdf).
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/) · Note 1460
 
-## Historical questions
+Alexey Kravatskiy
 
-Abdellatif Bourhim, "On the local spectral properties of weighted shift operators", Studia Mathematica 163(1) (2004), 41–69, DOI https://doi.org/10.4064/sm163-1-3. Earliest accessible exact version arXiv:math/0303070v1, submitted 5 March 2003, https://arxiv.org/pdf/math/0303070v1#page=11 and #page=12. Its introduction records an earlier April 2001 thesis and revised manuscript resubmitted January 3, 2003; no exact earlier thesis text verified. Publisher's final PDF https://www.impan.pl/shop/en/publication/transaction/download/product/90721#page=10 (printed p50) and #page=11 (printed p51). Verified actual exact source text in both versions. Q1 asks whether every nonzero vector x of a unilateral positive-weight shift S has local spectrum {λ: |λ|≤r_S(x)}. Q2 asks whether {λ: |λ|≤r_3(S)} ⊂ σ_S(x) for all x≠0. After Theorem 3.8, p51 conjectures equivalence: (a) fat local spectra σ_S(x)=σ(S) for every nonzero x; (b) Dunford condition (C); (c) r(S)=r_3(S). The preprint numbering is Theorem 3.7, p11–12, same questions and conjecture. Theorem 3.8 proves (b)⇒(c), (a)⇒(b) is immediate; full case (c)⇒(a) is proved below. Earlier Prop3.1 and Theorem3.5 give smaller disk using r_2 or actual power-series convergence radius; convergent β_n^(1/n) case is stated as prior. Q1/Q2 counterexample uses strongly oscillating β_n^(1/n), with r>r3, so cannot interfere with positive theorem.
+Research led by OpenAI Dot
 
-T.L. Miller, V.G. Miller, M.M. Neumann, "Local spectral properties of weighted shifts", J. Operator Theory 51 (2004), 71–88, primary https://jot.theta.ro/jot/archive/2004-051-001/2004-051-001-005.pdf#page=3. Their p73 records Bourhim–Zerouali, 2001 preprint "Which weighted shift operators have Dunford’s condition (C)?" and the fat-spectrum-or-circle conjecture; their Theorem2.7 handles stronger Bishop (β), not all Dunford (C). The precise earlier 2001 preprint not independently retrieved. Miller–Miller 1998 counterexample to generic C⇒β, "An operator satisfying Dunford’s condition (C) but without Bishop’s property (β)", Glasgow Math J 40:427–430, DOI10.1017/S0017089500032754, is an independent prior question only, cited rather than claimed. It uses lim β_n^(1/n)=r, where the original Bourhim theorem already guarantees fat local spectra. Grivaux–Matheron 2022 typical contractions with C but not β is likewise generic, not the present shift classification. Bourhim's 2000 thesis arXiv:math/0008197 and 2002 cyclic bounded point evaluation work show dense vectors and hyponormal class, not arbitrary shift Q1/Q2 or (c)⇒(a). Targeted searches exact author, title, arXiv ID/DOI, Question1/2, r3, local spectra, fat local spectra, Dunford condition and later citations found original or prior partial results only; no exact later closure located. Unilateral questions only; bilateral Remark4.11/other Bishop questions not claimed.
+First published 25 December 2026; revised 1 January 2027.
 
-## Definitions and coordinate formula
+## Abstract
 
-On H=ℓ²(N_0), e_n standard, Se_n=w_n e_{n+1}, all weights strictly positive, sup w_n<∞. Set β_0=1 and β_n=w_0...w_{n-1}, r_3=limsup β_n^{1/n}, spectral radius r=r(S)=lim ||S^n||^{1/n}, local spectral radius r_S(x)=limsup ||S^n x||^{1/n}. The usual local resolvent ρ_S(x) consists of points with a neighborhood on which an H-valued analytic f solves (S−λ)f(λ)=x. Its complement is σ_S(x). The operator has no eigenvalues (at λ≠0 coordinate zero forces all coordinates zero, at λ=0 injectivity), hence SVEP. Dunford C says {x:σ_S(x)⊂F} closed for every closed F.
+For a unilateral weighted shift with bounded strictly positive weights, we prove that Dunford's condition (C), fat local spectra, and equality of the ordinary spectral radius with the upper growth rate of the weight products are equivalent. We also construct a single shift and vector for which both local spectral-disk assertions in Bourhim's 2003 preprint (published in 2004) fail.
 
-For λ≠0, set c_k=x_k/β_k, P_n(z)=Σ_{k=0}^n c_k z^k. Coordinate equations force uniquely
+Let $H=\ell^2(\mathbb N_0;\mathbb C)$, with its usual orthonormal basis $e_k$. If the weights $w_k$ are strictly positive and bounded above, the shift $Se_k=w_ke_{k+1}$ is bounded. Define
 $$
- f_n(\lambda)=-\beta_n\lambda^{-n-1} P_n(\lambda).
+\begin{gathered}
+\beta_0=1,\qquad \beta_n=\prod_{k<n}w_k,\qquad
+r=r(S)=\lim_n\|S^n\|^{1/n},\\
+r_3=\limsup_n\beta_n^{1/n},\qquad r_S(x)=\limsup_n\|S^nx\|^{1/n}.
+\end{gathered}
 $$
-Indeed −λ f_0=x_0, and w_{n-1}f_{n-1}−λf_n=x_n. Conversely, if this formula defines an H-valued holomorphic function on a neighborhood, it is exactly a local solution.
+The ordinary radius is given by the spectral radius formula [9, Theorem 2.6(b)]. The positive bounded weights and the source's orthonormal basis identify its shift unitarily with this model, preserving the local equations, spectral radii, and closed local spectral subspaces. The local resolvent set $\rho_S(x)$ consists of the points having an open neighborhood on which a holomorphic $g$ with values in $H$ satisfies $(S-z)g(z)=x$. Write $\sigma_S(x)=\mathbb C\setminus\rho_S(x)$. Fat local spectra means $\sigma_S(x)=\sigma(S)$ for every nonzero $x$; condition (C) means that $\{x:\sigma_S(x)\subset F\}$ is closed for every closed $F\subset\mathbb C$.
 
-For completeness, σ(S) is the disk |λ|≤r. The outer inclusion is ordinary spectral radius. If λ≠0 and S−λ invertible, solving for e_k yields coefficient −β_{k+n}/(β_k λ^{n+1}) at e_{k+n}; hence ||S^n||=sup_k β_{k+n}/β_k≤|| (S−λ)^{-1} || |λ|^{n+1}, and r≤|λ|. At 0 S is not onto, and the spectral radius circle belongs to spectrum by closure. Every nonzero local spectrum is nonempty: SVEP glues all local solutions, if they existed everywhere, to an entire f, which agrees with global resolvent applied to x at large λ and tends to zero there, so Liouville forces x=0.
+Bourhim [2, pp. 50–51] asks two questions about these shifts and conjectures equivalence of fat local spectra, condition (C), and $r=r_3$. All three appear in the accessible March 2003 preprint, pp. 11–12.
 
-## Theorem A: full affirmative classification
+> For every nonzero $x$, is the local spectrum the disk $\{|z|\le r_S(x)\}$, and does it contain the disk $\{|z|\le r_3\}$?
+> 
+> [Bourhim, Questions 1 and 2, p. 50 (2004)](https://www.impan.pl/shop/publication/transaction/download/product/90721?download.pdf=#page=10), also [arXiv v1, p. 11 (2003)](https://arxiv.org/pdf/math/0303070v1#page=11), paraphrased.
 
-For every such shift the following are equivalent:
-1. Every nonzero x has σ_S(x)=σ(S).
-2. S has Dunford condition C.
-3. r(S)=r_3(S).
+The necessary direction of the conjectured equivalence and the convergent-product-root case are already in [2, Theorem 3.8, p. 50 and p. 51]. We prove the reverse direction without assuming convergence of the product roots, and refute both disk assertions.
 
-First 1⇒2: analytic spectral subspaces are H or {0}. Next 2⇒3, the known implication from Bourhim, can be seen directly: for finite support x, P_n eventually a fixed polynomial P, and the coordinate formula defines a holomorphic ℓ² solution for |λ|>r3 by root test locally uniformly. Thus the closed spectral subspace for F={|λ|≤r3} contains all finitely supported vectors, hence all of H. In particular S−λ surjects on H for every |λ|>r3 and is injective, so bounded invertibility gives r≤r3, while r3≤r always.
+**Theorem 1.** For every bounded unilateral shift with strictly positive weights, the following properties are equivalent: fat local spectra, Dunford's condition (C), and $r=r_3$.
 
-The remaining implication 3⇒1:
-If r=0, σ(S)={0} and nonempty local spectra settle it. Assume r=r3>0 and nonzero x. Suppose an interior point of |λ|<r belongs to ρ_S(x). Shrink to a closed disk \overline U avoiding 0 inside local resolvent and |λ|<r; there is analytic solution f in a neighborhood, with sup_{\overline U}||f(λ)|| finite. Pick \(n_j\to\infty\) such that β_{n_j}^{1/n_j}→r. For λ∈U the formula gives
-$$
- \sup_{\overline U}|P_{n_j}(\lambda)|
- \leq C\frac{a^{n_j+1}}{\beta_{n_j}},\quad a=\max_{\overline U}|\lambda|<r.
-$$
-There is therefore c>0 so this is ≤e^{-cn_j} for all sufficiently large j. Choose \(\max_{\overline U}|\lambda|<R<r\). For any ε>0, spectral radius formula gives ||S^m||≤C_ε(r+ε)^m for all m≥0. Since β_n/β_k≤||S^{n-k}||,
-$$
- \sup_{|z|\leq R}|P_{n_j}(z)|
- \leq \|x\| C_\epsilon\frac{(r+\epsilon)^{n_j}}{\beta_{n_j}}\sum_{k\geq0}(R/(r+\epsilon))^k .
-$$
-Thus \(\limsup_j n_j^{-1}\log\sup_{|z|\leq R}|P_{n_j}(z)|\leq0\), by letting ε↓0.
+We use the following known facts, rather than re-prove them. For a unilateral weighted shift, $\sigma(S)=\{|z|\le r\}$ by [2, Corollary 3.3, p. 47]; every local spectrum lies in the ordinary spectrum (the union identity used in that corollary, from [4, Proposition 1.3.2]), and every nonzero vector has $0\in\sigma_S(x)$ by [2, Proposition 3.1, p. 46]. The implication (C) $\Rightarrow r=r_3$ is [2, Theorem 3.8, p. 50]. Bourhim's proof uses the fact that the local spectral subspace for the $r_3$-disk contains the finitely supported vectors by [2, Theorem 3.5(a), Remark 3.6], and their density and (C) force it to be all of $H$. These earlier facts apply directly to the positive bounded weights considered here. The analytic ingredients used below are the usual Cauchy estimates, Taylor expansion, and maximum modulus principle [5, Theorems 3.3.1, 3.3.8 and Corollary 3.3.7], Hadamard's three-circle theorem [1, § I, (1)], and the normal limit theorem for Banach-valued holomorphic functions [3, Theorem 2(f)].
 
-Let h be the harmonic function on Ω={|z|<R}\setminus\overline U with boundary values 0 on the outer circle, 1 on ∂U. h is strictly positive in Ω by the maximum principle; smooth disjoint circles give the elementary Dirichlet solution. Choose a small centered circle |z|=s disjoint from \overline U and inside Ω, h≥h_0>0 on it. Let \(u_j=n_j^{-1}\log|P_{n_j}|\), subharmonic (zeros −∞). For any δ>0, eventually u_j≤δ on the outer boundary and u_j≤−c on ∂U. The subharmonic maximum principle gives \(u_j≤δ(1-h)-ch\). Choosing δ<c h_0/2 implies u_j≤−ch_0/2 on |z|=s. Hence for each fixed coefficient index k≤n_j, Cauchy's estimate yields \(|c_k|≤s^{-k}e^{-ch_0 n_j/2}\to0\). All c_k zero, contradiction x≠0. No open local gap exists in disk |λ|<r, so that disk and its boundary (local spectrum closed) belong to σ_S(x). This proves 3⇒1, the complete conjecture.
+*Proof.* For $x=(x_k)$, set $c_k=x_k/\beta_k$ and $P_n(z)=\sum_{k=0}^n c_k z^k$. We recall Bourhim's coordinate identity [2, (3.3), p. 49], using this notation. The coordinates of any solution of $(S-z)y=x$ satisfy
+$$
+-z y_0=x_0,\qquad w_n y_n-z y_{n+1}=x_{n+1}.
+$$
+Since $\beta_{n+1}=w_n\beta_n$, multiplying the recurrence by the appropriate powers and summing yields
+$$
+\beta_n P_n(z)=-z^{n+1}y_n.\tag{1}
+$$
+For $z\ne0$, the forced solution is $y_n=-\beta_n z^{-n-1}P_n(z)$. Conversely, these coordinates satisfy the recurrence by subtracting consecutive partial sums; if the vector series defines a holomorphic $H$-valued function, it solves the local equation. The homogeneous recurrence also shows that $S-z$ is injective for every $z$, including zero because all weights are positive. Thus $S$ has the single-valued extension property, as required for the local-spectrum union identity cited above.
 
-## Theorem B: negative Q1 and Q2 for general weights
+We will also use the shifted-power formulas from [2, Remark 3.4, p. 47]:
+$$
+(S^n x)_{k+n}=\frac{\beta_{k+n}}{\beta_k}x_k,\qquad
+\frac{\beta_{k+n}}{\beta_k}\le\|S^n\|.
+\tag{2}
+$$
+The coordinate formula follows by induction. Taking $x=e_k$ gives the inequality. Conversely, if every ratio on the left is at most $C$, squaring and summing yields $\|S^n x\|\le C\|x\|$.
 
-There is a single explicit recursive positive-weight shift with r3=1, r=e^8 and nonzero real-coordinate x such that 1/2 is in ρ_S(x). Hence both Q1 and Q2 fail, because r_S(x)≥r3=1. The proof uses high-order polynomial correction in blocks separated by small weights and long finite recovery ramps; all estimates are uniform on the fixed complex disk U={|z−1/2|<δ}, δ=2^{-20}. In particular \(1/4<|\lambda|<3/4\) on the closure of U.
+For any nonnegative sequence $a_n$ possessing an exponential majorant, its upper nth-root growth equals
+$$
+\inf\{t>0:\exists C>0,\ a_n\le Ct^n\text{ for every }n\}.
+\tag{3}
+$$
+To see this, if a bound holds at $s<t$, then $Cs^n\le t^n$ eventually. Conversely an eventual bound $a_n\le t^n$ for $t>0$ extends to all $n$ by increasing its constant over a finite prefix. For $t$ above the limsup of the roots, the eventual bound follows by the definition of limsup; conversely a majorant at $s$ bounds the limsup by every $t>s$. This proves (3). In particular for every $v>r$ there is $C_v>0$ with $\|S^l\|\le C_v v^l$ for all $l\ge0$, and for $0<t<r_3$ there are arbitrarily large $n$ with $\beta_n>t^n$. For the operator-norm sequence submultiplicativity also directly gives convergence of its roots: if $a_k\le t^k$ at a single positive index $k$, remove blocks of length $k$ and bound the finitely many remaining indices, giving an exponential majorant $a_n\le Ct^n$. Thus the infimum in (3) is no larger than every positive-index root; the eventual upper bounds prove their convergence to the infimum. The established ordinary disk formula identifies this radius with the spectral radius. All three sequences defining $r,r_3,r_S(x)$ have exponential majorants by boundedness of $S$, (2), and the operator norm bound.
 
-Start β_0=c_0=1, m=0. Inductively β_m=1 and P_m(z)=Σ_{i=0}^m c_i z^i are already fixed. All β_i>0. Define \(h(z)=-P_m(z)/z^{m+1}\) analytic in the disk |z−1/2|≤1/4. Let A=max_{|z−1/2|=1/4}|h(z)| and h Taylor series around 1/2 with coefficients a_l (|a_l|≤A 4^l). For integer k large, set D=m+1+k and
-$$
- H_k(z)=\sum_{l=0}^k a_l(z-\tfrac12)^l,\qquad
- \widetilde P_D=P_m+z^{m+1}H_k.
-$$
-All old coefficients ≤m are preserved, degree ≤D. The real input implies all new coefficients real. Choose k so large (explicitly smallest such integer satisfying the following bounds, computable from finite polynomials) that
-$$
- D\geq 4(m+1),\quad
- \max_{0\leq i\leq D}|[z^i]\widetilde P_D|\leq e^{3D},\quad
- \sup_{\overline U}|\widetilde P_D|\leq e^{-8D}.
-$$
-Such k exist: on |z|=1, |H_k|≤A Σ_{l≤k}6^l, so coefficients by Cauchy ≤||P_m||_{|z|=1}+(6/5)A 6^k≤e^{3D} for large D. On U use \(\widetilde P_D=z^{m+1}(H_k-h)\) and Taylor error
-$$
- |\widetilde P_D|\leq A(4\delta)^{k+1}/(1-4\delta)
- \leq \frac A{1-4\delta}\exp(-\tfrac34 D \cdot18\log 2)\leq e^{-8D}
-$$
-for large D, since (3/4)18 log2>9>8. (One can choose D using these explicit upper bounds, avoiding numerical sup checks.)
+Fat local spectra implies (C): the relevant local spectral subspace is either $H$ or $\{0\}$ since $\sigma_S(0)=\varnothing$. As recalled above, (C) implies $r=r_3$. It remains to show that $r=r_3$ forces fat local spectra.
 
-Assign on correction block \(m<n\leq D\): \(c_n=[z^n]\widetilde P_D,\,\beta_n=e^{-8D}\).
-On recovery block \(D<n\leq 2D\): \(c_n=0,\,\beta_n=e^{-8(2D-n)}\).
-The resulting P_D is exactly \(\widetilde P_D\), and P_n=P_D for every recovery index. Set next m=2D, so at each peak β_m=1. Repeating infinitely fills every nonnegative index, with m,D strictly increasing at least geometrically. Define weights \(w_n=\beta_{n+1}/\beta_n\). They are positive, ≤e^8, with blocks of D consecutive weights e^8 for unbounded D, and all β_n≤1. Therefore \(\limsup\beta_n^{1/n}=1\) (peaks equal1), \(\|S^j\|=e^{8j}\) for each j (arbitrarily long recovery blocks), and \(r=e^8\).
+If $r=0$, both the inclusion in the ordinary spectrum and the known zero-inclusion give $\sigma_S(x)=\{0\}$ for nonzero $x$. Suppose $r=r_3>0$. Fix $x\ne0$, and suppose $z_0$ with $R=|z_0|<r$ belongs to its local resolvent. Choose $s>0$ small enough that the closed disk $D(z_0,s)$ is inside a neighborhood admitting the local solution $g$, and $R+4s<r$. Here and below $D(a,b)$ denotes the closed disk. Write $a=R+s$, and bound $\|g(z)\|$ on that first disk by a finite constant $M>0$. Choose $a<t_0<r$, and put $c=\frac12\log(t_0/a)>0$.
 
-Define \(x_n=\beta_n c_n\). At n=0 x_0=1; correction coordinates satisfy |x_n|≤e^{-5D}, recovery coordinates zero, each stage length at most2D, so x∈ℓ². For every λ∈\overline U define f_n by the coordinate formula. During correction, since all coefficients in P_D are ≤e^{3D},
+We propagate the smallness of $P_n$ from $z_0$ to zero along a fixed finite chain of disks. Choose an integer $N>0$ with $R\le Ns$ and set $z_j=(1-j/N)z_0$ for $0\le j\le N$. The centers all have modulus at most $R$, so $D(z_j,4s)\subset D(0,R+4s)$, and consecutive centers are at distance at most $s$, giving $D(z_{j+1},s)\subset D(z_j,2s)$. Choose
 $$
- |P_n(\lambda)|\leq e^{3D}\sum_{l=0}^{n}|\lambda|^l\leq4e^{3D},\quad
- |f_n(\lambda)|\leq16e^{-(5-\log4)D}.
+\delta=\frac{c}{2\cdot4^N}.
 $$
-Here |\lambda|^{-n-1}≤4^{D+1}; n≤D. During recovery P_n=P_D, β_n≤1, n≤2D so
-$$
- |f_n(\lambda)|\leq4e^{-(8-2\log4)D}.
-$$
-Both exponents positive, and with at most2D indices per stage the squares are summable across stages uniformly in λ. At n=0, f_0(λ)=−1/λ analytic. Thus the finite coordinate vector functions converge in ℓ² norm uniformly on \overline U, giving an ℓ²-valued holomorphic f on U. Since coordinate recurrences are exact and S bounded, (S−λ)f=x everywhere on U. In particular λ0=1/2 lies in ρ_S(x). But |x_0|β_n=β_n≤||S^n x||, since the e_n coordinate of S^n x is β_n x_0 with no cancellation from other input coordinates. Thus r_S(x)≥r3=1. So the two disks in Q1 and Q2 both contain λ0 even though σ_S(x) excludes it. This proves both full negative answers.
+Choose $t,v$ so that $t_0<t<r<v$ and $v/t<e^{\delta/2}$. Such choices exist because $r>0$: take $t>\max(t_0,r e^{-\delta/2})$ and then $v\in(r,t e^{\delta/2})$.
 
-This construction does not claim bilateral circle criterion or other Bishop-property questions. No finite computation substitutes for the proof.
+For arbitrarily large $n$ we have $\beta_n>t^n$. On the first disk, (1) gives
+$$
+|P_n(z)|\le Ma(a/t)^n\le Ma e^{-2cn}\le e^{-cn}
+$$
+for all sufficiently large such $n$, uniformly on that disk. For $B=R+4s<v$, use (2), (3), and $|x_k|\le\|x\|$ to bound the same polynomial on $D(0,B)$:
+$$
+|P_n(z)|\le \frac{\|x\|C_v v^n}{\beta_n}
+\sum_{k=0}^n (B/v)^k
+\le \frac{\|x\|C_v}{1-B/v}(v/t)^n
+\le e^{\delta n}.
+$$
+The final inequality holds uniformly for all sufficiently large peak indices $n$, since the prefactor is fixed and $v/t<e^{\delta/2}$.
+
+Hadamard's three-circle theorem at radii $s,2s,4s$, together with the maximum modulus principle, says that if a holomorphic polynomial is bounded on $D(z_j,s)$ by $e^u$ and on $D(z_j,4s)$ by $e^v$, it is bounded on $D(z_j,2s)$ by $e^{(u+v)/2}$. Thus an induction proves that
+$$
+\sup_{D(z_j,s)}|P_n|\le \exp(-cn/4^j).
+$$
+Indeed $j=0$ was proved above. The outer disk has the global bound, and for $j<N$ we have $\delta\le c/(2\cdot4^j)$, giving $( -c/4^j+\delta)/2\le-c/4^{j+1}$. The next disk is contained in the intermediate disk. At the final disk centered at zero, Cauchy's estimate for any fixed $k\le n$ yields
+$$
+|c_k|\le s^{-k}\exp(-cn/4^N).
+$$
+The right side tends to zero as the unbounded peak indices tend to infinity. Hence $c_k=0$ for every $k$, contradicting $x\ne0$.
+
+This proves that the open $r$-disk is contained in the local spectrum. The local spectrum is closed by the definition of the open local resolvent, so its closure is also contained. The reverse inclusion in the ordinary disk is known. This completes the proof. □
+
+**Theorem 2.** There is such a shift $S$ with $r_3=1$, $r=e^8$, and a vector $x\ne0$ for which $1/2\in\rho_S(x)$ but $r_S(x)\ge1$. In particular both Questions 1 and 2 have negative answers.
+
+*Proof.* We construct a vector whose forced coordinates in (1) form a holomorphic solution on a disk near $1/2$, although the products $\beta_n$ reach one at arbitrarily large indices. To reconcile these two requirements, each stage alternates between a correction block, where $\beta_n$ is extremely small while polynomial coefficients are changed, and a recovery block, where the resulting polynomial is already uniformly small and the products rise back to one.
+
+Let $U=\{|z-1/2|<2^{-20}\}$, and let $K=\overline U$. On $K$, $1/4\le|z|\le3/4$. Start at $m=0$ with $P_0=1$, $\beta_0=1$. At a general stage the coefficients up to $m$ and a polynomial $P_m$ of degree at most $m$ have been fixed. Consider the holomorphic function
+$$
+h(z)=-P_m(z)/z^{m+1}
+=\sum_{l\ge0}a_l(z-1/2)^l.
+$$
+It is holomorphic on the disk of radius $3/8$ centered at $1/2$. Choose $A\ge0$ bounding its modulus on the concentric circle of radius $1/4$ and $B\ge0$ bounding $|P_m|$ on the unit circle. Taylor's theorem and Cauchy's estimate [5] imply $|a_l|\le A4^l$, with convergence to $h$ inside the smaller circle. For an integer $k$, set
+$$
+D=m+1+k,\quad T_k(z)=\sum_{l=0}^k a_l(z-1/2)^l,
+\quad Q(z)=P_m(z)+z^{m+1}T_k(z).
+$$
+The correction preserves coefficients through index $m$ and has degree at most $D$. We choose $k$ so large that
+$$
+D\ge4(m+1),\qquad
+B+A\sum_{l=0}^k6^l\le e^{3D},\qquad
+\frac{Aq^{k+1}}{1-q}\le e^{-8D},\quad q=2^{-18}.
+\tag{4}
+$$
+For example, take $k\ge3(m+1)$ with $e^k\ge 2A+B$. The sum of $6^l$ is at most $6^{k+1}$, $6<e^2$, and $q<e^{-12}$; these give the last two estimates (using $A/(1-q)\le2A\le e^k$). Increasing $k$ if necessary is harmless. On the unit circle $|z-1/2|\le3/2$, so $|T_k(z)|\le A\sum_{l\le k}6^l$. Cauchy's estimate for the polynomial $Q$ bounds all its coefficients by $e^{3D}$. On $K$ the Taylor remainder is bounded by the geometric series $Aq^{k+1}/(1-q)$, since $4|z-1/2|\le q$. Because $Q(z)=z^{m+1}(T_k(z)-h(z))$ and $|z|\le1$, (4) gives
+$$
+\max_i |[z^i]Q|\le e^{3D},\qquad
+\sup_{z\in K}|Q(z)|\le e^{-8D}.
+\tag{5}
+$$
+
+For $m<n\le D$, take $c_n=[z^n]Q$ and $\beta_n=e^{-8D}$. For $D<n\le2D$, take $c_n=0$ and $\beta_n=e^{-8(2D-n)}$. Then $P_D=Q$, $P_n=Q$ throughout the recovery block, and $\beta_{2D}=1$. Replace $m$ by $2D$ and $P_m$ by $Q$. Because each new peak is strictly larger than its predecessor, the stages exhaust the natural numbers. The prefix-preservation property ensures that every partial polynomial at a recovery stage is exactly the newly constructed $Q$.
+
+Define $w_n=\beta_{n+1}/\beta_n>0$. Every such ratio is at most $e^8$: it drops at the start of correction, equals one inside correction, and equals $e^8$ at each recovery step from $D$ through $2D$. The associated products are exactly the constructed $\beta_n$ by telescoping. There are arbitrarily long recovery blocks, so for every $j$, (2) at the start of a recovery block of length at least $j$ gives $\|S^j\|\ge e^{8j}$; bounded weights give the opposite bound. Thus $r=e^8$. The facts $0<\beta_n\le1$ and $\beta_n=1$ at each peak give $r_3=1$.
+
+Set $x_n=\beta_n c_n$. The correction indices satisfy $|x_n|\le e^{-5D}\le e^{-5n}$ by (5); recovery indices vanish. The same bound holds at index zero, where $x_0=1$. Therefore the vector series $x=\sum_n x_ne_n$ is absolutely convergent in $H$, and $x\ne0$.
+
+For $z\in K$, put $g_n(z)=-\beta_n z^{-n-1}P_n(z)$. In correction, the coefficient estimate gives
+$$
+ |P_n(z)|\le e^{3D}\sum_{i=0}^n(3/4)^i\le4e^{3D}.
+$$
+
+In recovery, $|P_n(z)|\le e^{-8D}$. These imply in either case that $\beta_n|P_n(z)|\le 4e^{-4n}$: use $D\ge n$ in correction and $2D\ge n$ in recovery. Since $|z|\ge1/4$ and $4<e^2$,
+$$
+|g_n(z)|\le 4e^{-4n}4^{n+1}\le16e^{-2n}.
+$$
+At index zero the bound holds as well, since $g_0(z)=-1/z$. Each $g_n(z)e_n$ is holomorphic on $U$, and the uniform geometric majorant is summable. Hence $g(z)=\sum_n g_n(z)e_n$ is an $H$-valued holomorphic function on $U$: its partial sums are uniformly bounded and converge in norm, so [3, Theorem 2(f)] applies. Continuous coordinate evaluations give the prescribed coefficients, and the coordinate recurrence verifies $(S-z)g(z)=x$. Consequently $1/2\in\rho_S(x)$.
+
+Finally, as in the lower bound of [2, Remark 3.4, p. 47], (2) with $k=0$ yields $\|(S^nx)\|\ge\beta_n|x_0|=\beta_n$, hence $r_S(x)\ge r_3=1$. Thus the point $1/2$ belongs to both questioned disks but not to the local spectrum. This completes the proof. □
+
+## Related work and scope
+
+Bourhim's Theorem 3.5 distinguishes the local coefficient-series convergence radius from $r_3$. His accessible March 2003 preprint notes that part of its material appeared in his 2001 thesis and that a first version circulated in 2002; we have not independently recovered those earlier texts. The added-in-proof paragraph in [2, p. 68] records the overlap with Miller, Miller and Neumann.
+
+Miller, Miller and Neumann [7, p. 73] attribute a related conjecture to a 2001 preprint of Bourhim and Zerouali, *Which weighted shift operators have Dunford's condition (C)?* (their reference 4, p. 87): a weighted shift with (C) should have fat local spectra or a circle spectrum. We have not recovered that preprint. Their Corollary 2.3 (p. 80) establishes constancy of the inner and outer local spectral radii under (C), in particular $r_S(x)=r(S)$ for $x\ne0$; taking $x=e_0$ gives the known necessary implication (C) $\Rightarrow r=r_3$. Their Theorem 2.7(i) (p. 83) gives fat local spectra under the stronger Bishop property $(\beta)$. Neither supplies the general reverse implication of Theorem 1. The earlier Proposition (1) of Miller and Miller [6, p. 428] already gives fat local spectra when the lower product-root growth $\liminf_n\beta_n^{1/n}$ equals $r$; they attribute that assertion to their work with Smith [8, Proposition 1], whose full text we have not independently recovered. Their Corollary (p. 429) gives a unilateral weighted shift with (C) but not $(\beta)$. The condition with the lower growth rate does not settle the present upper-growth-rate criterion. We address only the scalar unilateral questions, not the bilateral or operator-weighted cases or the other Bishop-property questions.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/15a9af472f90e9693391b8e846d29a6621d7402a/results/analysis-and-dynamical-systems/bourhim-unilateral-weighted-shift-local-spectra/lean) verifies the actual unilateral shift on complex $\ell^2$, the coordinate and growth identities, the full equivalence including equality with the ordinary spectral radius, and the explicit recursive counterexample with $r_3=1$, $r=e^8$, $r_S(x)\ge1$ and $1/2$ in the local resolvent. Seven established inputs remain explicit theorem premises: the ordinary spectral disk, origin inclusion and ordinary-spectrum inclusion for local spectra, the known necessary implication of condition (C), Taylor expansion with Cauchy bounds, Cauchy's estimate for polynomial coefficients, the three-circle inequality, and the Banach-valued normal limit theorem. Their exact hypotheses and references are stated where used.
+
+Generic analytic ingredients already have Lean developments in Mathlib, including [Taylor expansion](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/TaylorSeries.lean#L45), [Cauchy's estimate](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Liouville.lean#L44), [the normal limit theorem](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L171), and [the related three-line theorem](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L608); [the spectral radius formula](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean#L133) is also formalized. These generic results are not a formalization of Bourhim's questions, and their specialization to discharge the stated inputs was not separately replayed.
+
+All 20 modules were independently replayed successfully; the 12 main axiom reports use only standard Lean axioms, with the seven established inputs remaining explicit premises. The finite disk-chain proof and recursive correction argument above are the ones formalized.
 
 ## AI Usage
-OpenAI Dot developed the harmonic-measure propagation argument and the recursive Taylor correction construction, checked exact source scope and related partial results, and drafted the note.
+
+OpenAI Dot developed the finite disk-chain propagation proof and recursive Taylor correction construction, checked the historical scope and prepared the Lean formalization. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
-A separate OpenAI Dot review independently checked the original questions, equivalence criterion, spectral disk and single-valued extension arguments, harmonic propagation, coefficient estimates and holomorphic local solution. This is mathematical review, not a Lean formalization.
 
+Separate AI reviewers checked the source questions, both proofs, related literature and formal correspondence, and independently replayed Lean. This is AI verification, not human peer review.
+
+## Revision history
+
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis-and-dynamical-systems/bourhim-unilateral-weighted-shift-local-spectra/note.pdf) used harmonic measure for propagation and summability estimates over the stages of the counterexample. We replace those steps by a finite disk chain and direct geometric coordinate bounds, matching the Lean formalization. The conclusions are unchanged; source antecedents and the inputs used for verification are now made explicit.
+
+
+## References
+
+[1] Harold P. Boas. [Three-circles theorem](https://haroldpboas.gitlab.io/courses/618-2004a/apr23.pdf), 2004.
+
+[2] Abdellatif Bourhim. On the local spectral properties of weighted shift operators. *Studia Mathematica*, 163(1):41–69, 2004. [doi:10.4064/sm163-1-3](https://doi.org/10.4064/sm163-1-3) [arXiv:math/0303070v1](https://arxiv.org/abs/math/0303070v1)
+
+[3] Joel Feldman. [Analytic Banach space valued functions](https://personal.math.ubc.ca/~feldman/m511/analytic.pdf), 2018.
+
+[4] K. B. Laursen and M. M. Neumann. *An Introduction to Local Spectral Theory*. London Mathematical Society Monographs, New Series 20. Clarendon Press, 2000. [doi:10.1093/oso/9780198523819.001.0001](https://doi.org/10.1093/oso/9780198523819.001.0001)
+
+[5] Jiří Lebl. [*Guide to Cultivating Complex Analysis*](https://www.jirka.org/ca/ca.pdf). Version 1.10, 2026.
+
+[6] T. L. Miller and V. G. Miller. An operator satisfying Dunford's condition (C) but without Bishop's property ($\beta$). *Glasgow Mathematical Journal*, 40(3):427–430, 1998. [doi:10.1017/S0017089500032754](https://doi.org/10.1017/S0017089500032754)
+
+[7] T. L. Miller, V. G. Miller, and M. M. Neumann. [Local spectral properties of weighted shifts](https://jot.theta.ro/jot/archive/2004-051-001/2004-051-001-005.pdf). *Journal of Operator Theory*, 51(1):71–88, 2004.
+
+[8] T. L. Miller, V. G. Miller, and R. C. Smith. Bishop's property ($\beta$) and the Cesàro operator. *Journal of the London Mathematical Society*, 58(1):197–207, 1998. [doi:10.1112/S0024610798006279](https://doi.org/10.1112/S0024610798006279)
+
+[9] Dana P. Williams. [Lecture Notes on the Spectral Theorem](https://www.math.dartmouth.edu/~dana/bookspapers/ln-spec-thm.pdf), 2018.
