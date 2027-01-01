@@ -1,116 +1,192 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{806}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
 \title{Unrestricted maximum likelihood for sums of exponentials (2009)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
-\hypersetup{pdftitle={Unrestricted maximum likelihood for sums of exponentials (2009)},pdfauthor={Alexey Kravatskiy}}
-\newtheorem{theorem}{Theorem}
+\date{First published 23 December 2026; revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-For an iid sample from a sum of any fixed number of independent exponentials, the global maximum likelihood estimator over all positive rates exists eventually almost surely and every global maximizer is strongly consistent after sorting its rates. This answers the unrestricted two-stage question of Baccelli, Kauffmann and Veitch. At a two-stage tie we also give the limit law of the estimated gap and the limiting probability of an exact tie.
+We prove eventual existence and simultaneous strong consistency of the unrestricted maximum likelihood estimator from independent observations of the sum of any fixed positive number of independent exponentials. This answers the two-stage question of Baccelli, Kauffmann and Veitch (2009). At two equal true rates, we also obtain a fourth-root limit law for the fitted gap and an eventual exact moment criterion for a fitted tie, whose probability tends to one half.
 \end{abstract}
 
-\section{Original question}
-Baccelli, Kauffmann and Veitch \cite[Section 4.2.2, p.~83]{bkv}, after proving strong consistency of maximum likelihood for the two exponential rates on a compact domain, ask:
+Baccelli, Kauffmann and Veitch \cite[Section 4.2.2, pp.~80--83]{bkv} consider independent observations of a sum of two independent exponentials with positive rates. Their Theorem 2, using the consistency machinery of Schervish \cite[Theorem 7.49 and Lemma 7.54]{schervish}, establishes strong consistency on a compact parameter space, up to permutation of the rates. They ask:
 \begin{slopquestion}
 The question whether the result still holds when taking $\Omega=]0;\infty[^2$ is still open.
+\slopquestionsource{\href{https://www.normalesup.org/~kauffman/publi/bkvErlang.pdf\#page=25}{Baccelli, Kauffmann and Veitch, Section 4.2.2, p.~83 (2009)}.}
 \end{slopquestion}
-The sample in this question is iid. Rates are identifiable as an unordered multiset; we work with sorted coordinates. The dependent-sampling questions of their Section~5.3 are not addressed.
+The question concerns consistency of a global maximum, not merely convergence of a numerical fitting algorithm or efficiency of an estimator. Rates can only be identified up to permutation; we work with sorted coordinates. The argument below treats the unrestricted problem for every fixed number of summands, including their two-stage case. The dependent-observation problems of their Section 5.3 are separate.
 
-\section{Unrestricted likelihood}
+\section{Unrestricted consistency}
 \begin{theorem}
-Fix $k\ge1$ and let $D_1,D_2,\ldots$ be iid sums of $k$ independent exponentials with true sorted rates $0<\gamma^0_1\le\cdots\le\gamma^0_k<\infty$. Almost surely, for all sufficiently large $n$, there exists a finite global maximum likelihood estimate over all positive sorted rates, and every such maximizer converges to $\gamma^0$.
+Fix an integer $m\ge1$. Let $D_1,D_2,\ldots$ be independent observations distributed as the sum of $m$ independent exponential random variables with ordered rates $0<\gamma^0_1\le\cdots\le\gamma^0_m<\infty$. Almost surely, for all sufficiently large sample sizes the likelihood attains its maximum over all ordered positive finite rates, and every maximizer belongs eventually to every neighborhood of the true rate vector.
 \end{theorem}
 
 \begin{proof}
-For a sorted parameter vector $\gamma$, write $a=\gamma_1$ and let $Y$ be the sum of the other $k-1$ exponential variables. The density at $x>0$ is
+The main difficulty is that rates can diverge independently. We first bound the smallest rate away from zero and infinity, and then compactify the remaining rates by allowing zero reciprocal rates. Let $k=m-1$ and write $a$ for the smallest rate and $r_i$ for the ordered reciprocal rates of the remaining stages, with
 \[
- f_\gamma(x)=a e^{-ax}\mathbb E[e^{aY}\mathbf 1_{\{Y\le x\}}].
+  1/a\ge r_1\ge\cdots\ge r_k\ge0.
 \]
-For $U\sim\mathrm{Exp}(b)$ with $b\ge a$, its truncated factor is at most $1+ax$: for $b>a$ the factor is
+The endpoint $r_i=0$ represents a zero waiting time. Let $E_i$ be independent unit-rate exponentials and put $Y=\sum_{i=1}^k r_i E_i$. Conditioning on $Y$ gives, for $x>0$, the density
 \[
- \frac{b}{b-a}\big(1-e^{-(b-a)x}\big)
- \le 1+ax,
+ f_{a,r}(x)=a e^{-ax}\mathbb E[e^{aY}\mathbf1_{\{Y\le x\}}]. \tag{1}
 \]
-and for $b=a$ it is $ax$. Independence gives $f_\gamma(x)\le a e^{-ax}(1+ax)^{k-1}$. The normalized log likelihood therefore satisfies
-\[
- \ell_n(\gamma)\le \log a-a\overline D+(k-1)\log(1+a\overline D)
-\]
-by Jensen's inequality. Almost surely $\overline D$ converges to some $m\in(0,\infty)$ and $\ell_n(\gamma^0)$ converges to a finite number (the integrability bound below applies at $\gamma^0$). The displayed upper bound tends to $-\infty$ at both ends of $a\in(0,\infty)$ uniformly for $\overline D\in[m/2,2m]$. Choose deterministic $0<l<\gamma_1^0<u$ so that eventually no parameter with $a\notin[l,u]$ can maximize.
+If $k=0$ the expectation is one.
 
-To avoid assuming an upper bound on the other rates, maximize over
+On $Y\le x$, each nonnegative term is at most $x$. For a stage of rate $b\ge a$ its truncated exponential moment is
 \[
- K=\{l\le a\le u,\ a\le\gamma_2\le\cdots\le\gamma_k\le\infty\}
+ b\int_0^x e^{-(b-a)t}\,dt\le1+ax.
 \]
-in reciprocal-rate coordinates. A rate $\infty$ contributes zero waiting time. For $x>0$, $f_\gamma(x)$ is positive and continuous on $K$: couple each contribution to $Y$ by a common unit exponential divided by its rate, then use bounded convergence in the expectation defining $f_\gamma(x)$. The limiting $Y$ has no atom at $x>0$. For $k>1$,
+For $b>a$, split $b=(b-a)+a$ in the integral; for $b=a$ the integral is $ax$. The zero waiting time gives a factor one. Independence now implies $f_{a,r}(x)\le a e^{-ax}(1+ax)^k$. By concavity of the logarithm, the normalized log likelihood $\ell_n=n^{-1}\sum_{i=1}^n\log f_{a,r}(D_i)$ satisfies
 \[
- \mathbb E[e^{aY}\mathbf 1_{\{Y\le x\}}]\ \ge\ \Pr(Y\le x)
- \ \ge\ (1-e^{-lx/(k-1)})^{k-1}.
+ \ell_n(a,r)\le\log a-a\overline D+k\log(1+a\overline D), \tag{2}
 \]
-For $k=1$ the left-hand side is 1. The upper and lower bounds on the density give a common log-density envelope $C(1+x+|\log(x\wedge1)|)$. It is integrable under the true law, whose mean is finite and whose density is $O(x^{k-1})$ at zero by convolution. Compactness, continuity and the envelope give a uniform strong law: at each parameter, the expected local log-density oscillation tends to zero as the neighborhood shrinks, and a finite cover reduces the assertion to ordinary strong laws for the resulting oscillations and centers.
+where $\overline D=n^{-1}\sum_i D_i$.
 
-The limiting likelihood is uniquely maximized at $\gamma^0$ by the Kullback--Leibler inequality. In fact, the Laplace transform $\prod_{\gamma_i<\infty}\gamma_i/(\gamma_i+s)$ has poles at the negatives of the finite rates, with multiplicity, so equality of densities recovers every rate. Thus all maximizers over $K$ converge to $\gamma^0$, and eventually avoid every infinite-rate face. Together with the bound for $a\notin[l,u]$, this gives the desired unrestricted maxima and convergence.
+The strong law gives $\overline D\to M>0$, the true mean. With $\overline D\in[M/2,2M]$, the right side of (2) is bounded above by
+$\log a-aM/2+k\log(1+2aM)$, which tends to $-\infty$ at both ends of $a\in(0,\infty)$. The true log likelihood tends to a finite expectation by the integrability estimate below (valid on any fixed compact box containing the truth). Hence deterministic bounds $0<l<\gamma_1^0<u$ can be chosen so that eventually no $a\notin[l,u]$ competes with the truth.
+
+Use the compact set
+\[
+ K=\{(a,r):l\le a\le u,\quad 1/a\ge r_1\ge\cdots\ge r_k\ge0\}.
+\]
+It is closed and bounded in Euclidean space. For fixed $x>0$, common exponential coordinates give convergence of $Y$ along a converging sequence of parameters. The limiting $Y$ has no atom at $x$: if a coefficient is nonzero, condition on the other terms and use that term's continuous distribution; if all are zero, $Y=0$. The integrand in (1) is bounded by $e^{ux}$, so dominated convergence proves that $f_{a,r}(x)$ is continuous on $K$, including all collapsed-stage faces.
+
+The density is strictly positive on $K$. If every $E_i\le lx/(k+1)$, then $Y\le kx/(k+1)<x$, and hence
+\[
+ f_{a,r}(x)\ge l e^{-ux}(1-e^{-lx/(k+1)})^k. \tag{3}
+\]
+Since $1-e^{-t}\ge t/(1+t)$ for $t>0$, the upper density bound and (3) give a common envelope
+\[
+ |\log f_{a,r}(x)|\le C(1+x+|\log(x\wedge1)|),\qquad x>0.
+\]
+It is integrable under the true law, which has finite mean and bounded density on $(0,1]$ by the upper bound. Define all log densities to be zero for $x\le0$, a null event. The classical compact uniform strong law of large numbers for measurable parameter-continuous functions with an integrable envelope \cite[Theorem 9.60]{sdr} (see also \cite[Appendix A.2, Theorem 3, conditions C1--C3]{nguyen}) now gives uniform convergence on $K$ of the sample-average criterion to its expectation.
+
+To show uniqueness of its maximum, write $f_0$ for the true density. Gibbs' inequality follows by integrating the nonnegative gap $t-1-\log t$ against $f_0$, with $t=f_{a,r}/f_0$; equality forces equal densities almost everywhere, since both integrate to one and are positive on $(0,\infty)$. The Laplace transform
+\[
+ \prod_{i=1}^m(1+s/\gamma_i)^{-1}
+\]
+uses $1/\infty=0$ for the collapsed stages. Equality for every $s>0$ identifies the corresponding denominator polynomials. Their roots recover each nonzero reciprocal rate with multiplicity; the number of zero reciprocals follows from the fixed length $m$. Sortedness therefore gives a unique parameter.
+
+For every open neighborhood $U$ of truth, the maximum expected log likelihood on $K\setminus U$ is strictly less than at truth if the complement is nonempty. Uniform convergence puts every compact maximizer inside $U$ eventually. By continuity such maximizers exist. In particular, eventually their reciprocal rates are positive, since those of truth are positive. They are genuine finite-rate parameters and, by (2), global maximizers; conversely every global maximizer lies in $K$. Continuity of reciprocation at the true positive reciprocals gives simultaneous strong consistency of the rates. One may use a countable local neighborhood basis to obtain the assertion on one probability-one event.
 \end{proof}
 
 \section{Two coincident rates}
+An equal pair of rates is not an ordinary interior parameter when the sorted rate gap is used as a coordinate. Squaring the gap gives a regular one-sided local model and also reveals when the maximum is on its boundary.
+
 \begin{theorem}
-Under the true rates $(\gamma,\gamma)$ with $\gamma>0$, writing $Z\sim N(0,1)$ and $Z_+=\max(Z,0)$, we have
+For true rates $(g,g)$ with $g>0$, consider any measurable sequence of ordered positive rate estimates which are global maximizers almost surely eventually. With $Z\sim N(0,1)$,
 \[
  n^{1/4}(\widehat\gamma_2-\widehat\gamma_1)
- \ \xrightarrow{\mathrm d}\ 2\cdot3^{1/4}\gamma\sqrt{Z_+}.
+ \xrightarrow{\mathrm d}2\,3^{1/4}g\sqrt{\max(Z,0)}.
 \]
-Almost surely eventually, the fitted rates tie if and only if $\overline{D^2}\le\frac32\overline D^{\,2}$. The probability of a tie tends to $1/2$.
+Almost surely, eventually every global maximizer has equal rates precisely when
+\[
+ \overline{D^2}\le\frac32\overline D^{\,2},
+ \qquad \overline{D^2}=n^{-1}\sum_{i=1}^n D_i^2.
+\]
+In particular, for a measurable eventual-global selection the probability of equality tends to $1/2$.
 \end{theorem}
 
+For a fixed true law, the class of measurable selections is nonempty. For the deterministic compact set $K$ above, the finite-sample criterion is measurable in the data and continuous in the parameters. The measurable maximum theorem \cite[Theorem 18.19]{ab} gives a measurable choice of compact maximizer. Where it has a collapsed stage, replace it by a fixed positive rate pair. By Theorem 1 and its proof, this choice is an unrestricted global maximum almost surely eventually. The distributional claims do not require a global maximum to exist at every sample size.
+
 \begin{proof}
-Use coordinates $r=(\gamma_1+\gamma_2)/2$ and $h=(\gamma_2-\gamma_1)^2/4$. The local parameter constraint is $h\ge0$. The density is
+Set $r=(\gamma_1+\gamma_2)/2$ and $h=(\gamma_2-\gamma_1)^2/4$. The feasible domain satisfies $r>0$ and $0\le h<r^2$, with inverse $r\mp\sqrt h$. Convolution of the two exponential densities, including the coincident-rate case, gives
 \[
  f_{r,h}(x)=(r^2-h)x e^{-rx} A(hx^2),\qquad
- A(z)=\sum_{j\ge0}\frac{z^j}{(2j+1)!}.
+ A(z)=\sum_{j\ge0}\frac{z^j}{(2j+1)!},\quad x>0. \tag{4}
 \]
-For $z\ge0$, termwise coefficient comparison gives $0\le A^{(i)}(z)\le A(z)$ for $i=1,2,3$. Thus the log-density derivatives through order three are bounded by $C(1+x^6)$ in a sufficiently small closed rectangle around $(\gamma,0)$ within $h\ge0$. The score at truth is
+Indeed $\sqrt z A(z)=\sinh\sqrt z$ for $z\ge0$. The factorial denominator gives locally uniform convergence of the series and all its derivatives. For $z\ge0$ and $i=1,2,3$,
 \[
- s(X)=\left(2/\gamma-X,\ -1/\gamma^2+X^2/6\right).
+ 0\le A^{(i)}(z)\le A(z),
 \]
-Using $\mathbb E[X^j]=(j+1)!/\gamma^j$, its covariance and the negative mean Hessian agree, with value
-\[
- I=\begin{pmatrix}
- 2/\gamma^2&-2/\gamma^3\\
- -2/\gamma^3&7/(3\gamma^4)
- \end{pmatrix}.
-\]
-For the Hessian's last entry one uses $(\log A)''(0)=-1/90$. The derivative bounds imply uniform convergence of the sample Hessian to its expectation on the rectangle; since $I>0$, shrink the rectangle to ensure strict local concavity eventually. By Theorem~1 all global maxima are eventually in its smaller relative interior, hence are unique there.
+since the coefficient of $z^j$ in $A^{(i)}$ is $(j+i)!/[j!(2(j+i)+1)!]$ and is decreasing with $i$. Denote the first three derivatives of $\log A$ by $L_1,L_2,L_3$. Thus $|L_1|\le1$, $|L_2|\le2$, $|L_3|\le6$, and $L_1(0)=1/6$, $L_2(0)=-1/90$.
 
-Set $Z_n=n^{-1/2}\sum_{i=1}^n s(D_i)$. A quadratic upper bound around truth with negative curvature bounded away from zero gives $\sqrt n((\widehat r,\widehat h)-(\gamma,0))=O_{\Pr}(1)$, since the score is $Z_n/\sqrt n$ and the estimate improves the likelihood. Taylor expansion in these local coordinates gives, uniformly on bounded sets, the quadratic criterion
-\[
- (v,w) Z_n-\tfrac12(v,w)I(v,w)^\mathsf T+o_{\Pr}(1),
- \qquad w\ge0.
-\]
-The constrained quadratic maximizer is tight and strict concavity bounds its squared distance to any competitor by a constant times the criterion loss. Thus $\sqrt n\,\widehat h$ differs by $o_{\Pr}(1)$ from
-\[
- \max\left(0,\frac{Z_{n,h}-I_{hr}I_{rr}^{-1}Z_{n,r}}{I_{\mathrm{eff}}}\right),
- \quad I_{\mathrm{eff}}=I_{hh}-I_{hr}^2/I_{rr}=\frac1{3\gamma^4}.
-\]
-The score central limit theorem now gives the claimed gap law. This is the one-sided likelihood projection of Chernoff and Self--Liang \cite{chernoff,selfliang}.
+Take a small closed half-ball about $(g,0)$ in the feasible domain, with $Q=r^2-h$ bounded away from zero. Along the direction $(v,w)$ put $q=2rv-w$. The first three directional derivatives of the log density are
+\begin{align*}
+ &q/Q-vx+L_1(hx^2)wx^2,\\
+ &2v^2/Q-q^2/Q^2+L_2(hx^2)w^2x^4,\\
+ &-6v^2q/Q^2+2q^3/Q^3+L_3(hx^2)w^3x^6.
+\end{align*}
+For $|v|,|w|\le1$, these are bounded uniformly on the half-ball by $C(1+x^6)$. All derivatives at its boundary are interpreted from feasible directions. The series also defines a local smooth extension at each fixed $x>0$ near $h=0$.
 
-On $h=0$ the likelihood is maximized at $r_\Delta=2/\overline D$. Strict concavity and first-order optimality imply that the global maximizer lies on this boundary exactly when
+At truth the density is $g^2x e^{-gx}$, so $\mathbb E D^j=(j+1)!/g^j$. The score at truth is
 \[
- \partial_h\ell_n(r_\Delta,0)=\overline{D^2}/6-\overline D^{\,2}/4\le0.
+ s(D)=\bigl(2/g-D,\ -1/g^2+D^2/6\bigr).
 \]
-The left side, multiplied by $\sqrt n$, equals $Z_{n,h}-I_{hr}I_{rr}^{-1}Z_{n,r}+o_{\Pr}(1)$ by Taylor expansion and the restricted score equation. Its centered nondegenerate normal limit gives tie probability $1/2$ in the limit.
+Its mean is zero, and using these gamma moments its covariance equals the negative mean Hessian
+\[
+ I=\begin{pmatrix}2/g^2&-2/g^3\\-2/g^3&7/(3g^4)\end{pmatrix}.
+\]
+The quadratic form is $2(v-w/g)^2/g^2+w^2/(3g^4)>0$ for nonzero $(v,w)$.
+
+We verify uniform feasible local curvature directly. In the Hessian of the normalized log likelihood, the coefficients of $v^2,2vw,w^2$ are
+\[
+ A_0=2/Q-4r^2/Q^2,\quad B_0=2r/Q^2,\quad
+ C_0=-1/Q^2+\frac1n\sum_{i=1}^n L_2(hD_i^2)D_i^4.
+\]
+The rational terms are continuous at truth, while
+$|L_2(hD_i^2)+1/90|\le6hD_i^2$. The strong laws for $D^4,D^6$ imply that by shrinking the deterministic half-ball, for all sufficiently large $n$ almost surely the last coefficient is uniformly as close as desired to $-7/(3g^4)$, and the other coefficients to $-2/g^2$ and $2/g^3$. For example, with $c=1/(6g^2+3g^4)$ the negative limiting Hessian dominates $c(v^2+w^2)$. Errors at most $c/4$ in the three coefficients cost at most $c(v^2+w^2)/2$ by $2|vw|\le v^2+w^2$. Thus the likelihood has strictly negative curvature on every nonconstant segment of the half-ball eventually. The first theorem puts all global maxima there eventually; strict concavity gives uniqueness.
+
+The local projection mechanism is that of Self and Liang \cite[Section 2, pp.~605--606, Theorems 1--2 and Lemma 1]{selfliang}. In the present coordinates the local cone is exactly the half-plane $w\ge0$. Write $(X_n,Y_n)=n^{-1/2}\sum_{i=1}^n s(D_i)$. Consistency, the local Hessian bound and maximality give the required tightness estimate: the gain at displacement $\delta$ is bounded above by
+\[
+ \|\delta\|\,\|(X_n,Y_n)\|/\sqrt n-c\|\delta\|^2/4.
+\]
+The score is tight by its finite second moments, so this gives $\sqrt n((\widehat r,\widehat h)-(g,0))=O_{\Pr}(1)$. Taylor expansion, the strong law for the Hessian at truth and the third-derivative envelope give, uniformly on bounded feasible $(v,w)$, the unnormalized log-likelihood gain
+\[
+ v X_n+w Y_n-\tfrac12(v,w)I(v,w)^{\mathsf T}+o_{\Pr}(1).
+\]
+This is the sample-score version of the quadratic approximation in \cite[Lemma 1]{selfliang}. Completing squares, the maximizing pair for the quadratic on $w\ge0$ is
+\[
+ w_n^*=\max(0,3g^4(Y_n+X_n/g)),\qquad
+ v_n^*=g^2X_n/2+w_n^*/g.
+\]
+It is tight, and its scaled-back point lies in the feasible half-ball with probability tending to one. The quadratic criterion's loss at any feasible $(v,w)$ is at least
+\[
+ \frac{(v-w/g-g^2X_n/2)^2}{g^2}+\frac{(w-w_n^*)^2}{6g^4}.
+\]
+Comparing the actual and quadratic maxima using their tightness and the uniform approximation therefore gives $\sqrt n\,\widehat h-w_n^*\to0$ in probability.
+
+The efficient scalar score is $s_h+s_r/g=1/g^2-D/g+D^2/6$, with zero mean and variance $1/(3g^4)$ by the gamma moments. The scalar central limit theorem and Slutsky's theorem \cite[Chapter 2]{vandervaart} give
+\[
+ \sqrt n\,\widehat h\xrightarrow{\mathrm d}\max(0,\sqrt3\,g^2 Z).
+\]
+The gap is exactly $2\sqrt{\widehat h}$; continuous mapping yields the stated fourth-root limit.
+
+The tie probability requires a separate argument, since the limit has an atom at zero. On $h=0$ the unique maximizing $r$ is $r_\Delta=2/\overline D$ by the strict inequality $\log u<u-1$ for $u\ne1$, and $r_\Delta\to g$. At this restricted maximum the horizontal score is zero and the vertical score is
+\[
+ S_n=\overline{D^2}/6-\overline D^{\,2}/4. \tag{5}
+\]
+If a global maximum had $h>0$, the segment from $(r_\Delta,0)$ to it would eventually lie in the half-ball. Its endpoint has at least the likelihood of its start, so strict concavity forces its initial derivative $h S_n$ to be strictly positive. Conversely, a boundary global maximum must be the restricted maximum, and its right derivative in the $h$ direction is nonpositive. This proves the equivalence in the theorem, including equality, for every global maximizer.
+
+The exact finite-sample identity
+\[
+ \sqrt n S_n=Y_n+X_n/g-X_n^2/(4\sqrt n)
+\]
+follows by expanding the square of $\overline D$. The last term tends to zero in probability by the finite second moment of the centered horizontal score. The efficient-score CLT and continuity of the nondegenerate centered normal distribution at zero give $\Pr(S_n\le0)\to1/2$. Almost-sure eventual event equivalence now gives the same limit for the probability of a fitted tie.
 \end{proof}
 
-\section{Related Work}
-The original proof assumes compact positive parameter bounds. The compact uniform-likelihood method is classical \cite{wald,vandervaart}; the additional step here is to justify both coercivity and exclusion of every collapsed-stage face of the natural compactification. Asmussen, Nerman and Olsson \cite{ano} study phase-type fitting by EM, not consistency of arbitrary global maxima in this unrestricted sum model.
+\section*{Related work and scope}
+The compactification argument supplies the global control needed for the usual likelihood consistency theory. Baccelli, Kauffmann and Veitch discuss estimation for more than two stages in Section 4.2.3. Their later multicast-tree study \cite[Section 4, pp.~376--377]{pvk} discusses EM and MLE under generic regularity conditions. Asmussen, Nerman and Olsson \cite[p.~436]{ano} study general phase-type fitting by EM and defer a deeper asymptotic treatment; Bladt, Esparza and Nielsen \cite{ben} develop phase-type Fisher information and fitting algorithms. These results do not give the requisite control of unrestricted global maximizers. Nassabein et al.~\cite[Section 5, arXiv v1]{nassabein} study likelihood equations for the exponentiated hypoexponential family, which adds a shape parameter and uses distinct component rates in its partial-fraction formulas. The equal-rate result here instead uses the squared-gap coordinate and the actual global likelihood, not a solution of a regular score equation. The generic statistical projection theorem is classical; the calculations specialize it to the coincident exponential pair and identify the exact tie event.
+
+\section*{Verification}
+The \slopformalization{139aca7581031b74198b7844b63073d4e07d1331}{probability-and-statistics/baccelli-kauffmann-veitch-hypoexponential-mle} verifies the compactification and all-maximizer consistency, the reciprocal-rate encoding, the score and information calculations, uniform local curvature, the quadratic optimizer, the gap limit and the eventual tie criterion and probability. It uses explicit, previously established inputs: the finite independent-exponential product law and normalization, mean and Laplace transform of the convolved density; the scalar and compact uniform strong laws; the one-sided sample-score likelihood projection theorem; and the ordinary scalar central limit, Slutsky, continuous-mapping, second-moment tightness and eventual-event convergence rules. The model-specific bounds, compact argmax, identifiability and local information and projection calculations are verified. The weak convergence statements take a measurable eventual-global selection as input; the measurable maximum argument above provides one, but that selection construction is not formalized.
+
+Related formal ingredients already exist in Tau Ceti's \href{https://github.com/TauCetiProject/TauCeti/blob/9bfbab1a590a287587c6cc9047f860126fae2235/TauCeti/Probability/Distributions/Hypoexponential/Basic.lean\#L45}{finite exponential sum law}, \href{https://github.com/TauCetiProject/TauCeti/blob/9bfbab1a590a287587c6cc9047f860126fae2235/TauCeti/Probability/Distributions/Hypoexponential/Transforms.lean\#L58}{transform and moment formulas} and \href{https://github.com/TauCetiProject/TauCeti/blob/f84bafff8f2db96f5978fe4e5e471cb732305337/TauCeti/Probability/Distributions/Hypoexponential/Positivity.lean\#L111}{density positivity} for positive rates, and in Mathlib's \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/StrongLaw.lean\#L598}{strong law}, \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/CentralLimitTheorem.lean\#L79}{central limit theorem} and \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean\#L121}{continuous mapping and Slutsky rules}. The \href{https://github.com/google-deepmind/formal-papers-2023/blob/757f8f1280e364a93317eb28f361555e720e9dca/arxiv/2308.01209/Papers/arxiv_2308_01209/MaximumLikelihood.lean\#L411}{formalization of the exponentiated model} studies its additional shape parameter and rate-score formulas. These are related ingredients, not proofs of this unrestricted argmax and tie theorem, and these results are not used as imported proofs here.
 
 \section*{AI Usage}
-OpenAI Dot developed the slow-rate likelihood bound, compactified the remaining rates, derived the tie and gap laws, and drafted the proof.
+OpenAI Dot developed the argument and prepared the Lean formalization and exposition.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot review verified the exact original scope, uniform coercivity and log-density envelope, Laplace identifiability on the compactification, and the Hessian, projection and tie criterion.
+A separate AI reviewer checked the source question, the mathematical proof, the stated external inputs, and independently replayed the Lean modules. This is AI verification, not human peer review.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+\section*{Revision history}
+The present revision aligns the proof with the Lean argument, including the explicit sample Hessian bound, the exact finite-sample score identity, and the measurable-selection scope. The unrestricted consistency and equal-rate conclusions remain unchanged. See the \slopprevious{a6575deb222c66bb4f30d04b5a0bccf5c212c2ae}{probability-and-statistics/baccelli-kauffmann-veitch-hypoexponential-mle}{previous version}.
+
+\bibliographystyle{slopplain}
+{\interlinepenalty=10000\bibliography{refs}}
 \end{document}
