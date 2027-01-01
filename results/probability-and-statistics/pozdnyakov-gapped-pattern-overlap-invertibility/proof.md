@@ -1,127 +1,165 @@
 # Nonsingularity of the overlap matrix for gapped patterns (2008)
 
-Alexey Kravatskiy
+Alexey Kravatskiy. Research led by OpenAI Dot.
 
-Research led by OpenAI Dot
-
-30 December 2026
+First published 30 December 2026; revised 1 January 2027.
 
 ## Abstract
 
-The reduced overlap matrix introduced by Pozdnyakov for the waiting time of a two-box gapped pattern in an i.i.d. sequence is nonsingular. This proves the solvability conjecture in his Remark 4.1 (2008) and in fact gives uniqueness of the solution. The proof uses a signed combination of the gambling teams: a kernel vector forces zero capital on every history up to the first occurrence, and isolating the first entrant yields a triangular system of matching templates. The argument also covers his discounted matrix and the additional suffix marking used without the original subword restriction.
+We prove that the reduced overlap matrix introduced by Pozdnyakov (2008) for the waiting time of a two-box gapped pattern in an i.i.d. sequence is nonsingular. This proves his solvability conjecture in Remark 4.1 and gives uniqueness. A finite-state maximum principle forces the normalized signed capital of a kernel vector to vanish on every history up to first occurrence; isolating the first entrant then gives a triangular system. The argument applies to the discounted matrix and to the refined suffix marking without the original subword restriction.
 
-## Original question
-Pozdnyakov [1] gives a method for the waiting time of a gapped pattern using a compressed matrix of overlaps. In Remark 4.1 (p. 6 of the author's manuscript), he asks about the existence of a solution of system (1), and writes:
+Pozdnyakov introduced a reduced linear system for the first occurrence of a two-box pattern. He asked in Remark 4.1:
 
 > It seems safe to conjecture that a solution always exists.
+[Pozdnyakov (2008), Remark 4.1, p. 6 of his manuscript](https://vladimir-pozdnyakov.github.io/papers/gap1.pdf#page=6).
 
-We use the original notation and recall the matrix precisely. Let $Z_1,Z_2,\ldots$ be independent identically distributed random letters from a finite alphabet $\Omega$, with $\pi(a)=\Pr(Z_1=a)>0$ for each $a\in\Omega$. Let $P,S$ be nonempty words of lengths $p,s$, and fix integers $0\le d_1\le d_2<\infty$. A *motif* is any word of length $p+d+s$ beginning with $P$, ending with $S$, and having arbitrary letters in a gap of length $d\in[d_1,d_2]$. Write $\tau$ for the time at which a motif is first completed. Write $\widehat C$ for the motif words in which no motif is completed strictly before the last letter. These are precisely the motif words that can be observed at the first occurrence: one direction follows from the definition of $\tau$, and the other by starting with the word itself.
+Here a solution refers to system (1) of his paper [4, pp. 5–6 of the author’s manuscript]. Let $Z_1,Z_2,\ldots$ be independent identically distributed letters from a finite alphabet $\Omega$, with $\pi(a)>0$ for every letter and $\sum_a\pi(a)=1$. Let $P,S$ be nonempty words of lengths $p,s$, and let $0\le d_1\le d_2$ be integers. A motif is a word $PgS$ with arbitrary gap word $g$ of length between $d_1$ and $d_2$. Equivalently a word of length $n$ between $p+s+d_1$ and $p+s+d_2$ is a motif if $P$ occurs at its beginning and $S$ at its end. Let $\tau$ be the first time a motif is completed.
 
-The source initially assumes that $S$ is not a subword of $P$. Group the words in $\widehat C$ according to their length and the positions of all occurrences of $P$. The *template* of a word is obtained by retaining the letters of every complete copy of $P$ and of the terminal $S$, and replacing its other letters by stars. At time $\tau$ the ending scenario is the template of the longest motif suffix. Let $T_1,\ldots,T_N$ denote the distinct templates. Each has a representative in $\widehat C$.
+Call a finite word *live* if it contains no motif, and *admissible* if it contains no motif ending strictly before its last position. Thus an admissible word is either live or a history at the first completion (the empty word is live). These are the only histories considered below. Write $\widehat C$ for admissible words that themselves are motifs. Any suffix of an admissible word is admissible. Appending a single letter to a live word also gives an admissible word, even if a motif first completes across the append boundary.
 
-For templates $E,T$, of lengths $m,n$ respectively, define
-$$
- \delta(u,v)=
- \begin{cases}
- 1,&v=*,\\
- \pi(v)^{-1},&u=v\in\Omega,\\
- 0,&\text{otherwise},
- \end{cases}
-\qquad
- W(E,T;\alpha)=
- \sum_{\ell=1}^{\min(m,n)}
- \alpha^{1-\ell}\prod_{j=1}^{\ell}\delta(E_{m-\ell+j},T_j),
-$$
-where $0<\alpha\le1$. Put $W(\alpha)_{ij}=W(T_i,T_j;\alpha)$ and $W=W(1)$. These are Pozdnyakov's overlap entries (Remark 4.2 and discounted equation (3)). A star in the team template $T$ means a pause, not a demanded special symbol. The original system (1) asks for real stakes $y$ satisfying $Wy=\mathbf 1$.
+The source first assumes that $S$ is not a subword of $P$. The template of $v\in\widehat C$ records the letters of all complete occurrences of $P$ and of the terminal $S$, with stars at every other position. In the refinement proposed in [4, §7], it also records the longest suffix of $v$ that is a prefix of $P$ (all matching suffixes may equivalently be recorded, because they are nested). Let $T_1,\ldots,T_N$ be the distinct resulting templates. The template length and the locations of all complete $P$ copies determine the equivalence classes of [4, §4], with the additional suffix-prefix match in §7. Indeed, each specified coordinate is determined by one of those copies, the terminal $S$, or the additional suffix. Conversely, all those copies and the additional recorded suffix can be read from the template: a full copy in the underlying word is recorded, and any copy seen in recorded letters necessarily occurs in that word. The longest recorded suffix-prefix determines all shorter matching suffix-prefixes by its actual letters. Thus equality of templates exactly means equality of the source scenario classes. Since all motif lengths are bounded by $L=p+d_2+s$, there are finitely many templates.
 
-When $S$ is allowed to be a subword of $P$, the source proposes in §7 a refinement of the marking: also retain the letters of the longest suffix of the motif word that is a prefix of $P$. Thus every shorter such suffix is recorded as well. In this case let the templates be the distinct refined templates.
+For templates $E,T$ of lengths $m,n$ define
+\[
+ \delta(u,v)=\begin{cases}1,&v=*,\\ \pi(v)^{-1},&u=v\in\Omega,\\ 0,&\text{otherwise},\end{cases}
+ \qquad
+ W(E,T;\alpha)=\sum_{\ell=1}^{\min(m,n)}\alpha^{1-\ell}
+   \prod_{j=1}^{\ell}\delta(E_{m-\ell+j},T_j).
+\]
+Set $W(\alpha)_{ij}=W(T_i,T_j;\alpha)$. At discount $\alpha=1$ this is Remark 4.2; for $0<\alpha\le1$ it is also the discounted overlap in §6 (system (3)). A star is a pause, not a demanded special observation. In the original question $W(1)y=\mathbf1$.
 
-**Theorem.**
-For every choice of the alphabet, probabilities, words and gap interval above, $W(\alpha)$ is nonsingular for $0<\alpha\le1$, using the original templates under the subword restriction, and the refined templates otherwise. In particular, the system $Wy=\mathbf 1$ in Remark 4.1 has a unique real solution.
+**Theorem 1.**
+ For every choice of finite alphabet, strictly positive letter masses, nonempty words and finite gap interval above, $W(\alpha)$ is nonsingular for $0<\alpha\le1$, using the original templates when $S$ is not a subword of $P$, and the refined templates without this restriction. In particular the original system $W(1)y=\mathbf1$ has a unique real solution.
 
-## Proof
 
-### Terminal payoff
-For each template $T_j$ start one gambler at every time $a$, just before observing $Z_a$. The gambler successively bets their entire capital on each specified letter of the template and pauses at stars. Matching a specified letter $c$ multiplies the capital by $\pi(c)^{-1}$, and a mismatch makes the capital zero. These are fair bets. No gambler can complete a template before $\tau$, since a complete match is itself a motif.
+**Proof.**
+ For a team template $T$, define the payoff $b(u,T)$ of observing a word or marked word $u$ from the beginning of that team's bets. If $|u|>|T|$, set $b(u,T)=0$. Otherwise it is the product of the $\delta$ factors at the first $|u|$ coordinates, with the empty product equal to one. Thus $b(u,T)>0$ exactly when the observed word matches all the specified letters of the observed team prefix. When it matches, the value depends only on the team and the observed length, not on the letters at the pauses. In particular, if an ordinary word matches an entire template, its specified initial $P$ and terminal $S$ and its length make it a motif.
 
-Fix $t=\tau$, and let $v$ be the longest motif suffix of length $m$, with template $E$. Any surviving or just-completing gambler started within $v$. Indeed, if the start $a$ were earlier, its elapsed length $k=t-a+1$ would satisfy
-$$
- p+d_1+s\le m<k\le |T_j|\le p+d_2+s.
-$$
-It would already have matched the initial $P$, since $k>p$. This copy of $P$, together with the actual terminal $S$, would produce a longer motif suffix with gap $k-p-s\in[d_1,d_2]$, a contradiction.
+Let $u_\ell(w)$ be the suffix of length $\ell$ of $w$. Define the normalized signed capital of a history $w$ by
+\[
+ C_y(w)=\sum_j y_j\sum_{\ell=1}^{|w|}\alpha^{1-\ell}b(u_\ell(w),T_j),
+ \qquad D=\sum_j y_j.\tag{1}
+\]
+In the usual betting interpretation, the entrant in round $a$ stakes $y_j\alpha^a$ and follows template $T_j$; (1) is the capital at time $t=|w|$ divided by $\alpha^t$. The algebraic definition permits any real $y_j$ and does not require signed probabilities. Overlong suffixes have payoff zero, so (1) depends only on the last $L$ letters of $w$ (or all of $w$ when shorter). Consequently $C_y$ takes only finitely many values on admissible histories. Also $C_y(\varnothing)=0$.
 
-For a start within $v$, consider an observed team prefix of length $\ell$. Each specified letter comes from a marked copy of $P$, the terminal $S$, or (in the refinement) the additional suffix of the template. If the prefix matches the actual observations, every wholly observed copy of $P$ is a complete copy in $v$ and is consequently recorded in $E$. A partly observed copy contributes a prefix of $P$ ending at time $t$. If its length exceeded $s$ under the subword restriction, $S$ would be a subword of $P$; hence it lies within the recorded terminal $S$. Under the refined marking, any such prefix is recorded in the longest prefix of $P$ that is a suffix of $v$. An observed portion of the team's terminal $S$ lies within the terminal $S$ of $v$, since it ends at $t$ and has length at most $s$. In the refined case the observed part of the additional suffix is itself a prefix of $P$ ending at $t$, and is likewise recorded. Thus all the matched specified letters are correctly recorded in $E$; conversely a match with the recorded letters is certainly a match with the actual letters.
+### Terminal overlap
 
-It follows that the product in the definition of $W(E,T_j;\alpha)$ is the exact capital multiplier for the start of elapsed length $\ell$, including zero for a mismatch. With initial stake $\alpha^a$, this start contributes $\alpha^{t+1-\ell}$ times that product. Summing over starts yields the exact terminal capital $\alpha^t W(E,T_j;\alpha)$.
+Take an admissible terminal history $w$, and let $v$ be its longest motif suffix, with template $E$. Such a suffix exists because an admissible history in which a motif has occurred must end at that occurrence. The suffix $v$ belongs to $\widehat C$.
 
-### Consequences of a kernel vector
-Suppose $W(\alpha)y=0$ for a real vector $y=(y_1,\ldots,y_N)$. For team $j$, weight the initial stake at time $a$ by $y_j\alpha^a$; signed stakes are interpreted by taking real linear combinations of the fair betting processes. Denote the total signed capital of active or just-completed gamblers by $B_y$. Since no team completes before $\tau$, the stopped casino net gain is
-$$
- X_{t\wedge\tau}=
-  \left(\sum_jy_j\right)\sum_{a=1}^{t\wedge\tau}\alpha^a
-  -B_y(t\wedge\tau),
-$$
-a martingale starting at zero.
+First no entrant before the start of $v$ can have positive payoff. If the elapsed length $\ell$ of such an entrant were larger than $|v|$ but at most its team's length, then
+\[
+ p+d_1+s\le |v|<\ell\le |T_j|\le L.
+\]
+Matching the initial $P$ would place a complete $P$ at that entrance; the actual terminal $S$, together with the same length bound, would give a longer motif suffix, contrary to the choice of $v$. An entrant with elapsed length greater than its team's length has payoff zero by definition. Thus it suffices to sum over suffixes of $v$.
 
-Put $L_{\max}=p+d_2+s$ and $\pi_{\min}=\min_{c\in\Omega}\pi(c)>0$.
-Up to the stopping time, at most $L_{\max}$ entrants per team can have nonzero capital, each bounded in absolute value by
-$|y_j|\pi_{\min}^{-L_{\max}}$. Hence $B_y(t\wedge\tau)$ is uniformly bounded. Furthermore, disjoint blocks of the length of any fixed exact motif word independently produce that word with a fixed positive probability. Thus $\tau$ has finite expectation and is almost surely finite. The stopped net gain is dominated by an integrable constant plus $\tau\sum_j|y_j|$, so dominated convergence gives $\mathbb E X_\tau=0$.
-On ending scenario $i$, the terminal-payoff identity gives
-$$
- B_y(\tau)=\alpha^\tau(W(\alpha)y)_i=0.
-$$
-Consequently,
-$$
- 0=\left(\sum_jy_j\right)\mathbb E\sum_{a=1}^{\tau}\alpha^a .
-$$
-The expectation here is positive and finite, so $\sum_jy_j=0$.
+Next consider a matched observed team prefix of length $\ell\le |v|$, whose actual observations are the suffix of $v$ of that length. Each specified letter of the team comes from a marked $P$ copy, the terminal $S$, or the added suffix-prefix marking. A wholly observed copy of $P$ is a complete copy in $v$, and hence is recorded in $E$. A partly observed copy contributes a prefix of $P$ ending at the last position of $v$. Under the original assumption, this prefix cannot be longer than $s$; otherwise its terminal $S$ would occur inside $P$. Therefore its letters lie inside the recorded terminal $S$. Under the refined convention this prefix of $P$ is recorded by the suffix-prefix marking. An observed portion of the team's terminal $S$ is within the terminal $S$ of $v$, because the elapsed length is no greater than the team's length. An observed portion of a team's additional suffix-prefix is itself a prefix of $P$ ending at the last position of $v$, and is likewise recorded in the refined template.
 
-It follows that $B_y(t\wedge\tau)=-X_{t\wedge\tau}$ is a bounded stopped martingale with zero terminal value. By conditional dominated convergence it equals zero at each finite time. Every finite word $w$ in which no motif is completed strictly before the last letter occurs as an initial segment with positive probability. Therefore its capital $B_y(w)$, computed from the empty past, is zero; the same holds for the empty word by convention.
+It follows that every matched specified letter in the actual observed suffix is retained in the corresponding suffix of $E$. Conversely, any match with the recorded letters is a match with the actual letters. The payoffs are identical, including zero on a mismatch. Summing the discounted contributions gives the exact terminal row
+\[
+ C_y(w)=\sum_j W(E,T_j;\alpha)y_j.\tag{2}
+\]
+This is the source overlap formula, without replacing the matrix by that of a different exact-word problem.
 
-### The first entrant
-Let $w'$ be the word obtained by deleting the first letter of such a nonempty $w$. Its earlier prefixes also contain no completed motif. All entrants after the first in the experiment with $w$ contribute exactly $\alpha$ times the corresponding capital in the experiment with $w'$, since the observed letters are the same and their entry times differ by one. It follows that
-$$
- B_y(w)-\alpha B_y(w')=0
-$$
-is the total capital of the entrants at the first position of $w$.
+### A finite maximum principle
 
-Suppose that $y\ne0$, and let $L$ be the largest template length among its nonzero coordinates. For every template $T_i$ of length $L$, choose an exact representative $v_i\in\widehat C$ of that length, and take $w=v_i$. A shorter team cannot contribute from the first position, because a complete match would have caused a strictly earlier motif completion. Longer teams have zero weight by the choice of $L$. The first-entrant relation now gives, for every such $i$,
-$$
- 0=\sum_{j:|T_j|=L}y_j\,\alpha\,
- \mathbf 1_{\{v_i\text{ matches }T_j\}}
- \prod_{k:T_{j,k}\ne *}\pi(T_{j,k})^{-1}.
-$$
-Order all length-$L$ templates by their number of specified coordinates in nondecreasing order. If $v_i$ matches $T_j$, every marked coordinate of $T_j$ is also marked in $T_i$: the prescribed complete copies of $P$ occur in $v_i$, the terminal $S$ is common, and the optional suffix is covered by the longest recorded suffix of $v_i$. A match between templates with equal marked-coordinate counts forces equality of the marked sets and of their letters, hence identical templates. Indeed, the marked letters determine all complete copies of $P$ in the representative and, in the refined case, the longest suffix that is a prefix of $P$: any recorded copy or suffix in one representative also occurs in the other representative of the same template, and conversely. Thus equality of templates means equality of the source's scenario classes.
+On a live history no team can have completed a nonzero match, because a complete template match is a motif. For each continuing team prefix, averaging the next payoff over one new letter leaves its previous payoff unchanged: a specified letter has expected multiplier $\pi(a)\pi(a)^{-1}=1$, and a pause always has multiplier one. Each old nonzero entrant's normalized discount factor is multiplied by $\alpha^{-1}$. Each new entrant supplies average normalized payoff one. Thus for every live history $w$,
+\[
+ \sum_{a\in\Omega}\pi(a)C_y(wa)=\alpha^{-1}C_y(w)+D.\tag{3}
+\]
+Here $wa$ is still admissible, even if this letter completes the first motif. This identity involves only a finite sum; no limiting martingale assertion is needed.
 
-The last system is therefore lower triangular, even with arbitrary tie-breaking, with strictly positive diagonal
-$$
- \alpha\prod_{k:T_{i,k}\ne *}\pi(T_{i,k})^{-1}.
-$$
-It forces every $y_j$ of length $L$ to vanish, a contradiction. This proves the theorem.
+Suppose $W(\alpha)y=0$. By (2), $C_y$ is zero on every terminal admissible history. If $D\ge0$, we claim $C_y\le0$ on every admissible history. Otherwise its finite range has a positive maximum $M$, attained at a live history. The left-hand side of (3) is at most $M$, yet its right-hand side is at least $M$, because $0<\alpha\le1$ and $D\ge0$. Every $\pi(a)>0$; equality therefore forces every successor to have value $M$. A terminal history has value zero, so such successors must all be live. Appending the letters of any fixed motif must eventually produce a first completion, possibly sooner than its final letter. Repeating the equality argument along this finite sequence would force that terminal history to have value $M>0$, impossible. This proves the claim. Evaluating (3) at the empty word now gives $D\le0$, hence $D=0$.
 
-In particular, choosing the unique solution of $Wy=\mathbf 1$ makes the terminal signed capital one. The same optional stopping identity at $\alpha=1$ gives $\mathbb E\tau=1/\sum_jy_j$, as in Pozdnyakov's Theorem 4.1. The generating-function endpoint $\alpha=0$ is trivial ($\mathbb E0^\tau=0$); it is not an endpoint of the matrix definition.
+If instead $D\le0$, the same argument applies to $-C_y$ with drift $-D$. It yields $C_y\ge0$ and $D\ge0$, also forcing $D=0$. We can now apply the claim in both signs, concluding
+\[
+ C_y(w)=0\quad\text{for every admissible history }w.\tag{4}
+\]
+The finiteness of the capital range, not finiteness of the set of entire histories, is what justifies attainment of the maximum.
+
+### Isolating the first entrant
+
+For a nonempty admissible word $w$, its tail $w'$ obtained by deleting the first letter remains admissible. The contributions to the normalized capital from all entrants after the first have exactly the same suffixes and weights as the capital of $w'$. Subtracting (1) for the two words and using (4) yields
+\[
+ 0=C_y(w)-C_y(w')=\alpha^{1-|w|}\sum_j b(w,T_j)y_j.\tag{5}
+\]
+The positive discount factor can be cancelled.
+
+If $y\ne0$, let $L_*$ be the largest template length among its nonzero coordinates. Among the templates of length $L_*$ with nonzero weight, choose $T_i$ with the fewest specified positions and choose an admissible motif representative $w_i$ of that template. Apply (5) with $w=w_i$. A shorter team has zero payoff because the observation is overlong (a prior completion in such a history is impossible), and a longer team has zero coefficient by the choice of $L_*$. If an equal-length team $T_j$ matches $w_i$, all its specified coordinates are also specified in $T_i$, with the same letters. Indeed, its complete prescribed $P$ copies and terminal $S$ occur in $w_i$, and its additional suffix-prefix, if used, is recorded there as well. If the two lists of specified positions have the same size, their inclusion and equality of letters imply $T_i=T_j$; if $T_j\ne T_i$, it has strictly fewer specified positions. Such a team's coefficient is zero by the minimal choice of $T_i$. Hence (5) reduces to $b(w_i,T_i)y_i=0$. The diagonal payoff is a product of positive inverse letter probabilities, so $y_i=0$, a contradiction.
+
+The kernel of the square matrix is trivial. Therefore $W(\alpha)$ is invertible, and every right-hand side, including $\mathbf1$ at $\alpha=1$, has a unique real solution. 
+□
+
+## Source example and waiting-time formula
+
+In [4, Example 4.3, author's manuscript p. 5], take the alphabet $\{A,B,C\}$ with equal probabilities $1/3$, $P=AA$, $S=AB$, and a gap of length one or two. In the source order the six templates are $AA**AB, AA*AB, AAA*AB, AA*AAB, AAAAB, AAAAAB$. Applying the overlap formula of Remark 4.2 at these probabilities gives
+\[
+ W(1)=\begin{pmatrix}
+81&0&0&0&0&0\\
+0&81&0&0&0&0\\
+81&81&243&0&0&0\\
+90&9&0&252&0&0\\
+18&90&27&9&243&0\\
+99&90&270&252&243&729
+\end{pmatrix}.
+\]
+In rows 4–6 the author’s manuscript swaps the first two columns relative to Remark 4.2. The determinant of the corrected matrix is $71\,172\,243\,193\,212$, the product of its diagonal entries. The six stakes in this order are $(1/81,1/81,-1/243,-1/1134,-1/1134,1/3402)$; their sum has reciprocal $3402/65$. Since $y_1=y_2$, the interchange changes neither the solution nor the author’s mean formula.
+
+With the unique solution of $W(1)y=\mathbf1$, the waiting-time formula $\mathbb E\tau=(\sum_j y_j)^{-1}$ is precisely Pozdnyakov's established Theorem 4.1. In that theorem the assumption of a solution has now been discharged. For completeness, we recover the established formula by the same finite-history argument without optional stopping.
+
+**Proposition 1.**
+At $\alpha=1$, if $W(1)y=\mathbf 1$, then $D=\sum_j y_j>0$ and $\mathbb E\tau=1/D$.
+
+
+**Proof.**
+At $\alpha=1$ the normalized capital $C=C_y$ has terminal value one and live transition average $C+D$. If $D\le0$, the function $1-C$ has terminal value zero, is positive at the empty word, and its average at a live state is at least its current value. The maximum argument above gives a contradiction; hence $D>0$. Applying that argument to $C-1$ now shows $C\le1$. Therefore $H=(1-C)/D$ is nonnegative, vanishes at terminal histories, and satisfies
+\[
+ H(w)=1+\sum_a\pi(a)H(wa)\quad\text{for live }w.
+\]
+To identify this with the expected number of further letters till first completion, put $H_0=0$ and let $H_{n+1}$ be zero on terminal histories and $1+\sum_a\pi(a)H_n(wa)$ on live ones. These are exactly the finite-horizon expected remaining waits truncated at $n$, by conditioning on the next independent letter. They increase with $n$ and are bounded above by $H$. Their supremum $F$ is the expected remaining wait, and it satisfies the same equations as $H$ because the sum is finite. Both functions depend only on the suffix state of length at most $L$: the admissible history is live exactly when that suffix is live, and the next suffix state is determined by the current suffix and the new letter. Thus $H-F$ has finite range, is zero on terminal histories, and its next-letter mean equals its current value on live histories. Applying the same maximum principle in both signs gives $H=F$. At the empty word $C=0$, so $\mathbb E\tau=H(\varnothing)=1/D$. The preceding calculation for Example 4.3 gives $3402/65$.
+□
+
+The endpoint $\alpha=0$ of the probability generating function is trivial since $\tau\ge1$; it is not included in the overlap matrix definition.
 
 ## Related work and scope
-The gambling-team method for exact words is due to Li [2] and Gerber and Li [3]; nonsingularity for ordinary non-redundant word families, including the discounted matrix, was already used by Pozdnyakov, Glaz, Kulldorff and Steele [4, Sections 2.1–2.2]. The later treatment by Zajkowski [5] similarly assumes that no competing exact word contains another. Those exact-word matrices differ from the compressed matrix above: the latter groups motif words into star templates, retains nested ending scenarios and uses their longest suffix.
 
-Pozdnyakov and Steele [6], in their treatment of variable-length scans with repeated copies of one word, already use the same compressed star-template technique. Their equation (1.13) and Theorem 1.5.1 (author manuscript §1.5.2, pp. 26–28) still assume the relevant linear system is solvable. The result here does not introduce the compressed technique; it establishes nonsingularity in the two-box model of Remark 4.1.
+Li [2] and Gerber and Li [1] introduced martingale methods for exact patterns. The ordinary nonredundant exact-word overlap matrix, including its discounted counterpart, is treated by Pozdnyakov, Glaz, Kulldorff and Steele [5, §§2.1–2.2], who credit its nonsingularity to Gerber and Li, and Zajkowski [10] also assumes that no competing exact word contains another. Those matrices differ from Pozdnyakov's compressed star-template system, which uses the longest motif suffix and retains nested ending scenarios. The treatment by Pozdnyakov and Steele [6, §1.5.2 of the author's manuscript] uses compressed star templates for variable-length scans with repeated copies of one word, still assuming solvability in equation (1.13) and Theorem 1.5.1. The compressed method itself is therefore prior. The present result proves the conjectured solvability of the particular two-box system of Remark 4.1, with uniqueness and the two extensions just stated.
 
-The distributions of waiting times for structured motifs have also been studied using semi-Markov and auxiliary Markov embeddings. Stefanov [7] treats the two-box model with each box appearing only once in the motif. Stefanov, Robin and Schbath [8] describe a semi-Markov approach for arbitrarily many boxes (as stated in their abstract; the full article was not available for comparison). Martin, Brooks and Mdziniso [9, Section 3.1] review auxiliary Markov constructions for motifs with variable gaps, including previous unrestricted distribution-computation methods. The result proved here is the invertibility of Pozdnyakov's particular reduced overlap system, not a new algorithmic possibility of computing motif waiting-time distributions. The discount and refined marking statements are extensions within the same method.
+The calculation of waiting-time distributions for structured motifs predates this result: Stefanov, Robin and Schbath [8] obtained probability generating functions in 2007, under a simplifying restriction, and later treated arbitrarily many boxes [9]. See also Stefanov [7] and Martin, Brooks and Mdziniso [3, §3.1], who discuss earlier unrestricted auxiliary Markov calculations by Nuel and Martin. The result here concerns invertibility of the particular reduced overlap matrix, not a new algorithmic possibility of calculating waiting-time distributions. No general multi-box or Markov-dependent conjecture is asserted.
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/6888996faec32e0a8afc240b49f1dcfb574c9e64/results/probability-and-statistics/pozdnyakov-gapped-pattern-overlap-invertibility/lean) verifies the exact finite alphabet, positive normalized probabilities, admissible histories and both template conventions. It proves the terminal overlap and nonsingularity for every positive discount at most one, the unique solution for every right-hand side, and the waiting-time identity through finite i.i.d. truncated expectations and their supremum. The exact example is verified for the underlying scenario classes and corrected overlap entries and stakes. No additional mathematical assumptions are used. Twenty-two modules were independently replayed; twenty-two axiom reports use only standard Lean axioms. The probability generating function at positive discount is not separately formalized.
 
 ## AI Usage
-OpenAI Dot developed the kernel-vector and first-entrant triangularity argument and prepared the mathematical exposition.
+
+OpenAI Dot developed the kernel argument, revised finite-state proof and its formalization. Alexey Kravatskiy directed and curated the work.
 
 ## AI Reviewers
-A separate OpenAI Dot agent independently checked the proof, original question and related literature. No Lean formalization or human peer review is claimed.
+
+Separate AI reviewers checked the source question, mathematical proof, numerical example and formal coverage, independently replaying twenty-two modules. This is not human peer review.
+
+## Revision history
+
+This revision replaces the stopped-martingale argument by a finite-range maximum principle and makes the first-entrant reduction and both marking conventions explicit. It adds a check of the source example, noting an interchange in the author's manuscript that leaves the stakes and mean unchanged. The theorem is unchanged. [Previous version](https://github.com/alexlegeartis/MathNotSlop/blob/a69152a2aef7297460a6634376c524ae6dabd090/results/probability-and-statistics/pozdnyakov-gapped-pattern-overlap-invertibility/note.pdf).
 
 ## References
 
-1. Vladimir Pozdnyakov. A note on occurrence of gapped patterns in i.i.d. sequences. *Discrete Applied Mathematics* 156(1):93–102, 2008. [doi:10.1016/j.dam.2007.08.026](https://doi.org/10.1016/j.dam.2007.08.026); [author's manuscript](https://vladimir-pozdnyakov.github.io/papers/gap1.pdf).
-2. Shuo-Yen Robert Li. A martingale approach to the study of occurrence of sequence patterns in repeated experiments. *The Annals of Probability* 8(6):1171–1176, 1980. [doi:10.1214/AOP/1176994578](https://doi.org/10.1214/AOP/1176994578).
-3. Hans U. Gerber and Shuo-Yen Robert Li. The occurrence of sequence patterns in repeated experiments and hitting times in a Markov chain. *Stochastic Processes and their Applications* 11:101–108, 1981. [doi:10.1016/0304-4149(81)90025-9](https://doi.org/10.1016/0304-4149(81)90025-9).
-4. Vladimir Pozdnyakov, Joseph Glaz, Martin Kulldorff and J. Michael Steele. A martingale approach to scan statistics. *Annals of the Institute of Statistical Mathematics* 57(1):21–37, 2005. [doi:10.1007/BF02506876](https://doi.org/10.1007/BF02506876); [author's manuscript](https://repository.upenn.edu/bitstreams/8bedf1e4-b413-4d34-8a8f-78f20e5fff08/download).
-5. Krzysztof Zajkowski. A note on the gambling team method. *Statistics & Probability Letters* 85:45–50, 2014. [doi:10.1016/j.spl.2013.11.003](https://doi.org/10.1016/j.spl.2013.11.003); [arXiv:1310.4316v2](https://arxiv.org/abs/1310.4316v2).
-6. Vladimir Pozdnyakov and J. Michael Steele. Martingale methods for patterns and scan statistics. In J. Glaz, V. Pozdnyakov and S. Wallenstein (eds.), *Scan Statistics: Methods and Applications*, Birkhäuser Boston, pp. 289–317, 2009. [doi:10.1007/978-0-8176-4749-0_14](https://doi.org/10.1007/978-0-8176-4749-0_14); [author's manuscript](https://vladimir-pozdnyakov.github.io/papers/naus.pdf).
-7. Valeri T. Stefanov. Occurrence of patterns and motifs in random strings. In J. Glaz, V. Pozdnyakov and S. Wallenstein (eds.), *Scan Statistics: Methods and Applications*, Birkhäuser Boston, pp. 351–367, 2009. [doi:10.1007/978-0-8176-4749-0_16](https://doi.org/10.1007/978-0-8176-4749-0_16).
-8. Valeri T. Stefanov, Stéphane Robin and Sophie Schbath. Occurrence of structured motifs in random sequences: Arbitrary number of boxes. *Discrete Applied Mathematics* 159(8):826–831, 2011. [doi:10.1016/j.dam.2010.12.023](https://doi.org/10.1016/j.dam.2010.12.023).
-9. Donald E. K. Martin, Hunter Brooks and Nonhle Mdziniso. Efficient computation of probability distributions of pattern statistics through auxiliary Markov chains – some considerations. *Methodology and Computing in Applied Probability* 28:59, 2026. [doi:10.1007/s11009-026-10287-6](https://doi.org/10.1007/s11009-026-10287-6).
+**[1]** Hans U. Gerber and Shuo-Yen Robert Li. The occurrence of sequence patterns in repeated experiments and hitting times in a Markov chain. *Stochastic Processes and their Applications*, 11(1):101–108, 1981. [doi:10.1016/0304-4149(81)90025-9](https://doi.org/10.1016/0304-4149%2881%2990025-9).
+
+**[2]** Shuo-Yen Robert Li. A martingale approach to the study of occurrence of sequence patterns in repeated experiments. *The Annals of Probability*, 8(6):1171–1176, 1980. [doi:10.1214/AOP/1176994578](https://doi.org/10.1214/AOP/1176994578).
+
+**[3]** Donald E. K. Martin, Hunter Brooks and Nonhle Mdziniso. Efficient computation of probability distributions of pattern statistics through auxiliary Markov chains – some considerations. *Methodology and Computing in Applied Probability*, 28:59, 2026. [doi:10.1007/s11009-026-10287-6](https://doi.org/10.1007/s11009-026-10287-6).
+
+**[4]** Vladimir Pozdnyakov. A note on occurrence of gapped patterns in i.i.d. sequences. *Discrete Applied Mathematics*, 156(1):93–102, 2008. [doi:10.1016/j.dam.2007.08.026](https://doi.org/10.1016/j.dam.2007.08.026). [Author manuscript](https://vladimir-pozdnyakov.github.io/papers/gap1.pdf).
+
+**[5]** Vladimir Pozdnyakov, Joseph Glaz, Martin Kulldorff and J. Michael Steele. A martingale approach to scan statistics. *Annals of the Institute of Statistical Mathematics*, 57(1):21–37, 2005. [doi:10.1007/BF02506876](https://doi.org/10.1007/BF02506876).
+
+**[6]** Vladimir Pozdnyakov and J. Michael Steele. Martingale methods for patterns and scan statistics. In Joseph Glaz, Vladimir Pozdnyakov and Sylvan Wallenstein (eds.), *Scan Statistics: Methods and Applications*, pp. 289–317. Birkhäuser Boston, 2009. [doi:10.1007/978-0-8176-4749-0_14](https://doi.org/10.1007/978-0-8176-4749-0_14). [Author manuscript](https://vladimir-pozdnyakov.github.io/papers/naus.pdf).
+
+**[7]** Valeri T. Stefanov. Occurrence of patterns and motifs in random strings. In Joseph Glaz, Vladimir Pozdnyakov and Sylvan Wallenstein (eds.), *Scan Statistics: Methods and Applications*, pp. 351–367. Birkhäuser Boston, 2009. [doi:10.1007/978-0-8176-4749-0_16](https://doi.org/10.1007/978-0-8176-4749-0_16).
+
+**[8]** Valeri T. Stefanov, Stéphane Robin and Sophie Schbath. Waiting times for clumps of patterns and for structured motifs in random sequences. *Discrete Applied Mathematics*, 155(6–7):868–880, 2007. [doi:10.1016/j.dam.2005.07.016](https://doi.org/10.1016/j.dam.2005.07.016).
+
+**[9]** Valeri T. Stefanov, Stéphane Robin and Sophie Schbath. Occurrence of structured motifs in random sequences: Arbitrary number of boxes. *Discrete Applied Mathematics*, 159(8):826–831, 2011. [doi:10.1016/j.dam.2010.12.023](https://doi.org/10.1016/j.dam.2010.12.023).
+
+**[10]** Krzysztof Zajkowski. A note on the gambling team method. *Statistics & Probability Letters*, 85:45–50, 2014. [doi:10.1016/j.spl.2013.11.003](https://doi.org/10.1016/j.spl.2013.11.003); [arXiv:1310.4316v2](https://arxiv.org/abs/1310.4316v2).
