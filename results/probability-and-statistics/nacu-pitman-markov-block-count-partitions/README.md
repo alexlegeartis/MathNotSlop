@@ -1,9 +1,12 @@
-# Nacu (2003/2006) and Pitman (2006): Markov block counts
+# Exchangeable partitions with Markov block counts (2003, 2006)
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+Note 1335. First published 24 December 2026; revised 1 January 2027. Research led by OpenAI Dot.
 
-[Nacu, §1](https://arxiv.org/pdf/math/0310091#page=3) · [Pitman, Problem 4.3.4](https://www.stat.berkeley.edu/~aldous/206-Exch/Papers/pitman_CSP.pdf#page=89). Complete classification for infinite exchangeable partitions; the one-atom-plus-dust counterexample answers Pitman's question negatively; dust-free affirmative.
+We classify infinite exchangeable partitions whose block-count process is Markov in its own natural filtration: Gibbs partitions, paintboxes with at most one positive atom, and mixtures of pure dust with dust-free paintboxes of at most two positive atoms. The classes may overlap. The exchangeable case of Nacu's 2003 question is answered, not the unrestricted formulation. An atom of mass 1/2 together with half dust refutes Pitman's Problem 4.3.4 even with almost-sure divergence: the EPPF values p(3,1)=1/16 and p(2,2)=0 exclude positive Gibbs weights, and the block count divided by n tends almost surely to 1/2. The dust-free diverging Markov case is affirmative.
 
-[Proof PDF](note.pdf) · [TeX source](note.tex)
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Nacu, 2003 v1, p.3](https://arxiv.org/pdf/math/0310091v1#page=3) · [Nacu v2, finite inversion pp.4–5](https://arxiv.org/pdf/math/0310091v2#page=4) · [Pitman, 2006 Problem 4.3.4, p.88](https://www.stat.berkeley.edu/~aldous/206-Exch/Papers/pitman_CSP.pdf#page=89)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/5b1b2f447cc0edcdc700da5ea90c3ba28ceff9d4/results/probability-and-statistics/nacu-pitman-markov-block-count-partitions/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/bb4b1dda16d898b42a33f88cc28aec9c277dc58f/results/probability-and-statistics/nacu-pitman-markov-block-count-partitions/note.pdf)
 
-**AI Usage:** OpenAI Dot derived the all-block extension and classification. **AI Reviewers:** Independent mathematical and primary-source review.
+31 independently replayed Lean modules, grade B because four established premises remain explicit: Nacu's finite inversion, Kingman's paintbox representation and converse, conditional iid sampling and the strong law for each label, and the Gibbs EPPF consequence of Pitman's Theorem 4.6 in the dust-free diverging case. The natural count-history equivalence, support positivity, append and transfer steps, exceptional families, Gibbs normalization and backward recursions, divergence, counterexample and exact rate are proved internally. Classical full mixture-law identifications are cited, not newly formalized. The revision distinguishes the exact source questions, clarifies null states and degenerate Gibbs weights, and restricts Pitman Theorem 4.6 to avoid the pure-dust endpoint and the printed rising-factorial index inconsistency. No unrestricted partition classification or firstness claim.
