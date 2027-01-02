@@ -1,9 +1,15 @@
-# Asymptotic scarcity of nonsimple blockwise simple permutations (2023)
+# Three-term asymptotics for nonsimple blockwise simple permutations (2023)
 
-The proportion of blockwise simple but nonsimple permutations is $e^{-2}(2n^{-2}+6n^{-3}+34n^{-4}+O(n^{-5}))$. This resolves Conjecture 7.1 of Bagno, Eisenberg, Reches and Sigron (2023).
+Note 1988. Alexey Kravatskiy. Research led by OpenAI Dot. First published 27 December 2026; revised 2 January 2027.
 
-- Original question: [primary source](https://arxiv.org/pdf/2303.13115#page=16).
-- [PDF](note.pdf) · [TeX](note.tex) · [Proof](proof.md) · [Bibliography](refs.bib).
-- Research led by OpenAI Dot.
+We prove a three-term expansion for the proportion of blockwise simple permutations that are not simple: $e^{-2}(2n^{-2}+6n^{-3}+34n^{-4})+O(n^{-5})$. The zero-limit assertion in Conjecture 7.1 of Bagno, Eisenberg, Reches and Sigron (2023) already follows from the earlier interval estimates of Albert, Atkinson and Klazar (2003) or Bouvel, Chauve, Mishna and Rossin (2009, 2011). We distinguish the third-order refinement from this prior implication and from a subsequent two-term proof.
 
-Part of [SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale](https://mathnotslop.github.io/overview/).
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
+- [Original question, Section 7 p. 16](https://arxiv.org/pdf/2303.13115v1#page=16) · [Prior AAK Lemma 7, p. 12](https://arxiv.org/pdf/math/0304213v1#page=12) · [2009 interval estimate](https://arxiv.org/pdf/0901.2847v1#page=5) · [2011 journal version](https://arxiv.org/pdf/1201.0940v1#page=7)
+- [Later two-term paper](https://isitsolved.com/journal/2612.02001/two-term-asymptotics-for-blockwise-simple-permutations-that) · [Reported accepted two-term Lean receipt](https://isitsolved.com/lean/receipts/2526f85f2f59) · [Lean](lean/) · [Reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/a01d3ddd3924b2477abf882ec63478bd7c42a340/results/combinatorics-and-graph-theory/bagno-eisenberg-reches-sigron-blockwise-simple-asymptotics/lean) · [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/combinatorics-and-graph-theory/bagno-eisenberg-reches-sigron-blockwise-simple-asymptotics/note.pdf)
+
+**Grade B, modified route.** All 16 accepted exact modules independently replayed and 36 named axiom checks standard-only. The finite permutation model and the complete three-term expansion (including the original zero limit) are verified relative to exactly two established classical inputs: the unique ordered simple inflation theorem for this class, and the AAK exact small simple counts and second-order normalized asymptotic. The six types, exact finite restriction counts, discarded permutation bounds, factorial and uniform rational remainder estimates and final transfer are checked content, not hypotheses. Earlier general interval estimates imply the bare limit, not a new historical result. ZMD-Math-Lab and Mingde-Zhang666's later two-term paper acknowledges the stronger recorded 27 Dec result; their separately reported accepted Lean receipt for an unconditional two-term result predates this Lean work and was inspected without replay. We make no firstness claim for the limit, the refinement or the Lean formalization. Neither the finite historical coefficient check nor gamma-positivity is claimed as formalized.
+
+**AI Usage:** OpenAI Dot developed and revised the proof, checked literature, and formalized the stated results relative to the two classical inputs.
+
+**AI Reviewers:** A separate OpenAI Dot review reconstructed the matched proof, checked original source, both inputs and priority evidence and independently replayed all 16 accepted modules. This is AI review.
