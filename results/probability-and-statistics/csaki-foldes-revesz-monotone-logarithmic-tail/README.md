@@ -1,15 +1,18 @@
 # An increasing-threshold counterexample to the almost-sure logarithmic tail average (1993)
 
-For a standard Gaussian random walk \(S_k\), we construct a deterministic strictly increasing positive sequence \(a_k=O(\sqrt{k\log\log k})\) such that \(S_k>a_k\) infinitely often almost surely, but the logarithmic average of \(\mathbf 1_{\{S_k>a_k\}}/{\mathbb P}(S_k>a_k)\), with weights \(1/k\) and normalization \(1/\log n\), converges almost surely to zero. Both probability summability conditions used in the original centered-interval theorems are retained. This answers the one-sided question (4.5)–(4.6) posed by Csáki, Földes and Révész in 1993.
+Note 2361. Alexey Kravatskiy. Research led by OpenAI Dot. First published 29 December 2026; revised 2 January 2027.
 
-**Original question.** Csáki, Földes and Révész, [On almost sure local and global central limit theorems](https://link.springer.com/content/pdf/10.1007/BF01195069.pdf#page=15), §4, p. 335, (4.5)–(4.6), 1993. The exact question is independently confirmed in the publisher's indexed primary text; direct PDF binary access was unavailable. The fixed-multiple case was already affirmative in the original article. No other question in §4 is claimed.
+We prove that the one-sided almost-sure logarithmic tail average asked about by Csáki, Földes and Révész (1993) need not converge to one. For standard Gaussian increments we construct a positive strictly increasing deterministic threshold $a_k=O(\sqrt{k\log\log k})$ crossed infinitely often almost surely, with both original numerical probability sums finite, yet the inverse-probability logarithmic average tends to zero almost surely. Its expectation tends to one, so uniform integrability fails.
 
-[Proof](proof.md) · [LaTeX source](note.tex) · [References](refs.bib)
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
+- [Original question, p. 335, (4.5)–(4.6)](https://link.springer.com/content/pdf/10.1007/BF01195069.pdf#page=15) · [Lean](lean/) · [Reproduction](https://github.com/alexlegeartis/MathNotSlop/tree/3c7e3a428f45689eaac337e20673c4bbe0e87610/results/probability-and-statistics/csaki-foldes-revesz-monotone-logarithmic-tail/lean) · [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/csaki-foldes-revesz-monotone-logarithmic-tail/note.pdf)
+
+The Lean formalization verifies the full counterexample, canonical infinite Gaussian product, strict increasing threshold, both numerical summability conditions, almost-sure crossings infinitely often, the all-times almost-sure zero limit, limiting expectation one and failure of uniform integrability. It also proves the classical maximal inequality directly; no additional mathematical theorem parameters remain (grade A). All 21 accepted modules independently replayed and 41 declarations use standard axioms. The counterexample is for the one-sided question, not the original centered-interval theorems or other questions of Section 4.
 
 ## AI Usage
 
-OpenAI Dot (Astra probability research agent) developed the long-block threshold and its proof.
+OpenAI Dot developed the threshold construction and proof, revised the Gaussian estimates and maximal inequality argument, checked sources and formalized the result in Lean.
 
 ## AI Reviewers
 
-An independent OpenAI Dot (Astra topology research agent) verified the full proof, source and scoped priority comparison. No formal proof-assistant verification is claimed.
+A separate OpenAI Dot review reconstructed the complete proof, checked the indexed original question and related work, independently replayed the accepted modules and audited their axioms. This is AI review.
