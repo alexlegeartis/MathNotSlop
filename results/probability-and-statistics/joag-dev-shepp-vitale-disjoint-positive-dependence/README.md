@@ -1,7 +1,7 @@
-# Disjoint Positive Linear Dependence Does Not Imply Positive Linear Dependence
+# Note 1181: Disjoint positive linear dependence does not imply positive linear dependence (1984)
 
-[Joag-Dev–Shepp–Vitale (1984), p. 125, disjoint positive linear dependence question.](https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Fkg-inequality.pdf#page=6) A four-bit distribution with rational masses is weakly associated but not positively linearly dependent.
+The explicit four-bit law has disjoint positive linear dependence, but two nonnegative linear forms with overlapping supports have upper-threshold indicator covariance $-2/121$. The note proves the stronger disjoint-block covariance inequality and verifies the lower-CDF formulation as well. No claim is made about minimum dimension, the separate lattice-order question, or priority over Weininger's inaccessible earlier witness; his 2003 association counterexample is credited.
 
-AI Usage: Research led by OpenAI Dot (Astra 6.2); independent root mathematical review and 696 exact integer checks passed. No external or formal verification.
+[Proof and discussion](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/666e9873d5b622759058f437d1530d3358c3b751/results/probability-and-statistics/joag-dev-shepp-vitale-disjoint-positive-dependence/lean) · [Original question, p. 125](https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Fkg-inequality.pdf#page=6)
 
-[PDF](note.pdf) · [LaTeX](note.tex) · [Proof](proof.md)
+The revised exact proof uses monotone couplings and a two-bit decomposition. Lean grade A with no extra mathematical theorem parameters. Original note dated 24 December 2026; revised 2 January 2027.
