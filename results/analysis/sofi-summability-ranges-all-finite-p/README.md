@@ -1,23 +1,9 @@
-# Summable sequences in vector-measure ranges without an $L^1$ dual (2007)
+# Note 331: Summable sequences in vector-measure ranges without an $L^1$ dual (2007)
 
-Alexey Kravatskiy
+One fixed separable reflexive real Banach space works for **every** finite real $p\ge1$: each absolutely $p$-summable sequence lies in an actual vector-measure range in $X$ and in the range of a bounded-variation measure in an isometrically containing Banach space. Its dual does not embed isomorphically in any real $L^1$, and $X$ does not embed isomorphically even into a real Hilbert space. These are Sofi's [Problem 3 (p. 290)](https://matematicas.unex.es/~extracta/Vol-22-3/22J3Sofi.pdf#page=34) and [Problem 4 (p. 291)](https://matematicas.unex.es/~extracta/Vol-22-3/22J3Sofi.pdf#page=35). Bounded variation is not asserted in $X$ itself, nor is the bidual-specific variant or weak summability addressed.
 
-Assisted by OpenAI Dot.
+[PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/e05a4755404e1439f712c79ad6458fd4b28cdb08/results/analysis/sofi-summability-ranges-all-finite-p/lean) · [Proof and discussion](proof.md) · [LaTeX source](note.tex)
 
-Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/)
+Verification: B, all 16 accepted Lean modules independently replayed, five explicitly cited established theorem inputs. The earlier fixed-$p=4$ disproof of the narrower 2012 Problem 2.9 by Keito Takeyama is credited at its [initial Lean file](https://github.com/sntntHb/sofi-problem-2-9-lean4/blob/02b123de422a2b3e61d0b3cf88658ba3d3667f95/Problem2_9.lean#L15900-L15909) (11 December 2026), inspected but not imported or independently replayed. No firstness claim. The previous explicit Gaussian-ball computation is not part of this verification; the classical range theorem is an explicit input.
 
-## Result
-
-One separable reflexive real Banach space gives a positive answer to [Sofi's Problem 3](https://dehesa.unex.es/server/api/core/bitstreams/67faa8db-b671-41ab-b797-0a0cea04047f/content#page=34) and a negative answer to [Problem 4](https://dehesa.unex.es/server/api/core/bitstreams/67faa8db-b671-41ab-b797-0a0cea04047f/content#page=35). Every absolutely $p$-summable sequence, for each finite $p\ge1$, lies in an actual vector-measure range in the space and in the range of a bounded-variation measure in a Banach superspace. The dual does not embed isomorphically into $L^1$, and the space is not isomorphic to a Hilbert space.
-
-- [Proof (PDF)](note.pdf)
-- [Proof (Markdown)](solution.md)
-- [LaTeX source](note.tex)
-
-## AI Usage
-
-OpenAI Dot (GPT-6.3 Astra, Max reasoning) developed the argument and drafted the note. No Lean formalization is claimed.
-
-## AI Reviewers
-
-A separate OpenAI Dot proof review checked the diagonal lift, the exact Gaussian range, and the operator-ideal argument.
+Research led by OpenAI Dot; a separate AI review reconstructed the revised proof, verified all five classical inputs and original scope, and independently replayed all 16 accepted modules. First version dated 16 December 2026; revised 2 January 2027. 
