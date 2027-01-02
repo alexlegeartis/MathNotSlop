@@ -1,47 +1,129 @@
-# Proof
+# A singular stationary measure for folding maps on a circle (2015)
 
-## Main theorem
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/) · Note 2111
 
-Write S¹=ℝ/ℤ through x→e^{2πix}. Choose linearly independent u,v∈S¹ making angle πβ where β irrational (e.g. β=√2−1). For λ∈(0,1), p∈(0,1)\{1/2}, choose four positive masses
-μ({u})=λp, μ({−u})=λ(1−p),
-μ({v})=μ({−v})=(1−λ)/2.
-Their folding chain satisfies (C1),(C2), and its unique invariant probability is purely singular and non-atomic, of full topological support. In particular choose λ=1/2,p=2/3: explicit masses 1/3,1/6,1/4,1/4. The stationary law is singular continuous, not simply unequal to σ.
+Alexey Kravatskiy
 
-Proof of conditions: u,v span ℝ², so each nonzero x has some nonzero dot product with u or v, and one of the opposite directions yields a positive dot product. Thus open hemispheres cover. R_vR_u is rotation by angle 2πβ (switching orientation merely negates β); irrational rotations are dense in SO(2), adjoining R_u gives dense subgroup O(2). Theorem 2 supplies unique full-support probability.
+Research led by OpenAI Dot
 
-## 1. Stationary-current decomposition
+First published 28 December 2026; revised 2 January 2027
 
-For a fixed direction w and a∈(0,1), write P_{w,a}ν=a(F_w)_#ν+(1−a)(F_{−w})_#ν for finite measures. Pointwise as multisets,
-{F_{±w}(x), R_w F_{±w}(x)}={x,R_w x}.
-The equality includes x on crease, with repeated entries. Thus for either sign of w, (I+(R_w)_#)(F_{±w})_#ν=ν+(R_w)_#ν. By linearity, each finite signed current J_{w,a}:=P_{w,a}ν−ν obeys (R_w)_#J_{w,a}=−J_{w,a}.
+## Abstract
 
-Set J_u=P_{u,p}ρ−ρ and J_v=P_{v,1/2}ρ−ρ. Stationarity gives λ J_u+(1−λ)J_v=0, so J_u also anti-invariant under R_v. Consequently (R_vR_u)_#J_u=J_u. A finite signed measure invariant under an irrational rotation on S¹ is a scalar multiple of Haar measure: test its Fourier coefficients at integers k≠0, each multiplied by e^{±2πikβ}≠1, so vanishes; uniqueness of Fourier coefficients by density of trigonometric polynomials. Since J_u(S¹)=0 (or anti-invariance), the scalar is zero. Then J_v=0. Thus
-P_{u,p}ρ=ρ and P_{v,1/2}ρ=ρ.
-This uses stationary currents, not an independence assumption on reflections. It holds for arbitrary finite signed measures stationary under this convex combination. Moreover P_{v,1/2}=(I+(R_v)_#)/2 on measures, so ρ is R_v-invariant.
+We prove that a four-direction folding process on a circle has a unique invariant probability that is singular continuous and has full support, disproving the conjecture of Burchard, Chambers and Dranovski (2015). The stationary currents separate, reducing the folding process to a half-circle quasi-invariance equation related to the earlier example of Conze and Guivarc'h (2000). We prove the folding realization for all nontrivial biases and irrational crease angles.
 
-## 2. Absolute continuity is impossible
+For a unit vector $w$ on $S^{d-1}$, let $R_wx=x-2(x\cdot w)w$, let $H_w=\{x:x\cdot w>0\}$, and define $F_wx=x$ on $H_w$, $F_wx=R_wx$ elsewhere. At each step a folding direction is drawn independently from a probability $\mu$. Suppose the open hemispheres for the support of $\mu$ cover the sphere (C1), and the corresponding reflections generate a dense subgroup of $O(d)$ (C2). Burchard, Chambers and Dranovski [1, Theorem 2 and Proposition 6.1, v1; Theorem 2, v2] proved that there is a unique regular Borel invariant probability $\rho$, with full support. They conjectured in [Conjecture 6.4 of v1, p. 17](https://arxiv.org/pdf/1509.02454v1#page=17), and asked again in [Question 7.3 of v2, p. 17](https://arxiv.org/pdf/1509.02454v2#page=17) [1], whether $\rho$ and uniform probability $\sigma$ have the same null sets.
 
-Suppose ρ has Lebesgue density f≥0 of integral 1. On open H_u (x·u>0), the density of (F_u)_#ρ is f(x)+f(R_u x) by reflection invariance of σ, and the density of (F_{−u})_#ρ is zero. On the opposing hemisphere the signs reverse. The separate stationarity identity implies, for σ-almost all x,
-f(R_u x)=c^{s(x)}f(x), c=p/(1−p)≠1, s(x)=−1 if x·u>0 and +1 if x·u<0.
-The crease consists of two points, negligible. Also f(R_v x)=f(x) a.e. Write T=R_vR_u. Then f(Tx)=c^{s(x)}f(x) a.e., and the set {f=0} is T-invariant modulo σ-null sets. Irrational rotation ergodicity and normalization imply f>0 a.e. It is finite a.e. because integrable.
+## Theorem 1
 
-Define the measurable unit-modulus function g(x)=exp(iπ log f(x)/log c) on the full-measure set. The previous identity implies g(Tx)=−g(x) a.e., since exp(±iπ)=−1. But no nonzero L²(σ) function is an eigenfunction of an irrational rotation of eigenvalue −1. Indeed, each Fourier coefficient ghat(k) solves (e^{2πikβ}+1)ghat(k)=0, impossible factor zero for any integer k, so all coefficients zero. Completeness in L² contradicts |g|=1 a.e.
+Take $d=2$ and directions $u,v$ whose angle divided by $\pi$ is irrational. For $0<\lambda,p<1$ and $p\ne 1/2$, consider
 
-For finite folding maps, both absolutely continuous and singular finite measures are preserved as classes by every pushforward. Each F_w acts by identity or reflection on the two Borel hemispheres, so it sends null sets to null sets; its inverse images of null sets are also null (subset of null set plus reflection). Consequently each component of the Lebesgue decomposition of ρ is stationary under the same kernel, by uniqueness of the decomposition. A positive absolutely continuous mass could be normalized to an invariant AC probability, which was just ruled out (and would also violate uniqueness in Theorem 2). Thus ρ is purely singular.
+$$
+\mu=\lambda[p\delta_u+(1-p)\delta_{-u}]+\frac{1-\lambda}{2}(\delta_v+\delta_{-v}).
+$$
 
-The argument works for every irrational β and every nontrivial p, not requiring a Liouville angle or asymptotic approximation. When p=1/2, both pairs even and source Proposition7.1 gives σ, sharply distinguishing the case.
+The support satisfies (C1) and (C2), but the unique invariant probability is singular with respect to uniform probability and has no atoms. In particular it is singular continuous with full support.
 
-## 3. No atoms (optional strengthened conclusion, direct proof)
+## Proof
 
-Let m(x)=ρ({x}). Separate pair stationarity gives exact equalities at singleton points, even at a crease. Off the crease,
-m(R_u x)=c^{s(x)}m(x), m(R_v x)=m(x).
-At the crease R_u x=x, the same equation is valid defining s(x)=0. Thus
-m(T^n x)=m(x)c^{S_n(x)}, S_n(x)=sum_{j=0}^{n−1}s(T^j x).
-The step function s equals ±1 on opposing semicircles, zero at their two endpoints. It has mean zero and finite total variation, so Denjoy–Koksma already bounds S_q at convergent denominators (classical and credited below). Here is a self-contained coarse bound: in circle turns, given coprime p_k/q_k with |β−p_k/q_k|<1/q_k², for every j<q_k the points x+jβ and x+j p_k/q_k have circle distance <1/q_k. The rational orbit consists of q_k equally spaced grid points. At most three grid points fall within distance ≤1/q_k of each of the two crease points (for small denominators q_k≤2 the bound holds trivially); points outside those neighborhoods cannot change the value of s along the perturbation. Therefore the sum changes by at most 12. On a rational grid of q_k points, counts on two complementary open semicircles differ by at most two: if q_k even, antipodal pairs cancel; if odd, each open semicircle contains either floor(q_k/2) or ceil(q_k/2) points except at boundaries, whose s value is zero. Thus |S_{q_k}(x)|≤14 uniformly in x,k. Exact numerical bound not important; the denominator sequence is unbounded and T^{q_k}x are distinct for irrational β. If m(x)>0, every m(T^{q_k}x)≥m(x)min(c^{14},c^{−14})>0, contradicting finite mass. No atoms.
+We use angular coordinates $C=\mathbb R/(2\pi\mathbb Z)$ on $S^1$. By rotating the coordinates, take the crease of the first pair to have angle zero; let $b$ be the angle of the second crease. Thus the normals to the creases point in the directions of angles $\pi/2$ and $b+\pi/2$. Write
 
-The stationary probability is thus concentrated on a Haar-null Borel set despite giving every open arc positive mass.
+$$
+R_b x=2b-x,\qquad s_b(x)=\sin(x-b),\qquad H_b^\pm=\{x:\pm s_b(x)>0\}.
+$$
 
+The folds $F_b^\pm$ are identity on $H_b^\pm$ and $R_b$ elsewhere, including the crease where $R_bx=x$. Write $q=1-p$, $a=\lambda$, $r=1-\lambda$. The weights are $ap,aq,r/2,r/2$: one opposite pair is biased, the other balanced. Irrationality of $b/\pi$ makes the two creases disjoint, so the four open hemispheres cover the circle. The composition $T=R_bR_0$ translates by $2b$ and its integer powers are dense in the rotation group. Adding $R_0$ gives a dense subgroup of $O(2)$, checking (C1) and (C2). The source theorem applies. For explicit directions take $b=\pi(\sqrt2-1)$, $p=2/3$, and $\lambda=1/2$, giving the weights $1/3,1/6,1/4,1/4$.
 
-## Classical antecedent
+### Separation of the currents.
 
-Conze–Guivarc’h (2000), §5.3 p.473, [primary source](https://matwbn.icm.edu.pl/ksiazki/cm/cm84/cm84214.pdf#page=17), established the same singular half-circle quasi-invariance example for irrational rotations, and §5.1 and Corollary 5.8 treat bounded-variation cocycles and non-atomicity. The contribution here is its realization through the folding-specific current split. The source's own dichotomy and uniqueness are credited. Version 1 Theorem 2 and Proposition 6.1 establish uniqueness and full support; v2 Theorem 2 includes both.
+For a finite measure $\nu$, put $P_{b,p,q}\nu=p(F_b^+)_\#\nu+q(F_b^-)_\#\nu$, where $p+q=1$. The stationarity condition is
+
+$$
+aP_{0,p,q}\rho+rP_{b,1/2,1/2}\rho=\rho.
+$$
+
+The identity for the uniform law in [1, proof of Proposition 7.1, v2 pp. 15–16] holds for every finite measure. The pair of images $(F_b^+x,F_b^-x)$ is either $(x,R_bx)$ or its reversal (also at the crease). Consequently
+
+$$
+(F_b^+)_\#\nu+(F_b^-)_\#\nu=\nu+(R_b)_\#\nu,
+ \qquad R_bF_b^+=F_b^-,\quad R_bF_b^-=F_b^+.\tag{1}
+$$
+
+Let $J_{b,p,q}=P_{b,p,q}\rho-\rho$, a finite signed measure of total mass zero. The two identities in (1) imply $(R_b)_\#J_{b,p,q}=-J_{b,p,q}$. Indeed, $(I+(R_b)_\#)P_{b,p,q}\rho=(F_b^+)_\#\rho+(F_b^-)_\#\rho=\rho+(R_b)_\#\rho$, because $p+q=1$. Subtracting $(I+(R_b)_\#)\rho$ gives the antisymmetry. Set $J_0=J_{0,p,q}$, $J_b=J_{b,1/2,1/2}$. Stationarity gives $aJ_0+rJ_b=0$. Since $a,r>0$ and $J_b$ is antisymmetric under $R_b$, also $J_0$ is antisymmetric under $R_b$; it is already antisymmetric under $R_0$. Thus $T_\#J_0=J_0$.
+
+For finite positive measures $\eta,\zeta$ of equal mass invariant under $T$, and continuous real $h$, the integral $I_\eta(x)=\int h(x+y)\,d\eta(y)$ is continuous by uniform continuity of $h$ on the compact circle. Invariance gives $I_\eta(x+2b)=I_\eta(x)$, so density of the rotation powers makes it constant. Likewise for $\zeta$. By Fubini the integral of $h(x+y)$ against their product equals both $\zeta(C)\int h\,d\eta$ and $\eta(C)\int h\,d\zeta$. Cancel their common mass if nonzero (otherwise both vanish). Continuous functions determine finite Borel measures, hence $\eta=\zeta$. The positive and negative parts of a signed translation-invariant measure are separately invariant by uniqueness of the Jordan decomposition, because translation is a measurable bijection preserving mutual singularity. For a current of total mass zero they have equal masses. Apply this to $J_0$; it vanishes and stationarity then implies $J_b=0$. Therefore
+
+$$
+P_{0,p,q}\rho=\rho,\qquad P_{b,1/2,1/2}\rho=\rho.\tag{2}
+$$
+
+The balanced identity in (1) also gives $(R_b)_\#\rho=\rho$. This is the folding-specific part of the proof: the mixture enforces each opposite pair's own equilibrium. The biased pair will now dictate a density or singleton-mass multiplier, while the balanced pair transports it by the irrational rotation.
+
+### Singularity.
+
+Let $m$ denote angular Haar measure on $C$, of total mass $2\pi$; its normalization is $\sigma=m/(2\pi)$. Let $f=d\rho_{\mathrm{ac}}/dm$ be the density of the absolutely continuous part of $\rho$. Choose a nonnegative measurable version finite everywhere by changing it to zero on a Haar-null exceptional set. We do not assume the singular part vanishes. Reflection preserves Haar and null sets, so the Radon–Nikodym derivative of $(R_0)_\#\rho$ with respect to $m$ is $f\circ R_0$. On $H_0^+$ the negative fold contributes no mass; by (1) and (2), restriction to this open semicircle gives
+
+$$
+\rho|_{H_0^+}=p[\rho+(R_0)_\#\rho]|_{H_0^+}.
+$$
+
+Analogously the restriction to $H_0^-$ has coefficient $q$. Taking Radon–Nikodym derivatives and using linearity gives $f(x)=p(f(x)+f(R_0x))$ almost everywhere on the positive semicircle, and $f(x)=q(f(x)+f(R_0x))$ on the negative one. The second identity in (2) gives $f(R_bx)=f(x)$ almost everywhere. Since the crease has Haar measure zero and reflection preserves Haar, with $c=p/q\ne1$ we obtain
+
+$$
+f(Tx)=c^{-1}f(x)\quad(s_0(x)>0),\qquad f(Tx)=cf(x)\quad(s_0(x)<0)\tag{3}
+$$
+
+almost everywhere. Both multipliers are positive. On $\{f>0\}$, put
+
+$$
+g_1(x)=\cos\frac{\pi\log f(x)}{\log c},\qquad
+ g_2(x)=\sin\frac{\pi\log f(x)}{\log c};
+$$
+
+set both to zero when $f=0$. These are measurable. Multiplication of $f$ by either $c$ or $c^{-1}$ changes the argument by $\pi$ or $-\pi$, hence (3) gives $g_i(Tx)=-g_i(x)$ almost everywhere, including the zero set. Applying this identity twice is legitimate because $T$ preserves $m$. The translation $T^2$ is still irrational and therefore ergodic for Haar measure. Thus $g_i$ is constant almost everywhere; its anti-invariance under $T$ forces that constant to be zero. On the set where $f>0$, however, $g_1^2+g_2^2=1$. Consequently $f=0$ almost everywhere and $\rho\perp m$, equivalently $\rho\perp\sigma$. As $\rho$ and $\sigma$ are probabilities, mutual singularity provides a measurable set with zero $\rho$-mass and full $\sigma$-mass, disproving the conjectured equality of null sets.
+
+### Absence of atoms.
+
+The restriction equations used to obtain (3) also hold for singleton sets, with no density assumption. Write $M(x)=\rho(\{x\})$ and $k(x)=-1$ on $H_0^+$, $k(x)=+1$ on $H_0^-$, and $k(x)=0$ on the crease. On the positive semicircle the restriction equation gives $M(x)=p(M(x)+M(R_0x))$; on the negative one it has coefficient $q$. Thus (2) gives $M(R_bx)=M(x)$ and $M(R_0x)=c^{k(x)}M(x)$. The latter holds at the crease because the reflection fixes its points. Thus
+
+$$
+M(T^nx)=M(x)c^{\sum_{j=0}^{n-1}k(T^jx)}.\tag{4}
+$$
+
+The two open semicircles have equal Haar mass, so the integer-valued step function $k$ has mean zero. Along a full angular period its successive values are $0,-1,0,1,0$, with the zeros at the creases and at the repeated endpoint. Its total variation is four. Normalize the angle by $2\pi$. The Denjoy–Koksma inequality (see [3, Lemma 5.1, p. 472, equation (5.1.1)] and [2, Lemma 4, p. 16]) gives $|\sum_{j<n} k(T^j x)|\le4$ for every $x$ along the denominators of the regular continued fraction convergents of the irrational angle. These denominators tend to infinity. In particular, if $M(x)>0$, (4) makes infinitely many distinct orbit points have masses at least $M(x)\min_{-4\le j\le4}c^j>0$, contradicting finiteness of $\rho$. This excludes atoms everywhere, including creases, and establishes the claimed singular continuous probability.
+
+If instead $p=1/2$, both pairs are balanced and (1) shows directly that uniform probability is stationary, hence is the unique invariant probability by the source theorem, as already implied by [1, Proposition 7.1, arXiv v2 pp. 15–16]. The directional asymmetry, not a failure of orbit density, accounts for singularity here.
+
+∎
+
+## Related work
+Conze [2, Theorem 4, p. 17] proved ergodicity of the integer-valued skew product with increments $1$ and $-1$ on the two half-open semicircles for every irrational angle.
+
+Conze and Guivarc'h [3, section 5.3, pp. 473–474], referring to Conze, studied the corresponding quasi-invariance equation with multiplier $2$ on one semicircle and $1/2$ on the other, and singular measures for every irrational angle. Indeed the proved restrictions and balanced-reflection identity give $\rho(TA)=\int_A c^{k(x)}\,d\rho(x)$ for Borel $A$: apply them on each semicircle and use the fixed-point identity on the crease. When $p=2/3$ this is the same multiplier up to interchanging semicircles; the endpoint conventions agree $\rho$-almost everywhere by non-atomicity. Conze and Guivarc'h already exclude atoms for quasi-invariant measures with bounded-variation, mean-zero log cocycle by the Denjoy–Koksma estimate [3, p. 470, Remark (4)]. Our contribution concerns the folding-specific realization of the cocycle and the split-current argument, not the classical quasi-invariance example. No historical priority claim is made. The circle example refutes the universal assertion; we assert neither a counterexample in every dimension nor an answer about convergence in Question 7.4.
+
+## Verification
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/295010e3f85d312034cfccf95342a9de8f514dd3/results/probability-and-statistics/burchard-chambers-dranovski-singular-folding-invariant-measure/lean) uses the actual additive circle of angular period $2\pi$, its Haar measure, finite Borel measures and their pushforwards, signed measures and Radon–Nikodym derivatives. It verifies the open-hemisphere cover, density of rotation powers, stationary-current separation, density phase obstruction and atom-mass iteration. There are exactly two explicit classical theorem inputs.
+
+- **FoldingExistence**: Burchard–Chambers–Dranovski [1, Theorem 2 and equation (3), v2 p. 4], specialized to the four-direction angular representation; it supplies existence, uniqueness and full support of the stationary probability. Under $x\mapsto(\cos x,\sin x)$, the normals, reflections and hemispheres are precisely those above. The four weights are positive and sum to one, directions distinct; the proved cover and dense rotation powers give (C1) and (C2).
+- **DK**: the established Denjoy–Koksma inequality [3, Lemma 5.1, p. 472] and [2, Lemma 4, p. 16], specialized to the sign function above of mean zero and variation four, with exact zero values on both creases. Every starting point and $N$ admit an integer $n>N$ with absolute cocycle sum at most four, since the continued fraction denominators tend to infinity.
+
+Neither input asserts singularity or absence of atoms. Conditional on these established results the Lean proof verifies the exact four-direction counterexample, mutual singularity to uniform probability, absence of atoms, the explicit example and the even-law uniform case (grade B). The ordinary skew-product prior is not an additional premise. The proof of singularity applies to the actual Radon–Nikodym derivative, not to an assumed absolutely continuous stationary law. All fourteen accepted modules independently replayed successfully; the 83 named audited declarations depend only on standard Lean axioms.
+
+## AI Usage
+OpenAI Dot developed the folding-specific separation of currents, the proof of singularity and non-atomicity, and the Lean formalization. The earlier cocycle and non-atomicity ingredients are credited above.
+
+## AI Reviewers
+A separate OpenAI Dot review reconstructed the matched proof, checked the exact source questions, the two established inputs and the earlier cocycle results, and independently replayed all accepted Lean modules. This is AI review.
+
+## Revision history
+The [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/burchard-chambers-dranovski-singular-folding-invariant-measure/note.pdf) used Fourier coefficients and a separately normalized stationary absolutely continuous component. The revision uses the Jordan decomposition and continuous-integral argument, then the actual density's sine and cosine phases. It replaces the coarse grid estimate by the precise Denjoy–Koksma input and expands the earlier source attribution. The four-direction construction and conclusion are unchanged.
+
+## References
+
+[1] Almut Burchard, Gregory R. Chambers, and Anne Dranovski. Ergodic properties of folding maps on spheres. *Discrete and Continuous Dynamical Systems*, 37(3):1183–1200, 2017.
+[doi:10.3934/dcds.2017049](https://doi.org/10.3934/dcds.2017049) [arXiv:1509.02454v2](https://arxiv.org/abs/1509.02454v2)
+
+[2] Jean-Pierre Conze. [Équirépartition et ergodicité de transformations cylindriques](https://www.numdam.org/item/PSMIR_1976___2_A2_0/). *Publications des séminaires de mathématiques et informatique de Rennes*, (2):1–21, 1976. Séminaire de probabilité I, exposé 2.
+
+[3] Jean-Pierre Conze and Yves Guivarc'h. Marches en milieu aléatoire et mesures quasi-invariantes pour un système dynamique. *Colloquium Mathematicum*, 84/85(2):457–480, 2000.
+[doi:10.4064/cm-84/85-2-457-480](https://doi.org/10.4064/cm-84/85-2-457-480)
