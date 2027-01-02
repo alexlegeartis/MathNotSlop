@@ -1,17 +1,12 @@
-# Compact and zero-dimensional factors in free topological groups over compact metrizable spaces (2015)
+# Compact factors in free topological groups (2015)
 
-Alexey Kravatskiy
+Note 2314. First published 29 December 2026; revised 2 January 2027. Alexey Kravatskiy; research led by OpenAI Dot.
 
-**Question.** Arhangel'skii and van Mill (2015), Problem 4.24, explicitly stated metrizable case: for every compact metrizable space $X$, do there exist a compact subset $K$ and zero-dimensional subspace $Y$ of $F(X)$ with $KY=F(X)$?
+For every compact metrizable space X, its Markov free topological group F(X) equals KY, where K is compact of reduced word length at most two and Y is σ-compact with a clopen base in its actual subspace topology. This answers the metrizable variant of Arhangel'skii and van Mill's Problem 4.24. The generic result uses the abstract free group with any Hausdorff group topology making its generators continuous. The nonmetrizable compact formulation and Problems 4.23 and 4.25 are not asserted. Uspenskii's earlier proof of Theorem 4 (pp. 567–568) gives a dense zero-dimensional σ-compact subgroup of the free group of a dyadic compactum, not this exact factorization. No historical priority claim.
 
-**Answer.** Yes. The compact factor can consist entirely of words of length at most two, and the zero-dimensional factor can be chosen $\sigma$-compact.
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
+- [Primary source, Problem 4.24](https://staff.science.uva.nl/j.vanmill/papers/papers2015/1-s2.0-S016686411400340X-main.pdf#page=8) · [Uspenskii 1990](https://doi.org/10.1070/SM1990v067n02ABEH002098)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/3ea7f5a836906bdb68899b31c649005a146e0f5f/results/topology/arhangelskii-van-mill-compact-metrizable-free-group-factorization/lean) · [Third-party notices](https://github.com/alexlegeartis/MathNotSlop/blob/3ea7f5a836906bdb68899b31c649005a146e0f5f/results/topology/arhangelskii-van-mill-compact-metrizable-free-group-factorization/lean/THIRD-PARTY-NOTICES.md) · [Apache-2.0 license](https://github.com/alexlegeartis/MathNotSlop/blob/3ea7f5a836906bdb68899b31c649005a146e0f5f/results/topology/arhangelskii-van-mill-compact-metrizable-free-group-factorization/lean/LICENSE)
+- [Prior PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/topology/arhangelskii-van-mill-compact-metrizable-free-group-factorization/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/112a02ba2a778a6e457d6f8a5d933cde9c4cd5cd/results/topology/arhangelskii-van-mill-compact-metrizable-free-group-factorization/note.pdf)
 
-Research led by OpenAI Dot.
-
-[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib).
-
-[Original question](https://staff.science.uva.nl/j.vanmill/papers/papers2015/1-s2.0-S016686411400340X-main.pdf#page=8).
-
-## AI Reviewers
-
-The note was independently reviewed.
+Grade A (modified route): ten accepted Lean modules independently replayed successfully; 89 audited statements use only standard Lean axioms or none, no external theorem parameters. The two-marker construction survives; compact covers of open tuple families and a direct closed-pair recursion replace metric thresholds and the Tietze-limit argument. The earlier Lean model comes from [Topology by Example, 19 December 2026](https://github.com/DRMacIver/topology-by-example/tree/16f1181da0896437276f1d9c0ffdaf970d9a39ce), with adapted [GeneralLayer037](https://github.com/DRMacIver/topology-by-example/blob/16f1181da0896437276f1d9c0ffdaf970d9a39ce/lean/TopologyByExample/Theorems/Consolidated/GeneralLayer037.lean) and [MarkovFreeSeparation](https://github.com/DRMacIver/topology-by-example/blob/16f1181da0896437276f1d9c0ffdaf970d9a39ce/lean/TopologyByExample/Theorems/MarkovFreeSeparation.lean) components and prior [MarkovFree](https://github.com/DRMacIver/topology-by-example/blob/16f1181da0896437276f1d9c0ffdaf970d9a39ce/lean/TopologyByExample/Theorems/MarkovFree.lean). Neither the underlying Markov model nor the test-group proof is claimed as new. Step.lean retains both original copyright notices, AI provenance and modification notes, with the exact upstream Apache-2.0 LICENSE alongside it. Build the paper with included slopnote.sty and slopplain.bst, pdflatex, bibtex note, and two more pdflatex passes.
