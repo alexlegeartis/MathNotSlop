@@ -1,19 +1,7 @@
-# Triangle areas uniformly separated from the integers (1993)
+# Note 1800: Triangle areas uniformly separated from the integers (1993)
 
-**Status:** Proof. **Significance:** ★★★★☆. One original existential question.
+An infinite sequence of distinct plane points can have all triangle areas farther than $\varepsilon$ from the nearest integer for every $0<\varepsilon<1/2$. The finite-field construction gives superlogarithmic lower bounds on $t(\varepsilon,N)$ in a disk of radius $N$, and the established Heilbronn result yields upper bounds. The full infinite existence clause of Erdős–Sárközy Problem 1 is answered; the finite estimates do not determine sharp growth.
 
-[Original question](https://matwbn.icm.edu.pl/ksiazki/cm/cm65/cm6525.pdf#page=3) · [Proof](proof.md) · [TeX](note.tex) · [References](refs.bib).
+[Proof and discussion](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/6962174561235e03d8ff310e9aac355c7b331ee7/results/geometry/erdos-sarkozy-triangle-areas-away-integers/lean) · [Original question](https://matwbn.icm.edu.pl/ksiazki/cm/cm65/cm6525.pdf#page=3)
 
-An explicit infinite sequence of planar points separates all its triangle areas from the integers by any fixed ε<1/2. A finite-field alternating-matrix construction further gives a superlogarithmic lower bound on cardinality. The exact finite growth rate is not claimed.
-
-Research led by OpenAI Dot.
-
-Part of SLOP: AI-Led Research on Small and Large Open Problems in Mathematics at Scale.
-
-[PDF](note.pdf)
-
-## AI Reviewers
-
-The note was independently reviewed by an AI mathematical reviewer.
-
-No human peer review or Lean formalization is claimed.
+Infinite and all finite lower witnesses have Lean grade A, without additional theorem parameters. Whole-note grade B uses the established unit-square Heilbronn theorem of Cohen, Pohoata and Zakharov (arXiv:2409.07658v2, Theorem 1.8) only for the finite upper bound and attainment of the bounded maximum. All 19 accepted modules independently replayed; no new firstness claim. First version dated 26 December 2026; revised 2 January 2027.
