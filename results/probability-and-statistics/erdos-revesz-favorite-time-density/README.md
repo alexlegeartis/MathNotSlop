@@ -1,15 +1,16 @@
-# Ties Between Favourite Sites Have Zero Time Density (1984)
+# Ties between favourite sites have zero time density (1984)
 
-Research led by OpenAI Dot.
+Note 371. First published 22 December 2026; revised 2 January 2027. Research led by OpenAI Dot.
 
-**Status:** Proof of Erdős and Révész's Question 4 on the frequency of ties between favourite sites.
+For simple symmetric walk on the integers, the count $\kappa_N$ of **times** up to $N$ with at least two favourite sites is almost surely $O(N^{1/2+\delta})$, simultaneously for every $\delta>0$, with expectation $O(N^{3/4+\delta})$. Thus these times have zero density and the $j$th tie time divided by $j$ diverges almost surely, giving the stated quantitative result for Erdős–Révész's Question 4 (1984). This counts time occurrences, not the number of distinct sites that have ever been favourites.
 
-In the simple symmetric random walk on the integers, the number of times up to \(N\) with multiple most-visited sites is \(O(N^{1/2+\delta})\) almost surely for every \(\delta>0\). In particular, those times have density zero. The proof combines Tóth's branching-process estimates with a first-return bound on the lengths of tie intervals.
+[Kiwi collection S0381](https://raw.githubusercontent.com/aadrianvv/kiwi-math-slopdrop/7bafe3a1eaf4ebaf10025683e5c86c12b88ab036/results/analysis-probability-and-optimization/s0381-favourite-site-tie-density/PROOF.md), manuscript dated 17 December 2026, already answers the same Q4 for the broader class of nondegenerate centered finite-variance iid integer increments, in both conventions. Indexed primary text gives pointwise tie probability $O(N^{-1/4}\sqrt{\log(N+2)})$, a.s. count $O(N^{3/4}(\log N)^{3/2+\eta})$ for every $\eta>0$, expectation $O(N^{3/4}\sqrt{\log(N+2)})$. Our theorem improves the almost-sure power on SSRW for $\delta<1/4$, while its expectation estimate is weaker; distinct branching/return-gap route vs unordered increment pairs. The historical-union estimate concerns another statistic. The indexed primary was inspected, but raw full file and later revision unavailable; date as stated by manuscript, not independently verified public timestamp. [Davis review, 26 December](https://itsdavis.com/solved-conjectures/results/erdos-revesz-favourite-sites/review/) identifies the collection maintainer Adrián Vázquez Velasco. No claim of historical firstness, independent origin or prior Lean status.
 
-[Original question, Section 4, item 4](https://users.renyi.hu/~p_erdos/1984-13.pdf#page=6) · [Shi and Tóth's survey, Section 3.3](https://arxiv.org/abs/math/0006173)
+- [Original question p. 157, §4 item 4](https://users.renyi.hu/~p_erdos/1984-13.pdf#page=6) · [Shi–Tóth survey §3.3](https://arxiv.org/pdf/math/0006173v1#page=7)
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [Bibliography](refs.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/67752d75378a7d00116cb3b780319a131796c7d5/results/probability-and-statistics/erdos-revesz-favorite-time-density/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/erdos-revesz-favorite-time-density/note.pdf)
 
-Files: note.pdf (proof), note.tex (source), refs.bib (references), slopnote.sty (style), and CITATION.bib (project citation). Build with latexmk -pdf note.tex.
+Grade B: all 24 accepted modules independently replayed, 126 named theorem audits standard-only or axiom-free. Seven explicit established probability inputs (independent stacks, row law, Tóth Proposition 1, binomial Hoeffding, recurrence/return laws and strong Markov, reflection, infinite ties). Actual local-time field identity, finite uniform entrance bounds, interval cover, tail and expectation rates, almost-sure limit and increasing enumeration verified. Infinite $C_h$ count follows by monotone convergence on paper; the exclusive-time convention bridge is also at paper level. Superseded drafts are not part of the checked source list. The original generating-function/logarithmic-cutoff proof is replaced by the matched direct argument; no proof-route transfer.
 
-## AI Usage
-
-OpenAI Dot developed the independent departure-stack argument for the starts of ties and the return-time estimates that turn those counts into an almost-sure density bound.
+**AI Usage:** OpenAI Dot developed the departure-stack argument, return-time estimates and Lean proof. **AI Reviewers:** Separate OpenAI Dot review checked sources, mathematics, known assumptions, correspondence and exact independent replay.
