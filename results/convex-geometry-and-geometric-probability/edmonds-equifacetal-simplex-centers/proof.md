@@ -188,7 +188,7 @@ Prieto-Martínez [6, Theorems 4–5 and Section 5, arXiv v2] had obtained the fi
 
 ## Verification
 
-The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/3c033dff139b35adfe32296f75ea683a328781b4/results/convex-geometry-and-geometric-probability/edmonds-equifacetal-simplex-centers/lean) verifies both affirmative characterizations in positive dimensions, actual ambient isometries, finite orbit separation, fixed-point realization and continuity on all tuples. It checks the general Gram and altitude construction, literal incident length multisets, incenter, circumcenter and all nonnegative integer perimeter powers, including the exact eleven-dimensional example. No additional mathematical premises are needed. All 24 accepted modules were independently replayed; 198 named axiom reports contain only standard axioms (or none). The singleton case is immediate on paper.
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/3d4e982b7d892ecbfa72f78ac447aeab87ab2008/results/convex-geometry-and-geometric-probability/edmonds-equifacetal-simplex-centers/lean) verifies both affirmative characterizations in positive dimensions, actual ambient isometries, finite orbit separation, fixed-point realization and continuity on all tuples. It checks the general Gram and altitude construction, literal incident length multisets, incenter, circumcenter and all nonnegative integer perimeter powers, including the exact eleven-dimensional example. No additional mathematical premises are needed. All 24 accepted modules were independently replayed; 198 named axiom reports contain only standard axioms (or none). The singleton case is immediate on paper.
 
 ## AI Usage
 
