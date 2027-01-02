@@ -1,15 +1,13 @@
-# Longest-First Cuts Can Lose (2015)
+# Longest-first cuts can lose (2015)
 
-[PDF](note.pdf) · [Proof](proof.md) · [LaTeX](note.tex) · [Citation](CITATION.bib)
-Written by Alexey Kravatskiy.
+Note 889. First published 23 December 2026; revised 2 January 2027. Alexey Kravatskiy; research led by OpenAI Dot.
 
-Research led by OpenAI Dot.
+A rational convex quadrilateral admits a three-piece convex equipartition with greater total perimeter than any equipartition obtained by a longest first cut of area 10/3 followed by any bisecting cut of the remainder. The alternative cuts meet at a boundary vertex. The proof also establishes existence and the vertex-endpoint property of longest prescribed-positive-area chords of convex polygons. This refutes the greedy algorithm proposed by Nandakumar in 2015, not the material implication from Conjecture 1, Conjecture 1 itself, or a determination of the global optimum. Uyar's earlier formalization addresses the separate interior-fan improvement Conjecture 1a, not the greedy rule. No firstness claim.
 
-**Status:** Counterexample to the greedy rule proposed in [Nandakumar (2015), Conjecture 2](https://www.openproblemgarden.org/op/convex_equipartitions_with_extreme_perimeter). In a convex quadrilateral, choosing the longest available cut first gives three equal-area convex pieces with strictly smaller total perimeter than another two-cut partition. The two competing cuts meet only at the boundary. This does not resolve general Conjecture 1 or find the true optimum. Conjecture 1a was proved separately by Ali Uyar.
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib) · [Citation](CITATION.bib)
+- [Original question, Conjecture 2](https://www.openproblemgarden.org/op/convex_equipartitions_with_extreme_perimeter)
+- [Uyar's technical note](https://aliuyar.dev/math/nandakumar-convex-equipartition-n3-lean4/) · [Earlier merged Lean proof of the distinct Conjecture 1a](https://github.com/lefttosolve2/open-math-agents/blob/40d9cdd3d24c1972846d4dbf44b66b2e289aec7a/proofs/opg-convex-equipartitions-with-extreme-perimeter.lean#L3320)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/194fb838b1efcaadba9ee9de9617829cb12fa30a/results/geometry/nandakumar-longest-first-equipartition/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/geometry/nandakumar-longest-first-equipartition/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/60f3b9d4185ce86d7e1257dbfd122801cf6d7b82/results/geometry/nandakumar-longest-first-equipartition/note.pdf)
 
-- [Article source](note.tex)
-- [Exact replay](verify.js) (run `node verify.js`, no packages)
-- [References](refs.bib)
-- [Project citation](CITATION.bib)
-
-[verify.js](verify.js) independently reproduces the exact rational area and squared-length arithmetic.
+Grade B (modified proof): all 23 accepted Lean modules independently replayed successfully; one explicit classical ordered-boundary shoelace input and 36 standard-only Main axiom reports. Actual convex hulls, Lebesgue area, Euclidean Hausdorff perimeter, both directions of geometric cutting, all endpoint cases and strict comparisons are covered. The original exact rational verifier [verify.js](verify.js) is preserved byte-for-byte; run node verify.js without packages to check the original rational arithmetic, not the general geometric proof. The revised formal development does not import it. Build the paper with the included slopnote.sty and slopplain.bst, pdflatex, bibtex note and two more pdflatex passes.

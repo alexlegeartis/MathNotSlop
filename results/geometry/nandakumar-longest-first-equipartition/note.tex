@@ -1,75 +1,123 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
-\hypersetup{pdftitle={Longest-First Cuts Can Lose (2015)},pdfauthor={Alexey Kravatskiy}}
-\newtheorem{lemma}{Lemma}
-\title{Longest-First Cuts Can Lose (2015)}
+\def\slopnotenumber{889}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Longest-first cuts can lose (2015)},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{Longest-first cuts can lose (2015)}
 \author{Alexey Kravatskiy}
-\date{}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 2 January 2027}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-A convex quadrilateral can be partitioned into three equal-area convex pieces with a larger total perimeter than any obtainable by taking a longest available cut at each step. This refutes the longest-first rule proposed by Nandakumar in 2015. The proof reduces longest fixed-area chords of a convex polygon to chords through vertices and checks a small rational example.
+We prove that a convex quadrilateral admits a partition into three equal-area convex pieces with larger total perimeter than any partition obtained by first taking a longest cut of the prescribed area. This refutes the longest-first rule proposed by Nandakumar (2015). The construction uses exact rational coordinates and a vertex-endpoint reduction for longest fixed-area chords. It does not settle Conjecture~1.
 \end{abstract}
 
-\section{The greedy question}
-In his question on convex equipartitions with extreme perimeter, Nandakumar considers subdivisions into a given number of equal-area convex pieces; their individual perimeters need not be equal \cite{nandakumar}. Conjecture~2 proposes first cutting off one piece of target area with the longest possible cut and then repeating on the remainder. The conjecture presents this as a possible consequence of Conjecture~1, which concerns whether maximizing cuts meet in the interior. We show that the proposed rule fails even against a competitor whose cuts meet only at a boundary vertex. We do not decide Conjecture~1 in general.
+Nandakumar \cite{nandakumar} asks how to partition a convex region into convex pieces of equal area so as to maximize the sum of their perimeters; individual perimeters need not be equal. Conjecture~2 proposes cutting off one piece of the prescribed area by the longest possible straight cut and repeating on the remainder, conditional on Conjecture~1. We refute the proposed algorithm itself, even against a comparison partition whose cuts meet at a boundary vertex. We neither decide Conjecture~1 nor refute the logical implication from Conjecture~1 to the greedy conclusion.
 
-\begin{lemma}
-For a convex polygon $P$ and $0<A<\operatorname{area}(P)$, every longest chord cutting off area $A$ has an endpoint at a vertex of $P$.
-\end{lemma}
-\begin{proof}
-A longest chord exists by compactness, since a line cutting off a fixed positive fraction of area can vary continuously with its normal direction. Suppose a longest chord has endpoints in the interiors of two sides. Keep the two sides and the boundary arc specifying the cap fixed locally.
+A proper cut of a convex polygon $P$ separates it into two compact convex bodies of positive area with disjoint interiors whose union is $P$. They share a chord, and the sum of their perimeters is the perimeter of $P$ plus twice the Euclidean chord length. We justify this geometric interpretation below.
 
-If their carrier lines meet at $O$, take $O$ as origin and write the endpoints as $su,tv$ for fixed unit vectors $u,v$ along the lines. In the shoelace formula the endpoint terms on the two carriers vanish. The only variable contribution to doubled cap area is $\det(tv,su)$, so $st=k$ is fixed. Neither endpoint can equal $O$, since the other carrier is a support line. The squared length $s^2+k^2/s^2-2k\,u\cdot v$ is strictly convex in $s$ on the resulting open local interval, so it has no maximum there.
+\begin{theorem}
+For every convex polygon of positive area and every prescribed area strictly between zero and its area, a longest chord cutting off that area exists, and every such longest chord has a vertex endpoint.
 
-For parallel carriers choose coordinates with endpoints $(s,0),(t,h)$, $h\neq0$. The variable contribution to doubled area is $-h(s+t)$; hence $s+t$ is fixed. Squared length $(s-t)^2+h^2$ is again strictly convex along this variation.
-\end{proof}
-
-\section{A quadrilateral with three pieces}
-Take the convex quadrilateral in counterclockwise order
+For the quadrilateral with successive vertices
 \[
- A=(-2,3),\quad B=(0,0),\quad C=(2,0),\quad D=(0,5).
+ A=(-2,3),\quad B=(0,0),\quad C=(2,0),\quad D=(0,5),
 \]
-Its area is $10$. To apply the lemma, fix each vertex in turn and move the other endpoint counterclockwise along the boundary. The cap area increases strictly between the two incident edges, and on each traversed edge it is affine in the endpoint. Thus for each starting vertex there is one candidate for cap area $10/3$ and one for $20/3$; these exhaust the vertex-pinned chords with one side of area $10/3$. The table gives their endpoints and squared lengths.
+a three-piece convex equipartition has larger total perimeter than any other equipartition obtained by a longest first cut of area $10/3$ followed by any bisecting cut of the remainder.
+\end{theorem}
+
+\begin{proof}
+\textit{Area and chord parameters.}
+Let $v_0,\ldots,v_{n-1}$ be the genuine extreme vertices in counterclockwise order, with indices taken modulo $n$. Thus all ordered cyclic triples have strictly positive orientation and all side vectors are nonzero. We use planar Lebesgue area and ordinary Euclidean length. Each proper chord has endpoints on distinct sides; write them as
+\[
+ x=a+su,\qquad y=b+tv,\qquad (s,t)\in[0,1]^2,
+\]
+where $a=v_i$, $b=v_j$, $u=v_{i+1}-v_i$, $v=v_{j+1}-v_j$, and choose $i<j$ (reversing endpoints if necessary).
+
+The two caps have boundary lists consisting of the two arcs closed by the chord. The first is $x,v_{i+1},\ldots,v_j,y$, the second is $y,v_{j+1},\ldots,v_{n-1},v_0,\ldots,v_i,x$, with the second list interpreted cyclically. The classical signed shoelace identity \cite[section Shoelaces and Signed Areas]{ericksonarea} gives the doubled area as the sum of successive determinants around either list. In the first sum only the endpoint terms and closing chord vary. Expanding yields
+\begin{equation}\label{cap}
+ \begin{gathered}
+  K+ps+qt+zst,\\
+  p=\det(b-a,u),\qquad q=\det(b-a,v),\qquad z=\det(v,u),
+ \end{gathered}
+\end{equation}
+where $K$ is the doubled area at $s=t=0$. The opposite closing determinants cancel when the two area sums are added, leaving the doubled area of $P$. These formulas include collinear or repeated endpoint nodes, since splitting a straight edge does not change the determinant sum. The two arc lists have the stated areas even in the degenerate cases, as explained below.
+
+For a prescribed positive area less than the whole area, each of the finitely many pairs $i<j$ has a compact feasible set: require \eqref{cap} equal to the doubled target or to its complement in the doubled total area. The union is nonempty. Fix the first endpoint at $v_0$ and move the second along edges $1,\ldots,n-1$. The successive cap-area functions are continuous, with compatible endpoint values, starting at zero and ending at the full area. The intermediate value theorem guarantees a feasible pair, without any strict monotonicity assumption. The continuous squared length attains its maximum on this finite collection of compact sets.
+
+We show that no feasible pair with $0<s,t<1$ can maximize even on its own pair of sides.
+
+If $z=0$, the sides are parallel and the area constraint is affine. When $p=0$, vary $s$ by $\pm\varepsilon$ with $t$ fixed. When $q=0$, vary $t$ instead. Otherwise vary $(s,t)$ by $\pm\varepsilon(q,-p)$. In the last case the identity $qu=pv$ for parallel side vectors gives displacement $\pm 2\varepsilon qu$ in $x-y$, which is nonzero. In the single-parameter cases the displacement is likewise nonzero. The mean of the two squared lengths is the old squared length plus the squared displacement, so one nearby feasible chord is strictly longer.
+
+If $z\ne0$, set $S=s+q/z$ and $T=t+p/z$. The area constraint is a constant plus $zST$. Since $b-a=-(q/z)u+(p/z)v$, the difference $x-y$ is $Su-Tv$. For $T=0$, vary $S$ alone in both directions. Otherwise choose $r>1$ sufficiently close to one and use $(Sr,T/r)$ and $(S/r,Tr)$, translating back to $(s,t)$. Both remain in the open side intervals and preserve $ST$. The mean of their squared lengths minus the original squared length is
+\[
+ \tfrac12(r-r^{-1})^2(S^2\|u\|^2+T^2\|v\|^2)>0.
+\]
+Thus one feasible chord is longer, including when $S=0$. Every longest chord must therefore have a vertex endpoint, and every feasible chord is dominated by a vertex-pinned candidate for its own side pair.
+
+\medskip
+\noindent\textit{Exact comparison.}
+The doubled area of $ABCD$ is $20$. For each of its six pairs of side indices $i<j$, substitute $s=0$, $s=1$, $t=0$, or $t=1$ into \eqref{cap}, equating the result to $20/3$ or $40/3$. Keep the solutions with remaining parameter in $[0,1]$. The equations are affine and no constant equation hits either target. The table lists the chords by vertex.
 \[
 \begin{array}{c|c|c|c|c}
-\text{start}&\text{endpoint for }10/3& \ell^2&
-              \text{endpoint for }20/3 &\ell^2\\ \hline
+\text{start}&\text{area }10/3:\text{ end}&\ell^2&
+              \text{area }20/3:\text{ end}&\ell^2\\ \hline
 A&(40/21,5/21)&10088/441 &(20/21,55/21)&3908/441\\
 B&(2/3,10/3)&104/9 &(-2/3,13/3)&173/9\\
 C&(-20/21,85/21)&11069/441 &(-40/21,65/21)&10949/441\\
 D&(-2/3,1)&148/9 &(2/3,0)&229/9
 \end{array}
 \]
-For example, the two chords from $C$ end along $DA$, and the enclosing triangle $CDA$ has area $7$. Taking $10/21$ and $20/21$ of the way from $D$ to $A$ gives the two endpoints. The other entries use the same shoelace area interpolation, either before or after passing another vertex.
+For example, triangle $CDA$ has area $7$, so the two endpoints from $C$ are $10/21$ and $20/21$ of the way from $D$ to $A$. All other entries follow by the same affine interpolation in the cap sum.
 
-The unique longest first cut is $DE$, where $E=(2/3,0)$. It removes triangle $ECD$. On the remaining quadrilateral $ABED$, vertex-pinned bisectors have these exact data:
+The unique longest first chord, apart from reversal, is $DE$ with $E=(2/3,0)$. It removes triangle $ECD$ and leaves $ABED$, of doubled area $40/3$. Repeating the six-pair computation for cap doubled area $20/3$ gives
 \[
 \begin{array}{c|c|c}
-\text{start}&\text{endpoint}&\ell^2\\ \hline
+\text{start}&\text{end}&\ell^2\\ \hline
 A&(20/51,35/17)&17188/2601\\
 B&(-2/3,13/3)&173/9\\
 E&(-20/17,65/17)&46861/2601\\
-D&(-2/3,1)&148/9
+D&(-2/3,1)&148/9 .
 \end{array}
 \]
-Thus the greedy total cut length is
-\[
-  \frac{\sqrt{229}+\sqrt{173}}{3}
-  <\frac{142}{15}<\frac{19}{2}.
-\]
-Instead cut along both listed chords from $C$ to $DA$. Remove the triangle bounded by the first of these chords on the $D$ side, then remove the triangle between the two chords. Both removals cut a current convex body by a straight segment. Each triangle has area $10/3$, as does the remainder. Both squared lengths exceed $(49/10)^2$, so the competing total cut length exceeds $49/5$. The sum of piece perimeters is the outside perimeter plus twice the total cut length, proving the strict improvement.
+Consequently $BF$, with $F=(-2/3,13/3)$, is a longest bisecting chord. After a longest first cut, every bisecting second cut gives total length bounded by
+\begin{equation}\label{greedy}
+ \frac{\sqrt{229}+\sqrt{173}}3<\frac{142}{15}<\frac{19}2,
+\end{equation}
+using the exact comparisons $\sqrt{229/9}<76/15$ and $\sqrt{173/9}<66/15$.
 
-The separate Conjecture~1a, a local improvement for an interior three-fan, was proved in Lean by Uyar \cite{uyar}. Our calculation is a counterexample to the greedy conclusion of Conjecture~2, not a determination of the true global maximum or a claim about the material conditional with unrestricted Conjecture~1 as antecedent.
+Instead cut first along $CX$, with $X=(-20/21,85/21)$, removing triangle $CDX$. Cut the remainder $ABCX$ along $CY$, with $Y=(-40/21,65/21)$; the point $Y$ lies on $XA$ at parameter $10/11$ from $X$ to $A$. This removes triangle $CXY$ and leaves $ABCY$. The doubled areas of these three pieces are all $20/3$ by the shoelace formula. The two squared lengths are $11069/441$ and $10949/441$, each greater than $(49/10)^2$. Thus the competing total length exceeds $49/5$, strictly greater than \eqref{greedy}. Both cuts are proper and meet at the boundary vertex $C$.
+
+\medskip
+\noindent\textit{Geometric interpretation.}
+A genuine convex hull polygon has its extreme vertices in strict cyclic order \cite[sections 14.1--14.3]{ericksonhull}. Conversely, strict orientation of every cyclic triple implies that each successive pair has a supporting line. At a boundary point of the convex hull, take a nonzero supporting linear functional. Any convex combination representing that point can have positive coefficients only at vertices maximizing the functional. There are at most two such vertices by strict orientation; if there are two, they must be adjacent, because the two intervening cyclic arcs otherwise contain vertices on strictly opposite sides of their line. Hence the boundary is exactly the union of the polygon sides.
+
+If two compact convex bodies of positive area have disjoint interiors and union $P$, weak separation of their interiors gives a separating line. Each body is the corresponding closed half-plane clip: points of $P$ strictly on its side belong to it, and points of $P$ on the line are limits of points on that side by joining them to an interior point. Joining an interior point of each body shows that the line meets the interior of $P$. The section is a nondegenerate segment with frontier endpoints. Neither endpoint can be interior, because a segment in the line could then be extended within $P$. The endpoints lie on distinct sides, since the parent has interior points on both sides of the line.
+
+Conversely, for two endpoints parametrized by distinct sides, the two boundary arcs have opposite weak signs under the signed side functional of the chord. This follows by affine interpolation of the oriented-triple determinants at the adjacent vertices. Suppose each arc has a strict witness on its own side. At either endpoint there is a supporting side line of $P$ with a strict inequality at the other endpoint; otherwise both endpoints would belong to a common supporting side. Hence a point of $P$ on the chord line has the form $(1-\lambda)x+\lambda y$ with $0\le\lambda\le1$. Both arc hulls contain that segment and lie in opposite closed half-planes. Their convex join is the parent hull. Any segment joining points of the two hulls meets the chord line in the common segment, so splitting the joining segment there shows that the union of the two hulls is $P$. They are exactly the two clips.
+
+To see that the shoelace identity applies to the two lists in \eqref{cap}, note that all cyclic triples in either list have nonnegative orientation. Each inserted endpoint is a convex interpolation between two successive vertices, and the oriented-triple determinant is affine in each of its three points. In the determinant expansion each original triple is cyclically ordered or has repeated vertices, giving a nonnegative determinant. The remaining vertices retain their cyclic order. Removing repeated and redundant collinear nodes leaves counterclockwise convex boundary lists closed by the chord, as in polygon clipping \cite[chapter 5, section 5, pp.~4--6]{casselman}. A collinear list gives area and determinant sum both zero. If the endpoints coincide, one arc contracts and the other retains the original area; repeated nodes do not affect either sum. Thus the formulas for both caps remain valid in all parameter cases. Positive cap areas give strict witnesses on both sides of the chord. In particular every feasible parameter pair gives a proper cut, and every proper cut occurs among these pairs.
+
+Finally, positive-area compact convex sets have nonempty interior. The boundaries of the two clipped pieces have union equal to $\partial P$ together with the common chord and intersection equal to that chord. An interior point of the chord cannot lie on $\partial P$: a supporting functional vanishing there would have to vanish at both chord endpoints, so its supporting line would be the chord line, contrary to strict witnesses on both sides. The chord meets the outer boundary only at its endpoints. All boundaries have finite one-dimensional Hausdorff measure as finite unions of segments. The endpoints have measure zero and the measure of a Euclidean segment is its length. Applying measure inclusion-exclusion gives the sum of the two perimeters as the parent perimeter plus twice the chord length. The sum of areas is likewise the parent area since the shared segment is planar Lebesgue-null. The perimeter identity telescopes under two successive cuts, independently of whether the second cut meets the first at an endpoint. The strict comparison of cut lengths therefore proves the asserted strict perimeter improvement.
+\end{proof}
+
+\section*{Related work}
+Uyar \cite{uyar} supplied a \href{https://github.com/lefttosolve2/open-math-agents/pull/183836}{Lean proof merged on 9 December 2026} of the separate Conjecture~1a on improving interior three-fans. It does not address the greedy rule. We do not import it, claim priority, or determine the global optimum.
+
+\section*{Verification}
+The \slopformalization{194fb838b1efcaadba9ee9de9617829cb12fa30a}{geometry/nandakumar-longest-first-equipartition} verifies both assertions of the theorem for actual convex hulls, planar Lebesgue areas and Euclidean Hausdorff perimeters, including the geometric cut correspondence, exact tables and strict improvement over every longest first cut followed by any bisecting cut. Its sole external mathematical input, \texttt{ShoelaceInput}, is the classical ordered-boundary shoelace area formula for the parent and both arc hulls (including degenerate lists), as explained in the proof. Clipping and perimeter additivity are proved internally rather than assumed. All 23 accepted modules independently replayed successfully; the 36 audited statements have only the standard Lean axioms. The original rational verifier is retained separately and is not an input to the Lean proof.
 
 \section*{AI Usage}
-OpenAI Dot developed the vertex-endpoint argument for fixed-area chords, found the quadrilateral witness, and prepared the exact rational area and length certificate. The proof contains the complete candidate tables, whose arithmetic was checked exactly.
+OpenAI Dot developed the vertex-endpoint reduction and rational quadrilateral witness. The formalization replaced the local calculus argument by the two-point average, treated the degenerate branches explicitly and verified the geometric and numerical steps.
 
 \section*{AI Reviewers}
-An independent OpenAI reviewer checked the source scope, endpoint reduction, exact chord calculations, and strict three-piece comparison.
+An independent OpenAI reviewer reconstructed the matched proof, checked the question and prior Lean scope, audited the inputs and replayed all accepted modules independently. This is AI review, not human peer review.
 
-\bibliographystyle{plain}
+\section*{Revision history}
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{geometry/nandakumar-longest-first-equipartition}{previous version} used a calculus argument for the vertex-endpoint reduction; this revision retains the witness and proves the reduction by two-point averaging with explicit geometric correspondence.
+
+\bibliographystyle{slopplain}
 \bibliography{refs}
 \end{document}
