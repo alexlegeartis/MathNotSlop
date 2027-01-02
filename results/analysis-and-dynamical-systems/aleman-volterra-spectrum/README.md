@@ -1,6 +1,20 @@
-# Exponential Hardy Integrability Does Not Determine the Volterra Spectrum (2006)
+# An explicit Volterra spectral disk despite exponential Hardy integrability (2006)
 
-Research led by OpenAI Dot.
+Note 487. Alexey Kravatskiy. First published 22 December 2026; revised 2 January 2027. Research led by OpenAI Dot.
 
-We refute the proposed exponential-integrability formula in [Aleman's Problem 1](https://paperzz.com/doc/7120467/some-open-problems-on-a-class-of-integral). For one explicit symbol, every exponential belongs to every Hardy space H^p, but its Volterra operator has spectrum |λ−p/2|≤p/2. This also refutes the formula with a closure on the right. The proof uses the published Aleman–Peláez general resolvent criterion and does not claim a new criterion for arbitrary symbols.
+We construct a single analytic symbol $g\in\mathrm{BMOA}$ whose exponentials $e^{cg}$ belong to every Hardy space $H^p$, for all complex $c$ and $0<p<\infty$, but whose Volterra operator on $H^p$ has spectrum exactly the closed disk of center and radius $p/2$. The proposed global-integrability characterization in Aleman (2006, published 2007) already fails by combining earlier results of Aleman–Constantin and Limani–Malman. Here we give a different, sparse logarithmic construction and determine its exact spectrum.
 
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
+- [Original question](https://paperzz.com/doc/7120467/some-open-problems-on-a-class-of-integral) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/0f417af12ce9d3a6e66763004fa5c1c2135d2069/results/analysis-and-dynamical-systems/aleman-volterra-spectrum/lean) · [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis-and-dynamical-systems/aleman-volterra-spectrum/note.pdf)
+
+The negative existential answer to this formula is already implied by earlier results. Aleman and Constantin [3], Theorem 5.2(ii), §5, pp. 229–230, give one fixed analytic symbol $g_0$ with bounded imaginary part, $e^{g_0/\lambda}\in H^q$ for every $\lambda\ne0$ and every $q>0$, and a nontrivial spectral disk contained in the spectrum on each standard weighted Bergman space $A^q_\alpha$, $q>0$, $\alpha>-1$ (center and radius $q/[2(\alpha+2)]$). The symbol is independent of these parameters. Bounded imaginary part implies $g_0\in\mathrm{BMOA}$: the real part of $ig_0$ is bounded and harmonic conjugation maps bounded boundary functions to BMO. If for even one $p>0$ the Hardy spectrum of $T_{g_0}$ were $\{0\}$, Limani and Malman [7], Theorem 2.4, would put $g_0$ in the BMOA-norm closure of $H^\infty$. The continuous BMOA embedding into the Bloch space puts it in the Bloch-norm closure of $H^\infty$. Indeed the usual Möbius-invariant $H^2$ seminorm bounds $(1-|a|^2)|g_0'(a)|$ by the derivative estimate at the origin after composing with the disk automorphism taking $0$ to $a$. Corollary 2.3 of [7] would then force the spectrum on every $A^q_\alpha$ to be trivial, a contradiction. Thus the same earlier symbol yields counterexamples to the global integrability formula for all $0<p<\infty$. This is an inference from published results, not an explicit earlier Hardy spectrum assertion or a determination of the exact Hardy spectrum of $g_0$. We instead calculate the exact disk for our different explicit symbol.
+
+The Lean formalization verifies the sparse symbol, its analyticity and radial exponential bounds, boundary BMOA, the sharp local reverse Jensen threshold, and the spectral disk including zero. Two established results are explicit inputs: Aleman–Siskakis [5] for boundedness of the Volterra operator on $H^p$ when $g\in\mathrm{BMOA}$, and Aleman–Peláez [4], Theorem C, for the nonzero spectral parameters via the local weight criterion. The latter is checked against the precise restatement in Limani–Malman [7], Theorem 1.1, p. 3 of arXiv v1. Its formal interface uses the stronger boundary representative and explicitly assumes $e^{g/\lambda}\in H^p$, proved for our symbol. For $p<1$ the operator and inverse are bounded for the Hardy quasi-norm. The known theorems are parameters, not extra custom axioms. The separate prior implication concerning $g_0$ is not formalized here. All 19 accepted modules were independently replayed; all 19 audited declarations use only standard Lean axioms (grade B).
+
+## AI Usage
+
+OpenAI Dot developed the sparse truncated logarithm construction, the centered exponential estimate, and the Lean formalization.
+
+## AI Reviewers
+
+A separate OpenAI Dot review reconstructed the revised proof, checked the original question and the earlier literature, and independently replayed all accepted Lean sources. This is AI review.
