@@ -1,9 +1,16 @@
 # Brownian vertex sampling need not be strongly Rayleigh (2015)
 
-Written by Alexey Kravatskiy.
+Note 524. First published 22 December 2026; revised 2 January 2027. Alexey Kravatskiy; research led by OpenAI Dot.
 
-Research led by OpenAI Dot.
+We answer [Pemantle's Problem 3 (2015)](https://www2.math.upenn.edu/~pemantle/alderbrook150824.pdf#page=115), repeated in the [2016 Minerva lectures](https://www.math.columbia.edu/department/probability/seminar/pemantle-minerva-4.pdf#page=36). The symmetric Fano witness already follows from the earlier exact Fano specialization of [Choe–Oxley–Sokal–Wagner, Example 11.1 (2002/2004)](https://arxiv.org/abs/math/0202034v2) and the stronger support obstruction of Brändén (2006/2007). The distinct result gives explicit asymmetric starts on the uniform matroid of rank two on four elements, whose ordinary uniform basis law is strongly Rayleigh: the Brownian output fails Rayleigh under a positive external field and has an upper-half-plane complex zero. Neither example refutes unweighted negative association. No historical priority claim or new count for the Fano answer.
 
-We answer [Pemantle's Problem 3 (2015)](https://www2.math.upenn.edu/~pemantle/alderbrook150824.pdf#page=115). The Fano barycenter gives a symmetric counterexample; on $U_{2,4}$, whose uniform basis law is strongly Rayleigh, explicit interior starts even fail the weaker Rayleigh property. The unweighted negative association statement is unaffected.
+- [Proof](proof.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [References](refs.bib) · [BibTeX](CITATION.bib)
+- [Continuous-process source, PSV2017 p.50:5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol067-itcs2017/LIPIcs.ITCS.2017.50/LIPIcs.ITCS.2017.50.pdf#page=5)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/c21633e8c03f8abfe2face24820a0fd13c15dea7/results/probability-and-statistics/pemantle-brownian-vertex-sampler-rayleigh/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/pemantle-brownian-vertex-sampler-rayleigh/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/13396c2c9ad3b15de6692118b6f799e0b3d44ae4/results/probability-and-statistics/pemantle-brownian-vertex-sampler-rayleigh/note.pdf)
 
-[Read the proof](proof.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [BibTeX](CITATION.bib)
+Grade B, modified route: twenty exact accepted Lean modules independently replayed successfully; eighteen named statements have only the standard Lean axioms. The actual finite projected-face walk on independent Brownian paths, integrated cap bounds, positive-field covariance and explicit complex zero are modeled and proved conditional on four established theorem groups: bounded-domain Brownian exit/occupation and Dynkin (ExitFacts); actual projected-walk normalization, marginals, measurability and equivariance (SamplerFacts); admissible affine-chart strong Markov restart (ChartRestart); and exchangeable-law stability (ExchangeableSR). The general stochastic-calculus inputs are justified in the paper, not machine-proved. Distinct from the discrete rounding algorithm. Build the note with the included slopnote.sty and slopplain.bst (pdflatex, bibtex, pdflatex twice).
+
+**AI Usage:** OpenAI Dot developed the hypersimplex argument and positive-field calculation; the revision uses the integrated barrier and direct one-sided determinant, with explicit normalized-field and complex-zero witnesses.
+
+**AI Reviewers:** Separate OpenAI review reconstructed the matched proof, checked source, earlier stability results and classical inputs, and independently replayed the accepted Lean sources. This is AI review, not human referee endorsement.
