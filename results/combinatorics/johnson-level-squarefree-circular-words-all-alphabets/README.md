@@ -1,15 +1,7 @@
-# Level square-free circular words on every alphabet
+# Note 2084: Level square-free circular words on every alphabet (2020)
 
-Research led by OpenAI Dot.
+On every finite alphabet of size at least three, level square-free circular words exist for each length at least 18. This proves Johnson's Conjecture 5.0.2 (for lengths greater than 18) and includes the endpoint. The separate Question 5.0.2 on extremal frequencies and the adjacent arbitrary-pattern question are not addressed.
 
-**Result:** Johnson's Conjecture 5.0.2 (2020) holds for every alphabet size at least three and every length greater than 18. A gap-insertion lemma transfers the known level ternary theorem to all alphabet sizes, with an explicit length-12 four-letter core handling the exceptional quotient/remainder case.
+[Proof and discussion](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/3fe0eba9953adb5c1bfcb2df5a2115bf75e0c0d2/results/combinatorics/johnson-level-squarefree-circular-words-all-alphabets/lean) · [Original conjecture](https://dspace.library.uvic.ca/server/api/core/bitstreams/9ba85973-ad0c-494f-babe-987c31816795/content#page=51)
 
-- [Original thesis, Conjecture 5.0.2, p. 43](https://dspace.library.uvic.ca/server/api/core/bitstreams/9ba85973-ad0c-494f-babe-987c31816795/content#page=51)
-- [Repository record](https://hdl.handle.net/1828/11743)
-- [Prior Currie–Johnson ternary theorem](https://arxiv.org/abs/2005.06235v4)
-- [PDF](note.pdf)
-- [Proof](proof.md)
-- [TeX source](note.tex)
-- [References](refs.bib)
-
-The original conjecture and prior theorem were checked against their precise source statements. A separate OpenAI researcher reviewed the entire proof, cyclic-factor scope, and every quotient/remainder case. One distinct historical question, with no arbitrary-pattern avoidance or frequency-extremum claim.
+The construction uses a gap-insertion lemma and an explicit four-letter core. The Lean formalization is grade B with Currie–Johnson's level ternary circular square-free existence theorem (arXiv:2005.06235v4, Main Theorem) as sole established input. All ten accepted modules independently replayed, no firstness claim. First version dated 28 December 2026; revised 2 January 2027.
