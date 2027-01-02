@@ -1,10 +1,15 @@
-# Genus Interpolation with Two Disjoint Essential Cycles (1998)
+# Genus interpolation with two disjoint essential cycles (1998 archive)
 
-Research led by OpenAI Dot.
+Note 550. Alexey Kravatskiy. Research led by OpenAI Dot. First published 22 December 2026; revised 2 January 2027.
 
-Part of SLOP: Small and Large Open Problems in Mathematics with AI at scale.
+The second conjecture in [Mohar's problem archive](https://users.fmf.uni-lj.si/mohar/Problems/INTCYCLE.HTM), conventionally dated 1998, asks whether orientable embeddings with two disjoint essential cycles occur at every intermediate genus. We prove that for a finite connected multigraph in closed connected orientable surfaces the cellular feasible genera with two vertex-disjoint essential cycles form an upper interval ending at maximum cellular orientable genus. The same holds for any fixed vertex-disjoint family of cycles that can each be nonseparating in one embedding; the complement of the entire family need not be connected. Without cellularity the original interpolation has an elementary handle-attachment argument (paper only). The first archive conjecture and nonorientable interpolation are not addressed.
 
-We prove the Mohar–Robertson interpolation conjecture: for cellular orientable embeddings of a finite connected graph, the genera supporting two vertex-disjoint essential cycles form an interval ending at the maximum orientable genus. The same upper-interval result holds for any fixed vertex-disjoint family prescribed to be nonseparating, if the family occurs in some embedding. The proof uses local changes of the mod-2 intersection form under adjacent dart swaps.
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib) · [Citation](CITATION.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/60361c4db19fe6056f982b4aa2659f307a8a1ddf/results/graph-theory/mohar-robertson-essential-cycle-interpolation/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/graph-theory/mohar-robertson-essential-cycle-interpolation/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/2db4010cfa354348ae8d472cedf8e75a9d01988c/results/graph-theory/mohar-robertson-essential-cycle-interpolation/note.pdf)
 
-- [Original question, second conjecture (1998 archive)](https://users.fmf.uni-lj.si/mohar/Problems/INTCYCLE.HTM)
-- [PDF](note.pdf) · [LaTeX](note.tex) · [BibTeX](CITATION.bib)
+**Grade B, modified route.** All 20 accepted exact Lean modules independently replayed and 32 named axiom checks standard-only. The finite dart/rotation/circle model, exact pairing algebra, cut-side disjointness and pair replacement, safe rotation exchanges, rank estimates, activation and both upper intervals are proved relative to the explicit classical topology data GeometryInput. The paper justifies all data using the rotation principle of Heffter–Edmonds, cellular homology, Poincaré duality, the actual chord formula, the surface classification and Mayer–Vietoris. Actual surface realization and homology are not constructed in Lean; no interpolation theorem is assumed. The connected edgeless case is formally treated separately. The earlier overlap-matrix rank/genus and row-space homology result of [Mohar (1989), Theorem 3.1 and p.138](https://doi.org/10.1016/0012-365X(89)90170-2), with Goldstein–Turner (1979) credited there for orientable surfaces, is distinguished from the marked-exchange proof. Duke (1966) concerns unconstrained interpolation for finite connected simple graphs. No novelty or firstness claim on these earlier ingredients.
+
+**AI Usage:** OpenAI Dot developed and revised the proof and formalized its combinatorial and linear-algebraic core.
+
+**AI Reviewers:** A separate OpenAI Dot review reconstructed the proof, checked source and topology-input scope, and independently replayed all 20 accepted modules. This is AI review.
