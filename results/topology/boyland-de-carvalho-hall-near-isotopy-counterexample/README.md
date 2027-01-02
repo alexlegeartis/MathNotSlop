@@ -1,36 +1,15 @@
-# A Continuous Path of Near-Homeomorphisms That Is Not a Near-Isotopy (2012)
+# A path of near-homeomorphisms that is not a near-isotopy (2012)
 
-Alexey Kravatskiy
+Note 2462. Alexey Kravatskiy. First published 30 December 2026; revised 2 January 2027. Research led by OpenAI Dot.
 
-Research led by OpenAI Dot
+[Boyland–de Carvalho–Hall's question (2012, arXiv v1, p. 2)](https://arxiv.org/pdf/1205.5660v1#page=2) has a negative answer for general compact metric spaces, even when the space is path-connected. A moving image of an isolated grid point gives individual near-homeomorphisms by finite permutations, with uniform approximation gap at least 1/2 against arbitrary continuous homeomorphism paths. The actual compact cone is path-connected and has gap at least 1/8, using a local-injection obstruction for arbitrary homeomorphisms. Both estimates hold for the maximum-coordinate metric and the Euclidean metric on the same sets. The known positive compact-manifold interval case follows from Černavskiĭ (1969, Theorem 1, §1.14) and Edwards–Kirby (1971, Corollary 1.1); the [later weak-unwrapping discussion (arXiv v3, p. 76)](https://arxiv.org/pdf/1704.06624v3#page=76) is a positive manifold case, not an assertion for general compact metric spaces. No firstness claim, no claim on locally connected continua, and no contradiction to the parameterized Brown theorem that assumes a near-isotopy.
 
-## Original question
+- [Proof](proof.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [References](refs.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/65f648a669bfa7dc3b408e3b8cb985a945e4c73f/results/topology/boyland-de-carvalho-hall-near-isotopy-counterexample/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/topology/boyland-de-carvalho-hall-near-isotopy-counterexample/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/877ab096ca85e17d67ee55253a7413f252eea54e/results/topology/boyland-de-carvalho-hall-near-isotopy-counterexample/note.pdf)
 
-Philip Boyland, André de Carvalho and Toby Hall, [*Inverse limits as attractors in parameterized families*](https://arxiv.org/abs/1205.5660v1), [arXiv:1205.5660v1, p. 2](https://arxiv.org/pdf/1205.5660v1#page=2), dated 25 May 2012; subsequently published in the *Bulletin of the London Mathematical Society* **45** (2013), 1075–1085, [DOI](https://doi.org/10.1112/blms/bdt032), ask:
+Grade A, modified route: nine exact accepted Lean modules independently replayed successfully; the 19 audited declarations use only standard Lean axioms. Actual compact spaces, the actual uniform metrics on their continuous maps, surjectivity, path continuity, individual homeomorphism approximants, both lower gaps for arbitrary continuous homeomorphism paths, and exclusion from the uniform closure of such paths are verified without external mathematical premises. The Euclidean comparison is elementary prose; the known positive manifold case is context only. Related existing formalizations of individual near-homeomorphisms are distinguished in the reproduction document, not imported here. Build the paper with included slopnote.sty and slopplain.bst (pdflatex, bibtex, pdflatex twice).
 
-> The question of whether or not a continuous family of near-homeomorphisms is necessarily a near-isotopy appears to be subtle.
+**AI Usage:** OpenAI Dot developed the grid and cone constructions, the finite permutation approximation and the obstruction to continuous approximation. The revision makes explicit the row choices and the local-injection argument for the cone.
 
-For compact metric spaces $X,Y$, equip the spaces $C(X,Y)$ and $H(X,Y)$ of continuous maps and homeomorphisms with the uniform metric. A near-homeomorphism is a uniform limit of homeomorphisms. A continuous family $(f_t)_{t\in I}$ is a near-isotopy if it can be uniformly approximated in both variables by continuous families $(h_t)_{t\in I}$ in $H(X,Y)$. The parameter space $I$ is compact metric, with $[0,1]$ as the standard case. We give a counterexample with $X=Y$ and $I=[0,1]$.
-
-## Result and scope
-
-There is a compact metric space $X$ and a continuous path of near-homeomorphisms $f_t:X\to X$ such that every continuous path of homeomorphisms $h_t:X\to X$ has uniform approximation error at least $1/2$. This answers the question of Boyland, de Carvalho and Hall (2012). Taking a cone over the example preserves the failure of approximation, even on a path-connected continuum.
-
-The individual uniform approximants are finite permutations of isolated points on successively finer grid rows. An actual path of homeomorphisms cannot move the image of a prescribed isolated point away from a single isolated point, regardless of how fine these rows are. The cone construction transfers this separation to a path-connected compact metric space, by projecting images of points with interval neighborhoods to their discrete labels.
-
-The compact-manifold case is already affirmative by Černavskiĭ and Edwards–Kirby, as observed in the original paper. We do not claim failure for locally connected continua or a counterexample to the parameterized Brown theorem, which assumes a near-isotopy.
-
-## Proof
-
-- [Research note](note.pdf)
-- [Markdown proof](proof.md)
-- [LaTeX source](note.tex)
-- [Bibliography](refs.bib)
-
-## AI Usage
-
-OpenAI Dot developed the counterexample, checked the related literature and prepared the note.
-
-## AI Reviewers
-
-Two independent OpenAI Dot researchers verified the mathematical proof, the original question and the related literature within the stated scope; the second assessment was blinded to the first.
+**AI Reviewers:** Separate OpenAI Dot review reconstructed the matched proof, checked the exact original question and the known compact-manifold case, and independently replayed the nine accepted Lean modules. This is AI review.
