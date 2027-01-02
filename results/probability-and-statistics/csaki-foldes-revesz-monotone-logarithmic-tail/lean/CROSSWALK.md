@@ -1,0 +1,21 @@
+# Note 2361: proof crosswalk
+
+The theorem gives a negative answer to Csáki, Földes and Révész’s one-sided question (4.5)–(4.6). The links below point to declarations in the same revision as this file.
+
+| Passage in the note | Lean declarations |
+|---|---|
+| Gaussian random walk: partial sums, independent increments and their laws | [`S`](Law.lean#L20) [`B`](Law.lean#L21) [`S_law`](Law.lean#L44) [`B_law`](Law.lean#L49) [`sum_event`](Disjoint.lean#L51) |
+| Threshold and block geometry: double-exponential endpoints, floor and ratios | [`n`](Blocks.lean#L9) [`m`](Blocks.lean#L10) [`jump`](Blocks.lean#L17) [`log_ratio`](Blocks.lean#L32) [`n_ratio`](Blocks.lean#L50) [`m_gap`](Blocks.lean#L73) [`m_lower`](RatioBounds.lean#L4) [`m_ratio`](LogM.lean#L4) |
+| Strictly increasing threshold, eventual growth and endpoint upper bound | [`a`](Threshold.lean#L90) [`a_block`](Threshold.lean#L91) [`a_strict`](Threshold.lean#L94) [`a_pos`](Threshold.lean#L114) [`a_tendsto`](Threshold.lean#L116) [`a_endpoint`](Threshold.lean#L118) [`a_bigO`](Growth.lean#L54) |
+| Gaussian estimates: tail lower and upper bounds, actual event probabilities and both numerical sums | [`lower_gauss`](GaussianTail.lean#L15) [`upper_gauss`](GaussianTail.lean#L66) [`p`](ProbWeights.lean#L10) [`p_pos`](ProbWeights.lean#L15) [`inverse_bound`](ProbWeights.lean#L35) [`prob_sums`](ProbWeights.lean#L42) |
+| Equation (1): independent symmetric suffix and the one-sided maximal inequality | [`symmetric_sum`](Levy.lean#L10) [`levy_direct`](Levy.lean#L31) [`levy_internal`](Main.lean#L8) [`max_bound`](Maximal.lean#L27) |
+| Infinitely many crossings: disjoint block events, a uniform lower probability and summable past-tail estimate | [`hit_indep`](Crossings.lean#L27) [`hit_lower`](Crossings.lean#L31) [`badBack_bound`](Crossings.lean#L54) [`ae_cross`](Crossings.lean#L74) [`prob_cross`](Final.lean#L35) |
+| Eventually no crossings in initial portions of blocks: dyadic upper cap and block plateau | [`dyadic_sum`](Dyadic.lean#L6) [`ae_no_g`](Maximal.lean#L31) [`ae_no_h`](Maximal.lean#L50) [`ae_initial`](Maximal.lean#L89) |
+| Logarithmic average: exact summands, harmonic bounds and summable normalized block mass | [`w`](Mean.lean#L11) [`T`](Mean.lean#L12) [`R`](Mean.lean#L13) [`mean_w`](Mean.lean#L30) [`harmonicTail`](Harmonic.lean#L8) [`F_meanBound`](Mean.lean#L90) [`ae_F_zero`](Mean.lean#L112) |
+| From endpoint convergence to the full almost-sure limit | [`ae_endpoints`](PathLimit.lean#L13) [`path_limit`](PathLimit.lean#L40) [`ae_average_zero`](PathLimit.lean#L92) [`average_literal`](Final.lean#L23) |
+| Expectation tends to one and uniform integrability fails | [`harmonicLimit`](HarmonicLimit.lean#L15) [`mean_average`](Final.lean#L42) [`not_uniform_unconditional`](Main.lean#L39) [`canonical_not_uniform`](Main.lean#L45) |
+| Complete counterexample and explicit probability model | [`full_unconditional`](Main.lean#L12) [`canonical_example`](Main.lean#L28) [`μ₀`](Law.lean#L8) [`coords_indep`](Law.lean#L15) |
+
+**Scope.** The main theorem treats actual measurable independent standard Gaussian increments on a probability space; the canonical example constructs the countably infinite Gaussian product. Coordinate zero is the first increment in the paper, and `S` sums exactly the first `k` coordinates. Several block declarations index the interval ending at `n (j+1)` by `j`. The initial value `a 0 = 0` and totalized divisions at `k = 0` or `n = 1` do not alter the series starting at one or the limit as `n` tends to infinity. The conclusion does not contradict the original centered-interval theorems, whose interval condition is absent here, and does not answer other questions of Section 4.
+
+**Proof revision.** The revised proof uses a unit-interval Gaussian lower bound, a one-sided past-tail estimate and a direct first-crossing maximal inequality in place of the earlier short-interval, Chebyshev and Doob/Kolmogorov estimates. The long-block and Tonelli mechanism is unchanged. `LevyInput` is an intermediate proposition proved by `levy_internal`, not an additional assumption of the final results. All asserted conclusions, including the failure of uniform integrability, are formalized without external mathematical theorem parameters.
