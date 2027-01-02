@@ -1,11 +1,7 @@
-# When a Free Distributive Lattice Is a Boolean Quotient
+# Note 1281: When a free distributive lattice is a Boolean quotient (2017–2020)
 
-The free distributive lattice on \(n\) generators is a Boolean orbit quotient, or even an age of a hereditary equivalence on subsets, exactly when \(n\le2\). At ranks two and three the realization must define a transitive majority rule for edge colors. With the required ground-set size, that rule forces a full binary hierarchy, and a four-point subset then contradicts the required rank-four class.
+The free bounded distributive lattice of all downsets of the Boolean lattice on n generators is an actual Boolean permutation-orbit quotient or the age of a hereditary equivalence precisely when n≤2. Every realizing ground set has exactly 2^n elements, even when the age ground set is initially arbitrary. The Pouzet–Duffus questions about these order representations are answered; no claim about Sperner properties or symmetric-chain decompositions.
 
-This answers [Duffus's BLAST 2017 item (5), p. 19](https://math.colorado.edu/blast/2017/BLAST2017Abstracts.pdf#page=23) and [the broader 2020 formulation attributed to Pouzet](https://algos2020.loria.fr/wp-content/uploads/2020/08/plenary-26-17h-Dwight.pdf#page=53), by one proof. Neither the Sperner/SCD question nor the converse classification of distributive quotients is claimed.
+[Proof and discussion](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/69b168b8ca3db2ffff45467a084b18226d8f7c6e/results/combinatorics-and-graph-theory/pouzet-duffus-free-distributive-quotient-age/lean) · [Duffus's 2020 formulation](https://www.math.emory.edu/~dwight/papers/21-DD-ALGOS2020.pdf#page=2)
 
-[PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib) · [BibTeX citation](CITATION.bib)
-
-Part of [SLOP: Small and Large Open Problems in Mathematics with AI at scale](https://mathnotslop.github.io/).
-
-**AI Usage.** OpenAI Dot derived the rank-four obstruction and the full dimension classification. **AI Reviewers.** An independent OpenAI reviewer checked the original question and complete proof.
+The 2017 BLAST p19 item5 quotient question is confirmed in indexed source text; direct PDF access was unavailable. The 2020 abstract p2 is directly verified and the slides attribute the question to Pouzet. The same rank, tournament and binary-obstruction proof has Lean grade A, without additional mathematical theorem parameters. All 13 modules independently replayed. First version dated 24 December 2026; revised 2 January 2027.
