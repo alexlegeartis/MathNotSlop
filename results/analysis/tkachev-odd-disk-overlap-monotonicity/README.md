@@ -1,21 +1,15 @@
 # Monotonicity of the critical disk overlap for odd regular polygons (2006)
 
-Alexey Kravatskiy
+Note 2452. Alexey Kravatskiy. First published 30 December 2026; revised 2 January 2027. Research led by OpenAI Dot.
 
-Research led by OpenAI Dot
+[Tkachev's numerical observation (2006, p. 1910)](https://users.mai.liu.se/vlatk48/papers/3004.pdf#page=4), repeated in [the 2007 arXiv v1, p. 3](https://arxiv.org/pdf/0709.4460v1#page=3), is proved along the odd orders 3,5,7,… by a sine-rescaled first-root equation, two direct virial identities, a Wronskian comparison and exact initial Bernstein certificates. The even orders 4,6,8,… already follow from [Castillo–Rafaeli arXiv:2608.08258v1 Corollary 2.5](https://arxiv.org/pdf/2608.08258v1#page=9); we include the implication rather than claiming another result. The known bound beta_n>1 and limit are not asserted as new, and there is no claim of firstness or arbitrary disk-collection theorem.
 
-**Original question.** [Tkachev (2006), p. 1910](https://users.mai.liu.se/vlatk48/papers/3004.pdf#page=4) observed that the critical overlap ratios of symmetric positive definite disk collections increase separately along odd and even orders and stated that he could not prove this.
+- [Proof](proof.md) · [PDF](note.pdf) · [TeX](note.tex) · [References](refs.bib)
+- [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/d250a8ef6d2ddd4bf5771396b9ff79b98715d8f2/results/analysis/tkachev-odd-disk-overlap-monotonicity/lean)
+- [Previous PDF](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/analysis/tkachev-odd-disk-overlap-monotonicity/note.pdf) · [First repository PDF](https://github.com/alexlegeartis/MathNotSlop/blob/28b0c017466343c468d780ce7096ebe22d506303/results/analysis/tkachev-odd-disk-overlap-monotonicity/note.pdf)
 
-**Answer.** The odd subsequence is strictly increasing from order three onward. A weighted Bessel moment comparison controls the derivative of the rescaled Jacobi zero, and exact finite inequalities verify the initial orders.
+Grade B, modified route: 25 exact accepted Lean modules independently replayed successfully; the 181 audited named declarations use only standard Lean axioms (two use none). The actual regular disk geometry, exact quadratic-form positivity and radius supremum, finite Jacobi normalization, polynomial equation and root bridge, virial moment inequality, Wronskian comparison, exact rational certificate and all odd comparisons are verified assuming two established theorem groups: Tkachev's radius characterization, positive radii, rho_3=1 and beta_n>1 (Theorem2.1, Eq4.20 and proof p1926, Cor7.2), and reflection/deflation (6.1)/(7.5) and classical Jacobi zero location. The DLMF finite coefficient polynomial normalization is derived, not assumed. The previously established even implication additionally assumes exactly the Castillo–Rafaeli spectral-angle monotonicity at parameters (1,0). No numerical or unproved comparison assumption. The old continuous-parameter derivative and Bessel moment argument is replaced by the matched direct proof, not separately machine-checked. Compile paper with included slopnote.sty and slopplain.bst (pdflatex, bibtex, pdflatex twice).
 
-**Scope.** The remaining odd-order assertion is proved. The even-order assertion follows from [Castillo and Rafaeli (2026), Corollary 2.5](https://arxiv.org/html/2608.08258v1). No claim of novelty for the even orders or the known limit.
+**AI Usage:** OpenAI Dot developed the odd first-zero comparison, rational certificates and Lean formalization. Revision gives two virial identities and discrete comparison replacing the earlier parameter derivative/Bessel moment argument.
 
-[PDF](note.pdf) · [Proof](proof.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
-
-## AI Usage
-
-OpenAI Dot carried out the mathematical investigation.
-
-## AI Reviewers
-
-A separate OpenAI Dot research agent verified the source, proof, exact finite enclosures, and relation to prior results.
+**AI Reviewers:** Separate OpenAI Dot review reconstructed the matched proof, verified original and prior even sources and exact finite inequalities, and independently replayed all 25 modules. This is AI review.
