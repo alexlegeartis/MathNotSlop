@@ -1,78 +1,139 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\def\slopnotenumber{946}
+\usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
-\newcommand{\Prob}{\mathbb P}
-\newcommand{\Ex}{\mathbb E}
-\title{When a sample has both a greatest and a least element: questions of Zb\u aganu and collaborators (2021--2022)}
-\author{Alexey Kravatskiy}\date{}
+\hypersetup{pdftitle={Sample leaders and joint extrema (2021--2022)},pdfauthor={Alexey Kravatskiy}}
+\title{Sample leaders and joint extrema (2021--2022)}
+\author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
+\date{First published 23 December 2026; revised 2 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $a_n,b_n,c_n$ be the probabilities that an iid sample of $n$ random vectors has, respectively, a componentwise greatest element, a least element, and both. We prove $c_n\ge (1-1/n)a_nb_n-O(1/n)$ for every joint law, including laws with atoms. Equality of the corresponding limiting product fails even on three line segments: $a=b=1/2$ and $c=1/3$. For independent coordinates we characterize positive lower limiting probability of a greatest element: all but at most one marginal must put positive mass at its upper endpoint.
+We give a law-independent finite-sample lower bound on the probability of simultaneous greatest and least observations in an independent identically distributed sample. It implies $c\ge ab$ for their lower limiting probabilities, extending an earlier restricted inequality to arbitrary joint laws, including atoms. A three-segment example has $a=b=1/2$ and $c=1/3$. For independent real coordinates, positive lower limiting leader probability is equivalent to all but at most one marginal having an atom at its essential upper endpoint. The continuous-scalar case of the first product conjecture was already proved in 2022; the literal second conjecture is false by an immediate consequence of the same paper's Proposition 2(a). The general criterion clarifies the unbounded-support case.
 \end{abstract}
-\section{Four questions about extrema}
-Write $a=\liminf_n a_n$, $b=\liminf_n b_n$, $c=\liminf_n c_n$. A greatest element dominates all observations. At CAIM 2021, Zb\u aganu asked \cite[A1, p.~9]{caim}:
-\begin{slopquestion}
-\emph{If $\Omega$ has both the minimum and the leader property, does it have the order property?}
-\end{slopquestion}
-In these terms the question is whether $a,b>0$ imply $c>0$. R\u aducan and Zb\u aganu later reported that they could not find examples with $c\ne ab$ \cite[\S6]{rz}. We prove $c\ge ab$ and show that it can be strict. Finally, two conjectures in \cite[\S3]{rrrz} concern the separate issue of independent coordinates.
 
-\section{A lower bound that allows ties}
+For an iid sample of $n$ vectors, let $a_n,b_n,c_n$ be the probabilities of a componentwise greatest observation, a componentwise least observation and the occurrence of both, respectively. A greatest observation dominates every observation, not merely those comparable to it; this is not a maximality or Pareto event. Set
+\[
+ a=\liminf_{n\to\infty}a_n,\quad
+ b=\liminf_{n\to\infty}b_n,\quad
+ c=\liminf_{n\to\infty}c_n.
+\]
+Zb\u{a}ganu \cite[p.~6]{zba} asked whether $a,b>0$ implies $c>0$. R\u{a}ducan and Zb\u{a}ganu \cite[Theorem 1(iii), Remark 9]{quasi} proved $c\ge ab$ in a restricted quasi-unidimensional class with an increasing first coordinate and regular monotone endpoint functions. Their \S6 asks whether $c\ne ab$ is possible. We also consider the two independent-factor conjectures of \cite[\S3]{ext}, distinguishing the cases already covered there.
+
 \begin{theorem}
-For every Borel probability law on $\mathbb R^d$ and $n\ge3$,
-\[
- c_n\ \ge\ (1-1/n)a_nb_n-\frac{16n(n-1)}{(n-2)^3}.
-\]
-In particular $c\ge ab$.
+For every Borel probability law on Euclidean space and $n\ge3$,
+\begin{equation}\label{bound}
+ c_n\ge(1-1/n)a_nb_n-\frac{16n(n-1)}{(n-2)^3}.
+\end{equation}
+In particular $c\ge ab$. The bound also holds for any measurable partial order with jointly measurable comparison relation.
 \end{theorem}
+
 \begin{proof}
-Mark each observation independently by a uniform number in $(0,1)$. Write $(x,u)\preceq(y,v)$ when $x\le y$ componentwise with $x\ne y$, or when $x=y$ and $u\le v$. Marking preserves the existence of extrema while making each extremal index unique. For independent marked observations $X,Y,Z$ put $p(y)=\Prob(Z\preceq y)$, $q(x)=\Prob(x\preceq Z)$ and $h(x,y)=\Prob(x\preceq Z\preceq y)$; here $x,y$ denote marked points. Set $p=p(Y)$ and $q=q(X)$, which are independent. Distinguishing the extremal indices gives
+Attach to each observation $x$ an independent uniform mark $u$. Order the marked pairs by
 \[
- (j+1)\Ex p^j=a_{j+1}\le1,\qquad
- (j+1)\Ex q^j=b_{j+1}\le1,\qquad
- c_n=n(n-1)\Ex h(X,Y)^{n-2}.
+ (x,u)\preceq(y,v)\quad\Longleftrightarrow\quad
+ x\le y\ \text{and}\ (x=y\Longrightarrow u\le v).
 \]
-The two marked endpoints must be distinct indices; if they are unordered then $h=0$. Inclusion--exclusion gives $h\ge[pq-(1-p)(1-q)]_+$. For $k=n-2$ the tangent inequality for $s\mapsto(s_+)^k$ gives
+This is a measurable partial order: the underlying diagonal is the intersection of the comparison relation and its reverse. If a greatest unmarked point exists, choosing the largest mark among all its occurrences gives a greatest marked observation. Conversely, projection preserves comparisons. The least case uses the smallest mark, and the same reasoning applies to the joint event. Thus marking preserves all three probabilities. Because the uniform marks are atomless, the marked observations are distinct almost surely. Each extremal index is now unique whenever it exists.
+
+For independent copies $X,Y,Z$ of the marked law put
+\[
+ p(y)=\mathbb P(Z\preceq y),\quad
+ q(x)=\mathbb P(x\preceq Z),\quad
+ h(x,y)=\mathbb P(x\preceq Z\preceq y).
+\]
+The two functions $p(Y),q(X)$ are independent. Distinguishing a single index and conditioning on it gives
+\begin{equation}\label{mom}
+ \begin{split}
+ (j+1)\mathbb E[p(Y)^j]&=a_{j+1}\le1,\\
+ (j+1)\mathbb E[q(X)^j]&=b_{j+1}\le1
+ \qquad(j\ge0).
+ \end{split}
+\end{equation}
+For $n\ge3$ distinguish the least $x$ and greatest $y$. Their indices must be distinct; the other $n-2$ observations must all belong to the interval between them. The interval is empty for unordered endpoints, and if an intermediate point exists the endpoints are comparable by transitivity. Therefore
+\[
+ c_n=n(n-1)\mathbb E[h(X,Y)^{n-2}].
+\]
+This extremal-index moment method is from the earlier work \cite[p.~4]{zba}, \cite[\S2, (4)--(6)]{quasi}; the marks justify it for arbitrary laws.
+
+Write $p=p(Y)$, $q=q(X)$, $h=h(X,Y)$ and $k=n-2\ge1$. Inclusion--exclusion gives $h\ge p+q-1=pq-(1-p)(1-q)$. If $r,s,\delta\ge0$ and $r\le s+\delta$, factoring the difference of the $k$th powers when $r>s$ gives $r^k\le s^k+k\delta r^{k-1}$. Apply this with $r=pq$, $s=h$ and $\delta=(1-p)(1-q)$ to obtain
 \[
  h^k\ge p^kq^k-k(1-p)p^{k-1}(1-q)q^{k-1}.
 \]
-For the main term use $\Ex p^k\ge a_n/n$ and $\Ex q^k\ge b_n/n$. To bound the error set $m=\lfloor(n-3)/2\rfloor$ and $\ell=n-3-m$. The geometric sum yields $(1-s)s^m\le1/(m+1)$ for $s\in[0,1]$. Thus
+Independence gives a product of the two one-variable expectations in each term. Since $p,q\in[0,1]$, equation \eqref{mom} yields $\mathbb E p^k\ge\mathbb E p^{k+1}=a_n/n$ and similarly for $q$.
+
+To bound the error let $m=\lfloor(n-3)/2\rfloor$ and $\ell=n-3-m$. For $s\in[0,1]$, the geometric sum gives $(m+1)(1-s)s^m\le1-s^{m+1}\le1$. Consequently
 \[
- \Ex(1-p)p^{n-3}\le\frac{\Ex p^\ell}{m+1}
- \le\frac{1}{(m+1)(\ell+1)}\le\frac{4}{(n-2)^2}.
+ \mathbb E[(1-p)p^{n-3}]
+ \le\frac{\mathbb E[p^\ell]}{m+1}
+ \le\frac1{(m+1)(\ell+1)}
+ \le\frac4{(n-2)^2}.
 \]
-Use the same bound for $q$ and multiply by $n(n-1)k$. Taking lower limits proves the last assertion.
+Applying the same bound to $q$ and multiplying the integrated inequality by $n(n-1)$ proves \eqref{bound}. The two nonnegative probabilities are eventually at least $\max(0,a-\epsilon)$ and $\max(0,b-\epsilon)$, respectively, and the error in \eqref{bound} tends to zero. Taking the lower limit and sending $\epsilon$ to zero gives $c\ge ab$.
 \end{proof}
 
-\section{Three line segments break the product identity}
-Choose a type $A,B,C$ uniformly, independently of $r$ uniform on $(0,1/4)$. Give the respective types the values
-\[
- A=(1-r,1-r),\qquad B=(r,r),\qquad C=(1-r,r).
-\]
-This law is the image of a uniform variable under a bounded measurable injection: parametrize the three segments on open thirds and assign the finitely many remaining parameter values distinct unused points. With probability tending to one all types occur. Conditional on this event, the three within-type minimum radii $r_A,r_B,r_C$ are exchangeable and pairwise distinct. A greatest observation must be the $A$ with radius $r_A$ and exists precisely if $r_A<r_C$. A least observation must be the $B$ with radius $r_B$ and exists precisely if $r_B<r_C$. Both exist precisely when $r_C$ ranks last. Consequently the three ordinary limits are $1/2,1/2,1/3$, and $c-ab=1/12$.
-
-\section{Independent coordinates}
-Call an atom at the essential supremum of a real law a \emph{top atom}. An unbounded-above law has no top atom.
 \begin{theorem}
-For a finite product of independent real laws, $a>0$ if and only if all but at most one marginal have a top atom.
+There is a bounded measurable injection from $[0,1]$ to $\mathbb R^2$ whose pushforward of the uniform law has ordinary limits
+\[
+ a=b=\tfrac12,\qquad c=\tfrac13,\qquad c-ab=\tfrac1{12}.
+\]
 \end{theorem}
 \begin{proof}
-Choose the first index attaining the maximum of the exceptional coordinate (use any one coordinate if all have top atoms). Independently of this choice, the remaining coordinates at that index simultaneously hit their top atoms with a fixed positive probability. The resulting observation is greatest.
-
-Conversely, let two coordinates $X,Y$ have no top atoms. Take thresholds $t_j$ so $\tau_j=\Prob(X>t_j)>0$ decreases to zero. Fix $K>0$ and take $n_j=\lceil K/\tau_j\rceil$. Unless all $X_i\le t_j$, a greatest observation must satisfy $X_i>t_j$ and $Y_i=\max_k Y_k$. Hence for $n=n_j$, by independence and a union bound,
+Choose independently a type $i$ uniformly in $\{0,1,2\}$ and a radius $r$ uniformly in $(0,1/4]$. The three types give
 \[
- a_n\le (1-\tau_j)^n+n\tau_j\,\Ex F_Y(Y_1)^{n-1}.
+ A(r)=(1-r,1-r),\quad
+ B(r)=(r,r),\quad C(r)=(1-r,r).
 \]
-Here $F_Y(Y_1)<1$ almost surely, even for discrete laws, since $Y$ has no top atom. Dominated convergence gives $a\le e^{-K}$. Let $K$ tend to infinity.
-\end{proof}
-The same maximum-index argument applies to a whole independent vector block with a greatest support atom of mass $p$: $a_n\ge p$ for every $n$. This proves Conjecture~1 of \cite{rrrz}, where the block has finite support with a greatest point. Conjecture~2 there is phrased using two infinite supports. For the unbounded positive-integer supports studied directly after the conjecture, the theorem proves $a=0$ without restrictions on successive mass ratios. It does not assert $a_n\to0$. On a literal reading, infinite supports alone do not suffice: let both factors assign mass $1/2$ to $1$ and the remaining mass to infinitely many points below $1$. Then the joint atom $(1,1)$ is present with probability tending to one.
+To realize this law by an injection, divide $[0,1]$ into three successive right-closed thirds (including zero in the first). In third $i$ set $r=(3u-i)/4$. The affine change of variable gives uniform independent type and radius, with the single zero endpoint of measure zero. The three closed segments lie in disjoint rectangles: both coordinates at least $3/4$, both at most $1/4$, and first at least $3/4$ with second at most $1/4$. Within each segment a coordinate recovers $r$. The map is thus bounded, measurable and injective even at the interval endpoints.
 
-\section*{Related Work}
-R\u aducan and collaborators obtain moment expressions and prove special cases for discrete or continuous independent factors \cite{rrrz}. The later paper treats images of an interval and gives separate tests for leader and order properties \cite{rz}. We use the extremal-index moment method; the new steps are the two-sided lower estimate, the strict example, and the arbitrary-marginal threshold argument.
+The probability of missing some type is at most $3(2/3)^n$. The continuous radii are all distinct almost surely. On the good event where all three types occur and radii are distinct let $r_A,r_B,r_C$ be the smallest radius of each type. Any greatest observation must be the $A$ observation of radius $r_A$: neither $B$ nor $C$ can dominate it in the second coordinate. It dominates the remaining $A$ and $B$ observations, and it dominates all $C$ observations precisely when $r_A\le r_C$. Similarly, a least observation is possible exactly when $r_B\le r_C$, with the least then being the $B$ observation of radius $r_B$. The joint event occurs precisely when $r_C$ is largest of the three minima.
+
+Relabeling the equally likely types preserves the law and the good event. Swapping $A$ with $C$ makes the two greatest-observation indicators sum to one on the good event. Swapping $B$ with $C$ does the same for the least observation. The identity and the two swaps of $C$ give three joint indicators summing to one on the good event. Integrating, the deviations of $2a_n,2b_n,3c_n$ from one are bounded by a fixed constant times the probability of the bad event. This tends to zero and proves the stated limits. The symmetry argument uses no conditional independence of the three minima.
+\end{proof}
+
+The example answers the bounded measurable-injection question of \cite[\S6]{quasi}, not necessarily its more restrictive increasing-first-coordinate regularity subclass. The earlier CAIM talk \cite[Example 2.18, p.~9]{zba} gives a diagonal/antidiagonal mixture with other numerical expressions. Its printed formula for $c$ appears inconsistent at the purely diagonal endpoint, where every sample is totally ordered. We do not rely on that calculation or claim firstness of strict examples.
+
+\begin{theorem}
+Call a real law a top-atom law if some $t$ satisfies $\mathbb P(X>t)=0$ and $\mathbb P(X=t)>0$. For a finite family of independent real coordinates, the product law has $a>0$ if and only if all but at most one marginal are top-atom laws. The zero-coordinate product is trivially ordered.
+\end{theorem}
+\begin{proof}
+First suppose an independent vector block has a greatest support atom at $t$ of mass $p>0$. Whenever a greatest observation exists in the other block, select its first attaining index. This partitions that leader event into disjoint measurable events. Independently of each selected-index event, the first block at the chosen index equals $t$ with probability $p$; all its remaining observations are dominated by $t$ almost surely. Thus for every nonempty sample the product leader probability is at least $p$ times the other block's leader probability. This argument allows ties.
+
+If at most one real coordinate lacks a top atom, use that marginal as the other block, or any marginal if all have top atoms. A finite real sample always has a greatest value, and the remaining block's greatest atom has positive mass given by the product of the marginal masses. This proves sufficiency, including a one-coordinate product.
+
+For necessity suppose two real laws have no top atom. For each such law, the distribution function $F(Y)=\mathbb P(Y'\le Y)$ is strictly below one almost surely, and positive upper tails can be chosen to tend to zero. If the essential support is unbounded above, use integer thresholds. Otherwise the essential upper endpoint $t$ is an essential bound, by taking a countable sequence of bounds converging to their infimum. Absence of a top atom gives zero mass to $\{t\}$, so $Y<t$ almost surely. Thresholds strictly increasing to $t$ have positive tails decreasing to zero and $F(Y)<1$ almost surely. The same reasoning applies to discrete or mixed laws.
+
+For the independent pair $(X,Y)$ choose a threshold for $X$ with upper tail $\tau>0$. Unless all $X_i$ are at or below it, a greatest observation must have $X_i$ above it and $Y_i$ maximal in the real sample. A union bound and independence yield
+\begin{equation}\label{pair}
+ a_n\le(1-\tau)^n+n\tau\mathbb E[F_Y(Y)^{n-1}].
+\end{equation}
+Indeed, for a single distinguished index the probability of a greatest $Y$-observation is exactly $\mathbb E[F_Y(Y)^{n-1}]$, even with ties. Dominated convergence gives that expectation tending to zero. For any $K>0$ choose positive tails $\tau_j\to0$ and set $n_j=\lceil K/\tau_j\rceil$. Then $n_j\to\infty$, $K\le n_j\tau_j\le K+1$ and $(1-\tau_j)^{n_j}\le e^{-K}$. Applying \eqref{pair} along this sequence gives $a\le e^{-K}$ and hence $a=0$. Projection to the pair preserves existence of a greatest observation, so two no-top marginals force zero lower limiting leader probability for the entire product. This is a lower-limit result, not a claim of full convergence.
+\end{proof}
+
+\section*{Independent-factor conjectures}
+Conjecture 1 of \cite[\S3]{ext} concerns an independent product of a finite-support vector law with a greatest support point and an arbitrary real law. The greatest support point has positive mass, since it is isolated within the finite support and every neighborhood has positive mass. The block argument gives a fixed positive lower bound for each sample size, with no successive-mass-ratio condition. The continuous-scalar case, with precisely the mass of the greatest point as a lower bound, was already proved in \cite[Proposition 9(2)]{ext}; Corollary 1 gives a ratio-dependent lower bound for the positive-integer case. Remark 1 there also states the leader property for independent real coordinates of which all but one have finite range. Our block argument includes arbitrary discrete and mixed scalars and top-atom marginals of infinite support.
+
+Conjecture 2 of \cite[\S3]{ext} asserts failure of the leader property whenever both independent marginals have infinite support. In the unbounded-above case (including the positive-integer models following the conjecture), neither marginal has a top atom. The necessity proof gives $a=0$ without a mass-ratio hypothesis. The earlier Proposition 4 gives full convergence under a bounded ratio in the positive-integer case, and Proposition 9(3) treats the continuous-scalar factor with positive-integer support in the other factor.
+
+Literally, however, infinitude of the supports is insufficient: \cite[Proposition 2(a)]{ext} already proves the strong leader property for discrete vector laws with a greatest support point of positive mass. Its immediate implication refutes the bounded-infinite case. For an explicit illustration, give each independent marginal mass $2^{-(j+1)}$ at $1/(j+1)$ for $j=0,1,\ldots$. Each support is infinite and the joint greatest atom $(1,1)$ has mass $1/4$. The probability of a greatest observation is at least $1-(3/4)^n$ and tends to one. This is an instance of the earlier proposition, not a new historical refutation. The top-atom criterion identifies the relevant distinction.
+
+\section*{Related work}
+The project's \href{https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/probability-and-statistics/raducan-sample-coordinatewise-extremes/proof.md}{Note 708}, added earlier on 23 December 2026, also treats the joint-extrema implication and top-atom criterion using a law-dependent bound via reciprocal multiplicities. Our marked-index bound is uniform over laws, and the strict three-segment example is distinct. Overlapping questions are counted once. Repository dates do not establish public visibility or independent origin. We make no firstness claim.
+
+\section*{Verification}
+The \slopformalization{cd6c87bfedc6ef17ca04b6d02748bcd1eef85511}{probability-and-statistics/zbaganu-raducan-sample-leaders} verifies all three theorems without external mathematical premises: actual measurable orders and iid events, mark projection and moments, the bound \eqref{bound}, all three limits and the injection, the product criterion, finite-block consequence and infinite-support example. The independent replay of twenty-two exact modules has 202 named axiom reports, all standard-only or axiom-free. Bounded metadata searches found no exact prior Lean match; code search was unavailable. No formalization-priority claim is made.
+
 \section*{AI Usage}
-OpenAI Dot developed the marked-order estimate, the three-segment example and the product-law characterization, checked the original formulations, and drafted this note.
+OpenAI Dot developed the argument and its Lean formalization, including the revised measurable marking, symmetry and selection steps.
+
 \section*{AI Reviewers}
-A separate OpenAI Dot reviewer checked preservation of extrema by marking, the moment remainder, the conditional ranks of the three segment minima, and the distinction between unbounded and merely infinite supports. No human or proof-assistant verification is claimed.
-\bibliographystyle{plain}\bibliography{refs}
+Separate OpenAI Dot review reconstructed the proof, checked source scope and priority, and replayed all twenty-two exact Lean modules. This is AI review.
+
+\section*{Revision history}
+Compared with the \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{probability-and-statistics/zbaganu-raducan-sample-leaders}{previous version}, the conclusions are unchanged. The proof matches the formal route and distinguishes the earlier continuous and prior-implied product cases from the unrestricted criterion.
+
+\bibliographystyle{slopplain}
+\bibliography{refs}
 \end{document}
