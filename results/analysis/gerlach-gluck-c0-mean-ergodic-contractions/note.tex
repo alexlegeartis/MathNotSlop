@@ -1,90 +1,110 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{slopnote}
+\usepackage{xcolor}
+\def\slopnotenumber{2442}
 \hypersetup{pdftitle={Weak almost periodicity of positive mean-ergodic contractions on c0 (2017)},pdfauthor={Alexey Kravatskiy}}
 \title{Weak almost periodicity of positive mean-ergodic contractions on $c_0$ (2017)}
 \author{Alexey Kravatskiy}
 \slopcredit{Research led by OpenAI Dot}
-\date{30 December 2026}
+\date{First version dated 30 December 2026; revised 2 January 2027}
 \newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
 \begin{abstract}
-Every positive mean-ergodic contraction on the space of null sequences with the supremum norm is weakly almost periodic. A representation by a countable sub-Markov kernel divides its basis orbits into two classes: non-positive-recurrent states give weakly null orbits, while positive-recurrent states admit a fixed null sequence dominating their orbits. This answers a question of Gerlach and Glück concerning the role of the standard norm.
+We prove that every positive mean-ergodic contraction on \(c_0\) with its usual supremum norm is weakly almost periodic, answering negatively the counterexample-existence question of Gerlach and Glück (2017). For each basis vector, the corresponding coordinate of its mean limit decides between coordinate decay and domination by a null sequence. A countable-state return-probability theorem yields the first case; positivity yields the second. We prove that both cases keep coordinatewise orbit ultralimits inside \(c_0\), yielding weak compactness. The result also holds over complex scalars with the usual real-positive cone.
 \end{abstract}
 
-\section{The question}
+Let \(c_0=c_0(\mathbb N;\mathbb K)\), where \(\mathbb K=\mathbb R\) or \(\mathbb C\), with the supremum norm; a vector is positive if its coordinates are real and nonnegative. A contraction means \(\|T\|\le1\). Put \[
+ A_Nx=\frac1N\sum_{n=0}^{N-1}T^nx\qquad (N\ge1).
+\] Mean ergodicity means that \(A_Nx\) converges in norm for every \(x\). Weak almost periodicity means that the weak closure of every orbit \(\{T^nx:n\ge0\}\) is compact.
 
-Let $c_0=c_0(\mathbb N)$ be the Banach lattice of null sequences with the supremum norm. A bounded operator $T$ is mean ergodic when the averages $N^{-1}\sum_{n=0}^{N-1}T^nx$ converge in norm for every $x$. It is weakly almost periodic when every orbit $\{T^nx:n\ge0\}$ is relatively weakly compact.
-
-Gerlach and Gl\"uck~\cite{gerlachgluck2019} constructed a positive power-bounded mean-ergodic operator on $c_0$ that is not weakly almost periodic. An equivalent lattice norm makes such an operator contractive. Remark 2.6 of their 2017 preprint (Remark 2.7 in the 2018 revision) asks:
-\begin{center}
-\textquotedblleft However, it is not known to the authors if such an operator exists on $c_0$ endowed with the $\infty$-norm.\textquotedblright
-\end{center}
-We show that this is impossible.
+Gerlach and Glück \cite{gg19} (\href{https://arxiv.org/pdf/1709.02400v1\#page=5}{Remark 2.6, p.~5 of the 2017 preprint}; \href{https://arxiv.org/pdf/1709.02400v2\#page=5}{Remark 2.7, p.~5 of the 2018 revision}) constructed a positive power-bounded operator on \(c_0\) that is mean ergodic but not weakly almost periodic. Their revised Remark 2.7 gives the equivalent lattice norm \(\|x\|_T=\sup_{n\ge0}\|T^n|x|\|_\infty\), in which this operator is contractive. They ask whether a positive mean-ergodic contraction which is not weakly almost periodic exists on \(c_0\) with its original supremum norm. The answer is no. Their question concerns real null sequences; we also prove the complex version. We make no firstness claim.
 
 \begin{theorem}
-Every positive contraction on $c_0$ with its supremum norm that is mean ergodic is weakly almost periodic.
+
+Every positive mean-ergodic linear contraction \(T:c_0\to c_0\) is weakly almost periodic.
+
 \end{theorem}
 
-\section{Proof}
+\begin{proof}
 
-Let $e_j$ denote the $j$th unit vector and let
-\[
-P=\operatorname{s-lim}_{N\to\infty}\frac1N\sum_{n=0}^{N-1}T^n .
-\]
-This is a positive projection satisfying $TP=PT=P$: the averages are positive contractions, and multiplying them by $T$ changes them by $(T^N-I)/N$, which tends to zero in operator norm.
+\subsection*{Rows of a substochastic matrix}\label{rows-of-a-substochastic-matrix}
 
-Set $q_{ij}=(Te_j)_i$. These entries are nonnegative, and applying $T$ to the sum of any initial segment of the unit vectors gives $\sum_jq_{ij}\le1$. By norm approximation by finite truncations, $(Tx)_i=\sum_jq_{ij}x_j$ for every $x\in c_0$. This is the matrix representation already used in~\cite[Section 2]{gerlachgluck2019}; contractivity in the standard norm supplies the row-sum bound.
+Write \(e_j\) for the \(j\)-th unit vector, and put \(x^{(r)}=\sum_{j<r}x_je_j\). Then \(x^{(r)}\to x\) in the supremum norm.
 
-Add an absorbing cemetery state $\partial$ with $q_{i\partial}=1-\sum_jq_{ij}$. The resulting matrix $Q$ is stochastic, and induction using the row representation gives
-\[
-Q^n(i,j)=(T^ne_j)_i,\qquad i,j\in\mathbb N.
-\]
-We use the classical transition-limit theorem for countable Markov chains~\cite[Theorems 1.8.4--1.8.5]{norris1997}. If $j$ is recurrent, its communicating class is closed. On that irreducible class of period $d$, the diagonal return probabilities along multiples of $d$ tend to $d/m_j$, where $m_j$ is the expected positive return time; all other diagonal probabilities vanish. When $m_j=\infty$ the limit is zero. For a transient state, the sum of diagonal return probabilities is finite, so those probabilities tend to zero as well.
+For a continuous linear functional \(L\) on \(c_0\), let \(a_j=L(e_j)\). To see directly that \(\sum_j|a_j|\le\|L\|\), take the vector with coordinates \(|a_j|/a_j\) for \(j<r\) with \(a_j\ne0\), and zero otherwise. Its norm is at most one, and its image under \(L\) is \(\sum_{j<r}|a_j|\). Passing to the limit proves the bound. Applying \(L\) to \(x^{(r)}\) gives the absolutely convergent representation \[
+ L(x)=\sum_{j\ge0}a_jx_j. \tag{1}
+\] In particular, for a uniformly norm-bounded family of vectors, coordinate convergence to a vector of \(c_0\) implies weak convergence, along any filter, by bounding the tail of (1) uniformly by a constant times \((|a_j|)\).
 
-If $j$ is not positive recurrent, these diagonal limits imply $Q^n(i,j)\to0$ for every $i$. Indeed, if $\tau_j$ is the first hitting time,
-\[
-Q^n(i,j)=\sum_{k=0}^n
-\Pr_i(\tau_j=k)Q^{n-k}(j,j).
-\]
-The first-hit probabilities are summable, and the diagonal probabilities are bounded and tend to zero. This argument includes reducible chains, inaccessible states, and absorption.
+For \(n\ge0\), define \(q_n(i,j)=(T^ne_j)_i\). Positivity and contractivity give \(0\le q_n(i,j)\le1\). Apply (1) to the functional \(x\mapsto(T^nx)_i\), of norm at most one, to deduce \(\sum_jq_n(i,j)\le1\). In particular \(q_1\) is a substochastic transition matrix. Add one absorbing state \(\partial\) with transition probability from \(i\) to \(\partial\) equal to \(1-\sum_jq_1(i,j)\), obtaining a stochastic matrix \(Q\). Applying (1) with \(x=T^ne_j\) gives \[
+ q_{n+1}(i,j)=\sum_kq_1(i,k)q_n(k,j).
+\] Together with \(q_0(i,j)=\mathbf1_{\{i=j\}}\) and the absence of transitions from \(\partial\) to the original states, this proves by induction that \[
+ Q^n(i,j)=q_n(i,j)\qquad (i,j\in\mathbb N). \tag{2}
+\] The absorbing state completes the row sums without changing any transition to an original state.
 
-We distinguish two types of basis orbit.
+\subsection*{The two kinds of basis orbit}\label{the-two-kinds-of-basis-orbit}
 
-\emph{Non-positive-recurrent states.} For such a $j$, the coordinates of $T^ne_j$ tend to zero, and $\|T^ne_j\|_\infty\le1$. Since $c_0^*=\ell^1$, dominated convergence gives $T^ne_j\rightharpoonup0$. Its orbit is therefore relatively weakly compact.
+For each \(j\), set \(h=\lim_{N\to\infty}A_Ne_j\), which exists by mean ergodicity. This vector is positive. Moreover \(TA_Ne_j-A_Ne_j=N^{-1}(T^Ne_j-e_j)\), of norm at most \(2/N\). Taking limits gives \(Th=h\). By (2), \(h_j\) is the limit of the averages of \(Q^n(j,j)\).
 
-\emph{Positive-recurrent states.} Put $h=Pe_j$. Averaging the diagonal transition limit over all residues modulo the period gives $h_j=1/m_j>0$. Consequently $0\le e_j\le m_jh$, and positivity and $Th=h$ imply
-\[
-0\le T^ne_j\le m_jh\qquad(n\ge0).
-\]
-The interval $[0,m_jh]$ is norm compact in $c_0$: since $h$ is a null sequence, the coordinate tails of the interval are uniformly small; its finite-dimensional projections are bounded, and the interval is closed in $c_0$. Thus this orbit is relatively norm compact.
+If \(h_j>0\), then \(0\le e_j\le H:=h/h_j\). Applying the positive operators \(T^n\) gives \[
+ 0\le T^ne_j\le T^nH=H. \tag{3}
+\] The majorant \(H\) belongs to \(c_0\).
 
-Finally take any $x\in c_0$ and sequence of orbit times $n_k$. By successive subsequence selections and diagonalization, pass to a subsequence on which $T^{n_k}e_j$ converges weakly for every $j$. For $x^{(r)}=\sum_{j\le r}x_je_j$, write $y_r$ for the weak limit of $T^{n_k}x^{(r)}$. Contractivity and weak lower semicontinuity of the norm yield
-\[
-\|y_r-y_s\|_\infty\le\|x^{(r)}-x^{(s)}\|_\infty.
-\]
-Hence $y_r$ converges in norm to some $y\in c_0$. For $a\in\ell^1$,
-\begin{align*}
-|\langle a,T^{n_k}x-y\rangle|
-&\le \|a\|_1\bigl(\|x-x^{(r)}\|_\infty+\|y_r-y\|_\infty\bigr)\\
-&\quad+|\langle a,T^{n_k}x^{(r)}-y_r\rangle|.
-\end{align*}
-First letting $k\to\infty$, then $r\to\infty$, proves weak convergence to $y$. The Eberlein--\v{S}mulian theorem now gives relative weak compactness of every orbit. \hfill$\square$
+If \(h_j=0\), consider the countable stochastic matrix \(Q\).
 
-The same argument works on complex $c_0$: the basis and the majorants above are positive real sequences, and approximation by complex finite linear combinations is unchanged.
+For each state \(j\), either \(Q^n(j,j)\to0\), or for some positive integer \(d\) and some \(c>0\) one has \(Q^{dk}(j,j)\to c\). Indeed, by Norris \cite{no97}, Theorem 1.5.3, transient states have summable return probabilities; recurrent classes are closed (Theorems 1.5.4--5, pp.~26--27). On the irreducible recurrent class of \(j\), Theorems 1.8.4--5 (pp.~43--44) give zero diagonal probabilities outside multiples of the period \(d\) and convergence to \(d/m_j\) along those multiples, with \(m_j\) the expected positive return time, possibly infinite, with the ratio interpreted as zero when the expected return time is infinite. The only probability theorem we need is this return-limit dichotomy. We derive the first-hitting-time decomposition directly from the matrix. Fix the destination \(j\). Define the first-hit coefficients \(f_k^i\) for each initial state \(i\) by \[
+ f_0^i=\mathbf1_{\{i=j\}},\qquad
+ f_{k+1}^i=\begin{cases}
+ 0,&i=j,\\
+ \sum_\ell Q(i,\ell) f_k^\ell,&i\ne j.
+ \end{cases}
+\] They are nonnegative. By induction on \(N\), \(\sum_{k<N} f_k^i\le1\) for all \(i\): at \(i=j\) only the first term survives, and for \(i\ne j\) the sum at \(N+1\) is \(\sum_\ell Q(i,\ell)\sum_{k<N}f_k^\ell\le1\). This interchange is justified by nonnegativity and the row-sum bound. In particular \(\sum_k f_k^i\le1\) and each sequence is summable. A second induction gives \[
+ Q^n(i,j)=\sum_{k=0}^n f_k^iQ^{n-k}(j,j). \tag{4}
+\] At time zero this is the Kronecker delta. If \(i=j\), only \(k=0\) contributes. If \(i\ne j\), expand \(Q^{n+1}(i,j)=\sum_\ell Q(i,\ell)Q^n(\ell,j)\), insert the induction hypothesis, and interchange the finite sum over \(k\) with the absolutely convergent row sums; their coefficients are \(f_{k+1}^i\). This proves (4), including the possibility of never hitting \(j\).
 
-\section{Related work}
+To apply the return-limit theorem, realize the stochastic matrix using independent uniform variables on \([0,1)\), assigning consecutive half-open intervals of lengths \(Q(i,k)\) in row \(i\) (cf.~\cite{no97}, Exercise 1.1.3, p.~8); Theorem 1.1.3 (pp.~4--5) identifies its transition probabilities with the recursively defined powers of \(Q\). Formula (4) is the corresponding first-hit identity, also an immediate consequence of the strong Markov property \cite{no97}, Theorem 1.4.2, p.~20.
 
-The broader question for positive power-bounded operators appears in Emel'yanov~\cite[Section 1.4, Open Question 3]{emelyanov2005}; Gerlach and Gl\"uck's example already gives a negative answer. The present result concerns only contractions in the original supremum norm. The distinction matters because a positive power-bounded operator need not have a substochastic matrix in that norm.
+The positive-limit alternative of the return theorem is impossible when \(h_j=0\). In fact \[
+ \frac1N\sum_{k<N}Q^{dk}(j,j)
+ \ \le\ d\,\frac1{dN}\sum_{n<dN}Q^n(j,j).
+\] The left side tends to \(c>0\), while the right tends to zero. Consequently the diagonal probabilities tend to zero. For each fixed \(k\), the \(k\)-th term on the right of (4), set to zero for \(k>n\), now tends to zero as \(n\to\infty\); it is bounded by the summable sequence \(f_k^i\). Thus (4) gives \(Q^n(i,j)\to0\) for all \(i\). Equivalently, \[
+ (T^ne_j)_i\longrightarrow0 \quad\text{for every }i. \tag{5}
+\] This covers inaccessible states and absorption as well as irreducible chains.
 
-Komornik~\cite[Proposition 1.4(i)]{komornik1993} and Kornfeld and Lin~\cite[Theorem 1.2]{kornfeldlin2000} proved weak almost periodicity for positive mean-ergodic contractions on $L^1$. These results do not directly transfer by taking adjoints: mean ergodicity on $c_0$ does not imply norm mean ergodicity of the adjoint on $\ell^1$. The left shift on $c_0$ and its right-shift adjoint on $\ell^1$ illustrate this distinction. Gl\"uck and Wolff~\cite[Theorem 3.2.1]{gluckwolff2019} show that powers of positive mean-ergodic operators on suitable ordered spaces with weakly compact order intervals remain mean ergodic; this is a different conclusion. In our proof the classical transition theorem is combined with the mean projection to obtain compact domination in $c_0$, preventing coordinate limits of positive-recurrent basis orbits from escaping into $\ell^\infty\setminus c_0$.
+\subsection*{\texorpdfstring{Keeping all weak limits inside \(c_0\)}{Keeping all weak limits inside c\_0}}\label{keeping-all-weak-limits-inside-c_0}
+
+Fix an ultrafilter \(\mathcal U\) on the set of orbit times \(\mathbb N\). Bounded scalar sequences have limits along \(\mathcal U\), since a closed bounded ball in \(\mathbb K\) is compact.
+
+For each \(j\), the coordinate limits of \(T^ne_j\) along \(\mathcal U\) form a vector \(y_j\in c_0\). If (3) holds, the limits are bounded by \(H_i\) in each coordinate and hence tend to zero as \(i\to\infty\). If (5) holds and \(\mathcal U\) is free, the coordinate limits all vanish. If \(\mathcal U\) is principal, the coordinate limit vector is one of the orbit vectors.
+
+For arbitrary \(x\in c_0\), let \(w_i=\lim_{\mathcal U}(T^nx)_i\), which exists by contractivity. For each \(r\), the finite combination \(z_r=\sum_{j<r} x_jy_j\) belongs to \(c_0\) and is the coordinate limit of \(T^nx^{(r)}\) along the same ultrafilter. Passing to scalar limits in the inequality \[
+ |(T^nx)_i-(T^nx^{(r)})_i|\le\|x-x^{(r)}\|_\infty
+\] gives \(|w_i-(z_r)_i|\le\|x-x^{(r)}\|_\infty\) for every \(i\). Given \(\varepsilon>0\), select \(r\) making this right side less than \(\varepsilon/2\), then take \(i\) sufficiently large that \(|(z_r)_i|<\varepsilon/2\). This proves \(w\in c_0\). The vectors \(T^nx\) are uniformly bounded in norm, so (1) makes this coordinate limit a weak limit.
+
+For completeness, here is the compactness conclusion without a sequential compactness criterion. For any map \(f:\mathbb N\to Y\) into a regular Hausdorff space, if \(f\) has a limit along every ultrafilter on \(\mathbb N\), it has a continuous extension to the Stone--Čech compactification \(\beta\mathbb N\), whose points are such ultrafilters. In fact define the extension by these limits. For a neighborhood of a limit, choose an open neighborhood with closure contained in it by regularity. Its preimage under \(f\) belongs to the ultrafilter, and every ultrafilter containing that same preimage has its limit in the closure of the chosen neighborhood. These clopen sets of ultrafilters are a neighborhood basis, proving continuity. The compact image of this extension contains \(f(\mathbb N)\), and is closed by Hausdorffness. Thus the closure of \(f(\mathbb N)\) is compact.
+
+Apply this to \(f(n)=T^nx\) in \(c_0\) with the weak topology, a regular Hausdorff topological vector space. The preceding argument supplies a limit for every ultrafilter. Hence the weak closure of the orbit is compact, as asserted. All steps apply over either scalar field.
+
+\end{proof}
+
+\section*{Related work}
+Emel'yanov \cite{em05}, Section 1.4, Open Question 3, p.~18, asked the broader question for positive power-bounded operators on Banach lattices with order-continuous norm, specifically mentioning \(c_0\). The example of Gerlach and Glück \cite{gg19} settled that broader question negatively; there is no contradiction with the present theorem, which relies on the substochastic rows provided by the \emph{standard} norm.
+
+The implication of mean ergodicity to weak almost periodicity for positive contractions on \(L^1\) was established by Komorník \cite{ko93}, Proposition 1.4(i), and Kornfeld--Lin \cite{kl00}, Theorem 1.2, as credited in the introduction of Gerlach and Glück \cite{gg19} and in Emel'yanov \cite{em05}. The former introduction also points to the power-bounded extension in Emel'yanov's 2007 book, Theorem 3.1.11. The \(L^1\) theorem does not directly transfer to \(c_0\) by adjoints: the left shift on \(c_0\) has norm-convergent Cesàro averages tending to zero (first for finite support and then by contractivity), whereas the adjoint right shift on \(\ell^1\) has averages of \(e_0\) of norm one tending coordinatewise to zero. Glück--Wolff \cite{gw19}, Theorem 3.2.1, arXiv v1 p.~10, prove mean ergodicity of positive powers on suitable ordered spaces with weakly compact order intervals, not weak compactness of the entire orbit. The argument here instead ensures that every coordinate limit of an orbit actually belongs to \(c_0\).
+
+\section*{Verification}
+The \slopformalization{1778eb52d6e969b334730a8d8b25b8dda7a04773}{analysis/gerlach-gluck-c0-mean-ergodic-contractions} verifies the theorem for the actual space of null sequences, with its supremum norm, continuous linear operators and the actual weak topology, over both \(\mathbb R\) and \(\mathbb C\). It derives the row representation, cemetery completion, first-hit identity and summability, mean-limit fixedness and majorant, passage to all coordinates and weak compactness. Its only additional mathematical input is the general countable-state return-limit dichotomy obtained from Norris \cite{no97}, Theorems 1.5.3--5 and 1.8.4--5, in the form described in the proof (grade B). All 17 accepted modules were independently replayed, and the 80 audited declarations use standard Lean axioms. In particular the first-hit decomposition is not an assumed lemma in the final theorem. The use of ultrafilter limits and a continuous extension to \(\beta\mathbb N\) replaces the earlier diagonal subsequence/Eberlein--Šmulian step. The original matrix and positive-majorant ideas are unchanged.
 
 \section*{AI Usage}
-OpenAI Dot developed the proof and exposition.
+OpenAI Dot developed the proof, derived the first-hit decomposition from matrix powers, reconstructed the compactness argument using ultrafilters, checked the literature and formalized the theorem relative to the stated classical countable-chain result.
 
 \section*{AI Reviewers}
-A separate OpenAI Dot research agent independently checked the original question, mathematical proof and related literature.
+A separate OpenAI Dot review reconstructed the matched proof, checked the primary question, the standard-norm restriction and the classical countable-chain input, and independently replayed all 17 accepted modules. This is AI review.
 
-\bibliographystyle{unsrt}
-\bibliography{refs}
+\section*{Revision history}
+The revised proof retains the substochastic matrix and basis-orbit majorant, but derives the first-hit formula internally and uses ultrafilter compactness in place of a sequential compactness argument. It states the single external input explicitly and distinguishes the standard supremum norm from the equivalent lattice norm in the source counterexample.
+
+The \slopprevious{9b2439ae232bd4d6694611696208f8b759c5c7af}{analysis/gerlach-gluck-c0-mean-ergodic-contractions}{previous version} remains available.
+\bibliographystyle{slopplain}
+\begingroup\interlinepenalty=10000\bibliography{refs}\endgroup
 \end{document}

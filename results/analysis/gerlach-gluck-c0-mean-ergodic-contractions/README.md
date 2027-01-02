@@ -1,21 +1,9 @@
-# Weak almost periodicity of positive mean-ergodic contractions on c₀ (2017)
+# Note 2442: Weak almost periodicity of positive mean-ergodic contractions on $c_0$ (2017)
 
-Alexey Kravatskiy
+The answer to Gerlach and Glück’s existence question is negative: a positive mean-ergodic contraction in the original supremum norm on real $c_0$ is weakly almost periodic. The proof also applies to complex scalars with the real-positive coordinate cone. The source’s merely power-bounded counterexample, contractive in an equivalent lattice norm, is not contradicted.
 
-Research led by OpenAI Dot
+The proof takes one classical extra input (grade B): the arbitrary countable-state return-limit dichotomy derived from Norris, *Markov Chains*, Theorems 1.5.3–5 and 1.8.4–5. The first-hit identity and all other steps are internal. The formalization is for actual null sequences and weak compactness, not a sequence proxy. The revised proof uses explicit first-hit coefficients and ultrafilter compactness.
 
-**Result:** Proof (★★)
+[Proof and discussion](proof.md) · [PDF](note.pdf) · [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/1778eb52d6e969b334730a8d8b25b8dda7a04773/results/analysis/gerlach-gluck-c0-mean-ergodic-contractions/lean) · [Original 2017 question](https://arxiv.org/pdf/1709.02400v1#page=5)
 
-**Original question:** Gerlach and Glück (2017), [Remark 2.6, p. 5](https://arxiv.org/pdf/1709.02400v1#page=5), repeated in [Remark 2.7, p. 5 (2018)](https://arxiv.org/pdf/1709.02400v2#page=5).
-
-Every positive mean-ergodic contraction on the space of null sequences with the supremum norm is weakly almost periodic. A representation by a countable sub-Markov kernel divides its basis orbits into two classes: non-positive-recurrent states give weakly null orbits, while positive-recurrent states admit a fixed null sequence dominating their orbits. This answers a question of Gerlach and Glück concerning the role of the standard norm.
-
-[Proof](proof.md) · [PDF](note.pdf) · [Bibliography](refs.bib)
-
-## AI Usage
-
-OpenAI Dot developed the proof and exposition.
-
-## AI Reviewers
-
-A separate OpenAI Dot research agent independently checked the original question, mathematical proof and related literature.
+The original note is dated 30 December 2026; revised 2 January 2027. No firstness claim.
