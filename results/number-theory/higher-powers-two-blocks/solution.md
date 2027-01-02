@@ -1,90 +1,179 @@
-# Higher powers from two blocks of consecutive integers
+# Higher powers from two fixed blocks (1976), conditional on truncated Vojta
 
-**Alexey Kravatskiy · 15 December 2026 · [Math Not Slop](https://mathnotslop.github.io/)**
+Part of [SLOP: Solving Small and Large Open Problems](https://mathnotslop.github.io/) · Note 153
+
+Alexey Kravatskiy. Research led by OpenAI Dot. First published 15 December 2026; revised 2 January 2027.
 
 ## Abstract
 
-For two disjoint blocks of consecutive positive integers of fixed lengths at least three, we bound the radical of their product strictly above the cube-root threshold by a fixed positive exponent. In particular there are only finitely many perfect powers of exponent at least three, even when the exponent varies. The proof uses the truncated Vojta inequality and compares rational differentials in the boundary case.
+Assuming the truncated Vojta inequality, we prove that for two fixed lengths at least three, only finitely many disjoint pairs of consecutive positive-integer blocks have product a perfect power of exponent at least three, even when the exponent varies. This treats a restricted higher-power case of Erdős and Graham's 1976 question. More strongly, the radical of the product exceeds the cube-root threshold by a fixed positive exponent for all sufficiently large products. We do not independently establish the assumed Vojta inequality.
 
-## Historical scope
+Erdős and Graham [4, p. 337] asked about products of disjoint consecutive-integer blocks that are squares or higher powers; their example concerns squares with block lengths at least three. Bauer and Bennett [2, introduction] discuss a formulation with lengths at least four, and [Theorem 2.1](https://personal.math.ubc.ca/~bennett/Erdos-Graham.pdf#page=2) gives infinite families of square products for two blocks of length three. Here exactly two lengths are fixed, and we study exponents at least three. We make an explicit conditional deduction, not an unconditional resolution of the general question.
 
-P. Erdős and R. L. Graham, [On products of factorials](https://users.renyi.hu/~p_erdos/1976-25.pdf#page=1), Bull. Inst. Math. Acad. Sinica 4 (1976), 337–355, p. 337, ask when a product of disjoint consecutive blocks can be “a square or higher power”. Their example concerns **squares** for intervals of length at least three; they do not state the exact fixed-two-length higher-power theorem below as a conjecture. We answer the higher-power question for two fixed lengths at least three, allowing an arbitrary exponent at least three. This does not resolve their question for arbitrary numbers of intervals, or Erdős #930 with growing lengths. In particular, squares are kept separate: there are infinitely many disjoint square-product pairs for lengths 3 and 3. For fixed lengths see also M. Bauer and M. A. Bennett, [On a question of Erdős and Graham](https://personal.math.ubc.ca/~bennett/Erdos-Graham.pdf), L'Enseignement Mathématique (2) 53 (2007), 259–264, Theorem 2.1 and discussion on p. 264.
+For integers $k,l\ge3$, let $U\ge k$ and $V\ge l$ be integer endpoints of disjoint blocks $\{U-k+1,\ldots,U\}$ and $\{V-l+1,\ldots,V\}$. Define
 
-## Result
+$$
+ F_j(T)=\prod_{a=0}^{j-1}(T-a),\qquad
+ P=F_k(U)F_l(V),\qquad \operatorname{rad}(P)=\prod_{\substack{p\mid P\\p\ {\rm prime}}}p.
+$$
 
-For positive integers $x,y$ and fixed lengths $k,l\ge3$, put
-\[
-   P(x,y)=\prod_{i=0}^{k-1}(x+i)\prod_{j=0}^{l-1}(y+j).
-\]
+We assume the truncated height inequality in OpenAI [6, Theorem A], only for rational points on the two projective varieties used below.
 
-**Theorem.** There is $\delta=\delta(k,l)>0$ such that for all sufficiently large $P(x,y)$ with $x+k\le y$ or $y+l\le x$,
-\[
- \operatorname{rad}(P(x,y))>P(x,y)^{1/3+\delta}.
-\]
-Here $\operatorname{rad}(n)=\prod_{p\mid n}p$. Consequently only finitely many such disjoint positive blocks have $P(x,y)=z^e$ with integers $z,e\ge2$ and $e\ge3$, even when e varies with the blocks. In fact the same finiteness holds if every prime occurs to exponent at least three. No numerical cutoff is asserted.
+**Theorem 1.** Assume the truncated Vojta inequality. For every fixed $k,l\ge3$, there are $\delta>0$ and $N$, depending on these lengths, such that every admissible pair with $P\ge N$ satisfies
 
-**Input.** The proof invokes [OpenAI, Vojta's conjecture and strong Bombieri–Lang, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L221-L269) (11 December 2026), not independently verified here. In the only case used, K=Q and degree one, it gives
-\[
-  h_{K_V+D}(p)\le N^{(1)}(D,p)+\epsilon h_A(p)+O(1)
-\]
-off a proper closed set for V smooth projective and integral, D a reduced geometric normal crossings divisor, A ample, and rational $\epsilon>0$. Each prime outside a fixed bad set contributes $\log p$ at most once, even at crossings.
+$$
+ \operatorname{rad}(P)>P^{1/3+\delta}.
+$$
 
-## 1. A finite set of candidate curves
+In particular only finitely many such pairs have all prime exponents at least three, and hence only finitely many have $P=z^e$ for integers $z>1$ and $e\ge3$.
 
-Write $U=x+k-1$, $V=y+l-1$ and $F_j(T)=\prod_{a=0}^{j-1}(T-a)$, so $P=F_k(U)F_l(V)$. We have
-$\log P=k h(U)+l h(V)+O_{k,l}(1)$, for absolute logarithmic height h.
+The claim allows either order of the blocks. No numerical cutoff, bound uniform in their lengths, square result or result for an arbitrary number of blocks is asserted.
 
-Suppose the theorem fails. Choose a sequence of admissible pairs with $P\to\infty$ and $\limsup\log\operatorname{rad}(P)/\log P\le1/3$. Apply the input on $\mathbf P^1\times\mathbf P^1$ with the vertical and horizontal fibers at each corresponding finite root and infinity. The divisor is geometric simple normal crossings, and the log canonical bidegree is $(k-1,l-1)$. The model given by the same integral equations away from finitely many primes has no contact with infinity for integral U,V; any contact with the roots lies over a prime dividing P. With error height $h(U)+h(V)$ and $\epsilon=1/4$, off the exceptional set
-\[
- \log\operatorname{rad}(P)\ \ge\ (k-5/4)h(U)+(l-5/4)h(V)-O(1)
- \ \ge\ (7/12)\log P-O(1),
-\]
-a contradiction along the sequence. Passing to a subsequence leaves a single geometrically irreducible curve over Q with infinitely many such integral points. Indeed, remove the finitely many isolated, singular and component-intersection points; a geometric component with infinitely many rational points is fixed by Galois.
+**Proof.** *Exceptional curves.*
+If the radical bound fails, choosing positive exponents tending to zero and cutoffs tending to infinity gives an admissible sequence with $P\to\infty$ and
 
-Siegel's theorem for integral points on this affine curve implies that the smooth projective normalization has genus zero and at most two points at infinity. Equivalently this follows from the input on the normalization with boundary consisting of the poles: after removing finitely many primes, integrality excludes any contact there, while positive log canonical degree would bound height. A smooth rational point gives a parametrization over Q. Write $U=X(t)$, $V=Y(t)$, with degrees $m,n$, zero for a constant, not both zero. Let $s=1$ or 2 be the size of the union of their geometric pole sets.
+$$
+\tag{1}
+ \limsup\frac{\log\operatorname{rad}(P)}{\log P}\le\frac13.
+$$
 
-## 2. A strict divisor inequality except at equal length three
+For $0\le a\le k-1$ and $U\ge k$, we have $U/k\le U-a\le U$, and similarly for $V$. Thus
 
-On the parameter line let D be the reduced union of all poles of X and Y and all zeros of $F_k(X)$ and $F_l(Y)$, **without cancelling** zeros against poles of the other factor. Write $d=\#D$ over the algebraic closure. Outside a fixed finite set of primes choose homogeneous coprime presentations for X and Y with no common zeros in each numerator-denominator pair after reduction. A rational t of interest cannot reduce to a pole because X and Y are integral; every other boundary contact gives a prime divisor of P by specialization. The model may use the product of the defining forms with repetitions removed from the geometric support. Thus the count in the input on $\mathbf P^1$ is at most $\log\operatorname{rad}(P)+O(1)$. By height functoriality,
-\[
-  \log P=(km+ln)h(t)+O(1).
-\]
-The proper exceptional sets on this line are finite. Applying the input for arbitrarily small rational $\epsilon>0$ gives
-\[
- \frac{km+ln}{3}\ \ge\ d-2.
-\]
+$$
+\tag{2}
+ \log P=k\log U+l\log V+O_{k,l}(1).
+$$
 
-If $m>0$ and $s_X$ is the number of poles of X, total ramification is $2m-2$ by Riemann–Hurwitz, of which $m-s_X$ lies over infinity. Hence the number of distinct points over the k roots is at least $km-(2m-2-(m-s_X))=(k-1)m+2-s_X$. These points are disjoint from X's own poles, so $d-2\ge(k-1)m$ even if there is cancellation in the product. The analogous inequality holds for Y. For a constant coordinate the corresponding right side is zero and that case follows from the nonconstant one. Therefore
-\[
- (km+ln)/3\ge d-2\ge M:=\max\{(k-1)m,(l-1)n\}
- \ge(km+ln)/3.
-\]
-The last step follows from $km\le\frac32(k-1)m\le\frac32 M$ and likewise for $ln$. Equality requires both m,n positive, $k=l=3$ and $m=n$. It also requires that D equal each of the two inverse images of $\{0,1,2,\infty\}$ separately, and that neither map ramify over any other value.
+Our assumed input [6, Theorem A], specialized to rational points on a smooth projective integral variety $W/\mathbf Q$, a reduced divisor $D$ with geometric normal crossings and an ample line bundle $A$, says that for each positive rational $\epsilon$,
 
-## 3. The equality case
+$$
+\tag{3}
+ h_{K_W+D}(u)\le N^{(1)}(D,u)+\epsilon h_A(u)+O(1)
+$$
 
-The pole supports and their orders must match. If there are two distinct rational poles in the union, send them to 0 and infinity by a rational change of parameter. Both maps are Laurent polynomials, with at least one having a pole at infinity and at least one at zero. For a map with pole at infinity, clearing denominators in its equation with an integral value gives an integer polynomial in t with fixed nonzero leading coefficient. The rational root theorem bounds the denominator of t. A map with pole at zero similarly bounds that of $1/t$, giving only finitely many rational t. Otherwise there is one pole or a conjugate pair. Since each map is defined over Q and is nonconstant, both have all s poles, each of order $m/s$. A subsequence of real t giving unbounded heights of the integral values approaches a real pole by compactness, ruling out a nonreal conjugate pair. At an approached pole both X and Y tend to positive infinity.
+outside a proper closed subset. The heights are logarithmic; the discriminant term vanishes over $\mathbf Q$, and each contact prime outside a fixed finite set counts once, even at a crossing.
 
-In his work on equal prime supports, [S. Venkat, Proposition D.1](https://hexagonmath.org/pdf/2611.00599v1#page=33) proves that under these pole conditions the joint image of the unramified covers has degree at most two. The degree bound alone does not assert equality of the coordinates; here a direct differential argument uses the positive real branch to obtain that equality.
+On $\mathbf P^1\times\mathbf P^1$ use the reduced divisor formed by the vertical fibers over $0,\ldots,k-1,\infty$ and horizontal fibers over $0,\ldots,l-1,\infty$. It has simple normal crossings and the log canonical bundle has bidegree $(k-1,l-1)$. Integral $U,V$ never reduce to infinity at good primes, and each other contact prime divides $P$. With $A=\mathcal O(1,1)$ and $\epsilon=1/4$, (3) and (2) give, off the exceptional locus,
 
-Write $F(T)=T(T-1)(T-2)$. The differentials
-\[
-     \omega_X=\frac{dX}{F(X)},\qquad
-     \omega_Y=\frac{dY}{F(Y)}
-\]
-on the parameter line have identical divisors. For either map, each point above a finite root a is a simple pole of the differential, of residue $e_P/F'(a)$ where $e_P$ is the local degree. At a pole of order $m/s$ the differential vanishes to order $2m/s-1$; there are no other zeros because there is no other ramification. Hence $\omega_X=c\omega_Y$ for a nonzero constant c. The sum of the absolute values of all geometric residues for X is
-\[
- \sum_{a=0}^2 \sum_{P:X(P)=a}\frac{e_P}{|F'(a)|}
- =m(1/2+1+1/2)=2m,
-\]
-and likewise for Y. Thus $|c|=1$. In a real local parameter u at the approached pole write $X\sim A u^{-m/s}$, $Y\sim B u^{-m/s}$ for nonzero real A,B. Comparing the differential leading terms gives $c=(B/A)^2>0$. Therefore $c=1$.
+$$
+\begin{split}
+ \log\operatorname{rad}(P)&\ge(k-5/4)\log U+(l-5/4)\log V-O(1)\\
+ &\ge(7/12)\log P-O(1).
+\end{split}
+$$
 
-On the real half-arc approaching that pole along the chosen subsequence, both values exceed 2. The function $J(b)=\int_\infty^b dT/F(T)$ is well defined and strictly increasing for $b>2$. The derivative of $J(X)-J(Y)$ is zero there; its limit at the pole is zero. Hence $X=Y$ on that arc, which contradicts disjointness for equal lengths. This finishes the theorem.
+By (1), all sufficiently late points lie on the zero set of a nonzero polynomial in $\mathbf Q[U,V]$. Some geometric curve component contains a subsequence escaping every bounded box, since $P\to\infty$. A component not defined over $\mathbf Q$ meets a distinct Galois conjugate at every rational point, so can contain only finitely many such points. Discard singularities and component intersections.
 
-## Prior art and limits
+Siegel's theorem, as recalled by Alvanos, Bilu and Poulakis [1, Theorems 1.1–1.2], gives genus zero and at most two geometric points at infinity on the smooth projective normalization of this curve. A smooth rational point identifies the normalization with $\mathbf P^1$. Thus there are rational functions $X,Y\in\mathbf Q(t)$ generating the function field, with $U=X(t),V=Y(t)$ along the subsequence. Write $m=\deg X$, $n=\deg Y$, with constants of degree zero. They are not both zero, and their pole union has at most two points. Height functoriality [5, Theorem B.2.5] (see also [Silverman, p. 39](https://www.math.brown.edu/johsilve/Presentations/MAGNTS2019.pdf#page=39)) and (2) give
 
-M. Skałba, [Products of disjoint blocks of consecutive integers which are powers](https://doi.org/10.4064/cm98-1-1), Colloq. Math. 98 (2003), 1–3, allows the number of blocks to vary. The constructions for squares in Bauer–Bennett and related work likewise do not give higher-power finiteness for two fixed lengths. We make no claim about the first discovery of this deduction. The proof places no restriction on the relative order of the two blocks, but requires fixed individual lengths and does not give a threshold as these lengths grow.
+$$
+\tag{4}
+ \log P=(km+ln)h(t)+O(1).
+$$
 
-## AI usage
+Here $h(t)=\log\max(|a|,b)$ for $t=a/b$ in reduced form with $b>0$. In particular $h(t)\to\infty$.
 
-OpenAI Dot developed and checked the argument and prepared the note. Alexey Kravatskiy directs the Math Not Slop project and curates its results.
+*Degree saturation.*
+Let $D$ now be the reduced union of $X^{-1}(\{0,\ldots,k-1,\infty\})$ and $Y^{-1}(\{0,\ldots,l-1,\infty\})$. No cancellation between the factors is performed. A constant map at an admissible integer value contributes nothing. Let $d$ be the number of geometric points of $D$. Away from finitely many primes the rational maps have good reduction. Integral evaluations exclude pole contact there, and every remaining contact with $D$ gives a prime dividing $P$. Hence $N^{(1)}(D,t)\le\log\operatorname{rad}(P)+O(1)$. Apply (3) on $\mathbf P^1$ with $A=\mathcal O(1)$ and this divisor, whose log canonical degree is $d-2$. Its finite exceptional set is eventually avoided since $h(t)\to\infty$. Divide by $h(t)$, use (1) and (4), then let $\epsilon\downarrow0$ through positive rationals. We obtain
+
+$$
+ d-2\le(km+ln)/3.
+$$
+
+For a nonconstant rational map of degree $m$, each fiber has total local degree $m$. On the sphere, Riemann–Hurwitz bounds the sum of excess local degrees by $2m-2$ (see [3, pp. 3–4]). The inverse images of $k+1$ distinct values therefore contain at least $(k-1)m+2$ points. Equality means that all ramification lies over those values. Apply this to $X$ and similarly to $Y$; constants contribute a zero lower bound since the other map is nonconstant and $d\ge2$. Hence
+
+$$
+ (k-1)m,\ (l-1)n\le d-2\le(km+ln)/3.
+$$
+
+Since $k/(k-1),l/(l-1)\le3/2$, the chain
+
+$$
+ km+ln\le\tfrac32((k-1)m+(l-1)n)
+       \le3(d-2)\le km+ln
+$$
+
+is an equality throughout. As $m,n$ are not both zero, this forces $m,n>0$, $k=l=3$ and $m=n$. Both marked inverse images equal $D$ and both maps ramify only over the marked values.
+
+*The common pole set.*
+Ordinary integrality over $\mathbf Q$, with no finite primes inverted, is crucial. By the classification of Alvanos, Bilu and Poulakis [1, Theorem 1.2], the pole union consists of one rational point or a real-quadratic conjugate pair. The exclusion of two rational poles can be seen directly: send them to $0,\infty$ by a rational change of parameter. Both rational maps become Laurent polynomials. For one with a pole at infinity, clear the fixed coefficient denominators and then a power of $t$ in its equation with an integer value. The resulting integer polynomial in $t$ has fixed nonzero leading coefficient, so the rational root theorem bounds the denominator of $t$. A map with a pole at zero similarly bounds the denominator of $1/t$. These bounds leave only finitely many reduced rational parameters, a contradiction. Both maps have at least one pole and are defined over $\mathbf Q$. Thus each has the full pole set, with uniform local degrees by Galois invariance. The two local degrees coincide because $m=n$.
+
+In the different problem of equal prime supports, Venkat [10, Proposition D.1, pp. 33–34] shows that two unramified coverings of punctured spheres with the same distinguished pole set and uniform pole orders have joint image on a plane curve of degree at most two. The paragraph following that proposition also records precisely the ordinary-integrality pole condition above. Our maps restrict to such coverings; the argument below gives a direct diagonal obstruction for the saturated length-three case, without invoking the conic conclusion.
+
+*Rational differentials.*
+Set $F(T)=T(T-1)(T-2)$ and consider
+
+$$
+ \omega_X=\frac{dX}{F(X)},\qquad \omega_Y=\frac{dY}{F(Y)}.
+$$
+
+The base differential $dT/F(T)$ has simple poles over $0,1,2$ with residues $1/2,-1,1/2$, a zero of order one at infinity, and no other zero or pole. In local coordinates [3, p. 3, Definition 2.7], a covering of degree $e$ has the form $w=z^e$. Thus a differential of order $r$ pulls back with order $er+e-1$, and a simple-pole residue is multiplied by $e$. The pullback is nonzero for a nonconstant map in characteristic zero. Therefore the two pulled-back divisors coincide: simple poles at marked points outside the common pole set, zeros of order $2e-1$ at the common poles of local degree $e$, and nothing else. Their ratio, a rational function over $\mathbf Q$ without zeros or poles, is a nonzero constant $c\in\mathbf Q$.
+
+The total absolute residue sum of either differential is $2m$, since each fiber of a degree-$m$ map has total local degree $m$ and
+
+$$
+ m\left(\tfrac12+1+\tfrac12\right)=2m.
+$$
+
+Since residues scale by $c$, the identity $\omega_X=c\omega_Y$ implies $|c|=1$.
+
+It remains to exclude both signs. The rational function
+
+$$
+ R(T)=\frac{T(T-2)}{(T-1)^2}=1-\frac{1}{(T-1)^2}
+$$
+
+satisfies $dR/R=2\,dT/F(T)$ by differentiation. If $c=1$, the rational function $R(X)/R(Y)$ has derivative zero; if $c=-1$, the same holds for $R(X)R(Y)$. Both assertions follow from the logarithmic derivative identity. In characteristic zero a rational function with zero derivative is constant: for coprime nonzero numerator and denominator $p,q$, the equation $p'q=pq'$ forces $p\mid p'$ and $q\mid q'$, so both are constant. The zero function is already constant.
+
+At a common pole of $X,Y$, both $R(X)$ and $R(Y)$ extend regularly with value $1$, so in either case the constant is $1$. Yet for every admissible integer pair $U,V\ge3$ we have $0<R(U),R(V)<1$. This excludes the product identity. The quotient identity gives $(U-1)^2=(V-1)^2$, hence $U=V$ by positivity. Equal lengths then give identical blocks, contrary to disjointness. This proves the claimed radical growth bound.
+
+Finally, if every prime divisor has exponent at least three, then $\operatorname{rad}(P)^3\le P$, contradicting the bound for $P\ge N$. Every factor is a positive integer at most $P$, so bounded $P$ permits only finitely many endpoints. A perfect power of any exponent $e\ge3$ satisfies the same divisibility condition. $\square$
+
+## Related work
+
+Skałba's 2003 constructions [7] permit the number of blocks to vary. His later paper [8] has a closely related title, but its full statement was unavailable to this review. We make no claim of historical firstness, in particular relative to that paper. Venkat's earlier geometric covering result and the ordinary-integrality classification are credited above. The proof here treats only two individually fixed lengths and the cube-full or higher-power condition, assuming (3).
+
+## Verification
+
+The [Lean formalization](https://github.com/alexlegeartis/MathNotSlop/tree/707d1754c460e6d166ca0f52963fbf7d4912f62c/results/number-theory/higher-powers-two-blocks/lean) verifies the stated conditional theorem with ten explicit input propositions. Two are specializations of the assumed inequality (3): the grid inequality with a nonzero polynomial exceptional locus and the curve inequality for the actual reduced marked divisor. A finite exceptional set on $\mathbf P^1(\mathbf Q)$ is absorbed in its additive constant; real positive errors follow by choosing smaller rational errors, since $h(t)\ge0$. The other eight inputs are classical: Siegel's rational parametrization and ordinary-integrality pole law [1, Theorems 1.1–1.2]; height functoriality [5, Theorem B.2.5]; Riemann–Hurwitz with local-degree fiber sums and the pullback order, residue and nonvanishing laws [3, pp. 3–4]; constancy of a rational function without zeros or poles and residue linearity ([9, [Tag 0366](https://stacks.math.columbia.edu/tag/0366), Lemma 33.9.3(7)]); the rational derivative product, subtraction and reciprocal laws and its constant kernel; and regular local evaluation, including reciprocal vanishing at a pole (see [9, Tag 0BXX, Lemmas 53.2.1–2, and Lemma 33.43.8]). These are hypotheses, not a proof of the Vojta input or of the classical infrastructure. The actual blocks, degree saturation, equality of local pole degrees, base differential, residue comparison, both-sign identities and finiteness consequences are verified under them.
+
+The upstream [OpenAI formalization catalogue](https://github.com/openai/math/blob/main/lean/formalization.yaml) reports solver correctness declarations associated with its Theorem A. Those declarations are not imported or independently replayed here. The present verification is relative to that theorem; it does not certify its upstream proof or claim priority for a Lean formalization of it.
+
+## AI Usage
+
+OpenAI Dot developed the argument and its Lean formalization. The revision replaces the earlier real-branch argument by a rational logarithmic derivative, treating both signs.
+
+## AI Reviewers
+
+A separate OpenAI Dot review reconstructed the matched proof, checked the source scope and the ten premise interfaces, and independently replayed all fourteen exact Lean modules. This is AI review.
+
+## Revision history
+
+Compared with the [previous version](https://github.com/alexlegeartis/MathNotSlop/blob/9b2439ae232bd4d6694611696208f8b759c5c7af/results/number-theory/higher-powers-two-blocks/note.pdf), the title, abstract and statement now make the conditional boundary explicit. The rational rigidity argument matches the formal proof, and the precise antecedents and verification limits are recorded. The fixed-two-length mathematical conclusion is unchanged.
+
+## References
+
+[1] Paraskevas Alvanos, Yuri Bilu, and Dimitrios Poulakis. Characterizing algebraic curves with infinitely many integral points. *International Journal of Number Theory*, 5(4):585–590, 2009.
+[DOI 10.1142/S1793042109002274](https://doi.org/10.1142/S1793042109002274) · [arXiv:0907.2097v1](https://arxiv.org/abs/0907.2097v1)
+
+[2] Mark Bauer and Michael A. Bennett. On a question of Erdős and Graham. *L'Enseignement Mathématique*, 53(3–4):259–264, 2007.
+[DOI 10.5169/seals-109547](https://doi.org/10.5169/seals-109547)
+
+[3] Aaron Bertram. [Riemann Surfaces and Graphs: Meromorphic Functions and Meromorphic Differentials](https://www.math.utah.edu/~bertram/6180/Meromorphic.pdf#page=3). Math 6180 lecture notes, University of Utah.
+
+[4] Paul Erdős and Ronald L. Graham. [On products of factorials](https://users.renyi.hu/~p_erdos/1976-25.pdf#page=1). *Bulletin of the Institute of Mathematics, Academia Sinica*, 4:337–355, 1976.
+
+[5] Marc Hindry and Joseph H. Silverman. *Diophantine Geometry: An Introduction*, volume 201 of *Graduate Texts in Mathematics*. Springer, 2000.
+[DOI 10.1007/978-1-4612-1210-2](https://doi.org/10.1007/978-1-4612-1210-2)
+
+[6] OpenAI. [Vojta's conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L221-L269). Preprint of 11 December 2026.
+
+[7] M. Skałba. Products of disjoint blocks of consecutive integers which are powers. *Colloquium Mathematicum*, 98(1):1–3, 2003.
+[DOI 10.4064/cm98-1-1](https://doi.org/10.4064/cm98-1-1)
+
+[8] M. Skałba. Products of disjoint blocks of integers being high powers. *International Journal of Number Theory*, 15(1):85–88, 2019.
+[DOI 10.1142/S1793042118501749](https://doi.org/10.1142/S1793042118501749)
+
+[9] The Stacks Project Authors. [The Stacks Project](https://stacks.math.columbia.edu/tag/0BXX). Tags 0BXX and 0366 and Lemma 33.43.8.
+
+[10] Sunay Venkat. [Equal prime divisors in disjoint blocks of consecutive integers](https://hexagonmath.org/pdf/2611.00599v1#page=33). Hexagon preprint 2611.00599v1, 2026.
